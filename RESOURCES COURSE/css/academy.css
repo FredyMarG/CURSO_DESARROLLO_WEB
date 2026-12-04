@@ -11072,16 +11072,6 @@
         display: none !important; /* Evita reservar espacio para el icono eliminado. */
     }
 
-    /* La práctica y la evaluación ocupan filas completas del mismo contenedor. */
-    html:root body .jr-main-grid.git-lesson-grid:where(&, & *) {
-        grid-template-columns: minmax(0, 1fr); /* Apila las tarjetas para que la evaluación quede debajo de la práctica. */
-        gap: 16px; /* Mantiene una separación uniforme entre ambas actividades. */
-        align-items: start; /* Evita que se estiren verticalmente. */
-    }
-    html:root body .git-lesson-grid > :is(.git-practice, .jr-card):where(&, & *) {
-        min-width: 0; /* Permite adaptar el contenido al ancho de la pantalla. */
-        grid-column: 1 / -1; /* Aprovecha todo el ancho disponible. */
-    }
     html:root body .git-practice[data-git-lesson] > a:not([href*="Ejercicios/"]):where(&, & *) {
         grid-column: 1 / -1; /* Mantiene la navegación auxiliar fuera de las columnas de decisiones. */
     }
@@ -12530,11 +12520,33 @@ html:has(body.git-course-page:not([data-tech])), html:has(body[data-git-module]:
     :root, :root * { scrollbar-color: auto; } /* Respeta los colores de accesibilidad del sistema. */
 }
 
+/* Campos de edición de la academia: no modifica los formularios de una demostración. */
+html:root:root body.jr-unified textarea#liveCodeEditor,
+html:root:root body:is(.git-exercise-ui, .academy-practice-ui) textarea#fileEditor {
+    display: block; /* Mantiene el editor bajo su etiqueta. */
+    width: 100%; /* Ocupa toda la superficie de edición disponible. */
+    min-width: 0; /* Permite reducir la columna en móvil. */
+    max-width: 100%; /* Evita sobrepasar la tarjeta. */
+    box-sizing: border-box; /* Incluye relleno y borde en el ancho. */
+    padding: 14px; /* Comparte el espacio de los editores de laboratorio. */
+    background: #050811; /* Superficie oscura del editor común. */
+    color: #f8fafc; /* Texto legible y de alto contraste. */
+    border: 1px solid var(--tech-accent-border); /* Hereda el tema activo. */
+    border-radius: 12px; /* Reutiliza el radio del editor común. */
+    font-family: var(--font-mono, monospace); /* Conserva la alineación del código. */
+    resize: vertical; /* Permite ampliar el campo sin desbordamiento horizontal. */
+}
 /* Geometría de módulos compartida: el tema cambia, la estructura no. */
 html:root:root body.jr-unified .jr-main-grid {
-    grid-template-columns: minmax(0, 1fr); /* Apila laboratorio y autoevaluación. */
+    grid-template-columns: minmax(0, 1fr); /* Apila laboratorio, práctica y autoevaluación. */
+    gap: 16px; /* Comparte la separación del piloto Git en los cinco cursos. */
     align-items: start; /* Evita estiramientos verticales sin contenido. */
 }
+html:root:root body.jr-unified .jr-main-grid > * {
+    min-width: 0; /* Permite que los paneles se ajusten al espacio disponible. */
+    grid-column: 1 / -1; /* Todas las actividades ocupan una fila completa. */
+}
+
 html:root:root body.jr-unified .jr-doc-slide {
     min-width: 0; /* Permite que el contenido se ajuste a la pantalla. */
     padding: clamp(1rem, 2vw, 1.5rem); /* Mantiene separación uniforme. */
