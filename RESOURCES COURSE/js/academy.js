@@ -554,7 +554,16 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 const kind = currentRoute.startsWith("Proyectos/") ? "PROYECTO" : "EJERCICIO";
                 badge.append(icon, document.createTextNode([kind + " " + number, "JAVASCRIPT", level.toUpperCase()].join(" · ")));
                 header.append(badge, menu); // Conserva el mismo orden visual de HTML y CSS.
-                body.prepend(header); // No altera formularios, simuladores ni títulos.
+                // Las prácticas históricas sin main reciben la misma región semántica de aprendizaje que HTML.
+                if (currentRoute.startsWith("Ejercicios/") && scopes.has("js-basic-practice") && !document.querySelector("main") && body.querySelector(":scope > .enunciado")) {
+                    const main = document.createElement("main"); // Crea el contenedor común sin clonar controles ni perder eventos.
+                    main.className = "academy-portal-main academy-legacy-practice-main"; // Aplica la geometría global de la academia.
+                    const panels = [...body.children].filter(element => element.matches(".enunciado, .ask, .sol, .solucion, .editor")); // Conserva el orden y la lógica de los paneles originales.
+                    const heading = panels[0]?.querySelector("h1"); // Reutiliza el título existente en vez de duplicarlo.
+                    if (heading) header.appendChild(heading); // Sitúa el título dentro de la cabecera de práctica.
+                    body.insertBefore(main, panels[0]); // Mantiene la posición del contenido frente a los scripts.
+                    main.append(header, ...panels); // Traslada los nodos reales con sus identificadores y eventos intactos.
+                } else body.prepend(header); // Conserva las aplicaciones que ya tienen su propio contenedor.
             } else body.prepend(menu);
         }
     }
