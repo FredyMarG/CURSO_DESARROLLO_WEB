@@ -17380,3 +17380,829 @@ html:root:root body [data-project-demo="tablero-kanban"] .tarjeta-btn:hover {
   border-color: #facc15;
   color: #fde047;
 }
+
+/* Demostración educativa ACCORDION MENU/DIVS. El ámbito impide que sus selectores alcancen otros proyectos o la navegación exterior. */
+main[data-css-project="accordion-menu-divs"] {
+/* CSS educativo de los controles de estado. No contiene estilos de la academia. */
+.accordion-demo .faq {
+    display: flex; /* Distribuye las preguntas en una dimensión. */
+    flex-direction: column; /* Apila las preguntas. */
+    gap: .75rem; /* Separa las opciones. */
+}
+.accordion-demo .faq-option {
+    position: relative; /* Sirve de referencia al input visualmente oculto. */
+    background: #0f172a; /* Fondo del componente. */
+    color: #f8fafc; /* Texto claro. */
+    border: 1px solid #64748b; /* Borde de respaldo sin :has(). */
+    border-radius: .75rem; /* Redondea el contenedor. */
+}
+.accordion-demo .faq-option:has(input:checked) {
+    border-color: #38bdf8; /* Mejora visual cuando un hijo está marcado. */
+}
+.accordion-demo .faq-option > input {
+    position: absolute; /* Conserva el control sin ocupar espacio visual. */
+    width: 1px; /* Reduce la caja del input. */
+    height: 1px; /* Reduce su altura. */
+    opacity: 0; /* Oculta el dibujo nativo, no su semántica ni foco. */
+}
+.accordion-demo .faq-ask {
+    display: flex; /* Alinea número, pregunta e indicador. */
+    align-items: center; /* Centra transversalmente. */
+    gap: .75rem; /* Separa los elementos. */
+    padding: 1rem; /* Amplía el área pulsable del label. */
+    cursor: pointer; /* Identifica la interacción. */
+    font-weight: 600; /* Destaca la pregunta. */
+}
+.accordion-demo input:focus-visible + .faq-ask {
+    outline: 2px solid #7dd3fc; /* El foco es visible incluso sin :has(). */
+    outline-offset: -2px; /* Evita cortar el contorno. */
+}
+.accordion-demo .num {
+    background: #7dd3fc; /* Fondo de la etiqueta numérica. */
+    color: #082f49; /* Contraste del texto. */
+    padding: .25rem .5rem; /* Espaciado interior. */
+    border-radius: .5rem; /* Esquinas redondeadas. */
+}
+.accordion-demo .q-text {
+    flex: 1; /* Ocupa el espacio restante. */
+    min-width: 0; /* Permite reducir el ancho. */
+    overflow-wrap: break-word; /* Permite envolver preguntas largas. */
+}
+.accordion-demo .chev {
+    color: #7dd3fc; /* Marca visual del estado. */
+    transition: transform .24s ease; /* Anima exclusivamente la rotación. */
+}
+.accordion-demo input:checked ~ .faq-ask .chev {
+    transform: rotate(45deg); /* Cambia el signo + en ×. */
+}
+.accordion-demo .content-wrap {
+    display: grid; /* Permite controlar una fila flexible. */
+    grid-template-rows: 0fr; /* Colapsa la altura disponible. */
+    visibility: hidden; /* Oculta contenido cerrado también para el foco. */
+    transition: grid-template-rows .24s ease; /* Anima la expansión. */
+}
+.accordion-demo input:checked ~ .content-wrap {
+    grid-template-rows: 1fr; /* Expande la fila al marcar el control. */
+    visibility: visible; /* Hace accesible el contenido abierto. */
+}
+.accordion-demo .content {
+    min-height: 0; /* Permite colapsar la fila. */
+    overflow: hidden; /* Recorta el contenido al cerrarse. */
+    padding-inline: 1rem; /* Mantiene separación horizontal. */
+    color: #cbd5e1; /* Texto secundario legible. */
+    line-height: 1.6; /* Espacia las líneas. */
+    overflow-wrap: break-word; /* Evita desbordamientos por texto. */
+}
+.accordion-demo input:checked ~ .content-wrap .content {
+    padding-block-end: 1rem; /* Añade separación inferior solo al abrir. */
+}
+.accordion-demo .faq-section {
+    margin-block-start: 1.5rem; /* Separa la variante de radios. */
+}
+@media (prefers-reduced-motion: reduce) {
+    .accordion-demo .chev, .accordion-demo .content-wrap {
+        transition: none; /* Respeta la preferencia de movimiento reducido. */
+    }
+}
+}
+
+
+/* Demostración educativa ACCORDION MENU/SUMMARY-DETAILS. El ámbito impide que sus selectores alcancen otros proyectos o la navegación exterior. */
+main[data-css-project="accordion-menu-summary-details"] {
+/* CSS educativo del acordeón nativo. La interfaz de academia reside en academy.css. */
+.accordion-demo .faq {
+    display: flex; /* Organiza preguntas en una dimensión. */
+    flex-direction: column; /* Apila las preguntas de arriba hacia abajo. */
+    gap: .75rem; /* Mantiene una separación uniforme. */
+}
+.accordion-demo .faq details {
+    background: #0f172a; /* Fondo de la pregunta. */
+    color: #f8fafc; /* Texto claro de alto contraste. */
+    border: 1px solid #64748b; /* Delimita el componente. */
+    border-radius: .75rem; /* Redondea las esquinas. */
+}
+.accordion-demo .faq details[open] {
+    border-color: #38bdf8; /* Resalta el estado abierto. */
+}
+.accordion-demo .faq summary {
+    display: flex; /* Distribuye el número, el texto y el indicador. */
+    align-items: center; /* Centra los elementos transversalmente. */
+    gap: .75rem; /* Separa los elementos. */
+    padding: 1rem; /* Amplía la superficie de interacción. */
+    cursor: pointer; /* Indica que la pregunta se puede pulsar. */
+    font-weight: 600; /* Distingue la pregunta de la respuesta. */
+    list-style: none; /* Retira el marcador visual para usar el propio. */
+}
+.accordion-demo .faq summary::-webkit-details-marker {
+    display: none; /* Oculta el marcador histórico cuando exista. */
+}
+.accordion-demo .faq summary:focus-visible {
+    outline: 2px solid #7dd3fc; /* Hace visible el foco del teclado. */
+    outline-offset: -2px; /* Sitúa el contorno dentro de la caja. */
+}
+.accordion-demo .num {
+    background: #7dd3fc; /* Fondo del número. */
+    color: #082f49; /* Texto oscuro legible. */
+    padding: .25rem .5rem; /* Espacio interior. */
+    border-radius: .5rem; /* Forma de etiqueta. */
+}
+.accordion-demo .q-text {
+    flex: 1; /* Ocupa el espacio disponible. */
+    min-width: 0; /* Permite encoger y envolver el texto. */
+    overflow-wrap: break-word; /* Evita cadenas que desborden. */
+}
+.accordion-demo .chev {
+    color: #7dd3fc; /* Destaca el indicador decorativo. */
+    font-size: 1.25rem; /* Facilita reconocer el signo. */
+}
+.accordion-demo details[open] .chev {
+    font-size: 0; /* Oculta visualmente el signo positivo original. */
+}
+.accordion-demo details[open] .chev::after {
+    content: "−"; /* Indica que la pregunta puede cerrarse. */
+    font-size: 1.25rem; /* Restaura el tamaño del indicador nuevo. */
+}
+.accordion-demo .content {
+    padding: 0 1rem 1rem; /* Separa la respuesta de los bordes. */
+    color: #cbd5e1; /* Distingue el texto secundario. */
+    line-height: 1.6; /* Mejora la lectura. */
+    overflow-wrap: break-word; /* Permite respuestas largas. */
+}
+.accordion-demo .faq-section, .accordion-demo .edu-compare {
+    margin-block-start: 1.5rem; /* Separa las variantes y la comparación. */
+}
+.accordion-demo .compare-grid {
+    display: grid; /* Distribuye la comparación en una cuadrícula. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); /* Evita columnas mayores que el espacio disponible. */
+    gap: .75rem; /* Separa las tarjetas comparativas. */
+}
+.accordion-demo .compare-card {
+    padding: 1rem; /* Separa los textos del borde. */
+    border: 1px solid #64748b; /* Delimita cada alternativa. */
+    border-radius: .75rem; /* Redondea el panel. */
+}
+}
+
+
+/* Demostración educativa CHATBOX. El ámbito impide que sus selectores alcancen otros proyectos o la navegación exterior. */
+main[data-css-project="chatbox"] {
+/* CSS educativo de Chatbox. La interfaz pertenece a academy.css. */
+/* Distribución Flexbox responsive: contactos a la izquierda + conversación a la derecha */
+.chat-shell {
+    display: flex; /* Disposición horizontal */
+    gap: 18px; /* Separación entre paneles */
+    align-items: stretch; /* Iguala altura */
+}
+
+.chat-contacts {
+    width: 260px; /* Ancho fijo en escritorio */
+    flex-shrink: 0; /* Evita compresión */
+    background: #0f172a; /* Cristal oscuro */
+    border: 1px solid rgba(56, 189, 248, 0.24); /* Borde azul CSS3 */
+    border-radius: 22px; /* Esquinas redondeadas */
+    padding: 16px; /* Relleno interior */
+}
+
+.contacts-title {
+    font-size: 0.9rem; /* Compacto */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.06em; /* Espaciado */
+    color: #38bdf8; /* Azul CSS3 */
+    margin-bottom: 12px; /* Separación */
+}
+
+.contacts-list {
+    list-style: none; /* Sin viñetas */
+    display: flex; /* Apila contactos */
+    flex-direction: column; /* Dirección vertical */
+    gap: 8px; /* Separación */
+}
+
+.contact-item {
+    display: flex; /* Avatar + texto */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación */
+    padding: 9px 10px; /* Relleno */
+    border-radius: 14px; /* Esquinas redondeadas */
+    border: 1px solid transparent; /* Borde base */
+}
+
+.contact-item.active,
+.contact-item:hover {
+    background: rgba(56, 189, 248, 0.12); /* Fondo azul sutil */
+    border-color: rgba(56, 189, 248, 0.35); /* Borde CSS3 */
+}
+
+.contact-item .chat-avatar {
+    width: 38px; /* Ancho avatar */
+    height: 38px; /* Alto avatar */
+    border-radius: 50%; /* Círculo */
+}
+
+.contact-item strong { display: block; font-size: 0.9rem; color: #f8fafc; }
+.contact-item small { display: block; font-size: 0.76rem; color: #94a3b8; }
+
+.chat-shell .chat { flex: 1; min-width: 0; }
+
+/* Adaptación móvil: apila contactos arriba del chat */
+@media (max-width: 760px) {
+    .chat-shell { flex-direction: column; }
+    .chat-contacts { width: 100%; }
+    .contacts-list { flex-direction: row; overflow-x: auto; }
+    .contact-item { flex-shrink: 0; }
+}
+
+/* Contenedor principal de la ventana de chat */
+.chat {
+    width: 100%; /* Ocupa el ancho de .wrap */
+    background: #0f172a; /* Fondo glassmorphism */
+    border-radius: 22px; /* Esquinas redondeadas */
+    border: 1px solid #64748b; /* Borde fino */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); /* Sombra profunda */
+    overflow: hidden; /* Recorta esquinas internas */
+}
+
+/* Cabecera del contacto */
+.chat-user {
+    display: flex; /* Disposición horizontal */
+    align-items: center; /* Centrado vertical */
+    gap: 12px; /* Separación entre avatar y texto */
+    padding: 14px 18px; /* Relleno interno */
+    background: rgba(255, 255, 255, 0.03); /* Fondo ligeramente más claro */
+    border-bottom: 1px solid #64748b; /* Línea divisoria inferior */
+}
+
+/* Contenedor relativo del avatar para posicionar el punto verde */
+.avatar-wrap {
+    position: relative; /* Referencia para .status-dot */
+    width: 44px; /* Ancho fijo del avatar */
+    height: 44px; /* Alto fijo del avatar */
+}
+
+/* Imagen circular de perfil */
+.chat-user .chat-avatar {
+    width: 100%; /* Ocupa todo el contenedor */
+    height: 100%; /* Mantiene proporción cuadrada */
+    border-radius: 50%; /* Forma circular */
+    border: 2px solid #38bdf8; /* Aro de color */
+}
+
+/* Indicador de estado en línea */
+.status-dot {
+    position: absolute; /* Posicionado sobre la esquina del avatar */
+    right: 1px; /* Margen derecho */
+    bottom: 1px; /* Margen inferior */
+    width: 11px; /* Diámetro del punto */
+    height: 11px; /* Diámetro del punto */
+    border-radius: 50%; /* Círculo perfecto */
+    background: #10b981; /* Verde en línea */
+    border: 2px solid #0f172a; /* Contorno oscuro separador */
+}
+
+/* Bloque de nombre y estado */
+.user-meta {
+    display: flex; /* Apila nombre y estado */
+    flex-direction: column; /* Dirección vertical */
+}
+
+.user-name {
+    font-weight: 700; /* Seminegrita */
+    font-size: 1rem; /* Tamaño legible */
+}
+
+.user-status {
+    color: #34d399; /* Verde suave */
+    font-size: 0.78rem; /* Tamaño secundario */
+}
+
+/* Área scrollable de burbujas */
+.chat-content {
+    display: flex; /* Activa Flexbox */
+    flex-direction: column; /* Apila mensajes verticalmente */
+    gap: 12px; /* Separación uniforme entre burbujas */
+    padding: 20px 18px; /* Espaciado interior */
+}
+
+/* Burbuja recibida (alineada a la izquierda por defecto) */
+.msg {
+    align-self: flex-start; /* Alinea a la izquierda del eje cruzado */
+    max-width: 78%; /* Evita que la burbuja ocupe todo el ancho */
+    background: rgba(30, 41, 59, 0.9); /* Fondo oscuro azulado */
+    border: 1px solid #64748b; /* Borde sutil */
+    padding: 11px 14px; /* Relleno cómodo */
+    border-radius: 16px 16px 16px 4px; /* Esquina inferior izquierda en punta */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* Sombra ligera */
+}
+
+/* Burbuja propia (alineada a la derecha con align-self) */
+.msg.self {
+    align-self: flex-end; /* Mueve la burbuja al extremo derecho */
+    background: linear-gradient(135deg, #075985, #1e40af); /* Degradado azul CSS3 */
+    border-color: rgba(56, 189, 248, 0.45); /* Borde luminoso */
+    border-radius: 16px 16px 4px 16px; /* Esquina inferior derecha en punta */
+}
+
+/* Texto del mensaje */
+.msg-content {
+    font-size: 0.94rem; /* Tamaño de lectura */
+    line-height: 1.5; /* Interlineado aireado */
+}
+
+/* Etiquetas de código dentro del mensaje */
+.msg-content code {
+    background: rgba(0, 0, 0, 0.28); /* Fondo oscuro sutil */
+    padding: 1px 6px; /* Relleno lateral */
+    border-radius: 6px; /* Esquinas redondeadas */
+    font-size: 0.84rem; /* Ligeramente más compacto */
+}
+
+/* Hora y estado de lectura */
+.msg-time {
+    display: block; /* Ocupa su propia línea */
+    text-align: right; /* Alineado a la derecha */
+    font-size: 0.72rem; /* Texto pequeño */
+    color: rgba(248, 250, 252, 0.72); /* Blanco translúcido */
+    margin-top: 5px; /* Separación del texto */
+}
+
+/* Barra inferior de entrada de texto */
+.chat-composer {
+    display: flex; /* Input y botón en fila */
+    gap: 10px; /* Espacio entre ambos */
+    padding: 14px 18px; /* Relleno interno */
+    background: rgba(2, 6, 23, 0.55); /* Fondo más oscuro */
+    border-top: 1px solid #64748b; /* Borde superior */
+}
+
+.chat-composer input {
+    flex: 1; /* Ocupa todo el espacio disponible */
+    background: rgba(255, 255, 255, 0.06); /* Fondo translúcido */
+    border: 1px solid #64748b; /* Borde fino */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 10px 16px; /* Relleno interno */
+    color: #fff; /* Texto blanco */
+    outline-offset: 2px; /* Conserva el foco nativo. */
+}
+
+.chat-composer input:focus {
+    border-color: #38bdf8; /* Resalta al enfocar */
+}
+
+.chat-composer button {
+    background: #075985; /* Degradado naranja HTML5 */
+    color: #ffffff; /* Texto blanco de alto contraste */
+    border: none; /* Sin borde */
+    border-radius: 999px; /* Botón tipo píldora */
+    padding: 10px 18px; /* Relleno horizontal */
+    font-weight: 700; /* Negrita */
+    cursor: not-allowed; /* La maqueta no envía mensajes. */
+}
+
+.chat-shell .chat-avatar {
+    display: inline-block; /* Mantiene el avatar como una caja. */
+    text-align: center; /* Centra las iniciales. */
+    line-height: 36px; /* Centra verticalmente las iniciales. */
+    flex-shrink: 0; /* Evita deformar el avatar. */
+    background: #172554; /* Fondo azul oscuro. */
+    color: #f8fafc; /* Texto claro. */
+}
+.chat-shell .msg, .chat-shell .user-meta {
+    min-width: 0; /* Permite encogimiento dentro de Flexbox. */
+    overflow-wrap: break-word; /* Evita desbordar por palabras largas. */
+}
+.chat-shell .chat-composer {
+    flex-wrap: wrap; /* Permite apilar controles si falta espacio. */
+}
+.chat-shell .chat-composer input {
+    min-width: 0; /* Permite reducir el campo flexible. */
+}
+.chat-shell .contacts-list {
+    padding: 0; /* Elimina el relleno de la lista de contactos. */
+    margin: 0; /* Evita márgenes heredados. */
+}
+.chat-shell .msg-content {
+    margin: 0; /* Mantiene el espacio de la burbuja bajo control. */
+}
+}
+
+
+/* Demostración educativa FLIPPER CARD. El ámbito impide que sus selectores alcancen otros proyectos o la navegación exterior. */
+main[data-css-project="flipper-card"] {
+/* CSS educativo de tarjetas 3D; no redefine la interfaz de academia. */
+.flip-demo {
+    display: grid; /* Distribuye las tarjetas en una cuadrícula. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); /* Adapta columnas sin desbordar. */
+    gap: 1rem; /* Separa los ejemplos. */
+}
+.flip-item {
+    min-width: 0; /* Permite reducir el ancho de la tarjeta. */
+}
+.flip-toggle {
+    display: flex; /* Alinea casilla y texto. */
+    align-items: center; /* Centra ambos verticalmente. */
+    gap: .5rem; /* Separa la casilla de la etiqueta. */
+    margin-block: .75rem; /* Reserva espacio sobre la escena. */
+}
+.flip-scene {
+    perspective: 1000px; /* Define distancia del observador para el efecto 3D. */
+}
+.flip-inner {
+    display: grid; /* Permite superponer las caras en una celda. */
+    gap: .5rem; /* Separa caras en el respaldo estático. */
+}
+.flip-front, .flip-back {
+    padding: 1rem; /* Separa el texto del borde. */
+    border: 1px solid #64748b; /* Delimita cada cara. */
+    border-radius: .75rem; /* Redondea las esquinas. */
+    background: #172554; /* Fondo de la cara frontal. */
+    color: #f8fafc; /* Texto claro. */
+    overflow-wrap: break-word; /* Evita desbordamiento por cadenas largas. */
+}
+.flip-back {
+    background: #0f172a; /* Distingue el reverso. */
+}
+@supports selector(:has(*)) {
+    .flip-inner {
+        transform-style: preserve-3d; /* Conserva las caras dentro del espacio 3D. */
+        transition: transform .55s ease; /* Anima únicamente el giro. */
+    }
+    .flip-front, .flip-back {
+        grid-area: 1 / 1; /* Superpone las caras manteniendo altura natural. */
+        backface-visibility: hidden; /* No dibuja la superficie invertida. */
+    }
+    .flip-back {
+        transform: rotateY(180deg); /* Orienta el reverso hacia atrás. */
+        visibility: hidden; /* Excluye el contenido de la cara no activa. */
+    }
+    .flip-item:has(input:checked) .flip-inner {
+        transform: rotateY(180deg); /* Gira el contenedor con ambas caras. */
+    }
+    .flip-item:has(input:checked) .flip-front {
+        visibility: hidden; /* Oculta la cara frontal inactiva. */
+    }
+    .flip-item:has(input:checked) .flip-back {
+        visibility: visible; /* Muestra la cara activa. */
+    }
+}
+@supports not selector(:has(*)) {
+    .flip-toggle { display: none; /* Conserva ambas caras sin ofrecer control inoperante. */ }
+}
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner { transition: none; /* Cambia de cara sin animación. */ }
+}
+}
+
+
+/* Demostración educativa PRICING CARDS. El ámbito impide que sus selectores alcancen otros proyectos o la navegación exterior. */
+main[data-css-project="pricing-cards"] {
+/* CSS educativo del comparador; estilos de academia compartidos. */
+.pricing-wrap {
+    --html: #f97316; /* Naranja HTML5 */
+    --css: #38bdf8; /* Azul CSS3 */
+    --card-bg: rgba(15, 23, 42, 0.9); /* Superficie oscura translúcida */
+    --text: #f8fafc; /* Texto claro de alto contraste */
+    --muted: #94a3b8; /* Texto secundario legible */
+}
+/* Barra centrada para el interruptor de facturación */
+.billing-bar {
+    display: flex; /* Disposición en fila */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
+    gap: 12px; /* Separación entre elementos */
+    margin-bottom: 28px; /* Espacio antes de las tarjetas */
+}
+
+/* Texto introductorio del selector */
+.billing-label {
+    color: var(--muted); /* Gris suave */
+    font-size: 0.9rem; /* Tamaño legible */
+    font-weight: 600; /* Seminegrita */
+}
+
+/* Contenedor clicable del switch Mensual / Anual */
+.billing-switch {
+    display: inline-flex; /* Alineado en línea */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación interna */
+    padding: 8px 16px; /* Relleno tipo píldora */
+    border-radius: 999px; /* Bordes completamente redondos */
+    background: var(--card-bg); /* Fondo oscuro */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul CSS3 */
+    cursor: pointer; /* Manita interactiva */
+    user-select: none; /* Evita selección accidental de texto */
+    font-size: 0.9rem; /* Tamaño compacto */
+    font-weight: 600; /* Seminegrita */
+}
+
+/* Oculta visualmente el checkbox nativo manteniendo accesibilidad */
+.billing-input {
+    position: absolute; /* Sale del flujo visual */
+    opacity: 0; /* Invisible */
+    pointer-events: none; /* No intercepta clics directamente */
+}
+
+/* Carril del interruptor */
+.switch-track {
+    width: 48px; /* Ancho del carril */
+    height: 26px; /* Alto del carril */
+    border-radius: 999px; /* Forma de píldora */
+    background: rgba(255, 255, 255, 0.14); /* Fondo neutro */
+    padding: 3px; /* Margen interior para la bolita */
+    display: flex; /* Posiciona la bolita */
+    align-items: center; /* Centrado vertical */
+    transition: background 0.25s ease; /* Transición suave */
+}
+
+/* Bolita móvil del interruptor */
+.switch-thumb {
+    width: 20px; /* Diámetro */
+    height: 20px; /* Diámetro */
+    border-radius: 50%; /* Círculo perfecto */
+    background: var(--css); /* Azul CSS3 */
+    transition: transform 0.25s ease, background 0.25s ease; /* Deslizamiento suave */
+}
+
+/* Insignia de ahorro -20% */
+.save-pill {
+    font-style: normal; /* Quita cursiva de <em> */
+    font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+    font-size: 0.72rem; /* Compacta */
+    color: #fb923c; /* Naranja HTML5 */
+    background: rgba(249, 115, 22, 0.16); /* Fondo naranja sutil */
+    border: 1px solid rgba(249, 115, 22, 0.4); /* Borde naranja */
+    padding: 2px 7px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-left: 4px; /* Separación */
+}
+
+/* Estado activo cuando el checkbox #billing-annual está marcado */
+.billing-switch:has(.billing-input:checked) .switch-track {
+    background: rgba(249, 115, 22, 0.35); /* Ilumina carril en naranja HTML5 */
+}
+
+/* Desliza la bolita hacia la derecha al activar facturación anual */
+.billing-switch:has(.billing-input:checked) .switch-thumb {
+    transform: translateX(22px); /* Desplazamiento horizontal */
+    background: var(--html); /* Cambia a naranja HTML5 */
+}
+
+/* Resalta la opción activa Mensual vs Anual */
+.opt-month { color: var(--css); }
+.opt-annual { color: var(--muted); }
+.billing-switch:has(.billing-input:checked) .opt-month { color: var(--muted); }
+.billing-switch:has(.billing-input:checked) .opt-annual { color: #fb923c; }
+
+/* Rejilla responsiva de las 3 tarjetas de precios */
+.plans-grid {
+    display: grid; /* Activa CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); /* 3 columnas adaptables */
+    gap: 22px; /* Separación uniforme */
+    align-items: stretch; /* Iguala alturas */
+}
+
+/* Tarjeta base de cada plan */
+.plan-card {
+    position: relative; /* Referencia para insignia recomendada */
+    display: flex; /* Disposición vertical interna */
+    flex-direction: column; /* Apila título, precio, lista y botón */
+    background: var(--card-bg); /* Fondo cristal oscuro */
+    border: 1px solid rgba(56, 189, 248, 0.25); /* Borde CSS3 */
+    border-radius: 22px; /* Esquinas amplias */
+    padding: 28px 24px; /* Relleno interior */
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4); /* Sombra de elevación */
+    transition: transform 0.22s ease, border-color 0.22s ease; /* Microinteracción */
+}
+
+.plan-card:hover {
+    transform: translateY(-4px); /* Elevación suave al pasar el ratón */
+    border-color: var(--css); /* Destello azul CSS3 */
+}
+
+/* Tarjeta destacada (Plan Pro) */
+.plan-card--featured {
+    border: 2px solid var(--html); /* Borde naranja HTML5 */
+    background: linear-gradient(180deg, rgba(249, 115, 22, 0.1), rgba(15, 23, 42, 0.94)); /* Sutil tinte cálido */
+    box-shadow: 0 0 36px rgba(249, 115, 22, 0.16), 0 22px 48px rgba(0, 0, 0, 0.45); /* Resplandor naranja */
+}
+
+/* Etiqueta flotante RECOMENDADO en el plan destacado */
+.plan-badge {
+    position: absolute; /* Flota sobre el borde superior */
+    top: -12px; /* Sobresale arriba */
+    right: 22px; /* Alineada a la derecha */
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    font-size: 0.7rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    color: #070a13; /* Texto oscuro de máximo contraste */
+    background: linear-gradient(135deg, var(--html), #fb923c); /* Degradado naranja */
+    padding: 4px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+}
+
+/* Categoría superior de la tarjeta */
+.plan-tier {
+    font-size: 0.78rem; /* Compacto */
+    font-weight: 700; /* Negrita */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.08em; /* Espaciado elegante */
+    color: var(--css); /* Azul CSS3 */
+    margin-bottom: 6px; /* Separación */
+}
+
+.plan-card h3 {
+    font-size: 1.45rem; /* Título claro */
+    margin-bottom: 6px; /* Separación */
+}
+
+.plan-desc {
+    color: var(--muted); /* Gris azulado */
+    font-size: 0.9rem; /* Legible */
+    margin-bottom: 18px; /* Separación con el precio */
+}
+
+/* Bloque de precio mensual / anual */
+.plan-price {
+    margin-bottom: 20px; /* Separación con la lista */
+    padding-bottom: 18px; /* Espacio antes de línea divisoria */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Línea divisoria */
+}
+
+.plan-price strong {
+    font-size: 2.5rem; /* Cifra protagonista */
+    font-weight: 800; /* Extra negrita */
+    color: #ffffff; /* Blanco puro */
+}
+
+.plan-price span {
+    font-size: 0.95rem; /* Unidad /mes */
+    font-weight: 500; /* Peso medio */
+    color: var(--muted); /* Gris suave */
+}
+
+/* Muestra precio mensual por defecto y oculta el anual */
+/* Respaldo sin :has(): se mantienen visibles los dos importes. */
+.price-year { display: block; /* Conserva el precio anual sin selector relacional. */ }
+@supports selector(:has(*)) {
+    .price-year { display: none; /* Oculta el anual mientras no se seleccione. */ }
+}
+
+/* Cuando el checkbox anual está marcado dentro de .pricing-wrap, alterna precios sin JS */
+.pricing-wrap:has(#billing-annual:checked) .price-month { display: none; }
+.pricing-wrap:has(#billing-annual:checked) .price-year { display: inline; }
+
+/* Lista de características incluidas */
+.plan-list {
+    list-style: none; /* Sin viñetas */
+    display: grid; /* Espaciado uniforme */
+    gap: 10px; /* Separación entre filas */
+    margin-bottom: 24px; /* Espacio antes del botón */
+    color: #cbd5e1; /* Gris claro legible */
+    font-size: 0.92rem; /* Tamaño cómodo */
+    flex: 1; /* Empuja el botón hacia el fondo para alinear las 3 tarjetas */
+}
+
+/* Botón de acción inferior */
+.plan-btn {
+    display: block; /* Ocupa todo el ancho */
+    text-align: center; /* Texto centrado */
+    text-decoration: none; /* Sin subrayado */
+    padding: 12px 16px; /* Relleno cómodo */
+    border-radius: 12px; /* Esquinas redondeadas */
+    background: rgba(255, 255, 255, 0.08); /* Fondo sutil */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul CSS3 */
+    color: #f8fafc; /* Texto claro */
+    font-weight: 700; /* Negrita */
+    transition: background-color 0.2s ease; /* Suavidad */
+}
+
+.plan-btn:hover {
+    background: rgba(56, 189, 248, 0.2); /* Fondo azul en hover */
+}
+
+/* Botón principal degradado del plan recomendado */
+.plan-btn--primary {
+    background: linear-gradient(135deg, var(--html), var(--css)); /* Degradado HTML5 -> CSS3 */
+    border: none; /* Sin borde */
+    color: #070a13; /* Contraste oscuro */
+}
+
+.plan-btn--primary:hover {
+    filter: brightness(1.08); /* Ligero brillo */
+}
+
+.pricing-wrap .billing-input:focus-visible + .switch-track {
+    outline: 2px solid #7dd3fc; /* Indica foco del checkbox. */
+    outline-offset: 3px; /* Separa el contorno del interruptor. */
+}
+.pricing-wrap .billing-switch {
+    flex-wrap: wrap; /* Evita desbordar al ampliar el texto. */
+}
+.pricing-wrap .plan-price strong span {
+    display: block; /* Separa unidad y total de la cifra principal. */
+    overflow-wrap: break-word; /* Permite partir texto si falta espacio. */
+}
+.pricing-wrap .plan-list {
+    padding-inline-start: 0; /* Elimina sangría de la lista de prestaciones. */
+}
+@supports not selector(:has(*)) {
+    .pricing-wrap .billing-bar { display: none; /* No ofrece un control que no puede cambiar precios. */ }
+    .pricing-wrap .price-month, .pricing-wrap .price-year { display: block; /* Muestra ambos importes. */ }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pricing-wrap *, .pricing-wrap *::before, .pricing-wrap *::after {
+        transition: none; /* Elimina movimiento no necesario. */
+    }
+    .pricing-wrap .plan-card:hover {
+        transform: none; /* Evita el desplazamiento del panel. */
+    }
+}
+}
+
+
+/* Demostración educativa SIDEBAR MENU. El ámbito impide que sus selectores alcancen otros proyectos o la navegación exterior. */
+main[data-css-project="sidebar-menu"] {
+/* Solo estilos educativos de la navegación lateral. */
+.sidebar-demo {
+    --sidebar-width: 15rem; /* Ancho expandido del menú. */
+    --sidebar-compact-width: 4rem; /* Ancho reservado para los iconos. */
+}
+.sidebar-demo .sidebar-toggle {
+    display: inline-flex; /* Alinea la casilla con el texto. */
+    align-items: center; /* Centra transversalmente. */
+    gap: .5rem; /* Separa el texto del control. */
+    margin-block-end: 1rem; /* Separa selector y demostración. */
+}
+.sidebar-demo .sidebar-layout {
+    display: flex; /* Organiza menú y contenido en una fila. */
+    gap: .75rem; /* Separa ambos paneles. */
+}
+.sidebar-demo .sidebar {
+    box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
+    width: var(--sidebar-width); /* Aplica ancho expandido. */
+    max-width: 100%; /* Evita exceder el espacio disponible. */
+    flex-shrink: 0; /* Conserva el ancho del menú. */
+    padding: .5rem; /* Reserva espacio alrededor de los enlaces. */
+    border: 1px solid #64748b; /* Delimita el panel. */
+    border-radius: .75rem; /* Redondea las esquinas. */
+    background: #0f172a; /* Fondo de la navegación. */
+    color: #f8fafc; /* Texto claro. */
+    transition: width .2s ease; /* Anima solo el ancho del menú. */
+}
+.sidebar-demo .sidebar ul {
+    list-style: none; /* Retira viñetas. */
+    padding: 0; /* Retira sangría. */
+    margin: 0; /* Retira margen de la lista. */
+    display: flex; /* Organiza los enlaces. */
+    flex-direction: column; /* Apila los destinos. */
+    gap: .5rem; /* Separa las opciones. */
+}
+.sidebar-demo .sidebar a, .sidebar-demo .sidebar-brand {
+    display: flex; /* Alinea icono y etiqueta. */
+    align-items: center; /* Centra el contenido verticalmente. */
+    gap: .5rem; /* Separa icono y texto. */
+    padding: .5rem; /* Amplía el área pulsable. */
+    color: inherit; /* Hereda texto legible. */
+    overflow-wrap: break-word; /* Permite partir nombres largos. */
+}
+.sidebar-demo .sidebar a:focus-visible {
+    outline: 2px solid #7dd3fc; /* Muestra el foco del teclado. */
+    outline-offset: 2px; /* Separa el contorno del enlace. */
+}
+.sidebar-demo .sidebar-content {
+    flex: 1; /* Ocupa el espacio restante. */
+    min-width: 0; /* Permite encoger sin desbordar. */
+    overflow-wrap: break-word; /* Protege textos largos. */
+}
+.sidebar-demo .sidebar-content section {
+    padding: .75rem; /* Da espacio al contenido. */
+    border: 1px solid #64748b; /* Delimita las secciones. */
+    margin-block-end: .75rem; /* Separa los destinos. */
+}
+.sidebar-demo:has(#compact-sidebar:checked) .sidebar {
+    width: var(--sidebar-compact-width); /* Reduce el ancho al activar la casilla. */
+}
+.sidebar-demo:has(#compact-sidebar:checked) .sidebar-label {
+    position: absolute; /* Saca el texto del flujo visual. */
+    width: 1px; /* Reduce su caja. */
+    height: 1px; /* Reduce la altura. */
+    overflow: hidden; /* Oculta el excedente. */
+    clip-path: inset(50%); /* Oculta visualmente sin eliminar el nombre accesible. */
+    white-space: nowrap; /* Evita que las palabras ocupen varias líneas. */
+}
+@media (max-width: 650px) {
+    .sidebar-demo .sidebar-layout {
+        flex-direction: column; /* Apila los dos paneles. */
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-demo .sidebar {
+        transition: none; /* Elimina la animación según preferencia. */
+    }
+}
+@supports not selector(:has(*)) {
+    .sidebar-demo .sidebar-toggle {
+        display: none; /* Evita presentar un selector sin efecto. */
+    }
+}
+}
