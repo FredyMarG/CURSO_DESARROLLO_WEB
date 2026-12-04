@@ -6,14 +6,14 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ajax Htdocs (POST con XHR y Servidor Local) — Guía Interactiva | JS Mid Level</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <link rel="stylesheet" href="style.css" />
+
     <script src="main.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
 </head>
@@ -60,13 +60,13 @@
 
         <section class="slide" data-slide="2" data-title="Peticiones POST con XMLHttpRequest en htdocs">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS</span><h2 class="slide-title">Peticiones POST con XMLHttpRequest en htdocs</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:12px;">Cuando trabajas con archivos locales o backend PHP/Apache en XAMPP (<code>htdocs</code>), servir el proyecto por <code>http://localhost/...</code> evita bloqueos CORS.</p>
+            <div class="glass-card"><p class="http-util-ajax-htdocs-1">Cuando trabajas con archivos locales o backend PHP/Apache en XAMPP (<code>htdocs</code>), servir el proyecto por <code>http://localhost/...</code> evita bloqueos CORS.</p>
       <ul class="styled-list">
         <li><strong>Paso 1:</strong> Captura el evento <code>submit</code> del formulario y llama a <code>e.preventDefault()</code>.</li>
         <li><strong>Paso 2:</strong> Configura <code>xhr.setRequestHeader('Content-Type', 'application/json')</code>.</li>
         <li><strong>Paso 3:</strong> Envía el objeto serializado con <code>xhr.send(JSON.stringify(datos))</code>.</li>
       </ul></div>
-            <div class="callout callout-analogy" style="margin-top:16px;"><strong>📦 Analogía del paquete etiquetado:</strong> <code>setRequestHeader</code> pega la etiqueta "esto es JSON" y <code>JSON.stringify</code> empaca el objeto en texto plano para viajar por la red.</div>
+            <div class="callout callout-analogy http-util-ajax-htdocs-2"><strong>📦 Analogía del paquete etiquetado:</strong> <code>setRequestHeader</code> pega la etiqueta "esto es JSON" y <code>JSON.stringify</code> empaca el objeto en texto plano para viajar por la red.</div>
         </section>
 
         <section class="slide" data-slide="3" data-title="Sintaxis POST JSON con XHR">
@@ -76,7 +76,7 @@ xhr.open(&#x27;POST&#x27;, &#x27;https://reqres.in/api/users&#x27;);
 xhr.setRequestHeader(&#x27;Content-Type&#x27;, &#x27;application/json&#x27;);
 xhr.onload = () =&gt; console.log(xhr.status, JSON.parse(xhr.responseText));
 xhr.send(JSON.stringify({ name: &#x27;Ada&#x27;, job: &#x27;Programadora&#x27; }));</code></pre></div>
-            <div class="glass-card" style="margin-top:16px;">
+            <div class="glass-card http-util-ajax-htdocs-2">
                 <table class="compare-table">
                     <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
                     <tbody><tr><td><code>e.preventDefault()</code></td><td>Evita que el formulario recargue la página</td></tr><tr><td><code>setRequestHeader()</code></td><td>Declara el tipo MIME enviado antes de <code>send()</code></td></tr><tr><td><code>JSON.stringify(obj)</code></td><td>Convierte el objeto JS en cadena JSON válida</td></tr><tr><td><code>http://localhost/...</code></td><td>Origen HTTP válido para evitar errores CORS de <code>file://</code></td></tr></tbody>
@@ -87,7 +87,7 @@ xhr.send(JSON.stringify({ name: &#x27;Ada&#x27;, job: &#x27;Programadora&#x27; }
         <section class="slide" data-slide="4" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
             <div class="callout callout-tip"><strong>✅ Verifica el rango 2xx:</strong> Comprueba <code>xhr.status >= 200 && xhr.status < 300</code> porque un <code>POST</code> exitoso suele devolver <code>201 Created</code>.</div>
-            <div class="callout callout-warn" style="margin-top:14px;"><strong>⚠️ Orden obligatorio:</strong> <code>xhr.setRequestHeader()</code> debe llamarse SIEMPRE después de <code>xhr.open()</code> y antes de <code>xhr.send()</code>.</div>
+            <div class="callout callout-warn http-util-ajax-htdocs-3"><strong>⚠️ Orden obligatorio:</strong> <code>xhr.setRequestHeader()</code> debe llamarse SIEMPRE después de <code>xhr.open()</code> y antes de <code>xhr.send()</code>.</div>
         </section>
 
         
@@ -98,7 +98,7 @@ xhr.send(JSON.stringify({ name: &#x27;Ada&#x27;, job: &#x27;Programadora&#x27; }
         <h2>Por qué AJAX requiere servidor HTTP (htdocs)</h2>
       </div>
       <p>Abrir un archivo con doble clic usa el protocolo <code>file://</code>. Por política de seguridad (Same-Origin Policy), los navegadores bloquean peticiones AJAX/Fetch locales sobre <code>file://</code>.</p>
-      <p style="margin-top:10px">Colocar el proyecto en <code>htdocs</code> (XAMPP/Apache) o usar Live Server sirve los archivos bajo <code>http://localhost</code>.</p>
+      <p class="http-util-ajax-htdocs-4">Colocar el proyecto en <code>htdocs</code> (XAMPP/Apache) o usar Live Server sirve los archivos bajo <code>http://localhost</code>.</p>
     </section>
 
     <!-- Diapositiva 6: Same-Origin Policy (SOP) explicada -->
@@ -108,7 +108,7 @@ xhr.send(JSON.stringify({ name: &#x27;Ada&#x27;, job: &#x27;Programadora&#x27; }
         <h2>Same-Origin Policy (SOP) explicada</h2>
       </div>
       <p>Dos URLs comparten el mismo origen únicamente si coinciden los tres componentes:</p>
-      <ul class="bullet-list" style="margin-top:12px">
+      <ul class="bullet-list http-util-ajax-htdocs-5">
         <li><code>http://localhost:80/api.json</code> vs <code>http://localhost:80/index.html</code> → <strong>Mismo origen</strong>.</li>
         <li><code>http://localhost:3000</code> vs <code>http://localhost:80</code> → <strong>Origen distinto</strong> (cambia el puerto).</li>
         <li><code>https://</code> vs <code>http://</code> → <strong>Origen distinto</strong> (cambia el protocolo).</li>
@@ -134,7 +134,7 @@ Access-Control-Allow-Headers: Content-Type, Authorization</pre>
         <h2>JSON válido vs objetos JavaScript</h2>
       </div>
       <p>Un archivo <code>.json</code> en tu carpeta <code>htdocs</code> debe cumplir reglas estrictas para que <code>JSON.parse()</code> no lance <code>SyntaxError</code>:</p>
-      <ul class="bullet-list" style="margin-top:12px">
+      <ul class="bullet-list http-util-ajax-htdocs-5">
         <li>Todas las claves y strings deben usar <strong>comillas dobles</strong> (<code>"clave"</code>).</li>
         <li>No se permiten comas finales (trailing commas) ni comentarios <code>//</code>.</li>
       </ul>
@@ -147,7 +147,7 @@ Access-Control-Allow-Headers: Content-Type, Authorization</pre>
         <h2>Caché del navegador durante pruebas locales</h2>
       </div>
       <p>Al editar un archivo <code>datos.json</code> en <code>htdocs</code>, el navegador puede devolver la versión en caché.</p>
-      <p style="margin-top:10px">En DevTools → pestaña <strong>Network</strong>, marca <strong>Disable cache</strong> mientras tengas las herramientas de desarrollo abiertas para ver cambios al instante.</p>
+      <p class="http-util-ajax-htdocs-4">En DevTools → pestaña <strong>Network</strong>, marca <strong>Disable cache</strong> mientras tengas las herramientas de desarrollo abiertas para ver cambios al instante.</p>
     </section>
 
     <!-- Diapositiva 10: FormData y envío hacia PHP/Backend local -->
@@ -162,7 +162,7 @@ xhr.open('POST', 'procesar.php');
 xhr.send(form);</pre>
     </section>
 
-    <section class="slide" data-slide="11" data-lab="true" data-title="Simulador POST con XMLHttpRequest">
+    <section class="slide" data-js-http-demo="ajax-htdocs" data-slide="11" data-lab="true" data-title="Simulador POST con XMLHttpRequest">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · SIMULADOR INTERACTIVO</span><h2 class="slide-title">🎛️ Simulador POST con XMLHttpRequest</h2></div>
             <aside class="setup-note" aria-label="Instrucciones para visualizar la página">
                 <p class="section-kicker">CÓMO VISUALIZAR ESTA INFORMACIÓN</p>

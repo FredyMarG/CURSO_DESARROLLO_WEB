@@ -6,14 +6,14 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Axios vs Fetch Htdocs (Comparativa POST) — Guía Interactiva | JS Mid Level</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <link rel="stylesheet" href="style.css" />
+
     <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js" defer></script>
     <script src="main.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
@@ -61,12 +61,12 @@
 
         <section class="slide" data-slide="2" data-title="Comparativa Práctica: Fetch vs Axios">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS</span><h2 class="slide-title">Comparativa Práctica: Fetch vs Axios</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:12px;">Ambos clientes envían peticiones HTTP asíncronas usando Promesas, pero difieren en ergonomía:</p>
+            <div class="glass-card"><p class="http-util-axios-fetch-1">Ambos clientes envían peticiones HTTP asíncronas usando Promesas, pero difieren en ergonomía:</p>
       <ul class="styled-list">
         <li><strong>Fetch:</strong> nativo del navegador; requiere <code>JSON.stringify()</code>, validar <code>if (!res.ok)</code> y llamar a <code>res.json()</code>.</li>
         <li><strong>Axios:</strong> librería externa; serializa el objeto en <code>POST</code>, parsea en <code>res.data</code> y rechaza errores <code>4xx/5xx</code> automáticamente.</li>
       </ul></div>
-            <div class="callout callout-analogy" style="margin-top:16px;"><strong>⚖️ Analogía manual vs automático:</strong> Fetch es conducción manual (tú controlas cada paso); Axios es transmisión automática (se encarga del JSON y los errores HTTP).</div>
+            <div class="callout callout-analogy http-util-axios-fetch-2"><strong>⚖️ Analogía manual vs automático:</strong> Fetch es conducción manual (tú controlas cada paso); Axios es transmisión automática (se encarga del JSON y los errores HTTP).</div>
         </section>
 
         <section class="slide" data-slide="3" data-title="Misma petición en Fetch vs Axios">
@@ -78,7 +78,7 @@ const dataFetch = await res.json();
 
 // Axios
 const { data: dataAxios } = await axios.post(url, datos);</code></pre></div>
-            <div class="glass-card" style="margin-top:16px;">
+            <div class="glass-card http-util-axios-fetch-2">
                 <table class="compare-table">
                     <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
                     <tbody><tr><td>Instalación</td><td>Fetch: Nativo (0 KB) | Axios: CDN o <code>npm i axios</code></td></tr><tr><td>Cuerpo JSON</td><td>Fetch: <code>JSON.stringify()</code> | Axios: Automático</td></tr><tr><td>Lectura JSON</td><td>Fetch: <code>await res.json()</code> | Axios: <code>res.data</code></td></tr><tr><td>Errores 404/500</td><td>Fetch: Chequear <code>res.ok</code> | Axios: Va directo a <code>catch</code></td></tr></tbody>
@@ -89,7 +89,7 @@ const { data: dataAxios } = await axios.post(url, datos);</code></pre></div>
         <section class="slide" data-slide="4" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
             <div class="callout callout-tip"><strong>✅ Elige según el proyecto:</strong> Para scripts pequeños sin dependencias usa <code>fetch()</code>; para apps medianas/grandes con interceptores y timeout usa <code>Axios</code>.</div>
-            <div class="callout callout-warn" style="margin-top:14px;"><strong>⚠️ No olvides validar res.ok en Fetch:</strong> Es el error más común al pasar de Axios a Fetch.</div>
+            <div class="callout callout-warn http-util-axios-fetch-3"><strong>⚠️ No olvides validar res.ok en Fetch:</strong> Es el error más común al pasar de Axios a Fetch.</div>
         </section>
 
         
@@ -130,7 +130,7 @@ const data = await res.json();</pre>
         <h2>Transformando respuestas en Axios vs Fetch</h2>
       </div>
       <p>Con Axios obtienes directamente el cuerpo parseado mediante desestructuración <code>const { data, status } = await axios.get(...)</code>.</p>
-      <p style="margin-top:10px">Si la API responde texto plano o un Blob (PDF/imagen), configura <code>responseType: 'blob'</code> en Axios o usa <code>await res.blob()</code> en Fetch.</p>
+      <p class="http-util-axios-fetch-4">Si la API responde texto plano o un Blob (PDF/imagen), configura <code>responseType: 'blob'</code> en Axios o usa <code>await res.blob()</code> en Fetch.</p>
     </section>
 
     <!-- Diapositiva 8: Peticiones concurrentes con Promise.all -->
@@ -167,7 +167,7 @@ const data = await res.json();</pre>
       </ul>
     </section>
 
-    <section class="slide" data-slide="11" data-lab="true" data-title="Comparador Interactivo Axios vs Fetch">
+    <section class="slide" data-js-http-demo="axios-fetch" data-slide="11" data-lab="true" data-title="Comparador Interactivo Axios vs Fetch">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · SIMULADOR INTERACTIVO</span><h2 class="slide-title">🎛️ Comparador Interactivo Axios vs Fetch</h2></div>
             <aside class="hosting-notice" role="note" aria-label="Instrucciones para visualizar la información">
             <span class="hosting-notice-icon" aria-hidden="true">i</span>

@@ -6,14 +6,14 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Axios Editor (Shorthand & axios.create) — Guía Interactiva | JS Mid Level</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <link rel="stylesheet" href="style.css" />
+
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
     <script src="main.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
@@ -61,13 +61,13 @@
 
         <section class="slide" data-slide="2" data-title="¿Por qué usar Axios?">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS</span><h2 class="slide-title">¿Por qué usar Axios?</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:12px;"><strong>Axios</strong> es un cliente HTTP basado en Promesas que simplifica la comunicación con APIs REST respecto a <code>fetch()</code>:</p>
+            <div class="glass-card"><p class="http-util-axios-editor-1"><strong>Axios</strong> es un cliente HTTP basado en Promesas que simplifica la comunicación con APIs REST respecto a <code>fetch()</code>:</p>
       <ul class="styled-list">
         <li><strong>Parseo automático:</strong> los datos JSON ya vienen listos en <code>response.data</code>.</li>
         <li><strong>Catch automático:</strong> cualquier estado fuera de <code>2xx</code> (404, 500) rechaza la promesa automáticamente.</li>
         <li><strong><code>axios.create()</code>:</strong> centraliza <code>baseURL</code>, <code>timeout</code> y cabeceras en una instancia.</li>
       </ul></div>
-            <div class="callout callout-analogy" style="margin-top:16px;"><strong>🤵 Analogía del Asistente VIP:</strong> Mientras con Fetch tú empacas el JSON y verificas <code>res.ok</code>, Axios hace todo por ti y te entrega <code>response.data</code> listo.</div>
+            <div class="callout callout-analogy http-util-axios-editor-2"><strong>🤵 Analogía del Asistente VIP:</strong> Mientras con Fetch tú empacas el JSON y verificas <code>res.ok</code>, Axios hace todo por ti y te entrega <code>response.data</code> listo.</div>
         </section>
 
         <section class="slide" data-slide="3" data-title="Sintaxis Shorthand y axios.create()">
@@ -80,7 +80,7 @@ try {
 } catch (error) {
   console.error(&#x27;Status HTTP:&#x27;, error.response?.status);
 }</code></pre></div>
-            <div class="glass-card" style="margin-top:16px;">
+            <div class="glass-card http-util-axios-editor-2">
                 <table class="compare-table">
                     <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
                     <tbody><tr><td><code>response.data</code></td><td>Cuerpo JSON ya parseado automáticamente</td></tr><tr><td><code>axios.create(cfg)</code></td><td>Crea una instancia reutilizable con <code>baseURL</code> y <code>timeout</code></td></tr><tr><td><code>params: { ... }</code></td><td>Serializa query params en la URL automáticamente</td></tr><tr><td><code>error.response</code></td><td>Contiene código HTTP y mensaje del servidor cuando falla</td></tr></tbody>
@@ -91,7 +91,7 @@ try {
         <section class="slide" data-slide="4" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
             <div class="callout callout-tip"><strong>✅ Usa destructuring:</strong> <code>const { data } = await api.get("/users")</code> deja tu código limpio y directo.</div>
-            <div class="callout callout-warn" style="margin-top:14px;"><strong>⚠️ Verifica error.response:</strong> Si el usuario se quedó sin internet no habrá <code>error.response</code>; usa <code>error.response?.status</code>.</div>
+            <div class="callout callout-warn http-util-axios-editor-3"><strong>⚠️ Verifica error.response:</strong> Si el usuario se quedó sin internet no habrá <code>error.response</code>; usa <code>error.response?.status</code>.</div>
         </section>
 
         
@@ -102,7 +102,7 @@ try {
         <h2>Por qué usar Axios sobre fetch nativo</h2>
       </div>
       <p>Axios simplifica tareas repetitivas que en <code>fetch()</code> requieren código manual en cada llamada:</p>
-      <ul class="bullet-list" style="margin-top:12px">
+      <ul class="bullet-list http-util-axios-editor-4">
         <li>Serializa y parsea JSON automáticamente en <code>res.data</code>.</li>
         <li>Rechaza la promesa automáticamente en códigos HTTP <code>4xx</code> y <code>5xx</code>.</li>
         <li>Soporta interceptores globales, <code>timeout</code> nativo y cancelación sencilla.</li>
@@ -157,7 +157,7 @@ await axios.post('/users', { name: 'Lucía', role: 'admin' });</pre>
         <h2>Anatomía de un error en Axios</h2>
       </div>
       <p>Dentro del bloque <code>catch (err)</code> puedes distinguir tres escenarios distintos:</p>
-      <ul class="bullet-list" style="margin-top:12px">
+      <ul class="bullet-list http-util-axios-editor-4">
         <li><strong><code>err.response</code>:</strong> El servidor respondió con error (400, 404, 500) y trae <code>status</code> y <code>data</code>.</li>
         <li><strong><code>err.request</code>:</strong> Se envió la petición pero no hubo respuesta (timeout o servidor caído).</li>
         <li><strong><code>err.message</code>:</strong> Fallo al construir la petición en el cliente.</li>
@@ -177,7 +177,7 @@ axios.get('/buscar?q=js', { signal: controller.signal });
 controller.abort();</pre>
     </section>
 
-    <section class="slide" data-slide="11" data-lab="true" data-title="Simulador Interactivo de Axios">
+    <section class="slide" data-js-http-demo="axios-editor" data-slide="11" data-lab="true" data-title="Simulador Interactivo de Axios">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · SIMULADOR INTERACTIVO</span><h2 class="slide-title">🎛️ Simulador Interactivo de Axios</h2></div>
             <nav class="tabs-nav"> <!-- Barra horizontal para alternar entre las secciones tematicas del laboratorio -->
             <button class="tab-btn active" id="tabShorthand" data-target="shorthand-tab"> <!-- Boton para activar la primera pestana -->

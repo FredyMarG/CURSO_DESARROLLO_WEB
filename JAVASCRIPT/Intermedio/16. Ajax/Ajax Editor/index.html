@@ -6,14 +6,14 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ajax Editor (XMLHttpRequest & FormData) — Guía Interactiva | JS Mid Level</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <link rel="stylesheet" href="style.css" />
+
     <script src="main.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
 </head>
@@ -60,13 +60,13 @@
 
         <section class="slide" data-slide="2" data-title="¿Qué es AJAX y XMLHttpRequest?">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS</span><h2 class="slide-title">¿Qué es AJAX y XMLHttpRequest?</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:12px;"><strong>AJAX</strong> permite intercambiar datos con el servidor en segundo plano sin recargar la página completa usando <code>XMLHttpRequest</code>.</p>
+            <div class="glass-card"><p class="http-util-ajax-editor-1"><strong>AJAX</strong> permite intercambiar datos con el servidor en segundo plano sin recargar la página completa usando <code>XMLHttpRequest</code>.</p>
       <ul class="styled-list">
         <li><strong>Asincronía real:</strong> la interfaz sigue respondiendo mientras la red procesa la petición.</li>
         <li><strong>Estados <code>readyState</code>:</strong> avanza de <code>0 (UNSENT)</code> hasta <code>4 (DONE)</code>.</li>
         <li><strong><code>FormData</code>:</strong> empaqueta campos de formulario automáticamente sin serializar JSON manual.</li>
       </ul></div>
-            <div class="callout callout-analogy" style="margin-top:16px;"><strong>📬 Analogía del mensajero:</strong> Creas al mensajero (<code>new XMLHttpRequest()</code>), defines la ruta (<code>open</code>), dejas instrucciones (<code>onload</code>) y lo envías (<code>send</code>).</div>
+            <div class="callout callout-analogy http-util-ajax-editor-2"><strong>📬 Analogía del mensajero:</strong> Creas al mensajero (<code>new XMLHttpRequest()</code>), defines la ruta (<code>open</code>), dejas instrucciones (<code>onload</code>) y lo envías (<code>send</code>).</div>
         </section>
 
         <section class="slide" data-slide="3" data-title="Sintaxis Moderna vs Clásica">
@@ -77,7 +77,7 @@ xhr.onload = () =&gt; {
   if (xhr.status === 200) console.log(JSON.parse(xhr.responseText));
 };
 xhr.send();</code></pre></div>
-            <div class="glass-card" style="margin-top:16px;">
+            <div class="glass-card http-util-ajax-editor-2">
                 <table class="compare-table">
                     <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
                     <tbody><tr><td><code>xhr.open(metodo, url)</code></td><td>Configura el verbo HTTP y endpoint</td></tr><tr><td><code>xhr.onload</code></td><td>Se dispara al completar la transferencia (<code>readyState === 4</code>)</td></tr><tr><td><code>xhr.status</code></td><td>Código HTTP de respuesta (200, 201, 404...)</td></tr><tr><td><code>new FormData(form)</code></td><td>Serializa automáticamente campos y archivos de un formulario</td></tr></tbody>
@@ -88,7 +88,7 @@ xhr.send();</code></pre></div>
         <section class="slide" data-slide="4" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
             <div class="callout callout-tip"><strong>✅ Regla de oro con FormData:</strong> Nunca configures manualmente el header <code>Content-Type</code> cuando envíes un <code>FormData</code>; el navegador añade el boundary automáticamente.</div>
-            <div class="callout callout-warn" style="margin-top:14px;"><strong>⚠️ Servidor local obligatorio:</strong> Las peticiones AJAX fallarán por CORS si abres el HTML con <code>file:///</code>; usa Live Server o XAMPP.</div>
+            <div class="callout callout-warn http-util-ajax-editor-3"><strong>⚠️ Servidor local obligatorio:</strong> Las peticiones AJAX fallarán por CORS si abres el HTML con <code>file:///</code>; usa Live Server o XAMPP.</div>
         </section>
 
         
@@ -99,7 +99,7 @@ xhr.send();</code></pre></div>
         <h2>XMLHttpRequest vs Fetch: evolución histórica</h2>
       </div>
       <p><code>XMLHttpRequest</code> (XHR) introdujo las peticiones asíncronas sin recargar la página (AJAX) usando callbacks basados en eventos.</p>
-      <p style="margin-top:10px">Aunque hoy preferimos <code>fetch()</code> basado en Promesas, XHR sigue siendo relevante para monitorear <strong>progreso de subida</strong> (<code>xhr.upload.onprogress</code>) y mantener código legado.</p>
+      <p class="http-util-ajax-editor-4">Aunque hoy preferimos <code>fetch()</code> basado en Promesas, XHR sigue siendo relevante para monitorear <strong>progreso de subida</strong> (<code>xhr.upload.onprogress</code>) y mantener código legado.</p>
     </section>
 
     <!-- Diapositiva 6: Los 5 estados de readyState -->
@@ -109,7 +109,7 @@ xhr.send();</code></pre></div>
         <h2>Los 5 estados de readyState</h2>
       </div>
       <p>Cada cambio de fase dispara <code>readystatechange</code> con un valor numérico del 0 al 4:</p>
-      <ul class="bullet-list" style="margin-top:12px">
+      <ul class="bullet-list http-util-ajax-editor-5">
         <li><code>0 (UNSENT)</code>: Objeto creado, aún sin <code>open()</code>.</li>
         <li><code>1 (OPENED)</code>: Se llamó a <code>open()</code>.</li>
         <li><code>2 (HEADERS_RECEIVED)</code>: Llegaron cabeceras y código HTTP.</li>
@@ -164,12 +164,12 @@ xhr.send(JSON.stringify({ nombre: 'Ana', rol: 'dev' }));</pre>
         <h2>CORS y errores de red</h2>
       </div>
       <p>El evento <code>xhr.onerror</code> solo se dispara ante fallos de red (sin internet, DNS caído o bloqueo <strong>CORS</strong>), nunca ante un <code>404</code> o <code>500</code> del servidor.</p>
-      <div class="callout-info" style="margin-top:12px">
+      <div class="callout-info http-util-ajax-editor-5">
         Si ves status <code>0</code> en consola junto a un error de origen cruzado, el servidor destino no envió la cabecera <code>Access-Control-Allow-Origin</code>.
       </div>
     </section>
 
-    <section class="slide" data-slide="11" data-lab="true" data-title="Simulador Completo AJAX & FormData">
+    <section class="slide" data-js-http-demo="ajax-editor" data-slide="11" data-lab="true" data-title="Simulador Completo AJAX & FormData">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · SIMULADOR INTERACTIVO</span><h2 class="slide-title">🎛️ Simulador Completo AJAX & FormData</h2></div>
             <nav class="tabs-nav"> <!-- Barra de navegación para alternar entre las pestañas del simulador -->
             <button class="tab-btn active" id="tabReadyState" data-target="readystate-tab">Ciclo readyState &amp; Eventos</button> <!-- Botón para activar la pestaña del ciclo de vida y eventos XHR -->
@@ -330,7 +330,7 @@ xhrModerno.send();</code></pre> <!-- Bloque preformateado de código JavaScript 
                 <h2>Compatibilidad Histórica (ActiveXObject) y Formularios (FormData)</h2> <!-- Título descriptivo de la segunda pestaña -->
                 <p>En los inicios de los años 2000, la técnica AJAX fue inventada por Microsoft e introducida en Internet Explorer 5 a través de un control propietario llamado <code>ActiveXObject("Microsoft.XMLHTTP")</code>. Para que una página funcionara en cualquier navegador antiguo, era obligatorio usar una condición de detección cruzada:</p> <!-- Explicación histórica del origen de AJAX en Internet Explorer -->
 
-                <div class="code-preview" style="margin-bottom: 1.5rem;"> <!-- Bloque de código con la detección histórica de ActiveXObject -->
+                <div class="code-preview http-util-ajax-editor-6"> <!-- Bloque de código con la detección histórica de ActiveXObject -->
                     <div class="code-header">Detección universal de compatibilidad histórica:</div> <!-- Cabecera del bloque -->
                     <pre><code>// Patrón canónico de compatibilidad multiplataforma de principios de los 2000:
 var xhr;
@@ -377,11 +377,11 @@ if (window.XMLHttpRequest) {
                             </div> <!-- Cierre del grupo de perfil -->
                         </div> <!-- Cierre de la segunda fila -->
 
-                        <button class="btn" id="sendFormDataBtn" style="margin-top: 0.5rem;">Enviar con FormData y POST 📤</button> <!-- Botón para emitir el formulario dinámico -->
+                        <button class="btn http-util-ajax-editor-7" id="sendFormDataBtn">Enviar con FormData y POST 📤</button> <!-- Botón para emitir el formulario dinámico -->
                     </form> <!-- Cierre del formulario -->
 
                     <!-- Base de Datos en Memoria que se Actualiza en Tiempo Real -->
-                    <div class="db-section" style="margin-top: 1.5rem;"> <!-- Sección para visualizar los registros del servidor remoto -->
+                    <div class="db-section http-util-ajax-editor-8"> <!-- Sección para visualizar los registros del servidor remoto -->
                         <div class="db-title">Base de Datos del Servidor (Se actualiza en vivo con AJAX sin refrescar)</div> <!-- Título explicativo de la tabla de datos -->
                         <div class="db-container"> <!-- Contenedor con borde y fondo oscuro para la tabla -->
                             <table class="db-table"> <!-- Estructura de tabla para mostrar registros del servidor -->
