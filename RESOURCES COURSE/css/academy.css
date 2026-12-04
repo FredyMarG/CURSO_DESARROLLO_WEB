@@ -7252,7 +7252,7 @@
 
     :is(.hc-field, .academy-field) :is(input, select, textarea):where(&, & *),
     :is([data-html-quiz], [data-css-quiz]) :is(input[type="text"], textarea):where(&, & *),
-    textarea[data-html-editor]:where(&, & *) {
+    textarea:is([data-html-editor], [data-css-editor]):where(&, & *) {
         width: 100%; /* Ocupa todo el ancho de la columna. */
         padding: 10px 12px; /* Relleno cómodo para escribir o tocar en móvil. */
         border-radius: 10px; /* Esquinas redondeadas. */
@@ -7272,7 +7272,14 @@
         margin-top: 16px; /* Separa las acciones de la última consigna. */
     }
 
-    textarea[data-html-editor]:where(&, & *) {
+    .academy-card-panel > label:where(&, & *) {
+        display: block; /* Sitúa la etiqueta del editor en su propia línea sobre el campo. */
+        font-weight: 600; /* Destaca la instrucción del campo de código. */
+        margin-top: 8px; /* Separa ligeramente del bloque superior. */
+    }
+
+    textarea:is([data-html-editor], [data-css-editor]):where(&, & *) {
+        display: block; /* Ocupa su propia línea debajo de la etiqueta. */
         font-family: ui-monospace, monospace; /* Alinea caracteres e indentación del código. */
         margin-block: 8px; /* Separa el editor de su etiqueta y sus controles. */
         resize: vertical; /* Permite ampliar el editor sin forzar un ancho mayor al panel. */
@@ -7284,7 +7291,7 @@
         max-width: 100%; /* Evita desbordamientos horizontales en pantallas estrechas. */
     }
 
-    iframe[data-html-frame]:where(&, & *) {
+    iframe:is([data-html-frame], [data-css-frame]):where(&, & *) {
         display: block; /* Evita espacio en línea y respeta el ancho del contenedor. */
         width: 100%; /* La vista previa se ajusta a la columna. */
         max-width: 100%; /* Impide que el marco desborde pantallas de 320 px. */
