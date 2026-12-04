@@ -44,3 +44,22 @@ Evaluación acumulativa al finalizar cada nivel (7, 14, 24); teoría más eviden
 ## Estado
 
 Rutas, actividades y evidencias propuestas; todavía no implementadas ni verificadas. Conservar matriz combinada e inventario como referencia de migración hasta completar la separación. Git permanece cerrado.
+
+
+## Contraste de Fundamentos — 2026-12-04
+
+Se cotejaron las siete guías canónicas y las competencias aprobadas arriba. Las guías contienen ejemplos explicados, laboratorio reproducible, prácticas o solucionario y evidencias; cada módulo cuenta ahora con ejercicio y laboratorio independientes registrados. No se añade un temario nuevo.
+
+| Competencia | Evidencia de documentación | Preguntas de evaluación | Proyecto integrador |
+|---|---|---|---|
+| 01 Introducción | Sintaxis, hoja externa, DevTools y diagnóstico de carga | 1, 12 | Vinculación y captura de carga |
+| 02 Selectores | Tipos, clases, ID, atributos, combinadores y agrupación | 2, 13 | Clase base, alcance y variantes |
+| 03 Cascada | Origen, importancia, orden, especificidad, valores globales y reset | 3, 4, 14 | Regla ganadora e herencia |
+| 04 Colores y unidades | HEX/RGB/HSL/alfa, contraste, px/rem/em/%/viewport | 5, 6, 15 | Contraste y cálculo con dos raíces |
+| 05 Modelo de caja | Dimensiones, border-box, min/max, colapso y medidas | 7, 8, 16 | Cálculo y captura Box Model |
+| 06 Tipografía | Familia, fuente local, respaldo, pesos, interlineado y espaciado | 9, 17 | Jerarquía, zoom y respaldo |
+| 07 Fondos y bordes | Respaldo, gradientes, radios, box/text-shadow y contornos | 10, 11, 18 | Fondo legible y comparación de sombra |
+
+Proyecto: Tarjeta de presentación existente, ampliado con entrega desde cero, modalidades y rúbrica específica. Evaluación: 18 preguntas, mínimo 80 % y evidencia práctica independiente. No se sustituye la evidencia de dominio por el cuestionario ni se exige Flexbox, Grid o JS. Se preservan resultados históricos; repetir la evaluación ampliada permite obtener una calificación sobre 18 preguntas.
+
+Validación: CI #899 aprobó navegador, incluidos los seis correctores CSS y siete laboratorios, e inventario; detectó dos anclas de ejemplos inexistentes y un contrato de centro demasiado general para Node. Se corrigen ambos problemas. El cierre de Fundamentos exige resultado del nuevo commit y no acredita por sí mismo dominio personal ni pruebas manuales que no se hayan realizado.

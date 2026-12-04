@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## CSS Fundamentos — preparación de cierre
+
+CI #897 y Pages #624 aprobaron consolidación. CSS Fundamentos tiene siete guías, siete presentaciones, siete ejercicios y siete laboratorios independientes; se amplía el proyecto existente y evaluación de 18 preguntas. CI #899 navegador e inventario aprobados, frontend falló por anclas y alcance de contrato de centros; se corrigen ambos. El nuevo lote queda pendiente de CI y despliegue antes de cerrar Fundamentos o recomendar pull. Intermedio empezará por Flujo y Display después del cierre; no se modifica V1.0.
+
 ## CI #896 y siguiente etapa pedagógica
 
 104/104 comprobaciones de compatibilidad visual aprobadas, pero cuatro errores de consola Axios por CDN ausente; inventario, Ubuntu, Windows y despliegue #623 aprobados. Corregir exclusivamente la regresión de Axios; no declarar pull seguro hasta CI y despliegue aprobados. Orden ratificado por propietario: Git mantenimiento de lo aprobado → CSS documentación y prácticas → HTML pendientes pedagógicos → JavaScript módulos y proyectos → Node.js backend. V1.0 fijo; main única rama.

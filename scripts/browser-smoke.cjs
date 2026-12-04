@@ -657,6 +657,28 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       for (const level of ['fundamentos', 'intermedio', 'avanzado']) {
         await go('CSS/Evaluaciones/' + level + '.html');
         check('CSS: evaluación ' + level, !!page().querySelector('[data-css-quiz] button[type="submit"]'));
+        if (level === 'fundamentos') {
+          const doc = page();
+          const form = doc.querySelector('[data-css-quiz]');
+          const questions = [...form.querySelectorAll('[data-question]')];
+          const summary = form.querySelector('[data-css-quiz-summary]');
+          const old = browser().localStorage.getItem('css_assessments');
+          check('CSS: evaluación Fundamentos conserva 18 preguntas', questions.length === 18);
+          try {
+            form.querySelector('[type="submit"]').click();
+            check('CSS: evaluación rechaza respuestas vacías', summary.textContent.startsWith('Resultado: 0/18'));
+            for (const q of questions) q.querySelector('input[value="'+q.dataset.answer+'"]').checked = true;
+            form.querySelector('[type="submit"]').click();
+            check('CSS: evaluación califica 18 respuestas correctas', summary.textContent.startsWith('Resultado: 18/18 (100%)'));
+            const stored = JSON.parse(browser().localStorage.getItem('css_assessments')).fundamentos;
+            check('CSS: calificación de Fundamentos persistida', stored.total === 18 && stored.score === 18 && stored.passed);
+            form.querySelector('[type="reset"]').click();
+            check('CSS: reinicio de evaluación', !form.querySelector('input:checked') && summary.textContent.includes('Responde todas'));
+          } finally {
+            if (old === null) browser().localStorage.removeItem('css_assessments');
+            else browser().localStorage.setItem('css_assessments', old);
+          }
+        }
       }
     }
     // El servidor de pruebas añade una segunda configuración sin modificar el portal publicado.

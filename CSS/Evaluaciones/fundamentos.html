@@ -23,7 +23,7 @@
             </div>
             <div class="academy-hero">
                 <h1 class="academy-card-title">Evaluación de Fundamentos de CSS3</h1>
-                <p class="academy-hero-lead academy-card-description">Comprueba los siete módulos de CSS. La calificación teórica no sustituye la evidencia práctica. Mínimo requerido: 80 %.</p>
+                <p class="academy-hero-lead academy-card-description">Comprueba los siete módulos de CSS mediante 18 preguntas y una entrega práctica. La calificación teórica no sustituye la evidencia práctica. Mínimo requerido: 80 % (15 respuestas correctas de 18).</p>
             </div>
         </header>
 
@@ -115,6 +115,61 @@
                 <label><input type="radio" name="q11" value="c" /> font-weight</label>
                 <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
+            <fieldset class="academy-card-panel" data-question="12" data-kind="choice" data-answer="a" data-rationale="Antes de modificar reglas, comprueba que se carga la hoja correcta.">
+                <legend>12. Introducción a CSS · Diagnóstico — El HTML se abre, pero la hoja externa no cambia el diseño. ¿Qué compruebas primero?</legend>
+                <label><input type="radio" name="q12" value="a" /> La ruta de href y la carga del archivo en DevTools.</label><br />
+                <label><input type="radio" name="q12" value="b" /> Añado !important a todas las propiedades.</label><br />
+                <label><input type="radio" name="q12" value="c" /> Sustituyo los encabezados por div.</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="13" data-kind="choice" data-answer="b" data-rationale="El espacio indica descendencia y p.aviso exige tipo p y clase aviso.">
+                <legend>13. Selectores y combinadores · Alcance — ¿Qué selector afecta exclusivamente a los párrafos con clase aviso dentro de article?</legend>
+                <label><input type="radio" name="q13" value="a" /> article + p.aviso</label><br />
+                <label><input type="radio" name="q13" value="b" /> article p.aviso</label><br />
+                <label><input type="radio" name="q13" value="c" /> article, p.aviso</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="14" data-kind="choice" data-answer="c" data-rationale="Si las demás condiciones y la especificidad coinciden, decide el orden.">
+                <legend>14. Cascada · Orden y herencia — Dos reglas .mensaje del mismo origen, importancia y capa declaran color diferente. ¿Cuál gana?</legend>
+                <label><input type="radio" name="q14" value="a" /> La primera siempre.</label><br />
+                <label><input type="radio" name="q14" value="b" /> La que ocupa más líneas.</label><br />
+                <label><input type="radio" name="q14" value="c" /> La última en el orden de aparición.</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="15" data-kind="choice" data-answer="a" data-rationale="En padding, em se calcula usando la fuente del propio elemento: 20 × 2.">
+                <legend>15. Colores y unidades · Contexto — Un elemento tiene font-size: 20px y padding: 2em. ¿Cuánto relleno hay en cada lado?</legend>
+                <label><input type="radio" name="q15" value="a" /> 40px</label><br />
+                <label><input type="radio" name="q15" value="b" /> 32px</label><br />
+                <label><input type="radio" name="q15" value="c" /> 2px</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="16" data-kind="choice" data-answer="b" data-rationale="En ese caso colapsan los márgenes y prevalece el mayor.">
+                <legend>16. Modelo de caja · Colapso — Dos párrafos hermanos en flujo normal tienen márgenes verticales positivos adyacentes de 20px y 30px, sin otras condiciones que impidan colapso. ¿Qué separación resulta?</legend>
+                <label><input type="radio" name="q16" value="a" /> 50px</label><br />
+                <label><input type="radio" name="q16" value="b" /> 30px</label><br />
+                <label><input type="radio" name="q16" value="c" /> 10px</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="17" data-kind="choice" data-answer="c" data-rationale="El navegador intenta las familias en orden; una familia genérica proporciona respaldo.">
+                <legend>17. Tipografía · Respaldo — Si una fuente declarada no está disponible, ¿qué permite mantener el texto legible?</legend>
+                <label><input type="radio" name="q17" value="a" /> Fijar la altura del párrafo.</label><br />
+                <label><input type="radio" name="q17" value="b" /> Eliminar la familia tipográfica.</label><br />
+                <label><input type="radio" name="q17" value="c" /> Una lista de fuentes alternativas terminada en familia genérica.</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="18" data-kind="choice" data-answer="a" data-rationale="La sombra se dibuja fuera de la caja, pero no altera su tamaño de layout.">
+                <legend>18. Fondos, bordes y sombras · Geometría — ¿Qué ocurre al añadir una sombra exterior con box-shadow a una caja sin cambiar otras propiedades?</legend>
+                <label><input type="radio" name="q18" value="a" /> La caja de borde conserva sus dimensiones.</label><br />
+                <label><input type="radio" name="q18" value="b" /> La sombra suma su desenfoque al width.</label><br />
+                <label><input type="radio" name="q18" value="c" /> La sombra sustituye margin.</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
             <div class="git-flex-row" data-css-quiz-actions>
                 <button type="submit" class="nav-btn">✅ Calificar evaluación de Fundamentos</button>
             </div>
@@ -124,7 +179,15 @@
         <section class="course-surface" aria-labelledby="evidencia-css">
             <h2 id="evidencia-css">Evidencia práctica obligatoria</h2>
             <p>Reutiliza tu portafolio HTML. Aplica una hoja externa, selectores de clase, dimensiones adaptables, tipografía legible, fondo con respaldo y bordes. No cambies la estructura semántica para lograr un efecto visual.</p>
-            <ol><li>Comprueba el modelo de caja en DevTools y registra sus dimensiones.</li><li>Comprueba contraste y zoom al 200 %.</li><li>Guarda HTML, CSS y capturas antes y después; explica las decisiones y errores corregidos.</li></ol>
+            <ol>
+                <li>Vincula una hoja externa desde tu portafolio y registra en DevTools la carga correcta; explica cómo diagnosticar una ruta equivocada.</li>
+                <li>Selecciona una clase reutilizable y una variante sin afectar contenido ajeno. Justifica una regla ganadora por especificidad u orden y una propiedad heredada.</li>
+                <li>Elige colores legibles y unidades relativas; registra los tamaños de fuente y relleno con dos valores de raíz y comprueba contraste de texto normal.</li>
+                <li>Calcula las dimensiones de una caja con contenido, relleno y borde; verifica en Box Model y explica el efecto de border-box y margin.</li>
+                <li>Aplica jerarquía tipográfica, interlineado proporcional, familia de respaldo y enlaces distinguibles. Comprueba zoom al 200 %.</li>
+                <li>Aplica fondo sólido de respaldo, borde, radio y sombra. Desactiva la sombra y el gradiente para comprobar que no alteran la estructura ni impiden leer.</li>
+                <li>Entrega HTML y CSS, tabla de valores calculados y capturas antes y después. Conserva el foco nativo y comprueba 320px de ancho. No se exige Flexbox, Grid, JavaScript ni backend.</li>
+            </ol>
             <details><summary>Rúbrica y solución orientativa</summary><p>Debe existir una hoja vinculada, estilos sin selectores innecesariamente específicos, dimensiones sin desbordamiento, texto legible y estados distinguibles. Revisa cada criterio con el navegador; no se acredita automáticamente con el cuestionario.</p></details>
             <a class="academy-pill-btn" href="../Fundamentos/07-fondos-bordes-y-sombras/index.html">Repasar módulo 07</a>
         </section>

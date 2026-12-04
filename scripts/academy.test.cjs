@@ -505,9 +505,13 @@ test('Los centros contienen las prácticas sin perder destinos individuales del 
         assert.ok(source,center.href);
         const links=[...source.matchAll(/<li>\s*<a href="([^"]+)"/g)].map(m=>m[1]);
         const children=registry.resources.filter(item=>item.courseId===center.courseId && registry.isLaboratoryChild(item));
-        assert.ok(links.length>=counts[center.courseId],center.href+' pierde prácticas históricas');
         assert.equal(new Set(links).size,links.length,center.href+' contiene destinos duplicados');
-        assert.equal(links.length,children.length,center.href+' debe coincidir con el registro');
+        if (center.courseId === 'css') { // CSS tiene un registro individual completo y ampliable.
+            assert.ok(links.length>=7,center.href+' pierde cobertura de Fundamentos');
+            assert.equal(links.length,children.length,center.href+' debe coincidir con el registro CSS');
+        } else { // Conserva el contrato histórico de los demás centros; Node registra parte de sus rutas en la secuencia.
+            assert.equal(links.length,counts[center.courseId],center.href);
+        }
         for(const link of links) assert.ok(fs.existsSync(path.resolve(root,path.dirname(center.href),decodeURIComponent(link))),link);
         for(const child of registry.resources.filter(item=>item.courseId===center.courseId && registry.isLaboratoryChild(item))) {
             assert.ok(links.some(link=>path.posix.join(path.posix.dirname(center.href),decodeURIComponent(link))===child.href),child.href);

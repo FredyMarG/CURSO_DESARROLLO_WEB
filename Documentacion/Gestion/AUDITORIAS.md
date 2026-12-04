@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS Fundamentos — proyecto, evaluación y contraste de competencias
+
+CI #899: inventario y Chrome aprobados; los seis correctores CSS rechazan intentos incompletos, aceptan soluciones y restauran el editor. Frontend Windows/Ubuntu fallaron por dos anclas inexistentes dentro del HTML de ejemplo y por exigir a Node igualdad con un registro parcial. Se añaden los destinos reales en ejemplos y laboratorios, y se acota la igualdad de registro a CSS, conservando los recuentos históricos de los demás cursos. Se amplía el proyecto existente con guía reproducible, rúbrica de 100 puntos y evidencias de los siete módulos; evaluación de 11 a 18 preguntas con cobertura y prueba de calificación/reset/persistencia. Contraste de las siete guías registrado en MATRIZ_PEDAGOGICA_CSS. No se crean proyectos duplicados ni se modifica la plantilla. CI nueva pendiente; sin cierre V1.0 ni pull seguro hasta confirmación.
+
 ## CSS Fundamentos — laboratorio caja y prácticas tipografía/superficies
 
 CI #897 y Pages #624 aprobados; CI #898 navegador aprobó y frontend Windows/Ubuntu fallaron porque el centro exigía tres laboratorios fijos aunque ya había cuatro. Se conserva el mínimo histórico y se comprueba correspondencia exacta entre centro y registro, unicidad y existencia. Se añaden cinco actividades (tres laboratorios reales, dos ejercicios con corrector compartido), conectadas a los módulos y datos offline. Casos de navegador para colores, tipografía y superficies comprueban rechazo, solución y reset. No se añaden hojas de interfaz. Numeración 04A y 04B conserva las rutas históricas. La evidencia de contraste, zoom y archivos se solicita manualmente, no se simula. CI del nuevo lote pendiente.

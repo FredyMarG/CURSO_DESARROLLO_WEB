@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS Fundamentos — preparación de cierre V1.0
+
+- [x] Revisar proyecto integrador y completar guía, rúbrica y evidencias de las siete competencias.
+- [x] Contrastar siete guías con la matriz aprobada y evaluación de 18 preguntas + entrega práctica.
+- [x] Corregir dos enlaces y alcance de prueba de centros detectados por CI #899; navegador e inventario aprobados en esa revisión.
+- [ ] Confirmar CI completa del nuevo commit y despliegue. Verificar evidencia manual aplicable; registrar límites de validación.
+- [ ] Cerrar Fundamentos en el alcance aprobado y comenzar Intermedio por Flujo y Display, sin reabrir Git ni ampliar V1.0.
+
 ## CSS Fundamentos — cobertura práctica completa del nivel
 
 - [x] CI #897 (consolidación técnica) y despliegue #624 aprobados; CI #898 navegador aprobado, fallo de recuento fijo al añadir el cuarto laboratorio.

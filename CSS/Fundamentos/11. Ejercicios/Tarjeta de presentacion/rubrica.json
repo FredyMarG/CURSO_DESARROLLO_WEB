@@ -5,22 +5,22 @@
   "criteria": [
     {
       "id": "c1",
-      "description": "Maquetación y jerarquía visual fiel al objetivo de 01. Tarjeta de presentación",
+      "description": "HTML semántico, hoja externa válida, clase base y selectores reutilizables; justificar regla ganadora e herencia (módulos 1–3).",
       "weight": 30
     },
     {
       "id": "c2",
-      "description": "Uso correcto de propiedades CSS del nivel Fundamentos (Modelo de caja, tipografía, variantes y contraste.)",
+      "description": "Colores y unidades relativas calculadas, modelo de caja medido, jerarquía tipográfica, fondo con respaldo, radio y sombra (módulos 4–7).",
       "weight": 30
     },
     {
       "id": "c3",
-      "description": "Comportamiento adaptable sin desbordamiento horizontal entre 320 px y 1920 px",
+      "description": "Comprobar medidas y ausencia de desbordamiento horizontal a 320, 768 y 1366px y ampliación al 200%; conservar todo el contenido.",
       "weight": 20
     },
     {
       "id": "c4",
-      "description": "Foco visible por teclado, contraste legible y código CSS organizado",
+      "description": "Contraste de texto normal, enlaces distinguibles, foco de teclado, comentarios explicativos y evidencia verificable de la implementación propia.",
       "weight": 20
     }
   ]
