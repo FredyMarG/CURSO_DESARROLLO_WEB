@@ -1,6 +1,6 @@
 # Plan de consolidación definitivo — ejecución controlada
 
-Rama: consolidacion-plantilla-v1. Base: 4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f. CI #851 y Pages #617 aprobadas en la base. Mantener main estable durante la migración. Sin reestructurar contenido ni elevar V1.0.
+Rama activa: main (autorización del propietario 2026-12-04; consolidacion-plantilla-v1 integrada en 78aa00d, PR #2). Base histórica: 4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f. CI #851 y Pages #617 aprobadas en la base. La integración ya fue autorizada antes de la validación final; continuar exclusivamente en main, sin declarar pull seguro hasta CI y despliegue aprobados. Sin reestructurar contenido ni elevar V1.0.
 
 | Fase | Entrega verificable | Estado |
 | --- | --- | --- |
@@ -15,6 +15,6 @@ Rama: consolidacion-plantilla-v1. Base: 4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f
 | 9 | Auditoría integral y CI | CI #886 aprobada; nueva compatibilidad y retirada pendientes de validación |
 | 10 | Protección automática de contrato y nuevos cursos | Pendiente |
 
-Orden inmediato: revisar resultados del inventario; fijar clasificación de rutas (incluidas históricas); establecer pruebas de contrato con baseline; migrar primero una familia completa, validar cinco cursos, después la siguiente. Priorizar desbordamientos, campos, pistas y main pendientes. CSS/JS de demos se preservan aislados. No mover carpetas físicas ni borrar contenido hasta verificar rutas y claves de progreso. Los cambios deben ser commits verificables, sin fuerza ni sobrescritura de trabajo ajeno. No reabrir cierre pedagógico de Git salvo regresión demostrada; suspender cierre pedagógico individual durante consolidación. Incorporar a main solo tras comprobar CI y auditoría del lote.
+Orden inmediato: revisar resultados del inventario; fijar clasificación de rutas (incluidas históricas); establecer pruebas de contrato con baseline; migrar primero una familia completa, validar cinco cursos, después la siguiente. Priorizar desbordamientos, campos, pistas y main pendientes. CSS/JS de demos se preservan aislados. No mover carpetas físicas ni borrar contenido hasta verificar rutas y claves de progreso. Los cambios deben ser commits verificables, sin fuerza ni sobrescritura de trabajo ajeno. No reabrir cierre pedagógico de Git salvo regresión demostrada; suspender cierre pedagógico individual durante consolidación. La incorporación a main ya se realizó por autorización explícita; la aprobación final exige CI y auditoría del lote.
 
 El inventario y el contrato no constituyen cierre de la infraestructura.

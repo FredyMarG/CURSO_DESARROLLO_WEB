@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Cierre de consolidación — rama main
+
+- [x] Integrar las ramas por avance rápido autorizado por el propietario, sin fuerza ni pérdida de historial (PR #2).
+- [x] Establecer main como única rama de trabajo.
+- [ ] Confirmar CI completa en main, incluidos Windows y Chrome y cuatro simuladores HTTP; corregir únicamente fallos demostrados.
+- [ ] Confirmar despliegue de main y comunicar pull seguro. La integración se autorizó antes de la validación final; no declarar cierre anticipado.
+
 ## H-20261204-CSS-DUPLICADOS-FAMILIAS
 
 - [x] Revisar 48 hojas locales y una global; migrar las cuatro cargas activas complementarias HTTP. Preauditoría #888: cero cargas locales activas.

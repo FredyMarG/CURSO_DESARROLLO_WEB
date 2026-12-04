@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-04 — Trabajo exclusivo en main
+
+Por solicitud del propietario, `main` avanzó de `ca51c4a` a `78aa00d` sin fuerza, incorporando los 36 commits de consolidación y cerrando el PR #2 como fusionado. No se perdió historial. CI #892/#893: inventario y Ubuntu aprobados; validación completa pendiente al integrar. La rama activa es `main`; continuar exclusivamente allí, mantener V1.0 fijo y corregir solo incumplimientos o regresiones demostradas. No autorizar pull definitivo hasta CI y despliegue de main aprobados.
+
 ## Consolidación — clasificación CSS y duplicados, familias únicas
 
 CI #886 aprobada; inventario #888: 341 rutas sin deuda ni regresiones estáticas, 49 hojas CSS (48 locales de estudio y una global), ninguna hoja local cargada activamente. Los 24 grupos de blobs idénticos se clasificaron: se retiran 13 copias Node históricas idénticas y sin referencias externas detectadas, se conservan 11 grupos de recursos educativos. Los 26 avisos son ejemplos de documentación o un caso negativo de prueba. La configuración courseFamilies separa Herramientas, Frontend y Backend, conservando las raíces actuales y progreso. La nueva prueba de navegador para compatibilidad y los cuatro simuladores HTTP está pendiente de ejecución completa. No se ha integrado main.

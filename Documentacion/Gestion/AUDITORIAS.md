@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-MAIN — Integración autorizada
+
+Rol: IA ejecutora y auditora. El propietario solicita trabajar exclusivamente desde main. Comparación previa: 36 commits por delante, 0 por detrás, main ancestro de consolidación. Se actualizó main por fast-forward no forzado y con SHA esperado, de `ca51c4a` a `78aa00d`. GitHub confirmó PR #2 fusionado. Se conservan ambos historiales y la rama de respaldo. CI final aún en ejecución al integrar; se mantiene prohibición de recomendar pull hasta confirmar CI y despliegue. No se amplía V1.0.
+
 ## H-20261204-CI888-COMPATIBILIDAD — ámbito visual de simuladores HTTP
 
 - CI #888: 17/17 alias Node y 68 comprobaciones de destino, tema y dimensiones aprobadas; primera vista AJAX falló en visibilidad del simulador (69 aprobadas, una fallida; sin errores de consola ni recursos ausentes). Git, HTML, homologación y JS aprobaron sus recorridos previos.

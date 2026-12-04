@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## Ratificación D-001 — 2026-12-04
+
+El propietario solicita trabajar todo desde `main`. Se integra por fast-forward la rama `consolidacion-plantilla-v1` en `main`, de `ca51c4a` a `78aa00d`, conservando 36 commits. PR #2 fusionado. La rama anterior se conserva como respaldo histórico sin nuevos cambios. Esta autorización cambia la rama de trabajo, no los requisitos V1.0 ni la condición de pull seguro. La aprobación de CI y despliegue continúa pendiente.
+
 ### Resolución de la integración `9da474f`
 
 Se recupera la cuadrícula común de evaluación con consulta de contenedor de 44 rem. Las comprobaciones de ambos padres forman un recorrido único por módulo. El umbral corresponde al ancho disponible para las preguntas y conserva una columna al reducirse la tarjeta. [Evidencia de la decisión](AUDITORIAS.md#h-106--regresión-de-integración-en-evaluaciones-y-navegador)
