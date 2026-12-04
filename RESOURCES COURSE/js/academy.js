@@ -340,6 +340,40 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     return { nav, group };
 }
 
+/* Cabecera de los índices: un solo contrato para todas las tecnologías. */
+(() => {
+    'use strict';
+    if (typeof document === 'undefined' || !document.currentScript?.src) return; // Omite las pruebas sin navegador.
+    const root = new URL('../../', document.currentScript.src); // Funciona con Pages, HTTP local y file://.
+    const technology = document.body?.dataset.tech; // Selecciona únicamente cursos conocidos.
+    const folders = { git: 'GIT y GITHUB', html: 'HTML', css: 'CSS', js: 'JAVASCRIPT', node: 'NODE' }; // Rutas públicas de los cinco cursos.
+    const view = document.documentElement.dataset.academyView || ''; // La misma vista determina el componente.
+    if (!folders[technology] || !['course-index', 'exercise-index', 'assessment-compact', 'project-index'].includes(view)) return; // Los centros de laboratorios ya tienen su montaje compartido.
+    const menu = document.querySelector('main > header .academy-topbar > nav.academy-pill-nav'); // Conserva otras barras y selectores de nivel.
+    if (!menu || menu.dataset.academyIndexNav === 'true') return; // Monta exactamente una vez.
+    const courseRoot = new URL(folders[technology] + '/', root); // Resuelve la raíz de la tecnología.
+    const routes = [
+        [new URL('index.html', root), 'Portal principal'],
+        [new URL('index.html', courseRoot), 'Portal del curso'],
+        [new URL('Documentacion/index.html', courseRoot), 'Documentación'],
+        [new URL('Ejercicios/index.html', courseRoot), 'Ejercicios'],
+        [new URL('Evaluaciones/index.html', courseRoot), 'Evaluaciones'],
+        [new URL('Laboratorios/index.html', courseRoot), 'Laboratorios'],
+        [new URL('Proyectos/index.html', courseRoot), 'Proyectos']
+    ]; // Mismos destinos y orden que el centro de laboratorios.
+    const active = new URL(location.href); // Identifica la sección activa sin depender de consultas.
+    active.search = ''; active.hash = '';
+    if (active.pathname.endsWith('/')) active.pathname += 'index.html';
+    menu.replaceChildren(...routes.map(([destination, label]) => {
+        const link = createAcademyNavigationLink(destination.href, label, 'academy-pill-btn'); // Usa el constructor global.
+        setAcademyNavigationSymbol(link, root, technology); // Aplica el mismo icono local en cada vista.
+        if (destination.href === active.href) link.setAttribute('aria-current', 'page'); // Comunica la sección actual.
+        return link;
+    }));
+    menu.setAttribute('aria-label', 'Recursos del curso'); // Nombre accesible uniforme.
+    menu.dataset.academyIndexNav = 'true'; // Marca verificable por las pruebas de navegador.
+})();
+ 
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
 (() => {
     'use strict'; // Evita asignaciones globales accidentales.
