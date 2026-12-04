@@ -20301,3 +20301,47 @@ html:root:root body .academy-text-dim { color: var(--text-dim); /* Conserva el t
 html:root:root body .academy-text-080 { font-size: .8rem; /* Conserva el tamaño de notas auxiliares. */ }
 html:root:root body .academy-grid-min-240 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); /* Conserva pistas de 240px sin desbordar un contenedor estrecho. */ }
 html:root:root body .academy-grid-min-235 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); /* Conserva pistas de 235px con límite adaptable. */ }
+
+
+/* Componentes de ejemplos y lectura: una sola implementación para todos los cursos. */
+html:root:root body .academy-section-spacing { margin-bottom: 2.5rem; /* Separa secciones de práctica. */ }
+html:root:root body .academy-examples-grid {
+    display: grid; /* Agrupa ejemplos en tarjetas. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); /* Evita desbordamientos en pantallas estrechas. */
+    gap: 1rem; /* Separa las tarjetas. */
+    margin-top: 1rem; /* Separa de la introducción. */
+}
+html:root:root body .academy-example-card {
+    background: rgba(14,21,38,0.65); /* Conserva la superficie de los ejemplos. */
+    border: 1px solid rgba(255,255,255,0.1); /* Delimita la tarjeta. */
+    border-radius: 12px; /* Unifica esquinas. */
+    padding: 1.1rem; /* Espacio interior. */
+    display: flex; /* Agrupa el contenido. */
+    flex-direction: column; /* Orden vertical. */
+    gap: .6rem; /* Separa los elementos. */
+}
+html:root:root body .academy-example-symbol { font-size: 1.6rem; /* Tamaño del símbolo educativo. */ }
+html:root:root body .academy-example-title {
+    color: var(--tech-accent, #38bdf8); /* Adapta el título al tema activo. */
+    font-size: 1.05rem; /* Jerarquía del título. */
+}
+html:root:root body .academy-example-code {
+    background: rgba(5,8,17,0.85); /* Fondo de código. */
+    padding: .7rem; /* Espacio interior. */
+    border-radius: 8px; /* Delimita el bloque. */
+    overflow-x: auto; /* Permite recorrer líneas largas. */
+    font-family: 'Fira Code', monospace; /* Tipografía monoespaciada. */
+    font-size: .78rem; /* Tamaño de código. */
+    color: #e2e8f0; /* Contraste del código. */
+}
+html:root:root body .academy-example-note {
+    font-size: .88rem; /* Tamaño de nota. */
+    color: #94a3b8; /* Contraste secundario. */
+    line-height: 1.5; /* Interlineado legible. */
+}
+html:root:root body .academy-study-list { padding-left: 1.2rem; margin-bottom: 1rem; /* Espacio para marcadores y contenido posterior. */ }
+html:root:root body .academy-mt-08rem { margin-top: .8rem; /* Separación superior. */ }
+html:root:root body .academy-mt-1rem { margin-top: 1rem; /* Separación superior. */ }
+html:root:root body .academy-mt-15rem { margin-top: 1.5rem; /* Separación superior. */ }
+html:root:root body .academy-demo-width-80 { width: 80%; /* Estado inicial del ejemplo comparativo. */ }
+html:root:root body .academy-demo-width-2 { width: 2%; /* Estado inicial del ejemplo comparativo. */ }

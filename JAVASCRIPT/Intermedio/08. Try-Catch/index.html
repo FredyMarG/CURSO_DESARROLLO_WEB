@@ -61,7 +61,7 @@
     ocultarSpinner();
 
 }</code></pre>
-<h3 style="color:var(--tech-accent)">TRY CATCH FINALLY COMPLETO</h3>
+<h3 class="academy-text-accent">TRY CATCH FINALLY COMPLETO</h3>
 <pre class="code-block"><code>try{
 
     conectar();
@@ -80,10 +80,10 @@ finally{
 
     desconectar();
 </code></pre>
-<h3 style="color:var(--tech-accent)">PROPAGACIÓN DE ERRORES</h3>
-<h3 style="color:var(--tech-accent)">DEFINICIÓN</h3>
+<h3 class="academy-text-accent">PROPAGACIÓN DE ERRORES</h3>
+<h3 class="academy-text-accent">DEFINICIÓN</h3>
 <p>Los errores pueden viajar entre funciones.</p>
-<h3 style="color:var(--tech-accent)">EJEMPLO</h3>
+<h3 class="academy-text-accent">EJEMPLO</h3>
 <pre class="code-block"><code>function c(){
 
     throw new Error(
@@ -102,7 +102,7 @@ function a(){
 
     b();
 </code></pre>
-<h3 style="color:var(--tech-accent)">DIAGRAMA</h3>
+<h3 class="academy-text-accent">DIAGRAMA</h3>
 <pre class="code-block"><code>a()
  ↓
 b()
@@ -114,10 +114,10 @@ ERROR
 b()
  ↑
 a()</code></pre>
-<h3 style="color:var(--tech-accent)">RE-THROWING</h3>
-<h3 style="color:var(--tech-accent)">¿QUÉ ES?</h3>
+<h3 class="academy-text-accent">RE-THROWING</h3>
+<h3 class="academy-text-accent">¿QUÉ ES?</h3>
 <p>Volver a lanzar una excepción.</p>
-<h3 style="color:var(--tech-accent)">EJEMPLO</h3>
+<h3 class="academy-text-accent">EJEMPLO</h3>
 <pre class="code-block"><code>try{
 
     ejecutar();
@@ -132,10 +132,10 @@ catch(error){
     throw error;
 
 }</code></pre>
-<h3 style="color:var(--tech-accent)">¿PARA QUÉ SIRVE?</h3>
+<h3 class="academy-text-accent">¿PARA QUÉ SIRVE?</h3>
 <p>Permite registrar el error y seguir propagándolo.</p>
-<h3 style="color:var(--tech-accent)">🚀 CASOS PRÁCTICOS REALES</h3>
-<h3 style="color:var(--tech-accent)">LOGIN</h3>
+<h3 class="academy-text-accent">🚀 CASOS PRÁCTICOS REALES</h3>
+<h3 class="academy-text-accent">LOGIN</h3>
 <pre class="code-block"><code>try{
 
     login();
@@ -148,7 +148,7 @@ catch(error){
     );
 
 }</code></pre>
-<h3 style="color:var(--tech-accent)">API</h3>
+<h3 class="academy-text-accent">API</h3>
 <pre class="code-block"><code>try{
 
     obtenerDatos();
@@ -159,7 +159,7 @@ catch(error){
     mostrarError();
 
 }</code></pre>
-<h3 style="color:var(--tech-accent)">BANCO</h3>
+<h3 class="academy-text-accent">BANCO</h3>
 <pre class="code-block"><code>try{
 
     retirarDinero();
@@ -193,7 +193,7 @@ catch(error){
       <div class="sim-control"><label>Operación a evaluar</label><select id="tcOp"><option value="ok">JSON.parse('{"ok":true}')</option><option value="syntax">JSON.parse('{mal json}')</option><option value="throw">throw new TypeError("Dato inválido")</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:8px"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

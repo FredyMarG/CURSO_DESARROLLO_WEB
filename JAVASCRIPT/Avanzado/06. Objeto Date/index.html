@@ -178,7 +178,7 @@
                             <span class="comp-subtitle">Atención a los índices desde 0</span>
                         </div>
                         <div class="comp-body">
-                            <ul style="padding-left: 1.2rem; margin-bottom: 1rem;">
+                            <ul class="academy-study-list">
                                 <li><strong>1. <code>getDate()</code>:</strong> Día del mes numérico (<code>1</code> al <code>31</code>).</li>
                                 <li><strong>2. <code>getDay()</code>:</strong> Día de la semana (<code>0</code> Domingo a <code>6</code> Sábado).</li>
                                 <li><strong>3. <code>getMonth()</code>:</strong> Mes indexado en cero (<code>0</code> Enero a <code>11</code> Diciembre).</li>
@@ -211,7 +211,7 @@
                             <span class="comp-subtitle">getHours(), getMinutes(), getSeconds()</span>
                         </div>
                         <div class="comp-body">
-                            <ul style="padding-left: 1.2rem; margin-bottom: 1rem;">
+                            <ul class="academy-study-list">
                                 <li><strong>5. <code>getHours()</code>:</strong> Hora en formato 24h (<code>0</code> a <code>23</code>).</li>
                                 <li><strong>6. <code>getMinutes()</code>:</strong> Minutos actuales (<code>0</code> a <code>59</code>).</li>
                                 <li><strong>7. <code>getSeconds()</code>:</strong> Segundos actuales (<code>0</code> a <code>59</code>).</li>
@@ -570,12 +570,12 @@
                                 Como <code>getDay()</code> devuelve <code>0</code> para el Domingo hasta <code>6</code> para el Sábado,
                                 colocamos <code>"Domingo"</code> en el primer elemento del arreglo:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.8rem;"><code id="code-sample-day-array"><span class="c-keyword">function</span> <span class="c-func">obtenerNombreDia</span>(<span class="c-prop">fecha</span>) {
+                            <pre class="code-block academy-mt-08rem"><code id="code-sample-day-array"><span class="c-keyword">function</span> <span class="c-func">obtenerNombreDia</span>(<span class="c-prop">fecha</span>) {
   <span class="c-keyword">const</span> <span class="c-variable">dias</span> = [<span class="c-string">"Domingo"</span>, <span class="c-string">"Lunes"</span>, <span class="c-string">"Martes"</span>,
     <span class="c-string">"Miércoles"</span>, <span class="c-string">"Jueves"</span>, <span class="c-string">"Viernes"</span>, <span class="c-string">"Sábado"</span>];
   <span class="c-keyword">return</span> <span class="c-variable">dias</span>[<span class="c-prop">fecha</span>.<span class="c-func">getDay</span>()];
 }</code></pre>
-                            <div class="char-interactive-card" style="margin-top: 1rem;">
+                            <div class="char-interactive-card academy-mt-1rem">
                                 <button class="btn-run-action" id="btnTestDayArray">
                                     ▶ Obtener Día de la Semana en Vivo
                                 </button>
@@ -596,12 +596,12 @@
                                 Convertimos cada unidad horaria a <code>String</code> y rellenamos con un cero a la izquierda
                                 cuando el número es menor a 10:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.8rem;"><code id="code-sample-digital-clock"><span class="c-keyword">const</span> <span class="c-func">relojDigital</span> = () =&gt; {
+                            <pre class="code-block academy-mt-08rem"><code id="code-sample-digital-clock"><span class="c-keyword">const</span> <span class="c-func">relojDigital</span> = () =&gt; {
   <span class="c-keyword">const</span> <span class="c-variable">d</span> = <span class="c-keyword">new</span> <span class="c-func">Date</span>();
   <span class="c-keyword">const</span> <span class="c-func">pad</span> = <span class="c-prop">n</span> =&gt; <span class="c-func">String</span>(<span class="c-prop">n</span>).<span class="c-func">padStart</span>(<span class="c-number">2</span>, <span class="c-string">"0"</span>);
   <span class="c-keyword">return</span> <span class="c-string">`\${pad(d.getHours())}:\${pad(d.getMinutes())}:\${pad(d.getSeconds())}`</span>;
 };</code></pre>
-                            <div class="char-interactive-card" style="margin-top: 1rem;">
+                            <div class="char-interactive-card academy-mt-1rem">
                                 <button class="btn-run-action" id="btnTestDigitalClock">
                                     ▶ Generar Marca de Reloj Digital HH:MM:SS
                                 </button>
@@ -791,7 +791,7 @@
                 </div>
 
                 <!-- 3 Retos del Temario -->
-                <div class="exercises-wrapper" style="margin-bottom: 2.5rem">
+                <div class="exercises-wrapper academy-section-spacing">
                     <!-- Reto 1 -->
                     <div class="exercise-card">
                         <div class="ex-header">
@@ -940,34 +940,34 @@ console.log(relojDigital());</code></pre>
                     <h2 class="slide-title">10. Formateo Internacional Moderno y Cheatsheet</h2>
                     <p class="slide-description academy-card-description">Formatea fechas y horas de forma elegante sin concatenaciones manuales usando Intl.DateTimeFormat.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">🌍</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Intl.DateTimeFormat</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>new Intl.DateTimeFormat('es-CO', {
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🌍</div>
+                        <h3 class="academy-example-title">Intl.DateTimeFormat</h3>
+                        <pre class="academy-example-code"><code>new Intl.DateTimeFormat('es-CO', {
   dateStyle: 'full',
   timeStyle: 'short'
 }).format(new Date());</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Adapta nombres de días, meses y zonas horarias automáticamente.</p>
+                        <p class="academy-example-note">Adapta nombres de días, meses y zonas horarias automáticamente.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">⏱️</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Date.now() para Tiempos</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const inicio = Date.now();
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">⏱️</div>
+                        <h3 class="academy-example-title">Date.now() para Tiempos</h3>
+                        <pre class="academy-example-code"><code>const inicio = Date.now();
 // ... proceso
 const ms = Date.now() - inicio;</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Retorna milisegundos numéricos sin instanciar un objeto Date completo.</p>
+                        <p class="academy-example-note">Retorna milisegundos numéricos sin instanciar un objeto Date completo.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>getFullYear() -> año (2026)
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>getFullYear() -> año (2026)
 getMonth() -> 0..11 (sumar +1)
 getDay() -> 0..6 (0 = Domingo)</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Usa String(n).padStart(2, '0') para formatear relojes.</p>
+                        <p class="academy-example-note">Usa String(n).padStart(2, '0') para formatear relojes.</p>
                     </div>
                 </div>
             </div>
