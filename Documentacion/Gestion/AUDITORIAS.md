@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CONSOLIDACION-BASE — Inventario y contrato
+
+Rol: IA ejecutora (ChatGPT). Base `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`; CI #851 y Pages #617 aprobadas. Árbol recursivo sin truncamiento: 1124 archivos, 492 HTML, 49 CSS, 220 JS/CJS/MJS. Detectado `NODE` excluido por `scripts/check-links.cjs`; se añade inventario diagnóstico separado que incluye todos los archivos. Se publica contrato y plan sin modificar contenido educativo. La revisión por archivo, la ejecución de CI de la rama y la clasificación de dependencias siguen pendientes. Evidencia: [inventario](INVENTARIO_INFRAESTRUCTURA.md) y [mapa](MAPA_DEPENDENCIAS.md).
+
 ## H-20261204-STRUCT-AUDIT-126MOD — Auditoría estructural de 126 módulos, CSS/JS locales, selectores y anchos (revisión `fdefd72c` / `b5f29115`)
 
 - **Rol:** `IA auditora` (Antigravity).

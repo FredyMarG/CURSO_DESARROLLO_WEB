@@ -98,3 +98,21 @@ jobs:
             ${{ runner.temp }}/homologacion-browser-report.json
             ${{ runner.temp }}/js-browser-report.json
           if-no-files-found: warn
+
+  # Inventario diagnóstico independiente: incluye todo el árbol Git, también NODE.
+  infrastructure-inventory:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inventario y dependencias estáticas
+        run: node scripts/audit-infrastructure.cjs "${{ runner.temp }}/infrastructure-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infrastructure-report
+          path: ${{ runner.temp }}/infrastructure-report.json
+          if-no-files-found: error

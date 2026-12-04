@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Consolidación definitiva de infraestructura
+
+- [x] Registrar línea base y crear rama de trabajo.
+- [x] Inventariar 1124 archivos del árbol Git sin truncamiento.
+- [x] Publicar contrato, matriz preliminar, mapa de familias y plan.
+- [ ] Ejecutar inventario automatizado y clasificar referencias y estilos por archivo.
+- [ ] Contrastar referencias visuales y cerrar contrato con evidencia.
+- [ ] Ejecutar fases 4–10 del [plan de migración](PLAN_MIGRACION.md), sin ampliar V1.0.
+
 ## H-20261204-INFRA-CIERRE — Cierre de infraestructura e inicio de HTML M01
 
 - [x] Registrar `CI #818` (`5.549` comprobaciones de navegador, `0` fallos, `0` errores, `0` recursos faltantes) y corregir contradicciones de alcance en `ESTADO.md`.

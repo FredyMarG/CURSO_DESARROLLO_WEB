@@ -1,5 +1,9 @@
 # AGENTS.md — Normas Permanentes de Colaboración (ChatGPT & Antigravity)
 
+## Alcance vigente de consolidación (autorización del propietario)
+
+Durante esta etapa se trabaja en `consolidacion-plantilla-v1`, con `main` protegida de cambios no validados. Se autoriza homologar los cinco cursos actuales; HTML y Git son las referencias. Se suspende el cierre pedagógico individual y se conserva el estándar V1.0. Las restricciones históricas de rama y exclusión de JS/Node no aplican a esta consolidación autorizada. Consultar [plan](Documentacion/Gestion/PLAN_MIGRACION.md) y [contrato](Documentacion/Gestion/CONTRATO_PLANTILLA.md). No borrar contenido ni introducir frameworks.
+
 ## 1. Propósito del repositorio
 `CURSO_DESARROLLO_WEB` (`https://github.com/FredyMarG/CURSO_DESARROLLO_WEB`) es una academia personal de aprendizaje autodidacta.
 La prioridad absoluta es la comprensión técnica, la progresión pedagógica (`Fundamentos` → `Intermedio` → `Avanzado`) y la capacidad de reconstruir cada proyecto sin depender de una IA.

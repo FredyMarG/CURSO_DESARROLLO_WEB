@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Alcance vigente — consolidación estructural V1.0
+
+Rama de trabajo `consolidacion-plantilla-v1` desde `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`; CI #851 y Pages #617 aprobadas en la base. El cierre pedagógico individual se suspende por instrucción del propietario. La infraestructura no está cerrada: las auditorías posteriores demostraron diferencias. Ver [plan](PLAN_MIGRACION.md), [contrato](CONTRATO_PLANTILLA.md) e [inventario](INVENTARIO_INFRAESTRUCTURA.md). El estado local del propietario no se puede verificar desde GitHub.
+
 ## Estado vigente — Pages completo (5 tecnologías) y HTML Fundamentos cerrado (2026-12-04)
 
 Base verificada `b1cda6a`: `CI #821` (`browser`, `frontend ubuntu`, `frontend windows`) y despliegue `#587` en `success`. Habilitada la publicación estática de `JAVASCRIPT` y `NODE` en `.github/workflows/pages.yml`. Botones de proyecto validados a `320` y `375` px (`41` px uniformes, `0` desbordamientos, `0` controles sin nombre en `AXTree`). **HTML Fundamentos (Módulos 01–05)** cerrado dentro del alcance V1.0; continúa el cierre progresivo de HTML Intermedio (`06`–`10`) y Avanzado (`11`–`15`). [Evidencia](AUDITORIAS.md#h-20261204-html-fund-pages--cierre-de-html-fundamentos-m01m05-pages-jsnode-y-botones-a-320375-px)
