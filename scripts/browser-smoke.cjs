@@ -324,6 +324,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     page().querySelector('[data-filter="js"]').click();
     input.value='Condiciones y colecciones';
     input.dispatchEvent(new (browser().Event)('input',{bubbles:true}));
+    await waitFor('Búsqueda de laboratorio no redirigida al centro',()=>links().length===1 && linkPath(links()[0]).endsWith('/JAVASCRIPT/Laboratorios/index.html'));
     check('Portal: buscar una práctica dirige al centro',links().some(link=>linkPath(link).endsWith('/JAVASCRIPT/Laboratorios/index.html')) && links().every(link=>!linkPath(link).includes('/Laboratorios/Fundamentos/')));
     input.value='';
     input.dispatchEvent(new (browser().Event)('input',{bubbles:true}));

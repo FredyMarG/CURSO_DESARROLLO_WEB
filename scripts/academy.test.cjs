@@ -482,3 +482,24 @@ test('JavaScript: Fundamentos no depende de CSS local y planificación cumple el
     }
     for(const [name,total] of Object.entries({estudio:24,practicos:24,trabajo:56,casa:8})) assert.equal(plan.reduce((n,day)=>n+day[name],0),total);
 });
+
+
+test('Los centros contienen las prácticas sin perder destinos individuales del registro', () => {
+    const context={window:{}};
+    vm.runInNewContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const registry=context.window.ACADEMY_PORTAL_REGISTRY;
+    const centers=registry.resources.filter(registry.isLaboratoryCenter);
+    assert.equal(centers.length,5);
+    const counts={git:12,html:15,css:3,js:6,node:1};
+    for(const center of centers) {
+        const html=read(path.join(root,center.href));
+        const source=html.match(/<div[^>]*data-academy-lab-index[^>]*>([\s\S]*?)<\/ol>\s*<\/section>\s*<\/div>/)?.[1];
+        assert.ok(source,center.href);
+        const links=[...source.matchAll(/<li>\s*<a href="([^"]+)"/g)].map(m=>m[1]);
+        assert.equal(links.length,counts[center.courseId],center.href);
+        for(const link of links) assert.ok(fs.existsSync(path.resolve(root,path.dirname(center.href),decodeURIComponent(link))),link);
+        for(const child of registry.resources.filter(item=>item.courseId===center.courseId && registry.isLaboratoryChild(item))) {
+            assert.ok(links.some(link=>path.posix.join(path.posix.dirname(center.href),decodeURIComponent(link))===child.href),child.href);
+        }
+    }
+});
