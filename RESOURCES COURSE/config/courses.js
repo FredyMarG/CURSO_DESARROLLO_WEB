@@ -1153,6 +1153,12 @@ const resources = [
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"07. Laboratorio de integración de versiones","tag":"Proyecto Git","desc":"Contrasta avance rápido, merge explícito y squash.","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Contrasta avance rápido, merge explícito y squash.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/documentacion/01-guia-construccion.md"}]}},
 ];
 // Configuración de navegación visible; registra los cursos activos.
+// Familias de tecnologías: la ruta física y la clave de progreso se mantienen.
+const courseFamilies = Object.freeze([
+  Object.freeze({id:'tools', label:'Herramientas', courses:Object.freeze(['git']), roots:Object.freeze(['GIT y GITHUB']), environment:'terminal'}),
+  Object.freeze({id:'frontend', label:'Frontend', courses:Object.freeze(['html','css','js']), roots:Object.freeze(['HTML','CSS','JAVASCRIPT']), environment:'browser'}),
+  Object.freeze({id:'backend', label:'Backend', courses:Object.freeze(['node']), roots:Object.freeze(['NODE']), environment:'node-http'}),
+]);
 const navigation = [
   {
     id: "git", group: "courses", area: "Herramientas y fundamentos", step: "Paso 0",
@@ -1661,7 +1667,7 @@ for (const item of resources) {
     if (item.desc) item.desc = describeModuleReferences(item.courseId,item.desc);
     if (item.exhibition?.description) item.exhibition.description = describeModuleReferences(item.courseId,item.exhibition.description);
 }
-window.ACADEMY_PORTAL_REGISTRY = { moduleReferenceLabel, describeModuleReferences, isLaboratoryCenter, isLaboratoryChild, resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
+window.ACADEMY_PORTAL_REGISTRY = { courseFamilies, moduleReferenceLabel, describeModuleReferences, isLaboratoryCenter, isLaboratoryChild, resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
 })();
 
 // Completa los pictogramas de navegación desde la misma biblioteca local de todos los cursos.

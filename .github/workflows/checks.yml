@@ -88,6 +88,11 @@ jobs:
         run: node scripts/browser-smoke.cjs --js
         env:
           BROWSER_REPORT: ${{ runner.temp }}/js-browser-report.json
+      - name: Compatibilidad histórica Node y simuladores HTTP complementarios
+        if: always()
+        run: node scripts/browser-smoke.cjs --compatibility
+        env:
+          BROWSER_REPORT: ${{ runner.temp }}/compatibility-browser-report.json
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
       - name: Conservar evidencia del navegador
         if: always()
@@ -99,6 +104,7 @@ jobs:
             ${{ runner.temp }}/html-browser-report.json
             ${{ runner.temp }}/homologacion-browser-report.json
             ${{ runner.temp }}/js-browser-report.json
+            ${{ runner.temp }}/compatibility-browser-report.json
           if-no-files-found: warn
 
   # Inventario diagnóstico independiente: incluye todo el árbol Git, también NODE.
@@ -122,6 +128,8 @@ jobs:
       - name: Inventario y dependencias estáticas
         if: always()
         run: node scripts/audit-infrastructure.cjs "${{ runner.temp }}/infrastructure-report.json"
+      - name: Preauditoría de retirada de CSS y archivos duplicados
+        run: node scripts/cleanup-preflight.cjs "${{ runner.temp }}/infrastructure-report.json" "${{ runner.temp }}/cleanup-report.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -129,4 +137,5 @@ jobs:
           path: |
             ${{ runner.temp }}/infrastructure-report.json
             ${{ runner.temp }}/template-contract.json
+            ${{ runner.temp }}/cleanup-report.json
           if-no-files-found: error

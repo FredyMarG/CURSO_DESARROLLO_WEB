@@ -12,7 +12,7 @@ const REFERENCE_BASE = '/referencia/'; // Sirve una revisión completa bajo una 
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
 const htmlChecks = process.argv.includes('--html') ? require('./html-browser-cases.cjs') : null;
-const jsChecks = process.argv.includes('--js') ? require('./js-browser-cases.cjs') : null;
+const jsChecks = process.argv.includes('--compatibility') ? require('./legacy-browser-cases.cjs') : process.argv.includes('--js') ? require('./js-browser-cases.cjs') : null;
 // Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
 const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
 const referenceRoot = process.env.ACADEMY_REFERENCE_ROOT; // Permite comparar cambios que trasladan trabajo entre CSS, HTML y JS.

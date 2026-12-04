@@ -59,7 +59,11 @@ for (const dep of dependencies) if (dep.status === 'tracked') {
     if (!inbound.has(dep.target)) inbound.set(dep.target, new Set());
     inbound.get(dep.target).add(dep.source);
 }
-const familyByRoot = {'GIT y GITHUB':'Herramientas',HTML:'Frontend',CSS:'Frontend',JAVASCRIPT:'Frontend',NODE:'Backend','RESOURCES COURSE':'Infraestructura compartida'};
+const vm = require('node:vm'); // Recupera la clasificación de la configuración que consume el portal.
+const familyContext = vm.createContext({window:{}});
+vm.runInContext(fs.readFileSync(path.join(ROOT,'RESOURCES COURSE/config/courses.js'),'utf8'),familyContext,{timeout:5000});
+const familyByRoot = Object.fromEntries(familyContext.window.ACADEMY_PORTAL_REGISTRY.courseFamilies.flatMap(item=>item.roots.map(root=>[root,item.label])));
+familyByRoot['RESOURCES COURSE'] = 'Infraestructura compartida';
 const family = root => familyByRoot[root] || 'Gestión e infraestructura';
 const shaGroups = new Map(); // Iguales en Git, no necesariamente intercambiables en ejecución.
 const staged = execFileSync('git',['ls-files','--stage','-z'],{cwd:ROOT,maxBuffer:16*1024*1024}).toString('utf8').split('\0').filter(Boolean);
