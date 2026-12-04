@@ -5,6 +5,7 @@
 - Rol: IA auditora y ejecutora. Base `37694c631f22bb56509fba4e2f07760689e684af`.
 - Se verificó en fuente que academy.js monta las barras superior e inferior desde activitySequences; los 10 ejercicios, tres evaluaciones, tres laboratorios y 14 proyectos tienen destinos registrados. La suite anterior probaba los 24 módulos, 14 proyectos, tres correctores y tres laboratorios, pero no todas las transiciones ni los controles de las siete prácticas restantes.
 - Hallazgos: reto Flexbox/Grid sin restauración independiente, selección no anunciada y botones/grupos con clases distintas; animación continua sin pausa. Corrección: reutilizar nav-btn y git-flex-row; restaurar el reto activo; aria-pressed; reproducción voluntaria y pausa, sin CSS de interfaz nuevo.
+- Se detectó adicionalmente que Tarjeta de presentación y Holy Grail, pese a estar registrados como proyectos, quedan fuera del montaje superior por el prefijo histórico de sus rutas. Se corrige la condición del controlador global para usar la sección registrada y se añade comparación geométrica de ambas barras a 375 y 1366 px.
 - Se añadieron pruebas de destinos e iconos superiores, HUD, anterior/siguiente/índice, cuatro ayudas, 42 acciones de exhibición, tres simuladores y controles corregidos. Pendiente de ejecución CI y comparación visual real; no se han eliminado archivos históricos ni alterado el estándar V1.0.
 
 

@@ -522,7 +522,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : (Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? null : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage)); // Usa únicamente destinos registrados.
 
     // Los proyectos CSS registrados conservan sus recursos de demostración y delegan los destinos comunes.
-    if (courseId === "css" && currentRoute.startsWith("Proyectos/") && !document.querySelector("[data-academy-practice-nav]")) {
+    if (courseId === "css" && htmlSection === HTML_HUD_SEQUENCES["Proyectos/"] && !document.querySelector("[data-academy-practice-nav]")) { // Incluye proyectos registrados fuera de Proyectos/.
         const menu = document.querySelector("header .academy-practice-menu"); // Recupera la barra histórica del proyecto.
         if (menu) {
             const common = new Set([repoPrefix + "index.html", ...["index.html", "Documentacion/index.html", "Ejercicios/index.html", "Evaluaciones/index.html", "Laboratorios/index.html", "Proyectos/index.html"].map(route => coursePrefix + route)].map(route => new URL(route, location.href).pathname)); // Distingue rutas comunes de recursos específicos.

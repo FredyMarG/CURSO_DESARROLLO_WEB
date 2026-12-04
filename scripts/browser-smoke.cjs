@@ -549,6 +549,17 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           }
         }
       }
+      // Compara la geometría de las dos barras de actividades reales con HTML.
+      for (const width of [375, 1366]) {
+        frame.style.width = width + 'px';
+        await go('HTML/Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html', doc => !!doc.querySelector('.academy-hud') && !!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+        const upper = snapshot('.academy-practice-menu a');
+        const lower = snapshot('.academy-hud .academy-hud-btn');
+        await go('CSS/Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html', doc => !!doc.querySelector('.academy-hud') && !!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+        check('CSS / HTML: botones superiores a ' + width, JSON.stringify(snapshot('.academy-practice-menu a')) === JSON.stringify(upper));
+        check('CSS / HTML: botones inferiores a ' + width, JSON.stringify(snapshot('.academy-hud .academy-hud-btn')) === JSON.stringify(lower));
+      }
+      frame.style.width = '1366px';
       // Los botones del exhibidor deben ofrecer las tres acciones reales con icono.
       await go('CSS/Proyectos/index.html', doc => doc.querySelectorAll('.academy-project-actions').length === 14);
       const actionGroups = [...page().querySelectorAll('.academy-project-actions')];

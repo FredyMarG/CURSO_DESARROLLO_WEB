@@ -5,7 +5,8 @@
 - [x] Revisar registro central: 10 ejercicios, 3 evaluaciones, 3 laboratorios y 14 proyectos; rutas anteriores, siguientes e índices declarados.
 - [x] Homologar botones del reto Flexbox/Grid, restauración del editor, selección accesible y reproducción/pausa de animaciones.
 - [x] Ampliar la suite de navegador para las 30 actividades, navegación, ayudas, acciones de 14 proyectos y simuladores del centro.
-- [ ] Confirmar ejecución de CI del nuevo commit y comparar iconografía, tamaños y distribución a distintas resoluciones; no declarar cierre visual sin evidencia.
+- [x] Corregir montaje superior para Tarjeta de presentación y Holy Grail: reconocer proyectos mediante el registro, no por prefijo Proyectos/. Añadir comparación geométrica de ambas barras HTML/CSS a 375 y 1366 px.
+- [ ] Confirmar ejecución de CI del nuevo commit y revisar distribución visual; no declarar cierre visual sin evidencia.
 
 
 ## H-20261204-CSS-7PRACTICAS — Auditoría focalizada de CSS
