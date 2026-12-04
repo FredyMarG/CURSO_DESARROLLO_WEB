@@ -7251,6 +7251,7 @@
     }
 
     :is(.hc-field, .academy-field) :is(input, select, textarea):where(&, & *),
+    .academy-card-panel textarea:where(&, & *), /* Incluye notas y resultados de cualquier curso. */
     :is([data-html-quiz], [data-css-quiz]) :is(input[type="text"], textarea):where(&, & *),
     textarea:is([data-html-editor], [data-css-editor]):where(&, & *) {
         width: 100%; /* Ocupa todo el ancho de la columna. */
@@ -12182,6 +12183,18 @@ html:root:root body:is(.git-exercise-ui, .academy-practice-ui, .hc-practice-ui) 
     max-width: var(--academy-content-width); /* Iguala ejercicios, proyectos, laboratorios y evaluaciones. */
     box-sizing: border-box; /* Contabiliza el relleno y los bordes. */
     margin-inline: auto; /* Alinea las tarjetas principales y soluciones. */
+}
+html:root:root body > main.academy-legacy-practice-main {
+    width: 100%; /* Utiliza el ancho disponible sin superar la plantilla común. */
+    max-width: var(--academy-content-width); /* Iguala la geometría de los ejercicios HTML. */
+    margin-inline: auto; /* Centra los paneles históricos. */
+    box-sizing: border-box; /* Incluye bordes y rellenos en la dimensión. */
+}
+html:root:root body > main.academy-legacy-practice-main > :is(.enunciado, .ask, .sol, .solucion, .editor, .academy-practice-header) {
+    width: 100%; /* Alinea los paneles con la cabecera común. */
+    max-width: 100%; /* No conserva límites particulares de los ejercicios históricos. */
+    border-radius: 20px; /* Comparte el radio de la tarjeta global. */
+    box-sizing: border-box; /* Evita desbordamientos. */
 }
 @media (max-width: 700px) {
     html:root {
