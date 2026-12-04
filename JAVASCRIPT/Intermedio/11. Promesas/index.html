@@ -48,11 +48,11 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
             <div class="glass-card"><p>Significa que la operación asíncrona falló. La promesa ahora tiene una <strong>razón de rechazo</strong> (usualmente un objeto de error).</p>
 <div class="callout callout-tip">[!IMPORTANT]</div>
 <div class="callout callout-tip">Una promesa es <strong>inmutable</strong> una vez que cambia de estado (se resuelve o se rechaza). No puede cambiar de <code>fulfilled</code> a <code>rejected</code> ni viceversa.</div>
-<h3 style="color:var(--tech-accent)">🔧 ANATOMÍA DE UNA PROMESA</h3>
+<h3 class="academy-text-accent">🔧 ANATOMÍA DE UNA PROMESA</h3>
 <p>La estructura básica se compone de dos fases:</p>
 <p>1. <strong>La Creación</strong>: Definir la lógica asíncrona.</p>
 <p>2. <strong>El Consumo</strong>: Escuchar el resultado de esa lógica.</p>
-<h3 style="color:var(--tech-accent)">🛠️ CREACIÓN DE UNA PROMESA</h3>
+<h3 class="academy-text-accent">🛠️ CREACIÓN DE UNA PROMESA</h3>
 <p>Para crear una promesa se utiliza el constructor de la clase <code>Promise</code>.</p>
 <pre class="code-block"><code>const miPromesa = new Promise((resolve, reject) =&gt; {
     // Aquí dentro se realiza la tarea asíncrona...
@@ -106,10 +106,10 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
                 <div class="sim-controls">
       <div class="sim-control"><label>Resultado simulado</label><select id="prRes"><option value="ok">resolve() → Fulfilled</option><option value="err">reject() → Rejected</option></select></div>
       <div class="sim-control"><label>Latencia (ms) <span id="prMsVal">400ms</span></label><input type="range" id="prMs" min="100" max="1200" step="100" value="400" /></div>
-      <div class="sim-control"><button type="button" id="prRun" class="preset-btn active" style="width:100%">▶ Lanzar Promesa</button></div>
+      <div class="sim-control"><button type="button" id="prRun" class="preset-btn active academy-control-full">▶ Lanzar Promesa</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

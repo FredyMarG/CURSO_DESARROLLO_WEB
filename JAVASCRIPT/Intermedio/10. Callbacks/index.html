@@ -36,7 +36,7 @@ procesar("Ana", (msg) => console.log(msg));</code></pre></div>
 <div class="callout callout-tip">Una función le dice a otra función: <strong>&quot;Cuando termines tu trabajo, ejecuta esta otra función.&quot;</strong></div>
 <p>Los callbacks fueron la principal herramienta para manejar tareas asíncronas antes de la llegada de las <strong>Promises</strong> y <strong>Async/Await</strong>.</p>
 <p>Aunque actualmente existen alternativas más modernas, comprenderlos sigue siendo indispensable porque son la base de gran parte del funcionamiento interno de JavaScript.</p>
-<h3 style="color:var(--tech-accent)">1. Concepto (Function in Function)</h3></div>
+<h3 class="academy-text-accent">1. Concepto (Function in Function)</h3></div>
         </section>
         <section class="slide" data-slide="5" data-doc-slide="true" data-title="Definición">
             <div class="slide-header">
@@ -64,7 +64,7 @@ function saludar(){
 }
 
 principal(saludar);</code></pre>
-<h3 style="color:var(--tech-accent)">Salida</h3>
+<h3 class="academy-text-accent">Salida</h3>
 <pre class="code-block"><code>Hola</code></pre></div>
         </section>
         <section class="slide" data-slide="7" data-doc-slide="true" data-title="¿Qué está ocurriendo?">
@@ -88,7 +88,7 @@ callback()
 ↓
 
 Hola</code></pre>
-<h3 style="color:var(--tech-accent)">2. Anatomía de un Callback</h3>
+<h3 class="academy-text-accent">2. Anatomía de un Callback</h3>
 <p>Existen dos componentes principales.</p></div>
         </section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
@@ -101,10 +101,10 @@ Hola</code></pre>
                 <div class="sim-controls">
       <div class="sim-control"><label>Modo de ejecución</label><select id="cbMode"><option value="sync">Síncrono (inmediato)</option><option value="async">Asíncrono (setTimeout)</option></select></div>
       <div class="sim-control"><label>Nombre de usuario</label><input type="text" id="cbName" value="Fredy" /></div>
-      <div class="sim-control"><button type="button" id="cbRun" class="preset-btn active" style="width:100%">▶ Ejecutar Callback</button></div>
+      <div class="sim-control"><button type="button" id="cbRun" class="preset-btn active academy-control-full">▶ Ejecutar Callback</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:8px"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

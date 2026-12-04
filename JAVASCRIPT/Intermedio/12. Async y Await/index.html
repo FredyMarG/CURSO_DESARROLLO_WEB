@@ -45,7 +45,7 @@ console.log(hola());</code></pre>
 <p>Aunque retornes un string.</p>
 <p>Internamente JavaScript hace algo parecido a:</p>
 <pre class="code-block"><code>return Promise.resolve(&quot;Hola&quot;);</code></pre>
-<h3 style="color:var(--tech-accent)">¿Qué es await?</h3>
+<h3 class="academy-text-accent">¿Qué es await?</h3>
 <p><code>await</code> significa literalmente</p>
 <div class="callout callout-tip">Espera aquí.</div>
 <p>Solo puede usarse dentro de funciones <code>async</code>.</p>
@@ -61,7 +61,7 @@ async function ejemplo(){
 }</code></pre>
 <p>Salida</p>
 <pre class="code-block"><code>Hola</code></pre>
-<h3 style="color:var(--tech-accent)">¿Cómo funciona internamente?</h3>
+<h3 class="academy-text-accent">¿Cómo funciona internamente?</h3>
 <p>Supongamos</p>
 <pre class="code-block"><code>async function obtenerDatos(){
 
@@ -84,7 +84,7 @@ Cuando llegue
 
 Continuar ejecutando</code></pre>
 <p>Mientras tanto el resto del programa sigue funcionando.</p>
-<h3 style="color:var(--tech-accent)">Ejemplo sencillo</h3>
+<h3 class="academy-text-accent">Ejemplo sencillo</h3>
 <pre class="code-block"><code>function esperar(){
 
     return new Promise(resolve=&gt;{
@@ -131,10 +131,10 @@ const datos = await respuesta.json();</code></pre></div>
             <div class="sim-panel">
                 <div class="sim-controls">
       <div class="sim-control"><label>Escenario de la Promesa</label><select id="aaRes"><option value="ok">Éxito (resolve)</option><option value="err">Error (reject → catch)</option></select></div>
-      <div class="sim-control"><button type="button" id="aaRun" class="preset-btn active" style="width:100%">▶ Ejecutar async()</button></div>
+      <div class="sim-control"><button type="button" id="aaRun" class="preset-btn active academy-control-full">▶ Ejecutar async()</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:8px"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
