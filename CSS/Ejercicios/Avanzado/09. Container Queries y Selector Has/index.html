@@ -77,7 +77,7 @@
         <section class="academy-card-panel">
             <!-- Control deslizante para cambiar el ancho del contenedor -->
             <div class="controls">
-                <label>Ancho del contenedor: <strong id="widthVal">620px</strong></label>
+                <label for="widthRange">Ancho del contenedor: <strong id="widthVal">620px</strong></label>
                 <input type="range" id="widthRange" min="280" max="860" value="620" />
             </div>
 
@@ -94,6 +94,19 @@
                         </label>
                     </div>
                 </article>
+            </div>
+        </section>
+    
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Prueba la tarjeta con un ancho disponible inferior y superior a 480 px. Activa y desactiva la casilla y explica cómo cambia el padre.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Una consulta de contenedor depende del espacio de su contenedor, no directamente del viewport; :has() permite seleccionar un elemento según sus descendientes.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona container-type: inline-size, container-name, @container y el selector que contiene :has().</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>En una ventana suficientemente amplia, fija 400 px y luego 620 px. Observa la disposición. Marca y desmarca la casilla en ambos tamaños; en móvil comprueba el ancho real con DevTools.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Por debajo de 480 px de ancho en línea del contenedor, la tarjeta se apila; desde 480 px cambia a dos columnas. El selector .product-card:has(.fav-check:checked) permite destacar la tarjeta si la casilla interna está marcada. La anchura solicitada por el control puede quedar limitada por max-width: 100%.</p></details>
             </div>
         </section>
     </main>

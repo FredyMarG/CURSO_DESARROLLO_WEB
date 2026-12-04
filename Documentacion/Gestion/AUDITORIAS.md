@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CSS-7PRACTICAS — Revisión estática y corrección focalizada
+
+- Rol: IA auditora y ejecutora. Base: `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`. CI y despliegue de la base: success según GitHub Actions.
+- Alcance: cinco índices principales y diez ejercicios CSS. Los índices usan academy.css; las primeras tres prácticas ya tienen cuatro ayudas, las siete restantes carecían de ese sistema. Se verificó en fuente la diferencia de orden de navegación entre HTML y CSS, códigos Mxx visibles y falta de etiqueta de badgePos, cssInput y widthRange. El reto Flexbox/Grid duplicaba estilos de feedback y entregaba directamente el código en su pista.
+- Corrección: incorporar reto verificable y cuatro ayudas plegables específicas en ejercicios 04–10; mantener CSS de demostración educativa; usar feedback global y etiquetas explícitas; alinear navegación superior de CSS con HTML; sustituir códigos visibles por nombres de temas. No se eliminan archivos históricos sin verificar referencias.
+- Validación: contraste estático de las fuentes y preservación de rutas; ejecución local y comparación visual real no disponibles en este entorno. CI del nuevo commit y comprobación visual, funcional y responsive pendientes. No se declara cerrado el curso ni se amplía V1.0.
+
+
 ## H-20261204-STRUCT-AUDIT-126MOD — Auditoría estructural de 126 módulos, CSS/JS locales, selectores y anchos (revisión `fdefd72c` / `b5f29115`)
 
 - **Rol:** `IA auditora` (Antigravity).

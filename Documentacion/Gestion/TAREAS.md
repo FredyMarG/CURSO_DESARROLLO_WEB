@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-CSS-7PRACTICAS — Auditoría focalizada de CSS
+
+- [x] Incorporar reto y cuatro ayudas progresivas específicas a los ejercicios 04–10, reutilizando academy-card-panel y academy-hints-list.
+- [x] Etiquetar los controles detectados sin nombre, sustituir feedback local del reto Flexbox/Grid por el componente compartido, y alinear orden superior de portada CSS con HTML.
+- [x] Sustituir prerrequisitos Mxx visibles en el índice de ejercicios por nombres de temas.
+- [ ] Ejecutar CI del nuevo commit y validar en navegador las diez prácticas, controles, ayudas, soluciones, iconos y navegación real.
+- [ ] Contrastar visualmente índices, módulos, laboratorios, evaluaciones y proyectos con HTML; clasificar archivos históricos mediante referencias reales antes de eliminar.
+
+
 ## H-20261204-INFRA-CIERRE — Cierre de infraestructura e inicio de HTML M01
 
 - [x] Registrar `CI #818` (`5.549` comprobaciones de navegador, `0` fallos, `0` errores, `0` recursos faltantes) y corregir contradicciones de alcance en `ESTADO.md`.

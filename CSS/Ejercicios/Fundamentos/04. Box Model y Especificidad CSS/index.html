@@ -54,6 +54,19 @@
                 <div id="specWinner" class="academy-feedback" role="status"></div><p>La comparación presupone reglas del mismo origen, importancia y capa; ambas coinciden con el elemento.</p>
             </article>
         </section>
+    
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Predice el ancho exterior con padding de 20 px y 40 px en ambos modelos. Después compara #aviso y .texto, y :where(#aviso) frente a p.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>El ancho declarado no representa necesariamente el ancho de la caja de borde. En especificidad, compara primero ID, luego clase y finalmente tipo.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa box-sizing, el control Padding y Computed de DevTools. En la segunda prueba selecciona los dos selectores indicados.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Selecciona content-box, fija 20 px y luego 40 px; anota el ancho. Repite con border-box. Predice los ganadores antes de cambiar los selectores.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Con content-box: 240 + 2 × 20 + 2 × 6 = 292 px; con 40 px: 332 px. Con border-box: 240 px en ambos casos. #aviso gana a .texto por el ID; p gana a :where(#aviso) porque :where() tiene especificidad cero. Solo se comparan reglas de igual origen, importancia y capa.</p></details>
+            </div>
+        </section>
     </main>
 
     <script>

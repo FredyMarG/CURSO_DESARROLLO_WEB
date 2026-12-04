@@ -42,6 +42,19 @@
                 <div id="ball" class="ball" style="animation: slideBounce 2.2s ease-in-out infinite;">CSS</div>
             </div>
         </section>
+    
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Compara linear, ease-in-out y la curva de rebote. Explica qué cambia y qué permanece igual; comprueba la preferencia de movimiento reducido.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Los fotogramas clave definen estados de la animación; la función temporal modifica cómo se interpola el avance entre ellos.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona animation-timing-function, @keyframes y transform. Usa las herramientas de animación de DevTools.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Alterna las tres curvas sin cambiar la duración. Observa el desplazamiento, la rotación y la aceleración. Activa la emulación de prefers-reduced-motion para comprobar la adaptación.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>linear distribuye el progreso uniformemente; ease-in-out acelera al inicio y desacelera al final de cada intervalo; cubic-bezier(0.68, -0.55, 0.27, 1.55) puede generar sobrepaso. Los fotogramas y la duración de 2,2 s permanecen iguales. En movimiento reducido debe evitarse movimiento continuo innecesario.</p></details>
+            </div>
+        </section>
     </main>
 
     <script>

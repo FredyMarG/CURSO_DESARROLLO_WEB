@@ -14,12 +14,6 @@
         .stage { min-height:210px; background:#04070f; border:1px dashed rgba(56,189,248,.4); border-radius:14px; padding:14px; }
         /* Estilos para .box */
         .box { background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(249,115,22,.22)); border:1px solid rgba(56,189,248,.45); border-radius:10px; padding:14px 18px; font-weight:700; text-align:center; }
-        /* Estilos para .fb */
-        .fb { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.9rem; display:none; }
-        /* Estilos para .fb.ok */
-        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
-        /* Estilos para .fb.err */
-        .fb.err { display:block; background:rgba(248,113,113,.15); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
     </style>
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html" class="academy-practice-ui">
@@ -34,12 +28,12 @@
                     <button type="button" class="btn academy-btn" data-ch="1">Reto 2: Galería CSS Grid</button>
                 </div>
                 <p id="chDesc" style="color:var(--platform-muted, #94a3b8);font-size:.92rem;line-height:1.5;"></p>
-                <textarea rows="8" id="cssInput" spellcheck="false"></textarea>
+                <label for="cssInput">Declaraciones CSS de .contenedor</label><textarea rows="8" id="cssInput" spellcheck="false"></textarea>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <button type="button" class="academy-btn academy-btn-primary" id="runBtn">▶ Aplicar y Verificar</button>
                     <button type="button" class="academy-btn" id="hintBtn">💡 Ver Pista</button>
                 </div>
-                <div id="fb" class="academy-feedback fb" role="status"></div>
+                <div id="fb" class="academy-feedback" role="status"></div>
             </section>
 
             <section class="academy-card-panel">
@@ -51,6 +45,19 @@
                 </div>
             </section>
         </div>
+    
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Completa los dos retos: una barra horizontal con elementos separados y centrados, y una galería de tres columnas iguales con 14 px de separación.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Flexbox distribuye elementos a lo largo de un eje principal; Grid define pistas de columnas.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>En Flexbox usa display, justify-content y align-items. En Grid usa display, grid-template-columns y gap.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Selecciona el primer reto, escribe las tres declaraciones y comprueba. Selecciona el segundo, define tres columnas iguales y ajusta el espacio. Observa también la vista previa.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Reto 1: display: flex; justify-content: space-between; align-items: center; gap: 12px; (gap es opcional en este reto). Reto 2: display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; . El verificador exige las declaraciones del enunciado; comprueba visualmente cualquier alternativa equivalente.</p></details>
+            </div>
+        </section>
     </main>
 
     <script>
@@ -61,13 +68,13 @@
             {
                 desc: "Convierte .contenedor en Flexbox horizontal, separa los 3 bloques en los extremos (space-between) y céntralos verticalmente (align-items: center).",
                 starter: "display: flex;\njustify-content: flex-start;",
-                hint: "display: flex; justify-content: space-between; align-items: center; gap: 12px;",
+                hint: "Distribuye el espacio en el eje principal y centra los bloques en el eje transversal.",
                 check: v => /display\s*:\s*flex/i.test(v) && /justify-content\s*:\s*space-between/i.test(v) && /align-items\s*:\s*center/i.test(v)
             },
             {
                 desc: "Convierte .contenedor en CSS Grid de 3 columnas iguales usando repeat(3, 1fr) y un gap de 14px.",
                 starter: "display: grid;\ngap: 8px;",
-                hint: "display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;",
+                hint: "Define tres pistas de igual fracción y controla la separación entre ellas.",
                 check: v => /display\s*:\s*grid/i.test(v) && /grid-template-columns\s*:\s*repeat\(\s*3\s*,\s*1fr\s*\)/i.test(v) && /gap\s*:\s*14px/i.test(v)
             }
         ];
@@ -87,7 +94,8 @@
             document.getElementById("chDesc").textContent = CHALLENGES[idx].desc;
             input.value = CHALLENGES[idx].starter;
             stage.setAttribute("style", input.value);
-            fb.className = "fb";
+            fb.removeAttribute("data-state");
+            fb.textContent = "";
             document.querySelectorAll("[data-ch]").forEach((b, i) => b.classList.toggle("active", i === idx));
         }
 
@@ -98,12 +106,12 @@
             stage.setAttribute("style", input.value);
             // Referencia o variable de estado local
             const ok = CHALLENGES[cur].check(input.value);
-            fb.className = ok ? "fb ok" : "fb err";
-            fb.textContent = ok ? "✅ ¡Excelente! Maquetación aplicada correctamente." : "❌ Aún falta alguna propiedad requerida. Revisa la pista.";
+            fb.dataset.state = ok ? "ok" : "error";
+            fb.textContent = ok ? "Declaraciones requeridas detectadas. Comprueba también la vista previa." : "Aún falta alguna propiedad requerida. Revisa la pista.";
         };
         // Registra manejador de evento interactivo
         document.getElementById("hintBtn").onclick = () => {
-            fb.className = "fb ok";
+            fb.removeAttribute("data-state");
             fb.textContent = "💡 Pista: " + CHALLENGES[cur].hint;
         };
 

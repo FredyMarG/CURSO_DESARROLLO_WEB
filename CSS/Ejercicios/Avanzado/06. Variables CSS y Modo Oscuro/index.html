@@ -34,6 +34,19 @@
                 <button type="button" class="pv-btn">Botón Principal</button>
             </div>
         </section>
+    
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Alterna el tema de la tarjeta y cambia el color primario. Comprueba que el fondo y texto responden al tema mientras el botón conserva el color elegido.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Las propiedades personalizadas participan en la cascada y pueden redefinirse en un ámbito sin modificar la interfaz de la academia.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Busca --pv-bg, --pv-text, --pv-accent y var() en DevTools. Examina el atributo data-theme del componente.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Activa oscuro, selecciona un color nuevo y vuelve a claro. Inspecciona el valor de las variables y la apariencia del botón en ambos estados.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>En claro: --pv-bg: #f8fafc; --pv-text: #0f172a; en oscuro: --pv-bg: #0f172a; --pv-text: #f8fafc. El color elegido se aplica a --pv-accent en la tarjeta; el botón usa var(--pv-accent) en ambos temas. Verifica además contraste antes de utilizar un color en producción.</p></details>
+            </div>
+        </section>
     </main>
 
     <script>

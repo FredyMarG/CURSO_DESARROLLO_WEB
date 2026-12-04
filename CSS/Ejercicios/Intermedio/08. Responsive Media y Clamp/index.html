@@ -24,7 +24,7 @@
 
         <section class="academy-card-panel">
             <label>Ancho simulado: <strong id="vpW">768px</strong> (<span id="bpName">Tablet</span>)
-                <input id="vpRange" type="range" min="320" max="920" value="768" style="width:100%;margin-top:8px;accent-color:#38bdf8;" />
+                <input id="vpRange" type="range" min="320" max="920" value="768" />
             </label>
             <div class="vp-frame" id="vpFrame" style="width:768px;max-width:100%;">
                 <h2 id="fluidH2" style="margin-bottom:10px;">Título Fluido</h2>
@@ -33,6 +33,19 @@
                     <div class="vp-item">Tarjeta 2</div>
                     <div class="vp-item">Tarjeta 3</div>
                 </div>
+            </div>
+        </section>
+    
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Predice el número de columnas y el tamaño del título para anchos simulados de 320, 768 y 920 px. Comprueba los límites de la tipografía.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un punto de ruptura cambia la distribución cuando el ancho cruza un límite. Una función acotada impide que el tamaño del texto crezca sin control.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa el control de ancho y observa la vista previa. Relaciona las condiciones con @media; clamp() se estudia en profundidad en Variables y funciones CSS.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Desplaza el control a 320, 768 y 920 px. Anota columnas y tamaño calculado. Compara el resultado con el mínimo de 18 px y máximo de 34 px del simulador.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>320 px: 1 columna y 18 px; 768 px: 2 columnas y 28 px; 920 px: 3 columnas y 33 px. La simulación usa redondeo de ancho × 0,036 y límites 18–34 px. Una implementación CSS análoga utiliza clamp(18px, 3.6vw, 34px) y media queries de 640 y 860 px; no es idéntica al redondeo del simulador. El control simula un viewport, no cambia el viewport real.</p></details>
             </div>
         </section>
     </main>
