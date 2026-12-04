@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Protección inicial de la plantilla
+
+- [x] Obtener inventario ejecutado (#854): 1130 archivos y 157 entradas de catálogo versionadas.
+- [x] Incorporar detector estático de regresiones estructurales y pruebas unitarias.
+- [ ] Validar la nueva CI, revisar las 94 referencias pendientes y clasificar la deuda por vista.
+- [ ] Migrar la primera familia de proyectos con estilos estructurales locales y reducir el baseline por lote.
+
 ## Consolidación definitiva de infraestructura
 
 - [x] Registrar línea base y crear rama de trabajo.

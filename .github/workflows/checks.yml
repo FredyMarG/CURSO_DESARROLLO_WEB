@@ -106,13 +106,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Pruebas del contrato estructural
+        run: node --test scripts/template-contract.test.cjs
+      - name: Impedir nuevas dependencias estructurales
+        run: node scripts/check-template-contract.cjs "${{ runner.temp }}/template-contract.json"
       - name: Inventario y dependencias estáticas
+        if: always()
         run: node scripts/audit-infrastructure.cjs "${{ runner.temp }}/infrastructure-report.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: infrastructure-report
-          path: ${{ runner.temp }}/infrastructure-report.json
+          path: |
+            ${{ runner.temp }}/infrastructure-report.json
+            ${{ runner.temp }}/template-contract.json
           if-no-files-found: error

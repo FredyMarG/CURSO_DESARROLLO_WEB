@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Consolidación — inventario ejecutado y contrato en CI
+
+CI #854: trabajo de inventario aprobado, 1130 archivos, 5514 referencias, 94 por clasificar, 157 entradas de catálogo, ninguna ausente. Se añade barrera inicial de regresiones en la rama de consolidación. La infraestructura continúa abierta; la comprobación visual y la clasificación de estilos quedan pendientes.
+
 ## Alcance vigente — consolidación estructural V1.0
 
 Rama de trabajo `consolidacion-plantilla-v1` desde `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`; CI #851 y Pages #617 aprobadas en la base. El cierre pedagógico individual se suspende por instrucción del propietario. La infraestructura no está cerrada: las auditorías posteriores demostraron diferencias. Ver [plan](PLAN_MIGRACION.md), [contrato](CONTRATO_PLANTILLA.md) e [inventario](INVENTARIO_INFRAESTRUCTURA.md). El estado local del propietario no se puede verificar desde GitHub.
