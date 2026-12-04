@@ -1,10 +1,17 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Estado vigente — Cierre de infraestructura compartida e inicio de cierre pedagógico de HTML (2026-12-04)
+
+Base verificada `c1dfb3c1ff200fb717d4ea17186b2993873cbd33`: `CI #818` aprobada (`5.549` comprobaciones de navegador superadas, `0` fallos, `0` errores de navegador y `0` recursos locales faltantes) y despliegue `#584` exitoso.
+
+- **Infraestructura compartida (`RESOURCES COURSE/`):** cerrada y homologada en las cinco tecnologías (`HTML`, `GIT y GITHUB`, `CSS`, `JAVASCRIPT`, `NODE`), incluyendo el componente global de acciones de proyecto (`Abrir práctica`, `Rúbrica`, `Guía` con iconos SVG sólidos locales; `200/200` enlaces verificados) y la confirmación de que los cuatro HUD antiguos de CSS no conservan archivos ni referencias activas.
+- **Alcance vigente:** `GIT y GITHUB` permanece cerrado dentro del alcance V1.0 salvo regresiones demostradas; se inicia el cierre pedagógico integral de `HTML` desde su Módulo 01 aplicando el mismo procedimiento utilizado en Git y GitHub. Los cursos `CSS`, `JAVASCRIPT` y `NODE` ya cuentan con material publicado en el repositorio para su auditoría progresiva posterior.
+
 ## Cierre de hallazgos QA-01 a QA-07 y homologación de acciones (2026-12-04)
 
 Sobre `e87c38f`, se corrigieron los `7` hallazgos de `H-20261204-QA-5TECH` (`QA-01`–`QA-07`) y las expectativas obsoletas de emojis en `git-browser-cases.cjs` y `html-browser-cases.cjs` tras la migración a iconos SVG. Se creó el componente global de acciones de proyecto con SVG locales (`Abrir práctica`, `Rúbrica`, `Guía`), se añadieron `30` rúbricas y `26` guías específicas para CSS, JS y Node, y aprobaron todas las suites locales (`check-links`, `validate-catalog`, `check-frontend-syntax`, `74/74` unitarias, `69/69` laboratorios y Chrome `--git`, `--html`, `--js`). [Evidencia](AUDITORIAS.md#h-20261204-qa-5tech-cierre--resolución-integral-de-qa-01-a-qa-07-y-fallo-de-navegación-ci)
 
-## Alcance vigente — HTML y CSS en paralelo (2026-12-03)
+## Alcance vigente — HTML y CSS en paralelo (2026-12-03, histórico)
 
 El propietario autoriza el perfeccionamiento simultáneo de HTML y CSS; Git permanece cerrado pedagógicamente salvo regresiones. Primero se garantiza la numeración, los niveles, las evaluaciones y las transiciones. CSS aún no tiene archivos publicados en main a la fecha de esta comprobación; su incorporación y activación dependen de la auditoría de las carpetas reales. No iniciar JavaScript ni Node.js. Las restricciones anteriores sobre trabajo paralelo en CSS quedan sustituidas por esta autorización, sin cambiar el orden de estudio HTML → CSS.
 

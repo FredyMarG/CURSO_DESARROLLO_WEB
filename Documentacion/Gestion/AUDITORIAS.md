@@ -1,5 +1,20 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-HTML-M01 — Revisión pedagógica integral de HTML Módulo 01
+
+**Rol:** IA auditora y ejecutora. **Base:** `c1dfb3c` + cierre de infraestructura compartida.
+
+- **Cobertura contrastada:** [01-introduccion-desarrollo-web.md](../../HTML/Documentacion/apuntes/01-introduccion-desarrollo-web.md), [01-introduccion-al-desarrollo-web/index.html](../../HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html) (`9/9` láminas, mini-laboratorio sandbox, quiz de `4` preguntas), [01-primera-pagina-y-devtools/index.html](../../HTML/Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html) (`6` comprobaciones DOM, ayudas en `4` niveles), [01-lab-entorno-vscode-y-live-server/index.html](../../HTML/Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html) (VS Code, Live Server, Network `200`/`304`/`404` vs `file://`) y pregunta 1 de `HTML/Evaluaciones/fundamentos.html`.
+- **Conformidad:** Git Bash como terminal única en preparación local (`mkdir -p ~/practicas-html/mi-primer-sitio`), sin requisitos de módulos posteriores, sin códigos internos expuestos al estudiante, accesibilidad verificada en Chrome AX y `html-labs.test.cjs` (`18/18` incluyendo subpruebas).
+- **Dictamen:** **HTML Módulo 01 cerrado dentro del alcance V1.0**, listo para continuar con HTML Módulo 02.
+
+## H-20261204-INFRA-CIERRE — Cierre de infraestructura compartida, enlaces de proyectos y CI #818
+
+**Rol:** IA ejecutora y auditora. **Base:** `c1dfb3c1ff200fb717d4ea17186b2993873cbd33` (`CI #818` completada con éxito: `5.549` comprobaciones de navegador superadas, `0` fallos, `0` errores de navegador y `0` recursos locales faltantes; despliegue `#584` exitoso).
+
+- **Rúbricas y guías de proyectos:** incorporados los enlaces visibles `Rúbrica` (`rubrica.json`) en las cuatro fichas de `HTML/Proyectos/index.html` y `RESOURCES COURSE/config/courses.js`, eliminados códigos internos (`M01–M05`, `M06–M10`, `M11–M14`, `M01–M15`) de las descripciones, enriquecidas las `26` guías `01-guia-construccion.md` de CSS, JavaScript y Node.js con sus archivos reales y comandos de ejecución, y verificados `200/200` enlaces dinámicos de proyecto en Chrome (`0` rotos) entre las cinco tecnologías.
+- **Limpieza de HUD antiguos de CSS (`H-20261203-CSS-CATALOGO`):** verificado el repositorio completo (`*hud*` y referencias en `CSS/**/*.html`): `0` archivos y `0` referencias activas restantes; los cuatro HUD antiguos ya habían sido consolidados en `RESOURCES COURSE/js/academy.js`.
+
 ## H-20261204-QA-5TECH-CIERRE — Resolución integral de QA-01 a QA-07 y fallo de navegación CI
 
 **Rol:** IA ejecutora. **Base:** `e87c38f` (`main`).

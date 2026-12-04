@@ -1097,7 +1097,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Sitio multipágina semántico de presentación personal con navegación, textos y listas.",
     href: "HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/index.html",
-    exhibition: {"level":"fundamentos","label":"Fundamentos","description":"Sitio multipágina semántico con textos, listas y navegación relativa (nivel Fundamentos).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Fundamentos/01-sitio-informativo-personal"},{"label":"HTML puro","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
+    exhibition: {"level":"fundamentos","label":"Fundamentos","description":"Sitio multipágina semántico con textos, listas y navegación relativa (nivel Fundamentos).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Fundamentos/01-sitio-informativo-personal"},{"label":"HTML puro","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/solucion/index.html"},{"label":"📋 Rúbrica","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/rubrica.json"},{"label":"📚 Guía","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "html",
@@ -1107,7 +1107,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Portal con galería, audio/vídeo accesibles, tablas de horarios y formulario nativo.",
     href: "HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
-    exhibition: {"level":"intermedio","label":"Intermedio","description":"Galería, audio/vídeo accesibles, tablas de horarios y formulario nativo (nivel Intermedio).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Intermedio/02-portal-academico-multimedia-y-formularios"},{"label":"HTML puro","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
+    exhibition: {"level":"intermedio","label":"Intermedio","description":"Galería, audio/vídeo accesibles, tablas de horarios y formulario nativo (nivel Intermedio).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Intermedio/02-portal-academico-multimedia-y-formularios"},{"label":"HTML puro","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/solucion/index.html"},{"label":"📋 Rúbrica","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/rubrica.json"},{"label":"📚 Guía","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "html",
@@ -1117,7 +1117,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Portal optimizado con acordeones nativos, WCAG AA, Open Graph e imágenes responsivas.",
     href: "HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html",
-    exhibition: {"level":"avanzado","label":"Avanzado","description":"Interacción nativa, auditoría WCAG, Open Graph e imágenes responsivas (nivel Avanzado).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/03-portal-documental-accesible-y-seo"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
+    exhibition: {"level":"avanzado","label":"Avanzado","description":"Interacción nativa, auditoría WCAG, Open Graph e imágenes responsivas (nivel Avanzado).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/03-portal-documental-accesible-y-seo"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/solucion/index.html"},{"label":"📋 Rúbrica","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/rubrica.json"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "html",
@@ -1127,7 +1127,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Sitio web multipágina completo en HTML puro, validado y listo para el futuro curso CSS.",
     href: "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
-    exhibition: {"level":"avanzado","label":"Integrador Final","description":"Sitio multipágina completo en HTML puro, validado y preparado para el curso CSS3.","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
+    exhibition: {"level":"avanzado","label":"Integrador Final","description":"Sitio multipágina completo en HTML puro, validado y preparado para el curso CSS3.","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/index.html"},{"label":"📋 Rúbrica","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/rubrica.json"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":6,"title":"04B. Interpretación de estados","tag":"Git · Fundamentos","desc":"Predice y reproduce estados combinados.","href":"GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html"},
   {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7,"title":"04C. Construcción de commits atómicos","tag":"Git · Fundamentos","desc":"Separa modificaciones según su propósito.","href":"GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html"},

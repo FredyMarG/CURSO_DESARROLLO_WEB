@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-INFRA-CIERRE — Cierre de infraestructura e inicio de HTML M01
+
+- [x] Registrar `CI #818` (`5.549` comprobaciones de navegador, `0` fallos, `0` errores, `0` recursos faltantes) y corregir contradicciones de alcance en `ESTADO.md`.
+- [x] Incorporar acceso visible a `Rúbrica` en los `4` proyectos de `HTML/Proyectos/index.html` y `courses.js`, enriquecer `26` guías de proyectos con archivos reales y verificar `200/200` enlaces dinámicos.
+- [x] Confirmar ausencia total de archivos y referencias a los cuatro HUD antiguos de CSS (`H-20261203-CSS-CATALOGO` cerrado).
+- [x] Completar cierre pedagógico integral de HTML Módulo 01 (`01-introduccion-al-desarrollo-web`).
+- [ ] Continuar cierre pedagógico de HTML desde el Módulo 02 (`02-sintaxis-y-estructura-html`).
+
 ## H-20261204-QA-5TECH — Cierre de hallazgos QA-01 a QA-07 y pruebas CI
 
 - [x] `QA-01`: corregir desbordamiento móvil (`320`–`390` px), identidad verde Node.js y gestión estática sin `404` ni simulación en `NODE/Proyectos/Tareas/public/`.
