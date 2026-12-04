@@ -1,5 +1,64 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-STRUCT-AUDIT-126MOD — Auditoría estructural de 126 módulos, CSS/JS locales, selectores y anchos (revisión `fdefd72c` / `b5f29115`)
+
+- **Rol:** `IA auditora` (Antigravity).
+- **Alcance:** Verificación de la corrección de **Service Workers** (`b5f29115`) extendida a los **126 módulos registrados** de las 5 tecnologías (`HTML`, `GIT y GITHUB`, `CSS`, `JAVASCRIPT`, `NODE`), más auditoría estática y visual de CSS locales, bloques `<style>`, atributos `style="..."`, selectores particulares en `RESOURCES COURSE/css/academy.css`, condicionales por curso en `RESOURCES COURSE/js/academy.js`, duplicados/colores fijos y contenedores con ancho restringido.
+- **Referencias oficiales:** `HTML` y `GIT y GITHUB`. Se preservan las demostraciones educativas y no se amplía el Estándar Maestro V1.0.
+
+### 1. Verificación de Service Workers y los 126 módulos (`1366×900`)
+- **`JAVASCRIPT/Avanzado/24. Service Workers/index.html`:** `shellW: 1220`, `hasQuiz: true`, `quizW: 1173`, `parentW: 1220` (**96 %** del contenedor), `taBg: rgb(5, 8, 17)`. Corrección confirmada.
+- **Cobertura completa (126 módulos):**
+  - Autoevaluaciones con ancho parcial (`<90%` del contenedor padre): **0**.
+  - Contenedores de módulo estrechos (`<1150px` a `1366px`): **0**.
+
+### 2. Verificación en las 8 resoluciones (`320`, `375`, `390`, `768`, `1024`, `1280`, `1366`, `1920` px)
+- Muestreo en `JAVASCRIPT/Proyectos/Calculator Pro/index.html`, `JAVASCRIPT/Proyectos/Notes Workspace/index.html`, `NODE/Proyectos/Tareas/public/index.html`, `CSS/Fundamentos/01. Inicio/index.html` y `JAVASCRIPT/Avanzado/01. Modo Estricto/index.html`: **0 px de desbordamiento horizontal (`overflow <= 0`)** en las 8 resoluciones.
+- Se mantienen abiertos para corrección los **8 desbordamientos móviles** (`320`–`390` px) y **21 `<textarea>` con fondo blanco** detallados en `H-20261204-VISUAL-COMPARE-5TECH-ALL`.
+
+### 3. Estilos CSS locales (`48` archivos fuera de `RESOURCES COURSE/`)
+- **`CSS` (`29` archivos):**
+  - Módulos/prácticas (`15`): `CSS/Fundamentos/01. Inicio/style.css`, `02. Colores/style.css`, `03. medidas/style.css`, `04. width y heigth/style.css`, `05. padding y margin/style.css`, `06. Box Sizing/style.css`, `07. Bordes/style.css`, `08. Fondo y gradiente/style.css`, `09. Propiedades de texto/fonts.css`, `09. Propiedades de texto/style.css`, `10. sombras/style.css`, `11. Ejercicios/Tarjeta de presentacion/style.css`, `CSS/Intermedio/01. selectores/style.css`, `03. Display/style.css`, `06. Flexbox/07. Layout/style.css`.
+  - Proyectos CSS (`14`): `CSS/Proyectos/ACCORDION MENU/DIVS/style.css`, `ACCORDION MENU/SUMMARY-DETAILS/style.css`, `ADMIN DASHBOARD/style.css`, `CHATBOX/style.css`, `DESIGN SYSTEM STUDIO/style.css`, `FLIPPER CARD/style.css`, `MAGAZINE EDITORIAL/style.css`, `ONE VIEW PAGE/style.css`, `PRICING CARDS/style.css`, `SIDEBAR MENU/style.css`, `WEB PAGE/fonts.css`, `WEB PAGE/style.css`, `WEB PAGE ANIMATIONS/fonts.css`, `WEB PAGE ANIMATIONS/style.css`.
+- **`JAVASCRIPT` (`18` archivos):**
+  - Ejercicios Avanzados (`9`): `JAVASCRIPT/Ejercicios/Avanzado/{Drag & Drop File Reader, Galeria Dinamica, IndexedDB, Intersection Objects Lazyload, Local Storage, Reloj, Texturizador, Uso de Cookies, Web Paint}/style.css`.
+  - Prácticas Intermedio (`4`): `JAVASCRIPT/Intermedio/16. Ajax/Ajax {Editor,Htdocs}/style.css`, `JAVASCRIPT/Intermedio/18. Libreria Axios/{Axios Editor,Axios-Fetch-Htdocs}/style.css`.
+  - Proyectos (`5`): `JAVASCRIPT/Proyectos/{Buscador de Peliculas, Finanzas APP, Mini Ecommerce, Quiz Tecnico, Tablero Kanban}/style.css`.
+- **`NODE` (`1` archivo):** `NODE/Proyectos/Tareas/public/styles.css`.
+- **Nota:** `HTML` y `GIT y GITHUB` tienen `0` archivos `.css` locales propios.
+
+### 4. Bloques `<style>` dentro de archivos HTML (`20` bloques)
+- **`CSS` (`9` bloques — demostraciones/ejercicios educativos salvo modal):**
+  - Demostraciones educativas (`8`): `CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html:11`, `07. Transiciones y Keyframes/index.html:11`, `09. Container Queries y Selector Has/index.html:18`, `CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html:11`, `CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html:12`, `05. Position y Z-Index/index.html:11`, `08. Responsive Media y Clamp/index.html:11`, `CSS/Intermedio/10. Responsive Design/09. Holi Grail/holigrail.html:9`.
+  - Demo modal independiente (`1`): `CSS/Intermedio/14. Ejercicios/Ventana Modal/modal.html:12` (`max-width: 640px`, `max-width: 440px`).
+- **`JAVASCRIPT` (`11` bloques — sobrescriben interfaz de academia y restringen ancho):**
+  - Todos en `JAVASCRIPT/Proyectos/*/index.html:11` (salvo `Offline Productivity PWA/index.html:12`): `Algorithm Visualizer` (`max-width:980px`), `Appointment Scheduler` (`max-width:960px`), `Calculator Pro` (`max-width:820px`), `Data Analytics Studio` (`max-width:960px`), `GitHub Profile Explorer` (`max-width:960px`), `Inventory Manager` (`max-width:960px`), `Notes Workspace` (`max-width:1040px`), `Object-Oriented RPG` (`max-width:860px`), `Offline Productivity PWA` (`max-width:900px`), `Spreadsheet Lite` (`max-width:900px`), `Student Manager` (`max-width:960px`).
+  - Redefinen `* { box-sizing:border-box; }`, `body { background:#070a13; ... }`, `.shell`, `.card`, `.btn`, `input, textarea` en lugar de usar las clases compartidas de `academy.css`.
+
+### 5. Atributos `style="..."` que alteran interfaz vs demostraciones educativas
+- **`CSS` (`4`):** `CSS/Fundamentos/02. Colores/index.html:64,65,69,70` (demostración educativa de colores; conservar).
+- **`JAVASCRIPT` (`54` ocurrencias):** mezcla de estilos de interfaz de academia en línea (p. ej. `JAVASCRIPT/Avanzado/01. Modo Estricto/index.html:718,852,854-876,889` con `background`, `color: #38bdf8`, `color: #94a3b8`, `grid-template-columns` fijos) y cadenas HTML de ejemplo dentro de `data-code` / `<textarea id="labEditor">` (p. ej. `:926,937`, `02. Operador Ternario:974,982`, `03. Funciones Flecha:1081,1089`, `04. Prototipos:1073,1082`).
+- **`NODE` (`8` ocurrencias en 4 archivos):**
+  - `NODE/16. AutenticacionJWT/index.html` y `NODE/Avanzado/16. AutenticacionJWT/index.html`: párrafos/tarjetas de academia (`L76,105,121`) + código de laboratorio en `data-code` / `<textarea>` (`L211,222` y `L209,220`).
+  - `NODE/17. DespliegueProduccion/index.html` (`L209,223`) y `NODE/Avanzado/17. DespliegueProduccion/index.html` (`L207,221`): código de laboratorio en `data-code` / `<textarea>`.
+
+### 6. Selectores particulares, duplicados, dimensiones y colores fijos en `RESOURCES COURSE/css/academy.css`
+- **Selectores específicos por tecnología (`450` líneas):**
+  - `js`: **`338`** líneas (`[data-tech="js"] .academy-js-simulator ...` desde `L12572`, `body[data-tech="js"] .academy-js-module-content ...` desde `L14177`, incluyendo dimensiones particulares como `.glow-1 { width: 550px }`, `.glow-2 { width: 600px }`, `padding`, `margin-bottom`).
+  - `git`: **`104`** líneas (`:where([data-git-module])`, `body[data-tech="git"]`, `body.git-course-page`, `[data-git-lesson]`, desde `L319`, `L6124`, `L8395`, `L10207`, `L10662`, `L10825`–`L10901`).
+  - `html`: **`4`** líneas; `css`: **`3`** líneas; `node`: **`1`** línea.
+- **Dimensiones/layout acoplados a tecnología:** **`32`** líneas con `width`/`padding`/`margin`/`grid-template` bajo `data-tech=` o `data-git-`.
+- **Bloques CSS duplicados (`>=80` caracteres de declaración idéntica):** **`90`** pares (p. ej. `body:where(&, & *)` en `L968 == L1330 == L1522`, `.btn:where(&, & *)` en `L1024 == L1386 == L1578`, `.hero-badge:where(&, & *)` en `L1048 == L1415 == L1601`, `:root:where(&, & *)` en `L1506 == L1679`).
+- **Colores hexadecimales fijos fuera de `:root` / `body[data-tech=]`:** **`530`** líneas con colores hex literales sin `var(--...)`.
+
+### 7. Condicionales por curso en `RESOURCES COURSE/js/academy.js` (`20` puntos relevantes)
+- **`L598`:** `if (["html","js"].includes(body.dataset.tech) && !currentRoute.startsWith("Proyectos/") || body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/"))` — solo `html`, `js` y `git` (Laboratorios) reciben el botón `Índice de proyectos` en el HUD inferior; `css` y `node` quedan excluidos.
+- **`L1027-1028`:** `const htmlDrawer = document.body.dataset.tech === "html"; if (htmlDrawer) drawer.inert = true;` — solo `html` aplica `inert` al cajón cerrado para sacar controles ocultos del foco de teclado.
+- **`L1551`:** `if (tech === 'html' || tech === 'css')` — solo `html` y `css` inyectan el botón `Índice de diapositivas` y `<dialog class="jr-slide-index">` en `.jr-slide-bar`; `js` y `node` carecen de ese control cuando usan esa vista.
+- **Otros condicionales de enrutamiento/tema/progreso:** `L348`, `L393`, `L395`, `L493`, `L500`, `L502`, `L520`, `L1385`, `L1387`, `L1803`, `L1805`, `L1848`, `L1959` (`tech === 'node' && decoded.includes('Tareas/public/')`), `L2040`, `L2551`, `L2554`, `L3122`.
+
+---
+
 ## H-20261204-VISUAL-COMPARE-5TECH-ALL — Auditoría completa de las 339 rutas registradas (5 tecnologías)
 
 **Rol:** IA auditora. **Base:** `d9182490` (incluye `b5f363df` con `CI #841` `completed / success` y `Despliegue #607` `completed / success`, además de `f8ad60b7`, `b3bb4739`, `c656d9c5` y `d9182490`). **Referencias:** HTML (`55` rutas) y Git y GitHub (`85` rutas). **Cobertura total:** `339` rutas `.html` (`55` HTML, `85` Git, `57` CSS, `116` JS, `26` Node) inspeccionadas en Chrome headless en las **`8` resoluciones (`320`, `375`, `390`, `768`, `1024`, `1366`, `1440`, `1920` px; `2.712` comprobaciones de viewport)**, con `0` errores `404` y `0` excepciones de consola.
