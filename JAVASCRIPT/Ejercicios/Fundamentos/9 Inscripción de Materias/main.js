@@ -34,120 +34,55 @@ const materias = {
 }
 
 
-/**
- * 3. FUNCIÓN PRINCIPAL: solucion(e)
- * Maneja el evento de 'submit', procesa los datos y actualiza la visualización.
- * @param {Event} e - Objeto del evento de envío del formulario.
- */
-function solucion(e) {
-    e.preventDefault(); // Detiene la recarga automática de la página para procesar con JS.
-
-    // Activamos la visibilidad del contenedor de solución.
-    sol.style.display = "block"
-
-    let alumno = nombre.value.trim(); // Captura el nombre y elimina espacios innecesarios.
-    let materia = mat.value;         // Captura la materia seleccionada.
-
-    // VALIDACIÓN 1: Campos vacíos.
-    if (alumno === "" || materia === "") {
-        resultado.innerHTML = "🚨 Por favor, completa todos los campos."
-        before.innerHTML = ""
-        after.innerHTML = ""
-        before.style.display = "none"
-        after.style.display = "none"
-        resultado.className = "resultado error"
-        return; // Detiene la ejecución si hay campos vacíos.
-    }
-
-    let alumnos = materias[materia]; // Referencia al array específico de la materia elegida.
-
-    // RENDERIZADO DEL ESTADO INICIAL (BEFORE)
-    before.innerHTML = `
-        <p>📘 Antes (${alumnos.length} alumnos):</p>
-        <ul>
-            ${
-                alumnos.map(a => `<li>👤 ${a}</li>`).join("")
-                // alumnos.map recorre el array y transforma cada alumno en un <li>
-                // join("") une todos los elementos en un solo string para renderizar HTML correctamente
-            }
-        </ul>
-    `
-
-    // VALIDACIÓN 2: Límite de cupo (Máximo 20 alumnos).
-    if (alumnos.length >= 20) {
-        resultado.innerHTML = `❌ Lo siento <b>${alumno}</b>, cupo lleno en <b>${materia}</b>`
-        before.innerHTML = `
-            <p>📘 Antes (${alumnos.length} alumnos):</p>
-            <ul>
-                ${
-                    alumnos.map(a => `<li>👤 ${a}</li>`).join("")
-                    // alumnos.map recorre el array y transforma cada alumno en un <li>
-                    // join("") une todos los elementos en un solo string para renderizar HTML correctamente
-                }
-            </ul>
-        `
-        after.innerHTML = ""
-        after.style.display = "none"
-        resultado.className = "resultado error"
-        
-        setTimeout(() => {
-            form.reset(); // Resetea el formulario tras un breve retardo.
-        }, 1000)
-        return
-    }
-
-    // VALIDACIÓN 3: Alumno ya inscrito (Evita duplicados).
-    if (alumnos.includes(alumno)) {
-        resultado.innerHTML = `⚠️ <b>${alumno.replace(/\b\w/g, l => l.toUpperCase())}</b> ya está inscrito en <b>${materia.replace(/\b\w/g, l => l.toUpperCase())}</b>`
-        before.innerHTML = `
-            <p>📘 ${alumnos.length} alumnos:</p>
-            <ul>
-                ${
-                    alumnos.map(a => `<li ${a === alumno ? 'style="color:#2563eb;font-weight:bold; font-size-16px;"' : ''}>👤 ${a.replace(/\b\w/g, l => l.toUpperCase())}</li>`).join("")
-                }
-            </ul>
-        `
-        resultado.className = "resultado warning"
-        after.innerHTML = ""
-        after.style.display = "none"
-        
-        setTimeout(() => {
-            form.reset();
-        }, 1000)
-        return
-    }
-
-    // PROCESO DE INSCRIPCIÓN: Agregamos al alumno al array correspondiente.
-    alumnos.push(alumno);
-
-    // RENDERIZADO DEL ESTADO FINAL (AFTER)
-    after.innerHTML = `
-        <p>📘 Después (${alumnos.length} alumnos):</p>
-        <ul>
-            ${
-                alumnos.map(a => 
-                    `<li ${a === alumno ? 'style="color:green;font-weight:bold; font-size:16px;"' : ''}>
-                        👤 ${a.replace(/\b\w/g, l => l.toUpperCase())}
-                    </li>`
-                ).join("")
-            }
-        </ul>
-    `
-
-    // ACTUALIZACIÓN VISUAL DE ÉXITO
-    resultado.className = "resultado success"
-    resultado.innerHTML = `✅ <b>${alumno.replace(/\b\w/g, l => l.toUpperCase())}</b> fue inscrito en <b>${materia.replace(/\b\w/g, l => l.toUpperCase())}</b>`
-    after.style.display = "block"
-    before.style.display = "block"
-    
-    setTimeout(() => {
-        form.reset();
-    }, 1000)
+// Representa una lista con nodos de texto; los nombres nunca se interpretan como HTML.
+function mostrarLista(panel, titulo, alumnos, destacado = "") {
+    const encabezado = document.createElement("p"); // Crea el título del estado.
+    encabezado.textContent = titulo + " (" + alumnos.length + " alumnos):"; // Muestra el número de inscritos.
+    const lista = document.createElement("ul"); // Crea una lista semántica.
+    alumnos.forEach(alumno => { // Recorre la colección de estudiantes.
+        const item = document.createElement("li"); // Crea un elemento por estudiante.
+        item.textContent = alumno; // Inserta el nombre como texto seguro.
+        if (alumno === destacado) item.classList.add("alumno-destacado"); // Identifica al estudiante actual.
+        lista.appendChild(item); // Añade la fila a la lista.
+    });
+    panel.replaceChildren(encabezado, lista); // Sustituye el estado anterior sin concatenar HTML.
+    panel.style.display = "block"; // Hace visible el panel actualizado.
 }
 
+function avisar(estado, mensaje) {
+    resultado.className = "resultado " + estado; // Aplica un estado visual semántico.
+    resultado.textContent = mensaje; // Muestra el mensaje de forma segura.
+}
 
-/**
- * 4. INICIALIZACIÓN
- * Agregamos el "escuchador de eventos" al formulario.
- */
-form.addEventListener("submit", solucion);
+function solucion(e) {
+    e.preventDefault(); // Evita la recarga del formulario.
+    sol.style.display = "block"; // Presenta la respuesta.
+    const alumno = nombre.value.trim(); // Lee el nombre sin espacios exteriores.
+    const materia = mat.value; // Lee la clave seleccionada.
+    before.replaceChildren(); // Limpia el panel inicial.
+    after.replaceChildren(); // Limpia el resultado anterior.
+    before.style.display = after.style.display = "none"; // Oculta ambos hasta tener datos.
+    if (!alumno || !Object.hasOwn(materias, materia)) { // Valida que los campos y la materia sean válidos.
+        avisar("error", "Completa todos los campos."); // Informa el problema.
+        return;
+    }
+    const alumnos = materias[materia]; // Obtiene la lista de la materia.
+    const etiqueta = mat.options[mat.selectedIndex].textContent.trim(); // Usa el nombre legible de la materia.
+    const normalizar = valor => valor.trim().normalize("NFC").toLocaleLowerCase("es"); // Compara sin distinguir mayúsculas.
+    const existente = alumnos.find(a => normalizar(a) === normalizar(alumno)); // Busca duplicados.
+    mostrarLista(before, "Antes", alumnos, existente); // Conserva el estado previo.
+    if (existente) { // Impide la segunda inscripción del mismo estudiante.
+        avisar("warning", alumno + " ya está inscrito en " + etiqueta + ".");
+        return;
+    }
+    if (alumnos.length >= 20) { // Comprueba el límite definido en el enunciado.
+        avisar("error", "Cupo lleno en " + etiqueta + ".");
+        return;
+    }
+    alumnos.push(alumno); // Registra el estudiante solo si cumple las reglas.
+    mostrarLista(after, "Después", alumnos, alumno); // Presenta el estado posterior.
+    avisar("success", alumno + " fue inscrito en " + etiqueta + "."); // Confirma la inscripción.
+    form.reset(); // Deja listo el formulario para otro estudiante.
+}
+
+form.addEventListener("submit", solucion); // Conecta la interacción del usuario.

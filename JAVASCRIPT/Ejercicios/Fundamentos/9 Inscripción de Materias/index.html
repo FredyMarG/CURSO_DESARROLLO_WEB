@@ -8,14 +8,13 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui js-basic-practice">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>09. Inscripción de Materias | JS Junior</title>
@@ -59,7 +58,7 @@
 
             <label for="materia">Materia que desea inscribir:</label>
             <select id="materia" name="materia">
-                <option selected disabled>Seleccione una opción</option>
+                <option value="" selected disabled>Seleccione una opción</option>
                 <option value="matematicas">Matemáticas</option>
                 <option value="fisica">Física</option>
                 <option value="quimica">Química</option>
@@ -82,7 +81,7 @@
 
     <div class="sol" id="main-sol">
         <h2>Resultado</h2>
-        <div id="resultado"></div>
+        <div id="resultado" role="status"></div>
         <div class="before" id="before"></div>
         <div class="after" id="after"></div>
     </div>

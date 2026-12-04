@@ -15533,3 +15533,32 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .sol tbody tr:nth-child(even):where(&, & *) { background: rgba(255,255,255,.04); /* Facilita seguir filas. */ }
     .sol :is(ul,ol):where(&, & *) { padding-inline-start: 24px; /* Mantiene listas visibles. */ }
 }
+
+/* Formularios, resultados y planificación de Fundamentos: amplía la ficha compartida. */
+:where([data-academy-view~="js-basic-practice"]) {
+    .ask h2:where(&, & *) { color: var(--tech-accent); /* Jerarquía del bloque de práctica. */ }
+    .ask p:where(&, & *) { color: #cbd5e1; /* Texto secundario. */ }
+    .ask form:where(&, & *) { display: grid; /* Ordena los campos. */ gap: 12px; /* Separación uniforme. */ text-align: left; /* Etiquetas alineadas. */ }
+    .ask select:where(&, & *) { width: 100%; /* Campo adaptable. */ padding: 12px; /* Área cómoda. */ border: 1px solid var(--tech-accent-border); /* Borde tecnológico. */ border-radius: 10px; /* Radio común. */ background: #0b1120; /* Superficie oscura. */ color: #f8fafc; /* Texto legible. */ font: inherit; /* Fuente común. */ }
+    .ask a.btn:where(&, & *) { display: inline-block; /* Acción de navegación. */ margin-top: 12px; /* Separa del enunciado. */ text-decoration: none; /* Enlace con apariencia de botón. */ }
+    .sol :is(.resultado.success,.resultado.warning,.resultado.error,.resultado.info,.before,.after):where(&, & *) {
+        padding: 16px; /* Área del mensaje. */ margin-block: 12px; /* Separación. */ border: 1px solid var(--tech-accent-border); /* Contorno común. */ border-radius: 12px; /* Radio compartido. */ overflow-wrap: anywhere; /* Nombres extensos. */
+    }
+    .sol .resultado.success:where(&, & *) { color: #86efac; /* Éxito. */ border-left: 4px solid #34d399; /* Estado visible. */ }
+    .sol .resultado.warning:where(&, & *) { color: #fde68a; /* Aviso. */ border-left: 4px solid #fbbf24; /* Estado visible. */ }
+    .sol .resultado.error:where(&, & *) { color: #fda4af; /* Error. */ border-left: 4px solid #fb7185; /* Estado visible. */ }
+    .sol .alumno-destacado:where(&, & *) { font-weight: 700; /* Destaca al estudiante. */ color: var(--tech-accent); /* Acento activo. */ }
+    .sol :is(.label,.fila):where(&, & *) { display: grid; /* Alinea datos de calificación. */ grid-template-columns: minmax(90px,1.2fr) repeat(3,minmax(65px,1fr)) minmax(100px,1fr); /* Cinco columnas. */ gap: 10px; /* Separación. */ align-items: center; /* Centrado vertical. */ padding: 12px; /* Área de lectura. */ border-bottom: 1px solid var(--tech-accent-border); /* Divide filas. */ }
+    .sol .fila input:where(&, & *) { min-width: 0; /* Ajuste de columna. */ width: 100%; /* Ocupa su celda. */ padding: 8px; /* Área de edición. */ background: #0b1120; /* Fondo oscuro. */ color: #f8fafc; /* Contraste. */ border: 1px solid var(--tech-accent-border); /* Borde. */ border-radius: 8px; /* Radio común. */ }
+    .sol .fila.aprobado:where(&, & *) { border-left: 4px solid #34d399; /* Marca aprobación. */ color: #86efac; /* Estado legible. */ }
+    .sol .fila.reprobado:where(&, & *) { border-left: 4px solid #fb7185; /* Marca reprobación. */ color: #fda4af; /* Estado legible. */ }
+    .sol :is(.week,.dia):where(&, & *) { padding: 16px; /* Área de planificación. */ margin-block: 12px; /* Separa bloques. */ border: 1px solid var(--tech-accent-border); /* Contorno. */ border-radius: 12px; /* Radio común. */ background: #0b1120; /* Superficie secundaria. */ }
+    .sol .week summary:where(&, & *) { color: var(--tech-accent); /* Encabezado temático. */ cursor: pointer; /* Elemento expandible. */ font-weight: 600; /* Jerarquía. */ }
+    .sol .dia.green:where(&, & *) { border-left: 4px solid #34d399; /* Identificación visual. */ }
+    .sol .dia.orange:where(&, & *) { border-left: 4px solid #fb923c; /* Identificación visual. */ }
+    .sol .dia.red:where(&, & *) { border-left: 4px solid #fb7185; /* Identificación visual. */ }
+    @media(max-width: 700px) {
+        .sol .label:where(&, & *) { display: none; /* Los campos conservan nombre accesible. */ }
+        .sol .fila:where(&, & *) { grid-template-columns: 1fr; /* Apila los campos sin desbordar. */ }
+    }
+}

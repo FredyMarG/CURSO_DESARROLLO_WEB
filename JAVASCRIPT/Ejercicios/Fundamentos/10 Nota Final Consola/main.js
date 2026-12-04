@@ -67,9 +67,9 @@ Object.entries(materias).forEach(([nombre, data]) => {
 
     fila.innerHTML = `
         <span class="main-span">📘<span class="nombre">${nombre}</span></span>
-        <input type="number" step="0.01" min="0" max="100" placeholder="Asistencia (0% - 100%)">
-        <input type="number" step="0.01" min="0" max="10" placeholder="Promedio (0 - 10)">
-        <input type="number" step="1" min="0" max="4" placeholder="Trabajos (0 - 4)">
+        <input type="number" step="0.01" min="0" max="100" aria-label="Asistencia de ${nombre} (0 a 100)" placeholder="0–100">
+        <input type="number" step="0.01" min="0" max="10" aria-label="Promedio de ${nombre} (0 a 10)" placeholder="0–10">
+        <input type="number" step="1" min="0" max="4" aria-label="Trabajos de ${nombre} (0 a 4)" placeholder="0–4">
         <span class="estado"></span>
     `;
 
@@ -99,9 +99,9 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * Lee los inputs, valida datos y actualiza el estado global y la UI
      */
     function actualizar() {
-        let asistencias = limitarDecimales(inputs[0].value, 2);
-        let promedio = limitarDecimales(inputs[1].value, 2);
-        let trabajos = soloEnteros(inputs[2].value);
+        let asistencias = Math.max(0, Math.min(100, limitarDecimales(inputs[0].value, 2))); // Limita el porcentaje.
+        let promedio = Math.max(0, Math.min(10, limitarDecimales(inputs[1].value, 2))); // Respeta la escala.
+        let trabajos = Math.max(0, Math.min(4, soloEnteros(inputs[2].value))); // Respeta el número de trabajos.
 
         // Reflejar cambios de validación en la UI
         inputs[0].value = asistencias;
