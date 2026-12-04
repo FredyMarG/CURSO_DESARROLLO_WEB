@@ -503,3 +503,14 @@ test('Los centros contienen las prácticas sin perder destinos individuales del 
         }
     }
 });
+
+
+test('Los módulos se referencian por nombre y nivel y Node usa el itinerario compartido',()=> {
+    const context={window:{}};
+    vm.runInNewContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const registry=context.window.ACADEMY_PORTAL_REGISTRY;
+    assert.equal(registry.moduleReferenceLabel('css',8),'Flujo y Display (Intermedio)');
+    assert.equal(registry.moduleReferenceLabel('js',8),'Operador ternario (Fundamentos)');
+    assert.match(registry.describeModuleReferences('js','M06–M12'),/Condicionales \(Fundamentos\) a Funciones \(Fundamentos\)/);
+    for(const section of Object.values(registry.activitySequences.node)) for(const item of section.items) assert.ok(fs.existsSync(path.join(root,'NODE',item.route)),item.route);
+});

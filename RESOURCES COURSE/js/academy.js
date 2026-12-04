@@ -305,7 +305,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const routes = []; // Almacena destinos en orden de lectura.
             if (previous) routes.push([coursePrefix + previous, '⬅ Anterior']); // Omite el extremo inicial.
             routes.push([repoPrefix + 'index.html', '🏠 Portal principal'], [coursePrefix + 'index.html', '📚 Portal del curso'], [coursePrefix + documentation, '📘 Documentación'], [coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'], [coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios']); // Orden aprobado.
-            if (document.body.dataset.tech === 'js') routes.push([coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Completa los accesos del curso JS.
+            if (['js','node'].includes(document.body.dataset.tech)) routes.push([coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Completa los accesos del curso JS.
             if (following) routes.push([coursePrefix + following, 'Siguiente ➡']); // Omite el extremo final.
             menu.classList.add('academy-practice-menu'); // Mantiene el contenedor común.
             for (const [href, label] of routes) { // Recorre los destinos declarados.
@@ -407,7 +407,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         "Proyectos/": currentCourse?.projects
     };
     const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [] };
-    const htmlSection = ["html","css","js"].includes(body.dataset.tech)
+    const htmlSection = ["html","css","js","node"].includes(body.dataset.tech)
         ? (currentCourse?.projects?.items?.some(item => item.route === currentRoute) ? HTML_HUD_SEQUENCES["Proyectos/"] : currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
         : (body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/") ? gitLaboratories : null);
 
@@ -1649,7 +1649,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         }
         const nav = header.querySelector('[data-academy-lab-nav]'); // Localiza la navegación creada.
         if (!nav) return; // Conserva la compatibilidad con portadas incompletas.
-        const routes = [['../../index.html', '🏠 Portal principal'], ['../index.html', '📚 Portal del curso'], ['../Documentacion/index.html', '📘 Documentación'], ['../Ejercicios/index.html', '🧩 Ejercicios'], ['../Laboratorios/index.html', '🧪 Laboratorios']]; // Orden universal y rutas offline.
+        const routes = [['../../index.html', '🏠 Portal principal'], ['../index.html', '📚 Portal del curso'], ['../Documentacion/index.html', '📘 Documentación'], ['../Ejercicios/index.html', '🧩 Ejercicios'], ['../Evaluaciones/index.html', 'Evaluaciones'], ['../Laboratorios/index.html', '🧪 Laboratorios'], ['../Proyectos/index.html', 'Proyectos']]; // Orden universal y rutas offline.
         nav.className = 'academy-pill-nav'; // Aplica el componente de navegación compartido.
         nav.setAttribute('aria-label', 'Navegación del curso'); // Nombra la región accesible.
         for (const [href, label] of routes) { // Recorre los destinos en orden.

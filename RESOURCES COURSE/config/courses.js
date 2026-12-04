@@ -71,6 +71,7 @@ const resources = [
   {"courseId":"js","icons":["js.svg"],"cat":"proyectos","title":"Exhibición de proyectos JavaScript","tag":"Proyectos JS","desc":"Proyectos integradores por nivel.","href":"JAVASCRIPT/Proyectos/index.html","kind":"exhibition"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Node.js — Índice del curso","tag":"Índice","desc":"Ruta de aprendizaje y recursos por nivel.","href":"NODE/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Centro de Laboratorios Node.js","tag":"Laboratorios","desc":"Práctica guiada de entorno y CLI en terminal y archivos locales.","href":"NODE/Laboratorios/index.html"},
+  {"courseId":"node","icons":["node.svg"],"cat":"proyectos","title":"Exhibición de proyectos Node.js","tag":"Proyectos","desc":"Proyecto integrador publicado.","href":"NODE/Proyectos/index.html","kind":"exhibition"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"01. Introducción","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/01. Introduccion/index.html","kind":"module","studyOrder":1,"docFile":"INTRODUCCION.md","docTitle":"01. Introducción","progressKey":"NODE/Fundamentos/01. Introduccion/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"02. Fundamentos","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/02. Fundamentos/index.html","kind":"module","studyOrder":2,"docFile":"FUNDAMENTOS.md","docTitle":"02. Fundamentos","progressKey":"NODE/Fundamentos/02. Fundamentos/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"03. Instalación","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/03. Instalacion/index.html","kind":"module","studyOrder":3,"docFile":"INSTALACION.md","docTitle":"03. Instalación","progressKey":"NODE/Fundamentos/03. Instalacion/index.html"},
@@ -1371,6 +1372,18 @@ activitySequences.js = {
     projects: { indexRoute:'Proyectos/index.html', indexLabel:'Índice de proyectos', items:jsEntries('proyectos') },
     laboratories: { indexRoute:'Laboratorios/index.html', indexLabel:'Índice de laboratorios', items:resources.filter(item => item.courseId === 'js' && item.href.startsWith('JAVASCRIPT/Laboratorios/') && item.studyOrder && item.href.endsWith('/index.html')).sort((a,b)=>a.studyOrder-b.studyOrder).map(item=>({route:item.href.slice('JAVASCRIPT/'.length),label:item.title,icon:'ui-lab.svg'})) }
 };
+// Los recursos reales de Node.js participan en la navegación común.
+activitySequences.node = {
+    activities: {indexRoute:'Ejercicios/index.html',indexLabel:'Índice de ejercicios',items:[
+        {route:'Ejercicios/Fundamentos/01-primer-programa/index.html',label:'Primer programa · Fundamentos',icon:'node.svg'},
+        {route:'Evaluaciones/fundamentos.html',label:'Evaluación de Fundamentos',icon:'ui-clipboard.svg'},
+        {route:'Evaluaciones/intermedio.html',label:'Evaluación de Intermedio',icon:'ui-clipboard.svg'},
+        {route:'Evaluaciones/avanzado.html',label:'Evaluación de Avanzado',icon:'ui-clipboard.svg'}
+    ]},
+    laboratories: {indexRoute:'Laboratorios/index.html',indexLabel:'Índice de laboratorios',items:[
+        {route:'Laboratorios/Fundamentos/01-entorno-y-cli/index.html',label:'Entorno y terminal · Fundamentos',icon:'ui-lab.svg'}
+    ]}
+};
 // Equivalencias históricas para restaurar avances sin perder datos.
 const legacyRoutes = { git: {
         '01. Introduccion y Configuracion/index.html': 'Fundamentos/01-introduccion-y-configuracion/index.html',
@@ -1623,5 +1636,72 @@ function isLaboratoryCenter(item) {
 function isLaboratoryChild(item) {
     return /(?:^|\/)Laboratorios\//i.test(item.href || '') && !isLaboratoryCenter(item); // Incluye fichas y subíndices.
 }
-window.ACADEMY_PORTAL_REGISTRY = { isLaboratoryCenter, isLaboratoryChild, resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
+// Resuelve referencias pedagógicas por nombre y nivel, sin modificar identificadores internos.
+function moduleReferenceLabel(courseId, number) {
+    const module = resources.find(item => item.courseId === courseId && item.kind === 'module' && Number.parseInt(item.title,10) === Number(number));
+    return module ? module.title.replace(/^\d+\.\s*/, '') + ' (' + module.tag + ')' : null;
+}
+function describeModuleReferences(courseId, text) {
+    return text.replace(/\bM(\d{2})(?:[–-]M?(\d{2}))?\b/g, (original,first,last) => {
+        const start = moduleReferenceLabel(courseId,first);
+        const end = last ? moduleReferenceLabel(courseId,last) : null;
+        return start && (!last || end) ? (last ? start + ' a ' + end : start) : original;
+    });
+}
+// El catálogo público muestra nombres y niveles, manteniendo rutas y claves.
+for (const item of resources) {
+    if (item.desc) item.desc = describeModuleReferences(item.courseId,item.desc);
+    if (item.exhibition?.description) item.exhibition.description = describeModuleReferences(item.courseId,item.exhibition.description);
+}
+window.ACADEMY_PORTAL_REGISTRY = { moduleReferenceLabel, describeModuleReferences, isLaboratoryCenter, isLaboratoryChild, resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
+})();
+
+// Completa los pictogramas de navegación desde la misma biblioteca local de todos los cursos.
+(() => {
+    if (typeof document === 'undefined' || typeof window.addEventListener !== 'function') return;
+    const script = document.currentScript;
+    if (!script?.src) return;
+    const root = new URL('../../',script.src); // Resuelve rutas incluso al estudiar sin conexión.
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const mount = () => {
+        const tech = document.body?.dataset.courseId || document.body?.dataset.tech;
+        const brand = navigation.find(item=>item.id===tech)?.icons?.[0]; // Marca oficial del curso.
+        const selectors = '.academy-pill-nav a, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-module-dock a, .academy-hud a, .topbar .git-flex-row a.btn';
+        for (const link of document.querySelectorAll(selectors)) {
+            if (link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')) continue; // No duplica iconos ya homologados.
+            const text = link.textContent.trim();
+            const label = normalize(text);
+            let icon;
+            if (/anterior/.test(label)) icon='ui-left.svg';
+            else if (/siguiente|continuar|comenzar/.test(label)) icon='ui-right.svg';
+            else if (/portal principal|^portal$/.test(label)) icon='ui-home.svg';
+            else if (/portal del curso|portal (git|html|css|javascript|node)|indice del curso|^curso /.test(label)) icon=brand;
+            else if (/documentacion|apuntes|guia/.test(label)) icon='ui-book.svg';
+            else if (/laboratorio/.test(label)) icon='ui-lab.svg';
+            else if (/evaluacion|ejercicio/.test(label)) icon='ui-clipboard.svg';
+            else if (/proyecto|exhibicion/.test(label)) icon='ui-folder.svg';
+            if (!icon) continue; // No modifica controles de simulación ni enlaces sin función reconocida.
+            const clean = text.replace(/^(?:🏠|📚|📘|🧩|🧪|✅|🚀|📋|⬅️?|←)\s*/u,'').replace(/\s*(?:➡️?|→)$/u,'');
+            link.textContent = clean; // El nombre accesible queda libre de emojis redundantes.
+            if (icon===brand) {
+                const image=document.createElement('img');
+                image.src=new URL('RESOURCES%20COURSE/assets/icons/'+icon,root).href;
+                image.alt=''; image.width=18; image.height=18;
+                image.className='academy-card-icon course-tech-mark';
+                link.prepend(image);
+            } else {
+                const mark=document.createElement('span');
+                mark.className='academy-nav-symbol';
+                mark.setAttribute('aria-hidden','true');
+                mark.style.setProperty('--academy-nav-mask','url("'+new URL('RESOURCES%20COURSE/assets/icons/'+icon,root).href+'")');
+                link.prepend(mark);
+            }
+        }
+        // Sustituye referencias aisladas en textos de navegación y centros, nunca en código o identificadores.
+        for (const node of document.querySelectorAll('[data-academy-lab-index] p, .academy-practice-description, .academy-card-description, .course-module-grid h2, .academy-pill-nav a, .academy-practice-header > a')) {
+            for (const child of node.childNodes) if (child.nodeType===3) child.nodeValue=describeModuleReferences(tech,child.nodeValue);
+        }
+    };
+    document.addEventListener('DOMContentLoaded',()=>queueMicrotask(mount),{once:true});
+    window.addEventListener('load',mount,{once:true}); // Incluye barras montadas por otros controladores.
 })();

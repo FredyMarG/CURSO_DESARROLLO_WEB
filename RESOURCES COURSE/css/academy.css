@@ -15618,3 +15618,16 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
         #solucion .grid-container:where(&, & *) { grid-template-columns: 1fr; /* Apila registros en móvil. */ }
     }
 }
+
+/* Pictogramas de navegación: una silueta local, sin fondo y con el color del texto. */
+html:root body .academy-nav-symbol {
+    display:inline-block; /* Reserva un espacio uniforme. */
+    width:18px; height:18px; flex:0 0 18px; /* Mantiene la proporción y evita compresión. */
+    background-color:currentColor; /* Sigue el color y contraste del botón. */
+    mask:var(--academy-nav-mask) center / contain no-repeat; /* Usa el SVG compartido. */
+    -webkit-mask:var(--academy-nav-mask) center / contain no-repeat; /* Compatibilidad WebKit. */
+}
+html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-practice-menu a,.topbar .git-flex-row a.btn):has(> .academy-nav-symbol) {
+    display:inline-flex; align-items:center; gap:.4em; /* Alinea el texto y el icono. */
+}
+@media(forced-colors:active) { html:root body .academy-nav-symbol { background-color:LinkText; forced-color-adjust:none; } }
