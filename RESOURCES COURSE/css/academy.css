@@ -15300,7 +15300,7 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
 }
 
 /* Las calculadoras educativas comparten una sola composición y el tema tecnológico. */
-:where([data-academy-view~="js-calculator"]) {
+:where([data-academy-view~="js-calculator"], [data-academy-view~="js-basic-practice"]) {
     body:where(&, & *) { 
         color: #f8fafc; /* Conserva el contraste del tema oscuro. */
         font-family: "Outfit", system-ui, sans-serif; /* Fuente local compartida. */
@@ -15515,4 +15515,21 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .grid-layout .metrics:where(&, & *) { display: grid; /* Organiza las lecturas de teclado. */ grid-template-columns: repeat(auto-fit,minmax(min(100%,100px),1fr)); /* Evita desbordar con modificadores. */ gap: .6rem; /* Distancia entre lecturas. */ }
     .grid-layout .metric:where(&, & *) { display: flex; /* Etiqueta sobre valor. */ flex-direction: column; /* Lectura vertical. */ min-width: 0; /* Permite envolver. */ overflow-wrap: anywhere; /* Ajusta códigos largos. */ background: #020617; /* Panel de lectura. */ border: 1px solid var(--tech-accent-border); /* Borde común. */ border-radius: 8px; /* Radio común. */ padding: .65rem; /* Aire. */ }
     .grid-layout .metric strong:where(&, & *) { color: var(--tech-accent); /* Destaca la tecla detectada. */ font-family: ui-monospace,monospace; /* Alinea los valores de código. */ }
+}
+
+/* Fichas de fundamentos: extienden la composición de calculadoras sin duplicar sus tarjetas. */
+:where([data-academy-view~="js-basic-practice"]) {
+    body:where(&, & *) { background: #070a13; /* Superficie común de lectura. */ }
+    :is(.enunciado,.ask,.sol):where(&, & *) { width: min(100%,75rem); /* Ancho común para resultados tabulares. */ }
+    .enunciado :is(ul,ol):where(&, & *) { padding-inline-start: 24px; /* Mantiene las viñetas. */ margin-block: 12px; /* Separa instrucciones. */ }
+    .enunciado p:where(&, & *) { color: #cbd5e1; /* Texto secundario legible. */ line-height: 1.7; /* Lectura cómoda. */ }
+    :is(.enunciado,.ask) .btn:where(&, & *) { padding: 12px 18px; /* Área de pulsación. */ border: 1px solid var(--tech-accent); /* Acento tecnológico. */ border-radius: 10px; /* Control común. */ background: var(--tech-accent); /* Acción principal. */ color: var(--tech-on-accent); /* Contraste. */ font: inherit; /* Fuente local. */ font-weight: 700; /* Jerarquía de acción. */ cursor: pointer; /* Botón interactivo. */ }
+    :is(.enunciado,.ask) .btn:focus-visible:where(&, & *) { outline: 3px solid var(--tech-accent-2); /* Foco visible. */ outline-offset: 3px; /* Separa el foco. */ }
+    .sol.active:where(&, & *) { display: block; /* Conserva la activación del resultado. */ }
+    .sol:where(&, & *) { overflow-x: auto; /* Tablas amplias se desplazan dentro de la tarjeta. */ text-align: left; /* Alinea datos e instrucciones. */ }
+    .sol table:where(&, & *) { width: 100%; /* Aprovecha el panel. */ border-collapse: collapse; /* Une bordes. */ margin-block: 16px; /* Separa tablas. */ color: #f8fafc; /* Texto legible. */ }
+    .sol :is(th,td):where(&, & *) { padding: .75rem; /* Espacio de celda. */ border: 1px solid var(--tech-accent-border); /* Separa columnas. */ overflow-wrap: anywhere; /* Ajusta contenido largo. */ }
+    .sol th:where(&, & *) { background: var(--tech-accent-soft); /* Encabezado temático. */ color: var(--tech-accent-2); /* Destaca etiquetas. */ }
+    .sol tbody tr:nth-child(even):where(&, & *) { background: rgba(255,255,255,.04); /* Facilita seguir filas. */ }
+    .sol :is(ul,ol):where(&, & *) { padding-inline-start: 24px; /* Mantiene listas visibles. */ }
 }

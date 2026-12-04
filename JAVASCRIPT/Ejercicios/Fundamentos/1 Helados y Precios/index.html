@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui js-basic-practice">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -16,7 +16,6 @@
     <meta charset="UTF-8">
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>01. Helados y Precios | JS Junior</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
@@ -47,16 +46,16 @@
             <li>Si hay 2 o mas con el mismo precio, mostrar ámbos.</li>
             <li>Cofla quiere saber cuanto es el vuelto</li>
         </ol>
-        <label for="mostrar" onclick="solucion()">Solucion</label>
+        <button type="button" class="btn" onclick="solucion()" aria-controls="main-sol">Solución</button>
     </div>
     
-    <input type="checkbox" id="mostrar">
-    <div class="sol">
+    
+    <div class="sol" id="main-sol" aria-live="polite">
         <h2>Resultados</h2>
         <ul>
             <li id="roberto">Roberto tiene 3 USD</li>
-            <li id="pedro">Roberto tiene 3 USD</li>
-            <li id="cofla">Roberto tiene 3 USD</li>
+            <li id="pedro">Pedro tiene 3 USD</li>
+            <li id="cofla">Cofla tiene 3 USD</li>
         </ul>
         <div class="result">
             <p id="roberto_helado">Comprate el x helado</p>
