@@ -86,7 +86,7 @@
                 <h2 class="slide-title"><code>const</code> por defecto, <code>let</code> para reasignar, nunca <code>var</code></h2>
             </div>
             <div class="glass-card">
-                <ul class="styled-list" style="margin-bottom:12px;">
+                <ul class="styled-list academy-mb-12">
                     <li><strong><code>var</code> (obsoleto):</strong> tiene alcance de función (ignora bloques <code>if</code> o <code>for</code>), permite redeclaración silenciosa y sufre de <em>hoisting</em> en <code>undefined</code>.</li>
                     <li><strong><code>const</code> y <code>let</code>:</strong> tienen <strong>alcance de bloque</strong> y viven en la <strong>Temporal Dead Zone (TDZ)</strong> hasta ejecutarse su declaración.</li>
                     <li><strong>Regla de <code>const</code>:</strong> impide reasignar el identificador, pero <em>no congela</em> el contenido de objetos o arrays.</li>
@@ -108,7 +108,7 @@ usuario.rol = 'tech-lead'; // ✅ Válido (muta propiedad interna)
                 <h2 class="slide-title">Declaraciones, Arrow Functions y Funciones Puras</h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Tipo</th><th><code>this</code></th><th>Uso ideal en Node.js</th></tr>
                     </thead>
@@ -133,7 +133,7 @@ const calcularIVA = (subtotal, tasa = 0.19) => Number((subtotal * (1 + tasa)).to
                 <h2 class="slide-title"><code>map</code>, <code>filter</code>, <code>find</code>, <code>some</code>, <code>every</code> y <code>reduce</code></h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Método</th><th>Retorna</th><th>¿Muta el original?</th></tr>
                     </thead>
@@ -158,7 +158,7 @@ const total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0);</code><
                 <h2 class="slide-title">Destructuring, <code>...rest</code> / <code>...spread</code>, <code>?.</code> y <code>??</code></h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom:12px;"><code>const config = { host: 'localhost', puerto: 0, db: { motor: 'postgres' } };
+                <pre class="code-block academy-mb-12"><code>const config = { host: 'localhost', puerto: 0, db: { motor: 'postgres' } };
 
 // Destructuring con alias, default y ...rest
 const { host: servidor, timeout = 5000, ...resto } = config;
@@ -182,7 +182,7 @@ const puerto = config.puerto ?? 3000; // ✅ 0 (|| daría 3000 porque 0 es falsy
                 <h2 class="slide-title">Inmutabilidad, <code>structuredClone</code> y Errores Comunes</h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom:12px;"><code>const base = { app: 'API', db: { host: 'localhost' } };
+                <pre class="code-block academy-mb-12"><code>const base = { app: 'API', db: { host: 'localhost' } };
 
 // Copia profunda (Node.js 17+): no comparte referencias anidadas
 const copiaSegura = structuredClone(base);
@@ -205,7 +205,7 @@ const ordenados = [...productos].sort((a, b) => a.precio - b.precio);</code></pr
                 <h2 class="slide-title"><code>async/await</code>, <code>try/catch</code> y <em>Top-Level Await</em></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En Node.js casi todo (leer archivos, consultar bases de datos o llamar APIs) es asíncrono. Con <code>async/await</code> escribes código secuencial fácil de leer, y en ES Modules puedes usar <code>await</code> directo en la raíz del archivo:
                 </p>
                 <pre class="code-block"><code>import { readFile } from 'node:fs/promises';
@@ -228,7 +228,7 @@ async function cargarConfig(ruta) {
                 <h2 class="slide-title"><code>Set</code>, <code>Map</code>, <code>Object.entries()</code> y <code>Object.fromEntries()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     <code>Set</code> elimina duplicados al instante en <code>O(1)</code> promedio, <code>Map</code> admite cualquier tipo de clave, y <code>Object.entries()</code> junto a <code>Object.fromEntries()</code> permiten transformar objetos con <code>map</code> y <code>filter</code> sin mutarlos:
                 </p>
                 <pre class="code-block"><code>const etiquetasUnicas = [...new Set(['node', 'js', 'node'])]; // ['node', 'js']
@@ -247,7 +247,7 @@ const conDescuento = Object.fromEntries(
                 <h2 class="slide-title">Errores Frecuentes en JavaScript Moderno</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Incluso con sintaxis moderna, existen tres descuidos clásicos que rompen aplicaciones en producción:
                 </p>
                 <table class="compare-table">
@@ -268,7 +268,7 @@ const conDescuento = Object.fromEntries(
                 <h2 class="slide-title">Arreglos Sin Mutación: <code>toSorted()</code>, <code>toReversed()</code> y <code>.at(-1)</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En Node.js 20+, ya no necesitas copiar un arreglo antes de ordenarlo o invertirlo: <code>toSorted()</code>, <code>toReversed()</code> y <code>with()</code> devuelven un arreglo nuevo sin alterar el original, y <code>.at(-1)</code> lee el último elemento limpiamente:
                 </p>
                 <pre class="code-block"><code>const notas = [75, 98, 84];
@@ -285,7 +285,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                 <h2 class="slide-title">3 Ejercicios Clave de JavaScript Moderno</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Aplica los operadores y métodos modernos en estos tres escenarios reales de backend:
                 </p>
                 <table class="compare-table">
@@ -319,7 +319,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="jsSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="jsSimStage"></div>
                     <pre class="sim-code" id="jsSimCode"></pre>
                 </div>
             </div>

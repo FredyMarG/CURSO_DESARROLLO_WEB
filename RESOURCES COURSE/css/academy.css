@@ -20274,3 +20274,23 @@ html:root:root body .academy-sim-center {
     justify-content: center; /* Centra en el eje principal. */
 }
 html:root:root body .academy-demo-success { color: #00ff88; /* Conserva el color de salida del ejemplo. */ }
+
+
+/* Utilidades de lectura y presentación de ejemplos, comunes a todas las tecnologías. */
+html:root:root body .academy-leading-160 { line-height: 1.6; /* Mantiene la separación de líneas original. */ }
+html:root:root body .academy-leading-165 { line-height: 1.65; /* Facilita la lectura de párrafos explicativos. */ }
+html:root:root body .academy-leading-170 { line-height: 1.7; /* Conserva el interlineado de ejemplos extensos. */ }
+html:root:root body .academy-mb-10 { margin-bottom: 10px; /* Separa del contenido posterior. */ }
+html:root:root body .academy-mb-12 { margin-bottom: 12px; /* Separa del contenido posterior. */ }
+html:root:root body .academy-mb-14 { margin-bottom: 14px; /* Separa del contenido posterior. */ }
+html:root:root body .academy-mt-10 { margin-top: 10px; /* Separa del contenido anterior. */ }
+html:root:root body .academy-mt-12 { margin-top: 12px; /* Separa del contenido anterior. */ }
+html:root:root body .academy-mt-14 { margin-top: 14px; /* Separa del contenido anterior. */ }
+html:root:root body .academy-mt-16 { margin-top: 16px; /* Separa del contenido anterior. */ }
+html:root:root body .academy-display-flex { display: flex; /* Activa el modelo de caja flexible. */ }
+html:root:root body .academy-gap-12 { gap: 12px; /* Separa resultados contiguos. */ }
+html:root:root body .academy-font-mono { font-family: var(--font-mono); /* Reutiliza la tipografía de código del tema. */ }
+html:root:root body .academy-font-monospace { font-family: monospace; /* Conserva la fuente genérica del ejemplo. */ }
+html:root:root body .academy-text-084 { font-size: .84rem; /* Mantiene el tamaño del resultado de consola. */ }
+html:root:root body .academy-text-085 { font-size: .85rem; /* Mantiene el tamaño del ejemplo de código. */ }
+html:root:root body .academy-p-14 { padding: 14px; /* Conserva el espacio interior del ejemplo. */ }

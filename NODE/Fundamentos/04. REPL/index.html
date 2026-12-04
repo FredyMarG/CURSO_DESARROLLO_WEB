@@ -84,7 +84,7 @@
                 <h2 class="slide-title">¿Qué es REPL? Iniciar y Salir</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     <strong>REPL</strong> significa <strong>Read–Eval–Print–Loop</strong> (Leer–Evaluar–Imprimir–Repetir). Es una consola interactiva integrada en Node.js para probar expresiones JavaScript sin guardar archivos <code>.js</code> y sin necesidad de conexión a Internet.
                 </p>
                 <pre class="code-block"><code># 1. En PowerShell o terminal integrada de VS Code, escribe:
@@ -121,7 +121,7 @@ node
                     </tbody>
                 </table>
             </div>
-            <div class="callout callout-analogy" style="margin-top:16px;">
+            <div class="callout callout-analogy academy-mt-16">
                 <strong>🧮 Analogía:</strong> REPL es como una calculadora de bolsillo o una mesa de pruebas en un taller: pruebas una operación al instante antes de llevarla a un archivo <code>.js</code> del proyecto.
             </div>
         </section>
@@ -146,7 +146,7 @@ const lecciones = [
 ];
 lecciones.filter(l =&gt; l.completada);</code></pre>
             </div>
-            <div class="callout callout-warn" style="margin-top:16px;">
+            <div class="callout callout-warn academy-mt-16">
                 <strong>⚠️ Nota sobre <code>undefined</code>:</strong> Declaraciones como <code>const precio = 12000</code> imprimen <code>undefined</code> porque no retornan un valor; eso es normal y no indica error.
             </div>
         </section>
@@ -158,7 +158,7 @@ lecciones.filter(l =&gt; l.completada);</code></pre>
                 <h2 class="slide-title">Comandos Especiales del REPL</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     Los comandos que comienzan con punto (<code>.</code>) <strong>no son JavaScript</strong>: son órdenes de control del entorno REPL.
                 </p>
                 <table class="compare-table">
@@ -192,7 +192,7 @@ lecciones.filter(l =&gt; l.completada);</code></pre>
                     <li><strong><code>.break</code>:</strong> abandona al instante una entrada multilínea que quedó mal escrita.</li>
                 </ul>
             </div>
-            <div class="glass-card" style="margin-top:16px;">
+            <div class="glass-card academy-mt-16">
                 <pre class="code-block"><code>&gt; function doble(numero) {
 ...   return numero * 2;
 ... }
@@ -253,7 +253,7 @@ await fs.readFile("nota-repl.txt", "utf8") // 'Aprendí REPL'</code></pre>
                 <h2 class="slide-title">Buenas Prácticas y Errores Comunes</h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:14px;">
+                <table class="compare-table academy-mb-14">
                     <thead>
                         <tr><th>Buena práctica</th><th>Error que evita</th></tr>
                     </thead>
@@ -279,7 +279,7 @@ Number('no-es-numero')       // NaN: conversión numérica inválida
                 <h2 class="slide-title">Prototipo de Catálogo (<code>catalogo.js</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     Antes de crear una API REST, probamos la lógica completa (<code>listar</code>, <code>agregar</code>, <code>buscar</code>, <code>inscribir</code>, <code>estadisticas</code> y persistencia JSON) cargando el módulo en el REPL:
                 </p>
                 <pre class="code-block"><code>// En sesión REPL dentro de la carpeta del proyecto:
@@ -319,7 +319,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="nodeReplStage" style="font-family:var(--font-mono);font-size:0.85rem;line-height:1.7;"></div>
+                    <div class="sim-stage academy-font-mono academy-text-085 academy-leading-170" id="nodeReplStage"></div>
                     <pre class="sim-code" id="nodeReplCode"></pre>
                 </div>
             </div>

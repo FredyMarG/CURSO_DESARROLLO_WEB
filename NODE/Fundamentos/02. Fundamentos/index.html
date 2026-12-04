@@ -84,7 +84,7 @@
                 <h2 class="slide-title">Ciclo de una Petición HTTP</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     El <strong>cliente</strong> envía una petición (<strong>Método</strong> + <strong>Ruta</strong> + <strong>Cabeceras</strong> + <strong>Cuerpo</strong> opcional) a <code>localhost:3000</code>, y el <strong>servidor</strong> responde con un <strong>código de estado</strong> (<code>200</code>, <code>404</code>, <code>500</code>), cabeceras (<code>Content-Type</code>) y cuerpo (JSON, HTML o texto).
                 </p>
                 <pre class="code-block"><code>┌──────────────────────────┐       GET /api/bienvenida       ┌──────────────────────────┐
@@ -92,7 +92,7 @@
 │  o PowerShell / Postman  │ ◀────────────────────────────── │  Comprueba método y ruta │
 └──────────────────────────┘    200 OK + JSON / 404 JSON     └──────────────────────────┘</code></pre>
             </div>
-            <div class="callout callout-analogy" style="margin-top:16px;">
+            <div class="callout callout-analogy academy-mt-16">
                 <strong>🍽️ Analogía del restaurante y biblioteca:</strong> El cliente hace el pedido (petición HTTP), el backend verifica las reglas (como el bibliotecario) y la cocina/catálogo entrega el plato o libro con su estado correspondiente.
             </div>
         </section>
@@ -104,10 +104,10 @@
                 <h2 class="slide-title">Node.js, npm, <code>package.json</code> y Windows</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:10px;">
+                <p class="academy-leading-165 academy-mb-10">
                     <strong>npm</strong> administra paquetes y scripts, mientras <code>package.json</code> describe el manifiesto del proyecto. En producción se recomienda usar siempre una versión <strong>LTS</strong>.
                 </p>
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Comando</th><th>Función</th></tr>
                     </thead>
@@ -140,7 +140,7 @@
                 <h2 class="slide-title">Terminal PowerShell, VS Code y <code>process.argv</code></h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Comando PowerShell</th><th>Resultado</th></tr>
                     </thead>
@@ -184,7 +184,7 @@ function saludar(nombre) {
 console.log(presentarCurso(nombreCurso, totalModulos));
 console.log('Node.js:', process.version);
 console.log(saludar('Fredy'));</code></pre>
-                <ul class="styled-list" style="margin-top:12px;">
+                <ul class="styled-list academy-mt-12">
                     <li><code>const</code> declara identificadores que no se reasignarán.</li>
                     <li><code>saludar(nombre)</code> recibe un argumento y devuelve un saludo personalizado.</li>
                     <li>Las comillas invertidas (<code>`...`</code>) permiten interpolar variables con <code>${...}</code>.</li>
@@ -230,7 +230,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                 <h2 class="slide-title">Buenas Prácticas y Errores Comunes</h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Error frecuente</th><th>Causa probable</th><th>Solución</th></tr>
                     </thead>
@@ -287,12 +287,12 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                     <li>Ejecuta <code>node -v</code> y <code>npm -v</code> en tu terminal.</li>
                     <li>Crea <code>hola.js</code> e imprime tu nombre y el módulo que estás estudiando.</li>
                 </ul>
-                <h3 style="margin-top:14px;">⚡ Nivel 2 — Aplicación</h3>
+                <h3 class="academy-mt-14">⚡ Nivel 2 — Aplicación</h3>
                 <ul class="styled-list">
                     <li>Crea una función <code>describirModulo(nombre, numero)</code> que devuelva una frase formateada.</li>
                     <li>Levanta un servidor HTTP en el puerto <code>3001</code> que responda JSON con <code>{"mensaje":"Hola, estudiante"}</code>.</li>
                 </ul>
-                <h3 style="margin-top:14px;">🚀 Nivel 3 — Desafío</h3>
+                <h3 class="academy-mt-14">🚀 Nivel 3 — Desafío</h3>
                 <ul class="styled-list">
                     <li>Implementa rutas <code>/api/saludo</code>, <code>/api/version</code> y <code>404</code> para rutas desconocidas.</li>
                     <li>Lee parámetros de consulta con <code>url.searchParams.get('categoria')</code> en <code>GET /api/cursos?categoria=backend</code>.</li>
@@ -335,7 +335,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="nodeHttpStage" style="display:flex;flex-direction:column;gap:12px;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-12 academy-align-main-center" id="nodeHttpStage"></div>
                     <pre class="sim-code" id="nodeHttpCode"></pre>
                 </div>
             </div>
@@ -350,7 +350,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                 <h2 class="slide-title">Frontend vs Backend y Casos de Uso de Node.js</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Mientras el <strong>Frontend</strong> corre en el navegador del usuario (DOM, CSS, eventos visuales), el <strong>Backend</strong> corre en tu servidor: valida reglas de negocio, consulta bases de datos, protege secretos y responde JSON por HTTP.
                 </p>
                 <table class="compare-table">
@@ -371,7 +371,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                 <h2 class="slide-title">Códigos de Estado HTTP y Cabecera <code>Content-Type</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Toda respuesta de <code>node:http</code> debe indicar qué tipo de contenido envía (<code>Content-Type</code>) y qué resultado obtuvo la petición mediante su código de estado HTTP:
                 </p>
                 <table class="compare-table">

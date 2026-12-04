@@ -84,7 +84,7 @@
                 <h2 class="slide-title">¿Qué es un Módulo y Para Qué Sirve?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Un <strong>módulo</strong> es un archivo o unidad de código que encapsula una responsabilidad y expone funciones, constantes, clases u objetos para reutilizarlos desde otros archivos.
                 </p>
                 <ul class="styled-list">
@@ -94,7 +94,7 @@
                     <li><strong>Beneficios:</strong> organizar proyectos grandes, reutilizar lógica, facilitar pruebas (<code>node --test</code>) y mejorar el mantenimiento.</li>
                 </ul>
             </div>
-            <div class="callout callout-analogy" style="margin-top:16px;">
+            <div class="callout callout-analogy academy-mt-16">
                 <strong>🧱 Analogía LEGO y departamentos:</strong> Cada módulo es una pieza con conexiones definidas (como ventas o contabilidad en una empresa): puedes reemplazar una pieza sin reconstruir toda la aplicación.
             </div>
         </section>
@@ -117,7 +117,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="callout callout-warn" style="margin-top:16px;">
+            <div class="callout callout-warn academy-mt-16">
                 <strong>⚠️ Distinción clave:</strong> «nativo / local / externo» indica el <em>origen</em>. <strong>CommonJS / ESM</strong> indica el <em>sistema de módulos</em>. Son clasificaciones independientes.
             </div>
         </section>
@@ -129,7 +129,7 @@
                 <h2 class="slide-title">CommonJS: <code>module.exports</code> y <code>require()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     En CommonJS (por defecto si <code>package.json</code> usa <code>"type": "commonjs"</code> o en archivos <code>.cjs</code>), cada archivo es un módulo privado hasta que expones valores con <code>module.exports</code> y los consumes en otro archivo con <code>require("./ruta.js")</code>.
                 </p>
                 <pre class="code-block"><code>// 1. Exportar múltiples funciones desde saludo.js
@@ -143,7 +143,7 @@ module.exports = function saludarUno(nombre) { return `Hola, ${nombre}`; };
 // 3. Importar en app.js (desestructuración o valor directo)
 const { saludar, despedir } = require("./saludo.js");
 console.log(saludar("Heidy")); // Hola Heidy</code></pre>
-                <ul class="styled-list" style="margin-top:12px;">
+                <ul class="styled-list academy-mt-12">
                     <li><code>exports.saludar = ...</code> funciona porque apunta al mismo objeto que <code>module.exports</code>.</li>
                     <li><strong>¡Cuidado!</strong> Reasignar <code>exports = { ... }</code> rompe esa referencia y <strong>no</strong> exporta el objeto.</li>
                 </ul>
@@ -157,7 +157,7 @@ console.log(saludar("Heidy")); // Hola Heidy</code></pre>
                 <h2 class="slide-title">ESM: <code>export</code> e <code>import</code> entre Archivos</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     Para usar el estándar moderno <strong>ESM</strong> en archivos <code>.js</code>, configura <code>"type": "module"</code> en <code>package.json</code> (o usa extensión <code>.mjs</code>). Al importar archivos locales en Node.js debes incluir siempre la extensión (<code>.js</code>).
                 </p>
                 <pre class="code-block"><code>// archivo: matematicas.js (exportar funciones, constantes o clases)
@@ -242,7 +242,7 @@ console.log(operaciones.sumar(2, 3));</code></pre>
                 <h2 class="slide-title">Cómo Resuelve Node.js cada Tipo de <code>import</code> / <code>require</code></h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Especificador</th><th>Qué busca Node.js</th><th>Ejemplo</th></tr>
                     </thead>
@@ -265,7 +265,7 @@ console.log(operaciones.sumar(2, 3));</code></pre>
                 <h2 class="slide-title"><code>import()</code> Dinámico, Caché y <code>import.meta.url</code></h2>
             </div>
             <div class="glass-card">
-                <ul class="styled-list" style="margin-bottom:14px;">
+                <ul class="styled-list academy-mb-14">
                     <li><strong>Importación dinámica:</strong> <code>await import("./reportes.mjs")</code> carga un módulo bajo demanda devolviendo una Promesa.</li>
                     <li><strong>Caché de módulos:</strong> Node.js evalúa el módulo una vez y reutiliza su instancia; para estados independientes exporta una <strong>función fábrica</strong>.</li>
                     <li><strong>Ruta del archivo en ESM:</strong> usa <code>fileURLToPath(import.meta.url)</code> y <code>path.dirname()</code> como alternativa portable a <code>__dirname</code>.</li>
@@ -297,7 +297,7 @@ const __dirname = path.dirname(__filename);</code></pre>
                 <h2 class="slide-title">Arquitectura por Capas, Ciclos y Errores Comunes</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     <strong>Separación por capas (Gestor de Cursos):</strong> <code>src/index.js</code> → <code>cli.js</code> (interfaz) → <code>services/</code> (reglas de negocio) → <code>repositories/</code> (<code>node:fs/promises</code> + <code>ENOENT</code>) + <code>utils/</code> (validaciones).
                 </p>
                 <table class="compare-table">
@@ -345,7 +345,7 @@ const __dirname = path.dirname(__filename);</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="nodeModStage" style="display:flex;flex-direction:column;gap:12px;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-12 academy-align-main-center" id="nodeModStage"></div>
                     <pre class="sim-code" id="nodeModCode"></pre>
                 </div>
             </div>

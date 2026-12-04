@@ -95,7 +95,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="callout callout-analogy" style="margin-top:16px;">
+            <div class="callout callout-analogy academy-mt-16">
                 <strong>✅ Regla de oro:</strong> Instala siempre la versión <strong>LTS</strong> (números pares como <code>20.x</code>, <code>22.x</code> o <code>24.x</code>) para evitar incompatibilidades.
             </div>
         </section>
@@ -111,7 +111,7 @@
                     <li><strong>Opción 1 (Instalador oficial):</strong> descarga el <code>.msi</code> LTS desde <code>nodejs.org</code>, deja marcada la casilla <strong>Add to PATH</strong> y reinicia tu terminal.</li>
                     <li><strong>Opción 2 (PowerShell con winget):</strong> instala Node.js LTS con un solo comando:</li>
                 </ul>
-                <pre class="code-block" style="margin-top:12px;"><code># Instalar Node.js LTS usando winget
+                <pre class="code-block academy-mt-12"><code># Instalar Node.js LTS usando winget
 winget install OpenJS.NodeJS.LTS</code></pre>
             </div>
         </section>
@@ -123,7 +123,7 @@ winget install OpenJS.NodeJS.LTS</code></pre>
                 <h2 class="slide-title">Cambiar de Versión con <code>nvm-windows</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     Si trabajas en varios proyectos que requieren distintas versiones de Node.js, usa <strong>nvm-windows</strong>:
                 </p>
                 <pre class="code-block"><code># Listar versiones disponibles para descargar
@@ -151,7 +151,7 @@ nvm list</code></pre>
 node -v
 npm -v
 where.exe node</code></pre>
-                <ul class="styled-list" style="margin-top:12px;">
+                <ul class="styled-list academy-mt-12">
                     <li>Si aparece <em>"'node' no se reconoce como un comando..."</em>, cierra y vuelve a abrir VS Code o PowerShell.</li>
                     <li>Si persiste, revisa en Windows que <code>C:\Program Files\nodejs\</code> esté en las <strong>Variables de entorno → Path</strong>.</li>
                 </ul>
@@ -165,7 +165,7 @@ where.exe node</code></pre>
                 <h2 class="slide-title">Solucionar Bloqueo de Scripts en PowerShell</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     Si PowerShell muestra <em>"la ejecución de scripts está deshabilitada en este sistema"</em> al ejecutar <code>npm</code>, habilita scripts firmados localmente para tu usuario actual:
                 </p>
                 <pre class="code-block"><code># Consultar la política actual
@@ -193,7 +193,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
     "dev": "node --watch index.js"
   }
 }</code></pre>
-                <ul class="styled-list" style="margin-top:12px;">
+                <ul class="styled-list academy-mt-12">
                     <li><code>node --watch</code> reinicia el proceso automáticamente al guardar cambios (sin instalar <code>nodemon</code>).</li>
                     <li>Crea un archivo <code>.gitignore</code> con <code>node_modules/</code> y <code>.env</code> para proteger dependencias y secretos.</li>
                 </ul>
@@ -254,7 +254,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="nodeInstStage" style="font-family:var(--font-mono);font-size:0.84rem;line-height:1.6;"></div>
+                    <div class="sim-stage academy-font-mono academy-text-084 academy-leading-160" id="nodeInstStage"></div>
                     <pre class="sim-code" id="nodeInstCode"></pre>
                 </div>
             </div>
@@ -269,7 +269,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
                 <h2 class="slide-title">Terminal Integrada, <code>node --watch</code> y Extensiones</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Trabajar desde la terminal integrada de VS Code (<code>Ctrl + ñ</code>) dentro de la carpeta exacta de tu proyecto evita errores de rutas. Además, desde Node.js 18.11+ puedes usar <code>--watch</code> para reiniciar automáticamente al guardar:
                 </p>
                 <pre class="code-block"><code># Reinicia tu servidor o script cada vez que guardas cambios
@@ -280,7 +280,7 @@ node --env-file=.env src/index.js
 
 # Verificar sintaxis rápida sin ejecutar el programa
 node --check src/index.js</code></pre>
-                <div class="tip-box" style="margin-top:12px;">
+                <div class="tip-box academy-mt-12">
                     <strong>🔐 <code>.env</code> nativo en Node.js:</strong> también puedes cargar un archivo <code>.env</code> desde código con <code>process.loadEnvFile()</code> sin instalar <code>dotenv</code>, y recuerda incluir <code>.env</code> en tu <code>.gitignore</code>.
                 </div>
             </div>
@@ -293,7 +293,7 @@ node --check src/index.js</code></pre>
                 <h2 class="slide-title">Errores Frecuentes en Windows y Cómo Resolverlos</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     La mayoría de bloqueos al empezar en Windows no son fallos de tu código JavaScript, sino de PATH o políticas de PowerShell. Identifícalos en segundos:
                 </p>
                 <table class="compare-table">
