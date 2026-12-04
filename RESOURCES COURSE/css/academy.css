@@ -18437,6 +18437,18 @@ main[data-css-project="design-system-studio"] {
 }
 
 .swatch { height: 28px; border-radius: 6px; display: block; }
+.swatch--primary {
+    background: var(--ds-primary); /* Muestra el token semántico de esta muestra educativa. */
+}
+.swatch--accent {
+    background: var(--ds-accent); /* Muestra el token semántico de esta muestra educativa. */
+}
+.swatch--success {
+    background: var(--ds-success); /* Muestra el token semántico de esta muestra educativa. */
+}
+.swatch--danger {
+    background: var(--ds-danger); /* Muestra el token semántico de esta muestra educativa. */
+}
 
 
 .ds-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -19153,6 +19165,27 @@ main[data-css-project="web-page-animations"] {
     animation: css-demo-web-page-animations-fillSkill 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; /* Animación CSS declarada mediante @keyframes */
 }
 
+
+.skill-bar__fill--1 {
+    --w: 92%; /* Conserva el porcentaje de esta barra de ejemplo. */
+    --d: 0.1s; /* Mantiene el retraso original de la animación. */
+}
+.skill-bar__fill--2 {
+    --w: 88%; /* Conserva el porcentaje de esta barra de ejemplo. */
+    --d: 0.25s; /* Mantiene el retraso original de la animación. */
+}
+.skill-bar__fill--3 {
+    --w: 82%; /* Conserva el porcentaje de esta barra de ejemplo. */
+    --d: 0.4s; /* Mantiene el retraso original de la animación. */
+}
+.skill-bar__fill--4 {
+    --w: 78%; /* Conserva el porcentaje de esta barra de ejemplo. */
+    --d: 0.55s; /* Mantiene el retraso original de la animación. */
+}
+.skill-bar__fill--5 {
+    --w: 85%; /* Conserva el porcentaje de esta barra de ejemplo. */
+    --d: 0.7s; /* Mantiene el retraso original de la animación. */
+}
 
 /* Galería de 6 tarjetas con animaciones distintas */
 .portfolio__grid { /* Regla para .portfolio__grid */
@@ -19925,6 +19958,10 @@ main[data-css-project="holy-grail"] {
     flex-wrap: wrap; /* Permite envolverlas en pantallas pequeñas. */
     gap: .75rem; /* Separa los controles. */
     margin-block-end: .75rem; /* Separa el selector del resultado. */
+}
+.hg-demo .hg-switcher-description {
+    font-size: .88rem; /* Conserva el tamaño de la descripción de la demostración. */
+    color: #94a3b8; /* Conserva el contraste del texto secundario. */
 }
 .hg-demo .hg-tab-label {
     padding: .5rem; /* Amplía el área pulsable. */

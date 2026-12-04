@@ -35,7 +35,15 @@ test('el analizador Markdown conserva los contratos del lector y de la guía int
 test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un ámbito válido', () => {
     const css = read(sheet); // Comprueba el CSS servido al navegador.
     assert.doesNotMatch(css, /^\s*@import\b/m); // Una sola petición entrega todos los estilos generales.
-    assert.equal([...css.matchAll(/@font-face\b/g)].length, 1); // Outfit se declara una sola vez.
+    // La interfaz mantiene una sola declaración Outfit; las fuentes educativas consolidadas tienen pesos únicos.
+    const faces = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map(match => {
+        const block = match[1].replace(/\/\*[\s\S]*?\*\//g, ''); // Ignora los comentarios pedagógicos.
+        const family = block.match(/font-family:\s*["']?([^;"']+)["']?\s*;/)?.[1].trim();
+        const weight = block.match(/font-weight:\s*([^;]+);/)?.[1].trim();
+        return family + ':' + weight; // Identifica cada cara por familia y peso.
+    });
+    assert.deepEqual(faces.sort(), ['Montserrat:100','Montserrat:400','Montserrat:700','Outfit:300 800'].sort()); // Impide familias o pesos duplicados o no aprobados.
+    assert.equal((css.match(/font-family:\s*["']Outfit["']\s*;/g) || []).length >= 1, true);
     assert.doesNotMatch(css, /["'](?:Academia Outfit|Outfit Git|Outfit HC)["']/); // Detecta alias tipográficos retirados.
     assert.equal(fs.existsSync(path.join(root, 'RESOURCES COURSE/assets/fonts/OFL-Outfit.txt')), true);
     const views = [

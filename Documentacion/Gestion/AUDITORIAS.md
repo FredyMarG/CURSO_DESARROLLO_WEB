@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CONSOLIDACION-CI863 — Corrección de regresiones de contrato
+
+- Rol: IA auditora y ejecutora. Rama consolidacion-plantilla-v1; base 7a547e7ffdf5d9443ce1f3105d895833c66e4405. CI #863: navegador aprobado, inventario y suites frontend fallidas. Contrato: 341 rutas, 3 regresiones, 84 rutas con deuda. Los tres hallazgos son Holy Grail (texto inline), Portafolio animado (cinco barras con variables inline) y Design System Studio (cuatro muestras inline).
+- Se trasladan esas diez declaraciones al ámbito educativo ya existente en academy.css, conservando valores, animación y tokens. Sin borrar CSS pedagógico ni modificar geometría general.
+- La prueba de fuentes esperaba una declaración total; ahora exige exactamente una Outfit y tres variantes Montserrat educativas ya consolidadas, sin permitir familias adicionales ni duplicados. Se incorpora la corrección de reconocimiento de proyectos con rutas históricas cuando procede.
+- Pendiente confirmar CI y reconciliar los cambios de main mediante integración que preserve ambos historiales. No fusionar automáticamente ni cambiar la línea base del contrato.
+
+
 ## H-20261204-CONSOLIDACION-CSS-GLOBAL — retirada de dependencias activas
 
 Rama consolidacion-plantilla-v1. CI #857 aprobada antes de las nuevas migraciones. Se inspeccionaron los 24 módulos registrados de CSS (7 fundamentos, 7 intermedio, 10 avanzado): ya usan una única hoja academy.css, sin style estático, con guía, lab y quiz. Los seis índices/lector, tres evaluaciones y tres laboratorios también usan exclusivamente academy.css. Los 14 proyectos registrados se migraron a la hoja global: 13 hojas locales de demostración, dos enlaces de fuentes duplicados y un bloque style de Holy Grail retirados de la carga directa; sus reglas permanecen limitadas por data-css-project y sus recursos de estudio originales se conservan. Se verificaron hashes idénticos de tres variantes Montserrat y se centralizó su registro. Se revisaron los 10 ejercicios y se migraron los siete bloques style y 16 atributos style encontrados, preservando los scripts. Los cambios dinámicos de los simuladores se conservan. Se incorpora protección estricta de hoja única y ausencia de estilos estáticos en las rutas registradas CSS; también hoja única para los proyectos JS. Se amplían comprobaciones de los 24 módulos y 14 proyectos CSS a ocho resoluciones. Pendiente CI y comparación visual de Antigravity; la inspección de 134 HTML físicos y clasificación de ejemplos históricos aún no está cerrada. No retirar archivos fuente didácticos hasta revisar dependencias. La migración previa de cinco proyectos JS está publicada en 1d4d526; su prueba funcional exhaustiva todavía se debe ampliar.

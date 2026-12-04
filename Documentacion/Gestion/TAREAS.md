@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-CONSOLIDACION-CI863
+
+- [x] Corregir las tres rutas con estilos inline restantes y el contrato de fuentes de la CI #863.
+- [ ] Confirmar CI del lote y reconciliar main con la rama de consolidación sin perder cambios de CSS.
+- [ ] Clasificar las 84 rutas con deuda y las referencias pendientes antes de retirar dependencias.
+
+
 ## Protección inicial de la plantilla
 
 - [x] Obtener inventario ejecutado (#854): 1130 archivos y 157 entradas de catálogo versionadas.
