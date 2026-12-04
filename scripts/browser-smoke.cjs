@@ -662,6 +662,21 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     check('Práctica temporal: regresa al índice y conserva el progreso de los cursos',
       currentPath().endsWith('/course.html') &&
       JSON.stringify(browser().localStorage) === storageBeforePractice);
+    // Las cuatro familias de índices deben compartir cabecera, iconos, rutas y estado activo.
+    for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
+      for (const section of ['index.html','Ejercicios/index.html','Evaluaciones/index.html','Proyectos/index.html']) {
+        await go(course+'/'+section, doc=>!!doc.querySelector('main > header nav[data-academy-index-nav="true"]'));
+        const menu = page().querySelector('main > header nav[data-academy-index-nav="true"]');
+        const buttons = [...menu.querySelectorAll('a')];
+        const expected = ['/index.html','/'+course+'/index.html','/'+course+'/Documentacion/index.html','/'+course+'/Ejercicios/index.html','/'+course+'/Evaluaciones/index.html','/'+course+'/Laboratorios/index.html','/'+course+'/Proyectos/index.html'];
+        const labels = 'Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos';
+        check('Índices compartidos: '+course+'/'+section,
+          buttons.length === expected.length && buttons.every((link,i)=>linkPath(link)==='/curso'+expected[i] && !!link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')) &&
+          buttons.map(link=>link.textContent.trim()).join('|')===labels &&
+          menu.querySelectorAll('[aria-current="page"]').length===1 &&
+          linkPath(menu.querySelector('[aria-current="page"]'))==='/curso/'+course+'/'+section);
+      }
+    }
     // Comprueba el mismo contrato de botones e iconos en los cinco centros.
     for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
       await go(course+'/Laboratorios/index.html',doc=>!!doc.querySelector('[data-academy-lab-index][data-mounted="true"]'));
