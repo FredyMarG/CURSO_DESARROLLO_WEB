@@ -127,7 +127,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             const topLabels = [...page().querySelectorAll('.academy-practice-menu a')].map((a) => a.textContent.trim());
             const hudLabels = [...page().querySelectorAll('.academy-hud a')].map((a) => a.textContent.trim());
             check('HTML Lab 06: botonera superior respeta el contrato universal',
-                topLabels.join('|') === 'Anterior|Portal principal|Portal del curso|Documentación|Ejercicios|Laboratorios|Siguiente');
+                topLabels.join('|') === 'Anterior|Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos|Siguiente');
             check('HTML Lab 06: HUD inferior permite navegar Anterior / Índice / Siguiente',
                 hudLabels.some(t => /^(?:←\s*)?Anterior: Lab 05$/.test(t)) && hudLabels.includes('Índice de laboratorios') && hudLabels.some(t => /^Siguiente: Lab 07(?:\s*→)?$/.test(t)));
         }
