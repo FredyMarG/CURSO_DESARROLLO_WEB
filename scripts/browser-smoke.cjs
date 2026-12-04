@@ -313,6 +313,22 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       checks.push('Filtro ' + filter);
     }
 
+    // Los cinco cursos muestran solo el centro; ninguna práctica individual se mezcla con módulos.
+    for (const id of ['git','html','css','js','node']) {
+      page().querySelector('[data-filter="'+id+'"]').click();
+      const registry = browser().ACADEMY_PORTAL_REGISTRY;
+      const centers = registry.resources.filter(item=>item.courseId===id && registry.isLaboratoryCenter(item));
+      const labLinks = links().filter(link=>linkPath(link).includes('/Laboratorios/'));
+      check('Portal: '+id+' contiene un único centro y no duplica laboratorios',centers.length===1 && labLinks.length===1 && linkPath(labLinks[0]).endsWith('/Laboratorios/index.html'));
+    }
+    page().querySelector('[data-filter="js"]').click();
+    input.value='Condiciones y colecciones';
+    input.dispatchEvent(new (browser().Event)('input',{bubbles:true}));
+    check('Portal: buscar una práctica dirige al centro',links().some(link=>linkPath(link).endsWith('/JAVASCRIPT/Laboratorios/index.html')) && links().every(link=>!linkPath(link).includes('/Laboratorios/Fundamentos/')));
+    input.value='';
+    input.dispatchEvent(new (browser().Event)('input',{bubbles:true}));
+    page().querySelector('[data-filter="git"]').click();
+
     // Git debe mostrar una cuadrícula teórica seguida de prácticas y proyectos sin recursos ajenos.
     const sections = [...page().querySelectorAll('#portalContent .course-section')];
     check('Filtro Git: tres secciones en orden', sections.length === 3 &&

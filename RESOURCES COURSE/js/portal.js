@@ -178,15 +178,15 @@ function render() {
     const sectionCourse = courses.find(course => course.id === cat); // Obtiene el encabezado configurable del curso.
     const isPractice = cat === "ejercicios" || cat === "proyectos"; // Las secciones de práctica pueden agrupar varios cursos.
     if (activeFilter !== "all" && activeFilter !== cat && !(selectedCourse && isPractice)) return;
+    const registry = window.ACADEMY_PORTAL_REGISTRY; // Usa la clasificación compartida de laboratorios.
+    const matchesSearch = item => [item.title,item.desc,item.tag,item.href].some(value => (value || "").toLowerCase().includes(q)); // Busca en los datos del catálogo.
     const items = modules.filter(
       (m) =>
+        !registry.isLaboratoryChild(m) && // Las prácticas individuales solo aparecen dentro de su centro.
         (m.cat === cat || (sectionCourse && m.courseId === sectionCourse.id && m.kind === "exhibition")) && // Muestra el acceso al exhibidor también al final de su tecnología.
         (!selectedCourse || m.courseId === selectedCourse.id) &&
         (cat !== "proyectos" || activeFilter !== "proyectos" || projectSubFilter === "all" || m.courseId === projectSubFilter) &&
-        (m.title.toLowerCase().includes(q) ||
-          m.desc.toLowerCase().includes(q) ||
-          m.tag.toLowerCase().includes(q) ||
-          m.href.toLowerCase().includes(q)),
+        (matchesSearch(m) || (registry.isLaboratoryCenter(m) && modules.some(child => child.courseId === m.courseId && registry.isLaboratoryChild(child) && matchesSearch(child)))), // Buscar una práctica ofrece su centro, no una tarjeta duplicada.
     );
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
     if (items.length === 0) return;
@@ -314,12 +314,11 @@ function render() {
         if (item.tag === "Índice") return 0; // La guía abre siempre el recorrido.
         if (item.kind === "module") return 1; // Presenta la teoría de menos a más.
         if (item.kind === "exhibition") return 5; // La exhibición cierra el recorrido.
-        if (item.href.endsWith("/Laboratorios/index.html")) return 3; // Entrada al centro de prácticas.
-        if (item.href.includes("/Laboratorios/")) return 4; // Actividades guiadas después de la teoría.
+        if (registry.isLaboratoryCenter(item)) return 3; // Un único acceso al centro de prácticas.
         return 2; // Documentación y otros recursos complementarios.
       };
       const compare = window.ACADEMY_PORTAL_REGISTRY.curricularCompare; // Reutiliza el orden curricular.
-      const learning = [...items].sort((a, b) => courseStage(a) - courseStage(b) || compare(a, b)); // Mantiene los módulos y laboratorios en secuencia.
+      const learning = [...items].sort((a, b) => courseStage(a) - courseStage(b) || compare(a, b)); // Mantiene los módulos y el acceso al centro en secuencia.
       sec.appendChild(buildGrid(learning)); // Monta una única cuadrícula compartida.
     }
     // Añadimos la sección al fragmento principal

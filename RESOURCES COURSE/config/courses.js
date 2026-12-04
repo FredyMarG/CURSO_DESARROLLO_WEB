@@ -70,6 +70,7 @@ const resources = [
   {"courseId":"js","icons":["js.svg"],"cat":"js","title":"Lab 06 · Persistencia con Local Storage","tag":"Avanzado","desc":"Guarda una lista como JSON y restaura el estado de manera segura.","href":"JAVASCRIPT/Laboratorios/Avanzado/06-persistencia-local/index.html","studyOrder":6},
   {"courseId":"js","icons":["js.svg"],"cat":"proyectos","title":"Exhibición de proyectos JavaScript","tag":"Proyectos JS","desc":"Proyectos integradores por nivel.","href":"JAVASCRIPT/Proyectos/index.html","kind":"exhibition"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Node.js — Índice del curso","tag":"Índice","desc":"Ruta de aprendizaje y recursos por nivel.","href":"NODE/index.html"},
+  {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Centro de Laboratorios Node.js","tag":"Laboratorios","desc":"Práctica guiada de entorno y CLI en terminal y archivos locales.","href":"NODE/Laboratorios/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"01. Introducción","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/01. Introduccion/index.html","kind":"module","studyOrder":1,"docFile":"INTRODUCCION.md","docTitle":"01. Introducción","progressKey":"NODE/Fundamentos/01. Introduccion/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"02. Fundamentos","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/02. Fundamentos/index.html","kind":"module","studyOrder":2,"docFile":"FUNDAMENTOS.md","docTitle":"02. Fundamentos","progressKey":"NODE/Fundamentos/02. Fundamentos/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"03. Instalación","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/03. Instalacion/index.html","kind":"module","studyOrder":3,"docFile":"INSTALACION.md","docTitle":"03. Instalación","progressKey":"NODE/Fundamentos/03. Instalacion/index.html"},
@@ -1615,5 +1616,12 @@ function activityCompare(a,b) {
     const left = position(a), right = position(b); // Una evaluación tiene su posición exacta dentro del nivel.
     return (left < 0 ? Number.MAX_SAFE_INTEGER : left) - (right < 0 ? Number.MAX_SAFE_INTEGER : right); // Los accesos generales quedan al final.
 }
-window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
+// Las prácticas individuales conservan su registro para navegación y progreso, pero pertenecen al centro.
+function isLaboratoryCenter(item) {
+    return /(?:^|\/)Laboratorios\/index\.html$/i.test(item.href || ''); // Solo el índice principal es una tarjeta del portal.
+}
+function isLaboratoryChild(item) {
+    return /(?:^|\/)Laboratorios\//i.test(item.href || '') && !isLaboratoryCenter(item); // Incluye fichas y subíndices.
+}
+window.ACADEMY_PORTAL_REGISTRY = { isLaboratoryCenter, isLaboratoryChild, resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
 })();
