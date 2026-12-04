@@ -1856,10 +1856,10 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             if (!actions) {
                 actions = document.createElement('div');
                 actions.className = 'academy-project-actions';
-                actions.setAttribute('role', 'group');
-                actions.setAttribute('aria-label', 'Recursos de ' + title);
                 li.appendChild(actions);
             }
+            if (!actions.getAttribute('role')) actions.setAttribute('role', 'group');
+            if (!actions.getAttribute('aria-label')) actions.setAttribute('aria-label', 'Recursos de ' + title);
             if (['css', 'js', 'node'].includes(tech) && rawHref) {
                 const decoded = decodeURIComponent(rawHref);
                 const dir = tech === 'node' && decoded.includes('Tareas/public/')

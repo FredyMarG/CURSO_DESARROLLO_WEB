@@ -27,12 +27,17 @@ jobs:
       - name: Preparar paquete público sin archivos internos ni carpetas ocultas
         run: |
           mkdir -p _site
-          cp -R index.html README.md "RESOURCES COURSE" "GIT y GITHUB" HTML CSS _site/
+          cp -R index.html README.md "RESOURCES COURSE" "GIT y GITHUB" HTML CSS JAVASCRIPT NODE _site/
           for entry in \
             'CSS/index.html' \
             'CSS/Fundamentos/03-cascada-especificidad-herencia/index.html' \
             'CSS/Ejercicios/Fundamentos/03-cascada-y-herencia/index.html' \
-            'CSS/Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html'; do
+            'CSS/Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html' \
+            'JAVASCRIPT/index.html' \
+            'JAVASCRIPT/Proyectos/index.html' \
+            'NODE/index.html' \
+            'NODE/Proyectos/index.html' \
+            'NODE/Proyectos/Tareas/public/index.html'; do
             if [ ! -s "_site/$entry" ]; then
               printf 'Falta la ruta pública: %s\n' "$entry" >&2
               exit 1

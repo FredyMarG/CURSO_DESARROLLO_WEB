@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Estado vigente — Pages completo (5 tecnologías) y HTML Fundamentos cerrado (2026-12-04)
+
+Base verificada `b1cda6a`: `CI #821` (`browser`, `frontend ubuntu`, `frontend windows`) y despliegue `#587` en `success`. Habilitada la publicación estática de `JAVASCRIPT` y `NODE` en `.github/workflows/pages.yml`. Botones de proyecto validados a `320` y `375` px (`41` px uniformes, `0` desbordamientos, `0` controles sin nombre en `AXTree`). **HTML Fundamentos (Módulos 01–05)** cerrado dentro del alcance V1.0; continúa el cierre progresivo de HTML Intermedio (`06`–`10`) y Avanzado (`11`–`15`). [Evidencia](AUDITORIAS.md#h-20261204-html-fund-pages--cierre-de-html-fundamentos-m01m05-pages-jsnode-y-botones-a-320375-px)
+
 ## Estado vigente — Cierre de infraestructura compartida e inicio de cierre pedagógico de HTML (2026-12-04)
 
 Base verificada `c1dfb3c1ff200fb717d4ea17186b2993873cbd33`: `CI #818` aprobada (`5.549` comprobaciones de navegador superadas, `0` fallos, `0` errores de navegador y `0` recursos locales faltantes) y despliegue `#584` exitoso.

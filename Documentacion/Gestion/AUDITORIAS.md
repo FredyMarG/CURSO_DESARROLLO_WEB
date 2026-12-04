@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-HTML-FUND-PAGES — Cierre de HTML Fundamentos (M01–M05), Pages JS/Node y botones a 320–375 px
+
+**Rol:** IA auditora y ejecutora. **Base:** `b1cda6a2d2f78dcb03cd2bdaf8c73cb2765da774` (`CI #821` con `3/3` trabajos en `success`: `browser`, `frontend (ubuntu-latest)` y `frontend (windows-latest)`; despliegue `#587` `success`).
+
+- **GitHub Pages (`.github/workflows/pages.yml`):** habilitada la publicación estática de `JAVASCRIPT` y `NODE` junto con `GIT y GITHUB`, `HTML` y `CSS`, verificando `JAVASCRIPT/index.html`, `JAVASCRIPT/Proyectos/index.html`, `NODE/index.html`, `NODE/Proyectos/index.html` y `NODE/Proyectos/Tareas/public/index.html` (`0` archivos `.env`, `.db` o `node_modules` en el paquete).
+- **Validación de botones de proyectos (`320` y `375` px):** en las cinco exhibiciones (`HTML` `16`, `GIT y GITHUB` `42`, `CSS` `42`, `JAVASCRIPT` `48`, `NODE` `3`; total `151` botones), altura uniforme de `41` px, iconos SVG locales presentes, `0` cortes, `0` desbordamientos horizontales y `0` controles sin nombre en `AXTree`. Se aseguró `role="group"` y `aria-label` en todas las agrupaciones desde `enhanceAcademyExhibitionPage()` (`RESOURCES COURSE/js/academy.js`).
+- **Cierre pedagógico de HTML Fundamentos (Módulos 01–05) e integridad 01–15:** revisados `02-sintaxis-y-estructura-html`, `03-textos-y-listas`, `04-enlaces-y-rutas` y `05-html-semantico` (guías `.md`, presentaciones, mini-laboratorios sandbox, ejercicios `01`–`05`, laboratorios `01`–`05`, evaluación Fundamentos y Proyecto 01). Verificados los `15` módulos HTML (`#slideIndicator` exacto, `0` referencias a PowerShell, `0` códigos `M01`–`M15` en apuntes `.md`) y regenerado `HTML/Documentacion/docs-data.js` (`15` guías).
+
 ## H-20261204-HTML-M01 — Revisión pedagógica integral de HTML Módulo 01
 
 **Rol:** IA auditora y ejecutora. **Base:** `c1dfb3c` + cierre de infraestructura compartida.
