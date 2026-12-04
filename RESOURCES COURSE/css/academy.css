@@ -12130,6 +12130,23 @@ html:root:root body .course-module-grid > li > .academy-project-actions > .acade
     outline-offset: 2px; /* Separa el anillo del borde de 1 px. */
 }
 
+/* Distribución equitativa general para filas de botones de práctica, edición y evaluación. */
+html:root:root body :is(.academy-card-panel, .course-surface, .git-practice > section, .git-practice > form) :is(.git-flex-row, .git-flex-row-md, [data-html-quiz-actions], [data-css-quiz-actions]) {
+    display: flex; /* Organiza los botones de acción en fila flexible. */
+    flex-wrap: wrap; /* Permite apilar en pantallas estrechas sin desbordar. */
+    gap: 10px; /* Separa uniformemente cada botón. */
+    width: 100%; /* Ocupa todo el ancho disponible de la tarjeta. */
+    align-items: stretch; /* Iguala la altura de todos los botones de la fila. */
+}
+html:root:root body :is(.academy-card-panel, .course-surface, .git-practice > section, .git-practice > form) :is(.git-flex-row, .git-flex-row-md, [data-html-quiz-actions], [data-css-quiz-actions]) > :is(button, a.nav-btn, a.academy-pill-btn) {
+    flex: 1 1 140px; /* Reparte el ancho disponible equitativamente entre los botones. */
+    min-height: 44px; /* Garantiza altura uniforme y área táctil accesible. */
+    display: inline-flex; /* Centra etiqueta e icono dentro de cada botón. */
+    align-items: center; /* Alinea verticalmente el contenido del botón. */
+    justify-content: center; /* Centra horizontalmente el texto del botón. */
+    text-align: center; /* Centra etiquetas cuando envuelven en dos líneas. */
+}
+
 /* Geometría universal de la academia: mismo ancho útil con independencia del tema. */
 html:root {
     --academy-content-width: 1220px; /* Conserva el ancho de referencia de los módulos Git. */
