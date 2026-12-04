@@ -625,7 +625,10 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       const cssCases = [
         ['01-primera-hoja-de-estilos', 'h1 { color: #075985; } p { font-size: 16px; }'],
         ['02-selectores-y-combinadores', 'nav a { color: #075985; } nav > a { font-weight: bold; } h2 + p { border-left: 4px solid #075985; } p.aviso { color: #991b1b; }'],
-        ['03-cascada-y-herencia', '.panel { color: #075985; } p { color: #334155; } .mensaje { color: #991b1b; }']
+        ['03-cascada-y-herencia', '.panel { color: #075985; } p { color: #334155; } .mensaje { color: #991b1b; }'],
+        ["04-colores-y-unidades",".tarjeta { color:#075985; background-color:#e0f2fe; font-size:1rem; padding:1em; } .tarjeta h1 {font-size:1.5rem;}"],
+        ["06-tipografia",".lectura {\n    font-family: system-ui, sans-serif; /* Usa fuentes del sistema sin red. */\n    font-size: 1rem; /* Respeta la fuente raíz. */\n    line-height: 1.5; /* Mantiene interlineado proporcional. */\n    max-width: 60ch; /* Limita aproximadamente la longitud de línea. */\n}\n.lectura h1 {\n    font-size: 1.5rem; /* Título más grande que el cuerpo. */\n    font-weight: 700; /* Destaca el encabezado. */\n}\n.lectura a {\n    text-decoration: underline; /* Distingue el enlace sin depender del color. */\n}"],
+        ["07-fondos-bordes-y-sombras",".tarjeta {\n    background-color: #e0f2fe; /* Fondo sólido de respaldo. */\n    background-image: linear-gradient(135deg, #fff, #e0f2fe); /* Gradiente decorativo. */\n    color: #0c4a6e; /* Texto oscuro para contraste. */\n    border: 1px solid #075985; /* Delimita la tarjeta. */\n    border-radius: 12px; /* Redondea las esquinas. */\n    padding: 1rem; /* Separa texto del borde. */\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Sombra exterior moderada. */\n}"]
       ];
       for (const [route, solution] of cssCases) {
         // El editor usa una vista previa iframe; esperar load de todos los descendientes puede bloquearse.

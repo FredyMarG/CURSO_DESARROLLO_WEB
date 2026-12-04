@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS Fundamentos — cobertura práctica completa del nivel
+
+- [x] CI #897 (consolidación técnica) y despliegue #624 aprobados; CI #898 navegador aprobado, fallo de recuento fijo al añadir el cuarto laboratorio.
+- [x] Incorporar laboratorio de Modelo de caja, ejercicio y laboratorio de Tipografía, ejercicio y laboratorio de Fondos/bordes/sombras. Conservar el ejercicio histórico de caja.
+- [x] Sincronizar registro, catálogo, índices, módulos, guías y datos offline. Validar recuento del centro contra registro sin perder mínimo histórico; añadir casos de navegador de los tres nuevos correctores (incluidos colores).
+- [ ] Confirmar CI del lote, evaluar cobertura de proyectos y evaluación acumulativa, contrastar evidencia manual antes de cerrar Fundamentos V1.0.
+
 ## CSS Fundamentos — cobertura práctica Colores y unidades
 
 - [x] Identificar hueco de práctica independiente del módulo 04: guía y simulador existían, faltaban ejercicio y laboratorio.

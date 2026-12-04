@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Actividad pedagógica sobre la plantilla común, sin hojas de interfaz locales. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 06 · Jerarquía tipográfica y legibilidad | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Fundamentos/06-lab-tipografia/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 06 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/06-tipografia/index.html">Ejercicio asociado</a> <a class="academy-pill-btn" href="../../../Fundamentos/06-tipografia/index.html">Módulo: tipografia</a></div>
+            <h1>Lab 06 · Jerarquía tipográfica y legibilidad</h1><p class="academy-practice-description">Construye una jerarquía de lectura con tamaños, pesos e interlineado.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio"><article class="academy-card-panel"><h2>Preparación e instrucciones</h2><p>Usa VS Code y un navegador, sin conexión ni JavaScript.</p><ol><li>Crea index.html y style.css; copia el ejemplo y abre el HTML.</li><li>Inspecciona Computed y Rendered Fonts: compara la familia declarada con la fuente utilizada.</li><li>Mide la fuente y el interlineado con raíz de 16px; predice 24px para el título y 24px para el interlineado del cuerpo.</li><li>Cambia temporalmente la raíz a 20px en DevTools: el título y el interlineado del cuerpo pasan a 30px. Restaura la raíz.</li><li>Prueba zoom 200%, espaciado de texto y navegación con Tab. Verifica que el enlace sigue visible y subrayado.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Jerarquía tipográfica y legibilidad&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article class=&quot;lectura&quot;&gt;
+  &lt;h1&gt;Mi diario de aprendizaje&lt;/h1&gt;
+  &lt;p&gt;El texto debe seguir legible al ampliar la fuente.&lt;/p&gt;
+  &lt;a href=&quot;#lectura&quot;&gt;Más información&lt;/a&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>style.css</h3><pre class="code-block"><code>.lectura {
+    font-family: system-ui, sans-serif; /* Usa fuentes del sistema sin red. */
+    font-size: 1rem; /* Respeta la fuente raíz. */
+    line-height: 1.5; /* Mantiene interlineado proporcional. */
+    max-width: 60ch; /* Limita aproximadamente la longitud de línea. */
+}
+.lectura h1 {
+    font-size: 1.5rem; /* Título más grande que el cuerpo. */
+    font-weight: 700; /* Destaca el encabezado. */
+}
+.lectura a {
+    text-decoration: underline; /* Distingue el enlace sin depender del color. */
+}</code></pre></article><article class="academy-card-panel"><h2>Evidencia y transferencia</h2><p>Entrega los archivos, tabla de tamaños y pesos, capturas de lectura normal y ampliada, y nombre de la fuente realmente utilizada.</p><h3>Reto autónomo</h3><p>Prueba una fuente local instalada y una familia inexistente con respaldo sans-serif. Compara la fuente renderizada sin descargar recursos externos.</p><details><summary>Solución y diagnóstico</summary><p>Con raíz 16px: fuente 16px, interlineado 24px, título 24px. El enlace conserva subrayado. Registra los resultados reales; la entrega manual no se acredita automáticamente.</p></details></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Diferencia tamaño, peso e interlineado.</p></details>
+<details><summary>Nivel 2 · Herramienta</summary><p>Consulta Computed y Rendered Fonts.</p></details>
+<details><summary>Nivel 3 · Procedimiento</summary><p>Aplica fuente base a .lectura y jerarquía al h1.</p></details>
+<details><summary>Nivel 4 · Solución razonada</summary><p>Con raíz 16px: fuente 16px, interlineado 24px, título 24px. El enlace conserva subrayado.</p><pre class="code-block"><code>.lectura {
+    font-family: system-ui, sans-serif; /* Usa fuentes del sistema sin red. */
+    font-size: 1rem; /* Respeta la fuente raíz. */
+    line-height: 1.5; /* Mantiene interlineado proporcional. */
+    max-width: 60ch; /* Limita aproximadamente la longitud de línea. */
+}
+.lectura h1 {
+    font-size: 1.5rem; /* Título más grande que el cuerpo. */
+    font-weight: 700; /* Destaca el encabezado. */
+}
+.lectura a {
+    text-decoration: underline; /* Distingue el enlace sin depender del color. */
+}</code></pre></details></div></section>
+    </main>
+</body>
+</html>

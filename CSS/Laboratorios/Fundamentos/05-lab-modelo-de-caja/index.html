@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Actividad pedagógica sobre la plantilla común, sin hojas de interfaz locales. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 05 · Modelo de caja con DevTools | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Fundamentos/05-lab-modelo-de-caja/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 05 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/04.%20Box%20Model%20y%20Especificidad%20CSS/index.html">Ejercicio asociado</a> <a class="academy-pill-btn" href="../../../Fundamentos/05-modelo-de-caja/index.html">Módulo: modelo de caja</a></div>
+            <h1>Lab 05 · Modelo de caja con DevTools</h1><p class="academy-practice-description">Mide la caja de contenido, relleno y borde.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio"><article class="academy-card-panel"><h2>Preparación e instrucciones</h2><p>Usa VS Code y un navegador, sin conexión ni JavaScript.</p><ol><li>Crea index.html y style.css en una carpeta modelo-caja. Abre el documento en el navegador.</li><li>Inspecciona .tarjeta en DevTools, panel Box Model. Predice y mide la caja exterior: 200 + 32 + 4 = 236px.</li><li>Cambia box-sizing a border-box: el borde exterior mide 200px y el contenido 164px. Verifica ambas medidas.</li><li>Prueba width: 100% con y sin border-box en una ventana estrecha; explica la diferencia. El margen no forma parte del ancho de borde.</li><li>Crea dos párrafos hermanos con márgenes verticales de 20px y 30px y mide la separación en flujo normal; puede ser 30px por colapso.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Modelo de caja con DevTools&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;
+  &lt;h1&gt;Modelo de caja&lt;/h1&gt;
+  &lt;p&gt;Contenido de la tarjeta.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>style.css</h3><pre class="code-block"><code>.tarjeta {
+    width: 200px; /* Ancho declarado del contenido. */
+    padding: 16px; /* Relleno a cada lado. */
+    border: 2px solid #075985; /* Borde visible de dos píxeles. */
+    margin: 12px; /* Separación exterior, no incluida en la caja de borde. */
+    box-sizing: content-box; /* Excluye padding y borde del ancho. */
+}</code></pre></article><article class="academy-card-panel"><h2>Evidencia y transferencia</h2><p>Entrega HTML y CSS, tabla de ancho de contenido y borde para ambos modelos y captura del diagrama. Explica el colapso de márgenes sin confundirlo con padding.</p><h3>Reto autónomo</h3><p>Aplica border-box a una tarjeta de tu portafolio y comprueba que no desborda. Explica por qué los márgenes no se incluyen en el ancho declarado.</p><details><summary>Solución y diagnóstico</summary><p>content-box: 236px de borde; border-box: 200px de borde y 164px de contenido. El margen queda fuera. Registra los resultados reales; la entrega manual no se acredita automáticamente.</p></details></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Distingue contenido, padding, border y margin.</p></details>
+<details><summary>Nivel 2 · Herramienta</summary><p>Usa el diagrama Box Model de DevTools.</p></details>
+<details><summary>Nivel 3 · Procedimiento</summary><p>Suma las dimensiones horizontales antes de cambiar box-sizing.</p></details>
+<details><summary>Nivel 4 · Solución razonada</summary><p>content-box: 236px de borde; border-box: 200px de borde y 164px de contenido. El margen queda fuera.</p><pre class="code-block"><code>.tarjeta {
+    width: 200px; /* Ancho declarado del contenido. */
+    padding: 16px; /* Relleno a cada lado. */
+    border: 2px solid #075985; /* Borde visible de dos píxeles. */
+    margin: 12px; /* Separación exterior, no incluida en la caja de borde. */
+    box-sizing: content-box; /* Excluye padding y borde del ancho. */
+}</code></pre></details></div></section>
+    </main>
+</body>
+</html>

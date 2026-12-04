@@ -134,3 +134,12 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 
 ## Referencias
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Práctica independiente y evidencia de dominio
+
+- [Ejercicio asociado](../../Ejercicios/Fundamentos/07-fondos-bordes-y-sombras/index.html)
+- [Lab 07 · Tarjeta con gradiente, borde y sombra](../../Laboratorios/Fundamentos/07-lab-fondos-bordes-y-sombras/index.html)
+
+Entrega HTML y CSS, capturas con y sin gradiente/sombra, medidas de borde y contraste comprobado sobre ambos fondos.
+
+**Transferencia:** Personaliza la tarjeta de presentación del curso con una combinación legible. Distingue borde, sombra y outline sin retirar el foco.

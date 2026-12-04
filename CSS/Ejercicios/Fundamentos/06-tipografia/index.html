@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Actividad pedagógica sobre la plantilla común, sin hojas de interfaz locales. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>04A. Tipografía | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/06-tipografia/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 04A · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/06-lab-tipografia/index.html">Laboratorio 06</a> <a class="academy-pill-btn" href="../../../Fundamentos/06-tipografia/index.html">Módulo: tipografia</a></div>
+            <h1>04A. Tipografía</h1><p class="academy-practice-description">Construye una jerarquía de lectura con tamaños, pesos e interlineado.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva"><article class="academy-card-panel"><h2>Contexto e instrucciones</h2><p>El HTML permanece fijo; escribe solo CSS.</p><ol><li>En .lectura define font-size: 1rem, line-height: 1.5, max-width: 60ch y familia system-ui, sans-serif.</li><li>En el h1 de .lectura define font-size: 1.5rem y font-weight: 700.</li><li>Subraya el enlace mediante text-decoration: underline. Predice tamaños con raíz de 16px.</li></ol><h3>HTML de prueba</h3><pre class="code-block"><code>&lt;article class=&quot;lectura&quot;&gt;
+  &lt;h1&gt;Mi diario de aprendizaje&lt;/h1&gt;
+  &lt;p&gt;El texto debe seguir legible al ampliar la fuente.&lt;/p&gt;
+  &lt;a href=&quot;#lectura&quot;&gt;Más información&lt;/a&gt;
+&lt;/article&gt;</code></pre><p><strong>Transferencia:</strong> Prueba una fuente local instalada y una familia inexistente con respaldo sans-serif. Compara la fuente renderizada sin descargar recursos externos.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-tipografia" data-css-expect="[[&quot;Texto base de 16px&quot;,&quot;.lectura&quot;,&quot;fontSize&quot;,&quot;16px&quot;],[&quot;Interlineado proporcional de 24px&quot;,&quot;.lectura&quot;,&quot;lineHeight&quot;,&quot;24px&quot;],[&quot;Título de 24px&quot;,&quot;.lectura h1&quot;,&quot;fontSize&quot;,&quot;24px&quot;],[&quot;Peso del título 700&quot;,&quot;.lectura h1&quot;,&quot;fontWeight&quot;,&quot;700&quot;],[&quot;Enlace subrayado&quot;,&quot;.lectura a&quot;,&quot;textDecorationLine&quot;,&quot;underline&quot;]]"><h2>Editor y comprobación inmediata</h2><template data-css-markup><article class="lectura">
+  <h1>Mi diario de aprendizaje</h1>
+  <p>El texto debe seguir legible al ampliar la fuente.</p>
+  <a href="#lectura">Más información</a>
+</article></template><label for="css-editor-06">Escribe tu código CSS</label><textarea id="css-editor-06" data-css-editor rows="14" spellcheck="false">/* Aplica las reglas solicitadas. */</textarea><div class="git-flex-row"><button type="button" class="nav-btn" data-css-preview>Vista previa</button><button type="button" class="nav-btn" data-css-run>Comprobar solución</button><button type="button" class="nav-btn" data-css-reset>Restaurar código inicial</button></div><div class="academy-feedback" data-css-feedback role="status" aria-live="polite">Completa el código y comprueba los resultados.</div><iframe sandbox="" title="Vista previa aislada del ejercicio" data-css-frame></iframe></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Diferencia tamaño, peso e interlineado.</p></details>
+<details><summary>Nivel 2 · Herramienta</summary><p>Consulta Computed y Rendered Fonts.</p></details>
+<details><summary>Nivel 3 · Procedimiento</summary><p>Aplica fuente base a .lectura y jerarquía al h1.</p></details>
+<details><summary>Nivel 4 · Solución razonada</summary><p>Con raíz 16px: fuente 16px, interlineado 24px, título 24px. El enlace conserva subrayado.</p><pre class="code-block"><code>.lectura {
+    font-family: system-ui, sans-serif; /* Usa fuentes del sistema sin red. */
+    font-size: 1rem; /* Respeta la fuente raíz. */
+    line-height: 1.5; /* Mantiene interlineado proporcional. */
+    max-width: 60ch; /* Limita aproximadamente la longitud de línea. */
+}
+.lectura h1 {
+    font-size: 1.5rem; /* Título más grande que el cuerpo. */
+    font-weight: 700; /* Destaca el encabezado. */
+}
+.lectura a {
+    text-decoration: underline; /* Distingue el enlace sin depender del color. */
+}</code></pre></details></div></section>
+    </main>
+</body>
+</html>

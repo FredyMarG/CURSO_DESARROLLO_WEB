@@ -2942,5 +2942,95 @@
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m05",
+    "title": "Lab 05 · Modelo de caja con DevTools",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Fundamentos/05-lab-modelo-de-caja/index.html",
+    "topics": [
+      "css",
+      "modelo de caja"
+    ],
+    "prerequisites": [
+      "css-ex-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m06",
+    "title": "Lab 06 · Jerarquía tipográfica y legibilidad",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Fundamentos/06-lab-tipografia/index.html",
+    "topics": [
+      "css",
+      "tipografia"
+    ],
+    "prerequisites": [
+      "css-ex-m06"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-m06",
+    "title": "04A. Tipografía",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Fundamentos/06-tipografia/index.html",
+    "topics": [
+      "css",
+      "tipografia"
+    ],
+    "prerequisites": [
+      "css-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m07",
+    "title": "Lab 07 · Tarjeta con gradiente, borde y sombra",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Fundamentos/07-lab-fondos-bordes-y-sombras/index.html",
+    "topics": [
+      "css",
+      "fondos bordes y sombras"
+    ],
+    "prerequisites": [
+      "css-ex-m07"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-m07",
+    "title": "04B. Fondos, bordes y sombras",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Fundamentos/07-fondos-bordes-y-sombras/index.html",
+    "topics": [
+      "css",
+      "fondos bordes y sombras"
+    ],
+    "prerequisites": [
+      "css-doc-07"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

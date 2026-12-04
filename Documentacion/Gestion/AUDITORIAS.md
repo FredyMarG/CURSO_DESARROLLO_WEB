@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS Fundamentos — laboratorio caja y prácticas tipografía/superficies
+
+CI #897 y Pages #624 aprobados; CI #898 navegador aprobó y frontend Windows/Ubuntu fallaron porque el centro exigía tres laboratorios fijos aunque ya había cuatro. Se conserva el mínimo histórico y se comprueba correspondencia exacta entre centro y registro, unicidad y existencia. Se añaden cinco actividades (tres laboratorios reales, dos ejercicios con corrector compartido), conectadas a los módulos y datos offline. Casos de navegador para colores, tipografía y superficies comprueban rechazo, solución y reset. No se añaden hojas de interfaz. Numeración 04A y 04B conserva las rutas históricas. La evidencia de contraste, zoom y archivos se solicita manualmente, no se simula. CI del nuevo lote pendiente.
+
 ## CSS Fundamentos — cobertura práctica del módulo Colores y unidades
 
 Rol: IA pedagógica y técnica. Inventario: siete módulos y siete guías de Fundamentos, cuatro ejercicios y tres laboratorios independientes antes del lote. Se añade la práctica 03A antes del ejercicio histórico 04 (Modelo de caja), sin renombrar rutas ni claves, y laboratorio 04. El ejercicio usa el corrector CSS existente; el laboratorio conserva archivos reales, predicciones, medidas y contraste manual. Se enlaza registro, catálogo, navegación, índices, guía y copia offline. Sin modificación de CSS/JS de plantilla. Validación automática del lote pendiente; no se certifica dominio del estudiante ni cierre de consolidación hasta CI.
