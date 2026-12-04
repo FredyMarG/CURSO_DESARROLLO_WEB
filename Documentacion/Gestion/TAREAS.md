@@ -1,5 +1,16 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Orden de cierre pedagógico ratificado
+
+- [ ] Cerrar consolidación en main: CI completa, incluido manejo explícito de dependencia Axios offline, y despliegue aprobados.
+- [x] Git y GitHub: mantener los módulos previamente aprobados y corregir exclusivamente regresiones demostradas.
+- [ ] CSS: completar documentación y prácticas según V1.0; comenzar por los pendientes registrados de fundamentos.
+- [ ] HTML: completar pendientes pedagógicos.
+- [ ] JavaScript: perfeccionar módulos y proyectos.
+- [ ] Node.js: completar formación backend.
+
+No ampliar V1.0 ni reabrir componentes aprobados sin evidencia.
+
 ## Cierre de consolidación — rama main
 
 - [x] Integrar las ramas por avance rápido autorizado por el propietario, sin fuerza ni pérdida de historial (PR #2).

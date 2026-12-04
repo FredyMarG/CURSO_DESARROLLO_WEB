@@ -190,7 +190,9 @@ controller.abort();</pre>
 
         <!-- Tarjeta Principal con Efecto Glassmorphism -->
         <section class="info-card"> <!-- Contenedor de cristal esmerilado que envuelve todo el laboratorio -->
-            <div class="status-badge badge-axios">&#128309; Laboratorio Axios Oficial Activo</div> <!-- Insignia de estado que valida la operacion del simulador -->
+            <div class="status-badge badge-axios">&#128309; Laboratorio Axios</div> <!-- Identifica la práctica sin asegurar una conexión inexistente. -->
+            <p id="axiosConnectionStatus" role="status" aria-live="polite">Las peticiones reales requieren conexión a internet y la biblioteca Axios.</p>
+            <button type="button" class="btn btn-axios" id="runAxiosConsole">Ejecutar cinco ejemplos en consola</button>
 
             <!-- Etiqueta Informativa de Servidor Local XAMPP -->
             <label class="xampp-info-label"> <!-- Etiqueta interactiva informativa para recordar la ruta de trabajo en el servidor local -->

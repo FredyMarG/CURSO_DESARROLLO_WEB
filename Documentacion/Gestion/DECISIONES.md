@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## Orden de ejecución pedagógica — 2026-12-04
+
+Ratificado por el propietario: 1. Git y GitHub (mantener lo aprobado); 2. CSS (completar documentación y prácticas); 3. HTML (pendientes pedagógicos); 4. JavaScript (módulos y proyectos); 5. Node.js (formación backend). Iniciar CSS después del cierre técnico de la plantilla. No implica cambiar la secuencia didáctica de prerrequisitos del portal. Trabajar únicamente en main y conservar el estándar V1.0.
+
 ## Ratificación D-001 — 2026-12-04
 
 El propietario solicita trabajar todo desde `main`. Se integra por fast-forward la rama `consolidacion-plantilla-v1` en `main`, de `ca51c4a` a `78aa00d`, conservando 36 commits. PR #2 fusionado. La rama anterior se conserva como respaldo histórico sin nuevos cambios. Esta autorización cambia la rama de trabajo, no los requisitos V1.0 ni la condición de pull seguro. La aprobación de CI y despliegue continúa pendiente.

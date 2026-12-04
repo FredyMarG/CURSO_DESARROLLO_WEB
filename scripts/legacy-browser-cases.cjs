@@ -31,6 +31,15 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
         const controls=[...demo.querySelectorAll('button,input,select')];
         check('HTTP complementario: simulador visible y controles '+path,demo.getBoundingClientRect().height>0 && controls.some(el=>el.getBoundingClientRect().width>0 && el.getBoundingClientRect().height>0));
         check('HTTP complementario: ámbito único '+path,doc.querySelectorAll('[data-js-http-demo]').length===1);
+        // El recorrido usa red externa bloqueada; no se falsean respuestas reales.
+        if (path.includes('/Axios Editor/')) {
+            const status=doc.getElementById('axiosConnectionStatus');
+            await waitFor('Axios: aviso offline',()=>status?.textContent.includes('Axios no está disponible'));
+            for (const id of ['runAxiosConsole','runAxiosBtn','runConfigBtn']) {
+                doc.getElementById(id).click();
+                check('Axios: acción '+id+' informa dependencia ausente sin bloquear controles',status.textContent.includes('Axios no está disponible') && !doc.getElementById(id).disabled);
+            }
+        }
         check('HTTP complementario: tema '+path,browser().getComputedStyle(doc.body).getPropertyValue('--tech-accent').trim()==='#facc15');
         for (const width of [375,1366]) {
             frame.style.width=width+'px';

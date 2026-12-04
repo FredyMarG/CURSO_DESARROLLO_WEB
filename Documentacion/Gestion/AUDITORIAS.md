@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CI896-AXIOS — dependencia externa no disponible
+
+CI #896: 104/104 comprobaciones de compatibilidad, cuatro simuladores visibles y navegables, cero recursos locales ausentes; cuatro errores de consola en Axios Editor al ejecutar peticiones automáticamente sin la biblioteca CDN. Inventario y Ubuntu/Windows aprobados. Se conserva el contenido de los cinco ejemplos, se activa su ejecución desde un botón explícito y se protege la entrada a ambos controles de red cuando falta Axios, con aviso accesible. No se simulan respuestas ni se relajan los controles de consola. La prueba offline verifica las tres acciones sin bloquear controles. Validación de red real pendiente donde corresponda; nueva CI en main requerida.
+
 ## H-20261204-CI893-AJAX-HTDOCS — cierre prematuro del simulador
 
 - CI #893: inventario, Ubuntu y Windows aprobados; recorrido previo Git, HTML, homologación y JavaScript aprobado; 78 comprobaciones de compatibilidad aprobadas, una fallida en AJAX Htdocs. El simulador AJAX Editor ya supera la prueba.

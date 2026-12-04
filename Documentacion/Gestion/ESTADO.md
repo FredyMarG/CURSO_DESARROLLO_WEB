@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## CI #896 y siguiente etapa pedagógica
+
+104/104 comprobaciones de compatibilidad visual aprobadas, pero cuatro errores de consola Axios por CDN ausente; inventario, Ubuntu, Windows y despliegue #623 aprobados. Corregir exclusivamente la regresión de Axios; no declarar pull seguro hasta CI y despliegue aprobados. Orden ratificado por propietario: Git mantenimiento de lo aprobado → CSS documentación y prácticas → HTML pendientes pedagógicos → JavaScript módulos y proyectos → Node.js backend. V1.0 fijo; main única rama.
+
 ## 2026-12-04 — Trabajo exclusivo en main
 
 Por solicitud del propietario, `main` avanzó de `ca51c4a` a `78aa00d` sin fuerza, incorporando los 36 commits de consolidación y cerrando el PR #2 como fusionado. No se perdió historial. CI #892/#893: inventario y Ubuntu aprobados; validación completa pendiente al integrar. La rama activa es `main`; continuar exclusivamente allí, mantener V1.0 fijo y corregir solo incumplimientos o regresiones demostradas. No autorizar pull definitivo hasta CI y despliegue de main aprobados.

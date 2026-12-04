@@ -119,18 +119,38 @@ const demoAxiosErrorCatch = async () => {
     }
 }; // Fin de la funcion demoAxiosErrorCatch
 
-// Ejecutamos las 5 demostraciones en secuencia para poblar la consola al cargar el script
-demoAxiosGet(); // Ejecuta la prueba GET
-demoAxiosPost(); // Ejecuta la prueba POST
-demoAxiosPut(); // Ejecuta la prueba PUT
-demoAxiosDelete(); // Ejecuta la prueba DELETE
-demoAxiosErrorCatch(); // Ejecuta la prueba de captura automatica de errores
+// Las cinco demostraciones se ejecutan por decisión del estudiante, no al abrir la teoría.
+const axiosUnavailable = 'Axios no está disponible. Conecta a internet y recarga para realizar peticiones reales; la teoría sigue disponible.';
+const hasAxios = () => typeof window.axios !== 'undefined' && typeof window.axios.create === 'function'; // Comprueba la biblioteca antes de usarla.
 
 // ===================================================================
 // LOGICA INTERACTIVA DEL DOM Y LABORATORIO VISUAL
 // Se inicializa una vez que el documento HTML ha sido parseado
 // ===================================================================
 document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuando el DOM esta listo
+    const connectionStatus = document.getElementById('axiosConnectionStatus'); // Aviso accesible dentro del simulador.
+    const consoleDemo = document.getElementById('runAxiosConsole'); // Conserva las cinco prácticas originales bajo un botón explícito.
+    const available = () => { // No simula respuestas HTTP cuando falta la dependencia.
+        if (hasAxios()) return true;
+        connectionStatus.textContent = axiosUnavailable; // Explica el requisito real al estudiante.
+        return false;
+    };
+    available(); // Informa también al entrar sin conexión.
+    consoleDemo.addEventListener('click', async () => { // Ejecuta las demostraciones solo bajo solicitud.
+        if (!available()) return;
+        consoleDemo.disabled = true;
+        connectionStatus.textContent = 'Ejecutando demostraciones reales. Abre la consola del navegador.';
+        try {
+            await demoAxiosGet();
+            await demoAxiosPost();
+            await demoAxiosPut();
+            await demoAxiosDelete();
+            await demoAxiosErrorCatch();
+            connectionStatus.textContent = 'Demostraciones finalizadas; consulta los resultados y errores en la consola.';
+        } finally {
+            consoleDemo.disabled = false; // Permite repetir la práctica.
+        }
+    });
 
     // ---------------------------------------------------------------
     // 1. SISTEMA DE NAVEGACION POR PESTANAS (TABS)
@@ -293,6 +313,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
 
     if (runAxiosBtn) { // Verificamos que el boton existe en el documento
         runAxiosBtn.addEventListener('click', async () => { // Callback asincrono al presionar el boton
+            if (!available()) return; // No entra en el flujo de red si falta Axios.
             const metodo = axiosMethodSelect.value; // Obtiene el valor seleccionado (get-posts, post-article, etc.)
             const delay = parseInt(axiosDelaySelect.value); // Parsea la latencia en milisegundos
 
@@ -439,6 +460,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
 
     if (runConfigBtn) { // Verificamos la existencia del boton de configuracion
         runConfigBtn.addEventListener('click', async () => { // Evento click asincrono
+            if (!available()) return; // No entra en el flujo de red si falta Axios.
             const escenario = errorScenarioSelect.value; // Lee el escenario seleccionado (ok, 404, create, params, timeout)
             const timeout = parseInt(timeoutSelect.value); // Lee el valor de timeout configurado
 
