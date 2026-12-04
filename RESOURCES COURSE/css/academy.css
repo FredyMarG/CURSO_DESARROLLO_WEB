@@ -15467,3 +15467,52 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .result.success:where(&, & *) { color: #34d399; /* Confirma el cálculo correcto. */ }
     .result.error:where(&, & *) { color: #fda4af; /* Identifica un error sin depender solo del color. */ }
 }
+
+/* Laboratorios de eventos: la presentación conserva su motor y solo se estiliza el simulador. */
+:where([data-academy-view~="js-event-demo"]) {
+    .slide[data-lab] .grid-layout:where(&, & *) {
+        display: grid; /* Distribuye los controles y el registro en tarjetas. */
+        grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); /* Ajusta el laboratorio a móvil. */
+        gap: 16px; /* Separación de la plantilla. */
+        align-items: start; /* Respeta la altura natural de cada práctica. */
+    }
+    .grid-layout > .card:where(&, & *) {
+        min-width: 0; /* Permite contraer la tarjeta. */
+        display: flex; /* Organiza instrucciones y controles. */
+        flex-direction: column; /* Orden natural de lectura. */
+        gap: .9rem; /* Espacio uniforme. */
+        padding: clamp(16px,3vw,24px); /* Relleno adaptable. */
+        border: 1px solid var(--tech-accent-border); /* Borde amarillo. */
+        border-radius: 16px; /* Radio compartido. */
+        background: #101827; /* Panel de la academia. */
+        color: #f8fafc; /* Contraste del contenido. */
+    }
+    .grid-layout .full-width:where(&, & *) { grid-column: 1 / -1; /* Ocupa toda la fila. */ }
+    .grid-layout .desc:where(&, & *) { color: #cbd5e1; /* Instrucciones secundarias. */ }
+    .grid-layout :is(.controls,.inline-check,.btn-row,.terminal-header):where(&, & *) {
+        display: flex; /* Alinea los elementos del simulador. */
+        flex-wrap: wrap; /* Permite envolver en móvil. */
+        align-items: center; /* Centra controles y texto. */
+        gap: .5rem; /* Separación de acciones. */
+    }
+    .grid-layout .controls:where(&, & *) { flex-direction: column; /* Opciones de arriba abajo. */ align-items: flex-start; /* Alinea el comienzo. */ }
+    .grid-layout .terminal-header:where(&, & *) { justify-content: space-between; /* Título y limpieza en los extremos. */ }
+    .grid-layout input:not([type="checkbox"]):where(&, & *) { min-width: 0; /* Evita desbordamiento. */ width: 100%; /* Campo adaptable. */ padding: .65rem .8rem; /* Área táctil. */ background: #020617; /* Superficie de entrada. */ color: #f8fafc; /* Texto de entrada. */ border: 1px solid var(--tech-accent-border); /* Contorno común. */ border-radius: 10px; /* Radio común. */ font: inherit; /* Fuente local. */ }
+    .grid-layout .btn:where(&, & *) { align-self: flex-start; /* No estira los botones. */ padding: .55rem .9rem; /* Área cómoda. */ background: #1e293b; /* Acción secundaria. */ color: #f8fafc; /* Contraste. */ border: 1px solid var(--tech-accent-border); /* Identidad tecnológica. */ border-radius: 10px; /* Radio de control. */ cursor: pointer; /* Acción operable. */ font: inherit; /* Tipografía compartida. */ font-weight: 600; /* Resalta la acción. */ }
+    .grid-layout .btn.primary:where(&, & *) { background: var(--tech-accent); /* Acción principal. */ color: var(--tech-on-accent); /* Contraste sobre amarillo. */ }
+    .grid-layout :is(button,input,[tabindex]):focus-visible:where(&, & *) { outline: 3px solid var(--tech-accent-2); /* Foco de teclado. */ outline-offset: 3px; /* Separa el contorno. */ }
+    .grid-layout :is(.terminal,.output):where(&, & *) { min-width: 0; /* Permite contraer el registro. */ background: #020617; /* Superficie de consola. */ border: 1px solid var(--tech-accent-border); /* Límite temático. */ border-radius: 8px; /* Radio de salida. */ padding: .85rem; /* Relleno del registro. */ font: .85rem/1.5 ui-monospace,monospace; /* Lectura de datos. */ overflow-wrap: anywhere; /* Ajusta mensajes largos. */ }
+    .grid-layout .terminal:where(&, & *) { min-height: 190px; /* Área inicial del registro. */ max-height: 250px; /* Limita el crecimiento. */ overflow-y: auto; /* Conserva el historial desplazable. */ }
+    .grid-layout .output.ok:where(&, & *) { color: #34d399; /* Resultado correcto. */ }
+    .grid-layout .status-text.err:where(&, & *) { color: #fda4af; /* Señala el error de imagen. */ }
+    .grid-layout .box:where(&, & *) { display: flex; /* Anida los destinos del evento. */ flex-direction: column; /* Mantiene la jerarquía. */ gap: .8rem; /* Separa las capas. */ padding: 1rem; /* Área de interacción. */ border: 2px solid; /* Distingue cada nivel. */ border-radius: 10px; /* Radio de caja. */ cursor: pointer; /* Permite probar propagación. */ }
+    .grid-layout .abuelo:where(&, & *) { background: rgba(239,68,68,.12); /* Identifica el contenedor rojo explicado. */ border-color: #ef4444; /* Conserva el significado del ejemplo. */ color: #fca5a5; /* Contraste del texto. */ }
+    .grid-layout .padre:where(&, & *) { background: rgba(59,130,246,.14); /* Identifica el contenedor azul explicado. */ border-color: #3b82f6; /* Diferencia el segundo nivel. */ color: #93c5fd; /* Contraste del texto. */ }
+    .grid-layout .scroll-box:where(&, & *) { height: 110px; /* Delimita el experimento scroll. */ overflow-y: auto; /* Activa desplazamiento real. */ background: #020617; /* Área de demostración. */ border: 1px solid var(--tech-accent-border); /* Contorno temático. */ border-radius: 8px; /* Radio común. */ padding: .75rem; /* Aire interior. */ }
+    .grid-layout .scroll-inner:where(&, & *) { height: 360px; /* Genera desplazamiento medible. */ color: #cbd5e1; /* Instrucción visible. */ }
+    .grid-layout .mouse-pad:where(&, & *) { height: 210px; /* Área de movimiento. */ display: grid; /* Centra las coordenadas. */ place-items: center; /* Alineación de texto. */ background: var(--tech-accent-soft); /* Tinte tecnológico. */ border: 2px dashed var(--tech-accent-border); /* Límite del ejemplo. */ border-radius: 12px; /* Radio de panel. */ color: var(--tech-accent); /* Coordenadas visibles. */ user-select: none; /* Evita selección accidental. */ cursor: crosshair; /* Indica el movimiento. */ }
+    .grid-layout .mouse-pad.active:where(&, & *) { border-color: #34d399; /* Retroalimentación del evento. */ }
+    .grid-layout .metrics:where(&, & *) { display: grid; /* Organiza las lecturas de teclado. */ grid-template-columns: repeat(auto-fit,minmax(min(100%,100px),1fr)); /* Evita desbordar con modificadores. */ gap: .6rem; /* Distancia entre lecturas. */ }
+    .grid-layout .metric:where(&, & *) { display: flex; /* Etiqueta sobre valor. */ flex-direction: column; /* Lectura vertical. */ min-width: 0; /* Permite envolver. */ overflow-wrap: anywhere; /* Ajusta códigos largos. */ background: #020617; /* Panel de lectura. */ border: 1px solid var(--tech-accent-border); /* Borde común. */ border-radius: 8px; /* Radio común. */ padding: .65rem; /* Aire. */ }
+    .grid-layout .metric strong:where(&, & *) { color: var(--tech-accent); /* Destaca la tecla detectada. */ font-family: ui-monospace,monospace; /* Alinea los valores de código. */ }
+}
