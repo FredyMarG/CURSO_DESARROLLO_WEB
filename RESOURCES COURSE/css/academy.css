@@ -20252,3 +20252,25 @@ main[data-css-exercise="container-queries-y-selector-has"] {
             /* Estilos para 100% */
             100% { transform: translateX(0) rotate(360deg); }
         }
+
+
+/* Utilidades globales de controles y escenarios: reutilizables por frontend y backend. */
+html:root:root body .academy-control-full { width: 100%; /* Ocupa el ancho disponible. */ }
+html:root:root body .academy-control-flex { flex: 1; /* Distribuye controles de una fila. */ }
+html:root:root body .academy-text-accent { color: var(--tech-accent); /* Hereda el acento activo. */ }
+html:root:root body .academy-sim-stack {
+    display: flex; /* Activa el modelo flexible. */
+    flex-direction: column; /* Apila resultados. */
+}
+html:root:root body .academy-sim-row { flex-direction: row; /* Organiza los controles en una fila. */ }
+html:root:root body .academy-gap-6 { gap: 6px; /* Separa elementos compactos. */ }
+html:root:root body .academy-gap-8 { gap: 8px; /* Separa elementos del escenario. */ }
+html:root:root body .academy-gap-10 { gap: 10px; /* Separa resultados con mayor holgura. */ }
+html:root:root body .academy-align-main-center { justify-content: center; /* Centra en el eje principal. */ }
+html:root:root body .academy-align-cross-center { align-items: center; /* Centra en el eje transversal. */ }
+html:root:root body .academy-sim-center {
+    display: flex; /* Conserva el escenario flexible. */
+    align-items: center; /* Centra en el eje transversal. */
+    justify-content: center; /* Centra en el eje principal. */
+}
+html:root:root body .academy-demo-success { color: #00ff88; /* Conserva el color de salida del ejemplo. */ }
