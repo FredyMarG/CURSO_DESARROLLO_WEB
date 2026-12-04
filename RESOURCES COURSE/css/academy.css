@@ -20345,3 +20345,66 @@ html:root:root body .academy-mt-1rem { margin-top: 1rem; /* Separación superior
 html:root:root body .academy-mt-15rem { margin-top: 1.5rem; /* Separación superior. */ }
 html:root:root body .academy-demo-width-80 { width: 80%; /* Estado inicial del ejemplo comparativo. */ }
 html:root:root body .academy-demo-width-2 { width: 2%; /* Estado inicial del ejemplo comparativo. */ }
+
+
+/* Variantes globales de métricas, registros y controles de los escenarios. */
+html:root:root body .academy-flex-wrap {
+    flex-wrap:wrap; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-mb-16 {
+    margin-bottom:16px; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-mt-8 {
+    margin-top:8px; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-demo-metric {
+    font-family:'Fira Code',monospace; /* Conserva la propiedad del componente compartido. */
+    font-size:1.15rem; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-demo-metric-small {
+    font-family:'Fira Code',monospace; /* Conserva la propiedad del componente compartido. */
+    font-size:.95rem; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-demo-cyan {
+    color:#00f0ff; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-demo-violet {
+    color:#c084fc; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-demo-log {
+    min-height:140px; /* Conserva la propiedad del componente compartido. */
+    white-space:pre-wrap; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-bold {
+    font-weight:700; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-text-center {
+    text-align:center; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-control-compact {
+    align-self:flex-start; /* Conserva la propiedad del componente compartido. */
+    padding:.45rem .9rem; /* Conserva la propiedad del componente compartido. */
+    font-size:.82rem; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-demo-width-50 {
+    width:50%; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-text-cyan {
+    color:var(--cyan); /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-text-emerald {
+    color:var(--emerald); /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-mt-07rem {
+    margin-top:.7rem; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-mt-05rem {
+    margin-top:.5rem; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-mt-09rem {
+    margin-top:.9rem; /* Conserva la propiedad del componente compartido. */
+}
+html:root:root body .academy-example-code-compact {
+    font-size:.76rem; /* Conserva la propiedad del componente compartido. */
+    min-height:3.4rem; /* Conserva la propiedad del componente compartido. */
+}

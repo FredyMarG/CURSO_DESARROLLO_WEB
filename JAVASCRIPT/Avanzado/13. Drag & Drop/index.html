@@ -195,7 +195,7 @@
                             <span class="comp-subtitle">Configurados sobre <code>.circulo</code> o <code>.textura</code></span>
                         </div>
                         <div class="comp-body">
-                            <ul style="padding-left: 1.2rem; margin-bottom: 1rem;">
+                            <ul class="academy-study-list">
                                 <li><strong>1. <code>dragstart</code>:</strong> Se dispara en el milisegundo exacto en que inicia el arrastre. Único lugar para <code>setData()</code>.</li>
                                 <li><strong>2. <code>drag</code>:</strong> Se ejecuta en bucle continuo a alta frecuencia mientras el cursor desplaza el objeto.</li>
                                 <li><strong>3. <code>dragend</code>:</strong> Se activa al soltar el botón o cancelar con <code>Esc</code>. Ideal para restaurar estilos/opacidad.</li>
@@ -227,7 +227,7 @@
                             <span class="comp-subtitle">Configurados sobre <code>.cuadrado</code> o <code>.drop-zone</code></span>
                         </div>
                         <div class="comp-body">
-                            <ul style="padding-left: 1.2rem; margin-bottom: 1rem;">
+                            <ul class="academy-study-list">
                                 <li><strong>1. <code>dragenter</code>:</strong> El cursor entra por primera vez en los límites de la zona (ilumina la interfaz).</li>
                                 <li><strong>2. <code>dragover</code> (o <code>dragmove</code>):</strong> Flota dentro de la zona. <strong>Obligatorio ejecutar <code>e.preventDefault()</code></strong>.</li>
                                 <li><strong>3. <code>dragleave</code>:</strong> El cursor sale de la zona sin soltar el objeto (limpia el resaltado).</li>
@@ -588,7 +588,7 @@
                                 En cada miniatura guardamos su ID y su patrón CSS (<code>target.dataset.url</code>) durante
                                 <code>dragstart</code>, y lo aplicamos al fondo del lienzo en <code>drop</code>:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.7rem;"><code id="code-sample-texturizer"><span class="c-keyword">const</span> <span class="c-variable">texturas</span> = <span class="c-variable">document</span>.<span class="c-func">querySelectorAll</span>(<span class="c-string">".textura"</span>);
+                            <pre class="code-block academy-mt-07rem"><code id="code-sample-texturizer"><span class="c-keyword">const</span> <span class="c-variable">texturas</span> = <span class="c-variable">document</span>.<span class="c-func">querySelectorAll</span>(<span class="c-string">".textura"</span>);
 <span class="c-keyword">const</span> <span class="c-variable">lienzo</span> = <span class="c-variable">document</span>.<span class="c-func">getElementById</span>(<span class="c-string">"canvas-destino"</span>);
 
 <span class="c-variable">texturas</span>.<span class="c-func">forEach</span>(<span class="c-prop">textura</span> =&gt; {
@@ -644,7 +644,7 @@
                                 </div>
                             </div>
 
-                            <div class="char-interactive-card" style="margin-top: 0.9rem;">
+                            <div class="char-interactive-card academy-mt-09rem">
                                 <button class="btn-run-action" id="btnTestTexturizerLive">
                                     ▶ Alternar Textura Automáticamente (Simular Drop)
                                 </button>
@@ -834,7 +834,7 @@
                 </div>
 
                 <!-- 3 Retos del Temario -->
-                <div class="exercises-wrapper" style="margin-bottom: 2.5rem">
+                <div class="exercises-wrapper academy-section-spacing">
                     <!-- Reto 1 -->
                     <div class="exercise-card">
                         <div class="ex-header">
@@ -994,33 +994,33 @@ lienzo.addEventListener("drop", (e) => {
                     <h2 class="slide-title">10. dataTransfer.files, dropEffect y Hoja de Trucos</h2>
                     <p class="slide-description academy-card-description">Recibe archivos arrastrados desde el sistema operativo y controla el cursor de arrastre con precisión.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📁</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">dataTransfer.files</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>zona.addEventListener('drop', (e) => {
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📁</div>
+                        <h3 class="academy-example-title">dataTransfer.files</h3>
+                        <pre class="academy-example-code"><code>zona.addEventListener('drop', (e) => {
   e.preventDefault();
   const file = e.dataTransfer.files[0];
 });</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Permite capturar archivos locales soltados directamente desde el escritorio.</p>
+                        <p class="academy-example-note">Permite capturar archivos locales soltados directamente desde el escritorio.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">🖱️</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">effectAllowed y dropEffect</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>e.dataTransfer.effectAllowed = 'move';
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🖱️</div>
+                        <h3 class="academy-example-title">effectAllowed y dropEffect</h3>
+                        <pre class="academy-example-code"><code>e.dataTransfer.effectAllowed = 'move';
 e.dataTransfer.dropEffect = 'move';</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Define visualmente si la acción moverá, copiará o enlazará el elemento.</p>
+                        <p class="academy-example-note">Define visualmente si la acción moverá, copiará o enlazará el elemento.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>draggable='true' // habilita arrastre
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>draggable='true' // habilita arrastre
 dragover -> e.preventDefault()
 drop -> getData() / files</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Sin e.preventDefault() en dragover, el evento drop jamás se dispara.</p>
+                        <p class="academy-example-note">Sin e.preventDefault() en dragover, el evento drop jamás se dispara.</p>
                     </div>
                 </div>
             </div>
