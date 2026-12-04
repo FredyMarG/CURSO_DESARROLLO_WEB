@@ -20514,3 +20514,39 @@ html:root:root body .academy-demo-console {
     overflow:auto; /* Propiedad compartida del componente. */
     white-space:pre-wrap; /* Propiedad compartida del componente. */
 }
+
+
+/* Salidas, controles y listas de ejercicios: infraestructura común, no estilos locales. */
+html:root:root body .academy-italic-note {
+    font-style:italic; /* Propiedad compartida del componente. */
+    font-size:medium; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-display-block {
+    display:block; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-my-14 {
+    margin-block:14px; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-practice-output {
+    border-radius:12px; /* Propiedad compartida del componente. */
+    background:rgba(0,0,0,.35); /* Propiedad compartida del componente. */
+    border:1px solid var(--tech-accent-border,rgba(250,204,21,.28)); /* Propiedad compartida del componente. */
+    min-width:0; /* Propiedad compartida del componente. */
+    overflow-wrap:anywhere; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-output-compact {
+    padding:12px; /* Propiedad compartida del componente. */
+    border-radius:10px; /* Propiedad compartida del componente. */
+    font-size:.86rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-control-min-200 {
+    min-width:min(100%,200px); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-task-list {
+    list-style:none; /* Propiedad compartida del componente. */
+    padding:0; /* Propiedad compartida del componente. */
+    display:grid; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-p-16 {
+    padding:16px; /* Propiedad compartida del componente. */
+}

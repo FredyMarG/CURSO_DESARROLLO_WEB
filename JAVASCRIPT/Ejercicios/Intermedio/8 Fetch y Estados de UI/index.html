@@ -25,14 +25,14 @@
         <h1 class="title">22. 🌐 Fetch API y Estados de UI — JS Mid</h1>
         <p>Simula peticiones asíncronas con <code>async/await</code>, <code>try/catch/finally</code> y <code>AbortController</code> para controlar los 4 estados esenciales de cualquier interfaz profesional.</p>
         <!-- Botones para disparar cada escenario asíncrono o abortar la solicitud en curso -->
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;">
+        <div class="academy-display-flex academy-flex-wrap academy-gap-8 academy-my-14">
             <button type="button" data-mode="ok">✅ Cargar datos (200)</button>
             <button type="button" data-mode="empty">📭 Lista vacía</button>
             <button type="button" data-mode="error">❌ Error de red (500)</button>
             <button type="button" id="btnAbort">🛑 Cancelar petición</button>
         </div>
         <!-- Contenedor dinámico que refleja el estado actual de la interfaz -->
-        <div id="uiStateBox" style="padding:16px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(250,204,21,.28);line-height:1.6;">
+        <div class="academy-practice-output academy-p-16 academy-leading-160" id="uiStateBox">
             Elige un escenario arriba para observar la transición de estados en la interfaz.
         </div>
     </div>
