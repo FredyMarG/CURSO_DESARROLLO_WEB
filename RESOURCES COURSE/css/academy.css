@@ -15583,3 +15583,14 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .result-box.ok:where(&, & *) { display: block; /* Muestra confirmación. */ color: #86efac; /* Éxito. */ border: 1px solid #34d399; /* Contorno semántico. */ }
     .result-box.err:where(&, & *) { display: block; /* Muestra error. */ color: #fda4af; /* Error. */ border: 1px solid #fb7185; /* Contorno semántico. */ }
 }
+
+/* Respuestas de Intermedio: reutiliza el panel de Fundamentos y sus estados. */
+:where([data-academy-view~="js-feedback-practice"]) {
+    #solucion:where(&, & *) { box-sizing: border-box; /* Contiene su borde. */ width: min(100%,75rem); /* Ancho común. */ margin: 16px auto; /* Centra el resultado. */ padding: 20px; /* Espacio de lectura. */ border: 1px solid var(--tech-accent-border); /* Contorno tecnológico. */ border-radius: 16px; /* Radio común. */ background: #101827; /* Superficie de tarjeta. */ }
+    #solucion[hidden]:where(&, & *) { display: none; /* No ocupa espacio antes de una respuesta. */ }
+    .resultado-msg:where(&, & *) { overflow-wrap: anywhere; /* Ajusta URLs largas. */ padding: 12px; /* Área del mensaje. */ border: 1px solid var(--tech-accent-border); /* Límite común. */ border-radius: 10px; /* Radio compartido. */ color: #f8fafc; /* Texto legible. */ }
+    .resultado-msg.success:where(&, & *) { color: #86efac; /* Respuesta positiva. */ border-left: 4px solid #34d399; /* Indicador semántico. */ }
+    .resultado-msg.error:where(&, & *) { color: #fda4af; /* Respuesta negativa. */ border-left: 4px solid #fb7185; /* Indicador semántico. */ }
+    .ask input[type="submit"]:where(&, & *) { background: var(--tech-accent); /* Acción primaria. */ color: var(--tech-on-accent); /* Contraste. */ font-weight: 700; /* Destaca la acción. */ cursor: pointer; /* Control interactivo. */ }
+    .ask .btn:where(&, & *) { margin: 4px; /* Separa las acciones. */ }
+}

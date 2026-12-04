@@ -8,14 +8,14 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" /> <!-- Especifica la codificación de caracteres para evitar problemas con tildes y eñes. -->
-    <link rel="stylesheet" href="style.css" /> <!-- Enlaza el archivo CSS externo para aplicar estilos a la página. -->
+    <!-- Enlaza el archivo CSS externo para aplicar estilos a la página. -->
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Configura la vista para dispositivos móviles, asegurando responsividad. -->
     <title>15. Materia Pendiente | JS Mid</title> <!-- Define el título que aparece en la pestaña del navegador. -->
@@ -31,7 +31,7 @@
     <div class="enunciado"> <!-- Contenedor principal para el enunciado del ejercicio. -->
         <h1 class="title">15. 📚 Materia Pendiente — Validación de Formularios</h1> <!-- Título principal del ejercicio, con una clase para estilos. -->
         <p> <!-- Párrafo que describe la situación del ejercicio. -->
-            El imbécil de cofla reprobó 2 materias y ahora tiene que enviar un formulario para
+            Cofla reprobó dos materias y ahora tiene que enviar un formulario para
             registrarse en la materia que debe.
         </p>
         <ol type="A"> <!-- Lista ordenada con tipo de numeración alfabética (A, B, C...). -->
@@ -42,23 +42,23 @@
                 Se debe validar que el mail sea valido, que los nombres sean reales.
             </li>
             <li> <!-- Tercer elemento de la lista. -->
-                Se debe enviar al servidor de manera pulida
+                Simular el envío de los datos validados; no se utiliza un servidor real.
             </li>
         </ol>
     </div>
 
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
-        <form autocomplete="off">
+        <form autocomplete="off" novalidate>
             <h2>INSCRIPCIÓN DE MATERIAS ADEUDADAS</h2><!-- Subtítulo de la sección. -->
-            <input type="text" id="nombre" placeholder="Nombre Completo" required/>
-            <input type="email" id="mail" placeholder="Email" required/>
-            <input type="text" id="materia" placeholder="Materia Adeudada" required/>
+            <input type="text" id="nombre" aria-label="Nombre completo" placeholder="Nombre Completo" required/>
+            <input type="email" id="mail" aria-label="Correo electrónico" placeholder="Email" required/>
+            <input type="text" id="materia" aria-label="Materia adeudada" placeholder="Materia Adeudada" required/>
             <input type="submit" value="📄 Solicitar Mesa" id="enviar" />
         </form>
 
-        <div id="solucion" class="solucion">
+        <div id="solucion" class="solucion" hidden>
             <h2 id="sol-res">Respuesta a Solicitud</h2>
-            <p id="respuesta"></p> <!-- Párrafo para mostrar la respuesta o resultado de la interacción. -->
+            <p id="respuesta" role="status"></p> <!-- Párrafo para mostrar la respuesta o resultado de la interacción. -->
         </div>
     </div>
 

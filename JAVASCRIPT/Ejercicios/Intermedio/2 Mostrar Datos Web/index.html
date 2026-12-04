@@ -8,14 +8,13 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>14. Mostrar Datos Web | JS Mid</title>
@@ -45,10 +44,10 @@
         <p class="validacion">
             Obtendremos los datos de la web y los mostraremos por pantalla
         </p>
-        <button class="aceptar" id="aceptar">👀 Ver datos</button>
+        <button type="button" class="btn aceptar" id="aceptar">👀 Ver datos</button>
     </div>
 
-    <div id="solucion" class="solucion">
+    <div id="solucion" class="solucion" hidden>
         <h2>Solución</h2>
         <p id="protocol" class="resultado-msg"></p>
         <p id="host" class="resultado-msg"></p>

@@ -8,14 +8,13 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>13. Comprar Computador | JS Mid</title>
@@ -48,13 +47,13 @@
         <p class="validacion">
             
         </p>
-        <button class="aceptar">✅ Aceptar</button>
-        <button class="cancelar">❌ Cancelar</button>
+        <button type="button" class="btn aceptar">✅ Aceptar</button>
+        <button type="button" class="btn cancelar">❌ Cancelar</button>
     </div>
 
-    <div id="solucion" class="solucion">
+    <div id="solucion" class="solucion" hidden>
         <h2>Solución</h2>
-        <p id="msg-respuesta" class="resultado-msg"></p>
+        <p id="msg-respuesta" class="resultado-msg" role="status"></p>
     </div>
 
     <script src="main.js"></script>
