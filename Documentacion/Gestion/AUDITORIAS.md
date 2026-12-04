@@ -1,5 +1,33 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-VISUAL-COMPARE-5TECH-ALL — Auditoría completa de las 339 rutas registradas (5 tecnologías)
+
+**Rol:** IA auditora. **Base:** `c738a3b6` (`main` sincronizado con las correcciones de ChatGPT: `321ad205`, `42a818ec`, `704ae3c6`, `76bdc919`, `0eb1260a`, `c738a3b6`). **Referencias:** HTML (`55` rutas) y Git y GitHub (`85` rutas). **Cobertura total:** `339` rutas `.html` (`55` HTML, `85` Git, `57` CSS, `116` JS, `26` Node) inspeccionadas en Chrome headless a `1366` px y `320` px (`0` errores `404` y `0` excepciones de consola en las `339` rutas).
+
+### Verificación de correcciones recientes de ChatGPT
+- **Portadas de curso (`*/index.html`):** `0` desbordamientos, `academy.css` cargado en las `5`, diagnóstico y niveles homologados.
+- **Proyectos CSS (`57` rutas) y prácticas JS (`116` rutas):** `0` rutas sin `academy.css`, `0` rutas sin barra superior y `0` rutas sin HUD inferior en ejercicios/evaluaciones/laboratorios/proyectos (excepto `NODE/Proyectos/Tareas/public/index.html`, app backend autónoma).
+
+### Diferencias concretas y causas por tecnología (frente a HTML y Git/GitHub)
+
+1. **Desbordamiento horizontal a `320` px (`8` rutas; `0` a `1366` px):**
+   - **CSS (`4`):** `CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html` (`+16` px), `CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html` (`+3` px), `CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html` (`+3` px), `CSS/Proyectos/CHATBOX/index.html` (`+2` px). **Causa:** contenedores o demostraciones internas sin `min-width: 0` / `max-width: 100%` en `320` px.
+   - **JS (`4`):** `JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html` (`+58` px), `JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html` (`+44` px), `JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html` (`+10` px), `JAVASCRIPT/Proyectos/Offline Productivity PWA/index.html` (`+24` px). **Causa:** paneles/tablas/botones de ejercicios históricos que exceden `320` px.
+2. **`<textarea>` con fondo blanco `rgb(255, 255, 255)` (`21` rutas):**
+   - **JS (`11` módulos Avanzado, ej. `01. Modo Estricto`..`13. Drag & Drop`):** los `<textarea>` del editor/ejemplo heredan el fondo blanco por defecto del navegador al no coincidir con `.lab-editor` / `textarea[data-html-editor]`.
+   - **CSS (`9` rutas: `Tarjeta de presentacion`, `Holi Grail` y `7` proyectos como `SUMMARY-DETAILS`, `CHATBOX`, `DIVS`, `PRICING CARDS`, `SIDEBAR MENU`, `FLIPPER CARD`):** distinguir los `<textarea>` pertenecientes a demostraciones educativas (ej. formularios de ejemplo) de los editores de práctica.
+   - **Git (`1`):** `GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html` (campo `<textarea>` sin fondo oscuro del tema).
+3. **Guía desplegable inicial en presentaciones (`.course-learning-guide`):**
+   - Presente en `100 %` de HTML (`15/15`), Git (`13/13`) y CSS canónico (`24/24`).
+   - **Ausente (`0 %`)** en JavaScript (`57/57` módulos) y Node.js (`17/17` módulos).
+4. **Pistas y soluciones plegables (`<details>`) en ejercicios:**
+   - Presente en `100 %` de HTML, Git y Node.js.
+   - **Ausente** en `7` ejercicios históricos de CSS (`04. Box Model`, `05. Position`, `01. Reto Flexbox y Grid`, `08. Responsive Media y Clamp`, `06. Variables CSS`, `07. Transiciones`, `09. Container Queries`) y `30` ejercicios históricos de JavaScript (`1 Helados y Precios`..`8 Materias y Profesores`, etc.).
+5. **Landmark `<main>` faltante en `9` ejercicios históricos de JS:**
+   - `4 Calculadora Básica`, `7 Calculadora Avanzada`, `6 Metodos de Arrays`, `7 Delegacion de Eventos`, `8 Fetch`, `Drag & Drop File Reader`, `IndexedDB`, `Reloj`, etc. (`0` faltantes en HTML, Git, CSS).
+6. **App autónoma Node.js (`NODE/Proyectos/Tareas/public/index.html`):**
+   - Carece de `academy.css`, `<main>`, barra superior y HUD porque es la interfaz web servida por `src/server.js` (distinta de las fichas envolventes de la academia).
+
 ## H-20261204-VISUAL-COMPARE-5TECH — Comparación visual exhaustiva de las 5 tecnologías (referencia: HTML)
 
 **Rol:** IA auditora y ejecutora. **Base:** `dd4206f6` (`main` sincronizado; `CI #831` `completed / success` y `Despliegue #597` `completed / success`). **Alcance:** `55` vistas equivalentes (`11` tipos × `5` cursos) inspeccionadas en Google Chrome headless vía CDP en las `8` resoluciones (`320`, `375`, `390`, `768`, `1024`, `1366`, `1440`, `1920` px), con `0` desbordamientos horizontales y `0` errores `404` de red. Capturas comparativas guardadas en el directorio de trabajo de la sesión (`scratch/screenshots/{tech}-{kind}.png`).
