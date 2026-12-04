@@ -1,22 +1,21 @@
 <!DOCTYPE html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui js-key-catalog">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8">
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solución Ejercicio 12 — La Llave Correcta</title>
-    <link rel="stylesheet" href="sol.css">
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui">
     <header class="top-header">
         <a class="back-btn" href="index.html">⬅ Volver al enunciado</a>
         <h1>🔑 Catálogo de Llaves</h1>
-        <p id="selectedStatus" class="status-pill">Selecciona una llave para ver su modelo</p>
+        <p id="selectedStatus" role="status" class="status-pill">Selecciona una llave para ver su modelo</p>
     </header>
 
     <main>
@@ -24,7 +23,7 @@
 
         <form id="keyForm" action="">
             <input type="hidden" name="data" class="key-data">
-            <input type="submit" value="comprar" class="send-button">
+            <input type="submit" value="Confirmar selección" class="send-button">
             <div id="resultBox" class="result-box" aria-live="polite"></div>
         </form>
     </main>

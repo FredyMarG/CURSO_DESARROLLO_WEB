@@ -1,8 +1,7 @@
 /**
  * Lógica para la generación dinámica, renderizado optimizado con DocumentFragment
  * y selección accesible de llaves en el DOM.
- * Obtiene 20 fotografías reales de llaves desde Wikimedia Commons (Category:Antique_keys)
- * con respaldo SVG automático si el dispositivo está sin conexión.
+ * Genera 20 ilustraciones SVG locales para practicar el DOM sin conexión.
  */
 
 const contenedor = document.querySelector(".flex-container");
@@ -28,11 +27,13 @@ const COLORES_RESPALDO = [
  * Genera una imagen SVG de respaldo mientras carga la foto real o sin internet.
  */
 function respaldoOfflineSVG(indice) {
-    const color = COLORES_RESPALDO[(indice - 1) % COLORES_RESPALDO.length];
+    const color = COLORES_RESPALDO[(indice - 1) % COLORES_RESPALDO.length]; // Identifica el modelo.
+    const radio = 12 + (indice % 7); // Varía la forma del cabezal.
+    const diente = 7 + (indice % 5) * 3; // Varía la profundidad del diente.
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100">
         <rect width="160" height="100" rx="12" fill="#090f20"/>
-        <circle cx="42" cy="50" r="18" fill="none" stroke="${color}" stroke-width="4"/>
-        <path d="M60,50 H134 V64 H122 V50 H108 V60 H96 V50" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="42" cy="50" r="${radio}" fill="none" stroke="${color}" stroke-width="4"/>
+        <path d="M${42+radio},50 H134 V${50+diente} H122 V50 H108 V${55+indice%9} H96 V50" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
         <text x="148" y="20" text-anchor="end" font-family="monospace" font-size="11" fill="${color}">#${String(indice).padStart(2, "0")}</text>
     </svg>`;
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
@@ -75,7 +76,7 @@ function seleccionarLlave(card, nombre, modelo, precio) {
 const fragment = document.createDocumentFragment();
 
 for (let i = 1; i <= 20; i++) {
-    const modeloRandom = Math.floor(Math.random() * 9000) + 1000;
+    const modeloRandom = 1000 + i; // Identificador único y reproducible para cada modelo.
     const precioRandom = `$${(Math.random() * 10 + 30).toFixed(2)}`;
     const nombre = `Llave ${i}`;
     const modelo = `Modelo ${modeloRandom}`;
@@ -102,38 +103,7 @@ for (let i = 1; i <= 20; i++) {
 
 contenedor.appendChild(fragment);
 
-/**
- * Carga 20 fotografías reales de llaves desde Wikimedia Commons (Category:Antique_keys).
- */
-async function cargarFotosRealesLlaves() {
-    const endpoint =
-        "https://commons.wikimedia.org/w/api.php?origin=*&action=query&generator=categorymembers" +
-        "&gcmtitle=Category:Antique_keys&gcmtype=file&gcmlimit=30&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json";
-    try { // Inicia bloque protegido contra errores
-        const res = await fetch(endpoint);
-        if (!res.ok) return;
-        const data = await res.json();
-        const pages = Object.values(data?.query?.pages || {});
-        const urls = pages
-            .map((p) => p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url)
-            .filter((u) => typeof u === "string" && /\.(jpe?g|png|webp)/i.test(u));
-
-        document.querySelectorAll("img.llave-img[data-key-idx]").forEach((imgEl, idx) => {
-            const url = urls[idx];
-            if (!url) return;
-            const fallback = imgEl.src;
-            imgEl.onerror = () => {
-                imgEl.onerror = null;
-                imgEl.src = fallback;
-            };
-            imgEl.src = url;
-        });
-    } catch (_) {
-        // Sin conexión: se mantienen las 20 ilustraciones SVG de respaldo
-    }
-}
-
-cargarFotosRealesLlaves();
+// Las ilustraciones locales permiten completar el ejercicio sin conexión ni servicios externos.
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -142,6 +112,6 @@ form.addEventListener("submit", (e) => {
         resultBox.className = "result-box err";
         return;
     }
-    resultBox.textContent = `✅ ¡Pedido confirmado! El cerrajero llevará la llave ${keyDataInput.value}.`; // Actualiza contenido en el DOM
+    resultBox.textContent = `✅ Simulación local: seleccionaste la llave ${keyDataInput.value}.`; // Actualiza contenido en el DOM
     resultBox.className = "result-box ok";
 });

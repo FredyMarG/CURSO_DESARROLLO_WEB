@@ -15562,3 +15562,24 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
         .sol .fila:where(&, & *) { grid-template-columns: 1fr; /* Apila los campos sin desbordar. */ }
     }
 }
+
+/* Catálogo de selección: cuadrícula común y estados semánticos del ejercicio DOM. */
+:where([data-academy-view~="js-key-catalog"]) {
+    body:where(&, & *) { margin: 0; /* Sin margen del navegador. */ padding: 24px 16px 48px; /* Espacio adaptable. */ background: #070a13; /* Fondo de la academia. */ color: #f8fafc; /* Texto legible. */ font-family: "Outfit",system-ui,sans-serif; /* Fuente local. */ }
+    .top-header:where(&, & *) { max-width: 75rem; /* Ancho compartido. */ margin: 0 auto 24px; /* Centra y separa. */ text-align: center; /* Presentación del catálogo. */ }
+    .back-btn:where(&, & *) { display: inline-block; /* Acción de regreso. */ padding: 8px 14px; /* Área cómoda. */ border: 1px solid var(--tech-accent-border); /* Borde tecnológico. */ border-radius: 10px; /* Radio común. */ color: var(--tech-accent); /* Identidad activa. */ text-decoration: none; /* Sin subrayado. */ }
+    .status-pill:where(&, & *) { padding: 10px; /* Espacio del estado. */ color: #cbd5e1; /* Texto secundario. */ overflow-wrap: anywhere; /* Evita desbordamientos. */ }
+    .status-pill.has-selection:where(&, & *) { color: #86efac; /* Confirma la selección. */ }
+    .flex-container:where(&, & *) { display: grid; /* Organiza modelos. */ grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); /* Se adapta a móvil. */ gap: 16px; /* Separación de tarjetas. */ max-width: 75rem; /* Ancho común. */ margin-inline: auto; /* Centra el catálogo. */ }
+    .flex-item:where(&, & *) { min-width: 0; /* Permite reducir la tarjeta. */ padding: 16px; /* Espacio de lectura. */ border: 1px solid var(--tech-accent-border); /* Contorno tecnológico. */ border-radius: 16px; /* Radio de tarjeta. */ background: #101827; /* Superficie común. */ text-align: center; /* Alinea el modelo. */ cursor: pointer; /* Tarjeta interactiva. */ }
+    .flex-item:hover:where(&, & *) { border-color: var(--tech-accent); /* Realce al pasar el cursor. */ }
+    .flex-item.selected:where(&, & *) { border-color: #34d399; /* Selección confirmada. */ background: rgba(16,185,129,.12); /* Tinte de selección. */ }
+    .flex-item h3:where(&, & *) { color: var(--tech-accent); /* Resalta el modelo. */ }
+    .llave-img:where(&, & *) { width: 100%; /* Imagen adaptable. */ height: 150px; /* Altura uniforme. */ object-fit: contain; /* Conserva la ilustración. */ border-radius: 10px; /* Radio común. */ }
+    #keyForm:where(&, & *) { text-align: center; /* Centra la acción. */ margin-block: 24px; /* Separa del catálogo. */ }
+    .send-button:where(&, & *) { padding: 12px 24px; /* Área táctil. */ background: var(--tech-accent); /* Acción tecnológica. */ color: var(--tech-on-accent); /* Contraste. */ border: 1px solid var(--tech-accent); /* Borde de acción. */ border-radius: 10px; /* Radio común. */ font: inherit; /* Fuente compartida. */ font-weight: 700; /* Acción destacada. */ cursor: pointer; /* Permite confirmar. */ }
+    :is(.flex-item,.send-button,.back-btn):focus-visible:where(&, & *) { outline: 3px solid var(--tech-accent-2); /* Foco visible. */ outline-offset: 3px; /* Separa el contorno. */ }
+    .result-box:where(&, & *) { max-width: 32rem; /* Limita la longitud del mensaje. */ margin: 16px auto; /* Centra el resultado. */ padding: 12px; /* Espacio del mensaje. */ border-radius: 12px; /* Radio común. */ display: none; /* Espera una respuesta. */ }
+    .result-box.ok:where(&, & *) { display: block; /* Muestra confirmación. */ color: #86efac; /* Éxito. */ border: 1px solid #34d399; /* Contorno semántico. */ }
+    .result-box.err:where(&, & *) { display: block; /* Muestra error. */ color: #fda4af; /* Error. */ border: 1px solid #fb7185; /* Contorno semántico. */ }
+}
