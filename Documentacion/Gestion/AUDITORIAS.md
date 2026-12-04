@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CSS-BOTONES — Revisión y corrección de controles
+
+- Rol: IA auditora y ejecutora. Base `37694c631f22bb56509fba4e2f07760689e684af`.
+- Se verificó en fuente que academy.js monta las barras superior e inferior desde activitySequences; los 10 ejercicios, tres evaluaciones, tres laboratorios y 14 proyectos tienen destinos registrados. La suite anterior probaba los 24 módulos, 14 proyectos, tres correctores y tres laboratorios, pero no todas las transiciones ni los controles de las siete prácticas restantes.
+- Hallazgos: reto Flexbox/Grid sin restauración independiente, selección no anunciada y botones/grupos con clases distintas; animación continua sin pausa. Corrección: reutilizar nav-btn y git-flex-row; restaurar el reto activo; aria-pressed; reproducción voluntaria y pausa, sin CSS de interfaz nuevo.
+- Se añadieron pruebas de destinos e iconos superiores, HUD, anterior/siguiente/índice, cuatro ayudas, 42 acciones de exhibición, tres simuladores y controles corregidos. Pendiente de ejecución CI y comparación visual real; no se han eliminado archivos históricos ni alterado el estándar V1.0.
+
+
 ## H-20261204-CSS-7PRACTICAS — Revisión estática y corrección focalizada
 
 - Rol: IA auditora y ejecutora. Base: `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`. CI y despliegue de la base: success según GitHub Actions.

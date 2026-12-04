@@ -23,15 +23,16 @@
 
         <div class="academy-horizontal-grid">
             <section class="academy-card-panel">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                    <button type="button" class="btn academy-btn academy-btn-primary active" data-ch="0">Reto 1: Navbar Flexbox</button>
-                    <button type="button" class="btn academy-btn" data-ch="1">Reto 2: Galería CSS Grid</button>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn active" data-ch="0" aria-pressed="true">Reto 1: Navbar Flexbox</button>
+                    <button type="button" class="nav-btn" data-ch="1" aria-pressed="false">Reto 2: Galería CSS Grid</button>
                 </div>
                 <p id="chDesc" style="color:var(--platform-muted, #94a3b8);font-size:.92rem;line-height:1.5;"></p>
                 <label for="cssInput">Declaraciones CSS de .contenedor</label><textarea rows="8" id="cssInput" spellcheck="false"></textarea>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="academy-btn academy-btn-primary" id="runBtn">▶ Aplicar y Verificar</button>
-                    <button type="button" class="academy-btn" id="hintBtn">💡 Ver Pista</button>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" id="runBtn">Comprobar solución</button>
+                    <button type="button" class="nav-btn" id="hintBtn">Ver pista</button>
+                    <button type="button" class="nav-btn" id="resetBtn">Restaurar código inicial</button>
                 </div>
                 <div id="fb" class="academy-feedback" role="status"></div>
             </section>
@@ -96,7 +97,10 @@
             stage.setAttribute("style", input.value);
             fb.removeAttribute("data-state");
             fb.textContent = "";
-            document.querySelectorAll("[data-ch]").forEach((b, i) => b.classList.toggle("active", i === idx));
+            document.querySelectorAll("[data-ch]").forEach((b, i) => { // Sincroniza la selección visual y accesible del reto.
+                b.classList.toggle("active", i === idx); // Destaca únicamente el reto activo.
+                b.setAttribute("aria-pressed", String(i === idx)); // Comunica la selección al lector de pantalla.
+            });
         }
 
         // Registra manejador de evento interactivo
@@ -115,6 +119,8 @@
             fb.textContent = "💡 Pista: " + CHALLENGES[cur].hint;
         };
 
+        // Restaura únicamente el reto activo, incluida su vista previa y retroalimentación.
+        document.getElementById("resetBtn").addEventListener("click", () => load(cur)); // Reutiliza el estado inicial sin cambiar de reto.
         load(0);
     </script>
 </body>
