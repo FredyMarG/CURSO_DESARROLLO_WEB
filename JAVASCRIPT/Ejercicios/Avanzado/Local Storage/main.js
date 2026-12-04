@@ -85,7 +85,7 @@ const aplicarIdiomaUI = (codigoIdioma) => {
 // Función flecha encargada de animar la salida del modal y ocultarlo tras completarse la transición
 const cerrarModal = () => {
     // Aplicamos la animación CSS 'desaparecer' de 0.5 segundos conservando su estado final ('forwards')
-    modal.style.animation = "desaparecer 0.5s ease forwards";
+    modal.style.animation = "academy-js-local-storage-desaparecer 0.5s ease forwards";
 
     // Esperamos 500 milisegundos (lo que dura la animación) antes de aplicar 'display: none'
     setTimeout(() => {
@@ -98,7 +98,7 @@ const abrirModal = () => {
     // Devolvemos la visualización flexible para centrar la ventana modal en pantalla
     modal.style.display = "flex";
     // Aplicamos la animación de entrada 'aparecer'
-    modal.style.animation = "aparecer 0.4s ease forwards";
+    modal.style.animation = "academy-js-local-storage-aparecer 0.4s ease forwards";
 };
 
 

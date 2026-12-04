@@ -6,7 +6,6 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Fonts: Outfit para diseño editorial y Fira Code para etiquetas técnicas -->
-    <link rel="stylesheet" href="style.css">
     <title>27. Cambiando Idioma con LocalStorage | Master Level</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
@@ -14,6 +13,8 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Avanzado/Local Storage/index.html" data-level="avanzado">
+    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+    <div class="academy-js-demo" data-js-demo="local-storage">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -38,7 +39,7 @@
                 🗑️ Borrar localStorage y recargar
             </button>
         </div>
-        <p id="storageStats" style="margin-top:12px;font-size:0.85rem;color:#94a3b8;"></p>
+        <p id="storageStats" class="academy-mt-12 academy-text-085"></p>
     </main>
 
     <!-- Modal de selección inicial de idioma (estructura original del ejercicio) -->
@@ -53,5 +54,6 @@
     </div>
 
     <script src="main.js"></script>
+    </div>
 </body>
 </html>

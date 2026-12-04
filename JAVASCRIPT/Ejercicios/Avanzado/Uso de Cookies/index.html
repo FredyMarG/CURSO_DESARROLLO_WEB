@@ -8,7 +8,6 @@
     <title>30. Uso de Cookies — Consentimiento | Master Level</title>
     <!-- Google Fonts: Outfit para textos y Fira Code para etiquetas técnicas -->
     <!-- Hoja de estilos unificada neón y estilos propios del ejercicio -->
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <!-- Scripts con defer para garantizar que el DOM esté cargado antes de ejecutarse -->
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
@@ -17,6 +16,8 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Avanzado/Uso de Cookies/index.html" data-level="avanzado">
+    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+    <div class="academy-js-demo" data-js-demo="cookies">
     <!-- Modal de consentimiento de cookies -->
     <div class="bg-modal" id="cookieModalBg" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
         <div class="modal">
@@ -25,7 +26,7 @@
             <p class="modal-desc">
                 Guardaremos tu decisión en la cookie <code>acceptedCookies</code> durante 30 días usando <code>expires</code> en formato UTC.
             </p>
-            <div style="text-align:left;margin:12px 0;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:#cbd5e1;">
+            <div class="cookie-choice-list">
                 <label><input type="checkbox" checked disabled /> Esenciales (requeridas)</label>
                 <label><input type="checkbox" id="chkAnalytics" checked /> Analítica de rendimiento</label>
                 <label><input type="checkbox" id="chkPrefs" checked /> Personalización de interfaz</label>
@@ -58,5 +59,6 @@
             </div>
         </section>
     </main>
+    </div>
 </body>
 </html>

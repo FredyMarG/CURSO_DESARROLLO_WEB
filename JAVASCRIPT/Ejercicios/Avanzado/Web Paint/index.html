@@ -8,13 +8,14 @@
     <title>31. Web Paint (Canvas 2D) | Master Level</title>
     <!-- Google Fonts: Outfit para textos y Fira Code para coordenadas -->
     <!-- Hoja de estilos del ejercicio y tema neón compartido -->
-    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Avanzado/Web Paint/index.html" data-level="avanzado">
+    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+    <div class="academy-js-demo" data-js-demo="paint">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -39,12 +40,12 @@
 
                 <!-- Paleta rápida de colores con un clic -->
                 <div class="color-swatches" id="colorSwatches" aria-label="Colores rápidos">
-                    <button type="button" class="swatch active" data-color="#facc15" style="background:#facc15" title="Amarillo JS"></button>
-                    <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="Azul CSS3"></button>
-                    <button type="button" class="swatch" data-color="#f97316" style="background:#f97316" title="Naranja HTML5"></button>
-                    <button type="button" class="swatch" data-color="#10b981" style="background:#10b981" title="Verde"></button>
-                    <button type="button" class="swatch" data-color="#fb7185" style="background:#fb7185" title="Rosa"></button>
-                    <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="Blanco"></button>
+                    <button type="button" class="swatch active" data-color="#facc15" title="Amarillo JS"></button>
+                    <button type="button" class="swatch" data-color="#38bdf8" title="Azul CSS3"></button>
+                    <button type="button" class="swatch" data-color="#f97316" title="Naranja HTML5"></button>
+                    <button type="button" class="swatch" data-color="#10b981" title="Verde"></button>
+                    <button type="button" class="swatch" data-color="#fb7185" title="Rosa"></button>
+                    <button type="button" class="swatch" data-color="#ffffff" title="Blanco"></button>
                 </div>
 
                 <label class="control-item control-range">
@@ -84,5 +85,6 @@
 
     <!-- Lógica JavaScript del ejercicio -->
     <script src="main.js"></script>
+    </div>
 </body>
 </html>
