@@ -48,6 +48,7 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2', // Permite servir la fuente local de la academia.
   '.pdf': 'application/pdf',
   '.mp4': 'video/mp4',
   '.mp3': 'audio/mpeg',

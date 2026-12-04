@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Documento HTML5 de la interfaz gráfica del Gestor de Tareas (Node.js + JSON + NDJSON) -->
-<html lang="es">
+<html lang="es" data-academy-view="practice">
 <head>
   <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
   <meta charset="UTF-8" />
@@ -9,38 +9,31 @@
   <!-- Título mostrado en la pestaña del navegador -->
   <title>01. Gestor de Tareas — Proyecto Node.js</title>
   <!-- Preconexión a Google Fonts para acelerar la descarga de tipografías -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Fuentes Fira Code (código/JSON) y Outfit (interfaz) -->
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Hoja de estilos externa con el tema oscuro neón y scrollbars personalizados -->
-  <link rel="stylesheet" href="./styles.css" />
   <!-- Favicon oficial de Node.js desde Flaticon -->
-  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" />
+  <!-- Infraestructura única del curso: también se sirve desde el servidor local de Node. -->
+  <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+  <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" />
+  <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+  <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
   <!-- Lógica externa del frontend; defer ejecuta el script cuando el DOM ya está construido -->
   <script src="./app.js" defer></script>
-  <!-- Navegación unificada entre proyectos de Node.js y el resto del curso -->
-  <script src="../../node-projects-nav.js" defer></script>
+
 </head>
-<body data-tech="node">
-  <!-- Contenedor principal centrado con ancho máximo de 1040px -->
-  <div class="container">
-    <!-- Barra superior: título del proyecto, badge de modo activo y botones de navegación -->
-    <header class="topbar">
-      <div class="title-wrap">
-        <h1>01. Gestor de Tareas (Node.js + JSON + NDJSON)</h1>
-        <p>Gestor CRUD full-stack sin dependencias externas: API REST nativa con <code>node:http</code>, persistencia en <code>tareas.json</code>, bitácora de auditoría en <code>eventos.ndjson</code> y eventos con <code>EventEmitter</code>.</p>
-      </div>
-      <!-- Zona derecha de acciones e indicadores -->
-      <div class="actions">
-        <!-- Indicador dinámico: cambia entre Modo Node.js (real) y Modo Demo (localStorage) -->
-        <span class="pill" id="modeBadge">Detectando entorno...</span>
-        <!-- Botón directo a la sección filtrada de Proyectos en el portal del curso -->
-        <a class="btn-link btn-projects" id="btnProjects" href="../../../../index.html?filter=proyectos">🚀 Proyectos</a>
-        <!-- Botón para regresar a la vista general del portal del curso -->
-        <a class="btn-link" id="btnPortal" href="../../../../index.html">🏠 Portal</a>
-      </div>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Proyectos/Tareas/public/index.html">
+  <main class="academy-practice">
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 01 · NODE.JS · AVANZADO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>01. Gestor de Tareas (Node.js + JSON + NDJSON)</h1>
+      <p class="academy-practice-description">Gestor CRUD full-stack sin dependencias externas: API REST nativa con <code>node:http</code>, persistencia en <code>tareas.json</code>, bitácora de auditoría en <code>eventos.ndjson</code> y eventos con <code>EventEmitter</code>.</p>
     </header>
+    <!-- Aplicación real: estilos limitados a este escenario, fuera de la navegación común. -->
+    <div data-node-demo="tasks">
+      <div class="container">
+    <!-- Barra superior: título del proyecto, badge de modo activo y botones de navegación -->
+    <div class="actions"><span class="pill" id="modeBadge" role="status">Detectando entorno...</span></div>
 
     <!-- Rejilla de 2 columnas: izquierda gestión de tareas, derecha visores JSON/NDJSON -->
     <div class="grid">
@@ -73,5 +66,7 @@
       </section>
     </div>
   </div>
+    </div>
+  </main>
 </body>
 </html>

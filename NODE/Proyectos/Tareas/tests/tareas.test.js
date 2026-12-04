@@ -66,15 +66,26 @@ test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) =
 
   for (const [ruta, contenido] of [
     ['/', 'id="taskForm"'],
-    ['/index.html', 'RESOURCES COURSE/portal/app.js'],
+    ['/index.html', 'RESOURCES COURSE/js/portal.js'],
     ['/NODE/Proyectos/Tareas/public/index.html', 'id="taskForm"'],
-    ['/RESOURCES%20COURSE/portal/app.js', 'Gestor de Tareas'],
+    ['/RESOURCES%20COURSE/config/courses.js', 'Gestor de tareas'],
+    ['/RESOURCES%20COURSE/css/academy.css', 'data-node-demo="tasks"'],
+    ['/RESOURCES%20COURSE/js/academy.js', 'AcademyPracticeNavigation'],
     ['/CSS/Avanzado/08.%20Animaciones/05.%20Scroll/View/view.html', '<html'],
   ]) {
     const respuesta = await fetch(base + ruta);
     assert.equal(respuesta.status, 200, ruta);
     assert.ok((await respuesta.text()).includes(contenido), ruta);
   }
+
+  // Comprueba recursos locales de la plantilla, sin fuentes remotas ni hojas activas duplicadas.
+  const page = await (await fetch(base + '/')).text();
+  assert.match(page, /data-academy-practice-nav/);
+  assert.doesNotMatch(page, /fonts\.googleapis\.com|href="\.\/styles\.css"/);
+  const font = await fetch(base + '/RESOURCES%20COURSE/assets/fonts/outfit-latin.woff2');
+  assert.equal(font.status, 200);
+  assert.equal(font.headers.get('content-type'), 'font/woff2');
+  await font.arrayBuffer();
 
   for (const ruta of ['/.git/config', '/NODE/Proyectos/Tareas/data/tareas.json', '/NODE/Proyectos/Tareas/src/server.js']) {
     const respuesta = await fetch(base + ruta);

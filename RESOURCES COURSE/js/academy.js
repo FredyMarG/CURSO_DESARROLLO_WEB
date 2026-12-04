@@ -511,8 +511,10 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (idx === -1) return; // No monta el HUD si la ruta actual no está registrada.
 
     const depth = currentRoute.split("/").length - 1; // Calcula niveles de subcarpeta hasta la raíz del curso.
-    const coursePrefix = "../".repeat(depth); // Prefijo relativo hacia la carpeta raíz del curso actual.
-    const repoPrefix = "../".repeat(depth + 1); // Prefijo relativo hacia la raíz del repositorio (`RESOURCES COURSE/`).
+    // El servidor real de Tareas también sirve la ficha en /; los demás consumidores usan la ruta del catálogo.
+    const serverRoot = body.dataset.tech === 'node' && currentRoute === 'Proyectos/Tareas/public/index.html' && location.pathname === '/';
+    const coursePrefix = serverRoot ? '/NODE/' : "../".repeat(depth); // Resuelve ambos entornos sin duplicar navegación.
+    const repoPrefix = serverRoot ? '/' : "../".repeat(depth + 1); // Resuelve los iconos y el portal desde el servidor o Pages.
     const courseIndex = body.dataset.courseIndex || (htmlSection ? htmlSection.indexRoute : "index.html"); // Permite ubicar el índice en una ruta propia del curso.
     const indexLabel = htmlSection ? htmlSection.indexLabel : "Índice del curso"; // Etiqueta del botón central.
 

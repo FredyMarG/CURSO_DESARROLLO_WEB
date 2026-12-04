@@ -1,5 +1,12 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-DEUDA-10 — Escenarios avanzados y backend real
+
+- CI #879: 341 rutas, cero regresiones, diez rutas con deuda. Se migran las nueve hojas activas de ejercicios JS avanzados a ámbitos exclusivos en academy.css; commits 51bcbb4 y b0ff183. Se conservan las fuentes originales como material de estudio, sin carga activa. Se reasignan keyframes y URLs de textura; se mantienen identificadores y controladores.
+- Gestor Tareas: se reutiliza academy.css, academy.js y el catálogo en Pages y en el servidor HTTP real; se elimina carga remota de fuentes y favicon; la navegación usa el componente global; se añade MIME woff2 y prueba HTTP/CRUD al flujo existente. No se cambia persistencia, API ni datos.
+- Se bloquea el regreso de estilos independientes a las rutas avanzadas migradas. Previsión: cero rutas con deuda estática de las 341. Pendiente informe de CI, pruebas funcionales, reconciliación con main y clasificación de recursos históricos. No implica cierre visual ni fusión.
+
+
 ## H-20261204-DEUDA-37 — Presentaciones JS restantes
 
 - Base 5e64596: CI #874 inventario aprobado, 341 rutas, cero regresiones y 37 rutas con deuda. Se migran las 22 presentaciones JS restantes en cuatro lotes (76445e6, 0dc069a, 2321b00 y este commit), 452 atributos estáticos a componentes y utilidades globales. Los títulos de ejemplo adoptan el tema activo; las cuadrículas se adaptan a contenedores estrechos. Se preserva el código de los simuladores.

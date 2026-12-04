@@ -107,6 +107,8 @@ function run() {
         if (/^JAVASCRIPT\/Proyectos\/[^/]+\/index\.html$/.test(file) && (current.sheet!==1 || current.other.length)) {
             errors.push(file+': proyecto JavaScript exige academy.css como única hoja');
         } // Bloquea regresiones.
+        // Las actividades JS avanzadas migradas y el proyecto Node comparten una sola hoja y motor.
+        if ((/^JAVASCRIPT\/Ejercicios\/Avanzado\//.test(file) || file === 'NODE/Proyectos/Tareas/public/index.html') && (current.sheet!==1 || current.other.length || current.inline.length || current.motor!==1)) errors.push(file+': ejercicio avanzado o backend requiere infraestructura común sin estilos estáticos independientes');
         if (current.other.length || current.inline.length || current.sheet!==1 || current.motor!==1) debt.push({file,other:current.other,inline:current.inline.length,sheet:current.sheet,motor:current.motor}); // No declara la deuda cerrada.
     }
     for (const file of baseRoutes) if (!currentRoutes.has(file)) errors.push(file+': ruta retirada del registro; revisar migración y compatibilidad'); // No oculta problemas retirando cobertura.

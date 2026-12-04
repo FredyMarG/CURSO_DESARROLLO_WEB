@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-DEUDA-10 — Últimas rutas activas
+
+- [x] Migrar los nueve ejercicios avanzados JS con ámbito educativo aislado.
+- [x] Integrar proyecto Tareas en la plantilla y conservar servidor/API real; incorporar prueba HTTP y CRUD al flujo CI.
+- [ ] Confirmar cero deuda en informe CI y navegador; corregir cualquier regresión.
+- [ ] Reconciliar main y rama de consolidación preservando ambos historiales; clasificar archivos históricos y completar separación por familias.
+
+
 ## H-20261204-DEUDA-37 — Presentaciones JS restantes
 
 - [x] Migrar los estilos estáticos de las 22 presentaciones pendientes.

@@ -50,6 +50,8 @@ jobs:
           trap 'rm -f -- "$script"' EXIT
           node scripts/git-m03-bash.cjs > "$script"
           bash "$script"
+      # Prueba el servidor backend real y su integración con la plantilla, usando datos temporales.
+      - run: node --test "NODE/Proyectos/Tareas/tests/tareas.test.js"
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 

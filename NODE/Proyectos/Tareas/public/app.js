@@ -163,8 +163,6 @@
   (async function init() {
     useNodeApi = await detectBackend();
     if (useNodeApi) {
-      document.getElementById('btnProjects').href = '/index.html?filter=proyectos';
-      document.getElementById('btnPortal').href = '/index.html';
       modeBadge.textContent = 'Conectado a Node.js (data/ real)';
       serverHint.innerHTML = 'Guardando en <code>data/tareas.json</code> y <code>data/eventos.ndjson</code> mediante <code>src/server.js</code>.';
     } else {
