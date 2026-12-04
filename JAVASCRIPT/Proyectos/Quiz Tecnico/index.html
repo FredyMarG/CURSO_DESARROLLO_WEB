@@ -4,24 +4,36 @@
      Título: Quiz Técnico Interactivo
      Propósito: evaluación cronometrada de HTML5, CSS3 y JavaScript con racha y top de puntajes en localStorage.
 -->
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>07. Quiz Técnico — Proyecto JavaScript</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="app.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Quiz Tecnico/index.html" data-level="intermedio">
-    <!-- Contenedor principal del Quiz Técnico (ejercicios-neon.js añade arriba .js-hero-header) -->
-    <main class="quiz-shell">
-        <h1 class="title">07. ⏱️ Quiz Técnico — HTML, CSS y JS</h1>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Quiz Tecnico/index.html" data-level="intermedio">
+    <!-- Cabecera, recursos y navegación de la plantilla común. -->
+    <main class="academy-practice">
+      <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>07. Quiz Técnico — HTML, CSS y JS</h1>
+        <p class="academy-practice-description">Practica preguntas técnicas, temporizador, modos de estudio y registro de puntajes.</p>
+      </header>
+      <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+        <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+        <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      </div>
+      <div class="academy-project-workspace" data-project-demo="quiz-tecnico">
+<!-- Contenedor principal del Quiz Técnico (ejercicios-neon.js añade arriba .js-hero-header) -->
+    
+        
 
         <!-- Selector de Modo (Examen, Estudio, Refuerzo) y Módulo -->
         <div class="quiz-toolbar" role="region" aria-label="Configuración del quiz">
@@ -82,6 +94,8 @@
                 <ol class="rank-list" id="rankList"></ol>
             </aside>
         </div>
+      </div>
     </main>
+    
 </body>
 </html>

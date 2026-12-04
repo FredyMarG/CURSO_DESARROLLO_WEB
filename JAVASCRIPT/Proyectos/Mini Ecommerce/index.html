@@ -4,24 +4,36 @@
      Título: Mini E-Commerce con Carrito Persistente
      Propósito: catálogo filtrable con carrito lateral persistente en localStorage y delegación de eventos.
 -->
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>09. Mini E-Commerce — Proyecto JavaScript</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="app.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Mini Ecommerce/index.html" data-level="intermedio">
-    <!-- Contenedor principal del Mini E-Commerce (ejercicios-neon.js inyectará arriba .js-hero-header) -->
-    <main class="shop-shell">
-        <h1 class="title">09. 🛒 Mini E-Commerce — Carrito con Estado</h1>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Mini Ecommerce/index.html" data-level="intermedio">
+    <!-- Cabecera, recursos y navegación de la plantilla común. -->
+    <main class="academy-practice">
+      <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>09. Mini E-Commerce — Carrito con Estado</h1>
+        <p class="academy-practice-description">Explora productos, filtros y un carrito con estado persistente.</p>
+      </header>
+      <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+        <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+        <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      </div>
+      <div class="academy-project-workspace" data-project-demo="mini-ecommerce">
+<!-- Contenedor principal del Mini E-Commerce (ejercicios-neon.js inyectará arriba .js-hero-header) -->
+    
+        
 
         <!-- Barra de búsqueda, ordenamiento y filtro por categoría -->
         <section class="shop-controls" aria-label="Filtros del catálogo">
@@ -69,6 +81,8 @@
                 </div>
             </aside>
         </div>
+      </div>
     </main>
+    
 </body>
 </html>

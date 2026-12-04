@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
@@ -7,25 +7,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>10. Buscador de Películas | Proyecto JavaScript</title>
   <!-- Google Fonts: Outfit para mantener la tipografía del curso -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Hoja de estilos del proyecto y barra flotante compartida del curso -->
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Hoja de estilos del proyecto y barra flotante compartida del curso -->
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
   <!-- Favicon SVG personalizado acorde al proyecto -->
   <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Buscador de Peliculas/index.html" data-level="intermedio">
-  <!-- Luces ambientales de fondo estilo Glassmorphism -->
-  <div class="bg-glow glow-1"></div>
-  <div class="bg-glow glow-2"></div>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Buscador de Peliculas/index.html" data-level="intermedio">
+    <!-- Cabecera, recursos y navegación de la plantilla común. -->
+    <main class="academy-practice">
+      <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>10. CineSearch</h1>
+        <p class="academy-practice-description">Consulta películas y series, filtra resultados y gestiona favoritas mediante un catálogo local o la API OMDb.</p>
+      </header>
+      <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+        <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+        <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      </div>
+      <div class="academy-project-workspace" data-project-demo="buscador-de-peliculas">
+<!-- Luces ambientales de fondo estilo Glassmorphism -->
+  
+  
 
-  <header>
-    <span class="badge-modulo">JAVASCRIPT PROYECTOS</span>
-    <h1>10. 🎬 CineSearch</h1>
+  <section class="academy-card-panel" aria-label="Búsqueda y filtros">
+    
+    
     <input type="text" id="buscador" placeholder="Busca una película o serie (ej. Batman, Matrix)..." aria-label="Buscar película o serie" />
     <!-- Botones de sugerencia rápida para probar búsquedas con un clic -->
     <div class="sugerencias" id="sugerencias-peliculas">
@@ -55,18 +65,19 @@
       <input id="omdb-key" type="password" autocomplete="off" spellcheck="false" />
       <p>Sin clave puedes buscar en el catálogo local. La clave se envía a OMDb y no se guarda en el curso.</p>
     </details>
-  </header>
+  </section>
 
-  <main>
+  <section aria-label="Resultados de búsqueda">
     <div id="grid-peliculas" class="grid"></div>
-  </main>
+  </section>
 
   <!-- Modal nativo de HTML5 -->
   <dialog id="modal-detalle">
     <div id="modal-contenido"></div>
     <button id="btn-cerrar-modal">Cerrar</button>
   </dialog>
-
-  <script src="app.js"></script>
+      </div>
+    </main>
+    <script src="app.js"></script>
 </body>
 </html>

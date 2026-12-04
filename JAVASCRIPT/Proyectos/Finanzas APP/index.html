@@ -4,7 +4,7 @@
      Título: Control de Finanzas Personales
      Propósito: dashboard financiero con gráfico Canvas, categorías, búsqueda, filtros y exportación CSV.
 -->
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
@@ -12,21 +12,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>05. Finanzas APP | Proyecto JavaScript</title>
     <!-- Google Fonts: Outfit para textos y Fira Code para cifras -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <!-- Hoja de estilos del proyecto y tema neón amarillo JS compartido -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Hoja de estilos del proyecto y tema neón amarillo JS compartido -->
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <!-- Favicon oficial de JavaScript desde Flaticon -->
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Finanzas APP/index.html" data-level="intermedio">
-    <!-- Contenedor principal centrado (ejercicios-neon.js mueve el H1 arriba a .js-hero-header) -->
-    <main class="container">
-        <h1 class="title">05. 💰 Control de Finanzas</h1>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Finanzas APP/index.html" data-level="intermedio">
+    <!-- Cabecera, recursos y navegación de la plantilla común. -->
+    <main class="academy-practice">
+      <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>05. Control de Finanzas</h1>
+        <p class="academy-practice-description">Gestiona movimientos financieros, categorías y gráficos de resumen.</p>
+      </header>
+      <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+        <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+        <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      </div>
+      <div class="academy-project-workspace" data-project-demo="finanzas-app">
+<!-- Contenedor principal centrado (ejercicios-neon.js mueve el H1 arriba a .js-hero-header) -->
+    
+        
 
         <!-- Tarjetas de resumen en tiempo real -->
         <section class="resumen" aria-label="Resumen financiero">
@@ -92,9 +102,11 @@
 
         <!-- Lista dinámica de movimientos -->
         <ul id="lista"></ul>
-    </main>
+    
 
     <!-- Lógica JavaScript del proyecto -->
+      </div>
+    </main>
     <script src="app.js" defer></script>
 </body>
 </html>
