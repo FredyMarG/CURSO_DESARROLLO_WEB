@@ -15710,29 +15710,42 @@ html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-prac
 }
 @media(forced-colors:active) { html:root body .academy-nav-symbol { background-color:LinkText; forced-color-adjust:none; } }
 
-/* Enlaces textuales y listas dentro de tarjetas/diapositivas: evitan :visited morado ilegible y viñetas recortadas. */
-:where(.glass-card, .hero-card) :is(ul, ol):where(:not(.styled-list, .course-module-grid, .course-activity-list)) {
-    margin: 0.65rem 0; /* Separa la lista de los párrafos superior e inferior dentro de la tarjeta. */
-    padding-left: 1.25rem; /* Mantiene las viñetas dentro del relleno interno de la tarjeta sin pegarse al borde. */
-    display: grid; /* Ordena los ítems en columna con separación consistente. */
-    gap: 0.35rem; /* Evita que varios enlaces consecutivos queden demasiado juntos. */
+/* Diseño de tarjetas-enlace exclusivamente para la lista de ejemplos conservados en "Prácticas originales". */
+:where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) {
+    list-style: none; /* Oculta las viñetas nativas para presentar los ejemplos como botones en fila. */
+    margin: 12px 0; /* Separa la lista de los párrafos superior e inferior dentro de la tarjeta. */
+    padding: 0; /* Elimina sangría heredada para alinear los enlaces con el texto de la tarjeta. */
+    display: flex; /* Organiza los enlaces en fila adaptable cuando hay varios ejemplos. */
+    flex-wrap: wrap; /* Permite saltar de línea en pantallas estrechas sin desbordar. */
+    gap: 10px; /* Mantiene separación uniforme entre cada ejemplo conservado. */
 }
-:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)) {
-    color: var(--tech-accent, var(--primary, #38bdf8)); /* Sustituye el azul nativo del navegador por el acento legible del curso. */
-    text-decoration: underline; /* Mantiene el subrayado para distinguir el enlace del texto descriptivo. */
-    text-underline-offset: 0.22em; /* Separa el subrayado de los trazos descendentes para mejorar la lectura. */
-    text-decoration-thickness: 1.5px; /* Asegura visibilidad del trazo sin recargar la tipografía. */
-    transition: color 0.18s ease, text-decoration-color 0.18s ease; /* Suaviza la transición visual al interactuar. */
+:where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) a,
+:where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) a:visited {
+    display: inline-flex; /* Alinea el texto del ejemplo y la flecha indicadora en una sola línea. */
+    align-items: center; /* Centra verticalmente la etiqueta y el icono de apertura. */
+    gap: 8px; /* Separa el título del ejemplo de la flecha final. */
+    padding: 9px 14px; /* Crea un área táctil cómoda con aspecto de píldora interactiva. */
+    border-radius: 10px; /* Redondea las esquinas en coherencia con los botones de la academia. */
+    background: color-mix(in srgb, var(--tech-accent, #38bdf8) 12%, rgba(15, 23, 42, 0.85)); /* Aplica fondo sutil teñido con el acento del curso. */
+    border: 1px solid color-mix(in srgb, var(--tech-accent, #38bdf8) 40%, rgba(255, 255, 255, 0.14)); /* Delimita el enlace como elemento clicable. */
+    color: #f8fafc; /* Mantiene texto claro de alto contraste tanto en estado normal como visitado. */
+    text-decoration: none; /* Sustituye el subrayado nativo por el contenedor tipo píldora. */
+    font-size: 0.92rem; /* Iguala la escala tipográfica del contenido de la tarjeta. */
+    font-weight: 600; /* Destaca el nombre de la práctica frente al texto descriptivo. */
+    line-height: 1.3; /* Evita recortes verticales si el título ocupa dos líneas en móvil. */
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease; /* Suaviza la respuesta visual al interactuar. */
 }
-:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)):visited {
-    color: color-mix(in srgb, var(--tech-accent, var(--primary, #38bdf8)) 78%, #e2e8f0); /* Distingue enlaces visitados conservando alto contraste sobre fondo oscuro. */
+:where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) a::after {
+    content: "↗"; /* Indica visualmente que el enlace abre la práctica conservada. */
+    color: var(--tech-accent, #38bdf8); /* Usa el color tecnológico para reforzar la affordance. */
+    font-weight: 700; /* Hace nítido el indicador direccional. */
 }
-:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)):hover {
-    color: #f8fafc; /* Aumenta la luminancia al pasar el cursor para confirmar interactividad. */
-    text-decoration-thickness: 2px; /* Refuerza el subrayado en estado hover. */
+:where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) a:hover {
+    transform: translateY(-1px); /* Eleva ligeramente el enlace para confirmar interactividad. */
+    background: color-mix(in srgb, var(--tech-accent, #38bdf8) 22%, rgba(15, 23, 42, 0.92)); /* Intensifica el fondo en hover. */
+    border-color: var(--tech-accent, #38bdf8); /* Resalta el contorno con el acento completo. */
 }
-:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)):focus-visible {
-    outline: 2px solid var(--tech-accent, var(--primary, #38bdf8)); /* Garantiza anillo de foco visible al navegar con teclado. */
-    outline-offset: 3px; /* Separa el anillo de foco del texto del enlace. */
-    border-radius: 4px; /* Suaviza las esquinas del contorno de foco. */
+:where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) a:focus-visible {
+    outline: 2px solid var(--tech-accent, #38bdf8); /* Garantiza anillo de foco visible al navegar con teclado. */
+    outline-offset: 2px; /* Separa el contorno del borde de la píldora. */
 }
