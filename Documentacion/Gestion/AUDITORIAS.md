@@ -2188,3 +2188,8 @@ Se alinean presentación, pista del ejercicio y laboratorio con la guía ampliad
 ## HTML-06-EVALUACION
 
 Se incorporan cuatro preguntas a la autoevaluación del módulo sobre imágenes funcionales, complejas, diagnóstico HTTP 404 y comparación controlada de formatos. Se conserva la evidencia obligatoria de figura en la evaluación intermedia. Pendiente ejecución CI y comprobación manual.
+
+
+## HTML-07-PROFUNDIDAD
+
+Se amplían guía y presentación con atributos, fuentes reales, sintaxis WebVTT, diagnóstico y permisos. Se distingue la anotación visual de demostración de una transcripción y la comprobación estructural de la reproducción real. Se ajusta la práctica integrada y la transferencia segura del laboratorio. Pendientes contraste de evaluación, CI y revisión manual.

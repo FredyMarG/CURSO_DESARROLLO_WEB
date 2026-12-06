@@ -2,7 +2,7 @@
 
 - **Nivel:** Intermedio
 - **Prerrequisitos:** Módulos 04 y 06 (rutas relativas y multimedia básico).
-- **Conexión:** 100 % offline con archivos locales; los `<iframe>` a sitios externos requieren red.
+- **Conexión:** Sin Internet con servidor HTTP local y archivos locales; los `<iframe>` a sitios externos requieren red.
 
 ## Objetivos de aprendizaje
 1. Integrar audio y vídeo nativos con `<audio>`, `<video>` y múltiples `<source>`.
@@ -42,10 +42,46 @@ Guarda la página de práctica junto a la presentación del módulo 07. Las ruta
 - **`title`:** obligatorio para que los lectores de pantalla identifiquen el contenido del marco.
 - **`sandbox`:** restringe capacidades peligrosas (sin valor bloquea scripts, formularios y popups; concede solo permisos mínimos como `allow-scripts` o `allow-forms` si son imprescindibles).
 
+## Elegir atributos y fuentes según el propósito
+
+| Atributo | Decisión y comprobación |
+| --- | --- |
+| controls | Permite al usuario iniciar, pausar y ajustar el medio. Comprueba el acceso por teclado. |
+| muted | Inicia silenciado; no sustituye las alternativas accesibles. |
+| loop | Repite el medio al terminar; úsalo solo cuando tenga sentido. |
+| poster | Imagen inicial de video antes de reproducir. Usa el recurso local ejemplo-diagrama.svg como prueba técnica, no como descripción de las flores. |
+| preload | Compara none y metadata en Network; son preferencias, no límites de descarga. |
+
+Con varias etiquetas source, el navegador intenta elegir una fuente compatible en orden. No inventes archivos alternativos: añade otra fuente únicamente cuando exista una exportación real del mismo contenido. El atributo type ayuda a seleccionar el formato, pero no garantiza que el códec sea compatible.
+
+## WebVTT paso a paso
+
+La pista local flores-es.vtt contiene una anotación visual de demostración, no una transcripción completa de diálogo. Abre una copia y examina:
+
+```text
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+[Primer plano de flores]
+```
+
+La primera línea identifica el formato; la línea vacía separa la cabecera; los tiempos indican inicio y fin. Para contenido real, sincroniza diálogo y sonidos relevantes en captions. Una transcripción independiente permite consultar el contenido sin reproducirlo; una descripción textual de imágenes no sustituye necesariamente la audiodescripción sincronizada.
+
+## Diagnóstico y permisos
+
+| Observación | Comprobación |
+| --- | --- |
+| Vídeo no carga | Revisa URL, estado HTTP, tipo y compatibilidad del medio. |
+| Vídeo funciona pero pista no | Activa la pista, comprueba su solicitud y sintaxis WEBVTT. |
+| Pista existe pero se bloquea | Revisa origen y consola; prueba fuera del iframe aislado. |
+| Marco externo no aparece | Comprueba conexión y políticas de incrustación del sitio. |
+
+El atributo allow delega capacidades concretas mediante Permissions Policy; no elimina las restricciones de sandbox ni garantiza permisos. Evita combinar allow-scripts y allow-same-origin en contenido del mismo origen no confiable. No retires el aislamiento solo para hacer funcionar una pista.
+
 ## Buenas prácticas y errores frecuentes
 - **Error frecuente 1:** Usar `autoplay` sin `controls` ni `muted`. Muchos navegadores bloquean la reproducción automática con sonido y el usuario no puede pausar.
 - **Error frecuente 2:** Omitir `title` en `<iframe>`, dejando el marco sin nombre accesible.
-- **Error frecuente 3:** Probar archivos `<track>` mediante `file://` o dentro de un `iframe` con `sandbox=""` sin `allow-same-origin`: el origen opaco bloquea la carga de la pista WebVTT.
+- **Error frecuente 3:** Probar archivos `<track>` mediante `file://` o dentro de un `iframe` con `sandbox=""` sin `allow-same-origin`: el origen opaco puede bloquear la carga de la pista WebVTT.
 
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 07:** `HTML/Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html`
@@ -69,7 +105,7 @@ Contrasta el resultado con la solución separada del laboratorio o ejercicio vin
 
 ## Solucionario separado
 
-- **Error de ruta (404):** en la pestaña Red aparece la petición al `.vtt` con estado `404`; el vídeo se reproduce, pero el selector de subtítulos queda sin pistas activas.
+- **Error de ruta (404):** en la pestaña Red aparece la petición al `.vtt` con estado `404`; el vídeo se reproduce, pero la pista puede aparecer en el selector pero no mostrar texto.
 - **Bloqueo de origen (`sandbox=""` o `file://`):** el marco aislado asigna un origen opaco que impide leer la pista WebVTT por política de mismo origen incluso cuando el archivo existe.
 
 ## Referencias oficiales

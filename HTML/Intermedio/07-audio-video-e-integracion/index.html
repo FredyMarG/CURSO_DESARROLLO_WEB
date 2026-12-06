@@ -68,13 +68,18 @@
     &lt;track src="../../Recursos/Media/flores-es.vtt" kind="subtitles" srclang="es" label="Español (demo)" default&gt;
 &lt;/video&gt;
 &lt;audio controls preload="none" src="../../Recursos/Media/dos-tonos.wav"&gt;&lt;/audio&gt;</code></pre>
-                <p><code>controls</code> ofrece los controles nativos. <code>preload</code> sugiere cuánto descargar. <code>autoplay</code> solicita iniciar la reproducción y depende de la política del navegador, especialmente si hay sonido.</p>
+                <p><code>controls</code> ofrece los controles nativos. <code>preload</code> sugiere cuánto descargar. <code>autoplay</code> solicita iniciar la reproducción y depende de la política del navegador, especialmente si hay sonido. <code>muted</code> inicia silenciado, <code>loop</code> repite el medio y <code>poster</code> muestra una imagen inicial del vídeo. Las fuentes alternativas deben existir y contener el mismo medio.</p>
             </div>
         </section>
 
         <section class="slide" data-slide="3" data-title="Subtítulos WebVTT y transcripciones">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ACCESIBILIDAD</span><h2 class="slide-title">track WebVTT y transcripciones</h2></div>
             <div class="glass-card">
+                <pre class="code-block"><code>WEBVTT
+
+00:00:00.000 --&gt; 00:00:04.000
+[Primer plano de flores]</code></pre>
+                <p>Esta pista local es una anotación visual de demostración, no una transcripción de diálogo.</p>
                 <p>Las pistas <code>.vtt</code> añaden subtítulos sincronizados; además, incluye un bloque <code>&lt;details&gt;</code> con la transcripción completa para personas sordas o entornos sin sonido. Distingue subtítulos de diálogo de <code>kind="captions"</code>, que incluyen sonidos relevantes e identificación de hablantes. El vídeo puede adaptarse con <code>max-width:100%</code> y <code>height:auto</code> sin perder su proporción.</p>
             </div>
         </section>
@@ -83,14 +88,14 @@
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · INCRUSTACIÓN</span><h2 class="slide-title">Aislamiento con iframe y sandbox</h2></div>
             <div class="glass-card">
                 <pre class="code-block"><code>&lt;iframe srcdoc="&amp;lt;p&amp;gt;Nota local&amp;lt;/p&amp;gt;" title="Nota aislada" sandbox=""&gt;&lt;/iframe&gt;</code></pre>
-                <p><code>title</code> identifica el marco. <code>sandbox=""</code> restringe scripts, formularios y ventanas emergentes y asigna un origen opaco. Para comprobar WebVTT, abre el reproductor fuera del marco y sirve la pista desde el mismo origen por HTTP local.</p>
+                <p><code>title</code> identifica el marco. <code>sandbox=""</code> restringe scripts, formularios y ventanas emergentes y asigna un origen opaco. Para comprobar WebVTT, abre el reproductor fuera del marco y sirve la pista desde el mismo origen por HTTP local. <code>allow</code> delega capacidades concretas, sin eliminar las restricciones de <code>sandbox</code>.</p>
             </div>
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Reproductor multimedia y marco aislado</h2></div>
             <div class="glass-card">
-                <p>Prueba el reproductor con subtítulos, el enlace de descarga y el <code>&lt;iframe&gt;</code> con <code>sandbox=""</code>.</p>
+                <p>Prueba el reproductor, el enlace de descarga y el <code>&lt;iframe&gt;</code> con <code>sandbox=""</code>.</p>
                 <div class="lab-panel">
                     <div class="lab-split">
                         <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de audio, vídeo e iframe" spellcheck="false">&lt;video controls preload="metadata" width="320" height="180"&gt;
@@ -106,7 +111,7 @@
                 </div>
                 <h3>Ejercicios de aplicación</h3>
                 <ol>
-                    <li>Añade un elemento <code>&lt;audio controls&gt;</code> con <code>../../Recursos/Media/dos-tonos.wav</code>.</li>
+                    <li>Comprueba el elemento <code>&lt;audio controls&gt;</code> existente con <code>../../Recursos/Media/dos-tonos.wav</code>.</li>
                     <li>Agrega un bloque <code>&lt;details&gt;</code> con la transcripción textual debajo del vídeo.</li>
                     <li>Comprueba que el <code>&lt;iframe&gt;</code> conserva un atributo <code>title</code> descriptivo.</li>
                 </ol>
@@ -147,7 +152,7 @@
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Correcto. preload=&quot;metadata&quot; pide solo duración y dimensiones sin descargar todo el vídeo." data-err="preload=&quot;metadata&quot; consulta duración y dimensiones antes de reproducir.">
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. preload=&quot;metadata&quot; sugiere obtener metadatos; el navegador decide cuánto descargar." data-err="preload=&quot;metadata&quot; consulta duración y dimensiones antes de reproducir.">
                     <div class="quiz-q-title">4. ¿Qué valor de preload sugiere obtener duración y dimensiones sin descargar el vídeo entero?</div>
                     <div class="quiz-options">
                         <button type="button" class="quiz-option" data-opt="a">metadata</button>
