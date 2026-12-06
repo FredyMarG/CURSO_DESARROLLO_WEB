@@ -2554,8 +2554,25 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     }
     root.AcademyGuidedLesson = Object.freeze({ advance, mount });
     // Los consumidores históricos conservan sus atributos, estilos y claves de almacenamiento.
-    if (!root.document || !root.document.body?.hasAttribute?.('data-global-guided-lesson')) return;
-    const host = root.document.querySelector('[data-git-lesson], [data-academy-guided-lesson]');
+    // Conserva los consumidores explícitos y descubre módulos HTML activos por su ruta registrada.
+    if (!root.document || !root.document.body) return;
+    let host = root.document.querySelector('[data-git-lesson], [data-academy-guided-lesson]');
+    if (!host && root.document.querySelector('.presentation-wrapper')) {
+        // Compara rutas decodificadas para admitir espacios y prefijos de despliegue.
+        const pathname = decodeURIComponent(root.location.pathname);
+        const module = root.ACADEMY_PORTAL_REGISTRY?.resources?.find(item => item.kind === 'module' && item.courseId === 'html' && pathname.endsWith('/' + item.href));
+        // El número curricular HTML identifica el escenario, no la posición de un archivo histórico.
+        const number = Number(module?.title?.match(/^\s*(\d+)/)?.[1]);
+        if (module && root.ACADEMY_PORTAL_REGISTRY.guidedLessons.html?.[number - 1]) {
+            // Crea una región accesible con las clases compartidas existentes.
+            host = root.document.createElement('section');
+            host.className = 'git-practice';
+            host.dataset.academyGuidedLesson = String(number);
+            host.dataset.courseId = module.courseId;
+            host.setAttribute('aria-label', 'Práctica guiada del módulo');
+            root.document.body.append(host);
+        }
+    }
     if (!host) return;
     const courseId = host.dataset.courseId || (host.hasAttribute('data-git-lesson') ? 'git' : root.document.body.dataset.tech);
     const number = Number(host.dataset.academyGuidedLesson || host.dataset.gitLesson);

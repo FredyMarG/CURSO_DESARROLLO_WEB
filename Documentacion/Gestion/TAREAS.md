@@ -967,3 +967,5 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] `GIT-M01-GUIA-20261206`: verificar laboratorio y huella global en terminal, sincronización offline y CI (reconciliado con CI #910 y #912).
 
 - [ ] `HTML-PRACTICA-GUIADA-01`: validar montaje, decisiones, persistencia, reinicio, teclado, tema y CI del piloto; después extender a los módulos restantes según catálogo vigente.
+
+- [ ] HTML-PRACTICAS-GUIADAS-15: verificar los 15 escenarios y su montaje en navegador; extender a CSS, JS y Node sin duplicar motor.

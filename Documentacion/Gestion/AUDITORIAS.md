@@ -2147,3 +2147,8 @@ Rol: IA auditora y ejecutora. Base `e6940b85987b0dc208db23a95348db5e4ef808cb`. S
 ## HTML-PRACTICA-GUIADA-01 — Integración piloto
 
 Base `ce7aa9419a89254443a31ae4b2a92028f7a3fb72`. El motor universal AcademyGuidedLesson ya existe; se reutiliza sin modificar Git ni crear CSS. Se registra un escenario de tres decisiones para HTML 01 y se activa su contenedor. Pruebas de navegador, persistencia, ubicación visual y CI pendientes. No se declara homologación completa.
+
+
+## HTML-PRACTICAS-GUIADAS-15 — Integración curricular
+
+Se añaden 14 escenarios específicos al piloto HTML y descubrimiento por ruta del catálogo activo en el motor compartido. Se conservan los consumidores explícitos de Git. Pendiente validar montaje, tema, navegación, persistencia, teclado y CI de los 15 módulos. CSS, JS y Node pendientes.
