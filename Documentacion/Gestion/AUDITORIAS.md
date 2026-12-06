@@ -2178,3 +2178,8 @@ Se amplía el recorrido Chrome HTML para recorrer los 28 módulos Git/HTML desde
 ## HTML-06-PROFUNDIDAD
 
 Ampliada la guía de imágenes con decisiones de alt por contexto, diagnóstico de rutas, proporciones y comparación reproducible de formatos. Sincronizado el visor. Pendiente contraste con presentación, ejercicio, laboratorio y CI.
+
+
+## HTML-06-ALINEACION
+
+Se alinean presentación, pista del ejercicio y laboratorio con la guía ampliada: alternativas funcionales y complejas, comparación de formatos sin garantías absolutas, diagnóstico de rutas y pista con activo existente. Pendiente ejecución de navegador y contraste de evaluación. No se certifica el módulo.

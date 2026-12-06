@@ -17,7 +17,7 @@
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
             <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">🧩 Ejercicio 06</a> <a class="academy-pill-btn" href="../../../Intermedio/06-imagenes-y-figuras/index.html">🎯 Módulo 06</a></div>
             <h1>Lab 06 · Formatos de imagen, dimensiones y accesibilidad</h1>
-            <p class="academy-practice-description">Compara SVG frente a formatos de mapa de bits, fija <code>width</code> y <code>height</code> en DevTools y redacta textos <code>alt</code> precisos.</p>
+            <p class="academy-practice-description">Compara SVG frente a formatos de mapa de bits, declara <code>width</code> y <code>height</code> en el HTML y compruébalos en DevTools y redacta textos <code>alt</code> precisos.</p>
         </header>
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
@@ -26,7 +26,7 @@
                     <li>Crea <code>galeria.html</code> e inserta dos <code>&lt;figure&gt;</code>: una con un SVG local y otra con una fotografía JPEG/WebP guardada previamente en tu equipo.</li>
                     <li>Añade <code>width</code> y <code>height</code> exactos y su <code>&lt;figcaption&gt;</code>.</li>
                     <li>Inserta un icono decorativo junto a un título usando <code>alt=""</code>.</li>
-                    <li>Abre DevTools → <em>Network</em> y comprueba el peso de cada archivo; prueba cambiar la ruta a un nombre inexistente para verificar que el texto <code>alt</code> se muestra en su lugar.</li>
+                    <li>Abre DevTools → <em>Network</em> y comprueba el peso de cada archivo; prueba cambiar la ruta a un nombre inexistente para observar el fallo de carga y el texto alternativo cuando el navegador lo muestra; restaura la ruta.</li>
                 </ol>
             </article>
             <article class="academy-card-panel">
@@ -43,7 +43,7 @@
     &lt;img src="foto.jpg" alt="Descripción del contenido real de la fotografía" width="800" height="600"&gt;
     &lt;figcaption&gt;Ejemplo de mapa de bits.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;img src="html5.svg" alt="" width="24" height="24"&gt;</code></pre><p>Copia <a href="../../../Recursos/Media/ejemplo-diagrama.svg">ejemplo-diagrama.svg</a> y <a href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg">html5.svg</a> a la carpeta de galeria.html. Guarda allí una fotografía propia como foto.jpg; sustituye su texto alternativo y dimensiones por los valores reales. El icono tiene un <code>viewBox</code> cuadrado y conserva su proporción a 24 × 24. En Network registra los bytes de cada archivo; no concluyas que un formato es siempre más ligero a partir de imágenes diferentes.</p><p data-hc-solution="true">Fijar <code>width</code> y <code>height</code> permite al navegador calcular la proporción antes de descargar la imagen, evitando saltos de contenido.</p></details>
+&lt;img src="html5.svg" alt="" width="24" height="24"&gt;</code></pre><p>Copia <a href="../../../Recursos/Media/ejemplo-diagrama.svg">ejemplo-diagrama.svg</a> y <a href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg">html5.svg</a> a la carpeta de galeria.html. Guarda allí una fotografía propia como foto.jpg; sustituye su texto alternativo y dimensiones por los valores reales. El icono tiene un <code>viewBox</code> cuadrado y conserva su proporción a 24 × 24. En Network registra los bytes de cada archivo; no concluyas que un formato es siempre más ligero a partir de imágenes diferentes.</p><p data-hc-solution="true">Fijar <code>width</code> y <code>height</code> permite al navegador calcular la proporción antes de descargar la imagen, ayudando a reducir saltos de contenido.</p></details>
             </article>
         </div>
     </main>
