@@ -2093,3 +2093,8 @@ La repetición de Nu sobre los mismos 26 documentos terminó con código 0, cero
 ## 2026-12-06 — Auditoría independiente Git M01: correo con múltiples arrobas
 
 Rol: IA auditora y ejecutora. Hallazgo `GIT-M01-CORREO-20261206`: el patrón de correo aceptaba múltiples arrobas. Línea base: `8f5d9a1c4e1ae34c3c0747fc9ce8a9b42fd2d479`. Se excluye `@` de los tres grupos de caracteres y se añaden tres casos negativos a `scripts/git-course.test.cjs`. Contraste directo de la expresión regular: correo normal aceptado y tres variantes con múltiples arrobas rechazadas tras el cambio. Suite completa, navegador y CI pendientes; no se certifica el módulo con esta prueba aislada.
+
+
+## 2026-12-06 — Seguimiento GIT-M01-CORREO-20261206
+
+Rol: IA auditora y ejecutora. Base `8a7079c64e99bd5fdb6fc4626ce35b6fbf451733`. Se corrigen puntos inválidos en la parte local y etiquetas del dominio vacías o con guiones extremos. Contraste aislado de las condiciones: 16/16 casos esperados; se incorpora prueba del generador real. No se verifica existencia del buzón ni conformidad RFC exhaustiva. CI del nuevo cambio pendiente.

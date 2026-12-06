@@ -806,3 +806,80 @@ test('el motor universal conserva la corrección de las 16 fichas Git', () => {
         assert.ok(evaluate(exercise.fields, []).every(result => !result));
     }
 });
+
+
+test('el simulador M01 valida puntos y etiquetas del dominio sin bloquear alias válidos', () => {
+    // Contrasta formatos aceptados y rechazados mediante el generador real.
+    const casos = [
+    [
+        "ana@ejemplo.com",
+        true
+    ],
+    [
+        "ana+git@ejemplo.com",
+        true
+    ],
+    [
+        "ana@@ejemplo.com",
+        false
+    ],
+    [
+        "ana@correo@ejemplo.com",
+        false
+    ],
+    [
+        "ana@ejemplo.com@otro",
+        false
+    ],
+    [
+        "ana@.ejemplo.com",
+        false
+    ],
+    [
+        "ana..a@ejemplo.com",
+        false
+    ],
+    [
+        "ana@ejemplo..com",
+        false
+    ],
+    [
+        ".ana@ejemplo.com",
+        false
+    ],
+    [
+        "ana.@ejemplo.com",
+        false
+    ],
+    [
+        "ana@-ejemplo.com",
+        false
+    ],
+    [
+        "ana@ejemplo-.com",
+        false
+    ],
+    [
+        "ana@ejemplo.com.",
+        false
+    ],
+    [
+        "ana@sub.ejemplo.com",
+        true
+    ],
+    [
+        "ana@mi-dominio.com",
+        true
+    ],
+    [
+        "ana@mañana.com",
+        true
+    ]
+];
+    // Comprueba cada resultado y que los casos inválidos no produzcan órdenes ejecutables.
+    for (const [correo, esperado] of casos) {
+        const resultado = modulo01Simulador.construirComandosGit({ nombre: 'Ana García', correo, rama: 'main', terminal: 'bash' });
+        assert.equal(resultado.valido, esperado, correo);
+        if (!esperado) assert.equal(resultado.textoComandos.includes('git config'), false, correo);
+    }
+});

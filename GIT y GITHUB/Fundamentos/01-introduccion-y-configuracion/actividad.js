@@ -96,6 +96,18 @@
             return { valido: false, valor: '', error: 'Ingresa un correo válido (ejemplo: nombre@dominio.com) sin espacios ni comillas.' };
         }
 
+        // Separa las dos partes después de comprobar que existe exactamente una arroba.
+        const [parteLocal, dominio] = textoRecortado.split('@');
+        // Rechaza puntos iniciales, finales o consecutivos en la parte local sin comillas.
+        const puntosLocalesInvalidos = parteLocal.startsWith('.') || parteLocal.endsWith('.') || parteLocal.includes('..');
+        // Cada etiqueta del dominio debe contener letras, números o guiones internos; admite dominios IDN en Unicode.
+        const etiquetasValidas = dominio.split('.').every(etiqueta => /^[\p{L}\p{N}](?:[\p{L}\p{N}\p{M}-]*[\p{L}\p{N}\p{M}])?$/u.test(etiqueta));
+        // Bloquea formatos inválidos sin afirmar que el buzón existe.
+        if (puntosLocalesInvalidos || !etiquetasValidas) {
+            // Conserva el contrato de error del simulador y evita generar comandos.
+            return { valido: false, valor: '', error: 'Revisa los puntos y las etiquetas del dominio del correo.' };
+        }
+
         // Devuelve el correo validado sin el relleno exterior; conserva los caracteres internos.
         return { valido: true, valor: textoRecortado, error: '' };
     }
