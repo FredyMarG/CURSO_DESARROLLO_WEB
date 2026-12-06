@@ -54,6 +54,29 @@
 - **`disabled` vs `readonly`:** `disabled` bloquea edición, foco y **no envía** el campo al servidor; `readonly` impide editar pero **sí permite** enfocar, copiar y enviar el valor.
 - **`name`:** sin atributo `name`, el navegador **no envía** el dato del control.
 
+## Selección de controles y valores
+
+| Tipo | Uso y límite |
+| --- | --- |
+| text | Texto general. |
+| email | Formato básico de correo; no verifica existencia. |
+| password | Oculta visualmente el texto; no cifra el envío. |
+| number | Cantidades, no identificadores. |
+| tel | Teléfono; no impone formato universal. |
+| url | Dirección URL con validación de formato. |
+| date | Fecha mediante control nativo. |
+| checkbox | Opciones independientes; las no marcadas no se envían. |
+| radio | Una opción por grupo del mismo name. |
+| file | Selección de archivo; requiere servidor para recibirlo. |
+| search | Texto de búsqueda. |
+| hidden | Dato no visible, modificable y no confiable. |
+
+select limita las opciones; datalist sugiere valores sin restringirlos por sí solo. value determina el valor enviado. autocomplete orienta el autocompletado. readonly solo se aplica a los controles compatibles, no a select ni checkbox.
+
+## Prueba local sin backend
+
+El destino POST /registro del ejemplo es hipotético. Para observar el envío sin backend, guarda el ejemplo como encuesta.html, cambia action a encuesta.html y method a get. Sirve el archivo mediante HTTP local, introduce datos ficticios y observa la consulta en la barra de direcciones. No uses contraseñas ni archivos en esta prueba. Cambia name, deshabilita un campo y compara los parámetros. El resultado demuestra serialización, no almacenamiento.
+
 ## Buenas prácticas y errores frecuentes
 - **Error frecuente 1:** Sustituir `<label>` por `placeholder`. Al escribir desaparece la pista visual y el control pierde su nombre accesible persistente.
 - **Error frecuente 2:** Usar distinto `name` en botones `radio` que deberían ser excluyentes.

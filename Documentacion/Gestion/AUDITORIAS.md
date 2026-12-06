@@ -2198,3 +2198,8 @@ Se amplían guía y presentación con atributos, fuentes reales, sintaxis WebVTT
 ## HTML-08-TABLA-COMPLEJA
 
 Guía ampliada con ejemplo completo de encabezados múltiples, rowspan, colspan y headers/id; documentación offline sincronizada. Pendiente contraste de presentación, práctica, evaluación y CI.
+
+
+## HTML-09-CONTROLES
+
+Ampliados los doce tipos de input y prueba GET local sin backend; sincronizada guía offline. Pendientes presentación, evaluación, prácticas y CI.
