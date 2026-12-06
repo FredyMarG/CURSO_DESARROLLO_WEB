@@ -1,5 +1,21 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## GIT-AUDIT-V10 — Cierre de advertencias Nu y contraste de 13 módulos
+
+**Roles:** IA auditora y ejecutora. Base de partida `56e7769515e847c87d70676b302de5e8aac801d8` en `main`. [CI #912](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47689642602) (`4/4` trabajos en `success`) y [Pages #639](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47689642624) (`success`) confirmados.
+
+1. **Clasificación de advertencias informativas de Nu Html Checker (`87` HTML en `GIT y GITHUB/`):**
+   - **Comentarios con doble guion (`--`) — incumplimiento real corregido (`2`):** `Fundamentos/01-introduccion-y-configuracion/index.html` (`--global` → `configuración global` en comentario) y `Proyectos/Avanzado/05-git-rescue-center/index.html` (`--hard` → `hard` en comentario).
+   - **Secciones sin encabezado ni nombre accesible — corregidas (`16`):** añadidos `aria-label` descriptivos en `Ejercicios/Fundamentos/28..38` (`11` archivos), `Ejercicios/Fundamentos/03-simulador-terminal-git/index.html`, `Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html`, `Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html` y `Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html` (`2` bloques).
+   - **Roles `role="list"` en `<ol>` — intencionales conservados (`3`):** `Ejercicios/index.html` mantiene `role="list"` en sus tres listas con `list-style: none` para preservar la semántica de lista en Safari + VoiceOver.
+2. **Contraste pedagógico de los `13` módulos (`M01`–`M13`) contra `MATRIZ_PEDAGOGICA_GIT.md` y V1.0:**
+   - Todos los módulos cuentan con `12`–`14` láminas, `6`–`9` bloques `<details>`, `1` cuestionario integrado y guía `.md` estructurada con objetivos, prerrequisitos, sintaxis, ejemplos, diagramas, errores frecuentes, laboratorio, ejercicios, retos, evaluación, solucionario separado, resumen y referencias oficiales.
+   - Se corrigió en `Avanzado/12-github-actions-y-ci/index.html` la referencia residual a PowerShell (`$LASTEXITCODE`) en la solución razonada de la lámina 13 para mantener Git Bash (`echo $?`) como terminal única de enseñanza.
+3. **Verificación técnica, funcional, UI y reconciliación de `TAREAS.md`:**
+   - Catálogo Git (`69` entradas: `13` guías, `41` ejercicios/evaluaciones y `15` proyectos), `38` ejercicios, `12` laboratorios, `14` proyectos y `3` evaluaciones verificados; `0` estilos inline, `0` `<img>` sin `alt`, `0` `<svg>` sin atributo accesible.
+   - Reconciliados en `TAREAS.md` los pendientes históricos ya cubiertos por CI `#625`, `#908`, `#909`, `#910` y `#912` (`GIT-AUDIT-V10`, `H-20261203-PED-M01`, `H-20261203-PED-M01-WIN`, `GIT-M01-CORREO-20261206` y `GIT-M01-GUIA-20261206`).
+   - Validación local posterior a los cambios: `check-links.cjs` (`904` archivos, `5677` refs, `0` errores), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`249` JS, `55` JSON, `0` errores), `check-template-contract.cjs` (`348` rutas, `0` regresiones, `0` deuda), `validators.test.cjs` (`15/15`), `progress.test.cjs` + `git-course.test.cjs` (`37/37`), `git-labs.test.cjs` (`52/52`) y `browser-smoke.cjs --git` (`2435/2435`, `0` fallos, `0` errores de navegador).
+
 ## GIT-AUDIT-V10 — Conformidad y bloques publicados
 
 **Roles:** IA auditora y ejecutora. Base `fe3cd7e006dd2ee16792f2259306c140aeecea41` en `main`. [CI #910](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47688380718) y [Pages #637](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47688380727) aprobados para esa base. El inventario automatizado de Git registró 156 elementos, entre ellos 87 HTML. Se contrastaron las rutas de las 13 presentaciones y los 38 ejercicios registrados, 12 prácticas del centro, 14 fichas de proyecto con guía y rúbrica y las tres evaluaciones.

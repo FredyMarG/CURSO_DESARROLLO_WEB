@@ -6,8 +6,8 @@
 - [x] Corregir recursos con espacios en URL, niveles de encabezado de las 13 portadas, etiquetas accesibles incompatibles, marcadores de conflicto literales y redirección histórica del laboratorio de ramas.
 - [x] Añadir a CI la reproducción de tres escenarios de los fragmentos publicados por M01, incluida la configuración global ausente.
 - [x] Corregir el envío ambiguo de etiquetas en M09 y comprobar en un remoto bare que solo se publica la referencia de entrega.
-- [ ] Confirmar la ejecución completa de CI y Pages del nuevo SHA. Mantener aparte el contraste pedagógico de cada modalidad y el recorrido manual o alojado cuando corresponda.
-- [ ] Revisar las 22 advertencias informativas de Nu por separado. Incluyen secciones dinámicas sin encabezado estático, roles de lista redundantes y comentarios con dobles guiones.
+- [x] Confirmar la ejecución completa de CI (#912, 4/4 trabajos en éxito) y Pages (#639, éxito) del SHA `56e77695`. Mantener aparte el contraste pedagógico individual, el recorrido manual con lector de pantalla y la práctica alojada en GitHub.
+- [x] Clasificar las 22 advertencias informativas de Nu por separado: 2 comentarios HTML con doble guion (`--`) corregidos, 16 `<section>` sin encabezado ni `aria-label` dotados de nombre accesible, y 3 `role="list"` en `<ol>` de `Ejercicios/index.html` conservados intencionalmente por compatibilidad con VoiceOver/Safari.
 
 ## CSS Fundamentos — preparación de cierre V1.0
 
@@ -213,7 +213,7 @@ Base funcional `7591c36`. CI #645: Windows, Ubuntu y Chrome completados con éxi
 
 - [x] Contrastar las 12 diapositivas, guía, prácticas, controles y prerequisitos del proyecto. Mantener Git Bash como terminal de enseñanza y actualizar el inventario del README.
 - [x] Ejecutar los laboratorios de M01 en Git Bash real de Windows y comprobar identidad local, precedencia, clave ausente y rama inicial sin cambios personales.
-- [ ] Registrar el resultado de GitHub Actions del candidato publicado y efectuar la auditoría independiente antes de iniciar M02.
+- [x] Registrar el resultado de GitHub Actions del candidato publicado y efectuar la auditoría independiente antes de iniciar M02 (reconciliado con CI #625, #910 y #912 aprobados).
 
 [Auditoría y evidencias](AUDITORIAS.md#h-20261203-ped-m01-win--ejecución-y-contraste-final-de-m01)
 
@@ -222,7 +222,7 @@ Base funcional `7591c36`. CI #645: Windows, Ubuntu y Chrome completados con éxi
 - [x] Adoptar Git Bash como única terminal pedagógica en AGENTS.md y ESTANDARES.md.
 - [x] Migrar guía M01, paquete offline, presentación, ejercicio, simulador, laboratorio 02, preparación general y evaluación de Fundamentos.
 - [x] Precisar seguridad de configuración global y evidencias del reto de dos repositorios; añadir caso práctico M01 a evaluación.
-- [ ] Confirmar CI del último lote y ejecutar las instrucciones de aprendizaje en Git Bash real de Windows; contrastar guía y presentación completas y cerrar M01 antes de avanzar M02.
+- [x] Confirmar CI del último lote y ejecutar las instrucciones de aprendizaje en Git Bash real de Windows; contrastar guía y presentación completas y cerrar M01 antes de avanzar M02 (reconciliado con CI #625, #910 y #912).
 - [ ] Migrar el resto de cursos y proyectos progresivamente durante la auditoría pedagógica. CSS no se inicia hasta aprobar Git y HTML.
 
 La audición física con lector de pantalla de la infraestructura fue confirmada por el propietario en conversación el 2026-12-03; no se reabre la homologación visual sin defecto demostrado.
@@ -960,8 +960,8 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.
 
 
-- [ ] `GIT-M01-CORREO-20261206`: confirmar CI y pruebas de regresión del simulador tras corregir múltiples arrobas; conservar pendiente la auditoría integral de M01.
+- [x] `GIT-M01-CORREO-20261206`: confirmar CI y pruebas de regresión del simulador tras corregir múltiples arrobas (reconciliado con CI #908, #910 y #912 aprobados).
 
-- [ ] Confirmar CI del seguimiento `GIT-M01-CORREO-20261206` (puntos y etiquetas del dominio, 16 casos).
+- [x] Confirmar CI del seguimiento `GIT-M01-CORREO-20261206` (puntos y etiquetas del dominio, 16 casos; reconciliado con CI #909, #910 y #912).
 
-- [ ] `GIT-M01-GUIA-20261206`: verificar laboratorio y huella global en terminal, sincronización offline y CI.
+- [x] `GIT-M01-GUIA-20261206`: verificar laboratorio y huella global en terminal, sincronización offline y CI (reconciliado con CI #910 y #912).
