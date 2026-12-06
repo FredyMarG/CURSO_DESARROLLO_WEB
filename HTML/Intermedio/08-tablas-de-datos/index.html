@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -92,13 +92,79 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Tabla académica accesible</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Tabla académica accesible con scope y tfoot</h2></div>
             <div class="glass-card">
+                <p>Edita la tabla y verifica en la vista previa que <code>&lt;caption&gt;</code>, <code>&lt;th scope="col"&gt;</code>, <code>&lt;th scope="row"&gt;</code> y <code>&lt;tfoot&gt;</code> mantienen la relación fila-columna.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de tabla de datos accesible" spellcheck="false">&lt;table&gt;
+    &lt;caption&gt;Avance por módulo&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Módulo&lt;/th&gt;&lt;th scope="col"&gt;Horas&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Tablas&lt;/th&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Formularios&lt;/th&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de tabla de datos" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Añade una tercera columna <code>Nivel</code> con <code>&lt;th scope="col"&gt;</code> en <code>&lt;thead&gt;</code>.</li>
+                    <li>Agrega una fila nueva en <code>&lt;tbody&gt;</code> usando <code>&lt;th scope="row"&gt;</code> para el nombre del módulo.</li>
+                    <li>Usa <code>colspan="2"</code> en la celda de resumen de <code>&lt;tfoot&gt;</code> si añades la columna extra.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Cada encabezado de columna usa <code>&lt;th scope="col"&gt;</code> dentro de <code>&lt;thead&gt;</code>, cada fila usa <code>&lt;th scope="row"&gt;</code> y <code>&lt;caption&gt;</code> precede a los grupos de filas.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Intermedio/08-tabla-academica-accesible/index.html">🧩 Ejercicio 08</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html">🧪 Lab 08</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. caption proporciona el título accesible de la tabla." data-err="caption debe colocarse inmediatamente después de &lt;table&gt; para nombrar la tabla.">
+                    <div class="quiz-q-title">1. ¿Qué elemento define el título nativo de una tabla de datos?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">caption</button>
+                        <button type="button" class="quiz-option" data-opt="b">figcaption</button>
+                        <button type="button" class="quiz-option" data-opt="c">summary</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. scope=&quot;row&quot; asocia el encabezado con toda su fila." data-err="scope=&quot;row&quot; vincula un &lt;th&gt; con las celdas de su fila.">
+                    <div class="quiz-q-title">2. ¿Qué atributo indica que un &lt;th&gt; encabeza las celdas de su misma fila?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">scope="col"</button>
+                        <button type="button" class="quiz-option" data-opt="b">scope="row"</button>
+                        <button type="button" class="quiz-option" data-opt="c">colspan="1"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. Para encabezados multinivel se usa id en &lt;th&gt; y headers en &lt;td&gt;." data-err="En tablas complejas con varios niveles de encabezado se vinculan id y headers.">
+                    <div class="quiz-q-title">3. En una tabla compleja de dos niveles de encabezado, ¿cómo relacionas cada celda &lt;td&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Con alt</button>
+                        <button type="button" class="quiz-option" data-opt="b">Con div dentro de tr</button>
+                        <button type="button" class="quiz-option" data-opt="c">Con id en &lt;th&gt; y headers en &lt;td&gt;</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Las tablas son solo para datos tabulares, nunca para maquetar." data-err="Maquetar páginas con &lt;table&gt; rompe el orden de lectura y el diseño adaptable.">
+                    <div class="quiz-q-title">4. ¿Por qué no debe usarse &lt;table&gt; para maquetar columnas de una página?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Confunde la navegación de lectores de pantalla y dificulta el diseño adaptable</button>
+                        <button type="button" class="quiz-option" data-opt="b">Porque HTML5 prohíbe más de dos columnas</button>
+                        <button type="button" class="quiz-option" data-opt="c">Porque impide usar enlaces</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 08</h2></div>
             <div class="glass-card">
                 <p>Usa <code>&lt;caption&gt;</code>, <code>&lt;th scope="..."&gt;</code> y bloques <code>thead</code>/<code>tbody</code>/<code>tfoot</code>. <a class="nav-btn" href="../09-formularios-y-controles/index.html">Continuar al Módulo 09 →</a></p>

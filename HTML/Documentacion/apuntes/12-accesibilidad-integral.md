@@ -34,6 +34,11 @@
 </main>
 ```
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Usar `<div onclick="...">` o `<span role="button">` sin soporte de teclado ni foco.
+- **Error frecuente 2:** Eliminar el contorno de foco con `outline: none` sin alternativa visible.
+- **Error frecuente 3:** Usar `aria-label` innecesario cuando el elemento ya tiene texto visible o `<label for="...">`.
+
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 12:** `HTML/Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html`
 - **Ejercicio 12:** `HTML/Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html`
@@ -53,6 +58,11 @@ Prueba nombre accesible y foco por separado. Un control puede aparecer en el ár
 Inspecciona el campo del laboratorio, activa el enlace de salto con Enter y registra el orden de foco. Comprueba los anuncios con lector real cuando esté disponible y conserva esa evidencia aparte del árbol de accesibilidad.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **Con `<div role="button">`:** DevTools muestra el rol `button`, pero el control no recibe foco con `Tab` ni responde a `Enter`/`Espacio` sin JavaScript adicional.
+- **Con `<button type="button">`:** el navegador aporta rol, foco con `Tab`, activación con `Enter`/`Espacio` y nombre accesible directo desde el texto.
 
 ## Referencias oficiales
 - W3C WAI — WCAG Overview: https://www.w3.org/WAI/standards-guidelines/wcag/

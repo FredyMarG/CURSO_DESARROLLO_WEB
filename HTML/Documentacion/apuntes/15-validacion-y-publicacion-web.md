@@ -28,6 +28,11 @@
 2. Compara la URL con la ruta real y comprueba mayúsculas, extensión y prefijo del repositorio. Un enlace que empieza por `/` se resuelve desde el origen, así que puede omitir el prefijo de un sitio de proyecto en GitHub Pages.
 3. Corrige la ruta y repite la prueba desde el directorio de publicación local. Después del despliegue, confirma que el enlace lleva a la página esperada y registra la URL y el commit desplegado.
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Usar rutas absolutas de disco (`C:\...`) o rutas que empiezan por `/` en sitios alojados bajo subdirectorios (`usuario.github.io/repo/`).
+- **Error frecuente 2:** Enlazar archivos con mayúsculas/minúsculas distintas a las reales; funciona en Windows, pero devuelve `404` en Linux/GitHub Pages.
+- **Buena práctica:** Validar sintaxis HTML, probar bajo un prefijo HTTP local y revisar Red y Consola en la URL publicada.
+
 ## Laboratorio, ejercicio y cierre del curso HTML
 - **Laboratorio 15:** `HTML/Laboratorios/Avanzado/15-lab-auditoria-final-y-github-pages/index.html`
 - **Ejercicio 15:** `HTML/Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html`
@@ -50,6 +55,11 @@ Valida la estructura HTML y la respuesta HTTP por separado. Una ruta puede ser s
 Sirve el ejemplo bajo un prefijo y reproduce un 404 cambiando mayúsculas en una copia. Corrige el vínculo y registra los dos estados de Red. Si publicas, conserva la URL y el SHA del despliegue.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **Diagnóstico de 404 bajo prefijo:** en la pestaña Red, un enlace a `Flores.jpg` cuando el archivo es `flores.jpg` devuelve `404 Not Found`; igualar el nombre exacto en minúsculas corrige la petición a `200 OK`.
+- **Validación estructural:** el validador detecta etiquetas sin cerrar o `id` duplicados antes de subir los cambios al repositorio.
 
 ## Referencias oficiales
 - GitHub Docs — Quickstart for GitHub Pages: https://docs.github.com/es/pages/quickstart

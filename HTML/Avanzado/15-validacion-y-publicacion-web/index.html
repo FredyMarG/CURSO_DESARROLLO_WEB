@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -89,8 +89,34 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Cierre del curso HTML5" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN Y PROYECTO FINAL</span><h2 class="slide-title">Proyecto Integrador Final HTML5</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Auditoría previa y Proyecto Integrador Final</h2></div>
             <div class="glass-card">
+                <p>Verifica un documento mínimo conforme antes de publicar: <code>&lt;!doctype html&gt;</code>, <code>lang="es"</code>, rutas relativas y un único <code>&lt;main&gt;</code>.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de validación y publicación" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Portafolio HTML5 | Publicación&lt;/title&gt;
+    &lt;meta name="description" content="Sitio estático validado listo para GitHub Pages."&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;&lt;nav aria-label="Principal"&gt;&lt;a href="catalogo.html"&gt;Catálogo&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+    &lt;main&gt;&lt;h1&gt;Sitio validado&lt;/h1&gt;&lt;p&gt;Rutas relativas listas para HTTPS.&lt;/p&gt;&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de documento listo para publicar" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Comprueba que ningún enlace empieza por <code>C:\</code> ni por <code>/</code> si se publicará bajo un subdirectorio de GitHub Pages.</li>
+                    <li>Añade un <code>&lt;footer&gt;</code> semántico fuera de <code>&lt;main&gt;</code>.</li>
+                    <li>Completa las comprobaciones del Ejercicio 15, Laboratorio 15, Evaluación Avanzado y Proyecto Final.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Un sitio listo para Pages usa rutas relativas coherentes en minúsculas, supera el validador HTML sin errores y responde con <code>200 OK</code> en todas sus páginas y medios.</p></details>
                 <p>
                     <a class="nav-btn" href="../../Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html">🧩 Ejercicio 15</a>
                     <a class="nav-btn" href="../../Laboratorios/Avanzado/15-lab-auditoria-final-y-github-pages/index.html">🧪 Lab 15</a>
@@ -100,7 +126,51 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Fin del curso HTML5">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Un enlace que empieza por / puede omitir el nombre del repositorio en GitHub Pages." data-err="En sitios de proyecto (usuario.github.io/repo/), una ruta que empieza por / apunta a la raíz del dominio y omite /repo/.">
+                    <div class="quiz-q-title">1. ¿Por qué un enlace href="/estilos.css" puede dar 404 en GitHub Pages aunque funcione en la raíz local?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Porque / apunta a la raíz del dominio y omite el subdirectorio del repositorio</button>
+                        <button type="button" class="quiz-option" data-opt="b">Porque GitHub Pages no sirve archivos CSS</button>
+                        <button type="button" class="quiz-option" data-opt="c">Porque HTTPS prohíbe rutas con barra</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. Linux/GitHub Pages distingue exactamente entre mayúsculas y minúsculas." data-err="Windows no distingue mayúsculas en nombres de archivo, pero los servidores Linux sí.">
+                    <div class="quiz-q-title">2. ¿Qué ocurre si el archivo se llama Flores.jpg y el HTML enlaza flores.jpg al publicar en GitHub Pages?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">El navegador lo corrige automáticamente</button>
+                        <button type="button" class="quiz-option" data-opt="b">El validador HTML lo renombra</button>
+                        <button type="button" class="quiz-option" data-opt="c">El servidor Linux devuelve 404 porque distingue mayúsculas y minúsculas</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. La pestaña Network (Red) y Console confirman códigos 200 OK y ausencia de errores." data-err="DevTools (Network y Console) verifica que cada página y recurso carga con HTTP 200.">
+                    <div class="quiz-q-title">3. ¿Dónde compruebas tras publicar que todas las páginas, subtítulos e imágenes cargan sin 404?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Solo mirando el archivo local en el explorador</button>
+                        <button type="button" class="quiz-option" data-opt="b">En la URL pública abriendo DevTools → Red (Network) y Consola</button>
+                        <button type="button" class="quiz-option" data-opt="c">Contando las líneas del README</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. El archivo de entrada en la raíz debe llamarse index.html en minúsculas." data-err="Los servidores web estáticos buscan por defecto index.html en minúsculas.">
+                    <div class="quiz-q-title">4. ¿Qué archivo de entrada espera GitHub Pages en la carpeta raíz publicada?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">index.html en minúsculas</button>
+                        <button type="button" class="quiz-option" data-opt="b">inicio.htm</button>
+                        <button type="button" class="quiz-option" data-opt="c">README.css</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Fin del curso HTML5">
             <div class="slide-header"><span class="slide-kicker">CURSO TERMINADO</span><h2 class="slide-title">¡Has completado los 15 módulos de HTML5!</h2></div>
             <div class="glass-card">
                 <p>Demuestra el dominio con la evaluación y las evidencias del proyecto final. Reutiliza su estructura semántica en el curso de CSS sin duplicar la lógica de navegación de la academia. <a class="nav-btn" href="../../index.html">Volver al índice del curso HTML5</a></p>

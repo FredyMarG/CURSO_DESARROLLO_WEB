@@ -42,6 +42,11 @@ Guarda la página de práctica junto a la presentación del módulo 07. Las ruta
 - **`title`:** obligatorio para que los lectores de pantalla identifiquen el contenido del marco.
 - **`sandbox`:** restringe capacidades peligrosas (sin valor bloquea scripts, formularios y popups; concede solo permisos mínimos como `allow-scripts` o `allow-forms` si son imprescindibles).
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Usar `autoplay` sin `controls` ni `muted`. Muchos navegadores bloquean la reproducción automática con sonido y el usuario no puede pausar.
+- **Error frecuente 2:** Omitir `title` en `<iframe>`, dejando el marco sin nombre accesible.
+- **Error frecuente 3:** Probar archivos `<track>` mediante `file://` o dentro de un `iframe` con `sandbox=""` sin `allow-same-origin`: el origen opaco bloquea la carga de la pista WebVTT.
+
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 07:** `HTML/Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html`
 - **Ejercicio 07:** `HTML/Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html`
@@ -61,6 +66,11 @@ Abre el ejemplo de reproducción del proyecto integrador desde un servidor local
 Activa la pista en la página servida por HTTP, cambia su nombre en una copia y observa qué sigue funcionando. Justifica la diferencia entre un error de ruta y un bloqueo de origen en un marco aislado.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **Error de ruta (404):** en la pestaña Red aparece la petición al `.vtt` con estado `404`; el vídeo se reproduce, pero el selector de subtítulos queda sin pistas activas.
+- **Bloqueo de origen (`sandbox=""` o `file://`):** el marco aislado asigna un origen opaco que impide leer la pista WebVTT por política de mismo origen incluso cuando el archivo existe.
 
 ## Referencias oficiales
 - WHATWG — Elementos multimedia y pistas: https://html.spec.whatwg.org/multipage/media.html

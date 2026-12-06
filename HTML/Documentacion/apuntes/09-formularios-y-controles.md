@@ -54,6 +54,11 @@
 - **`disabled` vs `readonly`:** `disabled` bloquea edición, foco y **no envía** el campo al servidor; `readonly` impide editar pero **sí permite** enfocar, copiar y enviar el valor.
 - **`name`:** sin atributo `name`, el navegador **no envía** el dato del control.
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Sustituir `<label>` por `placeholder`. Al escribir desaparece la pista visual y el control pierde su nombre accesible persistente.
+- **Error frecuente 2:** Usar distinto `name` en botones `radio` que deberían ser excluyentes.
+- **Error frecuente 3:** Olvidar `name` en un control esperando recibir su valor al enviar el formulario.
+
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 09:** `HTML/Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html`
 - **Ejercicio 09:** `HTML/Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html`
@@ -73,6 +78,11 @@ Crea una encuesta con dos opciones excluyentes y una pregunta de respuesta abier
 Cambia el `id` de un campo sin actualizar la etiqueta y prueba el clic. Corrige la relación y luego cambia `name`. Compara el foco y la consulta GET de la encuesta.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **Asociación de etiqueta:** al cambiar `id="correo"` sin actualizar `for="correo"`, hacer clic en la etiqueta deja de enfocar el campo; igualar ambos atributos restaura el comportamiento.
+- **Envío de datos:** cambiar `name="correo"` modifica el nombre del parámetro enviado en la consulta GET o cuerpo POST.
 
 ## Referencias oficiales
 - MDN — Tu primer formulario: https://developer.mozilla.org/es/docs/Learn/Forms/Your_first_form

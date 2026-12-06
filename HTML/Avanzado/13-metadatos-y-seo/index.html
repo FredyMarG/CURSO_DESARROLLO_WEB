@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -90,13 +90,78 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Cabecera SEO y Open Graph</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Cabecera SEO, canonical y Open Graph</h2></div>
             <div class="glass-card">
+                <p>Inspecciona un bloque completo de metadatos y comprueba la coherencia entre <code>title</code>, <code>description</code>, <code>canonical</code> y <code>h1</code>.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de metadatos y SEO" spellcheck="false">&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Guía de Metadatos HTML5 | Academia Web&lt;/title&gt;
+    &lt;meta name="description" content="Aprende a configurar title, canonical y Open Graph en HTML5."&gt;
+    &lt;link rel="canonical" href="https://ejemplo.com/html/metadatos.html"&gt;
+    &lt;meta property="og:title" content="Guía de Metadatos HTML5"&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Guía de Metadatos HTML5&lt;/h1&gt;&lt;p&gt;Metadatos coherentes con el contenido.&lt;/p&gt;&lt;/body&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de metadatos y SEO" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Añade <code>&lt;meta name="robots" content="index, follow"&gt;</code> dentro de <code>&lt;head&gt;</code>.</li>
+                    <li>Agrega <code>og:type</code> con valor <code>article</code> y <code>og:image</code> con ruta absoluta HTTPS.</li>
+                    <li>Comprueba que <code>&lt;title&gt;</code> y <code>&lt;h1&gt;</code> tratan exactamente el mismo tema.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p><code>canonical</code> señala la URL preferida para evitar duplicados; <code>description</code> resume la página y <code>og:*</code> controla la tarjeta al compartir.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html">🧩 Ejercicio 13</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html">🧪 Lab 13</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. rel=&quot;canonical&quot; indica la URL preferida cuando existen variantes." data-err="link rel=&quot;canonical&quot; evita que buscadores indexen rutas duplicadas.">
+                    <div class="quiz-q-title">1. ¿Qué etiqueta declara la URL preferida de una página para evitar contenido duplicado?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">meta name="robots"</button>
+                        <button type="button" class="quiz-option" data-opt="b">link rel="canonical"</button>
+                        <button type="button" class="quiz-option" data-opt="c">meta property="og:type"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Open Graph (og:*) define título, tipo e imagen al compartir en redes." data-err="Las etiquetas og:title, og:type y og:image personalizan la vista previa al compartir.">
+                    <div class="quiz-q-title">2. ¿Qué conjunto de metadatos define la tarjeta al compartir una URL en redes o mensajería?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Open Graph (og:*)</button>
+                        <button type="button" class="quiz-option" data-opt="b">fieldset y legend</button>
+                        <button type="button" class="quiz-option" data-opt="c">colgroup y col</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. application/ld+json aporta datos estructurados JSON-LD sin ejecutar scripts." data-err="JSON-LD usa &lt;script type=&quot;application/ld+json&quot;&gt; para datos estructurados Schema.org.">
+                    <div class="quiz-q-title">3. ¿Qué tipo de bloque se usa para incluir datos estructurados JSON-LD?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">type="text/javascript"</button>
+                        <button type="button" class="quiz-option" data-opt="b">type="text/css"</button>
+                        <button type="button" class="quiz-option" data-opt="c">type="application/ld+json"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Los metadatos deben reflejar fielmente el contenido y jerarquía reales." data-err="Repetir palabras clave sin relación con el contenido empeora la calidad y utilidad.">
+                    <div class="quiz-q-title">4. ¿Qué relación debe existir entre &lt;title&gt;, meta description y el &lt;h1&gt; de la página?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Deben ser específicos y coherentes con el contenido real del documento</button>
+                        <button type="button" class="quiz-option" data-opt="b">Deben repetir la misma palabra diez veces</button>
+                        <button type="button" class="quiz-option" data-opt="c">Conviene usar el mismo title en todo el sitio</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 13</h2></div>
             <div class="glass-card">
                 <p>Cada página lleva <code>title</code> único, <code>description</code>, <code>canonical</code> y etiquetas Open Graph coherentes. <a class="nav-btn" href="../14-rendimiento-y-buenas-practicas/index.html">Continuar al Módulo 14 →</a></p>

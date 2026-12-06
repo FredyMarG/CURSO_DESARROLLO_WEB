@@ -56,5 +56,11 @@ Usa el mismo SVG como diagrama informativo en una explicación y como repetició
 
 Retira temporalmente las dimensiones en una copia y compara el espacio antes de que cargue la imagen. Restaura la proporción con enteros positivos y explica cuándo corresponde `alt=""`. Contrasta tu respuesta con la solución del ejercicio 06.
 
+## Solucionario separado
+
+- **Caso informativo:** `<img src="diagrama.svg" alt="Flujo HTTP entre cliente y servidor" width="640" height="360">` comunica la idea principal aunque no cargue el gráfico.
+- **Caso decorativo:** `<img src="diagrama.svg" alt="" width="24" height="24">` evita que el lector de pantalla repita información ya escrita en el párrafo adyacente.
+- **Dimensiones:** `width` y `height` sin unidad reservan la proporción intrínseca para evitar desplazamientos de diseño (CLS).
+
 ## Referencias oficiales
 - MDN — Imágenes en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML

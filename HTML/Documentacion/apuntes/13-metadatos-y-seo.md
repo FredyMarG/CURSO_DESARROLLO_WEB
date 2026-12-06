@@ -42,6 +42,11 @@
 - **SEO técnico:** HTML válido, jerarquía `h1`–`h3`, `canonical`, `robots`, velocidad y enlaces descriptivos.
 - **SEO de contenido:** responder con claridad y profundidad a la búsqueda real de la persona usuaria.
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Usar el mismo `<title>` genérico en todas las páginas del sitio.
+- **Error frecuente 2:** Apuntar `canonical` y `og:url` a rutas relativas o contradictorias con parámetros de seguimiento.
+- **Error frecuente 3:** Incluir datos en JSON-LD que contradicen el título o contenido visible de la página.
+
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 13:** `HTML/Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html`
 - **Ejercicio 13:** `HTML/Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html`
@@ -61,6 +66,11 @@ Diseña una URL preferida para dos direcciones que muestran la misma guía: una 
 Cambia el titular visible de la solución sin actualizar el JSON-LD. Describe la inconsistencia y corrígela. Verifica el JSON y comprueba que `canonical` y `og:url` coincidan para tu página de prueba.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **Inconsistencia JSON-LD:** si el `<h1>` cambia pero `headline` en JSON-LD mantiene el título anterior, los buscadores reciben información contradictoria; ambos deben reflejar el mismo documento.
+- **URL preferida:** `<link rel="canonical" href="https://ejemplo.com/guia.html">` y `<meta property="og:url" content="https://ejemplo.com/guia.html">` unifican la variante limpia sin `?utm=...`.
 
 ## Referencias oficiales
 - MDN — Metadatos en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/The_head_metadata_in_HTML

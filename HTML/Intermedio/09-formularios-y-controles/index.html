@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -96,13 +96,83 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Formulario de registro y encuesta</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Formulario accesible con fieldset y datalist</h2></div>
             <div class="glass-card">
+                <p>Edita el formulario y comprueba en la vista previa que pulsar cada <code>&lt;label&gt;</code> enfoca su control asociado.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de formularios y controles" spellcheck="false">&lt;form action="#" method="post"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Registro al taller&lt;/legend&gt;
+        &lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+        &lt;input id="correo" name="correo" type="email" autocomplete="email"&gt;
+        &lt;label for="sede"&gt;Sede&lt;/label&gt;
+        &lt;input id="sede" name="sede" list="sedes"&gt;
+        &lt;datalist id="sedes"&gt;
+            &lt;option value="Madrid"&gt;&lt;option value="Bogotá"&gt;
+        &lt;/datalist&gt;
+    &lt;/fieldset&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de formulario accesible" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Añade un campo <code>&lt;textarea id="notas" name="notas"&gt;</code> con su <code>&lt;label for="notas"&gt;</code>.</li>
+                    <li>Agrega dos botones de radio con el mismo <code>name="turno"</code> para opciones excluyentes.</li>
+                    <li>Comprueba que ningún control usa solo <code>placeholder</code> sin etiqueta.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Usa <code>for</code> idéntico al <code>id</code> de cada campo, <code>name</code> para los datos enviados y el mismo <code>name</code> únicamente en opciones excluyentes de radio.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html">🧩 Ejercicio 09</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html">🧪 Lab 09</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. label for debe coincidir con el id del campo." data-err="for se vincula con el atributo id del control.">
+                    <div class="quiz-q-title">1. ¿Con qué atributo del &lt;input&gt; se vincula &lt;label for="correo"&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">name="correo"</button>
+                        <button type="button" class="quiz-option" data-opt="b">id="correo"</button>
+                        <button type="button" class="quiz-option" data-opt="c">placeholder="correo"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. readonly permite enfocar y envía su valor; disabled no." data-err="disabled no recibe foco ni se envía; readonly sí se enfoca y sí se envía.">
+                    <div class="quiz-q-title">2. ¿Cuál es la diferencia clave entre readonly y disabled en un campo de texto?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">disabled se envía al servidor y readonly no</button>
+                        <button type="button" class="quiz-option" data-opt="b">Ambos impiden enviar el dato al servidor</button>
+                        <button type="button" class="quiz-option" data-opt="c">readonly permite enfocar y envía su valor; disabled no</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. fieldset y legend agrupan controles bajo una leyenda común." data-err="fieldset agrupa controles relacionados y legend les da título accesible.">
+                    <div class="quiz-q-title">3. ¿Qué par de elementos agrupa controles relacionados con un título accesible?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">fieldset y legend</button>
+                        <button type="button" class="quiz-option" data-opt="b">div y span</button>
+                        <button type="button" class="quiz-option" data-opt="c">datalist y option</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. Sin name, el navegador no incluye el valor al enviar el formulario." data-err="El atributo name identifica la clave del dato enviado.">
+                    <div class="quiz-q-title">4. ¿Qué ocurre si un &lt;input&gt; tiene id pero carece de atributo name?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Se envía usando el id como clave</button>
+                        <button type="button" class="quiz-option" data-opt="b">No se envía en los datos del formulario</button>
+                        <button type="button" class="quiz-option" data-opt="c">Bloquea el envío del formulario</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 09</h2></div>
             <div class="glass-card">
                 <p>Cada control de entrada de datos necesita un nombre accesible y, si debe enviarse, un <code>name</code>. Una etiqueta explícita asocia <code>for</code> con un <code>id</code> único; también puede envolver el control. Los botones obtienen su nombre del texto visible. <a class="nav-btn" href="../10-envio-y-validacion-nativa/index.html">Continuar al Módulo 10 →</a></p>

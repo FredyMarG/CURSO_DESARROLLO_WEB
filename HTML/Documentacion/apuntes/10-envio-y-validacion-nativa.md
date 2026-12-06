@@ -38,6 +38,11 @@
 2. **Alguien puede enviar peticiones directas al servidor** sin pasar por tu formulario.
 3. **Conclusión:** la validación nativa HTML es una ayuda de usabilidad inmediata; **la seguridad real siempre vive en el servidor**.
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Enviar registros o contraseñas con `method="get"`, exponiendo datos en la URL y el historial.
+- **Error frecuente 2:** Usar `<input type="file">` sin `enctype="multipart/form-data"` ni `method="post"`.
+- **Error frecuente 3:** Confiar en `required` o `pattern` como única barrera de seguridad sin validar en el servidor.
+
 ## Laboratorio, ejercicio y cierre de Intermedio
 - **Laboratorio 10:** `HTML/Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html`
 - **Ejercicio 10:** `HTML/Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html`
@@ -59,6 +64,11 @@ Prueba un formulario GET con un dato ficticio. Envía primero el campo obligator
 Ejecuta los casos válidos e inválidos del laboratorio. Presenta el campo rechazado y la causa. Compara la consulta GET con el cuerpo POST usando datos ficticios en HTTP local.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **Validación en cliente:** mientras un campo `required` esté vacío o incumpla `min`/`max`/`pattern`, el navegador bloquea el envío y no dispara petición en la pestaña Red.
+- **Petición directa:** si se abre la URL de destino añadiendo `?edad=5` manualmente, el navegador realiza la petición igualmente; por eso el servidor debe rechazar valores fuera de rango.
 
 ## Referencias oficiales
 - MDN — Validación de formularios del lado del cliente: https://developer.mozilla.org/es/docs/Learn/Forms/Form_validation

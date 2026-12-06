@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -91,8 +91,28 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Cierre de Intermedio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN Y PROYECTO</span><h2 class="slide-title">Práctica, evaluación y proyecto del nivel</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Validación nativa sin JavaScript</h2></div>
             <div class="glass-card">
+                <p>Prueba las restricciones nativas del navegador enviando el formulario vacío o con valores fuera de rango.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de validación nativa" spellcheck="false">&lt;form action="#enviado" method="post"&gt;
+    &lt;label for="codigo"&gt;Código (4-8 letras o números)&lt;/label&gt;
+    &lt;input id="codigo" name="codigo" type="text" required minlength="4" maxlength="8" pattern="[A-Za-z0-9]+"&gt;
+    &lt;label for="cupo"&gt;Cupo (1 a 30)&lt;/label&gt;
+    &lt;input id="cupo" name="cupo" type="number" required min="1" max="30" step="1"&gt;
+    &lt;button type="submit"&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de validación nativa" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Pulsa Validar sin rellenar nada: el navegador detiene el envío en el primer campo <code>required</code>.</li>
+                    <li>Introduce un código de 2 caracteres o un cupo de <code>99</code> para observar el mensaje nativo.</li>
+                    <li>Recuerda que en servidor siempre se revalida, aunque el HTML tenga restricciones.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p><code>required</code>, <code>minlength</code>, <code>pattern</code>, <code>min</code> y <code>max</code> validan en el cliente sin JavaScript; <code>method="post"</code> envía los datos en el cuerpo HTTP cuando la validación pasa.</p></details>
                 <p>
                     <a class="nav-btn" href="../../Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html">🧩 Ejercicio 10</a>
                     <a class="nav-btn" href="../../Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html">🧪 Lab 10</a>
@@ -102,7 +122,51 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y paso a Avanzado">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. multipart/form-data es obligatorio cuando se envían archivos." data-err="Para subir archivos con &lt;input type=&quot;file&quot;&gt; se requiere POST y enctype=&quot;multipart/form-data&quot;.">
+                    <div class="quiz-q-title">1. ¿Qué enctype exige un formulario con &lt;input type="file"&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">application/x-www-form-urlencoded</button>
+                        <button type="button" class="quiz-option" data-opt="b">multipart/form-data</button>
+                        <button type="button" class="quiz-option" data-opt="c">text/plain</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. GET añade los parámetros a la URL; POST los envía en el cuerpo." data-err="method=&quot;get&quot; expone los datos en la barra de direcciones (?clave=valor).">
+                    <div class="quiz-q-title">2. ¿Dónde viajan los datos enviados con method="get"?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">En la cadena de consulta de la URL</button>
+                        <button type="button" class="quiz-option" data-opt="b">Cifrados dentro de una cookie</button>
+                        <button type="button" class="quiz-option" data-opt="c">Únicamente en localStorage</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. pattern exige coincidir con la expresión regular indicada." data-err="pattern valida el valor de entrada frente a una expresión regular.">
+                    <div class="quiz-q-title">3. ¿Qué atributo valida un campo de texto contra una expresión regular?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">step</button>
+                        <button type="button" class="quiz-option" data-opt="b">autocomplete</button>
+                        <button type="button" class="quiz-option" data-opt="c">pattern</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Cualquier cliente puede eludir restricciones HTML; el servidor siempre revalida." data-err="La validación HTML mejora la usabilidad, pero nunca sustituye la validación en el servidor.">
+                    <div class="quiz-q-title">4. ¿Por qué el servidor debe volver a validar aunque el HTML use required y max?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Porque cualquiera puede modificar el HTML en DevTools o enviar peticiones directas</button>
+                        <button type="button" class="quiz-option" data-opt="b">Porque HTML solo valida en navegadores móviles</button>
+                        <button type="button" class="quiz-option" data-opt="c">Porque POST desactiva required</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y paso a Avanzado">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 10</h2></div>
             <div class="glass-card">
                 <p>Has completado el nivel Intermedio. <a class="nav-btn" href="../../Avanzado/11-interaccion-nativa/index.html">Continuar al Nivel Avanzado — Módulo 11 →</a></p>

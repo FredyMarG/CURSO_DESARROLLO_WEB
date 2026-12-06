@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -90,13 +90,76 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Auditoría y corrección WCAG</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Auditoría de teclado y nombres accesibles</h2></div>
             <div class="glass-card">
+                <p>Corrige el ejemplo en la vista previa: sustituye el <code>&lt;div&gt;</code> clicable por un botón nativo y da nombre accesible al botón de icono.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de accesibilidad integral" spellcheck="false">&lt;a href="#contenido"&gt;Saltar al contenido principal&lt;/a&gt;
+&lt;main id="contenido"&gt;
+    &lt;h1&gt;Panel de avisos&lt;/h1&gt;
+    &lt;button type="button" aria-label="Cerrar aviso"&gt;&lt;span aria-hidden="true"&gt;✕&lt;/span&gt;&lt;/button&gt;
+    &lt;p role="status" aria-live="polite"&gt;Cambios guardados.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de accesibilidad" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Comprueba en DevTools (<em>Accessibility</em>) que el botón anuncia <code>Cerrar aviso</code> y no <code>✕</code>.</li>
+                    <li>Añade un campo de búsqueda con su <code>&lt;label for="buscar"&gt;</code> asociado.</li>
+                    <li>Recorre la vista previa con <code>Tab</code> para verificar el orden de foco.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Los controles nativos (<code>&lt;a&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;label&gt;</code>) garantizan rol, foco y teclado; <code>aria-label</code> solo suple la ausencia de texto visible.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html">🧩 Ejercicio 12</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html">🧪 Lab 12</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. La primera regla de ARIA es usar HTML nativo antes que añadir roles." data-err="Siempre se prefiere un elemento HTML nativo como &lt;button&gt; antes que &lt;div role=&quot;button&quot;&gt;.">
+                    <div class="quiz-q-title">1. ¿Qué indica la Primera Regla de ARIA?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Usar HTML semántico nativo antes que añadir roles ARIA artificiales</button>
+                        <button type="button" class="quiz-option" data-opt="b">Añadir role y aria-label a todos los div</button>
+                        <button type="button" class="quiz-option" data-opt="c">Ocultar el foco visual con outline: none</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. aria-hidden=&quot;true&quot; oculta el símbolo decorativo y aria-label da el nombre al botón." data-err="El botón necesita aria-label descriptivo y el icono decorativo debe llevar aria-hidden=&quot;true&quot;.">
+                    <div class="quiz-q-title">2. ¿Cómo haces accesible un botón que solo muestra el icono ✕?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Dejándolo sin texto ni atributos</button>
+                        <button type="button" class="quiz-option" data-opt="b">Añadiendo aria-label="Cerrar" al botón y aria-hidden="true" al icono</button>
+                        <button type="button" class="quiz-option" data-opt="c">Usando placeholder="Cerrar"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. Un enlace de salto al contenido principal evita recorrer todo el menú con Tab." data-err="El enlace &lt;a href=&quot;#contenido&quot;&gt; permite saltar directamente al &lt;main&gt;.">
+                    <div class="quiz-q-title">3. ¿Para qué sirve un enlace inicial "Saltar al contenido principal"?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Para acelerar la descarga de imágenes</button>
+                        <button type="button" class="quiz-option" data-opt="b">Para sustituir al elemento nav</button>
+                        <button type="button" class="quiz-option" data-opt="c">Para permitir a usuarios de teclado ir directo al main sin recorrer todo el menú</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. aria-live=&quot;polite&quot; anuncia cambios de estado sin interrumpir al lector." data-err="aria-live=&quot;polite&quot; comunica mensajes dinámicos cuando el lector termina su frase actual.">
+                    <div class="quiz-q-title">4. ¿Qué atributo permite anunciar un mensaje de estado dinámico sin mover el foco?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">aria-live="polite"</button>
+                        <button type="button" class="quiz-option" data-opt="b">tabindex="-1"</button>
+                        <button type="button" class="quiz-option" data-opt="c">alt=""</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 12</h2></div>
             <div class="glass-card">
                 <p>Prioriza semántica nativa y etiquetas visibles; usa <code>aria-label</code> solo cuando sea apropiado y no exista un nombre visible suficiente. Comprueba foco visible, contraste, zoom y orden de lectura. Una herramienta automática no certifica por sí sola WCAG. <a class="nav-btn" href="../13-metadatos-y-seo/index.html">Continuar al Módulo 13 →</a></p>

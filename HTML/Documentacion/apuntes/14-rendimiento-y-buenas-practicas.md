@@ -56,6 +56,11 @@ Abre una página de prueba con dos tamaños de la misma imagen en `srcset`. Desa
 
 Compara las solicitudes del laboratorio con caché desactivada. Cambia la densidad manteniendo el mismo ancho de vista y explica qué recurso se solicita. Revisita la página y comprueba cuándo se carga la imagen que queda fuera del área visible.
 
+## Solucionario separado
+
+- **Selección `srcset`:** al aumentar la densidad (`devicePixelRatio = 2`), el navegador puede solicitar la variante de mayor ancho `w` aunque el ancho CSS en pantalla no cambie.
+- **Carga diferida:** la imagen secundaria con `loading="lazy"` no aparece en la pestaña Red al abrir la página arriba del todo; se solicita cuando el desplazamiento se acerca a su posición.
+
 ## Referencias oficiales
 - MDN — Imágenes adaptables: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images
 

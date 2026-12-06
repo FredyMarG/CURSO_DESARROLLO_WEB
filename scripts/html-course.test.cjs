@@ -67,6 +67,21 @@ test('HTML: estructura completa de 15 módulos, 15 guías, 15 ejercicios, 15 lab
     }
 });
 
+test('HTML: los 15 módulos integran autoevaluación (.quiz-box) y mini laboratorio (#labEditor)', () => {
+    const context = vm.createContext({ window: {} });
+    vm.runInContext(read(path.join(ROOT, 'RESOURCES COURSE', 'config', 'courses.js')), context);
+    const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter((r) => r.courseId === 'html' && r.kind === 'module');
+    assert.equal(modules.length, 15);
+    for (const mod of modules) {
+        const html = read(path.join(ROOT, mod.href));
+        assert.match(html, /class="[^"]*\bquiz-box\b/, `Falta quiz-box en ${mod.href}`);
+        assert.match(html, /class="[^"]*\bquiz-question\b/, `Falta quiz-question en ${mod.href}`);
+        assert.match(html, /class="[^"]*\bquiz-reset-btn\b/, `Falta quiz-reset-btn en ${mod.href}`);
+        assert.match(html, /id="labEditor"/, `Falta #labEditor en ${mod.href}`);
+        assert.match(html, /id="labPreview"/, `Falta #labPreview en ${mod.href}`);
+    }
+});
+
 test('HTML: las vistas usan lang, viewport y main, y los ejemplos autónomos prescinden de CSS y JavaScript', () => {
     const htmlFiles = fs.readdirSync(HTML_DIR, { recursive: true }).filter((f) => f.endsWith('.html'));
     assert.ok(htmlFiles.length >= 55);
@@ -87,5 +102,30 @@ test('HTML: las vistas usan lang, viewport y main, y los ejemplos autónomos pre
             assert.match(content, /<body[^>]*data-tech="html"/i, `Falta data-tech="html" en ${rel}`);
         }
         assert.doesNotMatch(content, /https?:\/\/(?:fonts\.googleapis|cdn\.|unpkg\.com|cdnjs\.)/i, `Dependencia CDN detectada en ${rel}`);
+    }
+});
+
+test('28 prácticas guiadas (13 Git + 15 HTML): escenarios completos, sin textos genéricos y con montaje en módulos', () => {
+    const context = vm.createContext({ window: {} });
+    vm.runInContext(read(path.join(ROOT, 'RESOURCES COURSE', 'config', 'courses.js')), context);
+    const { guidedLessons, resources } = context.window.ACADEMY_PORTAL_REGISTRY;
+
+    assert.equal(guidedLessons.git.length, 13, 'Git debe registrar exactamente 13 prácticas guiadas');
+    assert.equal(guidedLessons.html.length, 15, 'HTML debe registrar exactamente 15 prácticas guiadas');
+
+    for (const [courseId, expectedCount] of [['git', 13], ['html', 15]]) {
+        const modules = resources.filter((r) => r.courseId === courseId && r.kind === 'module');
+        assert.equal(modules.length, expectedCount, `Módulos registrados en ${courseId}`);
+        guidedLessons[courseId].forEach((scenario, index) => {
+            assert.ok(scenario.title && scenario.title.trim().length > 5, `${courseId} #${index + 1}: falta title`);
+            assert.ok(scenario.initial && scenario.initial.trim().length > 10, `${courseId} #${index + 1}: falta initial`);
+            assert.ok(Array.isArray(scenario.steps) && scenario.steps.length >= 3, `${courseId} #${index + 1}: requiere >= 3 pasos`);
+            assert.ok(Array.isArray(scenario.distractors) && scenario.distractors.length >= 2, `${courseId} #${index + 1}: requiere >= 2 distractores`);
+            scenario.steps.forEach((step, sIdx) => {
+                assert.equal(step.length, 4, `${courseId} #${index + 1} paso ${sIdx + 1}: debe tener 4 campos`);
+                step.forEach((field) => assert.ok(typeof field === 'string' && field.trim().length > 4));
+                assert.doesNotMatch(step[0], /Resuelve la primera necesidad del escenario|Completa la comprobación siguiente/i);
+            });
+        });
     }
 });

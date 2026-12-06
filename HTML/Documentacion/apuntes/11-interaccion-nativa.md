@@ -53,6 +53,11 @@ Prueba Tab, Esc y el botón Cerrar. Verifica si el foco regresa al control que a
 </dialog>
 ```
 
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Simular acordeones con `<div onclick>` sin soporte de `Tab`, `Enter` o `aria-expanded`.
+- **Error frecuente 2:** Usar `<dialog open>` esperando comportamiento modal bloqueante; `open` muestra el diálogo en modo no modal.
+- **Buena práctica:** Usar `<details>` para explicaciones en el flujo del documento y `popover` para notas flotantes ligeras que se cierran con `Esc`.
+
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 11:** `HTML/Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html`
 - **Ejercicio 11:** `HTML/Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html`
@@ -72,6 +77,11 @@ Diseña dos ayudas para un formulario. Usa `details` para ampliar una explicaci�
 Recorre el ejemplo del laboratorio sin ratón. Anota el foco al abrir y cerrar el diálogo. Elige un patrón para preguntas frecuentes y otro para confirmar una inscripción y justifica la decisión.
 
 Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
+## Solucionario separado
+
+- **`details` vs `popover`:** `details` empuja el contenido vecino dentro del flujo normal; `popover` flota en la capa superior sin desplazar el resto de la página y se cierra con `Esc`.
+- **`dialog`:** para preguntas frecuentes conviene `details`; para confirmar una acción crítica conviene `dialog` modal que retenga el foco hasta cerrar.
 
 ## Referencias oficiales
 - MDN — Popover API: https://developer.mozilla.org/es/docs/Web/API/Popover_API

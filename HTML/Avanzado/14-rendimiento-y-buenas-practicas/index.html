@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -96,13 +96,82 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Imágenes responsivas y carga</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Imágenes responsivas con srcset y carga diferida</h2></div>
             <div class="glass-card">
+                <p>Compara en la vista previa una imagen principal con dimensiones explícitas frente a una secundaria con <code>loading="lazy"</code>.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de rendimiento e imágenes responsivas" spellcheck="false">&lt;figure&gt;
+    &lt;img src="../../Recursos/Media/ejemplo-diagrama.svg"
+         alt="Diagrama principal visible al cargar"
+         width="480" height="270" fetchpriority="high" decoding="async"&gt;
+    &lt;figcaption&gt;Imagen principal sin loading="lazy".&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure&gt;
+    &lt;img src="../../Recursos/Media/ejemplo-diagrama.svg"
+         alt="Recurso secundario debajo del pliegue"
+         width="320" height="180" loading="lazy" decoding="async"&gt;
+    &lt;figcaption&gt;Imagen secundaria diferida.&lt;/figcaption&gt;
+&lt;/figure&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de rendimiento e imágenes" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Comprueba que la primera imagen conserva <code>fetchpriority="high"</code> y no usa <code>loading="lazy"</code>.</li>
+                    <li>Envuelve la primera imagen en <code>&lt;picture&gt;</code> con un <code>&lt;source srcset="..."&gt;</code>.</li>
+                    <li>Verifica que ninguna etiqueta obsoleta (<code>&lt;center&gt;</code>, <code>&lt;font&gt;</code>, <code>&lt;marquee&gt;</code>) permanece en el código.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p><code>picture</code> + <code>srcset</code> + <code>sizes</code> seleccionan la variante adecuada; <code>loading="lazy"</code> se reserva para imágenes secundarias fuera del área visible inicial.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">🧩 Ejercicio 14</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html">🧪 Lab 14</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y último módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. No debe aplicarse loading=&quot;lazy&quot; a la imagen principal visible al cargar." data-err="Diferir la imagen principal visible (LCP) retrasa la carga percibida.">
+                    <div class="quiz-q-title">1. ¿En qué imagen conviene EVITAR loading="lazy"?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">En una galería al final de la página</button>
+                        <button type="button" class="quiz-option" data-opt="b">En la imagen principal visible arriba al cargar (hero/LCP)</button>
+                        <button type="button" class="quiz-option" data-opt="c">En miniaturas fuera de pantalla</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. sizes informa al navegador el ancho de presentación previsto para elegir de srcset." data-err="sizes indica el tamaño previsto en diseño para que el navegador elija la mejor variante de srcset.">
+                    <div class="quiz-q-title">2. ¿Qué función cumple el atributo sizes junto a srcset con descriptores w?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Indica el ancho previsto de presentación para elegir el recurso adecuado</button>
+                        <button type="button" class="quiz-option" data-opt="b">Aplica estilos CSS de borde y sombra</button>
+                        <button type="button" class="quiz-option" data-opt="c">Sustituye el atributo alt</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. picture permite ofrecer formatos modernos (AVIF/WebP) o dirección de arte con respaldo img." data-err="picture permite declarar múltiples &lt;source&gt; por type o media con respaldo &lt;img&gt;.">
+                    <div class="quiz-q-title">3. ¿Qué elemento permite cambiar de formato (AVIF/WebP) o encuadre según media queries?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">figure</button>
+                        <button type="button" class="quiz-option" data-opt="b">iframe</button>
+                        <button type="button" class="quiz-option" data-opt="c">picture</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. center, font y marquee son obsoletos no conformes y se sustituyen por semántica y CSS." data-err="center y marquee son etiquetas obsoletas no conformes en HTML5.">
+                    <div class="quiz-q-title">4. ¿Qué grupo de etiquetas debe retirarse por ser obsoleto no conforme en HTML moderno?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">center, font y marquee</button>
+                        <button type="button" class="quiz-option" data-opt="b">main, section y article</button>
+                        <button type="button" class="quiz-option" data-opt="c">table, thead y tbody</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y último módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 14</h2></div>
             <div class="glass-card">
                 <p>Adapta imágenes con <code>picture</code>/<code>srcset</code> y prioriza la carga inicial. Comprueba el recurso elegido mediante currentSrc, mide LCP y CLS, y compara el coste de red antes y después. <a class="nav-btn" href="../15-validacion-y-publicacion-web/index.html">Continuar al Módulo 15: Validación y publicación web →</a></p>

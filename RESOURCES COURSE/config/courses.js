@@ -1605,34 +1605,202 @@ const guidedLessons = { git: [
             distractors: [['Guardar únicamente estilos.css', 'CSS no sustituye el documento HTML de entrada.'], ['Cambiar el DOM y cerrar sin guardar el archivo', 'Los cambios temporales del inspector no modifican el archivo original.']]
         }
 ,
-        // Escenario HTML: Estructura válida.
-        {"title":"Estructura válida","initial":"Documento sin estructura","steps":[["Resuelve la primera necesidad del escenario.","Declarar <!doctype html> y html lang=\"es\"","Modo estándar e idioma definidos","El doctype activa el modo estándar y lang identifica el idioma."],["Completa la comprobación siguiente.","Añadir head con title y body con h1","Título de pestaña y contenido visible","head describe el documento; body contiene su contenido."]],"distractors":[["Poner el h1 dentro de head","El encabezado visible pertenece al body."]]},
-        // Escenario HTML: Texto y listas.
-        {"title":"Texto y listas","initial":"Instrucciones de una receta sin marcar","steps":[["Resuelve la primera necesidad del escenario.","Usar h1 y párrafos p","Título y párrafos identificables","Los elementos expresan estructura, no solo apariencia."],["Completa la comprobación siguiente.","Agrupar pasos en ol con li","Secuencia numerada","ol representa un orden significativo."]],"distractors":[["Separar todos los pasos con br","Los saltos no expresan una lista."]]},
-        // Escenario HTML: Enlaces relativos.
-        {"title":"Enlaces relativos","initial":"index.html y paginas/contacto.html","steps":[["Resuelve la primera necesidad del escenario.","Enlazar paginas/contacto.html desde index.html","Ruta hacia contacto","La ruta se resuelve desde el documento actual."],["Completa la comprobación siguiente.","Enlazar ../index.html desde contacto","Regreso a la portada",".. sube un directorio."]],"distractors":[["Usar C:\\\\sitio\\\\index.html","La ruta del disco no es portable."]]},
-        // Escenario HTML: Regiones semánticas.
-        {"title":"Regiones semánticas","initial":"Página formada por div sin significado","steps":[["Resuelve la primera necesidad del escenario.","Identificar navegación con nav y contenido principal con main","Regiones reconocibles","Los elementos semánticos facilitan la orientación."],["Completa la comprobación siguiente.","Organizar una noticia independiente con article y encabezado","Noticia estructurada","article representa contenido autónomo."]],"distractors":[["Usar section para cada palabra","section agrupa contenido temático, normalmente con encabezado."]]},
-        // Escenario HTML: Galería accesible.
-        {"title":"Galería accesible","initial":"Diagrama informativo sin alternativa","steps":[["Resuelve la primera necesidad del escenario.","Añadir alt que explique el contenido relevante","Alternativa textual disponible","alt transmite información equivalente."],["Completa la comprobación siguiente.","Agrupar img y figcaption en figure; declarar dimensiones reales","Figura con leyenda y espacio reservado","figcaption aporta contexto y las dimensiones ayudan a evitar saltos."]],"distractors":[["Usar alt vacío para el diagrama informativo","Se perdería información relevante."]]},
-        // Escenario HTML: Vídeo accesible.
-        {"title":"Vídeo accesible","initial":"Vídeo local flores.mp4 sin controles","steps":[["Resuelve la primera necesidad del escenario.","Añadir video controls con source","Reproducción controlable","Los controles permiten iniciar y detener el vídeo."],["Completa la comprobación siguiente.","Añadir track con flores-es.vtt y srclang=\"es\"","Pista española seleccionable","Una pista WebVTT proporciona texto sincronizado."]],"distractors":[["Activar autoplay como sustituto de controles","No garantiza reproducción ni control accesible."]]},
-        // Escenario HTML: Tabla de datos.
-        {"title":"Tabla de datos","initial":"Ventas por producto y mes","steps":[["Resuelve la primera necesidad del escenario.","Crear table con caption y encabezados th scope=\"col\"","Columnas identificadas","caption describe la tabla y th identifica encabezados."],["Completa la comprobación siguiente.","Usar th scope=\"row\" para cada producto y td para importes","Relaciones fila-columna claras","Los encabezados permiten interpretar las celdas."]],"distractors":[["Usar una tabla para distribuir toda la página","Las tablas de datos no son una herramienta de maquetación."]]},
-        // Escenario HTML: Formulario etiquetado.
-        {"title":"Formulario etiquetado","initial":"Campo de correo sin nombre accesible","steps":[["Resuelve la primera necesidad del escenario.","Vincular label for=\"correo\" con input id=\"correo\"","Etiqueta asociada","La asociación permite identificar y activar el control."],["Completa la comprobación siguiente.","Asignar type=\"email\" y name=\"correo\"","Tipo y clave de envío definidos","type aporta validación básica y name identifica el dato enviado."]],"distractors":[["Usar placeholder como única etiqueta","El placeholder no sustituye una etiqueta persistente."]]},
-        // Escenario HTML: Envío y validación.
-        {"title":"Envío y validación","initial":"Formulario de registro con correo obligatorio","steps":[["Resuelve la primera necesidad del escenario.","Añadir required y type=\"email\"","El navegador detecta vacío o formato básico incorrecto","La validación nativa mejora la interacción."],["Completa la comprobación siguiente.","Elegir POST para enviar datos y validar también en servidor","Contrato de envío y validación definido","La validación del cliente puede eludirse."]],"distractors":[["Confiar solo en required para seguridad","El servidor debe comprobar los datos."]]},
-        // Escenario HTML: Interacción nativa.
-        {"title":"Interacción nativa","initial":"Preguntas frecuentes ocultas","steps":[["Resuelve la primera necesidad del escenario.","Crear details con summary descriptivo","Contenido expandible con teclado","details proporciona interacción nativa."],["Completa la comprobación siguiente.","Comprobar apertura y cierre con Enter o Espacio","Interacción verificable","El control nativo evita recrear comportamiento innecesario."]],"distractors":[["Usar div con onclick sin teclado","No ofrece interacción accesible equivalente."]]},
-        // Escenario HTML: Accesibilidad integral.
-        {"title":"Accesibilidad integral","initial":"Botón de envío sin texto y foco poco visible","steps":[["Resuelve la primera necesidad del escenario.","Dar nombre accesible al botón","Propósito identificable","El nombre permite anunciar la acción."],["Completa la comprobación siguiente.","Recorrer formulario con Tab y comprobar foco visible","Orden y foco comprobados","La prueba de teclado detecta barreras reales."]],"distractors":[["Eliminar outline sin alternativa","Oculta la ubicación del foco."]]},
-        // Escenario HTML: Metadatos y SEO.
-        {"title":"Metadatos y SEO","initial":"Página con title genérico","steps":[["Resuelve la primera necesidad del escenario.","Definir title descriptivo y meta description","Metadatos específicos","El título identifica la página y la descripción resume su contenido."],["Completa la comprobación siguiente.","Comprobar h1 y contenido coherentes con el título","Contenido y metadatos alineados","Los metadatos no sustituyen contenido útil."]],"distractors":[["Repetir palabras clave artificialmente","No garantiza posicionamiento."]]},
-        // Escenario HTML: Rendimiento.
-        {"title":"Rendimiento","initial":"Galería con imágenes pesadas fuera de pantalla","steps":[["Resuelve la primera necesidad del escenario.","Elegir tamaños y formatos adecuados y declarar dimensiones","Menos transferencia potencial y espacio reservado","El tamaño debe corresponder al uso real."],["Completa la comprobación siguiente.","Aplicar loading=\"lazy\" solo a imágenes no prioritarias y medir","Carga diferida comprobable","La imagen principal visible no debe retrasarse innecesariamente."]],"distractors":[["Aplicar lazy a todas las imágenes sin medir","Puede perjudicar la carga del contenido principal."]]},
-        // Escenario HTML: Validación y publicación.
-        {"title":"Validación y publicación","initial":"Sitio local listo para publicar","steps":[["Resuelve la primera necesidad del escenario.","Validar HTML y comprobar enlaces relativos","Errores detectados antes de publicar","La validación y revisión de rutas son complementarias."],["Completa la comprobación siguiente.","Publicar y comprobar URL final, navegación y consola","Sitio alojado comprobado","El entorno publicado puede revelar diferencias de rutas."]],"distractors":[["Dar por publicado el sitio porque funciona localmente","La ejecución local no demuestra disponibilidad pública."]]}
+        // Escenario HTML 02: Sintaxis y estructura HTML.
+        {
+            title: 'Estructura válida de un documento HTML5',
+            initial: 'Archivo nuevo sin <!doctype>, sin idioma declarado ni separación head/body.',
+            steps: [
+                ['Activa el modo estándar del navegador y declara el idioma del documento.', 'Declarar <!doctype html> y <html lang="es">', 'Modo estándar activo e idioma español declarado.', 'El doctype evita el modo quirks y lang="es" orienta a lectores de pantalla y buscadores.'],
+                ['Define los metadatos esenciales en la cabecera invisible del documento.', 'Añadir <head> con <meta charset="utf-8"> y <title>', 'Codificación UTF-8 y título de pestaña definidos.', 'head agrupa metadatos; charset="utf-8" evita errores en tildes y eñes.'],
+                ['Coloca el contenido visible respetando el anidamiento de etiquetas.', 'Añadir <body> con <h1> y <p> correctamente cerrados', 'Documento válido con jerarquía head/body intacta.', 'Todo contenido visible pertenece a body y cada etiqueta se cierra en orden inverso al de apertura.']
+            ],
+            distractors: [
+                ['Colocar el <h1> dentro de <head>', 'El encabezado visible pertenece a body; head solo contiene metadatos.'],
+                ['Omitir <!doctype html> para ahorrar líneas', 'Sin doctype el navegador puede aplicar el modo quirks y alterar el diseño.']
+            ]
+        },
+        // Escenario HTML 03: Textos y listas.
+        {
+            title: 'Jerarquía de textos y listas semánticas',
+            initial: 'Pasos de una receta escritos en texto plano sin encabezados ni listas.',
+            steps: [
+                ['Define el título principal del documento y separa los bloques explicativos.', 'Usar <h1> para el título y <p> para los párrafos', 'Título principal y párrafos diferenciados en el árbol del documento.', 'Los encabezados y párrafos comunican estructura, no solo tamaño visual.'],
+                ['Agrupa los ingredientes sin exigir un orden fijo de lectura.', 'Listar los ingredientes con <ul> y <li>', 'Lista no ordenada con cada ingrediente en su <li>.', 'ul representa una colección donde el orden no cambia el significado.'],
+                ['Representa la secuencia de preparación donde el orden sí importa.', 'Agrupar los pasos numerados en <ol> con <li>', 'Secuencia ordenada del paso 1 al paso final.', 'ol expresa una progresión estricta de pasos.']
+            ],
+            distractors: [
+                ['Separar todos los pasos usando <br>', 'Los saltos de línea no crean una lista navegable por tecnologías de asistencia.'],
+                ['Saltar de <h1> a <h4> por tamaño de letra', 'La jerarquía de encabezados debe ser consecutiva; el tamaño visual se ajusta con CSS.']
+            ]
+        },
+        // Escenario HTML 04: Enlaces y rutas.
+        {
+            title: 'Navegación con rutas relativas portables',
+            initial: 'Sitio con index.html en la raíz y paginas/contacto.html en una subcarpeta.',
+            steps: [
+                ['Crea un enlace desde la portada hacia la página dentro de la subcarpeta.', 'Enlazar href="paginas/contacto.html" con texto descriptivo', 'Navegación funcional hacia contacto sin depender de la unidad de disco.', 'Las rutas relativas se resuelven desde la ubicación del documento actual.'],
+                ['Permite volver a la portada desde paginas/contacto.html.', 'Usar href="../index.html" en el enlace de regreso', 'El enlace sube un nivel y abre la portada correctamente.', '.. retrocede una carpeta en la jerarquía del proyecto.'],
+                ['Comprueba que el texto del enlace describe el destino por sí solo.', 'Sustituir "haz clic aquí" por "Ir a contacto"', 'Destino comprensible incluso leyendo los enlaces fuera de contexto.', 'Los lectores de pantalla listan enlaces de forma aislada; el texto debe ser autónomo.']
+            ],
+            distractors: [
+                ['Usar C:\\sitio\\index.html en href', 'Las rutas absolutas del disco local se rompen al publicar en otro equipo o servidor.'],
+                ['Usar <button> sin enlace ni formulario para navegar', 'La navegación entre documentos corresponde a <a href="...">, no a botones decorativos.']
+            ]
+        },
+        // Escenario HTML 05: HTML semántico.
+        {
+            title: 'Regiones semánticas y contenido autónomo',
+            initial: 'Página maquetada íntegramente con <div> genéricos sin regiones identificables.',
+            steps: [
+                ['Delimita la cabecera y los enlaces principales de navegación.', 'Agrupar el menú en <header> y <nav aria-label="Principal">', 'Región de navegación anunciada por tecnologías de asistencia.', 'nav identifica bloques de enlaces de navegación principales.'],
+                ['Marca el bloque único que contiene el propósito central de la página.', 'Envolver el contenido central en un único <main>', 'Atajo directo al contenido principal disponible.', 'Cada página debe tener un único main visible sin anidarlo dentro de article o aside.'],
+                ['Estructura una noticia independiente reutilizable con su propio título.', 'Usar <article> con encabezado y <aside> para notas complementarias', 'Contenido principal autónomo separado de información tangencial.', 'article representa una pieza independiente y aside aporta contexto secundario.']
+            ],
+            distractors: [
+                ['Repetir <main> en cada sección de la página', 'Solo debe existir un main principal visible por documento.'],
+                ['Usar <section> para envolver una sola palabra o botón', 'section agrupa bloques temáticos con encabezado; para agrupar estilos basta div.']
+            ]
+        },
+        // Escenario HTML 06: Imágenes y figuras.
+        {
+            title: 'Imágenes accesibles y figuras con leyenda',
+            initial: 'Diagrama de arquitectura sin alt, sin figcaption y sin dimensiones declaradas.',
+            steps: [
+                ['Proporciona una alternativa textual equivalente para el diagrama informativo.', 'Añadir alt con la descripción precisa del diagrama', 'Lectores de pantalla e imágenes no cargadas comunican la información clave.', 'El atributo alt debe transmitir el propósito de la imagen; solo se deja vacío en imágenes decorativas.'],
+                ['Asocia la imagen con su pie explicativo visible mediante semántica nativa.', 'Agrupar <img> y <figcaption> dentro de <figure>', 'Relación semántica explícita entre ilustración y leyenda.', 'figure vincula el recurso gráfico con su figcaption sin depender solo de la cercanía visual.'],
+                ['Reserva el espacio de renderizado antes de que termine la descarga.', 'Declarar width y height reales en <img>', 'Cero saltos bruscos de diseño (CLS) al cargar la página.', 'Conocer la proporción intrínseca permite al navegador reservar el área exacta.']
+            ],
+            distractors: [
+                ['Usar alt="" en un diagrama que explica el flujo del sistema', 'Un alt vacío oculta información esencial a quien no puede ver la imagen.'],
+                ['Escribir "imagen1.png" como texto alternativo', 'El nombre de archivo no describe el contenido ni el propósito de la figura.']
+            ]
+        },
+        // Escenario HTML 07: Audio, vídeo e integración.
+        {
+            title: 'Multimedia accesible con pistas de subtítulos',
+            initial: 'Vídeo local flores.mp4 incrustado sin controles ni subtítulos.',
+            steps: [
+                ['Habilita la reproducción y pausa accesibles por ratón y teclado.', 'Declarar <video controls> con <source src="flores.mp4" type="video/mp4">', 'Controles nativos disponibles para reproducir, pausar y ajustar volumen.', 'controls expone una interfaz estándar compatible con teclado sin scripts propios.'],
+                ['Añade subtítulos sincronizados en español para personas sordas o entornos sin audio.', 'Incluir <track kind="subtitles" src="flores-es.vtt" srclang="es" label="Español" default>', 'Pista WebVTT seleccionable desde el reproductor.', 'track vincula texto sincronizado externo al vídeo en el idioma indicado.'],
+                ['Ofrece acceso alternativo al contenido cuando el entorno o usuario lo requiera.', 'Añadir un enlace o bloque de transcripción textual junto al reproductor', 'Contenido comprensible incluso sin reproducción multimedia.', 'La transcripción complementa los subtítulos y facilita la lectura o búsqueda.']
+            ],
+            distractors: [
+                ['Activar autoplay sin controls para forzar la reproducción', 'Imposibilita pausar o controlar el audio y suele ser bloqueado por el navegador.'],
+                ['Incrustar un iframe externo sin title ni alternativa local', 'Un iframe sin title carece de nombre accesible y falla en entornos offline.']
+            ]
+        },
+        // Escenario HTML 08: Tablas de datos.
+        {
+            title: 'Tabla de datos con encabezados relacionados',
+            initial: 'Matriz de ventas por producto y mes sin caption ni alcance de encabezados.',
+            steps: [
+                ['Identifica el propósito de la tabla antes de sus filas.', 'Añadir <caption> con el título descriptivo dentro de <table>', 'Contexto claro al navegar hasta la tabla.', 'caption es el título nativo asociado a una tabla de datos.'],
+                ['Declara los encabezados de columna dentro de la cabecera de tabla.', 'Colocar <th scope="col"> dentro de <thead>', 'Cada columna queda identificada para todas sus filas.', 'scope="col" indica explícitamente que el encabezado aplica a la columna inferior.'],
+                ['Identifica cada fila por su producto y separa los totales.', 'Usar <th scope="row"> en cada producto y <tfoot> para totales', 'Lectores de pantalla anuncian fila y columna al leer cada celda <td>.', 'La relación explícita entre th y td evita confusiones al recorrer datos numéricos.']
+            ],
+            distractors: [
+                ['Usar <table> para maquetar el menú y las columnas de la página', 'Las tablas están reservadas para datos tabulares; la distribución visual corresponde a CSS.'],
+                ['Usar <td> con negrita en lugar de <th>', 'El formato visual no crea la relación semántica entre encabezado y celda.']
+            ]
+        },
+        // Escenario HTML 09: Formularios y controles.
+        {
+            title: 'Formulario con etiquetas vinculadas y tipos semánticos',
+            initial: 'Campo de correo con placeholder solamente y botón sin tipo explícito.',
+            steps: [
+                ['Asocia de forma programática la etiqueta visible con su campo.', 'Vincular <label for="correo"> con <input id="correo">', 'Pulsar la etiqueta enfoca el campo y el lector anuncia su nombre.', 'for e id idénticos garantizan la asociación accesible.'],
+                ['Configura el tipo de entrada y el nombre de envío del dato.', 'Asignar type="email" y name="correo" al <input>', 'Teclado adaptado en móvil y clave de envío definida.', 'type="email" habilita comprobación básica y name identifica el parámetro enviado.'],
+                ['Define la acción clara de envío dentro del formulario.', 'Añadir <button type="submit">Enviar registro</button>', 'Acción de envío reconocible y activable con Enter.', 'Un botón de texto descriptivo comunica qué ocurre al enviarlo.']
+            ],
+            distractors: [
+                ['Usar solo placeholder="Correo" sin <label>', 'El placeholder desaparece al escribir y no reemplaza a una etiqueta persistente.'],
+                ['Usar un <div> con clic simulado como botón de envío', 'Pierde la activación nativa por teclado y la semántica de envío de formulario.']
+            ]
+        },
+        // Escenario HTML 10: Envío y validación nativa.
+        {
+            title: 'Validación nativa y contrato de envío seguro',
+            initial: 'Formulario de registro que acepta envíos vacíos y usa método GET por defecto.',
+            steps: [
+                ['Evita envíos incompletos o formatos claramente inválidos en el navegador.', 'Añadir required y type="email" en el campo obligatorio', 'El navegador bloquea el envío vacío y avisa el error al usuario.', 'La validación nativa reduce errores tempranos sin JavaScript adicional.'],
+                ['Elige el método HTTP adecuado para enviar datos de registro.', 'Configurar method="post" en la etiqueta <form>', 'Los datos viajan en el cuerpo de la petición y no en la URL.', 'GET expone los datos en el historial y barra de direcciones; POST es el estándar para envíos de registro.'],
+                ['Garantiza que la seguridad no dependa únicamente del navegador.', 'Documentar y aplicar la misma validación en el servidor receptor', 'Contrato completo frente a peticiones manipuladas fuera del formulario.', 'La validación HTML ayuda a la experiencia de usuario, pero el servidor siempre debe verificar los datos.']
+            ],
+            distractors: [
+                ['Confiar solo en required para proteger el servidor', 'Cualquier cliente puede desactivar o eludir los atributos HTML antes de enviar.'],
+                ['Enviar contraseñas o registros por method="get"', 'Expone información sensible en la URL, registros de servidor e historial.']
+            ]
+        },
+        // Escenario HTML 11: Interacción nativa.
+        {
+            title: 'Controles interactivos nativos sin JavaScript innecesario',
+            initial: 'Bloque de preguntas frecuentes oculto mediante CSS sin control accesible.',
+            steps: [
+                ['Implementa el despliegue usando elementos HTML nativos.', 'Crear <details> con un <summary> descriptivo', 'Resumen visible que actúa como disparador accesible.', 'details y summary gestionan estado abierto/cerrado de forma nativa.'],
+                ['Verifica la operatividad completa sin ratón.', 'Probar apertura y cierre con Tab, Enter y Espacio', 'El estado expandido cambia y se anuncia correctamente.', 'Los controles nativos ya incluyen manejo de teclado y foco.'],
+                ['Aplica el mismo principio para ventanas modales o ayudas contextuales.', 'Preferir <dialog> o <details> antes de recrear widgets con <div>', 'Menor complejidad de código y mejor compatibilidad con lectores de pantalla.', 'HTML nativo reduce errores de foco atrapado y roles ARIA incompletos.']
+            ],
+            distractors: [
+                ['Usar <div onclick="..."> para mostrar y ocultar texto', 'Un div no recibe foco con Tab ni responde a Enter o Espacio por defecto.'],
+                ['Ocultar contenido importante solo con color o opacidad cero', 'Permanece en el árbol de accesibilidad y confunde al navegar con teclado.']
+            ]
+        },
+        // Escenario HTML 12: Accesibilidad integral.
+        {
+            title: 'Auditoría de teclado, foco visible y nombres accesibles',
+            initial: 'Formulario con botón de solo icono sin etiqueta y outline: none en CSS.',
+            steps: [
+                ['Asegura que todo botón o control interactivo tenga un nombre claro.', 'Añadir texto visible o aria-label descriptivo y marcar el icono con aria-hidden="true"', 'El árbol de accesibilidad expone la acción exacta del botón.', 'Sin nombre accesible, el lector anuncia simplemente "botón".'],
+                ['Garantiza que el usuario de teclado sepa en qué elemento se encuentra.', 'Conservar un indicador :focus-visible con contraste suficiente', 'El anillo de foco es claramente visible al avanzar con Tab.', 'Eliminar outline sin reemplazo deja a ciegas a quien navega por teclado.'],
+                ['Comprueba el recorrido completo y la relación entre texto y fondo.', 'Recorrer la vista con Tab/Shift+Tab y verificar contraste mínimo', 'Orden lógico sin trampas de teclado y lectura legible.', 'La navegación secuencial debe seguir el orden visual y permitir salir de cualquier componente.']
+            ],
+            distractors: [
+                ['Usar outline: none global para limpiar la estética', 'Impide identificar el elemento activo al navegar con teclado.'],
+                ['Confiar solo en el color rojo para indicar un error', 'Las personas con daltonismo o lectores de pantalla necesitan texto o icono explícito.']
+            ]
+        },
+        // Escenario HTML 13: Metadatos y SEO.
+        {
+            title: 'Metadatos descriptivos y coherencia editorial',
+            initial: 'Documento con <title>Inicio</title> genérico y sin meta description.',
+            steps: [
+                ['Identifica de forma única la página en pestañas y resultados de búsqueda.', 'Definir un <title> específico con tema y contexto del sitio', 'Título único que distingue esta página de las demás.', 'Un title genérico dificulta orientarse entre varias pestañas abiertas.'],
+                ['Redacta un resumen claro del propósito de la página.', 'Añadir <meta name="description" content="..."> conciso y fiel al contenido', 'Resumen útil disponible para buscadores y vistas previas.', 'La descripción resume qué encontrará el visitante sin rellenar palabras repetidas.'],
+                ['Alinea los metadatos con el encabezado principal y el contenido real.', 'Comprobar que <h1>, <title> y el primer párrafo tratan el mismo tema', 'Coherencia entre la promesa del metadato y el documento.', 'Los metadatos solo funcionan bien cuando reflejan fielmente el contenido visible.']
+            ],
+            distractors: [
+                ['Repetir la misma lista de palabras clave en title y description', 'Empeora la legibilidad para personas y no mejora el posicionamiento.'],
+                ['Usar el mismo <title> genérico en todas las páginas del curso', 'Impide diferenciar lecciones en el historial, marcadores y resultados.']
+            ]
+        },
+        // Escenario HTML 14: Rendimiento y buenas prácticas.
+        {
+            title: 'Carga eficiente de imágenes y recursos estáticos',
+            initial: 'Galería con imágenes pesadas fuera de pantalla y sin dimensiones declaradas.',
+            steps: [
+                ['Optimiza el peso y la reserva de espacio desde el marcado.', 'Elegir dimensiones acordes al diseño y declarar width y height reales', 'Menor transferencia innecesaria y layout estable al cargar.', 'Servir una imagen de 4000 px para un hueco de 300 px desperdicia ancho de banda.'],
+                ['Difiere únicamente las imágenes que están debajo del pliegue inicial.', 'Aplicar loading="lazy" solo a imágenes secundarias fuera de pantalla', 'Las miniaturas inferiores no compiten con los recursos críticos iniciales.', 'El navegador pospone la descarga hasta que el usuario se acerca al bloque.'],
+                ['Protege la carga del elemento principal visible desde el primer instante.', 'Mantener la imagen principal (hero/LCP) sin loading="lazy" y medir en Network', 'Primer pintado rápido comprobado en herramientas de red.', 'Diferir la imagen principal retrasa la percepción de carga de la página.']
+            ],
+            distractors: [
+                ['Aplicar loading="lazy" a todas las imágenes incluida la portada', 'Retrasa la descarga de la imagen más visible al abrir la página.'],
+                ['Omitir width y height para que CSS decida el tamaño al cargar', 'Provoca desplazamientos de contenido (CLS) cuando llega la imagen.']
+            ]
+        },
+        // Escenario HTML 15: Validación y publicación web.
+        {
+            title: 'Validación previa y comprobación real tras publicar',
+            initial: 'Sitio local funcionando en carpeta personal, listo para publicar en GitHub Pages.',
+            steps: [
+                ['Detecta errores de marcado y rutas antes de subir cambios.', 'Validar el HTML y verificar todos los enlaces relativos localmente', 'Cero errores de sintaxis y cero rutas rotas hacia recursos locales.', 'La validación previa evita publicar errores estructurales básicos.'],
+                ['Comprueba el sitio en el entorno público real tras el despliegue.', 'Abrir la URL de GitHub Pages y revisar Network y Console en DevTools', 'Todos los documentos, estilos e imágenes responden con estado 200 OK.', 'El servidor público distingue mayúsculas/minúsculas y rutas base que en local pueden ocultarse.'],
+                ['Verifica la navegación completa entre módulos, ejercicios y proyectos.', 'Probar enlaces anteriores, siguientes, índice y funcionamiento offline aplicable', 'Itinerario íntegro confirmado en el sitio publicado.', 'Una publicación válida exige confirmar tanto los activos como los recorridos del estudiante.']
+            ],
+            distractors: [
+                ['Dar por válido el despliegue solo porque funciona abriendo file://', 'El sistema de archivos local no detecta rutas sensibles a mayúsculas ni problemas de servidor.'],
+                ['Ignorar errores 404 en consola si la página parece verse bien', 'Un recurso ausente puede romper estilos, scripts o medios en otras secciones.']
+            ]
+        }
     ] };
 // Resuelve las conexiones entre etapas a partir de los cursos realmente publicados.
 function stageDestination(id, stage) {

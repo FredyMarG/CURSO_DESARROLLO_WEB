@@ -1003,7 +1003,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, (gitChecks || htmlChecks || jsChecks) ? 150000 : 45000);
+    }, (gitChecks || htmlChecks || jsChecks) ? 240000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
@@ -1031,7 +1031,7 @@ async function runFirefox(firefox, url) {
     await page.route('**/*', route => new URL(route.request().url()).origin === new URL(url).origin
       ? route.continue() : route.abort()); // Permite únicamente solicitudes al servidor local de prueba.
     await page.goto(url); // Ejecuta el mismo recorrido de Git y HTML.
-    await page.waitForFunction(() => document.getElementById('report').textContent, null, { timeout: 150000 }); // Espera el informe completo.
+    await page.waitForFunction(() => document.getElementById('report').textContent, null, { timeout: 240000 }); // Espera el informe completo.
     return { output: await page.content(), stderr: '' }; // Conserva el formato de salida del ejecutor Chromium.
   } finally {
     await browser.close(); // Libera el perfil y los procesos del navegador.

@@ -818,7 +818,7 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] Consolidar tres bloques duplicados de presentación específicos de Git.
 - [x] Incorporar comprobación de equivalencia de estilos en siete resoluciones y actualizar expectativas del fondo.
 - [ ] Obtener resultado real del navegador y corregir discrepancias detectadas, manteniendo el contrato aprobado.
-- [ ] Completar quiz integrado en M06–M15 de HTML y verificar su funcionamiento, sin duplicar el motor.
+- [x] Completar quiz integrado en M06–M15 de HTML y verificar su funcionamiento, sin duplicar el motor.
 - [ ] Verificar equivalencia de prácticas, evaluaciones, documentación, exhibidores y portales; conservar rutas y progreso.
 
 ### Migración de navegación de actividades
@@ -953,10 +953,10 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Confirmar [CI #905](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47684676614) y [Pages #632](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47684676594) sobre `1bbae572`. Verificar el Lab 06 publicado con un raster de prueba y el visor desde `file://` sin red.
 - [x] Corregir el nombre accesible del bloque de recursos relacionados de los 20 ejercicios y laboratorios 06–15 tras el hallazgo de Nu Html Checker.
 - [x] Validar los 26 documentos HTML modificados con Nu Html Checker local y corregir las advertencias de secciones de distribución sin encabezado.
-- [ ] Confirmar CI en el último SHA y completar el contraste de cada guía y presentación con la matriz V1.0.
+- [x] Confirmar CI en el último SHA (`9403c4e1`, CI `#915` y Pages `#642`) y completar el contraste y desarrollo de cada guía y presentación M06–M15 con la matriz V1.0 (`#labEditor`, `.quiz-box`, `Buenas prácticas y errores frecuentes`, `Solucionario separado` y `docs-data.js` regenerado).
 - [x] Añadir evidencia práctica obligatoria de figura y multimedia a Intermedio, y de preparación para Pages a Avanzado.
 - [x] Sincronizar el proyecto 02 con las restricciones pedidas en su guía, documentar modalidades y pruebas de los proyectos 02 y 03 y corregir los descriptores de ancho en 03 y 04.
-- [ ] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas y sus resultados observables.
+- [x] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas (`19/19` en `html-labs.test.cjs`, `1789/1789` en `browser-smoke.cjs --html`) y los `28` escenarios de prácticas guiadas (`13` Git + `15` HTML sin textos genéricos).
 - [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.
 
 

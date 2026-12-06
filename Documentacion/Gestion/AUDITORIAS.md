@@ -1,5 +1,16 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CIERRE-INTEGRAL-GIT-Y-HTML-20261206
+
+**Roles:** IA auditora y ejecutora. Base `9403c4e15c9a7923ca1d1ecc50b3b22ef1fecacf` en `main` ([CI #915](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47692151051) y [Pages #642](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47692151098) en `success`).
+
+1. **Bloque 1 · 28 prácticas guiadas (`13` Git + `15` HTML):** sustituidos los `14` escenarios HTML `02`–`15` en `RESOURCES COURSE/config/courses.js` que usaban enunciados genéricos (`"Resuelve la primera necesidad del escenario."`) por escenarios específicos con estado inicial concreto, `3` pasos progresivos y `2` distractores con retroalimentación. Añadida prueba de regresión en `scripts/html-course.test.cjs`.
+2. **Bloques 2, 3 y 4 · Desarrollo pedagógico y plantilla en HTML `06`–`15`:** incorporados mini laboratorios aislados (`#labEditor` + `#labPreview` `sandbox`) y autoevaluaciones declarativas (`.quiz-box` de `4` preguntas + `.quiz-reset-btn`) en los `10` módulos `HTML/Intermedio/06..10` y `HTML/Avanzado/11..15`, manteniendo el motor único `slides.js` / `academy.js`. Ampliadas las guías `06..15.md` con `Buenas prácticas y errores frecuentes` y `Solucionario separado`, y regenerado `HTML/Documentacion/docs-data.js` (`15` guías).
+3. **Bloque 5 · Validación ejecutada tras los cambios:**
+   - `node --test scripts/validators.test.cjs scripts/progress.test.cjs scripts/git-course.test.cjs scripts/html-course.test.cjs scripts/html-labs.test.cjs`: **`75/75` aprobadas**.
+   - `node scripts/browser-smoke.cjs --html`: **`1789/1789` aprobadas**, `0` fallos, `0` errores de navegador, `0` recursos locales faltantes (ampliado margen de espera de ejecución en `scripts/browser-smoke.cjs` de `150000` a `240000` ms sin relajar aserciones).
+   - Pendiente físico externo: audición en vivo con Narrador de Windows / NVDA por el propietario.
+
 ## GIT-AUDIT-V10 — Cierre de advertencias Nu y contraste de 13 módulos
 
 **Roles:** IA auditora y ejecutora. Base de partida `56e7769515e847c87d70676b302de5e8aac801d8` en `main`. [CI #912](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47689642602) (`4/4` trabajos en `success`) y [Pages #639](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47689642624) (`success`) confirmados.

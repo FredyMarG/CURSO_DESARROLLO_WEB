@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -94,13 +94,80 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Acordeón, dialog y popover</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Acordeón exclusivo y popover nativo</h2></div>
             <div class="glass-card">
+                <p>Prueba en la vista previa el acordeón exclusivo con <code>name="faq"</code> y el <code>popover</code> declarativo sin JavaScript.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de interacción nativa" spellcheck="false">&lt;details name="faq" open&gt;
+    &lt;summary&gt;¿Necesita JavaScript este acordeón?&lt;/summary&gt;
+    &lt;p&gt;No. El atributo name agrupa los bloques de forma exclusiva.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details name="faq"&gt;
+    &lt;summary&gt;¿Cómo se abre con teclado?&lt;/summary&gt;
+    &lt;p&gt;Con Enter o Espacio sobre el elemento summary.&lt;/p&gt;
+&lt;/details&gt;
+&lt;button type="button" popovertarget="nota-ayuda"&gt;Ver nota flotante&lt;/button&gt;
+&lt;div id="nota-ayuda" popover&gt;&lt;p&gt;Pulsa Escape para cerrar este popover.&lt;/p&gt;&lt;/div&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de interacción nativa" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Abre el segundo <code>&lt;details&gt;</code>: el primero se cierra automáticamente al compartir <code>name="faq"</code>.</li>
+                    <li>Pulsa el botón del popover y ciérralo con <code>Esc</code>.</li>
+                    <li>Añade un <code>&lt;dialog open&gt;</code> con <code>&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;</code>.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p><code>details</code> + <code>summary</code> gestiona reveladores en flujo y <code>popovertarget</code> + <code>popover</code> abre capas superiores sin JavaScript.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html">🧩 Ejercicio 11</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html">🧪 Lab 11</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. El mismo atributo name en varios &lt;details&gt; crea un acordeón exclusivo." data-err="Compartir el atributo name en &lt;details&gt; hace que solo uno permanezca abierto.">
+                    <div class="quiz-q-title">1. ¿Qué atributo convierte varios &lt;details&gt; en un acordeón exclusivo sin JavaScript?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">name</button>
+                        <button type="button" class="quiz-option" data-opt="b">scope</button>
+                        <button type="button" class="quiz-option" data-opt="c">open</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. popovertarget apunta al id del elemento con popover." data-err="El botón conecta con el panel flotante mediante popovertarget=&quot;id&quot;.">
+                    <div class="quiz-q-title">2. ¿Qué atributo en &lt;button&gt; abre un elemento con atributo popover?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">for</button>
+                        <button type="button" class="quiz-option" data-opt="b">popovertarget</button>
+                        <button type="button" class="quiz-option" data-opt="c">aria-controls</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. form method=&quot;dialog&quot; cierra el diálogo sin enviar petición HTTP." data-err="Dentro de &lt;dialog&gt;, un formulario con method=&quot;dialog&quot; cierra el cuadro de diálogo.">
+                    <div class="quiz-q-title">3. ¿Qué método de &lt;form&gt; dentro de &lt;dialog&gt; cierra el diálogo sin enviar datos al servidor?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">method="get"</button>
+                        <button type="button" class="quiz-option" data-opt="b">method="post"</button>
+                        <button type="button" class="quiz-option" data-opt="c">method="dialog"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Los controles nativos ya incluyen roles y teclado accesibles sin scripts." data-err="HTML nativo evita perder foco y navegación por teclado que suelen omitirse en div clicables.">
+                    <div class="quiz-q-title">4. ¿Por qué preferir &lt;details&gt; frente a un &lt;div onclick&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Incluye foco, teclado (Enter/Espacio) y estado accesible nativo</button>
+                        <button type="button" class="quiz-option" data-opt="b">Porque div no admite texto dentro</button>
+                        <button type="button" class="quiz-option" data-opt="c">Porque details envía formularios automáticamente</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 11</h2></div>
             <div class="glass-card">
                 <p>Usa <code>details</code> y <code>popover</code> antes de escribir scripts innecesarios. <a class="nav-btn" href="../12-accesibilidad-integral/index.html">Continuar al Módulo 12 →</a></p>

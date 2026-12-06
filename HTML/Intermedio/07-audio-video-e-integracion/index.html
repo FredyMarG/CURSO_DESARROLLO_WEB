@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -88,13 +88,78 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Reproductor y pistas WebVTT</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Reproductor multimedia y marco aislado</h2></div>
             <div class="glass-card">
+                <p>Prueba el reproductor con subtítulos, el enlace de descarga y el <code>&lt;iframe&gt;</code> con <code>sandbox=""</code>.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de audio, vídeo e iframe" spellcheck="false">&lt;video controls preload="metadata" width="320" height="180"&gt;
+    &lt;source src="../../Recursos/Media/flores.mp4" type="video/mp4"&gt;
+    &lt;p&gt;&lt;a href="../../Recursos/Media/flores.mp4"&gt;Descarga el vídeo&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;
+&lt;audio controls preload="none"&gt;
+    &lt;source src="../../Recursos/Media/dos-tonos.wav" type="audio/wav"&gt;
+&lt;/audio&gt;
+&lt;iframe srcdoc="&amp;lt;p&amp;gt;Nota aislada sin scripts&amp;lt;/p&amp;gt;" title="Nota informativa" sandbox=""&gt;&lt;/iframe&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de multimedia e iframe" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Añade un elemento <code>&lt;audio controls&gt;</code> con <code>../../Recursos/Media/dos-tonos.wav</code>.</li>
+                    <li>Agrega un bloque <code>&lt;details&gt;</code> con la transcripción textual debajo del vídeo.</li>
+                    <li>Comprueba que el <code>&lt;iframe&gt;</code> conserva un atributo <code>title</code> descriptivo.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Usa <code>&lt;video controls&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;track kind="subtitles" srclang="es"&gt;</code> y un <code>&lt;iframe title="..." sandbox=""&gt;</code>. Para cargar WebVTT sin bloqueo de origen opaco, abre el Laboratorio 07 por HTTP local.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html">🧩 Ejercicio 07</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html">🧪 Lab 07</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. track vincula pistas de texto WebVTT como subtítulos o leyendas." data-err="El elemento nativo para subtítulos WebVTT es track.">
+                    <div class="quiz-q-title">1. ¿Qué elemento HTML vincula un archivo de subtítulos .vtt dentro de &lt;video&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">track</button>
+                        <button type="button" class="quiz-option" data-opt="b">source</button>
+                        <button type="button" class="quiz-option" data-opt="c">figcaption</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. title da nombre accesible obligatorio al iframe." data-err="Un iframe necesita title para que lectores de pantalla identifiquen su propósito.">
+                    <div class="quiz-q-title">2. ¿Qué atributo es obligatorio en &lt;iframe&gt; para dar nombre accesible al marco?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">alt</button>
+                        <button type="button" class="quiz-option" data-opt="b">srclang</button>
+                        <button type="button" class="quiz-option" data-opt="c">title</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. sandbox=&quot;&quot; restringe scripts, formularios y ventanas emergentes." data-err="sandbox vacío aplica todas las restricciones de aislamiento al marco.">
+                    <div class="quiz-q-title">3. ¿Qué efecto tiene sandbox="" en un &lt;iframe&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Habilita reproducción automática con sonido</button>
+                        <button type="button" class="quiz-option" data-opt="b">Aísla el marco bloqueando scripts, formularios y popups</button>
+                        <button type="button" class="quiz-option" data-opt="c">Precarga todo el vídeo en memoria</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. preload=&quot;metadata&quot; pide solo duración y dimensiones sin descargar todo el vídeo." data-err="preload=&quot;metadata&quot; consulta duración y dimensiones antes de reproducir.">
+                    <div class="quiz-q-title">4. ¿Qué valor de preload sugiere obtener duración y dimensiones sin descargar el vídeo entero?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">metadata</button>
+                        <button type="button" class="quiz-option" data-opt="b">auto</button>
+                        <button type="button" class="quiz-option" data-opt="c">loop</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 07</h2></div>
             <div class="glass-card">
                 <p>El medio necesita controles accesibles y alternativas según su contenido: transcripción para audio, subtítulos descriptivos para vídeo con sonido y audiodescripción cuando la información visual esencial no se comunica en el audio. La descarga es una opción adicional. <a class="nav-btn" href="../08-tablas-de-datos/index.html">Continuar al Módulo 08 →</a></p>

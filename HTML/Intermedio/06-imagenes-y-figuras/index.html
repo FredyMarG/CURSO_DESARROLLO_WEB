@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 6</div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -100,13 +100,77 @@
         </section>
 
         <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
-            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Galería con figure y optimización</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Galería accesible con &lt;figure&gt; y dimensiones</h2></div>
             <div class="glass-card">
+                <p>Edita el ejemplo y comprueba cómo se muestran la imagen informativa, su pie de figura y una imagen decorativa.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de imágenes y figuras" spellcheck="false">&lt;figure&gt;
+    &lt;img src="../../Recursos/Media/ejemplo-diagrama.svg"
+         alt="Flujo cliente-servidor entre navegador y servidor web"
+         width="320" height="180"&gt;
+    &lt;figcaption&gt;Figura 1. Petición HTTPS y respuesta HTML5.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;img src="../../Recursos/Media/ejemplo-diagrama.svg" alt="" width="24" height="24"&gt; Icono decorativo junto al texto.&lt;/p&gt;</textarea>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de imágenes y figuras" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Cambia el <code>alt</code> de la primera imagen por una descripción precisa de lo que enseña el diagrama.</li>
+                    <li>Comprueba qué ocurre si rompes temporalmente <code>src</code>: el navegador muestra el texto alternativo.</li>
+                    <li>Mantén <code>alt=""</code> en la segunda imagen si solo repite el texto adyacente.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Las imágenes informativas describen su contenido en <code>alt</code> y se acompañan de <code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>; las decorativas conservan <code>alt=""</code> y dimensiones enteras sin unidad.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">🧩 Ejercicio 06</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html">🧪 Lab 06</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. alt=&quot;&quot; indica al lector de pantalla que la imagen es decorativa." data-err="Para una imagen puramente decorativa se usa alt=&quot;&quot; presente pero vacío.">
+                    <div class="quiz-q-title">1. ¿Qué valor de alt corresponde a un adorno visual sin información nueva?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Omitir el atributo alt</button>
+                        <button type="button" class="quiz-option" data-opt="b">alt=""</button>
+                        <button type="button" class="quiz-option" data-opt="c">alt="decoracion.svg"</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Declarar width y height reales reserva el espacio y evita saltos (CLS)." data-err="width y height permiten reservar el espacio proporcional antes de descargar la imagen.">
+                    <div class="quiz-q-title">2. ¿Por qué conviene declarar width y height reales en &lt;img&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Reserva espacio antes de la descarga y reduce saltos de diseño (CLS)</button>
+                        <button type="button" class="quiz-option" data-opt="b">Comprime automáticamente el archivo PNG</button>
+                        <button type="button" class="quiz-option" data-opt="c">Sustituye al atributo alt</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. SVG es vectorial y mantiene nitidez perfecta a cualquier escala." data-err="SVG es ideal para logotipos, iconos y diagramas escalables.">
+                    <div class="quiz-q-title">3. ¿Qué formato elegirías para un logotipo o diagrama nítido a cualquier tamaño?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">JPEG</button>
+                        <button type="button" class="quiz-option" data-opt="b">PNG</button>
+                        <button type="button" class="quiz-option" data-opt="c">SVG</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. figcaption asocia una leyenda semántica a la figura." data-err="figure agrupa el recurso y figcaption aporta su pie descriptivo.">
+                    <div class="quiz-q-title">4. ¿Qué elemento asocia un pie descriptivo semántico dentro de &lt;figure&gt;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">figcaption</button>
+                        <button type="button" class="quiz-option" data-opt="b">caption</button>
+                        <button type="button" class="quiz-option" data-opt="c">label</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 06</h2></div>
             <div class="glass-card">
                 <p>Toda imagen lleva <code>alt</code> (informativo o vacío <code>alt=""</code>), dimensiones explícitas y formato adecuado. <a class="nav-btn" href="../07-audio-video-e-integracion/index.html">Continuar al Módulo 07 →</a></p>
