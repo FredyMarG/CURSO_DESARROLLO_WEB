@@ -2163,3 +2163,8 @@ Base `ce7aa9419a89254443a31ae4b2a92028f7a3fb72`. El motor universal AcademyGuide
 ## HTML-PRACTICAS-GUIADAS-15 — Integración curricular
 
 Se añaden 14 escenarios específicos al piloto HTML y descubrimiento por ruta del catálogo activo en el motor compartido. Se conservan los consumidores explícitos de Git. Pendiente validar montaje, tema, navegación, persistencia, teclado y CI de los 15 módulos. CSS, JS y Node pendientes.
+
+
+## PRACTICA-GLOBAL-CSS — Corrección visual
+
+Se detectó que las reglas de prácticas guiadas estaban restringidas a vistas y atributos Git. Se trasladó el bloque existente a ámbito global, se admiten ambos atributos y se reutilizan tokens tecnológicos. Se conserva distribución adaptable y se añade foco explícito. Validación visual y CI pendientes.

@@ -10821,261 +10821,6 @@
         stroke: #070a13; /* Contraste oscuro cuando el botón adquiere fondo naranja. */
     }
 
-    /* Práctica guiada: una sola composición para los trece módulos de Git. */
-    body .git-practice[data-git-lesson]:where(&, & *) {
-        box-sizing: border-box; /* Incluye relleno y borde dentro del ancho. */
-        width: 100%; /* Alinea el panel con las diapositivas. */
-        min-width: 0; /* Permite reducir el panel en móviles. */
-        margin: 0; /* Delega la separación exterior al contenedor común. */
-        padding: clamp(16px, 3vw, 28px); /* Reserva espacio alrededor de las decisiones. */
-        border: 1px solid var(--academy-edge); /* Reutiliza el contorno cálido. */
-        border-radius: 16px; /* Iguala las esquinas de las tarjetas del curso. */
-        background: var(--academy-surface); /* Comparte la superficie temática. */
-        display: grid; /* Organiza las regiones verticalmente. */
-        gap: 14px; /* Separa los bloques de manera uniforme. */
-    }
-    [data-git-lesson] :is(h2, h3, p):where(&, & *) {
-        margin: 0; /* Evita acumular márgenes entre los bloques. */
-    }
-    [data-git-lesson] .git-lesson-heading:where(&, & *) {
-        display: grid; /* Ordena la identificación y el título. */
-        gap: 6px; /* Separa los textos relacionados. */
-    }
-    [data-git-lesson] :is(.git-lesson-eyebrow, .git-lesson-progress):where(&, & *) {
-        color: var(--academy-light); /* Identifica la actividad y su avance con el naranja. */
-        font-size: .85rem; /* Mantiene una jerarquía secundaria. */
-        font-weight: 600; /* Facilita reconocer los rótulos. */
-    }
-    [data-git-lesson] .git-lesson-heading h2:where(&, & *) {
-        font-size: clamp(1.25rem, 2.5vw, 1.65rem); /* Adapta el título al ancho disponible. */
-        line-height: 1.25; /* Mantiene proporcionados los títulos largos. */
-    }
-    [data-git-lesson] .git-lesson-heading p:where(&, & *) {
-        color: #cbd5e1; /* Diferencia la descripción sin perder contraste. */
-    }
-    [data-git-lesson] .git-lesson-state:where(&, & *) {
-        padding: 12px 14px; /* Da aire al estado simulado. */
-        background: #0b1019; /* Distingue la evidencia del panel. */
-        border: 1px solid var(--academy-edge); /* Delimita la evidencia. */
-        border-radius: 10px; /* Repite el radio de los controles. */
-        overflow-wrap: anywhere; /* Permite estados extensos en móvil. */
-    }
-    [data-git-lesson] .git-lesson-goal:where(&, & *) {
-        font-size: 1rem; /* Evita competir con el título. */
-        color: #f8fafc; /* Mantiene visible el objetivo. */
-    }
-    [data-git-lesson] .git-lesson-actions:where(&, & *) {
-        display: grid; /* Distribuye las decisiones en tarjetas del mismo ancho. */
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); /* Adapta las columnas al espacio disponible. */
-        gap: 10px; /* Separa todas las opciones de forma uniforme. */
-    }
-    [data-git-lesson] .git-lesson-footer:where(&, & *) {
-        display: flex; /* Alinea las acciones secundarias. */
-        flex-wrap: wrap; /* Permite envolver controles en pantallas estrechas. */
-        gap: 10px; /* Separa reinicio y ejercicio. */
-        padding-top: 12px; /* Distingue el pie de las decisiones. */
-        border-top: 1px solid var(--academy-edge); /* Añade un divisor temático. */
-    }
-    html:root body .git-practice[data-git-lesson] :is(button, .git-lesson-related):where(&, & *) {
-        box-sizing: border-box; /* Mantiene las dimensiones al aplicar el borde. */
-        min-height: 44px; /* Proporciona un área táctil cómoda. */
-        padding: 10px 14px; /* Separa el texto del perímetro. */
-        border: 1px solid var(--academy-edge); /* Reserva un píxel para el contorno. */
-        border-radius: 10px; /* Iguala las esquinas de las opciones. */
-        background: #0b1019; /* Conserva el interior oscuro. */
-        color: #f1f5f9; /* Mantiene el texto legible. */
-        font: inherit; /* Usa Outfit en lugar de la fuente predeterminada del botón. */
-        text-align: left; /* Alinea las decisiones de manera consistente. */
-        text-decoration: none; /* Convierte el enlace relacionado en un botón visual. */
-    }
-    html:root body .git-practice[data-git-lesson] .git-lesson-related:where(&, & *) {
-        display: inline-flex; /* Alinea el acceso con el botón de reinicio. */
-        align-items: center; /* Centra el texto verticalmente. */
-        color: var(--academy-light); /* Distingue el acceso a la práctica completa. */
-    }
-    html:root body .git-practice[data-git-lesson] :is(button:not(:disabled), .git-lesson-related):is(:hover, :focus-visible):where(&, & *) {
-        border-color: transparent; /* Deja visible el perímetro de degradado. */
-        background: linear-gradient(#0b1019, #0b1019) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-accent)) border-box; /* Reutiliza el borde móvil del curso. */
-        animation: academy-border-orbit 3.5s linear infinite; /* Anima únicamente el perímetro. */
-    }
-    [data-git-lesson] button:disabled:where(&, & *) {
-        opacity: .5; /* Identifica las decisiones deshabilitadas al terminar. */
-        cursor: not-allowed; /* Informa que ya no se aceptan decisiones. */
-    }
-    [data-git-lesson] .git-lesson-feedback:not(:empty):where(&, & *) {
-        padding: 12px 14px; /* Separa el mensaje de las opciones. */
-        border-inline-start: 3px solid var(--academy-light); /* Identifica la respuesta del simulador. */
-        background: #0b1019; /* Conserva contraste en la retroalimentación. */
-    }
-    @media (prefers-reduced-motion: reduce) {
-        html:root body .git-practice[data-git-lesson] :is(button, .git-lesson-related):where(&, & *) {
-            animation: none !important; /* Mantiene el borde estático cuando se reduce el movimiento. */
-        }
-    }
-
-    /* La práctica también funciona antes de que el motor añada atributos al body. */
-    html:root body .git-practice[data-git-lesson]:where(&, & *) {
-        --academy-light: #fb923c; /* Acento naranja de Git. */
-        --academy-accent: #f05032; /* Tono intenso del perímetro. */
-        --academy-edge: #70452e; /* Borde cálido visible sobre fondo oscuro. */
-        --academy-surface: #19191e; /* Superficie uniforme de la práctica. */
-        --academy-border-light: #fed7aa; /* Reflejo del borde animado. */
-        display: grid; /* Ordena el contenido incluso sin el motor de diapositivas. */
-        gap: 10px; /* Separa título, evidencia, opciones y pie sin dejar huecos entre bloques breves. */
-    }
-    .git-practice[data-git-lesson] > a:where(&, & *),
-    .git-practice[data-git-lesson] .git-lesson-related:where(&, & *) {
-        display: inline-flex; /* Presenta el enlace como un control compacto. */
-        align-items: center; /* Centra el contenido. */
-        justify-content: space-between; /* Separa texto y flecha. */
-        gap: 12px; /* Evita que se junten los elementos. */
-        justify-self: start; /* Evita estirar el acceso innecesariamente. */
-        padding: 10px 14px; /* Amplía la zona interactiva. */
-        border: 1px solid #70452e; /* Mantiene el contorno Git. */
-        border-radius: 10px; /* Comparte el radio de los controles. */
-        color: #fed7aa; /* Contraste cálido para el enlace. */
-        background: #251c19; /* Diferencia la navegación de las decisiones. */
-        text-decoration: none; /* Elimina el subrayado heredado. */
-    }
-    .git-practice[data-git-lesson] > a:not([href*="Ejercicios/"]):where(&, & *)::after,
-    .git-practice[data-git-lesson] .git-lesson-related:not([href*="Ejercicios/"]):where(&, & *)::after   {
-        content: "↗"; /* Conserva la flecha únicamente en los demás accesos de navegación. */
-    }
-    .git-practice[data-git-lesson] .git-lesson-actions:where(&, & *) {
-        counter-reset: git-option; /* Numera las decisiones sin alterar sus etiquetas. */
-    }
-    html:root body .git-practice[data-git-lesson] .git-lesson-actions button:where(&, & *) {
-        display: flex; /* Alinea número y texto. */
-        align-items: center; /* Centra los elementos verticalmente. */
-        gap: 12px; /* Separa el número de la decisión. */
-        width: 100%; /* Iguala el ancho de las opciones. */
-        min-height: 44px; /* Conserva un área táctil suficiente incluso cuando el texto cabe en una línea. */
-        padding: 8px 10px; /* Deja aire alrededor de la etiqueta cuando el botón se divide en varias líneas. */
-        border-color: var(--academy-edge); /* Reutiliza el contorno cálido definido para la práctica. */
-        overflow-wrap: anywhere; /* Ajusta comandos largos en tarjetas estrechas sin dividir el contador. */
-        cursor: pointer; /* Identifica el control interactivo. */
-    }
-    .git-practice[data-git-lesson] .git-lesson-actions button:where(&, & *)::before   {
-        counter-increment: git-option; /* Avanza una posición por opción. */
-        content: counter(git-option, decimal-leading-zero); /* Muestra el índice visual. */
-        flex: 0 0 auto; /* Impide que el número se comprima cuando la etiqueta ocupa varias líneas. */
-        white-space: nowrap; /* Mantiene ambos dígitos juntos en una sola línea. */
-        overflow-wrap: normal; /* Evita que la regla de ajuste del texto divida el número. */
-        word-break: normal; /* Conserva la numeración completa incluso en tarjetas estrechas. */
-        min-width: 2ch; /* Reserva el ancho de dos dígitos para alinear las etiquetas. */
-        font-variant-numeric: tabular-nums; /* Mantiene un ancho uniforme para cada dígito. */
-        color: #fb923c; /* Distingue la numeración con el acento Git. */
-        font-size: .8em; /* Mantiene el índice en segundo plano. */
-        font-weight: 700; /* Facilita reconocer la secuencia. */
-    }
-    .git-practice[data-git-lesson] .git-lesson-reset:where(&, & *)::before   {
-        content: "↻"; /* Identifica la acción de reinicio. */
-        margin-inline-end: 8px; /* Separa el símbolo del texto. */
-    }
-
-    /* Acabado visual de la práctica guiada: limitado a los módulos de Git. */
-    html:root body .git-practice[data-git-lesson]:where(&, & *) {
-        background: #19191e; /* Mantiene la superficie oscura del tema Git. */
-        border-color: #70452e; /* Delimita la tarjeta con el acento cálido. */
-    }
-    html:root body .git-practice[data-git-lesson] > a[href*="Ejercicios/"]:where(&, & *),
-    html:root body .git-practice[data-git-lesson] a.git-lesson-related[href*="Ejercicios/"]:where(&, & *) {
-        display: inline-flex; /* Centra la etiqueta dentro del área interactiva del enlace. */
-        align-items: center; /* Centra el contenido verticalmente. */
-        justify-content: center; /* Usa el espacio libre para centrar la única etiqueta. */
-        gap: 0; /* El enlace al ejercicio consta de una sola etiqueta. */
-        min-height: 44px; /* Garantiza una zona táctil cómoda. */
-        max-width: 100%; /* Evita desbordamientos en pantallas pequeñas. */
-        box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
-        padding: 10px 16px; /* Da espacio al texto. */
-        border: 1px solid #f05032; /* Utiliza el naranja rojizo oficial de Git. */
-        border-radius: 10px; /* Conserva la geometría de los controles. */
-        background: rgba(240, 80, 50, .12); /* Aplica un fondo naranja discreto. */
-        color: #ffab91; /* Aclara el naranja para mantener contraste. */
-        font-weight: 600; /* Destaca el acceso al ejercicio. */
-        text-decoration: none; /* Sustituye el subrayado por una apariencia de botón. */
-        transition: background-color .2s ease, color .2s ease, border-color .2s ease; /* Suaviza la interacción. */
-    }
-    html:root body .git-practice[data-git-lesson] > a[href*="Ejercicios/"]:is(:hover, :focus-visible):where(&, & *),
-    html:root body .git-practice[data-git-lesson] a.git-lesson-related[href*="Ejercicios/"]:is(:hover, :focus-visible):where(&, & *) {
-        background: #ffab91; /* Ilumina el acceso sin animaciones continuas. */
-        border-color: #ffab91; /* Unifica el borde con el fondo activo. */
-        color: #19191e; /* Mantiene contraste sobre el naranja claro. */
-        animation: none; /* Evita competir con la práctica. */
-    }
-    html:root body .git-practice[data-git-lesson] .git-lesson-reset:where(&, & *) {
-        color: #fdba74; /* Distingue el reinicio como acción secundaria. */
-    }
-    @media (prefers-reduced-motion: reduce) {
-        html:root body .git-practice[data-git-lesson] a:where(&, & *) {
-            transition: none; /* Respeta la preferencia de movimiento reducido. */
-        }
-    }
-
-    /* Distribución compacta inspirada en las opciones horizontales de la evaluación. */
-    html:root body .git-practice[data-git-lesson]:where(&, & *) {
-        padding: clamp(12px, 2vw, 18px); /* Reduce el espacio interior sin apretar los controles. */
-        grid-template-columns: minmax(0, 1fr); /* Mantiene una columna segura en pantallas estrechas. */
-        align-items: start; /* Evita estirar los bloques hasta la altura de otros elementos. */
-    }
-    [data-git-lesson] .git-lesson-heading:where(&, & *) {
-        gap: 4px; /* Acerca el título a su descripción. */
-    }
-    [data-git-lesson] .git-lesson-state:where(&, & *) {
-        padding: 8px 12px; /* Compacta el estado simulado. */
-    }
-    html:root body .git-practice[data-git-lesson] .git-lesson-actions:where(&, & *) {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Coloca las decisiones en filas horizontales cuando caben. */
-        gap: 8px; /* Iguala la separación de las opciones. */
-    }
-    [data-git-lesson] .git-lesson-footer:where(&, & *) {
-        padding-top: 8px; /* Acerca las acciones secundarias a las decisiones. */
-        align-items: center; /* Alinea el reinicio y el acceso relacionado. */
-    }
-    [data-git-lesson] .git-lesson-feedback:empty:where(&, & *) {
-        position: absolute; /* Saca el estado vacío de la cuadrícula y mantiene la región viva disponible antes del primer mensaje. */
-    }
-    @media (min-width: 900px) {
-        html:root body .git-practice[data-git-lesson]:where(&, & *) {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* Separa el contexto de las decisiones en escritorio. */
-        }
-        [data-git-lesson] .git-lesson-heading:where(&, & *) {
-            grid-column: 1; /* Sitúa el título en la columna izquierda. */
-            grid-row: 1; /* Alinea el título con el objetivo. */
-        }
-        [data-git-lesson] .git-lesson-progress:where(&, & *) {
-            grid-column: 1; /* Mantiene el progreso junto al contexto. */
-            grid-row: 2; /* Coloca el progreso debajo del título. */
-        }
-        [data-git-lesson] .git-lesson-state:where(&, & *) {
-            grid-column: 1; /* Conserva el estado en la columna informativa. */
-            grid-row: 3; /* Sitúa la evidencia debajo del progreso. */
-        }
-        [data-git-lesson] .git-lesson-goal:where(&, & *) {
-            grid-column: 2; /* Presenta el objetivo encima de las opciones. */
-            grid-row: 1; /* Alinea ambas cabeceras. */
-        }
-        [data-git-lesson] .git-lesson-actions:where(&, & *) {
-            grid-column: 2; /* Reserva más ancho para las decisiones. */
-            grid-row: 2 / 4; /* Aprovecha el espacio junto al progreso y al estado. */
-        }
-        [data-git-lesson] .git-lesson-feedback:where(&, & *),
-        [data-git-lesson] .git-lesson-footer:where(&, & *) {
-            grid-column: 1 / -1; /* Extiende los mensajes y controles inferiores por toda la tarjeta. */
-        }
-    }
-
-    /* Suprime explícitamente los iconos decorativos del acceso al ejercicio, incluso si otra plantilla los genera. */
-    html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"]:where(&, & *)::before,
-    html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"]:where(&, & *)::after   {
-        content: none !important; /* Impide que se genere una flecha mediante pseudoelementos. */
-        display: none !important; /* Evita reservar espacio para el icono eliminado. */
-    }
-
-    html:root body .git-practice[data-git-lesson] > a:not([href*="Ejercicios/"]):where(&, & *) {
-        grid-column: 1 / -1; /* Mantiene la navegación auxiliar fuera de las columnas de decisiones. */
-    }
-
     /* Las preguntas comparten un patrón de dos tarjetas condicionado al espacio de la evaluación. */
     .jr-main-grid .quiz-container:where(&, & *),
     :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])):where(&, & *) {
@@ -28173,4 +27918,270 @@ code { /* Regla para code */
 @media (max-width: 640px) {
     .jr-card [data-js-http-demo] :is(.controls-row,.tabs-nav,.form-row) { flex-wrap:wrap; }
     .jr-card [data-js-http-demo] :is(.form-select,.form-input,input,select) { max-width:100%; min-width:0; }
+}
+
+
+    /* Práctica guiada: componente universal para todos los cursos. */
+    body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) {
+        box-sizing: border-box; /* Incluye relleno y borde dentro del ancho. */
+        width: 100%; /* Alinea el panel con las diapositivas. */
+        min-width: 0; /* Permite reducir el panel en móviles. */
+        margin: 0; /* Delega la separación exterior al contenedor común. */
+        padding: clamp(16px, 3vw, 28px); /* Reserva espacio alrededor de las decisiones. */
+        border: 1px solid var(--academy-edge); /* Reutiliza el contorno cálido. */
+        border-radius: 16px; /* Iguala las esquinas de las tarjetas del curso. */
+        background: var(--academy-surface); /* Comparte la superficie temática. */
+        display: grid; /* Organiza las regiones verticalmente. */
+        gap: 14px; /* Separa los bloques de manera uniforme. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) :is(h2, h3, p) {
+        margin: 0; /* Evita acumular márgenes entre los bloques. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-heading {
+        display: grid; /* Ordena la identificación y el título. */
+        gap: 6px; /* Separa los textos relacionados. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) :is(.git-lesson-eyebrow, .git-lesson-progress) {
+        color: var(--academy-light); /* Identifica la actividad y su avance con el acento temático. */
+        font-size: .85rem; /* Mantiene una jerarquía secundaria. */
+        font-weight: 600; /* Facilita reconocer los rótulos. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-heading h2 {
+        font-size: clamp(1.25rem, 2.5vw, 1.65rem); /* Adapta el título al ancho disponible. */
+        line-height: 1.25; /* Mantiene proporcionados los títulos largos. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-heading p {
+        color: #cbd5e1; /* Diferencia la descripción sin perder contraste. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-state {
+        padding: 12px 14px; /* Da aire al estado simulado. */
+        background: #0b1019; /* Distingue la evidencia del panel. */
+        border: 1px solid var(--academy-edge); /* Delimita la evidencia. */
+        border-radius: 10px; /* Repite el radio de los controles. */
+        overflow-wrap: anywhere; /* Permite estados extensos en móvil. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-goal {
+        font-size: 1rem; /* Evita competir con el título. */
+        color: #f8fafc; /* Mantiene visible el objetivo. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-actions {
+        display: grid; /* Distribuye las decisiones en tarjetas del mismo ancho. */
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); /* Adapta las columnas al espacio disponible. */
+        gap: 10px; /* Separa todas las opciones de forma uniforme. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-footer {
+        display: flex; /* Alinea las acciones secundarias. */
+        flex-wrap: wrap; /* Permite envolver controles en pantallas estrechas. */
+        gap: 10px; /* Separa reinicio y ejercicio. */
+        padding-top: 12px; /* Distingue el pie de las decisiones. */
+        border-top: 1px solid var(--academy-edge); /* Añade un divisor temático. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) :is(button, .git-lesson-related) {
+        box-sizing: border-box; /* Mantiene las dimensiones al aplicar el borde. */
+        min-height: 44px; /* Proporciona un área táctil cómoda. */
+        padding: 10px 14px; /* Separa el texto del perímetro. */
+        border: 1px solid var(--academy-edge); /* Reserva un píxel para el contorno. */
+        border-radius: 10px; /* Iguala las esquinas de las opciones. */
+        background: #0b1019; /* Conserva el interior oscuro. */
+        color: #f1f5f9; /* Mantiene el texto legible. */
+        font: inherit; /* Usa Outfit en lugar de la fuente predeterminada del botón. */
+        text-align: left; /* Alinea las decisiones de manera consistente. */
+        text-decoration: none; /* Convierte el enlace relacionado en un botón visual. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-related {
+        display: inline-flex; /* Alinea el acceso con el botón de reinicio. */
+        align-items: center; /* Centra el texto verticalmente. */
+        color: var(--academy-light); /* Distingue el acceso a la práctica completa. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) :is(button:not(:disabled), .git-lesson-related):is(:hover, :focus-visible) {
+        border-color: transparent; /* Deja visible el perímetro de degradado. */
+        background: linear-gradient(#0b1019, #0b1019) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-accent)) border-box; /* Reutiliza el borde móvil del curso. */
+        animation: academy-border-orbit 3.5s linear infinite; /* Anima únicamente el perímetro. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) button:disabled {
+        opacity: .5; /* Identifica las decisiones deshabilitadas al terminar. */
+        cursor: not-allowed; /* Informa que ya no se aceptan decisiones. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-feedback:not(:empty) {
+        padding: 12px 14px; /* Separa el mensaje de las opciones. */
+        border-inline-start: 3px solid var(--academy-light); /* Identifica la respuesta del simulador. */
+        background: #0b1019; /* Conserva contraste en la retroalimentación. */
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) :is(button, .git-lesson-related) {
+            animation: none !important; /* Mantiene el borde estático cuando se reduce el movimiento. */
+        }
+    }
+
+    /* La práctica también funciona antes de que el motor añada atributos al body. */
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) {
+        --academy-light: var(--tech-accent-2, #fb923c); /* Acento naranja de la tecnología activa. */
+        --academy-accent: var(--tech-accent, #f05032); /* Tono intenso del perímetro. */
+        --academy-edge: color-mix(in srgb, var(--academy-light) 32%, #171a24); /* Borde cálido visible sobre fondo oscuro. */
+        --academy-surface: color-mix(in srgb, var(--academy-light) 6%, #10141d); /* Superficie uniforme de la práctica. */
+        --academy-border-light: color-mix(in srgb, var(--academy-light) 58%, white); /* Reflejo del borde animado. */
+        display: grid; /* Ordena el contenido incluso sin el motor de diapositivas. */
+        gap: 10px; /* Separa título, evidencia, opciones y pie sin dejar huecos entre bloques breves. */
+    }
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) > a,
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-related {
+        display: inline-flex; /* Presenta el enlace como un control compacto. */
+        align-items: center; /* Centra el contenido. */
+        justify-content: space-between; /* Separa texto y flecha. */
+        gap: 12px; /* Evita que se junten los elementos. */
+        justify-self: start; /* Evita estirar el acceso innecesariamente. */
+        padding: 10px 14px; /* Amplía la zona interactiva. */
+        border: 1px solid var(--academy-edge); /* Mantiene el contorno temático. */
+        border-radius: 10px; /* Comparte el radio de los controles. */
+        color: var(--academy-border-light); /* Contraste cálido para el enlace. */
+        background: color-mix(in srgb, var(--academy-accent) 10%, #19191e); /* Diferencia la navegación de las decisiones. */
+        text-decoration: none; /* Elimina el subrayado heredado. */
+    }
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) > a:not([href*="Ejercicios/"])::after,
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-related:not([href*="Ejercicios/"])::after   {
+        content: "↗"; /* Conserva la flecha únicamente en los demás accesos de navegación. */
+    }
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-actions {
+        counter-reset: git-option; /* Numera las decisiones sin alterar sus etiquetas. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-actions button {
+        display: flex; /* Alinea número y texto. */
+        align-items: center; /* Centra los elementos verticalmente. */
+        gap: 12px; /* Separa el número de la decisión. */
+        width: 100%; /* Iguala el ancho de las opciones. */
+        min-height: 44px; /* Conserva un área táctil suficiente incluso cuando el texto cabe en una línea. */
+        padding: 8px 10px; /* Deja aire alrededor de la etiqueta cuando el botón se divide en varias líneas. */
+        border-color: var(--academy-edge); /* Reutiliza el contorno cálido definido para la práctica. */
+        overflow-wrap: anywhere; /* Ajusta comandos largos en tarjetas estrechas sin dividir el contador. */
+        cursor: pointer; /* Identifica el control interactivo. */
+    }
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-actions button::before   {
+        counter-increment: git-option; /* Avanza una posición por opción. */
+        content: counter(git-option, decimal-leading-zero); /* Muestra el índice visual. */
+        flex: 0 0 auto; /* Impide que el número se comprima cuando la etiqueta ocupa varias líneas. */
+        white-space: nowrap; /* Mantiene ambos dígitos juntos en una sola línea. */
+        overflow-wrap: normal; /* Evita que la regla de ajuste del texto divida el número. */
+        word-break: normal; /* Conserva la numeración completa incluso en tarjetas estrechas. */
+        min-width: 2ch; /* Reserva el ancho de dos dígitos para alinear las etiquetas. */
+        font-variant-numeric: tabular-nums; /* Mantiene un ancho uniforme para cada dígito. */
+        color: var(--academy-light); /* Distingue la numeración con el acento activo. */
+        font-size: .8em; /* Mantiene el índice en segundo plano. */
+        font-weight: 700; /* Facilita reconocer la secuencia. */
+    }
+    .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-reset::before   {
+        content: "↻"; /* Identifica la acción de reinicio. */
+        margin-inline-end: 8px; /* Separa el símbolo del texto. */
+    }
+
+    /* Acabado visual de la práctica guiada: compartido por todas las tecnologías. */
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) {
+        background: var(--academy-surface); /* Mantiene la superficie oscura del tema activo. */
+        border-color: var(--academy-edge); /* Delimita la tarjeta con el acento cálido. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) > a[href*="Ejercicios/"],
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) a.git-lesson-related[href*="Ejercicios/"] {
+        display: inline-flex; /* Centra la etiqueta dentro del área interactiva del enlace. */
+        align-items: center; /* Centra el contenido verticalmente. */
+        justify-content: center; /* Usa el espacio libre para centrar la única etiqueta. */
+        gap: 0; /* El enlace al ejercicio consta de una sola etiqueta. */
+        min-height: 44px; /* Garantiza una zona táctil cómoda. */
+        max-width: 100%; /* Evita desbordamientos en pantallas pequeñas. */
+        box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
+        padding: 10px 16px; /* Da espacio al texto. */
+        border: 1px solid var(--academy-accent); /* Utiliza el naranja rojizo oficial de la tecnología activa. */
+        border-radius: 10px; /* Conserva la geometría de los controles. */
+        background: color-mix(in srgb, var(--academy-accent) 12%, transparent); /* Aplica un fondo temático discreto. */
+        color: var(--academy-border-light); /* Aclara el acento para mantener contraste. */
+        font-weight: 600; /* Destaca el acceso al ejercicio. */
+        text-decoration: none; /* Sustituye el subrayado por una apariencia de botón. */
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease; /* Suaviza la interacción. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) > a[href*="Ejercicios/"]:is(:hover, :focus-visible),
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) a.git-lesson-related[href*="Ejercicios/"]:is(:hover, :focus-visible) {
+        background: var(--academy-border-light); /* Ilumina el acceso sin animaciones continuas. */
+        border-color: var(--academy-border-light); /* Unifica el borde con el fondo activo. */
+        color: #19191e; /* Mantiene contraste sobre el acento claro. */
+        animation: none; /* Evita competir con la práctica. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-reset {
+        color: var(--academy-light); /* Distingue el reinicio como acción secundaria. */
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) a {
+            transition: none; /* Respeta la preferencia de movimiento reducido. */
+        }
+    }
+
+    /* Distribución compacta inspirada en las opciones horizontales de la evaluación. */
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) {
+        padding: clamp(12px, 2vw, 18px); /* Reduce el espacio interior sin apretar los controles. */
+        grid-template-columns: minmax(0, 1fr); /* Mantiene una columna segura en pantallas estrechas. */
+        align-items: start; /* Evita estirar los bloques hasta la altura de otros elementos. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-heading {
+        gap: 4px; /* Acerca el título a su descripción. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-state {
+        padding: 8px 12px; /* Compacta el estado simulado. */
+    }
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-actions {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Coloca las decisiones en filas horizontales cuando caben. */
+        gap: 8px; /* Iguala la separación de las opciones. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-footer {
+        padding-top: 8px; /* Acerca las acciones secundarias a las decisiones. */
+        align-items: center; /* Alinea el reinicio y el acceso relacionado. */
+    }
+    :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-feedback:empty {
+        position: absolute; /* Saca el estado vacío de la cuadrícula y mantiene la región viva disponible antes del primer mensaje. */
+    }
+    @media (min-width: 900px) {
+        html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* Separa el contexto de las decisiones en escritorio. */
+        }
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-heading {
+            grid-column: 1; /* Sitúa el título en la columna izquierda. */
+            grid-row: 1; /* Alinea el título con el objetivo. */
+        }
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-progress {
+            grid-column: 1; /* Mantiene el progreso junto al contexto. */
+            grid-row: 2; /* Coloca el progreso debajo del título. */
+        }
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-state {
+            grid-column: 1; /* Conserva el estado en la columna informativa. */
+            grid-row: 3; /* Sitúa la evidencia debajo del progreso. */
+        }
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-goal {
+            grid-column: 2; /* Presenta el objetivo encima de las opciones. */
+            grid-row: 1; /* Alinea ambas cabeceras. */
+        }
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-actions {
+            grid-column: 2; /* Reserva más ancho para las decisiones. */
+            grid-row: 2 / 4; /* Aprovecha el espacio junto al progreso y al estado. */
+        }
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-feedback,
+        :is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-footer {
+            grid-column: 1 / -1; /* Extiende los mensajes y controles inferiores por toda la tarjeta. */
+        }
+    }
+
+    /* Suprime explícitamente los iconos decorativos del acceso al ejercicio, incluso si otra plantilla los genera. */
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) a[href*="Ejercicios/"]::before,
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) a[href*="Ejercicios/"]::after   {
+        content: none !important; /* Impide que se genere una flecha mediante pseudoelementos. */
+        display: none !important; /* Evita reservar espacio para el icono eliminado. */
+    }
+
+    html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) > a:not([href*="Ejercicios/"]) {
+        grid-column: 1 / -1; /* Mantiene la navegación auxiliar fuera de las columnas de decisiones. */
+    }
+
+
+/* El foco no depende exclusivamente del borde animado. */
+html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) :is(button, a):focus-visible {
+    outline: 2px solid var(--academy-light); /* Identifica el control enfocado con teclado. */
+    outline-offset: 3px; /* Separa el indicador del borde del botón. */
+}
+html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) button:disabled {
+    cursor: not-allowed; /* Mantiene el estado deshabilitado incluso en las opciones numeradas. */
 }
