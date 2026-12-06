@@ -89,6 +89,7 @@
             <div class="glass-card">
                 <pre class="code-block"><code>&lt;iframe srcdoc="&amp;lt;p&amp;gt;Nota local&amp;lt;/p&amp;gt;" title="Nota aislada" sandbox=""&gt;&lt;/iframe&gt;</code></pre>
                 <p><code>title</code> identifica el marco. <code>sandbox=""</code> restringe scripts, formularios y ventanas emergentes y asigna un origen opaco. Para comprobar WebVTT, abre el reproductor fuera del marco y sirve la pista desde el mismo origen por HTTP local. <code>allow</code> delega capacidades concretas, sin eliminar las restricciones de <code>sandbox</code>.</p>
+                <h3>Diagnóstico reproducible</h3><p>Si el vídeo funciona pero no aparecen subtítulos, abre Red y comprueba la respuesta del archivo VTT, su cabecera WEBVTT y los intervalos. Repite fuera del iframe aislado mediante HTTP local. Una descarga correcta no garantiza que la pista esté seleccionada.</p>
             </div>
         </section>
 
@@ -158,6 +159,42 @@
                         <button type="button" class="quiz-option" data-opt="a">metadata</button>
                         <button type="button" class="quiz-option" data-opt="b">auto</button>
                         <button type="button" class="quiz-option" data-opt="c">loop</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Captions comunica también información sonora relevante." data-err="Captions comunica también información sonora relevante.">
+                    <div class="quiz-q-title">5. ¿Qué añade captions frente a subtítulos de diálogo?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Mayor resolución</button>
+                        <button type="button" class="quiz-option" data-opt="b">Sonidos relevantes e identificación de hablantes</button>
+                        <button type="button" class="quiz-option" data-opt="c">Permisos de scripts</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="La respuesta 404 indica que debes comprobar la URL del recurso." data-err="La respuesta 404 indica que debes comprobar la URL del recurso.">
+                    <div class="quiz-q-title">6. El vídeo funciona pero la pista devuelve 404. ¿Qué revisas?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">El volumen</button>
+                        <button type="button" class="quiz-option" data-opt="b">El atributo loop</button>
+                        <button type="button" class="quiz-option" data-opt="c">La ruta de track</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="El navegador decide cuánto descargar." data-err="El navegador decide cuánto descargar.">
+                    <div class="quiz-q-title">7. ¿Preload metadata limita estrictamente los bytes?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">No, es una indicación</button>
+                        <button type="button" class="quiz-option" data-opt="b">Sí, siempre</button>
+                        <button type="button" class="quiz-option" data-opt="c">Solo en audio</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="El origen del marco puede impedir cargar la pista." data-err="El origen del marco puede impedir cargar la pista.">
+                    <div class="quiz-q-title">8. ¿Dónde contrastas WebVTT si el marco aislado bloquea la pista?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">En una captura</button>
+                        <button type="button" class="quiz-option" data-opt="b">En una página HTTP local fuera del marco</button>
+                        <button type="button" class="quiz-option" data-opt="c">Quitando todos los permisos del navegador</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>

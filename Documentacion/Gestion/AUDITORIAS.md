@@ -2213,3 +2213,8 @@ Añadidos siete casos reproducibles de validación, destino local y límites de 
 ## HTML-11-15-PROFUNDIDAD
 
 Ampliadas las cinco guías avanzadas: interacción reproducible, protocolo de accesibilidad, límites SEO, medición controlada y evidencias de publicación. Visor offline sincronizado. Pendientes contraste de actividades, presentaciones, evaluaciones, CI y pruebas manuales.
+
+
+## HTML-07-09-PRESENTACIONES
+
+Se incorporan ejemplos y diagnóstico a las presentaciones 07–09 y cuatro preguntas razonadas por módulo (8 por presentación). Se conservan rutas y motor compartido. Comprobación estática de inserciones y conteos; CI, navegador, contraste de ejercicios y lector real pendientes.

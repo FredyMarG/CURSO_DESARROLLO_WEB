@@ -88,6 +88,14 @@
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · BUENAS PRÁCTICAS</span><h2 class="slide-title">Nunca uses tablas para maquetar</h2></div>
             <div class="glass-card">
                 <div class="tip-box bad"><strong>Antipatrón:</strong> Usar <code>&lt;table&gt;</code> para colocar menús y barras laterales destruye la lectura secuencial en lectores de pantalla y la adaptabilidad móvil.</div>
+                <h3>Ejemplo de encabezados múltiples</h3><pre class="code-block"><code>&lt;table&gt;
+  &lt;caption&gt;Horas de estudio&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th rowspan="2" id="tema"&gt;Tema&lt;/th&gt;&lt;th colspan="2" id="horas"&gt;Horas&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th id="teoria"&gt;Teoría&lt;/th&gt;&lt;th id="practica"&gt;Práctica&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;th id="html"&gt;HTML&lt;/th&gt;&lt;td headers="html horas teoria"&gt;2&lt;/td&gt;&lt;td headers="html horas practica"&gt;3&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre><p>Los identificadores de headers apuntan a encabezados de la misma tabla. Comprueba las asociaciones y contrasta con un lector real; la alineación visual no demuestra accesibilidad.</p>
             </div>
         </section>
 
@@ -158,6 +166,42 @@
                         <button type="button" class="quiz-option" data-opt="a">Confunde la navegación de lectores de pantalla y dificulta el diseño adaptable</button>
                         <button type="button" class="quiz-option" data-opt="b">Porque HTML5 prohíbe más de dos columnas</button>
                         <button type="button" class="quiz-option" data-opt="c">Porque impide usar enlaces</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Colspan extiende la celda horizontalmente." data-err="Colspan extiende la celda horizontalmente.">
+                    <div class="quiz-q-title">5. ¿Qué hace colspan=2?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Ocupa dos columnas</button>
+                        <button type="button" class="quiz-option" data-opt="b">Ocupa dos filas</button>
+                        <button type="button" class="quiz-option" data-opt="c">Crea dos tablas</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Rowspan extiende la celda verticalmente." data-err="Rowspan extiende la celda verticalmente.">
+                    <div class="quiz-q-title">6. ¿Qué hace rowspan=2?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Oculta una fila</button>
+                        <button type="button" class="quiz-option" data-opt="b">Duplica el contenido</button>
+                        <button type="button" class="quiz-option" data-opt="c">Ocupa dos filas</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Cada token identifica un th asociado." data-err="Cada token identifica un th asociado.">
+                    <div class="quiz-q-title">7. ¿A qué apuntan los tokens de headers?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">A clases CSS</button>
+                        <button type="button" class="quiz-option" data-opt="b">A identificadores de encabezados de la misma tabla</button>
+                        <button type="button" class="quiz-option" data-opt="c">A nombres de archivos</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="La apariencia no demuestra la asociación accesible." data-err="La apariencia no demuestra la asociación accesible.">
+                    <div class="quiz-q-title">8. ¿Cómo contrastas una tabla compleja?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Inspeccionando asociaciones y probando lector real</button>
+                        <button type="button" class="quiz-option" data-opt="b">Solo mirando los bordes</button>
+                        <button type="button" class="quiz-option" data-opt="c">Eliminando caption</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>

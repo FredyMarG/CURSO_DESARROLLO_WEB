@@ -92,6 +92,7 @@
                     </tbody>
                 </table>
                 <p><code>readonly</code> solo se aplica a controles compatibles, como ciertos input de texto y textarea. No sustituye a <code>disabled</code> en select o checkbox. Los estilos deben distinguir ambos estados y conservar el foco visible.</p>
+                <h3>Decisiones de controles y envío</h3><p>text y search recogen texto; email y url comprueban formatos básicos; tel no impone un formato telefónico universal. number y range representan cantidades; date fechas; password oculta visualmente la entrada; file selecciona archivos; checkbox y radio representan elecciones. Los radio de un grupo comparten name y tienen value distintos. hidden no protege datos frente a manipulación.</p><p>Para probar GET, crea una página recibido.html junto a una copia local del formulario, usa action="recibido.html" y method="get", sirve por HTTP y envía datos ficticios. Inspecciona la consulta de la URL. La vista aislada no demuestra envío ni almacenamiento en servidor.</p>
             </div>
         </section>
 
@@ -166,6 +167,42 @@
                         <button type="button" class="quiz-option" data-opt="a">Se envía usando el id como clave</button>
                         <button type="button" class="quiz-option" data-opt="b">No se envía en los datos del formulario</button>
                         <button type="button" class="quiz-option" data-opt="c">Bloquea el envío del formulario</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="El formato depende de restricciones adicionales." data-err="El formato depende de restricciones adicionales.">
+                    <div class="quiz-q-title">5. ¿Qué garantiza type=tel?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Número colombiano válido</button>
+                        <button type="button" class="quiz-option" data-opt="b">Existencia del teléfono</button>
+                        <button type="button" class="quiz-option" data-opt="c">No impone un formato universal</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Datalist aporta sugerencias, no una lista cerrada." data-err="Datalist aporta sugerencias, no una lista cerrada.">
+                    <div class="quiz-q-title">6. ¿Qué control permite escribir una opción no sugerida?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Input con datalist</button>
+                        <button type="button" class="quiz-option" data-opt="b">Select cerrado</button>
+                        <button type="button" class="quiz-option" data-opt="c">Radio</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Name agrupa; value distingue la elección." data-err="Name agrupa; value distingue la elección.">
+                    <div class="quiz-q-title">7. ¿Cómo agrupas opciones radio excluyentes?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Mismo id</button>
+                        <button type="button" class="quiz-option" data-opt="b">Mismo name y distintos value</button>
+                        <button type="button" class="quiz-option" data-opt="c">Distinto name y mismo id</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="La autorización requiere validación del servidor." data-err="La autorización requiere validación del servidor.">
+                    <div class="quiz-q-title">8. ¿Es confiable un input hidden como autorización?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Sí, porque no se ve</button>
+                        <button type="button" class="quiz-option" data-opt="b">Sí, si tiene id</button>
+                        <button type="button" class="quiz-option" data-opt="c">No, el cliente puede modificarlo</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
