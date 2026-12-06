@@ -173,10 +173,16 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
 
     // Comprueba las exigencias concretas de los dos niveles restantes y el reinicio del formulario.
     for (const [level, choices, correct, incorrect] of [
-        ['intermedio', ['b', 'c', 'a'], ["<TH SCOPE = 'COL'>Precio</TH>", "<input minlength='5' required>"],
-            ["<!-- <th scope='col'>Precio</th> -->", "<input required minlength='1'>"]],
-        ['avanzado', ['b', 'a', 'c'], ["<link href='https://ejemplo.com/guia.html' rel='canonical'>", "<div id='ayuda' popover>Ayuda</div><button popovertarget='ayuda'>Abrir</button>"],
-            ["<link rel='canonical' href='https://ejemplo.com/otra.html'>", "<button popovertarget='ayuda'>Abrir</button><div id='otro' popover>Ayuda</div>"]],
+        ['intermedio', ['b', 'c', 'a'], [
+            "<TH SCOPE = 'COL'>Precio</TH>", "<input minlength='5' required>",
+            "<figure><img src='diagrama.svg' alt='Flujo de la solicitud' width='640' height='360'><figcaption>Flujo HTTP</figcaption></figure>",
+            "<video controls><source src='clase.mp4'><track kind='captions' src='clase-es.vtt' srclang='es'></video><details><summary>Transcripción</summary><p>[Suena el timbre]</p></details>"
+        ], ["<!-- <th scope='col'>Precio</th> -->", "<input required minlength='1'>", "", ""]],
+        ['avanzado', ['b', 'a', 'c'], [
+            "<link href='https://ejemplo.com/guia.html' rel='canonical'>",
+            "<div id='ayuda' popover>Ayuda</div><button popovertarget='ayuda'>Abrir</button>",
+            "<!doctype html><html lang='es'><main><a href='guias/guia.html'>Guía</a></main></html>"
+        ], ["<link rel='canonical' href='https://ejemplo.com/otra.html'>", "<button popovertarget='ayuda'>Abrir</button><div id='otro' popover>Ayuda</div>", ""]],
     ]) {
         await go('HTML/Evaluaciones/' + level + '.html');
         const quiz = page().querySelector('[data-html-quiz]');
@@ -185,16 +191,20 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         });
         const written = [...quiz.querySelectorAll('[data-kind="code"] :is(input[type="text"], textarea)')];
         const summary = quiz.querySelector('[data-html-quiz-summary]');
-        for (const [answers, score] of [[incorrect, '3/5'], [correct, '5/5']]) {
+        const total = choices.length + correct.length; // Cuenta las preguntas del nivel, incluidas las evidencias.
+        const missingEvidence = [...correct.slice(0, -1), '']; // Deja una entrega vacía pese a superar el umbral.
+        for (const [answers, count, passed] of [[incorrect, 3, false], [missingEvidence, total - 1, false], [correct, total, true]]) {
             written.forEach((input, index) => { input.value = answers[index]; });
             quiz.querySelector('button[type="submit"]').click();
-            check(`HTML evaluación ${level}: puntúa ${score} con los fragmentos probados`, summary.textContent.includes(score));
+            const result = JSON.parse(browser().localStorage.getItem('html_assessments'))[level]; // Comprueba también el estado guardado.
+            check(`HTML evaluación ${level}: puntúa ${count}/${total} con aprobación ${passed}`,
+                summary.textContent.includes(`${count}/${total}`) && result.passed === passed);
         }
         const savedScore = browser().localStorage.getItem('html_assessments');
         quiz.querySelector('button[type="reset"]').click();
         check(`HTML evaluación ${level}: reinicia respuestas y conserva el resultado guardado`,
             written.every((input) => !input.value) && !quiz.querySelector('input:checked') &&
-            !summary.textContent.includes('5/5') && browser().localStorage.getItem('html_assessments') === savedScore);
+            !summary.textContent.includes(`${total}/${total}`) && browser().localStorage.getItem('html_assessments') === savedScore);
         await checkWidths('HTML Evaluación ' + level);
     }
 

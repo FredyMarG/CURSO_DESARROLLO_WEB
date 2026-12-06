@@ -23,7 +23,7 @@
             </div>
             <div class="academy-hero">
                 <h1 class="academy-card-title">Evaluación de Avanzado de HTML5</h1>
-                <p class="academy-hero-lead academy-card-description">Evalúa interacción nativa, WCAG/ARIA, SEO técnico, imágenes responsivas y publicación estática HTTPS. Mínimo: 80 %.</p>
+                <p class="academy-hero-lead academy-card-description">Evalúa interacción nativa, WCAG/ARIA, SEO técnico, imágenes responsivas y publicación estática. Para aprobar, alcanza el 80 % y resuelve la práctica de publicación.</p>
             </div>
         </header>
 
@@ -61,6 +61,12 @@
             <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="button[popovertarget='ayuda']; div#ayuda[popover]" data-rationale="El botón apunta al id mediante popovertarget y el panel declara el atributo booleano popover.">
                 <legend>5. Interacción declarativa: Escribe un <code>&lt;button&gt;</code> con <code>popovertarget="ayuda"</code> y un <code>&lt;div id="ayuda" popover&gt;</code>.</legend>
                 <textarea rows="3" aria-label="Código del botón y el panel emergente" placeholder='<button ...></button>'></textarea>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="6" data-kind="code" data-required-evidence data-answer="!doctype; html[lang=es i]; !no-local-path; main a[href='guias/guia.html']" data-rationale="La declaración activa el modo estándar, lang identifica el idioma y la ruta relativa conserva el prefijo del repositorio en Pages.">
+                <legend>6. Evidencia obligatoria: escribe el documento de inicio en español, con la declaración HTML5 y un enlace dentro de <code>main</code> que lleve desde la raíz a <code>guias/guia.html</code> también bajo un prefijo de Pages.</legend>
+                <textarea rows="6" aria-label="Código de la página para publicar"></textarea>
                 <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
 

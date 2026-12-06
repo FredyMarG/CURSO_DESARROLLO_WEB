@@ -938,5 +938,6 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Corregir las explicaciones, los ejemplos, el corrector y la solución de laboratorio de M07. Regenerar el visor offline.
 - [x] Incorporar soluciones reproducibles a Lab 08–15 en sus centros.
 - [ ] Verificar los ejercicios 08–15 individualmente con entradas negativas, revisar las guías, presentaciones y rutas de cada módulo y reproducir las nuevas soluciones de laboratorio.
-- [ ] Completar el contraste de competencias contra proyectos, rúbricas y evaluaciones. En la evaluación intermedia, cubrir con evidencia práctica la figura informativa y la reproducción accesible. Revisar las competencias restantes en ambas evaluaciones.
+- [x] Añadir evidencia práctica obligatoria de figura y multimedia a Intermedio, y de preparación para Pages a Avanzado.
+- [ ] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas y sus resultados observables.
 - [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.

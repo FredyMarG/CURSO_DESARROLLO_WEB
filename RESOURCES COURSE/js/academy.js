@@ -3067,6 +3067,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             event.preventDefault();
             const questions = form.querySelectorAll("[data-question]");
             let score = 0;
+            let missingEvidence = false; // Registra si falta una respuesta práctica obligatoria.
 
             questions.forEach((item) => {
                 const expected = item.dataset.answer || "";
@@ -3090,6 +3091,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 }
 
                 if (isCorrect) score += 1;
+                if (!isCorrect && item.hasAttribute("data-required-evidence")) missingEvidence = true; // La nota global no sustituye esta evidencia.
                 if (note) {
                     const rationale = item.dataset.rationale || "";
                     note.textContent = isCorrect ? `Correcto. ${rationale}` : `Revisar. ${rationale}`;
@@ -3098,7 +3100,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
             const total = questions.length;
             const percent = total > 0 ? Math.round((score / total) * 100) : 0;
-            const passed = percent >= 80;
+            const passed = percent >= 80 && !missingEvidence; // Combina el umbral con la entrega práctica cuando se exige.
 
             const store = readStore(assessmentKey); // Recupera las calificaciones del curso actual.
             store[level] = { score, total, percent, passed, updatedAt: new Date().toISOString() };
@@ -3106,7 +3108,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
             if (summary) {
                 const successMessage = level === "avanzado" ? `Evaluación final de ${course === "node" ? "Node.js" : course === "js" ? "JavaScript" : isCss ? "CSS" : "HTML"} aprobada.` : "Nivel aprobado. Puedes continuar al siguiente bloque.";
-                summary.textContent = `Resultado: ${score}/${total} (${percent}%). ${passed ? successMessage : "Repasa los apuntes indicados y vuelve a intentarlo (mínimo 80%)."}`;
+                const retryMessage = missingEvidence ? "Corrige las evidencias prácticas obligatorias y alcanza al menos el 80%." : "Repasa los apuntes indicados y vuelve a intentarlo (mínimo 80%)."; // Identifica la causa evaluada.
+                summary.textContent = `Resultado: ${score}/${total} (${percent}%). ${passed ? successMessage : retryMessage}`;
             }
         });
     }
