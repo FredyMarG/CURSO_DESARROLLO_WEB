@@ -2916,6 +2916,33 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                     && [...image.parentElement.querySelectorAll(":scope > figcaption")].some((caption) => caption.textContent.trim()); // Exige texto visible en el pie asociado.
             });
         }
+        if (check === "!linked-datalist") { // Comprueba el enlace interpretado por el navegador.
+            return [...doc.querySelectorAll("form input[list]")].some((input) =>
+                input.list?.closest("form") === input.form && input.list.options.length > 0); // Exige sugerencias del formulario correcto.
+        }
+        if (check === "!valid-post-constraints") { // Comprueba las restricciones en un mismo formulario que se pueda enviar.
+            return [...doc.querySelectorAll("form[method=post i][action]:not([novalidate])")].some((form) => {
+                const fields = [...form.querySelectorAll("input[name]")].filter((field) =>
+                    field.form === form && field.willValidate && field.name.trim()); // Descarta campos que no participan en la práctica.
+                const text = fields.some((field) => {
+                    const pattern = field.getAttribute("pattern"); // Conserva la expresión declarada en el atributo.
+                    if (field.type !== "text" || !field.required || field.minLength < 1 || !pattern?.trim()) return false;
+                    try {
+                        new RegExp(pattern, "v"); // Comprueba la sintaxis que usa HTML para pattern.
+                        return true;
+                    } catch (_err) {
+                        return false; // Una expresión inválida no restringe la entrada.
+                    }
+                });
+                const number = fields.some((field) => {
+                    if (field.type !== "number") return false; // Solo examina los límites de los campos numéricos.
+                    const values = [field.min, field.max, field.step]; // Lee los tres atributos de la consigna.
+                    return values.every((value) => value.trim() && Number.isFinite(Number(value)))
+                        && Number(field.min) < Number(field.max) && Number(field.step) > 0; // Exige intervalo ascendente y paso positivo.
+                });
+                return form.getAttribute("action").trim() && text && number; // Los dos campos deben pertenecer al formulario POST.
+            });
+        }
         if (check === "!no-local-path") {
             return [...doc.querySelectorAll("[href], [src], [action]")].every((node) =>
                 ["href", "src", "action"].every((attribute) =>

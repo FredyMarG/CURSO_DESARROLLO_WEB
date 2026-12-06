@@ -937,7 +937,9 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Corregir las dimensiones y la asociación del pie en Ejercicio 06, y la proporción del icono en Lab 06.
 - [x] Corregir las explicaciones, los ejemplos, el corrector y la solución de laboratorio de M07. Regenerar el visor offline.
 - [x] Incorporar soluciones reproducibles a Lab 08–15 en sus centros.
-- [ ] Verificar los ejercicios 08–15 individualmente con entradas negativas, revisar las guías, presentaciones y rutas de cada módulo y reproducir las nuevas soluciones de laboratorio.
+- [x] Corregir los validadores de los ejercicios 08–15 y añadir un caso negativo dirigido para cada uno.
+- [ ] Confirmar sus resultados de navegador en el SHA publicado y revisar la cobertura completa de guías y presentaciones y la reproducción literal de las soluciones nuevas.
 - [x] Añadir evidencia práctica obligatoria de figura y multimedia a Intermedio, y de preparación para Pages a Avanzado.
+- [x] Sincronizar el proyecto 02 con las restricciones pedidas en su guía, documentar modalidades y pruebas de los proyectos 02 y 03 y corregir los descriptores de ancho en 03 y 04.
 - [ ] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas y sus resultados observables.
 - [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.

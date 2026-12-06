@@ -24,13 +24,13 @@
             <article class="academy-card-panel">
                 <h2>Requisitos</h2>
                 <ul>
-                    <li><code>&lt;form action="enviar.html" method="post"&gt;</code>.</li>
+                    <li>Un <code>&lt;form method="post"&gt;</code> con una ruta de destino en <code>action</code>. Usa datos ficticios. El servidor estático puede mostrar un error al enviar porque la actividad no incluye un receptor POST.</li>
                     <li>Campo de texto con <code>required</code>, <code>minlength</code> y <code>pattern</code>.</li>
                     <li>Campo numérico con <code>min</code>, <code>max</code> y <code>step</code>.</li>
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-10"
-                     data-expect='[{"label":"&lt;form action method=\"post\"&gt;","checks":["form[action]:not([action=\"\"])[method=\"post\" i]"]},{"label":"required, minlength y pattern","checks":["form input:is(:not([type]),[type=\"text\" i])[required][minlength][pattern]:not([pattern=\"\"])"]},{"label":"min, max y step","checks":["form input[type=\"number\" i][min][max][step]"]}]'>
+                     data-expect='[{"label":"Formulario POST con campos habilitados, patrón válido e intervalo numérico válido","checks":["!valid-post-constraints"]}]'>
                 <h2>Editor y comprobación</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;form action="/registro" method="post"&gt;
     &lt;label for="alias"&gt;Alias&lt;/label&gt;

@@ -28,7 +28,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-11"
-                     data-expect='[{"label":"&lt;details&gt; con &lt;summary&gt;","checks":["+details &gt; summary:first-child"]},{"label":"button con popovertarget","checks":["button[popovertarget=\"ayuda\"]"]},{"label":"elemento con id y popover","checks":["[id=\"ayuda\"][popover]"]}]'>
+                     data-expect='[{"label":"Desplegable con título y botón con texto que abre el panel ayuda","checks":["+details &gt; summary:first-child","+button[type=button i][popovertarget=ayuda]:not([disabled])","+div#ayuda[popover]"]}]'>
                 <h2>Editor y comprobación</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;details&gt;
     &lt;summary&gt;¿Requiere JS este acordeón?&lt;/summary&gt;

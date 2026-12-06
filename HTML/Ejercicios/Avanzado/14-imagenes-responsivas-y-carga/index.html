@@ -28,7 +28,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-14"
-                     data-expect='[{"label":"&lt;picture&gt; con &lt;source srcset sizes&gt;","checks":["picture &gt; source[srcset]:not([srcset=\"\"])[sizes]:not([sizes=\"\"])"]},{"label":"fetchpriority=\"high\" en imagen principal","checks":["img[src][fetchpriority=\"high\" i]"]},{"label":"imagen secundaria con loading=\"lazy\" y decoding=\"async\"","checks":["img[src][loading=\"lazy\" i][decoding=\"async\" i]"]}]'>
+                     data-expect='[{"label":"Fuente móvil SVG y respaldo prioritario en el mismo picture","checks":["picture:has(&gt; source[srcset]:not([srcset=\"\"])[sizes]:not([sizes=\"\"])[media=\"(max-width: 600px)\"][type=\"image/svg+xml\" i]) &gt; img[src]:not([src=\"\"])[alt][fetchpriority=high i]:not([loading=lazy i])"]},{"label":"Imagen secundaria con carga diferida y decodificación asíncrona","checks":["img[src]:not([src=\"\"])[alt][loading=lazy i][decoding=async i]:not(picture &gt; img)"]}]'>
                 <h2>Editor de rendimiento</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;picture&gt;
     &lt;!-- Añade aquí source con srcset y sizes --&gt;

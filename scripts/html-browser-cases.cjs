@@ -84,9 +84,28 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const exerciseRoutes = [...page().querySelectorAll('a.academy-exercise-card')]
         .map((link) => 'HTML/Ejercicios/' + link.getAttribute('href'));
     check('HTML: catálogo enlaza los 15 editores', exerciseRoutes.length === 15);
+    // Cada fallo conserva los demás requisitos del ejemplo y aísla el criterio que debe rechazar el editor.
+    const incorrectSolutions = {
+        '08': ['colspan="2"', 'colspan="1"'],
+        '09': ['list="paises"', 'list="lista-inexistente"'],
+        '10': ['step="1"', 'step="0"'],
+        '11': ['type="button" popovertarget', 'type="submit" popovertarget'],
+        '12': ['type="search"', 'type="hidden"'],
+        '13': ['index, follow', 'noindex, nofollow'],
+        '14': ['fetchpriority="high"', 'fetchpriority="high" loading="lazy"'],
+        '15': ['<meta charset="utf-8">', '<meta charset="windows-1252">']
+    };
     for (const route of exerciseRoutes) {
         await go(route);
         const solution = page().querySelector('[data-hc-solution]');
+        const invalidReplacement = incorrectSolutions[route.match(/\/(\d{2})-/)?.[1]]; // Selecciona el fallo de este módulo.
+        if (invalidReplacement) {
+            const modified = solution.textContent.replace(...invalidReplacement); // Cambia una sola característica del solucionario.
+            page().querySelector('[data-html-editor]').value = modified;
+            page().querySelector('[data-html-run]').click();
+            check(`${route}: rechaza la solución con el criterio incumplido`, modified !== solution.textContent &&
+                /Faltan requisitos/.test(page().querySelector('[data-html-feedback]').textContent));
+        }
         if (route.includes('/06-galeria-con-figure-y-alt/')) {
             // Prueba el corrector real con dimensiones que el selector anterior aceptaba.
             for (const invalid of ['-640', '640px', '1.5', '00', '  ', '1e3']) {

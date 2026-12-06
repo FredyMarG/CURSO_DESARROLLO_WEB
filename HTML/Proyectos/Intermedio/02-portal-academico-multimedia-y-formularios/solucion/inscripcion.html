@@ -23,7 +23,8 @@
     <h1>Inscripción</h1>
     <!-- GET permite observar la consulta en una referencia estática. -->
     <form method="get" action="inscripcion.html"><fieldset><legend>Reserva de práctica</legend>
-      <p><label for="alias">Alias ficticio</label> <input id="alias" name="alias" required minlength="3"></p>
+      <p><label for="alias">Alias ficticio (al menos tres letras minúsculas)</label> <input id="alias" name="alias" required minlength="3" pattern="[a-z]+"></p>
+      <p><label for="plazas">Plazas solicitadas (1 a 4)</label> <input id="plazas" name="plazas" type="number" min="1" max="4" step="1" required></p>
       <p><label for="clase">Clase</label> <select id="clase" name="clase" required>
         <option value="">Selecciona una clase</option><option value="multimedia">Multimedia</option><option value="formularios">Formularios</option>
       </select></p>

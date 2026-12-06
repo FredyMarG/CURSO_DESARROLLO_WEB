@@ -30,7 +30,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-08"
-                     data-expect='[{"label":"&lt;caption&gt;","checks":["+table &gt; caption"]},{"label":"&lt;thead&gt;, &lt;tbody&gt; y &lt;tfoot&gt;","checks":["table:has(&gt; thead tr):has(&gt; tbody tr):has(&gt; tfoot tr)"]},{"label":"scope=\"col\" y scope=\"row\"","checks":["table:has(th[scope=\"col\" i]):has(th[scope=\"row\" i])"]},{"label":"colspan=\"2\"","checks":["table :is(td,th)[colspan=\"2\"]"]}]'>
+                     data-expect='[{"label":"Una tabla con pie, encabezados de columna y de fila y resumen de dos columnas","checks":["+table:has(&gt; thead &gt; tr &gt; th[scope=col i]):has(&gt; tbody &gt; tr &gt; th[scope=row i]):has(&gt; tfoot &gt; tr &gt; :is(th,td)[colspan=\"2\"]) &gt; caption"]}]'>
                 <h2>Editor y comprobación</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;table&gt;
     &lt;caption&gt;Calificaciones HTML5&lt;/caption&gt;

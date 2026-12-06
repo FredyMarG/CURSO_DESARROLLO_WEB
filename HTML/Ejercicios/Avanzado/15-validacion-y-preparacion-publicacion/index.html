@@ -29,7 +29,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-15"
-                     data-expect='[{"label":"&lt;!doctype html&gt; y lang=\"es\"","checks":["!doctype","html[lang=\"es\" i]"]},{"label":"sin etiquetas obsoletas &lt;center&gt;","checks":["!no-center"]},{"label":"sin rutas locales C:\\\\","checks":["!no-local-path"]},{"label":"ruta relativa guias/guia.html","checks":["a[href=\"guias/guia.html\"]"]},{"label":"&lt;main&gt; presente","checks":["+body &gt; main"]}]'>
+                     data-expect='[{"label":"Documento HTML5 en español con codificación UTF-8","checks":["!doctype","html[lang=es i]","head &gt; meta[charset=utf-8 i]"]},{"label":"Estructura semántica y enlace relativo en el contenido","checks":["!no-center","!no-local-path","+body &gt; header","+body &gt; main a[href=&#39;guias/guia.html&#39;]"]}]'>
                 <h2>Editor de auditoría previa</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;html&gt;
 &lt;head&gt;&lt;title&gt;Mi web&lt;/title&gt;&lt;/head&gt;

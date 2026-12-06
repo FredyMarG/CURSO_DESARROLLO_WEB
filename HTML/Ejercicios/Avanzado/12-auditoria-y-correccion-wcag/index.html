@@ -29,7 +29,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-12"
-                     data-expect='[{"label":"&lt;button&gt; real con aria-label","checks":["button[aria-label]:not([aria-label=\"\"])"]},{"label":"&lt;label for=\"buscar\"&gt;","checks":["+label[for=\"buscar\"]","input#buscar"]},{"label":"role=\"status\"","checks":["[role=\"status\"]"]}]'>
+                     data-expect='[{"label":"Botón habilitado con nombre accesible y etiqueta del campo de búsqueda","checks":["button[type=button i][aria-label]:not([aria-label=\"\"]):not([disabled])","+label[for=buscar]","input#buscar[type=search i]:not([disabled])"]},{"label":"Región de estado","checks":["[role=status]"]}]'>
                 <h2>Editor de corrección WCAG</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;div role="button"&gt;✕&lt;/div&gt;
 &lt;input id="buscar" type="search" placeholder="Buscar..."&gt;

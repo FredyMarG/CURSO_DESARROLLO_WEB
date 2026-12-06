@@ -29,7 +29,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-13"
-                     data-expect='[{"label":"meta description","checks":["head &gt; meta[name=\"description\" i][content]:not([content=\"\"])"]},{"label":"meta robots","checks":["head &gt; meta[name=\"robots\" i][content]:not([content=\"\"])"]},{"label":"link canonical","checks":["head &gt; link[rel~=\"canonical\" i]:is([href^=\"http://\" i],[href^=\"https://\" i])"]},{"label":"og:title y og:description","checks":["head &gt; meta[property=\"og:title\"][content]:not([content=\"\"])","head &gt; meta[property=\"og:description\"][content]:not([content=\"\"])"]}]'>
+                     data-expect='[{"label":"Descripción y robots de la consigna","checks":["head &gt; meta[name=description i][content]:not([content=\"\"])","head &gt; meta[name=robots i][content=\"index, follow\" i]"]},{"label":"URL canónica y metadatos sociales","checks":["head &gt; link[rel~=canonical i][href^=\"https://\" i]:not([href=\"https://\"])","head &gt; meta[property=\"og:title\"][content]:not([content=\"\"])","head &gt; meta[property=\"og:description\"][content]:not([content=\"\"])"]}]'>
                 <h2>Editor SEO</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;head&gt;
     &lt;meta charset="utf-8"&gt;
