@@ -17,7 +17,11 @@ Nu Html Checker 26.11.28 comprobó los 87 HTML antes y después: 230 errores en 
 
 El recorrido Chrome se repitió después de la corrección con 2435 comprobaciones aprobadas, cero fallos, errores y recursos locales faltantes. El CSS del título de portada permanece en la regla compartida de tarjetas. Las rutas de estudio, los identificadores de progreso y la documentación offline se validan con las pruebas existentes.
 
-El historial de cobertura por módulo permanece en [MATRIZ_PEDAGOGICA_GIT.md](MATRIZ_PEDAGOGICA_GIT.md#cobertura-revisada-desde-21b3ddd). La ejecución automatizada de escenarios locales y simulados se acredita por separado de las prácticas de colaboración alojada, la observación con lector de pantalla y el dominio del estudiante. Esta intervención aplica mantenimiento y correcciones demostradas. El cierre pedagógico individual sigue suspendido por el alcance vigente de AGENTS.md.
+El historial de cobertura por módulo permanece en [MATRIZ_PEDAGOGICA_GIT.md](MATRIZ_PEDAGOGICA_GIT.md). La ejecución automatizada de escenarios locales y simulados se acredita por separado de las prácticas de colaboración alojada, la observación con lector de pantalla y el dominio del estudiante. Esta intervención aplica mantenimiento y correcciones demostradas. El cierre pedagógico individual sigue suspendido por el alcance vigente de AGENTS.md.
+
+**GIT-AUDIT-V10-07 · M09.** En Git real una rama y una etiqueta llamadas `v1.0.0` provocaban un error de refspec con el comando corto que generaba el simulador. Se cambió el simulador, la presentación y la guía a `git push --no-follow-tags origin refs/tags/v1.0.0` y se regeneró el paquete offline. La prueba en un remoto bare desechable verificó que, incluso con `push.followTags=true` y otra etiqueta anotada alcanzable, el remoto acaba con una sola referencia, `refs/tags/v1.0.0`. También se corrigió un enlace interno de este registro detectado por el verificador.
+
+El guion de bloques literales terminó con 52 escenarios aprobados en Git Bash Windows. Incluye los tres añadidos de M01 y escenarios de guías, ejercicios, laboratorios y proyectos. El primer lote se publicó en `8c11249d35f008a6e11dd38068f8a14aa9cfe1b5`.
 
 ## CSS Fundamentos — proyecto, evaluación y contraste de competencias
 

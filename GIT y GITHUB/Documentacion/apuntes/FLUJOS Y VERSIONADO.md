@@ -18,7 +18,7 @@ Al terminar este módulo serás capaz de:
 
 | Categoría | Conceptos en este módulo |
 |---|---|
-| **Obligatorio** | GitHub Flow vs Git Flow vs Trunk-Based, SemVer (`MAJOR.MINOR.PATCH`), Conventional Commits (`fix:`, `feat:`, `!:`), `git tag -a vX.Y.Z -m "..."`, `git push origin vX.Y.Z`, diferencia entre `tag` y Release, rollback operativo |
+| **Obligatorio** | GitHub Flow vs Git Flow vs Trunk-Based, SemVer (`MAJOR.MINOR.PATCH`), Conventional Commits (`fix:`, `feat:`, `!:`), etiqueta anotada y publicación explícita, diferencia entre `tag` y Release, rollback operativo |
 | **Introducción conceptual** | Etiquetas ligeras vs anotadas (`git cat-file -t`), etiquetas firmadas (`git tag -s`), pre-releases (`1.2.0-rc.1`) vs build metadata (`+build.8`), `CHANGELOG.md` |
 | **Ampliación opcional** | Automatización de versiones y changelogs en CI |
 | **Contenido de módulos posteriores** | Inspección interna del objeto `tag` con `git cat-file` (Módulo 13) |
@@ -61,11 +61,11 @@ git cat-file -t v1.0.0
 git rev-parse 'v1.0.0^{commit}'
 
 # Publicar una etiqueta específica sin depender de la configuración push.followTags
-git push origin v1.0.0
+git push --no-follow-tags origin refs/tags/v1.0.0
 ```
 
 - **Tag ≠ Release:** `git tag` marca un commit exacto en Git; un **GitHub Release** asocia notas humanas y artefactos descargables a ese tag.
-- **Publicación:** `git push` no incluye todas las etiquetas por defecto. `--follow-tags` o la configuración `push.followTags` también pueden publicar etiquetas anotadas alcanzables desde las referencias que se publican. Para entregar una versión concreta, comprueba primero su commit y publica su etiqueta por nombre. [Manual de git push](https://git-scm.com/docs/git-push)
+- **Publicación:** `git push` no incluye todas las etiquetas por defecto. `--follow-tags` o la configuración `push.followTags` pueden añadir etiquetas anotadas alcanzables. `refs/tags/v1.0.0` identifica la etiqueta incluso si hay una rama homónima. `--no-follow-tags` prevalece sobre la configuración y limita este envío a la referencia elegida. [Manual de git push](https://git-scm.com/docs/git-push)
 - **Sobre la mutabilidad de etiquetas:** las etiquetas en Git **no son inmutables por defecto**. Localmente pueden moverse (`git tag -f`) o eliminarse (`git tag -d`), y también en un remoto si se empuja con fuerza (`--force`), a menos que el servidor aplique **reglas de protección de tags**. Si necesitas verificar criptográficamente quién creó la etiqueta, usa etiquetas firmadas (`git tag -s` y `git tag -v`).
 - **Rollback operativo:** puedes volver a desplegar el artefacto de la versión estable anterior (conservando todo el historial y tags) o integrar un `git revert` en `main`.
 
@@ -80,7 +80,7 @@ flowchart TD
     B -- "No" --> D{"¿Agrega capacidad nueva compatible?"}
     D -- "Sí" --> E["Incrementar MINOR (vX.Y.0)"]
     D -- "No (solo corrige)" --> F["Incrementar PATCH (vX.Y.Z)"]
-    C --> G["git tag -a + git push origin <tag> + Release"]
+    C --> G["Crear etiqueta anotada, publicar su referencia y preparar Release"]
     E --> G
     F --> G
 ```
@@ -90,7 +90,7 @@ flowchart TD
 ## 6. Errores frecuentes y buenas prácticas
 
 ### Errores frecuentes
-1. **Creer que `git push` sube los tags:** sin `git push origin <tag>` (o `--tags`), la etiqueta queda solo en local.
+1. **Dar por publicada la etiqueta:** comprueba la referencia en el remoto con `git ls-remote --tags origin`. Si falta, envía su referencia explícita. `--tags` publicaría todas las etiquetas locales.
 2. **Clasificar una corrección que rompe compatibilidad como `PATCH`:** si rompe el contrato público previo, sigue siendo `MAJOR` aunque su motivo sea corregir un bug.
 3. **Mover un tag ya publicado a otro commit:** rompe la reproducibilidad de quienes ya descargaron esa versión.
 
@@ -143,7 +143,7 @@ git rev-parse 'v1.1.1^{commit}'
 
 1. Tras publicar tu rama `main` en tu repositorio real de GitHub, sube explícitamente la etiqueta anotada:
    ```bash
-   git push origin v1.1.1
+   git push --no-follow-tags origin refs/tags/v1.1.1
    ```
 2. En la página de tu repositorio en `github.com`, entra a **Releases → Draft a new release**.
 3. En **Choose a tag**, selecciona `v1.1.1` (verás que la etiqueta ya existe gracias al `push` anterior).
@@ -165,7 +165,7 @@ git rev-parse 'v1.1.1^{commit}'
 
 - **Pregunta 1:** **`v2.0.0` (`MAJOR`)**, porque cambia el contrato público de forma incompatible aunque la motivación haya sido corregir un error.
 - **Reto 2:** `git cat-file -t prueba-ligera` devuelve **`commit`** (es solo un puntero directo), mientras que `git cat-file -t v1.1.1` devuelve **`tag`** (es un objeto etiqueta independiente con mensaje y autor).
-- **Autoevaluación 3:** GitHub Flow usa `main` + ramas cortas + PR para despliegue continuo; Git Flow separa `main`, `develop`, `release/*` y `hotfix/*` para lanzamientos planificados. Para subir un tag: `git push origin v1.1.1`.
+- **Autoevaluación 3:** GitHub Flow usa `main` + ramas cortas + PR para despliegue continuo; Git Flow separa `main`, `develop`, `release/*` y `hotfix/*` para lanzamientos planificados. Para publicar solo la etiqueta de entrega: `git push --no-follow-tags origin refs/tags/v1.1.1`.
 
 ---
 
@@ -176,7 +176,7 @@ git rev-parse 'v1.1.1^{commit}'
 | `SemVer` (`MAJOR.MINOR.PATCH`) | Comunica impacto de compatibilidad de cada versión |
 | `Conventional Commits` | Estandariza `feat:`, `fix:`, `feat!:` para historial legible |
 | `git tag -a vX.Y.Z -m "..."` | Crea una etiqueta anotada reproducible |
-| `git push origin vX.Y.Z` | Publica la etiqueta en el remoto |
+| `git push --no-follow-tags origin refs/tags/vX.Y.Z` | Publica solo la etiqueta indicada en el remoto |
 
 - [Especificación oficial de SemVer 2.0.0](https://semver.org/spec/v2.0.0.html)
 - [Documentación oficial de `git-tag`](https://git-scm.com/docs/git-tag)

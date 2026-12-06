@@ -38,8 +38,8 @@
         const rowPush = document.createElement('div');
         // Usa code para presentar la orden de publicación como texto de terminal.
         const codePush = document.createElement('code');
-        // Muestra la publicación exclusiva de la etiqueta calculada hacia origin, sin enviar otras etiquetas.
-        codePush.textContent = `git push origin ${tag}`;
+        // Selecciona la etiqueta aunque exista una rama homónima y desactiva el envío automático de otras etiquetas.
+        codePush.textContent = `git push --no-follow-tags origin refs/tags/${tag}`;
         // Separa el comando de publicación de la creación local de la etiqueta.
         rowPush.appendChild(codePush);
         // Reemplaza el contenido previo de #svOut de una sola vez sin interpretar HTML.

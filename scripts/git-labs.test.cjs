@@ -63,6 +63,21 @@ test('Configuración local, índice independiente y restauración de staging', t
     assert.match(git(repo, 'diff', '--name-status'), /^M\s+app\.txt$/);
 });
 
+test('M09: una publicación explícita de etiqueta excluye ramas homónimas y demás etiquetas', t => {
+    const { root, repo, git, run, commit } = lab(t); // Usa repositorios desechables y configuración aislada.
+    commit(repo, 'release.txt', 'Entrega inicial'); // Da a la rama y a ambas etiquetas un commit alcanzable.
+    const remote = path.join(root, 'publicacion.git'); // Conserva el remoto de ensayo junto a la copia local.
+    git(root, 'init', '--bare', remote); // Inicializa el destino vacío.
+    git(repo, 'remote', 'add', 'origin', remote); // Publica siempre hacia el destino desechable.
+    git(repo, 'branch', 'v1.0.0'); // Crea una rama con el mismo nombre que la versión.
+    git(repo, 'tag', '-a', 'v1.0.0', '-m', 'Entrega inicial'); // Crea la etiqueta que sí corresponde enviar.
+    git(repo, 'tag', '-a', 'v0.9.0', '-m', 'Ensayo'); // Crea otra etiqueta anotada que puede enviar followTags.
+    git(repo, 'config', '--local', 'push.followTags', 'true'); // Reproduce una configuración que publica etiquetas alcanzables.
+    assert.match(run(repo, 'push', 'origin', 'v1.0.0').stderr, /matches more than one/); // El nombre corto resulta ambiguo.
+    git(repo, 'push', '--no-follow-tags', 'origin', 'refs/tags/v1.0.0'); // Ejecuta la orden del simulador.
+    assert.equal(git(remote, 'for-each-ref', '--format=%(refname)'), 'refs/tags/v1.0.0'); // Acredita la única referencia publicada.
+});
+
 test('M06: reset por ruta y restore staged respetan la fuente sin mover HEAD ni modificar el disco', t => {
     // Aísla la práctica de la configuración y los archivos reales del estudiante.
     const { repo, git, file, commit } = lab(t);

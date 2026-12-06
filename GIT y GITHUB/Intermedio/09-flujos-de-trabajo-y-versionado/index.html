@@ -161,7 +161,7 @@ git tag -a v1.0.0 -m "Primera versión estable"
 git tag
 
 # Publicar esta etiqueta concreta en el remoto
-git push origin v1.0.0</code></pre>
+git push --no-follow-tags origin refs/tags/v1.0.0</code></pre>
                 <p class="git-slide-text">La etiqueta fija la revisión publicada. En GitHub puedes crear un Release a partir de esa etiqueta para añadir notas y archivos descargables.</p>
             </div>
         </section>
@@ -247,10 +247,10 @@ git push origin v1.0.0</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Correcto: git push no sube tags automáticamente; debes indicarlo explícitamente o usar --tags." data-err="Se usa git push origin v1.0.0.">
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: refs/tags identifica la etiqueta y la opción evita añadir otras por configuración." data-err="Se usa git push --no-follow-tags origin refs/tags/v1.0.0.">
                     <div class="quiz-q-title">3. ¿Qué comando sube un tag específico llamado v1.0.0 a GitHub?</div>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-opt="a">git push origin v1.0.0</button>
+                        <button class="quiz-option" data-opt="a">git push --no-follow-tags origin refs/tags/v1.0.0</button>
                         <button class="quiz-option" data-opt="b">git tag --upload</button>
                         <button class="quiz-option" data-opt="c">git commit v1.0.0</button>
                     </div>
@@ -273,7 +273,7 @@ cd "$lab" &amp;&amp; git init --bare --initial-branch=main origin.git &amp;&amp;
 cd "$lab/repo" &amp;&amp; git config --local user.name "Release" &amp;&amp; git config --local user.email "rel@ejemplo.local"
 printf "## v1.0.0\n" > CHANGELOG.md &amp;&amp; git add CHANGELOG.md &amp;&amp; git commit -m "feat: primera version estable"
 git tag -a v1.0.0 -m "Entrega inicial v1.0.0"
-git push -u origin main &amp;&amp; git push origin v1.0.0 &amp;&amp; git show v1.0.0 --stat</code></pre>
+git push -u origin main &amp;&amp; git push --no-follow-tags origin refs/tags/v1.0.0 &amp;&amp; git show v1.0.0 --stat</code></pre>
                 <p class="git-subnote">Resultado esperado: <code>git show v1.0.0 --stat</code> muestra los metadatos del objeto tag anotado y su commit asociado. Más bloques en el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
             <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
@@ -285,7 +285,7 @@ git push -u origin main &amp;&amp; git push origin v1.0.0 &amp;&amp; git show v1
                     <button class="preset-btn active" data-code="" data-git-initial-example>Comparador GitHub Flow vs Git Flow</button>
                     <button class="preset-btn" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch main&quot;, &quot;git pull origin main&quot;, &quot;git tag -a v1.0.0 -m \&quot;Release inicial\&quot;&quot;, &quot;git push origin v1.0.0&quot;].join(&quot;&lt;br&gt;&quot;);
+  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch main&quot;, &quot;git pull origin main&quot;, &quot;git tag -a v1.0.0 -m \&quot;Release inicial\&quot;&quot;, &quot;git push --no-follow-tags origin refs/tags/v1.0.0&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;">Publicar Release v1.0.0</button>
                 </div>
                 <div class="lab-split">
