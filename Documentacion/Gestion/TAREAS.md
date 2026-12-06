@@ -931,3 +931,12 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [ ] Homologar ejercicios, laboratorios, evaluaciones y proyectos JS/Node; conectar etapas en registro y catálogo.
 - [ ] Resolver dependencias históricas, comprobar CI y comparación visual con HTML/Git antes de retirar copias.
 - [ ] Auditar el contrato universal de cada módulo y registrar evidencia de cierre.
+# HTML-CIERRE-20261206
+
+- [x] Confirmar el SHA de partida de `main` y sus ejecuciones de CI y Pages.
+- [x] Corregir las dimensiones y la asociación del pie en Ejercicio 06, y la proporción del icono en Lab 06.
+- [x] Corregir las explicaciones, los ejemplos, el corrector y la solución de laboratorio de M07. Regenerar el visor offline.
+- [x] Incorporar soluciones reproducibles a Lab 08–15 en sus centros.
+- [ ] Verificar los ejercicios 08–15 individualmente con entradas negativas, revisar las guías, presentaciones y rutas de cada módulo y reproducir las nuevas soluciones de laboratorio.
+- [ ] Completar el contraste de competencias contra proyectos, rúbricas y evaluaciones. En la evaluación intermedia, cubrir con evidencia práctica la figura informativa y la reproducción accesible. Revisar las competencias restantes en ambas evaluaciones.
+- [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.

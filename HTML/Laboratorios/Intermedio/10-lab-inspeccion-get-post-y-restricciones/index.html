@@ -35,7 +35,18 @@
                     <li><strong>Evidencia:</strong> comprobado en DevTools por qué las contraseñas jamás deben enviarse por <code>GET</code>.</li>
                     <li><strong>Transferencia:</strong> abre DevTools → <em>Elements</em>, borra el atributo <code>required</code> temporalmente y demuestra por qué el servidor debe validar siempre.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>GET</code> expone los parámetros en la URL, historial y registros del servidor; <code>POST</code> los envía en el cuerpo de la petición HTTP.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>GET</code> expone los parámetros en la URL, historial y registros del servidor; <code>POST</code> los envía en el cuerpo de la petición HTTP.</p>
+                    <pre class="code-block"><code>&lt;form action="validacion.html" method="get"&gt;
+  &lt;label&gt;Usuario (al menos tres letras minúsculas)
+    &lt;input name="usuario" required minlength="3" pattern="[a-z]+"&gt;
+  &lt;/label&gt;
+  &lt;label&gt;Edad (14 a 99)
+    &lt;input type="number" name="edad" required min="14" max="99"&gt;
+  &lt;/label&gt;
+  &lt;button type="submit"&gt;Enviar datos ficticios&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    <p>Prueba ana con 20 y observa la consulta usuario=ana&amp;edad=20. Repite con aB o 13 y comprueba que el navegador bloquea el envío. Al cambiar a POST, inspecciona el cuerpo de la solicitud aunque el servidor estático rechace el método.</p>
+                </details>
             </article>
         </section>
     </main>

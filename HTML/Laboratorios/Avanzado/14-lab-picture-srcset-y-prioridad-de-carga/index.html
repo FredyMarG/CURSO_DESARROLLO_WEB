@@ -31,10 +31,23 @@
             <article class="academy-card-panel">
                 <h2>Evidencias y transferencia</h2>
                 <ul>
-                    <li><strong>Evidencia:</strong> en móvil descarga la versión ligera y las imágenes inferiores esperan al desplazamiento (scroll).</li>
+                    <li><strong>Evidencia:</strong> registra el recurso elegido en ambos anchos y cuándo solicita el navegador la imagen inferior.</li>
                     <li><strong>Transferencia:</strong> audita un archivo antiguo para retirar <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code> o <code>align</code>.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>picture</code> y <code>srcset</code> ahorran ancho de banda sin escribir media queries JavaScript.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>picture</code> y <code>srcset</code> ahorran ancho de banda sin escribir media queries JavaScript.</p>
+                    <pre class="code-block"><code>&lt;picture&gt;
+  &lt;source srcset="../../../Recursos/Media/diagrama-compacto.svg 320w,
+                  ../../../Recursos/Media/ejemplo-diagrama.svg 640w"
+          sizes="(max-width: 600px) 288px, 640px"&gt;
+  &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg"
+       alt="El navegador solicita un recurso y el servidor responde"
+       width="640" height="360" fetchpriority="high"&gt;
+&lt;/picture&gt;
+&lt;img src="../../../Recursos/Media/diagrama-compacto.svg"
+     alt="Flujo cliente-servidor resumido" width="320" height="180"
+     loading="lazy" decoding="async"&gt;</code></pre>
+                    <p>Guarda el HTML junto al laboratorio y coloca la segunda imagen fuera de la vista inicial, después de contenido de práctica suficiente. Con caché desactivada y DPR 1, recarga por separado en cada ancho y compara las solicitudes. El navegador puede anticipar la descarga según su umbral. Registra lo observado.</p>
+                </details>
             </article>
         </section>
     </main>

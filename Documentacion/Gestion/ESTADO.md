@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## HTML Intermedio y Avanzado — ejecución de cierre (2026-12-06)
+
+La base local y remota coincidió en `15d363eb70a913f7219029c6ddc02aabe422f963`. GitHub informó [CI #901](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47682286400) y [Pages #628](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47682286316) aprobados para esa base. Se corrigieron los editores de los módulos 06 y 07, se sincronizó la guía multimedia con el visor offline y se ampliaron las soluciones de los laboratorios 06–15. HTML Fundamentos conserva 5/5 módulos certificados. Intermedio y Avanzado siguen en verificación. La cobertura pedagógica, la prueba auditiva y la validación del nuevo SHA se siguen en [AUDITORIAS.md](AUDITORIAS.md#html-cierre-20261206--prácticas-de-intermedio-y-avanzado).
+
 ## CSS Fundamentos — preparación de cierre
 
 CI #897 y Pages #624 aprobaron consolidación. CSS Fundamentos tiene siete guías, siete presentaciones, siete ejercicios y siete laboratorios independientes; se amplía el proyecto existente y evaluación de 18 preguntas. CI #899 navegador e inventario aprobados, frontend falló por anclas y alcance de contrato de centros; se corrigen ambos. El nuevo lote queda pendiente de CI y despliegue antes de cerrar Fundamentos o recomendar pull. Intermedio empezará por Flujo y Display después del cierre; no se modifica V1.0.

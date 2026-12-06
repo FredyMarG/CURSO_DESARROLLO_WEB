@@ -35,7 +35,19 @@
                     <li><strong>Evidencia:</strong> tabla legible y navegable celda por celda sin celdas huérfanas.</li>
                     <li><strong>Transferencia:</strong> amplía la tabla a dos niveles de encabezado usando <code>id</code> y <code>headers="..."</code>.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>scope</code> resuelve tablas de una fila/columna de encabezados; <code>headers</code> e <code>id</code> resuelven tablas complejas multinivel.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>scope</code> resuelve tablas de una fila/columna de encabezados; <code>headers</code> e <code>id</code> resuelven tablas complejas multinivel.</p>
+                    <pre class="code-block"><code>&lt;table&gt;
+  &lt;caption&gt;Cursos y plazas disponibles&lt;/caption&gt;
+  &lt;colgroup&gt;&lt;col span="3"&gt;&lt;/colgroup&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Curso&lt;/th&gt;&lt;th scope="col"&gt;Nivel&lt;/th&gt;&lt;th scope="col"&gt;Plazas&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;HTML&lt;/th&gt;&lt;td&gt;Intermedio&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;CSS&lt;/th&gt;&lt;td&gt;Fundamentos&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row" colspan="2"&gt;Total de plazas&lt;/th&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+                    <p>La celda 8 queda asociada con HTML y Plazas. En el pie, el encabezado abarca las dos primeras columnas y el total sigue alineado con Plazas.</p>
+                </details>
             </article>
         </section>
     </main>

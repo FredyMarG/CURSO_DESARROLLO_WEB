@@ -34,7 +34,20 @@
                     <li><strong>Evidencia:</strong> sitio publicado accesible por HTTPS sin rutas rotas ni errores en consola.</li>
                     <li><strong>Transferencia:</strong> realiza una pequeña mejora en local, haz <code>git push</code> y verifica que GitHub Pages actualiza el sitio automáticamente.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true">Publica con <code>index.html</code> en la raíz seleccionada. Las rutas relativas mantienen los enlaces bajo el prefijo del repositorio. Comprueba de nuevo las mayúsculas del destino, el prefijo y las solicitudes de activos en la URL publicada.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">Publica con <code>index.html</code> en la raíz seleccionada. Las rutas relativas mantienen los enlaces bajo el prefijo del repositorio. Comprueba de nuevo las mayúsculas del destino, el prefijo y las solicitudes de activos en la URL publicada.</p>
+                    <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mi proyecto HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;&lt;h1&gt;Mi proyecto HTML&lt;/h1&gt;&lt;a href="guias/guia.html"&gt;Ver guía&lt;/a&gt;&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <p>Guarda el ejemplo como index.html. Crea guias/guia.html con la misma estructura, un título propio y un enlace ../index.html desde su contenido principal. Abre ambos destinos bajo el prefijo del repositorio. En la práctica en línea, conserva la URL de Pages, el SHA desplegado y una captura de Red que muestre ambas cargas correctas.</p>
+                </details>
             </article>
         </section>
     </main>

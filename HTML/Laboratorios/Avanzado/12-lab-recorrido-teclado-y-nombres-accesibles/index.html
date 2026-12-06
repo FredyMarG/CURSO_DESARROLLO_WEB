@@ -34,7 +34,19 @@
                     <li><strong>Evidencia:</strong> orden de foco lógico sin trampas ni controles inalcanzables.</li>
                     <li><strong>Transferencia:</strong> ejecuta Lighthouse → <em>Accessibility</em> en DevTools y corrige cualquier aviso detectado.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true">Usar controles nativos (<code>button</code>, <code>a href</code>, <code>input</code> con <code>label</code>) garantiza foco por teclado y roles accesibles automáticos.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">Usar controles nativos (<code>button</code>, <code>a href</code>, <code>input</code> con <code>label</code>) garantiza foco por teclado y roles accesibles automáticos.</p>
+                    <pre class="code-block"><code>&lt;a href="#contenido"&gt;Saltar al contenido&lt;/a&gt;
+&lt;nav aria-label="Principal"&gt;&lt;a href="#busqueda"&gt;Ir a buscar&lt;/a&gt;&lt;/nav&gt;
+&lt;main id="contenido" tabindex="-1"&gt;
+  &lt;h1&gt;Recursos&lt;/h1&gt;
+  &lt;form id="busqueda"&gt;
+    &lt;label for="consulta"&gt;Buscar recursos&lt;/label&gt;
+    &lt;input id="consulta" name="q" type="search"&gt;
+    &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+                    <p>Activa el primer enlace con Enter. El foco llega al contenido principal y la siguiente pulsación de Tab llega al campo de búsqueda. Inspecciona que el campo y el botón tienen nombres distintos y que el foco se ve durante todo el recorrido.</p>
+                </details>
             </article>
         </section>
     </main>

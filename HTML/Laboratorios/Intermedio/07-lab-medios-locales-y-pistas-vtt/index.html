@@ -23,9 +23,9 @@
             <article class="academy-card-panel">
                 <h2>Instrucciones en VS Code y navegador</h2>
                 <ol>
-                    <li>Crea <code>subtitulos.vtt</code> comenzando por la línea <code>WEBVTT</code> y dos marcas de tiempo.</li>
+                    <li>Guarda <code>medios.html</code> y <code>subtitulos.vtt</code> junto al archivo del laboratorio. Comienza la pista con <code>WEBVTT</code>, una línea en blanco y un intervalo de inicio y fin.</li>
                     <li>En <code>medios.html</code>, inserta un <code>&lt;video controls preload="metadata"&gt;</code> con <code>&lt;track kind="subtitles" srclang="es"&gt;</code> y un <code>&lt;details&gt;</code> con la transcripción completa.</li>
-                    <li>Añade un <code>&lt;iframe src="nota.html" title="Nota aislada" sandbox=""&gt;</code> y comprueba en Live Server que los subtítulos aparecen al reproducir (nota: <code>&lt;track&gt;</code> requiere servidor HTTP local como Live Server por seguridad CORS).</li>
+                    <li>Añade un marco con <code>srcdoc</code>, <code>title</code> y <code>sandbox=""</code>. Abre <code>medios.html</code> por HTTP local y activa la pista en el vídeo, fuera del marco. Comprueba en Red que la petición a <code>subtitulos.vtt</code> devuelve 200.</li>
                 </ol>
             </article>
             <article class="academy-card-panel">
@@ -34,7 +34,24 @@
                     <li><strong>Evidencia:</strong> selector de subtítulos «CC» activo en el reproductor y transcripción navegable por teclado.</li>
                     <li><strong>Transferencia:</strong> prueba quitar <code>sandbox</code> vs dejar <code>sandbox=""</code> y documenta la diferencia de seguridad.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true">Live Server entrega el archivo <code>.vtt</code> por HTTP evitando restricciones de origen local de <code>file://</code>.</p></details>
+                <details><summary>Solución explicada</summary>
+                    <p data-hc-solution="true">Guarda este fragmento en el cuerpo de <code>medios.html</code>, con <code>lang="es"</code> en la etiqueta raíz. Separa los reproductores de la nota aislada para que la pista y la página compartan origen.</p>
+                    <pre class="code-block"><code>&lt;video controls preload="metadata" width="480" height="270"&gt;
+  &lt;source src="../../../Recursos/Media/flores.mp4" type="video/mp4"&gt;
+  &lt;track src="subtitulos.vtt" kind="subtitles" srclang="es" label="Español (demo)" default&gt;
+&lt;/video&gt;
+&lt;audio controls src="../../../Recursos/Media/dos-tonos.wav"&gt;&lt;/audio&gt;
+&lt;details&gt;&lt;summary&gt;Descripción y transcripción&lt;/summary&gt;
+  &lt;p&gt;El vídeo empieza con un primer plano de flores. El audio de demostración reproduce dos tonos.&lt;/p&gt;
+&lt;/details&gt;
+&lt;iframe srcdoc="&amp;lt;p&amp;gt;Nota de práctica&amp;lt;/p&amp;gt;" title="Nota aislada" sandbox=""&gt;&lt;/iframe&gt;</code></pre>
+                    <p>Guarda la pista como <code>subtitulos.vtt</code>. El intervalo indica cuándo aparece y desaparece el texto. La pista ilustra la sintaxis con una anotación visual de demostración.</p>
+                    <pre class="code-block"><code>WEBVTT
+
+00:00:00.000 --&gt; 00:00:04.000
+[Primer plano de flores]</code></pre>
+                    <p>Si el vídeo se reproduce pero la pista falta, revisa el estado HTTP, la ruta y la cabecera <code>WEBVTT</code>. Para diagnosticar un fallo, cambia el nombre de la pista en tu copia y comprueba que el vídeo sigue reproduciéndose mientras Red registra el error de la pista.</p>
+                </details>
             </article>
         </section>
     </main>

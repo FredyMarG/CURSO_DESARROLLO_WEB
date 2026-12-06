@@ -31,10 +31,31 @@
             <article class="academy-card-panel">
                 <h2>Evidencias y transferencia</h2>
                 <ul>
-                    <li><strong>Evidencia:</strong> cero errores de consola al analizar el JSON-LD y cabecera completa verificada.</li>
+                    <li><strong>Evidencia:</strong> JSON-LD comprobado con un validador JSON y metadatos verificados en el código fuente.</li>
                     <li><strong>Transferencia:</strong> diferencia en una nota qué metadatos ayudan a indexación técnica frente a la calidad del contenido.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true">El bloque <code>application/ld+json</code> solo aporta datos estructurados legibles por buscadores y no ejecuta lógica JavaScript.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">El bloque <code>application/ld+json</code> solo aporta datos estructurados legibles por buscadores y no ejecuta lógica JavaScript.</p>
+                    <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Guía de tablas accesibles&lt;/title&gt;
+  &lt;meta name="description" content="Aprende a asociar celdas con encabezados."&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+  &lt;link rel="canonical" href="https://example.com/articulo-seo.html"&gt;
+  &lt;meta property="og:title" content="Guía de tablas accesibles"&gt;
+  &lt;meta property="og:description" content="Aprende a asociar celdas con encabezados."&gt;
+  &lt;meta property="og:type" content="article"&gt;
+  &lt;meta property="og:url" content="https://example.com/articulo-seo.html"&gt;
+  &lt;meta property="og:image" content="https://example.com/portada.jpg"&gt;
+  &lt;script type="application/ld+json"&gt;
+  {"@context":"https://schema.org","@type":"Article","headline":"Guía de tablas accesibles"}
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;&lt;h1&gt;Guía de tablas accesibles&lt;/h1&gt;&lt;p&gt;Usa encabezados para asociar los datos.&lt;/p&gt;&lt;/main&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <p>Usa las URL de ejemplo durante la práctica local. Antes de publicar, sustitúyelas por la URL final y una portada real. Verifica la sintaxis con un validador JSON y compara el titular con el contenido visible. Un error de sintaxis JSON-LD puede pasar inadvertido en la consola.</p>
+                </details>
             </article>
         </section>
     </main>

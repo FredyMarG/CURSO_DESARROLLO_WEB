@@ -63,12 +63,12 @@
         <section class="slide" data-slide="2" data-title="video, audio, source y atributos">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · MULTIMEDIA</span><h2 class="slide-title">video, audio y múltiples source</h2></div>
             <div class="glass-card">
-                <pre class="code-block"><code>&lt;video controls preload="metadata" poster="portada.png" width="640" height="360"&gt;
-    &lt;source src="clase.webm" type="video/webm"&gt;
-    &lt;source src="clase.mp4" type="video/mp4"&gt;
-    &lt;track src="../../Recursos/Media/subtitulos-es.vtt" kind="subtitles" srclang="es" label="Español" default&gt;
-&lt;/video&gt;</code></pre>
-                <p>Usa <code>controls</code> para accesibilidad por teclado y <code>preload="metadata"</code> para ahorrar datos sin perder la duración.</p>
+                <pre class="code-block"><code>&lt;video controls preload="metadata" width="480" height="270"&gt;
+    &lt;source src="../../Recursos/Media/flores.mp4" type="video/mp4"&gt;
+    &lt;track src="../../Recursos/Media/flores-es.vtt" kind="subtitles" srclang="es" label="Español (demo)" default&gt;
+&lt;/video&gt;
+&lt;audio controls preload="none" src="../../Recursos/Media/dos-tonos.wav"&gt;&lt;/audio&gt;</code></pre>
+                <p><code>controls</code> ofrece los controles nativos. <code>preload</code> sugiere cuánto descargar. <code>autoplay</code> solicita iniciar la reproducción y depende de la política del navegador, especialmente si hay sonido.</p>
             </div>
         </section>
 
@@ -82,8 +82,8 @@
         <section class="slide" data-slide="4" data-title="iframe, title, sandbox y permisos">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · INCRUSTACIÓN</span><h2 class="slide-title">Aislamiento con iframe y sandbox</h2></div>
             <div class="glass-card">
-                <pre class="code-block"><code>&lt;iframe src="ejemplo.html" title="Demostración aislada" sandbox="allow-forms" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
-                <p><code>title</code> identifica el marco ante lectores de pantalla y <code>sandbox</code> restringe scripts, popups y acceso al origen principal.</p>
+                <pre class="code-block"><code>&lt;iframe srcdoc="&amp;lt;p&amp;gt;Nota local&amp;lt;/p&amp;gt;" title="Nota aislada" sandbox=""&gt;&lt;/iframe&gt;</code></pre>
+                <p><code>title</code> identifica el marco. <code>sandbox=""</code> restringe scripts, formularios y ventanas emergentes y asigna un origen opaco. Para comprobar WebVTT, abre el reproductor fuera del marco y sirve la pista desde el mismo origen por HTTP local.</p>
             </div>
         </section>
 

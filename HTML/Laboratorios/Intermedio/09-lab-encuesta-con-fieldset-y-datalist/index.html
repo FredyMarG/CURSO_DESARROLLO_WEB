@@ -34,7 +34,27 @@
                     <li><strong>Evidencia:</strong> todos los controles tienen nombre accesible en DevTools y responden al clic en su etiqueta.</li>
                     <li><strong>Transferencia:</strong> compara un campo <code>disabled</code> frente a otro <code>readonly</code> al enviar por <code>GET</code>.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>label for="id"</code> amplía el área clicable y permite a lectores de pantalla anunciar el propósito exacto de cada campo.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>label for="id"</code> amplía el área clicable y permite a lectores de pantalla anunciar el propósito exacto de cada campo.</p>
+                    <pre class="code-block"><code>&lt;form method="get"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Contacto&lt;/legend&gt;
+    &lt;label&gt;Nombre &lt;input name="nombre" type="text"&gt;&lt;/label&gt;
+    &lt;label&gt;Correo &lt;input name="correo" type="email"&gt;&lt;/label&gt;
+    &lt;label&gt;Ciudad &lt;input name="ciudad" list="ciudades"&gt;&lt;/label&gt;
+    &lt;datalist id="ciudades"&gt;&lt;option value="Bogotá"&gt;&lt;option value="Cali"&gt;&lt;/datalist&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Preferencias&lt;/legend&gt;
+    &lt;label&gt;&lt;input name="turno" type="radio" value="am"&gt; Mañana&lt;/label&gt;
+    &lt;label&gt;&lt;input name="turno" type="radio" value="pm"&gt; Tarde&lt;/label&gt;
+    &lt;label&gt;&lt;input name="recordatorio" type="checkbox"&gt; Recibir recordatorio&lt;/label&gt;
+    &lt;label&gt;Curso &lt;select name="curso"&gt;&lt;optgroup label="Frontend"&gt;&lt;option&gt;HTML&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;Comentario &lt;textarea name="comentario"&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;button type="submit"&gt;Enviar datos ficticios&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    <p>Las etiquetas envuelven sus controles. Al pulsar las etiquetas de radio y casilla cambia la selección. Tab entra al grupo de opciones y las flechas cambian el turno. En la consulta aparece un solo valor de turno.</p>
+                </details>
             </article>
         </section>
     </main>

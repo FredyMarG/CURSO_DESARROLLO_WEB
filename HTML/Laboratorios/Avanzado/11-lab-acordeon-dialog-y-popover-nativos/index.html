@@ -34,7 +34,18 @@
                     <li><strong>Evidencia:</strong> acordeón y popover 100 % operativos con teclado sin JavaScript.</li>
                     <li><strong>Transferencia:</strong> explica por escrito la frontera entre interacción declarativa HTML y lógica imperativa JS.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>details</code> revela contenido en el flujo, <code>popover</code> muestra un panel flotante y <code>command="show-modal"</code> abre el diálogo modal asociado por <code>commandfor</code>. Registra qué elemento recibe el foco al abrir y al cerrar.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>details</code> revela contenido en el flujo, <code>popover</code> muestra un panel flotante y <code>command="show-modal"</code> abre el diálogo modal asociado por <code>commandfor</code>. Registra qué elemento recibe el foco al abrir y al cerrar.</p>
+                    <pre class="code-block"><code>&lt;details name="faq"&gt;&lt;summary&gt;Horario&lt;/summary&gt;&lt;p&gt;Lunes a viernes.&lt;/p&gt;&lt;/details&gt;
+&lt;details name="faq"&gt;&lt;summary&gt;Sede&lt;/summary&gt;&lt;p&gt;Campus central.&lt;/p&gt;&lt;/details&gt;
+&lt;button type="button" popovertarget="info"&gt;Mostrar información&lt;/button&gt;
+&lt;div id="info" popover&gt;La inscripción es gratuita.&lt;/div&gt;
+&lt;button type="button" commandfor="confirmar" command="show-modal"&gt;Revisar inscripción&lt;/button&gt;
+&lt;dialog id="confirmar" aria-labelledby="titulo-confirmar"&gt;
+  &lt;h2 id="titulo-confirmar"&gt;Confirmación de inscripción&lt;/h2&gt;
+  &lt;form method="dialog"&gt;&lt;button autofocus&gt;Cerrar&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+                    <p>Abre Horario y luego Sede. Comprueba que Horario se cierra. Abre el diálogo en un navegador compatible, verifica que Cerrar recibe el foco y que al cerrarlo vuelve al botón que lo abrió.</p>
+                </details>
             </article>
         </section>
     </main>

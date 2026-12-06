@@ -13,7 +13,7 @@
 <body class="academy-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html">
     <main class="academy-practice">
         <header class="academy-practice-header">
-            <span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 07 · INTERMEDIA · INTERMEDIO</span>
+            <span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 07 · INTERMEDIO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la práctica"></nav>
             <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html">🧪 Lab 07</a> <a class="academy-pill-btn" href="../../../Intermedio/07-audio-video-e-integracion/index.html">🎯 Módulo 07</a></div>
             <h1>07. Reproductor multimedia y subtítulos WebVTT</h1>
@@ -29,7 +29,7 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-07"
-                     data-expect='[{"label":"&lt;video controls preload=\"metadata\"&gt;","checks":["video[controls][preload=\"metadata\" i]"]},{"label":"&lt;source&gt; dentro de video","checks":["video &gt; source[src]:not([src=\"\"])"]},{"label":"&lt;track kind=\"subtitles\"&gt;","checks":["video &gt; track[kind=\"subtitles\" i][src][srclang]"]},{"label":"&lt;iframe&gt; con title y sandbox","checks":["iframe[title]:not([title=\"\"])[sandbox]"]}]'>
+                     data-expect='[{"label":"Un mismo vídeo con controles, fuente local y pista WebVTT en español","checks":["video[controls][preload=metadata i]:not([autoplay]):has(> source[src$=\"/flores.mp4\"][type=\"video/mp4\"]):has(> track[kind=subtitles i][srclang=es i][src$=\"/flores-es.vtt\"][label]:not([label=\"\"]))"]},{"label":"Marco local con título y sandbox sin permisos adicionales","checks":["iframe[title]:not([title=\"\"])[sandbox=\"\"][srcdoc]:not([srcdoc=\"\"])"]}]'>
                 <h2>Editor y comprobación</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;video controls preload="metadata" width="480" height="270"&gt;
     &lt;source src="../../../Recursos/Media/flores.mp4" type="video/mp4"&gt;

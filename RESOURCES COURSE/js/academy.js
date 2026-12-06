@@ -2908,6 +2908,14 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 && label.control.form === label.closest("form"));
         }
         if (check === "!no-center") return !doc.querySelector("center");
+        if (check === "!informative-figure") { // Evalúa la imagen junto a su propio pie de figura.
+            return [...doc.querySelectorAll("figure > img")].some((image) => { // Admite cualquier figura que cumpla el reto.
+                const dimensions = ["width", "height"]; // Ambos atributos deben reservar espacio.
+                return image.getAttribute("src")?.trim() && image.getAttribute("alt")?.trim()
+                    && dimensions.every((name) => /^\d+$/.test(image.getAttribute(name) ?? "") && Number(image.getAttribute(name)) > 0)
+                    && [...image.parentElement.querySelectorAll(":scope > figcaption")].some((caption) => caption.textContent.trim()); // Exige texto visible en el pie asociado.
+            });
+        }
         if (check === "!no-local-path") {
             return [...doc.querySelectorAll("[href], [src], [action]")].every((node) =>
                 ["href", "src", "action"].every((attribute) =>

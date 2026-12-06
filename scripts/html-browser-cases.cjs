@@ -87,6 +87,29 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     for (const route of exerciseRoutes) {
         await go(route);
         const solution = page().querySelector('[data-hc-solution]');
+        if (route.includes('/06-galeria-con-figure-y-alt/')) {
+            // Prueba el corrector real con dimensiones que el selector anterior aceptaba.
+            for (const invalid of ['-640', '640px', '1.5', '00', '  ', '1e3']) {
+                page().querySelector('[data-html-editor]').value = solution.textContent.replace('width="640"', `width="${invalid}"`);
+                page().querySelector('[data-html-run]').click();
+                check(`HTML Ejercicio 06: rechaza width="${invalid}"`,
+                    /Faltan requisitos/.test(page().querySelector('[data-html-feedback]').textContent));
+            }
+        }
+        if (route.includes('/07-reproductor-multimedia-y-subtitulos/')) {
+            // La pista debe pertenecer al reproductor configurado y el marco debe permanecer aislado.
+            const invalidVariants = [
+                solution.textContent.replace('<track ', '</video><video><track '),
+                solution.textContent.replace('srclang="es"', 'srclang="en"'),
+                solution.textContent.replace('sandbox=""', 'sandbox="allow-forms"')
+            ];
+            for (const [index, invalid] of invalidVariants.entries()) {
+                page().querySelector('[data-html-editor]').value = invalid;
+                page().querySelector('[data-html-run]').click();
+                check(`HTML Ejercicio 07: rechaza la variante inválida ${index + 1}`,
+                    /Faltan requisitos/.test(page().querySelector('[data-html-feedback]').textContent));
+            }
+        }
         page().querySelector('[data-html-editor]').value = solution.textContent;
         page().querySelector('[data-html-run]').click();
         const feedback = page().querySelector('[data-html-feedback]').textContent;

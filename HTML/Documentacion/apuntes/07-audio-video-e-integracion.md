@@ -11,33 +11,32 @@
 4. Incrustar contenido externo o aislado de forma segura con `<iframe>`, `title`, `sandbox` y `allow`.
 
 ## Vídeo y audio accesibles
+
+Guarda la página de práctica junto a la presentación del módulo 07. Las rutas de este ejemplo se resuelven desde esa carpeta y el vídeo y su pista se prueban por HTTP local.
+
 ```html
-<video controls preload="metadata" poster="recursos/portada.png" width="640" height="360">
-    <source src="recursos/leccion.webm" type="video/webm">
-    <source src="recursos/leccion.mp4" type="video/mp4">
-    <track src="recursos/subtitulos-es.vtt" kind="subtitles" srclang="es" label="Español" default>
-    <p>Tu navegador no reproduce vídeo HTML5. <a href="recursos/leccion.mp4">Descarga el vídeo</a>.</p>
+<video controls preload="metadata" width="480" height="270">
+    <source src="../../Recursos/Media/flores.mp4" type="video/mp4">
+    <track src="../../Recursos/Media/flores-es.vtt" kind="subtitles" srclang="es" label="Español (demo)" default>
+    <p><a href="../../Recursos/Media/flores.mp4">Descarga el vídeo</a>.</p>
 </video>
 
 <audio controls preload="none">
-    <source src="recursos/podcast.ogg" type="audio/ogg">
-    <source src="recursos/podcast.mp3" type="audio/mpeg">
-    <p>Tu navegador no reproduce audio HTML5. <a href="recursos/podcast.mp3">Descargar audio</a>.</p>
+    <source src="../../Recursos/Media/dos-tonos.wav" type="audio/wav">
+    <p><a href="../../Recursos/Media/dos-tonos.wav">Descarga el audio</a>.</p>
 </audio>
 ```
 - **`controls`:** muestra los controles nativos accesibles por teclado.
-- **`preload`:** `none` (no descarga nada hasta reproducir), `metadata` (descarga duración y dimensiones, recomendado), `auto`.
-- **`muted` y `loop`:** silencian o repiten en bucle. (Los navegadores bloquean `autoplay` con sonido).
+- **`preload`:** expresa una preferencia. `none` pide evitar la precarga, `metadata` pide obtener información como duración y dimensiones y `auto` permite precargar el archivo. El navegador puede ajustar la descarga según su política y la conexión.
+- **`muted` y `loop`:** silencian o repiten en bucle. `autoplay` solicita reproducir automáticamente y puede prevalecer sobre `preload`. Con sonido suele requerir interacción previa o permiso. Silenciar el medio facilita su reproducción automática, sujeta a las políticas del navegador.
+- **WebVTT y origen:** sirve el HTML, el vídeo y la pista desde el mismo origen por HTTP local. Con `file://` o dentro de un marco con `sandbox=""` la pista puede quedar bloqueada por el origen opaco. Los subtítulos representan diálogo. Las pistas `captions` incluyen además sonidos relevantes e identifican hablantes cuando hace falta.
 - **Transcripción:** añade debajo del reproductor un `<details>` con la transcripción textual para personas sordas o entornos sin audio.
 
 ## Integración segura con `<iframe>`
 ```html
-<iframe src="vista-aislada.html"
-        title="Vista previa de ejemplo interactivo"
-        width="600"
-        height="320"
-        sandbox="allow-forms"
-        loading="lazy">
+<iframe srcdoc="&lt;p&gt;Nota local&lt;/p&gt;"
+        title="Nota aislada"
+        sandbox="">
 </iframe>
 ```
 - **`title`:** obligatorio para que los lectores de pantalla identifiquen el contenido del marco.
@@ -54,4 +53,5 @@ Abre el ejemplo de reproducción del proyecto integrador desde un servidor local
 **Evidencia de dominio.** Identifica por separado la carga del vídeo y la de la pista. Explica por qué una ruta de subtítulos incorrecta puede afectar a la accesibilidad aunque la reproducción continúe.
 
 ## Referencias oficiales
+- WHATWG — Elementos multimedia y pistas: https://html.spec.whatwg.org/multipage/media.html
 - MDN — Contenido de vídeo y audio: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Video_and_audio_content
