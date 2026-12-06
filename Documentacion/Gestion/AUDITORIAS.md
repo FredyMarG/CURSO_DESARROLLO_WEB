@@ -2098,3 +2098,8 @@ Rol: IA auditora y ejecutora. Hallazgo `GIT-M01-CORREO-20261206`: el patrón de 
 ## 2026-12-06 — Seguimiento GIT-M01-CORREO-20261206
 
 Rol: IA auditora y ejecutora. Base `8a7079c64e99bd5fdb6fc4626ce35b6fbf451733`. Se corrigen puntos inválidos en la parte local y etiquetas del dominio vacías o con guiones extremos. Contraste aislado de las condiciones: 16/16 casos esperados; se incorpora prueba del generador real. No se verifica existencia del buzón ni conformidad RFC exhaustiva. CI del nuevo cambio pendiente.
+
+
+## 2026-12-06 — GIT-M01-GUIA-20261206
+
+Rol: IA auditora y ejecutora. Base `e6940b85987b0dc208db23a95348db5e4ef808cb`. Se separa personalización opcional, se evita cerrar Git Bash en caso de fallo, se explicita --get y se impide aprobar la huella global si falla su lectura. Se sincroniza docs-data.js. Ejecución real y CI pendientes.

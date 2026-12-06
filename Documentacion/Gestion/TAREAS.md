@@ -954,3 +954,5 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [ ] `GIT-M01-CORREO-20261206`: confirmar CI y pruebas de regresión del simulador tras corregir múltiples arrobas; conservar pendiente la auditoría integral de M01.
 
 - [ ] Confirmar CI del seguimiento `GIT-M01-CORREO-20261206` (puntos y etiquetas del dominio, 16 casos).
+
+- [ ] `GIT-M01-GUIA-20261206`: verificar laboratorio y huella global en terminal, sincronización offline y CI.

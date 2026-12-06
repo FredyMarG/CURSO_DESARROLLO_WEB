@@ -129,6 +129,13 @@ git config --global user.email "tu@correo.com"
 # 2. Definir 'main' como rama inicial al crear repositorios nuevos
 git config --global init.defaultBranch main
 
+```
+
+### Personalización opcional (no necesaria para aprobar)
+
+Ejecuta estas órdenes por separado únicamente si necesitas el ajuste y has comprobado la política de tu equipo.
+
+```bash
 # 3. Solo si code --version funciona: usar VS Code como editor (--wait)
 git config --global core.editor "code --wait"
 
@@ -191,19 +198,17 @@ Este laboratorio crea una **carpeta temporal nueva y única** cada vez y usa ún
 lab=$(mktemp -d -t lab-git-config-XXXXXX)
 
 # 2. Verifica que el directorio exista (-d) antes de entrar e inicializar Git
-if [ -d "$lab" ]; then
-    cd "$lab" || exit 1
-
-    # 3. Inicializa un repositorio vacío con rama inicial 'main'
-    git init -b main || exit 1
-
-    # 4. Configura identidad únicamente en el ámbito --local (.git/config)
-    git config --local user.name "Perfil Practica" || exit 1
-    git config --local user.email "practica@ejemplo.local" || exit 1
-
-    # 5. Comprueba alcance, archivo exacto y valor leído
-    git config --show-scope --show-origin user.name
-    git config --show-scope --show-origin user.email
+if [ -n "$lab" ] && [ -d "$lab" ] &&
+    cd "$lab" &&
+    git init -b main &&
+    git config --local user.name "Perfil Practica" &&
+    git config --local user.email "practica@ejemplo.local"; then
+    # Comprueba alcance, archivo exacto y valor leído.
+    git config --show-scope --show-origin --get user.name
+    git config --show-scope --show-origin --get user.email
+else
+    # Detiene la práctica sin cerrar Git Bash.
+    printf '%s\n' "Preparación fallida: revisa el error antes de continuar."
 fi
 ```
 
@@ -309,7 +314,7 @@ git config --local --get user.name
 Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.
 
 ```bash
-git config --show-origin --show-scope user.name
+git config --show-origin --show-scope --get user.name
 ```
 
 **Reto autónomo:** En un repositorio temporal configura user.name local como Equipo A. Predice qué devuelve git -c user.name=Temporal config --get user.name y luego git config --get user.name.
@@ -343,7 +348,32 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 4. Audita ambos entornos con `git config --show-scope --show-origin --list`. Para tu entrega conserva solo las líneas de identidad local ficticia.
 5. Ejecuta en `entorno-equipo` una consulta puntual con `git -c user.name="Invitado" config --show-scope --show-origin --get user.name`, verifica después que `git config --local --get user.name` sigue intacto y comprueba qué ocurre al consultar una clave inexistente (`git config --get user.inexistente`). Consulta inmediatamente `echo $?`: el valor esperado es `1` si la clave no existe.
 6. **Introducción opcional:** consulta el editor efectivo con `git var GIT_EDITOR` y, si quieres reconocer la carpeta de SSH, enumera sus archivos con `ls -la ~/.ssh`. Si no existe, puedes seguir con el reto. La creación de llaves se estudia en M03.
-7. Antes de iniciar los dos repositorios y después de terminar, compara la configuración global sin divulgarla: ejecuta `antes=$(git config --global --list 2>/dev/null | sha256sum)` al inicio y `despues=$(git config --global --list 2>/dev/null | sha256sum)` al final, en la misma sesión. `test "$antes" = "$despues" && echo "Configuración global intacta"` compara las huellas del listado. Una configuración global ausente produce un listado vacío; no confundas este caso con un error de lectura. `sha256sum` genera una huella del texto y `test` compara ambas cadenas. No publiques el listado completo ni credenciales.
+7. Antes y después de la práctica, compara la configuración global sin divulgarla. Ejecuta esta función en Git Bash; si Git no puede leer la configuración global, informa el error y no declares la comprobación aprobada. Una configuración global inexistente puede explicar el error: comprueba el diagnóstico de Git sin crear archivos globales para esta práctica.
+
+```bash
+huella_global() {
+    # Captura el listado sin imprimirlo; conserva el estado de Git.
+    local listado
+    listado=$(git config --global --list) || return 1
+    # Calcula la huella únicamente si la lectura fue satisfactoria.
+    printf '%s' "$listado" | sha256sum
+}
+# Antes de crear los repositorios:
+antes=$(huella_global) || antes=
+# Después de completar los repositorios, en la misma sesión:
+despues=$(huella_global) || despues=
+if [ -n "$antes" ] && [ -n "$despues" ]; then
+    if [ "$antes" = "$despues" ]; then
+        echo "Configuración global intacta"
+    else
+        echo "La configuración global cambió: investiga antes de aprobar."
+    fi
+else
+    echo "No se pudo verificar la configuración global; registra el diagnóstico."
+fi
+```
+
+No publiques el listado completo ni credenciales. Si no existe configuración global, registra esa circunstancia y comprueba que sigue ausente al finalizar, sin crearla.
 
 ### Pistas progresivas (4 niveles)
 1. **Nivel 1 · Pista conceptual:** Cada carpeta inicializada con Git tiene su propio archivo `.git/config`; lo que configuras con `--local` en una no afecta a la otra ni a tu usuario global.
