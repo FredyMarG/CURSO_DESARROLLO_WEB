@@ -2203,3 +2203,8 @@ Guía ampliada con ejemplo completo de encabezados múltiples, rowspan, colspan 
 ## HTML-09-CONTROLES
 
 Ampliados los doce tipos de input y prueba GET local sin backend; sincronizada guía offline. Pendientes presentación, evaluación, prácticas y CI.
+
+
+## HTML-10-MATRIZ
+
+Añadidos siete casos reproducibles de validación, destino local y límites de POST; guía offline sincronizada. Pendientes contraste de presentación, prácticas, evaluación y CI.

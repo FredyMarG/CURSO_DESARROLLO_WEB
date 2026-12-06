@@ -33,6 +33,22 @@
 </form>
 ```
 
+## Matriz reproducible de validación
+
+Guarda el formulario anterior como formulario.html y crea recibido.html con un título y un encabezado de confirmación. Sirve ambos por HTTP local. Abre la pestaña Red antes de cada intento y escribe los valores manualmente.
+
+| Usuario | Edad | Resultado esperado |
+| --- | --- | --- |
+| vacío | 20 | required impide envío |
+| ab | 20 | minlength impide envío |
+| Ana1 | 20 | pattern impide envío |
+| anaweb | 13 | min impide envío |
+| anaweb | 100 | max impide envío |
+| anaweb | 20.5 | step impide envío |
+| anaweb | 20 | consulta GET al destino |
+
+maxlength normalmente limita la escritura. pattern comprueba el valor completo de un campo no vacío. Prueba novalidate únicamente en tu copia y restáuralo. POST no cifra datos: HTTPS protege el transporte. Un servidor estático puede rechazar POST; registra la solicitud y su respuesta sin afirmar que se almacenaron datos.
+
 ## Limitaciones de HTML frente a validación en servidor
 1. **El usuario puede modificar o desactivar el HTML en DevTools** (`novalidate`, borrar `required`, cambiar `max`).
 2. **Alguien puede enviar peticiones directas al servidor** sin pasar por tu formulario.
