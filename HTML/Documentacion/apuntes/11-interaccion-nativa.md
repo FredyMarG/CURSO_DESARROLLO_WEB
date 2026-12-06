@@ -83,6 +83,20 @@ Contrasta el resultado con la solución separada del laboratorio o ejercicio vin
 - **`details` vs `popover`:** `details` empuja el contenido vecino dentro del flujo normal; `popover` flota en la capa superior sin desplazar el resto de la página y se cierra con `Esc`.
 - **`dialog`:** para preguntas frecuentes conviene `details`; para confirmar una acción crítica conviene `dialog` modal que retenga el foco hasta cerrar.
 
+## Comparación reproducible de interacción
+
+```html
+<details name="ayuda"><summary>Envío</summary><p>Revisa los datos.</p></details>
+<details name="ayuda"><summary>Privacidad</summary><p>Usa datos ficticios.</p></details>
+<button type="button" popovertarget="nota" popovertargetaction="show">Abrir nota</button>
+<div id="nota" popover>
+  <p>Ayuda breve.</p>
+  <button type="button" popovertarget="nota" popovertargetaction="hide">Cerrar nota</button>
+</div>
+```
+
+El nombre compartido permite exclusión en navegadores compatibles. show abre, hide cierra y toggle alterna. Compara con el diálogo modal anterior: registra foco inicial, Tab, Escape, cierre y retorno del foco. Si una función no está soportada, registra navegador y versión; una ayuda no modal no sustituye una confirmación modal.
+
 ## Referencias oficiales
 - MDN — Popover API: https://developer.mozilla.org/es/docs/Web/API/Popover_API
 - MDN — `<details>` y `<dialog>`: https://developer.mozilla.org/es/docs/Web/HTML/Element/details

@@ -59,7 +59,11 @@ Compara las solicitudes del laboratorio con caché desactivada. Cambia la densid
 ## Solucionario separado
 
 - **Selección `srcset`:** al aumentar la densidad (`devicePixelRatio = 2`), el navegador puede solicitar la variante de mayor ancho `w` aunque el ancho CSS en pantalla no cambie.
-- **Carga diferida:** la imagen secundaria con `loading="lazy"` no aparece en la pestaña Red al abrir la página arriba del todo; se solicita cuando el desplazamiento se acerca a su posición.
+- **Carga diferida:** la imagen secundaria con `loading="lazy"` puede aplazarse hasta que el desplazamiento se acerca a su posición, según el navegador.
+
+## Medición controlada de recursos
+
+Usa los activos reales del laboratorio; los nombres hero del ejemplo requieren archivos propios. Abre Red, desactiva caché y fija ancho y densidad. Recarga, inspecciona currentSrc en las propiedades del elemento y registra URL, bytes y duración. Repite con otro ancho o densidad. Compara una imagen secundaria suficientemente alejada de la vista inicial con y sin lazy. La distancia de anticipación depende del navegador. fetchpriority y decoding son indicaciones, no garantías. Si mides LCP y CLS en Performance, repite varias recargas bajo condiciones iguales y registra variación. Revisa HTTPS y dependencias externas antes de publicar.
 
 ## Referencias oficiales
 - MDN — Imágenes adaptables: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images

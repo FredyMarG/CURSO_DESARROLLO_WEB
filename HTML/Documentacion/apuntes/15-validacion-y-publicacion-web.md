@@ -30,7 +30,7 @@
 
 ## Buenas prácticas y errores frecuentes
 - **Error frecuente 1:** Usar rutas absolutas de disco (`C:\...`) o rutas que empiezan por `/` en sitios alojados bajo subdirectorios (`usuario.github.io/repo/`).
-- **Error frecuente 2:** Enlazar archivos con mayúsculas/minúsculas distintas a las reales; funciona en Windows, pero devuelve `404` en Linux/GitHub Pages.
+- **Error frecuente 2:** Enlazar archivos con mayúsculas/minúsculas distintas a las reales; puede funcionar en Windows, pero devolver `404` en Linux/GitHub Pages.
 - **Buena práctica:** Validar sintaxis HTML, probar bajo un prefijo HTTP local y revisar Red y Consola en la URL publicada.
 
 ## Laboratorio, ejercicio y cierre del curso HTML
@@ -60,6 +60,20 @@ Contrasta el resultado con la solución separada del laboratorio o ejercicio vin
 
 - **Diagnóstico de 404 bajo prefijo:** en la pestaña Red, un enlace a `Flores.jpg` cuando el archivo es `flores.jpg` devuelve `404 Not Found`; igualar el nombre exacto en minúsculas corrige la petición a `200 OK`.
 - **Validación estructural:** el validador detecta etiquetas sin cerrar o `id` duplicados antes de subir los cambios al repositorio.
+
+## Evidencias para el cierre del proyecto
+
+| Comprobación | Evidencia |
+| --- | --- |
+| Estructura | Resultado del validador e identificadores únicos |
+| Rutas | HTTP local desde raíz y prefijo |
+| Accesibilidad | Resultados automáticos y manuales separados |
+| Versión | git status y git rev-parse HEAD |
+| Despliegue | URL de ejecución y SHA publicado |
+| Sitio público | HTTPS, rutas, recursos y consola |
+| Mantenimiento | Corrección y repetición de pruebas |
+
+Si falla el despliegue, revisa el registro y la carpeta configurada. Ante un 404, comprueba prefijo y nombre exacto en un entorno sensible a mayúsculas. No declares verificado el sitio público sin abrirlo. No publiques secretos ni datos personales. Conserva evidencia del nuevo resultado tras cada corrección.
 
 ## Referencias oficiales
 - GitHub Docs — Quickstart for GitHub Pages: https://docs.github.com/es/pages/quickstart

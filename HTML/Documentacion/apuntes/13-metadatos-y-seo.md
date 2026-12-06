@@ -72,5 +72,17 @@ Contrasta el resultado con la solución separada del laboratorio o ejercicio vin
 - **Inconsistencia JSON-LD:** si el `<h1>` cambia pero `headline` en JSON-LD mantiene el título anterior, los buscadores reciben información contradictoria; ambos deben reflejar el mismo documento.
 - **URL preferida:** `<link rel="canonical" href="https://ejemplo.com/guia.html">` y `<meta property="og:url" content="https://ejemplo.com/guia.html">` unifican la variante limpia sin `?utm=...`.
 
+## Decisiones y límites de los metadatos
+
+| Elemento | Alcance real |
+| --- | --- |
+| title y description | El buscador puede reescribir título y fragmento |
+| noindex | Solicita no indexar si el rastreador puede leerlo; no protege información privada |
+| canonical | Señal de URL preferida, no redirección ni garantía |
+| Open Graph | La plataforma decide la vista previa |
+| JSON-LD | Describe contenido real; no garantiza resultados enriquecidos |
+
+Las URL de ejemplo son ilustrativas. Sustitúyelas por las reales al publicar. Inspecciona el código fuente, comprueba la sintaxis JSON y verifica que la imagen social responde por HTTP. La prueba local no acredita indexación ni generación de tarjetas sociales.
+
 ## Referencias oficiales
 - MDN — Metadatos en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/The_head_metadata_in_HTML

@@ -64,6 +64,20 @@ Contrasta el resultado con la solución separada del laboratorio o ejercicio vin
 - **Con `<div role="button">`:** DevTools muestra el rol `button`, pero el control no recibe foco con `Tab` ni responde a `Enter`/`Espacio` sin JavaScript adicional.
 - **Con `<button type="button">`:** el navegador aporta rol, foco con `Tab`, activación con `Enter`/`Espacio` y nombre accesible directo desde el texto.
 
+## Protocolo de auditoría reproducible
+
+| Área | Evidencia que debes registrar |
+| --- | --- |
+| Regiones y encabezados | Orden lógico y nombres de regiones |
+| Teclado | Tab, Shift+Tab, Enter, Espacio y Escape según el control |
+| Foco | Indicador visible y ausencia de trampas |
+| Formularios | Etiquetas, instrucciones y errores comprensibles |
+| Multimedia y tablas | Alternativas, subtítulos y encabezados asociados |
+| Presentación | Zoom al 200 %, contraste y acceso al contenido |
+| Lector real | Herramienta, versión, acción y anuncio observado |
+
+aria-labelledby referencia identificadores de texto existente; aria-label proporciona un nombre textual directo cuando corresponde. No combines ambos sin motivo. Registra hallazgo, reproducción, corrección y repetición de la prueba. Una auditoría automática o el árbol accesible no acreditan por sí solos conformidad WCAG ni escucha real.
+
 ## Referencias oficiales
 - W3C WAI — WCAG Overview: https://www.w3.org/WAI/standards-guidelines/wcag/
 - MDN — Accesibilidad ARIA: https://developer.mozilla.org/es/docs/Learn/Accessibility/WAI-ARIA_basics
