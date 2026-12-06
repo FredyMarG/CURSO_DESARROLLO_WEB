@@ -2088,3 +2088,8 @@ En `1bbae57220c661c318a7c739f29869db85389242` aprobaron [CI #905](https://github
 El lote de nombres accesibles se publicó en `dec932a428ced084e0f63cd90d9843720d359839`, desplegado en [Pages #633](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47685280359). Las suites locales Chrome HTML y laboratorios volvieron a pasar 1769/1769 y 19/19. Para completar la comprobación de conformidad, se ejecutó Nu Html Checker portable `26.11.28 (a0cdb41)` sobre los 26 HTML modificados. Encontró cero errores y 20 advertencias por secciones sin encabezado usadas como contenedores de distribución. Se corrigió el elemento contenedor, conservando la clase y los encabezados de cada panel.
 
 La repetición de Nu sobre los mismos 26 documentos terminó con código 0, cero errores y cero advertencias. Se verificaron de nuevo los 5675 enlaces y la sintaxis sin errores. La escucha con Narrador o NVDA y el contraste integral de cobertura siguen pendientes antes de certificar Intermedio y Avanzado.
+
+
+## 2026-12-06 — Auditoría independiente Git M01: correo con múltiples arrobas
+
+Rol: IA auditora y ejecutora. Hallazgo `GIT-M01-CORREO-20261206`: el patrón de correo aceptaba múltiples arrobas. Línea base: `8f5d9a1c4e1ae34c3c0747fc9ce8a9b42fd2d479`. Se excluye `@` de los tres grupos de caracteres y se añaden tres casos negativos a `scripts/git-course.test.cjs`. Contraste directo de la expresión regular: correo normal aceptado y tres variantes con múltiples arrobas rechazadas tras el cambio. Suite completa, navegador y CI pendientes; no se certifica el módulo con esta prueba aislada.

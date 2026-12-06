@@ -34,7 +34,7 @@
     const PATRON_COMILLAS_TIPOGRAFICAS = /[\u2018-\u201F]/;
 
     // Valida formato básico de correo electrónico sin espacios, controles, comillas ni metacaracteres de shell.
-    const PATRON_CORREO_VALIDO = /^[^\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]+@[^\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]+\.[^\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]{2,}$/;
+    const PATRON_CORREO_VALIDO = /^[^@\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]+@[^@\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]+\.[^@\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]{2,}$/;
 
     // Valida el nombre del estudiante sin modificarlo silenciosamente.
     function validarNombreUsuario(nombreBruto) {

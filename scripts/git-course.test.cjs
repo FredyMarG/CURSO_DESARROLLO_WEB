@@ -376,6 +376,9 @@ test('el simulador del Módulo 01 rechaza entradas inválidas sin generar comand
         { nombre: 'Ana ‘Tipográfica’', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana García', correo: '-correo@ejemplo.com', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana García', correo: 'correo-sin-arroba', rama: 'main', terminal: 'bash' },
+        { nombre: 'Ana García', correo: 'ana@@ejemplo.com', rama: 'main', terminal: 'bash' },
+        { nombre: 'Ana García', correo: 'ana@correo@ejemplo.com', rama: 'main', terminal: 'bash' },
+        { nombre: 'Ana García', correo: 'ana@ejemplo.com@otro', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'rama-invalida', terminal: 'bash' },
         { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'terminal-desconocida' }
     ];

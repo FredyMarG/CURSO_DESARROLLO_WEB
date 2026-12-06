@@ -949,3 +949,6 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Sincronizar el proyecto 02 con las restricciones pedidas en su guía, documentar modalidades y pruebas de los proyectos 02 y 03 y corregir los descriptores de ancho en 03 y 04.
 - [ ] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas y sus resultados observables.
 - [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.
+
+
+- [ ] `GIT-M01-CORREO-20261206`: confirmar CI y pruebas de regresión del simulador tras corregir múltiples arrobas; conservar pendiente la auditoría integral de M01.
