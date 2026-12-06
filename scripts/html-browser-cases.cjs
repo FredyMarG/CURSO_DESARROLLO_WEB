@@ -52,6 +52,67 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await checkWidths(label);
     }
 
+    // Comprueba el contrato funcional de las 28 prácticas en Chrome, usando el catálogo real.
+    const registry = browser().ACADEMY_PORTAL_REGISTRY;
+    for (const courseId of ['git', 'html']) {
+        const modules = registry.resources.filter(item => item.courseId === courseId && item.kind === 'module');
+        for (const module of modules) {
+            await go(module.href);
+            const selector = '[data-git-lesson], [data-academy-guided-lesson]';
+            const host = () => page().querySelector(selector);
+            await waitFor('Práctica no montada: ' + module.href, () => host()?.querySelector('.git-lesson-reset'));
+            const number = Number(host().dataset.academyGuidedLesson || host().dataset.gitLesson);
+            const scenario = registry.guidedLessons[courseId][number - 1];
+            const label = courseId + ' práctica ' + number;
+            const read = cls => host().querySelector(cls).textContent;
+            const options = () => [...host().querySelectorAll('.git-lesson-actions button')];
+            const choose = text => options().find(button => button.textContent === text).click();
+            const reset = () => host().querySelector('.git-lesson-reset').click();
+            const progress = n => read('.git-lesson-progress') === n + ' de ' + scenario.steps.length + ' pasos completados';
+            reset();
+            check(label + ': estado inicial', progress(0) && read('.git-lesson-state') === 'Estado: ' + scenario.initial);
+            for (const [index, step] of scenario.steps.entries()) {
+                for (const [wrong, explanation] of scenario.distractors) {
+                    if (wrong === step[1]) continue;
+                    choose(wrong);
+                    check(label + ': distractor paso ' + (index + 1) + ' / ' + wrong,
+                        progress(index) && read('.git-lesson-feedback') === explanation);
+                }
+                choose(step[1]);
+                check(label + ': decisión correcta ' + (index + 1),
+                    progress(index + 1) && read('.git-lesson-feedback') === step[3] &&
+                    read('.git-lesson-state') === 'Estado: ' + step[2]);
+                if (index === 0) {
+                    await go(module.href);
+                    await waitFor(label + ': recarga', () => host()?.querySelector('.git-lesson-reset'));
+                    check(label + ': persistencia parcial', progress(1));
+                }
+            }
+            check(label + ': finalización', options().every(button => button.disabled) &&
+                read('.git-lesson-goal') === 'Práctica guiada completada.');
+            await go(module.href);
+            await waitFor(label + ': recarga final', () => host()?.querySelector('.git-lesson-reset'));
+            check(label + ': persistencia final', progress(scenario.steps.length) && options().every(button => button.disabled));
+            reset();
+            check(label + ': reinicio', progress(0) && options().every(button => !button.disabled) &&
+                read('.git-lesson-feedback') === 'Estado inicial restaurado.');
+            const style = browser().getComputedStyle(host());
+            const button = options()[0];
+            const buttonStyle = browser().getComputedStyle(button);
+            check(label + ': estilos globales y tema', style.display === 'grid' &&
+                style.getPropertyValue('--academy-accent').trim() === style.getPropertyValue('--tech-accent').trim() &&
+                parseFloat(buttonStyle.borderRadius) > 0 && parseFloat(buttonStyle.minHeight) >= 44);
+            button.focus();
+            check(label + ': foco y región de estado', page().activeElement === button &&
+                host().querySelector('.git-lesson-feedback').getAttribute('role') === 'status' &&
+                options().every(option => option.textContent.trim() && option.type === 'button'));
+            await checkWidths(label);
+            await go(module.href);
+            await waitFor(label + ': recarga del reinicio', () => host()?.querySelector('.git-lesson-reset'));
+            check(label + ': reinicio persistido', progress(0));
+        }
+    }
+
     // 4. Ejercicio interactivo (verifica editor + iframe sandbox + feedback)
     await go('HTML/Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html');
     const editor = page().querySelector('[data-html-editor]');

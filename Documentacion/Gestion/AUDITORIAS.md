@@ -2168,3 +2168,8 @@ Se añaden 14 escenarios específicos al piloto HTML y descubrimiento por ruta d
 ## PRACTICA-GLOBAL-CSS — Corrección visual
 
 Se detectó que las reglas de prácticas guiadas estaban restringidas a vistas y atributos Git. Se trasladó el bloque existente a ámbito global, se admiten ambos atributos y se reutilizan tokens tecnológicos. Se conserva distribución adaptable y se añade foco explícito. Validación visual y CI pendientes.
+
+
+## PRACTICAS-28-CHROME
+
+Se amplía el recorrido Chrome HTML para recorrer los 28 módulos Git/HTML desde el catálogo, comprobar distractores, decisiones, persistencia parcial/final, reinicio, estilos calculados, foco y siete anchos. Ejecución CI pendiente; no equivale a auditoría manual de lector de pantalla.
