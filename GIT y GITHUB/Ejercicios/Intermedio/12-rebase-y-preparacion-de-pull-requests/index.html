@@ -6,9 +6,9 @@
     <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ejercicio 12: Rebase Interactivo y Pull Request | Curso Desarrollo Web</title>
-    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/css/academy.css">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
     <!-- El motor universal se carga antes del itinerario específico de Git. -->
@@ -47,7 +47,7 @@
                 <div class="row"><label for="c4">d404 console.log temporal</label><select id="c4"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
                 <button type="button" class="btn primary git-mt-12" id="checkRebase">✅ Ejecutar Rebase Interactivo</button>
                 <button type="button" class="btn" id="reset-rebase">Restablecer plan</button>
-                <pre id="rebase-graph" aria-label="Historial simulado" class="git-pre-plain">base → main: cambios publicados
+                <pre id="rebase-graph" role="group" aria-label="Historial simulado" class="git-pre-plain">base → main: cambios publicados
 base → a101 → b202 → c303 → d404 (rama privada)</pre>
                 <div class="fb" id="rbFb" role="status"></div>
             </section>

@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## GIT-AUDIT-V10
+
+- [x] Confirmar inventario, base `fe3cd7e` y condiciones de mantenimiento. Confirmar pruebas de las correcciones de correo de M01.
+- [x] Corregir recursos con espacios en URL, niveles de encabezado de las 13 portadas, etiquetas accesibles incompatibles, marcadores de conflicto literales y redirección histórica del laboratorio de ramas.
+- [x] Añadir a CI la reproducción de tres escenarios de los fragmentos publicados por M01, incluida la configuración global ausente.
+- [ ] Confirmar la ejecución completa de CI y Pages del nuevo SHA. Mantener aparte el contraste pedagógico de cada modalidad y el recorrido manual o alojado cuando corresponda.
+- [ ] Revisar las 22 advertencias informativas de Nu por separado. Incluyen secciones dinámicas sin encabezado estático, roles de lista redundantes y comentarios con dobles guiones.
+
 ## CSS Fundamentos — preparación de cierre V1.0
 
 - [x] Revisar proyecto integrador y completar guía, rúbrica y evidencias de las siete competencias.

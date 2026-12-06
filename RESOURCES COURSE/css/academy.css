@@ -369,7 +369,7 @@
     /* Icono grande superior dentro de tarjetas hero */
     .hero-card-icon:where(&, & *) { font-size: 1.7rem; margin-bottom: 10px; }
     /* Títulos internos de tarjetas */
-    .hero-card h3:where(&, & *), .glass-card h3:where(&, & *) { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .hero-card :is(h2, h3):where(&, & *), .glass-card h3:where(&, & *) { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
     /* Párrafos descriptivos dentro de tarjetas */
     .hero-card p:where(&, & *), .glass-card p:where(&, & *) { font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; }
 

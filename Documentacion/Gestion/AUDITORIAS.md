@@ -1,5 +1,24 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## GIT-AUDIT-V10 — Conformidad y bloques publicados
+
+**Roles:** IA auditora y ejecutora. Base `fe3cd7e006dd2ee16792f2259306c140aeecea41` en `main`. [CI #910](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47688380718) y [Pages #637](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47688380727) aprobados para esa base. El inventario automatizado de Git registró 156 elementos, entre ellos 87 HTML. Se contrastaron las rutas de las 13 presentaciones y los 38 ejercicios registrados, 12 prácticas del centro, 14 fichas de proyecto con guía y rúbrica y las tres evaluaciones.
+
+| ID | Evidencia | Corrección |
+| --- | --- | --- |
+| GIT-AUDIT-V10-01 | Nu marcó 199 referencias URL con el espacio literal de `RESOURCES COURSE`. | Codificación `%20` en los atributos. Se conserva la misma ubicación de los archivos. |
+| GIT-AUDIT-V10-02 | Las portadas de los módulos 01–13 pasaban directamente de `h1` a `h3` en la rejilla de accesos. | Encabezados `h2` con el mismo tratamiento visual en la hoja compartida. |
+| GIT-AUDIT-V10-03 | En M05 hubo 14 errores de análisis HTML en dos instancias de `<<<<<<<`. | Escapar el texto en la fuente para conservar literalmente los marcadores que ve el estudiante. |
+| GIT-AUDIT-V10-04 | Nu rechazó tres nombres ARIA en el grupo de comandos de la terminal, el historial simulado del rebase y el grupo de la demostración del inspector. | Rol de grupo en los tres elementos. |
+| GIT-AUDIT-V10-05 | El redirect histórico del Lab 05 carecía del espacio exigido tras el punto y coma. | Sintaxis de refresh conforme y mismo destino. |
+| GIT-AUDIT-V10-06 | Las pruebas de correo de M01 pasaron. El generador Bash aún no incluía los bloques de configuración y huella de la guía. | Se extrae y ejecuta el código publicado con identidad local, configuración global válida y configuración global ausente. Las tres variantes de M01 pasan en Bash Windows. |
+
+Nu Html Checker 26.11.28 comprobó los 87 HTML antes y después: 230 errores en la base y cero tras corregirlos. Quedan 22 advertencias informativas heredadas. Los validadores registraron 5675 enlaces sin errores ni advertencias, sintaxis sin errores y catálogo sin errores con 93 advertencias ajenas a Git. Las suites de validadores, progreso y curso pasaron 52 pruebas. Git Labs aprobó 51 pruebas sobre la base. El primer recorrido Chrome sobre la base aprobó 2435 comprobaciones, sin fallos, errores de navegador ni recursos faltantes.
+
+El recorrido Chrome se repitió después de la corrección con 2435 comprobaciones aprobadas, cero fallos, errores y recursos locales faltantes. El CSS del título de portada permanece en la regla compartida de tarjetas. Las rutas de estudio, los identificadores de progreso y la documentación offline se validan con las pruebas existentes.
+
+El historial de cobertura por módulo permanece en [MATRIZ_PEDAGOGICA_GIT.md](MATRIZ_PEDAGOGICA_GIT.md#cobertura-revisada-desde-21b3ddd). La ejecución automatizada de escenarios locales y simulados se acredita por separado de las prácticas de colaboración alojada, la observación con lector de pantalla y el dominio del estudiante. Esta intervención aplica mantenimiento y correcciones demostradas. El cierre pedagógico individual sigue suspendido por el alcance vigente de AGENTS.md.
+
 ## CSS Fundamentos — proyecto, evaluación y contraste de competencias
 
 CI #899: inventario y Chrome aprobados; los seis correctores CSS rechazan intentos incompletos, aceptan soluciones y restauran el editor. Frontend Windows/Ubuntu fallaron por dos anclas inexistentes dentro del HTML de ejemplo y por exigir a Node igualdad con un registro parcial. Se añaden los destinos reales en ejemplos y laboratorios, y se acota la igualdad de registro a CSS, conservando los recuentos históricos de los demás cursos. Se amplía el proyecto existente con guía reproducible, rúbrica de 100 puntos y evidencias de los siete módulos; evaluación de 11 a 18 preguntas con cobertura y prueba de calificación/reset/persistencia. Contraste de las siete guías registrado en MATRIZ_PEDAGOGICA_CSS. No se crean proyectos duplicados ni se modifica la plantilla. CI nueva pendiente; sin cierre V1.0 ni pull seguro hasta confirmación.

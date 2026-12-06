@@ -11,6 +11,9 @@ const block = (text, regex) => {
     assert.ok(result, 'No se encontró el bloque publicado: ' + regex);
     return result[1].trim();
 };
+const configGuide = read('Documentacion/apuntes/INTRODUCCION Y CONFIGURACION.md'); // Usa los fragmentos publicados de M01.
+const configLab = block(configGuide, /```bash\n([^`]*lab=\$\(mktemp -d -t lab-git-config-[\s\S]*?)```/); // Extrae la creación y la lectura de la identidad local.
+const configFingerprint = block(configGuide, /```bash\n(huella_global\(\) \{[\s\S]*?)```/); // Conserva el manejo de errores de la guía.
 const guide = block(read('Documentacion/apuntes/REMOTOS Y GITHUB.md'), /### Git Bash[\s\S]*?```bash\n([\s\S]*?)```/);
 const slide = decode(block(read('Fundamentos/03-repositorios-remotos-y-github/index.html'), /<pre[^>]*><code>(# Git Bash \(carpeta única con mktemp\)[\s\S]*?)<\/code><\/pre>/));
 const lab = [...read('Laboratorios/Fundamentos/04-lab-remotos/index.html').matchAll(/<div class="command"><code>(.*?)<\/code>/g)].map(match => decode(match[1])).join('\n');
@@ -34,6 +37,11 @@ diagnostic = inject(diagnostic, 'git commit -m "docs: local"\ngit push origin ma
 diagnostic += '\ntest "$(git rev-parse HEAD)" = "$local_tip"\ntest "$(git rev-list --left-right --count HEAD...origin/main | xargs)" = "1 1"\ntest -z "$(git status --short)"';
 // Cada escenario usa su propio directorio dentro del recinto temporal.
 const scenarios = [
+    // Verifica el entorno local y que la guía no cambia el archivo global aislado.
+    ['Guía M01 · configuración local', configLab + '\ntest "$(git branch --show-current)" = main\ntest "$(git config --local --get user.name)" = "Perfil Practica"\ntest "$(git config --local --get user.email)" = practica@ejemplo.local\ntest ! -s "$GIT_CONFIG_GLOBAL"'],
+    // La comprobación de huella solo puede aprobar cuando Git consigue leer ambas veces.
+    ['Guía M01 · huella global', configFingerprint + '\ntest -n "$antes"\ntest "$antes" = "$despues"'],
+    ['Guía M01 · global ausente', 'export GIT_CONFIG_GLOBAL="$GIT_CONFIG_GLOBAL.ausente"\n' + configFingerprint + '\ntest -z "$antes"\ntest -z "$despues"\ntest ! -e "$GIT_CONFIG_GLOBAL"'],
     ['Guía M03', inject(guide, "printf 'Carpeta de práctica:", sync + "\nprintf 'Carpeta de práctica:")],
     ['Diapositiva 10', slide + '\ntest "$(git rev-list --left-right --count HEAD...origin/main | xargs)" = "0 1"'],
     ['Laboratorio 04', lab + '\n' + sync],

@@ -10,16 +10,16 @@
     <meta name="description" content="Resolución de Conflictos — Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; y cómo resolverlos paso a paso." />
     <title>Resolución de Conflictos — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/css/academy.css">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
     <!-- defer permite descargar el motor mientras se analiza HTML y ejecutarlo cuando el DOM ya contiene las diapositivas y controles. -->
-    <script src="../../../RESOURCES COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <!-- Los scripts clásicos defer conservan el orden del documento: la capa de mejoras se ejecuta después del motor de diapositivas. -->
     <!-- El registro aporta la secuencia de módulos antes de renderizar sus enlaces. -->
-    <script src="../../../RESOURCES COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <!-- El analizador compartido se carga antes del controlador de esta vista. -->
-    <script src="../../../RESOURCES COURSE/js/markdown.js" defer></script>
-    <script src="../../../RESOURCES COURSE/js/academy.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <!-- Recupera la posición guardada para enlazar el último módulo visitado sin modificar su URL. -->
     
@@ -67,27 +67,27 @@
                     <span class="badge badge-emerald">Módulo 05 · Conflictos</span><span class="badge badge-cyan">Marcadores Git</span><span class="badge badge-purple">VS Code & CLI</span>
                 </div>
                 <h1 class="hero-title">Resolución de Conflictos</h1>
-                <p class="hero-subtitle">Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores <<<<<<< ======= >>>>>>> y cómo resolverlos paso a paso.</p>
+                <p class="hero-subtitle">Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= >>>>>>> y cómo resolverlos paso a paso.</p>
                 <!-- data-jump identifica el destino numérico que procesa el motor; las clases de la rejilla definen la presentación. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">❓</div>
-                        <h3>1. Por qué ocurren</h3>
+                        <h2>1. Por qué ocurren</h2>
                         <p>Dos ramas modifican la misma zona del mismo archivo.</p>
                     </div>
                     <div class="hero-card" data-jump="3">
                         <div class="hero-card-icon">🏷️</div>
-                        <h3>2. Leer Marcadores</h3>
+                        <h2>2. Leer Marcadores</h2>
                         <p>Qué significa HEAD, ======= y la rama entrante.</p>
                     </div>
                     <div class="hero-card" data-jump="4">
                         <div class="hero-card-icon">🛠️</div>
-                        <h3>3. Resolver y Cerrar</h3>
+                        <h2>3. Resolver y Cerrar</h2>
                         <p>Editar, limpiar marcadores, git add y git commit.</p>
                     </div>
                     <div class="hero-card" data-jump="8">
                         <div class="hero-card-icon">🎛️</div>
-                        <h3>4. Simulador y Lab</h3>
+                        <h2>4. Simulador y Lab</h2>
                         <p>Resuelve un conflicto real de forma interactiva.</p>
                     </div>
                 </div>
@@ -245,7 +245,7 @@ const titulo = "Curso Full Stack + Git";
                     <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: durante este merge, HEAD indica el lado de la rama actual." data-err="Durante este merge, HEAD identifica la versión actual y debajo de ======= aparece la versión entrante.">
-                    <div class="quiz-q-title">3. ¿Qué representa el bloque entre <<<<<<< HEAD y =======?</div>
+                    <div class="quiz-q-title">3. ¿Qué representa el bloque entre &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD y =======?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Los cambios de la rama actual</button>
                         <button class="quiz-option" data-opt="b">Los cambios de la rama entrante</button>

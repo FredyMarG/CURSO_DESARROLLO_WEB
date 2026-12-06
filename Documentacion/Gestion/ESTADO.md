@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Git y GitHub — auditoría técnica del curso piloto
+
+Base `fe3cd7e006dd2ee16792f2259306c140aeecea41` sincronizada en `main`, con [CI #910](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47688380718) y [Pages #637](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47688380727) aprobados. La auditoría global confirmó 13 módulos, 38 ejercicios registrados, 12 laboratorios, 14 proyectos con rúbrica y tres evaluaciones. Se corrigieron los errores de conformidad HTML del curso y se incorporaron los bloques literales de M01 a la comprobación Bash. El registro de cobertura histórica y la suspensión vigente del cierre pedagógico individual se conservan. [Evidencia y alcance](AUDITORIAS.md#git-audit-v10--conformidad-y-bloques-publicados).
+
 ## HTML Intermedio y Avanzado — ejecución de cierre (2026-12-06)
 
 La base local y remota coincidió en `15d363eb70a913f7219029c6ddc02aabe422f963`. GitHub informó [CI #901](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47682286400) y [Pages #628](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47682286316) aprobados para esa base. Se corrigieron los editores 06–15, se sincronizó la guía multimedia con el visor offline y se ampliaron las soluciones de los laboratorios 06–15. Las evaluaciones incorporan evidencias obligatorias y se corrigieron las guías y soluciones de los proyectos 02–04. HTML Fundamentos conserva 5/5 módulos certificados. Intermedio y Avanzado siguen en verificación. La cobertura pedagógica, la prueba auditiva y la validación del nuevo SHA se siguen en [AUDITORIAS.md](AUDITORIAS.md#html-cierre-20261206--prácticas-de-intermedio-y-avanzado).

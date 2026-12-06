@@ -42,8 +42,8 @@ jobs:
       - run: node --test scripts/html-course.test.cjs
       # Pruebas reales con Git en carpetas temporales desechables.
       - run: node --test scripts/git-labs.test.cjs
-      # Ejecuta literalmente los bloques publicados de M03–M13 en Bash, también en Git for Windows.
-      - name: Prácticas publicadas de M03–M13 en Bash
+      # Ejecuta literalmente los bloques seleccionados del curso, también en Git for Windows.
+      - name: Prácticas publicadas de Git en Bash
         shell: bash
         run: |
           script=$(mktemp)

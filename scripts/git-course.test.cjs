@@ -397,7 +397,7 @@ test('el HTML del Módulo 01 carga la hoja común y carece de atributos style en
         'utf8'
     );
     assert.equal(/\sstyle\s*=/.test(htmlModulo01), false);
-    assert.match(htmlModulo01, /href="\.\.\/\.\.\/\.\.\/RESOURCES COURSE\/css\/academy\.css"/);
+    assert.match(htmlModulo01, /href="\.\.\/\.\.\/\.\.\/RESOURCES%20COURSE\/css\/academy\.css"/);
 });
 
 test('el HTML del Módulo 02 carga la hoja común y prioriza terminal Git', () => {
@@ -406,7 +406,7 @@ test('el HTML del Módulo 02 carga la hoja común y prioriza terminal Git', () =
         'utf8'
     );
     assert.equal(/\sstyle\s*=/.test(htmlModulo02), false);
-    assert.match(htmlModulo02, /href="\.\.\/\.\.\/\.\.\/RESOURCES COURSE\/css\/academy\.css"/);
+    assert.match(htmlModulo02, /href="\.\.\/\.\.\/\.\.\/RESOURCES%20COURSE\/css\/academy\.css"/);
     assert.ok(htmlModulo02.includes('git diff --staged'));
     assert.ok(htmlModulo02.includes('Ampliación opcional: visor técnico interno'));
 });
