@@ -83,5 +83,22 @@ Contrasta el resultado con la solución separada del laboratorio o ejercicio vin
 - **Celda asociada:** en `<tbody><tr><th scope="row">Ana</th><td>9.5</td>...`, el lector anuncia la fila `Ana` y la columna `Práctica` junto al valor `9.5`.
 - **Corrección:** al reemplazar `<td>Estudiante</td>` por `<th scope="col">Estudiante</th>` dentro de `<thead>`, se recupera el encabezado de columna.
 
+## Tabla compleja con asociaciones explícitas
+
+```html
+<table>
+  <caption>Resultados por periodo</caption>
+  <thead>
+    <tr><th id="alumno" rowspan="2">Alumno</th><th id="p1" colspan="2">Periodo 1</th></tr>
+    <tr><th id="practica" headers="p1">Práctica</th><th id="examen" headers="p1">Examen</th></tr>
+  </thead>
+  <tbody>
+    <tr><th id="ana" scope="row" headers="alumno">Ana</th><td headers="ana p1 practica">9</td><td headers="ana p1 examen">8</td></tr>
+  </tbody>
+</table>
+```
+
+Cada id identifica un encabezado único. headers enumera los identificadores de encabezados de la misma tabla. rowspan ocupa dos filas y colspan dos columnas. El 9 corresponde a Ana, periodo 1, práctica. Predice las asociaciones, comprueba el árbol accesible y prueba con lector real. Rompe un identificador en una copia y restáuralo. Si la estructura resulta demasiado compleja, considera dividirla en tablas sencillas.
+
 ## Referencias oficiales
 - MDN — Conceptos básicos de las tablas HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Tables/Basics

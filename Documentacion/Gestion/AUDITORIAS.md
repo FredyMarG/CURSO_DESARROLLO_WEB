@@ -2193,3 +2193,8 @@ Se incorporan cuatro preguntas a la autoevaluación del módulo sobre imágenes 
 ## HTML-07-PROFUNDIDAD
 
 Se amplían guía y presentación con atributos, fuentes reales, sintaxis WebVTT, diagnóstico y permisos. Se distingue la anotación visual de demostración de una transcripción y la comprobación estructural de la reproducción real. Se ajusta la práctica integrada y la transferencia segura del laboratorio. Pendientes contraste de evaluación, CI y revisión manual.
+
+
+## HTML-08-TABLA-COMPLEJA
+
+Guía ampliada con ejemplo completo de encabezados múltiples, rowspan, colspan y headers/id; documentación offline sincronizada. Pendiente contraste de presentación, práctica, evaluación y CI.
