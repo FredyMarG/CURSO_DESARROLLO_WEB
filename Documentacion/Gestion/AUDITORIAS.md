@@ -2183,3 +2183,8 @@ Ampliada la guía de imágenes con decisiones de alt por contexto, diagnóstico 
 ## HTML-06-ALINEACION
 
 Se alinean presentación, pista del ejercicio y laboratorio con la guía ampliada: alternativas funcionales y complejas, comparación de formatos sin garantías absolutas, diagnóstico de rutas y pista con activo existente. Pendiente ejecución de navegador y contraste de evaluación. No se certifica el módulo.
+
+
+## HTML-06-EVALUACION
+
+Se incorporan cuatro preguntas a la autoevaluación del módulo sobre imágenes funcionales, complejas, diagnóstico HTTP 404 y comparación controlada de formatos. Se conserva la evidencia obligatoria de figura en la evaluación intermedia. Pendiente ejecución CI y comprobación manual.
