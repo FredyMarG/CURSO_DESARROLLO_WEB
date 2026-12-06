@@ -943,7 +943,8 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Copiar y servir por HTTP el código literal de las soluciones 07–15 dentro de la prueba de laboratorios.
 - [x] Confirmar [CI #905](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47684676614) y [Pages #632](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47684676594) sobre `1bbae572`. Verificar el Lab 06 publicado con un raster de prueba y el visor desde `file://` sin red.
 - [x] Corregir el nombre accesible del bloque de recursos relacionados de los 20 ejercicios y laboratorios 06–15 tras el hallazgo de Nu Html Checker.
-- [ ] Confirmar CI en el último SHA, completar la validación externa de conformidad y el contraste de cada guía y presentación con la matriz V1.0.
+- [x] Validar los 26 documentos HTML modificados con Nu Html Checker local y corregir las advertencias de secciones de distribución sin encabezado.
+- [ ] Confirmar CI en el último SHA y completar el contraste de cada guía y presentación con la matriz V1.0.
 - [x] Añadir evidencia práctica obligatoria de figura y multimedia a Intermedio, y de preparación para Pages a Avanzado.
 - [x] Sincronizar el proyecto 02 con las restricciones pedidas en su guía, documentar modalidades y pruebas de los proyectos 02 y 03 y corregir los descriptores de ancho en 03 y 04.
 - [ ] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas y sus resultados observables.
