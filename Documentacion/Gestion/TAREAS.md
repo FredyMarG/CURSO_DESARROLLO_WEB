@@ -973,3 +973,5 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [ ] PRACTICA-GLOBAL-CSS: verificar visualmente prácticas Git y HTML, temas, teclado y tamaños de pantalla tras publicar la corrección global.
 
 - [ ] PRACTICAS-28-CHROME: comprobar CI de la nueva cobertura funcional de las 28 prácticas; revisión visual humana y lector de pantalla pendientes.
+
+- [ ] HTML-06-PROFUNDIDAD: contrastar guía ampliada con presentación, ejercicio, laboratorio y evaluación; verificar CI.

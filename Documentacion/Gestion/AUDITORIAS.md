@@ -2173,3 +2173,8 @@ Se detectó que las reglas de prácticas guiadas estaban restringidas a vistas y
 ## PRACTICAS-28-CHROME
 
 Se amplía el recorrido Chrome HTML para recorrer los 28 módulos Git/HTML desde el catálogo, comprobar distractores, decisiones, persistencia parcial/final, reinicio, estilos calculados, foco y siete anchos. Ejecución CI pendiente; no equivale a auditoría manual de lector de pantalla.
+
+
+## HTML-06-PROFUNDIDAD
+
+Ampliada la guía de imágenes con decisiones de alt por contexto, diagnóstico de rutas, proporciones y comparación reproducible de formatos. Sincronizado el visor. Pendiente contraste con presentación, ejercicio, laboratorio y CI.
