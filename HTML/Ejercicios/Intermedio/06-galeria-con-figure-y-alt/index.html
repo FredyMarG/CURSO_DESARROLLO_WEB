@@ -13,7 +13,7 @@
 <body class="academy-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">
     <main class="academy-practice">
         <header class="academy-practice-header">
-            <span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 06 · INTERMEDIA · INTERMEDIO</span>
+            <span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 06 · INTERMEDIO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la práctica"></nav>
             <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html">🧪 Lab 06</a> <a class="academy-pill-btn" href="../../../Intermedio/06-imagenes-y-figuras/index.html">🎯 Módulo 06</a></div>
             <h1>06. Galería con figure y alt accesible</h1>
@@ -30,7 +30,7 @@
                 <p><strong>Variante adicional:</strong> agrega una segunda figura comparando SVG frente a mapa de bits.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-06"
-                     data-expect='[{"label":"&lt;figure&gt; con &lt;figcaption&gt;","checks":["+figure &gt; figcaption"]},{"label":"&lt;img&gt; con alt descriptivo, width y height","checks":["figure &gt; img[src]:not([src=\"\"])[alt]:not([alt=\"\"])[width][height]"]},{"label":"imagen decorativa con alt=\"\"","checks":["img[src]:not([src=\"\"])[alt=\"\"]"]}]'>
+                     data-expect='[{"label":"&lt;figure&gt; con &lt;figcaption&gt;","checks":["+figure &gt; figcaption"]},{"label":"&lt;img&gt; con alt descriptivo, width y height","checks":["figure &gt; img[src]:not([src=\"\"])[alt]:not([alt=\"\"])[width]:not([width=\"\"]):not([width=\"0\"])[height]:not([height=\"\"]):not([height=\"0\"])"]},{"label":"imagen decorativa con alt=\"\"","checks":["img[src]:not([src=\"\"])[alt=\"\"]"]}]'>
                 <h2>Editor y comprobación</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;figure&gt;
     &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="Diagrama cliente-servidor HTTP" width="640" height="360"&gt;
