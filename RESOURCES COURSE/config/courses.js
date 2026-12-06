@@ -1592,6 +1592,18 @@ const guidedLessons = { git: [
             ],
             distractors: [['Buscar los nombres dentro del blob', 'Los nombres se registran en el árbol.'], ['Equiparar el índice al árbol de HEAD', 'El índice puede contener cambios preparados para otro snapshot.']]
         }
+    ], html: [
+        {
+            // Introducción: distingue el documento local, su publicación y la inspección del navegador.
+            title: 'Publica e inspecciona tu primera página local',
+            initial: 'Carpeta de práctica vacía; navegador y editor disponibles.',
+            steps: [
+                ['Crea el documento de entrada con un encabezado visible.', 'Guardar index.html con un h1', 'index.html guardado con un encabezado.', 'HTML estructura el contenido; el nombre index.html es una convención de entrada.'],
+                ['Comprueba el documento mediante un servidor local ya configurado.', 'Abrir la URL local del servidor', 'El navegador solicita index.html y muestra el encabezado.', 'HTTP permite solicitar recursos al servidor; abrir un archivo directamente no usa HTTP.'],
+                ['Identifica el encabezado sin modificar el archivo original.', 'Inspeccionar el h1 en DevTools', 'El panel de elementos muestra el nodo h1.', 'DevTools permite inspeccionar el DOM; los cambios temporales no se guardan automáticamente en el archivo.']
+            ],
+            distractors: [['Guardar únicamente estilos.css', 'CSS no sustituye el documento HTML de entrada.'], ['Cambiar el DOM y cerrar sin guardar el archivo', 'Los cambios temporales del inspector no modifican el archivo original.']]
+        }
     ] };
 // Resuelve las conexiones entre etapas a partir de los cursos realmente publicados.
 function stageDestination(id, stage) {

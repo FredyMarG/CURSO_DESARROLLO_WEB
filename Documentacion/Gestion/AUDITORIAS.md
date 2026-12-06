@@ -2142,3 +2142,8 @@ Rol: IA auditora y ejecutora. Base `8a7079c64e99bd5fdb6fc4626ce35b6fbf451733`. S
 ## 2026-12-06 — GIT-M01-GUIA-20261206
 
 Rol: IA auditora y ejecutora. Base `e6940b85987b0dc208db23a95348db5e4ef808cb`. Se separa personalización opcional, se evita cerrar Git Bash en caso de fallo, se explicita --get y se impide aprobar la huella global si falla su lectura. Se sincroniza docs-data.js. Ejecución real y CI pendientes.
+
+
+## HTML-PRACTICA-GUIADA-01 — Integración piloto
+
+Base `ce7aa9419a89254443a31ae4b2a92028f7a3fb72`. El motor universal AcademyGuidedLesson ya existe; se reutiliza sin modificar Git ni crear CSS. Se registra un escenario de tres decisiones para HTML 01 y se activa su contenedor. Pruebas de navegador, persistencia, ubicación visual y CI pendientes. No se declara homologación completa.
