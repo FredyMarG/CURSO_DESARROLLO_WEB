@@ -63,5 +63,15 @@ Prepara una tabla de guías con columnas de duración y dificultad, y con un enc
 
 **Evidencia de dominio.** Si para comprender una celda necesitas adivinar la fila o la columna, revisa las asociaciones de encabezados y el título de la tabla.
 
+## Hoja de referencia
+
+`caption` nombra la tabla, `thead` y `tbody` agrupan filas y `scope` relaciona un encabezado con filas o columnas.
+
+## Comprobación práctica
+
+Usa la tabla del laboratorio. Elige una celda de datos y predice qué dos encabezados deben anunciarse. Corrige una copia que use `td` para el nombre de columna y explica por qué se perdió la asociación.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - MDN — Conceptos básicos de las tablas HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Tables/Basics

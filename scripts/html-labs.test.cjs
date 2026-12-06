@@ -330,4 +330,46 @@ test('Prácticas locales HTML 01–15 en Chrome', { timeout: 90000 }, async (sui
             assert.ok((await ax()).some((node) => node.role.value === role && node.name?.value === name), path);
         }
     });
+    await suite.test('Soluciones publicadas 07–15 · Código literal bajo HTTP local', async () => {
+        const cases = [
+            ['Intermedio/07-lab-medios-locales-y-pistas-vtt', 'medios.html', 'video[controls] track, audio[controls], iframe[sandbox]', 3],
+            ['Intermedio/08-lab-tabla-comparativa-con-scope', 'tabla-cursos.html', 'thead th[scope=col], tbody th[scope=row], tfoot td', 6],
+            ['Intermedio/09-lab-encuesta-con-fieldset-y-datalist', 'encuesta.html', 'fieldset, input[type=radio], input[list], textarea', 6],
+            ['Intermedio/10-lab-inspeccion-get-post-y-restricciones', 'validacion.html', 'form[method=get] input[required]', 2],
+            ['Avanzado/11-lab-acordeon-dialog-y-popover-nativos', 'nativos.html', 'details[name=faq], #info[popover], #confirmar', 4],
+            ['Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles', 'accesible.html', 'a[href="#contenido"], main#contenido, input#consulta', 3],
+            ['Avanzado/13-lab-cabecera-seo-y-datos-estructurados', 'articulo-seo.html', 'link[rel=canonical], meta[property^="og:"], script[type="application/ld+json"]', 7],
+            ['Avanzado/14-lab-picture-srcset-y-prioridad-de-carga', 'rendimiento.html', 'picture > source, picture > img[fetchpriority=high], img[loading=lazy]', 3],
+            ['Avanzado/15-lab-auditoria-final-y-github-pages', 'sitio/index.html', 'main h1, main a[href="guias/guia.html"]', 2]
+        ];
+        for (const [directory, filename, selector, count] of cases) {
+            const base = '/HTML/Laboratorios/' + directory + '/';
+            await go(base + 'index.html');
+            // Lee el texto que el estudiante copia, con las entidades HTML ya decodificadas.
+            const snippets = await evaluate('[...document.querySelectorAll("details pre code")].map(code => code.textContent)');
+            assert.ok(snippets[0], directory);
+            pages.set(base + filename, /^<!doctype/i.test(snippets[0]) ? snippets[0] : document(snippets[0]));
+            if (filename === 'medios.html') pages.set(base + 'subtitulos.vtt', snippets[1]);
+            if (filename === 'sitio/index.html') {
+                pages.set(base + 'sitio/guias/guia.html', document('<main><h1>Guía</h1><a href="../index.html">Volver</a></main>'));
+            }
+            await go(base + filename);
+            assert.equal(await evaluate(`document.querySelectorAll(${JSON.stringify(selector)}).length`), count, directory);
+            if (filename === 'medios.html') {
+                assert.equal(await evaluate(`(async () => {
+                    const track = document.querySelector('track');
+                    if (!track.readyState) track.track.mode = 'hidden';
+                    for (let i = 0; track.readyState === 1 && i < 40; i++) await new Promise(resolve => setTimeout(resolve, 25));
+                    return track.readyState === 2 && track.track.cues.length;
+                })()`), 1);
+            }
+            if (filename === 'sitio/index.html') {
+                const guide = base + 'sitio/guias/guia.html';
+                assert.equal(await evaluate('document.querySelector("main a").pathname'), guide);
+                await go(guide);
+                assert.equal(await evaluate('document.querySelector("main a").pathname'), base + filename);
+                assert.ok(network.some((response) => response.url === origin + guide && response.status === 200));
+            }
+        }
+    });
 });

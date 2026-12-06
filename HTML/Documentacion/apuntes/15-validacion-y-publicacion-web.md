@@ -41,6 +41,16 @@ Toma una copia del integrador y modifica una ruta, un identificador y una etique
 
 **Evidencia de dominio.** Conserva para cada fallo el síntoma, la herramienta que lo detectó, la corrección y el resultado de la nueva prueba. Indica qué queda por verificar en el alojamiento público.
 
+## Hoja de referencia
+
+Valida la estructura HTML y la respuesta HTTP por separado. Una ruta puede ser sintácticamente válida y devolver 404 si el nombre o el prefijo son incorrectos.
+
+## Comprobación práctica
+
+Sirve el ejemplo bajo un prefijo y reproduce un 404 cambiando mayúsculas en una copia. Corrige el vínculo y registra los dos estados de Red. Si publicas, conserva la URL y el SHA del despliegue.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - GitHub Docs — Quickstart for GitHub Pages: https://docs.github.com/es/pages/quickstart
 - W3C Nu Html Checker: https://validator.w3.org/nu/

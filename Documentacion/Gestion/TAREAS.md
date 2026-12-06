@@ -938,7 +938,10 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Corregir las explicaciones, los ejemplos, el corrector y la solución de laboratorio de M07. Regenerar el visor offline.
 - [x] Incorporar soluciones reproducibles a Lab 08–15 en sus centros.
 - [x] Corregir los validadores de los ejercicios 08–15 y añadir un caso negativo dirigido para cada uno.
-- [ ] Confirmar sus resultados de navegador en el SHA publicado y revisar la cobertura completa de guías y presentaciones y la reproducción literal de las soluciones nuevas.
+- [x] Ejecutar en Chrome las variantes negativas 06–15 y comprobar la aceptación de los 15 solucionarios de ejercicios.
+- [x] Añadir hojas de referencia y comprobaciones prácticas a las guías 06–15, y regenerar su paquete offline.
+- [x] Copiar y servir por HTTP el código literal de las soluciones 07–15 dentro de la prueba de laboratorios.
+- [ ] Confirmar CI en el último SHA, terminar el contraste de cada guía y presentación con la matriz V1.0 y comprobar el ejemplo 06 con una fotografía elegida para la práctica.
 - [x] Añadir evidencia práctica obligatoria de figura y multimedia a Intermedio, y de preparación para Pages a Avanzado.
 - [x] Sincronizar el proyecto 02 con las restricciones pedidas en su guía, documentar modalidades y pruebas de los proyectos 02 y 03 y corregir los descriptores de ancho en 03 y 04.
 - [ ] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas y sus resultados observables.

@@ -48,5 +48,13 @@ Usa el mismo SVG como diagrama informativo en una explicación y como repetició
 
 **Evidencia de dominio.** Lee el texto con las imágenes desactivadas. En el caso informativo debe seguir disponible la idea principal. En el decorativo evita que se anuncie información repetida.
 
+## Hoja de referencia
+
+`figure` agrupa la imagen y su pie. `alt` sustituye la información de la imagen cuando falta el recurso o se usa un lector de pantalla. `width` y `height` reservan espacio según la proporción declarada.
+
+## Comprobación práctica
+
+Retira temporalmente las dimensiones en una copia y compara el espacio antes de que cargue la imagen. Restaura la proporción con enteros positivos y explica cuándo corresponde `alt=""`. Contrasta tu respuesta con la solución del ejercicio 06.
+
 ## Referencias oficiales
 - MDN — Imágenes en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML

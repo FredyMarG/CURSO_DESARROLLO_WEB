@@ -48,6 +48,14 @@ Abre una página de prueba con dos tamaños de la misma imagen en `srcset`. Desa
 
 **Evidencia de dominio.** Relaciona la elección con el tamaño previsto de presentación, la densidad de píxeles y las opciones del navegador. Justifica por qué reservar dimensiones y cuándo aplazar una imagen secundaria.
 
+## Hoja de referencia
+
+`srcset` describe los candidatos, `sizes` indica el espacio previsto y `picture` permite cambiar la fuente por condiciones. La selección también depende de la densidad de píxeles y las decisiones del navegador.
+
+## Comprobación práctica
+
+Compara las solicitudes del laboratorio con caché desactivada. Cambia la densidad manteniendo el mismo ancho de vista y explica qué recurso se solicita. Revisita la página y comprueba cuándo se carga la imagen que queda fuera del área visible.
+
 ## Referencias oficiales
 - MDN — Imágenes adaptables: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images
 

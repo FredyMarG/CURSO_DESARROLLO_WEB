@@ -63,6 +63,16 @@ Diseña dos ayudas para un formulario. Usa `details` para ampliar una explicaci�
 
 **Evidencia de dominio.** Compara qué ocurre con el contenido vecino, el foco y la tecla Esc en ambos controles. Justifica qué patrón conviene en cada caso.
 
+## Hoja de referencia
+
+`details` revela contenido en el flujo, `popover` aparece en la capa superior y `dialog` modal impide interactuar con el resto de la página mientras está abierto.
+
+## Comprobación práctica
+
+Recorre el ejemplo del laboratorio sin ratón. Anota el foco al abrir y cerrar el diálogo. Elige un patrón para preguntas frecuentes y otro para confirmar una inscripción y justifica la decisión.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - MDN — Popover API: https://developer.mozilla.org/es/docs/Web/API/Popover_API
 - MDN — `<details>` y `<dialog>`: https://developer.mozilla.org/es/docs/Web/HTML/Element/details

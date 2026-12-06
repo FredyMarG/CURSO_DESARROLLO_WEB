@@ -52,6 +52,16 @@ Abre el ejemplo de reproducción del proyecto integrador desde un servidor local
 
 **Evidencia de dominio.** Identifica por separado la carga del vídeo y la de la pista. Explica por qué una ruta de subtítulos incorrecta puede afectar a la accesibilidad aunque la reproducción continúe.
 
+## Hoja de referencia
+
+`source` identifica el archivo del medio, `track` enlaza texto sincronizado y `details` permite consultar la transcripción independientemente de la reproducción.
+
+## Comprobación práctica
+
+Activa la pista en la página servida por HTTP, cambia su nombre en una copia y observa qué sigue funcionando. Justifica la diferencia entre un error de ruta y un bloqueo de origen en un marco aislado.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - WHATWG — Elementos multimedia y pistas: https://html.spec.whatwg.org/multipage/media.html
 - MDN — Contenido de vídeo y audio: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Video_and_audio_content

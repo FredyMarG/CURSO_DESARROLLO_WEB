@@ -50,5 +50,15 @@ Prueba un formulario GET con un dato ficticio. Envía primero el campo obligator
 
 **Evidencia de dominio.** Registra cuándo aparece una solicitud en Red. Explica por qué el destino debe comprobar los datos aunque la interfaz ya aplique restricciones.
 
+## Hoja de referencia
+
+`method` determina dónde viajan los datos, `enctype` define cómo se codifican y las restricciones HTML intervienen antes de un envío ordinario.
+
+## Comprobación práctica
+
+Ejecuta los casos válidos e inválidos del laboratorio. Presenta el campo rechazado y la causa. Compara la consulta GET con el cuerpo POST usando datos ficticios en HTTP local.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - MDN — Validación de formularios del lado del cliente: https://developer.mozilla.org/es/docs/Learn/Forms/Form_validation

@@ -52,5 +52,15 @@ Diseña una URL preferida para dos direcciones que muestran la misma guía: una 
 
 **Evidencia de dominio.** Explica qué se comunica al navegador, al buscador y a la plataforma donde se comparte el enlace. Los datos estructurados ayudan a describir la página. La aparición de resultados enriquecidos depende también del buscador y sus criterios.
 
+## Hoja de referencia
+
+`title` identifica el documento, `canonical` indica la URL preferida y Open Graph aporta datos a las vistas previas al compartir. JSON-LD describe entidades mediante datos estructurados.
+
+## Comprobación práctica
+
+Cambia el titular visible de la solución sin actualizar el JSON-LD. Describe la inconsistencia y corrígela. Verifica el JSON y comprueba que `canonical` y `og:url` coincidan para tu página de prueba.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - MDN — Metadatos en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/The_head_metadata_in_HTML

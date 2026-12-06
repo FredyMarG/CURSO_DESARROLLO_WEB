@@ -44,6 +44,16 @@ En una copia de un formulario sustituye un botón nativo por un `div role="butto
 
 **Evidencia de dominio.** Describe qué semántica comunica el rol y cuáles acciones faltan. Restituye el botón y verifica de nuevo. ARIA comunica información de accesibilidad y por sí misma no implementa el comportamiento del botón.
 
+## Hoja de referencia
+
+Prueba nombre accesible y foco por separado. Un control puede aparecer en el árbol accesible y seguir siendo difícil de encontrar por teclado si el indicador de foco es imperceptible.
+
+## Comprobación práctica
+
+Inspecciona el campo del laboratorio, activa el enlace de salto con Enter y registra el orden de foco. Comprueba los anuncios con lector real cuando esté disponible y conserva esa evidencia aparte del árbol de accesibilidad.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - W3C WAI — WCAG Overview: https://www.w3.org/WAI/standards-guidelines/wcag/
 - MDN — Accesibilidad ARIA: https://developer.mozilla.org/es/docs/Learn/Accessibility/WAI-ARIA_basics

@@ -64,5 +64,15 @@ Crea una encuesta con dos opciones excluyentes y una pregunta de respuesta abier
 
 **Evidencia de dominio.** Verifica que cada etiqueta activa su control, que las opciones se excluyen y que cada respuesta tiene un nombre para el envío.
 
+## Hoja de referencia
+
+`id` identifica el control para su etiqueta, `name` nombra el dato enviado y `fieldset` reúne controles bajo una misma leyenda.
+
+## Comprobación práctica
+
+Cambia el `id` de un campo sin actualizar la etiqueta y prueba el clic. Corrige la relación y luego cambia `name`. Compara el foco y la consulta GET de la encuesta.
+
+Contrasta el resultado con la solución separada del laboratorio o ejercicio vinculado arriba.
+
 ## Referencias oficiales
 - MDN — Tu primer formulario: https://developer.mozilla.org/es/docs/Learn/Forms/Your_first_form
