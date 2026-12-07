@@ -45,7 +45,7 @@
   &lt;/label&gt;
   &lt;button type="submit"&gt;Enviar datos ficticios&lt;/button&gt;
 &lt;/form&gt;</code></pre>
-                    <p>Prueba ana con 20 y observa la consulta usuario=ana&amp;edad=20. Repite con aB o 13 y comprueba que el navegador bloquea el envío. Al cambiar a POST, inspecciona el cuerpo de la solicitud aunque el servidor estático rechace el método.</p>
+                    <p>Prueba ana con 20 y observa la consulta usuario=ana&amp;edad=20. Registra también usuario vacío, ab, aB1, edad 13, edad 100 y edad 20.5, manteniendo válido el otro campo en cada intento. Espera respectivamente required, minlength, pattern, min, max y step (el paso predeterminado de number es 1). Escribe los valores manualmente y anota el resultado observado. Repite con aB o 13 y comprueba que el navegador bloquea el envío. Al cambiar a POST, inspecciona el cuerpo de la solicitud aunque el servidor estático rechace el método.</p>
                 </details>
             </article>
         </div>
