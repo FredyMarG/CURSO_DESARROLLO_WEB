@@ -862,3 +862,8 @@ Avance de homologación: Node 17/17 y JS 3/57 presentaciones migradas en código
 ## HTML 07 — evidencia multimedia
 
 Publicadas correcciones de presentación, ejercicio y laboratorio en `9625979`, `443f8b5` y `0884956`. Pendiente CI final y validación práctica y humana; no se certifica el módulo.
+
+
+## HTML Intermedio — transferencia y validación (2026-12-07)
+
+Publicadas mejoras 08–10 hasta `15b55c3`. Pendientes contraste acumulativo, CI/Pages del SHA final y evidencia humana. No se certifica Intermedio.
