@@ -100,7 +100,12 @@
             <div class="glass-card"><p><strong>Resolución:</strong> srcset con 600w y 1200w describe anchos intrínsecos reales. sizes comunica el ancho previsto en CSS, no lo impone. Si el espacio es 600 px y DPR es 2, el navegador puede elegir 1200w. No mezcles descriptores w y x.</p><p><strong>Dirección de arte:</strong> picture permite cambiar composición con media o formato con type. El img final aporta alternativa, dimensiones y recurso de respaldo. Los SVG de composiciones distintas no prueban ahorro por resolución.</p><p><strong>Métricas:</strong> LCP mide cuándo se presenta el mayor elemento de contenido elegible; CLS cuantifica desplazamientos inesperados. Reservar dimensiones reduce cambios de layout; diferir una imagen principal puede empeorar LCP.</p><p><strong>Diagnóstico:</strong> inspecciona currentSrc y Red. Compara tres cargas por variante con igual viewport, DPR, red y caché; registra mediana de LCP, CLS y bytes. Si no mejora, conserva la alternativa más adecuada según evidencia.</p><p>Para aislar la selección de resolución, cambia solo la densidad del dispositivo y registra currentSrc, bytes y duración con caché desactivada. Compara también una imagen secundaria alejada con y sin lazy; la distancia de anticipación depende del navegador.</p></div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+        <section class="slide" data-slide="6" data-title="Interpretar una comparación de rendimiento">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EJEMPLOS EXPLICADOS</span><h2 class="slide-title">Interpretar una comparación de rendimiento</h2></div>
+            <div class="glass-card"><p>Ejemplo hipotético, no medición del curso: una página A tiene LCP de 3,2 s, CLS de 0,18 y 900 kB transferidos; B tiene LCP de 2,1 s, CLS de 0,04 y 450 kB. En esas condiciones B mejora los tres indicadores, pero no demuestra por sí sola una mejora para todos los usuarios.</p><p>LCP mide cuándo aparece el mayor contenido visible relevante; CLS cuantifica desplazamientos inesperados; los bytes transferidos reflejan el coste de descarga. INP evalúa la respuesta a interacciones y requiere interacciones representativas.</p><p>Compara ambas versiones con el mismo viewport, red y caché. Registra currentSrc, tamaño de recursos y medianas de tres ejecuciones. Reserva dimensiones de imágenes y evita carga diferida en la imagen principal si es candidata a LCP. No atribuyas una mejora a un cambio sin controlar las demás variables.</p></div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Imágenes responsivas con srcset y carga diferida</h2></div>
             <div class="glass-card">
                 <p>Compara la estructura de ambas imágenes en la vista previa. Para medir, usa una copia local servida por HTTP con recursos distintos y la imagen secundaria realmente fuera de pantalla. Mantén viewport, red y caché constantes; repite tres veces cada variante y registra mediana de LCP, bytes transferidos y CLS. No deduzcas una mejora de usar atributos ni de reutilizar el mismo SVG.</p>
@@ -133,7 +138,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -176,7 +181,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="8" data-title="Resumen y último módulo">
+        <section class="slide" data-slide="9" data-title="Resumen y último módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 14</h2></div>
             <div class="glass-card">
                 <p>Adapta imágenes con <code>picture</code>/<code>srcset</code> y prioriza la carga inicial. Comprueba el recurso elegido mediante currentSrc, mide LCP y CLS, y compara el coste de red antes y después. <a class="nav-btn" href="../15-validacion-y-publicacion-web/index.html">Continuar al Módulo 15: Validación y publicación web →</a></p>
