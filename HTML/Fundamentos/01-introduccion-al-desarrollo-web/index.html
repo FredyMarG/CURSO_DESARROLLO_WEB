@@ -160,7 +160,12 @@ esquema       dominio                 ruta            consulta     ancla</code><
         </section>
 
         <!-- Mini laboratorio integrado: el motor compartido actualiza una vista aislada sin ejecutar JavaScript del estudiante. -->
-        <section class="slide" data-slide="7" data-title="Mini laboratorio: primera página" data-lab="true">
+        <section class="slide" data-slide="7" data-title="De la URL a la página visible">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PROFUNDIZACIÓN</span><h2 class="slide-title">De la URL a la página visible</h2></div>
+            <div class="glass-card"><ol><li>El navegador interpreta la URL y obtiene la dirección del servidor mediante DNS si la necesita.</li><li>Establece la conexión y, para HTTPS, negocia TLS y verifica el certificado.</li><li>Envía una petición HTTP, por ejemplo GET /index.html.</li><li>El servidor responde con estado, cabeceras y contenido. 200 indica éxito; 404 indica recurso no encontrado; 500 indica error interno.</li><li>El navegador analiza HTML, construye el DOM y solicita recursos adicionales como imágenes y hojas de estilo.</li></ol><p>Abre DevTools, pestaña Red, recarga una página local y localiza el documento principal. Compara URL, método, estado y tipo de contenido. Una página abierta mediante file no realiza necesariamente una petición HTTP.</p></div>
+        </section>
+
+        <section class="slide" data-slide="8" data-title="Mini laboratorio: primera página" data-lab="true">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
                 <h2 class="slide-title">Laboratorio: construye tu primera página</h2>
@@ -198,7 +203,7 @@ esquema       dominio                 ruta            consulta     ancla</code><
         </section>
 
         <!-- Autoevaluación declarativa: reutiliza el controlador de preguntas, puntuación y reinicio del curso Git. -->
-        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo 01">
+        <section class="slide" data-slide="9" data-title="Autoevaluación del módulo 01">
             <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -241,7 +246,7 @@ esquema       dominio                 ruta            consulta     ancla</code><
             </div>
         </section>
 
-        <section class="slide" data-slide="9" data-title="Resumen y hoja de trucos">
+        <section class="slide" data-slide="10" data-title="Resumen y hoja de trucos">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
                 <h2 class="slide-title">Resumen y siguiente paso</h2>
