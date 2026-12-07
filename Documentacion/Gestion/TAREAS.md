@@ -1008,3 +1008,10 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Rectificar el inventario de teoría visible a 76 láminas y añadir una prueba sobre los controles del carrusel que usa el estudiante.
 - [x] Confirmar CI Windows y Ubuntu, Chrome y Pages sobre el mismo SHA técnico publicado, `7a1a982d`. [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923286) · [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923100).
 - [ ] Registrar evidencia humana de Narrador o NVDA, inspección visual y reproducción personal de prácticas.
+
+## HTML-PRESENTACIONES-AMPLIACION-20261207
+
+- [x] Segunda ampliación de los 15 módulos e inventario estático de 136 secciones consecutivas.
+- [x] Actualizar expectativa de pruebas de navegación.
+- [ ] Confirmar CI y Pages del SHA final.
+- [ ] Validar manualmente presentación, teclado, lector de pantalla y prácticas aplicables.
