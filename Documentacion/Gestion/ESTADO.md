@@ -880,3 +880,5 @@ Cinco guías sincronizadas y contrastadas, presentaciones y laboratorios corregi
 ## HTML-CIERRE-TECNICO-20261207
 
 IA técnica y auditora. Línea base `71a1ece` con Chrome fallido en M14. En `main` se incorpora la corrección remota de M14 y se corrige la duplicación equivalente de M15. Inventario confirmado de 41, 40 y 40 diapositivas por nivel. Las comprobaciones estructurales de HTML, los laboratorios y la accesibilidad automatizada pasan en Windows. Evidencia, advertencias y comprobaciones pendientes en [AUDITORIAS.md](AUDITORIAS.md#html-cierre-tecnico-20261207).
+
+La versión técnica `7a1a982d2d613ad34b6c078bbd3b663d51b39978` superó CI Windows y Ubuntu, Chrome e infraestructura. Pages desplegó el mismo SHA y se contrastaron ocho archivos públicos por hash. Quedan las comprobaciones humanas indicadas en la auditoría. [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923286) · [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923100).
