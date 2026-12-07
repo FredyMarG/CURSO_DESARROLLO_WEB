@@ -2247,3 +2247,7 @@ IA ejecutora y auditora. Presentaciones 11–15 corregidas; cinco guías contras
 ## HTML-PRESENTACIONES-20261207
 
 Contraste de las 15 presentaciones: 41 diapositivas de Fundamentos conservadas, con correcciones de precisión en 02, 04 y 05; 40 de Intermedio y 40 de Avanzado tras añadir diez diapositivas de profundización. Base de contenido 3ee34f1672334e6365425a542310dd97369a3791. Prueba de navegador ampliada en 49e4796d604522a58364f684f8a83b1c5167e819 para comprobar cantidad, numeración y recorrido bidireccional de las 121 diapositivas. Pendiente ejecución CI/Pages del SHA final y validación humana; no se declara certificación.
+
+## HTML-14-REGRESION-20261207
+
+CI 47872597789 falló en Chrome por cantidad de diapositivas de M14; Windows, Ubuntu e infraestructura aprobados, Pages 47872597737 aprobado. Inspección del archivo en 71a1ece: nueve secciones, dos profundizaciones redundantes y numeración 8 duplicada. En 1f62b120 se consolidan las explicaciones conservando el experimento de densidad, caché, bytes y carga diferida; comprobación estática de ocho secciones numeradas 1–8. Se conserva la prueba estricta de navegación. Pendientes CI/Pages del SHA final y validación humana; no se certifica cierre.
