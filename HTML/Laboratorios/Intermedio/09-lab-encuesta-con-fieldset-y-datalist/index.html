@@ -35,7 +35,7 @@
                     <li><strong>Transferencia:</strong> compara un campo <code>disabled</code> frente a otro <code>readonly</code> al enviar por <code>GET</code>.</li>
                 </ul>
                 <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>label for="id"</code> amplía el área clicable y permite a lectores de pantalla anunciar el propósito exacto de cada campo.</p>
-                    <pre class="code-block"><code>&lt;form method="get"&gt;
+                    <pre class="code-block"><code>&lt;form method="get" action="recibido.html"&gt;
   &lt;fieldset&gt;
     &lt;legend&gt;Contacto&lt;/legend&gt;
     &lt;label&gt;Nombre &lt;input name="nombre" type="text"&gt;&lt;/label&gt;
@@ -51,9 +51,11 @@
     &lt;label&gt;Curso &lt;select name="curso"&gt;&lt;optgroup label="Frontend"&gt;&lt;option&gt;HTML&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;&lt;/label&gt;
     &lt;label&gt;Comentario &lt;textarea name="comentario"&gt;&lt;/textarea&gt;&lt;/label&gt;
   &lt;/fieldset&gt;
+  &lt;label&gt;Código fijo &lt;input name="codigo" value="demo" readonly&gt;&lt;/label&gt;
+  &lt;label&gt;Campo inactivo &lt;input name="inactivo" value="omitido" disabled&gt;&lt;/label&gt;
   &lt;button type="submit"&gt;Enviar datos ficticios&lt;/button&gt;
 &lt;/form&gt;</code></pre>
-                    <p>Las etiquetas envuelven sus controles. Al pulsar las etiquetas de radio y casilla cambia la selección. Tab entra al grupo de opciones y las flechas cambian el turno. En la consulta aparece un solo valor de turno.</p>
+                    <p>Las etiquetas envuelven sus controles. Al pulsar las etiquetas de radio y casilla cambia la selección. Tab entra al grupo de opciones y las flechas cambian el turno. Crea recibido.html junto al formulario con un encabezado de confirmación y sirve ambos por HTTP local. Usa datos ficticios. En la consulta aparece codigo=demo, no aparece inactivo y solo aparece turno si seleccionaste una opción. La página estática no almacena datos.</p>
                 </details>
             </article>
         </div>
