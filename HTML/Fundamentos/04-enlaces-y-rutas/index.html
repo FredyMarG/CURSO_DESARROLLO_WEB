@@ -127,7 +127,18 @@
         </section>
 
         <!-- Mini laboratorio integrado: editor y vista previa aislada del motor compartido. -->
-        <section class="slide" data-slide="6" data-title="Navega dentro de una página" data-lab="true">
+        <section class="slide" data-slide="6" data-title="Resolver rutas paso a paso">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PROFUNDIZACIÓN</span><h2 class="slide-title">Resolver rutas paso a paso</h2></div>
+            <div class="glass-card"><pre class="code-block"><code>sitio/
+  index.html
+  contacto.html
+  guias/
+    html.html
+    ejemplos/
+      listas.html</code></pre><p>Desde listas.html, ../html.html sube a guias; ../../contacto.html sube dos niveles. Desde index.html, guias/ejemplos/listas.html desciende dos niveles. Un enlace que empieza por / se resuelve desde la raíz del origen, no desde la carpeta del proyecto.</p><p>Para enlazar una sección de otra página usa ../../contacto.html#horario, si esa página contiene id="horario". El texto del enlace debe describir el destino. Usa un botón para acciones, no un enlace vacío.</p><p>Practica creando estos cuatro archivos y enlazándolos en ambos sentidos. Comprueba la URL resultante y restaura cualquier ruta que produzca 404.</p></div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Navega dentro de una página" data-lab="true">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
                 <h2 class="slide-title">Navega dentro de una página</h2>
@@ -164,7 +175,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -207,7 +218,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
+        <section class="slide" data-slide="9" data-title="Resumen y siguiente módulo">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
                 <h2 class="slide-title">Resumen del Módulo 04</h2>
