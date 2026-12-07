@@ -857,3 +857,8 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 ## 2026-12-03 · Homologación JavaScript y Node.js
 
 Avance de homologación: Node 17/17 y JS 3/57 presentaciones migradas en código; índices nuevos publicados; lector Node compartido, paquete offline JS con 68 apuntes. Contrato registrado en INFRAESTRUCTURA_UNIVERSAL.md. Pendiente lector JS, módulos restantes, prácticas y proyectos, rutas y pruebas, retiro de duplicados y validación visual. No se modifica el estándar V1.0.
+
+
+## HTML 07 — evidencia multimedia
+
+Publicadas correcciones de presentación, ejercicio y laboratorio en `9625979`, `443f8b5` y `0884956`. Pendiente CI final y validación práctica y humana; no se certifica el módulo.
