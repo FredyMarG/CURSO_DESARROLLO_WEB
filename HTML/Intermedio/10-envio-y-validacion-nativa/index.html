@@ -67,7 +67,7 @@
                     <thead><tr><th>Método</th><th>Dónde viajan los datos</th><th>Uso correcto</th></tr></thead>
                     <tbody>
                         <tr><td><code>GET</code></td><td>En la URL (<code>?q=html</code>)</td><td>Búsquedas, filtros y consultas repetibles</td></tr>
-                        <tr><td><code>POST</code></td><td>En el cuerpo de la petición HTTP</td><td>Registros, datos sensibles o subida de archivos (<code>enctype="multipart/form-data"</code>)</td></tr>
+                        <tr><td><code>POST</code></td><td>En el cuerpo de la petición HTTP</td><td>Registros o subida de archivos; para datos sensibles se requiere además HTTPS y tratamiento seguro (<code>enctype="multipart/form-data"</code>)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -93,7 +93,21 @@
         <section class="slide" data-slide="5" data-title="Cierre de Intermedio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Validación nativa sin JavaScript</h2></div>
             <div class="glass-card">
-                <p>Prueba las restricciones nativas del navegador enviando el formulario vacío o con valores fuera de rango.</p>
+                <p>La vista previa aislada permite inspeccionar los controles, pero restringe el envío. Copia el formulario a un archivo local, crea recibido.html junto a él, cambia action a recibido.html y method a get y abre ambos por HTTP local. Usa datos ficticios.</p>
+                <table class="compare-table">
+                    <caption>Matriz de pruebas de validación nativa</caption>
+                    <thead><tr><th scope="col">Código</th><th scope="col">Cupo</th><th scope="col">Resultado esperado</th></tr></thead>
+                    <tbody>
+                        <tr><td>Vacío</td><td>2</td><td>required</td></tr>
+                        <tr><td>AB</td><td>2</td><td>minlength</td></tr>
+                        <tr><td>AB-1</td><td>2</td><td>pattern</td></tr>
+                        <tr><td>AB12</td><td>0</td><td>min</td></tr>
+                        <tr><td>AB12</td><td>31</td><td>max</td></tr>
+                        <tr><td>AB12</td><td>1.5</td><td>step</td></tr>
+                        <tr><td>AB12</td><td>2</td><td>GET permitido; consulta visible</td></tr>
+                    </tbody>
+                </table>
+                <p>Escribe los valores manualmente, registra el resultado observado y compara con la matriz. maxlength puede impedir introducir caracteres adicionales. POST requiere un receptor que acepte el método; no implica cifrado ni almacenamiento.</p>
                 <div class="lab-panel">
                     <div class="lab-split">
                         <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML de validación nativa" spellcheck="false">&lt;form action="#enviado" method="post"&gt;
