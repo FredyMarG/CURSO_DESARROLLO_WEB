@@ -44,11 +44,19 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         // Comprueba el color aplicado a un control visible, además del token del tema.
         check(`${label}: barra de progreso naranja`,
             browser().getComputedStyle(page().getElementById('progressBar')).backgroundImage.includes('rgb(249, 115, 22)'));
-        // Verifica que el motor avance y vuelva a la primera diapositiva.
-        page().getElementById('btnNext').click();
-        check(`${label}: avanza a la segunda diapositiva`, page().querySelector('.slide.active')?.dataset.slide === '2');
-        page().getElementById('btnPrev').click();
-        check(`${label}: vuelve a la primera diapositiva`, page().querySelector('.slide.active')?.dataset.slide === '1');
+        // Recorre todas las diapositivas, incluidas las ampliaciones pedagógicas.
+        const slides = [...page().querySelectorAll('.slide[data-slide]')];
+        const expected = route.includes('/01-introduccion-al-desarrollo-web/') ? 9 : 8;
+        check(`${label}: cantidad de diapositivas`, slides.length === expected);
+        check(`${label}: numeración consecutiva`, slides.every((slide, index) => Number(slide.dataset.slide) === index + 1));
+        for (let index = 1; index < slides.length; index++) {
+            page().getElementById('btnNext').click();
+            check(`${label}: avanza a diapositiva ${index + 1}`, page().querySelector('.slide.active') === slides[index]);
+        }
+        for (let index = slides.length - 2; index >= 0; index--) {
+            page().getElementById('btnPrev').click();
+            check(`${label}: regresa a diapositiva ${index + 1}`, page().querySelector('.slide.active') === slides[index]);
+        }
         await checkWidths(label);
     }
 
