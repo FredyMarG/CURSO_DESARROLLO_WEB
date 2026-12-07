@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -90,7 +90,12 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="5" data-title="Cierre de Intermedio" data-lab="true">
+        <section class="slide" data-slide="5" data-title="Restricciones y diagnóstico del envío">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PROFUNDIZACIÓN</span><h2 class="slide-title">Restricciones y diagnóstico del envío</h2></div>
+            <div class="glass-card"><p><strong>Codificación:</strong> POST usa normalmente application/x-www-form-urlencoded; multipart/form-data permite enviar archivos. POST no cifra información: HTTPS protege el transporte. GET coloca datos en la consulta y no debe usarse para acciones que cambian estado.</p><p><strong>Restricciones:</strong> required exige valor según el tipo; minlength y maxlength limitan longitud en controles compatibles; pattern exige coincidencia completa del valor no vacío; min, max y step limitan cantidades o fechas compatibles.</p><p><strong>Prueba:</strong> para el código anterior ensaya vacío, AB, ab12 y AB12; para cantidad ensaya 0, 51, 1.5 y 2. Mantén los demás campos válidos y registra si el navegador bloquea el envío. novalidate omite la validación interactiva del formulario, no convierte los datos en seguros.</p></div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Cierre de Intermedio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Validación nativa sin JavaScript</h2></div>
             <div class="glass-card">
                 <p>La vista previa aislada permite inspeccionar los controles, pero restringe el envío. Copia el formulario a un archivo local, crea recibido.html junto a él, cambia action a recibido.html y method a get y abre ambos por HTTP local. Usa datos ficticios.</p>
@@ -137,7 +142,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -180,7 +185,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y paso a Avanzado">
+        <section class="slide" data-slide="8" data-title="Resumen y paso a Avanzado">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 10</h2></div>
             <div class="glass-card">
                 <p>Has completado el nivel Intermedio. <a class="nav-btn" href="../../Avanzado/11-interaccion-nativa/index.html">Continuar al Nivel Avanzado — Módulo 11 →</a></p>
