@@ -98,7 +98,18 @@
             <div class="glass-card"><p><strong>Contenedor y códec:</strong> MP4 es un contenedor; el navegador también debe admitir la codificación interna. source permite ofrecer alternativas reales del mismo contenido y type ayuda a seleccionar una fuente compatible.</p><p><strong>Accesibilidad:</strong> captions incluye diálogo y sonidos relevantes; subtitles suele representar diálogo o traducción. Para audio sin vídeo, proporciona una transcripción descriptiva. Para información visual esencial, ofrece descripción equivalente según el contenido.</p><p><strong>Prueba:</strong> sirve los archivos por HTTP local, reproduce audio y vídeo, selecciona la pista y verifica sus intervalos. Si falla, distingue ruta, formato, política de reproducción y selección de pista. No inventes diálogo para medios sin voz.</p></div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+        <section class="slide" data-slide="6" data-title="Construir un reproductor completo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EJEMPLOS EXPLICADOS</span><h2 class="slide-title">Construir un reproductor completo</h2></div>
+            <div class="glass-card"><pre class="code-block"><code>&lt;video controls preload="metadata"&gt;
+  &lt;source src="../../Recursos/Media/flores.mp4" type="video/mp4"&gt;
+  &lt;track src="../../Recursos/Media/flores-es.vtt" kind="subtitles" srclang="es" label="Español"&gt;
+  Tu navegador no admite vídeo HTML.
+&lt;/video&gt;
+&lt;audio controls src="../../Recursos/Media/dos-tonos.wav"&gt;&lt;/audio&gt;
+&lt;p&gt;Audio de demostración: dos tonos.&lt;/p&gt;</code></pre><p>video y audio crean reproductores; source ofrece una fuente y track añade texto sincronizado. El texto interno es respaldo para navegadores sin soporte del elemento, no un mensaje garantizado ante cualquier error de descarga. Ofrece también un enlace al archivo si procede.</p><p>Prueba desde HTTP local. Cambia temporalmente la ruta del vídeo y comprueba Red; restaura la ruta y selecciona la pista. No uses autoplay como requisito de funcionamiento.</p></div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Reproductor multimedia y marco aislado</h2></div>
             <div class="glass-card">
                 <p>Prueba el reproductor, el enlace de descarga y el <code>&lt;iframe&gt;</code> con <code>sandbox=""</code>.</p>
@@ -127,7 +138,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -206,7 +217,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
+        <section class="slide" data-slide="9" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 07</h2></div>
             <div class="glass-card">
                 <p>El medio necesita controles accesibles y alternativas según su contenido: transcripción para audio, subtítulos descriptivos para vídeo con sonido y audiodescripción cuando la información visual esencial no se comunica en el audio. La descarga es una opción adicional. <a class="nav-btn" href="../08-tablas-de-datos/index.html">Continuar al Módulo 08 →</a></p>
