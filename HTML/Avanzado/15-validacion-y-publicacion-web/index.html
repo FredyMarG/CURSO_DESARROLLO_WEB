@@ -88,12 +88,17 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="5" data-title="Diagnóstico y evidencia de publicación">
+        <section class="slide" data-slide="5" data-title="Diagnóstico de publicación y evidencia">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PROFUNDIZACIÓN</span><h2 class="slide-title">Diagnóstico de publicación y evidencia</h2></div>
+            <div class="glass-card"><p><strong>Validez y funcionamiento:</strong> el validador detecta anidamiento inválido e identificadores duplicados; no demuestra que los enlaces funcionen. Red permite detectar 404 y Consola ayuda a identificar errores de ejecución.</p><p><strong>Ejemplo:</strong> desde https://usuario.github.io/repo/guias/guia.html, ../index.html apunta a la portada del repositorio; /index.html apunta a la raíz del dominio. Si Flores.jpg no coincide con flores.jpg, puede fallar en Linux aunque funcione en Windows.</p><p><strong>Procedimiento:</strong> prueba bajo un prefijo HTTP local, revisa el destino exacto y corrige una copia. En Git Bash usa git status y git rev-parse HEAD para registrar el estado y la versión. Comprueba el SHA desplegado y la URL pública tras publicar.</p><p><strong>Cierre:</strong> conserva informe de validación, estados HTTP, recorrido de teclado, resultados de lector real y evidencia del despliegue si corresponde. No declares publicado un sitio probado solo en local ni certificado por un análisis automático.</p></div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Diagnóstico y evidencia de publicación">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · PROFUNDIZACIÓN</span><h2 class="slide-title">Diagnóstico y evidencia de publicación</h2></div>
             <div class="glass-card"><p><strong>Antes de publicar:</strong> valida HTML con Nu Checker y revisa identificadores únicos, semántica, enlaces y recursos. Una ruta sintácticamente válida puede devolver 404. Sirve una copia bajo un prefijo HTTP local para reproducir la estructura del alojamiento.</p><p><strong>Caso real:</strong> si el sitio está en usuario.github.io/repo/, una ruta /imagenes/foto.jpg omite repo. Desde index.html usa imagenes/foto.jpg; desde una subcarpeta usa ../imagenes/foto.jpg. Comprueba mayúsculas y extensiones en Red.</p><p><strong>Despliegue:</strong> usa un repositorio de prácticas autorizado; verifica la fuente configurada en Pages y el resultado de Actions. En Git Bash, git status y git rev-parse HEAD identifican el estado y versión local. Contrasta con el SHA desplegado.</p><p><strong>Después:</strong> abre la URL HTTPS, recorre páginas y recursos, revisa consola, teclado y móvil. Registra URL, SHA, fallo, corrección y nueva prueba. Un despliegue exitoso no demuestra por sí solo que todas las rutas funcionen ni certifica accesibilidad.</p></div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Cierre del curso HTML5" data-lab="true">
+        <section class="slide" data-slide="7" data-title="Cierre del curso HTML5" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Auditoría previa y Proyecto Integrador Final</h2></div>
             <div class="glass-card">
                 <p>Verifica un documento mínimo conforme antes de publicar: <code>&lt;!doctype html&gt;</code>, <code>lang="es"</code>, rutas relativas y un único <code>&lt;main&gt;</code>.</p>
@@ -132,7 +137,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
