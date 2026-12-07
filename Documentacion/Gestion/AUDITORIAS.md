@@ -2233,3 +2233,8 @@ IA ejecutora y auditora. Presentaciones 08/09 (`c322008`, `43dca22`), laboratori
 ## HTML-INTERMEDIO-EVALUACION-PROYECTO
 
 IA ejecutora y auditora. `044946b`: evaluación acumulativa ampliada de siete a nueve preguntas, diagnóstico headers/id y step, conservadas dos evidencias obligatorias. `d1545d6`: guía del proyecto 02 mapea evidencias a los cuatro criterios existentes sin alterar pesos. Contraste estático realizado; CI, ejecución práctica y lector de pantalla pendientes.
+
+
+## HTML-INTERMEDIO-CI-20261207
+
+CI 47798746773 y Pages 47798746999 aprobados sobre `29ab3ee447d043a565ddfc72584b0fbcc67ae87c`. Corregida la regresión de la prueba acumulativa de nueve preguntas sin retirar evidencias obligatorias. Contraste estático de ejercicios 06, 08 y 09 completado. Intermedio supera validación automatizada; quedan reproducción y transferencia manuales y recorrido con Narrador/NVDA. No se certifica revisión humana. Continuar contraste avanzado 11–15 sin reabrir componentes aprobados.
