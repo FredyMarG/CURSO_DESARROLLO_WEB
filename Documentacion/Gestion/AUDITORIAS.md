@@ -2243,3 +2243,7 @@ CI 47798746773 y Pages 47798746999 aprobados sobre `29ab3ee447d043a565ddfc72584b
 ## HTML-AVANZADO-CONTRASTE-20261207
 
 IA ejecutora y auditora. Presentaciones 11–15 corregidas; cinco guías contrastadas con prácticas y visor offline (igualdad de contenido normalizando CRLF, 5/5), cinco referencias documentales y CSS global comprobados. Cinco ejercicios con cuatro niveles y solución; cinco laboratorios revisados, mejoras 12/14 en b2adc1d y 455353c. Rúbricas 03/04 conservadas, evidencias mapeadas en 14721a6 y 10dc60e. Evaluación de diez preguntas y prueba actualizada en 2b6cc89 y 8ba260f. Pendiente CI/Pages del SHA final, recorrido funcional y humano; no certificación WCAG.
+
+## HTML-PRESENTACIONES-20261207
+
+Contraste de las 15 presentaciones: 41 diapositivas de Fundamentos conservadas, con correcciones de precisión en 02, 04 y 05; 40 de Intermedio y 40 de Avanzado tras añadir diez diapositivas de profundización. Base de contenido 3ee34f1672334e6365425a542310dd97369a3791. Prueba de navegador ampliada en 49e4796d604522a58364f684f8a83b1c5167e819 para comprobar cantidad, numeración y recorrido bidireccional de las 121 diapositivas. Pendiente ejecución CI/Pages del SHA final y validación humana; no se declara certificación.
