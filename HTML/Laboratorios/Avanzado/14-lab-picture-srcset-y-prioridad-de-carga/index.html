@@ -34,7 +34,7 @@
                     <li><strong>Evidencia:</strong> registra el recurso elegido en ambos anchos y cuándo solicita el navegador la imagen inferior.</li>
                     <li><strong>Transferencia:</strong> audita un archivo antiguo para retirar <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code> o <code>align</code>.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>picture</code> y <code>srcset</code> ahorran ancho de banda sin escribir media queries JavaScript.</p>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>picture</code> y <code>srcset</code> permiten seleccionar recursos sin JavaScript; el ahorro debe medirse. Los SVG del ejemplo tienen composiciones distintas: para comparar resolución usa variantes rasterizadas del mismo contenido con anchos reales. Repite tres cargas por variante con viewport, DPR, red y caché constantes; registra mediana de LCP, CLS y bytes transferidos, sin presuponer una mejora.</p>
                     <pre class="code-block"><code>&lt;picture&gt;
   &lt;source srcset="../../../Recursos/Media/diagrama-compacto.svg 320w,
                   ../../../Recursos/Media/ejemplo-diagrama.svg 640w"
