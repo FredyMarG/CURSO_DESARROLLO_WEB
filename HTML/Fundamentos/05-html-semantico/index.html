@@ -132,7 +132,18 @@
         </section>
 
         <!-- Mini laboratorio integrado: editor y vista previa aislada del motor compartido. -->
-        <section class="slide" data-slide="6" data-title="Organiza una página semántica" data-lab="true">
+        <section class="slide" data-slide="6" data-title="Decidir la estructura de una página real">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PROFUNDIZACIÓN</span><h2 class="slide-title">Decidir la estructura de una página real</h2></div>
+            <div class="glass-card"><p>Imagina un portal de noticias: header contiene identidad y navegación; main reúne el contenido principal; cada noticia autónoma puede ser article; section agrupa noticias de un tema con encabezado; aside reúne recomendaciones relacionadas; footer contiene información del sitio.</p><pre class="code-block"><code>&lt;main&gt;
+  &lt;h1&gt;Noticias&lt;/h1&gt;
+  &lt;section aria-labelledby="locales"&gt;
+    &lt;h2 id="locales"&gt;Locales&lt;/h2&gt;
+    &lt;article&gt;&lt;h3&gt;Nueva biblioteca&lt;/h3&gt;&lt;p&gt;Abre el lunes.&lt;/p&gt;&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre><p>header y footer también pueden pertenecer a un article; no siempre representan las regiones globales. nav identifica bloques importantes de navegación, no cualquier conjunto de enlaces. address representa contacto del documento o artículo correspondiente, no cualquier dirección postal.</p><p>Inspecciona encabezados y regiones en DevTools. Comprueba que la estructura sigue siendo comprensible sin CSS y que cada etiqueta responde a un propósito real.</p></div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Organiza una página semántica" data-lab="true">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
                 <h2 class="slide-title">Organiza una página semántica</h2>
@@ -182,7 +193,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -225,7 +236,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="8" data-title="Resumen y paso a Intermedio">
+        <section class="slide" data-slide="9" data-title="Resumen y paso a Intermedio">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE DE NIVEL</span>
                 <h2 class="slide-title">Resumen del Módulo 05</h2>
