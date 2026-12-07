@@ -47,6 +47,16 @@
   &lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row" colspan="2"&gt;Total de plazas&lt;/th&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
 &lt;/table&gt;</code></pre>
                     <p>La celda 8 queda asociada con HTML y Plazas. En el pie, el encabezado abarca las dos primeras columnas y el total sigue alineado con Plazas.</p>
+                <h3>Solución de transferencia multinivel</h3>
+<pre class="code-block"><code>&lt;table&gt;
+  &lt;caption&gt;Plazas por turno&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th rowspan="2" id="curso"&gt;Curso&lt;/th&gt;&lt;th colspan="2" id="plazas"&gt;Plazas&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th id="am"&gt;Mañana&lt;/th&gt;&lt;th id="pm"&gt;Tarde&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;th id="html"&gt;HTML&lt;/th&gt;&lt;td headers="html plazas am"&gt;8&lt;/td&gt;&lt;td headers="html plazas pm"&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<p>Comprueba que cada token de headers corresponde a un th único de la misma tabla. El valor 8 corresponde a HTML, Plazas y Mañana. Cambia temporalmente am por un identificador inexistente, detecta el fallo y restaura el original. Registra aparte lo anunciado por el lector de pantalla.</p>
                 </details>
             </article>
         </div>
