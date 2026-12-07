@@ -8,12 +8,13 @@
 
 module.exports = async function visitHtml({ go, page, browser, frame, check, waitFor }) {
     const widths = [320, 375, 390, 768, 1024, 1366, 1920];
-    const checkWidths = async (label) => {
+    const checkWidths = async (label, checkContent) => {
         for (const width of widths) {
             frame.style.width = width + 'px';
             await new Promise((r) => setTimeout(r, 40));
             const doc = page().documentElement;
             check(`${label} sin desbordamiento a ${width} px`, doc.scrollWidth <= doc.clientWidth + 1);
+            if (checkContent) checkContent(width, doc); // Mide contenido que cambia sin recargar el módulo.
         }
         frame.style.width = '1366px';
         await new Promise((r) => setTimeout(r, 40));
@@ -49,15 +50,86 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         const expected = route.includes('/01-introduccion-al-desarrollo-web/') ? 9 : 8;
         check(`${label}: cantidad de diapositivas`, slides.length === expected);
         check(`${label}: numeración consecutiva`, slides.every((slide, index) => Number(slide.dataset.slide) === index + 1));
+        // Contrasta los controles visibles con la posición real en cada paso del recorrido.
+        const previous = page().getElementById('btnPrev');
+        const next = page().getElementById('btnNext');
+        const indicator = page().getElementById('slideIndicator');
+        const progress = page().getElementById('progressBar');
+        const checkPosition = (index, action) => {
+            const active = page().querySelectorAll('.slide.active');
+            check(`${label}: ${action} en diapositiva ${index + 1}`,
+                active.length === 1 && active[0] === slides[index] &&
+                indicator.textContent.trim() === `${index + 1} / ${expected}` &&
+                Math.abs(parseFloat(progress.style.width) - (index + 1) / expected * 100) < 0.01 &&
+                previous.disabled === (index === 0) && next.disabled === (index === expected - 1));
+        };
+        // La primera posición y los límites también deben estar sincronizados al cargar.
+        checkPosition(0, 'inicio');
         for (let index = 1; index < slides.length; index++) {
-            page().getElementById('btnNext').click();
-            check(`${label}: avanza a diapositiva ${index + 1}`, page().querySelector('.slide.active') === slides[index]);
+            next.click(); // Verifica el botón en todas las transiciones hacia delante.
+            checkPosition(index, 'avance');
         }
+        next.click(); // Un botón deshabilitado mantiene la última posición.
+        checkPosition(expected - 1, 'límite final');
         for (let index = slides.length - 2; index >= 0; index--) {
-            page().getElementById('btnPrev').click();
-            check(`${label}: regresa a diapositiva ${index + 1}`, page().querySelector('.slide.active') === slides[index]);
+            previous.click(); // Verifica el botón en todas las transiciones hacia atrás.
+            checkPosition(index, 'retroceso');
         }
-        await checkWidths(label);
+        previous.click(); // Un botón deshabilitado mantiene la primera posición.
+        checkPosition(0, 'límite inicial');
+        // Envía eventos del documento de la presentación para probar los atajos del motor.
+        const pressArrow = key => page().dispatchEvent(new (browser().KeyboardEvent)('keydown', { key }));
+        for (let index = 1; index < expected; index++) {
+            pressArrow('ArrowRight');
+            checkPosition(index, 'flecha derecha');
+        }
+        for (let index = expected - 2; index >= 0; index--) {
+            pressArrow('ArrowLeft');
+            checkPosition(index, 'flecha izquierda');
+        }
+        // El índice debe enlazar a cada lámina, incluida la del cuestionario.
+        const overview = page().getElementById('overviewModal');
+        const overviewItems = [...overview.querySelectorAll('.overview-item')];
+        check(`${label}: índice de diapositivas completo`, overviewItems.length === expected);
+        for (const [index, item] of overviewItems.entries()) {
+            page().getElementById('btnOverview').click();
+            check(`${label}: índice abierto para diapositiva ${index + 1}`, overview.classList.contains('open'));
+            item.click();
+            checkPosition(index, 'salto desde el índice');
+            check(`${label}: índice cerrado tras el salto ${index + 1}`, !overview.classList.contains('open'));
+        }
+        // La plantilla monta el cuestionario como tarjeta independiente de ancho completo.
+        const quiz = page().querySelector('.jr-main-grid .quiz-box');
+        check(`${label}: autoevaluación visible en la plantilla`, Boolean(quiz?.getClientRects().length));
+        const questions = [...quiz.querySelectorAll('.quiz-question')];
+        const incorrect = [...questions[0].querySelectorAll('.quiz-option')]
+            .find(option => option.dataset.opt !== questions[0].dataset.answer);
+        incorrect.click();
+        check(`${label}: autoevaluación explica el error`,
+            incorrect.classList.contains('is-wrong') && questions[0].querySelector('.quiz-feedback').classList.contains('err'));
+        const resetQuiz = quiz.querySelector('.quiz-reset-btn');
+        resetQuiz.click(); // Restablece las opciones para el intento completo.
+        for (const question of questions) {
+            const correct = [...question.querySelectorAll('.quiz-option')]
+                .find(option => option.dataset.opt === question.dataset.answer);
+            correct.click();
+            check(`${label}: autoevaluación acepta la respuesta correcta`,
+                correct.classList.contains('is-correct') && question.querySelector('.quiz-feedback').classList.contains('ok'));
+        }
+        check(`${label}: puntaje de la autoevaluación`,
+            quiz.querySelector('.quiz-score').textContent.includes(`${questions.length} / ${questions.length}`));
+        resetQuiz.click();
+        check(`${label}: reinicio de la autoevaluación`, [...quiz.querySelectorAll('.quiz-option')].every(option => !option.disabled));
+        overviewItems[0].click(); // Recupera la lámina inicial antes de medir el diseño.
+        await checkWidths(label, (width, doc) => {
+            // Cambia de diapositiva desde los controles reales antes de medir el reflujo.
+            overviewItems[0].click();
+            for (let index = 0; index < expected; index++) {
+                check(`${label}: diapositiva ${index + 1} sin desbordamiento a ${width} px`,
+                    doc.scrollWidth <= doc.clientWidth + 1);
+                next.click();
+            }
+        });
     }
 
     // Comprueba el contrato funcional de las 28 prácticas en Chrome, usando el catálogo real.

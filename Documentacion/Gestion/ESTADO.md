@@ -876,3 +876,7 @@ Cinco guías sincronizadas y contrastadas, presentaciones y laboratorios corregi
 ## HTML-PRESENTACIONES-20261207
 
 15 presentaciones contrastadas, 121 diapositivas; diez nuevas en Intermedio y Avanzado. Prueba de navegación completa implementada (49e4796d604522a58364f684f8a83b1c5167e819). Pendientes CI/Pages del SHA final y evidencia humana. Se conserva el Estándar Maestro V1.0.
+
+## HTML-CIERRE-TECNICO-20261207
+
+IA técnica y auditora. Línea base `71a1ece` con Chrome fallido en M14. En `main` se incorpora la corrección remota de M14 y se corrige la duplicación equivalente de M15. Inventario confirmado de 41, 40 y 40 diapositivas por nivel. Las comprobaciones estructurales de HTML, los laboratorios y la accesibilidad automatizada pasan en Windows. Evidencia, advertencias y comprobaciones pendientes en [AUDITORIAS.md](AUDITORIAS.md#html-cierre-tecnico-20261207).
