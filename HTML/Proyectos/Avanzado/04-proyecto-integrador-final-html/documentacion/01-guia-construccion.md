@@ -22,3 +22,10 @@ Abre [la portada de referencia](../solucion/index.html) desde un servidor HTTP l
 | Inscripción | Intenta enviar con los campos vacíos y repite con un alias ficticio y un número entre 1 y 10. | Comprueba el mensaje del navegador y los nombres de la consulta GET. La página estática no guarda inscripciones. |
 
 Para la variante semiguiada, conserva la navegación y reemplaza la tabla y los textos por un catálogo de tu interés. Para la variante autónoma, reconstruye el sitio a partir de la rúbrica. Añade la configuración de metadatos para tu URL real, imágenes adaptativas con variantes propias y una demostración POST en un servidor de prácticas.
+
+## Evidencias por criterio
+
+- c1 (20): cuatro páginas, informe del validador y estructura semántica.
+- c2 (30): reproducción real y pista, encabezados de tabla, casos válidos e inválidos del formulario con datos ficticios.
+- c3 (25): recorrido de teclado, foco y nombres; registrar Narrador/NVDA por separado.
+- c4 (25): coherencia SEO, selección de imágenes, comprobación de rutas bajo prefijo y estados HTTP. Si se publica, registrar URL y SHA desplegado; si no, declarar modalidad local.
