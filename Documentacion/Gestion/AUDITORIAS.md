@@ -2223,3 +2223,8 @@ Se incorporan ejemplos y diagnóstico a las presentaciones 07–09 y cuatro preg
 ## HTML-07-EVIDENCIA-MULTIMEDIA
 
 IA ejecutora y auditora. Cambios publicados en `9625979`, `443f8b5` y `0884956`: descripción visual y transcripción descriptiva diferenciadas, diagnóstico HTTP e intervalo WebVTT, restauración de ruta. Conservados corrector, cuatro pistas y plantilla. Pendientes CI del SHA final, reproducción real, contraste de evaluación y lector de pantalla.
+
+
+## HTML-INTERMEDIO-TRANSFERENCIA-20261207
+
+IA ejecutora y auditora. Presentaciones 08/09 (`c322008`, `43dca22`), laboratorios 08/09 (`2403956`, `76f14d7`) y presentación 10 (`15b55c3`) ampliados con diagnóstico headers/id, GET local y matriz de siete casos. Contraste estático: evaluación intermedia contiene siete preguntas, dos evidencias obligatorias de figura y multimedia; rúbrica proyecto 02 contiene cuatro criterios y suma 100. Pendiente contraste de evaluación de tablas complejas y restricciones, ejecución de navegador y lector real. Sin certificación.
