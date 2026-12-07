@@ -116,7 +116,7 @@
                 <ol>
                     <li>Abre el segundo <code>&lt;details&gt;</code>: el primero se cierra automáticamente al compartir <code>name="faq"</code>.</li>
                     <li>Pulsa el botón del popover y ciérralo con <code>Esc</code>.</li>
-                    <li>Añade un <code>&lt;dialog open&gt;</code> con <code>&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;</code>.</li>
+                    <li>Añade un <code>&lt;dialog open&gt;</code> con <code>&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;</code>. El atributo open no crea una modalidad real. En el laboratorio local, compara con showModal(), registra el foco inicial, prueba Escape y comprueba el retorno al botón de apertura; el editor aislado no ejecuta scripts.</li>
                 </ol>
                 <details><summary>Solución y comprobación</summary><p><code>details</code> + <code>summary</code> gestiona reveladores en flujo y <code>popovertarget</code> + <code>popover</code> abre capas superiores sin JavaScript.</p></details>
                 <p><a class="nav-btn" href="../../Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html">🧩 Ejercicio 11</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html">🧪 Lab 11</a></p>
