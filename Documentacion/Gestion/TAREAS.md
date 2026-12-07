@@ -978,3 +978,6 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 
 - [x] HTML-07-EVIDENCIA-MULTIMEDIA: alinear presentación, ejercicio y laboratorio.
 - [ ] HTML-07-EVIDENCIA-MULTIMEDIA: verificar CI, reproducción real, evaluación y lector de pantalla.
+
+- [x] HTML-INTERMEDIO-TRANSFERENCIA: publicar prácticas de tablas complejas, GET local y matriz de validación.
+- [ ] HTML-INTERMEDIO-TRANSFERENCIA: contrastar evaluación acumulativa y proyecto, confirmar CI/Pages y recorrido humano.
