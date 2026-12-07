@@ -984,3 +984,11 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 
 - [x] HTML-INTERMEDIO-EVALUACION-PROYECTO: ampliar cobertura acumulativa y mapear evidencias a rúbrica existente.
 - [ ] HTML-INTERMEDIO-EVALUACION-PROYECTO: verificar ejecución real, CI/Pages y lector de pantalla.
+
+
+## HTML-AVANZADO-CONTRASTE-20261207
+
+- [x] Contraste estático de cinco guías, presentaciones, visor offline, ejercicios, pistas, soluciones, laboratorios y rúbricas.
+- [x] Ampliar evaluación acumulativa y adaptar prueba automatizada.
+- [ ] Confirmar navegación y funcionamiento mediante CI/Pages del SHA final.
+- [ ] Registrar reproducción, mediciones, publicación de práctica y recorrido humano con Narrador/NVDA.
