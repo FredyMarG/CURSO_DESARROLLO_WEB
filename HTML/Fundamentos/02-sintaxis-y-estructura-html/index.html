@@ -92,7 +92,7 @@ apertura</code></pre>
             <div class="glass-card">
                 <div class="tip-box good"><strong>Correcto:</strong> <code>&lt;p&gt;Texto &lt;strong&gt;importante&lt;/strong&gt; aquí.&lt;/p&gt;</code></div>
                 <div class="tip-box bad"><strong>Incorrecto (cruce):</strong> <code>&lt;p&gt;Texto &lt;strong&gt;importante&lt;/p&gt; aquí.&lt;/strong&gt;</code></div>
-                <p>Cuando cruzas etiquetas, el navegador intenta reparar el árbol DOM de forma impredecible y rompe estilos o accesibilidad.</p>
+                <p>Cuando cruzas etiquetas, el navegador aplica reglas de recuperación definidas por HTML. El DOM resultante puede diferir de lo que escribiste y alterar la estructura, los estilos o la accesibilidad. Compara el código fuente con Elements en DevTools y corrige el anidamiento.</p>
             </div>
         </section>
 
