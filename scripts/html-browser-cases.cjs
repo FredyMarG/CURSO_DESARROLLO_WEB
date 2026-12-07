@@ -258,7 +258,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             "<figure><img src='diagrama.svg' alt='Flujo de la solicitud' width='640' height='360'><figcaption>Flujo HTTP</figcaption></figure>",
             "<video controls><source src='clase.mp4'><track kind='captions' src='clase-es.vtt' srclang='es'></video><details><summary>Transcripción</summary><p>[Suena el timbre]</p></details>"
         ], ["<!-- <th scope='col'>Precio</th> -->", "<input required minlength='1'>", "", ""]],
-        ['avanzado', ['b', 'a', 'c'], [
+        ['avanzado', ['b', 'a', 'c', 'b', 'c', 'a', 'b'], [
             "<link href='https://ejemplo.com/guia.html' rel='canonical'>",
             "<div id='ayuda' popover>Ayuda</div><button popovertarget='ayuda'>Abrir</button>",
             "<!doctype html><html lang='es'><main><a href='guias/guia.html'>Guía</a></main></html>"
