@@ -253,7 +253,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
 
     // Comprueba las exigencias concretas de los dos niveles restantes y el reinicio del formulario.
     for (const [level, choices, correct, incorrect] of [
-        ['intermedio', ['b', 'c', 'a'], [
+        ['intermedio', ['b', 'c', 'a', 'b', 'c'], [
             "<TH SCOPE = 'COL'>Precio</TH>", "<input minlength='5' required>",
             "<figure><img src='diagrama.svg' alt='Flujo de la solicitud' width='640' height='360'><figcaption>Flujo HTTP</figcaption></figure>",
             "<video controls><source src='clase.mp4'><track kind='captions' src='clase-es.vtt' srclang='es'></video><details><summary>Transcripción</summary><p>[Suena el timbre]</p></details>"
@@ -267,13 +267,14 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await go('HTML/Evaluaciones/' + level + '.html');
         const quiz = page().querySelector('[data-html-quiz]');
         choices.forEach((value, index) => {
-            quiz.querySelector(`input[name="q${index + 1}"][value="${value}"]`).checked = true;
+            const question = quiz.querySelectorAll('[data-kind="choice"]')[index];
+            question.querySelector(`input[value="${value}"]`).checked = true;
         });
         const written = [...quiz.querySelectorAll('[data-kind="code"] :is(input[type="text"], textarea)')];
         const summary = quiz.querySelector('[data-html-quiz-summary]');
         const total = choices.length + correct.length; // Cuenta las preguntas del nivel, incluidas las evidencias.
         const missingEvidence = [...correct.slice(0, -1), '']; // Deja una entrega vacía pese a superar el umbral.
-        for (const [answers, count, passed] of [[incorrect, 3, false], [missingEvidence, total - 1, false], [correct, total, true]]) {
+        for (const [answers, count, passed] of [[incorrect, choices.length, false], [missingEvidence, total - 1, false], [correct, total, true]]) {
             written.forEach((input, index) => { input.value = answers[index]; });
             quiz.querySelector('button[type="submit"]').click();
             const result = JSON.parse(browser().localStorage.getItem('html_assessments'))[level]; // Comprueba también el estado guardado.
