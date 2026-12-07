@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -89,7 +89,12 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+        <section class="slide" data-slide="5" data-title="Diagnóstico de accesibilidad por capas">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PROFUNDIZACIÓN</span><h2 class="slide-title">Diagnóstico de accesibilidad por capas</h2></div>
+            <div class="glass-card"><p><strong>Semántica:</strong> un botón nativo aporta rol, foco y activación; role="button" sobre div no implementa teclado. El nombre accesible puede proceder del texto, label o aria-labelledby; aria-label es útil cuando no hay texto visible suficiente.</p><p><strong>Recorrido:</strong> prueba Tab y Shift+Tab, activa botones con Enter y Espacio, verifica Escape donde corresponda. El enlace de salto debe apuntar a un id existente; tabindex="-1" permite enfocar el destino sin añadirlo al orden habitual.</p><p><strong>Percepción:</strong> revisa contraste, foco visible, zoom al 200 %, alternativas de imágenes y subtítulos. Comprueba etiquetas y mensajes de error de formularios.</p><p><strong>Evidencia:</strong> registra criterio, pasos, resultado observado, corrección y nueva prueba. DevTools y Lighthouse detectan parte de los problemas; el lector real comprueba anuncios y navegación que no pueden certificarse solo con herramientas automáticas.</p></div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Auditoría de teclado y nombres accesibles</h2></div>
             <div class="glass-card">
                 <p>El editor contiene una referencia corregida. Para reproducir el fallo, sustituye temporalmente el botón por un <code>&lt;div&gt;</code> sin foco ni nombre y compara el árbol accesible y el recorrido con Tab. Restaura el botón nativo y su nombre; registra el resultado antes y después. DevTools no sustituye la prueba con lector de pantalla.</p>
@@ -116,7 +121,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -159,7 +164,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 12</h2></div>
             <div class="glass-card">
                 <p>Prioriza semántica nativa y etiquetas visibles; usa <code>aria-label</code> solo cuando sea apropiado y no exista un nombre visible suficiente. Comprueba foco visible, contraste, zoom y orden de lectura. Una herramienta automática no certifica por sí sola WCAG. <a class="nav-btn" href="../13-metadatos-y-seo/index.html">Continuar al Módulo 13 →</a></p>
