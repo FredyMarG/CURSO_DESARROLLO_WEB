@@ -2218,3 +2218,8 @@ Ampliadas las cinco guías avanzadas: interacción reproducible, protocolo de ac
 ## HTML-07-09-PRESENTACIONES
 
 Se incorporan ejemplos y diagnóstico a las presentaciones 07–09 y cuatro preguntas razonadas por módulo (8 por presentación). Se conservan rutas y motor compartido. Comprobación estática de inserciones y conteos; CI, navegador, contraste de ejercicios y lector real pendientes.
+
+
+## HTML-07-EVIDENCIA-MULTIMEDIA
+
+IA ejecutora y auditora. Cambios publicados en `9625979`, `443f8b5` y `0884956`: descripción visual y transcripción descriptiva diferenciadas, diagnóstico HTTP e intervalo WebVTT, restauración de ruta. Conservados corrector, cuatro pistas y plantilla. Pendientes CI del SHA final, reproducción real, contraste de evaluación y lector de pantalla.
