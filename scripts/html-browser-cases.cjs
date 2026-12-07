@@ -47,7 +47,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             browser().getComputedStyle(page().getElementById('progressBar')).backgroundImage.includes('rgb(249, 115, 22)'));
         // El marcado original incluye portada, laboratorio y autoevaluación.
         const slides = [...page().querySelectorAll('.slide[data-slide]')];
-        const expected = route.includes('/01-introduccion-al-desarrollo-web/') ? 9 : 8;
+        const expected = route.includes('/01-introduccion-al-desarrollo-web/') ? 10 : 9;
         check(`${label}: cantidad de secciones en el marcado`, slides.length === expected);
         check(`${label}: numeración consecutiva`, slides.every((slide, index) => Number(slide.dataset.slide) === index + 1));
         // Recorre el carrusel que muestra la plantilla después de montar el módulo.
