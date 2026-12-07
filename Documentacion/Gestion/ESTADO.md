@@ -884,3 +884,7 @@ IA técnica y auditora. Línea base `71a1ece` con Chrome fallido en M14. En `mai
 La versión técnica `7a1a982d2d613ad34b6c078bbd3b663d51b39978` superó CI Windows y Ubuntu, Chrome e infraestructura. Pages desplegó el mismo SHA y se contrastaron ocho archivos públicos por hash. Quedan las comprobaciones humanas indicadas en la auditoría. [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923286) · [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923100).
 
 El carrusel visible contiene 76 diapositivas de teoría. M01 muestra seis, y M02–M15 muestran cinco cada uno. El total de 121 del inventario anterior cuenta las secciones del marcado, incluidas las 45 que la plantilla monta fuera del carrusel como portadas, laboratorios y autoevaluaciones.
+
+## HTML-PRESENTACIONES-AMPLIACION-20261207
+
+HTML: segunda ampliación publicada en los 15 módulos; inventario estático confirmado 136 secciones (46/45/45). Prueba de navegación actualizada. Pendiente CI/Pages del SHA final y validación humana; no se declara certificación ni pull seguro.
