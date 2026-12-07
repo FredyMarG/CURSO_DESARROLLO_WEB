@@ -867,3 +867,8 @@ Publicadas correcciones de presentación, ejercicio y laboratorio en `9625979`, 
 ## HTML Intermedio — transferencia y validación (2026-12-07)
 
 Publicadas mejoras 08–10 hasta `15b55c3`. Pendientes contraste acumulativo, CI/Pages del SHA final y evidencia humana. No se certifica Intermedio.
+
+
+## HTML Avanzado — contraste 2026-12-07
+
+Cinco guías sincronizadas y contrastadas, presentaciones y laboratorios corregidos, ejercicios con cuatro niveles, dos rúbricas con evidencias y evaluación acumulativa de diez preguntas. Base 8ba260f. Pendiente CI/Pages del SHA final y validación humana; no se declara cierre certificado.
