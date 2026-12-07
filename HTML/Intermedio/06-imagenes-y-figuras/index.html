@@ -108,7 +108,18 @@
             <div class="glass-card"><p><strong>Ruta:</strong> src se resuelve desde el documento. Si la imagen no aparece, comprueba en Red la URL solicitada, extensión, mayúsculas y estado HTTP. Un 200 no garantiza que el archivo sea una imagen decodificable.</p><p><strong>Semántica:</strong> figure agrupa contenido autónomo con un pie opcional; no todas las imágenes necesitan figure. figcaption explica el contexto, mientras alt comunica la función o información que se perdería sin la imagen.</p><p><strong>Prueba:</strong> compara una imagen informativa, una decorativa y una imagen que enlaza a inicio. Desactiva temporalmente la carga o cambia src en una copia, comprueba el texto alternativo y restaura la ruta. Conserva dimensiones proporcionales.</p></div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+        <section class="slide" data-slide="6" data-title="Cuatro imágenes, cuatro decisiones">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EJEMPLOS EXPLICADOS</span><h2 class="slide-title">Cuatro imágenes, cuatro decisiones</h2></div>
+            <div class="glass-card"><pre class="code-block"><code>&lt;img src="mapa.svg" alt="La entrada está al norte"&gt;
+&lt;img src="adorno.svg" alt=""&gt;
+&lt;a href="index.html"&gt;&lt;img src="logo.svg" alt="Inicio"&gt;&lt;/a&gt;
+&lt;figure&gt;
+  &lt;img src="grafica.svg" alt="Ventas en aumento; datos debajo"&gt;
+  &lt;figcaption&gt;Ventas trimestrales: 10, 15 y 20 unidades.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre><p>Estos nombres son ejemplos: crea o sustituye los recursos por archivos existentes antes de probar. La primera imagen comunica información; la segunda no añade significado; la tercera identifica un destino; la cuarta acompaña datos detallados. Si el texto cercano ya transmite toda la información, evita repetirlo innecesariamente en alt.</p><p>Ejercicio: cambia el contexto del logotipo para que sea decorativo junto a un enlace con texto Inicio. Explica por qué alt vacío puede ser apropiado en ese contexto.</p></div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Galería accesible con &lt;figure&gt; y dimensiones</h2></div>
             <div class="glass-card">
                 <p>Edita el ejemplo y comprueba cómo se muestran la imagen informativa, su pie de figura y una imagen decorativa.</p>
@@ -136,7 +147,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -215,7 +226,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
+        <section class="slide" data-slide="9" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 06</h2></div>
             <div class="glass-card">
                 <p>Toda imagen lleva <code>alt</code> (informativo o vacío <code>alt=""</code>), dimensiones explícitas y formato adecuado. <a class="nav-btn" href="../07-audio-video-e-integracion/index.html">Continuar al Módulo 07 →</a></p>
