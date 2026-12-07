@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -99,7 +99,12 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+        <section class="slide" data-slide="5" data-title="Cómo interpretar la cuadrícula">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PROFUNDIZACIÓN</span><h2 class="slide-title">Cómo interpretar la cuadrícula</h2></div>
+            <div class="glass-card"><p><strong>Estructura:</strong> caption identifica la tabla; thead, tbody y tfoot agrupan filas; tr contiene celdas; th expresa encabezados y td datos. Una celda combinada ocupa varias posiciones de la cuadrícula.</p><p><strong>Asociación:</strong> scope basta para muchas tablas simples. En el ejemplo anterior, el dato 2 corresponde a HTML, Horas y Teoría: headers contiene los tres identificadores separados por espacios.</p><p><strong>Diagnóstico:</strong> dibuja la cuadrícula, cuenta posiciones ocupadas por rowspan y colspan y comprueba que cada referencia headers exista en la misma tabla. colgroup agrupa columnas, pero no sustituye encabezados. Prueba el recorrido con lector real.</p></div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Tabla académica accesible con scope y tfoot</h2></div>
             <div class="glass-card">
                 <p>Edita la tabla y verifica en la vista previa que <code>&lt;caption&gt;</code>, <code>&lt;th scope="col"&gt;</code>, <code>&lt;th scope="row"&gt;</code> y <code>&lt;tfoot&gt;</code> mantienen la relación fila-columna.</p>
@@ -130,7 +135,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -209,7 +214,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 08</h2></div>
             <div class="glass-card">
                 <p>Usa <code>&lt;caption&gt;</code>, <code>&lt;th scope="..."&gt;</code> y bloques <code>thead</code>/<code>tbody</code>/<code>tfoot</code>. <a class="nav-btn" href="../09-formularios-y-controles/index.html">Continuar al Módulo 09 →</a></p>
