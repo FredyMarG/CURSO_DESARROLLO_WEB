@@ -12306,6 +12306,33 @@ html:root:root body.jr-unified .jr-card > .glass-card:has(> .quiz-container) {
     background: transparent; /* Evita superponer superficies. */
     box-shadow: none; /* Elimina el relieve duplicado. */
 }
+/* Ejercicios de aplicación de HTML: espaciado común para la lista, la solución y sus destinos. */
+html:root:root body[data-tech="html"] .glass-card:has(> .lab-panel) {
+    > h3:has(+ ol + details) {
+        margin-block: 1.25rem .5rem; /* Separa el título del editor y lo acerca a las instrucciones. */
+    }
+    > h3 + ol:has(+ details) {
+        margin-block: 0 .875rem; /* Deja aire antes de la solución sin duplicar el margen del título. */
+        padding-inline-start: 1.5em; /* Reserva espacio para los números, incluso en móvil. */
+        list-style-type: decimal; /* Hace visible el orden de los pasos. */
+    }
+    > h3 + ol > li + li {
+        margin-block-start: .375rem; /* Distingue pasos consecutivos sin separar las líneas de un mismo paso. */
+    }
+    > h3 + ol + details > p {
+        margin-block-start: .5rem; /* Separa la explicación del control cuando se abre el desplegable. */
+    }
+    > h3 + ol + details + :is(h3, p) {
+        margin-block-start: .875rem; /* Separa del desplegable las indicaciones que lo siguen. */
+    }
+    > h3 + ol + details ~ p:has(> :is(.nav-btn, .academy-pill-btn)) {
+        display: flex; /* Agrupa los destinos de la práctica en una fila. */
+        flex-wrap: wrap; /* Pasa los botones completos a la fila siguiente si falta ancho. */
+        gap: .5rem; /* Separa los botones en ambos ejes y mantiene sus áreas de interacción. */
+        margin-block: .875rem 0; /* Distingue los destinos del desplegable sin sumar espacio al pie de la tarjeta. */
+        padding: .375rem; /* Reserva 6 px alrededor de la fila para mostrar los bordes y el contorno de foco completos. */
+    }
+}
 html:root:root body.jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
     display: flex; /* Alinea marcador y reinicio. */
     flex-wrap: wrap; /* Adapta el control a móvil. */

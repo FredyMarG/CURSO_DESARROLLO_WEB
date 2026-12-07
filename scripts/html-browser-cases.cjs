@@ -121,7 +121,29 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         resetQuiz.click();
         check(`${label}: reinicio de la autoevaluación`, [...quiz.querySelectorAll('.quiz-option')].every(option => !option.disabled));
         overviewItems[0].click(); // Recupera la lámina inicial antes de medir el diseño.
+        // La plantilla conserva esta lista, la solución nativa y los enlaces de cada práctica.
+        const steps = page().querySelector('.glass-card:has(> .lab-panel) > h3 + ol:has(+ details)');
+        check(`${label}: bloque de ejercicios de aplicación montado`, Boolean(steps));
+        const solution = steps.nextElementSibling;
+        const destinations = steps.parentElement.querySelector('h3 + ol + details ~ p:has(> :is(.nav-btn, .academy-pill-btn))');
+        check(`${label}: solución y destinos de la práctica`, Boolean(solution.querySelector('summary') && destinations));
+        solution.querySelector('summary').click(); // Mide el reflujo con la explicación visible.
         await checkWidths(label, (width, doc) => {
+            const buttonsStyle = browser().getComputedStyle(destinations);
+            const listStyle = browser().getComputedStyle(steps);
+            const rowBounds = destinations.getBoundingClientRect();
+            // Cada botón debe dejar sitio a su contorno incluso si empieza una fila nueva.
+            const completeBorders = [...destinations.children].every(button => {
+                const bounds = button.getBoundingClientRect();
+                const style = browser().getComputedStyle(button);
+                return parseFloat(style.borderInlineStartWidth) > 0 &&
+                    bounds.left >= rowBounds.left + 5 && bounds.right <= rowBounds.right - 5 &&
+                    bounds.top >= rowBounds.top + 5 && bounds.bottom <= rowBounds.bottom - 5;
+            });
+            check(`${label}: espaciado de ejercicios de aplicación a ${width} px`,
+                solution.open && listStyle.listStyleType === 'decimal' && parseFloat(listStyle.marginBlockEnd) > 0 &&
+                buttonsStyle.display === 'flex' && buttonsStyle.flexWrap === 'wrap' && parseFloat(buttonsStyle.gap) > 0 &&
+                completeBorders && destinations.scrollWidth <= destinations.clientWidth + 1);
             // Cambia de diapositiva desde los controles reales antes de medir el reflujo.
             overviewItems[0].click();
             for (let index = 0; index < expected; index++) {
@@ -130,6 +152,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
                 next.click();
             }
         });
+        solution.querySelector('summary').click(); // Devuelve el desplegable a su estado inicial.
     }
 
     // Comprueba el contrato funcional de las 28 prácticas en Chrome, usando el catálogo real.
