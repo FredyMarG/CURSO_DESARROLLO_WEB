@@ -45,12 +45,36 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         // Comprueba el color aplicado a un control visible, además del token del tema.
         check(`${label}: barra de progreso naranja`,
             browser().getComputedStyle(page().getElementById('progressBar')).backgroundImage.includes('rgb(249, 115, 22)'));
-        // Recorre todas las diapositivas, incluidas las ampliaciones pedagógicas.
+        // El marcado original incluye portada, laboratorio y autoevaluación.
         const slides = [...page().querySelectorAll('.slide[data-slide]')];
         const expected = route.includes('/01-introduccion-al-desarrollo-web/') ? 9 : 8;
-        check(`${label}: cantidad de diapositivas`, slides.length === expected);
+        check(`${label}: cantidad de secciones en el marcado`, slides.length === expected);
         check(`${label}: numeración consecutiva`, slides.every((slide, index) => Number(slide.dataset.slide) === index + 1));
-        // Contrasta los controles visibles con la posición real en cada paso del recorrido.
+        // Recorre el carrusel que muestra la plantilla después de montar el módulo.
+        const theory = page().getElementById('jrSlidesBody');
+        const panes = [...theory.querySelectorAll('.jr-doc-slide')];
+        const theoryCount = expected - 3; // La portada, el laboratorio y el quiz se montan fuera del carrusel.
+        check(`${label}: cantidad de diapositivas visibles en el carrusel`, panes.length === theoryCount);
+        const theoryPrevious = page().getElementById('jrPrevBtn');
+        const theoryNext = page().getElementById('jrNextBtn');
+        const theoryIndicator = page().getElementById('jrSlideInd');
+        const checkTheoryPosition = index => {
+            const visible = panes.filter(pane => pane.getClientRects().length > 0);
+            check(`${label}: carrusel en posición ${index + 1}`,
+                visible.length === 1 && visible[0] === panes[index] && panes[index].classList.contains('active') &&
+                theoryIndicator.textContent.trim() === `Diapositiva ${index + 1} / ${theoryCount}` &&
+                theoryPrevious.disabled === (index === 0) && theoryNext.disabled === (index === theoryCount - 1));
+        };
+        checkTheoryPosition(0); // Confirma la primera lámina visible y su contador.
+        for (let index = 1; index < theoryCount; index++) {
+            theoryNext.click(); // Usa el botón visible para avanzar.
+            checkTheoryPosition(index);
+        }
+        for (let index = theoryCount - 2; index >= 0; index--) {
+            theoryPrevious.click(); // Usa el botón visible para regresar a la portada teórica.
+            checkTheoryPosition(index);
+        }
+        // Comprueba también el motor original y sus controles de respaldo.
         const previous = page().getElementById('btnPrev');
         const next = page().getElementById('btnNext');
         const indicator = page().getElementById('slideIndicator');

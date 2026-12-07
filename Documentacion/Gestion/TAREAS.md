@@ -1005,5 +1005,6 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Reproducir el fallo de M14, incorporar la corrección de `1f62b120` y corregir el solapamiento y la numeración de M15.
 - [x] Contrastar 121 diapositivas, 15 guías sincronizadas, ayudas y soluciones de 15 ejercicios, 15 laboratorios, cuatro rúbricas y tres evaluaciones. Laboratorios y accesibilidad automatizada en Chrome 19/19. Evidencia y límites en [AUDITORIAS.md](AUDITORIAS.md#html-cierre-tecnico-20261207).
 - [x] Corregir los 20 errores de conformidad constatados en nombres accesibles y jerarquía de encabezados. Nueva validación sobre 71 archivos con cero errores y cero advertencias.
+- [x] Rectificar el inventario de teoría visible a 76 láminas y añadir una prueba sobre los controles del carrusel que usa el estudiante.
 - [x] Confirmar CI Windows y Ubuntu, Chrome y Pages sobre el mismo SHA técnico publicado, `7a1a982d`. [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923286) · [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47878923100).
 - [ ] Registrar evidencia humana de Narrador o NVDA, inspección visual y reproducción personal de prácticas.
