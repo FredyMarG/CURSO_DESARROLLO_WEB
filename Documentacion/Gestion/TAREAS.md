@@ -975,3 +975,6 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [ ] PRACTICAS-28-CHROME: comprobar CI de la nueva cobertura funcional de las 28 prácticas; revisión visual humana y lector de pantalla pendientes.
 
 - [ ] HTML-06-PROFUNDIDAD: contrastar guía ampliada con presentación, ejercicio, laboratorio y evaluación; verificar CI.
+
+- [x] HTML-07-EVIDENCIA-MULTIMEDIA: alinear presentación, ejercicio y laboratorio.
+- [ ] HTML-07-EVIDENCIA-MULTIMEDIA: verificar CI, reproducción real, evaluación y lector de pantalla.
