@@ -992,3 +992,10 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Ampliar evaluación acumulativa y adaptar prueba automatizada.
 - [ ] Confirmar navegación y funcionamiento mediante CI/Pages del SHA final.
 - [ ] Registrar reproducción, mediciones, publicación de práctica y recorrido humano con Narrador/NVDA.
+
+## HTML-PRESENTACIONES-20261207
+
+- [x] Contraste teórico de las 15 presentaciones y ampliación de Intermedio y Avanzado.
+- [x] Implementar prueba de recorrido completo de diapositivas.
+- [ ] Confirmar ejecución satisfactoria de CI y Pages del SHA final.
+- [ ] Registrar comprobación humana de accesibilidad y prácticas aplicables.
