@@ -981,3 +981,6 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 
 - [x] HTML-INTERMEDIO-TRANSFERENCIA: publicar prácticas de tablas complejas, GET local y matriz de validación.
 - [ ] HTML-INTERMEDIO-TRANSFERENCIA: contrastar evaluación acumulativa y proyecto, confirmar CI/Pages y recorrido humano.
+
+- [x] HTML-INTERMEDIO-EVALUACION-PROYECTO: ampliar cobertura acumulativa y mapear evidencias a rúbrica existente.
+- [ ] HTML-INTERMEDIO-EVALUACION-PROYECTO: verificar ejecución real, CI/Pages y lector de pantalla.
