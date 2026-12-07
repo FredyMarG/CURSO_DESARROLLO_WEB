@@ -872,3 +872,7 @@ Publicadas mejoras 08–10 hasta `15b55c3`. Pendientes contraste acumulativo, CI
 ## HTML Avanzado — contraste 2026-12-07
 
 Cinco guías sincronizadas y contrastadas, presentaciones y laboratorios corregidos, ejercicios con cuatro niveles, dos rúbricas con evidencias y evaluación acumulativa de diez preguntas. Base 8ba260f. Pendiente CI/Pages del SHA final y validación humana; no se declara cierre certificado.
+
+## HTML-PRESENTACIONES-20261207
+
+15 presentaciones contrastadas, 121 diapositivas; diez nuevas en Intermedio y Avanzado. Prueba de navegación completa implementada (49e4796d604522a58364f684f8a83b1c5167e819). Pendientes CI/Pages del SHA final y evidencia humana. Se conserva el Estándar Maestro V1.0.
