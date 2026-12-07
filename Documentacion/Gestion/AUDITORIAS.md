@@ -2228,3 +2228,8 @@ IA ejecutora y auditora. Cambios publicados en `9625979`, `443f8b5` y `0884956`:
 ## HTML-INTERMEDIO-TRANSFERENCIA-20261207
 
 IA ejecutora y auditora. Presentaciones 08/09 (`c322008`, `43dca22`), laboratorios 08/09 (`2403956`, `76f14d7`) y presentación 10 (`15b55c3`) ampliados con diagnóstico headers/id, GET local y matriz de siete casos. Contraste estático: evaluación intermedia contiene siete preguntas, dos evidencias obligatorias de figura y multimedia; rúbrica proyecto 02 contiene cuatro criterios y suma 100. Pendiente contraste de evaluación de tablas complejas y restricciones, ejecución de navegador y lector real. Sin certificación.
+
+
+## HTML-INTERMEDIO-EVALUACION-PROYECTO
+
+IA ejecutora y auditora. `044946b`: evaluación acumulativa ampliada de siete a nueve preguntas, diagnóstico headers/id y step, conservadas dos evidencias obligatorias. `d1545d6`: guía del proyecto 02 mapea evidencias a los cuatro criterios existentes sin alterar pesos. Contraste estático realizado; CI, ejecución práctica y lector de pantalla pendientes.
