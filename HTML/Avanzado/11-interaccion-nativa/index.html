@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -93,7 +93,12 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+        <section class="slide" data-slide="5" data-title="Elegir el patrón de interacción">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PROFUNDIZACIÓN</span><h2 class="slide-title">Elegir el patrón de interacción</h2></div>
+            <div class="glass-card"><p><strong>Details:</strong> revela información dentro del flujo; summary es el control y open indica su estado inicial. Dos details con el mismo name forman un grupo exclusivo en navegadores compatibles.</p><p><strong>Popover:</strong> aparece en la capa superior sin bloquear el documento. popovertarget enlaza con el id; popovertargetaction admite show, hide y toggle. Un popover automático admite cierre ligero y Escape.</p><p><strong>Dialog:</strong> open por sí solo no es modal. Para confirmar una acción usa commandfor y show-modal cuando sean compatibles, o showModal() desde JavaScript. method="dialog" cierra sin enviar datos.</p><p><strong>Diagnóstico:</strong> si no abre, revisa id, atributo de destino y compatibilidad. Si es modal, comprueba foco inicial, Tab, Escape y retorno al control de apertura. No simules un botón con div.</p></div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Acordeón exclusivo y popover nativo</h2></div>
             <div class="glass-card">
                 <p>Prueba en la vista previa el acordeón exclusivo con <code>name="faq"</code> y el <code>popover</code> declarativo sin JavaScript.</p>
@@ -124,7 +129,7 @@
         </section>
 
         <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
-        <section class="slide" data-slide="6" data-title="Autoevaluación del módulo">
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
             <div class="glass-card quiz-box quiz-container">
                 <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
@@ -167,7 +172,7 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 11</h2></div>
             <div class="glass-card">
                 <p>Usa <code>details</code> y <code>popover</code> antes de escribir scripts innecesarios. <a class="nav-btn" href="../12-accesibilidad-integral/index.html">Continuar al Módulo 12 →</a></p>
