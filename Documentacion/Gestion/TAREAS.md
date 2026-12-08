@@ -957,7 +957,8 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Añadir evidencia práctica obligatoria de figura y multimedia a Intermedio, y de preparación para Pages a Avanzado.
 - [x] Sincronizar el proyecto 02 con las restricciones pedidas en su guía, documentar modalidades y pruebas de los proyectos 02 y 03 y corregir los descriptores de ancho en 03 y 04.
 - [x] Completar el contraste de las competencias restantes contra proyectos, rúbricas y evaluaciones, incluida la ejecución de las prácticas (`19/19` en `html-labs.test.cjs`, `1789/1789` en `browser-smoke.cjs --html`) y los `28` escenarios de prácticas guiadas (`13` Git + `15` HTML sin textos genéricos).
-- [ ] Completar el recorrido real con Narrador o NVDA, verificar CI y Pages del SHA publicado y registrar la certificación por módulo.
+- [x] Verificar CI y Pages del SHA publicado `4f65020` (véase HTML-CIERRE-FINAL-20261208).
+- [ ] Completar el recorrido real con Narrador o NVDA y registrar la certificación por módulo.
 
 
 - [x] `GIT-M01-CORREO-20261206`: confirmar CI y pruebas de regresión del simulador tras corregir múltiples arrobas (reconciliado con CI #908, #910 y #912 aprobados).
@@ -966,13 +967,15 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 
 - [x] `GIT-M01-GUIA-20261206`: verificar laboratorio y huella global en terminal, sincronización offline y CI (reconciliado con CI #910 y #912).
 
-- [ ] `HTML-PRACTICA-GUIADA-01`: validar montaje, decisiones, persistencia, reinicio, teclado, tema y CI del piloto; después extender a los módulos restantes según catálogo vigente.
+- [x] `HTML-PRACTICA-GUIADA-01`: extensión a los 15 módulos y cobertura automatizada de montaje, decisiones, persistencia, reinicio, foco, tema y CI; conciliado con HTML-CIERRE-FINAL-20261208.
 
-- [ ] HTML-PRACTICAS-GUIADAS-15: verificar los 15 escenarios y su montaje en navegador; extender a CSS, JS y Node sin duplicar motor.
+- [x] HTML-PRACTICAS-GUIADAS-15: verificar los 15 escenarios y su montaje en navegador (CI de `4f65020`).
+- [ ] Extender a CSS, JS y Node sin duplicar motor, fuera del cierre HTML.
 
 - [ ] PRACTICA-GLOBAL-CSS: verificar visualmente prácticas Git y HTML, temas, teclado y tamaños de pantalla tras publicar la corrección global.
 
-- [ ] PRACTICAS-28-CHROME: comprobar CI de la nueva cobertura funcional de las 28 prácticas; revisión visual humana y lector de pantalla pendientes.
+- [x] PRACTICAS-28-CHROME: comprobar CI de la cobertura funcional de las 28 prácticas (`4f65020`).
+- [ ] Revisión visual humana y lector de pantalla pendientes.
 
 - [ ] HTML-06-PROFUNDIDAD: contrastar guía ampliada con presentación, ejercicio, laboratorio y evaluación; verificar CI.
 
@@ -990,14 +993,14 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 
 - [x] Contraste estático de cinco guías, presentaciones, visor offline, ejercicios, pistas, soluciones, laboratorios y rúbricas.
 - [x] Ampliar evaluación acumulativa y adaptar prueba automatizada.
-- [ ] Confirmar navegación y funcionamiento mediante CI/Pages del SHA final.
+- [x] Confirmar navegación y funcionamiento mediante CI/Pages del SHA técnico `4f65020`.
 - [ ] Registrar reproducción, mediciones, publicación de práctica y recorrido humano con Narrador/NVDA.
 
 ## HTML-PRESENTACIONES-20261207
 
 - [x] Contraste teórico de las 15 presentaciones y ampliación de Intermedio y Avanzado.
 - [x] Implementar prueba de recorrido completo de diapositivas.
-- [ ] Confirmar ejecución satisfactoria de CI y Pages del SHA final.
+- [x] Confirmar ejecución satisfactoria de CI y Pages del SHA técnico `4f65020`.
 - [ ] Registrar comprobación humana de accesibilidad y prácticas aplicables.
 
 ## HTML-CIERRE-TECNICO-20261207
@@ -1015,3 +1018,21 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 - [x] Actualizar expectativa de pruebas de navegación.
 - [x] CI [#1006](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742719) y Pages [#733](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742823) finalizaron en `success` para `39f406969dedd22219f232e1a985602b91fd76a5`.
 - [ ] Validar manualmente presentación, teclado, lector de pantalla y prácticas aplicables.
+
+
+## HTML-CIERRE-FINAL-20261208
+
+**Estado:** desarrollo publicado y validación automatizada aprobada en la base `4f65020570fac940ffbe4eca6f971ccf0da88706`; aceptación humana pendiente. V1.0 permanece intacto. Prioridad HTML antes de CSS. La nueva aclaración del índice y la prueba asociada requieren CI y Pages de su propio SHA.
+
+**Evidencia de base:** [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48150198209) y [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48150198871) en success. Trabajos de CI: infraestructura, Chrome, frontend Ubuntu y frontend Windows, 4/4. Chrome incluye HTML completo, homologación Git/HTML en siete resoluciones y accesibilidad/prácticas HTML; frontend incluye estructura HTML, enlaces, catálogo, sintaxis y progreso. Inventario vigente: 15 módulos, 91 láminas de teoría (31/30/30), 45 secciones auxiliares, 15 guías, 15 ejercicios, 15 laboratorios, 4 proyectos, 3 evaluaciones. Los indicadores del índice proceden de almacenamiento local en slides.js; no son un indicador de desarrollo ni certificación. Se añade aclaración visible sin alterar claves ni progreso.
+
+### Acta de aceptación humana (pendiente de evidencia del propietario)
+
+Registrar fecha, SHA probado, navegador/versión, resultado (Correcto / Fallo / No probado) y observaciones. No inferir aprobación por CI.
+
+- [ ] Portada, navegación y aspecto: índices, módulos de los tres niveles, documentación, ejercicios, laboratorios, proyectos y evaluaciones; comprobar tema, barras, iconos, botones, carrusel y ausencia de desbordamiento visual.
+- [ ] Teclado y foco: Tab, Mayús+Tab, Enter, Escape y controles del índice de diapositivas; comprobar orden lógico, foco visible y ausencia de trampas.
+- [ ] Narrador de Windows o NVDA: recorrer portada y los 15 módulos, documentación, ejercicios, laboratorios, proyectos y evaluaciones; comprobar encabezados, regiones, nombres de controles y avisos de resultados.
+- [ ] Prácticas aplicables: reproducción de multimedia y subtítulos (07), tablas y formularios (08–10), interacción/accesibilidad (11–12), medición controlada (14) y publicación real de práctica (15); registrar resultados y evidencias propias. Completar restantes prácticas requeridas por las rúbricas.
+- [ ] Confirmar que el progreso personal se conserva y que los estados de lectura no se interpretan como desarrollo pendiente.
+- [ ] Registrar resultado por módulo y certificar solamente los que cumplan todos los requisitos V1.0 aplicables; no activar CSS como siguiente etapa hasta cerrar HTML.

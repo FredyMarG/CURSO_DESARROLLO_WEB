@@ -891,3 +891,23 @@ HTML: segunda ampliación publicada en los 15 módulos; inventario estático con
 
 
 Conciliación 2026-12-08: 91 láminas teóricas visibles (31/30/30) y 45 secciones auxiliares (15 portadas, 15 laboratorios y 15 autoevaluaciones), total 136. CI [#1006](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742719) y Pages [#733](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742823) finalizaron en `success` para `39f406969dedd22219f232e1a985602b91fd76a5`. Pendientes: inspección visual, teclado, Narrador/NVDA y reproducción personal de prácticas, incluidas medición y publicación. No constituye certificación V1.0.
+
+
+
+
+## HTML-CIERRE-FINAL-20261208
+
+**Estado:** desarrollo publicado y validación automatizada aprobada en la base `4f65020570fac940ffbe4eca6f971ccf0da88706`; aceptación humana pendiente. V1.0 permanece intacto. Prioridad HTML antes de CSS. La nueva aclaración del índice y la prueba asociada requieren CI y Pages de su propio SHA.
+
+**Evidencia de base:** [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48150198209) y [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48150198871) en success. Trabajos de CI: infraestructura, Chrome, frontend Ubuntu y frontend Windows, 4/4. Chrome incluye HTML completo, homologación Git/HTML en siete resoluciones y accesibilidad/prácticas HTML; frontend incluye estructura HTML, enlaces, catálogo, sintaxis y progreso. Inventario vigente: 15 módulos, 91 láminas de teoría (31/30/30), 45 secciones auxiliares, 15 guías, 15 ejercicios, 15 laboratorios, 4 proyectos, 3 evaluaciones. Los indicadores del índice proceden de almacenamiento local en slides.js; no son un indicador de desarrollo ni certificación. Se añade aclaración visible sin alterar claves ni progreso.
+
+### Acta de aceptación humana (pendiente de evidencia del propietario)
+
+Registrar fecha, SHA probado, navegador/versión, resultado (Correcto / Fallo / No probado) y observaciones. No inferir aprobación por CI.
+
+- [ ] Portada, navegación y aspecto: índices, módulos de los tres niveles, documentación, ejercicios, laboratorios, proyectos y evaluaciones; comprobar tema, barras, iconos, botones, carrusel y ausencia de desbordamiento visual.
+- [ ] Teclado y foco: Tab, Mayús+Tab, Enter, Escape y controles del índice de diapositivas; comprobar orden lógico, foco visible y ausencia de trampas.
+- [ ] Narrador de Windows o NVDA: recorrer portada y los 15 módulos, documentación, ejercicios, laboratorios, proyectos y evaluaciones; comprobar encabezados, regiones, nombres de controles y avisos de resultados.
+- [ ] Prácticas aplicables: reproducción de multimedia y subtítulos (07), tablas y formularios (08–10), interacción/accesibilidad (11–12), medición controlada (14) y publicación real de práctica (15); registrar resultados y evidencias propias. Completar restantes prácticas requeridas por las rúbricas.
+- [ ] Confirmar que el progreso personal se conserva y que los estados de lectura no se interpretan como desarrollo pendiente.
+- [ ] Registrar resultado por módulo y certificar solamente los que cumplan todos los requisitos V1.0 aplicables; no activar CSS como siguiente etapa hasta cerrar HTML.

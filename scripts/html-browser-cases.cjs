@@ -26,6 +26,9 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     // Conserva los destinos del índice antes de navegar por cada presentación.
     const moduleRoutes = modLinks.map((link) => 'HTML/' + link.getAttribute('href'));
     check('HTML: índice muestra los 15 módulos', modLinks.length === 15);
+    // Distingue la publicación del curso del avance de lectura guardado en este navegador.
+    const readingStatus = page().getElementById('html-reading-status');
+    check('HTML: explica los estados de lectura personal', Boolean(readingStatus?.textContent.includes('avance personal de lectura') && readingStatus.textContent.includes('no el estado de desarrollo') && modLinks.every(link => link.querySelector('[data-course-progress]'))));
     check('HTML: tema naranja (#f97316) activo',
         browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim().toLowerCase() === '#f97316');
     await checkWidths('HTML índice');
