@@ -1013,5 +1013,5 @@ Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD 
 
 - [x] Segunda ampliación de los 15 módulos e inventario estático de 136 secciones consecutivas.
 - [x] Actualizar expectativa de pruebas de navegación.
-- [ ] Confirmar CI y Pages del SHA final.
+- [x] CI [#1006](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742719) y Pages [#733](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742823) finalizaron en `success` para `39f406969dedd22219f232e1a985602b91fd76a5`.
 - [ ] Validar manualmente presentación, teclado, lector de pantalla y prácticas aplicables.

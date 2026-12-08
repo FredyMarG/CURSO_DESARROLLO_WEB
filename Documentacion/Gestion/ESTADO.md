@@ -888,3 +888,6 @@ El carrusel visible contiene 76 diapositivas de teoría. M01 muestra seis, y M02
 ## HTML-PRESENTACIONES-AMPLIACION-20261207
 
 HTML: segunda ampliación publicada en los 15 módulos; inventario estático confirmado 136 secciones (46/45/45). Prueba de navegación actualizada. Pendiente CI/Pages del SHA final y validación humana; no se declara certificación ni pull seguro.
+
+
+Conciliación 2026-12-08: 91 láminas teóricas visibles (31/30/30) y 45 secciones auxiliares (15 portadas, 15 laboratorios y 15 autoevaluaciones), total 136. CI [#1006](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742719) y Pages [#733](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742823) finalizaron en `success` para `39f406969dedd22219f232e1a985602b91fd76a5`. Pendientes: inspección visual, teclado, Narrador/NVDA y reproducción personal de prácticas, incluidas medición y publicación. No constituye certificación V1.0.

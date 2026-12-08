@@ -2270,3 +2270,6 @@ CI 47872597789 falló en Chrome por cantidad de diapositivas de M14; Windows, Ub
 ## HTML-PRESENTACIONES-AMPLIACION-20261207
 
 Se verificaron directamente las 15 presentaciones: 136 secciones consecutivas (46 Fundamentos, 45 Intermedio, 45 Avanzado). Se añadieron 15 láminas de ejemplos explicados y se ajustó el inventario de scripts/html-browser-cases.cjs en 2a2a946, conservando el recorrido visible y de respaldo. Verificación estática realizada; CI/Pages del SHA final y evidencia humana pendientes.
+
+
+Conciliación 2026-12-08: 91 láminas teóricas visibles (31/30/30) y 45 secciones auxiliares (15 portadas, 15 laboratorios y 15 autoevaluaciones), total 136. CI [#1006](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742719) y Pages [#733](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47884742823) finalizaron en `success` para `39f406969dedd22219f232e1a985602b91fd76a5`. Pendientes: inspección visual, teclado, Narrador/NVDA y reproducción personal de prácticas, incluidas medición y publicación. No constituye certificación V1.0.
