@@ -11,26 +11,26 @@
    * Conserva campos vacíos como "" sin convertirlos a 0.
    */
   function parseCSV(text) {
-    // Declara la constante src con su valor inicial para utilizarla en este bloque lógico.
+    // Normaliza el texto en src mediante String(text || "").replace(/\r\n/g, "\n")..
     const src = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de src para cortar el flujo de forma segura.
     if (!src) return [];
-    // Declara la constante rows con su valor inicial para utilizarla en este bloque lógico.
+    // Constante rows: inicializa el arreglo de elementos ([]).
     const rows = [];
-    // Declara la variable row con su valor inicial para utilizarla en este bloque lógico.
+    // Variable row: inicializa el arreglo de elementos ([]).
     let row = [];
-    // Declara la variable cur con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa cur con el valor "" (estado reasignable) en Data Analytics Studio.
     let cur = "";
-    // Declara la variable inQuotes con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa inQuotes con el valor false (estado reasignable) en Data Analytics Studio.
     let inQuotes = false;
 
-    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+    // Recorre la secuencia (let i = 0; i < src.length; i++) aplicando la lógica por iteración.
     for (let i = 0; i < src.length; i++) {
-      // Declara la constante ch con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a ch el resultado de src[i] para su uso en Data Analytics Studio.
       const ch = src[i];
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Comprueba la igualdad estricta (ch === '"') evitando coerciones implícitas.
       if (ch === '"') {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (inQuotes && src[i + 1] === '"') evitando coerciones implícitas.
         if (inQuotes && src[i + 1] === '"') {
           cur += '"';
           i++;
@@ -51,17 +51,17 @@
     }
     row.push(cur.trim());
     rows.push(row);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna rows como salida de la función actual.
     return rows;
   }
 
-  // Función escapeCSVCell(valor): ejecuta esta operación dentro de logic.js.
+  // Función escapeCSVCell (recibiendo (valor)): encapsula esta lógica de Data Analytics Studio.
   function escapeCSVCell(valor) {
-    // Declara la variable texto con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a texto el resultado de String(valor ?? "") para su uso en Data Analytics Studio.
     let texto = String(valor ?? "");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (/^[=+\-@\t\r]/.test(texto) para decidir la rama de ejecución.
     if (/^[=+\-@\t\r]/.test(texto)) texto = `'${texto}`;
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna `"${texto.replace(/"/g, '""')}"` como salida de la función actual.
     return `"${texto.replace(/"/g, '""')}"`;
   }
 
@@ -69,22 +69,22 @@
    * Resume una columna numérica ignorando valores ausentes ("", null, undefined).
    */
   function summarizeColumn(values) {
-    // Declara la constante nums con su valor inicial para utilizarla en este bloque lógico.
+    // Constante nums: inicializa el arreglo de elementos ([]).
     const nums = [];
-    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+    // Recorre la secuencia (const v of values || []) aplicando la lógica por iteración.
     for (const v of values || []) {
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Comprueba la igualdad estricta (v === "" || v === null || v === undefined) evitando coerciones implícitas.
       if (v === "" || v === null || v === undefined) continue;
-      // Declara la constante n con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a n el resultado de Number(v) para su uso en Data Analytics Studio.
       const n = Number(v);
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (Number.isFinite(n)) nums.push(n) para decidir la rama de ejecución.
       if (Number.isFinite(n)) nums.push(n);
     }
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de nums.length para cortar el flujo de forma segura.
     if (!nums.length) return { count: 0, sum: 0, avg: 0, min: null, max: null };
-    // Declara la constante sum con su valor inicial para utilizarla en este bloque lógico.
+    // Constante sum: almacena la función flecha que procesa esta acción en Data Analytics Studio.
     const sum = nums.reduce((a, b) => a + b, 0);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
       count: nums.length,
       sum: Number(sum.toFixed(2)),
@@ -98,105 +98,105 @@
    * Evalúa una celda de hoja de cálculo sin eval() propagando errores (#DIV/0!, #CICLO!, #ERROR!).
    */
   function evalCell(cellId, rawMap, visiting = new Set()) {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (visiting.has(cellId) para decidir la rama de ejecución.
     if (visiting.has(cellId)) return "#CICLO!";
-    // Declara la constante raw con su valor inicial para utilizarla en este bloque lógico.
+    // Normaliza el texto en raw mediante String(rawMap[cellId] ?? "").trim().
     const raw = String(rawMap[cellId] ?? "").trim();
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de raw.startsWith("=" para cortar el flujo de forma segura.
     if (!raw.startsWith("=")) {
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Comprueba la igualdad estricta (raw === "") evitando coerciones implícitas.
       if (raw === "") return "";
-      // Declara la constante n con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a n el resultado de Number(raw) para su uso en Data Analytics Studio.
       const n = Number(raw);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna Number.isFinite(n) ? n : raw como salida de la función actual.
       return Number.isFinite(n) ? n : raw;
     }
 
     visiting.add(cellId);
-    // Declara la constante expr con su valor inicial para utilizarla en este bloque lógico.
+    // Normaliza el texto en expr mediante raw.slice(1).trim().toUpperCase().
     const expr = raw.slice(1).trim().toUpperCase();
 
-    // Declara la constante resolveNumRef con su valor inicial para utilizarla en este bloque lógico.
+    // Constante resolveNumRef: almacena la función flecha que procesa esta acción en Data Analytics Studio.
     const resolveNumRef = (ref) => {
       // Instancia Set en la constante val para gestionar su ciclo de vida o datos.
       const val = evalCell(ref, rawMap, new Set(visiting));
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (ERROR_TOKENS.has(val)) throw new Error(val) para decidir la rama de ejecución.
       if (ERROR_TOKENS.has(val)) throw new Error(val);
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Comprueba la igualdad estricta (val === "") evitando coerciones implícitas.
       if (val === "") return 0;
-      // Declara la constante n con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a n el resultado de Number(val) para su uso en Data Analytics Studio.
       const n = Number(val);
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de Number.isFinite(n)) throw new Error("#ERROR! para cortar el flujo de forma segura.
       if (!Number.isFinite(n)) throw new Error("#ERROR!");
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna n como salida de la función actual.
       return n;
     };
 
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Data Analytics Studio.
     try {
-      // Declara la constante fnMatch con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a fnMatch el resultado de expr.match(/^(SUM|AVERAGE|MIN|MAX|COUNT)\(([A-D]… para su uso en Data Analytics Studio.
       const fnMatch = expr.match(/^(SUM|AVERAGE|MIN|MAX|COUNT)\(([A-D][1-5]):([A-D][1-5])\)$/);
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (fnMatch) para decidir la rama de ejecución.
       if (fnMatch) {
-        // Declara la constante [, fn, start, end] con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a [, fn, start, end] el resultado de fnMatch para su uso en Data Analytics Studio.
         const [, fn, start, end] = fnMatch;
-        // Declara la constante vals con su valor inicial para utilizarla en este bloque lógico.
+        // Constante vals: inicializa el arreglo de elementos ([]).
         const vals = [];
-        // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+        // Recorre la secuencia (let c = start.charCodeAt(0); c <= end.charCodeAt…) aplicando la lógica por iteración.
         for (let c = start.charCodeAt(0); c <= end.charCodeAt(0); c++) {
-          // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+          // Recorre la secuencia (let r = Number(start[1]); r <= Number(end[1]); r…) aplicando la lógica por iteración.
           for (let r = Number(start[1]); r <= Number(end[1]); r++) {
-            // Declara la constante ref con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a ref el resultado de String.fromCharCode(c) + r para su uso en Data Analytics Studio.
             const ref = String.fromCharCode(c) + r;
-            // Declara la constante rawVal con su valor inicial para utilizarla en este bloque lógico.
+            // Normaliza el texto en rawVal mediante String(rawMap[ref] ?? "").trim().
             const rawVal = String(rawMap[ref] ?? "").trim();
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Comprueba la igualdad estricta (rawVal === "") evitando coerciones implícitas.
             if (rawVal === "") continue;
             vals.push(resolveNumRef(ref));
           }
         }
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (fn === "COUNT") evitando coerciones implícitas.
         if (fn === "COUNT") return vals.length;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de vals.length para cortar el flujo de forma segura.
         if (!vals.length) return 0;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (fn === "SUM") return Number(vals.reduce((a, b) =) evitando coerciones implícitas.
         if (fn === "SUM") return Number(vals.reduce((a, b) => a + b, 0).toFixed(2));
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (fn === "AVERAGE") return Number((vals.reduce((a,) evitando coerciones implícitas.
         if (fn === "AVERAGE") return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (fn === "MIN") return Math.min(...vals) evitando coerciones implícitas.
         if (fn === "MIN") return Math.min(...vals);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (fn === "MAX") return Math.max(...vals) evitando coerciones implícitas.
         if (fn === "MAX") return Math.max(...vals);
       }
 
-      // Declara la constante binMatch con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a binMatch el resultado de expr.match(/^([A-D][1-5]|\d+(?:\.\d+)?)\s*([+\-*… para su uso en Data Analytics Studio.
       const binMatch = expr.match(/^([A-D][1-5]|\d+(?:\.\d+)?)\s*([+\-*/])\s*([A-D][1-5]|\d+(?:\.\d+)?)$/);
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (binMatch) para decidir la rama de ejecución.
       if (binMatch) {
-        // Declara la constante left con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a left el resultado de /^[A-D][1-5]$/.test(binMatch[1]) ? resolveNumRef… para su uso en Data Analytics Studio.
         const left = /^[A-D][1-5]$/.test(binMatch[1]) ? resolveNumRef(binMatch[1]) : Number(binMatch[1]);
-        // Declara la constante right con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a right el resultado de /^[A-D][1-5]$/.test(binMatch[3]) ? resolveNumRef… para su uso en Data Analytics Studio.
         const right = /^[A-D][1-5]$/.test(binMatch[3]) ? resolveNumRef(binMatch[3]) : Number(binMatch[3]);
-        // Declara la constante op con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a op el resultado de binMatch[2] para su uso en Data Analytics Studio.
         const op = binMatch[2];
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (op === "/" && right === 0) evitando coerciones implícitas.
         if (op === "/" && right === 0) return "#DIV/0!";
-        // Declara la constante res con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a res el resultado de op === "+" ? left + right : op === "-" ? left - … para su uso en Data Analytics Studio.
         const res = op === "+" ? left + right : op === "-" ? left - right : op === "*" ? left * right : left / right;
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna Number(res.toFixed(2)) como salida de la función actual.
         return Number(res.toFixed(2));
       }
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna "#ERROR!" como salida de la función actual.
       return "#ERROR!";
     } catch (e) {
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna ERROR_TOKENS.has(e.message) ? e.message : "#ERROR!" como salida de la función actual.
       return ERROR_TOKENS.has(e.message) ? e.message : "#ERROR!";
     }
   }
 
-  // Declara la constante api con su valor inicial para utilizarla en este bloque lógico.
+  // Constante api: construye el objeto de configuración o estado para Data Analytics Studio.
   const api = { parseCSV, escapeCSVCell, summarizeColumn, evalCell };
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Verifica el tipo en tiempo de ejecución (typeof module !== "undefined" && module.exports) para evitar errores de tipo.
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MasterDataLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: SERVICE WORKERS
+ * JAVASCRIPT (AVANZADO) - MÓDULO: SERVICE WORKERS
  * ARCHIVO: sw.js (Service Worker Real en Segundo Plano)
  * Gestiona ciclo de vida (install, activate), caché offline y mensajería
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -9,7 +9,7 @@
 
 // Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
 const CACHE_PREFIX = "sw-master-level-";
-// Declara la constante NOMBRE_CACHE con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa NOMBRE_CACHE con el valor `${CACHE_PREFIX}v3` (referencia inmutable) en 24. Service Workers.
 const NOMBRE_CACHE = `${CACHE_PREFIX}v3`;
 
 // Listamos los recursos mínimos del App Shell a precargar en la instalación

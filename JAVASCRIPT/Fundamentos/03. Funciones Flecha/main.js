@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * ⚡ JAVASCRIPT MASTER LEVEL: MÓDULO INTEGRAL DE FUNCIONES FLECHA & CONCEPTOS AVANZADOS
+ * ⚡ JAVASCRIPT (FUNDAMENTOS): MÓDULO INTEGRAL DE FUNCIONES FLECHA & CONCEPTOS AVANZADOS
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
@@ -76,9 +76,9 @@ imprimirSeparador(2, "SINTAXIS COMPACTA Y RETORNO IMPLÍCITO");
 // Regla: Si el cuerpo tiene UNA SOLA EXPRESIÓN, se omiten {} y 'return'.
 // El motor de JavaScript evalúa la expresión y la retorna automáticamente.
 
-// Declara la constante calcularIva con su valor inicial para utilizarla en este bloque lógico.
+// Constante calcularIva: almacena la función flecha que procesa esta acción en Funciones flecha.
 const calcularIva = precio => precio * 0.19;
-// Declara la constante formatearSaludo con su valor inicial para utilizarla en este bloque lógico.
+// Constante formatearSaludo: almacena la función flecha que procesa esta acción en Funciones flecha.
 const formatearSaludo = nombre => `Bienvenido, ${nombre.toUpperCase()}!`;
 
 // Si hay múltiples sentencias, se requieren llaves {} y 'return' explícito:
@@ -123,7 +123,7 @@ imprimirSeparador(4, "RETORNO DE OBJETOS LITERALES ({})");
 // Si escribes: const crear = id => { id: id }; -> JS lo interpreta como un bloque vacío con etiqueta
 // Solución: Envolver el objeto literal entre paréntesis ({ ... })
 
-// Declara la constante crearUsuario con su valor inicial para utilizarla en este bloque lógico.
+// Constante crearUsuario: almacena la función flecha que procesa esta acción en Funciones flecha.
 const crearUsuario = (id, nombre, rol) => ({
     // Asignamos la propiedad id
     id: id,
@@ -146,7 +146,7 @@ imprimirSeparador(5, "COMPORTAMIENTO DE 'this' (ÁMBITO LÉXICO)");
 // Las funciones flecha NO TIENEN su propio 'this'.
 // Heredan 'this' del ámbito donde fueron DECLARADAS (lexical scope).
 
-// Declara la constante monitorServidor con su valor inicial para utilizarla en este bloque lógico.
+// Constante monitorServidor: construye el objeto de configuración o estado para Funciones flecha.
 const monitorServidor = {
     nombreHost: "Cluster-Produccion-01",
     latidos: 0,
@@ -175,7 +175,7 @@ imprimirSeparador(6, "MODOS ESTRICTOS Y SU IMPACTO EN 'this'");
 
 // En modo estricto, una función tradicional suelta en ámbito global tiene 'this = undefined'.
 function tradicionalGlobal() {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna this como salida de la función actual.
     return this;
 }
 
@@ -195,21 +195,21 @@ imprimirSeparador(7, "COMPORTAMIENTO CON call(), apply() Y bind()");
 // En funciones flecha: EL PRIMER ARGUMENTO (contexto 'this') ES IGNORADO.
 // Los argumentos normales de datos se transmiten sin problemas.
 
-// Declara la constante contextoInyectado con su valor inicial para utilizarla en este bloque lógico.
+// Constante contextoInyectado: construye el objeto de configuración o estado para Funciones flecha.
 const contextoInyectado = { apodo: "Usuario_VIP" };
 
-// Declara la constante operacionFlecha con su valor inicial para utilizarla en este bloque lógico.
+// Constante operacionFlecha: almacena la función flecha que procesa esta acción en Funciones flecha.
 const operacionFlecha = (a, b) => {
     // Verificamos si this fue alterado por call
     const nombreEncontrado = this ? this.apodo : undefined;
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
         contextoDetectado: nombreEncontrado,
         total: a + b
     };
 };
 
-// Declara la constante resultadoInyeccion con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a resultadoInyeccion el resultado de operacionFlecha.call(contextoInyectado, 15, 25) para su uso en Funciones flecha.
 const resultadoInyeccion = operacionFlecha.call(contextoInyectado, 15, 25);
 console.log("Resultado con .call()         :", resultadoInyeccion);
 console.log("-> Nótese: contextoDetectado es undefined (call NO pudo cambiar 'this').");
@@ -233,7 +233,7 @@ console.log("Método flecha en objeto       :", autoErroneo.obtenerMarca()); // 
 const autoCorrecto = {
     marca: "Tesla",
     obtenerMarca() {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna `Auto: ${this.marca}` como salida de la función actual.
         return `Auto: ${this.marca}`;
     }
 };
@@ -249,14 +249,14 @@ imprimirSeparador(9, "RESTRICCIONES: AUSENCIA DE 'new' Y [[Construct]]");
 // Las funciones flecha carecen del método interno [[Construct]].
 // Invocarlas con 'new' arroja un TypeError inmediato.
 
-// Declara la constante CreadorUsuario con su valor inicial para utilizarla en este bloque lógico.
+// Constante CreadorUsuario: almacena la función flecha que procesa esta acción en Funciones flecha.
 const CreadorUsuario = (nombre) => {
     this.nombre = nombre;
 };
 
-// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Funciones flecha.
 try {
-    // Declara la constante usuario con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a usuario el resultado de new CreadorUsuario("Ana") para su uso en Funciones flecha.
     const usuario = new CreadorUsuario("Ana");
 } catch (error) {
     console.log("❌ [EXCEPCIÓN CAPTURADA AL INSTANCIAR CON 'new']:");
@@ -312,7 +312,7 @@ imprimirSeparador(13, "FUNCIONES RECURSIVAS (RECURSIVIDAD)");
 // 2. Llamada a sí misma con un subproblema menor.
 // Al asignarse a una constante, la función flecha puede referenciar su propio identificador:
 
-// Declara la constante factorial con su valor inicial para utilizarla en este bloque lógico.
+// Constante factorial: almacena la función flecha que procesa esta acción en Funciones flecha.
 const factorial = n => {
     // Condición base: si n es 1 o menor, el factorial es 1
     if (n <= 1) return 1;
@@ -332,12 +332,12 @@ imprimirSeparador(14, "CLÁUSULAS O CIERRES (CLOSURES)");
 // Un closure permite a una función interna recordar y acceder a las variables
 // de su entorno léxico externo, incluso después de que la función externa haya finalizado.
 
-// Declara la constante crearContador con su valor inicial para utilizarla en este bloque lógico.
+// Constante crearContador: almacena la función flecha que procesa esta acción en Funciones flecha.
 const crearContador = () => {
     // Variable privada encapsulada dentro del closure
     let cuentaPrivada = 0;
 
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
         // Incrementa la variable privada
         incrementar: () => ++cuentaPrivada,
@@ -348,7 +348,7 @@ const crearContador = () => {
     };
 };
 
-// Declara la constante contadorA con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a contadorA el resultado de crearContador() para su uso en Funciones flecha.
 const contadorA = crearContador();
 console.log("Closure - Incremento 1        :", contadorA.incrementar()); // 1
 console.log("Closure - Incremento 2        :", contadorA.incrementar()); // 2
@@ -364,7 +364,7 @@ imprimirSeparador(15, "PARÁMETROS POR DEFECTO: ANTIGUO VS. ES6+");
 function configurarServidorAntiguo(puerto, timeout) {
     puerto = puerto || 8080;
     timeout = (typeof timeout !== "undefined") ? timeout : 5000;
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna `[Antiguo] Puerto: ${puerto}, Timeout: ${timeout}ms` como salida de la función actual.
     return `[Antiguo] Puerto: ${puerto}, Timeout: ${timeout}ms`;
 }
 
@@ -386,13 +386,13 @@ imprimirSeparador(16, "PARÁMETROS REST (...param)");
 // y los empaqueta en un Array nativo legítimo (con .map, .filter, .reduce, etc.).
 // Regla: El parámetro Rest debe ser SIEMPRE el último parámetro de la firma.
 
-// Declara la constante calcularTotalConImpuesto con su valor inicial para utilizarla en este bloque lógico.
+// Constante calcularTotalConImpuesto: almacena la función flecha que procesa esta acción en Funciones flecha.
 const calcularTotalConImpuesto = (tasaImpuesto, ...precios) => {
     // Verificamos que 'precios' sea un Array auténtico
     const subtotal = precios.reduce((acumulado, p) => acumulado + p, 0);
-    // Declara la constante impuesto con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a impuesto el resultado de subtotal * tasaImpuesto para su uso en Funciones flecha.
     const impuesto = subtotal * tasaImpuesto;
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
         subtotal: subtotal,
         impuesto: impuesto,
@@ -421,7 +421,7 @@ console.log(`Desestructuración Objeto      : Tema: ${tema}, Rol: ${rol}, Zona: 
 
 // 2. Desestructuración de Arrays (por posición ordinal)
 const coordenadasGPS = [4.6097, -74.0817, 2600]; // Latitud, Longitud, Altitud
-// Declara la constante [latitud, longitud] con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a [latitud, longitud] el resultado de coordenadasGPS para su uso en Funciones flecha.
 const [latitud, longitud] = coordenadasGPS;
 const [, , altitud] = coordenadasGPS; // Omisión de elementos con coma vacía
 console.log(`Desestructuración Array       : Lat: ${latitud}, Lon: ${longitud}, Alt: ${altitud}m`);
@@ -435,7 +435,7 @@ imprimirSeparador(18, "DESESTRUCTURACIÓN EN PARÁMETROS DE FUNCIONES");
 // En lugar de recibir un objeto y descomponerlo en el cuerpo,
 // declaramos las propiedades deseadas directamente en la firma del parámetro:
 
-// Declara la constante productoInventario con su valor inicial para utilizarla en este bloque lógico.
+// Constante productoInventario: construye el objeto de configuración o estado para Funciones flecha.
 const productoInventario = {
     id: 902,
     nombre: "Teclado Mecánico RGB",
@@ -443,7 +443,7 @@ const productoInventario = {
     stock: 14
 };
 
-// Declara la constante procesarEnvio con su valor inicial para utilizarla en este bloque lógico.
+// Constante procesarEnvio: almacena la función flecha que procesa esta acción en Funciones flecha.
 const procesarEnvio = ({ nombre, precio, stock }) => 
     `Envío confirmado: ${nombre} ($${precio} USD). Unidades restantes en bodega: ${stock}`;
 
@@ -519,19 +519,19 @@ imprimirSeparador(22, "RESOLUCIÓN DE LOS 3 EJERCICIOS INTEGRADORES");
 // --- EJERCICIO 1: Nivel Junior ---
 // calcularAreaCirculo en una línea con retorno implícito y sin paréntesis innecesarios:
 console.log("--- EJERCICIO 1 (Junior): calcularAreaCirculo ---");
-// Declara la constante calcularAreaCirculo con su valor inicial para utilizarla en este bloque lógico.
+// Constante calcularAreaCirculo: almacena la función flecha que procesa esta acción en Funciones flecha.
 const calcularAreaCirculo = radio => Math.PI * radio * radio;
 console.log("Área para radio 5             :", calcularAreaCirculo(5));
 
 // --- EJERCICIO 2: Nivel Semi-Senior ---
 // crearCarrito con closure, lista privada, agregarProducto({ nombre, precio }) y obtenerTotal()
 console.log("\n--- EJERCICIO 2 (Semi Senior): crearCarrito con Closure & Desestructuración ---");
-// Declara la constante crearCarrito con su valor inicial para utilizarla en este bloque lógico.
+// Constante crearCarrito: almacena la función flecha que procesa esta acción en Funciones flecha.
 const crearCarrito = () => {
     // Array privado protegido por el entorno léxico del closure
     const lista = [];
 
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
         // Método que recibe un objeto y desestructura nombre y precio en su firma
         agregarProducto: ({ nombre, precio }) => {
@@ -545,7 +545,7 @@ const crearCarrito = () => {
     };
 };
 
-// Declara la constante miCarrito con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a miCarrito el resultado de crearCarrito() para su uso en Funciones flecha.
 const miCarrito = crearCarrito();
 miCarrito.agregarProducto({ nombre: "Monitor 4K", precio: 350 });
 miCarrito.agregarProducto({ nombre: "Mouse Ergonómico", precio: 60 });
@@ -556,7 +556,7 @@ console.log("Total acumulado del carrito   : $" + miCarrito.obtenerTotal());
 // Script que fuerza contexto con .call() y simultáneamente intenta instanciar con new,
 // capturando errores con try/catch e imprimiendo el diagnóstico técnico.
 console.log("\n--- EJERCICIO 3 (Avanzado): Forzar call() e Instanciar con new ---");
-// Declara la constante ServicioApi con su valor inicial para utilizarla en este bloque lógico.
+// Constante ServicioApi: almacena la función flecha que procesa esta acción en Funciones flecha.
 const ServicioApi = (url) => {
     this.url = url;
 };
@@ -568,7 +568,7 @@ console.log("Prueba .call()                : El contexto fue ignorado exitosamen
 
 // 2. Intento con 'new'
 try {
-    // Declara la constante instancia con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a instancia el resultado de new ServicioApi("https://api.real.com") para su uso en Funciones flecha.
     const instancia = new ServicioApi("https://api.real.com");
 } catch (error) {
     console.log("✅ Excepción técnica capturada con try/catch:");

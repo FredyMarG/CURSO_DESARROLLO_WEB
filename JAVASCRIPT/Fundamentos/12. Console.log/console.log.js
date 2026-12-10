@@ -6,10 +6,10 @@
 
 // Obtiene la referencia DOM (liveConsole) para leer o actualizar su estado en la interfaz.
 const liveConsole = document.getElementById("live-console");
-// Declara la variable contadorClicks con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa contadorClicks con el valor 0 (estado reasignable) en 12. Console.log.
 let contadorClicks = 0;
 
-// Función registrar(mensaje, tipo = "ok"): ejecuta esta operación dentro de console.log.js.
+// Función registrar (recibiendo (mensaje, tipo = "ok")): encapsula esta lógica de 12. Console.log.
 function registrar(mensaje, tipo = "ok") {
     // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
     const linea = document.createElement("div");
@@ -19,7 +19,7 @@ function registrar(mensaje, tipo = "ok") {
     liveConsole.scrollTop = liveConsole.scrollHeight;
 }
 
-// Declara la constante usuariosDemo con su valor inicial para utilizarla en este bloque lógico.
+// Constante usuariosDemo: inicializa el arreglo de elementos ([).
 const usuariosDemo = [
     { id: 1, nombre: "Alice", rol: "Admin" },
     { id: 2, nombre: "Bob", rol: "Editor" },
@@ -29,12 +29,12 @@ const usuariosDemo = [
 document.querySelectorAll("[data-con]").forEach((btn) => {
     // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
     btn.addEventListener("click", () => {
-        // Declara la constante cmd con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a cmd el resultado de btn.dataset.con para su uso en 12. Console.log.
         const cmd = btn.dataset.con;
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (cmd === "log") evitando coerciones implícitas.
         if (cmd === "log") {
-            // Declara la constante estado con su valor inicial para utilizarla en este bloque lógico.
+            // Constante estado: construye el objeto de configuración o estado para 12. Console.log.
             const estado = { usuario: "Alice", activo: true };
             console.log("Estado actual:", estado); // Imprime salida en consola
             document.getElementById("out-con-niveles").textContent = `console.log("Estado actual:", ${JSON.stringify(estado)})`; // Imprime salida en consola
@@ -74,15 +74,15 @@ document.querySelectorAll("[data-con]").forEach((btn) => {
             document.getElementById("out-con-estruc").textContent = "Mensaje estilizado con %c enviado a DevTools."; // Actualiza contenido en el DOM
             registrar("console.log('%c...') con CSS enviado a DevTools."); // Imprime salida en consola
         } else if (cmd === "time") {
-            // Declara la constante inicio con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a inicio el resultado de performance.now() para su uso en 12. Console.log.
             const inicio = performance.now();
             console.time("bucle-500k"); // Imprime salida en consola
-            // Declara la variable suma con su valor inicial para utilizarla en este bloque lógico.
+            // Inicializa suma con el valor 0 (estado reasignable) en 12. Console.log.
             let suma = 0;
-            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+            // Recorre la secuencia (let i = 0; i < 500_000; i++) aplicando la lógica por iteración.
             for (let i = 0; i < 500_000; i++) suma += i;
             console.timeEnd("bucle-500k"); // Imprime salida en consola
-            // Declara la constante ms con su valor inicial para utilizarla en este bloque lógico.
+            // Calcula el valor numérico ms a partir de (performance.now() - inicio).toFixed(2).
             const ms = (performance.now() - inicio).toFixed(2);
             document.getElementById("out-con-perf").textContent = `Bucle 500,000 iteraciones: ${ms} ms (suma=${suma})`; // Actualiza contenido en el DOM
             registrar(`console.timeEnd('bucle-500k'): ${ms} ms`); // Imprime salida en consola

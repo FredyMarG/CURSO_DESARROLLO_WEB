@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html
+     Archivo: JavaScript (Intermedio)/EJERCICIOS/6 Notas de Cofla/index.html
      Título: Ejercicio 6: Notas de Cofla
      Propósito: Estructura semántica para la presentación del problema y el contenedor dinámico de asignaturas y calificaciones recuperadas de un servidor simulado.
      Relación: Enlaza con style.css para el diseño y animaciones, y con main.js para la lógica asíncrona mediante Promesas y Async/Await.
@@ -58,19 +58,19 @@
         <h2>Ayudas progresivas (19. Notas de Cofla)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>19. Notas de Cofla</strong> antes de escribir código.</p>
+            <p>Simula la consulta asíncrona de materias y calificaciones desde un origen simulado encadenando promesas o <code>async / await</code>.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Usa <code>new Promise()</code>, <code>setTimeout()</code> para simular latencia, <code>async / await</code> y <code>try / catch</code> para manejar materias inexistentes.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Define una función que devuelva una promesa resuelta con los datos de la materia tras un retardo. 2) Itera con <code>await</code> para cargar cada asignatura. 3) Renderiza la tabla de notas.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Prueba consultar una materia válida y una inexistente (rechazo de promesa capturado) en <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

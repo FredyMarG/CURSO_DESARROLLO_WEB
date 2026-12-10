@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: INTERSECTION OBSERVER API
+ * JAVASCRIPT (AVANZADO) - MÓDULO: INTERSECTION OBSERVER API
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -22,7 +22,7 @@
         totalSlides: 12,
         // Modo de visualización: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Indicador booleano para activar o silenciar efectos sonoros
+        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Intersection Observer
@@ -39,7 +39,7 @@
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    // Generador de efectos de sonido procedurales sin archivos de audio externos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -139,11 +139,11 @@
 
                     // Aplicamos o removemos la clase visual luminosa en la tarjeta objetivo
                     if (entry.isIntersecting) {
-                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                        // Aplica classList.add('is-visible') sobre item.el para actualizar su estado visual en el DOM.
                         item.el.classList.add('is-visible');
                         // Reproducimos un sonido sutil de confirmación al entrar
                     } else {
-                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                        // Aplica classList.remove('is-visible') sobre item.el para actualizar su estado visual en el DOM.
                         item.el.classList.remove('is-visible');
                     }
 
@@ -157,7 +157,7 @@
 
                     // Actualizamos el texto y la barra de progreso de intersectionRatio
                     if (item.ratioText) item.ratioText.textContent = `${pct}%`;
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Evalúa la condición (item.ratioBar) para decidir la rama de ejecución.
                     if (item.ratioBar) item.ratioBar.style.width = `${pct}%`;
 
                     // Registramos la transición en el terminal de eventos
@@ -171,7 +171,7 @@
 
             // Ponemos bajo vigilancia a cada uno de los 3 elementos objetivo
             this.targets.forEach((item) => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (item.el) para decidir la rama de ejecución.
                 if (item.el) {
                     observer.observe(item.el);
                 }
@@ -196,25 +196,25 @@
 
             // Botones de threshold
             if (this.btnThresh0) this.btnThresh0.addEventListener('click', () => setThreshold(0, '0'));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.btnThresh05) this.btnThresh05.addEventListener(…) para decidir la rama de ejecución.
             if (this.btnThresh05) this.btnThresh05.addEventListener('click', () => setThreshold(0.5, '0.5'));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.btnThresh1) this.btnThresh1.addEventListener('c…) para decidir la rama de ejecución.
             if (this.btnThresh1) this.btnThresh1.addEventListener('click', () => setThreshold(1.0, '1.0'));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.btnThreshArray) this.btnThreshArray.addEventLis…) para decidir la rama de ejecución.
             if (this.btnThreshArray) this.btnThreshArray.addEventListener('click', () => setThreshold([0, 0.25, 0.5, 0.75, 1], '[0, 0.25, 0.5, 0.75, 1]'));
 
             // Botones de rootMargin
             if (this.btnMargin0) this.btnMargin0.addEventListener('click', () => setRootMargin('0px'));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.btnMarginPos) this.btnMarginPos.addEventListene…) para decidir la rama de ejecución.
             if (this.btnMarginPos) this.btnMarginPos.addEventListener('click', () => setRootMargin('40px'));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.btnMarginNeg) this.btnMarginNeg.addEventListene…) para decidir la rama de ejecución.
             if (this.btnMarginNeg) this.btnMarginNeg.addEventListener('click', () => setRootMargin('-40px'));
 
             // Botón para devolver la caja scrolleable al tope superior
             if (this.btnResetScroll) {
                 // Registra el manejador del evento "click" sobre this.btnResetScroll para responder a la interacción sin bloquear el hilo.
                 this.btnResetScroll.addEventListener('click', () => {
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Evalúa la condición (this.scrollViewport) para decidir la rama de ejecución.
                     if (this.scrollViewport) {
                         this.scrollViewport.scrollTo({ top: 0, behavior: 'smooth' });
                         this.log('⬆️ Scroll restablecido al inicio.');
@@ -226,7 +226,7 @@
             if (this.btnClearLogs) {
                 // Registra el manejador del evento "click" sobre this.btnClearLogs para responder a la interacción sin bloquear el hilo.
                 this.btnClearLogs.addEventListener('click', () => {
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Evalúa la condición (this.terminal) para decidir la rama de ejecución.
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -242,7 +242,7 @@
 
             // Generamos la hora actual en formato HH:MM:SS
             const now = new Date();
-            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
+            // Constante timeStr: inicializa el arreglo de elementos ([).
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),

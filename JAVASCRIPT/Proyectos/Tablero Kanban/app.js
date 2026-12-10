@@ -7,43 +7,43 @@
  */
 "use strict";
 
-// Declara la constante COLUMNS con su valor inicial para utilizarla en este bloque lógico.
+// Constante COLUMNS: inicializa el arreglo de elementos (["pendiente", "progreso", "completado"]).
 const COLUMNS = ["pendiente", "progreso", "completado"];
-// Declara la constante DEFAULT_STATE con su valor inicial para utilizarla en este bloque lógico.
+// Constante DEFAULT_STATE: construye el objeto de configuración o estado para Tablero Kanban.
 const DEFAULT_STATE = {
   pendiente: [{ id: "1", texto: "Aprender HTML & CSS", prioridad: "alta" }],
   progreso: [{ id: "2", texto: "Aprender JavaScript", prioridad: "media" }],
   completado: []
 };
 
-// Función cargarEstado(sin parámetros): ejecuta esta operación dentro de app.js.
+// Función cargarEstado (sin parámetros): encapsula esta lógica de Tablero Kanban.
 function cargarEstado() {
-  // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
   try {
     // Recupera datos persistidos en localStorage para inicializar raw.
     const raw = localStorage.getItem("kanban_estado");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de raw) return structuredClone(DEFAULT_STATE para cortar el flujo de forma segura.
     if (!raw) return structuredClone(DEFAULT_STATE);
     // Convierte la cadena JSON en estructura JavaScript accesible dentro de parsed.
     const parsed = JSON.parse(raw);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
       pendiente: Array.isArray(parsed.pendiente) ? parsed.pendiente : [],
       progreso: Array.isArray(parsed.progreso) ? parsed.progreso : [],
       completado: Array.isArray(parsed.completado) ? parsed.completado : []
     };
   } catch {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna structuredClone(DEFAULT_STATE) como salida de la función actual.
     return structuredClone(DEFAULT_STATE);
   }
 }
 
-// Declara la variable estadoKanban con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a estadoKanban el resultado de cargarEstado() para su uso en Tablero Kanban.
 let estadoKanban = cargarEstado();
 
-// Función guardarEstado(sin parámetros): ejecuta esta operación dentro de app.js.
+// Función guardarEstado (sin parámetros): encapsula esta lógica de Tablero Kanban.
 function guardarEstado() {
-  // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
   try {
     // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem("kanban_estado", JSON.stringify(estadoKanban));
@@ -63,67 +63,67 @@ const buscarInput = document.getElementById("buscar-kanban");
 // Obtiene la referencia DOM (filtroPrioridad) para leer o actualizar su estado en la interfaz.
 const filtroPrioridad = document.getElementById("filtro-prioridad");
 
-// Función moverTarea(id, origen, destino): ejecuta esta operación dentro de app.js.
+// Función moverTarea (recibiendo (id, origen, destino)): encapsula esta lógica de Tablero Kanban.
 function moverTarea(id, origen, destino) {
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Comprueba la igualdad estricta (!estadoKanban[origen] || !estadoKanban[destino] ) evitando coerciones implícitas.
   if (!estadoKanban[origen] || !estadoKanban[destino] || origen === destino) return;
-  // Declara la constante indice con su valor inicial para utilizarla en este bloque lógico.
+  // Constante indice: almacena la función flecha que procesa esta acción en Tablero Kanban.
   const indice = estadoKanban[origen].findIndex((t) => t.id === id);
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Comprueba la igualdad estricta (indice === -1) evitando coerciones implícitas.
   if (indice === -1) return;
-  // Declara la constante [tareaMovida] con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a [tareaMovida] el resultado de estadoKanban[origen].splice(indice, 1) para su uso en Tablero Kanban.
   const [tareaMovida] = estadoKanban[origen].splice(indice, 1);
   estadoKanban[destino].push(tareaMovida);
   guardarEstado();
   renderizarTablero();
 }
 
-// Función eliminarTarea(id, origen): ejecuta esta operación dentro de app.js.
+// Función eliminarTarea (recibiendo (id, origen)): encapsula esta lógica de Tablero Kanban.
 function eliminarTarea(id, origen) {
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Valida la ausencia o falsedad de estadoKanban[origen] para cortar el flujo de forma segura.
   if (!estadoKanban[origen]) return;
   estadoKanban[origen] = estadoKanban[origen].filter((t) => t.id !== id);
   guardarEstado();
   renderizarTablero();
 }
 
-// Función renderizarTablero(sin parámetros): ejecuta esta operación dentro de app.js.
+// Función renderizarTablero (sin parámetros): encapsula esta lógica de Tablero Kanban.
 function renderizarTablero() {
-  // Declara la constante query con su valor inicial para utilizarla en este bloque lógico.
+  // Normaliza el texto en query mediante (buscarInput ? buscarInput.value : "").tri.
   const query = (buscarInput ? buscarInput.value : "").trim().toLowerCase();
-  // Declara la constante prioFilter con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a prioFilter el resultado de filtroPrioridad ? filtroPrioridad.value : "todas… para su uso en Tablero Kanban.
   const prioFilter = filtroPrioridad ? filtroPrioridad.value : "todas";
 
   document.querySelectorAll(".columna").forEach((columnaEl) => {
-    // Declara la constante claveColumna con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a claveColumna el resultado de columnaEl.dataset.columna para su uso en Tablero Kanban.
     const claveColumna = columnaEl.dataset.columna;
-    // Declara la constante colIndex con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a colIndex el resultado de COLUMNS.indexOf(claveColumna) para su uso en Tablero Kanban.
     const colIndex = COLUMNS.indexOf(claveColumna);
-    // Declara la constante contenedor con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a contenedor el resultado de columnaEl.querySelector(".contenedor-tarjetas") para su uso en Tablero Kanban.
     const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
-    // Declara la constante countEl con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a countEl el resultado de columnaEl.querySelector(`[data-count="${claveCol… para su uso en Tablero Kanban.
     const countEl = columnaEl.querySelector(`[data-count="${claveColumna}"]`);
     contenedor.innerHTML = "";
 
-    // Declara la constante todas con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a todas el resultado de estadoKanban[claveColumna] || [] para su uso en Tablero Kanban.
     const todas = estadoKanban[claveColumna] || [];
-    // Declara la constante visibles con su valor inicial para utilizarla en este bloque lógico.
+    // Constante visibles: almacena la función flecha que procesa esta acción en Tablero Kanban.
     const visibles = todas.filter((t) => {
-      // Declara la constante prio con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a prio el resultado de t.prioridad || "media" para su uso en Tablero Kanban.
       const prio = t.prioridad || "media";
-      // Declara la constante matchTexto con su valor inicial para utilizarla en este bloque lógico.
+      // Normaliza el texto en matchTexto mediante !query || t.texto.toLowerCase().includes(q.
       const matchTexto = !query || t.texto.toLowerCase().includes(query);
-      // Declara la constante matchPrio con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a matchPrio el resultado de prioFilter === "todas" || prio === prioFilter para su uso en Tablero Kanban.
       const matchPrio = prioFilter === "todas" || prio === prioFilter;
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna matchTexto && matchPrio como salida de la función actual.
       return matchTexto && matchPrio;
     });
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (countEl) countEl.textContent = String(visibles.lengt…) para decidir la rama de ejecución.
     if (countEl) countEl.textContent = String(visibles.length);
 
     visibles.forEach((tarea) => {
-      // Declara la constante prio con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a prio el resultado de tarea.prioridad || "media" para su uso en Tablero Kanban.
       const prio = tarea.prioridad || "media";
       // Crea dinámicamente un elemento DOM en tarjeta para insertarlo sin inyectar HTML inseguro.
       const tarjeta = document.createElement("article");
@@ -145,7 +145,7 @@ function renderizarTablero() {
       const actions = document.createElement("div");
       actions.className = "tarjeta-actions";
 
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (colIndex > 0) para decidir la rama de ejecución.
       if (colIndex > 0) {
         // Crea dinámicamente un elemento DOM en btnPrev para insertarlo sin inyectar HTML inseguro.
         const btnPrev = document.createElement("button");
@@ -160,7 +160,7 @@ function renderizarTablero() {
         actions.appendChild(btnPrev);
       }
 
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (colIndex < COLUMNS.length - 1) para decidir la rama de ejecución.
       if (colIndex < COLUMNS.length - 1) {
         // Crea dinámicamente un elemento DOM en btnNext para insertarlo sin inyectar HTML inseguro.
         const btnNext = document.createElement("button");
@@ -212,28 +212,28 @@ function renderizarTablero() {
 
 // Configuración de zonas de suelta (Dropzones)
 document.querySelectorAll(".columna").forEach((columnaEl) => {
-  // Declara la constante contenedor con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a contenedor el resultado de columnaEl.querySelector(".contenedor-tarjetas") para su uso en Tablero Kanban.
   const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
 
   // Registra el manejador del evento "dragover" sobre contenedor para responder a la interacción sin bloquear el hilo.
   contenedor.addEventListener("dragover", (evento) => {
     evento.preventDefault();
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.add("drag-over") sobre columnaEl para actualizar su estado visual en el DOM.
     columnaEl.classList.add("drag-over");
   });
 
   // Registra el manejador del evento "dragleave" sobre contenedor para responder a la interacción sin bloquear el hilo.
   contenedor.addEventListener("dragleave", () => {
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.remove("drag-over") sobre columnaEl para actualizar su estado visual en el DOM.
     columnaEl.classList.remove("drag-over");
   });
 
   // Registra el manejador del evento "drop" sobre contenedor para responder a la interacción sin bloquear el hilo.
   contenedor.addEventListener("drop", (evento) => {
     evento.preventDefault();
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.remove("drag-over") sobre columnaEl para actualizar su estado visual en el DOM.
     columnaEl.classList.remove("drag-over");
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
     try {
       // Convierte la cadena JSON en estructura JavaScript accesible dentro de datosArrastre.
       const datosArrastre = JSON.parse(evento.dataTransfer.getData("text/plain"));
@@ -244,14 +244,14 @@ document.querySelectorAll(".columna").forEach((columnaEl) => {
   });
 });
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (formTarea) para decidir la rama de ejecución.
 if (formTarea) {
   // Registra el manejador del evento "submit" sobre formTarea para responder a la interacción sin bloquear el hilo.
   formTarea.addEventListener("submit", (e) => {
     e.preventDefault();
-    // Declara la constante textoLimpio con su valor inicial para utilizarla en este bloque lógico.
+    // Normaliza el texto en textoLimpio mediante inputTarea.value.trim().
     const textoLimpio = inputTarea.value.trim();
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de textoLimpio para cortar el flujo de forma segura.
     if (!textoLimpio) return;
 
     estadoKanban.pendiente.push({
@@ -265,9 +265,9 @@ if (formTarea) {
   });
 }
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (buscarInput) buscarInput.addEventListener("input", r…) para decidir la rama de ejecución.
 if (buscarInput) buscarInput.addEventListener("input", renderizarTablero);
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (filtroPrioridad) filtroPrioridad.addEventListener("c…) para decidir la rama de ejecución.
 if (filtroPrioridad) filtroPrioridad.addEventListener("change", renderizarTablero);
 
 renderizarTablero();

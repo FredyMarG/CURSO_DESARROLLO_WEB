@@ -1,6 +1,6 @@
 // Guía Interactiva — Código Obsoleto vs Estándar Moderno
 
-// Declara la constante temas con su valor inicial para utilizarla en este bloque lógico.
+// Constante temas: construye el objeto de configuración o estado para 19. Codigo Obsoleto.
 const temas = {
     var: {
         old: `for (var i = 0; i < 3; i++) {
@@ -51,33 +51,33 @@ const uriInput = document.getElementById("uriInput");
 // Obtiene la referencia DOM (uriOutput) para leer o actualizar su estado en la interfaz.
 const uriOutput = document.getElementById("uriOutput");
 
-// Función renderTopic(key): ejecuta esta operación dentro de main.js.
+// Función renderTopic (recibiendo (key)): encapsula esta lógica de 19. Codigo Obsoleto.
 function renderTopic(key) {
-    // Declara la constante t con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a t el resultado de temas[key] para su uso en 19. Codigo Obsoleto.
     const t = temas[key];
     oldCode.textContent = t.old; // Actualiza contenido en el DOM
     newCode.textContent = t.modern; // Actualiza contenido en el DOM
     topicNote.textContent = t.note; // Actualiza contenido en el DOM
 
     topicButtons.querySelectorAll("button").forEach((b) => {
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.toggle("primary", b.dataset.topic === key) sobre b para actualizar su estado visual en el DOM.
         b.classList.toggle("primary", b.dataset.topic === key);
     });
 }
 
 // Registra el manejador del evento "click" sobre topicButtons para responder a la interacción sin bloquear el hilo.
 topicButtons.addEventListener("click", (e) => {
-    // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a btn el resultado de e.target.closest("button[data-topic]") para su uso en 19. Codigo Obsoleto.
     const btn = e.target.closest("button[data-topic]");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (btn) renderTopic(btn.dataset.topic) para decidir la rama de ejecución.
     if (btn) renderTopic(btn.dataset.topic);
 });
 
-// Función updateUriDemo(sin parámetros): ejecuta esta operación dentro de main.js.
+// Función updateUriDemo (sin parámetros): encapsula esta lógica de 19. Codigo Obsoleto.
 function updateUriDemo() {
-    // Declara la constante val con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a val el resultado de uriInput.value para su uso en 19. Codigo Obsoleto.
     const val = uriInput.value;
-    // Declara la constante moderno con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a moderno el resultado de encodeURIComponent(val) para su uso en 19. Codigo Obsoleto.
     const moderno = encodeURIComponent(val);
     uriOutput.textContent = `encodeURIComponent("${val}") → "${moderno}"`; // Actualiza contenido en el DOM
 }

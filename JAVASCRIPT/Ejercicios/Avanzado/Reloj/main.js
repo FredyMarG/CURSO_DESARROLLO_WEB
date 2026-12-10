@@ -5,12 +5,12 @@
  */
 "use strict";
 
-// Declara la constante addZeros con su valor inicial para utilizarla en este bloque lógico.
+// Constante addZeros: almacena la función flecha que procesa esta acción en Reloj.
 const addZeros = (n) => String(n).padStart(2, "0");
 
-// Declara la variable use12h con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa use12h con el valor false (estado reasignable) en Reloj.
 let use12h = false;
-// Declara la variable timeZone con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa timeZone con el valor "local" (estado reasignable) en Reloj.
 let timeZone = "local";
 
 // Obtiene la referencia DOM (horaEl) para leer o actualizar su estado en la interfaz.
@@ -26,20 +26,20 @@ const btnFormato = document.getElementById("btnFormato");
 // Obtiene la referencia DOM (zonaSelect) para leer o actualizar su estado en la interfaz.
 const zonaSelect = document.getElementById("zonaHoraria");
 
-// Declara la constante actualizarHora con su valor inicial para utilizarla en este bloque lógico.
+// Constante actualizarHora: almacena la función flecha que procesa esta acción en Reloj.
 const actualizarHora = () => {
     // Instancia Date en la constante now para gestionar su ciclo de vida o datos.
     const now = new Date();
-    // Declara la variable h con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a h el resultado de now.getHours() para su uso en Reloj.
     let h = now.getHours();
-    // Declara la variable m con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a m el resultado de now.getMinutes() para su uso en Reloj.
     let m = now.getMinutes();
-    // Declara la variable s con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a s el resultado de now.getSeconds() para su uso en Reloj.
     let s = now.getSeconds();
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (timeZone !== "local") evitando coerciones implícitas.
     if (timeZone !== "local") {
-        // Declara la constante parts con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a parts el resultado de new Intl.DateTimeFormat("en-GB", { para su uso en Reloj.
         const parts = new Intl.DateTimeFormat("en-GB", {
             timeZone,
             hour: "2-digit",
@@ -52,9 +52,9 @@ const actualizarHora = () => {
         s = Number(parts.find((p) => p.type === "second").value);
     }
 
-    // Declara la variable suffix con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa suffix con el valor "" (estado reasignable) en Reloj.
     let suffix = "";
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (use12h) para decidir la rama de ejecución.
     if (use12h) {
         suffix = h >= 12 ? " PM" : " AM";
         h = h % 12 || 12;
@@ -67,18 +67,18 @@ const actualizarHora = () => {
     // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     segEl.textContent = addZeros(s) + suffix;
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (fechaEl) para decidir la rama de ejecución.
     if (fechaEl) {
-        // Declara la constante opts con su valor inicial para utilizarla en este bloque lógico.
+        // Constante opts: construye el objeto de configuración o estado para Reloj.
         const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (timeZone !== "local") evitando coerciones implícitas.
         if (timeZone !== "local") opts.timeZone = timeZone;
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         fechaEl.textContent = new Intl.DateTimeFormat("es-ES", opts).format(now);
     }
 };
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (btnFormato) para decidir la rama de ejecución.
 if (btnFormato) {
     // Registra el manejador del evento "click" sobre btnFormato para responder a la interacción sin bloquear el hilo.
     btnFormato.addEventListener("click", () => {
@@ -89,7 +89,7 @@ if (btnFormato) {
     });
 }
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (zonaSelect) para decidir la rama de ejecución.
 if (zonaSelect) {
     // Registra el manejador del evento "change" sobre zonaSelect para responder a la interacción sin bloquear el hilo.
     zonaSelect.addEventListener("change", () => {
@@ -108,34 +108,34 @@ const btnCronoToggle = document.getElementById("btnCronoToggle");
 // Obtiene la referencia DOM (btnCronoReset) para leer o actualizar su estado en la interfaz.
 const btnCronoReset = document.getElementById("btnCronoReset");
 
-// Declara la variable cronoRunning con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa cronoRunning con el valor false (estado reasignable) en Reloj.
 let cronoRunning = false;
-// Declara la variable cronoStart con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa cronoStart con el valor 0 (estado reasignable) en Reloj.
 let cronoStart = 0;
-// Declara la variable cronoElapsed con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa cronoElapsed con el valor 0 (estado reasignable) en Reloj.
 let cronoElapsed = 0;
-// Declara la variable cronoTimer con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa cronoTimer con el valor null (estado reasignable) en Reloj.
 let cronoTimer = null;
 
-// Función renderCrono(sin parámetros): ejecuta esta operación dentro de main.js.
+// Función renderCrono (sin parámetros): encapsula esta lógica de Reloj.
 function renderCrono() {
-    // Declara la constante totalMs con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a totalMs el resultado de cronoElapsed + (cronoRunning ? performance.now()… para su uso en Reloj.
     const totalMs = cronoElapsed + (cronoRunning ? performance.now() - cronoStart : 0);
-    // Declara la constante mins con su valor inicial para utilizarla en este bloque lógico.
+    // Calcula el valor numérico mins a partir de Math.floor(totalMs / 60000).
     const mins = Math.floor(totalMs / 60000);
-    // Declara la constante secs con su valor inicial para utilizarla en este bloque lógico.
+    // Calcula el valor numérico secs a partir de Math.floor((totalMs % 60000) / 1000).
     const secs = Math.floor((totalMs % 60000) / 1000);
-    // Declara la constante tenths con su valor inicial para utilizarla en este bloque lógico.
+    // Calcula el valor numérico tenths a partir de Math.floor((totalMs % 1000) / 100).
     const tenths = Math.floor((totalMs % 1000) / 100);
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (cronoDisplay) cronoDisplay.textContent = `${addZeros…) para decidir la rama de ejecución.
     if (cronoDisplay) cronoDisplay.textContent = `${addZeros(mins)}:${addZeros(secs)}.${tenths}`;
 }
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (btnCronoToggle) para decidir la rama de ejecución.
 if (btnCronoToggle) {
     // Registra el manejador del evento "click" sobre btnCronoToggle para responder a la interacción sin bloquear el hilo.
     btnCronoToggle.addEventListener("click", () => {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (cronoRunning) para decidir la rama de ejecución.
         if (cronoRunning) {
             cronoElapsed += performance.now() - cronoStart;
             cronoRunning = false;
@@ -153,14 +153,14 @@ if (btnCronoToggle) {
     });
 }
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (btnCronoReset) para decidir la rama de ejecución.
 if (btnCronoReset) {
     // Registra el manejador del evento "click" sobre btnCronoReset para responder a la interacción sin bloquear el hilo.
     btnCronoReset.addEventListener("click", () => {
         cronoRunning = false;
         cronoElapsed = 0;
         clearInterval(cronoTimer);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCronoToggle) para decidir la rama de ejecución.
         if (btnCronoToggle) btnCronoToggle.textContent = "▶ Iniciar cronómetro";
         renderCrono();
     });

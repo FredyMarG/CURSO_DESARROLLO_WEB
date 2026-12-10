@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: MEMOIZATION (MEMOIZACIÓN)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: MEMOIZATION (MEMOIZACIÓN)
  * ARCHIVO: main.js
  * Guía teórica, benchmarks reales de rendimiento, patrones y solucionario
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -74,19 +74,19 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 
         // 2. Si no existe, es un Cache Miss: ejecutamos la función original
         stats.misses++;
-        // Declara la constante resultado con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a resultado el resultado de fn(...args) para su uso en 05. Memoization.
         const resultado = fn(...args);
 
         // 3. Control de memoria: si alcanzamos el límite, eliminamos la entrada más antigua
         if (cache.size >= maxSize) {
-            // Declara la constante claveMasAntigua con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a claveMasAntigua el resultado de cache.keys().next().value para su uso en 05. Memoization.
             const claveMasAntigua = cache.keys().next().value;
             cache.delete(claveMasAntigua);
         }
 
         // 4. Guardamos el nuevo resultado en caché y lo retornamos
         cache.set(clave, resultado);
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna resultado como salida de la función actual.
         return resultado;
     };
 
@@ -100,9 +100,9 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 const calculoCostoso = crearMemoizer((x, y) => {
     // Simulamos trabajo matemático
     let total = 0;
-    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+    // Recorre la secuencia (let i = 0; i < 200_000; i++) total += (x + y) aplicando la lógica por iteración.
     for (let i = 0; i < 200_000; i++) total += (x + y);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna total como salida de la función actual.
     return total;
 });
 
@@ -128,16 +128,16 @@ const nPrueba = 34;
 
 // Cronómetro para la versión lenta sin caché
 const t0 = performance.now();
-// Declara la constante resLento con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a resLento el resultado de fibSinMemo(nPrueba) para su uso en 05. Memoization.
 const resLento = fibSinMemo(nPrueba);
-// Declara la constante tiempoLento con su valor inicial para utilizarla en este bloque lógico.
+// Calcula el valor numérico tiempoLento a partir de (performance.now() - t0).toFixed(2).
 const tiempoLento = (performance.now() - t0).toFixed(2);
 
 // Cronómetro para la versión rápida con memoización
 const t1 = performance.now();
-// Declara la constante resRapido con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a resRapido el resultado de fibConMemo(nPrueba) para su uso en 05. Memoization.
 const resRapido = fibConMemo(nPrueba);
-// Declara la constante tiempoRapido con su valor inicial para utilizarla en este bloque lógico.
+// Calcula el valor numérico tiempoRapido a partir de (performance.now() - t1).toFixed(3).
 const tiempoRapido = (performance.now() - t1).toFixed(3);
 
 // Mostramos la comparativa en consola
@@ -158,14 +158,14 @@ const cacheObjetos = new WeakMap();
 const obtenerResumenUsuario = (usuario) => {
     // Si este objeto ya fue procesado antes, lo devolvemos desde WeakMap
     if (cacheObjetos.has(usuario)) {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna `${cacheObjetos.get(usuario)} (desde WeakMap)` como salida de la función actual.
         return `${cacheObjetos.get(usuario)} (desde WeakMap)`;
     }
     // Construimos el resumen la primera vez
     const resumen = `${usuario.nombre.toUpperCase()} [${usuario.rol}]`;
     // Guardamos en WeakMap usando el objeto como clave
     cacheObjetos.set(usuario, resumen);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna resumen como salida de la función actual.
     return resumen;
 };
 
@@ -184,7 +184,7 @@ imprimirTitulo(6, "SOLUCIONARIO OFICIAL: EJERCICIOS NIVEL 1, 2 Y 3");
 const cuadradoMemo = crearMemoizer((n) => {
     // Este mensaje solo aparece en Cache Miss
     console.log(`   ↳ [Nivel 1] Calculando cuadrado de ${n}...`);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna n * n como salida de la función actual.
     return n * n;
 });
 console.log("📘 Nivel 1 (1ra vez):", cuadradoMemo(8));

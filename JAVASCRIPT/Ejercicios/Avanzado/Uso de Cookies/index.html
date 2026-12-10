@@ -17,19 +17,19 @@
         <h2>Ayudas progresivas (30. Uso de Cookies)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>30. Uso de Cookies</strong> antes de escribir código.</p>
+            <p>Lee, crea y actualiza cookies del navegador respetando pares <code>clave=valor</code>, fecha de expiración y aviso de consentimiento.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Utiliza <code>document.cookie</code>, funciones auxiliares para codificar/decodificar valores con <code>encodeURIComponent()</code> y atributos <code>max-age</code> / <code>SameSite=Lax</code>.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Implementa <code>obtenerCookie(nombre)</code> dividiendo por <code>"; "</code>. 2) Implementa <code>crearCookie(nombre, valor, dias)</code>. 3) Muestra el banner solo si la cookie de aceptación aún no existe.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Acepta o rechaza el aviso, recarga y comprueba si la cookie persiste (en <code>http://localhost</code> o servidor HTTP); revisa <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js" defer></script>

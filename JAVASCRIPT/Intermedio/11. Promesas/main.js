@@ -20,7 +20,7 @@ const promesa = new Promise((resolve, reject) => {
     
     // Al crearse la promesa, entra en estado "PENDIENTE" (Pending)
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (nombre !== 'fredy') evitando coerciones implícitas.
     if (nombre !== 'fredy') {
         // Si el nombre es incorrecto, rechazamos la promesa.
         // Esto cambia el estado a "RECHAZADA" (Rejected).
@@ -68,7 +68,7 @@ const data = [
 
 // Creamos un array de instancias de la clase Persona a partir de la matriz de datos
 const personas = [];
-// Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+// Recorre la secuencia (let i = 0; i < data.length; i++) aplicando la lógica por iteración.
 for (let i = 0; i < data.length; i++) {
     personas[i] = new Persona(data[i][0], data[i][1]);
 }
@@ -76,7 +76,7 @@ for (let i = 0; i < data.length; i++) {
 // 6. Función para obtener una Persona por su ID (índice del array)
 // Retorna una promesa para simular una consulta asíncrona a una base de datos.
 const obtenerPersona = (id) => {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna new Promise((res, rej) => { como salida de la función actual.
     return new Promise((res, rej) => {
         // Si el elemento no existe en el índice indicado, rechazamos la promesa
         if (personas[id] == undefined) {
@@ -91,7 +91,7 @@ const obtenerPersona = (id) => {
 // 7. Función para obtener el Instagram de una Persona por su ID
 // También retorna una promesa que resuelve con el handle de instagram.
 const obtenerInstagram = (id) => {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna new Promise((res, rej) => { como salida de la función actual.
     return new Promise((res, rej) => {
         // Si la propiedad instagram no existe o no está definida, rechazamos la promesa
         if (personas[id].instagram == undefined) {
@@ -142,15 +142,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Obtiene la referencia DOM (chainTabContent) para leer o actualizar su estado en la interfaz.
     const chainTabContent = document.getElementById('chain-tab');
 
-    // Declara la constante switchTab con su valor inicial para utilizarla en este bloque lógico.
+    // Constante switchTab: almacena la función flecha que procesa esta acción en 11. Promesas.
     const switchTab = (activeBtn, activeContent, inactiveBtn, inactiveContent) => {
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.add('active') sobre activeBtn para actualizar su estado visual en el DOM.
         activeBtn.classList.add('active');
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.remove('hidden') sobre activeContent para actualizar su estado visual en el DOM.
         activeContent.classList.remove('hidden');
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.remove('active') sobre inactiveBtn para actualizar su estado visual en el DOM.
         inactiveBtn.classList.remove('active');
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.add('hidden') sobre inactiveContent para actualizar su estado visual en el DOM.
         inactiveContent.classList.add('hidden');
     };
 
@@ -185,25 +185,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let animationFrameId;
 
-    // Declara la constante animateProgressBar con su valor inicial para utilizarla en este bloque lógico.
+    // Constante animateProgressBar: almacena la función flecha que procesa esta acción en 11. Promesas.
     const animateProgressBar = (duration, onComplete) => {
-        // Declara la variable startTime con su valor inicial para utilizarla en este bloque lógico.
+        // Inicializa startTime con el valor null (estado reasignable) en 11. Promesas.
         let startTime = null;
-        // Declara la constante step con su valor inicial para utilizarla en este bloque lógico.
+        // Constante step: almacena la función flecha que procesa esta acción en 11. Promesas.
         const step = (timestamp) => {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de startTime para cortar el flujo de forma segura.
             if (!startTime) startTime = timestamp;
-            // Declara la constante elapsed con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a elapsed el resultado de timestamp - startTime para su uso en 11. Promesas.
             const elapsed = timestamp - startTime;
-            // Declara la constante progress con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a progress el resultado de Math.min((elapsed / duration) * 100, 100) para su uso en 11. Promesas.
             const progress = Math.min((elapsed / duration) * 100, 100);
             progressBar.style.width = `${progress}%`;
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (elapsed < duration) para decidir la rama de ejecución.
             if (elapsed < duration) {
                 animationFrameId = requestAnimationFrame(step);
             } else {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (onComplete) onComplete() para decidir la rama de ejecución.
                 if (onComplete) onComplete();
             }
         };
@@ -226,14 +226,14 @@ document.addEventListener('DOMContentLoaded', () => {
         resultText.textContent = 'Esperando resolución de la promesa...'; // Actualiza contenido en el DOM
         demoNote.textContent = 'Estado: Operación asíncrona iniciada'; // Actualiza contenido en el DOM
 
-        // Declara la constante delay con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a delay el resultado de parseInt(delaySelect.value) para su uso en 11. Promesas.
         const delay = parseInt(delaySelect.value);
-        // Declara la constante behavior con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a behavior el resultado de behaviorSelect.value para su uso en 11. Promesas.
         const behavior = behaviorSelect.value;
 
         // Determinar el resultado (éxito o fracaso)
         let shouldResolve = true;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (behavior === 'reject') evitando coerciones implícitas.
         if (behavior === 'reject') {
             shouldResolve = false;
         } else if (behavior === 'random') {
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Crear la Promesa interactiva
         const promesaInteractiva = new Promise((resolve, reject) => {
             setTimeout(() => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (shouldResolve) para decidir la rama de ejecución.
                 if (shouldResolve) {
                     resolve("¡Promesa Resuelta con éxito! 🎉");
                 } else {
@@ -302,12 +302,12 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let i = 0; i <= 3; i++) {
             // Obtiene la referencia DOM (row) para leer o actualizar su estado en la interfaz.
             const row = document.getElementById(`db-row-${i}`);
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (row) row.classList.remove('selected-row') para decidir la rama de ejecución.
             if (row) row.classList.remove('selected-row');
         }
         // Resaltar la fila correspondiente (si existe)
         const activeRow = document.getElementById(`db-row-${selectedId}`);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (activeRow) activeRow.classList.add('selected-row') para decidir la rama de ejecución.
         if (activeRow) activeRow.classList.add('selected-row');
     };
 
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Ejecución de la consulta encadenada interactiva
     runChainBtn.addEventListener('click', () => {
-        // Declara la constante idConsulta con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a idConsulta el resultado de parseInt(chainUserSelect.value) para su uso en 11. Promesas.
         const idConsulta = parseInt(chainUserSelect.value);
         runChainBtn.disabled = true;
 
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 step2Status.className = 'step-status-text state-pending-text';
                 step2Status.textContent = 'Buscando Instagram...'; // Actualiza contenido en el DOM
 
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna new Promise((resolve) => setTimeout(resolve, 1200)) como salida de la función actual.
                 return new Promise((resolve) => setTimeout(resolve, 1200))
                     .then(() => {
                         // Ejecutamos la promesa real de instagram

@@ -2,41 +2,41 @@
 (function (root) {
   "use strict";
 
-  // Función operar(a, operador, b): ejecuta esta operación dentro de logic.js.
+  // Función operar (recibiendo (a, operador, b)): encapsula esta lógica de Calculator Pro.
   function operar(a, operador, b) {
-    // Declara la constante numA con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a numA el resultado de Number(a) para su uso en Calculator Pro.
     const numA = Number(a);
-    // Declara la constante numB con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a numB el resultado de Number(b) para su uso en Calculator Pro.
     const numB = Number(b);
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de Number.isFinite(numA) || !Number.isFinite(nu para cortar el flujo de forma segura.
     if (!Number.isFinite(numA) || !Number.isFinite(numB)) {
-      // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+      // Propaga el error (new Error("Entrada numérica inválida.")) para que lo capture el bloque try/catch superior.
       throw new Error("Entrada numérica inválida.");
     }
-    // Selecciona la rama de ejecución según el valor evaluado en la expresión del switch.
+    // Evalúa (operador) para seleccionar el caso coincidente sin múltiples if/else anidados.
     switch (operador) {
       case "+": return Number((numA + numB).toFixed(8));
       case "-": return Number((numA - numB).toFixed(8));
       case "*": return Number((numA * numB).toFixed(8));
       case "/":
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (numB === 0) throw new Error("No se puede dividir) evitando coerciones implícitas.
         if (numB === 0) throw new Error("No se puede dividir por cero.");
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna Number((numA / numB).toFixed(8)) como salida de la función actual.
         return Number((numA / numB).toFixed(8));
       case "%":
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (numB === 0) throw new Error("Módulo por cero no ) evitando coerciones implícitas.
         if (numB === 0) throw new Error("Módulo por cero no permitido.");
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna Number((numA % numB).toFixed(8)) como salida de la función actual.
         return Number((numA % numB).toFixed(8));
       default:
-        // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+        // Propaga el error (new Error(`Operador no soportado: ${operador}) para que lo capture el bloque try/catch superior.
         throw new Error(`Operador no soportado: ${operador}`);
     }
   }
 
-  // Declara la constante api con su valor inicial para utilizarla en este bloque lógico.
+  // Constante api: construye el objeto de configuración o estado para Calculator Pro.
   const api = { operar };
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Verifica el tipo en tiempo de ejecución (typeof module !== "undefined" && module.exports) para evitar errores de tipo.
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CalcProLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

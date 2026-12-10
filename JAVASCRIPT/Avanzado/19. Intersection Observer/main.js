@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: INTERSECTION OBSERVER API
+ * JAVASCRIPT (AVANZADO) - MÓDULO: INTERSECTION OBSERVER API
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -290,7 +290,7 @@ const crearImagenLazy = (id, urlReal) => {
         const img = document.createElement("img");
         img.id = id;
         img.dataset.src = urlReal;
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna img como salida de la función actual.
         return img;
     }
     // En Node.js retornamos un objeto plano simulado equivalente

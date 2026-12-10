@@ -56,7 +56,7 @@ document.getElementById("btn-eval-rol").addEventListener("click", () => { // Reg
             permisoSwitch = "Sin permisos asignados";
     }
 
-    // Declara la constante mapa con su valor inicial para utilizarla en este bloque lógico.
+    // Constante mapa: construye el objeto de configuración o estado para 04. Condicionales.
     const mapa = {
         admin: "Acceso total al sistema",
         editor: "Edición y moderación de contenido",

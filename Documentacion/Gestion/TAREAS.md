@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE PEDAGÓGICO Y DE CALIDAD DE JAVASCRIPT (2026-12-10)
+
+- [x] Sustituir `1 849` comentarios genéricos en `133` archivos `.js` propios por explicaciones contextualizadas (incluyendo Variables, Operadores, Modo Estricto, Funciones Flecha y Geolocalización) con equivalencia de tokens JS.
+- [x] Eliminar comentarios obsoletos de sonidos de interfaz y clasificaciones `Master`/`Mid`/`Junior`.
+- [x] Individualizar los `4` niveles de ayuda (`<details>`) en los `31` ejercicios con APIs reales y casos de prueba, y corregir las `3` referencias rotas a `main.js` (`18`, `21`, `22`).
+- [x] Enriquecer las `5` guías `.md` breves, regenerar `docs-data.js` (`70` guías) y verificar cobertura de `57` presentaciones, `3` evaluaciones (`18`+`22`+`17` preguntas), `6` laboratorios y `16` proyectos.
+- [x] Ejecutar validadores estáticos, `87/87` pruebas unitarias y recorridos Chrome (`--js`, `--compatibility`).
+- [ ] **Pendiente externo:** Publicar en `origin/main`, confirmar CI/Pages y validación humana aplicable.
+
 ## CONSOLIDACIÓN INTEGRAL DE JAVASCRIPT (2026-12-10)
 
 - [x] **Fase 1:** Reorganizar `9` módulos y `16` guías `.md` por nivel (`18` Fundamentos, `22` Intermedio, `17` Avanzado), conservar `progressKey` históricos, crear `9` rutas de compatibilidad `legacy-route.js`, actualizar `courses.js`, `catalog.json`, `JAVASCRIPT/index.html` y regenerar `docs-data.js` (`70` guías). (`8841153e`)

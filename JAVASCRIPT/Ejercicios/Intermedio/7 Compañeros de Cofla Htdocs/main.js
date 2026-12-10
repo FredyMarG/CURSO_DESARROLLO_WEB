@@ -24,26 +24,26 @@ const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
 botonInfo.addEventListener("click", async () => {
     if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
     botonInfo.disabled = true;
-    // Declara la variable data con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa data con el valor null (estado reasignable) en 7 Compañeros de Cofla Htdocs.
     let data = null;
-    // Declara la variable origen con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa origen con el valor "servidor" (estado reasignable) en 7 Compañeros de Cofla Htdocs.
     let origen = "servidor";
 
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 7 Compañeros de Cofla Htdocs.
     try {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Verifica el tipo en tiempo de ejecución (typeof axios !== "undefined") para evitar errores de tipo.
         if (typeof axios !== "undefined") {
-            // Declara la constante resultado con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a resultado el resultado de await axios.get("informacion.txt") para su uso en 7 Compañeros de Cofla Htdocs.
             const resultado = await axios.get("informacion.txt");
             data = typeof resultado.data === "string" ? JSON.parse(resultado.data) : resultado.data;
         } else {
             // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
             const res = await fetch("informacion.txt");
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de res.ok) throw new Error("HTTP " + res.status para cortar el flujo de forma segura.
             if (!res.ok) throw new Error("HTTP " + res.status);
             data = await res.json();
         }
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de [data?.aprobados,data?.desaprobados].every(n para cortar el flujo de forma segura.
         if (![data?.aprobados,data?.desaprobados].every(n => Number.isInteger(n) && n >= 0)) throw new Error("Datos inválidos");
     } catch (error) {
         // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
@@ -67,16 +67,16 @@ botonInfo.addEventListener("click", async () => {
     totalDesaprobados.textContent = data.desaprobados;
     desaprobados.append(totalDesaprobados);
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (origen === "offline") evitando coerciones implícitas.
     if (origen === "offline") {
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.remove("error") sobre errorMsg para actualizar su estado visual en el DOM.
         errorMsg.classList.remove("error");
     } else {
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         errorMsg.textContent = "";
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.remove("error") sobre errorMsg para actualizar su estado visual en el DOM.
         errorMsg.classList.remove("error");
     }
 });

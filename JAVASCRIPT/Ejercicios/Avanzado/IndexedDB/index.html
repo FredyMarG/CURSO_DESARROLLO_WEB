@@ -24,7 +24,7 @@
     <div class="contenedor-app">
         <!-- Encabezado con título del ejercicio -->
         <header class="encabezado">
-            <span class="badge-modulo">JAVASCRIPT MASTER LEVEL</span>
+            <span class="badge-modulo">JavaScript (Avanzado)</span>
             <h1>25. 🗄️ Gestor de Nombres</h1>
             <p>Almacenamiento persistente con IndexedDB</p>
         </header>
@@ -55,19 +55,19 @@
         <h2>Ayudas progresivas (25. IndexedDB)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>25. IndexedDB</strong> antes de escribir código.</p>
+            <p>Implementa almacenamiento persistente de registros estructurados en el navegador mediante transacciones asíncronas de IndexedDB.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Usa <code>indexedDB.open()</code>, evento <code>onupgradeneeded</code> para crear el <code>objectStore</code> y transacciones <code>readwrite</code>/<code>readonly</code> con <code>add</code>, <code>put</code>, <code>delete</code> y cursores.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Abre la base de datos y crea el almacén si no existe. 2) Encapsula lectura, creación, edición y borrado en transacciones con manejo de <code>onerror</code>. 3) Refresca la lista tras cada operación.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Crea, edita y elimina un registro y recarga la página para comprobar que persiste en IndexedDB; revisa <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

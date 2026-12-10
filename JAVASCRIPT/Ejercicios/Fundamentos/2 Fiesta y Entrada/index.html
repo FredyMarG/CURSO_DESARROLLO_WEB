@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html
+     Archivo: JavaScript (Fundamentos)/EJERCICIOS/2 Fiesta y Entrada/index.html
      Título: Ejercicio 2
      Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
      Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
@@ -53,19 +53,19 @@
         <h2>Ayudas progresivas (02. Fiesta y Entrada)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>02. Fiesta y Entrada</strong> antes de escribir código.</p>
+            <p>Valida dos condiciones independientes antes de permitir el ingreso: mayoría de edad (&ge; 18) y horario de entrada gratuita (primer asistente desde las 2:00 a.m.).</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Usa operadores lógicos (<code>&amp;&amp;</code>), una bandera booleana <code>free</code> para controlar el primer pase gratuito y funciones reutilizables.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Verifica si <code>edad &gt;= 18</code>; si es menor, rechaza de inmediato. 2) Si es mayor y <code>time &gt;= 2 &amp;&amp; time &lt; 7 &amp;&amp; !free</code>, otorga entrada gratis y marca <code>free = true</code>.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Prueba con edad 17 (rechazo), edad 20 a la 1:00 (paga entrada) y edad 22 a las 2:30 (primer pase gratis); revisa la implementación en <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

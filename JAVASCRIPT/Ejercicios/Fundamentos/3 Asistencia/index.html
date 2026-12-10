@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html
+     Archivo: JavaScript (Fundamentos)/EJERCICIOS/3 Asistencia/index.html
      Título: Ejercicio 3
      Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
      Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
@@ -65,19 +65,19 @@
         <h2>Ayudas progresivas (03. Asistencia)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>03. Asistencia</strong> antes de escribir código.</p>
+            <p>Modela una lista de alumnos con su contador de asistencias durante 30 días para calcular inasistencias acumuladas y detectar reprobación (> 10 % de faltas).</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Utiliza arreglos bidimensionales <code>[nombre, asistencias]</code>, bucles anidados <code>for</code> / <code>for...in</code> y cálculo de porcentaje <code>30 - asistencias &gt; 18</code> o límite del 10 %.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Registra la cantidad de alumnos y sus nombres. 2) Itera 30 jornadas incrementando asistencias cuando recibas <code>"P"</code>. 3) Calcula faltas totales y evalúa el umbral del 10 %.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Prueba con 30 asistencias (aprobado, 0 faltas) y con 20 asistencias en 30 días (10 faltas, excede el 10 %); verifica el algoritmo en <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

@@ -33,7 +33,7 @@ document.getElementById("btnMutateAttr").addEventListener("click", () => {
 
 // Alterna la clase "extra-pad" para ver cambios en el Box Model / Computed
 document.getElementById("btnPadding").addEventListener("click", () => {
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.toggle("extra-pad") sobre targetElement para actualizar su estado visual en el DOM.
     targetElement.classList.toggle("extra-pad");
     actualizarInfo();
 });

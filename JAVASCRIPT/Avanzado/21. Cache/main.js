@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: CACHE API (caches)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: CACHE API (caches)
  * ARCHIVO: main.js
  * Guía práctica simplificada paso a paso (Navegador + Node.js)
  * ============================================================================
@@ -34,9 +34,9 @@ async function aprenderCachePasoAPaso() {
     if (typeof window === "undefined") {
         // PASO 2: Guardar archivos (add, addAll, put)
         await cache.add("/estilos.css");
-        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+        // Aguarda la resolución de la promesa (cache.addAll(["/index.html", "/app.js"])) antes de procesar el resultado.
         await cache.addAll(["/index.html", "/app.js"]);
-        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+        // Aguarda la resolución de la promesa (cache.put("/api/saludo", { status: 200, text:) antes de procesar el resultado.
         await cache.put("/api/saludo", { status: 200, text: async () => "¡Hola desde Caché!" });
         console.log("2️⃣ [add / addAll / put] Archivos guardados en el almacén."); // Imprime salida en consola
 
@@ -44,14 +44,14 @@ async function aprenderCachePasoAPaso() {
         const llaves = await cache.keys();
         console.log("3️⃣ [keys] Archivos en caché:", llaves.map((req) => req.url)); // Imprime salida en consola
 
-        // Declara la constante encontrado con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a encontrado el resultado de await cachesRef.match("/api/saludo") para su uso en 21. Cache.
         const encontrado = await cachesRef.match("/api/saludo");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (encontrado) para decidir la rama de ejecución.
         if (encontrado) {
             console.log("4️⃣ [match] ¡Encontrado al instante! ->", await encontrado.text()); // Imprime salida en consola
         }
 
-        // Declara la constante todas con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a todas el resultado de await cache.matchAll() para su uso en 21. Cache.
         const todas = await cache.matchAll();
         console.log("5️⃣ [matchAll] Total de respuestas almacenadas:", todas.length); // Imprime salida en consola
 
@@ -83,46 +83,46 @@ function crearSimuladorCache() {
             this.entradas.set(url, { url, status: 200, text: async () => `Archivo ${url}` });
         }
         async addAll(urls) {
-            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+            // Recorre la secuencia (const u of urls) await this.add(u) aplicando la lógica por iteración.
             for (const u of urls) await this.add(u);
         }
         async put(req, res) {
             this.entradas.set(typeof req === "string" ? req : req.url, res);
         }
         async match(req) {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna this.entradas.get(typeof req === "string" ? req : re… como salida de la función actual.
             return this.entradas.get(typeof req === "string" ? req : req.url);
         }
         async matchAll() {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna Array.from(this.entradas.values()) como salida de la función actual.
             return Array.from(this.entradas.values());
         }
         async keys() {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna Array.from(this.entradas.keys()).map((u) => ({ url: … como salida de la función actual.
             return Array.from(this.entradas.keys()).map((u) => ({ url: u }));
         }
         async delete(req) {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna this.entradas.delete(typeof req === "string" ? req :… como salida de la función actual.
             return this.entradas.delete(typeof req === "string" ? req : req.url);
         }
     }
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
         async open(nombre) {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de almacenes.has(nombre)) almacenes.set(nombre, para cortar el flujo de forma segura.
             if (!almacenes.has(nombre)) almacenes.set(nombre, new CacheSimulada(nombre));
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna almacenes.get(nombre) como salida de la función actual.
             return almacenes.get(nombre);
         },
         async match(req) {
-            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+            // Recorre la secuencia (const c of almacenes.values()) aplicando la lógica por iteración.
             for (const c of almacenes.values()) {
-                // Declara la constante hit con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a hit el resultado de await c.match(req) para su uso en 21. Cache.
                 const hit = await c.match(req);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (hit) para decidir la rama de ejecución.
                 if (hit) return hit;
             }
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna undefined como salida de la función actual.
             return undefined;
         },
         async keys() { return Array.from(almacenes.keys()); },

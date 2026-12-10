@@ -4,7 +4,7 @@ const barpropGrid = document.getElementById("barpropGrid"); // Declara e inicial
 const displayModeOutput = document.getElementById("displayModeOutput"); // Declara e inicializa variable local
 
 function leerBarProps() { // Define función reutilizable
-    // Declara la constante barras con su valor inicial para utilizarla en este bloque lógico.
+    // Constante barras: inicializa el arreglo de elementos ([).
     const barras = [
         ["window.locationbar.visible", window.locationbar?.visible],
         ["window.menubar.visible", window.menubar?.visible],

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: INDEXEDDB (BASE DE DATOS NOSQL)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: INDEXEDDB (BASE DE DATOS NOSQL)
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO INTERACTIVO Y SONIDO
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -22,7 +22,7 @@
         totalSlides: 12,
         // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Estado del sintetizador de audio para efectos sonoros
+        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de IndexedDB
@@ -43,7 +43,7 @@
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR WEB AUDIO API
        ========================================================================== */
-    // Generador de efectos de sonido procedurales sin dependencias de archivos externos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. NAVEGACIÓN Y CONTROLADOR DE DIAPOSITIVAS
@@ -69,7 +69,7 @@
             // Validamos que el navegador soporte IndexedDB
             if (!('indexedDB' in window)) {
                 this.log('❌ IndexedDB no es compatible con este navegador.');
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
                 return;
             }
 
@@ -78,11 +78,11 @@
 
             // Evento upgradeneeded para crear almacén
             request.addEventListener('upgradeneeded', (e) => {
-                // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a db el resultado de e.target.result para su uso en 18. IndexedDB.
                 const db = e.target.result;
                 this.log("🛠️ Evento 'upgradeneeded': Inicializando Object Store 'usuarios'...");
 
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Valida la ausencia o falsedad de db.objectStoreNames.contains(AppState.idbLab para cortar el flujo de forma segura.
                 if (!db.objectStoreNames.contains(AppState.idbLab.storeName)) {
                     // Creamos con clave autoincremental
                     db.createObjectStore(AppState.idbLab.storeName, { autoIncrement: true });
@@ -108,12 +108,12 @@
         log(mensaje) {
             // Obtiene la referencia DOM (terminal) para leer o actualizar su estado en la interfaz.
             const terminal = document.getElementById('idbLogTerminal');
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de terminal para cortar el flujo de forma segura.
             if (!terminal) return;
 
             // Instancia Date en la constante ahora para gestionar su ciclo de vida o datos.
             const ahora = new Date();
-            // Declara la constante tiempo con su valor inicial para utilizarla en este bloque lógico.
+            // Normaliza el texto en tiempo mediante ahora.toTimeString().split(' ')[0].
             const tiempo = ahora.toTimeString().split(' ')[0];
 
             // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
@@ -127,20 +127,20 @@
 
         // Si la base está vacía, inserta 2 registros de muestra
         inicializarRegistrosSiVacia() {
-            // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
             const db = AppState.idbLab.dbInstance;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
             if (!db) return;
 
-            // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'reado… para su uso en 18. IndexedDB.
             const tx = db.transaction(AppState.idbLab.storeName, 'readonly');
-            // Declara la constante store con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Declara la constante countReq con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a countReq el resultado de store.count() para su uso en 18. IndexedDB.
             const countReq = store.count();
 
             countReq.onsuccess = () => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Comprueba la igualdad estricta (countReq.result === 0) evitando coerciones implícitas.
                 if (countReq.result === 0) {
                     this.log('ℹ️ Base vacía: insertando registros de ejemplo...');
                     this.insertarRegistroDirecto({ nombre: 'Fredy Developer', rol: 'Tech Lead', nivel: 'Master' }, () => {
@@ -156,60 +156,60 @@
 
         // Inserción directa de registro
         insertarRegistroDirecto(objeto, callback) {
-            // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
             const db = AppState.idbLab.dbInstance;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
             if (!db) return;
 
-            // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'readw… para su uso en 18. IndexedDB.
             const tx = db.transaction(AppState.idbLab.storeName, 'readwrite');
-            // Declara la constante store con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a req el resultado de store.add(objeto) para su uso en 18. IndexedDB.
             const req = store.add(objeto);
 
             req.onsuccess = () => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (callback) callback(req.result) para decidir la rama de ejecución.
                 if (callback) callback(req.result);
             };
         },
 
         // Refresca la tabla del DOM leyendo con cursor
         refrescarTabla() {
-            // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
             const db = AppState.idbLab.dbInstance;
             // Obtiene la referencia DOM (tbody) para leer o actualizar su estado en la interfaz.
             const tbody = document.getElementById('idbTableBody');
             // Obtiene la referencia DOM (badgeCount) para leer o actualizar su estado en la interfaz.
             const badgeCount = document.getElementById('idbRecordCount');
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de db || !tbody para cortar el flujo de forma segura.
             if (!db || !tbody) return;
 
             tbody.innerHTML = ''; // Actualiza contenido en el DOM
-            // Declara la constante lista con su valor inicial para utilizarla en este bloque lógico.
+            // Constante lista: inicializa el arreglo de elementos ([]).
             const lista = [];
 
-            // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'reado… para su uso en 18. IndexedDB.
             const tx = db.transaction(AppState.idbLab.storeName, 'readonly');
-            // Declara la constante store con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Declara la constante cursorReq con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a cursorReq el resultado de store.openCursor() para su uso en 18. IndexedDB.
             const cursorReq = store.openCursor();
 
             // Registra el manejador del evento "success" sobre cursorReq para responder a la interacción sin bloquear el hilo.
             cursorReq.addEventListener('success', (e) => {
-                // Declara la constante cursor con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a cursor el resultado de e.target.result para su uso en 18. IndexedDB.
                 const cursor = e.target.result;
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (cursor) para decidir la rama de ejecución.
                 if (cursor) {
                     lista.push({ key: cursor.key, val: cursor.value });
                     cursor.continue();
                 } else {
                     AppState.idbLab.registros = lista;
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Evalúa la condición (badgeCount) para decidir la rama de ejecución.
                     if (badgeCount) badgeCount.textContent = `${lista.length} registros`;
 
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Comprueba la igualdad estricta (lista.length === 0) evitando coerciones implícitas.
                     if (lista.length === 0) {
                         tbody.innerHTML = `<tr><td colspan="5" class="idb-table-empty">El almacén 'usuarios' está vacío. Utiliza el formulario superior para agregar registros.</td></tr>`; // Actualiza contenido en el DOM
                     } else {
@@ -234,7 +234,7 @@
                         tbody.querySelectorAll('[data-del]').forEach(btn => {
                             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
                             btn.addEventListener('click', () => {
-                                // Declara la constante k con su valor inicial para utilizarla en este bloque lógico.
+                                // Asigna a k el resultado de parseInt(btn.getAttribute('data-del'), 10) para su uso en 18. IndexedDB.
                                 const k = parseInt(btn.getAttribute('data-del'), 10);
                                 this.eliminarRegistro(k);
                             });
@@ -246,16 +246,16 @@
 
         // Elimina un registro por clave
         eliminarRegistro(key) {
-            // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
             const db = AppState.idbLab.dbInstance;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
             if (!db) return;
 
-            // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'readw… para su uso en 18. IndexedDB.
             const tx = db.transaction(AppState.idbLab.storeName, 'readwrite');
-            // Declara la constante store con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a req el resultado de store.delete(key) para su uso en 18. IndexedDB.
             const req = store.delete(key);
 
             req.onsuccess = () => {
@@ -285,29 +285,29 @@
                 // Registra el manejador del evento "click" sobre btnAdd para responder a la interacción sin bloquear el hilo.
                 btnAdd.addEventListener('click', (e) => {
                     e.preventDefault();
-                    // Declara la constante nombre con su valor inicial para utilizarla en este bloque lógico.
+                    // Normaliza el texto en nombre mediante inputNombre ? inputNombre.value.trim() : '.
                     const nombre = inputNombre ? inputNombre.value.trim() : '';
-                    // Declara la constante rol con su valor inicial para utilizarla en este bloque lógico.
+                    // Normaliza el texto en rol mediante inputRol ? inputRol.value.trim() : ''.
                     const rol = inputRol ? inputRol.value.trim() : '';
-                    // Declara la constante nivel con su valor inicial para utilizarla en este bloque lógico.
+                    // Normaliza el texto en nivel mediante inputNivel ? inputNivel.value.trim() : ''.
                     const nivel = inputNivel ? inputNivel.value.trim() : '';
 
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Valida la ausencia o falsedad de nombre para cortar el flujo de forma segura.
                     if (!nombre) {
                         this.log('⚠️ Por favor introduce un nombre para el registro.');
-                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                        // Evalúa la condición (inputNombre) inputNombre.focus() para decidir la rama de ejecución.
                         if (inputNombre) inputNombre.focus();
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
                         return;
                     }
 
-                    // Declara la constante nuevo con su valor inicial para utilizarla en este bloque lógico.
+                    // Constante nuevo: construye el objeto de configuración o estado para 18. IndexedDB.
                     const nuevo = { nombre, rol: rol || 'Desarrollador', nivel: nivel || 'Master' };
                     this.insertarRegistroDirecto(nuevo, (keyGenerada) => {
                         this.log(`🟢 [addObjeto] Registro agregado con clave autoincremental: #${keyGenerada}`);
-                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                        // Evalúa la condición (inputNombre) para decidir la rama de ejecución.
                         if (inputNombre) inputNombre.value = '';
-                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                        // Evalúa la condición (inputRol) para decidir la rama de ejecución.
                         if (inputRol) inputRol.value = '';
                         this.refrescarTabla();
                     });
@@ -327,14 +327,14 @@
             if (btnClear) {
                 // Registra el manejador del evento "click" sobre btnClear para responder a la interacción sin bloquear el hilo.
                 btnClear.addEventListener('click', () => {
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Valida la ausencia o falsedad de confirm("¿Deseas vaciar todos los registros  para cortar el flujo de forma segura.
                     if (!confirm("¿Deseas vaciar todos los registros del almacén 'usuarios'?")) return;
-                    // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+                    // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
                     const db = AppState.idbLab.dbInstance;
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
                     if (!db) return;
 
-                    // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
+                    // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'readw… para su uso en 18. IndexedDB.
                     const tx = db.transaction(AppState.idbLab.storeName, 'readwrite');
                     tx.objectStore(AppState.idbLab.storeName).clear().onsuccess = () => {
                         this.log("🧹 [clear] Almacén de objetos vaciado completamente.");

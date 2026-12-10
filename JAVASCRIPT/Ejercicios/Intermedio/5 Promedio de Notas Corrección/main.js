@@ -18,7 +18,7 @@ const solucionSection = document.getElementById("solucion");
 // --- Variables de estado global (Simulación de datos de servidor) ---
 // Generamos dos notas aleatorias entre 1 y 10 para simular historial previo
 const nota1 = Math.floor(Math.random() * 10) + 1;
-// Declara la constante nota2 con su valor inicial para utilizarla en este bloque lógico.
+// Calcula el valor numérico nota2 a partir de Math.floor(Math.random() * 10) + 1.
 const nota2 = Math.floor(Math.random() * 10) + 1;
 
 /**
@@ -35,7 +35,7 @@ btnAceptar.addEventListener("click", () => {
  * Implementa un bloque try-catch para gestionar errores de validación.
  */
 const notaForm = document.querySelector(".nota-form");
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (notaForm) para decidir la rama de ejecución.
 if (notaForm) {
     // Registra el manejador del evento "submit" sobre notaForm para responder a la interacción sin bloquear el hilo.
     notaForm.addEventListener("submit", (e) => {
@@ -47,16 +47,16 @@ if (notaForm) {
 // Registra el manejador del evento "click" sobre sendButton para responder a la interacción sin bloquear el hilo.
 sendButton.addEventListener("click", () => {
     let resultado, mensaje;
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 5 Promedio de Notas Corrección.
     try {
         // 1. Sanitización: Convertimos la entrada a número decimal válido
         const raw = document.getElementById("nota").value.trim();
-        // Declara la constante prevRes con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a prevRes el resultado de Number(raw) para su uso en 5 Promedio de Notas Corrección.
         const prevRes = Number(raw);
         
         // 2. Validación de datos: Comprobamos que sea número en el rango [0, 10]
         if (raw === "" || Number.isNaN(prevRes) || prevRes < 0 || prevRes > 10) {
-            // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+            // Propaga el error (new Error("La nota debe ser un número entre 0) para que lo capture el bloque try/catch superior.
             throw new Error("La nota debe ser un número entre 0 y 10");
         }
 
@@ -86,7 +86,7 @@ sendButton.addEventListener("click", () => {
  */
 const definirMensaje = (pr) => {
     let resultado;
-    // Selecciona la rama de ejecución según el valor evaluado en la expresión del switch.
+    // Evalúa (Math.round(pr)) para seleccionar el caso coincidente sin múltiples if/else anidados.
     switch (Math.round(pr)) {
         case 0:  resultado = "Sin logro suficiente"; break;
         case 1:  resultado = "Muy deficiente"; break;
@@ -101,7 +101,7 @@ const definirMensaje = (pr) => {
         case 10: resultado = "Excelente"; break;
         default: resultado = "Nota fuera de rango";
     }
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna resultado como salida de la función actual.
     return resultado;
 };
 
@@ -113,18 +113,18 @@ const definirMensaje = (pr) => {
  * @returns {string} "Aprobado" o "Desaprobado".
  */
 const verificarNota = (nota1, nota2, prevRes) => {
-    // Declara la constante promedio con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a promedio el resultado de (nota1 + nota2 + prevRes) / 3 para su uso en 5 Promedio de Notas Corrección.
     const promedio = (nota1 + nota2 + prevRes) / 3;
     
     // Registro en consola para facilitar el rastreo (Debugging)
     console.log(`Cálculo: (${nota1} + ${nota2} + ${prevRes}) / 3 = ${promedio.toFixed(2)}`);
     
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (promedio >= 7) para decidir la rama de ejecución.
     if (promedio >= 7) {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna "Aprobado" como salida de la función actual.
         return "Aprobado";
     } else {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna "Desaprobado" como salida de la función actual.
         return "Desaprobado";
     }
 };
@@ -158,25 +158,25 @@ const abrirModal = (res, msg, prevRes, promedio) => {
 
     // Gestión de estilos visuales según el resultado
     if (res === "Aprobado") {
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".resultado").classList.add("succ…) manteniendo el flujo del módulo.
         document.querySelector(".resultado").classList.add("success-res");
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".mensaje").classList.add("succes…) manteniendo el flujo del módulo.
         document.querySelector(".mensaje").classList.add("success-res");
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".resultado").classList.remove("e…) manteniendo el flujo del módulo.
         document.querySelector(".resultado").classList.remove("error-res");
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".mensaje").classList.remove("err…) manteniendo el flujo del módulo.
         document.querySelector(".mensaje").classList.remove("error-res");
     }
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (res === "Desaprobado" || res === "Error") evitando coerciones implícitas.
     if (res === "Desaprobado" || res === "Error") {
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".resultado").classList.add("erro…) manteniendo el flujo del módulo.
         document.querySelector(".resultado").classList.add("error-res");
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".mensaje").classList.add("error-…) manteniendo el flujo del módulo.
         document.querySelector(".mensaje").classList.add("error-res");
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".resultado").classList.remove("s…) manteniendo el flujo del módulo.
         document.querySelector(".resultado").classList.remove("success-res");
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (document.querySelector(".mensaje").classList.remove("suc…) manteniendo el flujo del módulo.
         document.querySelector(".mensaje").classList.remove("success-res");
     }
 
@@ -190,7 +190,7 @@ const abrirModal = (res, msg, prevRes, promedio) => {
  * o en el botón específico de cierre.
  */
 modal.addEventListener("click", (e) => {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (e.target === modal || e.target.classList.contain) evitando coerciones implícitas.
     if (e.target === modal || e.target.classList.contains("modal__close-button")) {
         modal.close();
     }

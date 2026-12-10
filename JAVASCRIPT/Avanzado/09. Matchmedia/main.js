@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * 📱 JAVASCRIPT MASTER LEVEL: MÓDULO COMPLETO DE WINDOW.MATCHMEDIA()
+ * 📱 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DE WINDOW.MATCHMEDIA()
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
@@ -60,26 +60,26 @@ if (typeof matchMedia === "undefined") {
         const evaluarMatches = () => {
             // Evaluamos max-width
             const matchMaxWidth = mediaQueryString.match(/\(max-width:\s*(\d+)px\)/);
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (matchMaxWidth) para decidir la rama de ejecución.
             if (matchMaxWidth) {
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna simulatedWidth <= parseInt(matchMaxWidth[1], 10) como salida de la función actual.
                 return simulatedWidth <= parseInt(matchMaxWidth[1], 10);
             }
             // Evaluamos min-width
             const matchMinWidth = mediaQueryString.match(/\(min-width:\s*(\d+)px\)/);
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (matchMinWidth) para decidir la rama de ejecución.
             if (matchMinWidth) {
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna simulatedWidth >= parseInt(matchMinWidth[1], 10) como salida de la función actual.
                 return simulatedWidth >= parseInt(matchMinWidth[1], 10);
             }
             // Evaluamos prefers-color-scheme: dark
             if (mediaQueryString.includes("prefers-color-scheme: dark")) {
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna simulatedDarkMode como salida de la función actual.
                 return simulatedDarkMode;
             }
             // Evaluamos orientation: landscape
             if (mediaQueryString.includes("orientation: landscape")) {
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna true como salida de la función actual.
                 return true;
             }
             // Por defecto retornamos falso si no coincide con las reglas emuladas
@@ -98,14 +98,14 @@ if (typeof matchMedia === "undefined") {
             _listeners: [],
             // Método estándar para registrar escuchadores del evento 'change'
             addEventListener(evento, callback) {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Comprueba la igualdad estricta (evento === "change") evitando coerciones implícitas.
                 if (evento === "change") {
                     this._listeners.push(callback);
                 }
             },
             // Método estándar para remover escuchadores
             removeEventListener(evento, callback) {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Comprueba la igualdad estricta (evento === "change") evitando coerciones implícitas.
                 if (evento === "change") {
                     this._listeners = this._listeners.filter(cb => cb !== callback);
                 }
@@ -122,9 +122,9 @@ if (typeof matchMedia === "undefined") {
             // Método auxiliar del simulador para emular un cambio de pantalla o tema
             _triggerChange(nuevoEstadoMatches) {
                 this.matches = nuevoEstadoMatches;
-                // Declara la constante eventObj con su valor inicial para utilizarla en este bloque lógico.
+                // Constante eventObj: construye el objeto de configuración o estado para 09. Matchmedia.
                 const eventObj = { matches: nuevoEstadoMatches, media: this.media };
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Verifica el tipo en tiempo de ejecución (typeof this.onchange === "function") para evitar errores de tipo.
                 if (typeof this.onchange === "function") {
                     this.onchange(eventObj);
                 }
@@ -291,14 +291,14 @@ const configurarNavegacionAdaptativa = () => {
         if (evento.matches) {
             // Si nos encontramos en navegador con DOM real
             if (typeof document !== "undefined") {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("desktop-nav") sobre document.body para actualizar su estado visual en el DOM.
                 document.body.classList.add("desktop-nav");
             }
             console.log("  ↳ [Nivel 3]: Ancho >= 992px detectado. Clase 'desktop-nav' aplicada.");
         } else {
             // Si es menor a 992px
             if (typeof document !== "undefined") {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.remove("desktop-nav") sobre document.body para actualizar su estado visual en el DOM.
                 document.body.classList.remove("desktop-nav");
             }
             console.log("  ↳ [Nivel 3]: Ancho < 992px detectado. Clase 'desktop-nav' removida.");
@@ -329,13 +329,13 @@ const breakpoints = {
 
 // Función que inspecciona y determina la categoría de pantalla actual
 const diagnosticarPantalla = () => {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (breakpoints.movil.matches) return "📱 Dispositivo Mó…) para decidir la rama de ejecución.
     if (breakpoints.movil.matches) return "📱 Dispositivo Móvil (Smartphone)";
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (breakpoints.tablet.matches) para decidir la rama de ejecución.
     if (breakpoints.tablet.matches) return "📟 Tablet / Pantalla Intermedia";
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (breakpoints.escritorio.matches) para decidir la rama de ejecución.
     if (breakpoints.escritorio.matches) return "💻 Pantalla Grande de Escritorio";
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna "🌐 Desconocido" como salida de la función actual.
     return "🌐 Desconocido";
 };
 

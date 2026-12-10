@@ -63,7 +63,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
 
     // Se crea un elemento div para representar la fila de cada materia, y se le asigna la clase "fila" para aplicar estilos específicos a esta sección de la interfaz.
     const fila = document.createElement("div");
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.add("fila") sobre fila para actualizar su estado visual en el DOM.
     fila.classList.add("fila");
 
     fila.innerHTML = `
@@ -74,9 +74,9 @@ Object.entries(materias).forEach(([nombre, data]) => {
         <span class="estado"></span>
     `;
 
-    // Declara la constante inputs con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a inputs el resultado de fila.querySelectorAll("input") para su uso en 10 Nota Final Consola.
     const inputs = fila.querySelectorAll("input");
-    // Declara la constante estado con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a estado el resultado de fila.querySelector(".estado") para su uso en 10 Nota Final Consola.
     const estado = fila.querySelector(".estado");
 
     /**
@@ -86,7 +86,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * @returns {number}
      */
     function limitarDecimales(valor, maxDecimales = 2) {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna Number(parseFloat(valor || 0).toFixed(maxDecimales)) como salida de la función actual.
         return Number(parseFloat(valor || 0).toFixed(maxDecimales));
     }
 
@@ -96,7 +96,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * @returns {number}
      */
     function soloEnteros(valor) {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna Math.floor(Number(valor || 0)) como salida de la función actual.
         return Math.floor(Number(valor || 0));
     }
 

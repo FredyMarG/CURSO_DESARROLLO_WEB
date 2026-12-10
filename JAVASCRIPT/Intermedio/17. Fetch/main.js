@@ -22,7 +22,7 @@ const demoFetchNativo = async () => {
     // Encabezado estilizado en consola para guiar al estudiante
     console.info("%c[FETCH API] 1. Iniciando petición con fetch nativo...", "color: #38bdf8; font-weight: bold;");
 
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 17. Fetch.
     try {
         // Paso 1: fetch devuelve una Promesa con el objeto Response (llegan cabeceras)
         const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
@@ -48,7 +48,7 @@ const demoAxios = async () => {
     // Encabezado informativo en consola
     console.info("%c[AXIOS] 2. Iniciando petición con la biblioteca Axios...", "color: #c084fc; font-weight: bold;");
 
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 17. Fetch.
     try {
         // Si Axios está disponible globalmente desde el CDN
         if (typeof axios !== "undefined") {
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             logToTerminal(`[FETCH 404] response.ok es FALSE. Fetch NO rechaza la promesa en 404.`, "error");
             runFetchBtn.disabled = false;
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         } // Fin de evaluación de 404
 
@@ -282,9 +282,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Creamos un gráfico SVG dinámico en memoria simulando la imagen descargada
             const svgData = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#0284c7"/><text x="50" y="55" font-size="28" text-anchor="middle" fill="#ffffff" font-family="sans-serif">⚡</text></svg>`;
-            // Declara la constante svgBlob con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a svgBlob el resultado de new Blob([svgData], { type: "image/svg+xml" }) para su uso en 17. Fetch.
             const svgBlob = new Blob([svgData], { type: "image/svg+xml" });
-            // Declara la constante blobUrl con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a blobUrl el resultado de URL.createObjectURL(svgBlob) para su uso en 17. Fetch.
             const blobUrl = URL.createObjectURL(svgBlob);
 
             // Muestra la imagen en la interfaz
@@ -317,7 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
         runCompareFetchBtn.disabled = true;
         runCompareAxiosBtn.disabled = true;
 
-        // Declara la constante escenario con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a escenario el resultado de compareScenarioSelect.value para su uso en 17. Fetch.
         const escenario = compareScenarioSelect.value;
         compareResult.className = "pending";
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Simula la latencia de red
         await new Promise((resolve) => setTimeout(resolve, 800));
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (escenario === "get-success") evitando coerciones implícitas.
         if (escenario === "get-success") {
             // Caso de éxito GET con Fetch
             compareResult.className = "fulfilled";
@@ -365,7 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
         runCompareFetchBtn.disabled = true;
         runCompareAxiosBtn.disabled = true;
 
-        // Declara la constante escenario con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a escenario el resultado de compareScenarioSelect.value para su uso en 17. Fetch.
         const escenario = compareScenarioSelect.value;
         compareResult.className = "pending";
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Simula la latencia de red
         await new Promise((resolve) => setTimeout(resolve, 800));
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (escenario === "get-success") evitando coerciones implícitas.
         if (escenario === "get-success") {
             // Caso de éxito GET con Axios
             compareResult.className = "fulfilled";

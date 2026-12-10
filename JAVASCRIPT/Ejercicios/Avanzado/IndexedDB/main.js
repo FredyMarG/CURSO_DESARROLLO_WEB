@@ -42,7 +42,7 @@ if (typeof document !== "undefined") {
 
     // Muestra un aviso breve no bloqueante dentro del panel
     const mostrarEstado = (texto) => {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (estadoEl) para decidir la rama de ejecución.
         if (estadoEl) estadoEl.textContent = texto;
     };
 
@@ -52,7 +52,7 @@ if (typeof document !== "undefined") {
         let nombre = nameInput.value.trim();
         // Validamos que el campo no se encuentre vacío
         if (nombre.length > 0) {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (document.querySelector(".posible") para decidir la rama de ejecución.
             if (document.querySelector(".posible")) {
                 mostrarEstado("⚠️ Tienes un cambio pendiente: pulsa Guardar en la fila editada o añade igual.");
             }
@@ -130,7 +130,7 @@ if (typeof document !== "undefined") {
                 cursor.result.continue();
             // Si cursor.result es nulo, significa que ya no existen más registros por recorrer
             } else {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (contadorEl) para decidir la rama de ejecución.
                 if (contadorEl) {
                     // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                     contadorEl.textContent = `${cantidadRegistros} ${cantidadRegistros === 1 ? "registro" : "registros"}`;
@@ -139,12 +139,12 @@ if (typeof document !== "undefined") {
                 if (cantidadRegistros > 0) {
                     // Inyectamos el fragmento con todos los nombres en el DOM
                     contenedorNombres.appendChild(fragment);
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Evalúa la condición (buscarInput && buscarInput.value.trim() para decidir la rama de ejecución.
                     if (buscarInput && buscarInput.value.trim()) {
-                        // Declara la constante q con su valor inicial para utilizarla en este bloque lógico.
+                        // Normaliza el texto en q mediante buscarInput.value.trim().toLowerCase().
                         const q = buscarInput.value.trim().toLowerCase();
                         contenedorNombres.querySelectorAll(".nombre").forEach((fila) => {
-                            // Declara la constante txt con su valor inicial para utilizarla en este bloque lógico.
+                            // Normaliza el texto en txt mediante (fila.querySelector("h2")?.textContent || .
                             const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
                             fila.style.display = txt.includes(q) ? "" : "none";
                         });
@@ -254,7 +254,7 @@ if (typeof document !== "undefined") {
         h2.addEventListener("input", activarGuardado);
         // Permite confirmar y guardar la edición directamente con Enter
         h2.addEventListener("keydown", (e) => {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Comprueba la igualdad estricta (e.key === "Enter") evitando coerciones implícitas.
             if (e.key === "Enter") {
                 e.preventDefault();
                 saveButton.click();
@@ -295,7 +295,7 @@ if (typeof document !== "undefined") {
             container.remove();
             // Obtiene la referencia DOM (restantes) para leer o actualizar su estado en la interfaz.
             const restantes = document.querySelectorAll(".nombres .nombre").length;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (contadorEl) para decidir la rama de ejecución.
             if (contadorEl) contadorEl.textContent = `${restantes} ${restantes === 1 ? "registro" : "registros"}`;
             mostrarEstado("🗑️ Registro eliminado de IndexedDB.");
         });
@@ -306,10 +306,10 @@ if (typeof document !== "undefined") {
 
     // Filtrado en vivo sobre las filas renderizadas
     buscarInput?.addEventListener("input", () => {
-        // Declara la constante q con su valor inicial para utilizarla en este bloque lógico.
+        // Normaliza el texto en q mediante buscarInput.value.trim().toLowerCase().
         const q = buscarInput.value.trim().toLowerCase();
         document.querySelectorAll(".nombres .nombre").forEach((fila) => {
-            // Declara la constante txt con su valor inicial para utilizarla en este bloque lógico.
+            // Normaliza el texto en txt mediante (fila.querySelector("h2")?.textContent || .
             const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
             fila.style.display = txt.includes(q) ? "" : "none";
         });
@@ -317,9 +317,9 @@ if (typeof document !== "undefined") {
 
     // Vacía por completo el Object Store "nombres"
     btnLimpiar?.addEventListener("click", () => {
-        // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a db el resultado de IDBRequest.result para su uso en IndexedDB.
         const db = IDBRequest.result;
-        // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a tx el resultado de db.transaction("nombres", "readwrite") para su uso en IndexedDB.
         const tx = db.transaction("nombres", "readwrite");
         tx.objectStore("nombres").clear();
         // Registra el manejador del evento "complete" sobre tx para responder a la interacción sin bloquear el hilo.

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: PAGE VISIBILITY API (visibilitychange)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: PAGE VISIBILITY API (visibilitychange)
  * ARCHIVO: main.js
  * Guía teórica, preservación del código inicial, simulador en Node.js y ejemplos
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%

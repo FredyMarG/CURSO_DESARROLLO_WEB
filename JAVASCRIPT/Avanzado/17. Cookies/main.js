@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: COOKIES (document.cookie)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: COOKIES (document.cookie)
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
  * Documentación pedagógica LÍNEA POR LÍNEA en español
@@ -17,21 +17,21 @@ const esNavegador = typeof document !== "undefined";
 const CookieStore = (() => {
     // Instancia Map en la constante mapa para gestionar su ciclo de vida o datos.
     const mapa = new Map();
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna { como salida de la función actual.
     return {
         set(raw) {
             const [par, ...attrs] = raw.split(";").map(s => s.trim());
-            // Declara la constante eq con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a eq el resultado de par.indexOf("=") para su uso en 17. Cookies.
             const eq = par.indexOf("=");
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Comprueba la igualdad estricta (eq === -1) evitando coerciones implícitas.
             if (eq === -1) return;
-            // Declara la constante clave con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a clave el resultado de par.slice(0, eq) para su uso en 17. Cookies.
             const clave = par.slice(0, eq);
-            // Declara la constante valor con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a valor el resultado de par.slice(eq + 1) para su uso en 17. Cookies.
             const valor = par.slice(eq + 1);
-            // Declara la constante maxAge con su valor inicial para utilizarla en este bloque lógico.
+            // Constante maxAge: almacena la función flecha que procesa esta acción en 17. Cookies.
             const maxAge = attrs.find(a => a.toLowerCase().startsWith("max-age="));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (maxAge && Number(maxAge.split("=")[1]) <= 0) para decidir la rama de ejecución.
             if (maxAge && Number(maxAge.split("=")[1]) <= 0) {
                 mapa.delete(clave);
             } else {
@@ -39,53 +39,53 @@ const CookieStore = (() => {
             }
         },
         getAll() {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna Array.from(mapa.entries()).map(([k, v]) => `${k}=${v… como salida de la función actual.
             return Array.from(mapa.entries()).map(([k, v]) => `${k}=${v}`).join("; ");
         }
     };
 })();
 
-// Función setCookie(nombre, valor, opciones = {}): ejecuta esta operación dentro de main.js.
+// Función setCookie (recibiendo (nombre, valor, opciones = {})): encapsula esta lógica de 17. Cookies.
 function setCookie(nombre, valor, opciones = {}) {
-    // Declara la constante { maxAge, expires, path con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa { maxAge, expires, path con el valor "/", secure = false, sameSite = "Lax" } = opciones (referencia inmutable) en 17. Cookies.
     const { maxAge, expires, path = "/", secure = false, sameSite = "Lax" } = opciones;
-    // Declara la variable cadena con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa cadena con el valor `${encodeURIComponent(nombre)}=${encodeURIComponent(valor)}; path=${path}; SameSite=${sameSite}` (estado reasignable) en 17. Cookies.
     let cadena = `${encodeURIComponent(nombre)}=${encodeURIComponent(valor)}; path=${path}; SameSite=${sameSite}`;
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Verifica el tipo en tiempo de ejecución (typeof maxAge === "number") para evitar errores de tipo.
     if (typeof maxAge === "number") cadena += `; max-age=${maxAge}`;
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (expires) para decidir la rama de ejecución.
     if (expires) cadena += `; expires=${expires}`;
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (secure) para decidir la rama de ejecución.
     if (secure) cadena += `; Secure`;
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (esNavegador) para decidir la rama de ejecución.
     if (esNavegador) document.cookie = cadena;
     else CookieStore.set(cadena); // Rama alternativa
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna cadena como salida de la función actual.
     return cadena;
 }
 
-// Función getCookie(nombre): ejecuta esta operación dentro de main.js.
+// Función getCookie (recibiendo (nombre)): encapsula esta lógica de 17. Cookies.
 function getCookie(nombre) {
-    // Declara la constante raw con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a raw el resultado de esNavegador ? document.cookie : CookieStore.getA… para su uso en 17. Cookies.
     const raw = esNavegador ? document.cookie : CookieStore.getAll();
-    // Declara la constante clave con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a clave el resultado de encodeURIComponent(nombre) + "=" para su uso en 17. Cookies.
     const clave = encodeURIComponent(nombre) + "=";
-    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+    // Recorre la secuencia (const item of raw.split("; ")) aplicando la lógica por iteración.
     for (const item of raw.split("; ")) {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (item.startsWith(clave) para decidir la rama de ejecución.
         if (item.startsWith(clave)) {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna decodeURIComponent(item.slice(clave.length)) como salida de la función actual.
             return decodeURIComponent(item.slice(clave.length));
         }
     }
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna null como salida de la función actual.
     return null;
 }
 
-// Función deleteCookie(nombre, path = "/"): ejecuta esta operación dentro de main.js.
+// Función deleteCookie (recibiendo (nombre, path = "/")): encapsula esta lógica de 17. Cookies.
 function deleteCookie(nombre, path = "/") {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna setCookie(nombre, "", { maxAge: 0, path }) como salida de la función actual.
     return setCookie(nombre, "", { maxAge: 0, path });
 }
 

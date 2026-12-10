@@ -11,11 +11,11 @@ const popupStatus = document.getElementById("popupStatus");
 
 // 1. ResizeObserver moderno sobre un elemento específico
 const observer = new ResizeObserver((entries) => {
-    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+    // Recorre la secuencia (const entry of entries) aplicando la lógica por iteración.
     for (const entry of entries) {
-        // Declara la constante w con su valor inicial para utilizarla en este bloque lógico.
+        // Calcula el valor numérico w a partir de Math.round(entry.contentRect.width).
         const w = Math.round(entry.contentRect.width);
-        // Declara la constante h con su valor inicial para utilizarla en este bloque lógico.
+        // Calcula el valor numérico h a partir de Math.round(entry.contentRect.height).
         const h = Math.round(entry.contentRect.height);
         boxSizeLabel.textContent = `${w}px × ${h}px`; // Actualiza contenido en el DOM
     }
@@ -25,9 +25,9 @@ observer.observe(resizableBox);
 // 2. Métricas de ventana + matchMedia
 const mqMobile = window.matchMedia("(max-width: 768px)");
 
-// Función renderWindowMetrics(sin parámetros): ejecuta esta operación dentro de resize y move.js.
+// Función renderWindowMetrics (sin parámetros): encapsula esta lógica de 05. Resize y Move.
 function renderWindowMetrics() {
-    // Declara la constante items con su valor inicial para utilizarla en este bloque lógico.
+    // Constante items: inicializa el arreglo de elementos ([).
     const items = [
         ["innerWidth × innerHeight", `${window.innerWidth} × ${window.innerHeight}`],
         ["outerWidth × outerHeight", `${window.outerWidth} × ${window.outerHeight}`],
@@ -58,12 +58,12 @@ mqMobile.addEventListener("change", renderWindowMetrics);
 renderWindowMetrics();
 
 document.getElementById("btnTryPopup").addEventListener("click", () => {
-    // Declara la constante win con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a win el resultado de window.open("", "demoPopup", "width=360,height=2… para su uso en 05. Resize y Move.
     const win = window.open("", "demoPopup", "width=360,height=260");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de win para cortar el flujo de forma segura.
     if (!win) {
         popupStatus.textContent = "El navegador bloqueó el popup emergente."; // Actualiza contenido en el DOM
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
         return;
     }
     win.document.body.innerHTML = "<p style='font-family:sans-serif;padding:16px'>Popup de prueba</p>"; // Actualiza contenido en el DOM

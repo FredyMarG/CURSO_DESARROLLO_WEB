@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * ⚡ JAVASCRIPT MASTER LEVEL: FUNCIONES FLECHA & CONCEPTOS AVANZADOS
+ * ⚡ JAVASCRIPT (FUNDAMENTOS): FUNCIONES FLECHA & CONCEPTOS AVANZADOS
  * ==============================================================================
  * Archivo: app.js
  * Propósito: Motor interactivo de la presentación web, simuladores y playground
@@ -20,7 +20,7 @@ const AppState = {
     totalSlides: 12,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Booleano: true si los efectos de sonido sintetizados están activos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeThisCase: "callback",
     // Caso seleccionado en las analogías del mundo real (Slide 9: 'mirror' o 'robot')
     activeAnalogy: "mirror",
@@ -28,8 +28,8 @@ const AppState = {
     closureCounterInstance: null
 };
 
-// --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
-// Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
+// Indicador heredado de configuración visual (sin audio en la interfaz).
+// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 10 & RETOS) ---
@@ -304,19 +304,19 @@ class AppController { // Define clase
         const toastMsg = document.getElementById("toastMsg");
         // Obtiene la referencia DOM (toastIcon) para leer o actualizar su estado en la interfaz.
         const toastIcon = document.getElementById("toastIcon");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de toast || !toastMsg para cortar el flujo de forma segura.
         if (!toast || !toastMsg) return;
 
         toastMsg.textContent = message; // Actualiza contenido en el DOM
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (toastIcon) para decidir la rama de ejecución.
         if (toastIcon) {
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
         toast.classList.add("active");
         setTimeout(() => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
             toast.classList.remove("active");
         }, 3000);
     }
@@ -325,14 +325,14 @@ class AppController { // Define clase
     static loadPlaygroundPreset(presetKey) {
         // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
         const textarea = document.getElementById("liveCodeEditor");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de textarea para cortar el flujo de forma segura.
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
 
         // Obtiene la referencia DOM (select) para leer o actualizar su estado en la interfaz.
         const select = document.getElementById("codePresetSelect");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (select && CodePresets[presetKey]) para decidir la rama de ejecución.
         if (select && CodePresets[presetKey]) {
             select.value = presetKey;
         }
@@ -344,10 +344,10 @@ class AppController { // Define clase
         const textarea = document.getElementById("liveCodeEditor");
         // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de textarea || !logsContainer para cortar el flujo de forma segura.
         if (!textarea || !logsContainer) return;
 
-        // Declara la constante codeToRun con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a codeToRun el resultado de textarea.value para su uso en Funciones flecha.
         const codeToRun = textarea.value;
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
@@ -362,23 +362,23 @@ class AppController { // Define clase
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
             line.appendChild(timeSpan);
 
-            // Declara la constante contentText con su valor inicial para utilizarla en este bloque lógico.
+            // Constante contentText: almacena la función flecha que procesa esta acción en Funciones flecha.
             const contentText = args.map(arg => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
                 if (typeof arg === "object" && arg !== null) {
                     try { // Inicia bloque protegido contra errores
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna JSON.stringify(arg, null, 2) como salida de la función actual.
                         return JSON.stringify(arg, null, 2);
                     } catch (e) {
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna String(arg) como salida de la función actual.
                         return String(arg);
                     }
                 }
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna String(arg) como salida de la función actual.
                 return String(arg);
             }).join(" ");
 
-            // Declara la constante textNode con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a textNode el resultado de document.createTextNode(" " + contentText) para su uso en Funciones flecha.
             const textNode = document.createTextNode(" " + contentText);
             line.appendChild(textNode);
             logsContainer.appendChild(line);
@@ -387,11 +387,11 @@ class AppController { // Define clase
 
         // Guardamos los métodos originales de console
         const originalLog = console.log;
-        // Declara la constante originalError con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a originalError el resultado de console.error para su uso en Funciones flecha.
         const originalError = console.error;
-        // Declara la constante originalWarn con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a originalWarn el resultado de console.warn para su uso en Funciones flecha.
         const originalWarn = console.warn;
-        // Declara la constante originalInfo con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a originalInfo el resultado de console.info para su uso en Funciones flecha.
         const originalInfo = console.info;
 
         try { // Inicia bloque protegido contra errores
@@ -436,11 +436,11 @@ class AppController { // Define clase
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante targetId con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en Funciones flecha.
                 const targetId = btn.getAttribute("data-target");
                 // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
                 const codeEl = document.getElementById(targetId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (codeEl) para decidir la rama de ejecución.
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
@@ -459,11 +459,11 @@ class AppController { // Define clase
         const statusArrowIntro = document.getElementById("testArrowIntroStatus");
         // Obtiene la referencia DOM (consoleOutput1) para leer o actualizar su estado en la interfaz.
         const consoleOutput1 = document.getElementById("console-output-1");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestArrowIntro && consoleOutput1) para decidir la rama de ejecución.
         if (btnTestArrowIntro && consoleOutput1) {
             // Registra el manejador del evento "click" sobre btnTestArrowIntro para responder a la interacción sin bloquear el hilo.
             btnTestArrowIntro.addEventListener("click", () => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (statusArrowIntro) para decidir la rama de ejecución.
                 if (statusArrowIntro) statusArrowIntro.textContent = "Ejecutado con éxito";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; const duplicarTrad = function(x) { return x * 2; };</div>
@@ -479,13 +479,13 @@ class AppController { // Define clase
         const btnCheckObjectReturn = document.getElementById("btnCheckObjectReturn");
         // Obtiene la referencia DOM (objectReturnResult) para leer o actualizar su estado en la interfaz.
         const objectReturnResult = document.getElementById("objectReturnResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCheckObjectReturn && objectReturnResult) para decidir la rama de ejecución.
         if (btnCheckObjectReturn && objectReturnResult) {
             // Registra el manejador del evento "click" sobre btnCheckObjectReturn para responder a la interacción sin bloquear el hilo.
             btnCheckObjectReturn.addEventListener("click", () => {
-                // Declara la constante crearUsuario con su valor inicial para utilizarla en este bloque lógico.
+                // Constante crearUsuario: almacena la función flecha que procesa esta acción en Funciones flecha.
                 const crearUsuario = (id, nombre) => ({ id, nombre });
-                // Declara la constante resultado con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a resultado el resultado de crearUsuario(101, "Fredy Martínez") para su uso en Funciones flecha.
                 const resultado = crearUsuario(101, "Fredy Martínez");
                 objectReturnResult.innerHTML = `
                     ✅ <strong>¡Objeto Retornado con Éxito!</strong><br>
@@ -500,9 +500,9 @@ class AppController { // Define clase
         simBtns.forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (simBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 simBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeThisCase = btn.getAttribute("data-this-case");
             });
@@ -510,7 +510,7 @@ class AppController { // Define clase
 
         // Obtiene la referencia DOM (btnCompareThisModes) para leer o actualizar su estado en la interfaz.
         const btnCompareThisModes = document.getElementById("btnCompareThisModes");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCompareThisModes) para decidir la rama de ejecución.
         if (btnCompareThisModes) {
             // Registra el manejador del evento "click" sobre btnCompareThisModes para responder a la interacción sin bloquear el hilo.
             btnCompareThisModes.addEventListener("click", () => {
@@ -523,17 +523,17 @@ class AppController { // Define clase
         ctxTabs.forEach(tab => {
             // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
             tab.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (ctxTabs.forEach(t => t.classList.remove("active"));) manteniendo el flujo del módulo.
                 ctxTabs.forEach(t => t.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
                 tab.classList.add("active");
-                // Declara la constante viewId con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa viewId con el valor `ctx-view-${tab.getAttribute("data-ctx")}` (referencia inmutable) en Funciones flecha.
                 const viewId = `ctx-view-${tab.getAttribute("data-ctx")}`;
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (document.querySelectorAll(".char-detail-view").forEach(v…) manteniendo el flujo del módulo.
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
                 // Obtiene la referencia DOM (targetView) para leer o actualizar su estado en la interfaz.
                 const targetView = document.getElementById(viewId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
                 if (targetView) targetView.classList.add("active");
             });
         });
@@ -542,7 +542,7 @@ class AppController { // Define clase
         const btnTestCallIgnored = document.getElementById("btnTestCallIgnored");
         // Obtiene la referencia DOM (callIgnoredResult) para leer o actualizar su estado en la interfaz.
         const callIgnoredResult = document.getElementById("callIgnoredResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestCallIgnored && callIgnoredResult) para decidir la rama de ejecución.
         if (btnTestCallIgnored && callIgnoredResult) {
             // Registra el manejador del evento "click" sobre btnTestCallIgnored para responder a la interacción sin bloquear el hilo.
             btnTestCallIgnored.addEventListener("click", () => {
@@ -558,7 +558,7 @@ class AppController { // Define clase
         const btnTestApplyIgnored = document.getElementById("btnTestApplyIgnored");
         // Obtiene la referencia DOM (applyIgnoredResult) para leer o actualizar su estado en la interfaz.
         const applyIgnoredResult = document.getElementById("applyIgnoredResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestApplyIgnored && applyIgnoredResult) para decidir la rama de ejecución.
         if (btnTestApplyIgnored && applyIgnoredResult) {
             // Registra el manejador del evento "click" sobre btnTestApplyIgnored para responder a la interacción sin bloquear el hilo.
             btnTestApplyIgnored.addEventListener("click", () => {
@@ -574,7 +574,7 @@ class AppController { // Define clase
         const btnTestStrictThis = document.getElementById("btnTestStrictThis");
         // Obtiene la referencia DOM (strictThisResult) para leer o actualizar su estado en la interfaz.
         const strictThisResult = document.getElementById("strictThisResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestStrictThis && strictThisResult) para decidir la rama de ejecución.
         if (btnTestStrictThis && strictThisResult) {
             // Registra el manejador del evento "click" sobre btnTestStrictThis para responder a la interacción sin bloquear el hilo.
             btnTestStrictThis.addEventListener("click", () => {
@@ -591,13 +591,13 @@ class AppController { // Define clase
         const btnTestRecursion = document.getElementById("btnTestRecursion");
         // Obtiene la referencia DOM (recursionResult) para leer o actualizar su estado en la interfaz.
         const recursionResult = document.getElementById("recursionResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestRecursion && recursionResult) para decidir la rama de ejecución.
         if (btnTestRecursion && recursionResult) {
             // Registra el manejador del evento "click" sobre btnTestRecursion para responder a la interacción sin bloquear el hilo.
             btnTestRecursion.addEventListener("click", () => {
-                // Declara la constante factorial con su valor inicial para utilizarla en este bloque lógico.
+                // Constante factorial: almacena la función flecha que procesa esta acción en Funciones flecha.
                 const factorial = n => (n <= 1 ? 1 : n * factorial(n - 1));
-                // Declara la constante res con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a res el resultado de factorial(5) para su uso en Funciones flecha.
                 const res = factorial(5);
                 recursionResult.innerHTML = `
                     <code>factorial(5) ➔ 5 * 4 * 3 * 2 * 1 = <strong>${res}</strong></code><br>
@@ -611,17 +611,17 @@ class AppController { // Define clase
         const btnTestClosure = document.getElementById("btnTestClosure");
         // Obtiene la referencia DOM (closureResult) para leer o actualizar su estado en la interfaz.
         const closureResult = document.getElementById("closureResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestClosure && closureResult) para decidir la rama de ejecución.
         if (btnTestClosure && closureResult) {
             // Registra el manejador del evento "click" sobre btnTestClosure para responder a la interacción sin bloquear el hilo.
             btnTestClosure.addEventListener("click", () => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Valida la ausencia o falsedad de AppState.closureCounterInstance para cortar el flujo de forma segura.
                 if (!AppState.closureCounterInstance) {
-                    // Declara la constante crearContador con su valor inicial para utilizarla en este bloque lógico.
+                    // Constante crearContador: almacena la función flecha que procesa esta acción en Funciones flecha.
                     const crearContador = () => {
-                        // Declara la variable cuentaPrivada con su valor inicial para utilizarla en este bloque lógico.
+                        // Inicializa cuentaPrivada con el valor 0 (estado reasignable) en Funciones flecha.
                         let cuentaPrivada = 0;
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna { como salida de la función actual.
                         return {
                             incrementar: () => ++cuentaPrivada,
                             obtener: () => cuentaPrivada
@@ -629,7 +629,7 @@ class AppController { // Define clase
                     };
                     AppState.closureCounterInstance = crearContador();
                 }
-                // Declara la constante nuevoValor con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a nuevoValor el resultado de AppState.closureCounterInstance.incrementar() para su uso en Funciones flecha.
                 const nuevoValor = AppState.closureCounterInstance.incrementar();
                 closureResult.innerHTML = `
                     Valor protegido en memoria: <strong>#${nuevoValor}</strong><br>
@@ -642,15 +642,15 @@ class AppController { // Define clase
         const btnTestDestructuringParam = document.getElementById("btnTestDestructuringParam");
         // Obtiene la referencia DOM (destructuringParamResult) para leer o actualizar su estado en la interfaz.
         const destructuringParamResult = document.getElementById("destructuringParamResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestDestructuringParam && destructuringParamResul…) para decidir la rama de ejecución.
         if (btnTestDestructuringParam && destructuringParamResult) {
             // Registra el manejador del evento "click" sobre btnTestDestructuringParam para responder a la interacción sin bloquear el hilo.
             btnTestDestructuringParam.addEventListener("click", () => {
-                // Declara la constante procesar con su valor inicial para utilizarla en este bloque lógico.
+                // Constante procesar: almacena la función flecha que procesa esta acción en Funciones flecha.
                 const procesar = ({ id, nombre, precio = 0 }) => `Item #${id}: ${nombre} ($${precio} USD)`;
-                // Declara la constante sample con su valor inicial para utilizarla en este bloque lógico.
+                // Constante sample: construye el objeto de configuración o estado para Funciones flecha.
                 const sample = { id: 701, nombre: "Auriculares Noise-Cancelling", precio: 199, extras: "Bluetooth 5.3" };
-                // Declara la constante output con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a output el resultado de procesar(sample) para su uso en Funciones flecha.
                 const output = procesar(sample);
                 destructuringParamResult.innerHTML = `
                     <strong>Entrada:</strong> <code>${JSON.stringify(sample)}</code><br>
@@ -665,9 +665,9 @@ class AppController { // Define clase
         analogyBtns.forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (analogyBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 analogyBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeAnalogy = btn.getAttribute("data-analogy");
                 this.updateAnalogyView(AppState.activeAnalogy);
@@ -676,7 +676,7 @@ class AppController { // Define clase
 
         // Slide 10: Playground select preset
         const codePresetSelect = document.getElementById("codePresetSelect");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (codePresetSelect) para decidir la rama de ejecución.
         if (codePresetSelect) {
             // Registra el manejador del evento "change" sobre codePresetSelect para responder a la interacción sin bloquear el hilo.
             codePresetSelect.addEventListener("change", (e) => {
@@ -686,11 +686,11 @@ class AppController { // Define clase
 
         // Slide 10: Botón restaurar preset
         const btnResetCode = document.getElementById("btnResetCode");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnResetCode) para decidir la rama de ejecución.
         if (btnResetCode) {
             // Registra el manejador del evento "click" sobre btnResetCode para responder a la interacción sin bloquear el hilo.
             btnResetCode.addEventListener("click", () => {
-                // Declara la constante currentPreset con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a currentPreset el resultado de codePresetSelect ? codePresetSelect.value : "pre… para su uso en Funciones flecha.
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-arrow-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -699,7 +699,7 @@ class AppController { // Define clase
 
         // Slide 10: Botón ejecutar código
         const btnRunEditorCode = document.getElementById("btnRunEditorCode");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnRunEditorCode) para decidir la rama de ejecución.
         if (btnRunEditorCode) {
             // Registra el manejador del evento "click" sobre btnRunEditorCode para responder a la interacción sin bloquear el hilo.
             btnRunEditorCode.addEventListener("click", () => {
@@ -711,7 +711,7 @@ class AppController { // Define clase
         const btnClearConsole = document.getElementById("btnClearConsole");
         // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnClearConsole && logsContainer) para decidir la rama de ejecución.
         if (btnClearConsole && logsContainer) {
             // Registra el manejador del evento "click" sobre btnClearConsole para responder a la interacción sin bloquear el hilo.
             btnClearConsole.addEventListener("click", () => {
@@ -723,7 +723,7 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante presetKey con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en Funciones flecha.
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(10); // Salta al playground
@@ -735,13 +735,13 @@ class AppController { // Define clase
         document.querySelectorAll("[data-sol]").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante solId con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a solId el resultado de btn.getAttribute("data-sol") para su uso en Funciones flecha.
                 const solId = btn.getAttribute("data-sol");
                 // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
                 const solBox = document.getElementById(solId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (solBox) para decidir la rama de ejecución.
                 if (solBox) {
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -750,7 +750,7 @@ class AppController { // Define clase
 
         // Slide 11: Reiniciar presentación
         const btnRestart = document.getElementById("btnRestartPresentation");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnRestart) para decidir la rama de ejecución.
         if (btnRestart) {
             // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
             btnRestart.addEventListener("click", () => {
@@ -760,11 +760,11 @@ class AppController { // Define clase
 
         // Slide 11: Copiar chuleta rápida en markdown
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCopySummaryCheat) para decidir la rama de ejecución.
         if (btnCopySummaryCheat) {
             // Registra el manejador del evento "click" sobre btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
             btnCopySummaryCheat.addEventListener("click", () => {
-                // Declara la constante cheatText con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa cheatText con el valor `# GUÍA MAESTRA: FUNCIONES FLECHA & CONCEPTOS AVANZADOS (ES6+) (referencia inmutable) en Funciones flecha.
                 const cheatText = `# GUÍA MAESTRA: FUNCIONES FLECHA & CONCEPTOS AVANZADOS (ES6+)
 
 1. **Sintaxis Compacta & Retorno Implícito:**
@@ -807,10 +807,10 @@ class AppController { // Define clase
         const terminalArrow = document.getElementById("terminalArrow");
         // Obtiene la referencia DOM (feedbackText) para leer o actualizar su estado en la interfaz.
         const feedbackText = document.getElementById("thisFeedbackText");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de terminalTrad || !terminalArrow para cortar el flujo de forma segura.
         if (!terminalTrad || !terminalArrow) return;
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (scenarioKey === "callback") evitando coerciones implícitas.
         if (scenarioKey === "callback") {
             terminalTrad.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; setInterval(function() {</div>
@@ -822,7 +822,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt;   this.contador++; // ✅ 'this' es el Objeto Contador</div>
                 <div class="term-line" style="color: var(--emerald);">&gt; }, 1000); // Incremento correcto</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Caso…) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Caso 1 (Callbacks):</strong> La función flecha preserva el 'this' del objeto que creó el temporizador sin necesidad de <code>.bind(this)</code>.";
         } else if (scenarioKey === "arrayMap") {
             terminalTrad.innerHTML = `
@@ -835,7 +835,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt;   return item * this.factor; // ✅ Acceso directo a this.factor</div>
                 <div class="term-line" style="color: var(--emerald);">&gt; });</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Caso…) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Caso 2 (Array.map):</strong> En métodos funcionales de array, las flechas acceden transparentemente a las propiedades del objeto superior.";
         } else if (scenarioKey === "global") {
             terminalTrad.innerHTML = `
@@ -848,7 +848,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const flecha = () =&gt; this;</div>
                 <div class="term-line" style="color: var(--emerald);">&gt; flecha() ➔ Window / Objeto Global</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Caso…) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Caso 3 (Ámbito Global):</strong> La función flecha ignora la regla de 'this = undefined' de modo estricto en el ámbito global.";
         } else if (scenarioKey === "method") {
             terminalTrad.innerHTML = `
@@ -863,7 +863,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--rose);">&gt;   ver: () =&gt; this.marca // ❌ undefined</div>
                 <div class="term-line" style="color: var(--amber);">&gt; };</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Caso…) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Caso 4 (Métodos de Objetos):</strong> ¡Antipatrón! Las funciones flecha no sirven como métodos de objetos literales porque capturan el entorno exterior.";
         }
     }
@@ -897,74 +897,74 @@ class AppController { // Define clase
         // Obtiene la referencia DOM (bannerIcon) para leer o actualizar su estado en la interfaz.
         const bannerIcon = document.getElementById("analogyBannerIcon");
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (analogyType === "mirror") evitando coerciones implícitas.
         if (analogyType === "mirror") {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarLeft) para decidir la rama de ejecución.
             if (avatarLeft) avatarLeft.textContent = "📷";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleLeft) para decidir la rama de ejecución.
             if (titleLeft) titleLeft.textContent = "Cámara con Flash Propio";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subLeft) subLeft.textContent = "Función Tradicional …) para decidir la rama de ejecución.
             if (subLeft) subLeft.textContent = "Función Tradicional (this dinámico)";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Al disparar, genera su propia luz contextual</div>
                 <div class="ws-item">Altera la iluminación del cuarto según cómo se llame</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
             if (statusLeft) statusLeft.textContent = "'this' cambia dinámicamente según la llamada";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
             if (avatarRight) avatarRight.textContent = "🪞";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
             if (titleRight) titleRight.textContent = "Espejo Plano Empotrado";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subRight) subRight.textContent = "Función Flecha (th…) para decidir la rama de ejecución.
             if (subRight) subRight.textContent = "Función Flecha (this léxico)";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">No tiene luz propia ni la crea</div>
                 <div class="ws-item highlight-item">Refleja la iluminación del cuarto donde fue instalado</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
             if (statusRight) statusRight.textContent = "'this' es inmutable y hereda el del padre";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
             if (bannerIcon) bannerIcon.textContent = "🪞";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
             if (bannerText) {
                 bannerText.innerHTML = "<strong>El Espejo Reflectante:</strong> La función flecha nunca altera el contexto: refleja fielmente el 'this' que ya existía donde fue creada."; // Actualiza contenido en el DOM
             }
         } else {
             // Analogía 2: Archivador automatizado (Desestructuración)
             if (avatarLeft) avatarLeft.textContent = "📦";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleLeft) para decidir la rama de ejecución.
             if (titleLeft) titleLeft.textContent = "Caja Llena de Carpetas";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subLeft) subLeft.textContent = "Sin Desestructuració…) para decidir la rama de ejecución.
             if (subLeft) subLeft.textContent = "Sin Desestructuración (Extracción Manual)";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Recibes un objeto entero y pesado</div>
                 <div class="ws-item">Tienes que sacar cada propiedad línea por línea: const t = obj.t;</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
             if (statusLeft) statusLeft.textContent = "Verbosidad y código repetitivo innecesario";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
             if (avatarRight) avatarRight.textContent = "🤖";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
             if (titleRight) titleRight.textContent = "Archivador Robotizado";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subRight) subRight.textContent = "Con Desestructurac…) para decidir la rama de ejecución.
             if (subRight) subRight.textContent = "Con Desestructuración ({ nombre, precio })";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Entrega directamente en mano los datos exactos</div>
                 <div class="ws-item highlight-item">Desecha el envoltorio del objeto al instante</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
             if (statusRight) statusRight.textContent = "Código conciso, limpio y autodocumentado";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
             if (bannerIcon) bannerIcon.textContent = "🗂️";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
             if (bannerText) {
                 bannerText.innerHTML = "<strong>El Archivador Automatizado:</strong> La función desestructuradora recibe el objeto y te entrega exactamente las propiedades necesarias en su firma."; // Actualiza contenido en el DOM
             }

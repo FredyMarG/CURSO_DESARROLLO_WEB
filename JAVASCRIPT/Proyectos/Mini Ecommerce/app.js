@@ -64,21 +64,21 @@
 
     // Lee el carrito guardado en localStorage de forma segura
     function loadCart() {
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Mini Ecommerce.
         try {
             // Recupera datos persistidos en localStorage para inicializar raw.
             const raw = localStorage.getItem(STORAGE_KEY);
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna raw ? JSON.parse(raw) : [] como salida de la función actual.
             return raw ? JSON.parse(raw) : [];
         } catch (_) {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna [] como salida de la función actual.
             return [];
         }
     }
 
     // Guarda el estado actual del carrito en localStorage
     function saveCart() {
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Mini Ecommerce.
         try {
             // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
@@ -87,21 +87,21 @@
 
     // Calcula unidades disponibles restantes de un producto según lo que ya está en el carrito
     function getRemainingStock(product) {
-        // Declara la constante inCart con su valor inicial para utilizarla en este bloque lógico.
+        // Constante inCart: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const inCart = cart.find((it) => it.id === product.id)?.qty || 0;
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna Math.max(0, product.stock - inCart) como salida de la función actual.
         return Math.max(0, product.stock - inCart);
     }
 
     // Renderiza los productos filtrados y ordenados con su stock actualizado
     function renderCatalog() {
-        // Declara la constante filtered con su valor inicial para utilizarla en este bloque lógico.
+        // Constante filtered: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const filtered = PRODUCTS.filter((p) => {
-            // Declara la constante matchesCat con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a matchesCat el resultado de activeCategory === 'Todos' || p.category === act… para su uso en Mini Ecommerce.
             const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
-            // Declara la constante matchesText con su valor inicial para utilizarla en este bloque lógico.
+            // Normaliza el texto en matchesText mediante p.name.toLowerCase().includes(searchTerm).
             const matchesText = p.name.toLowerCase().includes(searchTerm);
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna matchesCat && matchesText como salida de la función actual.
             return matchesCat && matchesText;
         });
 
@@ -110,14 +110,14 @@
         else if (sortMode === 'desc') filtered.sort((a, b) => b.price - a.price);
 
         catalogEl.innerHTML = '';
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (filtered.length === 0) evitando coerciones implícitas.
         if (filtered.length === 0) {
             catalogEl.innerHTML = '<p style="color:#e5ddc0;">No hay productos que coincidan con tu búsqueda.</p>';
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         }
 
-        // Declara la constante frag con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a frag el resultado de document.createDocumentFragment() para su uso en Mini Ecommerce.
         const frag = document.createDocumentFragment();
         filtered.forEach((p) => {
             const left = getRemainingStock(p); // Stock restante real
@@ -179,14 +179,14 @@
 
         // Cálculos de totales con .reduce()
         const totalUnits = cart.reduce((acc, it) => acc + it.qty, 0);
-        // Declara la constante subtotal con su valor inicial para utilizarla en este bloque lógico.
+        // Constante subtotal: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const subtotal = cart.reduce((acc, it) => acc + it.price * it.qty, 0);
-        // Declara la constante discount con su valor inicial para utilizarla en este bloque lógico.
+        // Calcula el valor numérico discount a partir de Math.round(subtotal * discountRate).
         const discount = Math.round(subtotal * discountRate);
-        // Declara la constante taxableBase con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a taxableBase el resultado de Math.max(0, subtotal - discount) para su uso en Mini Ecommerce.
         const taxableBase = Math.max(0, subtotal - discount);
         const tax = Math.round(taxableBase * 0.19); // IVA del 19%
-        // Declara la constante total con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a total el resultado de taxableBase + tax para su uso en Mini Ecommerce.
         const total = taxableBase + tax;
 
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -206,13 +206,13 @@
 
     // Agrega un producto respetando su stock máximo disponible
     function addToCart(productId) {
-        // Declara la constante prod con su valor inicial para utilizarla en este bloque lógico.
+        // Constante prod: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const prod = PRODUCTS.find((p) => p.id === productId);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de prod || getRemainingStock(prod) <= 0 para cortar el flujo de forma segura.
         if (!prod || getRemainingStock(prod) <= 0) return;
-        // Declara la constante existing con su valor inicial para utilizarla en este bloque lógico.
+        // Constante existing: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const existing = cart.find((it) => it.id === productId);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (existing) para decidir la rama de ejecución.
         if (existing) existing.qty += 1;
         else cart.push({ ...prod, qty: 1 });
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -222,35 +222,35 @@
 
     // Delegación de eventos en el catálogo para añadir productos
     catalogEl.addEventListener('click', (e) => {
-        // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a btn el resultado de e.target.closest('[data-add-id]') para su uso en Mini Ecommerce.
         const btn = e.target.closest('[data-add-id]');
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de btn || btn.disabled para cortar el flujo de forma segura.
         if (!btn || btn.disabled) return;
         addToCart(Number(btn.dataset.addId));
     });
 
     // Delegación de eventos en el carrito para +, - y eliminar
     cartEl.addEventListener('click', (e) => {
-        // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a btn el resultado de e.target.closest('[data-action]') para su uso en Mini Ecommerce.
         const btn = e.target.closest('[data-action]');
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de btn || btn.disabled para cortar el flujo de forma segura.
         if (!btn || btn.disabled) return;
-        // Declara la constante id con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a id el resultado de Number(btn.dataset.id) para su uso en Mini Ecommerce.
         const id = Number(btn.dataset.id);
-        // Declara la constante action con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a action el resultado de btn.dataset.action para su uso en Mini Ecommerce.
         const action = btn.dataset.action;
-        // Declara la constante idx con su valor inicial para utilizarla en este bloque lógico.
+        // Constante idx: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const idx = cart.findIndex((it) => it.id === id);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (idx === -1) evitando coerciones implícitas.
         if (idx === -1) return;
 
-        // Declara la constante maxStock con su valor inicial para utilizarla en este bloque lógico.
+        // Constante maxStock: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const maxStock = PRODUCTS.find((p) => p.id === id)?.stock ?? 99;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (action === 'inc' && cart[idx].qty < maxStock) evitando coerciones implícitas.
         if (action === 'inc' && cart[idx].qty < maxStock) cart[idx].qty += 1;
         else if (action === 'dec') {
             cart[idx].qty -= 1;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (cart[idx].qty <= 0) cart.splice(idx, 1) para decidir la rama de ejecución.
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
         } else if (action === 'del') {
             cart.splice(idx, 1);
@@ -260,12 +260,12 @@
 
     // Delegación en píldoras de categoría
     catPillsEl.addEventListener('click', (e) => {
-        // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a btn el resultado de e.target.closest('[data-cat]') para su uso en Mini Ecommerce.
         const btn = e.target.closest('[data-cat]');
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
         if (!btn) return;
         activeCategory = btn.dataset.cat;
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (catPillsEl.querySelectorAll('.cat-btn').forEach((b) => b…) manteniendo el flujo del módulo.
         catPillsEl.querySelectorAll('.cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
         renderCatalog();
     });
@@ -283,9 +283,9 @@
 
     // Validación del cupón promocional DEV10 (-10%)
     document.getElementById('btnApplyCoupon').addEventListener('click', () => {
-        // Declara la constante code con su valor inicial para utilizarla en este bloque lógico.
+        // Normaliza el texto en code mediante couponInputEl.value.trim().toUpperCase().
         const code = couponInputEl.value.trim().toUpperCase();
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (code === 'DEV10') evitando coerciones implícitas.
         if (code === 'DEV10') {
             discountRate = 0.1;
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -308,14 +308,14 @@
 
     // Botón de finalizar compra simulada
     document.getElementById('btnCheckout').addEventListener('click', () => {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (cart.length === 0) evitando coerciones implícitas.
         if (cart.length === 0) {
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             msgEl.textContent = 'Agrega al menos 1 producto antes de finalizar.';
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         }
-        // Declara la constante paid con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a paid el resultado de totalEl.textContent para su uso en Mini Ecommerce.
         const paid = totalEl.textContent;
         cart = [];
         discountRate = 0;

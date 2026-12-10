@@ -7,11 +7,11 @@
 (() => {
     "use strict";
 
-    // Declara la constante RANK_KEY con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa RANK_KEY con el valor "curso_quiz_tecnico_top5_v1" (referencia inmutable) en Quiz Tecnico.
     const RANK_KEY = "curso_quiz_tecnico_top5_v1";
-    // Declara la constante MISSED_KEY con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa MISSED_KEY con el valor "curso_quiz_tecnico_missed_v1" (referencia inmutable) en Quiz Tecnico.
     const MISSED_KEY = "curso_quiz_tecnico_missed_v1";
-    // Declara la constante SECONDS_PER_QUESTION con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa SECONDS_PER_QUESTION con el valor 15 (referencia inmutable) en Quiz Tecnico.
     const SECONDS_PER_QUESTION = 15;
 
     // Banco ampliado de 15 preguntas con explicación técnica
@@ -189,38 +189,38 @@
     const reviewCountEl = document.getElementById("reviewCount");
 
     let mode = "exam"; // "exam" | "study" | "review"
-    // Declara la variable activeQuestions con su valor inicial para utilizarla en este bloque lógico.
+    // Variable activeQuestions: inicializa el arreglo de elementos ([...QUESTION_BANK]).
     let activeQuestions = [...QUESTION_BANK];
-    // Declara la variable idx con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa idx con el valor 0 (estado reasignable) en Quiz Tecnico.
     let idx = 0;
-    // Declara la variable score con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa score con el valor 0 (estado reasignable) en Quiz Tecnico.
     let score = 0;
-    // Declara la variable streak con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa streak con el valor 0 (estado reasignable) en Quiz Tecnico.
     let streak = 0;
-    // Declara la variable timeLeft con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a timeLeft el resultado de SECONDS_PER_QUESTION para su uso en Quiz Tecnico.
     let timeLeft = SECONDS_PER_QUESTION;
-    // Declara la variable timerId con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa timerId con el valor null (estado reasignable) en Quiz Tecnico.
     let timerId = null;
-    // Declara la variable answered con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa answered con el valor false (estado reasignable) en Quiz Tecnico.
     let answered = false;
 
-    // Función loadJson(key, fallback): ejecuta esta operación dentro de app.js.
+    // Función loadJson (recibiendo (key, fallback)): encapsula esta lógica de Quiz Tecnico.
     function loadJson(key, fallback) {
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Quiz Tecnico.
         try {
             // Recupera datos persistidos en localStorage para inicializar raw.
             const raw = localStorage.getItem(key);
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna raw ? JSON.parse(raw) : fallback como salida de la función actual.
             return raw ? JSON.parse(raw) : fallback;
         } catch {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna fallback como salida de la función actual.
             return fallback;
         }
     }
 
-    // Función saveJson(key, value): ejecuta esta operación dentro de app.js.
+    // Función saveJson (recibiendo (key, value)): encapsula esta lógica de Quiz Tecnico.
     function saveJson(key, value) {
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Quiz Tecnico.
         try {
             // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(key, JSON.stringify(value));
@@ -229,19 +229,19 @@
         }
     }
 
-    // Función updateReviewCounter(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función updateReviewCounter (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function updateReviewCounter() {
-        // Declara la constante missed con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a missed el resultado de loadJson(MISSED_KEY, []) para su uso en Quiz Tecnico.
         const missed = loadJson(MISSED_KEY, []);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (reviewCountEl) reviewCountEl.textContent = String(mi…) para decidir la rama de ejecución.
         if (reviewCountEl) reviewCountEl.textContent = String(missed.length);
     }
 
-    // Función recordMissed(questionId, wasCorrect): ejecuta esta operación dentro de app.js.
+    // Función recordMissed (recibiendo (questionId, wasCorrect)): encapsula esta lógica de Quiz Tecnico.
     function recordMissed(questionId, wasCorrect) {
-        // Declara la variable missed con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a missed el resultado de loadJson(MISSED_KEY, []) para su uso en Quiz Tecnico.
         let missed = loadJson(MISSED_KEY, []);
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (wasCorrect) para decidir la rama de ejecución.
         if (wasCorrect) {
             missed = missed.filter((id) => id !== questionId);
         } else if (!missed.includes(questionId)) {
@@ -251,15 +251,15 @@
         updateReviewCounter();
     }
 
-    // Función renderRank(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función renderRank (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function renderRank() {
-        // Declara la constante list con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a list el resultado de loadJson(RANK_KEY, []) para su uso en Quiz Tecnico.
         const list = loadJson(RANK_KEY, []);
         rankList.innerHTML = "";
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de list.length para cortar el flujo de forma segura.
         if (!list.length) {
             rankList.innerHTML = '<li style="list-style:none;margin-left:-20px;color:#e5ddc0;">Aún no hay puntajes guardados.</li>';
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         }
         list.forEach((entry) => {
@@ -271,23 +271,23 @@
         });
     }
 
-    // Función stopTimer(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función stopTimer (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function stopTimer() {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (timerId !== null) evitando coerciones implícitas.
         if (timerId !== null) {
             clearInterval(timerId);
             timerId = null;
         }
     }
 
-    // Función startTimer(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función startTimer (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function startTimer() {
         stopTimer();
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (mode !== "exam") evitando coerciones implícitas.
         if (mode !== "exam") {
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             timerEl.textContent = mode === "study" ? "📖 Sin límite" : "🔁 Refuerzo";
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         }
         timeLeft = SECONDS_PER_QUESTION;
@@ -297,7 +297,7 @@
             timeLeft -= 1;
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             timerEl.textContent = `⏳ ${timeLeft}s`;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (timeLeft <= 0) para decidir la rama de ejecución.
             if (timeLeft <= 0) {
                 stopTimer();
                 resolveQuestion(-1);
@@ -305,32 +305,32 @@
         }, 1000);
     }
 
-    // Función buildPool(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función buildPool (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function buildPool() {
-        // Declara la constante selectedTopic con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a selectedTopic el resultado de topicFilter ? topicFilter.value : "ALL" para su uso en Quiz Tecnico.
         const selectedTopic = topicFilter ? topicFilter.value : "ALL";
-        // Declara la variable pool con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a pool el resultado de selectedTopic === "ALL" para su uso en Quiz Tecnico.
         let pool = selectedTopic === "ALL"
             ? [...QUESTION_BANK]
             : QUESTION_BANK.filter((q) => q.topic === selectedTopic);
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (mode === "review") evitando coerciones implícitas.
         if (mode === "review") {
             // Instancia Set en la constante missed para gestionar su ciclo de vida o datos.
             const missed = new Set(loadJson(MISSED_KEY, []));
-            // Declara la constante missedPool con su valor inicial para utilizarla en este bloque lógico.
+            // Constante missedPool: almacena la función flecha que procesa esta acción en Quiz Tecnico.
             const missedPool = pool.filter((q) => missed.has(q.id));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (missedPool.length > 0) para decidir la rama de ejecución.
             if (missedPool.length > 0) pool = missedPool;
         }
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna pool como salida de la función actual.
         return pool;
     }
 
-    // Función showQuestion(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función showQuestion (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function showQuestion() {
         answered = false;
-        // Declara la constante q con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a q el resultado de activeQuestions[idx] para su uso en Quiz Tecnico.
         const q = activeQuestions[idx];
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         progressEl.textContent = `Pregunta ${idx + 1} / ${activeQuestions.length}`;
@@ -345,7 +345,7 @@
         textEl.textContent = q.text;
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         fbEl.textContent = "";
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (expEl) para decidir la rama de ejecución.
         if (expEl) {
             expEl.hidden = true;
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -354,7 +354,7 @@
         btnNext.hidden = true;
 
         optionsEl.innerHTML = "";
-        // Declara la constante frag con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a frag el resultado de document.createDocumentFragment() para su uso en Quiz Tecnico.
         const frag = document.createDocumentFragment();
         q.options.forEach((opt, i) => {
             // Crea dinámicamente un elemento DOM en btn para insertarlo sin inyectar HTML inseguro.
@@ -370,34 +370,34 @@
         startTimer();
     }
 
-    // Función resolveQuestion(chosenIdx): ejecuta esta operación dentro de app.js.
+    // Función resolveQuestion (recibiendo (chosenIdx)): encapsula esta lógica de Quiz Tecnico.
     function resolveQuestion(chosenIdx) {
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (answered) para decidir la rama de ejecución.
         if (answered) return;
         answered = true;
         stopTimer();
 
-        // Declara la constante q con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a q el resultado de activeQuestions[idx] para su uso en Quiz Tecnico.
         const q = activeQuestions[idx];
-        // Declara la constante buttons con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a buttons el resultado de optionsEl.querySelectorAll(".opt-btn") para su uso en Quiz Tecnico.
         const buttons = optionsEl.querySelectorAll(".opt-btn");
         buttons.forEach((b) => {
-            // Declara la constante i con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a i el resultado de Number(b.dataset.idx) para su uso en Quiz Tecnico.
             const i = Number(b.dataset.idx);
             b.disabled = true;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Comprueba la igualdad estricta (i === q.answer) b.classList.add("is-correct") evitando coerciones implícitas.
             if (i === q.answer) b.classList.add("is-correct");
             else if (i === chosenIdx) b.classList.add("is-wrong");
         });
 
-        // Declara la constante isCorrect con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a isCorrect el resultado de chosenIdx === q.answer para su uso en Quiz Tecnico.
         const isCorrect = chosenIdx === q.answer;
         recordMissed(q.id, isCorrect);
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (isCorrect) para decidir la rama de ejecución.
         if (isCorrect) {
             streak += 1;
-            // Declara la constante bonus con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a bonus el resultado de streak >= 3 ? 5 : 0 para su uso en Quiz Tecnico.
             const bonus = streak >= 3 ? 5 : 0;
             score += 10 + bonus;
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -412,7 +412,7 @@
             fbEl.textContent = `❌ Incorrecto. La respuesta correcta era la ${String.fromCharCode(65 + q.answer)}.`;
         }
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (expEl && q.explanation) para decidir la rama de ejecución.
         if (expEl && q.explanation) {
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             expEl.textContent = `💡 ${q.explanation}`;
@@ -428,13 +428,13 @@
         btnNext.hidden = false;
     }
 
-    // Función showResults(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función showResults (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function showResults() {
         stopTimer();
         fillEl.style.width = "100%";
         qStage.hidden = true;
         rStage.hidden = false;
-        // Declara la constante maxBase con su valor inicial para utilizarla en este bloque lógico.
+        // Almacena en maxBase la cantidad de elementos o caracteres evaluados (activeQuestions.length * 10).
         const maxBase = activeQuestions.length * 10;
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         rTitle.textContent = score >= maxBase * 0.8 ? "🏆 ¡Excelente dominio!" : "🎯 ¡Buen entrenamiento!";
@@ -443,7 +443,7 @@
         btnSave.disabled = mode !== "exam";
     }
 
-    // Función restartQuiz(sin parámetros): ejecuta esta operación dentro de app.js.
+    // Función restartQuiz (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function restartQuiz() {
         stopTimer();
         activeQuestions = buildPool();
@@ -457,9 +457,9 @@
 
     // Registra el manejador del evento "click" sobre optionsEl para responder a la interacción sin bloquear el hilo.
     optionsEl.addEventListener("click", (e) => {
-        // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a btn el resultado de e.target.closest(".opt-btn") para su uso en Quiz Tecnico.
         const btn = e.target.closest(".opt-btn");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
         if (!btn) return;
         resolveQuestion(Number(btn.dataset.idx));
     });
@@ -467,16 +467,16 @@
     // Registra el manejador del evento "click" sobre btnNext para responder a la interacción sin bloquear el hilo.
     btnNext.addEventListener("click", () => {
         idx += 1;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (idx < activeQuestions.length) showQuestion() para decidir la rama de ejecución.
         if (idx < activeQuestions.length) showQuestion();
         else showResults();
     });
 
     // Registra el manejador del evento "click" sobre btnSave para responder a la interacción sin bloquear el hilo.
     btnSave.addEventListener("click", () => {
-        // Declara la constante name con su valor inicial para utilizarla en este bloque lógico.
+        // Normaliza el texto en name mediante nameInput.value.trim() || "Estudiante".
         const name = nameInput.value.trim() || "Estudiante";
-        // Declara la constante list con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a list el resultado de loadJson(RANK_KEY, []) para su uso en Quiz Tecnico.
         const list = loadJson(RANK_KEY, []);
         list.push({ name, score });
         list.sort((a, b) => b.score - a.score);
@@ -492,13 +492,13 @@
         // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
         btn.addEventListener("click", () => {
             mode = btn.dataset.mode;
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Ejecuta la instrucción (modeButtons.forEach((b) => b.classList.toggle("is-active…) manteniendo el flujo del módulo.
             modeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
             restartQuiz();
         });
     });
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (topicFilter) para decidir la rama de ejecución.
     if (topicFilter) {
         // Registra el manejador del evento "change" sobre topicFilter para responder a la interacción sin bloquear el hilo.
         topicFilter.addEventListener("change", restartQuiz);

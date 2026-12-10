@@ -18,7 +18,7 @@ const errorOutput = document.getElementById("errorOutput");
 // Obtiene la referencia DOM (traceTerminal) para leer o actualizar su estado en la interfaz.
 const traceTerminal = document.getElementById("traceTerminal");
 
-// Función addTrace(texto, clase = ""): ejecuta esta operación dentro de main.js.
+// Función addTrace (recibiendo (texto, clase = "")): encapsula esta lógica de 08. Try-Catch.
 function addTrace(texto, clase = "") {
     // Crea dinámicamente un elemento DOM en div para insertarlo sin inyectar HTML inseguro.
     const div = document.createElement("div");
@@ -52,16 +52,16 @@ document.getElementById("btnParseJson").addEventListener("click", () => {
 
 document.getElementById("btnValidarEdad").addEventListener("click", () => {
     traceTerminal.innerHTML = ""; // Actualiza contenido en el DOM
-    // Declara la constante edad con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a edad el resultado de Number(edadInput.value) para su uso en 08. Try-Catch.
     const edad = Number(edadInput.value);
     addTrace(`try { validarEdad(${edad}) }`);
 
     try { // Inicia bloque protegido contra errores
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (Number.isNaN(edad) || edad < 0) para decidir la rama de ejecución.
         if (Number.isNaN(edad) || edad < 0) {
             throw new TypeError("La edad debe ser un número positivo."); // Lanza excepción controlada
         }
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (edad < 18) para decidir la rama de ejecución.
         if (edad < 18) {
             throw new ValidationError("Acceso denegado: debes ser mayor de 18 años."); // Lanza excepción controlada
         }

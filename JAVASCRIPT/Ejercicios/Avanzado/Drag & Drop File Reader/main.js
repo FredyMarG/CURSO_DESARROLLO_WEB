@@ -182,7 +182,7 @@ if (typeof document !== "undefined") {
         reader.addEventListener("loadstart", () => {
             // Mostramos el contenedor pista de la barra activando la clase CSS '.activo'
             if (contenedorBarra) {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("activo") sobre contenedorBarra para actualizar su estado visual en el DOM.
                 contenedorBarra.classList.add("activo");
             }
             // Reiniciamos el acumulador de porcentaje a cero

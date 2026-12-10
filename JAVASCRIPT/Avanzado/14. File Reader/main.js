@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * 📁 JAVASCRIPT MASTER LEVEL: MÓDULO COMPLETO DE FILEREADER API
+ * 📁 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DE FILEREADER API
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%

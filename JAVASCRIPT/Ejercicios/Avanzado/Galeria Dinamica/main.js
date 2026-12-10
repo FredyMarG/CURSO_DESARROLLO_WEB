@@ -352,19 +352,19 @@ if (typeof document !== "undefined") {
 
         // Al entrar con un archivo arrastrado, añadimos la clase visual 'dragover'
         zonaDrop.addEventListener("dragenter", () => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.add("dragover") sobre zonaDrop para actualizar su estado visual en el DOM.
             zonaDrop.classList.add("dragover");
         });
 
         // Mientras el archivo se mueva por encima, aseguramos la clase 'dragover'
         zonaDrop.addEventListener("dragover", () => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.add("dragover") sobre zonaDrop para actualizar su estado visual en el DOM.
             zonaDrop.classList.add("dragover");
         });
 
         // Al salir del área de arrastre, removemos la clase de resaltado visual
         zonaDrop.addEventListener("dragleave", () => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.remove("dragover") sobre zonaDrop para actualizar su estado visual en el DOM.
             zonaDrop.classList.remove("dragover");
         });
 

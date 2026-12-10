@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: FILEREADER API
+ * JAVASCRIPT (AVANZADO) - MÓDULO: FILEREADER API
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL, SIMULADORES DE LECTURA, DRAG & DROP Y PLAYGROUND
  * ============================================================================
@@ -578,9 +578,9 @@ gestor.iniciar();`
             // Slide 8: Analogías
             this.dom.toolButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Ejecuta la instrucción (this.dom.toolButtons.forEach(b => b.classList.remove('ac…) manteniendo el flujo del módulo.
                     this.dom.toolButtons.forEach(b => b.classList.remove('active'));
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.add('active') sobre e.currentTarget para actualizar su estado visual en el DOM.
                     e.currentTarget.classList.add('active');
                     AppState.activeAnalogy = e.currentTarget.getAttribute('data-analogy');
                     this.renderAnalogies();
@@ -614,7 +614,7 @@ gestor.iniciar();`
                     const isOpen = item.classList.contains('active'); // Declara e inicializa variable local
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
-                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                        // Aplica classList.add('active') sobre item para actualizar su estado visual en el DOM.
                         item.classList.add('active');
                     }
                 });
@@ -683,11 +683,11 @@ gestor.iniciar();`
             if (this.dom.toastIcon) this.dom.toastIcon.textContent = icon; // Evalúa condición lógica
             if (this.dom.toastMsg) this.dom.toastMsg.textContent = msg; // Evalúa condición lógica
 
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.add('active') sobre this.dom.toastNotification para actualizar su estado visual en el DOM.
             this.dom.toastNotification.classList.add('active');
             clearTimeout(this.toastTimer);
             this.toastTimer = setTimeout(() => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.remove('active') sobre this.dom.toastNotification para actualizar su estado visual en el DOM.
                 this.dom.toastNotification.classList.remove('active');
             }, 2600);
         }
@@ -705,7 +705,7 @@ gestor.iniciar();`
             element.addEventListener('dragleave', () => element.classList.remove('dragover'));
 
             element.addEventListener('drop', (e) => { // Registra escuchador de evento en el DOM
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.remove('dragover') sobre element para actualizar su estado visual en el DOM.
                 element.classList.remove('dragover');
                 const file = e.dataTransfer.files[0]; // Declara e inicializa variable local
                 if (file && onFileDropCallback) { // Evalúa condición lógica
@@ -822,7 +822,7 @@ gestor.iniciar();`
 
                 // Detección inteligente de tipo para seleccionar el método FileReader óptimo
                 const isImage = file.type.startsWith('image/'); // Declara e inicializa variable local
-                // Declara la constante isText con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a isText el resultado de file.type.startsWith('text/') || para su uso en 14. File Reader.
                 const isText = file.type.startsWith('text/') ||
                                file.type.includes('json') ||
                                file.type.includes('csv') ||
@@ -978,14 +978,14 @@ gestor.iniciar();`
                 this.dom.multiFilePreviewBody.textContent = `[Búfer binario en memoria: ${content ? (content.byteLength || content.length || 0) : 0} bytes crudos cargados]`; // Actualiza contenido en el DOM
             }
 
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.add('active') sobre this.dom.multiFilePreviewBox para actualizar su estado visual en el DOM.
             this.dom.multiFilePreviewBox.classList.add('active');
             this.dom.multiFilePreviewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         closeMultiPreview() {
             if (this.dom.multiFilePreviewBox) { // Evalúa condición lógica
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.remove('active') sobre this.dom.multiFilePreviewBox para actualizar su estado visual en el DOM.
                 this.dom.multiFilePreviewBox.classList.remove('active');
             }
         }
@@ -995,7 +995,7 @@ gestor.iniciar();`
                 this.dom.multiFilesCount.textContent = count; // Actualiza contenido en el DOM
             }
             if (this.dom.multiFilesTotalSize) { // Evalúa condición lógica
-                // Declara la constante formatted con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a formatted el resultado de totalBytes >= 1048576 para su uso en 14. File Reader.
                 const formatted = totalBytes >= 1048576
                     ? (totalBytes / 1048576).toFixed(2) + ' MB'
                     : (totalBytes / 1024).toFixed(1) + ' KB';
@@ -1026,7 +1026,7 @@ gestor.iniciar();`
             if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = '4 imágenes demo'; // Evalúa condición lógica
 
             AppState.demos.gallery.forEach(item => {
-                // Declara la constante svgCard con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa svgCard con el valor `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><rect width="200" height="150" fill="%230f172a"/><circle cx="100" cy="75" r="40" fill="${encodeURIComponent(item.color)}"/><text x="100" y="85" text-anchor="middle" font-size="32">${item.icon}</text></svg>` (referencia inmutable) en 14. File Reader.
                 const svgCard = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><rect width="200" height="150" fill="%230f172a"/><circle cx="100" cy="75" r="40" fill="${encodeURIComponent(item.color)}"/><text x="100" y="85" text-anchor="middle" font-size="32">${item.icon}</text></svg>`;
                 this.renderGalleryCard(svgCard, item.name, item.size);
             });
@@ -1288,9 +1288,9 @@ gestor.iniciar();`
             const oldWarn = console.warn; // Declara e inicializa variable local
             const oldError = console.error; // Declara e inicializa variable local
 
-            // Declara la constante formatArgs con su valor inicial para utilizarla en este bloque lógico.
+            // Constante formatArgs: almacena la función flecha que procesa esta acción en 14. File Reader.
             const formatArgs = (args) => {
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna args.map(arg => { como salida de la función actual.
                 return args.map(arg => {
                     if (arg === null) return 'null'; // Evalúa condición lógica
                     if (arg === undefined) return 'undefined'; // Evalúa condición lógica
@@ -1340,7 +1340,7 @@ gestor.iniciar();`
            SLIDE 10: COPIAR CHULETA EN MARKDOWN
            -------------------------------------------------------------------------- */
         copyCheatSheet() {
-            // Declara la constante markdown con su valor inicial para utilizarla en este bloque lógico.
+            // Inicializa markdown con el valor `# 📜 CHULETA RÁPIDA: FILEREADER API EN JAVASCRIPT (referencia inmutable) en 14. File Reader.
             const markdown = `# 📜 CHULETA RÁPIDA: FILEREADER API EN JAVASCRIPT
 
 ## 1. Métodos de Lectura Asíncrona

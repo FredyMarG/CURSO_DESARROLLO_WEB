@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * 📜 JAVASCRIPT MASTER LEVEL: MÓDULO COMPLETO DEL OBJETO HISTORY (API DE HISTORIAL)
+ * 📜 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DEL OBJETO HISTORY (API DE HISTORIAL)
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
@@ -141,7 +141,7 @@ class SimuladorHistory {
     pushState(state, unused, url) {
         // Validación de seguridad para URLs absolutas con protocolo HTTP o HTTPS
         if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
-            // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+            // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
             try {
                 // Parsea la URL candidata usando la clase estándar URL
                 const parsed = new URL(url);
@@ -183,7 +183,7 @@ class SimuladorHistory {
     replaceState(state, unused, url) {
         // Verificación de seguridad de Same-Origin Policy para URLs absolutas
         if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
-            // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+            // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
             try {
                 // Instancia un objeto URL para descomponer y validar el origen
                 const parsed = new URL(url);
@@ -235,7 +235,7 @@ class SimuladorHistory {
     _actualizarLocation(urlStr) {
         // Asigna el href completo con la cadena de URL recibida
         this.location.href = urlStr;
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
         try {
             // Parsea la cadena con el constructor URL nativo de JavaScript
             const parsed = new URL(urlStr);

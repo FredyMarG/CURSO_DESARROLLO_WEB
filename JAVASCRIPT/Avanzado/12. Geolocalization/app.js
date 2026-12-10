@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * 📍 JAVASCRIPT MASTER LEVEL: GEOLOCATION API
+ * 📍 JAVASCRIPT (AVANZADO): GEOLOCATION API
  * ==============================================================================
  * Archivo: app.js
  * Propósito: Motor interactivo de la presentación web, rastreador de satélites en vivo,
@@ -20,13 +20,13 @@ const AppState = {
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Booleano: true si los efectos de sonido sintetizados están activos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "denied",
     // Estado de la analogía seleccionada en el Slide 8 ('gps' o 'foto')
     activeOfficeState: "gps"
 };
 
-// --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
+// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -276,10 +276,10 @@ class AppController { // Define clase
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
         toast.classList.add("active");
         setTimeout(() => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
             toast.classList.remove("active");
         }, 3000);
     }
@@ -304,7 +304,7 @@ class AppController { // Define clase
         const codeToRun = textarea.value; // Declara e inicializa variable local
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
-        // Declara la constante appendVirtualLog con su valor inicial para utilizarla en este bloque lógico.
+        // Constante appendVirtualLog: almacena la función flecha que procesa esta acción en Geolocation API.
         const appendVirtualLog = (type, args) => {
             const line = document.createElement("div"); // Declara e inicializa variable local
             line.className = `log-line ${type}-line`;
@@ -313,7 +313,7 @@ class AppController { // Define clase
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
             line.appendChild(timeSpan);
 
-            // Declara la constante contentText con su valor inicial para utilizarla en este bloque lógico.
+            // Constante contentText: almacena la función flecha que procesa esta acción en Geolocation API.
             const contentText = args.map(arg => {
                 if (typeof arg === "object" && arg !== null) { // Evalúa condición lógica
                     try { // Inicia bloque protegido contra errores
@@ -500,7 +500,7 @@ class AppController { // Define clase
                         AppController.showToast("Ubicación real capturada con éxito");
                     },
                     (err) => {
-                        // Declara la constante errorTexts con su valor inicial para utilizarla en este bloque lógico.
+                        // Constante errorTexts: construye el objeto de configuración o estado para Geolocation API.
                         const errorTexts = {
                             1: "El usuario denegó el permiso de ubicación (PERMISSION_DENIED).",
                             2: "Posición no disponible en este momento (POSITION_UNAVAILABLE).",
@@ -543,7 +543,7 @@ class AppController { // Define clase
                     trackerBannerText.textContent = "Conectando con hardware GPS..."; // Actualiza contenido en el DOM
                 }
 
-                // Declara la constante procesarExito con su valor inicial para utilizarla en este bloque lógico.
+                // Constante procesarExito: almacena la función flecha que procesa esta acción en Geolocation API.
                 const procesarExito = (lat, lng, acc) => {
                     if (trackerBanner) { // Evalúa condición lógica
                         trackerBanner.className = "geo-status-banner success";
@@ -553,7 +553,7 @@ class AppController { // Define clase
                     if (trackerLng) trackerLng.textContent = `${lng.toFixed(6)}°`; // Evalúa condición lógica
                     if (trackerAcc) trackerAcc.textContent = `±${Math.round(acc)} m`; // Evalúa condición lógica
 
-                    // Declara la constante osmUrl con su valor inicial para utilizarla en este bloque lógico.
+                    // Inicializa osmUrl con el valor `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}` (referencia inmutable) en Geolocation API.
                     const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
                     if (trackerMapLink) { // Evalúa condición lógica
                         trackerMapLink.href = osmUrl;
@@ -614,9 +614,9 @@ class AppController { // Define clase
         const scenarioBtns = document.querySelectorAll("[data-scenario]"); // Declara e inicializa variable local
         scenarioBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
@@ -633,9 +633,9 @@ class AppController { // Define clase
         const flowTabs = document.querySelectorAll("[data-flow]"); // Declara e inicializa variable local
         flowTabs.forEach(tab => {
             tab.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (flowTabs.forEach(t => t.classList.remove("active"));) manteniendo el flujo del módulo.
                 flowTabs.forEach(t => t.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
                 tab.classList.add("active");
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`; // Declara e inicializa variable local
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active")); // Obtiene referencia al elemento del DOM
@@ -684,9 +684,9 @@ class AppController { // Define clase
         const officeBtns = document.querySelectorAll("[data-office]"); // Declara e inicializa variable local
         officeBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (officeBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 officeBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
                 this.updateOfficeView(AppState.activeOfficeState);
@@ -740,7 +740,7 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol"); // Declara e inicializa variable local
                 const solBox = document.getElementById(solId); // Declara e inicializa variable local
                 if (solBox) { // Evalúa condición lógica
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -757,7 +757,7 @@ class AppController { // Define clase
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat"); // Declara e inicializa variable local
         if (btnCopySummaryCheat) { // Evalúa condición lógica
             btnCopySummaryCheat.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Declara la constante cheatText con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa cheatText con el valor `# GUÍA MAESTRA: GEOLOCATION API EN JAVASCRIPT (referencia inmutable) en Geolocation API.
                 const cheatText = `# GUÍA MAESTRA: GEOLOCATION API EN JAVASCRIPT
 
 1. **Invocación Principal:**
@@ -866,7 +866,7 @@ class AppController { // Define clase
             if (avatarLeft) avatarLeft.textContent = "🏙️"; // Evalúa condición lógica
             if (titleLeft) titleLeft.textContent = "1. Modo Ligero (enableHighAccuracy: false)"; // Evalúa condición lógica
             if (subLeft) subLeft.textContent = "Pregunta el nombre del vecindario (Wi-Fi / IP)"; // Evalúa condición lógica
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Responde casi instantáneamente en pocos milisegundos</div>
                 <div class="ws-item">Ahorra 100% de batería al no encender el chip GPS</div>
@@ -877,7 +877,7 @@ class AppController { // Define clase
             if (avatarRight) avatarRight.textContent = "🛰️"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. Visor Láser Satelital (enableHighAccuracy: true)"; // Evalúa condición lógica
             if (subRight) subRight.textContent = "Triangulación por Constelación GPS"; // Evalúa condición lógica
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Ubica la puerta exacta de tu casa con margen métrico</div>
                 <div class="ws-item highlight-item">Requiere esperar conexión con satélites y gasta más batería</div>
@@ -892,7 +892,7 @@ class AppController { // Define clase
             if (avatarLeft) avatarLeft.textContent = "⏱️"; // Evalúa condición lógica
             if (titleLeft) titleLeft.textContent = "1. El Mensaje con Límite de Espera (timeout)"; // Evalúa condición lógica
             if (subLeft) subLeft.textContent = "Esperas que un amigo te envíe su ubicación"; // Evalúa condición lógica
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Si no responde en X segundos, asumes que no está disponible</div>
                 <div class="ws-item">Evita que la aplicación quede congelada indefinidamente</div>
@@ -903,7 +903,7 @@ class AppController { // Define clase
             if (avatarRight) avatarRight.textContent = "📸"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. La Foto con Vencimiento (maximumAge)"; // Evalúa condición lógica
             if (subRight) subRight.textContent = "¿Aceptar foto vieja o pedir una nueva en vivo?"; // Evalúa condición lógica
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">maximumAge > 0: Acepta la última foto si tiene menos de X minutos</div>
                 <div class="ws-item highlight-item">maximumAge: 0: Pide una foto fresca tomada en este segundo exacto</div>

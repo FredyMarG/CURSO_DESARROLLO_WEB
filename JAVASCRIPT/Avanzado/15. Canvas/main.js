@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: HTML5 CANVAS 2D API
+ * JAVASCRIPT (AVANZADO) - MÓDULO: HTML5 CANVAS 2D API
  * ARCHIVO: main.js
  * LABORATORIO INTERACTIVO DE DIBUJO EN CANVAS Y QUIZ DEL MÓDULO
  * Documentación pedagógica LÍNEA POR LÍNEA en español

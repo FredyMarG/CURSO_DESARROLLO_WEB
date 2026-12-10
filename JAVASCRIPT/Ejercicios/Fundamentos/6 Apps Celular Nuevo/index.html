@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/6 Apps Celular Nuevo/index.html
+     Archivo: JavaScript (Fundamentos)/EJERCICIOS/6 Apps Celular Nuevo/index.html
      Título: Ejercicio 6
      Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
      Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
@@ -69,19 +69,19 @@
         <h2>Ayudas progresivas (06. Apps Celular Nuevo)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>06. Apps Celular Nuevo</strong> antes de escribir código.</p>
+            <p>Modela aplicaciones independientes mediante una clase <code>App</code> que controle instalación, apertura, cierre y desinstalación sin estados incoherentes.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Combina <code>class App</code> con atributos <code>descargas</code>, <code>puntuacion</code>, <code>peso</code> y banderas booleanas <code>instalada</code> e <code>iniciada</code>.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Impide abrir o desinstalar una app si <code>!this.instalada</code>. 2) Al desinstalar, asegúrate de cerrar la app si estaba abierta. 3) Devuelve el resumen formateado con <code>appInfo()</code>.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Prueba abrir una app no instalada (bloqueo esperado) e instalar, abrir, cerrar y desinstalar en secuencia; revisa <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

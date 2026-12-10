@@ -5,13 +5,13 @@
   // Define la clase Personaje para modelar entidades, estado y comportamiento de forma encapsulada.
   class Personaje {
     constructor(nombre, vidaMax, ataque) {
-      // Declara la constante cleanName con su valor inicial para utilizarla en este bloque lógico.
+      // Normaliza el texto en cleanName mediante String(nombre || "").trim().
       const cleanName = String(nombre || "").trim();
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de cleanName) throw new Error("El nombre del pe para cortar el flujo de forma segura.
       if (!cleanName) throw new Error("El nombre del personaje es obligatorio.");
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de Number.isFinite(vidaMax) || vidaMax <= 0) th para cortar el flujo de forma segura.
       if (!Number.isFinite(vidaMax) || vidaMax <= 0) throw new Error("La vida máxima debe ser > 0.");
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de Number.isFinite(ataque) || ataque < 0) throw para cortar el flujo de forma segura.
       if (!Number.isFinite(ataque) || ataque < 0) throw new Error("El ataque debe ser >= 0.");
 
       this.nombre = cleanName;
@@ -22,49 +22,49 @@
     }
 
     estaVivo() {
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna this.vida > 0 como salida de la función actual.
       return this.vida > 0;
     }
 
     recibirDanio(cantidad) {
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de Number.isFinite(cantidad) || cantidad < 0 para cortar el flujo de forma segura.
       if (!Number.isFinite(cantidad) || cantidad < 0) {
-        // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+        // Propaga el error (new Error("El daño debe ser un número >= 0.")) para que lo capture el bloque try/catch superior.
         throw new Error("El daño debe ser un número >= 0.");
       }
       this.vida = Math.max(0, this.vida - cantidad);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna this.vida como salida de la función actual.
       return this.vida;
     }
 
     atacar(objetivo) {
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de this.estaVivo() || !objetivo.estaVivo( para cortar el flujo de forma segura.
       if (!this.estaVivo() || !objetivo.estaVivo()) {
-        // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+        // Propaga el error (new Error("El combate ya terminó.")) para que lo capture el bloque try/catch superior.
         throw new Error("El combate ya terminó.");
       }
       objetivo.recibirDanio(this.ataque);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna `${this.nombre} golpea a ${objetivo.nombre} por ${th… como salida de la función actual.
       return `${this.nombre} golpea a ${objetivo.nombre} por ${this.ataque} de daño.`;
     }
 
     curar() {
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de this.estaVivo()) throw new Error("Un persona para cortar el flujo de forma segura.
       if (!this.estaVivo()) throw new Error("Un personaje derrotado no puede curarse.");
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (this.pociones <= 0) throw new Error("No quedan pocio…) para decidir la rama de ejecución.
       if (this.pociones <= 0) throw new Error("No quedan pociones.");
       this.pociones -= 1;
-      // Declara la constante cura con su valor inicial para utilizarla en este bloque lógico.
+      // Inicializa cura con el valor 25 (referencia inmutable) en Object-Oriented RPG.
       const cura = 25;
       this.vida = Math.min(this.vidaMax, this.vida + cura);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna `${this.nombre} usa poción (+${cura} HP).` como salida de la función actual.
       return `${this.nombre} usa poción (+${cura} HP).`;
     }
   }
 
-  // Declara la constante api con su valor inicial para utilizarla en este bloque lógico.
+  // Constante api: construye el objeto de configuración o estado para Object-Oriented RPG.
   const api = { Personaje };
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Verifica el tipo en tiempo de ejecución (typeof module !== "undefined" && module.exports) para evitar errores de tipo.
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RpgLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

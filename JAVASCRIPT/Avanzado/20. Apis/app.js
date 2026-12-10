@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * 🌐 JAVASCRIPT MASTER LEVEL: LAS APIs EN EL DESARROLLO WEB
+ * 🌐 JAVASCRIPT (AVANZADO): LAS APIs EN EL DESARROLLO WEB
  * ==============================================================================
  * Archivo: app.js
  * Propósito: Motor interactivo de la presentación web, simuladores HTTP y playground
@@ -20,28 +20,28 @@ const AppState = {
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Booleano: true si los efectos de sonido sintetizados están activos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "formato",
     // Escenario activo en la analogía del camarero en el restaurante (Slide 8: '200' o '404')
     activeWaiterState: "200"
 };
 
-// --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
-// Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
+// Indicador heredado de configuración visual (sin audio en la interfaz).
+// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- SERVIDOR SIMULADO DE FETCH PARA EL PLAYGROUND ---
 // Permite que las URLs pedagógicas del curso ('api.ejemplo.com', 'api.ficticia.com',
 // 'api.bibliotecaescolar.edu') respondan de forma realista y sin errores de red.
 function crearFetchSimulado(consolaVirtual) {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna function fetchPlayground(url, opciones = {}) { como salida de la función actual.
     return function fetchPlayground(url, opciones = {}) {
-        // Declara la constante metodo con su valor inicial para utilizarla en este bloque lógico.
+        // Normaliza el texto en metodo mediante (opciones.method || "GET").toUpperCase().
         const metodo = (opciones.method || "GET").toUpperCase();
-        // Declara la constante cabeceras con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a cabeceras el resultado de opciones.headers || {} para su uso en 20. Apis.
         const cabeceras = opciones.headers || {};
 
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna new Promise((resolve) => { como salida de la función actual.
         return new Promise((resolve) => {
             setTimeout(() => {
                 // Caso 1: Ruta simulada con error 404
@@ -57,13 +57,13 @@ function crearFetchSimulado(consolaVirtual) {
                             codigo: 404
                         })
                     });
-                    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
                     return;
                 }
 
                 // Caso 2: Petición POST (Creación de recurso en /productos o /libros)
                 if (metodo === "POST") {
-                    // Declara la variable datosEnviados con su valor inicial para utilizarla en este bloque lógico.
+                    // Variable datosEnviados: construye el objeto de configuración o estado para 20. Apis.
                     let datosEnviados = {};
                     try { // Inicia bloque protegido contra errores
                         datosEnviados = opciones.body ? JSON.parse(opciones.body) : {};
@@ -87,7 +87,7 @@ function crearFetchSimulado(consolaVirtual) {
                             }
                         })
                     });
-                    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
                     return;
                 }
 
@@ -103,7 +103,7 @@ function crearFetchSimulado(consolaVirtual) {
                             { id: 2, titulo: "El Quijote", autor: "Miguel de Cervantes", disponible: true }
                         ])
                     });
-                    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
                     return;
                 }
 
@@ -394,19 +394,19 @@ class AppController { // Define clase
         const toastMsg = document.getElementById("toastMsg");
         // Obtiene la referencia DOM (toastIcon) para leer o actualizar su estado en la interfaz.
         const toastIcon = document.getElementById("toastIcon");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de toast || !toastMsg para cortar el flujo de forma segura.
         if (!toast || !toastMsg) return;
 
         toastMsg.textContent = message; // Actualiza contenido en el DOM
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (toastIcon) para decidir la rama de ejecución.
         if (toastIcon) {
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
         toast.classList.add("active");
         setTimeout(() => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
             toast.classList.remove("active");
         }, 3000);
     }
@@ -415,14 +415,14 @@ class AppController { // Define clase
     static loadPlaygroundPreset(presetKey) {
         // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
         const textarea = document.getElementById("liveCodeEditor");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de textarea para cortar el flujo de forma segura.
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
 
         // Obtiene la referencia DOM (select) para leer o actualizar su estado en la interfaz.
         const select = document.getElementById("codePresetSelect");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (select && CodePresets[presetKey]) para decidir la rama de ejecución.
         if (select && CodePresets[presetKey]) {
             select.value = presetKey;
         }
@@ -434,10 +434,10 @@ class AppController { // Define clase
         const textarea = document.getElementById("liveCodeEditor");
         // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de textarea || !logsContainer para cortar el flujo de forma segura.
         if (!textarea || !logsContainer) return;
 
-        // Declara la constante codeToRun con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a codeToRun el resultado de textarea.value para su uso en 20. Apis.
         const codeToRun = textarea.value;
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
@@ -452,28 +452,28 @@ class AppController { // Define clase
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
             line.appendChild(timeSpan);
 
-            // Declara la constante contentText con su valor inicial para utilizarla en este bloque lógico.
+            // Constante contentText: almacena la función flecha que procesa esta acción en 20. Apis.
             const contentText = args.map(arg => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (arg instanceof Promise) para decidir la rama de ejecución.
                 if (arg instanceof Promise) {
-                    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                    // Retorna "[Objeto Promise pendiente]" como salida de la función actual.
                     return "[Objeto Promise pendiente]";
                 }
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
                 if (typeof arg === "object" && arg !== null) {
                     try { // Inicia bloque protegido contra errores
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna JSON.stringify(arg, null, 2) como salida de la función actual.
                         return JSON.stringify(arg, null, 2);
                     } catch (e) {
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna String(arg) como salida de la función actual.
                         return String(arg);
                     }
                 }
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna String(arg) como salida de la función actual.
                 return String(arg);
             }).join(" ");
 
-            // Declara la constante textNode con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a textNode el resultado de document.createTextNode(" " + contentText) para su uso en 20. Apis.
             const textNode = document.createTextNode(" " + contentText);
             line.appendChild(textNode);
             logsContainer.appendChild(line);
@@ -510,7 +510,7 @@ class AppController { // Define clase
                 "fetch",
                 `"use strict"; return (async () => {\n${codeToRun}\n})();`
             );
-            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+            // Aguarda la resolución de la promesa (runFn(customConsole, simulatedFetch)) antes de procesar el resultado.
             await runFn(customConsole, simulatedFetch);
 
             AppController.showToast("Código ejecutado con éxito");
@@ -526,11 +526,11 @@ class AppController { // Define clase
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante targetId con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en 20. Apis.
                 const targetId = btn.getAttribute("data-target");
                 // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
                 const codeEl = document.getElementById(targetId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (codeEl) para decidir la rama de ejecución.
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
@@ -549,11 +549,11 @@ class AppController { // Define clase
         const statusApiIntro = document.getElementById("testApiIntroStatus");
         // Obtiene la referencia DOM (consoleOutput1) para leer o actualizar su estado en la interfaz.
         const consoleOutput1 = document.getElementById("console-output-1");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestApiIntro && consoleOutput1) para decidir la rama de ejecución.
         if (btnTestApiIntro && consoleOutput1) {
             // Registra el manejador del evento "click" sobre btnTestApiIntro para responder a la interacción sin bloquear el hilo.
             btnTestApiIntro.addEventListener("click", () => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (statusApiIntro) statusApiIntro.textContent = "200 OK…) para decidir la rama de ejecución.
                 if (statusApiIntro) statusApiIntro.textContent = "200 OK (JSON Recibido)";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; GET https://api.ejemplo.com/v1/usuarios/42 ➔ 200 OK</div>
@@ -567,7 +567,7 @@ class AppController { // Define clase
         const btnCheckHttpMethods = document.getElementById("btnCheckHttpMethods");
         // Obtiene la referencia DOM (httpMethodsResult) para leer o actualizar su estado en la interfaz.
         const httpMethodsResult = document.getElementById("httpMethodsResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCheckHttpMethods && httpMethodsResult) para decidir la rama de ejecución.
         if (btnCheckHttpMethods && httpMethodsResult) {
             // Registra el manejador del evento "click" sobre btnCheckHttpMethods para responder a la interacción sin bloquear el hilo.
             btnCheckHttpMethods.addEventListener("click", () => {
@@ -586,9 +586,9 @@ class AppController { // Define clase
         scenarioBtns.forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
@@ -596,7 +596,7 @@ class AppController { // Define clase
 
         // Obtiene la referencia DOM (btnCompareApiModes) para leer o actualizar su estado en la interfaz.
         const btnCompareApiModes = document.getElementById("btnCompareApiModes");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCompareApiModes) para decidir la rama de ejecución.
         if (btnCompareApiModes) {
             // Registra el manejador del evento "click" sobre btnCompareApiModes para responder a la interacción sin bloquear el hilo.
             btnCompareApiModes.addEventListener("click", () => {
@@ -609,17 +609,17 @@ class AppController { // Define clase
         flowTabs.forEach(tab => {
             // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
             tab.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (flowTabs.forEach(t => t.classList.remove("active"));) manteniendo el flujo del módulo.
                 flowTabs.forEach(t => t.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
                 tab.classList.add("active");
-                // Declara la constante viewId con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa viewId con el valor `flow-view-${tab.getAttribute("data-flow")}` (referencia inmutable) en 20. Apis.
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`;
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (document.querySelectorAll(".char-detail-view").forEach(v…) manteniendo el flujo del módulo.
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
                 // Obtiene la referencia DOM (targetView) para leer o actualizar su estado en la interfaz.
                 const targetView = document.getElementById(viewId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
                 if (targetView) targetView.classList.add("active");
             });
         });
@@ -628,11 +628,11 @@ class AppController { // Define clase
         const btnTestJsonParse = document.getElementById("btnTestJsonParse");
         // Obtiene la referencia DOM (jsonParseResult) para leer o actualizar su estado en la interfaz.
         const jsonParseResult = document.getElementById("jsonParseResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestJsonParse && jsonParseResult) para decidir la rama de ejecución.
         if (btnTestJsonParse && jsonParseResult) {
             // Registra el manejador del evento "click" sobre btnTestJsonParse para responder a la interacción sin bloquear el hilo.
             btnTestJsonParse.addEventListener("click", () => {
-                // Declara la constante obj con su valor inicial para utilizarla en este bloque lógico.
+                // Constante obj: construye el objeto de configuración o estado para 20. Apis.
                 const obj = { id: 42, nombre: "Ana López", rol: "Desarrolladora", activo: true };
                 // Serializa los datos de str a texto JSON para almacenamiento o envío.
                 const str = JSON.stringify(obj);
@@ -649,7 +649,7 @@ class AppController { // Define clase
         const btnTestStatusFlow = document.getElementById("btnTestStatusFlow");
         // Obtiene la referencia DOM (statusFlowResult) para leer o actualizar su estado en la interfaz.
         const statusFlowResult = document.getElementById("statusFlowResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestStatusFlow && statusFlowResult) para decidir la rama de ejecución.
         if (btnTestStatusFlow && statusFlowResult) {
             // Registra el manejador del evento "click" sobre btnTestStatusFlow para responder a la interacción sin bloquear el hilo.
             btnTestStatusFlow.addEventListener("click", () => {
@@ -664,7 +664,7 @@ class AppController { // Define clase
         const btnTestResponseOk = document.getElementById("btnTestResponseOk");
         // Obtiene la referencia DOM (responseOkResult) para leer o actualizar su estado en la interfaz.
         const responseOkResult = document.getElementById("responseOkResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestResponseOk && responseOkResult) para decidir la rama de ejecución.
         if (btnTestResponseOk && responseOkResult) {
             // Registra el manejador del evento "click" sobre btnTestResponseOk para responder a la interacción sin bloquear el hilo.
             btnTestResponseOk.addEventListener("click", () => {
@@ -679,7 +679,7 @@ class AppController { // Define clase
         const btnTestAsyncGet = document.getElementById("btnTestAsyncGet");
         // Obtiene la referencia DOM (asyncGetResult) para leer o actualizar su estado en la interfaz.
         const asyncGetResult = document.getElementById("asyncGetResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestAsyncGet && asyncGetResult) para decidir la rama de ejecución.
         if (btnTestAsyncGet && asyncGetResult) {
             // Registra el manejador del evento "click" sobre btnTestAsyncGet para responder a la interacción sin bloquear el hilo.
             btnTestAsyncGet.addEventListener("click", () => {
@@ -694,7 +694,7 @@ class AppController { // Define clase
         const btnTestAsyncPost = document.getElementById("btnTestAsyncPost");
         // Obtiene la referencia DOM (asyncPostResult) para leer o actualizar su estado en la interfaz.
         const asyncPostResult = document.getElementById("asyncPostResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestAsyncPost && asyncPostResult) para decidir la rama de ejecución.
         if (btnTestAsyncPost && asyncPostResult) {
             // Registra el manejador del evento "click" sobre btnTestAsyncPost para responder a la interacción sin bloquear el hilo.
             btnTestAsyncPost.addEventListener("click", () => {
@@ -710,9 +710,9 @@ class AppController { // Define clase
         waiterBtns.forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (waiterBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 waiterBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeWaiterState = btn.getAttribute("data-waiter");
                 this.updateWaiterView(AppState.activeWaiterState);
@@ -721,7 +721,7 @@ class AppController { // Define clase
 
         // Slide 9: Playground select preset
         const codePresetSelect = document.getElementById("codePresetSelect");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (codePresetSelect) para decidir la rama de ejecución.
         if (codePresetSelect) {
             // Registra el manejador del evento "change" sobre codePresetSelect para responder a la interacción sin bloquear el hilo.
             codePresetSelect.addEventListener("change", (e) => {
@@ -731,11 +731,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón restaurar preset
         const btnResetCode = document.getElementById("btnResetCode");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnResetCode) para decidir la rama de ejecución.
         if (btnResetCode) {
             // Registra el manejador del evento "click" sobre btnResetCode para responder a la interacción sin bloquear el hilo.
             btnResetCode.addEventListener("click", () => {
-                // Declara la constante currentPreset con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a currentPreset el resultado de codePresetSelect ? codePresetSelect.value : "pre… para su uso en 20. Apis.
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-api-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -744,7 +744,7 @@ class AppController { // Define clase
 
         // Slide 9: Botón ejecutar código
         const btnRunEditorCode = document.getElementById("btnRunEditorCode");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnRunEditorCode) para decidir la rama de ejecución.
         if (btnRunEditorCode) {
             // Registra el manejador del evento "click" sobre btnRunEditorCode para responder a la interacción sin bloquear el hilo.
             btnRunEditorCode.addEventListener("click", () => {
@@ -756,7 +756,7 @@ class AppController { // Define clase
         const btnClearConsole = document.getElementById("btnClearConsole");
         // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnClearConsole && logsContainer) para decidir la rama de ejecución.
         if (btnClearConsole && logsContainer) {
             // Registra el manejador del evento "click" sobre btnClearConsole para responder a la interacción sin bloquear el hilo.
             btnClearConsole.addEventListener("click", () => {
@@ -768,7 +768,7 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante presetKey con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en 20. Apis.
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
@@ -780,13 +780,13 @@ class AppController { // Define clase
         document.querySelectorAll("[data-sol]").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante solId con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a solId el resultado de btn.getAttribute("data-sol") para su uso en 20. Apis.
                 const solId = btn.getAttribute("data-sol");
                 // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
                 const solBox = document.getElementById(solId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (solBox) para decidir la rama de ejecución.
                 if (solBox) {
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -795,7 +795,7 @@ class AppController { // Define clase
 
         // Slide 10: Reiniciar presentación
         const btnRestart = document.getElementById("btnRestartPresentation");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnRestart) para decidir la rama de ejecución.
         if (btnRestart) {
             // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
             btnRestart.addEventListener("click", () => {
@@ -805,11 +805,11 @@ class AppController { // Define clase
 
         // Slide 10: Copiar chuleta rápida en markdown
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCopySummaryCheat) para decidir la rama de ejecución.
         if (btnCopySummaryCheat) {
             // Registra el manejador del evento "click" sobre btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
             btnCopySummaryCheat.addEventListener("click", () => {
-                // Declara la constante cheatText con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa cheatText con el valor `# GUÍA MAESTRA: LAS APIs EN EL DESARROLLO WEB (referencia inmutable) en 20. Apis.
                 const cheatText = `# GUÍA MAESTRA: LAS APIs EN EL DESARROLLO WEB
 
 1. **¿Qué es una API?**
@@ -849,10 +849,10 @@ class AppController { // Define clase
         const terminalRest = document.getElementById("terminalRest");
         // Obtiene la referencia DOM (feedbackText) para leer o actualizar su estado en la interfaz.
         const feedbackText = document.getElementById("apiFeedbackText");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de terminalSoap || !terminalRest para cortar el flujo de forma segura.
         if (!terminalSoap || !terminalRest) return;
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (scenarioKey === "formato") evitando coerciones implícitas.
         if (scenarioKey === "formato") {
             terminalSoap.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; &lt;soap:Envelope&gt;</div>
@@ -863,7 +863,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; { "id": 42, "nombre": "Ana López", "activo": true }</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // Formato JSON ligero y nativo en JavaScript ✅</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Formato de Datos:</strong> Mientras SOAP depende exclusivamente de XML, RESTful utiliza principalmente <code>JSON</code>, reduciendo el tamaño del mensaje.";
         } else if (scenarioKey === "arquitectura") {
             terminalSoap.innerHTML = `
@@ -874,7 +874,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; Recursos identificables por URLs: /v1/usuarios/42</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; Métodos HTTP estándar: GET, POST, PUT, PATCH, DELETE</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Estructura y Contratos:</strong> RESTful aprovecha de forma directa los verbos y códigos de estado nativos del protocolo HTTP.";
         } else if (scenarioKey === "rendimiento") {
             terminalSoap.innerHTML = `
@@ -885,7 +885,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; Carga útil (Payload) mínima y ultrarrápida</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; Parseo instantáneo con response.json() en el navegador</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Ligereza y Velocidad:</strong> RESTful con JSON es el estándar indiscutible para aplicaciones web rápidas y móviles.";
         } else if (scenarioKey === "casos") {
             terminalSoap.innerHTML = `
@@ -896,7 +896,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; Aplicaciones Web modernas (SPA, React, Vue, Node.js)</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; APIs públicas, microservicios y aplicaciones móviles</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Casos de Uso:</strong> Usa RESTful para el desarrollo web moderno y APIs públicas; SOAP persiste en integraciones empresariales heredadas.";
         }
     }
@@ -923,62 +923,62 @@ class AppController { // Define clase
         // Obtiene la referencia DOM (statusLeft) para leer o actualizar su estado en la interfaz.
         const statusLeft = document.getElementById("waiterStatusLeft");
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (waiterState === "200") evitando coerciones implícitas.
         if (waiterState === "200") {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El comensal solicita el platillo #42 del menú</div>
                 <div class="ws-item">Petición: GET /v1/menu/platillos/42</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
             if (statusLeft) statusLeft.textContent = "El camarero lleva la orden a la cocina sin que tú entres a cocinar";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
             if (avatarRight) avatarRight.textContent = "👨‍🍳";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleRight) titleRight.textContent = "2. La Cocina (…) para decidir la rama de ejecución.
             if (titleRight) titleRight.textContent = "2. La Cocina (Servidor Back-end)";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subRight) subRight.textContent = "Respuesta 200 OK —…) para decidir la rama de ejecución.
             if (subRight) subRight.textContent = "Respuesta 200 OK — Plato Servido (JSON)";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">El chef prepara el pedido con ingredientes de la Base de Datos</div>
                 <div class="ws-item highlight-item">El camarero regresa con el plato: { "plato": "Paella", "listo": true }</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusRight) statusRight.textContent = "Intercambio …) para decidir la rama de ejecución.
             if (statusRight) statusRight.textContent = "Intercambio seguro: tus datos se renderizan en la mesa (pantalla)";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
             if (bannerIcon) bannerIcon.textContent = "🍽️";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Pedido Exitoso (200 OK):</strong> El camarero (API) valida tu orden en la cocina y te entrega el plato listo (JSON) en tu mesa."; // Actualiza contenido en el DOM
             }
         } else {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El comensal pide el platillo #999 (no existe en carta)</div>
                 <div class="ws-item">Petición: GET /v1/menu/platillos/999</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
             if (statusLeft) statusLeft.textContent = "El camarero consulta en la cocina si existe el recurso #999";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
             if (avatarRight) avatarRight.textContent = "🚫";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
             if (titleRight) titleRight.textContent = "2. Cocina Informa: Platillo Inexistente";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subRight) para decidir la rama de ejecución.
             if (subRight) subRight.textContent = "Respuesta 404 Not Found — Control de Errores";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">La cocina reporta que el platillo #999 no está en la Base de Datos</div>
                 <div class="ws-item highlight-item">El camarero te avisa cortésmente: { "error": "Platillo no encontrado" }</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusRight) statusRight.textContent = "Detectado co…) para decidir la rama de ejecución.
             if (statusRight) statusRight.textContent = "Detectado con if (!response.ok) y manejado en el bloque catch";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
             if (bannerIcon) bannerIcon.textContent = "⚠️";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Error Controlado (404 Not Found):</strong> El restaurante no colapsa; el camarero (API) te informa el código de estado para que elijas otra opción."; // Actualiza contenido en el DOM
             }

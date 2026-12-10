@@ -3,7 +3,7 @@
 // Obtiene la referencia DOM (netOutput) para leer o actualizar su estado en la interfaz.
 const netOutput = document.getElementById("netOutput");
 
-// Función asíncrona ejecutarPeticion(url, options = {}): ejecuta esta operación dentro de networks.js.
+// Función asíncrona ejecutarPeticion (recibiendo (url, options = {})): encapsula esta lógica de Networks.
 async function ejecutarPeticion(url, options = {}) {
     netOutput.textContent = `Enviando ${options.method || "GET"} ${url}...`; // Actualiza contenido en el DOM
     try { // Inicia bloque protegido contra errores
@@ -12,7 +12,7 @@ async function ejecutarPeticion(url, options = {}) {
             ...options,
             signal: AbortSignal.timeout(5000)
         });
-        // Declara la constante text con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a text el resultado de await res.text() para su uso en Networks.
         const text = await res.text();
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         netOutput.textContent =

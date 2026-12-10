@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: HTML5 CANVAS 2D API
+ * JAVASCRIPT (AVANZADO) - MÓDULO: HTML5 CANVAS 2D API
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO, QUIZ Y SONIDO
  * Documentación pedagógica LÍNEA POR LÍNEA en español
@@ -41,7 +41,7 @@
         if (n > AppState.totalSlides) n = AppState.totalSlides; // Evalúa condición lógica
         AppState.currentSlide = n;
 
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Ejecuta la instrucción (slides.forEach((s, idx) => s.classList.toggle('active', …) manteniendo el flujo del módulo.
         slides.forEach((s, idx) => s.classList.toggle('active', idx + 1 === n));
         if (progressBar) progressBar.style.width = `${(n / AppState.totalSlides) * 100}%`; // Evalúa condición lógica
         if (slideIndicator) slideIndicator.textContent = `${n} / ${AppState.totalSlides}`; // Evalúa condición lógica
@@ -50,7 +50,7 @@
 
         if (overviewGrid) { // Evalúa condición lógica
             overviewGrid.querySelectorAll('.overview-card').forEach((card, idx) => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.toggle('active', idx + 1 === n) sobre card para actualizar su estado visual en el DOM.
                 card.classList.toggle('active', idx + 1 === n);
             });
         }
@@ -69,7 +69,7 @@
             card.addEventListener('click', () => { // Registra escuchador de evento en el DOM
                 if (AppState.viewMode === 'guide') toggleMode(); // Evalúa condición lógica
                 goToSlide(idx + 1);
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.remove('open') sobre overviewModal para actualizar su estado visual en el DOM.
                 overviewModal.classList.remove('open');
             });
             overviewGrid.appendChild(card);
@@ -79,9 +79,9 @@
     // Alterna entre Modo Diapositivas y Modo Guía continua
     function toggleMode() { // Define función reutilizable
         AppState.viewMode = AppState.viewMode === 'slides' ? 'guide' : 'slides';
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.toggle('mode-presentation', AppState.viewMode === 'slides') sobre document.body para actualizar su estado visual en el DOM.
         document.body.classList.toggle('mode-presentation', AppState.viewMode === 'slides');
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.toggle('mode-guide', AppState.viewMode === 'guide') sobre document.body para actualizar su estado visual en el DOM.
         document.body.classList.toggle('mode-guide', AppState.viewMode === 'guide');
         if (modeIcon) modeIcon.textContent = AppState.viewMode === 'slides' ? '📑' : '🎞️'; // Evalúa condición lógica
         if (modeText) modeText.textContent = AppState.viewMode === 'slides' ? 'Modo Guía' : 'Modo Slides'; // Evalúa condición lógica
@@ -123,16 +123,16 @@
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return; // Evalúa condición lógica
 
         if (e.key === 'ArrowRight' || e.key === ' ') { // Evalúa condición lógica
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Comprueba la igualdad estricta (AppState.viewMode === 'slides') { e.preventDefau) evitando coerciones implícitas.
             if (AppState.viewMode === 'slides') { e.preventDefault(); goToSlide(AppState.currentSlide + 1); }
         } else if (e.key === 'ArrowLeft') {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Comprueba la igualdad estricta (AppState.viewMode === 'slides') { e.preventDefau) evitando coerciones implícitas.
             if (AppState.viewMode === 'slides') { e.preventDefault(); goToSlide(AppState.currentSlide - 1); }
         } else if (e.key.toLowerCase() === 'o' && overviewModal) {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.toggle('open') sobre overviewModal para actualizar su estado visual en el DOM.
             overviewModal.classList.toggle('open');
         } else if (e.key === 'Escape' && overviewModal) {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.remove('open') sobre overviewModal para actualizar su estado visual en el DOM.
             overviewModal.classList.remove('open');
         } else if (e.key.toLowerCase() === 'f') {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); // Evalúa condición lógica

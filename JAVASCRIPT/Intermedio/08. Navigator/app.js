@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: EL OBJETO NAVIGATOR (BOM)
+ * JAVASCRIPT (INTERMEDIO) - MÓDULO: EL OBJETO NAVIGATOR (BOM)
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -134,7 +134,7 @@
 
             if (this.btnCopy) { // Evalúa condición lógica
                 this.btnCopy.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    // Declara la constante report con su valor inicial para utilizarla en este bloque lógico.
+                    // Constante report: inicializa el arreglo de elementos ([).
                     const report = [
                         `Idioma: ${navigator.language}`,
                         `En línea: ${navigator.onLine}`,
@@ -146,7 +146,7 @@
 
                     if (navigator.clipboard && navigator.clipboard.writeText) { // Evalúa condición lógica
                         try { // Inicia bloque protegido contra errores
-                            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                            // Aguarda la resolución de la promesa (navigator.clipboard.writeText(report)) antes de procesar el resultado.
                             await navigator.clipboard.writeText(report);
                             this.log('📋 Reporte copiado al portapapeles con navigator.clipboard.writeText().');
                         } catch (err) {
@@ -172,11 +172,11 @@
             const modernOut = document.getElementById('nv-modern-output'); // Declara e inicializa variable local
             if (btnModern && modernOut) { // Evalúa condición lógica
                 btnModern.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    // Declara la constante uaData con su valor inicial para utilizarla en este bloque lógico.
+                    // Asigna a uaData el resultado de navigator.userAgentData para su uso en 08. Navigator.
                     const uaData = navigator.userAgentData
                         ? `platform=${navigator.userAgentData.platform || 'N/D'}, mobile=${navigator.userAgentData.mobile}`
                         : 'No soportado (fallback userAgent)';
-                    // Declara la constante conn con su valor inicial para utilizarla en este bloque lógico.
+                    // Asigna a conn el resultado de navigator.connection para su uso en 08. Navigator.
                     const conn = navigator.connection
                         ? `${navigator.connection.effectiveType || 'N/D'} (~${navigator.connection.downlink ?? '?'} Mbps)`
                         : 'No soportado';
@@ -203,7 +203,7 @@
             if (!this.terminal) return; // Evalúa condición lógica
 
             const now = new Date(); // Declara e inicializa variable local
-            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
+            // Constante timeStr: inicializa el arreglo de elementos ([).
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),

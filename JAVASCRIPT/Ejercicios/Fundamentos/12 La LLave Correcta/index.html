@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html
+     Archivo: JavaScript (Fundamentos)/EJERCICIOS/12 La LLave Correcta/index.html
      Título: Ejercicio 12
      Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
      Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
@@ -55,19 +55,19 @@
         <h2>Ayudas progresivas (12. La Llave Correcta)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>12. La Llave Correcta</strong> antes de escribir código.</p>
+            <p>Construye dinámicamente un catálogo de 20 llaves en el DOM evitando repetir código HTML manualmente y asignando la selección al hacer clic.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Emplea <code>document.createDocumentFragment()</code>, <code>createElement()</code>, <code>textContent</code> y un campo oculto o atributo de estado para guardar la llave elegida.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Crea un fragmento en memoria para evitar 20 reflujos del DOM. 2) Genera cada tarjeta con modelo y precio aleatorio. 3) Al seleccionar una tarjeta, actualiza el valor del formulario.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Comprueba que las 20 llaves se rendericen con foco accesible y que el valor seleccionado quede listo antes de enviar; revisa <code>main.js</code>.</p>
         </details>
     </section>
 </body>

@@ -7,7 +7,7 @@ const targetCard = document.getElementById("targetCard"); // Declara e inicializ
 const seccionObjetivo = document.getElementById("seccionObjetivo"); // Declara e inicializa variable local
 
 function renderStats() { // Define función reutilizable
-    // Declara la constante data con su valor inicial para utilizarla en este bloque lógico.
+    // Constante data: inicializa el arreglo de elementos ([).
     const data = [
         ["screen.width × height", `${screen.width} × ${screen.height}`],
         ["screen.availWidth × availHeight", `${screen.availWidth} × ${screen.availHeight}`],
@@ -42,7 +42,7 @@ document.getElementById("btnScrollTop").addEventListener("click", () => { // Reg
 // Instancia IntersectionObserver en la constante io para gestionar su ciclo de vida o datos.
 const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.toggle("visible", entry.isIntersecting) sobre targetCard para actualizar su estado visual en el DOM.
         targetCard.classList.toggle("visible", entry.isIntersecting);
         observerStatus.className = entry.isIntersecting ? "output ok" : "output";
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).

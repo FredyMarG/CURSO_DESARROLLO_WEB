@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: OBJETO HISTORY (API DE HISTORIAL)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: OBJETO HISTORY (API DE HISTORIAL)
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL, SIMULADORES INTERACTIVOS, AUDIO Y PLAYGROUND
  * ============================================================================
@@ -439,9 +439,9 @@ checkout.avanzar(3); // Método de pago`
             // Slide 4: Escenarios
             this.dom.simPropButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Ejecuta la instrucción (this.dom.simPropButtons.forEach(b => b.classList.remove(…) manteniendo el flujo del módulo.
                     this.dom.simPropButtons.forEach(b => b.classList.remove('active'));
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.add('active') sobre e.currentTarget para actualizar su estado visual en el DOM.
                     e.currentTarget.classList.add('active');
                     AppState.activeScenario = e.currentTarget.getAttribute('data-scenario');
                     this.renderScenarioPreview();
@@ -473,9 +473,9 @@ checkout.avanzar(3); // Método de pago`
             // Slide 8: Analogías
             this.dom.toolButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Ejecuta la instrucción (this.dom.toolButtons.forEach(b => b.classList.remove('ac…) manteniendo el flujo del módulo.
                     this.dom.toolButtons.forEach(b => b.classList.remove('active'));
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.add('active') sobre e.currentTarget para actualizar su estado visual en el DOM.
                     e.currentTarget.classList.add('active');
                     AppState.activeOffice = e.currentTarget.getAttribute('data-office');
                     this.renderAnalogies();
@@ -504,7 +504,7 @@ checkout.avanzar(3); // Método de pago`
                     const isOpen = item.classList.contains('active'); // Declara e inicializa variable local
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
-                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                        // Aplica classList.add('active') sobre item para actualizar su estado visual en el DOM.
                         item.classList.add('active');
                     }
                 });
@@ -575,11 +575,11 @@ checkout.avanzar(3); // Método de pago`
             if (this.dom.toastIcon) this.dom.toastIcon.textContent = icon; // Evalúa condición lógica
             if (this.dom.toastMsg) this.dom.toastMsg.textContent = msg; // Evalúa condición lógica
 
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.add('active') sobre this.dom.toastNotification para actualizar su estado visual en el DOM.
             this.dom.toastNotification.classList.add('active');
             clearTimeout(this.toastTimer);
             this.toastTimer = setTimeout(() => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.remove('active') sobre this.dom.toastNotification para actualizar su estado visual en el DOM.
                 this.dom.toastNotification.classList.remove('active');
             }, 2600);
         }
@@ -778,18 +778,18 @@ checkout.avanzar(3); // Método de pago`
 
         switchFlowTab(flowId) {
             this.dom.charTabButtons.forEach(btn => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.toggle('active', btn.getAttribute('data-flow') sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.toggle('active', btn.getAttribute('data-flow') === flowId);
             });
             this.dom.charDetailViews.forEach(view => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.toggle('active', view.id === `flow-view-${flowId}`) sobre view para actualizar su estado visual en el DOM.
                 view.classList.toggle('active', view.id === `flow-view-${flowId}`);
             });
         }
 
         testHistoryState() {
             const state = window.history.state; // Declara e inicializa variable local
-            // Declara la constante res con su valor inicial para utilizarla en este bloque lógico.
+            // Constante res: construye el objeto de configuración o estado para 11. Historial.
             const res = {
                 valorActual: state,
                 esNull: state === null,
@@ -865,7 +865,7 @@ checkout.avanzar(3); // Método de pago`
             // 2. Actualizar Pestaña Activa
             this.dom.spaTabs.forEach(tab => {
                 const tabRoute = tab.getAttribute('data-sparoute'); // Declara e inicializa variable local
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.toggle('active', tabRoute === route) sobre tab para actualizar su estado visual en el DOM.
                 tab.classList.toggle('active', tabRoute === route);
             });
 
@@ -1026,9 +1026,9 @@ checkout.avanzar(3); // Método de pago`
             const oldWarn = console.warn; // Declara e inicializa variable local
             const oldError = console.error; // Declara e inicializa variable local
 
-            // Declara la constante formatArgs con su valor inicial para utilizarla en este bloque lógico.
+            // Constante formatArgs: almacena la función flecha que procesa esta acción en 11. Historial.
             const formatArgs = (args) => {
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna args.map(arg => { como salida de la función actual.
                 return args.map(arg => {
                     if (arg === null) return 'null'; // Evalúa condición lógica
                     if (arg === undefined) return 'undefined'; // Evalúa condición lógica
@@ -1078,7 +1078,7 @@ checkout.avanzar(3); // Método de pago`
            SLIDE 10: COPIAR CHULETA EN MARKDOWN
            -------------------------------------------------------------------------- */
         copyCheatSheet() {
-            // Declara la constante markdown con su valor inicial para utilizarla en este bloque lógico.
+            // Inicializa markdown con el valor `# 📜 CHULETA RÁPIDA: HISTORY API EN JAVASCRIPT (referencia inmutable) en 11. Historial.
             const markdown = `# 📜 CHULETA RÁPIDA: HISTORY API EN JAVASCRIPT
 
 ## 1. Métodos Básicos de Navegación

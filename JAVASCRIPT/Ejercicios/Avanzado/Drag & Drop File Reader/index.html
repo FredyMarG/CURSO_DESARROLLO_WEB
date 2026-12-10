@@ -24,7 +24,7 @@
     <div class="contenedor-app">
         <!-- Encabezado con título principal y descripción -->
         <header class="encabezado">
-            <span class="badge-modulo">JAVASCRIPT MASTER LEVEL</span>
+            <span class="badge-modulo">JavaScript (Avanzado)</span>
             <h1 class="titulo-principal">23. 📁 Drag &amp; Drop File Reader</h1>
             <p class="subtitulo">Arrastra y suelta imágenes, videos o documentos de texto para procesarlos con barra de carga en tiempo real</p>
         </header>
@@ -51,19 +51,19 @@
         <h2>Ayudas progresivas (23. Drag & Drop File Reader)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>23. Drag & Drop File Reader</strong> antes de escribir código.</p>
+            <p>Permite arrastrar o seleccionar archivos locales y previsualizar texto, imágenes o vídeo directamente en el navegador sin subirlos a un servidor.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Combina eventos Drag &amp; Drop (<code>dragover</code> con <code>preventDefault()</code>, <code>drop</code> con <code>e.dataTransfer.files</code>) y <code>FileReader</code> (<code>readAsText</code>, <code>readAsDataURL</code>).</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Cancela el comportamiento por defecto en <code>dragover</code> y <code>drop</code>. 2) Inspecciona el tipo MIME del archivo. 3) Lee con <code>FileReader</code> y muestra la vista previa segura en el DOM.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Prueba soltar un archivo <code>.txt</code>, una imagen <code>.png/.jpg</code> y un formato no soportado para verificar la validación en <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

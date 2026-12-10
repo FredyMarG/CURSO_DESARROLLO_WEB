@@ -24,7 +24,7 @@
     <div class="contenedor-app">
         <!-- Encabezado editorial del módulo -->
         <header class="encabezado">
-            <span class="badge-modulo">JAVASCRIPT MASTER LEVEL</span>
+            <span class="badge-modulo">JavaScript (Avanzado)</span>
             <h1 class="titulo-principal">26. 👁️ Publicaciones con Lazy Load</h1>
             <p class="subtitulo">
                 Carga diferida progresiva y animación al entrar en pantalla utilizando <code>IntersectionObserver</code> y lectura asíncrona con <code>fetch()</code>.
@@ -40,19 +40,19 @@
         <h2>Ayudas progresivas (26. Intersection Objects Lazyload)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>26. Intersection Objects Lazyload</strong> antes de escribir código.</p>
+            <p>Diferir la carga de imágenes o publicaciones hasta que entren en el área visible del viewport para ahorrar ancho de banda.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Utiliza <code>new IntersectionObserver(callback, options)</code>, atributos <code>data-src</code> y <code>observer.unobserve(entry.target)</code> tras cargar cada elemento.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Crea el observador verificando <code>entry.isIntersecting</code>. 2) Transfiere <code>data-src</code> a <code>src</code> cuando el elemento sea visible. 3) Deja de observar el nodo ya cargado.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Desplázate hacia abajo y comprueba en el indicador/consola que las entradas se cargan bajo demanda sin repetirse; revisa <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

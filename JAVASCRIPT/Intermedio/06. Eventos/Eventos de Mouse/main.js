@@ -20,12 +20,12 @@ mousePad.addEventListener("contextmenu", (e) => { // Registra escuchador de even
     logMouse("contextmenu", "Menú contextual bloqueado con preventDefault()");
 });
 mousePad.addEventListener("mouseenter", () => { // Registra escuchador de evento en el DOM
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.add("active") sobre mousePad para actualizar su estado visual en el DOM.
     mousePad.classList.add("active");
     logMouse("mouseenter", "Cursor entró al área");
 });
 mousePad.addEventListener("mouseleave", () => { // Registra escuchador de evento en el DOM
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.remove("active") sobre mousePad para actualizar su estado visual en el DOM.
     mousePad.classList.remove("active");
     logMouse("mouseleave", "Cursor salió del área");
 });

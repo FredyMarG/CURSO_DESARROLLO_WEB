@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: OBJETO SCREEN (window.screen)
+ * JAVASCRIPT (INTERMEDIO) - MÓDULO: OBJETO SCREEN (window.screen)
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
  * Documentación pedagógica LÍNEA POR LÍNEA en español
@@ -26,22 +26,22 @@ const screenAPI = esNavegador
           orientation: { type: "landscape-primary", angle: 0 }
       };
 
-// Declara la constante dpr con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a dpr el resultado de esNavegador ? window.devicePixelRatio || 1 : 1 para su uso en 07. Objeto Screen.
 const dpr = esNavegador ? window.devicePixelRatio || 1 : 1;
 
 /* ==========================================================================
    1. MEDICIÓN DE PANTALLA TOTAL VS DISPONIBLE
    ========================================================================== */
 const anchoTotal = screenAPI.width;
-// Declara la constante altoTotal con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a altoTotal el resultado de screenAPI.height para su uso en 07. Objeto Screen.
 const altoTotal = screenAPI.height;
-// Declara la constante anchoDisponible con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a anchoDisponible el resultado de screenAPI.availWidth para su uso en 07. Objeto Screen.
 const anchoDisponible = screenAPI.availWidth;
-// Declara la constante altoDisponible con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a altoDisponible el resultado de screenAPI.availHeight para su uso en 07. Objeto Screen.
 const altoDisponible = screenAPI.availHeight;
-// Declara la constante profundidadDeColor con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a profundidadDeColor el resultado de screenAPI.colorDepth para su uso en 07. Objeto Screen.
 const profundidadDeColor = screenAPI.colorDepth;
-// Declara la constante profundidadDePixel con su valor inicial para utilizarla en este bloque lógico.
+// Asigna a profundidadDePixel el resultado de screenAPI.pixelDepth para su uso en 07. Objeto Screen.
 const profundidadDePixel = screenAPI.pixelDepth;
 
 console.log("=== 🖥️ GUÍA PRÁCTICA DEL OBJETO SCREEN ==="); // Imprime salida en consola

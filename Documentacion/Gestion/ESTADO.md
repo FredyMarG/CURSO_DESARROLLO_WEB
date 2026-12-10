@@ -1,5 +1,12 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS-CIERRE-PEDAGOGICO-CALIDAD — Contextualización de 133 JS, ayudas individualizadas y guías enriquecidas
+
+Sobre `de98c821ac0ddcc98cf3dbac466bf99b4e3993a3`, se completan las correcciones de calidad pedagógica solicitadas por auditoría independiente sin alterar la estructura aprobada:
+- **133 archivos `.js` propios:** Sustituidos `1 849` comentarios genéricos por explicaciones contextualizadas de cada instrucción (incluyendo Variables, Operadores, Modo Estricto, Funciones Flecha y Geolocalización) y eliminados comentarios obsoletos de sonidos de interfaz y clasificaciones heredadas `Master`/`Mid`/`Junior`, manteniendo equivalencia estricta de tokens JS.
+- **31 ejercicios individualizados y `main.js`:** Sustituidas las plantillas genéricas por pistas de `4` niveles específicas del problema, APIs reales y casos de prueba concretos para cada uno de los `31` ejercicios; corregidas las `3` referencias rotas a `main.js` en `18. Metodos de Arrays e Inmutabilidad`, `21. Delegacion de Eventos y Closest` y `22. Fetch y Estados de UI`.
+- **70 guías, 57 presentaciones, 3 evaluaciones, 6 laboratorios y 16 proyectos:** Enriquecidas las `5` guías breves (`APIS MODERNAS Y SEGURIDAD.md`, `FOR.md`, `OBJETOS Y DESESTRUCTURACION.md`, `MODULOS ES Y ESTADO.md`, `TEMPORIZADORES.md`) y regenerado `JAVASCRIPT/Documentacion/docs-data.js` (`70` guías); verificado `1:1` que las `3` evaluaciones cubren los `57` módulos (`18` + `22` + `17` preguntas), `6/6` laboratorios tienen `4` niveles de ayuda y `16/16` proyectos tienen rúbrica y documentación. [Evidencia](AUDITORIAS.md#js-cierre-pedagogico-calidad-20261210).
+
 ## 2026-12-10 · JS-CONSOLIDACION-INTEGRAL — Reorganización curricular, limpieza CSS, documentación JS y ayudas V1.0
 
 Base remota integrada: `7e46a9704e7ae9f38872f5abb8ecdc189694b86e`. Ejecutadas las Fases 1–5 de consolidación del curso JavaScript:

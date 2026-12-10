@@ -74,11 +74,11 @@ const aplicarIdiomaUI = (codigoIdioma) => {
 
     // Actualizamos el título, la descripción y el texto de los botones en la página principal
     if (tituloPagina) tituloPagina.textContent = textos.titulo;
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (descripcionPagina) para decidir la rama de ejecución.
     if (descripcionPagina) descripcionPagina.innerHTML = textos.descripcion;
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (btnCambiarIdioma) para decidir la rama de ejecución.
     if (btnCambiarIdioma) btnCambiarIdioma.textContent = textos.btnCambiar;
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (btnBorrarStorage) para decidir la rama de ejecución.
     if (btnBorrarStorage) btnBorrarStorage.textContent = textos.btnBorrar;
 
     // Imprimimos el mensaje de confirmación en la consola del navegador
@@ -162,15 +162,15 @@ const btnExportStorage = document.getElementById("btnExportStorage");
 // Obtiene la referencia DOM (storageStats) para leer o actualizar su estado en la interfaz.
 const storageStats = document.getElementById("storageStats");
 
-// Función actualizarEstadisticasStorage(sin parámetros): ejecuta esta operación dentro de main.js.
+// Función actualizarEstadisticasStorage (sin parámetros): encapsula esta lógica de Local Storage.
 function actualizarEstadisticasStorage() {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de storageStats para cortar el flujo de forma segura.
     if (!storageStats) return;
-    // Declara la variable totalBytes con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa totalBytes con el valor 0 (estado reasignable) en Local Storage.
     let totalBytes = 0;
-    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+    // Recorre la secuencia (let i = 0; i < localStorage.length; i++) aplicando la lógica por iteración.
     for (let i = 0; i < localStorage.length; i++) {
-        // Declara la constante k con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a k el resultado de localStorage.key(i) para su uso en Local Storage.
         const k = localStorage.key(i);
         // Recupera datos persistidos en localStorage para inicializar v.
         const v = localStorage.getItem(k) || "";
@@ -180,18 +180,18 @@ function actualizarEstadisticasStorage() {
     storageStats.textContent = `Claves guardadas en este origen: ${localStorage.length} (${totalBytes} caracteres aprox.)`;
 }
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (btnExportStorage) para decidir la rama de ejecución.
 if (btnExportStorage) {
     // Registra el manejador del evento "click" sobre btnExportStorage para responder a la interacción sin bloquear el hilo.
     btnExportStorage.addEventListener("click", () => {
-        // Declara la constante payload con su valor inicial para utilizarla en este bloque lógico.
+        // Constante payload: construye el objeto de configuración o estado para Local Storage.
         const payload = {
             idioma: localStorage.getItem("idioma") || "es",
             exportadoEn: new Date().toISOString()
         };
         // Serializa los datos de blob a texto JSON para almacenamiento o envío.
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        // Declara la constante url con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a url el resultado de URL.createObjectURL(blob) para su uso en Local Storage.
         const url = URL.createObjectURL(blob);
         // Crea dinámicamente un elemento DOM en a para insertarlo sin inyectar HTML inseguro.
         const a = document.createElement("a");

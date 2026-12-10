@@ -3,14 +3,14 @@ const panel = document.getElementById("solucion"); // Panel de solución.
 const grid = document.querySelector(".grid-container"); // Lista de estudiantes.
 const confirmar = document.getElementById("confirmar"); // Acción de confirmación.
 const resultado = document.getElementById("resultado"); // Mensaje accesible.
-// Declara la constante alumnos con su valor inicial para utilizarla en este bloque lógico.
+// Constante alumnos: inicializa el arreglo de elementos ([).
 const alumnos = [
     {nombre:"Juan Perez",email:"juan@example.com",materia:"Matemáticas"},
     {nombre:"Ana Gomez",email:"ana@example.com",materia:"Cálculo 2"},
     {nombre:"Facundo Lopez",email:"facundo@example.com",materia:"Física 1"}
 ]; // Datos ficticios para la práctica.
 let confirmado = false; // Mantiene el estado al volver a abrir el panel.
-// Función renderizar(sin parámetros): ejecuta esta operación dentro de main.js.
+// Función renderizar (sin parámetros): encapsula esta lógica de 4 Recuperacion de Materia por Docente.
 function renderizar() {
     if (grid.children.length) return; // Evita duplicar filas o perder selecciones.
     for (const alumno of alumnos) { // Recorre los registros.
@@ -44,7 +44,7 @@ confirmar.addEventListener("click",()=> {
     if (selects.length !== alumnos.length || selects.some(s=>!s.value)) { // Verifica todas las selecciones.
         resultado.className = "resultado-msg error"; // Estado de error.
         resultado.textContent = "Selecciona una semana para cada alumno."; // Indica la corrección necesaria.
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
         return;
     }
     for (const [i,select] of selects.entries()) { // Guarda los datos validados.

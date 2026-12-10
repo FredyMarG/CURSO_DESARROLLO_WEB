@@ -6,9 +6,9 @@
 (function (root) {
   "use strict";
 
-  // Función haySolapamiento(citas, nueva): ejecuta esta operación dentro de logic.js.
+  // Función haySolapamiento (recibiendo (citas, nueva)): encapsula esta lógica de Appointment Scheduler.
   function haySolapamiento(citas, nueva) {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna citas.some(c => como salida de la función actual.
     return citas.some(c =>
       c.id !== nueva.id &&
       c.fecha === nueva.fecha &&
@@ -17,28 +17,28 @@
     );
   }
 
-  // Función crearCita(citas, { titulo, fecha, inicio, fin, categoria }): ejecuta esta operación dentro de logic.js.
+  // Función crearCita (recibiendo (citas, { titulo, fecha, inicio, fin, categoria })): encapsula esta lógica de Appointment Scheduler.
   function crearCita(citas, { titulo, fecha, inicio, fin, categoria }) {
-    // Declara la constante cleanTitle con su valor inicial para utilizarla en este bloque lógico.
+    // Normaliza el texto en cleanTitle mediante String(titulo || "").trim().
     const cleanTitle = String(titulo || "").trim();
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de cleanTitle || !fecha || !inicio || !fin) thr para cortar el flujo de forma segura.
     if (!cleanTitle || !fecha || !inicio || !fin) throw new Error("Completa todos los campos.");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (inicio >= fin) throw new Error("La hora de fin debe …) para decidir la rama de ejecución.
     if (inicio >= fin) throw new Error("La hora de fin debe ser mayor a la hora de inicio.");
-    // Declara la constante nueva con su valor inicial para utilizarla en este bloque lógico.
+    // Constante nueva: construye el objeto de configuración o estado para Appointment Scheduler.
     const nueva = { id: String(Date.now() + Math.random()), titulo: cleanTitle, fecha, inicio, fin, categoria: categoria || "General" };
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (haySolapamiento(citas, nueva) para decidir la rama de ejecución.
     if (haySolapamiento(citas, nueva)) {
-      // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+      // Propaga el error (new Error(`Existe un solapamiento horario el ) para que lo capture el bloque try/catch superior.
       throw new Error(`Existe un solapamiento horario el ${fecha} entre ${inicio} y ${fin}.`);
     }
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna [...citas, nueva].sort((a, b) => (a.fecha + a.inicio… como salida de la función actual.
     return [...citas, nueva].sort((a, b) => (a.fecha + a.inicio).localeCompare(b.fecha + b.inicio));
   }
 
-  // Declara la constante api con su valor inicial para utilizarla en este bloque lógico.
+  // Constante api: construye el objeto de configuración o estado para Appointment Scheduler.
   const api = { haySolapamiento, crearCita };
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Verifica el tipo en tiempo de ejecución (typeof module !== "undefined" && module.exports) para evitar errores de tipo.
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SchedulerLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

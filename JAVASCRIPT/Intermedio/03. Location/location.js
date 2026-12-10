@@ -5,7 +5,7 @@ const urlInput = document.getElementById("urlInput"); // Declara e inicializa va
 const urlOutput = document.getElementById("urlOutput"); // Declara e inicializa variable local
 
 function renderLocation() { // Define función reutilizable
-    // Declara la constante props con su valor inicial para utilizarla en este bloque lógico.
+    // Constante props: inicializa el arreglo de elementos ([).
     const props = [
         ["location.href", window.location.href],
         ["location.protocol", window.location.protocol],

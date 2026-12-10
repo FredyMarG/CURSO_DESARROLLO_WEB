@@ -368,10 +368,10 @@ document.addEventListener("DOMContentLoaded", () => {
             if (fila) {
                 // Si coincide con el índice objetivo, la resalta en color índigo
                 if (i === indiceFila) {
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.add("selected-row") sobre fila para actualizar su estado visual en el DOM.
                     fila.classList.add("selected-row");
                 } else {
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.remove("selected-row") sobre fila para actualizar su estado visual en el DOM.
                     fila.classList.remove("selected-row");
                 } // Fin de condición
             } // Fin de verificación
@@ -440,7 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Habilita el botón y finaliza el flujo
             runValidationBtn.disabled = false;
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         } // Fin de evaluación de la Fase 1
 
@@ -484,7 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Habilita el botón y finaliza el flujo
             runValidationBtn.disabled = false;
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         } // Fin de evaluación de la Fase 2
 

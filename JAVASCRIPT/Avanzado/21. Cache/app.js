@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: CACHE API (caches)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: CACHE API (caches)
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -72,7 +72,7 @@
             }
 
             this.bindControls();
-            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+            // Aguarda la resolución de la promesa (this.refreshEntries()) antes de procesar el resultado.
             await this.refreshEntries();
         },
 
@@ -119,15 +119,15 @@
                 this.btnPut.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
                     if (this.useNative) { // Evalúa condición lógica
                         const cache = await caches.open(this.CACHE_NAME); // Declara e inicializa variable local
-                        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                        // Aguarda la resolución de la promesa (cache.put('/api/config', new Response(JSON.st) antes de procesar el resultado.
                         await cache.put('/api/config', new Response(JSON.stringify({ tema: 'oscuro' }), { headers: { 'Content-Type': 'application/json' } }));
-                        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                        // Aguarda la resolución de la promesa (cache.put('/api/saludo', new Response('Hola d) antes de procesar el resultado.
                         await cache.put('/api/saludo', new Response('Hola desde CacheStorage real', { headers: { 'Content-Type': 'text/plain' } }));
                     } else {
                         this.memStore.set('/api/config', JSON.stringify({ tema: 'oscuro' }));
                         this.memStore.set('/api/saludo', 'Hola desde el simulador local');
                     }
-                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                    // Aguarda la resolución de la promesa (this.refreshEntries()) antes de procesar el resultado.
                     await this.refreshEntries();
                     this.log('💾 [cache.put()] Guardados /api/config y /api/saludo en archivos.estaticos.');
                 });
@@ -155,7 +155,7 @@
                         this.misses++;
                         this.log('🐢 [CACHE MISS] /api/saludo no está en caché todavía.');
                     }
-                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                    // Aguarda la resolución de la promesa (this.refreshEntries()) antes de procesar el resultado.
                     await this.refreshEntries();
                 });
             }
@@ -178,7 +178,7 @@
                     } else {
                         deleted = this.memStore.delete('/api/saludo');
                     }
-                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                    // Aguarda la resolución de la promesa (this.refreshEntries()) antes de procesar el resultado.
                     await this.refreshEntries();
                     this.log(deleted ? '🗑️ [cache.delete()] /api/saludo eliminado.' : '⚠️ /api/saludo no existía en caché.');
                 });
@@ -188,12 +188,12 @@
             if (this.btnDeleteAll) { // Evalúa condición lógica
                 this.btnDeleteAll.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
                     if (this.useNative) { // Evalúa condición lógica
-                        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                        // Aguarda la resolución de la promesa (caches.delete(this.CACHE_NAME)) antes de procesar el resultado.
                         await caches.delete(this.CACHE_NAME);
                     } else {
                         this.memStore.clear();
                     }
-                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+                    // Aguarda la resolución de la promesa (this.refreshEntries()) antes de procesar el resultado.
                     await this.refreshEntries();
                     this.log(`💥 [caches.delete()] Almacén '${this.CACHE_NAME}' eliminado por completo.`);
                 });
@@ -214,7 +214,7 @@
             if (!this.terminal) return; // Evalúa condición lógica
 
             const now = new Date(); // Declara e inicializa variable local
-            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
+            // Constante timeStr: inicializa el arreglo de elementos ([).
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),

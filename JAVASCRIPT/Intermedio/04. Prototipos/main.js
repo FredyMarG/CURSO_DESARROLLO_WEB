@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * JAVASCRIPT MASTER LEVEL: PROTOTIPOS & HERENCIA PROTOTÍPICA
+ * JAVASCRIPT (INTERMEDIO): PROTOTIPOS & HERENCIA PROTOTÍPICA
  * Archivo: main.js
  * Ejemplos Prácticos, Experimentación y Mutación de la Cadena de Prototipos
  * Documentación pedagógica línea por línea de cada concepto evaluado

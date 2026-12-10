@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: SERVICE WORKERS
+ * JAVASCRIPT (AVANZADO) - MÓDULO: SERVICE WORKERS
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -31,7 +31,7 @@ const serviceWorkerSimulado = {
         console.log(`   📦 [register('${url}')] Estado: "${this.state}" -> ejecutando event.waitUntil(cache.addAll(...))`); // Imprime salida en consola
         this.state = "activated";
         console.log(`   ✅ [activate] Estado: "${this.state}" | Alcance (scope): "${this.scope}"`); // Imprime salida en consola
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna { scope: this.scope, active: { state: this.state } } como salida de la función actual.
         return { scope: this.scope, active: { state: this.state } };
     }
 };
@@ -58,9 +58,9 @@ async function ejecutarGuiaServiceWorkers() {
 
     // --- BLOQUE 2: CICLO DE VIDA Y REGISTRO ---
     imprimirTitulo(2, "CICLO DE VIDA Y REGISTRO: navigator.serviceWorker.register()");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de esEntornoNavegador para cortar el flujo de forma segura.
     if (!esEntornoNavegador) {
-        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+        // Aguarda la resolución de la promesa (serviceWorkerSimulado.register("./sw.js", { s) antes de procesar el resultado.
         await serviceWorkerSimulado.register("./sw.js", { scope: "./" });
         serviceWorkerSimulado.controller.postMessage({ tipo: "OBTENER_VERSION" });
     } else {

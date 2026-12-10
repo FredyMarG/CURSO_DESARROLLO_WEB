@@ -9,36 +9,36 @@
 (() => {
   'use strict';
 
-  // Declara la constante LS_KEY con su valor inicial para utilizarla en este bloque lógico.
+  // Inicializa LS_KEY con el valor 'transacciones' (referencia inmutable) en Finanzas APP.
   const LS_KEY = 'transacciones';
 
   // Carga segura desde localStorage con recuperación ante JSON inválido
   function cargarTransacciones() {
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Finanzas APP.
     try {
       // Recupera datos persistidos en localStorage para inicializar raw.
       const raw = localStorage.getItem(LS_KEY);
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Valida la ausencia o falsedad de raw para cortar el flujo de forma segura.
       if (!raw) return [];
       // Convierte la cadena JSON en estructura JavaScript accesible dentro de parsed.
       const parsed = JSON.parse(raw);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna Array.isArray(parsed) ? parsed : [] como salida de la función actual.
       return Array.isArray(parsed) ? parsed : [];
     } catch {
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna [] como salida de la función actual.
       return [];
     }
   }
 
-  // Declara la variable transacciones con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a transacciones el resultado de cargarTransacciones() para su uso en Finanzas APP.
   let transacciones = cargarTransacciones();
-  // Declara la variable ultimoRespaldo con su valor inicial para utilizarla en este bloque lógico.
+  // Inicializa ultimoRespaldo con el valor null (estado reasignable) en Finanzas APP.
   let ultimoRespaldo = null;
-  // Declara la variable confirmarLimpieza con su valor inicial para utilizarla en este bloque lógico.
+  // Inicializa confirmarLimpieza con el valor false (estado reasignable) en Finanzas APP.
   let confirmarLimpieza = false;
-  // Declara la variable filtroActual con su valor inicial para utilizarla en este bloque lógico.
+  // Inicializa filtroActual con el valor 'todos' (estado reasignable) en Finanzas APP.
   let filtroActual = 'todos';
-  // Declara la variable textoBusqueda con su valor inicial para utilizarla en este bloque lógico.
+  // Inicializa textoBusqueda con el valor '' (estado reasignable) en Finanzas APP.
   let textoBusqueda = '';
 
   // Obtiene la referencia DOM (formulario) para leer o actualizar su estado en la interfaz.
@@ -61,60 +61,60 @@
   const estadoEl = document.getElementById('estado-finanzas');
   // Obtiene la referencia DOM (lienzoGrafico) para leer o actualizar su estado en la interfaz.
   const lienzoGrafico = document.getElementById('grafico-resumen');
-  // Declara la constante ctx con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a ctx el resultado de lienzoGrafico.getContext('2d') para su uso en Finanzas APP.
   const ctx = lienzoGrafico.getContext('2d');
 
-  // Función formatearMiles(numero): ejecuta esta operación dentro de app.js.
+  // Función formatearMiles (recibiendo (numero)): encapsula esta lógica de Finanzas APP.
   function formatearMiles(numero) {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna Math.round(numero).toLocaleString('es-CO', { maximum… como salida de la función actual.
     return Math.round(numero).toLocaleString('es-CO', { maximumFractionDigits: 0 });
   }
 
-  // Función generarId(sin parámetros): ejecuta esta operación dentro de app.js.
+  // Función generarId (sin parámetros): encapsula esta lógica de Finanzas APP.
   function generarId() {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Verifica el tipo en tiempo de ejecución (typeof crypto !== 'undefined' && typeof crypto.r) para evitar errores de tipo.
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna crypto.randomUUID() como salida de la función actual.
       return crypto.randomUUID();
     }
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna `${Date.now()}-${Math.random().toString(36).slice(2,… como salida de la función actual.
     return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
   }
 
-  // Función escaparCeldaCSV(valor): ejecuta esta operación dentro de app.js.
+  // Función escaparCeldaCSV (recibiendo (valor)): encapsula esta lógica de Finanzas APP.
   function escaparCeldaCSV(valor) {
-    // Declara la variable texto con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a texto el resultado de String(valor ?? '') para su uso en Finanzas APP.
     let texto = String(valor ?? '');
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(texto) para decidir la rama de ejecución.
     if (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(texto)) {
       texto = `'${texto}`;
     }
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna `"${texto.replace(/"/g, '""')}"` como salida de la función actual.
     return `"${texto.replace(/"/g, '""')}"`;
   }
 
   // Registra el manejador del evento "input" sobre inputMonto para responder a la interacción sin bloquear el hilo.
   inputMonto.addEventListener('input', () => {
-    // Declara la constante soloDigitos con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a soloDigitos el resultado de inputMonto.value.replace(/\D/g, '') para su uso en Finanzas APP.
     const soloDigitos = inputMonto.value.replace(/\D/g, '');
     inputMonto.value = soloDigitos === '' ? '' : formatearMiles(parseInt(soloDigitos, 10));
   });
 
-  // Función actualizarTotales(sin parámetros): ejecuta esta operación dentro de app.js.
+  // Función actualizarTotales (sin parámetros): encapsula esta lógica de Finanzas APP.
   function actualizarTotales() {
-    // Declara la constante totalIngresos con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a totalIngresos el resultado de transacciones para su uso en Finanzas APP.
     const totalIngresos = transacciones
       .filter((t) => t.tipo === 'ingreso')
       .reduce((acc, t) => acc + t.monto, 0);
 
-    // Declara la constante totalGastos con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a totalGastos el resultado de transacciones para su uso en Finanzas APP.
     const totalGastos = transacciones
       .filter((t) => t.tipo === 'gasto')
       .reduce((acc, t) => acc + t.monto, 0);
 
-    // Declara la constante balanceTotal con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a balanceTotal el resultado de totalIngresos - totalGastos para su uso en Finanzas APP.
     const balanceTotal = totalIngresos - totalGastos;
-    // Declara la constante tasaAhorro con su valor inicial para utilizarla en este bloque lógico.
+    // Calcula el valor numérico tasaAhorro a partir de totalIngresos > 0 ? Math.max(0, Math.round.
     const tasaAhorro = totalIngresos > 0 ? Math.max(0, Math.round((balanceTotal / totalIngresos) * 100)) : 0;
 
     // Obtiene la referencia DOM (balanceEl) para leer o actualizar su estado en la interfaz.
@@ -133,22 +133,22 @@
     dibujarGrafico(totalIngresos, totalGastos, tasaAhorro);
   }
 
-  // Función dibujarGrafico(totalIngresos, totalGastos, tasaAhorro): ejecuta esta operación dentro de app.js.
+  // Función dibujarGrafico (recibiendo (totalIngresos, totalGastos, tasaAhorro)): encapsula esta lógica de Finanzas APP.
   function dibujarGrafico(totalIngresos, totalGastos, tasaAhorro) {
-    // Declara la constante sumaTotal con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a sumaTotal el resultado de totalIngresos + totalGastos para su uso en Finanzas APP.
     const sumaTotal = totalIngresos + totalGastos;
-    // Declara la constante centroX con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a centroX el resultado de lienzoGrafico.width / 2 para su uso en Finanzas APP.
     const centroX = lienzoGrafico.width / 2;
-    // Declara la constante centroY con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a centroY el resultado de lienzoGrafico.height / 2 para su uso en Finanzas APP.
     const centroY = lienzoGrafico.height / 2;
-    // Declara la constante radio con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa radio con el valor 66 (referencia inmutable) en Finanzas APP.
     const radio = 66;
-    // Declara la constante grosor con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa grosor con el valor 22 (referencia inmutable) en Finanzas APP.
     const grosor = 22;
 
     ctx.clearRect(0, 0, lienzoGrafico.width, lienzoGrafico.height);
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (sumaTotal === 0) evitando coerciones implícitas.
     if (sumaTotal === 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, 0, Math.PI * 2);
@@ -166,15 +166,15 @@
       document.getElementById('porcentaje-ingresos').textContent = '0%';
       // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
       document.getElementById('porcentaje-gastos').textContent = '0%';
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
       return;
     }
 
-    // Declara la constante propIngresos con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a propIngresos el resultado de totalIngresos / sumaTotal para su uso en Finanzas APP.
     const propIngresos = totalIngresos / sumaTotal;
-    // Declara la constante pctIngresos con su valor inicial para utilizarla en este bloque lógico.
+    // Calcula el valor numérico pctIngresos a partir de Math.round(propIngresos * 100).
     const pctIngresos = Math.round(propIngresos * 100);
-    // Declara la constante pctGastos con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a pctGastos el resultado de 100 - pctIngresos para su uso en Finanzas APP.
     const pctGastos = 100 - pctIngresos;
 
     // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -182,12 +182,12 @@
     // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById('porcentaje-gastos').textContent = `${pctGastos}%`;
 
-    // Declara la constante angInicio con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a angInicio el resultado de -Math.PI / 2 para su uso en Finanzas APP.
     const angInicio = -Math.PI / 2;
-    // Declara la constante angFinIng con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a angFinIng el resultado de angInicio + propIngresos * Math.PI * 2 para su uso en Finanzas APP.
     const angFinIng = angInicio + propIngresos * Math.PI * 2;
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (totalIngresos > 0) para decidir la rama de ejecución.
     if (totalIngresos > 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, angInicio, angFinIng);
@@ -196,7 +196,7 @@
       ctx.stroke();
     }
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (totalGastos > 0) para decidir la rama de ejecución.
     if (totalGastos > 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, angFinIng, angInicio + Math.PI * 2);
@@ -219,19 +219,19 @@
   function renderizarTransacciones() {
     listaMovimientos.innerHTML = '';
 
-    // Declara la constante visibles con su valor inicial para utilizarla en este bloque lógico.
+    // Constante visibles: almacena la función flecha que procesa esta acción en Finanzas APP.
     const visibles = transacciones.filter((t) => {
-      // Declara la constante okTipo con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a okTipo el resultado de filtroActual === 'todos' || t.tipo === filtroAct… para su uso en Finanzas APP.
       const okTipo = filtroActual === 'todos' || t.tipo === filtroActual;
-      // Declara la constante cat con su valor inicial para utilizarla en este bloque lógico.
+      // Normaliza el texto en cat mediante (t.categoria || 'General').toLowerCase().
       const cat = (t.categoria || 'General').toLowerCase();
-      // Declara la constante okTexto con su valor inicial para utilizarla en este bloque lógico.
+      // Normaliza el texto en okTexto mediante !textoBusqueda || String(t.concepto || '').
       const okTexto = !textoBusqueda || String(t.concepto || '').toLowerCase().includes(textoBusqueda) || cat.includes(textoBusqueda);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Retorna okTipo && okTexto como salida de la función actual.
       return okTipo && okTexto;
     });
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (visibles.length === 0) evitando coerciones implícitas.
     if (visibles.length === 0) {
       // Crea dinámicamente un elemento DOM en empty para insertarlo sin inyectar HTML inseguro.
       const empty = document.createElement('li');
@@ -242,14 +242,14 @@
         : 'Ningún movimiento coincide con el filtro actual.';
       listaMovimientos.appendChild(empty);
     } else {
-      // Declara la constante frag con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a frag el resultado de document.createDocumentFragment() para su uso en Finanzas APP.
       const frag = document.createDocumentFragment();
       visibles.forEach((t) => {
         // Crea dinámicamente un elemento DOM en li para insertarlo sin inyectar HTML inseguro.
         const li = document.createElement('li');
-        // Declara la constante esIngreso con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a esIngreso el resultado de t.tipo === 'ingreso' para su uso en Finanzas APP.
         const esIngreso = t.tipo === 'ingreso';
-        // Declara la constante signo con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a signo el resultado de esIngreso ? '+' : '-' para su uso en Finanzas APP.
         const signo = esIngreso ? '+' : '-';
         li.className = esIngreso ? 'item-ingreso' : 'item-gasto';
 
@@ -307,7 +307,7 @@
     }
 
     actualizarTotales();
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Finanzas APP.
     try {
       // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
       localStorage.setItem(LS_KEY, JSON.stringify(transacciones));
@@ -320,15 +320,15 @@
   // Registra el manejador del evento "submit" sobre formulario para responder a la interacción sin bloquear el hilo.
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    // Declara la constante montoLimpio con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a montoLimpio el resultado de parseInt(inputMonto.value.replace(/\D/g, ''), 10… para su uso en Finanzas APP.
     const montoLimpio = parseInt(inputMonto.value.replace(/\D/g, ''), 10);
-    // Declara la constante conceptoLimpio con su valor inicial para utilizarla en este bloque lógico.
+    // Normaliza el texto en conceptoLimpio mediante inputConcepto.value.trim().
     const conceptoLimpio = inputConcepto.value.trim();
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de conceptoLimpio || !Number.isFinite(montoLimp para cortar el flujo de forma segura.
     if (!conceptoLimpio || !Number.isFinite(montoLimpio) || montoLimpio <= 0) {
       // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
       estadoEl.textContent = '⚠️ Ingresa un concepto válido y un monto entero positivo.';
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
       return;
     }
 
@@ -352,12 +352,12 @@
 
   // Registra el manejador del evento "click" sobre contenedorFiltros para responder a la interacción sin bloquear el hilo.
   contenedorFiltros.addEventListener('click', (evento) => {
-    // Declara la constante boton con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a boton el resultado de evento.target.closest('.filtro-btn') para su uso en Finanzas APP.
     const boton = evento.target.closest('.filtro-btn');
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de boton para cortar el flujo de forma segura.
     if (!boton) return;
     filtroActual = boton.dataset.filtro;
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Ejecuta la instrucción (contenedorFiltros.querySelectorAll('.filtro-btn').forEac…) manteniendo el flujo del módulo.
     contenedorFiltros.querySelectorAll('.filtro-btn').forEach((b) => b.classList.toggle('activo', b === boton));
     renderizarTransacciones();
   });
@@ -370,25 +370,25 @@
 
   // Registra el manejador del evento "click" sobre listaMovimientos para responder a la interacción sin bloquear el hilo.
   listaMovimientos.addEventListener('click', (evento) => {
-    // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a btn el resultado de evento.target.closest('[data-delete-id]') para su uso en Finanzas APP.
     const btn = evento.target.closest('[data-delete-id]');
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
     if (!btn) return;
-    // Declara la constante id con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a id el resultado de btn.dataset.deleteId para su uso en Finanzas APP.
     const id = btn.dataset.deleteId;
     transacciones = transacciones.filter((t) => String(t.id) !== id);
     renderizarTransacciones();
   });
 
   document.getElementById('btn-exportar').addEventListener('click', () => {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (transacciones.length === 0) evitando coerciones implícitas.
     if (transacciones.length === 0) {
       // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
       estadoEl.textContent = 'No hay movimientos para exportar.';
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
       return;
     }
-    // Declara la constante filas con su valor inicial para utilizarla en este bloque lógico.
+    // Constante filas: inicializa el arreglo de elementos (['Fecha,Concepto,Categoria,Tipo,Monto']).
     const filas = ['Fecha,Concepto,Categoria,Tipo,Monto'];
     transacciones.forEach((t) => {
       filas.push([
@@ -399,9 +399,9 @@
         t.monto
       ].join(','));
     });
-    // Declara la constante blob con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a blob el resultado de new Blob([filas.join('\n')], { type: 'text/csv;c… para su uso en Finanzas APP.
     const blob = new Blob([filas.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    // Declara la constante url con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a url el resultado de URL.createObjectURL(blob) para su uso en Finanzas APP.
     const url = URL.createObjectURL(blob);
     // Crea dinámicamente un elemento DOM en link para insertarlo sin inyectar HTML inseguro.
     const link = document.createElement('a');
@@ -414,9 +414,9 @@
   });
 
   document.getElementById('btn-limpiar').addEventListener('click', () => {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (transacciones.length === 0) evitando coerciones implícitas.
     if (transacciones.length === 0) {
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Evalúa la condición (ultimoRespaldo) para decidir la rama de ejecución.
       if (ultimoRespaldo) {
         transacciones = ultimoRespaldo;
         ultimoRespaldo = null;
@@ -424,16 +424,16 @@
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         estadoEl.textContent = '↩️ Historial restaurado.';
       }
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
       return;
     }
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de confirmarLimpieza para cortar el flujo de forma segura.
     if (!confirmarLimpieza) {
       confirmarLimpieza = true;
       // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
       estadoEl.textContent = '⚠️ Pulsa "Limpiar" otra vez para confirmar el borrado completo.';
       setTimeout(() => { confirmarLimpieza = false; }, 4000);
-      // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
       return;
     }
     ultimoRespaldo = [...transacciones];

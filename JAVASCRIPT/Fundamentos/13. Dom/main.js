@@ -24,14 +24,14 @@ function actualizarEstadoClases() { // Define función reutilizable
 }
 
 document.getElementById("btn-toggle-dest").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.toggle("destacado") sobre cajaEstilo para actualizar su estado visual en el DOM.
     cajaEstilo.classList.toggle("destacado");
     actualizarEstadoClases();
     registrar(`classList.toggle("destacado") -> ${cajaEstilo.classList.contains("destacado")}`);
 });
 
 document.getElementById("btn-toggle-grande").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.toggle("grande") sobre cajaEstilo para actualizar su estado visual en el DOM.
     cajaEstilo.classList.toggle("grande");
     actualizarEstadoClases();
     registrar(`classList.toggle("grande") -> ${cajaEstilo.classList.contains("grande")}`);

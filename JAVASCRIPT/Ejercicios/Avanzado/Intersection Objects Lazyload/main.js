@@ -6,7 +6,7 @@ const publicaciones = document.querySelector(".publicaciones");
 
 // Contador global que lleva el índice de la siguiente publicación a mostrar
 let contador = 0;
-// Declara la variable lotesCargados con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa lotesCargados con el valor 0 (estado reasignable) en Intersection Objects Lazyload.
 let lotesCargados = 0;
 
 // Panel compacto de métricas de intersección
@@ -14,7 +14,7 @@ const lazyHud = document.createElement("div");
 lazyHud.style.cssText = "position:sticky;top:12px;z-index:20;max-width:640px;margin:0 auto 14px;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(250,204,21,0.35);color:#fde047;font-size:0.84rem;text-align:center;";
 // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
 lazyHud.textContent = "👀 IntersectionObserver activo · Lotes: 0";
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (publicaciones && publicaciones.parentNode) para decidir la rama de ejecución.
 if (publicaciones && publicaciones.parentNode) {
     publicaciones.parentNode.insertBefore(lazyHud, publicaciones);
 }
@@ -91,7 +91,7 @@ const cargarMasPublis = (entries, obs) => {
         // Dejamos de observar el elemento actual para que no vuelva a disparar la carga al subir/bajar
         obs.unobserve(entries[0].target);
         lotesCargados += 1;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (lazyHud) para decidir la rama de ejecución.
         if (lazyHud) lazyHud.textContent = `👀 IntersectionObserver activo · Lotes observados: ${lotesCargados} · Publicaciones: ${contador + 4}`;
         // Cargamos el siguiente lote de 4 publicaciones
         cargarPublicaciones(4);
@@ -117,7 +117,7 @@ const observerAnimacion = new IntersectionObserver((entries, obs) => {
 
 // Función asíncrona que obtiene los datos y renderiza la cantidad solicitada de publicaciones
 const cargarPublicaciones = async (num) => {
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Intersection Objects Lazyload.
     try {
         // Si aún no hemos descargado el archivo, realizamos la petición fetch una sola vez
         if (!datosPublicaciones) {

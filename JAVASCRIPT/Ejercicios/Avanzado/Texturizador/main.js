@@ -65,19 +65,19 @@ const aplicarTextura = (n) => {
 
     // Usamos style.backgroundImage para preservar background-size: cover y background-repeat
     zona.style.backgroundImage = `url("${ruta}")`;
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.remove("zona-activa") sobre zona para actualizar su estado visual en el DOM.
     zona.classList.remove("zona-activa");
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.add("zona-aplicada") sobre zona para actualizar su estado visual en el DOM.
     zona.classList.add("zona-aplicada");
     zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (${ruta})`);
 
     // Resalta la miniatura activa en la galería superior
     Array.from(hijos.children).forEach((el, idx) => {
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.toggle("textura-activa", idx + 1 === Number(n) sobre el para actualizar su estado visual en el DOM.
         el.classList.toggle("textura-activa", idx + 1 === Number(n));
     });
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (estadoTransfer) para decidir la rama de ejecución.
     if (estadoTransfer) {
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
@@ -161,13 +161,13 @@ zona.addEventListener("drop", (e) => {
 // 5. BOTÓN PARA REINICIAR EL LIENZO EN CUALQUIER MOMENTO
 // ==============================================================================
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (btnResetZona) para decidir la rama de ejecución.
 if (btnResetZona) {
     // Registra el manejador del evento "click" sobre btnResetZona para responder a la interacción sin bloquear el hilo.
     btnResetZona.addEventListener("click", () => {
         // Limpiamos la imagen de fondo en línea y las clases de estado
         zona.style.backgroundImage = "none";
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.remove("zona-activa", "zona-aplicada") sobre zona para actualizar su estado visual en el DOM.
         zona.classList.remove("zona-activa", "zona-aplicada");
         zona.setAttribute("data-mensaje", "Arrastra y suelta una textura aquí");
 

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - EJERCICIO: WEB PAINT (HTML5 CANVAS 2D)
+ * JAVASCRIPT (AVANZADO) - EJERCICIO: WEB PAINT (HTML5 CANVAS 2D)
  * ARCHIVO: main.js
  * PIZARRA INTERACTIVA CON PINCEL, BORRADOR, HISTORIAL (CTRL+Z) Y EXPORTACIÓN PNG
  * Documentación pedagógica LÍNEA POR LÍNEA en español
@@ -154,15 +154,15 @@ window.addEventListener("keydown", (e) => { // Escucha atajos de teclado globale
 // Cambia el color rápido desde las muestras de paleta
 swatchesEl?.addEventListener("click", (e) => {
     const sw = e.target.closest(".swatch"); // Detecta muestra clicada
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Valida la ausencia o falsedad de sw para cortar el flujo de forma segura.
     if (!sw) return;
     colorInput.value = sw.dataset.color; // Actualiza el selector de color
     eraserMode = false; // Vuelve automáticamente al modo pincel
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.add("active") sobre btnBrush para actualizar su estado visual en el DOM.
     btnBrush.classList.add("active");
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.remove("active") sobre btnEraser para actualizar su estado visual en el DOM.
     btnEraser.classList.remove("active");
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Ejecuta la instrucción (swatchesEl.querySelectorAll(".swatch").forEach((s) => s.…) manteniendo el flujo del módulo.
     swatchesEl.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s === sw));
 });
 
@@ -193,7 +193,7 @@ btnDownload.addEventListener("click", () => { // Escucha clic en botón Descarga
 // Ejecuta la inicialización al cargar el script y restaura borrador si existe
 inicializarLienzo(); // Prepara el lienzo y su primer estado en el historial
 
-// Declara la constante DRAFT_KEY con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa DRAFT_KEY con el valor "webpaint_draft_v1" (referencia inmutable) en Web Paint.
 const DRAFT_KEY = "webpaint_draft_v1";
 // Obtiene la referencia DOM (alphaRange) para leer o actualizar su estado en la interfaz.
 const alphaRange = document.getElementById("alphaRange");
@@ -202,42 +202,42 @@ const alphaVal = document.getElementById("alphaVal");
 // Obtiene la referencia DOM (btnSaveDraft) para leer o actualizar su estado en la interfaz.
 const btnSaveDraft = document.getElementById("btnSaveDraft");
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (alphaRange) para decidir la rama de ejecución.
 if (alphaRange) {
     // Registra el manejador del evento "input" sobre alphaRange para responder a la interacción sin bloquear el hilo.
     alphaRange.addEventListener("input", () => {
-        // Declara la constante pct con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a pct el resultado de Number(alphaRange.value) para su uso en Web Paint.
         const pct = Number(alphaRange.value);
         ctx.globalAlpha = pct / 100;
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (alphaVal) para decidir la rama de ejecución.
         if (alphaVal) alphaVal.textContent = `${pct}%`;
     });
 }
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (btnSaveDraft) para decidir la rama de ejecución.
 if (btnSaveDraft) {
     // Registra el manejador del evento "click" sobre btnSaveDraft para responder a la interacción sin bloquear el hilo.
     btnSaveDraft.addEventListener("click", () => {
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Web Paint.
         try {
             // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(DRAFT_KEY, canvas.toDataURL("image/png"));
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (modeLabel) para decidir la rama de ejecución.
             if (modeLabel) modeLabel.textContent = "✅ Borrador guardado en localStorage";
         } catch {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (modeLabel) para decidir la rama de ejecución.
             if (modeLabel) modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
         }
     });
 }
 
-// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Web Paint.
 try {
     // Recupera datos persistidos en localStorage para inicializar savedDraft.
     const savedDraft = localStorage.getItem(DRAFT_KEY);
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (savedDraft) para decidir la rama de ejecución.
     if (savedDraft) {
-        // Declara la constante img con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a img el resultado de new Image() para su uso en Web Paint.
         const img = new Image();
         img.onload = () => {
             ctx.drawImage(img, 0, 0);

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: PAGE VISIBILITY API (visibilitychange)
+ * JAVASCRIPT (AVANZADO) - MÓDULO: PAGE VISIBILITY API (visibilitychange)
  * ARCHIVO: app.js
  * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -22,7 +22,7 @@
         totalSlides: 12,
         // Modo de visualización activo: 'slides' (diapositivas) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Indicador booleano para habilitar o silenciar los efectos sonoros
+        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Page Visibility API
@@ -47,7 +47,7 @@
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    // Generador de efectos de sonido procedurales sin archivos externos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -117,7 +117,7 @@
                     AppState.vcLab.pausedBySystem = true;
                     document.title = '⏸️ En pausa - Vuelve pronto';
                 }
-                // Declara la constante prefix con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a prefix el resultado de isSimulated ? '[Simulación]' : '[Evento Real]' para su uso en 10. Visibility Change.
                 const prefix = isSimulated ? '[Simulación]' : '[Evento Real]';
                 this.log(`🙈 ${prefix} visibilityState === "hidden" (hidden: true). Procesos pausados.`);
             } else {
@@ -146,7 +146,7 @@
                     AppState.vcLab.isPlaying = !AppState.vcLab.isPlaying;
                     // Al ser acción manual del usuario, limpiamos la bandera automática
                     AppState.vcLab.pausedBySystem = false;
-                    // Declara la constante msg con su valor inicial para utilizarla en este bloque lógico.
+                    // Asigna a msg el resultado de AppState.vcLab.isPlaying para su uso en 10. Visibility Change.
                     const msg = AppState.vcLab.isPlaying
                         ? '▶️ Reproducción iniciada manualmente por el usuario.'
                         : '⏸️ Pausado manualmente (no se reanudará solo al volver).';
@@ -175,7 +175,7 @@
             if (this.btnClearLogs) {
                 // Registra el manejador del evento "click" sobre this.btnClearLogs para responder a la interacción sin bloquear el hilo.
                 this.btnClearLogs.addEventListener('click', () => {
-                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                    // Evalúa la condición (this.terminal) para decidir la rama de ejecución.
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -195,25 +195,25 @@
                 }
                 // Actualizamos los contadores numéricos en pantalla
                 if (this.activeSecondsEl) this.activeSecondsEl.textContent = `${AppState.vcLab.activeSeconds}s`;
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (this.hiddenSecondsEl) para decidir la rama de ejecución.
                 if (this.hiddenSecondsEl) this.hiddenSecondsEl.textContent = `${AppState.vcLab.hiddenSeconds}s`;
             }, 1000);
         },
 
         // Sincroniza los elementos visuales del laboratorio con el estado actual
         updateUI() {
-            // Declara la constante isVisible con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a isVisible el resultado de AppState.vcLab.currentState === 'visible' para su uso en 10. Visibility Change.
             const isVisible = AppState.vcLab.currentState === 'visible';
 
             // Actualizamos banner y badges de estado
             if (this.banner) {
                 this.banner.className = isVisible ? 'vc-status-banner is-visible' : 'vc-status-banner is-hidden';
             }
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.stateText) para decidir la rama de ejecución.
             if (this.stateText) {
                 this.stateText.textContent = `document.visibilityState === "${AppState.vcLab.currentState}"`; // Actualiza contenido en el DOM
             }
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (this.hiddenBadge) para decidir la rama de ejecución.
             if (this.hiddenBadge) {
                 this.hiddenBadge.textContent = `document.hidden: ${!isVisible}`; // Actualiza contenido en el DOM
                 this.hiddenBadge.className = isVisible ? 'badge badge-emerald' : 'badge badge-purple';
@@ -226,7 +226,7 @@
 
             // Actualizamos interfaz del reproductor inteligente
             if (this.playerTitle && this.playerSub && this.btnTogglePlayer) {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (AppState.vcLab.isPlaying) para decidir la rama de ejecución.
                 if (AppState.vcLab.isPlaying) {
                     this.playerTitle.textContent = '▶️ Reproductor Inteligente: Reproduciendo'; // Actualiza contenido en el DOM
                     this.playerSub.textContent = 'Se pausará automáticamente si ocultas la pestaña.'; // Actualiza contenido en el DOM
@@ -245,12 +245,12 @@
 
         // Registra un evento con marca temporal en el terminal del laboratorio
         log(message) {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Valida la ausencia o falsedad de this.terminal para cortar el flujo de forma segura.
             if (!this.terminal) return;
 
             // Instancia Date en la constante now para gestionar su ciclo de vida o datos.
             const now = new Date();
-            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
+            // Constante timeStr: inicializa el arreglo de elementos ([).
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),

@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * ⚡ JAVASCRIPT MASTER LEVEL: EL OPERADOR TERNARIO (? :)
+ * ⚡ JAVASCRIPT (FUNDAMENTOS): EL OPERADOR TERNARIO (? :)
  * ==============================================================================
  * Archivo: app.js
  * Propósito: Motor interactivo de la presentación web, simuladores y playground
@@ -20,14 +20,14 @@ const AppState = {
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Booleano: true si los efectos de sonido sintetizados están activos
+    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "tarifa",
     // Estado del interruptor en la analogía de la luz (Slide 8: 'on' o 'off')
     activeSwitchState: "on"
 };
 
-// --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
-// Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
+// Indicador heredado de configuración visual (sin audio en la interfaz).
+// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -213,19 +213,19 @@ class AppController { // Define clase
         const toastMsg = document.getElementById("toastMsg");
         // Obtiene la referencia DOM (toastIcon) para leer o actualizar su estado en la interfaz.
         const toastIcon = document.getElementById("toastIcon");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de toast || !toastMsg para cortar el flujo de forma segura.
         if (!toast || !toastMsg) return;
 
         toastMsg.textContent = message; // Actualiza contenido en el DOM
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (toastIcon) para decidir la rama de ejecución.
         if (toastIcon) {
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
         toast.classList.add("active");
         setTimeout(() => {
-            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
             toast.classList.remove("active");
         }, 3000);
     }
@@ -234,14 +234,14 @@ class AppController { // Define clase
     static loadPlaygroundPreset(presetKey) {
         // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
         const textarea = document.getElementById("liveCodeEditor");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de textarea para cortar el flujo de forma segura.
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
 
         // Obtiene la referencia DOM (select) para leer o actualizar su estado en la interfaz.
         const select = document.getElementById("codePresetSelect");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (select && CodePresets[presetKey]) para decidir la rama de ejecución.
         if (select && CodePresets[presetKey]) {
             select.value = presetKey;
         }
@@ -253,10 +253,10 @@ class AppController { // Define clase
         const textarea = document.getElementById("liveCodeEditor");
         // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de textarea || !logsContainer para cortar el flujo de forma segura.
         if (!textarea || !logsContainer) return;
 
-        // Declara la constante codeToRun con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a codeToRun el resultado de textarea.value para su uso en 02. Operador Ternario.
         const codeToRun = textarea.value;
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
@@ -271,23 +271,23 @@ class AppController { // Define clase
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
             line.appendChild(timeSpan);
 
-            // Declara la constante contentText con su valor inicial para utilizarla en este bloque lógico.
+            // Constante contentText: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
             const contentText = args.map(arg => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
                 if (typeof arg === "object" && arg !== null) {
                     try { // Inicia bloque protegido contra errores
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna JSON.stringify(arg, null, 2) como salida de la función actual.
                         return JSON.stringify(arg, null, 2);
                     } catch (e) {
-                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                        // Retorna String(arg) como salida de la función actual.
                         return String(arg);
                     }
                 }
-                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+                // Retorna String(arg) como salida de la función actual.
                 return String(arg);
             }).join(" ");
 
-            // Declara la constante textNode con su valor inicial para utilizarla en este bloque lógico.
+            // Asigna a textNode el resultado de document.createTextNode(" " + contentText) para su uso en 02. Operador Ternario.
             const textNode = document.createTextNode(" " + contentText);
             line.appendChild(textNode);
             logsContainer.appendChild(line);
@@ -296,11 +296,11 @@ class AppController { // Define clase
 
         // Guardamos los métodos originales de console
         const originalLog = console.log;
-        // Declara la constante originalError con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a originalError el resultado de console.error para su uso en 02. Operador Ternario.
         const originalError = console.error;
-        // Declara la constante originalWarn con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a originalWarn el resultado de console.warn para su uso en 02. Operador Ternario.
         const originalWarn = console.warn;
-        // Declara la constante originalInfo con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a originalInfo el resultado de console.info para su uso en 02. Operador Ternario.
         const originalInfo = console.info;
 
         try { // Inicia bloque protegido contra errores
@@ -345,11 +345,11 @@ class AppController { // Define clase
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante targetId con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en 02. Operador Ternario.
                 const targetId = btn.getAttribute("data-target");
                 // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
                 const codeEl = document.getElementById(targetId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (codeEl) para decidir la rama de ejecución.
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
@@ -368,11 +368,11 @@ class AppController { // Define clase
         const statusTernaryIntro = document.getElementById("testTernaryIntroStatus");
         // Obtiene la referencia DOM (consoleOutput1) para leer o actualizar su estado en la interfaz.
         const consoleOutput1 = document.getElementById("console-output-1");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestTernaryIntro && consoleOutput1) para decidir la rama de ejecución.
         if (btnTestTernaryIntro && consoleOutput1) {
             // Registra el manejador del evento "click" sobre btnTestTernaryIntro para responder a la interacción sin bloquear el hilo.
             btnTestTernaryIntro.addEventListener("click", () => {
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (statusTernaryIntro) para decidir la rama de ejecución.
                 if (statusTernaryIntro) statusTernaryIntro.textContent = "Evaluado con éxito";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; const edad = 20;</div>
@@ -387,11 +387,11 @@ class AppController { // Define clase
         const btnCheckTruthy = document.getElementById("btnCheckTruthy");
         // Obtiene la referencia DOM (truthyResult) para leer o actualizar su estado en la interfaz.
         const truthyResult = document.getElementById("truthyResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCheckTruthy && truthyResult) para decidir la rama de ejecución.
         if (btnCheckTruthy && truthyResult) {
             // Registra el manejador del evento "click" sobre btnCheckTruthy para responder a la interacción sin bloquear el hilo.
             btnCheckTruthy.addEventListener("click", () => {
-                // Declara la constante evalua con su valor inicial para utilizarla en este bloque lógico.
+                // Constante evalua: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const evalua = v => v ? "Truthy ✅" : "Falsy ❌";
                 truthyResult.innerHTML = `
                     <code>0 ➔ ${evalua(0)}</code> | 
@@ -410,9 +410,9 @@ class AppController { // Define clase
         scenarioBtns.forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
@@ -420,7 +420,7 @@ class AppController { // Define clase
 
         // Obtiene la referencia DOM (btnCompareTernaryModes) para leer o actualizar su estado en la interfaz.
         const btnCompareTernaryModes = document.getElementById("btnCompareTernaryModes");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCompareTernaryModes) para decidir la rama de ejecución.
         if (btnCompareTernaryModes) {
             // Registra el manejador del evento "click" sobre btnCompareTernaryModes para responder a la interacción sin bloquear el hilo.
             btnCompareTernaryModes.addEventListener("click", () => {
@@ -433,17 +433,17 @@ class AppController { // Define clase
         precedenceTabs.forEach(tab => {
             // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
             tab.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (precedenceTabs.forEach(t => t.classList.remove("active")…) manteniendo el flujo del módulo.
                 precedenceTabs.forEach(t => t.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
                 tab.classList.add("active");
-                // Declara la constante viewId con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa viewId con el valor `flow-view-${tab.getAttribute("data-flow")}` (referencia inmutable) en 02. Operador Ternario.
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`;
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (document.querySelectorAll(".char-detail-view").forEach(v…) manteniendo el flujo del módulo.
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
                 // Obtiene la referencia DOM (targetView) para leer o actualizar su estado en la interfaz.
                 const targetView = document.getElementById(viewId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
                 if (targetView) targetView.classList.add("active");
             });
         });
@@ -452,15 +452,15 @@ class AppController { // Define clase
         const btnTestShortCircuit = document.getElementById("btnTestShortCircuit");
         // Obtiene la referencia DOM (shortCircuitResult) para leer o actualizar su estado en la interfaz.
         const shortCircuitResult = document.getElementById("shortCircuitResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestShortCircuit && shortCircuitResult) para decidir la rama de ejecución.
         if (btnTestShortCircuit && shortCircuitResult) {
             // Registra el manejador del evento "click" sobre btnTestShortCircuit para responder a la interacción sin bloquear el hilo.
             btnTestShortCircuit.addEventListener("click", () => {
-                // Declara la variable funcionFalsaEjecutada con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa funcionFalsaEjecutada con el valor false (estado reasignable) en 02. Operador Ternario.
                 let funcionFalsaEjecutada = false;
-                // Declara la constante fnFalsa con su valor inicial para utilizarla en este bloque lógico.
+                // Constante fnFalsa: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const fnFalsa = () => { funcionFalsaEjecutada = true; return "Falso"; };
-                // Declara la constante valor con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a valor el resultado de true ? "Respuesta Verdadera" : fnFalsa() para su uso en 02. Operador Ternario.
                 const valor = true ? "Respuesta Verdadera" : fnFalsa();
                 shortCircuitResult.innerHTML = `
                     <code>true ? "Respuesta Verdadera" : fnFalsa(); ➔ "${valor}"</code><br>
@@ -473,11 +473,11 @@ class AppController { // Define clase
         const btnTestPrecedence = document.getElementById("btnTestPrecedence");
         // Obtiene la referencia DOM (precedenceResult) para leer o actualizar su estado en la interfaz.
         const precedenceResult = document.getElementById("precedenceResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestPrecedence && precedenceResult) para decidir la rama de ejecución.
         if (btnTestPrecedence && precedenceResult) {
             // Registra el manejador del evento "click" sobre btnTestPrecedence para responder a la interacción sin bloquear el hilo.
             btnTestPrecedence.addEventListener("click", () => {
-                // Declara la constante calc con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a calc el resultado de 100 - 20 > 50 ? "Mayor a 50" : "Menor a 50" para su uso en 02. Operador Ternario.
                 const calc = 100 - 20 > 50 ? "Mayor a 50" : "Menor a 50";
                 precedenceResult.innerHTML = `
                     <code>100 - 20 &gt; 50 ? "Mayor a 50" : "Menor a 50" ➔ "${calc}"</code><br>
@@ -490,11 +490,11 @@ class AppController { // Define clase
         const btnTestParentheses = document.getElementById("btnTestParentheses");
         // Obtiene la referencia DOM (parenthesesResult) para leer o actualizar su estado en la interfaz.
         const parenthesesResult = document.getElementById("parenthesesResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestParentheses && parenthesesResult) para decidir la rama de ejecución.
         if (btnTestParentheses && parenthesesResult) {
             // Registra el manejador del evento "click" sobre btnTestParentheses para responder a la interacción sin bloquear el hilo.
             btnTestParentheses.addEventListener("click", () => {
-                // Declara la constante credito con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a credito el resultado de (750 > 700 && 4000 > 3000) ? "Aprobado 🏦" : "Re… para su uso en 02. Operador Ternario.
                 const credito = (750 > 700 && 4000 > 3000) ? "Aprobado 🏦" : "Rechazado ⚠️";
                 parenthesesResult.innerHTML = `
                     <code>(750 &gt; 700 &amp;&amp; 4000 &gt; 3000) ? "Aprobado" : "Rechazado" ➔ "${credito}"</code><br>
@@ -507,11 +507,11 @@ class AppController { // Define clase
         const btnTestArrowTernary = document.getElementById("btnTestArrowTernary");
         // Obtiene la referencia DOM (arrowTernaryResult) para leer o actualizar su estado en la interfaz.
         const arrowTernaryResult = document.getElementById("arrowTernaryResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestArrowTernary && arrowTernaryResult) para decidir la rama de ejecución.
         if (btnTestArrowTernary && arrowTernaryResult) {
             // Registra el manejador del evento "click" sobre btnTestArrowTernary para responder a la interacción sin bloquear el hilo.
             btnTestArrowTernary.addEventListener("click", () => {
-                // Declara la constante evaluarNota con su valor inicial para utilizarla en este bloque lógico.
+                // Constante evaluarNota: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const evaluarNota = nota => nota >= 90 ? "Sobresaliente 🌟" : "Estándar 👍";
                 arrowTernaryResult.innerHTML = `
                     <code>evaluarNota(95) ➔ "${evaluarNota(95)}"</code><br>
@@ -525,11 +525,11 @@ class AppController { // Define clase
         const btnTestTemplateTernary = document.getElementById("btnTestTemplateTernary");
         // Obtiene la referencia DOM (templateTernaryResult) para leer o actualizar su estado en la interfaz.
         const templateTernaryResult = document.getElementById("templateTernaryResult");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnTestTemplateTernary && templateTernaryResult) para decidir la rama de ejecución.
         if (btnTestTemplateTernary && templateTernaryResult) {
             // Registra el manejador del evento "click" sobre btnTestTemplateTernary para responder a la interacción sin bloquear el hilo.
             btnTestTemplateTernary.addEventListener("click", () => {
-                // Declara la constante formatear con su valor inicial para utilizarla en este bloque lógico.
+                // Constante formatear: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const formatear = n => `Tienes ${n} artículo${n === 1 ? "" : "s"} en el pedido`;
                 templateTernaryResult.innerHTML = `
                     <code>formatear(1) ➔ "${formatear(1)}"</code><br>
@@ -544,9 +544,9 @@ class AppController { // Define clase
         switchBtns.forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Ejecuta la instrucción (switchBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
                 switchBtns.forEach(b => b.classList.remove("active"));
-                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
                 btn.classList.add("active");
                 AppState.activeSwitchState = btn.getAttribute("data-switch");
                 this.updateSwitchView(AppState.activeSwitchState);
@@ -555,7 +555,7 @@ class AppController { // Define clase
 
         // Slide 9: Playground select preset
         const codePresetSelect = document.getElementById("codePresetSelect");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (codePresetSelect) para decidir la rama de ejecución.
         if (codePresetSelect) {
             // Registra el manejador del evento "change" sobre codePresetSelect para responder a la interacción sin bloquear el hilo.
             codePresetSelect.addEventListener("change", (e) => {
@@ -565,11 +565,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón restaurar preset
         const btnResetCode = document.getElementById("btnResetCode");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnResetCode) para decidir la rama de ejecución.
         if (btnResetCode) {
             // Registra el manejador del evento "click" sobre btnResetCode para responder a la interacción sin bloquear el hilo.
             btnResetCode.addEventListener("click", () => {
-                // Declara la constante currentPreset con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a currentPreset el resultado de codePresetSelect ? codePresetSelect.value : "pre… para su uso en 02. Operador Ternario.
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-ternary-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -578,7 +578,7 @@ class AppController { // Define clase
 
         // Slide 9: Botón ejecutar código
         const btnRunEditorCode = document.getElementById("btnRunEditorCode");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnRunEditorCode) para decidir la rama de ejecución.
         if (btnRunEditorCode) {
             // Registra el manejador del evento "click" sobre btnRunEditorCode para responder a la interacción sin bloquear el hilo.
             btnRunEditorCode.addEventListener("click", () => {
@@ -590,7 +590,7 @@ class AppController { // Define clase
         const btnClearConsole = document.getElementById("btnClearConsole");
         // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnClearConsole && logsContainer) para decidir la rama de ejecución.
         if (btnClearConsole && logsContainer) {
             // Registra el manejador del evento "click" sobre btnClearConsole para responder a la interacción sin bloquear el hilo.
             btnClearConsole.addEventListener("click", () => {
@@ -602,7 +602,7 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante presetKey con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en 02. Operador Ternario.
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
@@ -614,13 +614,13 @@ class AppController { // Define clase
         document.querySelectorAll("[data-sol]").forEach(btn => {
             // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
-                // Declara la constante solId con su valor inicial para utilizarla en este bloque lógico.
+                // Asigna a solId el resultado de btn.getAttribute("data-sol") para su uso en 02. Operador Ternario.
                 const solId = btn.getAttribute("data-sol");
                 // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
                 const solBox = document.getElementById(solId);
-                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+                // Evalúa la condición (solBox) para decidir la rama de ejecución.
                 if (solBox) {
-                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -629,7 +629,7 @@ class AppController { // Define clase
 
         // Slide 10: Reiniciar presentación
         const btnRestart = document.getElementById("btnRestartPresentation");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnRestart) para decidir la rama de ejecución.
         if (btnRestart) {
             // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
             btnRestart.addEventListener("click", () => {
@@ -639,11 +639,11 @@ class AppController { // Define clase
 
         // Slide 10: Copiar chuleta rápida en markdown
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (btnCopySummaryCheat) para decidir la rama de ejecución.
         if (btnCopySummaryCheat) {
             // Registra el manejador del evento "click" sobre btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
             btnCopySummaryCheat.addEventListener("click", () => {
-                // Declara la constante cheatText con su valor inicial para utilizarla en este bloque lógico.
+                // Inicializa cheatText con el valor `# GUÍA MAESTRA: EL OPERADOR TERNARIO (? :) EN JAVASCRIPT (referencia inmutable) en 02. Operador Ternario.
                 const cheatText = `# GUÍA MAESTRA: EL OPERADOR TERNARIO (? :) EN JAVASCRIPT
 
 1. **Sintaxis y Anatomía:**
@@ -678,10 +678,10 @@ class AppController { // Define clase
         const terminalTernary = document.getElementById("terminalTernary");
         // Obtiene la referencia DOM (feedbackText) para leer o actualizar su estado en la interfaz.
         const feedbackText = document.getElementById("ternaryFeedbackText");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de terminalIfElse || !terminalTernary para cortar el flujo de forma segura.
         if (!terminalIfElse || !terminalTernary) return;
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (scenarioKey === "tarifa") evitando coerciones implícitas.
         if (scenarioKey === "tarifa") {
             terminalIfElse.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; let tarifa;</div>
@@ -695,7 +695,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const tarifa = esSocio ? "$2.00" : "$10.00";</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // 1 sola línea + inmutable con const ✅</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Tarifa:</strong> El operador ternario condensa la evaluación y garantiza inmutabilidad con <code>const</code>.";
         } else if (scenarioKey === "descuento") {
             terminalIfElse.innerHTML = `
@@ -706,7 +706,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const descuento = total &gt; 100 ? 0.20 : 0.05;</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; totalConDesc = total * (1 - descuento);</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Descuento por Volumen:</strong> Cálculo directo sin estados intermedios mutables.";
         } else if (scenarioKey === "autenticacion") {
             terminalIfElse.innerHTML = `
@@ -716,7 +716,7 @@ class AppController { // Define clase
             terminalTernary.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; const destino = autenticado ? "/dashboard" : "/login";</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Autenticación:</strong> Muy común en routers modernos de React y Next.js.";
         } else if (scenarioKey === "tema") {
             terminalIfElse.innerHTML = `
@@ -726,7 +726,7 @@ class AppController { // Define clase
             terminalTernary.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; const claseTema = esModoNoche ? "dark" : "light";</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
             if (feedbackText) feedbackText.innerHTML = "<strong>Tema Visual:</strong> Asignación directa e inmediata para atributos HTML o clases CSS.";
         }
     }
@@ -753,62 +753,62 @@ class AppController { // Define clase
         // Obtiene la referencia DOM (statusLeft) para leer o actualizar su estado en la interfaz.
         const statusLeft = document.getElementById("switchStatusLeft");
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (switchState === "on") evitando coerciones implícitas.
         if (switchState === "on") {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El interruptor se presiona hacia arriba</div>
                 <div class="ws-item">condicion = true</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
             if (statusLeft) statusLeft.textContent = "El circuito eléctrico queda cerrado";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
             if (avatarRight) avatarRight.textContent = "💡";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
             if (titleRight) titleRight.textContent = "Bombilla Encendida";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subRight) para decidir la rama de ejecución.
             if (subRight) subRight.textContent = "Expresión 1 Retornada";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">La bombilla ilumina la habitación al 100%</div>
                 <div class="ws-item highlight-item">Retorno inmediato: "Luz Encendida"</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
             if (statusRight) statusRight.textContent = "Bifurcación resuelta: la rama falsa se descarta";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
             if (bannerIcon) bannerIcon.textContent = "💡";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Interruptor ARRIBA (true):</strong> Se evalúa y devuelve únicamente la primera expresión ('Luz Encendida')."; // Actualiza contenido en el DOM
             }
         } else {
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El interruptor se presiona hacia abajo</div>
                 <div class="ws-item">condicion = false</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
             if (statusLeft) statusLeft.textContent = "El circuito eléctrico queda abierto";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
             if (avatarRight) avatarRight.textContent = "🌑";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
             if (titleRight) titleRight.textContent = "Habitación a Oscuras";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (subRight) para decidir la rama de ejecución.
             if (subRight) subRight.textContent = "Expresión 2 Retornada";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">No hay corriente, bombilla apagada</div>
                 <div class="ws-item highlight-item">Retorno inmediato: "Luz Apagada"</div>
             `;
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
             if (statusRight) statusRight.textContent = "Bifurcación resuelta: la rama verdadera se descarta";
 
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
             if (bannerIcon) bannerIcon.textContent = "🌑";
-            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Interruptor ABAJO (false):</strong> Se evalúa y devuelve únicamente la segunda expresión ('Luz Apagada')."; // Actualiza contenido en el DOM
             }

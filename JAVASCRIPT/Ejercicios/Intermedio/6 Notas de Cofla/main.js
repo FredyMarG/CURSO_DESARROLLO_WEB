@@ -1,6 +1,6 @@
 /**
  * @file main.js
- * @description Lógica del Ejercicio 6: Notas de Cofla (JavaScript Mid Level).
+ * @description Lógica del Ejercicio 6: Notas de Cofla (JAVASCRIPT (INTERMEDIO)).
  * Simula la consulta asíncrona de materias y calificaciones almacenadas
  * en un servidor remoto mediante el uso de Promesas (Promise) y Async/Await,
  * renderizando progresivamente los resultados en el DOM.
@@ -66,7 +66,7 @@ const materias = [
  *                            o rechaza con un mensaje de error si no se encuentra.
  */
 const obtenerMateria = (id) => {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna new Promise((resolve, reject) => { como salida de la función actual.
     return new Promise((resolve, reject) => {
         // Accedemos a la materia en el arreglo según el índice recibido
         const materia = materias[id];
@@ -94,12 +94,12 @@ const obtenerMateria = (id) => {
  */
 const devolverMaterias = async () => {
     materiasHTML.innerHTML = "<h2>Notas Cofla — Consultando...</h2>";
-    // Declara la variable sumaNotas con su valor inicial para utilizarla en este bloque lógico.
+    // Inicializa sumaNotas con el valor 0 (estado reasignable) en 6 Notas de Cofla.
     let sumaNotas = 0;
 
     // Recorremos secuencialmente todas las materias disponibles
     for (let i = 0; i < materias.length; i++) {
-        // Declara la constante item con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a item el resultado de await obtenerMateria(i) para su uso en 6 Notas de Cofla.
         const item = await obtenerMateria(i);
         sumaNotas += item.nota;
 
@@ -123,7 +123,7 @@ const devolverMaterias = async () => {
         materiasHTML.appendChild(row);
     }
 
-    // Declara la constante promedio con su valor inicial para utilizarla en este bloque lógico.
+    // Calcula el valor numérico promedio a partir de (sumaNotas / materias.length).toFixed(2).
     const promedio = (sumaNotas / materias.length).toFixed(2);
     // Crea dinámicamente un elemento DOM en resumen para insertarlo sin inyectar HTML inseguro.
     const resumen = document.createElement("div");
@@ -131,27 +131,27 @@ const devolverMaterias = async () => {
     resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
     resumen.innerHTML = `<div class="nombre"><strong>Promedio General</strong></div><div class="nota"><strong>${promedio}</strong></div>`;
     materiasHTML.appendChild(resumen);
-    // Declara la constante heading con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a heading el resultado de materiasHTML.querySelector("h2") para su uso en 6 Notas de Cofla.
     const heading = materiasHTML.querySelector("h2");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (heading) heading.textContent = "Notas Cofla (Complet…) para decidir la rama de ejecución.
     if (heading) heading.textContent = "Notas Cofla (Completado)";
 };
 
-// Declara la variable cargandoMaterias con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa cargandoMaterias con el valor false (estado reasignable) en 6 Notas de Cofla.
 let cargandoMaterias = false;
 
 // Registra el manejador del evento "click" sobre button para responder a la interacción sin bloquear el hilo.
 button.addEventListener("click", async () => {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (cargandoMaterias) para decidir la rama de ejecución.
     if (cargandoMaterias) return;
     cargandoMaterias = true;
     button.disabled = true;
 
     solucion.hidden = false; // Muestra el panel común.
 
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 6 Notas de Cofla.
     try {
-        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+        // Aguarda la resolución de la promesa (devolverMaterias()) antes de procesar el resultado.
         await devolverMaterias();
     } catch (error) {
         // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).

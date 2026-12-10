@@ -1,8 +1,8 @@
 // Ciclo de vida del Service Worker con caché aislada por prefijo exclusivo
 const CACHE_PREFIX = "curso-pwa-";
-// Declara la constante CACHE_NAME con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa CACHE_NAME con el valor `${CACHE_PREFIX}v1` (referencia inmutable) en Offline Productivity PWA.
 const CACHE_NAME = `${CACHE_PREFIX}v1`;
-// Declara la constante ASSETS con su valor inicial para utilizarla en este bloque lógico.
+// Constante ASSETS: inicializa el arreglo de elementos (["./", "./index.html", "./manifest.json"…).
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 // Registra el manejador del evento "install" sobre self para responder a la interacción sin bloquear el hilo.
@@ -28,7 +28,7 @@ self.addEventListener("activate", (event) => {
 
 // Estrategia Cache-First limitada al alcance de ./
 self.addEventListener("fetch", (event) => {
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Comprueba la igualdad estricta (event.request.method !== "GET") evitando coerciones implícitas.
   if (event.request.method !== "GET") return;
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))

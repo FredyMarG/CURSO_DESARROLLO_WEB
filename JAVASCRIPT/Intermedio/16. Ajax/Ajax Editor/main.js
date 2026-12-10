@@ -196,9 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Lee los valores configurados en los selectores
         const caso = ajaxEndpointSelect.value;
-        // Declara la constante tecnicaEvento con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a tecnicaEvento el resultado de eventSelect.value para su uso en Ajax Editor.
         const tecnicaEvento = eventSelect.value;
-        // Declara la constante latencia con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a latencia el resultado de parseInt(ajaxDelaySelect.value) para su uso en Ajax Editor.
         const latencia = parseInt(ajaxDelaySelect.value);
 
         // Reinicia visualmente el estado del paso 1 (OPENED)
@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Pausa simulando la descarga de los paquetes de datos
         const tiempoDescarga = Math.max(latencia - 400, 300);
-        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
+        // Aguarda la resolución de la promesa (new Promise((resolve) => setTimeout(resolve, ) antes de procesar el resultado.
         await new Promise((resolve) => setTimeout(resolve, tiempoDescarga));
 
         // Culmina el paso 2 exitosamente
@@ -311,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             promiseStateText.textContent = `Respuesta recibida: Status 201 Created`;
 
-            // Declara la constante nuevoUsuarioPost con su valor inicial para utilizarla en este bloque lógico.
+            // Constante nuevoUsuarioPost: construye el objeto de configuración o estado para Ajax Editor.
             const nuevoUsuarioPost = {
                 mensaje: "Usuario creado exitosamente mediante POST",
                 idGenerado: baseDatosAjax.siguienteId++,
@@ -391,12 +391,12 @@ document.addEventListener("DOMContentLoaded", () => {
     sendFormDataBtn.addEventListener("click", async () => {
         // Valida que los campos no estén vacíos
         const nombreValor = inputNombre.value.trim();
-        // Declara la constante correoValor con su valor inicial para utilizarla en este bloque lógico.
+        // Normaliza el texto en correoValor mediante inputCorreo.value.trim().
         const correoValor = inputCorreo.value.trim();
-        // Declara la constante rolValor con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a rolValor el resultado de inputRol.value para su uso en Ajax Editor.
         const rolValor = inputRol.value;
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Valida la ausencia o falsedad de nombreValor || !correoValor para cortar el flujo de forma segura.
         if (!nombreValor || !correoValor) {
             formResult.className = "error";
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             formDemoNote.textContent = "Validación: Faltan campos requeridos antes de instanciar FormData.";
             logToTerminal("[VALIDACIÓN] Nombre y correo son obligatorios.", "warning");
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
             return;
         } // Fin de validación
 
@@ -428,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Creamos el nuevo registro en la base de datos en memoria
         const nuevoId = baseDatosAjax.siguienteId++;
-        // Declara la constante nuevoUsuario con su valor inicial para utilizarla en este bloque lógico.
+        // Constante nuevoUsuario: construye el objeto de configuración o estado para Ajax Editor.
         const nuevoUsuario = {
             id: nuevoId,
             nombre: nombreValor,

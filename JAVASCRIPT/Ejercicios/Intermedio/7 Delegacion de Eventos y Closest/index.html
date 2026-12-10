@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Delegacion de Eventos y Closest/index.html
+     Archivo: JAVASCRIPT/JavaScript (Intermedio)/EJERCICIOS/7 Delegacion de Eventos y Closest/index.html
      Título: Delegación de Eventos y closest()
      Propósito: controlar múltiples botones dinámicos con un único addEventListener en el contenedor padre.
 -->
@@ -88,19 +88,19 @@
         <h2>Ayudas progresivas (21. Delegacion de Eventos y Closest)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>21. Delegacion de Eventos y Closest</strong> antes de escribir código.</p>
+            <p>Centraliza los eventos de clic de múltiples tarjetas o botones dinámicos en un único listener sobre el contenedor padre.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Usa <code>container.addEventListener("click", ...)</code>, <code>event.target.closest("[data-action]")</code> y atributos <code>dataset</code> para identificar la acción y fila.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Registra un solo listener en el contenedor lista. 2) Busca con <code>closest()</code> el botón pulsado (ignorando clics fuera de botones). 3) Lee <code>dataset</code> y ejecuta la acción correspondiente.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Añade un nuevo ítem dinámicamente y comprueba que sus botones funcionan sin registrar listeners adicionales; la lógica está en el <code>&lt;script&gt;</code> de este archivo HTML.</p>
         </details>
     </section>
 </body>

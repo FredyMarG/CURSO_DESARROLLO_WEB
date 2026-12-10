@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - EJERCICIO: USO DE COOKIES (CONSENTIMIENTO)
+ * JAVASCRIPT (AVANZADO) - EJERCICIO: USO DE COOKIES (CONSENTIMIENTO)
  * ARCHIVO: main.js
  * Gestiona creación, lectura, expiración UTC y UI del modal de cookies.
  * Documentación pedagógica LÍNEA POR LÍNEA en español.
@@ -38,9 +38,9 @@ const crearCookie = (name, dias) => {
 
     // Guardamos copia espejo en localStorage por si se ejecuta desde archivo local (file://)
     try {
-        // Declara la constante [clave, valor] con su valor inicial para utilizarla en este bloque lógico.
+        // Normaliza el texto en [clave, valor] mediante name.split("=").
         const [clave, valor] = name.split("=");
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Evalúa la condición (dias <= 0) localStorage.removeItem(`cookie_demo_${cl…) para decidir la rama de ejecución.
         if (dias <= 0) localStorage.removeItem(`cookie_demo_${clave}`);
         else localStorage.setItem(`cookie_demo_${clave}`, valor);
     } catch (_) {
@@ -69,10 +69,10 @@ const obtenerCookie = (cookieName) => {
 
     // Respaldo para entornos file:// donde algunos navegadores no persisten document.cookie
     try {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna localStorage.getItem(`cookie_demo_${cookieName}`) como salida de la función actual.
         return localStorage.getItem(`cookie_demo_${cookieName}`);
     } catch (_) {
-        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+        // Retorna null como salida de la función actual.
         return null;
     }
 };
@@ -171,7 +171,7 @@ btnReopenModal.addEventListener("click", () => {
 // Elimina la cookie asignando expiración en el pasado/0 y vuelve a abrir el modal
 btnClearCookie.addEventListener("click", () => {
     document.cookie = "acceptedCookies=; max-age=0; path=/; SameSite=Lax";
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Uso de Cookies.
     try { localStorage.removeItem("cookie_demo_acceptedCookies"); } catch (_) {}
     actualizarEstadoUI();
     abrirModal();

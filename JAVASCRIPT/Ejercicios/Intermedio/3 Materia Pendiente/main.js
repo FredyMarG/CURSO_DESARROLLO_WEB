@@ -6,7 +6,7 @@ const materia = document.getElementById("materia"); // Materia adeudada.
 const solucion = document.getElementById("solucion"); // Panel de respuesta.
 const respuesta = document.getElementById("respuesta"); // Mensaje accesible.
 
-// Función validarCampos(sin parámetros): ejecuta esta operación dentro de main.js.
+// Función validarCampos (sin parámetros): encapsula esta lógica de 3 Materia Pendiente.
 function validarCampos() {
     const valor = nombre.value.trim(); // Elimina espacios exteriores.
     if (valor.length < 5 || valor.length > 40 || !/^\p{L}[\p{L}\p{M} .'’-]*$/u.test(valor)) return "Escribe un nombre válido de 5 a 40 caracteres."; // Valida formato, no identidad.

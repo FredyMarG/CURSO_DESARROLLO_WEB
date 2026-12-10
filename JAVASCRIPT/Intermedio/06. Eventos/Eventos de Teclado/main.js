@@ -16,15 +16,15 @@ keyInput.addEventListener("keydown", (e) => {
     valKey.textContent = e.key === " " ? "Space" : e.key; // Actualiza contenido en el DOM
     valCode.textContent = e.code; // Actualiza contenido en el DOM
 
-    // Declara la constante mods con su valor inicial para utilizarla en este bloque lógico.
+    // Constante mods: inicializa el arreglo de elementos ([]).
     const mods = [];
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (e.ctrlKey) mods.push("Ctrl") para decidir la rama de ejecución.
     if (e.ctrlKey) mods.push("Ctrl");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (e.shiftKey) mods.push("Shift") para decidir la rama de ejecución.
     if (e.shiftKey) mods.push("Shift");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (e.altKey) mods.push("Alt") para decidir la rama de ejecución.
     if (e.altKey) mods.push("Alt");
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Evalúa la condición (e.metaKey) mods.push("Meta") para decidir la rama de ejecución.
     if (e.metaKey) mods.push("Meta");
     valMods.textContent = mods.length ? mods.join(" + ") : "Ninguno"; // Actualiza contenido en el DOM
 

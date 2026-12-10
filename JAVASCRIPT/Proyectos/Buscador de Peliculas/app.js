@@ -34,7 +34,7 @@ const tabButtons = document.querySelectorAll(".cine-tab");
 
 // Claves de persistencia en localStorage
 const LS_FAV = "cinesearch_favorites_v1";
-// Declara la constante LS_WATCH con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa LS_WATCH con el valor "cinesearch_watchlist_v1" (referencia inmutable) en Buscador de Peliculas.
 const LS_WATCH = "cinesearch_watchlist_v1";
 
 // Caché en memoria para evitar llamadas repetidas a la API
@@ -42,12 +42,12 @@ const searchCache = new Map();
 // Instancia Map en la constante detailCache para gestionar su ciclo de vida o datos.
 const detailCache = new Map();
 
-// Declara la variable debounceTimer con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa debounceTimer con el valor null (estado reasignable) en Buscador de Peliculas.
 let debounceTimer = null;
-// Declara la variable activeController con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa activeController con el valor null (estado reasignable) en Buscador de Peliculas.
 let activeController = null;
 let currentView = "explore"; // "explore" | "favorites" | "watchlist"
-// Declara la variable currentResults con su valor inicial para utilizarla en este bloque lógico.
+// Variable currentResults: inicializa el arreglo de elementos ([]).
 let currentResults = [];
 
 // Catálogo demo offline (respaldo automático si no hay conexión o al iniciar)
@@ -114,13 +114,13 @@ const DEMO_CATALOG = [
   }
 ];
 
-// Función generarPosterSVG(titulo, anio, tipo): ejecuta esta operación dentro de app.js.
+// Función generarPosterSVG (recibiendo (titulo, anio, tipo)): encapsula esta lógica de Buscador de Peliculas.
 function generarPosterSVG(titulo, anio, tipo) {
-  // Declara la constante safeTitle con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a safeTitle el resultado de String(titulo).slice(0, 26).replace(/[<>&"]/g, "… para su uso en Buscador de Peliculas.
   const safeTitle = String(titulo).slice(0, 26).replace(/[<>&"]/g, "");
-  // Declara la constante badge con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a badge el resultado de tipo === "series" ? "SERIE" : "PELÍCULA" para su uso en Buscador de Peliculas.
   const badge = tipo === "series" ? "SERIE" : "PELÍCULA";
-  // Declara la constante svg con su valor inicial para utilizarla en este bloque lógico.
+  // Inicializa svg con el valor `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420"> (referencia inmutable) en Buscador de Peliculas.
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
     <rect width="300" height="420" fill="url(#g)"/>
@@ -129,27 +129,27 @@ function generarPosterSVG(titulo, anio, tipo) {
     <text x="34" y="210" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${safeTitle}</text>
     <text x="34" y="376" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12">CineSearch Offline Poster</text>
   </svg>`;
-  // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+  // Retorna `data:image/svg+xml;utf8,${encodeURIComponent(svg)}` como salida de la función actual.
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 // 2. PERSISTENCIA DE FAVORITAS Y WATCHLIST
 function readList(key) {
-  // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
   try {
     // Recupera datos persistidos en localStorage para inicializar parsed.
     const parsed = JSON.parse(localStorage.getItem(key) || "[]");
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna Array.isArray(parsed) ? parsed : [] como salida de la función actual.
     return Array.isArray(parsed) ? parsed : [];
   } catch {
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Retorna [] como salida de la función actual.
     return [];
   }
 }
 
-// Función saveList(key, items): ejecuta esta operación dentro de app.js.
+// Función saveList (recibiendo (key, items)): encapsula esta lógica de Buscador de Peliculas.
 function saveList(key, items) {
-  // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
   try {
     // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem(key, JSON.stringify(items));
@@ -158,21 +158,21 @@ function saveList(key, items) {
   }
 }
 
-// Función syncCounters(sin parámetros): ejecuta esta operación dentro de app.js.
+// Función syncCounters (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
 function syncCounters() {
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Evalúa la condición (favCountEl) favCountEl.textContent = String(readList…) para decidir la rama de ejecución.
   if (favCountEl) favCountEl.textContent = String(readList(LS_FAV).length);
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Evalúa la condición (watchCountEl) watchCountEl.textContent = String(read…) para decidir la rama de ejecución.
   if (watchCountEl) watchCountEl.textContent = String(readList(LS_WATCH).length);
 }
 
-// Función toggleItemInList(key, movie): ejecuta esta operación dentro de app.js.
+// Función toggleItemInList (recibiendo (key, movie)): encapsula esta lógica de Buscador de Peliculas.
 function toggleItemInList(key, movie) {
-  // Declara la constante list con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a list el resultado de readList(key) para su uso en Buscador de Peliculas.
   const list = readList(key);
-  // Declara la constante idx con su valor inicial para utilizarla en este bloque lógico.
+  // Constante idx: almacena la función flecha que procesa esta acción en Buscador de Peliculas.
   const idx = list.findIndex((item) => item.imdbID === movie.imdbID);
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Evalúa la condición (idx >= 0) list.splice(idx, 1) para decidir la rama de ejecución.
   if (idx >= 0) list.splice(idx, 1);
   else list.push(movie);
   saveList(key, list);
@@ -182,7 +182,7 @@ function toggleItemInList(key, movie) {
 // 3. SKELETONS Y RENDERIZADO SEGURO
 function renderSkeletons(count = 4) {
   gridPeliculas.innerHTML = "";
-  // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
+  // Recorre la secuencia (let i = 0; i < count; i++) aplicando la lógica por iteración.
   for (let i = 0; i < count; i++) {
     // Crea dinámicamente un elemento DOM en sk para insertarlo sin inyectar HTML inseguro.
     const sk = document.createElement("div");
@@ -192,33 +192,33 @@ function renderSkeletons(count = 4) {
   }
 }
 
-// Función getFilteredList(items): ejecuta esta operación dentro de app.js.
+// Función getFilteredList (recibiendo (items)): encapsula esta lógica de Buscador de Peliculas.
 function getFilteredList(items) {
-  // Declara la constante typeFilter con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a typeFilter el resultado de filtroTipo ? filtroTipo.value : "all" para su uso en Buscador de Peliculas.
   const typeFilter = filtroTipo ? filtroTipo.value : "all";
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Comprueba la igualdad estricta (typeFilter === "all") evitando coerciones implícitas.
   if (typeFilter === "all") return items;
-  // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+  // Retorna items.filter((m) => (m.Type || "movie") === typeFilt… como salida de la función actual.
   return items.filter((m) => (m.Type || "movie") === typeFilter);
 }
 
-// Función renderActiveView(sin parámetros): ejecuta esta operación dentro de app.js.
+// Función renderActiveView (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
 function renderActiveView() {
-  // Declara la variable source con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a source el resultado de currentResults para su uso en Buscador de Peliculas.
   let source = currentResults;
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Comprueba la igualdad estricta (currentView === "favorites") source = readList(L) evitando coerciones implícitas.
   if (currentView === "favorites") source = readList(LS_FAV);
   else if (currentView === "watchlist") source = readList(LS_WATCH);
 
-  // Declara la constante filtered con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a filtered el resultado de getFilteredList(source) para su uso en Buscador de Peliculas.
   const filtered = getFilteredList(source);
   renderizarPeliculas(filtered);
 }
 
-// Función renderizarPeliculas(peliculas): ejecuta esta operación dentro de app.js.
+// Función renderizarPeliculas (recibiendo (peliculas)): encapsula esta lógica de Buscador de Peliculas.
 function renderizarPeliculas(peliculas) {
   gridPeliculas.innerHTML = "";
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Valida la ausencia o falsedad de peliculas.length para cortar el flujo de forma segura.
   if (!peliculas.length) {
     // Crea dinámicamente un elemento DOM en msg para insertarlo sin inyectar HTML inseguro.
     const msg = document.createElement("p");
@@ -228,7 +228,7 @@ function renderizarPeliculas(peliculas) {
       ? "No hay títulos que coincidan con tu filtro."
       : "Aún no tienes títulos guardados en esta lista.";
     gridPeliculas.appendChild(msg);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
     return;
   }
 
@@ -242,9 +242,9 @@ function renderizarPeliculas(peliculas) {
     const tarjeta = document.createElement("article");
     tarjeta.className = "card-pelicula";
 
-    // Declara la constante fallbackSvg con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a fallbackSvg el resultado de generarPosterSVG(pelicula.Title, pelicula.Year, … para su uso en Buscador de Peliculas.
     const fallbackSvg = generarPosterSVG(pelicula.Title, pelicula.Year, pelicula.Type);
-    // Declara la constante urlPoster con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a urlPoster el resultado de pelicula.Poster && pelicula.Poster !== "N/A" ? p… para su uso en Buscador de Peliculas.
     const urlPoster = pelicula.Poster && pelicula.Poster !== "N/A" ? pelicula.Poster : fallbackSvg;
 
     // Crea dinámicamente un elemento DOM en img para insertarlo sin inyectar HTML inseguro.
@@ -313,13 +313,13 @@ function omdbUrl(params, apiKey) {
   // Instancia URL en la constante url para gestionar su ciclo de vida o datos.
   const url = new URL("https://www.omdbapi.com/");
   url.search = new URLSearchParams({ ...params, apikey: apiKey });
-  // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+  // Retorna url como salida de la función actual.
   return url;
 }
 
-// Función mostrarCatalogoLocal(key): ejecuta esta operación dentro de app.js.
+// Función mostrarCatalogoLocal (recibiendo (key)): encapsula esta lógica de Buscador de Peliculas.
 function mostrarCatalogoLocal(key) {
-  // Declara la constante locales con su valor inicial para utilizarla en este bloque lógico.
+  // Constante locales: almacena la función flecha que procesa esta acción en Buscador de Peliculas.
   const locales = DEMO_CATALOG.filter(item => item.Title.toLowerCase().includes(key));
   currentResults = locales.length ? locales : DEMO_CATALOG;
   // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
@@ -329,26 +329,26 @@ function mostrarCatalogoLocal(key) {
   renderActiveView();
 }
 
-// Función asíncrona buscarPeliculas(consulta): ejecuta esta operación dentro de app.js.
+// Función asíncrona buscarPeliculas (recibiendo (consulta)): encapsula esta lógica de Buscador de Peliculas.
 async function buscarPeliculas(consulta) {
-  // Declara la constante key con su valor inicial para utilizarla en este bloque lógico.
+  // Normaliza el texto en key mediante consulta.toLowerCase().
   const key = consulta.toLowerCase();
-  // Declara la constante apiKey con su valor inicial para utilizarla en este bloque lógico.
+  // Normaliza el texto en apiKey mediante apiKeyInput.value.trim().
   const apiKey = apiKeyInput.value.trim();
   activeController?.abort();
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Valida la ausencia o falsedad de apiKey para cortar el flujo de forma segura.
   if (!apiKey) {
     mostrarCatalogoLocal(key);
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
     return;
   }
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Evalúa la condición (searchCache.has(key) para decidir la rama de ejecución.
   if (searchCache.has(key)) {
     currentResults = searchCache.get(key);
     // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     estadoBusqueda.textContent = `⚡ Resultados cargados desde caché (${currentResults.length}).`;
     renderActiveView();
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
     return;
   }
 
@@ -358,17 +358,17 @@ async function buscarPeliculas(consulta) {
   // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
   estadoBusqueda.textContent = `Buscando "${consulta}"...`;
 
-  // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
   try {
     // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en respuesta.
     const respuesta = await fetch(
       omdbUrl({ s: consulta }, apiKey),
       { signal: activeController.signal }
     );
-    // Declara la constante datos con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a datos el resultado de await respuesta.json() para su uso en Buscador de Peliculas.
     const datos = await respuesta.json();
 
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (respuesta.ok && datos.Response === "True" && Arr) evitando coerciones implícitas.
     if (respuesta.ok && datos.Response === "True" && Array.isArray(datos.Search)) {
       searchCache.set(key, datos.Search);
       currentResults = datos.Search;
@@ -376,11 +376,11 @@ async function buscarPeliculas(consulta) {
       estadoBusqueda.textContent = `✅ ${datos.Search.length} resultados en vivo desde OMDb.`;
       renderActiveView();
     } else {
-      // Lanza un error explícito para señalar una condición inválida al bloque llamador.
+      // Propaga el error (new Error(datos.Error || "Sin resultados en A) para que lo capture el bloque try/catch superior.
       throw new Error(datos.Error || "Sin resultados en API");
     }
   } catch (error) {
-    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+    // Comprueba la igualdad estricta (error.name === "AbortError") evitando coerciones implícitas.
     if (error.name === "AbortError") return;
     mostrarCatalogoLocal(key);
   }
@@ -388,20 +388,20 @@ async function buscarPeliculas(consulta) {
 
 // 5. DETALLES EN <dialog> CON CACHÉ Y RESPALDO LOCAL
 async function verDetalles(imdbID) {
-  // Declara la variable pelicula con su valor inicial para utilizarla en este bloque lógico.
+  // Calcula pelicula transformando o filtrando la colección mediante find().
   let pelicula = detailCache.get(imdbID) || DEMO_CATALOG.find((m) => m.imdbID === imdbID);
-  // Declara la constante apiKey con su valor inicial para utilizarla en este bloque lógico.
+  // Normaliza el texto en apiKey mediante apiKeyInput.value.trim().
   const apiKey = apiKeyInput.value.trim();
 
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Evalúa la condición (apiKey && (!pelicula || !pelicula.Plot) para decidir la rama de ejecución.
   if (apiKey && (!pelicula || !pelicula.Plot)) {
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
     try {
       // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
       const res = await fetch(omdbUrl({ i: imdbID, plot: "full" }, apiKey));
-      // Declara la constante data con su valor inicial para utilizarla en este bloque lógico.
+      // Asigna a data el resultado de await res.json() para su uso en Buscador de Peliculas.
       const data = await res.json();
-      // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+      // Comprueba la igualdad estricta (res.ok && data.Response === "True") evitando coerciones implícitas.
       if (res.ok && data.Response === "True") {
         pelicula = data;
         detailCache.set(imdbID, data);
@@ -411,11 +411,11 @@ async function verDetalles(imdbID) {
     }
   }
 
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Valida la ausencia o falsedad de pelicula para cortar el flujo de forma segura.
   if (!pelicula) {
     modalContenido.innerHTML = "<h2>⚠️ Detalle no disponible</h2><p>Se necesita una clave de OMDb y conexión para consultar la ficha completa.</p>";
     modal.showModal();
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
     return;
   }
 
@@ -448,16 +448,16 @@ async function verDetalles(imdbID) {
 // 6. EVENTOS Y ARRANQUE INICIAL
 buscadorInput.addEventListener("input", (evento) => {
   clearTimeout(debounceTimer);
-  // Declara la constante busqueda con su valor inicial para utilizarla en este bloque lógico.
+  // Normaliza el texto en busqueda mediante evento.target.value.trim().
   const busqueda = evento.target.value.trim();
 
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Evalúa la condición (busqueda.length < 3) para decidir la rama de ejecución.
   if (busqueda.length < 3) {
     currentResults = DEMO_CATALOG;
     // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     estadoBusqueda.textContent = "Mostrando catálogo destacado (escribe 3+ letras para buscar).";
     renderActiveView();
-    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
     return;
   }
 
@@ -470,16 +470,16 @@ buscadorInput.addEventListener("input", (evento) => {
 
 // Registra el manejador del evento "click" sobre contenedorSugerencias para responder a la interacción sin bloquear el hilo.
 contenedorSugerencias.addEventListener("click", (evento) => {
-  // Declara la constante boton con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a boton el resultado de evento.target.closest(".btn-sugerencia") para su uso en Buscador de Peliculas.
   const boton = evento.target.closest(".btn-sugerencia");
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Valida la ausencia o falsedad de boton para cortar el flujo de forma segura.
   if (!boton) return;
-  // Declara la constante peliculaSugerida con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a peliculaSugerida el resultado de boton.dataset.pelicula para su uso en Buscador de Peliculas.
   const peliculaSugerida = boton.dataset.pelicula;
   clearTimeout(debounceTimer);
   buscadorInput.value = peliculaSugerida;
   contenedorSugerencias.querySelectorAll(".btn-sugerencia").forEach((btn) => {
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.toggle("activo", btn === boton) sobre btn para actualizar su estado visual en el DOM.
     btn.classList.toggle("activo", btn === boton);
   });
   currentView = "explore";
@@ -489,11 +489,11 @@ contenedorSugerencias.addEventListener("click", (evento) => {
 
 // Registra el manejador del evento "click" sobre gridPeliculas para responder a la interacción sin bloquear el hilo.
 gridPeliculas.addEventListener("click", (evento) => {
-  // Declara la constante btn con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a btn el resultado de evento.target.closest("button[data-action]") para su uso en Buscador de Peliculas.
   const btn = evento.target.closest("button[data-action]");
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
   if (!btn) return;
-  // Declara la constante id con su valor inicial para utilizarla en este bloque lógico.
+  // Asigna a id el resultado de btn.dataset.id para su uso en Buscador de Peliculas.
   const id = btn.dataset.id;
   const movie =
     currentResults.find((m) => m.imdbID === id) ||
@@ -501,7 +501,7 @@ gridPeliculas.addEventListener("click", (evento) => {
     readList(LS_WATCH).find((m) => m.imdbID === id) ||
     DEMO_CATALOG.find((m) => m.imdbID === id);
 
-  // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+  // Comprueba la igualdad estricta (btn.dataset.action === "detail") verDetalles(id) evitando coerciones implícitas.
   if (btn.dataset.action === "detail") verDetalles(id);
   else if (btn.dataset.action === "fav" && movie) {
     toggleItemInList(LS_FAV, movie);
@@ -512,12 +512,12 @@ gridPeliculas.addEventListener("click", (evento) => {
   }
 });
 
-// Función updateTabUI(sin parámetros): ejecuta esta operación dentro de app.js.
+// Función updateTabUI (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
 function updateTabUI() {
   tabButtons.forEach((tab) => {
-    // Declara la constante active con su valor inicial para utilizarla en este bloque lógico.
+    // Asigna a active el resultado de tab.dataset.view === currentView para su uso en Buscador de Peliculas.
     const active = tab.dataset.view === currentView;
-    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
+    // Aplica classList.toggle("is-active", active) sobre tab para actualizar su estado visual en el DOM.
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
   });
@@ -532,7 +532,7 @@ tabButtons.forEach((tab) => {
   });
 });
 
-// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+// Evalúa la condición (filtroTipo) para decidir la rama de ejecución.
 if (filtroTipo) {
   // Registra el manejador del evento "change" sobre filtroTipo para responder a la interacción sin bloquear el hilo.
   filtroTipo.addEventListener("change", renderActiveView);

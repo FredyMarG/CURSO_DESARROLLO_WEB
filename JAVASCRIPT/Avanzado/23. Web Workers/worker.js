@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: WEB WORKERS API
+ * JAVASCRIPT (AVANZADO) - MÓDULO: WEB WORKERS API
  * ARCHIVO: worker.js (Hilo Secundario Dedicado)
  * Ejecuta cálculos intensivos en segundo plano sin bloquear la interfaz
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%

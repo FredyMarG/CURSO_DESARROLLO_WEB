@@ -25,7 +25,7 @@ document.querySelectorAll("[data-op]").forEach((btn) => {
         const previo = valor; // Declara e inicializa variable local
         let expresion = ""; // Declara e inicializa variable local
 
-        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
+        // Comprueba la igualdad estricta (op === "add") evitando coerciones implícitas.
         if (op === "add") { valor += 5; expresion = `${previo} += 5`; }
         else if (op === "sub") { valor -= 3; expresion = `${previo} -= 3`; }
         else if (op === "mul") { valor *= 2; expresion = `${previo} *= 2`; }

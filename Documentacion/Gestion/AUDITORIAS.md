@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-CIERRE-PEDAGOGICO-CALIDAD-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `de98c821ac0ddcc98cf3dbac466bf99b4e3993a3`.
+
+- **133 archivos `.js` propios:** Sustituidos `1 849` comentarios genéricos por explicaciones basadas en la expresión real y el dominio del módulo/ejercicio (verificando equivalencia de tokens JS) y depurados comentarios obsoletos de sonidos de interfaz y etiquetas `Master`/`Mid`/`Junior`.
+- **31 ejercicios independientes:** Individualizados los `4` niveles de `<details>` para cada uno de los `31` ejercicios (problema concreto, APIs reales, algoritmo y casos de prueba) y corregidas las `3` referencias inexistentes a `main.js` en `18`, `21` y `22`.
+- **Guías, presentaciones, evaluaciones, laboratorios y proyectos:** Ampliadas las `5` guías breves (`APIS MODERNAS Y SEGURIDAD.md`, `FOR.md`, `OBJETOS Y DESESTRUCTURACION.md`, `MODULOS ES Y ESTADO.md`, `TEMPORIZADORES.md`) con ejemplos ejecutables, casos límite, errores frecuentes y referencias MDN; regenerado `JAVASCRIPT/Documentacion/docs-data.js` (`70` guías). Verificadas `57/57` presentaciones (`11`–`14` diapositivas, autoevaluación y `#labEditor`), `3/3` evaluaciones (`18` + `22` + `17` = `57` preguntas), `6/6` laboratorios (`4` niveles de ayuda) y `16/16` proyectos (`rubrica.json` + `documentacion/`).
+- **Validaciones:** `87/87` pruebas unitarias Node, `browser-smoke.cjs --js` y `--compatibility` (`107` OK, `0` fallos), y validadores estáticos de sintaxis, enlaces, catálogo y contrato aprobados tras la edición final.
+
 ## JS-CONSOLIDACION-INTEGRAL-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

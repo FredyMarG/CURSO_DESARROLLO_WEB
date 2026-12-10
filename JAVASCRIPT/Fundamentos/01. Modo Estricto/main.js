@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * 🛡️ JAVASCRIPT MASTER LEVEL: LABORATORIO PRÁCTICO DE MODO ESTRICTO ("use strict")
+ * 🛡️ JAVASCRIPT (FUNDAMENTOS): LABORATORIO PRÁCTICO DE MODO ESTRICTO ("use strict")
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía práctica ejecutable, comentada línea por línea al 100%
@@ -59,7 +59,7 @@ imprimirSeparador(2, "PREVENCIÓN DE VARIABLES GLOBALES ACCIDENTALES");
 // Si cometes un error tipográfico, tu código crea un bug fantasma muy difícil de encontrar.
 // En Modo Estricto, esto es un error fatal de referencia: ReferenceError.
 
-// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Modo estricto ("use strict").
 try {
     // Intentamos asignar un valor a una variable que NUNCA fue declarada previamente
     nombreUsuarioNoDeclarado = "Carlos Alberto";
@@ -107,7 +107,7 @@ Object.defineProperty(usuario, "id", {
     configurable: false
 });
 
-// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Modo estricto ("use strict").
 try {
     // Intentamos reasignar una propiedad protegida contra escritura
     usuario.id = 999;
@@ -130,7 +130,7 @@ const configuracionServidor = {
 // Congelamos el objeto para volver todas sus propiedades de solo lectura e impedir extensiones
 Object.freeze(configuracionServidor);
 
-// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Modo estricto ("use strict").
 try {
     // Intentamos alterar el puerto del servidor protegido
     configuracionServidor.puerto = 3000;
@@ -164,7 +164,7 @@ let tokenSesion = "token_temporal_12345";
 // La siguiente línea comentada provocaría un SyntaxError directo al parsear el script:
 // delete tokenSesion; // ❌ SyntaxError: Delete of an unqualified identifier in strict mode.
 
-// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Modo estricto ("use strict").
 try {
     // Intentamos borrar una propiedad nativa no configurable de JavaScript (Object.prototype)
     // En Sloppy Mode: retornaría 'false' silenciosamente.
@@ -231,7 +231,7 @@ imprimirSeparador(6, "DESVINCULACIÓN DE 'arguments' Y OPTIMIZACIÓN V8");
 // Esto impedía que el motor de JavaScript (V8) realizara optimizaciones rápidas de compilación.
 // En Modo Estricto, 'arguments' conserva una foto inmutable de los valores de entrada originales.
 
-// Función calcularOptimizacionArgs(parametroBase): ejecuta esta operación dentro de main.js.
+// Función calcularOptimizacionArgs (recibiendo (parametroBase)): encapsula esta lógica de Modo estricto ("use strict").
 function calcularOptimizacionArgs(parametroBase) {
     // Reasignamos el valor del parámetro dentro del cuerpo de la función
     parametroBase = 999;
@@ -264,12 +264,12 @@ imprimirSeparador(7, "AISLAMIENTO ESTRICTO DE eval()");
 // Esto "rompía" el ámbito léxico, impidiendo que el motor optimizara el código en tiempo de compilación.
 // En Modo Estricto, eval() crea un ámbito sandbox independiente; sus variables no escapan.
 
-// Función probarAislamientoEval(sin parámetros): ejecuta esta operación dentro de main.js.
+// Función probarAislamientoEval (sin parámetros): encapsula esta lógica de Modo estricto ("use strict").
 function probarAislamientoEval() {
     // Ejecutamos código dinámico dentro de eval en modo estricto
     eval("var variableSecretaEval = 'Dato interno de prueba';");
 
-    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Modo estricto ("use strict").
     try {
         // Intentamos acceder a la variable declarada dentro del eval
         console.log(variableSecretaEval);
@@ -302,7 +302,7 @@ imprimirSeparador(8, "PROTECCIÓN DE PALABRAS RESERVADAS (ES6+) Y OCTALES");
 
 // ✅ Forma moderna y correcta en ES6+:
 const esPrivado = true;
-// Declara la constante nombreInterfaz con su valor inicial para utilizarla en este bloque lógico.
+// Inicializa nombreInterfaz con el valor "Ethernet" (referencia inmutable) en Modo estricto ("use strict").
 const nombreInterfaz = "Ethernet";
 
 // Si realmente necesitamos un valor octal, usamos el prefijo '0o' introducido en ES6:
@@ -357,7 +357,7 @@ class GestorSeguridad {
 
     // Método que demuestra el comportamiento estricto automático
     probarComportamiento() {
-        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
+        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Modo estricto ("use strict").
         try {
             // Intentamos asignar una variable sin declarar dentro de la clase
             fugaDeVariable = "Esto fallará sin necesidad de 'use strict' explícito";
@@ -384,7 +384,7 @@ imprimirSeparador(11, "CASO DE ESTUDIO REAL: REFACTORIZACIÓN PROFESIONAL");
 // con parámetros duplicados, palabras reservadas y números octales obsoletos.
 // Aquí se presenta su versión limpia, robusta y 100% compliant con Modo Estricto:
 
-// Función procesarPedidoProfesional(idPedido, precioBase, unidadesCompradas, tipoEnvio): ejecuta esta operación dentro de main.js.
+// Función procesarPedidoProfesional (recibiendo (idPedido, precioBase, unidadesCompradas, tipoEnvio)): encapsula esta lógica de Modo estricto ("use strict").
 function procesarPedidoProfesional(idPedido, precioBase, unidadesCompradas, tipoEnvio) {
     // 1. Declaración con 'const' para asegurar inmutabilidad de la tasa de impuesto
     const porcentajeIva = 0.19;

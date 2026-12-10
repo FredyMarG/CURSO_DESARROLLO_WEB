@@ -24,7 +24,7 @@
     <main class="contenedor-app">
         <!-- Encabezado estándar de los ejercicios -->
         <header class="encabezado">
-            <span class="badge-modulo">JAVASCRIPT MASTER LEVEL</span>
+            <span class="badge-modulo">JavaScript (Avanzado)</span>
             <h1>31. 🎨 Web Paint — Pizarra Canvas 2D</h1>
             <p>Dibuja en tiempo real sobre HTML5 Canvas con selector de color, grosor, borrador, historial Deshacer y descarga en PNG</p>
         </header>
@@ -89,19 +89,19 @@
         <h2>Ayudas progresivas (31. Web Paint)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Identifica primero los datos de entrada, las condiciones límite y el resultado esperado de <strong>31. Web Paint</strong> antes de escribir código.</p>
+            <p>Implementa un lienzo de dibujo interactivo que trace líneas continuas siguiendo el puntero con color y grosor configurables.</p>
         </details>
         <details>
-            <summary>Pista 2 · Herramientas y sintaxis JavaScript</summary>
-            <p>Revisa los métodos nativos del tema aplicado (variables <code>const</code>/<code>let</code>, control de flujo, funciones, arreglos, DOM o APIs web según el nivel) evitando mutaciones innecesarias.</p>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Usa <code>HTMLCanvasElement.getContext("2d")</code>, eventos de ratón/puntero (<code>mousedown</code>, <code>mousemove</code>, <code>mouseup</code>), <code>beginPath()</code>, <code>moveTo()</code>, <code>lineTo()</code> y <code>stroke()</code>.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las entradas o el estado inicial. 2) Ejecuta la transformación o lógica principal en funciones pequeñas. 3) Actualiza la salida con <code>textContent</code> o consola y comprueba casos límite.</p>
+            <p>1) Calcula las coordenadas relativas al canvas con <code>getBoundingClientRect()</code>. 2) Inicia el trazo al presionar el botón. 3) Dibuja segmentos mientras se mueve y cierra el trazo al soltar.</p>
         </details>
         <details>
-            <summary>Pista 4 · Solución razonada y verificación</summary>
-            <p>Puedes contrastar tu implementación con el archivo <code>main.js</code> adjunto y comprobar en consola y navegador que los resultados coinciden sin errores en tiempo de ejecución.</p>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Traza líneas cambiando color (<code>#color</code>) y grosor (<code>#lw</code>), y comprueba que al soltar el puntero deja de dibujar; revisa <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JAVASCRIPT MASTER LEVEL - MÓDULO: EL OBJETO NAVIGATOR (BOM)
+ * JAVASCRIPT (INTERMEDIO) - MÓDULO: EL OBJETO NAVIGATOR (BOM)
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
@@ -41,12 +41,12 @@ const navigatorSimulado = {
     storage: {
         // Retorna una promesa simulada con uso y cuota total en bytes
         async estimate() {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna { usage: 2_450_000, quota: 2_147_483_648 } como salida de la función actual.
             return { usage: 2_450_000, quota: 2_147_483_648 };
         },
         // Solicita persistencia de datos simulada
         async persist() {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna true como salida de la función actual.
             return true;
         }
     },
@@ -57,7 +57,7 @@ const navigatorSimulado = {
     // Interfaz NavigatorUserMedia: acceso simulado a cámara y micrófono
     mediaDevices: {
         async getUserMedia(constraints) {
-            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
+            // Retorna { id: "stream-simulado-01", constraints, active: tru… como salida de la función actual.
             return { id: "stream-simulado-01", constraints, active: true };
         }
     }
@@ -166,11 +166,11 @@ imprimirTitulo(6, "NavigatorStorageUtils (ALMACENAMIENTO) Y NavigatorUserMedia (
 async function ejecutarDiagnosticoAsincrono() {
     // 1. Storage API: estimación de uso y cuota asignada al origen
     if (navRef.storage && navRef.storage.estimate) {
-        // Declara la constante { usage, quota } con su valor inicial para utilizarla en este bloque lógico.
+        // Asigna a { usage, quota } el resultado de await navRef.storage.estimate() para su uso en 08. Navigator.
         const { usage, quota } = await navRef.storage.estimate();
-        // Declara la constante usadoMB con su valor inicial para utilizarla en este bloque lógico.
+        // Calcula el valor numérico usadoMB a partir de (usage / (1024 * 1024)).toFixed(2).
         const usadoMB = (usage / (1024 * 1024)).toFixed(2);
-        // Declara la constante totalMB con su valor inicial para utilizarla en este bloque lógico.
+        // Calcula el valor numérico totalMB a partir de (quota / (1024 * 1024)).toFixed(2).
         const totalMB = (quota / (1024 * 1024)).toFixed(2);
         console.log(`💾 Espacio usado: ${usadoMB} MB de ${totalMB} MB disponibles.`);
     }
