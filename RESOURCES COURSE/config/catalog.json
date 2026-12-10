@@ -3338,5 +3338,2310 @@
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-01",
+    "title": "01. Variables, scope y tipos",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/VARIABLES.md",
+    "topics": [
+      "javascript",
+      "Variables, scope y tipos"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-02",
+    "title": "02. Operadores",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADORES.md",
+    "topics": [
+      "javascript",
+      "Operadores"
+    ],
+    "prerequisites": [
+      "js-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-03",
+    "title": "03. Concatenación",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONCATENACION.md",
+    "topics": [
+      "javascript",
+      "Concatenación"
+    ],
+    "prerequisites": [
+      "js-doc-01",
+      "js-doc-02"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-04",
+    "title": "04. Consola y depuración",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONSOLE.LOG.md",
+    "topics": [
+      "javascript",
+      "Consola y depuración"
+    ],
+    "prerequisites": [
+      "js-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-05",
+    "title": "05. Modo estricto",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/MODO ESTRICTO.md",
+    "topics": [
+      "javascript",
+      "Modo estricto"
+    ],
+    "prerequisites": [
+      "js-doc-01",
+      "js-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-06",
+    "title": "06. Condicionales",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONDICIONALES.md",
+    "topics": [
+      "javascript",
+      "Condicionales"
+    ],
+    "prerequisites": [
+      "js-doc-02"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-07",
+    "title": "07. Switch",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/SWITCH.md",
+    "topics": [
+      "javascript",
+      "Switch"
+    ],
+    "prerequisites": [
+      "js-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-08",
+    "title": "08. Operador ternario",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OPERADOR TERNARIO.md",
+    "topics": [
+      "javascript",
+      "Operador ternario"
+    ],
+    "prerequisites": [
+      "js-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-09",
+    "title": "09. Arrays",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/ARRAYS.md",
+    "topics": [
+      "javascript",
+      "Arrays"
+    ],
+    "prerequisites": [
+      "js-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-09-c1",
+    "title": "ARRAYS_METHODS",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/ARRAYS_METHODS.md",
+    "topics": [
+      "javascript",
+      "ARRAYS_METHODS"
+    ],
+    "prerequisites": [
+      "js-doc-09"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-10",
+    "title": "10. Bucles",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/BUCLES.md",
+    "topics": [
+      "javascript",
+      "Bucles"
+    ],
+    "prerequisites": [
+      "js-doc-06",
+      "js-doc-09"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-11",
+    "title": "11. For",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/FOR.md",
+    "topics": [
+      "javascript",
+      "For"
+    ],
+    "prerequisites": [
+      "js-doc-10"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-12",
+    "title": "12. Funciones",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES.md",
+    "topics": [
+      "javascript",
+      "Funciones"
+    ],
+    "prerequisites": [
+      "js-doc-01",
+      "js-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-13",
+    "title": "13. Funciones flecha",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/FUNCIONES FLECHA.md",
+    "topics": [
+      "javascript",
+      "Funciones flecha"
+    ],
+    "prerequisites": [
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-14",
+    "title": "14. Cadenas y métodos",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/METODOS DE CADENA.md",
+    "topics": [
+      "javascript",
+      "Cadenas y métodos"
+    ],
+    "prerequisites": [
+      "js-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-14-c1",
+    "title": "CADENAS",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/CADENAS.md",
+    "topics": [
+      "javascript",
+      "CADENAS"
+    ],
+    "prerequisites": [
+      "js-doc-14"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-15",
+    "title": "15. Objeto Math",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/MATH.md",
+    "topics": [
+      "javascript",
+      "Objeto Math"
+    ],
+    "prerequisites": [
+      "js-doc-02",
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-16",
+    "title": "16. Programación orientada a objetos",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/POO.md",
+    "topics": [
+      "javascript",
+      "Programación orientada a objetos"
+    ],
+    "prerequisites": [
+      "js-doc-09",
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-16-c1",
+    "title": "OBJETOS Y DESESTRUCTURACION",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/OBJETOS Y DESESTRUCTURACION.md",
+    "topics": [
+      "javascript",
+      "OBJETOS Y DESESTRUCTURACION"
+    ],
+    "prerequisites": [
+      "js-doc-16"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-17",
+    "title": "17. Herramientas DevTools",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA CONSOLA.md",
+    "topics": [
+      "javascript",
+      "Herramientas DevTools"
+    ],
+    "prerequisites": [
+      "js-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-17-c1",
+    "title": "PESTAÑA ELEMENTS",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA ELEMENTS.md",
+    "topics": [
+      "javascript",
+      "PESTAÑA ELEMENTS"
+    ],
+    "prerequisites": [
+      "js-doc-17"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-17-c2",
+    "title": "PESTAÑA SOURCES",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA SOURCES.md",
+    "topics": [
+      "javascript",
+      "PESTAÑA SOURCES"
+    ],
+    "prerequisites": [
+      "js-doc-17"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-17-c3",
+    "title": "PESTAÑA NETWORK",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA NETWORK.md",
+    "topics": [
+      "javascript",
+      "PESTAÑA NETWORK"
+    ],
+    "prerequisites": [
+      "js-doc-17"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-17-c4",
+    "title": "PESTAÑA TIMELINE",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA TIMELINE.md",
+    "topics": [
+      "javascript",
+      "PESTAÑA TIMELINE"
+    ],
+    "prerequisites": [
+      "js-doc-17"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-17-c5",
+    "title": "PESTAÑA APPLICATION",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA APPLICATION.md",
+    "topics": [
+      "javascript",
+      "PESTAÑA APPLICATION"
+    ],
+    "prerequisites": [
+      "js-doc-17"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-18",
+    "title": "18. DOM",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/DOM.md",
+    "topics": [
+      "javascript",
+      "DOM"
+    ],
+    "prerequisites": [
+      "js-doc-03",
+      "js-doc-12",
+      "js-doc-16"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-19",
+    "title": "19. Eventos",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/EVENTOS.md",
+    "topics": [
+      "javascript",
+      "Eventos"
+    ],
+    "prerequisites": [
+      "js-doc-18"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-20",
+    "title": "20. Prototipos",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/PROTOTIPOS.md",
+    "topics": [
+      "javascript",
+      "Prototipos"
+    ],
+    "prerequisites": [
+      "js-doc-16"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-21",
+    "title": "21. Objeto Date",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO DATE.md",
+    "topics": [
+      "javascript",
+      "Objeto Date"
+    ],
+    "prerequisites": [
+      "js-doc-12",
+      "js-doc-16"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-22",
+    "title": "22. Try/catch y errores",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/TRY-CATCH.md",
+    "topics": [
+      "javascript",
+      "Try/catch y errores"
+    ],
+    "prerequisites": [
+      "js-doc-06",
+      "js-doc-12"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-22-c1",
+    "title": "EXCEPCIONES",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/EXCEPCIONES.md",
+    "topics": [
+      "javascript",
+      "EXCEPCIONES"
+    ],
+    "prerequisites": [
+      "js-doc-22"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-22-c2",
+    "title": "CONTROL DE FLUJO",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/CONTROL DE FLUJO.md",
+    "topics": [
+      "javascript",
+      "CONTROL DE FLUJO"
+    ],
+    "prerequisites": [
+      "js-doc-22"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-23",
+    "title": "23. Expresiones regulares",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/EXPRESIONES REGULARES.md",
+    "topics": [
+      "javascript",
+      "Expresiones regulares"
+    ],
+    "prerequisites": [
+      "js-doc-14"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-24",
+    "title": "24. Window",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/WINDOW.md",
+    "topics": [
+      "javascript",
+      "Window"
+    ],
+    "prerequisites": [
+      "js-doc-18"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-25",
+    "title": "25. Location",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/LOCATION.md",
+    "topics": [
+      "javascript",
+      "Location"
+    ],
+    "prerequisites": [
+      "js-doc-24"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-26",
+    "title": "26. Screen y Scroll",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/SCREEN Y SCROLL.md",
+    "topics": [
+      "javascript",
+      "Screen y Scroll"
+    ],
+    "prerequisites": [
+      "js-doc-24",
+      "js-doc-18"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-27",
+    "title": "27. Objeto Screen",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO SCREEN.md",
+    "topics": [
+      "javascript",
+      "Objeto Screen"
+    ],
+    "prerequisites": [
+      "js-doc-26"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-28",
+    "title": "28. Navigator",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO NAVIGATOR.md",
+    "topics": [
+      "javascript",
+      "Navigator"
+    ],
+    "prerequisites": [
+      "js-doc-24"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-29",
+    "title": "29. Objetos Barprop",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETOS BARPROP.md",
+    "topics": [
+      "javascript",
+      "Objetos Barprop"
+    ],
+    "prerequisites": [
+      "js-doc-24"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-30",
+    "title": "30. Resize y Move",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/RESIZE Y MOVE.md",
+    "topics": [
+      "javascript",
+      "Resize y Move"
+    ],
+    "prerequisites": [
+      "js-doc-24",
+      "js-doc-27"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-31",
+    "title": "31. Temporizadores",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/TEMPORIZADORES.md",
+    "topics": [
+      "javascript",
+      "Temporizadores"
+    ],
+    "prerequisites": [
+      "js-doc-12",
+      "js-doc-24"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-32",
+    "title": "32. Callbacks",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/CALLBACKS.md",
+    "topics": [
+      "javascript",
+      "Callbacks"
+    ],
+    "prerequisites": [
+      "js-doc-12",
+      "js-doc-19"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-33",
+    "title": "33. Promesas",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PROMESAS.md",
+    "topics": [
+      "javascript",
+      "Promesas"
+    ],
+    "prerequisites": [
+      "js-doc-32",
+      "js-doc-22"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-34",
+    "title": "34. Async y await",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/ASYNC Y AWAIT.md",
+    "topics": [
+      "javascript",
+      "Async y await"
+    ],
+    "prerequisites": [
+      "js-doc-33"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-35",
+    "title": "35. Datos estructurados (JSON)",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/DATOS ESTRUCTURADOS (JSON).md",
+    "topics": [
+      "javascript",
+      "Datos estructurados (JSON)"
+    ],
+    "prerequisites": [
+      "js-doc-09",
+      "js-doc-16"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-36",
+    "title": "36. Peticiones HTTP",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PETICIONES HTTP.md",
+    "topics": [
+      "javascript",
+      "Peticiones HTTP"
+    ],
+    "prerequisites": [
+      "js-doc-25",
+      "js-doc-35"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-37",
+    "title": "37. Fetch",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/FETCH.md",
+    "topics": [
+      "javascript",
+      "Fetch"
+    ],
+    "prerequisites": [
+      "js-doc-33",
+      "js-doc-34",
+      "js-doc-36"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-38",
+    "title": "38. Ajax (XMLHttpRequest)",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/AJAX.md",
+    "topics": [
+      "javascript",
+      "Ajax (XMLHttpRequest)"
+    ],
+    "prerequisites": [
+      "js-doc-36",
+      "js-doc-19"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-39",
+    "title": "39. Librería Axios",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/AXIOS.md",
+    "topics": [
+      "javascript",
+      "Librería Axios"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-40",
+    "title": "40. Código obsoleto",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/CODIGO OBSOLETO.md",
+    "topics": [
+      "javascript",
+      "Código obsoleto"
+    ],
+    "prerequisites": [
+      "js-doc-37",
+      "js-doc-38"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-40-c1",
+    "title": "MODULOS ES Y ESTADO",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS ES Y ESTADO.md",
+    "topics": [
+      "javascript",
+      "MODULOS ES Y ESTADO"
+    ],
+    "prerequisites": [
+      "js-doc-40"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-40-c2",
+    "title": "TESTING Y ARQUITECTURA",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING Y ARQUITECTURA.md",
+    "topics": [
+      "javascript",
+      "TESTING Y ARQUITECTURA"
+    ],
+    "prerequisites": [
+      "js-doc-40"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-41",
+    "title": "41. Memoización",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/MEMOIZATION.md",
+    "topics": [
+      "javascript",
+      "Memoización"
+    ],
+    "prerequisites": [
+      "js-doc-12",
+      "js-doc-16"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-42",
+    "title": "42. matchMedia",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/MATCHMEDIA.md",
+    "topics": [
+      "javascript",
+      "matchMedia"
+    ],
+    "prerequisites": [
+      "js-doc-19",
+      "js-doc-24"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-43",
+    "title": "43. Visibility Change",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/VISIBILITY CHANGE.md",
+    "topics": [
+      "javascript",
+      "Visibility Change"
+    ],
+    "prerequisites": [
+      "js-doc-19",
+      "js-doc-24"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-44",
+    "title": "44. Historial",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md",
+    "topics": [
+      "javascript",
+      "Historial"
+    ],
+    "prerequisites": [
+      "js-doc-25",
+      "js-doc-19"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-45",
+    "title": "45. Geolocalización",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACIÓN.md",
+    "topics": [
+      "javascript",
+      "Geolocalización"
+    ],
+    "prerequisites": [
+      "js-doc-28",
+      "js-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-46",
+    "title": "46. Drag & Drop",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/DRAG & DROP.md",
+    "topics": [
+      "javascript",
+      "Drag & Drop"
+    ],
+    "prerequisites": [
+      "js-doc-19",
+      "js-doc-18"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-47",
+    "title": "47. File Reader",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/FILE READER.md",
+    "topics": [
+      "javascript",
+      "File Reader"
+    ],
+    "prerequisites": [
+      "js-doc-46",
+      "js-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-48",
+    "title": "48. Canvas",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/CANVAS.md",
+    "topics": [
+      "javascript",
+      "Canvas"
+    ],
+    "prerequisites": [
+      "js-doc-18",
+      "js-doc-19"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-49",
+    "title": "49. Local Storage",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/LOCALSTORAGE.md",
+    "topics": [
+      "javascript",
+      "Local Storage"
+    ],
+    "prerequisites": [
+      "js-doc-35",
+      "js-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-50",
+    "title": "50. Cookies",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/COOKIES.md",
+    "topics": [
+      "javascript",
+      "Cookies"
+    ],
+    "prerequisites": [
+      "js-doc-36"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-51",
+    "title": "51. IndexedDB",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/INDEXEDDB.md",
+    "topics": [
+      "javascript",
+      "IndexedDB"
+    ],
+    "prerequisites": [
+      "js-doc-34",
+      "js-doc-35",
+      "js-doc-49"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-52",
+    "title": "52. Intersection Observer",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/INTERSECTION OBSERVER.md",
+    "topics": [
+      "javascript",
+      "Intersection Observer"
+    ],
+    "prerequisites": [
+      "js-doc-18",
+      "js-doc-19",
+      "js-doc-26"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-53",
+    "title": "53. APIs",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/APIs.md",
+    "topics": [
+      "javascript",
+      "APIs"
+    ],
+    "prerequisites": [
+      "js-doc-37",
+      "js-doc-28"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-53-c1",
+    "title": "APIS MODERNAS Y SEGURIDAD",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/APIS MODERNAS Y SEGURIDAD.md",
+    "topics": [
+      "javascript",
+      "APIS MODERNAS Y SEGURIDAD"
+    ],
+    "prerequisites": [
+      "js-doc-53"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-54",
+    "title": "54. Notifications",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/NOTIFICATIONS.md",
+    "topics": [
+      "javascript",
+      "Notifications"
+    ],
+    "prerequisites": [
+      "js-doc-53",
+      "js-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-55",
+    "title": "55. Web Workers",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/WEB WORKERS.md",
+    "topics": [
+      "javascript",
+      "Web Workers"
+    ],
+    "prerequisites": [
+      "js-doc-34",
+      "js-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-56",
+    "title": "56. Cache",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/CACHE.md",
+    "topics": [
+      "javascript",
+      "Cache"
+    ],
+    "prerequisites": [
+      "js-doc-37",
+      "js-doc-35"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-doc-57",
+    "title": "57. Service Workers",
+    "level": "JavaScript",
+    "type": "documentación",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/SERVICE WORKERS.md",
+    "topics": [
+      "javascript",
+      "Service Workers"
+    ],
+    "prerequisites": [
+      "js-doc-55",
+      "js-doc-56"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-01",
+    "title": "01. Helados y Precios",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html",
+    "topics": [
+      "javascript",
+      "Helados y Precios"
+    ],
+    "prerequisites": [
+      "js-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-02",
+    "title": "02. Fiesta y Entrada",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/index.html",
+    "topics": [
+      "javascript",
+      "Fiesta y Entrada"
+    ],
+    "prerequisites": [
+      "js-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-03",
+    "title": "03. Asistencia",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/index.html",
+    "topics": [
+      "javascript",
+      "Asistencia"
+    ],
+    "prerequisites": [
+      "js-doc-09"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-04",
+    "title": "04. Calculadora Básica",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/4 Calculadora Básica/index.html",
+    "topics": [
+      "javascript",
+      "Calculadora Básica"
+    ],
+    "prerequisites": [
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-05",
+    "title": "05. Celular Nuevo",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/5 Celular Nuevo/index.html",
+    "topics": [
+      "javascript",
+      "Celular Nuevo"
+    ],
+    "prerequisites": [
+      "js-doc-16"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-06",
+    "title": "06. Apps Celular Nuevo",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/6 Apps Celular Nuevo/index.html",
+    "topics": [
+      "javascript",
+      "Apps Celular Nuevo"
+    ],
+    "prerequisites": [
+      "js-doc-16"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-07",
+    "title": "07. Calculadora Avanzada",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/7 Calculadora Avanzada/index.html",
+    "topics": [
+      "javascript",
+      "Calculadora Avanzada"
+    ],
+    "prerequisites": [
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-08",
+    "title": "08. Materias y Profesores",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/8 Materias y Profesores/index.html",
+    "topics": [
+      "javascript",
+      "Materias y Profesores"
+    ],
+    "prerequisites": [
+      "js-doc-16"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-09",
+    "title": "09. Inscripción de Materias",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/9 Inscripción de Materias/index.html",
+    "topics": [
+      "javascript",
+      "Inscripción de Materias"
+    ],
+    "prerequisites": [
+      "js-doc-09"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-10",
+    "title": "10. Nota Final Consola",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/10 Nota Final Consola/index.html",
+    "topics": [
+      "javascript",
+      "Nota Final Consola"
+    ],
+    "prerequisites": [
+      "js-doc-09"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-11",
+    "title": "11. Ordenar Tareas",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/11 Ordenar Tareas/index.html",
+    "topics": [
+      "javascript",
+      "Ordenar Tareas"
+    ],
+    "prerequisites": [
+      "js-doc-11"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-12",
+    "title": "12. La Llave Correcta",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/12 La LLave Correcta/index.html",
+    "topics": [
+      "javascript",
+      "La Llave Correcta"
+    ],
+    "prerequisites": [
+      "js-doc-18"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-13",
+    "title": "13. Comprar Computador",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/1 Comprar Computador/index.html",
+    "topics": [
+      "javascript",
+      "Comprar Computador"
+    ],
+    "prerequisites": [
+      "js-doc-28"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-14",
+    "title": "14. Mostrar Datos Web",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/2 Mostrar Datos Web/index.html",
+    "topics": [
+      "javascript",
+      "Mostrar Datos Web"
+    ],
+    "prerequisites": [
+      "js-doc-18"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-15",
+    "title": "15. Materia Pendiente",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/3 Materia Pendiente/index.html",
+    "topics": [
+      "javascript",
+      "Materia Pendiente"
+    ],
+    "prerequisites": [
+      "js-doc-22"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-16",
+    "title": "16. Recuperacion de Materia por Docente",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/4 Recuperacion de Materia por Docente/index.html",
+    "topics": [
+      "javascript",
+      "Recuperacion de Materia por Docente"
+    ],
+    "prerequisites": [
+      "js-doc-22"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-17",
+    "title": "17. Promedio de Notas Corrección",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/5 Promedio de Notas Corrección/index.html",
+    "topics": [
+      "javascript",
+      "Promedio de Notas Corrección"
+    ],
+    "prerequisites": [
+      "js-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-18",
+    "title": "18. Metodos de Arrays e Inmutabilidad",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/6 Metodos de Arrays e Inmutabilidad/index.html",
+    "topics": [
+      "javascript",
+      "Metodos de Arrays e Inmutabilidad"
+    ],
+    "prerequisites": [
+      "js-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-19",
+    "title": "19. Notas de Cofla",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/6 Notas de Cofla/index.html",
+    "topics": [
+      "javascript",
+      "Notas de Cofla"
+    ],
+    "prerequisites": [
+      "js-doc-33"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-20",
+    "title": "20. Compañeros de Cofla Htdocs",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/7 Compañeros de Cofla Htdocs/index.html",
+    "topics": [
+      "javascript",
+      "Compañeros de Cofla Htdocs"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-21",
+    "title": "21. Delegacion de Eventos y Closest",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/7 Delegacion de Eventos y Closest/index.html",
+    "topics": [
+      "javascript",
+      "Delegacion de Eventos y Closest"
+    ],
+    "prerequisites": [
+      "js-doc-19"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-22",
+    "title": "22. Fetch y Estados de UI",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/8 Fetch y Estados de UI/index.html",
+    "topics": [
+      "javascript",
+      "Fetch y Estados de UI"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-23",
+    "title": "23. Drag & Drop File Reader",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/index.html",
+    "topics": [
+      "javascript",
+      "Drag & Drop File Reader"
+    ],
+    "prerequisites": [
+      "js-doc-47"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-24",
+    "title": "24. Galeria Dinamica",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/index.html",
+    "topics": [
+      "javascript",
+      "Galeria Dinamica"
+    ],
+    "prerequisites": [
+      "js-doc-47"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-25",
+    "title": "25. IndexedDB",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html",
+    "topics": [
+      "javascript",
+      "IndexedDB"
+    ],
+    "prerequisites": [
+      "js-doc-51"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-26",
+    "title": "26. Intersection Objects Lazyload",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html",
+    "topics": [
+      "javascript",
+      "Intersection Objects Lazyload"
+    ],
+    "prerequisites": [
+      "js-doc-52"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-27",
+    "title": "27. Local Storage",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Local Storage/index.html",
+    "topics": [
+      "javascript",
+      "Local Storage"
+    ],
+    "prerequisites": [
+      "js-doc-49"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-28",
+    "title": "28. Reloj",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html",
+    "topics": [
+      "javascript",
+      "Reloj"
+    ],
+    "prerequisites": [
+      "js-doc-21"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-29",
+    "title": "29. Texturizador",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Texturizador/index.html",
+    "topics": [
+      "javascript",
+      "Texturizador"
+    ],
+    "prerequisites": [
+      "js-doc-46"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-30",
+    "title": "30. Uso de Cookies",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Uso de Cookies/index.html",
+    "topics": [
+      "javascript",
+      "Uso de Cookies"
+    ],
+    "prerequisites": [
+      "js-doc-50"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-31",
+    "title": "31. Web Paint",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html",
+    "topics": [
+      "javascript",
+      "Web Paint"
+    ],
+    "prerequisites": [
+      "js-doc-48"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-01",
+    "title": "Lab 01 · Variables y tipos",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Fundamentos/01-variables-y-tipos/index.html",
+    "topics": [
+      "javascript",
+      "Lab 01 · Variables y tipos"
+    ],
+    "prerequisites": [
+      "js-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-02",
+    "title": "Lab 02 · Condiciones y colecciones",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Fundamentos/02-condiciones-y-colecciones/index.html",
+    "topics": [
+      "javascript",
+      "Lab 02 · Condiciones y colecciones"
+    ],
+    "prerequisites": [
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-03",
+    "title": "Lab 03 · DOM y construcción segura",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Fundamentos/03-dom-y-seleccion/index.html",
+    "topics": [
+      "javascript",
+      "Lab 03 · DOM y construcción segura"
+    ],
+    "prerequisites": [
+      "js-doc-18"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-04",
+    "title": "Lab 04 · Eventos y entradas",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/04-eventos-y-formularios/index.html",
+    "topics": [
+      "javascript",
+      "Lab 04 · Eventos y entradas"
+    ],
+    "prerequisites": [
+      "js-doc-19"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-05",
+    "title": "Lab 05 · Promesas, JSON y fetch",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/05-promesas-json-fetch/index.html",
+    "topics": [
+      "javascript",
+      "Lab 05 · Promesas, JSON y fetch"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-06",
+    "title": "Lab 06 · Persistencia con Local Storage",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/06-persistencia-local/index.html",
+    "topics": [
+      "javascript",
+      "Lab 06 · Persistencia con Local Storage"
+    ],
+    "prerequisites": [
+      "js-doc-49"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-01",
+    "title": "01. Calculator Pro",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Calculator Pro/index.html",
+    "topics": [
+      "javascript",
+      "Calculator Pro"
+    ],
+    "prerequisites": [
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-02",
+    "title": "02. Object-Oriented RPG",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Object-Oriented RPG/index.html",
+    "topics": [
+      "javascript",
+      "Object-Oriented RPG"
+    ],
+    "prerequisites": [
+      "js-doc-16"
+    ],
+    "difficulty": "Básico",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-03",
+    "title": "03. Student Manager",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Student Manager/index.html",
+    "topics": [
+      "javascript",
+      "Student Manager"
+    ],
+    "prerequisites": [
+      "js-doc-19"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-04",
+    "title": "04. Inventory Manager",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Inventory Manager/index.html",
+    "topics": [
+      "javascript",
+      "Inventory Manager"
+    ],
+    "prerequisites": [
+      "js-doc-35"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-05",
+    "title": "05. Finanzas APP",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Finanzas APP/index.html",
+    "topics": [
+      "javascript",
+      "Finanzas APP"
+    ],
+    "prerequisites": [
+      "js-doc-35"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-06",
+    "title": "06. Appointment Scheduler",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Appointment Scheduler/index.html",
+    "topics": [
+      "javascript",
+      "Appointment Scheduler"
+    ],
+    "prerequisites": [
+      "js-doc-21"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-07",
+    "title": "07. Quiz Técnico",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Quiz Tecnico/index.html",
+    "topics": [
+      "javascript",
+      "Quiz Técnico"
+    ],
+    "prerequisites": [
+      "js-doc-19"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-08",
+    "title": "08. Algorithm Visualizer",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Algorithm Visualizer/index.html",
+    "topics": [
+      "javascript",
+      "Algorithm Visualizer"
+    ],
+    "prerequisites": [
+      "js-doc-11"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-09",
+    "title": "09. Mini E-Commerce",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Mini Ecommerce/index.html",
+    "topics": [
+      "javascript",
+      "Mini E-Commerce"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-10",
+    "title": "10. Buscador de Películas",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Buscador de Peliculas/index.html",
+    "topics": [
+      "javascript",
+      "Buscador de Películas"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-11",
+    "title": "11. GitHub Profile Explorer",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/GitHub Profile Explorer/index.html",
+    "topics": [
+      "javascript",
+      "GitHub Profile Explorer"
+    ],
+    "prerequisites": [
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-12",
+    "title": "12. Data Analytics Studio",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Data Analytics Studio/index.html",
+    "topics": [
+      "javascript",
+      "Data Analytics Studio"
+    ],
+    "prerequisites": [
+      "js-doc-35"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-13",
+    "title": "13. Tablero Kanban",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Tablero Kanban/index.html",
+    "topics": [
+      "javascript",
+      "Tablero Kanban"
+    ],
+    "prerequisites": [
+      "js-doc-49"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-14",
+    "title": "14. Notes Workspace",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Notes Workspace/index.html",
+    "topics": [
+      "javascript",
+      "Notes Workspace"
+    ],
+    "prerequisites": [
+      "js-doc-49"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-15",
+    "title": "15. Spreadsheet Lite",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Spreadsheet Lite/index.html",
+    "topics": [
+      "javascript",
+      "Spreadsheet Lite"
+    ],
+    "prerequisites": [
+      "js-doc-49"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-project-16",
+    "title": "16. Offline Productivity PWA",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Proyectos/Offline Productivity PWA/index.html",
+    "topics": [
+      "javascript",
+      "Offline Productivity PWA"
+    ],
+    "prerequisites": [
+      "js-doc-57"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-eval-fundamentos",
+    "title": "Evaluación de Fundamentos",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Evaluaciones/fundamentos.html",
+    "topics": [
+      "javascript",
+      "Evaluación de Fundamentos"
+    ],
+    "prerequisites": [
+      "js-doc-18"
+    ],
+    "difficulty": "Básico",
+    "duration": "40 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-eval-intermedio",
+    "title": "Evaluación de Intermedio",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Evaluaciones/intermedio.html",
+    "topics": [
+      "javascript",
+      "Evaluación de Intermedio"
+    ],
+    "prerequisites": [
+      "js-doc-40"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "40 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-eval-avanzado",
+    "title": "Evaluación de Avanzado",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Evaluaciones/avanzado.html",
+    "topics": [
+      "javascript",
+      "Evaluación de Avanzado"
+    ],
+    "prerequisites": [
+      "js-doc-57"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "40 min",
+    "offline": false,
+    "version": "1.0.0"
   }
 ]

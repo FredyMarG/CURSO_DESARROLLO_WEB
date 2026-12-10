@@ -1,0 +1,172 @@
+# Matriz pedagógica — JavaScript
+
+Base de inventario: `1c9716876bf4a53e3ebccdeae56c6f04b222fd6e`. Roles: IA pedagógica y auditora. Estándar Maestro V1.0 sin cambios. Las competencias proceden del registro curricular; prerrequisitos y evidencias son propuestas iniciales a verificar contra contenido real, no certificaciones. Duraciones del catálogo estimadas. La evidencia humana y la precisión semántica permanecen pendientes. El orden lógico vigente prevalece sobre las carpetas históricas; no se modifican rutas ni claves de progreso en esta fase.
+
+## Módulos, competencias y evidencia propuesta
+
+| Nº | Nivel | Módulo | Competencia registrada | Prerrequisitos propuestos | Evidencia de aprendizaje propuesta |
+|---:|---|---|---|---|---|
+| 01 | Fundamentos | Variables, scope y tipos | Prueba en vivo const, let, var, la Temporal Dead Zone (TDZ), el operador typeof y la diferencia entre copia por valor y por referencia. | HTML y CSS aprobados | Predecir tipos, alcance y mutación; justificar una declaración con const o let. |
+| 02 | Fundamentos | Operadores | Experimenta con asignación compuesta, igualdad estricta (===), Nullish Coalescing (??), Optional Chaining (?.) y asignación lógica. | 01 | Resolver expresiones y explicar coerción, comparación y cortocircuito. |
+| 03 | Fundamentos | Concatenación | Compara el operador +, .concat(), Array.join() y los modernos Template Literals, además de cómo prevenir vulnerabilidades XSS al mostrar texto en el DOM. | 01, 02 | Construir un mensaje con interpolación y mostrar texto sin interpretar HTML. |
+| 04 | Fundamentos | Consola y depuración | Inspecciona valores y errores de ejecución. | 01 | Inspeccionar valores y localizar el origen de un error mediante la consola. |
+| 05 | Fundamentos | Modo estricto | Comprende las restricciones del modo estricto. | 01, 04 | Comparar un fallo silencioso con su excepción en modo estricto; separar el contenido avanzado. |
+| 06 | Fundamentos | Condicionales | Resuelve decisiones con if, else y condiciones. | 02 | Validar una entrada con if/else y probar límites. |
+| 07 | Fundamentos | Switch | Selecciona casos con switch. | 06 | Elegir un caso, usar break y verificar default. |
+| 08 | Fundamentos | Operador ternario | Expresa decisiones sencillas con el ternario. | 06 | Comparar ternario e if/else en una decisión simple. |
+| 09 | Fundamentos | Arrays | Trabaja con colecciones y sus elementos. | 01 | Crear, consultar y actualizar una colección sin perder elementos. |
+| 10 | Fundamentos | Bucles | Repite operaciones con bucles. | 06, 09 | Predecir iteraciones y detener un bucle correctamente. |
+| 11 | Fundamentos | For | Controla iteraciones con for. | 10 | Recorrer índices y valores y justificar la estructura elegida. |
+| 12 | Fundamentos | Funciones | Declara y reutiliza funciones. | 01, 06 | Escribir una función con parámetros, retorno y casos de prueba. |
+| 13 | Fundamentos | Funciones flecha | Utiliza funciones flecha y sus diferencias de contexto. | 12 | Convertir una función simple a flecha y explicar el retorno; reservar this avanzado hasta objetos. |
+| 14 | Fundamentos | Cadenas y métodos | Procesa texto con métodos de cadenas. | 03 | Transformar y buscar texto con métodos apropiados. |
+| 15 | Fundamentos | Objeto Math | Aplica operaciones matemáticas. | 02, 12 | Calcular y redondear valores, comprobando casos límite. |
+| 16 | Fundamentos | Programación orientada a objetos | Modela objetos, clases y métodos. | 09, 12 | Crear objetos y clases con responsabilidades definidas. |
+| 17 | Fundamentos | Herramientas DevTools | Inspecciona elementos, consola, fuentes y red. | 04 | Inspeccionar una página y localizar una instrucción en Sources. |
+| 18 | Fundamentos | DOM | Selecciona y modifica el documento. | 03, 12, 16 | Crear, actualizar y eliminar nodos sin interpretar datos no confiables. |
+| 19 | Intermedio | Eventos | Responde a eventos del usuario. | 18 | Escuchar eventos y explicar propagación y delegación. |
+| 20 | Intermedio | Prototipos | Comprende la cadena de prototipos. | 16 | Inspeccionar la cadena de prototipos y distinguir propiedad propia y heredada. |
+| 21 | Intermedio | Objeto Date | Manipula fechas y tiempos. | 12, 16 | Formatear una fecha y probar un límite temporal. |
+| 22 | Intermedio | Try/catch y errores | Diagnostica y captura excepciones. | 06, 12 | Capturar una excepción y conservar una salida útil para el usuario. |
+| 23 | Intermedio | Expresiones regulares | Busca y valida patrones de texto. | 14 | Validar entradas con patrones y casos positivos/negativos. |
+| 24 | Intermedio | Window | Comprende el objeto global del navegador. | 18 | Distinguir APIs del objeto global y del documento. |
+| 25 | Intermedio | Location | Consulta y modifica la URL. | 24 | Leer y construir una URL sin perder parámetros. |
+| 26 | Intermedio | Screen y Scroll | Consulta dimensiones y desplazamiento. | 24, 18 | Medir desplazamiento y dimensiones sin confundir referencias. |
+| 27 | Intermedio | Objeto Screen | Consulta características de pantalla. | 26 | Comparar dimensiones de pantalla y viewport. |
+| 28 | Intermedio | Navigator | Consulta capacidades del navegador. | 24 | Detectar una capacidad y ofrecer alternativa. |
+| 29 | Intermedio | Objetos Barprop | Identifica propiedades históricas de las barras del navegador. | 24 | Reconocer limitaciones de propiedades históricas sin asumir que permiten controlar la interfaz. |
+| 30 | Intermedio | Resize y Move | Comprende las restricciones de redimensionado y movimiento. | 24, 27 | Demostrar restricciones de resize/move y una alternativa. |
+| 31 | Intermedio | Temporizadores | Programa tareas diferidas y periódicas. | 12, 24 | Programar y cancelar una tarea diferida y una periódica. |
+| 32 | Intermedio | Callbacks | Pasa funciones como argumentos. | 12, 19 | Recibir una función como argumento y controlar el flujo de resultados. |
+| 33 | Intermedio | Promesas | Encadena resultados asincrónicos. | 32, 22 | Resolver y rechazar promesas; encadenar resultados. |
+| 34 | Intermedio | Async y await | Consume promesas con sintaxis async/await. | 33 | Capturar errores de await y gestionar estados de carga. |
+| 35 | Intermedio | Datos estructurados (JSON) | Serializa y analiza datos JSON. | 09, 16 | Serializar y analizar JSON con manejo de entrada inválida. |
+| 36 | Intermedio | Peticiones HTTP | Comprende métodos, cabeceras y estados HTTP. | 25, 35 | Distinguir métodos, estados y cabeceras HTTP. |
+| 37 | Intermedio | Fetch | Consume recursos HTTP con fetch. | 33, 34, 36 | Consumir un recurso y distinguir error HTTP de error de red. |
+| 38 | Intermedio | Ajax (XMLHttpRequest) | Compara solicitudes XMLHttpRequest con alternativas modernas. | 36, 19 | Comparar una solicitud XHR con Fetch y su ciclo de vida. |
+| 39 | Intermedio | Librería Axios | Comprende solicitudes mediante una biblioteca externa. | 37 | Realizar una petición con Axios y documentar su dependencia. |
+| 40 | Intermedio | Código obsoleto | Reconoce patrones heredados y alternativas modernas. | 37, 38 | Identificar un patrón heredado y migrarlo con pruebas. |
+| 41 | Avanzado | Memoización | Almacena resultados de cálculos reutilizables. | 12, 16 | Medir repetición de cálculos y comprobar claves de caché. |
+| 42 | Avanzado | matchMedia | Reacciona a condiciones de medios. | 19, 24 | Actualizar interfaz al cambiar una consulta de medios. |
+| 43 | Avanzado | Visibility Change | Detecta cambios de visibilidad del documento. | 19, 24 | Pausar y reanudar una tarea según visibilidad. |
+| 44 | Avanzado | Historial | Gestiona el historial de navegación. | 25, 19 | Navegar con historial y restaurar estado. |
+| 45 | Avanzado | Geolocalización | Solicita ubicación con permisos. | 28, 22 | Solicitar ubicación con consentimiento y manejar denegación. |
+| 46 | Avanzado | Drag & Drop | Implementa arrastre y colocación. | 19, 18 | Arrastrar un elemento y ofrecer alternativa de teclado. |
+| 47 | Avanzado | File Reader | Lee archivos seleccionados por el usuario. | 46, 22 | Leer un archivo seleccionado y validar tipo/tamaño. |
+| 48 | Avanzado | Canvas | Dibuja gráficos en un lienzo. | 18, 19 | Dibujar y actualizar el lienzo con coordenadas verificables. |
+| 49 | Avanzado | Local Storage | Persiste datos locales simples. | 35, 22 | Guardar y restaurar JSON manejando datos inválidos. |
+| 50 | Avanzado | Cookies | Comprende cookies y sus restricciones. | 36 | Distinguir atributos y límites de cookies sin almacenar secretos. |
+| 51 | Avanzado | IndexedDB | Persiste datos estructurados en IndexedDB. | 34, 35, 49 | Crear y consultar registros con manejo de errores de transacción. |
+| 52 | Avanzado | Intersection Observer | Observa intersecciones con el viewport. | 18, 19, 26 | Observar entradas/salidas y gestionar el ciclo de observación. |
+| 53 | Avanzado | APIs | Integra capacidades del navegador y servicios. | 37, 28 | Integrar una API con manejo de errores, permisos y límites. |
+| 54 | Avanzado | Notifications | Solicita permisos y muestra notificaciones. | 53, 22 | Solicitar permiso y manejar los estados de notificación. |
+| 55 | Avanzado | Web Workers | Ejecuta tareas fuera del hilo principal. | 34, 22 | Ejecutar una tarea en worker y comunicar resultado y error. |
+| 56 | Avanzado | Cache | Comprende almacenamiento de respuestas en caché. | 37, 35 | Almacenar y recuperar respuestas con estrategia explícita. |
+| 57 | Avanzado | Service Workers | Gestiona solicitudes y funcionamiento sin conexión. | 55, 56 | Registrar un service worker y verificar actualización y funcionamiento offline. |
+
+## Actividades registradas y vinculación inicial
+
+La vinculación es una propuesta de preparación mínima basada en los títulos y competencias registradas. Validar las actividades completas y sus prerrequisitos antes del cierre. Se marca offline=false conservadoramente en actividades hasta probar su ejecución sin red; no implica que todas requieran Internet.
+
+| Tipo | Nivel | Actividad | Módulo de referencia propuesto |
+|---|---|---|---|
+| Ejercicio | Fundamentos | 01. Helados y Precios | 06 |
+| Ejercicio | Fundamentos | 02. Fiesta y Entrada | 06 |
+| Ejercicio | Fundamentos | 03. Asistencia | 09 |
+| Ejercicio | Fundamentos | 04. Calculadora Básica | 12 |
+| Ejercicio | Fundamentos | 05. Celular Nuevo | 16 |
+| Ejercicio | Fundamentos | 06. Apps Celular Nuevo | 16 |
+| Ejercicio | Fundamentos | 07. Calculadora Avanzada | 12 |
+| Ejercicio | Fundamentos | 08. Materias y Profesores | 16 |
+| Ejercicio | Fundamentos | 09. Inscripción de Materias | 09 |
+| Ejercicio | Fundamentos | 10. Nota Final Consola | 09 |
+| Ejercicio | Fundamentos | 11. Ordenar Tareas | 11 |
+| Ejercicio | Fundamentos | 12. La Llave Correcta | 18 |
+| Ejercicio | Intermedio | 13. Comprar Computador | 28 |
+| Ejercicio | Intermedio | 14. Mostrar Datos Web | 18 |
+| Ejercicio | Intermedio | 15. Materia Pendiente | 22 |
+| Ejercicio | Intermedio | 16. Recuperacion de Materia por Docente | 22 |
+| Ejercicio | Intermedio | 17. Promedio de Notas Corrección | 09 |
+| Ejercicio | Intermedio | 18. Metodos de Arrays e Inmutabilidad | 09 |
+| Ejercicio | Intermedio | 19. Notas de Cofla | 33 |
+| Ejercicio | Intermedio | 20. Compañeros de Cofla Htdocs | 37 |
+| Ejercicio | Intermedio | 21. Delegacion de Eventos y Closest | 19 |
+| Ejercicio | Intermedio | 22. Fetch y Estados de UI | 37 |
+| Ejercicio | Avanzado | 23. Drag & Drop File Reader | 47 |
+| Ejercicio | Avanzado | 24. Galeria Dinamica | 47 |
+| Ejercicio | Avanzado | 25. IndexedDB | 51 |
+| Ejercicio | Avanzado | 26. Intersection Objects Lazyload | 52 |
+| Ejercicio | Avanzado | 27. Local Storage | 49 |
+| Ejercicio | Avanzado | 28. Reloj | 21 |
+| Ejercicio | Avanzado | 29. Texturizador | 46 |
+| Ejercicio | Avanzado | 30. Uso de Cookies | 50 |
+| Ejercicio | Avanzado | 31. Web Paint | 48 |
+| Laboratorio | Fundamentos | Lab 01 · Variables y tipos | 01 |
+| Laboratorio | Fundamentos | Lab 02 · Condiciones y colecciones | 12 |
+| Laboratorio | Fundamentos | Lab 03 · DOM y construcción segura | 18 |
+| Laboratorio | Intermedio | Lab 04 · Eventos y entradas | 19 |
+| Laboratorio | Intermedio | Lab 05 · Promesas, JSON y fetch | 37 |
+| Laboratorio | Avanzado | Lab 06 · Persistencia con Local Storage | 49 |
+| Proyecto | Fundamentos | 01. Calculator Pro | 12 |
+| Proyecto | Fundamentos | 02. Object-Oriented RPG | 16 |
+| Proyecto | Intermedio | 03. Student Manager | 19 |
+| Proyecto | Intermedio | 04. Inventory Manager | 35 |
+| Proyecto | Intermedio | 05. Finanzas APP | 35 |
+| Proyecto | Intermedio | 06. Appointment Scheduler | 21 |
+| Proyecto | Intermedio | 07. Quiz Técnico | 19 |
+| Proyecto | Intermedio | 08. Algorithm Visualizer | 11 |
+| Proyecto | Intermedio | 09. Mini E-Commerce | 37 |
+| Proyecto | Intermedio | 10. Buscador de Películas | 37 |
+| Proyecto | Intermedio | 11. GitHub Profile Explorer | 37 |
+| Proyecto | Intermedio | 12. Data Analytics Studio | 35 |
+| Proyecto | Avanzado | 13. Tablero Kanban | 49 |
+| Proyecto | Avanzado | 14. Notes Workspace | 49 |
+| Proyecto | Avanzado | 15. Spreadsheet Lite | 49 |
+| Proyecto | Avanzado | 16. Offline Productivity PWA | 57 |
+| Evaluación | Fundamentos | Evaluación de Fundamentos | 18 (acumulativa del nivel) |
+| Evaluación | Intermedio | Evaluación de Intermedio | 40 (acumulativa del nivel) |
+| Evaluación | Avanzado | Evaluación de Avanzado | 57 (acumulativa del nivel) |
+
+## Conciliación de rutas físicas y curriculares
+
+Inventario de discrepancias y destino propuesto, sin mover archivos. Antes de migrar, verificar enlaces relativos, referencias en HTML/JS/Markdown, catálogo, registro, rutas de compatibilidad y persistencia. Los nombres de apuntes deben seguir siendo únicos para docs-data.js.
+
+| Módulo | Ruta actual | Destino propuesto |
+|---|---|---|
+| 05 | `JAVASCRIPT/Avanzado/01. Modo Estricto/index.html` | `JAVASCRIPT/Fundamentos/01. Modo Estricto/index.html` |
+| 07 | `JAVASCRIPT/Intermedio/07. Switch/index.html` | `JAVASCRIPT/Fundamentos/07. Switch/index.html` |
+| 08 | `JAVASCRIPT/Avanzado/02. Operador Ternario/index.html` | `JAVASCRIPT/Fundamentos/02. Operador Ternario/index.html` |
+| 13 | `JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html` | `JAVASCRIPT/Fundamentos/03. Funciones Flecha/index.html` |
+| 17 | `JAVASCRIPT/Intermedio/20. Pestañas DevTools/index.html` | `JAVASCRIPT/Fundamentos/20. Pestañas DevTools/index.html` |
+| 20 | `JAVASCRIPT/Avanzado/04. Prototipos/index.html` | `JAVASCRIPT/Intermedio/04. Prototipos/index.html` |
+| 21 | `JAVASCRIPT/Avanzado/06. Objeto Date/index.html` | `JAVASCRIPT/Intermedio/06. Objeto Date/index.html` |
+| 27 | `JAVASCRIPT/Avanzado/07. Objeto Screen/index.html` | `JAVASCRIPT/Intermedio/07. Objeto Screen/index.html` |
+| 28 | `JAVASCRIPT/Avanzado/08. Navigator/index.html` | `JAVASCRIPT/Intermedio/08. Navigator/index.html` |
+
+### Apuntes
+
+| Módulo | Ruta actual | Destino propuesto |
+|---|---|---|
+| 05 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/MODO ESTRICTO.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/MODO ESTRICTO.md` |
+| 07 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/SWITCH.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md` |
+| 08 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/OPERADOR TERNARIO.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADOR TERNARIO.md` |
+| 11 | `JAVASCRIPT/Documentacion/apuntes/FOR.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/FOR.md` |
+| 13 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/FUNCIONES FLECHA.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES FLECHA.md` |
+| 17 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA CONSOLA.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA CONSOLA.md` |
+| 17 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA ELEMENTS.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA ELEMENTS.md` |
+| 17 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA SOURCES.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA SOURCES.md` |
+| 17 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA NETWORK.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA NETWORK.md` |
+| 17 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA TIMELINE.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA TIMELINE.md` |
+| 17 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA APPLICATION.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA APPLICATION.md` |
+| 20 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/PROTOTIPOS.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/PROTOTIPOS.md` |
+| 21 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO DATE.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO DATE.md` |
+| 27 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO SCREEN.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO SCREEN.md` |
+| 28 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO NAVIGATOR.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO NAVIGATOR.md` |
+| 31 | `JAVASCRIPT/Documentacion/apuntes/TEMPORIZADORES.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md` |
+
+## Hallazgos de cobertura
+
+- 57 módulos (18/22/17), 70 apuntes asociados, 31 ejercicios, 6 laboratorios, 16 proyectos y 3 evaluaciones. La asociación no acredita suficiencia pedagógica.
+- Prioridad Fundamentos: modo estricto exige distinguir contenido básico de funciones/objetos avanzados; funciones flecha introduce this antes de POO; concatenación introduce XSS/DOM antes de su módulo. Guiar o diferir ejemplos avanzados sin eliminar material.
+- Auditoría preliminar: 2 334 candidatos de comentarios en 102 de 133 JS de código; docs-data.js es generado y se verifica aparte. Los 18 CSS locales no aparecen enlazados desde sus páginas hermanas, pendiente rastreo transversal antes de eliminar.
+- No declarar módulos completos hasta comprobar documentación, presentación, código, práctica, solución, evaluación, proyecto aplicable y pruebas conforme a V1.0.

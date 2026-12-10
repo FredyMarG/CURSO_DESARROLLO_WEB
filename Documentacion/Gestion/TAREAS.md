@@ -1,5 +1,16 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JAVASCRIPT — INVENTARIO Y MATRIZ INICIAL (2026-12-10)
+
+- [x] Inventariar 57 módulos y asociar las 70 guías.
+- [x] Crear matriz pedagógica inicial con competencias y evidencias propuestas.
+- [x] Incorporar 126 recursos JS al catálogo y comprobar rutas, unicidad y grafo.
+- [x] Identificar nueve módulos y 16 apuntes con discrepancias de ubicación y documentar destinos.
+- [ ] Verificar prerrequisitos/actividad, contenido offline generado, y migrar rutas con compatibilidad.
+- [ ] Verificar dependencias de 18 CSS históricos antes de retirar.
+- [ ] Auditar y corregir comentarios de JS por módulo; 2 334 candidatos iniciales.
+- [ ] Confirmar CI/Pages y aceptación humana aplicable.
+
 ## ESTADO INMEDIATO DE FLECHA DEL PORTAL (2026-12-10)
 
 - [x] Recuperar el fallo de CI de `b510911` y retirar la transición del icono sin reducir pruebas.

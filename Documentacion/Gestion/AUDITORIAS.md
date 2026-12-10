@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-INVENTARIO-MATRIZ-CATALOGO-20261210
+
+**Roles:** IA pedagógica, auditora y ejecutora. Base: `1c9716876bf4a53e3ebccdeae56c6f04b222fd6e`.
+
+- Se registra [MATRIZ_PEDAGOGICA_JS.md](MATRIZ_PEDAGOGICA_JS.md) para los 57 módulos, 70 apuntes, 31 ejercicios, 6 laboratorios, 16 proyectos y 3 evaluaciones. Se incorpora una propuesta explícita de competencias, prerrequisitos y evidencias, sin certificar módulos ni cambiar V1.0.
+- Se añaden 126 registros JS a catalog.json, conservando los registros existentes. Comprobación previa: rutas físicas existentes, identificadores/rutas únicos, grafo sin ciclos ni referencias ausentes. Duraciones estimadas y offline=false conservador para actividades hasta verificarlas. Validadores CI pendientes.
+- Se documentan los nueve destinos de módulos y 16 destinos de apuntes, conservando rutas históricas y claves de progreso; traslado físico pendiente de verificación transversal. Se registran 18 CSS no enlazados desde sus páginas hermanas y 2 334 candidatos de comentarios, sin retirar ni alterar código en esta fase.
+
 ## PORTAL-FLECHA-ESTADO-INMEDIATO-20261210
 
 **Roles:** IA auditora, IA técnica, IA ejecutora. Base: `b510911c843e8286a194f4561f35b75ec58eafd7`.

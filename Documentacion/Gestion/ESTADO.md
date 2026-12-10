@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS — Matriz pedagógica e incorporación al catálogo
+
+Base `1c9716876bf4a53e3ebccdeae56c6f04b222fd6e`. Inventario de 57 módulos, 70 apuntes y 56 actividades evaluables/prácticas (31 ejercicios, 6 laboratorios, 16 proyectos, 3 evaluaciones). Matriz inicial y 126 registros del catálogo incorporados; rutas y grafo comprobados estáticamente. Migraciones físicas, referencias a CSS histórico, precisión pedagógica y validaciones CI/Pages pendientes. [Matriz](MATRIZ_PEDAGOGICA_JS.md) · [Auditoría](AUDITORIAS.md#js-inventario-matriz-catalogo-20261210).
+
 ## 2026-12-10 · PORTAL-FLECHA-ESTADO-INMEDIATO
 
 CI de `b510911` falló en la dirección de flecha contraída. Se elimina únicamente la transición de giro del icono para que represente inmediatamente la acción del botón; se preservan las pruebas y el diseño restante. CI/Pages y aceptación humana del nuevo SHA pendientes. [Auditoría](AUDITORIAS.md#portal-flecha-estado-inmediato-20261210).
