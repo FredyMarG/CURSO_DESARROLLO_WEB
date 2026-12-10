@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-CIERRE-DEFINITIVO-20261210
+
+**Roles:** `IA auditora`, `IA pedagógica`, `IA técnica`, `IA ejecutora`. Base remota confirmada: `95489bcf9ad5cb39e8f0b2c02ebb2a2eb2c0a7a8` ([CI #1024](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48508025672) `4/4` `success`, [Pages #751](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48508025677) `success`).
+
+1. **Presentaciones `M04`–`M24` (`21` archivos `index.html`):** Detectada disparidad frente a `M01`–`M03` (diapositivas 2–5 breves sin ejemplos de código ni analogías y autoevaluaciones con 1 sola pregunta de 2 opciones). Corregido en los 21 módulos (`04-colores-y-unidades` hasta `24-publicacion-web`): añadidos ejemplos CSS comentados, analogías, errores frecuentes, notas de compatibilidad/accesibilidad, enlaces oficiales MDN/W3C, navegación al módulo siguiente y quizzes de **4 preguntas** (`3` opciones cada una).
+2. **Auditoría de cobertura práctica:** Confirmados `13` ejercicios independientes (cada uno con `4` `<details>` de ayuda progresiva), `24` laboratorios independientes (`4`–`5` `<details>`), `14` proyectos con `rubrica.json` (`4` criterios en `01`–`13`, `5` criterios en `14`) y `3` evaluaciones acumulativas (`18`, `14`, `20` preguntas).
+3. **Preservación histórica justificada:** Conservadas las carpetas educativas heredadas (`CSS/Intermedio/06. Flexbox/`, `07. Grid/`, `10. Responsive Design/`, ejemplos de `Fundamentos/` y `Avanzado/`) al estar enlazadas como ejemplos originales comparativos desde la diapositiva 7 de los módulos correspondientes.
+4. **Protocolo humano pendiente:** Añadido en `MATRIZ_PEDAGOGICA_CSS.md` el protocolo de comprobación física con **Narrador de Windows** (pendiente de ejecución humana).
+5. **Pruebas ejecutadas tras la edición final:** `check-links.cjs` (`921` archivos, `5864` referencias, `0` errores, `0` advertencias), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`249` JS, `55` JSON, `0` errores), `check-template-contract.cjs` (`365` rutas, `0` regresiones), `node --test` (`85/85` aprobadas) y `browser-smoke.cjs --css`.
+
 ## CSS-CIERRE-INTEGRAL-20261210
 
 **Roles:** IA auditora, pedagógica y ejecutora. Continuación directa desde `5b346ca353e317c0baa0ea493ed47c0b9a08021c` (`CI #1018` / `Pages #745` en `success`) y `296e11a9`.

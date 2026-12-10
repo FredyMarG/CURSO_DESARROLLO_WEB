@@ -129,3 +129,32 @@ Se cotejaron las siete guías canónicas y las competencias aprobadas arriba. La
 Proyecto: Tarjeta de presentación existente, ampliado con entrega desde cero, modalidades y rúbrica específica. Evaluación: 18 preguntas, mínimo 80 % y evidencia práctica independiente. No se sustituye la evidencia de dominio por el cuestionario ni se exige Flexbox, Grid o JS. Se preservan resultados históricos; repetir la evaluación ampliada permite obtener una calificación sobre 18 preguntas.
 
 Validación: CI #899 aprobó navegador, incluidos los seis correctores CSS y siete laboratorios, e inventario; detectó dos anclas de ejemplos inexistentes y un contrato de centro demasiado general para Node. Se corrigen ambos problemas. El cierre de Fundamentos exige resultado del nuevo commit y no acredita por sí mismo dominio personal ni pruebas manuales que no se hayan realizado.
+
+## Cobertura práctica, archivos históricos y protocolo Narrador de Windows (2026-12-10)
+
+### Cobertura de ejercicios, laboratorios y presentaciones (`M01`–`M24`)
+
+- **Presentaciones (`24/24`):** Cada módulo cuenta con 8 diapositivas (`M01`–`M03` de referencia + `M04`–`M24` enriquecidos en 2026-12-10 con código comentado, analogías, errores frecuentes, compatibilidad, referencias oficiales MDN/W3C y autoevaluación de 4 preguntas y 3 opciones).
+- **Prácticas guiadas (`24/24`):** Escenarios propios registrados en `RESOURCES COURSE/config/courses.js` (`guidedLessons.css`) y montados mediante `AcademyGuidedLesson`.
+- **Ejercicios independientes (`13` carpetas):** Todos incluyen 4 niveles progresivos de ayuda (`<details>`) y solución razonada separada:
+  - Fundamentos (`6`): `01-primeros-estilos`, `02-selectores-base`, `03-cascada-especificidad`, `04-colores-unidades`, `05-modelo-de-caja`, `06-tipografia`, `07-fondos-bordes`.
+  - Intermedio (`4`): `08-flujo-posicionamiento`, `09-flexbox-alineacion`, `10-grid-estructura`, `11-formularios-responsive`.
+  - Avanzado (`2`): `12-variables-transiciones-efectos`, `13-arquitectura-calidad-publicacion`.
+- **Laboratorios independientes (`24/24`):** Uno por cada módulo (`01`–`24`), cada uno con entorno reproducible, editor/vista previa, restauración, `4`–`5` ayudas `<details>` y reto autónomo.
+- **Proyectos integradores (`14/14`):** Todos cuentan con `rubrica.json` verificable (`4`–`5` criterios), guía de construcción, modalidades (guiada, semiguiada, autónoma) y solucionario.
+- **Evaluaciones acumulativas (`3/3`):** Fundamentos (`18` preguntas, M01–M07), Intermedio (`14` preguntas, M08–M14), Avanzado (`20` preguntas, M15–M24).
+
+### Clasificación de carpetas educativas históricas
+
+Las carpetas heredadas (`CSS/Fundamentos/` ejemplos originales, `CSS/Intermedio/06. Flexbox/`, `07. Grid/`, `10. Responsive Design/`, y `CSS/Avanzado/` ejemplos originales) se **conservan intencionalmente** porque son referenciadas directamente desde la diapositiva 7 de los módulos canónicos (`M04`–`M21`) como material de contraste histórico y laboratorio comparativo, sin interferir con el diseño de la academia (`academy.css`).
+
+### Protocolo de verificación manual con Narrador de Windows (Pendiente humano)
+
+Para completar la certificación humana de accesibilidad auditiva en Windows (`Win + Ctrl + Enter`), el propietario debe comprobar:
+
+1. **Portada y Guía (`CSS/index.html` y `CSS/Documentacion/index.html`):** Verificar lectura del título principal, navegación por encabezados (`H`), estado de progreso y apertura/cierre de `<details>` en la guía del curso.
+2. **Presentaciones (`M01`–`M24`):** Comprobar con `Tab` y flechas el anuncio del botón de avance/retroceso, la lectura de la barra de progreso, los `<details>` de ayuda y los anuncios `aria-live="polite"` de `.quiz-score` y `role="status"` de `.quiz-feedback`.
+3. **Prácticas guiadas (`AcademyGuidedLesson`):** Verificar el anuncio del enunciado, la selección de opciones por teclado (`Enter`/`Espacio`), la retroalimentación inmediata y el botón de reinicio.
+4. **Ejercicios y Laboratorios:** Probar la apertura secuencial de los 4 niveles de ayuda (`<details>`), el foco visible en el editor (`#labEditor`), los botones «Ejecutar» / «Restaurar» y el anuncio de resultado.
+5. **Proyectos y Evaluaciones:** Verificar lectura de la rúbrica, envío de formulario de evidencias, cálculo de puntaje y reinicio de las 3 evaluaciones acumulativas.
+

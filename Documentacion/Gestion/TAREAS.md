@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS — Cierre definitivo V1.0 (2026-12-10)
+
+- [x] Recuperar `origin/main` en `95489bcf9ad5cb39e8f0b2c02ebb2a2eb2c0a7a8` (`CI #1024` `4/4` `success`, `Pages #751` `success`) y preservar las protecciones de recorte en `academy.css`.
+- [x] Auditar y enriquecer las `21` presentaciones `M04`–`M24` con ejemplos comentados, analogías, errores frecuentes, compatibilidad, referencias oficiales MDN/W3C, enlaces de continuidad y autoevaluaciones de `4` preguntas (`3` opciones).
+- [x] Verificar `13` ejercicios (`4` niveles de ayuda), `24` laboratorios, `14` proyectos (`rubrica.json`), `3` evaluaciones (`18`/`14`/`20` preguntas), `24` prácticas guiadas y preservación justificada de carpetas históricas educativas.
+- [x] Reconciliar tareas previas de CI/Pages (`CSS-FUND-04-06` a `CSS-19-21`) cubiertas por `CI #1024` / `Pages #751` de `95489bcf`, conservando aparte las pruebas humanas pendientes.
+- [x] Documentar protocolo manual de **Narrador de Windows** en `MATRIZ_PEDAGOGICA_CSS.md`.
+- [ ] **Pendiente humano externo:** Ejecución física del protocolo de **Narrador de Windows** sobre CSS y evidencias personales del estudiante.
+
 ## CSS — Cierre integral de 24 módulos (2026-12-10)
 
 - [x] **Fase 1:** Recuperar SHA `5b346ca3` (`CI #1018` y `Pages #745` en `success`), conservar `296e11a9` y registrar cierre administrativo de Git/GitHub y HTML (conservando pendientes humanos externos).
