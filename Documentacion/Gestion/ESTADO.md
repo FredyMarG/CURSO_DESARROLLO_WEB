@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-PLANTILLA-44-CIERRE — Corrección puntual de los candidatos restantes
+
+Base `4c10beb8d366021bd0a77dc8aca86932f4ce609a`. Corregidos los 18 comentarios de posicionamiento, 12 de variables CSS y 14 de márgenes; 44 cambios únicamente en comentarios. Comparación exacta del texto CSS sin comentarios: idéntico; cero coincidencias de los patrones iniciales seleccionados. Evidencia: [AUDITORIAS.md](AUDITORIAS.md#css-plantilla-44-cierre-20261210). CI/Pages y validación humana aplicable al SHA final pendientes de confirmación; se conserva el cierre administrativo previo de CSS sin certificar pruebas no ejecutadas.
+
 ## 2026-12-10 · CSS-PLANTILLA-PRECISION-FINAL — Refinamiento contextual de 1 872 comentarios y rectificación de registro
 
 Sobre `30e6acf176c6cf2331a17650a8615c67213f8bf3`, se rectifica el registro anterior (que reportó prematuramente cero candidatos pendientes por coincidencia de patrones) y se ejecuta revisión contextual real en `RESOURCES COURSE/css/academy.css`:

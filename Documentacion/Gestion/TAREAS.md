@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE PUNTUAL DE 44 COMENTARIOS DE ACADEMY.CSS (2026-12-10)
+
+- [x] Revisar y corregir 18 desplazamientos, 12 variables CSS y 14 márgenes sobre `4c10beb8`.
+- [x] Verificar igualdad exacta del CSS fuera de comentarios y ausencia de los patrones originales seleccionados.
+- [x] Registrar el alcance y la evidencia independiente en AUDITORIAS y ESTADO, sin ampliar V1.0.
+- [ ] Confirmar CI y GitHub Pages del SHA publicado.
+- [ ] Confirmar validación humana aplicable al SHA final de plantilla (sin atribuirla a la IA).
+
 ## PRECISIÓN PEDAGÓGICA Y CONTEXTUAL FINAL DE ACADEMY.CSS (2026-12-10)
 
 - [x] Rectificar el registro previo de cero candidatos pendientes y corregir `1 872` comentarios contextuales en `RESOURCES COURSE/css/academy.css` (incluyendo las `960` ocurrencias de «este componente de la plantilla», `27` de `padding`, `18` de `position`, `18` de variables CSS, `14` de `margin` y las líneas `174`, `175`, `294`, `9497`, `13084`, `27275`).

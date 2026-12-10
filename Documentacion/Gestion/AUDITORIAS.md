@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-PLANTILLA-44-CIERRE-20261210
+
+**Roles:** `IA auditora`, `IA pedagógica`, `IA ejecutora`, `IA técnica`. **Base:** `4c10beb8d366021bd0a77dc8aca86932f4ce609a`.
+
+- Revisión independiente de los 44 candidatos persistentes de la auditoría anterior: 18 desplazamientos de posicionamiento, 12 propiedades personalizadas y 14 márgenes. Se corrigieron individualmente sus explicaciones en `RESOURCES COURSE/css/academy.css`, conservando las declaraciones.
+- Evidencia reproducible de esta intervención: comparación completa del archivo antes/después (30 903 registros de línea contando el salto final); 44 líneas de comentarios sustituidas, cero coincidencias de los patrones iniciales seleccionados. Comparación exacta del texto sin comentarios, preservando cadenas y todos los espacios fuera de comentarios: idéntico (sin normalización). No se reabren hallazgos aprobados ni se amplía V1.0.
+- Alcance: cierre de estos 44 hallazgos concretos, no certificación semántica universal por ausencia de patrones. CI y Pages del nuevo SHA pendientes de verificación posterior a la publicación; la IA no ejecutó localmente pruebas de navegador ni Narrador de Windows. Se conserva la aceptación humana anterior registrada para CSS y queda pendiente la confirmación humana aplicable al SHA final de plantilla.
+
 ## CSS-PLANTILLA-PRECISION-FINAL-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

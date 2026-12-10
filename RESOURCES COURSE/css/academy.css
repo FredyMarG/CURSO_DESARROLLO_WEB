@@ -127,15 +127,15 @@
 
     /* Hereda automáticamente el acento cromático de los tokens de tecnología según data-tech (HTML naranja, CSS azul, etc.). */
     body[data-tech]:where(&, & *) {
-        --primary: var(--tech-accent, #00f0ff); /* Define el token CSS personalizado --primary con valor var(--tech-accent, #00f0ff). */
+        --primary: var(--tech-accent, #00f0ff); /* Toma el acento de la tecnología activa mediante --tech-accent; si no está definido, usa cian (#00f0ff) para los componentes que consumen --primary. */
         --primary-glow: var(--tech-accent-soft, rgba(0, 240, 255, 0.4));
-        --border-light: var(--tech-accent-border, rgba(0, 240, 255, 0.28)); /* Define el token CSS personalizado --border-light con valor var(--tech-accent-border, rgba(0, 240, 255, 0.28)). */
+        --border-light: var(--tech-accent-border, rgba(0, 240, 255, 0.28)); /* Toma el color de borde del tema mediante --tech-accent-border; si falta, usa cian al 28 % de opacidad para los bordes destacados. */
     }
 
     /* Reset universal: incluye padding/border en el ancho total y limpia márgenes por defecto */
     *:where(&, & *) {
         box-sizing: border-box; /* Determina cómo se contabilizan relleno y borde en las dimensiones. */
-        margin: 0; /* Establece el espacio exterior. */
+        margin: 0; /* Elimina los márgenes predeterminados de los elementos del ámbito de presentaciones para que la separación se controle mediante las reglas de cada componente. */
         padding: 0; /* Anula el relleno en padding (0) dentro de la regla de vista (*) para alinear el contenido al borde o limpiar estilos predeterminados del navegador. */
     }
 
@@ -174,16 +174,16 @@
         width: 420px; /* Establece el diámetro horizontal en 420px para el orbe decorativo ambiental (.glow-1), definiendo el tamaño del resplandor decorativo. */
         height: 420px; /* Establece el diámetro vertical en 420px para el orbe decorativo ambiental (.glow-1), formando un círculo luminoso simétrico junto con su anchura. */
         background: #00f0ff; /* Aplica el color luminoso #00f0ff en el orbe decorativo ambiental (.glow-1), que junto con el desenfoque y la opacidad crea el halo ambiental de fondo. */
-        top: -120px; /* Define el desplazamiento superior de posicionamiento. */
-        left: -100px; /* Define el desplazamiento izquierdo de posicionamiento. */
+        top: -120px; /* Coloca el borde superior del orbe 120px por encima del borde superior de su bloque de referencia, dejando parte del halo fuera de la vista. */
+        left: -100px; /* Desplaza el orbe 100px hacia fuera del borde izquierdo de su bloque de referencia para que el halo nazca en la esquina. */
     }
     /* Segundo orbe de luz púrpura neón ubicado abajo a la derecha */
     .glow-2:where(&, & *) {
         width: 380px; /* Establece el diámetro horizontal en 380px para el orbe decorativo ambiental (.glow-2), definiendo el tamaño del resplandor decorativo. */
         height: 380px; /* Establece el diámetro vertical en 380px para el orbe decorativo ambiental (.glow-2), formando un círculo luminoso simétrico junto con su anchura. */
         background: #a855f7; /* Aplica el color luminoso #a855f7 en el orbe decorativo ambiental (.glow-2), que junto con el desenfoque y la opacidad crea el halo ambiental de fondo. */
-        bottom: -120px; /* Define el desplazamiento inferior de posicionamiento. */
-        right: -80px; /* Define el desplazamiento derecho de posicionamiento. */
+        bottom: -120px; /* Extiende el orbe 120px por debajo del borde inferior de su bloque de referencia para producir iluminación desde la esquina inferior. */
+        right: -80px; /* Extiende el orbe 80px más allá del borde derecho de su bloque de referencia, dejando visible una parte del resplandor. */
     }
     /* Patrón de puntos sutil que cubre todo el fondo */
     .bg-grid-pattern:where(&, & *) {
@@ -473,7 +473,7 @@
     /* Subtítulo descriptivo de la portada */
     .hero-subtitle:where(&, & *) {
         max-width: 720px; /* Limita el ancho máximo de la cabecera principal (hero) a 720px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
-        margin: 0 auto 28px; /* Establece el espacio exterior. */
+        margin: 0 auto 28px; /* Elimina el margen superior, centra horizontalmente el subtítulo mediante márgenes laterales automáticos y deja 28px debajo antes del siguiente contenido. */
         color: var(--text-muted); /* Establece el color de primer plano (var(--text-muted)) para textos e iconos dentro de el encabezado principal del módulo o portada (.hero-subtitle). */
         font-size: 1.08rem; /* Establece el tamaño tipográfico. */
         line-height: 1.65; /* Establece el interlineado en 1.65, aumentando la separación vertical entre renglones para mejorar la legibilidad. */
@@ -4648,7 +4648,7 @@
         font-size: 0.92rem; /* Fija el tamaño tipográfico en 0.92rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
     }
     .jr-md-body ul:where(&, & *), .jr-md-body ol:where(&, & *) {
-        margin: 6px 0 12px 20px; /* Establece el espacio exterior. */
+        margin: 6px 0 12px 20px; /* Deja 6px arriba, 0 a la derecha, 12px abajo y 20px a la izquierda de las listas Markdown; el último margen aporta sangría visual. */
         color: #cbd5e1; /* Establece el color de primer plano (#cbd5e1) para textos e iconos dentro de el cuerpo base de la vista (.jr-md-body ul, .jr-md-body ol). */
         font-size: 0.9rem; /* Establece el tamaño tipográfico. */
         line-height: 1.55; /* Establece el interlineado en 1.55, aumentando la separación vertical entre renglones para mejorar la legibilidad. */
@@ -5247,7 +5247,7 @@
             }
             *:where(&, & *) {
                 box-sizing: border-box; /* Determina cómo se contabilizan relleno y borde en las dimensiones. */
-                margin: 0; /* Establece el espacio exterior. */
+                margin: 0; /* Elimina los márgenes predeterminados en los elementos de esta vista para que la cuadrícula y sus componentes definan sus propios espacios. */
                 padding: 0; /* Anula el relleno en padding (0) dentro de la regla de vista (*) para alinear el contenido al borde o limpiar estilos predeterminados del navegador. */
             }
                         body:where(&, & *) {
@@ -5261,7 +5261,7 @@
             }
                         .topbar:where(&, & *) {
                 position: sticky; /* Activa posicionamiento adherente (sticky) en la barra de navegación superior (.topbar) para fijarlo al desplazarse dentro de su contenedor de scroll. */
-                top: 0; /* Define el desplazamiento superior. */
+                top: 0; /* Fija el umbral superior de la barra sticky en 0: al desplazarse se adhiere al borde superior de su contenedor de scroll, dentro de los límites de su bloque contenedor. */
                 z-index: 40; /* Define el nivel de apilamiento. */
                 background: rgba(7, 10, 19, 0.92); /* Aplica un fondo semitransparente (rgba(7, 10, 19, 0.92)) en la barra de navegación superior (.topbar) para superponerlo suavemente sobre las capas inferiores. */
                 backdrop-filter: blur(14px); /* Filtra el contenido situado detrás de la caja. */
@@ -5313,7 +5313,7 @@
             .layout:where(&, & *) {
                 max-width: 1420px; /* Acota la anchura máxima a 1420px en la regla de vista (.layout) para que crezca de forma fluida en pantallas pequeñas sin exceder ese límite en escritorio. */
                 width: 100%; /* Asigna width: 100% en la regla de vista (.layout) como porcentaje relativo al ancho de su bloque contenedor. */
-                margin: 0 auto; /* Establece el espacio exterior. */
+                margin: 0 auto; /* Elimina los márgenes verticales y reparte el espacio lateral disponible con auto para centrar la cuadrícula .layout cuando alcanza su ancho máximo. */
                 display: grid; /* Activa la cuadrícula para los hijos directos. */
                 grid-template-columns: 270px 1fr 240px; /* Define las pistas de columnas de la cuadrícula. */
                 gap: 20px; /* Separa los elementos del contenedor. */
@@ -5327,7 +5327,7 @@
                 padding: 16px; /* Añade relleno interior (padding: 16px) en el menú lateral de navegación para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
                 height: fit-content; /* Asigna height: fit-content en el menú lateral de cursos (.sidebar, .toc) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
                 position: sticky; /* Activa posicionamiento adherente (sticky) en el menú lateral de cursos (.sidebar, .toc) para fijarlo al desplazarse dentro de su contenedor de scroll. */
-                top: 80px; /* Define el desplazamiento superior. */
+                top: 80px; /* Establece en 80px el umbral superior de los paneles sticky .sidebar y .toc, reservando espacio por encima mientras se desplaza la vista. */
                 max-height: calc(100vh - 100px); /* Pone un tope vertical de calc(100vh - 100px) en el menú lateral de navegación para acotar su expansión o habilitar desplazamiento interno sin invadir la vista. */
                 overflow-y: auto; /* Controla el desbordamiento vertical. */
             }
@@ -5460,12 +5460,12 @@
             }
             .code-wrap:where(&, & *) {
                 position: relative; /* Posiciona el bloque de código fuente (.code-wrap) en flujo normal (relative), creando el bloque contenedor de referencia para hijos o pseudoelementos absolutos. */
-                margin: 14px 0; /* Establece el espacio exterior. */
+                margin: 14px 0; /* Separa el bloque de código 14px del contenido anterior y posterior sin añadir margen horizontal. */
             }
             .copy-btn:where(&, & *) {
                 position: absolute; /* Saca la regla de vista (.copy-btn) del flujo normal (absolute) para situarlo por coordenadas respecto a su ancestro posicionado más cercano. */
-                top: 8px; /* Define el desplazamiento superior de posicionamiento. */
-                right: 8px; /* Define el desplazamiento derecho de posicionamiento. */
+                top: 8px; /* Sitúa el botón de copiar a 8px del borde superior del bloque de código posicionado (.code-wrap). */
+                right: 8px; /* Sitúa el botón de copiar a 8px del borde derecho del bloque de código posicionado, combinándose con top para ubicarlo arriba a la derecha. */
                 background: rgba(255, 255, 255, 0.08); /* Aplica un fondo semitransparente (rgba(255, 255, 255, 0.08)) en la regla de vista (.copy-btn) para superponerlo suavemente sobre las capas inferiores. */
                 color: #cbd5e1; /* Establece el color de primer plano (#cbd5e1) para textos e iconos dentro de la regla de vista (.copy-btn). */
                 border: 1px solid var(--border); /* Define ancho, estilo y color del borde. */
@@ -5556,13 +5556,13 @@
        ============================================================================ */
 
     :root:where(&, & *) {
-      --acad-bg: rgba(11, 15, 25, 0.96); /* Define el token CSS personalizado --acad-bg con valor rgba(11, 15, 25, 0.96). */
+      --acad-bg: rgba(11, 15, 25, 0.96); /* Centraliza el fondo oscuro de la interfaz académica: rgba(11, 15, 25, 0.96) combina azul muy oscuro con 96 % de opacidad. */
       --acad-surface: rgba(20, 27, 45, 0.92);
-      --acad-border: rgba(148, 163, 184, 0.22); /* Define el token CSS personalizado --acad-border con valor rgba(148, 163, 184, 0.22). */
+      --acad-border: rgba(148, 163, 184, 0.22); /* Centraliza el color gris azulado de los bordes académicos con alfa 0.22 (22 % de opacidad), para separar superficies de forma sutil. */
       --acad-text: #e2e8f0;
       --acad-muted: #94a3b8; /* Define la variable --acad-muted (#94a3b8) en el selector raíz (:root) del ámbito activo para parametrizar el color tipográfico principal o secundario. */
       --acad-accent: #38bdf8;
-      --acad-accent-soft: rgba(56, 189, 248, 0.14); /* Define el token CSS personalizado --acad-accent-soft con valor rgba(56, 189, 248, 0.14). */
+      --acad-accent-soft: rgba(56, 189, 248, 0.14); /* Define una variante azul del acento al 14 % de opacidad para fondos y resaltados suaves que consuman --acad-accent-soft. */
       --acad-success: #34d399;
       --acad-warn: #fbbf24; /* Define el token cromático --acad-warn (#fbbf24) en el selector raíz (:root) del ámbito activo para resaltar estados, focos o identidad visual del tema. */
       --acad-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -16100,8 +16100,8 @@ body[data-tech="js"] .academy-js-module-content :is(input, select, textarea, but
 body[data-tech="js"] .academy-js-module-content :is(.toast-notification) {
     position: fixed; /* Fija la notificación emergente (body[data-tech="js"] .academy-js-module-content :is(.toast-notification)) respecto al viewport (fixed) para mantenerlo anclado en pantalla durante el desplazamiento. */
     z-index: 30; /* Define el nivel de apilamiento. */
-    right: 1rem; /* Define el desplazamiento derecho. */
-    bottom: 5rem; /* Define el desplazamiento inferior. */
+    right: 1rem; /* Ancla la notificación fija a 1rem del borde derecho de su bloque de referencia (habitualmente el viewport), dejando una separación lateral. */
+    bottom: 5rem; /* Mantiene la notificación fija a 5rem del borde inferior de su bloque de referencia, elevándola respecto a los controles inferiores. */
     max-width: calc(100% - 2rem); /* Acota la anchura máxima a calc(100% - 2rem) en la notificación emergente (body[data-tech="js"] .academy-js-module-content :is(.toast-notification)) para que crezca de forma fluida en pantallas pequeñas sin exceder ese límite en escritorio. */
     padding: .75rem 1rem; /* Añade relleno interior (padding: .75rem 1rem) en la notificación emergente para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
     border: 1px solid var(--tech-accent-border); /* Traza el borde en todo el perímetro (1px solid var(--tech-accent-border)), delimitando la caja entre el relleno interior y el margen exterior. */
@@ -19918,7 +19918,7 @@ main[data-css-project="admin-dashboard"] {
 
 & * {
     box-sizing: border-box; /* Determina cómo se contabilizan relleno y borde en las dimensiones. */
-    margin: 0; /* Establece el espacio exterior. */
+    margin: 0; /* Elimina los márgenes iniciales de los descendientes de esta demostración CSS para aplicar únicamente los espacios definidos por su diseño. */
     padding: 0; /* Anula el relleno en padding (0) dentro de la vista previa del proyecto CSS (& *) para alinear el contenido al borde o limpiar estilos predeterminados del navegador. */
 }
 
@@ -20133,7 +20133,7 @@ main[data-css-project="design-system-studio"] {
 & {
   --ds-bg: #070a13; /* Define la variable --ds-bg (#070a13) en la vista previa del proyecto CSS (.css-project-demo) para unificar el tono de fondo o superficie en todo el subárbol. */
   --ds-surface: rgba(15, 23, 42, 0.86);
-  --ds-border: rgba(148, 163, 184, 0.22); /* Define el token CSS personalizado --ds-border con valor rgba(148, 163, 184, 0.22). */
+  --ds-border: rgba(148, 163, 184, 0.22); /* Define el color gris azulado del borde del sistema de diseño con alfa 0.22 (22 % de opacidad), reutilizable en sus componentes. */
   --ds-text: #f8fafc;
   --ds-muted: #94a3b8; /* Define la variable --ds-muted (#94a3b8) en la vista previa del proyecto CSS (.css-project-demo) para parametrizar el color tipográfico principal o secundario. */
   --ds-primary: #38bdf8;
@@ -20146,7 +20146,7 @@ main[data-css-project="design-system-studio"] {
 
 & * {
     box-sizing: border-box; /* Determina cómo se contabilizan relleno y borde en las dimensiones. */
-    margin: 0; /* Establece el espacio exterior. */
+    margin: 0; /* Elimina los márgenes predeterminados de los elementos de la demostración del sistema de diseño para controlar sus separaciones mediante las reglas locales. */
     padding: 0; /* Anula el relleno en padding (0) dentro de la vista previa del proyecto CSS (& *) para alinear el contenido al borde o limpiar estilos predeterminados del navegador. */
 }
 
@@ -20162,7 +20162,7 @@ main[data-css-project="design-system-studio"] {
 
 .ds-wrap {
     max-width: 980px; /* Acota la anchura máxima a 980px en la vista previa del proyecto CSS (.ds-wrap) para que crezca de forma fluida en pantallas pequeñas sin exceder ese límite en escritorio. */
-    margin: 0 auto; /* Establece el espacio exterior. */
+    margin: 0 auto; /* Centra horizontalmente .ds-wrap con márgenes laterales automáticos cuando queda espacio disponible y elimina sus márgenes verticales. */
     display: flex; /* Activa la distribución flexible de los hijos directos. */
     flex-direction: column; /* Define la dirección del eje principal. */
     gap: 22px; /* Separa los elementos del contenedor. */
@@ -20397,7 +20397,7 @@ main[data-css-project="magazine-editorial"] {
 
 & * {
     box-sizing: border-box; /* Determina cómo se contabilizan relleno y borde en las dimensiones. */
-    margin: 0; /* Establece el espacio exterior. */
+    margin: 0; /* Elimina los márgenes iniciales de los descendientes de la demostración de revista para que sus bloques y cuadrículas determinen la separación. */
     padding: 0; /* Anula el relleno en padding (0) dentro de la vista previa del proyecto CSS (& *) para alinear el contenido al borde o limpiar estilos predeterminados del navegador. */
 }
 
@@ -20420,7 +20420,7 @@ main[data-css-project="magazine-editorial"] {
 
 .mag-inner, .mag-main {
     max-width: 1040px; /* Acota la anchura máxima a 1040px en la vista previa del proyecto CSS (.mag-inner, .mag-main) para que crezca de forma fluida en pantallas pequeñas sin exceder ese límite en escritorio. */
-    margin: 0 auto; /* Establece el espacio exterior. */
+    margin: 0 auto; /* Centra los contenedores .mag-inner y .mag-main cuando su ancho máximo de 1040px deja espacio lateral; mantiene los márgenes verticales en cero. */
 }
 
 
@@ -20480,7 +20480,7 @@ main[data-css-project="magazine-editorial"] {
 .mag-feature h2 {
     font-size: clamp(1.4rem, 2.8vw, 2rem); /* Establece el tamaño tipográfico. */
     line-height: 1.25; /* Establece el interlineado en 1.25, aumentando la separación vertical entre renglones para mejorar la legibilidad. */
-    margin: 8px 0 12px; /* Establece el espacio exterior. */
+    margin: 8px 0 12px; /* Deja 8px encima y 12px debajo del título principal de la revista, sin margen lateral, para separarlo del texto cercano. */
 }
 
 .lead {
@@ -20530,7 +20530,7 @@ main[data-css-project="magazine-editorial"] {
 
 .mag-card h3 {
     font-size: 1.15rem; /* Establece el tamaño tipográfico. */
-    margin: 8px 0; /* Establece el espacio exterior. */
+    margin: 8px 0; /* Separa el título de cada tarjeta de revista 8px por arriba y por abajo, sin desplazarlo lateralmente. */
 }
 
 .mag-card p {
@@ -20708,16 +20708,16 @@ main[data-css-project="web-page-animations"] {
     width: 380px; /* Fija width: 380px en la vista previa del proyecto CSS (.orb-1), determinando su dimensión horizontal dentro del diseño del componente. */
     height: 380px; /* Asigna height: 380px en la vista previa del proyecto CSS (.orb-1) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     background: var(--cyan); /* Aplica el fondo var(--cyan) en la vista previa del proyecto CSS (.orb-1) para delimitar visualmente su plano respecto al entorno. */
-    top: -100px; /* Define el desplazamiento superior de posicionamiento. */
-    left: -100px; /* Define el desplazamiento izquierdo de posicionamiento. */
+    top: -100px; /* Coloca el primer orbe absoluto 100px por encima del borde superior de su bloque de posicionamiento, dejando parte del halo fuera del área. */
+    left: -100px; /* Coloca el primer orbe absoluto 100px más allá del borde izquierdo de su bloque de posicionamiento, combinándose con top para iluminar la esquina superior. */
 }
 
 .orb-2 {
     width: 420px; /* Fija width: 420px en la vista previa del proyecto CSS (.orb-2), determinando su dimensión horizontal dentro del diseño del componente. */
     height: 420px; /* Asigna height: 420px en la vista previa del proyecto CSS (.orb-2) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     background: var(--violet); /* Aplica el fondo var(--violet) en la vista previa del proyecto CSS (.orb-2) para delimitar visualmente su plano respecto al entorno. */
-    bottom: -120px; /* Define el desplazamiento inferior. */
-    right: -100px; /* Define el desplazamiento derecho. */
+    bottom: -120px; /* Extiende el segundo orbe absoluto 120px por debajo del borde inferior de su bloque de posicionamiento para producir el halo desde abajo. */
+    right: -100px; /* Extiende el segundo orbe absoluto 100px más allá del borde derecho de su bloque de posicionamiento para iluminar la esquina inferior derecha. */
     animation-delay: -4s; /* Inicia la animación como si ya hubieran transcurrido 4 segundos, desfasándola respecto a las demás. */
 }
 
@@ -20725,8 +20725,8 @@ main[data-css-project="web-page-animations"] {
     width: 260px; /* Fija width: 260px en la vista previa del proyecto CSS (.orb-3), determinando su dimensión horizontal dentro del diseño del componente. */
     height: 260px; /* Asigna height: 260px en la vista previa del proyecto CSS (.orb-3) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     background: var(--emerald); /* Aplica el fondo var(--emerald) en la vista previa del proyecto CSS (.orb-3) para delimitar visualmente su plano respecto al entorno. */
-    top: 45%; /* Define el desplazamiento superior. */
-    left: 55%; /* Define el desplazamiento izquierdo. */
+    top: 45%; /* Ubica el borde superior del tercer orbe al 45 % de la altura de su bloque de posicionamiento; no equivale a centrar el orbe. */
+    left: 55%; /* Ubica el borde izquierdo del tercer orbe al 55 % del ancho de su bloque de posicionamiento, desplazándolo hacia la zona derecha. */
     opacity: 0.16; /* Ajusta la transparencia global del elemento y sus descendientes al nivel 0.16 (de 0 invisible a 1 opaco). */
     animation-delay: -7s; /* Inicia la animación como si ya hubieran transcurrido 7 segundos, desfasándola respecto a las demás. */
 }
@@ -22264,8 +22264,8 @@ main[data-css-exercise="position-y-z-index"] {
         /* Estilos para .badge-dot */
         .badge-dot {
             position: absolute; /* Saca la insignia o etiqueta visual (.badge-dot) del flujo normal (absolute) para situarlo por coordenadas respecto a su ancestro posicionado más cercano. */
-            top:12px; /* Define el desplazamiento superior de posicionamiento. */
-            right:12px; /* Define el desplazamiento derecho de posicionamiento. */
+            top:12px; /* Coloca la insignia absoluta .badge-dot a 12px del borde superior de su bloque de posicionamiento. */
+            right:12px; /* Coloca la insignia absoluta .badge-dot a 12px del borde derecho de su bloque de posicionamiento, formando la esquina superior derecha junto con top. */
             background: #f97316; /* Establece el fondo #f97316 en la etiqueta o insignia para diferenciar su plano visual dentro de la jerarquía de superficies. */
             color: #fff; /* Establece el color de primer plano (#fff) para textos e iconos dentro de la insignia o etiqueta visual (.badge-dot). */
             font-weight: 700; /* Asigna el peso tipográfico 700 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
@@ -22291,7 +22291,7 @@ main[data-css-exercise="position-y-z-index"] {
 main[data-css-exercise="responsive-media-y-clamp"] {
 /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
         .vp-frame {
-            margin:14px auto 0; /* Establece el espacio exterior. */
+            margin:14px auto 0; /* Deja 14px de margen superior, centra horizontalmente el marco del simulador cuando queda espacio lateral y elimina el margen inferior. */
             background: #04070f; /* Aplica el fondo #04070f en el selector .vp-frame para delimitar visualmente su plano respecto al entorno. */
             border:2px solid rgba(56,189,248,.4); /* Define ancho, estilo y color del borde. */
             border-radius:14px; /* Define el redondeo de las esquinas. */
@@ -25298,15 +25298,15 @@ html:root:root body [data-js-demo="local-storage"] {
 
     /* Acento Cian Neón para el botón de Inglés (.en) */
     --cyan-color: #fde047;
-    --cyan-glow: rgba(250, 204, 21, 0.3); /* Define el token CSS personalizado --cyan-glow con valor rgba(250, 204, 21, 0.3). */
+    --cyan-glow: rgba(250, 204, 21, 0.3); /* Define un halo amarillo (rgb 250, 204, 21) al 30 % de opacidad para el botón de inglés; el nombre histórico --cyan-glow no describe el color actual. */
 
     /* Acento Esmeralda Neón para el botón de Español (.es) */
     --emerald-color: #34d399;
-    --emerald-glow: rgba(52, 211, 153, 0.3); /* Define el token CSS personalizado --emerald-glow con valor rgba(52, 211, 153, 0.3). */
+    --emerald-glow: rgba(52, 211, 153, 0.3); /* Define el halo verde esmeralda al 30 % de opacidad para los efectos visuales del botón de español. */
 
     /* Acento Violeta para etiquetas de estado de LocalStorage */
     --purple-color: #c084fc;
-    --purple-glow: rgba(192, 132, 252, 0.25); /* Define el token CSS personalizado --purple-glow con valor rgba(192, 132, 252, 0.25). */
+    --purple-glow: rgba(192, 132, 252, 0.25); /* Define el halo violeta al 25 % de opacidad asociado a los resaltados de estado de LocalStorage. */
 
     /* Acento Carmesí para el botón de limpiar almacenamiento */
     --rose-color: #fb7185;
@@ -26230,15 +26230,15 @@ html:root:root body [data-js-demo="texture"] {
 
     /* Acento Cian Neón para resaltar la zona activa en dragenter / dragover */
     --cyan-color: #22d3ee;
-    --cyan-glow: rgba(34, 211, 238, 0.35); /* Define el token CSS personalizado --cyan-glow con valor rgba(34, 211, 238, 0.35). */
+    --cyan-glow: rgba(34, 211, 238, 0.35); /* Define un halo cian al 35 % de opacidad para destacar visualmente la zona activa durante el arrastre. */
 
     /* Acento Esmeralda Neón para confirmar cuando se aplica una textura en drop */
     --emerald-color: #34d399;
-    --emerald-glow: rgba(52, 211, 153, 0.3); /* Define el token CSS personalizado --emerald-glow con valor rgba(52, 211, 153, 0.3). */
+    --emerald-glow: rgba(52, 211, 153, 0.3); /* Define un halo verde esmeralda al 30 % de opacidad asociado a la confirmación visual de la textura aplicada al soltar. */
 
     /* Acento Violeta para la píldora de estado de dataTransfer */
     --purple-color: #c084fc;
-    --purple-glow: rgba(192, 132, 252, 0.25); /* Define el token CSS personalizado --purple-glow con valor rgba(192, 132, 252, 0.25). */
+    --purple-glow: rgba(192, 132, 252, 0.25); /* Define un halo violeta al 25 % de opacidad asociado al indicador de estado de dataTransfer. */
 
     /* Acento Ámbar para etiquetas de textura seleccionada */
     --amber-color: #fbbf24;
