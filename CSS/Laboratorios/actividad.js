@@ -6,17 +6,11 @@
  *   Gestiona los tres simuladores interactivos de CSS (Box Model,
  *   Especificidad y Flexbox) con salida accesible en regiones aria-live.
  * Responsabilidades:
-<<<<<<< HEAD
  *   1. Calcular ancho declarado, contenido y exterior en content-box vs border-box.
  *   2. Calcular la especificidad (ID, Clase/Atributo/Pseudoclase, Elemento/Pseudoelemento)
  *      con soporte para listas, combinadores, :where(), :is(), :not() y :has().
  *   3. Resumir la distribución en ejes principal y cruzado de Flexbox sin asumir
  *      orientación fija cuando cambia flex-direction.
-=======
- *   1. Ilustrar dimensiones simplificadas con content-box vs border-box, sin bordes.
- *   2. Aproximar la tupla (ID, Clase, Elemento) de selectores simples; no es un analizador CSS completo.
- *   3. Resumir la distribución de Flexbox suponiendo flex-direction: row y escritura horizontal.
->>>>>>> f9b6226149c569eea6c90d42953cc664fc869d65
  * Dependencias:
  *   - HTML: CSS/Laboratorios/index.html.
  * ==========================================================================
@@ -214,7 +208,6 @@
     if (boxBtn && boxOut) {
         // Ejecuta la demostración al activar el botón, no durante la carga.
         boxBtn.addEventListener("click", () => {
-<<<<<<< HEAD
             const widthRaw = document.getElementById("cssLabWidth")?.value ?? "";
             const paddingRaw = document.getElementById("cssLabPadding")?.value ?? "";
             const width = Number(widthRaw);
@@ -230,7 +223,7 @@
 
             // El relleno horizontal se aplica en ambos lados (izquierdo + derecho).
             const paddingBothSides = padding * 2;
-            const outerWidth = sizing === "border-box" ? width : width + paddingBothSides;
+            const outerWidth = sizing === "border-box" ? Math.max(width, paddingBothSides) : width + paddingBothSides; // El relleno no puede comprimirse por debajo de su tamaño.
             const contentWidth = sizing === "border-box" ? Math.max(0, width - paddingBothSides) : width;
             const overflowNote = sizing === "border-box" && paddingBothSides > width
                 ? " Aviso: 2×padding supera el ancho declarado y el contenido queda en 0 px."
@@ -238,19 +231,6 @@
 
             boxOut.dataset.state = "ok";
             boxOut.textContent = `box-sizing: ${sizing} → ancho exterior = ${outerWidth} px (declarado ${width} px, contenido ${contentWidth} px, padding izq+der ${paddingBothSides} px, border 0 px).${overflowNote}`;
-=======
-            // Convierte el ancho introducido a número; usa cero si el campo está vacío.
-            const width = Number(document.getElementById("cssLabWidth")?.value || 0);
-            // Lee el relleno total que utiliza esta simulación simplificada.
-            const padding = Number(document.getElementById("cssLabPadding")?.value || 0);
-            // Lee el modelo de caja seleccionado, con border-box como respaldo.
-            const sizing = document.getElementById("cssLabSizing")?.value || "border-box";
-            // Calcula el ancho según el modelo simplificado, sin considerar bordes.
-            const total = sizing === "border-box" ? width : width + padding;
-            boxOut.dataset.state = "ok"; // Comunica el estado visual de la respuesta.
-            // Presenta texto literal sin interpretar la entrada como HTML.
-            boxOut.textContent = `box-sizing: ${sizing} → ancho visual total = ${total} px (contenido ${sizing === "border-box" ? Math.max(0, width - padding) : width} px + padding ${padding} px).`;
->>>>>>> f9b6226149c569eea6c90d42953cc664fc869d65
         });
     }
 
@@ -271,7 +251,6 @@
                 specOut.textContent = "Escribe un selector CSS válido para calcular su especificidad.";
                 return; // Termina el intento sin generar una puntuación.
             }
-<<<<<<< HEAD
 
             const result = computeSelectorListSpecificity(raw);
             if (!result) {
@@ -283,23 +262,6 @@
             const [ids, classes, elements] = result;
             specOut.dataset.state = "ok";
             specOut.textContent = `Especificidad (${ids}, ${classes}, ${elements}) → ${ids} ID, ${classes} clase/atributo/pseudoclase, ${elements} elemento/pseudoelemento.`;
-=======
-            // Cuenta patrones de ID mediante una expresión regular simplificada.
-            const ids = (raw.match(/#[a-zA-Z_-][\w-]*/g) || []).length;
-            // Cuenta patrones de clase, atributo y pseudoclase simple; no implementa toda la gramática CSS.
-            const classes = (raw.match(/(\.[a-zA-Z_-][\w-]*|\[[^\]]+\]|:(?!:)[\w-]+)/g) || []).length;
-            // Retira patrones conocidos para aproximar el recuento de tipos.
-            const cleanForTags = raw
-                .replace(/#[a-zA-Z_-][\w-]*/g, " ")
-                .replace(/\.[a-zA-Z_-][\w-]*/g, " ")
-                .replace(/\[[^\]]+\]/g, " ")
-                .replace(/:{1,2}[\w-]+(\([^)]*\))?/g, " ");
-            // Cuenta palabras restantes como aproximación de selectores de tipo.
-            const elements = (cleanForTags.match(/\b[a-zA-Z][\w-]*\b/g) || []).length;
-            specOut.dataset.state = "ok"; // Comunica el estado visual de la respuesta.
-            // Presenta texto literal sin interpretar la entrada como HTML.
-            specOut.textContent = `Especificidad (${ids}, ${classes}, ${elements}) → ${ids} ID, ${classes} clase/atributo/pseudoclase, ${elements} elemento.`;
->>>>>>> f9b6226149c569eea6c90d42953cc664fc869d65
         });
     }
 
@@ -316,14 +278,8 @@
             const justify = document.getElementById("cssLabJustify")?.value || "space-between";
             // Lee la alineación transversal elegida.
             const align = document.getElementById("cssLabAlign")?.value || "center";
-<<<<<<< HEAD
             flexOut.dataset.state = "ok";
-            flexOut.textContent = `display: flex; justify-content: ${justify} (eje principal; horizontal con flex-direction: row, vertical con column); align-items: ${align} (eje cruzado perpendicular al principal).`;
-=======
-            flexOut.dataset.state = "ok"; // Comunica el estado visual de la respuesta.
-            // Presenta texto literal sin interpretar la entrada como HTML.
-            flexOut.textContent = `display: flex; justify-content: ${justify} (eje principal horizontal); align-items: ${align} (eje cruzado vertical).`;
->>>>>>> f9b6226149c569eea6c90d42953cc664fc869d65
+            flexOut.textContent = `display: flex; justify-content: ${justify} (eje principal; en línea con row, en bloque con column; depende del modo de escritura); align-items: ${align} (eje cruzado perpendicular al principal).`;
         });
     }
 })();
