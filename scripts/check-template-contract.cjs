@@ -16,6 +16,18 @@ const MOTOR = 'RESOURCES COURSE/js/academy.js'; // Motor de navegación y montaj
 const PORTAL_MOTOR = 'RESOURCES COURSE/js/portal.js'; // Motor especializado de la portada general.
 const DOCS_MOTOR = 'RESOURCES COURSE/js/documentation.js'; // Motor común de los cinco lectores.
 const COURSES = {git:'GIT y GITHUB',html:'HTML',css:'CSS',js:'JAVASCRIPT',node:'NODE'}; // Rutas canónicas actuales.
+const MIGRATED_JS_ROUTES = new Map([
+    ['JAVASCRIPT/Avanzado/01. Modo Estricto/index.html', 'JAVASCRIPT/Fundamentos/01. Modo Estricto/index.html'],
+    ['JAVASCRIPT/Intermedio/07. Switch/index.html', 'JAVASCRIPT/Fundamentos/07. Switch/index.html'],
+    ['JAVASCRIPT/Avanzado/02. Operador Ternario/index.html', 'JAVASCRIPT/Fundamentos/02. Operador Ternario/index.html'],
+    ['JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html', 'JAVASCRIPT/Fundamentos/03. Funciones Flecha/index.html'],
+    ['JAVASCRIPT/Intermedio/20. Pestañas DevTools/index.html', 'JAVASCRIPT/Fundamentos/20. Pestañas DevTools/index.html'],
+    ['JAVASCRIPT/Avanzado/04. Prototipos/index.html', 'JAVASCRIPT/Intermedio/04. Prototipos/index.html'],
+    ['JAVASCRIPT/Avanzado/06. Objeto Date/index.html', 'JAVASCRIPT/Intermedio/06. Objeto Date/index.html'],
+    ['JAVASCRIPT/Avanzado/07. Objeto Screen/index.html', 'JAVASCRIPT/Intermedio/07. Objeto Screen/index.html'],
+    ['JAVASCRIPT/Avanzado/08. Navigator/index.html', 'JAVASCRIPT/Intermedio/08. Navigator/index.html']
+]);
+const MIGRATED_JS_REVERSE = new Map([...MIGRATED_JS_ROUTES.entries()].map(([oldPath, newPath]) => [newPath, oldPath]));
 const git = args => execFileSync('git',args,{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024}); // Respeta rutas con espacios.
 const normalize = value => value.replace(/\r\n/g,'\n').trim(); // Evita diferencias falsas por CRLF.
 function resolveRef(file, raw) {
@@ -96,7 +108,8 @@ function run() {
     for (const file of currentRoutes) {
         if (!tracked.has(file)) { errors.push(file+': ruta registrada no versionada'); continue; } // No acepta recursos fantasma.
         const current = signature(file,fs.readFileSync(path.join(ROOT,file),'utf8')); // Lee la página actual.
-        const previous = baseFiles.has(file) ? signature(file,git(['show',BASE+':'+file])) : null; // Recupera solo deuda existente.
+        const baselineFile = MIGRATED_JS_REVERSE.get(file) || file;
+        const previous = baseFiles.has(baselineFile) ? signature(baselineFile,git(['show',BASE+':'+baselineFile])) : null; // Recupera solo deuda existente.
         for (const problem of violations(current,previous)) errors.push(file+': '+problem);
         if (expectedMotor(file) !== MOTOR && current.motor !== 1) errors.push(file+': falta o se duplica el motor especializado compartido'); // No permite ocultar deuda mediante una excepción.
         // CSS ya migró sus vistas registradas: no puede recuperar deuda visual histórica.
@@ -111,7 +124,16 @@ function run() {
         if ((/^JAVASCRIPT\/Ejercicios\/Avanzado\//.test(file) || file === 'NODE/Proyectos/Tareas/public/index.html') && (current.sheet!==1 || current.other.length || current.inline.length || current.motor!==1)) errors.push(file+': ejercicio avanzado o backend requiere infraestructura común sin estilos estáticos independientes');
         if (current.other.length || current.inline.length || current.sheet!==1 || current.motor!==1) debt.push({file,other:current.other,inline:current.inline.length,sheet:current.sheet,motor:current.motor}); // No declara la deuda cerrada.
     }
-    for (const file of baseRoutes) if (!currentRoutes.has(file)) errors.push(file+': ruta retirada del registro; revisar migración y compatibilidad'); // No oculta problemas retirando cobertura.
+    for (const file of baseRoutes) {
+        const migratedTarget = MIGRATED_JS_ROUTES.get(file);
+        if (migratedTarget) {
+            if (!currentRoutes.has(migratedTarget) || !tracked.has(file)) {
+                errors.push(file+': falta ruta migrada o enlace de compatibilidad');
+            }
+            continue;
+        }
+        if (!currentRoutes.has(file)) errors.push(file+': ruta retirada del registro; revisar migración y compatibilidad'); // No oculta problemas retirando cobertura.
+    }
     const report={baseline:BASE,routes:currentRoutes.size,errors,debt}; // Informe auditable.
     if(process.argv[2]) fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n'); // Artefacto CI.
     console.log('Contrato: '+currentRoutes.size+' rutas, '+errors.length+' regresiones, '+debt.length+' rutas con deuda.');

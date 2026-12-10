@@ -9,7 +9,7 @@ Buscador interactivo con tarjetas dinámicas, filtros y consumo de datos asíncr
 - `app.js`
 - `index.html`
 - `rubrica.json`
-- `style.css`
+- `../../../RESOURCES COURSE/css/academy.css` (hoja de estilos global compartida)
 
 ## 3. Flujo de construcción paso a paso
 1. Abre el punto de entrada principal (`index.html`) e inspecciona la estructura HTML y los selectores o módulos existentes.

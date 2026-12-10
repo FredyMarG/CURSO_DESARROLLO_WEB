@@ -3415,7 +3415,7 @@
     "title": "05. Modo estricto",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/MODO ESTRICTO.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/MODO ESTRICTO.md",
     "topics": [
       "javascript",
       "Modo estricto"
@@ -3452,7 +3452,7 @@
     "title": "07. Switch",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/SWITCH.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md",
     "topics": [
       "javascript",
       "Switch"
@@ -3470,7 +3470,7 @@
     "title": "08. Operador ternario",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OPERADOR TERNARIO.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADOR TERNARIO.md",
     "topics": [
       "javascript",
       "Operador ternario"
@@ -3543,7 +3543,7 @@
     "title": "11. For",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/FOR.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/FOR.md",
     "topics": [
       "javascript",
       "For"
@@ -3580,7 +3580,7 @@
     "title": "13. Funciones flecha",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/FUNCIONES FLECHA.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES FLECHA.md",
     "topics": [
       "javascript",
       "Funciones flecha"
@@ -3690,7 +3690,7 @@
     "title": "17. Herramientas DevTools",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA CONSOLA.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA CONSOLA.md",
     "topics": [
       "javascript",
       "Herramientas DevTools"
@@ -3708,7 +3708,7 @@
     "title": "PESTAÑA ELEMENTS",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA ELEMENTS.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA ELEMENTS.md",
     "topics": [
       "javascript",
       "PESTAÑA ELEMENTS"
@@ -3726,7 +3726,7 @@
     "title": "PESTAÑA SOURCES",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA SOURCES.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA SOURCES.md",
     "topics": [
       "javascript",
       "PESTAÑA SOURCES"
@@ -3744,7 +3744,7 @@
     "title": "PESTAÑA NETWORK",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA NETWORK.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA NETWORK.md",
     "topics": [
       "javascript",
       "PESTAÑA NETWORK"
@@ -3762,7 +3762,7 @@
     "title": "PESTAÑA TIMELINE",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA TIMELINE.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA TIMELINE.md",
     "topics": [
       "javascript",
       "PESTAÑA TIMELINE"
@@ -3780,7 +3780,7 @@
     "title": "PESTAÑA APPLICATION",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PESTAÑA APPLICATION.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTAÑA APPLICATION.md",
     "topics": [
       "javascript",
       "PESTAÑA APPLICATION"
@@ -3836,7 +3836,7 @@
     "title": "20. Prototipos",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/PROTOTIPOS.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/PROTOTIPOS.md",
     "topics": [
       "javascript",
       "Prototipos"
@@ -3854,7 +3854,7 @@
     "title": "21. Objeto Date",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO DATE.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO DATE.md",
     "topics": [
       "javascript",
       "Objeto Date"
@@ -4001,7 +4001,7 @@
     "title": "27. Objeto Screen",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO SCREEN.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO SCREEN.md",
     "topics": [
       "javascript",
       "Objeto Screen"
@@ -4019,7 +4019,7 @@
     "title": "28. Navigator",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO NAVIGATOR.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO NAVIGATOR.md",
     "topics": [
       "javascript",
       "Navigator"
@@ -4074,7 +4074,7 @@
     "title": "31. Temporizadores",
     "level": "JavaScript",
     "type": "documentación",
-    "path": "JAVASCRIPT/Documentacion/apuntes/TEMPORIZADORES.md",
+    "path": "JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md",
     "topics": [
       "javascript",
       "Temporizadores"

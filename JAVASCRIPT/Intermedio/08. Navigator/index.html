@@ -1,0 +1,562 @@
+<!doctype html>
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28. Navigator | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="28. Navigator" data-course-path="JAVASCRIPT/Intermedio/08. Navigator/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/08. Navigator/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="OBJETO NAVIGATOR.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · INTERMEDIO · 28</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Navigator</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper" id="presentationWrapper">
+        <!-- ==============================================
+             SLIDE 1: PORTADA & BIENVENIDA
+             ============================================== -->
+        <section class="slide active" id="slide-1" data-slide="1" data-title="Inicio: Objeto Navigator">
+            <div class="slide-content hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-purple">Browser Object Model (BOM)</span>
+                    <span class="badge badge-cyan">Junior → Semi Senior</span>
+                    <span class="badge badge-emerald">9 Interfaces Nativas</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Identidad y Capacidades:<br />
+                    <span class="gradient-text">Objeto Navigator</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Inspecciona el entorno del navegador, preferencias de idioma, estado de conexión a red, núcleos de CPU, cuota de almacenamiento y dispositivos multimedia desde <code>window.navigator</code>.
+                </p>
+
+                <div class="hero-grid">
+                    <div class="hero-card">
+                        <div class="hero-card-icon">🪪</div>
+                        <h3>Identidad &amp; Idioma</h3>
+                        <p>Lee <code>userAgent</code>, <code>platform</code>, <code>language</code> y <code>languages</code> para localizar tu aplicación.</p>
+                    </div>
+
+                    <div class="hero-card">
+                        <div class="hero-card-icon">📡</div>
+                        <h3>Red &amp; Cookies</h3>
+                        <p>Detecta conectividad con <code>onLine</code> y verifica permisos de cookies con <code>cookieEnabled</code>.</p>
+                    </div>
+
+                    <div class="hero-card">
+                        <div class="hero-card-icon">⚡</div>
+                        <h3>Hardware &amp; Disco</h3>
+                        <p>Consulta núcleos de CPU (<code>hardwareConcurrency</code>) y espacio con <code>navigator.storage</code>.</p>
+                    </div>
+
+                    <div class="hero-card">
+                        <div class="hero-card-icon">📷</div>
+                        <h3>Multimedia &amp; Protocolos</h3>
+                        <p>Accede a cámara/micrófono con <code>mediaDevices</code> y registra esquemas <code>web+</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 2: NAVIGATORID
+             ============================================== -->
+        <section class="slide" id="slide-2" data-slide="2" data-title="NavigatorID: Identificación">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Interfaz 1</span>
+                    <h2 class="slide-title">1. `NavigatorID`: Identificación del Navegador y Plataforma</h2>
+                    <p class="slide-description academy-card-description">
+                        Agrupa propiedades históricas y modernas sobre el agente de usuario, motor y sistema operativo.
+                    </p>
+                </div>
+
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
+                        <div class="card-icon">🪪</div>
+                        <h3>Propiedades Principales</h3>
+                        <div class="property-table">
+                            <div class="prop-row">
+                                <span class="prop-name">userAgent</span>
+                                <span class="prop-desc">Cadena con navegador, versión y sistema operativo.</span>
+                            </div>
+                            <div class="prop-row">
+                                <span class="prop-name">platform</span>
+                                <span class="prop-desc">Sistema base (ej. <code>"Win32"</code>, <code>"MacIntel"</code>, <code>"Linux x86_64"</code>).</span>
+                            </div>
+                            <div class="prop-row">
+                                <span class="prop-name">appName / product</span>
+                                <span class="prop-desc">Propiedades <em>legacy</em> que devuelven <code>"Netscape"</code> y <code>"Gecko"</code> por compatibilidad.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-card glass-card">
+                        <div class="card-icon">🛡️</div>
+                        <h3>Privacidad Moderna</h3>
+                        <p>Para evitar el rastreo por huella digital (<em>fingerprinting</em>), los navegadores reducen la entropía de <code>userAgent</code> y promueven la API estructurada <code>navigator.userAgentData</code>.</p>
+                        <div class="code-snippet code-block">
+                            <code>console.log("User Agent:", navigator.userAgent);<br>
+                            console.log("Plataforma:", navigator.platform);</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 3: NAVIGATORLANGUAGE & NAVIGATORCOOKIES
+             ============================================== -->
+        <section class="slide" id="slide-3" data-slide="3" data-title="Language y Cookies">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Interfaces 2 y 6</span>
+                    <h2 class="slide-title">2. `NavigatorLanguage` (i18n) y `NavigatorCookies`</h2>
+                    <p class="slide-description academy-card-description">
+                        Adapta el idioma de tu interfaz automáticamente y verifica si las cookies están habilitadas en la sesión.
+                    </p>
+                </div>
+
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
+                        <div class="card-icon">🌐</div>
+                        <h3>NavigatorLanguage</h3>
+                        <ul class="feature-list">
+                            <li><code>navigator.language</code>: Idioma principal en formato BCP 47 (ej. <code>"es-CO"</code>, <code>"en-US"</code>).</li>
+                            <li><code>navigator.languages</code>: Arreglo de solo lectura ordenado por prioridad del usuario.</li>
+                        </ul>
+                        <div class="code-snippet code-block">
+                            <code>console.log(navigator.language);<br>
+                            console.log(navigator.languages);</code>
+                        </div>
+                    </div>
+
+                    <div class="col-card glass-card">
+                        <div class="card-icon">🍪</div>
+                        <h3>NavigatorCookies</h3>
+                        <p>Expone la propiedad booleana <code>navigator.cookieEnabled</code> para confirmar si el navegador permite escribir y leer cookies.</p>
+                        <div class="code-snippet code-block">
+                            <code>if (!navigator.cookieEnabled) {<br>
+                            &nbsp;&nbsp;alert("Habilita las cookies para iniciar sesión.");<br>
+                            }</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 4: NAVIGATORONLINE
+             ============================================== -->
+        <section class="slide" id="slide-4" data-slide="4" data-title="NavigatorOnLine y Red">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Interfaz 3</span>
+                    <h2 class="slide-title">3. `NavigatorOnLine`: Estado de Conexión a la Red</h2>
+                    <p class="slide-description academy-card-description">
+                        Combina la propiedad booleana <code>navigator.onLine</code> con los eventos <code>online</code> y <code>offline</code> en <code>window</code>.
+                    </p>
+                </div>
+
+                <div class="pattern-box glass-card">
+                    <div class="pattern-header">
+                        <span class="badge badge-emerald">Detección Reactiva de Conectividad</span>
+                        <span class="code-file-label">conexion.js</span>
+                    </div>
+                    <pre class="code-block"><code><span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"¿Conectado ahora?"</span>, <span class="token-variable">navigator</span>.<span class="token-variable">onLine</span>);
+
+<span class="token-variable">window</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"online"</span>, () =&gt; {
+    <span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"🟢 Conexión restablecida. Sincronizando datos..."</span>);
+});
+
+<span class="token-variable">window</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"offline"</span>, () =&gt; {
+    <span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"🔴 Sin conexión. Activando modo offline."</span>);
+});</code></pre>
+                </div>
+
+                <div class="note-box alert-note">
+                    <strong>⚠️ Advertencia técnica:</strong> <code>navigator.onLine === true</code> confirma conexión con un router o red local, pero no garantiza acceso real a internet. Combínalo siempre con <code>try / catch</code> en tus peticiones <code>fetch()</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 5: CONCURRENTHARDWARE & PLUGINS
+             ============================================== -->
+        <section class="slide" id="slide-5" data-slide="5" data-title="CPU Hardware y Plugins">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Interfaces 7 y 8</span>
+                    <h2 class="slide-title">4. `NavigatorConcurrentHardware` y `NavigatorPlugins`</h2>
+                    <p class="slide-description academy-card-description">
+                        Dimensiona procesos paralelos según la potencia del procesador y consulta el soporte nativo de PDF.
+                    </p>
+                </div>
+
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Concurrencia (CPU)</h3>
+                        <p><code>navigator.hardwareConcurrency</code> devuelve el número de procesadores lógicos disponibles.</p>
+                        <div class="code-snippet code-block">
+                            <code>const nucleos = navigator.hardwareConcurrency || 4;<br>
+                            const poolWorkers = Math.max(1, nucleos - 1);</code>
+                        </div>
+                    </div>
+
+                    <div class="col-card glass-card">
+                        <div class="card-icon">📄</div>
+                        <h3>Plugins y Visor PDF</h3>
+                        <p><code>navigator.pdfViewerEnabled</code> indica si el navegador renderiza PDFs de forma nativa; <code>plugins</code> y <code>mimeTypes</code> son colecciones heredadas.</p>
+                        <div class="code-snippet code-block">
+                            <code>if (navigator.pdfViewerEnabled) {<br>
+                            &nbsp;&nbsp;console.log("Soporta PDF integrado.");<br>
+                            }</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 6: STORAGEUTILS & CONTENTUTILS
+             ============================================== -->
+        <section class="slide" id="slide-6" data-slide="6" data-title="Storage y Protocolos">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Interfaces 4 y 5</span>
+                    <h2 class="slide-title">5. `NavigatorStorageUtils` y `NavigatorContentUtils`</h2>
+                    <p class="slide-description academy-card-description">
+                        Consulta la cuota de almacenamiento local disponible y registra manejadores para protocolos personalizados.
+                    </p>
+                </div>
+
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
+                        <div class="card-icon">💾</div>
+                        <h3>Storage API (`navigator.storage`)</h3>
+                        <ul class="feature-list">
+                            <li><code>estimate()</code>: Retorna promesa con <code>usage</code> y <code>quota</code> en bytes.</li>
+                            <li><code>persist()</code>: Solicita almacenamiento persistente para evitar borrado automático.</li>
+                        </ul>
+                        <div class="code-snippet code-block">
+                            <code>const { usage, quota } = await navigator.storage.estimate();</code>
+                        </div>
+                    </div>
+
+                    <div class="col-card glass-card">
+                        <div class="card-icon">🔗</div>
+                        <h3>Protocolos (`registerProtocolHandler`)</h3>
+                        <p>Permite registrar tu aplicación web para abrir enlaces con esquemas como <code>mailto:</code> o personalizados <code>web+</code> (requiere HTTPS).</p>
+                        <div class="code-snippet code-block">
+                            <code>navigator.registerProtocolHandler(<br>
+                            &nbsp;&nbsp;"web+factura",<br>
+                            &nbsp;&nbsp;"https://miapp.com/ver?url=%s"<br>
+                            );</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 7: NAVIGATORUSERMEDIA
+             ============================================== -->
+        <section class="slide" id="slide-7" data-slide="7" data-title="NavigatorUserMedia (Cámara/Mic)">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Interfaz 9</span>
+                    <h2 class="slide-title">6. `NavigatorUserMedia` (`navigator.mediaDevices`)</h2>
+                    <p class="slide-description academy-card-description">
+                        Solicita acceso a cámara web o micrófono mediante Promesas en contextos seguros (<strong>HTTPS</strong> o <code>localhost</code>).
+                    </p>
+                </div>
+
+                <div class="pattern-box glass-card">
+                    <div class="pattern-header">
+                        <span class="badge badge-cyan">Captura Moderna con getUserMedia()</span>
+                        <span class="code-file-label">camara.js</span>
+                    </div>
+                    <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">iniciarCamara</span> = <span class="token-keyword">async</span> () =&gt; {
+    <span class="token-keyword">try</span> {
+        <span class="token-keyword">const</span> stream = <span class="token-keyword">await</span> <span class="token-variable">navigator</span>.<span class="token-variable">mediaDevices</span>.<span class="token-function">getUserMedia</span>({ video: <span class="token-keyword">true</span>, audio: <span class="token-keyword">false</span> });
+        <span class="token-variable">document</span>.<span class="token-function">getElementById</span>(<span class="token-string">"camara"</span>).<span class="token-variable">srcObject</span> = stream;
+    } <span class="token-keyword">catch</span> (error) {
+        <span class="token-variable">console</span>.<span class="token-function">error</span>(<span class="token-string">"Permiso denegado:"</span>, error.<span class="token-variable">message</span>);
+    }
+};</code></pre>
+                </div>
+
+                <div class="note-box alert-note">
+                    <strong>💡 Limpieza obligatoria:</strong> Al cerrar la vista previa, ejecuta <code>stream.getTracks().forEach(t => t.stop())</code> para apagar la luz física de la cámara.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 8: ANALOGÍAS Y BUENAS PRÁCTICAS
+             ============================================== -->
+        <section class="slide" id="slide-8" data-slide="8" data-title="Analogías y Buenas Prácticas">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Comprensión &amp; Calidad</span>
+                    <h2 class="slide-title">7. Analogías y Buenas Prácticas</h2>
+                    <p class="slide-description academy-card-description">
+                        Usa <em>Feature Detection</em> en lugar de inspeccionar cadenas de texto frágiles.
+                    </p>
+                </div>
+
+                <div class="analogy-wrapper academy-horizontal-grid">
+                    <div class="analogy-card analogy-good glass-card">
+                        <div class="analogy-avatar">🛂</div>
+                        <h3>El Pasaporte y el Tablero del Vehículo</h3>
+                        <p>
+                            <code>Navigator</code> es como tu pasaporte internacional (idioma, permisos, tránsito) combinado con el tablero del auto: te indica cuántos cilindros tiene el motor (<code>hardwareConcurrency</code>) y si hay señal activa (<code>onLine</code>).
+                        </p>
+                    </div>
+
+                    <div class="analogy-card analogy-good glass-card">
+                        <div class="analogy-avatar">🛡️</div>
+                        <h3>Feature Detection vs User-Agent Sniffing</h3>
+                        <p>
+                            Nunca escribas <code>if (navigator.userAgent.includes("Chrome"))</code>. Verifica siempre si la característica existe: <code>if ("mediaDevices" in navigator)</code> y asigna valores de respaldo a propiedades opcionales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 9: LABORATORIO INTERACTIVO EN VIVO
+             ============================================== -->
+        <section class="slide academy-js-simulator" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Diagnóstico Real del Navegador</span>
+                    <h2 class="slide-title">8. Laboratorio Interactivo: Inspector de `window.navigator`</h2>
+                    <p class="slide-description academy-card-description">
+                        Valores reales extraídos en tiempo real de tu navegador actual combinados con eventos de red y estimación de cuota de disco.
+                    </p>
+                </div>
+
+                <div class="nv-dashboard-mockup">
+                    <!-- Banner de conectividad -->
+                    <div class="nv-status-banner is-online" id="nvOnlineBanner">
+                        <div>
+                            <strong>Estado de Red (`navigator.onLine`): </strong>
+                            <code id="nvOnlineText">true</code>
+                        </div>
+                        <span class="badge badge-emerald" id="nvOnlineBadge">🟢 En línea</span>
+                    </div>
+
+                    <!-- Rejilla de tarjetas de propiedades reales -->
+                    <div class="nv-info-grid">
+                        <div class="nv-info-card">
+                            <span class="nv-info-label">🌐 Idioma (`language` / `languages`)</span>
+                            <span class="nv-info-value" id="nvLanguage">-</span>
+                        </div>
+                        <div class="nv-info-card">
+                            <span class="nv-info-label">⚡ Núcleos CPU (`hardwareConcurrency`)</span>
+                            <span class="nv-info-value" id="nvCpu">-</span>
+                        </div>
+                        <div class="nv-info-card">
+                            <span class="nv-info-label">🍪 Cookies (`cookieEnabled`)</span>
+                            <span class="nv-info-value" id="nvCookies">-</span>
+                        </div>
+                        <div class="nv-info-card">
+                            <span class="nv-info-label">📄 Visor PDF (`pdfViewerEnabled`)</span>
+                            <span class="nv-info-value" id="nvPdf">-</span>
+                        </div>
+                        <div class="nv-info-card">
+                            <span class="nv-info-label">💾 Almacenamiento (`storage.estimate`)</span>
+                            <span class="nv-info-value" id="nvStorage">Pulsa "Estimar Cuota"</span>
+                        </div>
+                        <div class="nv-info-card">
+                            <span class="nv-info-label">🪪 Plataforma (`platform`)</span>
+                            <span class="nv-info-value" id="nvPlatform">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones interactivos -->
+                    <div class="nv-controls-bar">
+                        <button class="nav-btn" id="btnRefreshNav">🔄 Actualizar Diagnóstico</button>
+                        <button class="nav-btn" id="btnEstimateStorage">💾 Estimar Cuota de Disco</button>
+                        <button class="nav-btn" id="btnCopyNavReport">📋 Copiar Reporte</button>
+                        <button class="nav-btn" id="btnClearNvLogs">🧹 Limpiar Logs</button>
+                    </div>
+
+                    <!-- Terminal de eventos -->
+                    <div class="nv-log-terminal" id="nvLogTerminal">
+                        <div class="nv-log-line">
+                            <span class="nv-log-time">[00:00:00]</span>
+                            <span>Diagnóstico de window.navigator inicializado. Escuchando eventos 'online' y 'offline'.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 10: PROYECTO INTEGRADOR
+             ============================================== -->
+        <section class="slide" id="slide-10" data-slide="10" data-title="Proyecto: Diagnóstico del Cliente">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Caso de Uso Real</span>
+                    <h2 class="slide-title">9. Proyecto Integrador: Reporte del Entorno del Cliente</h2>
+                    <p class="slide-description academy-card-description">
+                        Recopila de forma segura todas las capacidades clave del navegador en una función asíncrona reutilizable.
+                    </p>
+                </div>
+
+                <div class="pattern-box glass-card">
+                    <div class="pattern-header">
+                        <span class="badge badge-cyan">Diagnóstico Completo</span>
+                        <span class="code-file-label">diagnostico.js</span>
+                    </div>
+                    <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">generarReporteNavigator</span> = <span class="token-keyword">async</span> () =&gt; {
+    <span class="token-keyword">const</span> { usage, quota } = <span class="token-variable">navigator</span>.<span class="token-variable">storage</span>?.<span class="token-variable">estimate</span>
+        ? <span class="token-keyword">await</span> <span class="token-variable">navigator</span>.<span class="token-variable">storage</span>.<span class="token-function">estimate</span>()
+        : { usage: 0, quota: 0 };
+
+    <span class="token-keyword">return</span> {
+        idioma: <span class="token-variable">navigator</span>.<span class="token-variable">language</span>,
+        enLinea: <span class="token-variable">navigator</span>.<span class="token-variable">onLine</span>,
+        nucleosCPU: <span class="token-variable">navigator</span>.<span class="token-variable">hardwareConcurrency</span> || <span class="token-string">"Desconocido"</span>,
+        cookies: <span class="token-variable">navigator</span>.<span class="token-variable">cookieEnabled</span>,
+        visorPDF: <span class="token-variable">navigator</span>.<span class="token-variable">pdfViewerEnabled</span>,
+        usadoMB: (usage / 1e6).<span class="token-function">toFixed</span>(2),
+        cuotaGB: (quota / 1e9).<span class="token-function">toFixed</span>(2)
+    };
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             SLIDE 11: RESUMEN TÉCNICO & CONCLUSIONES
+             ============================================== -->
+        <section class="slide" id="slide-11" data-slide="11" data-title="Resumen Técnico">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">Síntesis Final</span>
+                    <h2 class="slide-title">10. Resumen Técnico del Módulo</h2>
+                    <p class="slide-description academy-card-description">
+                        Puntos clave para aprovechar las 9 interfaces del objeto <code>window.navigator</code> en aplicaciones modernas.
+                    </p>
+                </div>
+
+                <div class="hero-grid">
+                    <div class="hero-card">
+                        <div class="hero-card-icon">🧩</div>
+                        <h3>Interfaces Modulares</h3>
+                        <p>Agrupa <code>NavigatorID</code>, <code>Language</code>, <code>OnLine</code>, <code>Cookies</code>, <code>Hardware</code>, <code>Plugins</code>, <code>Storage</code>, <code>Content</code> y <code>UserMedia</code>.</p>
+                    </div>
+
+                    <div class="hero-card">
+                        <div class="hero-card-icon">🌐</div>
+                        <h3>Adaptación Inteligente</h3>
+                        <p>Localiza con <code>language</code>, sincroniza con <code>onLine</code> y escala Web Workers con <code>hardwareConcurrency</code>.</p>
+                    </div>
+
+                    <div class="hero-card">
+                        <div class="hero-card-icon">🔒</div>
+                        <h3>Seguridad HTTPS</h3>
+                        <p>APIs sensibles como <code>storage</code>, <code>registerProtocolHandler</code> y <code>mediaDevices</code> exigen contexto seguro.</p>
+                    </div>
+
+                    <div class="hero-card">
+                        <div class="hero-card-icon">🛡️</div>
+                        <h3>Feature Detection</h3>
+                        <p>Verifica la existencia de cada API antes de invocarla y evita depender de <code>userAgent</code>.</p>
+                    </div>
+                </div>
+
+                <div class="note-box alert-note academy-mt-15rem academy-text-center">
+                    <strong>🎓 ¡Felicidades!</strong> Has completado el módulo del <strong>Objeto Navigator en JavaScript Master Level</strong>.
+                </div>
+            </div>
+        </section>
+    
+        <!-- ==============================================
+             SLIDE 12: CONCEPTOS COMPLEMENTARIOS & CHEATSHEET
+             ============================================== -->
+        <section class="slide" id="slide-12" data-slide="12" data-title="Clipboard, Share, Permissions y Cheatsheet">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <span class="slide-badge slide-kicker">APIs Modernas & Referencia</span>
+                    <h2 class="slide-title">11. Clipboard, Web Share, Permissions y Cheatsheet</h2>
+                    <p class="slide-description academy-card-description">Explora las APIs modernas adicionales de window.navigator y consulta su tabla de referencia rápida.</p>
+                </div>
+                <div class="academy-examples-grid">
+                    
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Clipboard & Web Share</h3>
+                        <pre class="academy-example-code"><code>await navigator.clipboard.writeText('Hola');
+await navigator.share({ title: 'Web', url });</code></pre>
+                        <p class="academy-example-note">Copia al portapapeles de forma asíncrona y abre el menú compartir nativo.</p>
+                    </div>
+
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🔐</div>
+                        <h3 class="academy-example-title">Permissions & Connection</h3>
+                        <pre class="academy-example-code"><code>await navigator.permissions.query({ name: 'notifications' });
+navigator.connection?.effectiveType; // '4g'</code></pre>
+                        <p class="academy-example-note">Consulta permisos sin diálogos intrusivos y adapta calidad según la red.</p>
+                    </div>
+
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🧭</div>
+                        <h3 class="academy-example-title">Client Hints &amp; sendBeacon</h3>
+                        <pre class="academy-example-code"><code>navigator.userAgentData?.mobile
+navigator.sendBeacon('/analytics', blob)</code></pre>
+                        <p class="academy-example-note">Reemplaza el antiguo <code>userAgent</code> y envía telemetría confiable al salir de la página.</p>
+                    </div>
+
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet &amp; Prueba Rápida</h3>
+                        <pre class="academy-example-code academy-example-code-compact" id="nv-modern-output"><code>language / onLine / cookieEnabled
+hardwareConcurrency / storage.estimate()
+mediaDevices.getUserMedia() (HTTPS)</code></pre>
+                        <button type="button" class="ctrl-btn ctrl-btn-primary academy-control-compact" id="btnTestModernNavigator">🔍 Inspeccionar APIs Modernas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="13" data-title="Quiz: 08. Navigator">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Navigator</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="navigator.onLine devuelve true o false según el estado de conexión reportado por el navegador." data-err="Revisa la teoría de Navigator e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué propiedad de `navigator` indica si el navegador tiene conexión de red?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">navigator.onLine</button>
+                        <button class="quiz-option" data-opt="b">navigator.connected</button>
+                        <button class="quiz-option" data-opt="c">navigator.network</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 08. Navigator">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Navigator</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = `Idioma: ${navigator.language} | Online: ${navigator.onLine}`;
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = `Idioma: ${navigator.language} | Online: ${navigator.onLine}`;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                </div>
+            </div>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../07.%20Objeto%20Screen/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=OBJETO%20NAVIGATOR.md">Apuntes</a> <a class="nav-btn" href="../../Intermedio/02.%20Objetos%20Barprop/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
