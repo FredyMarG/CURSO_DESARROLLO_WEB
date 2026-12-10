@@ -63,4 +63,5 @@ Respuesta: Tokens semánticos.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 22 · Tokens, temas y estados de un componente](../../Laboratorios/Avanzado/22-lab-design-systems/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

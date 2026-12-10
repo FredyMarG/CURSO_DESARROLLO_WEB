@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 23 · Línea base de estilos y estabilidad del layout | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/23-lab-rendimiento-y-calidad/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 23 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 23 · Línea base de estilos y estabilidad del layout</h1>
+            <p class="academy-practice-description">Usa DevTools para comparar los recursos y el espacio reservado antes de aceptar una optimización.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/23-rendimiento-y-calidad/index.html">módulo 23</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre el archivo y registra el alto de la vista previa y la posición vertical del título con y sin aspect-ratio.</li>
+                    <li>En la herramienta Coverage recarga la página e identifica la regla que no se usa. Navega por la práctica y comprueba si se utiliza en algún estado.</li>
+                    <li>Busca .selector-obsoleto en todos los archivos de la práctica y confirma si la regla tiene consumidores. Retírala únicamente después de comprobarlo.</li>
+                    <li>Compara el tamaño de style.css y repite la revisión visual. Si sustituyes la vista previa por una imagen local, comprueba la reserva de espacio antes de cargarla.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 23 · Línea base de estilos y estabilidad del layout&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Ficha con recursos&lt;/h1&gt;
+    &lt;section class="ficha"&gt;
+        &lt;div class="vista-previa" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;h2&gt;Guía de maquetación&lt;/h2&gt;
+        &lt;p&gt;Lee el contenido incluso mientras se prepara la vista previa.&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.ficha {
+    max-width: 26rem; /* Limita el ancho de la ficha y su vista previa. */
+    margin-inline: auto; /* Centra el contenido al disponer de espacio. */
+}
+.vista-previa {
+    aspect-ratio: 16 / 9; /* Reserva una altura proporcional antes de insertar contenido. */
+    background: #e0f2fe; /* Señala el área reservada para el ejemplo. */
+}
+.selector-obsoleto {
+    border: 1px solid red; /* Simula una regla antigua que se debe investigar. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega la tabla de medidas, cobertura y tamaño de archivo con la revisión de consumidores. Distingue esta medición de un indicador agregado de Core Web Vitals.</p>
+                <h3>Reto autónomo</h3>
+                <p>Repite el diagnóstico sobre una página de tu portafolio con red externa bloqueada. Comprueba zoom, contraste y recursos faltantes junto con las mediciones.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>La cobertura observada depende de los estados que se recorren.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa Coverage para investigar reglas y Network para revisar recursos. Usa Box Model para registrar el espacio reservado.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Mantén el mismo ancho y los mismos estados en las dos pasadas.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El marcador reserva espacio por su proporción aunque esté vacío. Una regla sin coincidencias puede retirarse en esta práctica después de revisar el HTML completo. En otro proyecto puede pertenecer a rutas o estados que todavía no se probaron.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

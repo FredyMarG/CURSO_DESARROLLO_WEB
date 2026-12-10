@@ -1,5 +1,13 @@
 # Matriz pedagógica — CSS
 
+### Verificación inicial CSS-22-24 (2026-12-10)
+
+| Módulo | Evidencia incorporada | Evidencia humana pendiente |
+| --- | --- | --- |
+| 22 | Chrome comparó los colores calculados y confirmó que ambas acciones conservan su destino. | Documentar contraste y foco en dos temas y un ejemplo propio. |
+| 23 | Chrome comprobó que retirar la proporción elimina la reserva y desplaza el título. | Medir cobertura, red y calidad en una página propia. |
+| 24 | Chrome verificó la resolución de la hoja bajo una subruta, el estilo calculado y el destino interno. | Reproducir la publicación autorizada y registrar su URL y revisión. |
+
 ### Verificación inicial CSS-19-21 (2026-12-10)
 
 | Módulo | Evidencia incorporada | Evidencia humana pendiente |

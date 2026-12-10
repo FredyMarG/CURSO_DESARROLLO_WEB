@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 24 · Rutas y verificación de un sitio estático | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/24-lab-publicacion-web/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 24 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 24 · Rutas y verificación de un sitio estático</h1>
+            <p class="academy-practice-description">Verifica una entrega HTML/CSS bajo una ruta de publicación y diagnostica una hoja que no se carga.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/24-publicacion-web/index.html">módulo 24</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre index.html desde el disco y comprueba el color de fondo y el enlace a la evidencia.</li>
+                    <li>Sirve la carpeta padre con un servidor local de tu curso HTML. Abre la página desde una subruta, por ejemplo /portafolio/index.html, e inspecciona la URL de style.css en Network.</li>
+                    <li>Prueba temporalmente href="/style.css" y diagnostica la solicitud que sale de la subruta. Restaura href="style.css" y confirma que el estilo vuelve.</li>
+                    <li>En un repositorio de práctica que controles, publica la rama y carpeta configuradas en tu alojamiento estático. Abre la URL HTTPS y compara HTML, CSS, enlace a evidencia y respuesta de red con lo medido en local.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 24 · Rutas y verificación de un sitio estático&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Mi portafolio&lt;/h1&gt;
+    &lt;p&gt;Entrega estática de un proyecto HTML y CSS.&lt;/p&gt;
+    &lt;a href="#evidencia"&gt;Consultar evidencia&lt;/a&gt;
+    &lt;section id="evidencia"&gt;
+        &lt;h2&gt;Evidencia de publicación&lt;/h2&gt;
+        &lt;p&gt;Registra fecha, versión, dirección y comprobaciones.&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>main {
+    max-width: 42rem; /* Conserva una medida de lectura cómoda. */
+    margin: 1rem auto; /* Centra el contenido y deja margen vertical. */
+    padding: 1rem; /* Evita que el texto se pegue al borde. */
+    background: #e0f2fe; /* Permite comprobar visualmente que cargó la hoja. */
+    color: #0f172a; /* Mantiene el contraste del texto. */
+}
+a {
+    color: #075985; /* Distingue el enlace de la evidencia. */
+    text-decoration: underline; /* Identifica el enlace además de su color. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Registra la URL HTTPS si publicaste, la revisión desplegada, la respuesta del recurso CSS y la comprobación del enlace en una ventana nueva. Si solo hiciste la prueba local, deja la publicación como pendiente.</p>
+                <h3>Reto autónomo</h3>
+                <p>Repite la comprobación en tu portafolio real y conserva en Git la corrección de cualquier ruta que falle al desplegar.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Una ruta que empieza por una barra se resuelve desde la raíz del dominio.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Consulta Network y compara el directorio del documento con la URL solicitada para la hoja.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Prueba primero en una subruta local. Publica solamente en una cuenta o repositorio donde tengas autorización.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>style.css relativo al documento conserva el prefijo de publicación. /style.css busca desde la raíz del dominio. La versión HTTPS requiere además verificar la revisión desplegada y los recursos servidos.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

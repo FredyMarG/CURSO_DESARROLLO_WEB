@@ -61,4 +61,5 @@ Respuesta: No, solo observa el recorrido medido.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 23 · Línea base de estilos y estabilidad del layout](../../Laboratorios/Avanzado/23-lab-rendimiento-y-calidad/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

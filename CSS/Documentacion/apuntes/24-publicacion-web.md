@@ -58,4 +58,5 @@ Respuesta: La hoja CSS.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 24 · Rutas y verificación de un sitio estático](../../Laboratorios/Avanzado/24-lab-publicacion-web/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

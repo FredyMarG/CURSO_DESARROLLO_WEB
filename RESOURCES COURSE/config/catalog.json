@@ -3268,6 +3268,60 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-lab-m22",
+    "title": "Lab 22 · Tokens, temas y estados de un componente",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/22-lab-design-systems/index.html",
+    "topics": [
+      "css",
+      "design systems"
+    ],
+    "prerequisites": [
+      "css-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m23",
+    "title": "Lab 23 · Línea base de estilos y estabilidad del layout",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/23-lab-rendimiento-y-calidad/index.html",
+    "topics": [
+      "css",
+      "rendimiento y calidad"
+    ],
+    "prerequisites": [
+      "css-doc-23"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m24",
+    "title": "Lab 24 · Rutas y verificación de un sitio estático",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/24-lab-publicacion-web/index.html",
+    "topics": [
+      "css",
+      "publicacion web"
+    ],
+    "prerequisites": [
+      "css-doc-24"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-ex-m07",
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",

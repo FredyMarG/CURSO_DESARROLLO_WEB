@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-22-24
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Se publican los últimos tres laboratorios independientes y se amplía la comprobación automática de las tres evaluaciones de CSS.
+
+| Hallazgo | Corrección | Evidencia local |
+| --- | --- | --- |
+| CSS-A22 | Se incorpora un laboratorio de dos temas con tokens semánticos, foco y contraste. | Chrome comparó los colores calculados y confirmó que ambas acciones conservan su destino. |
+| CSS-A23 | Se incorpora un diagnóstico de espacio reservado y cobertura de CSS con revisión de consumidores. | Chrome comprobó que retirar la proporción elimina la reserva y desplaza el título. |
+| CSS-A24 | Se incorpora una práctica de rutas relativas y validación HTTP/HTTPS con evidencia por revisión. | Chrome verificó la resolución de la hoja bajo una subruta, el estilo calculado y el destino interno. |
+
+Chrome con 851 comprobaciones y cero fallos, errores o recursos faltantes. Se verificaron las 18, 14 y 20 preguntas de las evaluaciones, retroalimentación, puntuación, persistencia y reinicio. Enlaces con 5.827 comprobados y 0 errores. Catálogo con 0 errores y 93 advertencias. Academia y contrato con 29/29. Sintaxis sin errores. La evidencia humana y la validación de publicación por SHA se mantienen pendientes al registrar el bloque.
+
 ## CSS-19-21
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Se incorporan los tres laboratorios independientes, vinculados a los módulos y apuntes correspondientes.

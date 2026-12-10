@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 22 · Tokens, temas y estados de un componente | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/22-lab-design-systems/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 22 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 22 · Tokens, temas y estados de un componente</h1>
+            <p class="academy-practice-description">Reutiliza un componente en dos temas y documenta qué valores se pueden configurar.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/22-design-systems/index.html">módulo 22</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre el HTML y usa Tab para recorrer ambas instancias. Registra el foco y verifica que ambas llevan al mismo destino.</li>
+                    <li>Mide el contraste del enlace y de la etiqueta de cada tema. Cambia un token de acción y repite la comprobación.</li>
+                    <li>Añade un tercer tema cambiando solamente los tokens semánticos. Conserva el selector .accion y las reglas de foco.</li>
+                    <li>Documenta los tokens y los estados normal y foco. Especifica cuándo usar un enlace y cuándo un botón.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 22 · Tokens, temas y estados de un componente&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Ficha de uso del componente&lt;/h1&gt;
+    &lt;section class="muestra" aria-label="Tema claro"&gt;
+        &lt;h2&gt;Tema claro&lt;/h2&gt;
+        &lt;a class="accion" href="#destino"&gt;Ver documentación&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section class="muestra muestra--oscura" aria-label="Tema oscuro"&gt;
+        &lt;h2&gt;Tema oscuro&lt;/h2&gt;
+        &lt;a class="accion" href="#destino"&gt;Ver documentación&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;p id="destino"&gt;Las dos variantes llevan al mismo destino.&lt;/p&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.muestra {
+    --superficie: #fff; /* Define el fondo del tema base. */
+    --texto: #0f172a; /* Define texto legible sobre la superficie clara. */
+    --accion: #075985; /* Define el color semántico de las acciones. */
+    --foco: #0c4a6e; /* Define un indicador visible contra el fondo. */
+    --espacio: .75rem; /* Unifica la escala de separación. */
+    padding: var(--espacio); /* Utiliza el espaciado del tema. */
+    background: var(--superficie); /* Aplica la superficie elegida. */
+    color: var(--texto); /* Aplica el color de lectura del tema. */
+}
+.muestra--oscura {
+    --superficie: #0f172a; /* Cambia únicamente los tokens del tema oscuro. */
+    --texto: #f8fafc; /* Proporciona texto claro en el tema oscuro. */
+    --accion: #7dd3fc; /* Mantiene visible la acción sobre la superficie oscura. */
+    --foco: #bae6fd; /* Distingue el foco de la acción y su entorno. */
+}
+.accion {
+    display: inline-block; /* Amplía el área del enlace manteniendo su semántica. */
+    padding: var(--espacio); /* Reutiliza la escala del contenedor. */
+    color: var(--accion); /* Lee el token de interacción del tema. */
+    text-decoration: underline; /* Identifica la acción sin depender del color. */
+}
+.accion:focus-visible {
+    outline: 2px solid var(--foco); /* Hace visible el foco en ambos temas. */
+    outline-offset: 2px; /* Separa el contorno del enlace. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega la tabla de tokens, capturas de foco en dos temas y una nota de uso con contraste y semántica.</p>
+                <h3>Reto autónomo</h3>
+                <p>Reutiliza el componente en dos páginas del portafolio sin copiar sus declaraciones CSS.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>El token describe el papel del valor en la interfaz.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona qué valores se heredan desde cada sección de muestra.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Cambia el tema en el contenedor y verifica que la regla de componente se conserva.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El enlace conserva comportamiento y estructura mientras cada tema suministra sus tokens. El tercer tema debe conservar contraste, subrayado y foco visible.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

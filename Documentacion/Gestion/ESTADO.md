@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-22-24
+
+Hay 24 módulos, 24 guías canónicas, 24 laboratorios independientes, 14 proyectos y 3 evaluaciones. Chrome completó 851 comprobaciones locales. Continúa la auditoría de proyectos y las evidencias manuales de evaluación. [Evidencia](AUDITORIAS.md#css-22-24).
+
 ## 2026-12-10 · CSS-19-21
 
 El curso tiene 21 laboratorios independientes registrados. Chrome verificó la consulta local de contenedor, el respaldo de color y la precedencia de capas. La revisión continúa en M22–M24 y la auditoría integral de proyectos y evaluaciones. [Evidencia](AUDITORIAS.md#css-19-21).

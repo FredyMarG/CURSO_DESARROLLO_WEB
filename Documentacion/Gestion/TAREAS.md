@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-22-24
+
+- [x] Añadir y registrar los laboratorios de sistemas de diseño, rendimiento y publicación.
+- [x] Vincularlos desde presentación, guía y centro, y comprobar código y navegación en Chrome.
+- [ ] Confirmar CI y Pages del SHA publicado y las comprobaciones humanas aplicables.
+
 ## CSS-19-21
 
 - [x] Añadir y registrar los laboratorios de consultas de contenedor, CSS moderno y arquitectura.

@@ -708,7 +708,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         check('CSS: laboratorio con navegación y código ' + item.label,
           !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
         const labNumber = Number(item.label.slice('Lab '.length));
-        if (!(labNumber >= 8 && labNumber <= 21)) continue;
+        if (!(labNumber >= 8 && labNumber <= 24)) continue;
         check('CSS: cuatro niveles de ayuda en ' + item.label,
           page().querySelectorAll('.academy-hints-list details').length === 4);
         // Ejecuta el código entregado al alumno en una vista local sin dependencias.
@@ -838,33 +838,61 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           sample.styleSheets[0].insertRule('.aviso { color: #7c2d12; }');
           check('CSS Lab 21: la regla normal sin capa prevalece sobre ambas capas',
             featured.color === 'rgb(124, 45, 18)');
+        } else if (item.label === 'Lab 22') {
+          const [light, dark] = [...sample.querySelectorAll('.accion')];
+          const view = example.contentWindow;
+          check('CSS Lab 22: los temas cambian el color sin alterar el destino de la acción',
+            view.getComputedStyle(light).color === 'rgb(7, 89, 133)' &&
+            view.getComputedStyle(dark).color === 'rgb(125, 211, 252)' && light.hash === dark.hash);
+        } else if (item.label === 'Lab 23') {
+          const preview = sample.querySelector('.vista-previa');
+          const heading = sample.querySelector('.ficha h2');
+          const reservedTop = heading.offsetTop;
+          preview.style.aspectRatio = 'auto';
+          check('CSS Lab 23: retirar la proporción elimina la reserva y desplaza el título',
+            preview.getBoundingClientRect().height === 0 && heading.offsetTop < reservedTop);
+        } else if (item.label === 'Lab 24') {
+          const href = new DOMParser().parseFromString(markup, 'text/html').querySelector('link[rel="stylesheet"]').getAttribute('href');
+          const publishedPage = 'https://example.test/portafolio/index.html';
+          check('CSS Lab 24: la hoja conserva la subruta y el enlace apunta a evidencia',
+            new URL(href, publishedPage).pathname === '/portafolio/style.css' &&
+            sample.querySelector('a[href="#evidencia"]') && sample.getElementById('evidencia') &&
+            example.contentWindow.getComputedStyle(sample.querySelector('main')).backgroundColor === 'rgb(224, 242, 254)');
         }
         example.remove();
       }
-      for (const level of ['fundamentos', 'intermedio', 'avanzado']) {
+      const cssAssessments = [
+        ['fundamentos', 18, 'evidencia-css'],
+        ['intermedio', 14, 'evidencia-css-intermedio'],
+        ['avanzado', 20, 'evidencia-css-avanzado'],
+      ];
+      for (const [level, total, evidenceId] of cssAssessments) {
         await go('CSS/Evaluaciones/' + level + '.html');
-        check('CSS: evaluación ' + level, !!page().querySelector('[data-css-quiz] button[type="submit"]'));
-        if (level === 'fundamentos') {
-          const doc = page();
-          const form = doc.querySelector('[data-css-quiz]');
-          const questions = [...form.querySelectorAll('[data-question]')];
-          const summary = form.querySelector('[data-css-quiz-summary]');
-          const old = browser().localStorage.getItem('css_assessments');
-          check('CSS: evaluación Fundamentos conserva 18 preguntas', questions.length === 18);
-          try {
-            form.querySelector('[type="submit"]').click();
-            check('CSS: evaluación rechaza respuestas vacías', summary.textContent.startsWith('Resultado: 0/18'));
-            for (const q of questions) q.querySelector('input[value="'+q.dataset.answer+'"]').checked = true;
-            form.querySelector('[type="submit"]').click();
-            check('CSS: evaluación califica 18 respuestas correctas', summary.textContent.startsWith('Resultado: 18/18 (100%)'));
-            const stored = JSON.parse(browser().localStorage.getItem('css_assessments')).fundamentos;
-            check('CSS: calificación de Fundamentos persistida', stored.total === 18 && stored.score === 18 && stored.passed);
-            form.querySelector('[type="reset"]').click();
-            check('CSS: reinicio de evaluación', !form.querySelector('input:checked') && summary.textContent.includes('Responde todas'));
-          } finally {
-            if (old === null) browser().localStorage.removeItem('css_assessments');
-            else browser().localStorage.setItem('css_assessments', old);
-          }
+        const doc = page();
+        const form = doc.querySelector('[data-css-quiz]');
+        const questions = [...form.querySelectorAll('[data-question]')];
+        const summary = form.querySelector('[data-css-quiz-summary]');
+        const old = browser().localStorage.getItem('css_assessments');
+        check('CSS: evaluación ' + level + ' conserva ' + total + ' preguntas y evidencia práctica',
+          questions.length === total && Boolean(doc.getElementById(evidenceId)));
+        try {
+          form.querySelector('[type="submit"]').click();
+          check('CSS: evaluación ' + level + ' rechaza respuestas vacías',
+            summary.textContent.startsWith('Resultado: 0/' + total));
+          for (const q of questions) q.querySelector('input[value="'+q.dataset.answer+'"]').checked = true;
+          form.querySelector('[type="submit"]').click();
+          check('CSS: evaluación ' + level + ' califica todas las respuestas correctas y muestra retroalimentación',
+            summary.textContent.startsWith('Resultado: ' + total + '/' + total + ' (100%)') &&
+            questions.every(q => q.querySelector('[data-question-feedback]').textContent.startsWith('Correcto. ')));
+          const stored = JSON.parse(browser().localStorage.getItem('css_assessments'))[level];
+          check('CSS: calificación persistida de ' + level,
+            stored.total === total && stored.score === total && stored.passed);
+          form.querySelector('[type="reset"]').click();
+          check('CSS: reinicio de evaluación ' + level,
+            !form.querySelector('input:checked') && summary.textContent.includes('Responde todas'));
+        } finally {
+          if (old === null) browser().localStorage.removeItem('css_assessments');
+          else browser().localStorage.setItem('css_assessments', old);
         }
       }
     }
