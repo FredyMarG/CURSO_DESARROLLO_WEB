@@ -21,6 +21,7 @@ const API_BASE = 'https://jsonplaceholder.typicode.com'; // Servidor REST public
 const demoAxiosGet = async () => {
     // Imprimimos un encabezado con estilo violeta oficial de Axios en la consola del navegador
     console.log('%c[AXIOS GET] Demostracion 1: axios.get() con parseo automatico', 'background:#5a29e4; color:#ffffff; font-weight:bold; padding:4px 8px; border-radius:4px;');
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Ejecutamos axios.get pasando la ruta del recurso; Axios resuelve una promesa enriquecida
         const respuesta = await axios.get(`${API_BASE}/posts/1`); // Peticion HTTP GET al post con ID 1
@@ -47,6 +48,7 @@ const demoAxiosPost = async () => {
         body: 'Axios serializa este objeto a JSON y envia Content-Type automaticamente', // Contenido descriptivo
         userId: 1 // Identificador del autor
     }; // Fin de la definicion del objeto
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Invocamos axios.post pasando la URL y el objeto directamente como segundo argumento
         const respuesta = await axios.post(`${API_BASE}/posts`, nuevoArticulo); // Axios serializa a JSON en segundo plano
@@ -72,6 +74,7 @@ const demoAxiosPut = async () => {
         body: 'El contenido ha sido renovado mediante el metodo shorthand axios.put()', // Nuevo cuerpo
         userId: 1 // ID del usuario
     }; // Fin del objeto modificado
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Invocamos axios.put pasando el endpoint del recurso y los nuevos datos
         const respuesta = await axios.put(`${API_BASE}/posts/1`, articuloModificado); // Ejecuta peticion HTTP PUT
@@ -88,6 +91,7 @@ const demoAxiosPut = async () => {
 const demoAxiosDelete = async () => {
     // Imprimimos un encabezado con estilo rojo en la consola
     console.log('%c[AXIOS DELETE] Demostracion 4: axios.delete() para borrar recurso', 'background:#dc2626; color:#ffffff; font-weight:bold; padding:4px 8px; border-radius:4px;');
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Invocamos axios.delete pasando el endpoint especifico del recurso a eliminar
         const respuesta = await axios.delete(`${API_BASE}/posts/1`); // Ejecuta peticion HTTP DELETE
@@ -104,6 +108,7 @@ const demoAxiosDelete = async () => {
 const demoAxiosErrorCatch = async () => {
     // Imprimimos un encabezado de error en consola
     console.log('%c[AXIOS ERROR] Demostracion 5: Rechazo automatico y catch en error 404', 'background:#991b1b; color:#ffffff; font-weight:bold; padding:4px 8px; border-radius:4px;');
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Solicitamos deliberadamente un recurso inexistente para provocar un codigo 404
         await axios.get(`${API_BASE}/ruta-que-no-existe-en-el-servidor`); // Servidor responde 404 Not Found
@@ -131,21 +136,32 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
     const connectionStatus = document.getElementById('axiosConnectionStatus'); // Aviso accesible dentro del simulador.
     const consoleDemo = document.getElementById('runAxiosConsole'); // Conserva las cinco prácticas originales bajo un botón explícito.
     const available = () => { // No simula respuestas HTTP cuando falta la dependencia.
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (hasAxios()) return true;
         connectionStatus.textContent = axiosUnavailable; // Explica el requisito real al estudiante.
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return false;
     };
     available(); // Informa también al entrar sin conexión.
     consoleDemo.addEventListener('click', async () => { // Ejecuta las demostraciones solo bajo solicitud.
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (!available()) return;
         consoleDemo.disabled = true;
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         connectionStatus.textContent = 'Ejecutando demostraciones reales. Abre la consola del navegador.';
+        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
         try {
+            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
             await demoAxiosGet();
+            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
             await demoAxiosPost();
+            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
             await demoAxiosPut();
+            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
             await demoAxiosDelete();
+            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
             await demoAxiosErrorCatch();
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             connectionStatus.textContent = 'Demostraciones finalizadas; consulta los resultados y errores en la consola.';
         } finally {
             consoleDemo.disabled = false; // Permite repetir la práctica.

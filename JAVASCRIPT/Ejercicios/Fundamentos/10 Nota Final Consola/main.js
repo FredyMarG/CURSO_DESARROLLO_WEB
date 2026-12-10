@@ -63,6 +63,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
 
     // Se crea un elemento div para representar la fila de cada materia, y se le asigna la clase "fila" para aplicar estilos específicos a esta sección de la interfaz.
     const fila = document.createElement("div");
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     fila.classList.add("fila");
 
     fila.innerHTML = `
@@ -73,7 +74,9 @@ Object.entries(materias).forEach(([nombre, data]) => {
         <span class="estado"></span>
     `;
 
+    // Declara la constante inputs con su valor inicial para utilizarla en este bloque lógico.
     const inputs = fila.querySelectorAll("input");
+    // Declara la constante estado con su valor inicial para utilizarla en este bloque lógico.
     const estado = fila.querySelector(".estado");
 
     /**
@@ -83,6 +86,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * @returns {number}
      */
     function limitarDecimales(valor, maxDecimales = 2) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return Number(parseFloat(valor || 0).toFixed(maxDecimales));
     }
 
@@ -92,6 +96,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * @returns {number}
      */
     function soloEnteros(valor) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return Math.floor(Number(valor || 0));
     }
 
@@ -128,6 +133,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
     }
 
     inputs.forEach(inp => {
+        // Registra el manejador del evento "input" sobre inp para responder a la interacción sin bloquear el hilo.
         inp.addEventListener("input", actualizar);
     });
 

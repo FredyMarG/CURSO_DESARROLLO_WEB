@@ -67,6 +67,7 @@
             const supported = 'Notification' in window; // Declara e inicializa variable local
 
             if (this.supportBadge) { // Evalúa condición lógica
+                // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                 this.supportBadge.textContent = supported
                     ? 'Soporte Nativo: Disponible ✔️'
                     : 'Soporte Nativo: No disponible ❌';
@@ -139,7 +140,9 @@
                         noti.close();
                         this.log('🖱️ [Evento click] Usuario pulsó la notificación -> window.focus() + close().');
                     });
+                    // Registra el manejador del evento "close" sobre noti para responder a la interacción sin bloquear el hilo.
                     noti.addEventListener('close', () => this.log('❎ [Evento close] La notificación fue cerrada.'));
+                    // Registra el manejador del evento "error" sobre noti para responder a la interacción sin bloquear el hilo.
                     noti.addEventListener('error', () => this.log('❌ [Evento error] Ocurrió un error al mostrar la notificación.'));
                 });
             }
@@ -170,6 +173,7 @@
             if (!this.terminal) return; // Evalúa condición lógica
 
             const now = new Date(); // Declara e inicializa variable local
+            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),
@@ -197,6 +201,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
+        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

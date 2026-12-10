@@ -286,9 +286,11 @@ imprimirTitulo(7, "PROYECTO INTEGRADOR: LAZY LOADING DE IMÁGENES DE ALTA CALIDA
 const crearImagenLazy = (id, urlReal) => {
     // Si estamos en el navegador, creamos un nodo <img> real del DOM para que observe() sea válido
     if (esEntornoNavegador) {
+        // Crea dinámicamente un elemento DOM en img para insertarlo sin inyectar HTML inseguro.
         const img = document.createElement("img");
         img.id = id;
         img.dataset.src = urlReal;
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return img;
     }
     // En Node.js retornamos un objeto plano simulado equivalente

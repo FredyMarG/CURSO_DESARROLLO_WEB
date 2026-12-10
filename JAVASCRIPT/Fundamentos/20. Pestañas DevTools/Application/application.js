@@ -12,6 +12,7 @@ const storageView = document.getElementById("storageView"); // Contenedor donde 
 function renderStorage() {
     // Recolecta las entradas persistentes de localStorage
     const localData = {};
+    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
     for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i); // Obtiene el nombre de la clave en el índice i
         localData[k] = localStorage.getItem(k); // Recupera su valor como string
@@ -19,7 +20,9 @@ function renderStorage() {
 
     // Recolecta las entradas temporales de sessionStorage (duran mientras la pestaña siga abierta)
     const sessionData = {};
+    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
     for (let i = 0; i < sessionStorage.length; i++) {
+        // Declara la constante k con su valor inicial para utilizarla en este bloque lógico.
         const k = sessionStorage.key(i);
         sessionData[k] = sessionStorage.getItem(k);
     }
@@ -40,7 +43,9 @@ document.getElementById("btnSaveLocal").addEventListener("click", () => {
 
 // Guarda el par clave/valor en sessionStorage (solo para la sesión de esta pestaña)
 document.getElementById("btnSaveSession").addEventListener("click", () => {
+    // Declara la constante k con su valor inicial para utilizarla en este bloque lógico.
     const k = keyInput.value.trim();
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!k) return;
     sessionStorage.setItem(k, valInput.value);
     renderStorage();

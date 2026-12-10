@@ -25,6 +25,7 @@ function generarComparacion() { // Define función reutilizable
     const conConcat = "Aprendiendo ".concat(lenguaje, " con ", nombre, "."); // Declara e inicializa variable local
     const conJoin = ["Usuario:", nombre, "| Stack:", lenguaje].join(" "); // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-cat").textContent =
         `1) Operador (+):\n${tradicional}\n\n2) Template Literal:\n${template}\n\n3) .concat():\n${conConcat}\n\n4) Array.join():\n${conJoin}`;
     registrar(`Concatenación generada para ${nombre} (${lenguaje}).`);
@@ -50,6 +51,7 @@ document.querySelectorAll("[data-coercion]").forEach((btn) => {
             res = "Total: " + (5 + 3);
         }
 
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         document.getElementById("out-coercion").textContent =
             `Expresión: ${expr}\nResultado: ${JSON.stringify(res)}\nTipo: ${typeof res}`;
         registrar(`${expr} -> ${JSON.stringify(res)}`, caso === "str_paren" ? "ok" : "warn");

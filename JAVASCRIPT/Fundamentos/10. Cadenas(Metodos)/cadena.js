@@ -35,6 +35,7 @@ document.querySelectorAll("[data-str]").forEach((btn) => {
                 .replace(/\s+/g, "-");
         }
 
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         document.getElementById("out-str-trans").textContent =
             `Original (${original.length} chars): ${JSON.stringify(original)}\nResultado (${resultado.length} chars): ${JSON.stringify(resultado)}\n(El original permanece inmutable)`;
         registrar(`String.${accion} -> ${JSON.stringify(resultado)}`);
@@ -53,6 +54,7 @@ document.getElementById("btn-str-buscar").addEventListener("click", () => { // R
     const ultimoChar = texto.at(-1) ?? ""; // Declara e inicializa variable local
     const primeros5 = texto.slice(0, 5); // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-str-search").textContent =
         `Texto base: ${JSON.stringify(texto)}\n.includes("${sub}"): ${incluye}\n.indexOf("${sub}"): ${indice}\n.startsWith(): ${inicia} | .endsWith(): ${termina}\n.at(-1): "${ultimoChar}" | .slice(0, 5): "${primeros5}"`;
     registrar(`Búsqueda "${sub}" -> includes: ${incluye}, indexOf: ${indice}`);
@@ -64,6 +66,7 @@ document.getElementById("btn-str-pad").addEventListener("click", () => { // Regi
     const factura = `FAC-${val.padStart(5, "0")}`; // Declara e inicializa variable local
     const palabras = document.getElementById("str-input").value.trim().split(/\s+/); // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-str-pad").textContent =
         `padStart(5, "0"): "${factura}"\nsplit(/\\s+/) del texto superior: ${JSON.stringify(palabras)}`;
     registrar(`padStart -> ${factura} | split -> ${palabras.length} palabras`);

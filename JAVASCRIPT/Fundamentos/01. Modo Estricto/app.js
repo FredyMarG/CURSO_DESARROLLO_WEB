@@ -34,9 +34,11 @@ function showToast(message, icon = "✔") { // Define función reutilizable
     toastMsg.textContent = message; // Actualiza contenido en el DOM
     if (toastIcon) toastIcon.textContent = icon; // Evalúa condición lógica
 
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     toast.classList.add("active");
     clearTimeout(toast._timeout);
     toast._timeout = setTimeout(() => {
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         toast.classList.remove("active");
     }, 2800);
 }
@@ -169,7 +171,9 @@ class SilentErrorsSimulator { // Define clase
     static bindEvents() {
         this.propButtons.forEach((btn) => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.propButtons.forEach((b) => b.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.add("active");
                 this.currentCase = btn.getAttribute("data-error-case");
                 this.updateView();
@@ -209,9 +213,12 @@ function initSlide5Optimization() { // Define función reutilizable
         tab.addEventListener("click", () => { // Registra escuchador de evento en el DOM
             const perfId = tab.getAttribute("data-perf"); // Declara e inicializa variable local
 
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             tabs.forEach((t) => t.classList.remove("active"));
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             views.forEach((v) => v.classList.remove("active"));
 
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             tab.classList.add("active");
             const targetView = document.getElementById(`perf-view-${perfId}`); // Declara e inicializa variable local
             if (targetView) targetView.classList.add("active"); // Evalúa condición lógica
@@ -244,6 +251,7 @@ function initSlide5Optimization() { // Define función reutilizable
     const argsResult = document.getElementById("argumentsIndependenceResult"); // Declara e inicializa variable local
     if (btnArgs && argsResult) { // Evalúa condición lógica
         btnArgs.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+            // Declara la constante testFn con su valor inicial para utilizarla en este bloque lógico.
             const testFn = new Function(`
                 "use strict";
                 function demo(a) {
@@ -286,6 +294,7 @@ function initSlide5Optimization() { // Define función reutilizable
 
 // --- MÓDULO 5: PROBADOR DE PALABRAS RESERVADAS (SLIDE 6) ---
 function initSlide6ReservedWords() { // Define función reutilizable
+    // Declara la constante reservedList con su valor inicial para utilizarla en este bloque lógico.
     const reservedList = [
         "implements", "interface", "let", "package", 
         "private", "protected", "public", "static", "yield"
@@ -316,6 +325,7 @@ function initSlide6ReservedWords() { // Define función reutilizable
     };
 
     if (btnTest && input) { // Evalúa condición lógica
+        // Registra el manejador del evento "click" sobre btnTest para responder a la interacción sin bloquear el hilo.
         btnTest.addEventListener("click", () => evaluateWord(input.value));
         input.addEventListener("keydown", (e) => { // Registra escuchador de evento en el DOM
             if (e.key === "Enter") evaluateWord(input.value); // Evalúa condición lógica
@@ -370,7 +380,9 @@ class LegalEditorSimulator { // Define clase
     static bindEvents() {
         this.buttons.forEach((btn) => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.buttons.forEach((b) => b.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.add("active");
                 const action = btn.getAttribute("data-action"); // Declara e inicializa variable local
                 this.selectAction(action);
@@ -511,9 +523,11 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
 
     static bindEvents() {
         if (this.btnRun) { // Evalúa condición lógica
+            // Registra el manejador del evento "click" sobre this.btnRun para responder a la interacción sin bloquear el hilo.
             this.btnRun.addEventListener("click", () => this.runCode());
         }
         if (this.btnClear) { // Evalúa condición lógica
+            // Registra el manejador del evento "click" sobre this.btnClear para responder a la interacción sin bloquear el hilo.
             this.btnClear.addEventListener("click", () => this.clearConsole());
         }
         if (this.btnReset) { // Evalúa condición lógica
@@ -566,8 +580,10 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
         this.appendLog("--- Ejecutando snippet ---", "info");
 
         try { // Inicia bloque protegido contra errores
+            // Declara la constante customConsole con su valor inicial para utilizarla en este bloque lógico.
             const customConsole = {
                 log: (...args) => {
+                    // Declara la constante formatted con su valor inicial para utilizarla en este bloque lógico.
                     const formatted = args.map((arg) => {
                         if (typeof arg === "object" && arg !== null) { // Evalúa condición lógica
                             try { // Inicia bloque protegido contra errores
@@ -604,6 +620,7 @@ function initSlide10Exercises() { // Define función reutilizable
             const solBox = document.getElementById(targetId); // Declara e inicializa variable local
             if (solBox) { // Evalúa condición lógica
                 const isVisible = solBox.classList.contains("visible"); // Declara e inicializa variable local
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 solBox.classList.toggle("visible");
                 btn.textContent = isVisible ? "Ver Solución" : "Ocultar Solución"; // Actualiza contenido en el DOM
             }
@@ -621,6 +638,7 @@ function initSlide10Exercises() { // Define función reutilizable
 
     const btnCopyCheat = document.getElementById("btnCopySummaryCheat"); // Declara e inicializa variable local
     if (btnCopyCheat) { // Evalúa condición lógica
+        // Declara la constante cheatSheetMarkdown con su valor inicial para utilizarla en este bloque lógico.
         const cheatSheetMarkdown = `# CHULETA MAESTRA — Modo Estricto ("use strict") en JavaScript
 
 ## 1. Regla de Oro

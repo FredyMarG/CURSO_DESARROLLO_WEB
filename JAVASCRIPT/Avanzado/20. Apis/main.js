@@ -60,11 +60,13 @@ function fetchSimulado(url, opciones = {}) {
                 url: url,
                 json: async () => ({ error: "Recurso no encontrado en el servidor" })
             });
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         }
 
         // Si es una petición POST, devolvemos estado 201 (Created) y el cuerpo enviado
         if (metodo === "POST") {
+            // Convierte la cadena JSON en estructura JavaScript accesible dentro de cuerpoRecibido.
             const cuerpoRecibido = opciones.body ? JSON.parse(opciones.body) : {};
             resolve({
                 ok: true,
@@ -77,6 +79,7 @@ function fetchSimulado(url, opciones = {}) {
                     datosGuardados: cuerpoRecibido
                 })
             });
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         }
 
@@ -108,6 +111,7 @@ imprimirSeparador(1, "DEFINICIÓN DE API (APPLICATION PROGRAMMING INTERFACE)");
 // Actúa como un puente o intermediario: tu aplicación solicita datos o servicios
 // a un servidor externo sin necesidad de conocer cómo está programado por dentro.
 
+// Declara la constante definicionAPI con su valor inicial para utilizarla en este bloque lógico.
 const definicionAPI = {
     siglas: "API (Application Programming Interface)",
     traduccion: "Interfaz de Programación de Aplicaciones",
@@ -163,6 +167,7 @@ imprimirSeparador(4, "LOS 4 COMPONENTES DE UNA PETICIÓN HTTP");
 // 3. Headers (Cabeceras): Metadatos clave-valor (tipo de contenido JSON, tokens de autorización, etc.).
 // 4. Body (Cuerpo): La carga útil de datos enviada al servidor (usada en POST, PUT y PATCH).
 
+// Declara la constante peticionAnatomia con su valor inicial para utilizarla en este bloque lógico.
 const peticionAnatomia = {
     endpoint: "https://api.ejemplo.com/v1/usuarios/42",
     method: "PUT",
@@ -303,11 +308,14 @@ imprimirSeparador(10, "BUENA PRÁCTICA 1: VALIDAR SIEMPRE 'response.ok'");
 // ¡la promesa de fetch SE RESUELVE SIN ENTRAR AL CATCH!
 // Por eso es obligatorio verificar 'if (!response.ok)' antes de llamar a 'response.json()'.
 
+// Función verificarRespuestaHTTP(respuestaSimulada): ejecuta esta operación dentro de main.js.
 function verificarRespuestaHTTP(respuestaSimulada) {
     // response.ok es true únicamente cuando el código HTTP está entre 200 y 299 (2xx)
     if (!respuestaSimulada.ok) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return `❌ Error HTTP detectado: Estado ${respuestaSimulada.status} (${respuestaSimulada.statusText})`;
     }
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return `✅ Respuesta válida: Estado ${respuestaSimulada.status} (${respuestaSimulada.statusText})`;
 }
 
@@ -378,6 +386,7 @@ imprimirSeparador(14, "RESOLUCIÓN DE LOS 3 EJERCICIOS OFICIALES DEL CURSO");
 // 2. Registrar un libro nuevo en el catálogo.
 console.log("--- EJERCICIO 1 (Nivel 1): Diseño de Endpoints RESTful (Biblioteca Escolar) ---");
 
+// Declara la constante disenoBibliotecaREST con su valor inicial para utilizarla en este bloque lógico.
 const disenoBibliotecaREST = {
     obtenerListaLibros: {
         metodoHTTP: "GET",
@@ -410,12 +419,14 @@ console.log("   Cuerpo (Body) a enviar en POST:", JSON.stringify(disenoBibliotec
 
 // Declaramos la función corregida con la palabra clave 'async'
 async function conseguirDatos(clienteFetch = fetchSimulado) {
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // 1. Esperamos con 'await' a que el servidor responda a la petición HTTP
         const respuesta = await clienteFetch("https://api.ejemplo.com/perfil");
 
         // 2. Validamos explícitamente que el código de estado sea exitoso (200-299)
         if (!respuesta.ok) {
+            // Lanza un error explícito para señalar una condición inválida al bloque llamador.
             throw new Error(`Error HTTP al obtener perfil: Estado ${respuesta.status} (${respuesta.statusText})`);
         }
 
@@ -427,6 +438,7 @@ async function conseguirDatos(clienteFetch = fetchSimulado) {
     } catch (error) {
         // Capturamos cualquier fallo de red o error HTTP lanzado manualmente
         console.error("Fallo capturado en conseguirDatos():", error.message);
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return null;
     }
 }
@@ -438,6 +450,7 @@ async function conseguirDatos(clienteFetch = fetchSimulado) {
 // en el cuerpo un objeto JSON con las propiedades 'nombre: "Teclado Mecánico"' y 'precio: 85'.
 // Asegúrate de incluir la cabecera (Header) correspondiente para indicar contenido JSON.
 
+// Función asíncrona registrarProducto(clienteFetch = fetchSimulado): ejecuta esta operación dentro de main.js.
 async function registrarProducto(clienteFetch = fetchSimulado) {
     // Definimos el Endpoint de destino solicitado en el enunciado
     const url = "https://api.ficticia.com/productos";
@@ -448,6 +461,7 @@ async function registrarProducto(clienteFetch = fetchSimulado) {
         precio: 85
     };
 
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Ejecutamos la petición configurando method, headers y body serializado
         const response = await clienteFetch(url, {
@@ -460,14 +474,17 @@ async function registrarProducto(clienteFetch = fetchSimulado) {
 
         // Verificamos si la creación fue exitosa (código 200 o 201 Created)
         if (!response.ok) {
+            // Lanza un error explícito para señalar una condición inválida al bloque llamador.
             throw new Error(`No se pudo crear el producto. Código HTTP: ${response.status}`);
         }
 
         // Extraemos la respuesta JSON del servidor
         const resultado = await response.json();
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return resultado;
     } catch (error) {
         console.error("Error al registrar producto:", error.message);
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return null;
     }
 }
@@ -480,10 +497,12 @@ async function ejecutarLaboratorioAsincrono() {
     imprimirSeparador(15, "EJECUCIÓN ASÍNCRONA EN VIVO (EJERCICIOS 2 Y 3)");
 
     console.log("--- Ejecutando Ejercicio 2: conseguirDatos() con async/await ---");
+    // Declara la constante perfilUsuario con su valor inicial para utilizarla en este bloque lógico.
     const perfilUsuario = await conseguirDatos();
     console.log("Usuario obtenido exitosamente    :", JSON.stringify(perfilUsuario));
 
     console.log("\n--- Ejecutando Ejercicio 3: registrarProducto() con POST y JSON ---");
+    // Declara la constante confirmacionPost con su valor inicial para utilizarla en este bloque lógico.
     const confirmacionPost = await registrarProducto();
     console.log("Respuesta del servidor (201)     :", JSON.stringify(confirmacionPost));
 

@@ -49,6 +49,7 @@ imprimirSeparador(1, "DEFINICIÓN DEL OBJETO DATE Y UNIX EPOCH");
 // Internamente, almacena un único número entero que representa los milisegundos transcurridos
 // desde el 1 de enero de 1970 a las 00:00:00 UTC (conocido como 'Unix Epoch').
 
+// Instancia Date en la constante instanteActual para gestionar su ciclo de vida o datos.
 const instanteActual = new Date();
 console.log("Instancia actual (new Date())    :", instanteActual.toString());
 console.log("Milisegundos desde Unix Epoch    :", instanteActual.getTime(), "ms");
@@ -65,6 +66,7 @@ imprimirSeparador(2, "INSTANCIACIÓN OBLIGATORIA CON 'new Date()'");
 // Si olvidas 'new' y escribes 'Date()', JavaScript devuelve simplemente un string
 // estático que carece de métodos como .getDate() o .getFullYear().
 
+// Instancia Date en la constante objetoFechaReal para gestionar su ciclo de vida o datos.
 const objetoFechaReal = new Date();
 const cadenaFechaSimple = Date(); // Sin 'new'
 
@@ -144,12 +146,17 @@ imprimirSeparador(7, "EXTRACCIÓN Y FORMATEO PRÁCTICO COMBINADO");
 // Ejemplo oficial del temario desglosando la marca temporal en variables legibles:
 const fechaActual = new Date();
 
+// Declara la constante diaMes con su valor inicial para utilizarla en este bloque lógico.
 const diaMes = fechaActual.getDate();
 const mes = fechaActual.getMonth() + 1; // Se suma 1 porque Enero es 0
+// Declara la constante anio con su valor inicial para utilizarla en este bloque lógico.
 const anio = fechaActual.getFullYear();
 
+// Declara la constante horas con su valor inicial para utilizarla en este bloque lógico.
 const horas = fechaActual.getHours();
+// Declara la constante minutos con su valor inicial para utilizarla en este bloque lógico.
 const minutos = fechaActual.getMinutes();
+// Declara la constante segundos con su valor inicial para utilizarla en este bloque lógico.
 const segundos = fechaActual.getSeconds();
 
 console.log(`Fecha: ${diaMes}/${mes}/${anio} - Hora: ${horas}:${minutos}:${segundos}`);
@@ -163,6 +170,7 @@ imprimirSeparador(8, "COMPARATIVA: TRAMPAS DE APUNTES VS. ESTÁNDAR MODERNO");
 // En apuntes o pizarras suele escribirse por error 'getDays()' (en plural) y 'getYear()'.
 // Comprobemos qué ocurre realmente en el motor V8 de JavaScript:
 
+// Instancia Date en la constante fechaComparativa para gestionar su ciclo de vida o datos.
 const fechaComparativa = new Date("2026-10-29T14:30:00");
 
 // 1. Intentar invocar fecha.getDays() en plural:
@@ -228,8 +236,11 @@ imprimirSeparador(11, "BUENA PRÁCTICA: RELOJES DIGITALES CON .padStart(2, '0')"
 // en lugar de "08:05:09".
 // Al convertir el número a String y aplicar .padStart(2, "0"), garantizamos siempre 2 dígitos:
 
+// Instancia Date en la constante fechaTemprano para gestionar su ciclo de vida o datos.
 const fechaTemprano = new Date("2026-10-05T08:05:09");
+// Declara la constante sinPad con su valor inicial para utilizarla en este bloque lógico.
 const sinPad = `${fechaTemprano.getHours()}:${fechaTemprano.getMinutes()}:${fechaTemprano.getSeconds()}`;
+// Declara la constante conPad con su valor inicial para utilizarla en este bloque lógico.
 const conPad = `${String(fechaTemprano.getHours()).padStart(2, "0")}:${String(fechaTemprano.getMinutes()).padStart(2, "0")}:${String(fechaTemprano.getSeconds()).padStart(2, "0")}`;
 
 console.log("Hora sin formatear (⚠️)          :", sinPad); // "8:5:9"
@@ -244,7 +255,9 @@ imprimirSeparador(12, "BUENA PRÁCTICA: ARREGLOS INDEXADOS EN CERO");
 // Como getDay() (0-6) y getMonth() (0-11) comienzan en 0, coinciden de manera
 // exacta y natural con los índices de un Array en JavaScript:
 
+// Declara la constante nombresDias con su valor inicial para utilizarla en este bloque lógico.
 const nombresDias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+// Declara la constante nombresMeses con su valor inicial para utilizarla en este bloque lógico.
 const nombresMeses = [
     "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
     "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
@@ -289,11 +302,14 @@ imprimirSeparador(15, "RESOLUCIÓN PASO A PASO DE LOS 3 EJERCICIOS OFICIALES");
 // e imprime en consola una cadena con el formato "DD/MM/YYYY".
 console.log("--- EJERCICIO 1 (Nivel 1): Fecha Formateada DD/MM/YYYY ---");
 
+// Instancia Date en la constante hoy para gestionar su ciclo de vida o datos.
 const hoy = new Date();
+// Declara la constante dia con su valor inicial para utilizarla en este bloque lógico.
 const dia = hoy.getDate();
 const mesAjustado = hoy.getMonth() + 1; // Sumamos 1 porque Enero es 0
 const anioCompleto = hoy.getFullYear(); // Evitamos getYear() para obtener los 4 dígitos
 
+// Declara la constante fechaFormateada con su valor inicial para utilizarla en este bloque lógico.
 const fechaFormateada = `${dia}/${mesAjustado}/${anioCompleto}`;
 console.log("Resultado Ejercicio 1 (DD/MM/YYYY):", fechaFormateada);
 
@@ -304,6 +320,7 @@ console.log("Resultado Ejercicio 1 (DD/MM/YYYY):", fechaFormateada);
 // la función debe retornar el nombre del día en español (teniendo en cuenta que 0 es "Domingo").
 console.log("\n--- EJERCICIO 2 (Nivel 2): Función obtenerNombreDia(fecha) ---");
 
+// Función obtenerNombreDia(fecha): ejecuta esta operación dentro de main.js.
 function obtenerNombreDia(fecha) {
     // El índice 0 corresponde obligatoriamente a "Domingo"
     const diasSemana = [
@@ -316,10 +333,13 @@ function obtenerNombreDia(fecha) {
         "Sábado"
     ];
 
+    // Declara la constante indiceDia con su valor inicial para utilizarla en este bloque lógico.
     const indiceDia = fecha.getDay();
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return diasSemana[indiceDia];
 }
 
+// Instancia Date en la constante miFechaPrueba para gestionar su ciclo de vida o datos.
 const miFechaPrueba = new Date();
 console.log("Hoy es                           :", obtenerNombreDia(miFechaPrueba));
 console.log("Prueba con 2026-10-29 (Jueves)   :", obtenerNombreDia(new Date("2026-10-29T12:00:00")));
@@ -332,11 +352,16 @@ console.log("Prueba con 2026-10-29 (Jueves)   :", obtenerNombreDia(new Date("202
 // izquierda (por ejemplo, "08:05:09").
 console.log("\n--- EJERCICIO 3 (Nivel 3): Función Flecha relojDigital() ---");
 
+// Instancia Date en la constante relojDigital para gestionar su ciclo de vida o datos.
 const relojDigital = (fechaReferencia = new Date()) => {
+    // Declara la constante horasStr con su valor inicial para utilizarla en este bloque lógico.
     const horasStr = String(fechaReferencia.getHours()).padStart(2, "0");
+    // Declara la constante minutosStr con su valor inicial para utilizarla en este bloque lógico.
     const minutosStr = String(fechaReferencia.getMinutes()).padStart(2, "0");
+    // Declara la constante segundosStr con su valor inicial para utilizarla en este bloque lógico.
     const segundosStr = String(fechaReferencia.getSeconds()).padStart(2, "0");
 
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return `${horasStr}:${minutosStr}:${segundosStr}`;
 };
 

@@ -368,8 +368,10 @@ document.addEventListener("DOMContentLoaded", () => {
             if (fila) {
                 // Si coincide con el índice objetivo, la resalta en color índigo
                 if (i === indiceFila) {
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     fila.classList.add("selected-row");
                 } else {
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     fila.classList.remove("selected-row");
                 } // Fin de condición
             } // Fin de verificación
@@ -387,21 +389,26 @@ document.addEventListener("DOMContentLoaded", () => {
         // Reinicia el paso 1 a estado de carga (amarillo)
         step1Circle.className = "step-circle state-pending";
         step1Status.className = "step-status-text state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step1Status.textContent = "Analizando comillas en claves...";
 
         // Reinicia el paso 2 a estado inactivo (gris)
         step2Circle.className = "step-circle state-idle";
         step2Status.className = "step-status-text state-idle-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step2Status.textContent = "En espera...";
 
         // Reinicia el paso 3 a estado inactivo (gris)
         step3Circle.className = "step-circle state-idle";
         step3Status.className = "step-status-text state-idle-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step3Status.textContent = "En espera...";
 
         // Aplica color de carga a la caja de resultados
         valResult.className = "pending";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         valResult.textContent = "Ejecutando inspección léxica y sintáctica del fragmento...";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         valDemoNote.textContent = "Fase 1: Verificando comillas dobles en las claves";
 
         // Registra el inicio del diagnóstico en la terminal
@@ -415,6 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Marca el paso 1 como rechazado (rojo)
             step1Circle.className = "step-circle state-rejected";
             step1Status.className = "step-status-text state-rejected-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             step1Status.textContent = "Fallo: Las claves deben usar comillas dobles obligatoriamente.";
 
             // Resalta la fila de Strings en la tabla
@@ -422,7 +430,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Muestra mensaje de error en la caja de resultados
             valResult.className = "rejected";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             valResult.textContent = `Error Léxico: Se detectaron claves no válidas (${caso === "single-quotes" ? "comillas simples" : "sin comillas"}). En JSON solo se permiten comillas dobles ("clave").`;
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             valDemoNote.textContent = "Diagnóstico: Falló en Fase 1 | Rechazado antes de parsear";
 
             // Registra el error en la terminal virtual
@@ -430,18 +440,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Habilita el botón y finaliza el flujo
             runValidationBtn.disabled = false;
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         } // Fin de evaluación de la Fase 1
 
         // Si pasó la Fase 1, marca el paso 1 como exitoso (verde)
         step1Circle.className = "step-circle state-fulfilled";
         step1Status.className = "step-status-text state-fulfilled-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step1Status.textContent = "Completado: Claves delimitadas por comillas dobles.";
 
         // Inicia la Fase 2: Verificación de comas y tipos
         step2Circle.className = "step-circle state-pending";
         step2Status.className = "step-status-text state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step2Status.textContent = "Verificando ausencia de comas finales (trailing commas)...";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         valDemoNote.textContent = "Fase 2: Analizando comas excedentes y compatibilidad de tipos";
 
         // Pausa de 700ms para simular el análisis de la Fase 2
@@ -452,6 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Marca el paso 2 como rechazado (rojo)
             step2Circle.className = "step-circle state-rejected";
             step2Status.className = "step-status-text state-rejected-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             step2Status.textContent = "Fallo: Coma final no permitida (Trailing comma).";
 
             // Resalta la fila de arrays/objetos en la tabla
@@ -459,7 +474,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Muestra mensaje de error en la caja de resultados
             valResult.className = "rejected";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             valResult.textContent = "Error Sintáctico: Coma excedente al final del objeto. JSON prohíbe comas después del último elemento.";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             valDemoNote.textContent = "Diagnóstico: Falló en Fase 2 | Coma al final detectada";
 
             // Registra el error en la terminal virtual
@@ -467,18 +484,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Habilita el botón y finaliza el flujo
             runValidationBtn.disabled = false;
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         } // Fin de evaluación de la Fase 2
 
         // Si pasó la Fase 2, marca el paso 2 como exitoso (verde)
         step2Circle.className = "step-circle state-fulfilled";
         step2Status.className = "step-status-text state-fulfilled-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step2Status.textContent = "Completado: Sin comas finales y tipos correctos.";
 
         // Inicia la Fase 3: Deserialización con JSON.parse()
         step3Circle.className = "step-circle state-pending";
         step3Status.className = "step-status-text state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step3Status.textContent = "Ejecutando JSON.parse() en bloque try...catch...";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         valDemoNote.textContent = "Fase 3: Deserializando cadena a objeto de memoria";
 
         // Pausa de 600ms para la Fase 3
@@ -487,6 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Marca el paso 3 como exitoso (verde)
         step3Circle.className = "step-circle state-fulfilled";
         step3Status.className = "step-status-text state-fulfilled-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step3Status.textContent = "Completado: Objeto JavaScript instanciado con éxito.";
 
         // Resalta la fila de tipos válidos
@@ -494,7 +516,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Muestra resultado exitoso en la caja de resultados
         valResult.className = "fulfilled";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         valResult.textContent = "¡JSON 100% Válido! La estructura cumple con la especificación RFC 8259 y fue deserializada sin errores.";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         valDemoNote.textContent = "Diagnóstico: Todas las fases aprobadas | Listo para transmisión de red o persistencia";
 
         // Registra el éxito total en la terminal virtual

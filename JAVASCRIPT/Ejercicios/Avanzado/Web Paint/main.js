@@ -154,11 +154,15 @@ window.addEventListener("keydown", (e) => { // Escucha atajos de teclado globale
 // Cambia el color rápido desde las muestras de paleta
 swatchesEl?.addEventListener("click", (e) => {
     const sw = e.target.closest(".swatch"); // Detecta muestra clicada
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!sw) return;
     colorInput.value = sw.dataset.color; // Actualiza el selector de color
     eraserMode = false; // Vuelve automáticamente al modo pincel
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     btnBrush.classList.add("active");
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     btnEraser.classList.remove("active");
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     swatchesEl.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s === sw));
 });
 
@@ -189,33 +193,51 @@ btnDownload.addEventListener("click", () => { // Escucha clic en botón Descarga
 // Ejecuta la inicialización al cargar el script y restaura borrador si existe
 inicializarLienzo(); // Prepara el lienzo y su primer estado en el historial
 
+// Declara la constante DRAFT_KEY con su valor inicial para utilizarla en este bloque lógico.
 const DRAFT_KEY = "webpaint_draft_v1";
+// Obtiene la referencia DOM (alphaRange) para leer o actualizar su estado en la interfaz.
 const alphaRange = document.getElementById("alphaRange");
+// Obtiene la referencia DOM (alphaVal) para leer o actualizar su estado en la interfaz.
 const alphaVal = document.getElementById("alphaVal");
+// Obtiene la referencia DOM (btnSaveDraft) para leer o actualizar su estado en la interfaz.
 const btnSaveDraft = document.getElementById("btnSaveDraft");
 
+// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
 if (alphaRange) {
+    // Registra el manejador del evento "input" sobre alphaRange para responder a la interacción sin bloquear el hilo.
     alphaRange.addEventListener("input", () => {
+        // Declara la constante pct con su valor inicial para utilizarla en este bloque lógico.
         const pct = Number(alphaRange.value);
         ctx.globalAlpha = pct / 100;
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (alphaVal) alphaVal.textContent = `${pct}%`;
     });
 }
 
+// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
 if (btnSaveDraft) {
+    // Registra el manejador del evento "click" sobre btnSaveDraft para responder a la interacción sin bloquear el hilo.
     btnSaveDraft.addEventListener("click", () => {
+        // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
         try {
+            // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(DRAFT_KEY, canvas.toDataURL("image/png"));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (modeLabel) modeLabel.textContent = "✅ Borrador guardado en localStorage";
         } catch {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (modeLabel) modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
         }
     });
 }
 
+// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
 try {
+    // Recupera datos persistidos en localStorage para inicializar savedDraft.
     const savedDraft = localStorage.getItem(DRAFT_KEY);
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (savedDraft) {
+        // Declara la constante img con su valor inicial para utilizarla en este bloque lógico.
         const img = new Image();
         img.onload = () => {
             ctx.drawImage(img, 0, 0);

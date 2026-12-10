@@ -143,10 +143,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Referencias a los elementos del timeline de readyState
     const step1Circle = document.getElementById("step1Circle");
+    // Obtiene la referencia DOM (step1Status) para leer o actualizar su estado en la interfaz.
     const step1Status = document.getElementById("step1Status");
+    // Obtiene la referencia DOM (step2Circle) para leer o actualizar su estado en la interfaz.
     const step2Circle = document.getElementById("step2Circle");
+    // Obtiene la referencia DOM (step2Status) para leer o actualizar su estado en la interfaz.
     const step2Status = document.getElementById("step2Status");
+    // Obtiene la referencia DOM (step3Circle) para leer o actualizar su estado en la interfaz.
     const step3Circle = document.getElementById("step3Circle");
+    // Obtiene la referencia DOM (step3Status) para leer o actualizar su estado en la interfaz.
     const step3Status = document.getElementById("step3Status");
 
     // Variable global para controlar la animación de la barra de progreso
@@ -191,32 +196,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Lee los valores configurados en los selectores
         const caso = ajaxEndpointSelect.value;
+        // Declara la constante tecnicaEvento con su valor inicial para utilizarla en este bloque lógico.
         const tecnicaEvento = eventSelect.value;
+        // Declara la constante latencia con su valor inicial para utilizarla en este bloque lógico.
         const latencia = parseInt(ajaxDelaySelect.value);
 
         // Reinicia visualmente el estado del paso 1 (OPENED)
         step1Circle.className = "step-circle state-pending";
         step1Status.className = "step-status-text state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step1Status.textContent = "Ejecutando xhr.open()...";
 
         // Reinicia el paso 2 a reposo
         step2Circle.className = "step-circle state-idle";
         step2Status.className = "step-status-text state-idle-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step2Status.textContent = "En espera de envío...";
 
         // Reinicia el paso 3 a reposo
         step3Circle.className = "step-circle state-idle";
         step3Status.className = "step-status-text state-idle-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step3Status.textContent = "En espera de culminación...";
 
         // Actualiza el indicador global a estado pendiente (amarillo)
         promiseIndicator.className = "promise-indicator state-pending";
         promiseStateText.className = "state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         promiseStateText.textContent = `Procesando petición AJAX (${tecnicaEvento})...`;
 
         // Aplica color de carga a la caja de resultados
         resultText.className = "pending";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         resultText.textContent = `Mensajero enviado a la red (latencia: ${latencia} ms)...`;
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         demoNote.textContent = `Evento activo: ${tecnicaEvento} | readyState: 1 (OPENED)`;
 
         // Registra en la terminal el inicio de la llamada
@@ -232,12 +245,15 @@ document.addEventListener("DOMContentLoaded", () => {
         // Culmina el paso 1 exitosamente
         step1Circle.className = "step-circle state-fulfilled";
         step1Status.className = "step-status-text state-fulfilled-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step1Status.textContent = "Conexión abierta: readyState 1 (OPENED)";
 
         // Fase 2: Inicia envío y descarga (HEADERS_RECEIVED & LOADING)
         step2Circle.className = "step-circle state-pending";
         step2Status.className = "step-status-text state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step2Status.textContent = "Transmitiendo datos: xhr.send()...";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         demoNote.textContent = `Evento: ${tecnicaEvento} | readyState: 2 (HEADERS_RECEIVED) ➡️ 3 (LOADING)`;
 
         // Registra el envío en la terminal
@@ -245,16 +261,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Pausa simulando la descarga de los paquetes de datos
         const tiempoDescarga = Math.max(latencia - 400, 300);
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await new Promise((resolve) => setTimeout(resolve, tiempoDescarga));
 
         // Culmina el paso 2 exitosamente
         step2Circle.className = "step-circle state-fulfilled";
         step2Status.className = "step-status-text state-fulfilled-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step2Status.textContent = "Cabeceras recibidas y cuerpo descargado (readyState 3)";
 
         // Fase 3: Operación completada (DONE) y validación de status
         step3Circle.className = "step-circle state-pending";
         step3Status.className = "step-status-text state-pending-text";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         step3Status.textContent = "Comprobando xhr.status en estado 4 (DONE)...";
 
         // Pausa breve antes de disparar el evento final
@@ -265,14 +284,18 @@ document.addEventListener("DOMContentLoaded", () => {
             // Caso de error 404
             step3Circle.className = "step-circle state-rejected";
             step3Status.className = "step-status-text state-rejected-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             step3Status.textContent = "Error: readyState 4 (DONE) con status 404 Not Found";
 
             promiseIndicator.className = "promise-indicator state-rejected";
             promiseStateText.className = "state-rejected-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             promiseStateText.textContent = `Petición fallida: Status 404 Not Found`;
 
             resultText.className = "rejected";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             resultText.textContent = `Error 404: El recurso solicitado no existe en el servidor.\n\nCapturado mediante: ${tecnicaEvento === "onload" ? "xhr.onload (evaluando xhr.status !== 200)" : "xhr.onreadystatechange (readyState 4 && status !== 200)"}`;
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             demoNote.textContent = `readyState: 4 (DONE) | Status: 404 | Captura controlada`;
 
             logToTerminal(`[XHR STATUS 404] Not Found: Recurso no encontrado.`, "error");
@@ -280,12 +303,15 @@ document.addEventListener("DOMContentLoaded", () => {
             // Caso de creación exitosa con código 201
             step3Circle.className = "step-circle state-fulfilled";
             step3Status.className = "step-status-text state-fulfilled-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             step3Status.textContent = "Completado: readyState 4 (DONE) con status 201 Created";
 
             promiseIndicator.className = "promise-indicator state-fulfilled";
             promiseStateText.className = "state-fulfilled-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             promiseStateText.textContent = `Respuesta recibida: Status 201 Created`;
 
+            // Declara la constante nuevoUsuarioPost con su valor inicial para utilizarla en este bloque lógico.
             const nuevoUsuarioPost = {
                 mensaje: "Usuario creado exitosamente mediante POST",
                 idGenerado: baseDatosAjax.siguienteId++,
@@ -294,7 +320,9 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             resultText.className = "fulfilled";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             resultText.textContent = JSON.stringify(nuevoUsuarioPost, null, 2);
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             demoNote.textContent = `readyState: 4 (DONE) | Status: 201 Created | Técnica: ${tecnicaEvento}`;
 
             logToTerminal(`[XHR STATUS 201] Created: Recurso registrado en el servidor.`, "success");
@@ -302,14 +330,18 @@ document.addEventListener("DOMContentLoaded", () => {
             // Caso de detalle de usuario individual (200 OK)
             step3Circle.className = "step-circle state-fulfilled";
             step3Status.className = "step-status-text state-fulfilled-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             step3Status.textContent = "Completado: readyState 4 (DONE) con status 200 OK";
 
             promiseIndicator.className = "promise-indicator state-fulfilled";
             promiseStateText.className = "state-fulfilled-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             promiseStateText.textContent = `Respuesta recibida: Status 200 OK`;
 
             resultText.className = "fulfilled";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             resultText.textContent = JSON.stringify(baseDatosAjax.usuarios[1], null, 2);
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             demoNote.textContent = `readyState: 4 (DONE) | Status: 200 OK | Técnica: ${tecnicaEvento}`;
 
             logToTerminal(`[XHR STATUS 200] OK: Detalle de usuario 1 recibido.`, "success");
@@ -317,14 +349,18 @@ document.addEventListener("DOMContentLoaded", () => {
             // Caso por defecto: Lista completa de usuarios (200 OK)
             step3Circle.className = "step-circle state-fulfilled";
             step3Status.className = "step-status-text state-fulfilled-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             step3Status.textContent = "Completado: readyState 4 (DONE) con status 200 OK";
 
             promiseIndicator.className = "promise-indicator state-fulfilled";
             promiseStateText.className = "state-fulfilled-text";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             promiseStateText.textContent = `Respuesta recibida: Status 200 OK`;
 
             resultText.className = "fulfilled";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             resultText.textContent = JSON.stringify(baseDatosAjax.usuarios, null, 2);
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             demoNote.textContent = `readyState: 4 (DONE) | Status: 200 OK | Técnica: ${tecnicaEvento}`;
 
             logToTerminal(`[XHR STATUS 200] OK: Colección de usuarios recuperada con éxito.`, "success");
@@ -355,14 +391,20 @@ document.addEventListener("DOMContentLoaded", () => {
     sendFormDataBtn.addEventListener("click", async () => {
         // Valida que los campos no estén vacíos
         const nombreValor = inputNombre.value.trim();
+        // Declara la constante correoValor con su valor inicial para utilizarla en este bloque lógico.
         const correoValor = inputCorreo.value.trim();
+        // Declara la constante rolValor con su valor inicial para utilizarla en este bloque lógico.
         const rolValor = inputRol.value;
 
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (!nombreValor || !correoValor) {
             formResult.className = "error";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             formResult.textContent = "Por favor completa el nombre y el correo antes de enviar.";
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             formDemoNote.textContent = "Validación: Faltan campos requeridos antes de instanciar FormData.";
             logToTerminal("[VALIDACIÓN] Nombre y correo son obligatorios.", "warning");
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         } // Fin de validación
 
@@ -371,7 +413,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Aplica color de carga al resultado
         formResult.className = "pending";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         formResult.textContent = "Empaquetando campos en objeto FormData y transmitiendo por POST...";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         formDemoNote.textContent = "Enviando FormData: El navegador calcula el boundary de multipart/form-data";
 
         // Registra en la terminal la instanciación de FormData
@@ -384,6 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Creamos el nuevo registro en la base de datos en memoria
         const nuevoId = baseDatosAjax.siguienteId++;
+        // Declara la constante nuevoUsuario con su valor inicial para utilizarla en este bloque lógico.
         const nuevoUsuario = {
             id: nuevoId,
             nombre: nombreValor,
@@ -409,7 +454,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Aplica estilo verde de éxito al resultado
         formResult.className = "fulfilled";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         formResult.textContent = `¡Registro exitoso mediante AJAX y FormData! Usuario ID ${nuevoId} incorporado a la tabla sin recargar la página.`;
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         formDemoNote.textContent = `Status: 201 Created | No se recargó la página | Content-Type gestionado automáticamente`;
 
         // Registra el éxito total en la terminal virtual

@@ -34,6 +34,7 @@ document.getElementById("btn-for-of").addEventListener("click", () => { // Regis
     for (const [indice, animal] of animales.entries()) { // Itera sobre elementos o rango
         pasos.push(`[${indice}] => "${animal}"`);
     }
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-for-comp").textContent =
         `for...of con .entries() (Valores reales):\n${pasos.join("\n")}`;
     registrar("for...of ejecutado sobre array de animales.");
@@ -46,6 +47,7 @@ document.getElementById("btn-for-in").addEventListener("click", () => { // Regis
     for (const clave in copia) { // Itera sobre elementos o rango
         pasos.push(`clave "${clave}" => ${copia[clave]}`);
     }
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-for-comp").textContent =
         `for...in (⚠️ incluye propiedades extra en arrays):\n${pasos.join("\n")}`;
     registrar("for...in capturó índices como strings + propiedad extra.", "warn");
@@ -57,6 +59,7 @@ document.getElementById("btn-entries").addEventListener("click", () => { // Regi
     for (const [clave, valor] of Object.entries(perfil)) { // Itera sobre elementos o rango
         pasos.push(`${clave}: ${valor}`);
     }
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-for-comp").textContent =
         `Object.entries(perfil) + for...of (Recomendado para objetos):\n${pasos.join("\n")}`;
     registrar("Object.entries() + for...of ejecutado sobre objeto.");
@@ -86,6 +89,7 @@ document.getElementById("btn-label").addEventListener("click", () => { // Regist
         }
     }
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-label").textContent =
         `Buscando "${objetivo}": ${encontrado ? "✅ ENCONTRADO (break bucleExterno)" : "❌ No existe"}\nRecorrido:\n${visitados.join(" -> ")}`;
     registrar(`Búsqueda con label ("${objetivo}"): ${encontrado ? "encontrado" : "no encontrado"}`);

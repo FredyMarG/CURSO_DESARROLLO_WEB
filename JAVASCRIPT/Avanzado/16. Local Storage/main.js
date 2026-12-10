@@ -46,7 +46,9 @@ function imprimirSeparador(numeroBloque, titulo) {
 // Para que este archivo también pueda ejecutarse con 'node main.js' en la terminal sin errores,
 // creamos un almacenamiento en memoria compatible si 'localStorage' no está definido en el entorno:
 function crearStorageCompatible() {
+    // Declara la constante almacen con su valor inicial para utilizarla en este bloque lógico.
     const almacen = {};
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         setItem(clave, valor) {
             // Web Storage convierte siempre la clave y el valor a cadena de texto (String)
@@ -62,11 +64,13 @@ function crearStorageCompatible() {
             delete almacen[String(clave)];
         },
         clear() {
+            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
             for (const k of Object.keys(almacen)) {
                 delete almacen[k];
             }
         },
         get length() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return Object.keys(almacen).length;
         }
     };
@@ -76,6 +80,7 @@ function crearStorageCompatible() {
 if (typeof globalThis.localStorage === "undefined" || typeof globalThis.localStorage.setItem !== "function") {
     globalThis.localStorage = crearStorageCompatible();
 }
+// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
 if (typeof globalThis.sessionStorage === "undefined" || typeof globalThis.sessionStorage.setItem !== "function") {
     globalThis.sessionStorage = crearStorageCompatible();
 }
@@ -183,6 +188,7 @@ imprimirSeparador(5, "EL PROBLEMA DE GUARDAR OBJETOS SIN SERIALIZAR");
 // Si pasas un objeto literal directamente a setItem(), JavaScript ejecuta internamente
 // 'configuracion.toString()', lo cual devuelve la inútil cadena "[object Object]".
 
+// Declara la constante configuracion con su valor inicial para utilizarla en este bloque lógico.
 const configuracion = { tema: "oscuro", volumen: 80 };
 
 // ❌ Forma incorrecta (conversión implícita destructiva):
@@ -262,13 +268,17 @@ imprimirSeparador(9, "BUENA PRÁCTICA 1: PROTEGER JSON.parse() CON try...catch")
 // mal formado (ej. "{tema: oscuro"), JSON.parse() lanzará un SyntaxError que detendrá toda la web.
 // Por ello, toda lectura de JSON desde Web Storage debe protegerse con try...catch:
 
+// Declara la constante cargarAjustesSeguros con su valor inicial para utilizarla en este bloque lógico.
 const cargarAjustesSeguros = (clave) => {
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
+        // Recupera datos persistidos en localStorage para inicializar datos.
         const datos = localStorage.getItem(clave);
         // Si la clave existe la parseamos; si es null devolvemos null sin error
         return datos ? JSON.parse(datos) : null;
     } catch (error) {
         console.warn(`⚠️ Alerta: El contenido de '${clave}' no es un JSON válido. Retornando null.`);
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return null;
     }
 };
@@ -287,6 +297,7 @@ imprimirSeparador(10, "BUENA PRÁCTICA 2: VALORES POR DEFECTO ANTE 'null'");
 // Como getItem() devuelve 'null' cuando una clave aún no ha sido guardada, debemos
 // combinarlo con el operador de coalescencia nula (??) o el operador lógico OR (||):
 
+// Recupera datos persistidos en localStorage para inicializar temaPreferido.
 const temaPreferido = localStorage.getItem("tema_inexistente") ?? "claro";
 console.log("Tema aplicado con respaldo por defecto       :", temaPreferido);
 
@@ -315,7 +326,9 @@ imprimirSeparador(12, "ERROR COMÚN 1: LA TRAMPA DEL STRING 'false' (TRUTHY)");
 // Cuando guardas el booleano 'false', se almacena como la cadena de texto '"false"'.
 // En JavaScript, cualquier string que no esté vacío ("") es evaluado como TRUTHY (verdadero) en un 'if'.
 
+// Persiste el estado actualizado en localStorage bajo la clave correspondiente.
 localStorage.setItem("estaLogueado", false);
+// Recupera datos persistidos en localStorage para inicializar valorCrudo.
 const valorCrudo = localStorage.getItem("estaLogueado");
 
 console.log("Valor devuelto por getItem()     :", JSON.stringify(valorCrudo), `(tipo: ${typeof valorCrudo})`);
@@ -377,31 +390,39 @@ imprimirSeparador(15, "RESOLUCIÓN EJERCICIOS NIVEL 2 (ARRAYS) Y NIVEL 3 (IDIOMA
 // --- EJERCICIO NIVEL 2 (Semi-Senior): Guardar y recuperar un Array de búsquedas ---
 console.log("--- EJERCICIO NIVEL 2: Historial de Búsquedas con JSON ---");
 
+// Declara la constante guardarHistorial con su valor inicial para utilizarla en este bloque lógico.
 const guardarHistorial = (listaBusquedas) => {
     // Convertimos el array a una cadena JSON de texto plano
     const arraySerializado = JSON.stringify(listaBusquedas);
+    // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem("busquedas", arraySerializado);
 };
 
+// Declara la constante obtenerHistorial con su valor inicial para utilizarla en este bloque lógico.
 const obtenerHistorial = () => {
+    // Recupera datos persistidos en localStorage para inicializar datosRaw.
     const datosRaw = localStorage.getItem("busquedas");
 
     // Si datosRaw es null (no existe la clave), retornamos un array vacío []
     if (!datosRaw) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return [];
     }
 
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // Convertimos la cadena de texto de vuelta a un Array real de JavaScript
         return JSON.parse(datosRaw);
     } catch (error) {
         console.error("Historial corrupto, reseteando...", error);
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return [];
     }
 };
 
 // Probamos las funciones del Nivel 2:
 guardarHistorial(["cursos js", "fetch api", "flexbox css"]);
+// Declara la constante historialRecuperado con su valor inicial para utilizarla en este bloque lógico.
 const historialRecuperado = obtenerHistorial();
 console.log("Historial recuperado (Array real):", historialRecuperado, "| ¿Es Array?:", Array.isArray(historialRecuperado));
 
@@ -419,6 +440,7 @@ localStorage.removeItem(IDIOMA_KEY);
  * Guarda la elección de idioma del usuario de forma permanente
  */
 const cambiarIdioma = (nuevoIdioma) => {
+    // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem(IDIOMA_KEY, nuevoIdioma);
     console.log(`Idioma cambiado con éxito a      : ${nuevoIdioma}`);
 };
@@ -427,17 +449,22 @@ const cambiarIdioma = (nuevoIdioma) => {
  * Determina el idioma inicial al cargar la aplicación
  */
 const inicializarIdioma = () => {
+    // Recupera datos persistidos en localStorage para inicializar idiomaGuardado.
     const idiomaGuardado = localStorage.getItem(IDIOMA_KEY);
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (idiomaGuardado) {
         console.log(`Idioma cargado del usuario       : ${idiomaGuardado}`);
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return idiomaGuardado;
     }
 
     // Configuración por defecto si el usuario entra por primera vez
     const idiomaPorDefecto = "es";
+    // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem(IDIOMA_KEY, idiomaPorDefecto);
     console.log(`Primera visita. Idioma defecto   : ${idiomaPorDefecto}`);
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return idiomaPorDefecto;
 };
 

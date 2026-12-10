@@ -52,10 +52,12 @@ if (typeof indexedDB === "undefined") {
                     error: null,
                     _listeners: {},
                     addEventListener(evento, callback) {
+                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                         if (!this._listeners[evento]) this._listeners[evento] = [];
                         this._listeners[evento].push(callback);
                     },
                     _emit(evento, arg) {
+                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                         if (this._listeners[evento]) {
                             this._listeners[evento].forEach(cb => cb(arg));
                         }
@@ -87,10 +89,12 @@ if (typeof indexedDB === "undefined") {
                         version: version,
                         objectStoreNames: {
                             contains(storeName) {
+                                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                 return Object.prototype.hasOwnProperty.call(dbData.almacenes, storeName);
                             }
                         },
                         createObjectStore(storeName, opciones = {}) {
+                            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                             if (!dbData.almacenes[storeName]) {
                                 dbData.almacenes[storeName] = {
                                     opciones: opciones,
@@ -98,6 +102,7 @@ if (typeof indexedDB === "undefined") {
                                     autoIncrementCounter: 1
                                 };
                             }
+                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                             return {
                                 createIndex(indexName, keyPath, indexOptions = {}) {
                                     // Simulación de creación de índices
@@ -105,111 +110,152 @@ if (typeof indexedDB === "undefined") {
                             };
                         },
                         transaction(storeNames, modo = "readonly") {
+                            // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
                             const tx = {
                                 mode: modo,
                                 _listeners: {},
                                 addEventListener(evento, callback) {
+                                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                     if (!this._listeners[evento]) this._listeners[evento] = [];
                                     this._listeners[evento].push(callback);
                                 },
                                 _emit(evento) {
+                                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                     if (this._listeners[evento]) {
                                         this._listeners[evento].forEach(cb => cb());
                                     }
                                 },
                                 objectStore(sName) {
+                                    // Declara la constante s con su valor inicial para utilizarla en este bloque lógico.
                                     const s = dbData.almacenes[sName];
+                                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                     if (!s) throw new Error(`Almacén '${sName}' no existe.`);
+                                    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                     return {
                                         add(valor, clave) {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
+                                                // Declara la variable pk con su valor inicial para utilizarla en este bloque lógico.
                                                 let pk = clave;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (s.opciones.keyPath && valor && typeof valor === "object") {
                                                     pk = valor[s.opciones.keyPath];
                                                 }
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (pk === undefined && s.opciones.autoIncrement) {
                                                     pk = s.autoIncrementCounter++;
                                                 }
                                                 s.datos.set(pk, JSON.parse(JSON.stringify(valor)));
                                                 req.result = pk;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         put(valor, clave) {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
+                                                // Declara la variable pk con su valor inicial para utilizarla en este bloque lógico.
                                                 let pk = clave;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (s.opciones.keyPath && valor && typeof valor === "object") {
                                                     pk = valor[s.opciones.keyPath];
                                                 }
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (pk === undefined && s.opciones.autoIncrement) {
                                                     pk = s.autoIncrementCounter++;
                                                 }
                                                 s.datos.set(pk, JSON.parse(JSON.stringify(valor)));
                                                 req.result = pk;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         get(pk) {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
+                                                // Declara la constante val con su valor inicial para utilizarla en este bloque lógico.
                                                 const val = s.datos.get(pk);
                                                 req.result = val !== undefined ? JSON.parse(JSON.stringify(val)) : undefined;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         getAll() {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: [], error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
+                                                // Convierte la cadena JSON en estructura JavaScript accesible dentro de lista.
                                                 const lista = Array.from(s.datos.values()).map(v => JSON.parse(JSON.stringify(v)));
                                                 req.result = lista;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         delete(pk) {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
                                                 s.datos.delete(pk);
                                                 req.result = undefined;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         clear() {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
                                                 s.datos.clear();
                                                 req.result = undefined;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         count() {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: 0, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
                                                 req.result = s.datos.size;
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         },
                                         openCursor() {
+                                            // Declara la constante req con su valor inicial para utilizarla en este bloque lógico.
                                             const req = { result: null, error: null, _listeners: {}, addEventListener(e, cb) { this._listeners[e] = cb; } };
+                                            // Declara la constante entries con su valor inicial para utilizarla en este bloque lógico.
                                             const entries = Array.from(s.datos.entries());
+                                            // Declara la variable index con su valor inicial para utilizarla en este bloque lógico.
                                             let index = 0;
+                                            // Declara la constante avanzar con su valor inicial para utilizarla en este bloque lógico.
                                             const avanzar = () => {
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (index < entries.length) {
+                                                    // Declara la constante [k, v] con su valor inicial para utilizarla en este bloque lógico.
                                                     const [k, v] = entries[index];
                                                     index++;
                                                     req.result = {
@@ -220,15 +266,19 @@ if (typeof indexedDB === "undefined") {
                                                 } else {
                                                     req.result = null;
                                                 }
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req._listeners["success"]) req._listeners["success"]({ target: req });
+                                                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                             };
                                             setTimeout(avanzar, 2);
+                                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                             return req;
                                         }
                                     };
                                 }
                             };
+                            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                             return tx;
                         }
                     };
@@ -240,14 +290,17 @@ if (typeof indexedDB === "undefined") {
                     if (version > versionPrevia) {
                         dbData.version = version;
                         request._emit("upgradeneeded", { target: request });
+                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                         if (request.onupgradeneeded) request.onupgradeneeded({ target: request });
                     }
 
                     // Disparamos success para confirmar la conexión
                     request._emit("success", { target: request });
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (request.onsuccess) request.onsuccess({ target: request });
                 }, 10);
 
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return request;
             }
         };

@@ -26,6 +26,7 @@ function consultarPresupuesto(nombre, id) {
     document.getElementById(id + "_helado").textContent = recomendarHelado(nombre, dinero); // Reutiliza la misma lógica.
 }
 
+// Función solucion(sin parámetros): ejecuta esta operación dentro de main.js.
 function solucion() {
     consultarPresupuesto("Roberto", "roberto"); // Evalúa el primer presupuesto.
     consultarPresupuesto("Pedro", "pedro"); // Evalúa el segundo presupuesto.

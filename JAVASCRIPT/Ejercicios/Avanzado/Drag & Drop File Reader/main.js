@@ -144,6 +144,7 @@ if (typeof document !== "undefined") {
 
                 // Mostramos el porcentaje numérico en tiempo real en la etiqueta central
                 if (porcentajeCarga) {
+                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                     porcentajeCarga.textContent = `${porcentajeActual}%`;
                 }
 
@@ -181,6 +182,7 @@ if (typeof document !== "undefined") {
         reader.addEventListener("loadstart", () => {
             // Mostramos el contenedor pista de la barra activando la clase CSS '.activo'
             if (contenedorBarra) {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 contenedorBarra.classList.add("activo");
             }
             // Reiniciamos el acumulador de porcentaje a cero
@@ -193,6 +195,7 @@ if (typeof document !== "undefined") {
             }
             // Mostramos el porcentaje inicial claramente en 0%
             if (porcentajeCarga) {
+                // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                 porcentajeCarga.textContent = "0%";
             }
         });
@@ -211,6 +214,7 @@ if (typeof document !== "undefined") {
             animarPorcentaje(100, () => {
                 // Al llegar al 100%, mostramos con orgullo el porcentaje y mensaje de completado
                 if (porcentajeCarga) {
+                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                     porcentajeCarga.textContent = "100% - ¡Carga Completa!";
                 }
                 // Cambiamos el color de la barra a un gradiente de éxito verde esmeralda

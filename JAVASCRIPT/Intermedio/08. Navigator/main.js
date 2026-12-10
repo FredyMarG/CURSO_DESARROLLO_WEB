@@ -41,10 +41,12 @@ const navigatorSimulado = {
     storage: {
         // Retorna una promesa simulada con uso y cuota total en bytes
         async estimate() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return { usage: 2_450_000, quota: 2_147_483_648 };
         },
         // Solicita persistencia de datos simulada
         async persist() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return true;
         }
     },
@@ -55,6 +57,7 @@ const navigatorSimulado = {
     // Interfaz NavigatorUserMedia: acceso simulado a cámara y micrófono
     mediaDevices: {
         async getUserMedia(constraints) {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return { id: "stream-simulado-01", constraints, active: true };
         }
     }
@@ -163,8 +166,11 @@ imprimirTitulo(6, "NavigatorStorageUtils (ALMACENAMIENTO) Y NavigatorUserMedia (
 async function ejecutarDiagnosticoAsincrono() {
     // 1. Storage API: estimación de uso y cuota asignada al origen
     if (navRef.storage && navRef.storage.estimate) {
+        // Declara la constante { usage, quota } con su valor inicial para utilizarla en este bloque lógico.
         const { usage, quota } = await navRef.storage.estimate();
+        // Declara la constante usadoMB con su valor inicial para utilizarla en este bloque lógico.
         const usadoMB = (usage / (1024 * 1024)).toFixed(2);
+        // Declara la constante totalMB con su valor inicial para utilizarla en este bloque lógico.
         const totalMB = (quota / (1024 * 1024)).toFixed(2);
         console.log(`💾 Espacio usado: ${usadoMB} MB de ${totalMB} MB disponibles.`);
     }

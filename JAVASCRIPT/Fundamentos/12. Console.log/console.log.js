@@ -4,10 +4,14 @@
 
 "use strict"; // Activa el modo estricto de JavaScript
 
+// Obtiene la referencia DOM (liveConsole) para leer o actualizar su estado en la interfaz.
 const liveConsole = document.getElementById("live-console");
+// Declara la variable contadorClicks con su valor inicial para utilizarla en este bloque lógico.
 let contadorClicks = 0;
 
+// Función registrar(mensaje, tipo = "ok"): ejecuta esta operación dentro de console.log.js.
 function registrar(mensaje, tipo = "ok") {
+    // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
     const linea = document.createElement("div");
     linea.className = `log-line ${tipo}`;
     linea.textContent = `> ${mensaje}`; // Actualiza contenido en el DOM
@@ -15,6 +19,7 @@ function registrar(mensaje, tipo = "ok") {
     liveConsole.scrollTop = liveConsole.scrollHeight;
 }
 
+// Declara la constante usuariosDemo con su valor inicial para utilizarla en este bloque lógico.
 const usuariosDemo = [
     { id: 1, nombre: "Alice", rol: "Admin" },
     { id: 2, nombre: "Bob", rol: "Editor" },
@@ -22,10 +27,14 @@ const usuariosDemo = [
 ];
 
 document.querySelectorAll("[data-con]").forEach((btn) => {
+    // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
     btn.addEventListener("click", () => {
+        // Declara la constante cmd con su valor inicial para utilizarla en este bloque lógico.
         const cmd = btn.dataset.con;
 
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (cmd === "log") {
+            // Declara la constante estado con su valor inicial para utilizarla en este bloque lógico.
             const estado = { usuario: "Alice", activo: true };
             console.log("Estado actual:", estado); // Imprime salida en consola
             document.getElementById("out-con-niveles").textContent = `console.log("Estado actual:", ${JSON.stringify(estado)})`; // Imprime salida en consola
@@ -44,6 +53,7 @@ document.querySelectorAll("[data-con]").forEach((btn) => {
             registrar("console.assert(5 < 4) falló y emitió error.", "err"); // Imprime salida en consola
         } else if (cmd === "table") {
             console.table(usuariosDemo, ["nombre", "rol"]); // Imprime salida en consola
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             document.getElementById("out-con-estruc").textContent =
                 "Tabla enviada a DevTools:\n" + usuariosDemo.map((u) => `${u.id} | ${u.nombre} | ${u.rol}`).join("\n");
             registrar("console.table(usuariosDemo) renderizada en DevTools."); // Imprime salida en consola
@@ -64,11 +74,15 @@ document.querySelectorAll("[data-con]").forEach((btn) => {
             document.getElementById("out-con-estruc").textContent = "Mensaje estilizado con %c enviado a DevTools."; // Actualiza contenido en el DOM
             registrar("console.log('%c...') con CSS enviado a DevTools."); // Imprime salida en consola
         } else if (cmd === "time") {
+            // Declara la constante inicio con su valor inicial para utilizarla en este bloque lógico.
             const inicio = performance.now();
             console.time("bucle-500k"); // Imprime salida en consola
+            // Declara la variable suma con su valor inicial para utilizarla en este bloque lógico.
             let suma = 0;
+            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
             for (let i = 0; i < 500_000; i++) suma += i;
             console.timeEnd("bucle-500k"); // Imprime salida en consola
+            // Declara la constante ms con su valor inicial para utilizarla en este bloque lógico.
             const ms = (performance.now() - inicio).toFixed(2);
             document.getElementById("out-con-perf").textContent = `Bucle 500,000 iteraciones: ${ms} ms (suma=${suma})`; // Actualiza contenido en el DOM
             registrar(`console.timeEnd('bucle-500k'): ${ms} ms`); // Imprime salida en consola

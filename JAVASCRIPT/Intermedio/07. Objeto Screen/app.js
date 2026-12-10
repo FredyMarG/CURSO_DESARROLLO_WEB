@@ -51,6 +51,7 @@
         navigator.clipboard?.writeText(JSON.stringify(ultimoReporte, null, 2));
     });
 
+    // Registra el manejador del evento "resize" sobre window para responder a la interacción sin bloquear el hilo.
     window.addEventListener('resize', actualizarMetricasScreen);
     screen.orientation?.addEventListener('change', actualizarMetricasScreen);
     actualizarMetricasScreen();

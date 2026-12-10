@@ -139,9 +139,11 @@
 
                     // Aplicamos o removemos la clase visual luminosa en la tarjeta objetivo
                     if (entry.isIntersecting) {
+                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                         item.el.classList.add('is-visible');
                         // Reproducimos un sonido sutil de confirmación al entrar
                     } else {
+                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                         item.el.classList.remove('is-visible');
                     }
 
@@ -155,6 +157,7 @@
 
                     // Actualizamos el texto y la barra de progreso de intersectionRatio
                     if (item.ratioText) item.ratioText.textContent = `${pct}%`;
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (item.ratioBar) item.ratioBar.style.width = `${pct}%`;
 
                     // Registramos la transición en el terminal de eventos
@@ -168,6 +171,7 @@
 
             // Ponemos bajo vigilancia a cada uno de los 3 elementos objetivo
             this.targets.forEach((item) => {
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (item.el) {
                     observer.observe(item.el);
                 }
@@ -192,18 +196,25 @@
 
             // Botones de threshold
             if (this.btnThresh0) this.btnThresh0.addEventListener('click', () => setThreshold(0, '0'));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.btnThresh05) this.btnThresh05.addEventListener('click', () => setThreshold(0.5, '0.5'));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.btnThresh1) this.btnThresh1.addEventListener('click', () => setThreshold(1.0, '1.0'));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.btnThreshArray) this.btnThreshArray.addEventListener('click', () => setThreshold([0, 0.25, 0.5, 0.75, 1], '[0, 0.25, 0.5, 0.75, 1]'));
 
             // Botones de rootMargin
             if (this.btnMargin0) this.btnMargin0.addEventListener('click', () => setRootMargin('0px'));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.btnMarginPos) this.btnMarginPos.addEventListener('click', () => setRootMargin('40px'));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.btnMarginNeg) this.btnMarginNeg.addEventListener('click', () => setRootMargin('-40px'));
 
             // Botón para devolver la caja scrolleable al tope superior
             if (this.btnResetScroll) {
+                // Registra el manejador del evento "click" sobre this.btnResetScroll para responder a la interacción sin bloquear el hilo.
                 this.btnResetScroll.addEventListener('click', () => {
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (this.scrollViewport) {
                         this.scrollViewport.scrollTo({ top: 0, behavior: 'smooth' });
                         this.log('⬆️ Scroll restablecido al inicio.');
@@ -213,7 +224,9 @@
 
             // Botón para limpiar los registros del terminal
             if (this.btnClearLogs) {
+                // Registra el manejador del evento "click" sobre this.btnClearLogs para responder a la interacción sin bloquear el hilo.
                 this.btnClearLogs.addEventListener('click', () => {
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -229,6 +242,7 @@
 
             // Generamos la hora actual en formato HH:MM:SS
             const now = new Date();
+            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),
@@ -265,6 +279,7 @@
 
     // Verificamos si el DOM ya terminó de cargarse
     if (document.readyState === 'loading') {
+        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

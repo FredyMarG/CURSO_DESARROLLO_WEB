@@ -41,6 +41,7 @@
         if (n > AppState.totalSlides) n = AppState.totalSlides; // Evalúa condición lógica
         AppState.currentSlide = n;
 
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         slides.forEach((s, idx) => s.classList.toggle('active', idx + 1 === n));
         if (progressBar) progressBar.style.width = `${(n / AppState.totalSlides) * 100}%`; // Evalúa condición lógica
         if (slideIndicator) slideIndicator.textContent = `${n} / ${AppState.totalSlides}`; // Evalúa condición lógica
@@ -49,6 +50,7 @@
 
         if (overviewGrid) { // Evalúa condición lógica
             overviewGrid.querySelectorAll('.overview-card').forEach((card, idx) => {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 card.classList.toggle('active', idx + 1 === n);
             });
         }
@@ -67,6 +69,7 @@
             card.addEventListener('click', () => { // Registra escuchador de evento en el DOM
                 if (AppState.viewMode === 'guide') toggleMode(); // Evalúa condición lógica
                 goToSlide(idx + 1);
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 overviewModal.classList.remove('open');
             });
             overviewGrid.appendChild(card);
@@ -76,7 +79,9 @@
     // Alterna entre Modo Diapositivas y Modo Guía continua
     function toggleMode() { // Define función reutilizable
         AppState.viewMode = AppState.viewMode === 'slides' ? 'guide' : 'slides';
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.body.classList.toggle('mode-presentation', AppState.viewMode === 'slides');
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.body.classList.toggle('mode-guide', AppState.viewMode === 'guide');
         if (modeIcon) modeIcon.textContent = AppState.viewMode === 'slides' ? '📑' : '🎞️'; // Evalúa condición lógica
         if (modeText) modeText.textContent = AppState.viewMode === 'slides' ? 'Modo Guía' : 'Modo Slides'; // Evalúa condición lógica
@@ -86,12 +91,14 @@
     if (btnNext) btnNext.addEventListener('click', () => goToSlide(AppState.currentSlide + 1)); // Evalúa condición lógica
     if (btnToggleMode) btnToggleMode.addEventListener('click', toggleMode); // Evalúa condición lógica
     if (btnOverview && overviewModal) { // Evalúa condición lógica
+        // Registra el manejador del evento "click" sobre btnOverview para responder a la interacción sin bloquear el hilo.
         btnOverview.addEventListener('click', () => overviewModal.classList.toggle('open'));
         overviewModal.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
             if (e.target === overviewModal) overviewModal.classList.remove('open'); // Evalúa condición lógica
         });
     }
     if (btnCloseOverview && overviewModal) { // Evalúa condición lógica
+        // Registra el manejador del evento "click" sobre btnCloseOverview para responder a la interacción sin bloquear el hilo.
         btnCloseOverview.addEventListener('click', () => overviewModal.classList.remove('open'));
     }
     if (btnFullscreen) { // Evalúa condición lógica
@@ -116,12 +123,16 @@
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return; // Evalúa condición lógica
 
         if (e.key === 'ArrowRight' || e.key === ' ') { // Evalúa condición lógica
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (AppState.viewMode === 'slides') { e.preventDefault(); goToSlide(AppState.currentSlide + 1); }
         } else if (e.key === 'ArrowLeft') {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (AppState.viewMode === 'slides') { e.preventDefault(); goToSlide(AppState.currentSlide - 1); }
         } else if (e.key.toLowerCase() === 'o' && overviewModal) {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             overviewModal.classList.toggle('open');
         } else if (e.key === 'Escape' && overviewModal) {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             overviewModal.classList.remove('open');
         } else if (e.key.toLowerCase() === 'f') {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); // Evalúa condición lógica
@@ -180,6 +191,7 @@
         navigator.clipboard?.writeText(JSON.stringify(ultimoReporte, null, 2));
     });
 
+    // Registra el manejador del evento "resize" sobre window para responder a la interacción sin bloquear el hilo.
     window.addEventListener('resize', actualizarMetricasScreen);
     screen.orientation?.addEventListener('change', actualizarMetricasScreen);
     actualizarMetricasScreen();

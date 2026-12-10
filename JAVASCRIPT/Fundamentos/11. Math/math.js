@@ -20,6 +20,7 @@ document.getElementById("btn-redondear").addEventListener("click", () => { // Re
     const n = Number(document.getElementById("math-num").value); // Declara e inicializa variable local
     if (Number.isNaN(n)) return; // Evalúa condición lógica
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-redondeo").textContent =
         `Entrada: ${n}\n` +
         `Math.round(${n}): ${Math.round(n)}\n` +
@@ -38,6 +39,7 @@ document.getElementById("btn-random").addEventListener("click", () => { // Regis
     const high = Math.max(min, max); // Declara e inicializa variable local
 
     const aleatorio = Math.floor(Math.random() * (high - low + 1)) + low; // Declara e inicializa variable local
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-random").textContent =
         `Rango [${low}, ${high}] -> Resultado: ${aleatorio}`;
     registrar(`Aleatorio [${low}, ${high}] -> ${aleatorio}`);
@@ -56,6 +58,7 @@ document.getElementById("btn-flotante").addEventListener("click", () => { // Reg
     const conEpsilon = Math.abs(suma - 0.3) < Number.EPSILON; // Declara e inicializa variable local
     const centavos = (10 + 20) / 100; // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-flotante").textContent =
         `0.1 + 0.2 = ${suma}\n` +
         `(0.1 + 0.2) === 0.3 -> ${exacta}\n` +

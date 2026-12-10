@@ -5,6 +5,7 @@ const urlInput = document.getElementById("urlInput"); // Declara e inicializa va
 const urlOutput = document.getElementById("urlOutput"); // Declara e inicializa variable local
 
 function renderLocation() { // Define función reutilizable
+    // Declara la constante props con su valor inicial para utilizarla en este bloque lógico.
     const props = [
         ["location.href", window.location.href],
         ["location.protocol", window.location.protocol],
@@ -31,6 +32,7 @@ function analizarUrl() { // Define función reutilizable
     try { // Inicia bloque protegido contra errores
         const parsed = new URL(urlInput.value.trim()); // Declara e inicializa variable local
         const paramsObj = Object.fromEntries(parsed.searchParams.entries()); // Declara e inicializa variable local
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         urlOutput.textContent = [
             `origin:   ${parsed.origin}`,
             `hostname: ${parsed.hostname}`,
@@ -39,6 +41,7 @@ function analizarUrl() { // Define función reutilizable
             `params:   ${JSON.stringify(paramsObj, null, 2)}`
         ].join("\n");
     } catch {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         urlOutput.textContent = "Error: Ingresa una URL válida (incluyendo https:// o http://).";
     }
 }

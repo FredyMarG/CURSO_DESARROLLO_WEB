@@ -76,7 +76,9 @@ imprimirSeparador(2, "SINTAXIS COMPACTA Y RETORNO IMPLÍCITO");
 // Regla: Si el cuerpo tiene UNA SOLA EXPRESIÓN, se omiten {} y 'return'.
 // El motor de JavaScript evalúa la expresión y la retorna automáticamente.
 
+// Declara la constante calcularIva con su valor inicial para utilizarla en este bloque lógico.
 const calcularIva = precio => precio * 0.19;
+// Declara la constante formatearSaludo con su valor inicial para utilizarla en este bloque lógico.
 const formatearSaludo = nombre => `Bienvenido, ${nombre.toUpperCase()}!`;
 
 // Si hay múltiples sentencias, se requieren llaves {} y 'return' explícito:
@@ -121,6 +123,7 @@ imprimirSeparador(4, "RETORNO DE OBJETOS LITERALES ({})");
 // Si escribes: const crear = id => { id: id }; -> JS lo interpreta como un bloque vacío con etiqueta
 // Solución: Envolver el objeto literal entre paréntesis ({ ... })
 
+// Declara la constante crearUsuario con su valor inicial para utilizarla en este bloque lógico.
 const crearUsuario = (id, nombre, rol) => ({
     // Asignamos la propiedad id
     id: id,
@@ -143,6 +146,7 @@ imprimirSeparador(5, "COMPORTAMIENTO DE 'this' (ÁMBITO LÉXICO)");
 // Las funciones flecha NO TIENEN su propio 'this'.
 // Heredan 'this' del ámbito donde fueron DECLARADAS (lexical scope).
 
+// Declara la constante monitorServidor con su valor inicial para utilizarla en este bloque lógico.
 const monitorServidor = {
     nombreHost: "Cluster-Produccion-01",
     latidos: 0,
@@ -171,6 +175,7 @@ imprimirSeparador(6, "MODOS ESTRICTOS Y SU IMPACTO EN 'this'");
 
 // En modo estricto, una función tradicional suelta en ámbito global tiene 'this = undefined'.
 function tradicionalGlobal() {
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return this;
 }
 
@@ -190,17 +195,21 @@ imprimirSeparador(7, "COMPORTAMIENTO CON call(), apply() Y bind()");
 // En funciones flecha: EL PRIMER ARGUMENTO (contexto 'this') ES IGNORADO.
 // Los argumentos normales de datos se transmiten sin problemas.
 
+// Declara la constante contextoInyectado con su valor inicial para utilizarla en este bloque lógico.
 const contextoInyectado = { apodo: "Usuario_VIP" };
 
+// Declara la constante operacionFlecha con su valor inicial para utilizarla en este bloque lógico.
 const operacionFlecha = (a, b) => {
     // Verificamos si this fue alterado por call
     const nombreEncontrado = this ? this.apodo : undefined;
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         contextoDetectado: nombreEncontrado,
         total: a + b
     };
 };
 
+// Declara la constante resultadoInyeccion con su valor inicial para utilizarla en este bloque lógico.
 const resultadoInyeccion = operacionFlecha.call(contextoInyectado, 15, 25);
 console.log("Resultado con .call()         :", resultadoInyeccion);
 console.log("-> Nótese: contextoDetectado es undefined (call NO pudo cambiar 'this').");
@@ -224,6 +233,7 @@ console.log("Método flecha en objeto       :", autoErroneo.obtenerMarca()); // 
 const autoCorrecto = {
     marca: "Tesla",
     obtenerMarca() {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return `Auto: ${this.marca}`;
     }
 };
@@ -239,11 +249,14 @@ imprimirSeparador(9, "RESTRICCIONES: AUSENCIA DE 'new' Y [[Construct]]");
 // Las funciones flecha carecen del método interno [[Construct]].
 // Invocarlas con 'new' arroja un TypeError inmediato.
 
+// Declara la constante CreadorUsuario con su valor inicial para utilizarla en este bloque lógico.
 const CreadorUsuario = (nombre) => {
     this.nombre = nombre;
 };
 
+// Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
 try {
+    // Declara la constante usuario con su valor inicial para utilizarla en este bloque lógico.
     const usuario = new CreadorUsuario("Ana");
 } catch (error) {
     console.log("❌ [EXCEPCIÓN CAPTURADA AL INSTANCIAR CON 'new']:");
@@ -299,6 +312,7 @@ imprimirSeparador(13, "FUNCIONES RECURSIVAS (RECURSIVIDAD)");
 // 2. Llamada a sí misma con un subproblema menor.
 // Al asignarse a una constante, la función flecha puede referenciar su propio identificador:
 
+// Declara la constante factorial con su valor inicial para utilizarla en este bloque lógico.
 const factorial = n => {
     // Condición base: si n es 1 o menor, el factorial es 1
     if (n <= 1) return 1;
@@ -318,10 +332,12 @@ imprimirSeparador(14, "CLÁUSULAS O CIERRES (CLOSURES)");
 // Un closure permite a una función interna recordar y acceder a las variables
 // de su entorno léxico externo, incluso después de que la función externa haya finalizado.
 
+// Declara la constante crearContador con su valor inicial para utilizarla en este bloque lógico.
 const crearContador = () => {
     // Variable privada encapsulada dentro del closure
     let cuentaPrivada = 0;
 
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         // Incrementa la variable privada
         incrementar: () => ++cuentaPrivada,
@@ -332,6 +348,7 @@ const crearContador = () => {
     };
 };
 
+// Declara la constante contadorA con su valor inicial para utilizarla en este bloque lógico.
 const contadorA = crearContador();
 console.log("Closure - Incremento 1        :", contadorA.incrementar()); // 1
 console.log("Closure - Incremento 2        :", contadorA.incrementar()); // 2
@@ -347,6 +364,7 @@ imprimirSeparador(15, "PARÁMETROS POR DEFECTO: ANTIGUO VS. ES6+");
 function configurarServidorAntiguo(puerto, timeout) {
     puerto = puerto || 8080;
     timeout = (typeof timeout !== "undefined") ? timeout : 5000;
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return `[Antiguo] Puerto: ${puerto}, Timeout: ${timeout}ms`;
 }
 
@@ -368,10 +386,13 @@ imprimirSeparador(16, "PARÁMETROS REST (...param)");
 // y los empaqueta en un Array nativo legítimo (con .map, .filter, .reduce, etc.).
 // Regla: El parámetro Rest debe ser SIEMPRE el último parámetro de la firma.
 
+// Declara la constante calcularTotalConImpuesto con su valor inicial para utilizarla en este bloque lógico.
 const calcularTotalConImpuesto = (tasaImpuesto, ...precios) => {
     // Verificamos que 'precios' sea un Array auténtico
     const subtotal = precios.reduce((acumulado, p) => acumulado + p, 0);
+    // Declara la constante impuesto con su valor inicial para utilizarla en este bloque lógico.
     const impuesto = subtotal * tasaImpuesto;
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         subtotal: subtotal,
         impuesto: impuesto,
@@ -400,6 +421,7 @@ console.log(`Desestructuración Objeto      : Tema: ${tema}, Rol: ${rol}, Zona: 
 
 // 2. Desestructuración de Arrays (por posición ordinal)
 const coordenadasGPS = [4.6097, -74.0817, 2600]; // Latitud, Longitud, Altitud
+// Declara la constante [latitud, longitud] con su valor inicial para utilizarla en este bloque lógico.
 const [latitud, longitud] = coordenadasGPS;
 const [, , altitud] = coordenadasGPS; // Omisión de elementos con coma vacía
 console.log(`Desestructuración Array       : Lat: ${latitud}, Lon: ${longitud}, Alt: ${altitud}m`);
@@ -413,6 +435,7 @@ imprimirSeparador(18, "DESESTRUCTURACIÓN EN PARÁMETROS DE FUNCIONES");
 // En lugar de recibir un objeto y descomponerlo en el cuerpo,
 // declaramos las propiedades deseadas directamente en la firma del parámetro:
 
+// Declara la constante productoInventario con su valor inicial para utilizarla en este bloque lógico.
 const productoInventario = {
     id: 902,
     nombre: "Teclado Mecánico RGB",
@@ -420,6 +443,7 @@ const productoInventario = {
     stock: 14
 };
 
+// Declara la constante procesarEnvio con su valor inicial para utilizarla en este bloque lógico.
 const procesarEnvio = ({ nombre, precio, stock }) => 
     `Envío confirmado: ${nombre} ($${precio} USD). Unidades restantes en bodega: ${stock}`;
 
@@ -495,16 +519,19 @@ imprimirSeparador(22, "RESOLUCIÓN DE LOS 3 EJERCICIOS INTEGRADORES");
 // --- EJERCICIO 1: Nivel Junior ---
 // calcularAreaCirculo en una línea con retorno implícito y sin paréntesis innecesarios:
 console.log("--- EJERCICIO 1 (Junior): calcularAreaCirculo ---");
+// Declara la constante calcularAreaCirculo con su valor inicial para utilizarla en este bloque lógico.
 const calcularAreaCirculo = radio => Math.PI * radio * radio;
 console.log("Área para radio 5             :", calcularAreaCirculo(5));
 
 // --- EJERCICIO 2: Nivel Semi-Senior ---
 // crearCarrito con closure, lista privada, agregarProducto({ nombre, precio }) y obtenerTotal()
 console.log("\n--- EJERCICIO 2 (Semi Senior): crearCarrito con Closure & Desestructuración ---");
+// Declara la constante crearCarrito con su valor inicial para utilizarla en este bloque lógico.
 const crearCarrito = () => {
     // Array privado protegido por el entorno léxico del closure
     const lista = [];
 
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         // Método que recibe un objeto y desestructura nombre y precio en su firma
         agregarProducto: ({ nombre, precio }) => {
@@ -518,6 +545,7 @@ const crearCarrito = () => {
     };
 };
 
+// Declara la constante miCarrito con su valor inicial para utilizarla en este bloque lógico.
 const miCarrito = crearCarrito();
 miCarrito.agregarProducto({ nombre: "Monitor 4K", precio: 350 });
 miCarrito.agregarProducto({ nombre: "Mouse Ergonómico", precio: 60 });
@@ -528,6 +556,7 @@ console.log("Total acumulado del carrito   : $" + miCarrito.obtenerTotal());
 // Script que fuerza contexto con .call() y simultáneamente intenta instanciar con new,
 // capturando errores con try/catch e imprimiendo el diagnóstico técnico.
 console.log("\n--- EJERCICIO 3 (Avanzado): Forzar call() e Instanciar con new ---");
+// Declara la constante ServicioApi con su valor inicial para utilizarla en este bloque lógico.
 const ServicioApi = (url) => {
     this.url = url;
 };
@@ -539,6 +568,7 @@ console.log("Prueba .call()                : El contexto fue ignorado exitosamen
 
 // 2. Intento con 'new'
 try {
+    // Declara la constante instancia con su valor inicial para utilizarla en este bloque lógico.
     const instancia = new ServicioApi("https://api.real.com");
 } catch (error) {
     console.log("✅ Excepción técnica capturada con try/catch:");

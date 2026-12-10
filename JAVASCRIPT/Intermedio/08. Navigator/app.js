@@ -134,6 +134,7 @@
 
             if (this.btnCopy) { // Evalúa condición lógica
                 this.btnCopy.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
+                    // Declara la constante report con su valor inicial para utilizarla en este bloque lógico.
                     const report = [
                         `Idioma: ${navigator.language}`,
                         `En línea: ${navigator.onLine}`,
@@ -145,6 +146,7 @@
 
                     if (navigator.clipboard && navigator.clipboard.writeText) { // Evalúa condición lógica
                         try { // Inicia bloque protegido contra errores
+                            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                             await navigator.clipboard.writeText(report);
                             this.log('📋 Reporte copiado al portapapeles con navigator.clipboard.writeText().');
                         } catch (err) {
@@ -170,9 +172,11 @@
             const modernOut = document.getElementById('nv-modern-output'); // Declara e inicializa variable local
             if (btnModern && modernOut) { // Evalúa condición lógica
                 btnModern.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
+                    // Declara la constante uaData con su valor inicial para utilizarla en este bloque lógico.
                     const uaData = navigator.userAgentData
                         ? `platform=${navigator.userAgentData.platform || 'N/D'}, mobile=${navigator.userAgentData.mobile}`
                         : 'No soportado (fallback userAgent)';
+                    // Declara la constante conn con su valor inicial para utilizarla en este bloque lógico.
                     const conn = navigator.connection
                         ? `${navigator.connection.effectiveType || 'N/D'} (~${navigator.connection.downlink ?? '?'} Mbps)`
                         : 'No soportado';
@@ -183,6 +187,7 @@
                             perm = status.state;
                         } catch { perm = 'No consultable'; }
                     }
+                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                     modernOut.textContent = [
                         `userAgentData: ${uaData}`,
                         `connection: ${conn}`,
@@ -198,6 +203,7 @@
             if (!this.terminal) return; // Evalúa condición lógica
 
             const now = new Date(); // Declara e inicializa variable local
+            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),
@@ -225,6 +231,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
+        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

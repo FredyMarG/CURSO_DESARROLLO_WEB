@@ -59,9 +59,12 @@ class DataTransferSimulado { // Define clase
 
     // Extrae la información custodiada (protegida en eventos intermedios como dragover)
     getData(formato) {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this._faseActual !== "drop" && this._faseActual !== "dragstart") {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return "";
         }
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return Object.prototype.hasOwnProperty.call(this._almacen, String(formato))
             ? this._almacen[String(formato)]
             : "";
@@ -82,7 +85,9 @@ class NodoDOMSimulado { // Define clase
     }
 
     get classList() {
+        // Declara la constante self con su valor inicial para utilizarla en este bloque lógico.
         const self = this;
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return {
             add(clase) {
                 self._clases.add(clase);
@@ -93,12 +98,14 @@ class NodoDOMSimulado { // Define clase
                 self.className = Array.from(self._clases).join(" ");
             },
             contains(clase) {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return self._clases.has(clase);
             }
         };
     }
 
     addEventListener(tipoEvento, callback) {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (!this._listeners[tipoEvento]) {
             this._listeners[tipoEvento] = [];
         }
@@ -106,10 +113,13 @@ class NodoDOMSimulado { // Define clase
     }
 
     dispatchEventSimulado(tipoEvento, dataTransferCompartido) {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (dataTransferCompartido) {
             dataTransferCompartido._faseActual = tipoEvento;
         }
+        // Declara la variable defaultPrevenido con su valor inicial para utilizarla en este bloque lógico.
         let defaultPrevenido = false;
+        // Declara la constante evento con su valor inicial para utilizarla en este bloque lógico.
         const evento = {
             type: tipoEvento,
             target: this,
@@ -119,15 +129,19 @@ class NodoDOMSimulado { // Define clase
                 defaultPrevenido = true;
             },
             get defaultPrevented() {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return defaultPrevenido;
             }
         };
+        // Declara la constante lista con su valor inicial para utilizarla en este bloque lógico.
         const lista = this._listeners[tipoEvento] || [];
         lista.forEach(fn => fn(evento));
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return evento;
     }
 
     querySelector() {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return this;
     }
 }
@@ -172,6 +186,7 @@ imprimirSeparador(3, "PRIMER CONTACTO PRÁCTICO: EVENTOS DE .circulo Y .cuadrado
 // Reproducimos y ejecutamos la estructura base con '.circulo' (objeto que se arrastra)
 // y '.cuadrado' (zona receptora), escuchando los 7 eventos fundamentales del ciclo:
 const circulo = new NodoDOMSimulado("div", "circulo", "nodo-circulo");
+// Declara la constante cuadrado con su valor inicial para utilizarla en este bloque lógico.
 const cuadrado = new NodoDOMSimulado("div", "cuadrado", "nodo-cuadrado");
 
 // --- Eventos en el objeto (.circulo) ---
@@ -182,10 +197,12 @@ circulo.addEventListener("dragstart", e => {
     console.log("   [setData]   -> Guardado en 'text-plain':", e.dataTransfer.getData("text-plain")); // Imprime salida en consola
 });
 
+// Registra el manejador del evento "drag" sobre circulo para responder a la interacción sin bloquear el hilo.
 circulo.addEventListener("drag", e => {
     console.log("2. [drag]      -> Drag (moviendo .circulo en pantalla)"); // Imprime salida en consola
 });
 
+// Registra el manejador del evento "dragend" sobre circulo para responder a la interacción sin bloquear el hilo.
 circulo.addEventListener("dragend", e => {
     console.log("7. [dragend]   -> Drag End (fin del ciclo de arrastre)"); // Imprime salida en consola
 });
@@ -195,16 +212,19 @@ cuadrado.addEventListener("dragenter", e => {
     console.log("3. [dragenter] -> Drag Enter (el cursor entró a .cuadrado)"); // Imprime salida en consola
 });
 
+// Registra el manejador del evento "dragover" sobre cuadrado para responder a la interacción sin bloquear el hilo.
 cuadrado.addEventListener("dragover", e => {
     // Obligatorio prevenir el comportamiento por defecto para permitir el evento 'drop'
     e.preventDefault();
     console.log("4. [dragover]  -> Drag Over (e.preventDefault() ejecutado ✅)"); // Imprime salida en consola
 });
 
+// Registra el manejador del evento "dragleave" sobre cuadrado para responder a la interacción sin bloquear el hilo.
 cuadrado.addEventListener("dragleave", e => {
     console.log("5. [dragleave] -> Drag Leave (si el cursor sale de .cuadrado)"); // Imprime salida en consola
 });
 
+// Registra el manejador del evento "drop" sobre cuadrado para responder a la interacción sin bloquear el hilo.
 cuadrado.addEventListener("drop", e => {
     e.preventDefault();
     console.log("6. [drop]      -> Drop en .cuadrado | Dato recibido:", e.dataTransfer.getData("text-plain")); // Imprime salida en consola
@@ -234,13 +254,16 @@ imprimirSeparador(4, "LOS 3 EVENTOS DEL OBJETO EMISOR (dragstart, drag, dragend)
 // 3. dragend  : Se dispara al finalizar la operación (ya sea por un drop exitoso o por
 //               cancelación con la tecla Esc). Se usa para restaurar opacidades o clases.
 
+// Declara la constante objetoTextura con su valor inicial para utilizarla en este bloque lógico.
 const objetoTextura = new NodoDOMSimulado("div", "textura", "objeto-textura");
 
+// Registra el manejador del evento "dragstart" sobre objetoTextura para responder a la interacción sin bloquear el hilo.
 objetoTextura.addEventListener("dragstart", () => {
     objetoTextura.style.opacity = "0.5";
     console.log("Evento [dragstart] -> Inicio del arrastre | Opacidad reducida a:", objetoTextura.style.opacity); // Imprime salida en consola
 });
 
+// Registra el manejador del evento "dragend" sobre objetoTextura para responder a la interacción sin bloquear el hilo.
 objetoTextura.addEventListener("dragend", () => {
     objetoTextura.style.opacity = "1";
     console.log("Evento [dragend]   -> Fin del arrastre    | Opacidad restaurada a:", objetoTextura.style.opacity); // Imprime salida en consola
@@ -260,6 +283,7 @@ const resumenEventosZona = [
     {
         evento: "dragenter",
         momento: "Cuando el cursor entra por primera vez en los límites de la zona",
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         uso: "Iluminar o resaltar visualmente la zona receptora (.classList.add)"
     },
     {
@@ -270,6 +294,7 @@ const resumenEventosZona = [
     {
         evento: "dragleave",
         momento: "Cuando el cursor sale de los límites de la zona sin soltar",
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         uso: "Limpiar las clases de resaltado visual (.classList.remove)"
     },
     {
@@ -295,17 +320,21 @@ imprimirSeparador(6, "POR QUÉ ES OBLIGATORIO e.preventDefault() EN dragover");
 // Si olvidas llamar a 'e.preventDefault()' dentro del evento 'dragover', el puntero mostrará
 // un icono de prohibido (🚫) y el evento 'drop' JAMÁS se disparará.
 
+// Declara la constante zonaDestino con su valor inicial para utilizarla en este bloque lógico.
 const zonaDestino = new NodoDOMSimulado("div", "drop-zone", "zona-destino");
 
+// Registra el manejador del evento "dragover" sobre zonaDestino para responder a la interacción sin bloquear el hilo.
 zonaDestino.addEventListener("dragover", (e) => {
     e.preventDefault(); // ✅ OBLIGATORIO: Desbloquea la zona para permitir el evento 'drop'
 });
 
+// Registra el manejador del evento "drop" sobre zonaDestino para responder a la interacción sin bloquear el hilo.
 zonaDestino.addEventListener("drop", (e) => {
     e.preventDefault(); // ✅ Evita que el navegador abra archivos o enlaces arrastrados como URL
     console.log("Estado de zonaDestino en drop    : ¡Objeto depositado con éxito! ✅"); // Imprime salida en consola
 });
 
+// Declara la constante evOver con su valor inicial para utilizarla en este bloque lógico.
 const evOver = zonaDestino.dispatchEventSimulado("dragover");
 console.log("¿Se invocó preventDefault() en dragover?:", evOver.defaultPrevented); // Imprime salida en consola
 zonaDestino.dispatchEventSimulado("drop");
@@ -334,6 +363,7 @@ imprimirSeparador(8, "INSERCIÓN CON setData() Y EXTRACCIÓN CON getData()");
 //    Recibe dos strings: el tipo MIME (ej. 'text/plain', 'text/url-pattern') y el valor.
 // 2. getData(formato): Recupera la información en el evento 'drop' usando exactamente el mismo formato.
 
+// Declara la constante dtTransaccion con su valor inicial para utilizarla en este bloque lógico.
 const dtTransaccion = new DataTransferSimulado();
 
 // Fase 1: Al iniciar el arrastre (dragstart)
@@ -345,7 +375,9 @@ console.log("2. [dragstart] setData('text/url-pattern') -> Guardado \"url('mader
 
 // Fase 2: Al soltar en la zona receptora (drop)
 dtTransaccion._faseActual = "drop";
+// Declara la constante idRecuperado con su valor inicial para utilizarla en este bloque lógico.
 const idRecuperado = dtTransaccion.getData("text/plain");
+// Declara la constante patronRecuperado con su valor inicial para utilizarla en este bloque lógico.
 const patronRecuperado = dtTransaccion.getData("text/url-pattern");
 console.log("3. [drop]      getData('text/plain')       ->", idRecuperado); // Imprime salida en consola
 console.log("4. [drop]      getData('text/url-pattern') ->", patronRecuperado); // Imprime salida en consola
@@ -428,7 +460,9 @@ imprimirSeparador(12, "BUENA PRÁCTICA 2: GESTIÓN DE ESTADOS VISUALES CON class
 // En lugar de escribir múltiples estilos inline en JavaScript, añade y remueve clases CSS:
 const zonaConClases = new NodoDOMSimulado("div", "drop-zone", "zona-clases");
 
+// Registra el manejador del evento "dragenter" sobre zonaConClases para responder a la interacción sin bloquear el hilo.
 zonaConClases.addEventListener("dragenter", ({ target }) => target.classList.add("zona-activa"));
+// Registra el manejador del evento "dragleave" sobre zonaConClases para responder a la interacción sin bloquear el hilo.
 zonaConClases.addEventListener("dragleave", ({ target }) => target.classList.remove("zona-activa"));
 
 zonaConClases.dispatchEventSimulado("dragenter");
@@ -447,6 +481,7 @@ imprimirSeparador(13, "ERROR COMÚN: LEER getData() FUERA DEL EVENTO drop");
 // intermedios ('drag', 'dragenter', 'dragover', 'dragleave').
 // Si intentas ejecutar 'e.dataTransfer.getData()' dentro de 'dragover', devolverá "".
 
+// Declara la constante dtProtegido con su valor inicial para utilizarla en este bloque lógico.
 const dtProtegido = new DataTransferSimulado();
 dtProtegido._faseActual = "dragstart";
 dtProtegido.setData("text/plain", "dato-secreto-123");
@@ -466,44 +501,55 @@ imprimirSeparador(14, "PROYECTO INTEGRADOR: EL TEXTURIZADOR INTERACTIVO");
 // Implementamos el Texturizador completo de la guía oficial utilizando JavaScript moderno,
 // retornos implícitos y desestructuración de parámetros ({ dataTransfer, target }):
 
+// Declara la constante texturas con su valor inicial para utilizarla en este bloque lógico.
 const texturas = [
     new NodoDOMSimulado("div", "textura", "textura-madera", { url: "url('madera.jpg')" }),
     new NodoDOMSimulado("div", "textura", "textura-metal", { url: "url('metal.jpg')" })
 ];
+// Declara la constante lienzo con su valor inicial para utilizarla en este bloque lógico.
 const lienzo = new NodoDOMSimulado("div", "drop-zone", "canvas-destino");
 lienzo.innerText = "Arrastra una textura aquí para aplicarla al modelo";
 
 // 1. Configurar comportamiento de las texturas (Origen)
 texturas.forEach(textura => {
+    // Registra el manejador del evento "dragstart" sobre textura para responder a la interacción sin bloquear el hilo.
     textura.addEventListener("dragstart", ({ dataTransfer, target }) => {
         // Guardamos el ID del elemento y la URL de su atributo personalizado data-url
         dataTransfer.setData("text/plain", target.id);
         dataTransfer.setData("text/url-pattern", target.dataset.url);
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         target.classList.add("arrastrando");
     });
 
+    // Registra el manejador del evento "dragend" sobre textura para responder a la interacción sin bloquear el hilo.
     textura.addEventListener("dragend", ({ target }) => target.classList.remove("arrastrando"));
 });
 
 // 2. Configurar comportamiento del Lienzo (Destino)
 lienzo.addEventListener("dragenter", ({ target }) => target.classList.add("zona-activa"));
+// Registra el manejador del evento "dragleave" sobre lienzo para responder a la interacción sin bloquear el hilo.
 lienzo.addEventListener("dragleave", ({ target }) => target.classList.remove("zona-activa"));
 
 // Habilitar de forma obligatoria la recepción anulando la restricción nativa
 lienzo.addEventListener("dragover", (e) => e.preventDefault());
 
+// Registra el manejador del evento "drop" sobre lienzo para responder a la interacción sin bloquear el hilo.
 lienzo.addEventListener("drop", (e) => {
     e.preventDefault(); // Detiene aperturas colaterales de enlaces o imágenes en el navegador
 
+    // Declara la constante { dataTransfer, target } con su valor inicial para utilizarla en este bloque lógico.
     const { dataTransfer, target } = e;
+    // Declara la constante rutaImagen con su valor inicial para utilizarla en este bloque lógico.
     const rutaImagen = dataTransfer.getData("text/url-pattern");
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (rutaImagen) {
         // Aplicamos la textura directamente al fondo de la zona receptora
         target.style.backgroundImage = rutaImagen;
         target.querySelector("p").innerText = "¡Textura Aplicada Correctamente!";
     }
 
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     target.classList.remove("zona-activa");
 });
 
@@ -527,13 +573,17 @@ imprimirSeparador(15, "RESOLUCIÓN DE LOS 3 RETOS PRÁCTICOS (NIVELES 1, 2 Y 3)"
 
 // --- RETO NIVEL 1 (Junior): Control de opacidad y carga en el objeto emisor ---
 console.log("--- RETO NIVEL 1 (Junior): Eventos del Objeto Emisor ---"); // Imprime salida en consola
+// Declara la constante nodoReto1 con su valor inicial para utilizarla en este bloque lógico.
 const nodoReto1 = new NodoDOMSimulado("div", "circulo", "circulo-reto-1");
+// Declara la constante dtReto1 con su valor inicial para utilizarla en este bloque lógico.
 const dtReto1 = new DataTransferSimulado();
 
+// Registra el manejador del evento "dragstart" sobre nodoReto1 para responder a la interacción sin bloquear el hilo.
 nodoReto1.addEventListener("dragstart", (e) => {
     nodoReto1.style.opacity = "0.5";
     e.dataTransfer.setData("text/plain", e.target.className);
 });
+// Registra el manejador del evento "dragend" sobre nodoReto1 para responder a la interacción sin bloquear el hilo.
 nodoReto1.addEventListener("dragend", () => {
     nodoReto1.style.opacity = "1";
 });
@@ -545,13 +595,20 @@ console.log("En dragend   -> Opacidad restaurada a:", nodoReto1.style.opacity); 
 
 // --- RETO NIVEL 2 (Semi-Senior): Control completo de la zona receptora ---
 console.log("\n--- RETO NIVEL 2 (Semi-Senior): Zona Receptora Habilitada ---"); // Imprime salida en consola
+// Declara la constante zonaReto2 con su valor inicial para utilizarla en este bloque lógico.
 const zonaReto2 = new NodoDOMSimulado("div", "cuadrado", "cuadrado-reto-2");
+// Registra el manejador del evento "dragenter" sobre zonaReto2 para responder a la interacción sin bloquear el hilo.
 zonaReto2.addEventListener("dragenter", ({ target }) => target.classList.add("zona-activa"));
+// Registra el manejador del evento "dragleave" sobre zonaReto2 para responder a la interacción sin bloquear el hilo.
 zonaReto2.addEventListener("dragleave", ({ target }) => target.classList.remove("zona-activa"));
+// Registra el manejador del evento "dragover" sobre zonaReto2 para responder a la interacción sin bloquear el hilo.
 zonaReto2.addEventListener("dragover", (e) => e.preventDefault());
+// Registra el manejador del evento "drop" sobre zonaReto2 para responder a la interacción sin bloquear el hilo.
 zonaReto2.addEventListener("drop", (e) => {
     e.preventDefault();
+    // Declara la constante claseRecibida con su valor inicial para utilizarla en este bloque lógico.
     const claseRecibida = e.dataTransfer.getData("text/plain");
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     e.target.classList.remove("zona-activa");
     console.log("En drop      -> Elemento recibido en zona:", claseRecibida, "| Clases:", e.target.className); // Imprime salida en consola
 });
@@ -562,6 +619,7 @@ zonaReto2.dispatchEventSimulado("drop", dtReto1);
 
 // --- RETO NIVEL 3 (Producción): Texturizador aplicando Metal ---
 console.log("\n--- RETO NIVEL 3 (Producción): Texturizador Aplicando Metal ---"); // Imprime salida en consola
+// Declara la constante dtMetal con su valor inicial para utilizarla en este bloque lógico.
 const dtMetal = new DataTransferSimulado();
 texturas[1].dispatchEventSimulado("dragstart", dtMetal);
 lienzo.dispatchEventSimulado("dragover", dtMetal);

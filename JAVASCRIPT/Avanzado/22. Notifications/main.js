@@ -46,7 +46,9 @@ class NotificationSimulada {
 
         // Notificamos en consola la creación de la alerta simulada en Node.js
         console.log(`   🔔 [SO SIMULADO] Notificación mostrada: "${this.title}"`);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.body) console.log(`      ↳ Cuerpo: "${this.body}"`);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.tag) console.log(`      ↳ Etiqueta (tag): "${this.tag}"`);
     }
 
@@ -125,6 +127,7 @@ imprimirTitulo(3, "SOLICITUD DE PERMISO Y ENVÍO DE NOTIFICACIONES");
 async function ejecutarFlujoNotificaciones() {
     // 1. Solicitamos permiso de forma asíncrona (en navegador real debe ir dentro de un evento click)
     console.log("🔑 Solicitando autorización mediante Notification.requestPermission()...");
+    // Declara la constante resultado con su valor inicial para utilizarla en este bloque lógico.
     const resultado = esEntornoNavegador
         ? NotificationAPI.permission
         : await NotificationAPI.requestPermission();

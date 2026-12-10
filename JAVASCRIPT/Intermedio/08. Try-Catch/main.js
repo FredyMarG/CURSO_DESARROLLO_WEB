@@ -7,13 +7,20 @@ class ValidationError extends Error { // Define clase
     }
 }
 
+// Obtiene la referencia DOM (jsonInput) para leer o actualizar su estado en la interfaz.
 const jsonInput = document.getElementById("jsonInput");
+// Obtiene la referencia DOM (jsonOutput) para leer o actualizar su estado en la interfaz.
 const jsonOutput = document.getElementById("jsonOutput");
+// Obtiene la referencia DOM (edadInput) para leer o actualizar su estado en la interfaz.
 const edadInput = document.getElementById("edadInput");
+// Obtiene la referencia DOM (errorOutput) para leer o actualizar su estado en la interfaz.
 const errorOutput = document.getElementById("errorOutput");
+// Obtiene la referencia DOM (traceTerminal) para leer o actualizar su estado en la interfaz.
 const traceTerminal = document.getElementById("traceTerminal");
 
+// Función addTrace(texto, clase = ""): ejecuta esta operación dentro de main.js.
 function addTrace(texto, clase = "") {
+    // Crea dinámicamente un elemento DOM en div para insertarlo sin inyectar HTML inseguro.
     const div = document.createElement("div");
     div.className = clase;
     div.textContent = `[${new Date().toLocaleTimeString()}] ${texto}`; // Actualiza contenido en el DOM
@@ -29,6 +36,7 @@ document.getElementById("btnParseJson").addEventListener("click", () => {
     traceTerminal.innerHTML = ""; // Actualiza contenido en el DOM
     addTrace("try { JSON.parse(...) }");
     try { // Inicia bloque protegido contra errores
+        // Convierte la cadena JSON en estructura JavaScript accesible dentro de parsed.
         const parsed = JSON.parse(jsonInput.value);
         jsonOutput.className = "output ok";
         jsonOutput.textContent = `JSON válido: ${JSON.stringify(parsed)}`; // Actualiza contenido en el DOM
@@ -44,13 +52,16 @@ document.getElementById("btnParseJson").addEventListener("click", () => {
 
 document.getElementById("btnValidarEdad").addEventListener("click", () => {
     traceTerminal.innerHTML = ""; // Actualiza contenido en el DOM
+    // Declara la constante edad con su valor inicial para utilizarla en este bloque lógico.
     const edad = Number(edadInput.value);
     addTrace(`try { validarEdad(${edad}) }`);
 
     try { // Inicia bloque protegido contra errores
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (Number.isNaN(edad) || edad < 0) {
             throw new TypeError("La edad debe ser un número positivo."); // Lanza excepción controlada
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (edad < 18) {
             throw new ValidationError("Acceso denegado: debes ser mayor de 18 años."); // Lanza excepción controlada
         }

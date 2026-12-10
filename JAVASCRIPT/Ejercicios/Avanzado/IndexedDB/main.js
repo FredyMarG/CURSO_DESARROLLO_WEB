@@ -33,12 +33,16 @@ if (typeof document !== "undefined") {
     const addBtn = document.getElementById("add");
     // Referencias para búsqueda en vivo, contador, botón vaciar y estado
     const buscarInput = document.getElementById("buscarNombre");
+    // Obtiene la referencia DOM (contadorEl) para leer o actualizar su estado en la interfaz.
     const contadorEl = document.getElementById("contadorNombres");
+    // Obtiene la referencia DOM (btnLimpiar) para leer o actualizar su estado en la interfaz.
     const btnLimpiar = document.getElementById("btnLimpiarIdb");
+    // Obtiene la referencia DOM (estadoEl) para leer o actualizar su estado en la interfaz.
     const estadoEl = document.getElementById("estadoIdb");
 
     // Muestra un aviso breve no bloqueante dentro del panel
     const mostrarEstado = (texto) => {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (estadoEl) estadoEl.textContent = texto;
     };
 
@@ -48,6 +52,7 @@ if (typeof document !== "undefined") {
         let nombre = nameInput.value.trim();
         // Validamos que el campo no se encuentre vacío
         if (nombre.length > 0) {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (document.querySelector(".posible")) {
                 mostrarEstado("⚠️ Tienes un cambio pendiente: pulsa Guardar en la fila editada o añade igual.");
             }
@@ -125,16 +130,21 @@ if (typeof document !== "undefined") {
                 cursor.result.continue();
             // Si cursor.result es nulo, significa que ya no existen más registros por recorrer
             } else {
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (contadorEl) {
+                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                     contadorEl.textContent = `${cantidadRegistros} ${cantidadRegistros === 1 ? "registro" : "registros"}`;
                 }
                 // Si se encontró al menos un registro
                 if (cantidadRegistros > 0) {
                     // Inyectamos el fragmento con todos los nombres en el DOM
                     contenedorNombres.appendChild(fragment);
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (buscarInput && buscarInput.value.trim()) {
+                        // Declara la constante q con su valor inicial para utilizarla en este bloque lógico.
                         const q = buscarInput.value.trim().toLowerCase();
                         contenedorNombres.querySelectorAll(".nombre").forEach((fila) => {
+                            // Declara la constante txt con su valor inicial para utilizarla en este bloque lógico.
                             const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
                             fila.style.display = txt.includes(q) ? "" : "none";
                         });
@@ -244,6 +254,7 @@ if (typeof document !== "undefined") {
         h2.addEventListener("input", activarGuardado);
         // Permite confirmar y guardar la edición directamente con Enter
         h2.addEventListener("keydown", (e) => {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (e.key === "Enter") {
                 e.preventDefault();
                 saveButton.click();
@@ -266,6 +277,7 @@ if (typeof document !== "undefined") {
                 } else {
                     // Indicamos visualmente sin bloquear con alert() y restauramos el nombre original
                     console.warn("El nombre no puede quedar vacío.");
+                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                     h2.textContent = name.nombre;
                     h2.style.outline = "2px solid #ef4444";
                     setTimeout(() => { h2.style.outline = ""; }, 1200);
@@ -281,7 +293,9 @@ if (typeof document !== "undefined") {
             deleteObjeto(id);
             // Removemos de forma inmediata el elemento visual del DOM
             container.remove();
+            // Obtiene la referencia DOM (restantes) para leer o actualizar su estado en la interfaz.
             const restantes = document.querySelectorAll(".nombres .nombre").length;
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (contadorEl) contadorEl.textContent = `${restantes} ${restantes === 1 ? "registro" : "registros"}`;
             mostrarEstado("🗑️ Registro eliminado de IndexedDB.");
         });
@@ -292,8 +306,10 @@ if (typeof document !== "undefined") {
 
     // Filtrado en vivo sobre las filas renderizadas
     buscarInput?.addEventListener("input", () => {
+        // Declara la constante q con su valor inicial para utilizarla en este bloque lógico.
         const q = buscarInput.value.trim().toLowerCase();
         document.querySelectorAll(".nombres .nombre").forEach((fila) => {
+            // Declara la constante txt con su valor inicial para utilizarla en este bloque lógico.
             const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
             fila.style.display = txt.includes(q) ? "" : "none";
         });
@@ -301,9 +317,12 @@ if (typeof document !== "undefined") {
 
     // Vacía por completo el Object Store "nombres"
     btnLimpiar?.addEventListener("click", () => {
+        // Declara la constante db con su valor inicial para utilizarla en este bloque lógico.
         const db = IDBRequest.result;
+        // Declara la constante tx con su valor inicial para utilizarla en este bloque lógico.
         const tx = db.transaction("nombres", "readwrite");
         tx.objectStore("nombres").clear();
+        // Registra el manejador del evento "complete" sobre tx para responder a la interacción sin bloquear el hilo.
         tx.addEventListener("complete", () => {
             mostrarEstado("🧹 Base de datos IndexedDB vaciada.");
             leerObjetos();

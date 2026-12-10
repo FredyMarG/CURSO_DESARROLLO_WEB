@@ -497,33 +497,43 @@ gestor.iniciar();`
             // Conserva los eventos de cada simulador; la navegación se monta desde slides.js.
             // Slide 2: Lector Texto
             if (this.dom.dropZoneText && this.dom.inputLocalText) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.dropZoneText para responder a la interacción sin bloquear el hilo.
                 this.dom.dropZoneText.addEventListener('click', () => this.dom.inputLocalText.click());
+                // Registra el manejador del evento "change" sobre this.dom.inputLocalText para responder a la interacción sin bloquear el hilo.
                 this.dom.inputLocalText.addEventListener('change', (e) => this.handleLocalTextInput(e));
                 this.setupDropZone(this.dom.dropZoneText, (file) => this.readTextFile(file));
             }
             if (this.dom.btnLoadDemoText) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnLoadDemoText para responder a la interacción sin bloquear el hilo.
                 this.dom.btnLoadDemoText.addEventListener('click', () => this.loadDemoText());
             }
 
             // Slide 3: Lector Imagen DataURL
             if (this.dom.dropZoneImage && this.dom.inputLocalImage) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.dropZoneImage para responder a la interacción sin bloquear el hilo.
                 this.dom.dropZoneImage.addEventListener('click', () => this.dom.inputLocalImage.click());
+                // Registra el manejador del evento "change" sobre this.dom.inputLocalImage para responder a la interacción sin bloquear el hilo.
                 this.dom.inputLocalImage.addEventListener('change', (e) => this.handleLocalImageInput(e));
                 this.setupDropZone(this.dom.dropZoneImage, (file) => this.readImageFile(file));
             }
             if (this.dom.btnLoadDemoImage) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnLoadDemoImage para responder a la interacción sin bloquear el hilo.
                 this.dom.btnLoadDemoImage.addEventListener('click', () => this.loadDemoImage());
             }
 
             // Slide 4: Carga de Múltiples Archivos & Galería
             if (this.dom.btnSelectMultipleFiles && this.dom.inputMultipleFiles) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnSelectMultipleFiles para responder a la interacción sin bloquear el hilo.
                 this.dom.btnSelectMultipleFiles.addEventListener('click', () => this.dom.inputMultipleFiles.click());
+                // Registra el manejador del evento "change" sobre this.dom.inputMultipleFiles para responder a la interacción sin bloquear el hilo.
                 this.dom.inputMultipleFiles.addEventListener('change', (e) => this.handleMultipleFilesInput(e.target.files));
             }
             if (this.dom.btnLoadDemoMultiFiles) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnLoadDemoMultiFiles para responder a la interacción sin bloquear el hilo.
                 this.dom.btnLoadDemoMultiFiles.addEventListener('click', () => this.loadDemoMultiFiles());
             }
             if (this.dom.btnClearMultiFiles) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnClearMultiFiles para responder a la interacción sin bloquear el hilo.
                 this.dom.btnClearMultiFiles.addEventListener('click', () => this.clearMultiFiles());
             }
             if (this.dom.dropZoneMultiple) { // Evalúa condición lógica
@@ -536,13 +546,17 @@ gestor.iniciar();`
                 });
             }
             if (this.dom.btnCloseMultiPreview) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnCloseMultiPreview para responder a la interacción sin bloquear el hilo.
                 this.dom.btnCloseMultiPreview.addEventListener('click', () => this.closeMultiPreview());
             }
             if (this.dom.btnSelectMultipleImages && this.dom.inputMultipleGallery) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnSelectMultipleImages para responder a la interacción sin bloquear el hilo.
                 this.dom.btnSelectMultipleImages.addEventListener('click', () => this.dom.inputMultipleGallery.click());
+                // Registra el manejador del evento "change" sobre this.dom.inputMultipleGallery para responder a la interacción sin bloquear el hilo.
                 this.dom.inputMultipleGallery.addEventListener('change', (e) => this.handleMultipleGalleryInput(e));
             }
             if (this.dom.btnLoadDemoGallery) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnLoadDemoGallery para responder a la interacción sin bloquear el hilo.
                 this.dom.btnLoadDemoGallery.addEventListener('click', () => this.loadDemoGallery());
             }
 
@@ -553,16 +567,20 @@ gestor.iniciar();`
 
             // Slide 7: Progreso
             if (this.dom.btnStartProgressSim) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnStartProgressSim para responder a la interacción sin bloquear el hilo.
                 this.dom.btnStartProgressSim.addEventListener('click', () => this.startProgressSimulation());
             }
             if (this.dom.btnAbortProgressSim) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnAbortProgressSim para responder a la interacción sin bloquear el hilo.
                 this.dom.btnAbortProgressSim.addEventListener('click', () => this.abortProgressSimulation());
             }
 
             // Slide 8: Analogías
             this.dom.toolButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     this.dom.toolButtons.forEach(b => b.classList.remove('active'));
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     e.currentTarget.classList.add('active');
                     AppState.activeAnalogy = e.currentTarget.getAttribute('data-analogy');
                     this.renderAnalogies();
@@ -571,6 +589,7 @@ gestor.iniciar();`
 
             // Slide 9: Playground
             if (this.dom.codePresetSelect) { // Evalúa condición lógica
+                // Registra el manejador del evento "change" sobre this.dom.codePresetSelect para responder a la interacción sin bloquear el hilo.
                 this.dom.codePresetSelect.addEventListener('change', (e) => this.loadCodePreset(e.target.value));
             }
             if (this.dom.btnResetCode) { // Evalúa condición lógica
@@ -580,9 +599,11 @@ gestor.iniciar();`
                 });
             }
             if (this.dom.btnRunEditorCode) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnRunEditorCode para responder a la interacción sin bloquear el hilo.
                 this.dom.btnRunEditorCode.addEventListener('click', () => this.runPlaygroundCode());
             }
             if (this.dom.btnClearConsole) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnClearConsole para responder a la interacción sin bloquear el hilo.
                 this.dom.btnClearConsole.addEventListener('click', () => this.clearConsole());
             }
 
@@ -593,6 +614,7 @@ gestor.iniciar();`
                     const isOpen = item.classList.contains('active'); // Declara e inicializa variable local
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
+                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                         item.classList.add('active');
                     }
                 });
@@ -611,6 +633,7 @@ gestor.iniciar();`
             });
 
             if (this.dom.btnCopySummaryCheat) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
                 this.dom.btnCopySummaryCheat.addEventListener('click', () => this.copyCheatSheet());
             }
 
@@ -660,9 +683,11 @@ gestor.iniciar();`
             if (this.dom.toastIcon) this.dom.toastIcon.textContent = icon; // Evalúa condición lógica
             if (this.dom.toastMsg) this.dom.toastMsg.textContent = msg; // Evalúa condición lógica
 
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.dom.toastNotification.classList.add('active');
             clearTimeout(this.toastTimer);
             this.toastTimer = setTimeout(() => {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.dom.toastNotification.classList.remove('active');
             }, 2600);
         }
@@ -672,11 +697,15 @@ gestor.iniciar();`
                 element.addEventListener(evt, (e) => e.preventDefault());
             });
 
+            // Registra el manejador del evento "dragenter" sobre element para responder a la interacción sin bloquear el hilo.
             element.addEventListener('dragenter', () => element.classList.add('dragover'));
+            // Registra el manejador del evento "dragover" sobre element para responder a la interacción sin bloquear el hilo.
             element.addEventListener('dragover', () => element.classList.add('dragover'));
+            // Registra el manejador del evento "dragleave" sobre element para responder a la interacción sin bloquear el hilo.
             element.addEventListener('dragleave', () => element.classList.remove('dragover'));
 
             element.addEventListener('drop', (e) => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 element.classList.remove('dragover');
                 const file = e.dataTransfer.files[0]; // Declara e inicializa variable local
                 if (file && onFileDropCallback) { // Evalúa condición lógica
@@ -793,6 +822,7 @@ gestor.iniciar();`
 
                 // Detección inteligente de tipo para seleccionar el método FileReader óptimo
                 const isImage = file.type.startsWith('image/'); // Declara e inicializa variable local
+                // Declara la constante isText con su valor inicial para utilizarla en este bloque lógico.
                 const isText = file.type.startsWith('text/') ||
                                file.type.includes('json') ||
                                file.type.includes('csv') ||
@@ -948,12 +978,14 @@ gestor.iniciar();`
                 this.dom.multiFilePreviewBody.textContent = `[Búfer binario en memoria: ${content ? (content.byteLength || content.length || 0) : 0} bytes crudos cargados]`; // Actualiza contenido en el DOM
             }
 
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.dom.multiFilePreviewBox.classList.add('active');
             this.dom.multiFilePreviewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         closeMultiPreview() {
             if (this.dom.multiFilePreviewBox) { // Evalúa condición lógica
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.dom.multiFilePreviewBox.classList.remove('active');
             }
         }
@@ -963,6 +995,7 @@ gestor.iniciar();`
                 this.dom.multiFilesCount.textContent = count; // Actualiza contenido en el DOM
             }
             if (this.dom.multiFilesTotalSize) { // Evalúa condición lógica
+                // Declara la constante formatted con su valor inicial para utilizarla en este bloque lógico.
                 const formatted = totalBytes >= 1048576
                     ? (totalBytes / 1048576).toFixed(2) + ' MB'
                     : (totalBytes / 1024).toFixed(1) + ' KB';
@@ -993,6 +1026,7 @@ gestor.iniciar();`
             if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = '4 imágenes demo'; // Evalúa condición lógica
 
             AppState.demos.gallery.forEach(item => {
+                // Declara la constante svgCard con su valor inicial para utilizarla en este bloque lógico.
                 const svgCard = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><rect width="200" height="150" fill="%230f172a"/><circle cx="100" cy="75" r="40" fill="${encodeURIComponent(item.color)}"/><text x="100" y="85" text-anchor="middle" font-size="32">${item.icon}</text></svg>`;
                 this.renderGalleryCard(svgCard, item.name, item.size);
             });
@@ -1254,7 +1288,9 @@ gestor.iniciar();`
             const oldWarn = console.warn; // Declara e inicializa variable local
             const oldError = console.error; // Declara e inicializa variable local
 
+            // Declara la constante formatArgs con su valor inicial para utilizarla en este bloque lógico.
             const formatArgs = (args) => {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return args.map(arg => {
                     if (arg === null) return 'null'; // Evalúa condición lógica
                     if (arg === undefined) return 'undefined'; // Evalúa condición lógica
@@ -1304,6 +1340,7 @@ gestor.iniciar();`
            SLIDE 10: COPIAR CHULETA EN MARKDOWN
            -------------------------------------------------------------------------- */
         copyCheatSheet() {
+            // Declara la constante markdown con su valor inicial para utilizarla en este bloque lógico.
             const markdown = `# 📜 CHULETA RÁPIDA: FILEREADER API EN JAVASCRIPT
 
 ## 1. Métodos de Lectura Asíncrona

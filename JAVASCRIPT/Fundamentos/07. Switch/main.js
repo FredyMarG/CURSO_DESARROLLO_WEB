@@ -63,8 +63,11 @@ function evaluarNota() { // Define función reutilizable
     notaOutput.textContent = `Resultado con switch(true): ${letra}`; // Actualiza contenido en el DOM
 }
 
+// Registra el manejador del evento "change" sobre httpCodeSelect para responder a la interacción sin bloquear el hilo.
 httpCodeSelect.addEventListener("change", evaluarHttp);
+// Registra el manejador del evento "change" sobre simularSinBreak para responder a la interacción sin bloquear el hilo.
 simularSinBreak.addEventListener("change", evaluarHttp);
+// Registra el manejador del evento "input" sobre notaRange para responder a la interacción sin bloquear el hilo.
 notaRange.addEventListener("input", evaluarNota);
 
 evaluarHttp();

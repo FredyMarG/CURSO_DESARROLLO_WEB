@@ -3,6 +3,7 @@
  * Se listan en tablas HTML y se prueban métodos como encendido, fotos y video.
  */
 
+// Obtiene la referencia DOM (mobiles) para leer o actualizar su estado en la interfaz.
 let mobiles = document.getElementById("mobile"),
     func = document.getElementById("func"),
     altag = document.getElementById("altag"),
@@ -35,6 +36,7 @@ let mobiles = document.getElementById("mobile"),
         /** Solicita reinicio si el equipo está encendido (ojo: usa asignación = en la condición) */
         reiniciar(){
             if (this.encendido = true) { // Evalúa condición lógica
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return "Reiniciando el Celular"
             }else{
                 return "El celular esta apagado"; // Retorna el resultado de la función
@@ -52,6 +54,7 @@ let mobiles = document.getElementById("mobile"),
         }
         /** Resumen HTML con color, peso, tamaño, cámara y RAM */
         mobileInfo(){
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return `
             Color: <b>${this.color}</b><br>
             Peso: <b>${this.peso}</b><br>
@@ -72,9 +75,11 @@ let mobiles = document.getElementById("mobile"),
             return `Tiene Video en Cámara Lenta`; // Retorna el resultado de la función
         }
         reconocimientoFacial(){
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return "Tiene Reconocimiento Facial"
         }
         infoAltaGama(){
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return this.mobileInfo() + `Resolución de cámara extra: <b>${this.resolucionDeCamaraExtra}</b>`
         }
     }

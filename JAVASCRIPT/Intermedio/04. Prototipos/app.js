@@ -37,6 +37,7 @@ function showToast(message, icon = "✔") {
     clearTimeout(toast._timeout);
     // Programamos la desaparición automática tras 2.8 segundos (2800 ms)
     toast._timeout = setTimeout(() => {
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         toast.classList.remove("active");
     }, 2800);
 }
@@ -64,6 +65,7 @@ function initSlide2Demo() {
 
     // Al hacer clic en el botón de prueba
     btnTest.addEventListener("click", () => {
+        // Declara la constante usuario con su valor inicial para utilizarla en este bloque lógico.
         const usuario = { nombre: "Carlos" };
         // 2. Leemos su prototipo oculto mediante el estándar Object.getPrototypeOf()
         const proto = Object.getPrototypeOf(usuario);
@@ -87,9 +89,13 @@ function initSlide2Demo() {
 
     // Añadimos la funcionalidad de copiar código al portapapeles en los botones correspondientes
     document.querySelectorAll(".btn-copy-code").forEach((btn) => {
+        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
         btn.addEventListener("click", () => {
+            // Declara la constante targetId con su valor inicial para utilizarla en este bloque lógico.
             const targetId = btn.getAttribute("data-target");
+            // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
             const codeEl = document.getElementById(targetId);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (codeEl) {
                 // Copiamos el texto al portapapeles del sistema
                 navigator.clipboard.writeText(codeEl.innerText).then(() => {
@@ -110,8 +116,10 @@ function initSlide3Demo() {
     // Obtenemos la caja de resultado
     const resultBox = document.getElementById("identityResult");
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!btnCheck || !resultBox) return;
 
+    // Registra el manejador del evento "click" sobre btnCheck para responder a la interacción sin bloquear el hilo.
     btnCheck.addEventListener("click", () => {
         // Función constructora Automovil
         function Automovil(marca) {
@@ -119,6 +127,7 @@ function initSlide3Demo() {
         }
         // Asignamos el método en Automovil.prototype
         Automovil.prototype.encender = function() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return `Auto ${this.marca} listo`;
         };
 
@@ -178,10 +187,13 @@ class PrototypeChainSimulator { // Define clase
     static bindEvents() {
         // Escuchador de clics para cada botón de propiedad a buscar
         this.propButtons.forEach((btn) => {
+            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
                 // Si la animación está en marcha, bloqueamos la interacción
                 if (this.isAnimating) return;
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.propButtons.forEach((b) => b.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.add("active");
                 // Guardamos el nombre de la propiedad elegida
                 this.currentProp = btn.getAttribute("data-prop");
@@ -196,7 +208,9 @@ class PrototypeChainSimulator { // Define clase
 
         // Botón que arranca la búsqueda animada
         if (this.btnRun) {
+            // Registra el manejador del evento "click" sobre this.btnRun para responder a la interacción sin bloquear el hilo.
             this.btnRun.addEventListener("click", () => {
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (this.isAnimating) return;
                 this.runSimulation();
             });
@@ -206,13 +220,17 @@ class PrototypeChainSimulator { // Define clase
     // Limpia los estilos visuales de pasos anteriores
     static resetVisuals() {
         Object.values(this.nodes).forEach((n) => {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (n) {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 n.classList.remove("current-step", "found-here", "not-found-here");
             }
         });
         Object.values(this.links).forEach((l) => {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (l) l.classList.remove("link-active");
         });
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelectorAll(".prop-item").forEach((p) => p.classList.remove("prop-highlight"));
     }
 
@@ -221,51 +239,64 @@ class PrototypeChainSimulator { // Define clase
         this.isAnimating = true;
         this.btnRun.disabled = true;
         this.resetVisuals();
+        // Declara la constante prop con su valor inicial para utilizarla en este bloque lógico.
         const prop = this.currentProp;
 
         // PASO 1: Inspeccionar Nodo Hijo (Instancia directa)
         await this.stepNode(1, "Buscando en la instancia propia <code>hijo</code>...");
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (prop === "nombre") {
             // Si la propiedad es 'nombre', está directamente en hijo
             this.highlightFound(1, prop, `¡Encontrado en el Eslabón 1 (Instancia)! Valor propio: <strong>"Lucas"</strong>. No fue necesario subir en la cadena.`);
             this.finishSimulation(true);
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         }
         // Si no está, lo marcamos en rojo tenue y animamos el cable al nodo padre
         this.markNotFound(1);
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await this.stepLink("1-2");
 
         // PASO 2: Inspeccionar Nodo Padre (Primer prototipo)
         await this.stepNode(2, `No está en <code>hijo</code>. Saltando a través de <code>[[Prototype]]</code> al taller de <code>padre</code>...`);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (prop === "profesion") {
             // Si la propiedad es 'profesion', se encuentra aquí
             this.highlightFound(2, prop, `¡Encontrado en el Eslabón 2 (padre)! Valor heredado: <strong>"Ingeniero"</strong>.`);
             this.finishSimulation(true);
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         }
         this.markNotFound(2);
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await this.stepLink("2-3");
 
         // PASO 3: Inspeccionar Nodo Abuelo (Segundo prototipo en la cadena)
         await this.stepNode(3, `No está en <code>padre</code>. Subiendo otro eslabón al prototipo <code>abuelo</code>...`);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (prop === "apellido") {
             // Si es 'apellido', está en el abuelo
             this.highlightFound(3, prop, `¡Encontrado en el Eslabón 3 (abuelo)! Valor heredado: <strong>"Pérez"</strong>.`);
             this.finishSimulation(true);
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         }
         this.markNotFound(3);
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await this.stepLink("3-4");
 
         // PASO 4: Inspeccionar Object.prototype (Raíz universal de todos los objetos)
         await this.stepNode(4, `No está en <code>abuelo</code>. Subiendo a la raíz universal de JavaScript: <code>Object.prototype</code>...`);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (prop === "toString") {
             // Si es 'toString', se encuentra en Object.prototype
             this.highlightFound(4, prop, `¡Encontrado en el Eslabón 4 (Object.prototype)! Método nativo heredado: <strong>f toString()</strong>.`);
             this.finishSimulation(true);
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return;
         }
         this.markNotFound(4);
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await this.stepLink("4-5");
 
         // PASO 5: Fin de la Cadena -> null
@@ -276,11 +307,16 @@ class PrototypeChainSimulator { // Define clase
 
     // Resalta un nodo como paso activo durante la búsqueda
     static stepNode(nodeNum, message) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return new Promise((resolve) => {
+            // Declara la constante node con su valor inicial para utilizarla en este bloque lógico.
             const node = this.nodes[nodeNum];
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (node) {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 node.classList.add("current-step");
             }
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.feedback) {
                 this.feedback.innerHTML = message; // Actualiza contenido en el DOM
             }
@@ -290,9 +326,13 @@ class PrototypeChainSimulator { // Define clase
 
     // Activa la animación del pulso de luz en el cable conector
     static stepLink(linkKey) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return new Promise((resolve) => {
+            // Declara la constante link con su valor inicial para utilizarla en este bloque lógico.
             const link = this.links[linkKey];
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (link) {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 link.classList.add("link-active");
             }
             // Duración del viaje de la luz por el cable
@@ -302,23 +342,33 @@ class PrototypeChainSimulator { // Define clase
 
     // Marca un nodo como no poseedor de la propiedad buscada
     static markNotFound(nodeNum) {
+        // Declara la constante node con su valor inicial para utilizarla en este bloque lógico.
         const node = this.nodes[nodeNum];
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (node) {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             node.classList.remove("current-step");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             node.classList.add("not-found-here");
         }
     }
 
     // Resalta el nodo ganador con borde verde y resplandor
     static highlightFound(nodeNum, prop, message) {
+        // Declara la constante node con su valor inicial para utilizarla en este bloque lógico.
         const node = this.nodes[nodeNum];
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (node) {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             node.classList.remove("current-step");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             node.classList.add("found-here");
             // Ilumina la propiedad exacta dentro del nodo
             const propItem = node.querySelector(`[data-has="${prop}"]`);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (propItem) propItem.classList.add("prop-highlight");
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.feedback) {
             this.feedback.innerHTML = `🎉 ${message}`; // Actualiza contenido en el DOM
         }
@@ -326,11 +376,16 @@ class PrototypeChainSimulator { // Define clase
 
     // Resalta el estado null cuando no se encontró en ninguna parte
     static highlightNull(message) {
+        // Declara la constante node con su valor inicial para utilizarla en este bloque lógico.
         const node = this.nodes[5];
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (node) {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             node.classList.remove("current-step");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             node.classList.add("found-here");
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.feedback) {
             this.feedback.innerHTML = `⚠️ ${message}`; // Actualiza contenido en el DOM
         }
@@ -339,6 +394,7 @@ class PrototypeChainSimulator { // Define clase
     // Restablece los controles al concluir la simulación
     static finishSimulation() {
         this.isAnimating = false;
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.btnRun) this.btnRun.disabled = false;
     }
 }
@@ -347,27 +403,34 @@ class PrototypeChainSimulator { // Define clase
 function initSlide5Characteristics() {
     // Selector de pestañas y paneles de las 6 características
     const tabs = document.querySelectorAll(".char-tab-btn");
+    // Obtiene la referencia DOM (views) para leer o actualizar su estado en la interfaz.
     const views = document.querySelectorAll(".char-detail-view");
 
     tabs.forEach((tab) => {
+        // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
         tab.addEventListener("click", () => {
+            // Declara la constante charId con su valor inicial para utilizarla en este bloque lógico.
             const charId = tab.getAttribute("data-char");
 
             // Ocultamos las demás pestañas y vistas
             tabs.forEach((t) => t.classList.remove("active"));
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             views.forEach((v) => v.classList.remove("active"));
 
             // Activamos la pestaña clicada
             tab.classList.add("active");
             // Mostramos el panel de detalle correspondiente
             const targetView = document.getElementById(`char-view-${charId}`);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (targetView) targetView.classList.add("active");
         });
     });
 
     // 4.1 Mutabilidad en caliente del prototipo
     const btnMutate = document.getElementById("btnMutateProto");
+    // Obtiene la referencia DOM (mutResult) para leer o actualizar su estado en la interfaz.
     const mutResult = document.getElementById("mutationResult");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (btnMutate && mutResult) {
         // Constructor Robot
         function Robot(nombre) {
@@ -376,9 +439,11 @@ function initSlide5Characteristics() {
         // Creamos la instancia ANTES de agregar el método
         const bot1 = new Robot("R2-D2");
 
+        // Registra el manejador del evento "click" sobre btnMutate para responder a la interacción sin bloquear el hilo.
         btnMutate.addEventListener("click", () => {
             // Modificamos el prototipo en tiempo de ejecución (en caliente)
             Robot.prototype.saludar = function() {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return `Beep boop! Soy ${this.nombre} y ahora hablo gracias a la mutabilidad del prototipo.`;
             };
             // bot1 puede invocar inmediatamente el nuevo método sin haber sido reiniciado
@@ -393,9 +458,13 @@ function initSlide5Characteristics() {
 
     // 4.2 Es en sí mismo un objeto
     const btnInspect = document.getElementById("btnInspectProtoObject");
+    // Obtiene la referencia DOM (inspectOutput) para leer o actualizar su estado en la interfaz.
     const inspectOutput = document.getElementById("inspectProtoObjectOutput");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (btnInspect && inspectOutput) {
+        // Registra el manejador del evento "click" sobre btnInspect para responder a la interacción sin bloquear el hilo.
         btnInspect.addEventListener("click", () => {
+            // Función Persona(sin parámetros): ejecuta esta operación dentro de app.js.
             function Persona() {}
             // Agregamos propiedades al prototipo
             Persona.prototype.especie = "Humano";
@@ -415,11 +484,16 @@ function initSlide5Characteristics() {
 
     // 4.3 Existencia en memoria RAM y calculadora de ahorro
     const slider = document.getElementById("instanceCountSlider");
+    // Obtiene la referencia DOM (sliderVal) para leer o actualizar su estado en la interfaz.
     const sliderVal = document.getElementById("instanceCountVal");
+    // Obtiene la referencia DOM (badFill) para leer o actualizar su estado en la interfaz.
     const badFill = document.getElementById("badMemFill");
+    // Obtiene la referencia DOM (badText) para leer o actualizar su estado en la interfaz.
     const badText = document.getElementById("badMemText");
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (slider && sliderVal && badFill && badText) {
+        // Registra el manejador del evento "input" sobre slider para responder a la interacción sin bloquear el hilo.
         slider.addEventListener("input", (e) => {
             // Leemos el valor del control deslizante (100 a 10,000)
             const count = parseInt(e.target.value, 10);
@@ -437,15 +511,19 @@ function initSlide5Characteristics() {
 
     // 4.4 Modificado y llamado directamente sin instanciar
     const btnCallDirect = document.getElementById("btnTestDirectCall");
+    // Obtiene la referencia DOM (directResult) para leer o actualizar su estado en la interfaz.
     const directResult = document.getElementById("directCallResult");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (btnCallDirect && directResult) {
         // Objeto prototipo con método sumar
         const PrototipoCalculadora = {
             sumar: function(a, b) {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return a + b;
             }
         };
 
+        // Registra el manejador del evento "click" sobre btnCallDirect para responder a la interacción sin bloquear el hilo.
         btnCallDirect.addEventListener("click", () => {
             // Invocación directa del método en el prototipo
             const res = PrototipoCalculadora.sumar(12, 8);
@@ -458,12 +536,15 @@ function initSlide5Characteristics() {
 
     // 4.6 Hereda valores y métodos con contexto 'this' dinámico
     const btnThis = document.getElementById("btnTestThisContext");
+    // Obtiene la referencia DOM (thisResult) para leer o actualizar su estado en la interfaz.
     const thisResult = document.getElementById("thisContextResult");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (btnThis && thisResult) {
         // Prototipo con propiedad moneda y método que usa 'this'
         const PrototipoCuenta = {
             moneda: "USD",
             mostrarSaldo: function() {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return `Saldo actual de ${this.titular}: $${this.saldo} ${this.moneda}`;
             }
         };
@@ -472,6 +553,7 @@ function initSlide5Characteristics() {
         cuentaAhorros.titular = "Ana Gómez";
         cuentaAhorros.saldo = 3450;
 
+        // Registra el manejador del evento "click" sobre btnThis para responder a la interacción sin bloquear el hilo.
         btnThis.addEventListener("click", () => {
             // El método se ejecuta en el prototipo pero 'this' apunta a cuentaAhorros
             const res = cuentaAhorros.mostrarSaldo();
@@ -512,9 +594,13 @@ class ToolboxSimulator { // Define clase
 
     static bindEvents() {
         this.toolButtons.forEach((btn) => {
+            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
             btn.addEventListener("click", () => {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.toolButtons.forEach((b) => b.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.add("active");
+                // Declara la constante tool con su valor inicial para utilizarla en este bloque lógico.
                 const tool = btn.getAttribute("data-tool");
                 this.selectTool(tool);
             });
@@ -525,12 +611,15 @@ class ToolboxSimulator { // Define clase
     static selectTool(toolName) {
         // Reiniciamos clases de búsqueda
         Object.values(this.workshops).forEach((ws) => {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (ws) ws.classList.remove("ws-active-search", "ws-found");
         });
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelectorAll(".ws-item").forEach((it) => it.classList.remove("highlight-item"));
 
         // Caso 1: Destornillador (Vive en tu propio bolsillo / Propiedad Propia)
         if (toolName === "destornillador") {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.workshops.you.classList.add("ws-found");
             this.highlightToolItem("destornillador");
             this.statuses.you.textContent = "✔ ¡La tienes en tu propio bolsillo!"; // Actualiza contenido en el DOM
@@ -541,6 +630,7 @@ class ToolboxSimulator { // Define clase
         } else if (toolName === "martillo") {
             // Caso 2: Martillo (No lo tienes tú, lo tiene tu Padre en su taller / Prototipo 1)
             this.workshops.you.classList.add("ws-active-search");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.workshops.father.classList.add("ws-found");
             this.highlightToolItem("martillo");
 
@@ -552,7 +642,9 @@ class ToolboxSimulator { // Define clase
         } else if (toolName === "sierra") {
             // Caso 3: Sierra eléctrica (Ni tú ni tu padre la tienen; tu Abuelo la tiene / Prototipo 2)
             this.workshops.you.classList.add("ws-active-search");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.workshops.father.classList.add("ws-active-search");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.workshops.grandpa.classList.add("ws-found");
             this.highlightToolItem("sierra");
 
@@ -564,7 +656,9 @@ class ToolboxSimulator { // Define clase
         } else {
             // Caso 4: Herramienta inexistente (Cúter Láser) -> Recorre toda la familia y llega a null
             this.workshops.you.classList.add("ws-active-search");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.workshops.father.classList.add("ws-active-search");
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.workshops.grandpa.classList.add("ws-active-search");
 
             this.statuses.you.textContent = "❌ No existe"; // Actualiza contenido en el DOM
@@ -577,31 +671,41 @@ class ToolboxSimulator { // Define clase
 
     // Resalta el elemento de herramienta visual en el taller
     static highlightToolItem(tool) {
+        // Obtiene la referencia DOM (item) para leer o actualizar su estado en la interfaz.
         const item = document.querySelector(`[data-has-item="${tool}"]`);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (item) item.classList.add("highlight-item");
     }
 
     // Actualiza el texto del banner informativo
     static setBanner(text, icon) {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.bannerText) this.bannerText.textContent = text;
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.bannerIcon) this.bannerIcon.textContent = icon;
     }
 }
 
 // --- MÓDULO 6: SIMULADOR DE ERROR CON ARRAYS COMPARTIDOS (SLIDE 7) ---
 function initSlide7Bugs() {
+    // Obtiene la referencia DOM (btnBug) para leer o actualizar su estado en la interfaz.
     const btnBug = document.getElementById("btnTriggerBugDemo");
+    // Obtiene la referencia DOM (output) para leer o actualizar su estado en la interfaz.
     const output = document.getElementById("bugSimOutput");
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!btnBug || !output) return;
 
+    // Registra el manejador del evento "click" sobre btnBug para responder a la interacción sin bloquear el hilo.
     btnBug.addEventListener("click", () => {
+        // Declara la constante PrototipoUsuario con su valor inicial para utilizarla en este bloque lógico.
         const PrototipoUsuario = {
             amigos: [] // ⚠️ Compartido por referencia física en memoria
         };
 
         // Creamos dos instancias
         const user1 = Object.create(PrototipoUsuario);
+        // Declara la constante user2 con su valor inicial para utilizarla en este bloque lógico.
         const user2 = Object.create(PrototipoUsuario);
 
         // user1 añade a su amigo 'Ana' al array
@@ -753,19 +857,27 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
     }
 
     static bindEvents() {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.btnRun) {
+            // Registra el manejador del evento "click" sobre this.btnRun para responder a la interacción sin bloquear el hilo.
             this.btnRun.addEventListener("click", () => this.runCode());
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.btnClear) {
+            // Registra el manejador del evento "click" sobre this.btnClear para responder a la interacción sin bloquear el hilo.
             this.btnClear.addEventListener("click", () => this.clearConsole());
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.btnReset) {
+            // Registra el manejador del evento "click" sobre this.btnReset para responder a la interacción sin bloquear el hilo.
             this.btnReset.addEventListener("click", () => {
                 this.loadPreset(this.presetSelect.value);
                 showToast("Código restaurado", "↺");
             });
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.presetSelect) {
+            // Registra el manejador del evento "change" sobre this.presetSelect para responder a la interacción sin bloquear el hilo.
             this.presetSelect.addEventListener("change", (e) => {
                 this.loadPreset(e.target.value);
             });
@@ -774,8 +886,10 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Carga un snippet de código en el textarea del editor
     static loadPreset(key) {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.editor && this.presets[key]) {
             this.editor.value = this.presets[key];
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (this.presetSelect && this.presets[key] && !key.startsWith("preset-ex")) {
                 this.presetSelect.value = key;
             }
@@ -784,6 +898,7 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Limpia las líneas impresas en la consola virtual
     static clearConsole() {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (this.consoleContainer) {
             this.consoleContainer.innerHTML = `
                 <div class="log-line info-line">
@@ -795,10 +910,14 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Inserta una línea de mensaje con timestamp y clase de color en la consola
     static appendLog(message, type = "normal") {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (!this.consoleContainer) return;
+        // Instancia Date en la constante now para gestionar su ciclo de vida o datos.
         const now = new Date();
+        // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
         const timeStr = now.toTimeString().split(" ")[0];
 
+        // Crea dinámicamente un elemento DOM en line para insertarlo sin inyectar HTML inseguro.
         const line = document.createElement("div");
         line.className = `log-line log-${type}`;
         line.innerHTML = `<span class="log-time">[${timeStr}]</span> ${message}`; // Actualiza contenido en el DOM
@@ -809,7 +928,9 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Ejecuta el código JavaScript escrito por el usuario de forma segura en un sandbox
     static runCode() {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (!this.editor) return;
+        // Declara la constante userCode con su valor inicial para utilizarla en este bloque lógico.
         const userCode = this.editor.value;
         this.appendLog("--- Ejecutando snippet ---", "info");
 
@@ -820,20 +941,26 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
             // Emulador de salida de consola que redirige a la consola visual
             const customConsole = {
                 log: (...args) => {
+                    // Declara la constante formatted con su valor inicial para utilizarla en este bloque lógico.
                     const formatted = args.map((arg) => {
+                        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                         if (typeof arg === "object" && arg !== null) {
                             try { // Inicia bloque protegido contra errores
+                                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                 return JSON.stringify(arg, (k, v) => typeof v === "function" ? "[Function]" : v);
                             } catch (e) {
+                                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                                 return String(arg);
                             }
                         }
+                        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                         return String(arg);
                     }).join(" ");
                     logsCaptured.push(formatted);
                     this.appendLog(formatted, "normal");
                 },
                 error: (...args) => {
+                    // Declara la constante formatted con su valor inicial para utilizarla en este bloque lógico.
                     const formatted = args.join(" ");
                     this.appendLog(formatted, "error");
                 }
@@ -855,11 +982,17 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 function initSlide9Exercises() {
     // Botones para alternar visibilidad de las soluciones
     document.querySelectorAll(".btn-ex-solution").forEach((btn) => {
+        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
         btn.addEventListener("click", () => {
+            // Declara la constante targetId con su valor inicial para utilizarla en este bloque lógico.
             const targetId = btn.getAttribute("data-sol");
+            // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
             const solBox = document.getElementById(targetId);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (solBox) {
+                // Declara la constante isVisible con su valor inicial para utilizarla en este bloque lógico.
                 const isVisible = solBox.classList.contains("visible");
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 solBox.classList.toggle("visible");
                 btn.textContent = isVisible ? "Ver Solución Paso a Paso" : "Ocultar Solución"; // Actualiza contenido en el DOM
             }
@@ -868,7 +1001,9 @@ function initSlide9Exercises() {
 
     // Botones para cargar el reto directamente en el playground interactivo
     document.querySelectorAll("[data-load-preset]").forEach((btn) => {
+        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
         btn.addEventListener("click", () => {
+            // Declara la constante presetKey con su valor inicial para utilizarla en este bloque lógico.
             const presetKey = btn.getAttribute("data-load-preset");
             PlaygroundManager.loadPreset(presetKey);
             // Saltamos a la diapositiva 8 (Playground)
@@ -880,7 +1015,9 @@ function initSlide9Exercises() {
 
 // --- MÓDULO 9: CHULETA RÁPIDA (SLIDE 10) ---
 function initSlide10Summary() {
+    // Obtiene la referencia DOM (btnCopyCheat) para leer o actualizar su estado en la interfaz.
     const btnCopyCheat = document.getElementById("btnCopySummaryCheat");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!btnCopyCheat) return;
 
     // Resumen estructurado en formato Markdown para estudio del alumno
@@ -901,6 +1038,7 @@ Si busca una propiedad y no existe, devuelve \`undefined\`.
 ## 4. Regla de Oro de Memoria
 Define los atributos únicos en el constructor y **todos los métodos en el prototipo** (\`Clase.prototype.metodo = ...\`) para que solo existan una sola vez en la memoria RAM.`;
 
+    // Registra el manejador del evento "click" sobre btnCopyCheat para responder a la interacción sin bloquear el hilo.
     btnCopyCheat.addEventListener("click", () => {
         // Copiamos el texto al portapapeles
         navigator.clipboard.writeText(cheatSheetMarkdown).then(() => {

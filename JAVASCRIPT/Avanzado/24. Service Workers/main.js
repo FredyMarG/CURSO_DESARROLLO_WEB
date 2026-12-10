@@ -31,6 +31,7 @@ const serviceWorkerSimulado = {
         console.log(`   📦 [register('${url}')] Estado: "${this.state}" -> ejecutando event.waitUntil(cache.addAll(...))`); // Imprime salida en consola
         this.state = "activated";
         console.log(`   ✅ [activate] Estado: "${this.state}" | Alcance (scope): "${this.scope}"`); // Imprime salida en consola
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return { scope: this.scope, active: { state: this.state } };
     }
 };
@@ -57,7 +58,9 @@ async function ejecutarGuiaServiceWorkers() {
 
     // --- BLOQUE 2: CICLO DE VIDA Y REGISTRO ---
     imprimirTitulo(2, "CICLO DE VIDA Y REGISTRO: navigator.serviceWorker.register()");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!esEntornoNavegador) {
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await serviceWorkerSimulado.register("./sw.js", { scope: "./" });
         serviceWorkerSimulado.controller.postMessage({ tipo: "OBTENER_VERSION" });
     } else {

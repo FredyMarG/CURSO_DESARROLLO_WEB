@@ -8,13 +8,17 @@
 
 // --- Referencias a elementos del DOM ---
 const sendButton = document.getElementById("guardar");
+// Obtiene la referencia DOM (modal) para leer o actualizar su estado en la interfaz.
 const modal = document.querySelector(".modal-bg");
+// Obtiene la referencia DOM (btnAceptar) para leer o actualizar su estado en la interfaz.
 const btnAceptar = document.getElementById("aceptar");
+// Obtiene la referencia DOM (solucionSection) para leer o actualizar su estado en la interfaz.
 const solucionSection = document.getElementById("solucion");
 
 // --- Variables de estado global (Simulación de datos de servidor) ---
 // Generamos dos notas aleatorias entre 1 y 10 para simular historial previo
 const nota1 = Math.floor(Math.random() * 10) + 1;
+// Declara la constante nota2 con su valor inicial para utilizarla en este bloque lógico.
 const nota2 = Math.floor(Math.random() * 10) + 1;
 
 /**
@@ -31,22 +35,28 @@ btnAceptar.addEventListener("click", () => {
  * Implementa un bloque try-catch para gestionar errores de validación.
  */
 const notaForm = document.querySelector(".nota-form");
+// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
 if (notaForm) {
+    // Registra el manejador del evento "submit" sobre notaForm para responder a la interacción sin bloquear el hilo.
     notaForm.addEventListener("submit", (e) => {
         e.preventDefault();
         sendButton.click();
     });
 }
 
+// Registra el manejador del evento "click" sobre sendButton para responder a la interacción sin bloquear el hilo.
 sendButton.addEventListener("click", () => {
     let resultado, mensaje;
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
         // 1. Sanitización: Convertimos la entrada a número decimal válido
         const raw = document.getElementById("nota").value.trim();
+        // Declara la constante prevRes con su valor inicial para utilizarla en este bloque lógico.
         const prevRes = Number(raw);
         
         // 2. Validación de datos: Comprobamos que sea número en el rango [0, 10]
         if (raw === "" || Number.isNaN(prevRes) || prevRes < 0 || prevRes > 10) {
+            // Lanza un error explícito para señalar una condición inválida al bloque llamador.
             throw new Error("La nota debe ser un número entre 0 y 10");
         }
 
@@ -76,6 +86,7 @@ sendButton.addEventListener("click", () => {
  */
 const definirMensaje = (pr) => {
     let resultado;
+    // Selecciona la rama de ejecución según el valor evaluado en la expresión del switch.
     switch (Math.round(pr)) {
         case 0:  resultado = "Sin logro suficiente"; break;
         case 1:  resultado = "Muy deficiente"; break;
@@ -90,6 +101,7 @@ const definirMensaje = (pr) => {
         case 10: resultado = "Excelente"; break;
         default: resultado = "Nota fuera de rango";
     }
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return resultado;
 };
 
@@ -101,14 +113,18 @@ const definirMensaje = (pr) => {
  * @returns {string} "Aprobado" o "Desaprobado".
  */
 const verificarNota = (nota1, nota2, prevRes) => {
+    // Declara la constante promedio con su valor inicial para utilizarla en este bloque lógico.
     const promedio = (nota1 + nota2 + prevRes) / 3;
     
     // Registro en consola para facilitar el rastreo (Debugging)
     console.log(`Cálculo: (${nota1} + ${nota2} + ${prevRes}) / 3 = ${promedio.toFixed(2)}`);
     
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (promedio >= 7) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return "Aprobado";
     } else {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return "Desaprobado";
     }
 };
@@ -123,28 +139,44 @@ const verificarNota = (nota1, nota2, prevRes) => {
 const abrirModal = (res, msg, prevRes, promedio) => {
     // Actualización de texto en la vista
     document.querySelector(".primera").textContent = `Nota 1: ${nota1}`;
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.querySelector(".segunda").textContent = `Nota 2: ${nota2}`;
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.querySelector(".tercera").textContent = prevRes === null ? "" : `Nota 3: ${prevRes}`;
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.querySelector(".promedio").textContent = promedio === null ? "" : `Promedio: ${promedio.toFixed(2)}`;
     
+    // Obtiene la referencia DOM (resElement) para leer o actualizar su estado en la interfaz.
     const resElement = document.querySelector(".resultado");
+    // Obtiene la referencia DOM (msgElement) para leer o actualizar su estado en la interfaz.
     const msgElement = document.querySelector(".mensaje");
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     resElement.textContent = res;
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     msgElement.textContent = msg;
 
     // Gestión de estilos visuales según el resultado
     if (res === "Aprobado") {
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".resultado").classList.add("success-res");
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".mensaje").classList.add("success-res");
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".resultado").classList.remove("error-res");
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".mensaje").classList.remove("error-res");
     }
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (res === "Desaprobado" || res === "Error") {
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".resultado").classList.add("error-res");
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".mensaje").classList.add("error-res");
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".resultado").classList.remove("success-res");
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         document.querySelector(".mensaje").classList.remove("success-res");
     }
 
@@ -158,6 +190,7 @@ const abrirModal = (res, msg, prevRes, promedio) => {
  * o en el botón específico de cierre.
  */
 modal.addEventListener("click", (e) => {
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (e.target === modal || e.target.classList.contains("modal__close-button")) {
         modal.close();
     }

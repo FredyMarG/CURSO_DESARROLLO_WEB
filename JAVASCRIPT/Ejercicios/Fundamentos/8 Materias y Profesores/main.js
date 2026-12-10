@@ -45,9 +45,13 @@ const mat = Object.keys(materias);
  * para evitar que el navegador recalcule el diseño (Reflow) innecesariamente.
  */
 const mostrarInformacion = () => {
+        // Declara la variable htmlBuffer con su valor inicial para utilizarla en este bloque lógico.
         let htmlBuffer = "";
+        // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
         for (let i = 0; i < mat.length; i++) {
+            // Declara la variable informacion con su valor inicial para utilizarla en este bloque lógico.
             let informacion = obtenerInformacion(mat[i]);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (informacion !== false) {
                 // Destructuring: Forma moderna y legible de extraer datos de un array.
                 const [profesor, ...alumnos] = informacion[0];
@@ -71,11 +75,17 @@ mostrarInformacion()
  * @returns {Array<Object>} Un array de objetos, donde cada objeto representa una clase con el alumno, materia y profesor.
  */
 const clasesAlumno = (alumno) => {
+    // Declara la variable clases con su valor inicial para utilizarla en este bloque lógico.
     let clases = [];
+    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
     for (let i = 0; i < mat.length; i++) {
+        // Declara la variable informacion con su valor inicial para utilizarla en este bloque lógico.
         let informacion = obtenerInformacion(mat[i]);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (informacion !== false) {
+            // Declara la variable profesor con su valor inicial para utilizarla en este bloque lógico.
             let profesor = informacion[0][0];
+            // Declara la variable alumnos con su valor inicial para utilizarla en este bloque lógico.
             let alumnos = informacion[0].slice(1);
 
             // Si el alumno está en la lista de alumnos de la materia, se agrega a la lista de clases del alumno.
@@ -90,6 +100,7 @@ const clasesAlumno = (alumno) => {
         }
     }
 
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return clases;
 }
 
@@ -104,6 +115,7 @@ const clasesAlumno = (alumno) => {
  * 4. Spread operator [...]: Convierte el Set de vuelta a un Array.
  */
 const obtenerTodosLosAlumnos = () => {
+    // Declara la constante listaAplanada con su valor inicial para utilizarla en este bloque lógico.
     const listaAplanada = Object.values(materias).flatMap(data => data.slice(1));
     // Set es ideal aquí: O(n) de complejidad y garantiza que no haya nombres repetidos
     return [...new Set(listaAplanada)];
@@ -115,8 +127,10 @@ const obtenerTodosLosAlumnos = () => {
 const mostrarTodosLosAlumnos = () => {
     // Obtiene un array con todos los alumnos únicos.
     const alumnos = obtenerTodosLosAlumnos();
+    // Declara la variable html con su valor inicial para utilizarla en este bloque lógico.
     let html = "";
     alumnos.forEach(alumno => {
+        // Declara la variable clases con su valor inicial para utilizarla en este bloque lógico.
         let clases = clasesAlumno(alumno);
         html += `
             <tr>
@@ -137,10 +151,14 @@ mostrarTodosLosAlumnos()
  * Si lo es, insertamos la celda del nombre con el atributo 'rowspan' igual al total de sus clases.
  */
 const mostrarTabla = () => {
+    // Declara la variable html con su valor inicial para utilizarla en este bloque lógico.
     let html = "";
+    // Declara la constante alumnos con su valor inicial para utilizarla en este bloque lógico.
     const alumnos = obtenerTodosLosAlumnos();
     alumnos.forEach(alumno => {
+        // Declara la constante clases con su valor inicial para utilizarla en este bloque lógico.
         const clases = clasesAlumno(alumno);
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (clases.length === 0) return;
         clases.forEach((c, i) => {
             html += `

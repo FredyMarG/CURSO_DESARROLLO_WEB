@@ -65,12 +65,14 @@
             this.terminal = document.getElementById('caLogTerminal'); // Obtiene referencia al elemento del DOM
 
             if (this.modeBadge) { // Evalúa condición lógica
+                // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
                 this.modeBadge.textContent = this.useNative
                     ? 'CacheStorage Real (HTTPS/localhost) ✅'
                     : 'Simulador Local (Protocolo file://)';
             }
 
             this.bindControls();
+            // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
             await this.refreshEntries();
         },
 
@@ -117,12 +119,15 @@
                 this.btnPut.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
                     if (this.useNative) { // Evalúa condición lógica
                         const cache = await caches.open(this.CACHE_NAME); // Declara e inicializa variable local
+                        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                         await cache.put('/api/config', new Response(JSON.stringify({ tema: 'oscuro' }), { headers: { 'Content-Type': 'application/json' } }));
+                        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                         await cache.put('/api/saludo', new Response('Hola desde CacheStorage real', { headers: { 'Content-Type': 'text/plain' } }));
                     } else {
                         this.memStore.set('/api/config', JSON.stringify({ tema: 'oscuro' }));
                         this.memStore.set('/api/saludo', 'Hola desde el simulador local');
                     }
+                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                     await this.refreshEntries();
                     this.log('💾 [cache.put()] Guardados /api/config y /api/saludo en archivos.estaticos.');
                 });
@@ -150,6 +155,7 @@
                         this.misses++;
                         this.log('🐢 [CACHE MISS] /api/saludo no está en caché todavía.');
                     }
+                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                     await this.refreshEntries();
                 });
             }
@@ -172,6 +178,7 @@
                     } else {
                         deleted = this.memStore.delete('/api/saludo');
                     }
+                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                     await this.refreshEntries();
                     this.log(deleted ? '🗑️ [cache.delete()] /api/saludo eliminado.' : '⚠️ /api/saludo no existía en caché.');
                 });
@@ -181,10 +188,12 @@
             if (this.btnDeleteAll) { // Evalúa condición lógica
                 this.btnDeleteAll.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
                     if (this.useNative) { // Evalúa condición lógica
+                        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                         await caches.delete(this.CACHE_NAME);
                     } else {
                         this.memStore.clear();
                     }
+                    // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
                     await this.refreshEntries();
                     this.log(`💥 [caches.delete()] Almacén '${this.CACHE_NAME}' eliminado por completo.`);
                 });
@@ -205,6 +214,7 @@
             if (!this.terminal) return; // Evalúa condición lógica
 
             const now = new Date(); // Declara e inicializa variable local
+            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),
@@ -232,6 +242,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
+        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

@@ -75,6 +75,7 @@ const loopOutput = document.getElementById("loopOutput"); // Declara e inicializ
 
 document.getElementById("btnEventLoop").addEventListener("click", () => { // Registra escuchador de evento en el DOM
     loopOutput.innerHTML = ""; // Actualiza contenido en el DOM
+    // Declara la constante pushLine con su valor inicial para utilizarla en este bloque lógico.
     const pushLine = (txt) => {
         const div = document.createElement("div"); // Declara e inicializa variable local
         div.textContent = txt; // Actualiza contenido en el DOM

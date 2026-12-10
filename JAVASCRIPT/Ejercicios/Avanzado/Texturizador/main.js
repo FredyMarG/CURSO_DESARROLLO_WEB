@@ -26,6 +26,7 @@ const hijos = document.querySelector(".texturas");
 
 // Seleccionamos los elementos auxiliares de la interfaz (píldora de estado y botón de reinicio)
 const estadoTransfer = document.getElementById("estadoTransfer");
+// Obtiene la referencia DOM (btnResetZona) para leer o actualizar su estado en la interfaz.
 const btnResetZona = document.getElementById("btnResetZona");
 
 
@@ -44,6 +45,7 @@ const cambiarTextura = (n, e) => {
 
     // Actualizamos la píldora superior para mostrar en vivo qué valor viaja dentro de dataTransfer
     if (estadoTransfer) {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         estadoTransfer.textContent = `dragstart ➔ e.dataTransfer.setData("textura", "${n}")`;
     }
 
@@ -63,16 +65,21 @@ const aplicarTextura = (n) => {
 
     // Usamos style.backgroundImage para preservar background-size: cover y background-repeat
     zona.style.backgroundImage = `url("${ruta}")`;
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     zona.classList.remove("zona-activa");
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     zona.classList.add("zona-aplicada");
     zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (${ruta})`);
 
     // Resalta la miniatura activa en la galería superior
     Array.from(hijos.children).forEach((el, idx) => {
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         el.classList.toggle("textura-activa", idx + 1 === Number(n));
     });
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (estadoTransfer) {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
     }
     console.log(`[textura] Textura #${n} aplicada con éxito: url("${ruta}")`);
@@ -154,10 +161,13 @@ zona.addEventListener("drop", (e) => {
 // 5. BOTÓN PARA REINICIAR EL LIENZO EN CUALQUIER MOMENTO
 // ==============================================================================
 
+// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
 if (btnResetZona) {
+    // Registra el manejador del evento "click" sobre btnResetZona para responder a la interacción sin bloquear el hilo.
     btnResetZona.addEventListener("click", () => {
         // Limpiamos la imagen de fondo en línea y las clases de estado
         zona.style.backgroundImage = "none";
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         zona.classList.remove("zona-activa", "zona-aplicada");
         zona.setAttribute("data-mensaje", "Arrastra y suelta una textura aquí");
 
@@ -166,6 +176,7 @@ if (btnResetZona) {
 
         // Restauramos la píldora informativa superior
         if (estadoTransfer) {
+            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
             estadoTransfer.textContent = `e.dataTransfer.getData("textura") ➔ esperando arrastre...`;
         }
 

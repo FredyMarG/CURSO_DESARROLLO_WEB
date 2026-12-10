@@ -49,11 +49,13 @@ function mostrarLista(panel, titulo, alumnos, destacado = "") {
     panel.style.display = "block"; // Hace visible el panel actualizado.
 }
 
+// Función avisar(estado, mensaje): ejecuta esta operación dentro de main.js.
 function avisar(estado, mensaje) {
     resultado.className = "resultado " + estado; // Aplica un estado visual semántico.
     resultado.textContent = mensaje; // Muestra el mensaje de forma segura.
 }
 
+// Función solucion(e): ejecuta esta operación dentro de main.js.
 function solucion(e) {
     e.preventDefault(); // Evita la recarga del formulario.
     sol.style.display = "block"; // Presenta la respuesta.
@@ -64,6 +66,7 @@ function solucion(e) {
     before.style.display = after.style.display = "none"; // Oculta ambos hasta tener datos.
     if (!alumno || !Object.hasOwn(materias, materia)) { // Valida que los campos y la materia sean válidos.
         avisar("error", "Completa todos los campos."); // Informa el problema.
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return;
     }
     const alumnos = materias[materia]; // Obtiene la lista de la materia.
@@ -73,10 +76,12 @@ function solucion(e) {
     mostrarLista(before, "Antes", alumnos, existente); // Conserva el estado previo.
     if (existente) { // Impide la segunda inscripción del mismo estudiante.
         avisar("warning", alumno + " ya está inscrito en " + etiqueta + ".");
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return;
     }
     if (alumnos.length >= 20) { // Comprueba el límite definido en el enunciado.
         avisar("error", "Cupo lleno en " + etiqueta + ".");
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return;
     }
     alumnos.push(alumno); // Registra el estudiante solo si cumple las reglas.

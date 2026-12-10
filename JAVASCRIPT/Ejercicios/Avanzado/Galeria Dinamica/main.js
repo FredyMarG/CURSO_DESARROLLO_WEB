@@ -325,6 +325,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el botón personalizado "📁 Seleccionar Fotos", disparamos el input file oculto
     if (btnSeleccionar) {
+        // Registra el manejador del evento "click" sobre btnSeleccionar para responder a la interacción sin bloquear el hilo.
         btnSeleccionar.addEventListener("click", () => {
             // Invocamos el método click() del input nativo
             archivo.click();
@@ -333,6 +334,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el área de la zona drop, también permitimos abrir el selector
     if (zonaDrop) {
+        // Registra el manejador del evento "click" sobre zonaDrop para responder a la interacción sin bloquear el hilo.
         zonaDrop.addEventListener("click", () => {
             // Abrimos el explorador
             archivo.click();
@@ -350,16 +352,19 @@ if (typeof document !== "undefined") {
 
         // Al entrar con un archivo arrastrado, añadimos la clase visual 'dragover'
         zonaDrop.addEventListener("dragenter", () => {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             zonaDrop.classList.add("dragover");
         });
 
         // Mientras el archivo se mueva por encima, aseguramos la clase 'dragover'
         zonaDrop.addEventListener("dragover", () => {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             zonaDrop.classList.add("dragover");
         });
 
         // Al salir del área de arrastre, removemos la clase de resaltado visual
         zonaDrop.addEventListener("dragleave", () => {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             zonaDrop.classList.remove("dragover");
         });
 
@@ -376,6 +381,7 @@ if (typeof document !== "undefined") {
 
     // Botón para limpiar toda la galería
     if (btnLimpiar) {
+        // Registra el manejador del evento "click" sobre btnLimpiar para responder a la interacción sin bloquear el hilo.
         btnLimpiar.addEventListener("click", () => {
             // Si la galería ya estaba vacía, no hacemos nada
             if (coleccionFotos.length === 0) return;
@@ -393,6 +399,7 @@ if (typeof document !== "undefined") {
 
     // Botón para cargar fotos de demostración generadas en vectores SVG DataURL
     if (btnCargarDemo) {
+        // Registra el manejador del evento "click" sobre btnCargarDemo para responder a la interacción sin bloquear el hilo.
         btnCargarDemo.addEventListener("click", () => {
             // Colección de imágenes demo con colores y temáticas variadas
             const demos = [
@@ -480,6 +487,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el botón de cerrar ✕
     if (btnCerrarModal) {
+        // Registra el manejador del evento "click" sobre btnCerrarModal para responder a la interacción sin bloquear el hilo.
         btnCerrarModal.addEventListener("click", () => {
             // Cerramos el modal
             cerrarLightbox();
@@ -488,6 +496,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el fondo semitransparente oscuro (fuera de la foto)
     if (modalLightbox) {
+        // Registra el manejador del evento "click" sobre modalLightbox para responder a la interacción sin bloquear el hilo.
         modalLightbox.addEventListener("click", (e) => {
             // Verificamos si el clic ocurrió exactamente en el fondo overlay y no en la foto
             if (e.target === modalLightbox) {

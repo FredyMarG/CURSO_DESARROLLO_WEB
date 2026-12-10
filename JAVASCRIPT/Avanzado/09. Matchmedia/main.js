@@ -60,20 +60,26 @@ if (typeof matchMedia === "undefined") {
         const evaluarMatches = () => {
             // Evaluamos max-width
             const matchMaxWidth = mediaQueryString.match(/\(max-width:\s*(\d+)px\)/);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (matchMaxWidth) {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return simulatedWidth <= parseInt(matchMaxWidth[1], 10);
             }
             // Evaluamos min-width
             const matchMinWidth = mediaQueryString.match(/\(min-width:\s*(\d+)px\)/);
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (matchMinWidth) {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return simulatedWidth >= parseInt(matchMinWidth[1], 10);
             }
             // Evaluamos prefers-color-scheme: dark
             if (mediaQueryString.includes("prefers-color-scheme: dark")) {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return simulatedDarkMode;
             }
             // Evaluamos orientation: landscape
             if (mediaQueryString.includes("orientation: landscape")) {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return true;
             }
             // Por defecto retornamos falso si no coincide con las reglas emuladas
@@ -92,18 +98,21 @@ if (typeof matchMedia === "undefined") {
             _listeners: [],
             // Método estándar para registrar escuchadores del evento 'change'
             addEventListener(evento, callback) {
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (evento === "change") {
                     this._listeners.push(callback);
                 }
             },
             // Método estándar para remover escuchadores
             removeEventListener(evento, callback) {
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (evento === "change") {
                     this._listeners = this._listeners.filter(cb => cb !== callback);
                 }
             },
             // Método deprecado conservado únicamente por retrocompatibilidad
             addListener(callback) {
+                // Registra el manejador del evento "change" sobre this para responder a la interacción sin bloquear el hilo.
                 this.addEventListener("change", callback);
             },
             // Método deprecado de remoción
@@ -113,7 +122,9 @@ if (typeof matchMedia === "undefined") {
             // Método auxiliar del simulador para emular un cambio de pantalla o tema
             _triggerChange(nuevoEstadoMatches) {
                 this.matches = nuevoEstadoMatches;
+                // Declara la constante eventObj con su valor inicial para utilizarla en este bloque lógico.
                 const eventObj = { matches: nuevoEstadoMatches, media: this.media };
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (typeof this.onchange === "function") {
                     this.onchange(eventObj);
                 }
@@ -280,12 +291,14 @@ const configurarNavegacionAdaptativa = () => {
         if (evento.matches) {
             // Si nos encontramos en navegador con DOM real
             if (typeof document !== "undefined") {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 document.body.classList.add("desktop-nav");
             }
             console.log("  ↳ [Nivel 3]: Ancho >= 992px detectado. Clase 'desktop-nav' aplicada.");
         } else {
             // Si es menor a 992px
             if (typeof document !== "undefined") {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 document.body.classList.remove("desktop-nav");
             }
             console.log("  ↳ [Nivel 3]: Ancho < 992px detectado. Clase 'desktop-nav' removida.");
@@ -316,9 +329,13 @@ const breakpoints = {
 
 // Función que inspecciona y determina la categoría de pantalla actual
 const diagnosticarPantalla = () => {
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (breakpoints.movil.matches) return "📱 Dispositivo Móvil (Smartphone)";
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (breakpoints.tablet.matches) return "📟 Tablet / Pantalla Intermedia";
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (breakpoints.escritorio.matches) return "💻 Pantalla Grande de Escritorio";
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return "🌐 Desconocido";
 };
 

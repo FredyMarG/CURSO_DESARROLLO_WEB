@@ -24,18 +24,26 @@ const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
 botonInfo.addEventListener("click", async () => {
     if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
     botonInfo.disabled = true;
+    // Declara la variable data con su valor inicial para utilizarla en este bloque lógico.
     let data = null;
+    // Declara la variable origen con su valor inicial para utilizarla en este bloque lógico.
     let origen = "servidor";
 
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (typeof axios !== "undefined") {
+            // Declara la constante resultado con su valor inicial para utilizarla en este bloque lógico.
             const resultado = await axios.get("informacion.txt");
             data = typeof resultado.data === "string" ? JSON.parse(resultado.data) : resultado.data;
         } else {
+            // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
             const res = await fetch("informacion.txt");
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (!res.ok) throw new Error("HTTP " + res.status);
             data = await res.json();
         }
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (![data?.aprobados,data?.desaprobados].every(n => Number.isInteger(n) && n >= 0)) throw new Error("Datos inválidos");
     } catch (error) {
         // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
@@ -46,20 +54,29 @@ botonInfo.addEventListener("click", async () => {
 
     botonInfo.disabled = false;
     aprobados.replaceChildren("Aprobados: ");
+    // Crea dinámicamente un elemento DOM en totalAprobados para insertarlo sin inyectar HTML inseguro.
     const totalAprobados = document.createElement("b");
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     totalAprobados.textContent = data.aprobados;
     aprobados.append(totalAprobados);
 
     desaprobados.replaceChildren("Desaprobados: ");
+    // Crea dinámicamente un elemento DOM en totalDesaprobados para insertarlo sin inyectar HTML inseguro.
     const totalDesaprobados = document.createElement("b");
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     totalDesaprobados.textContent = data.desaprobados;
     desaprobados.append(totalDesaprobados);
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (origen === "offline") {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         errorMsg.classList.remove("error");
     } else {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         errorMsg.textContent = "";
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         errorMsg.classList.remove("error");
     }
 });

@@ -34,7 +34,9 @@ async function aprenderCachePasoAPaso() {
     if (typeof window === "undefined") {
         // PASO 2: Guardar archivos (add, addAll, put)
         await cache.add("/estilos.css");
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await cache.addAll(["/index.html", "/app.js"]);
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await cache.put("/api/saludo", { status: 200, text: async () => "¡Hola desde Caché!" });
         console.log("2️⃣ [add / addAll / put] Archivos guardados en el almacén."); // Imprime salida en consola
 
@@ -42,11 +44,14 @@ async function aprenderCachePasoAPaso() {
         const llaves = await cache.keys();
         console.log("3️⃣ [keys] Archivos en caché:", llaves.map((req) => req.url)); // Imprime salida en consola
 
+        // Declara la constante encontrado con su valor inicial para utilizarla en este bloque lógico.
         const encontrado = await cachesRef.match("/api/saludo");
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (encontrado) {
             console.log("4️⃣ [match] ¡Encontrado al instante! ->", await encontrado.text()); // Imprime salida en consola
         }
 
+        // Declara la constante todas con su valor inicial para utilizarla en este bloque lógico.
         const todas = await cache.matchAll();
         console.log("5️⃣ [matchAll] Total de respuestas almacenadas:", todas.length); // Imprime salida en consola
 
@@ -67,6 +72,7 @@ aprenderCachePasoAPaso();
    SIMULADOR PARA NODE.JS (Permite ejecutar 'node main.js' sin navegador)
    ============================================================================ */
 function crearSimuladorCache() {
+    // Instancia Map en la constante almacenes para gestionar su ciclo de vida o datos.
     const almacenes = new Map();
     class CacheSimulada { // Define clase
         constructor(nombre) {
@@ -77,34 +83,46 @@ function crearSimuladorCache() {
             this.entradas.set(url, { url, status: 200, text: async () => `Archivo ${url}` });
         }
         async addAll(urls) {
+            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
             for (const u of urls) await this.add(u);
         }
         async put(req, res) {
             this.entradas.set(typeof req === "string" ? req : req.url, res);
         }
         async match(req) {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return this.entradas.get(typeof req === "string" ? req : req.url);
         }
         async matchAll() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return Array.from(this.entradas.values());
         }
         async keys() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return Array.from(this.entradas.keys()).map((u) => ({ url: u }));
         }
         async delete(req) {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return this.entradas.delete(typeof req === "string" ? req : req.url);
         }
     }
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         async open(nombre) {
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (!almacenes.has(nombre)) almacenes.set(nombre, new CacheSimulada(nombre));
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return almacenes.get(nombre);
         },
         async match(req) {
+            // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
             for (const c of almacenes.values()) {
+                // Declara la constante hit con su valor inicial para utilizarla en este bloque lógico.
                 const hit = await c.match(req);
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (hit) return hit;
             }
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return undefined;
         },
         async keys() { return Array.from(almacenes.keys()); },

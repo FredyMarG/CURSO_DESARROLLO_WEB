@@ -24,12 +24,14 @@ function actualizarEstadoClases() { // Define función reutilizable
 }
 
 document.getElementById("btn-toggle-dest").addEventListener("click", () => { // Registra escuchador de evento en el DOM
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     cajaEstilo.classList.toggle("destacado");
     actualizarEstadoClases();
     registrar(`classList.toggle("destacado") -> ${cajaEstilo.classList.contains("destacado")}`);
 });
 
 document.getElementById("btn-toggle-grande").addEventListener("click", () => { // Registra escuchador de evento en el DOM
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     cajaEstilo.classList.toggle("grande");
     actualizarEstadoClases();
     registrar(`classList.toggle("grande") -> ${cajaEstilo.classList.contains("grande")}`);
@@ -105,6 +107,7 @@ document.getElementById("btn-inspeccionar-dom").addEventListener("click", () => 
     const hijo1 = document.getElementById("nav-hijo-1"); // Declara e inicializa variable local
     const tarjetaPadre = hijo1.closest(".card"); // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-nav").textContent =
         `contenedor.firstElementChild: <${contenedor.firstElementChild.tagName.toLowerCase()}> "${contenedor.firstElementChild.textContent}"\n` +
         `hijo1.nextElementSibling: <${hijo1.nextElementSibling.tagName.toLowerCase()}> "${hijo1.nextElementSibling.textContent}"\n` +

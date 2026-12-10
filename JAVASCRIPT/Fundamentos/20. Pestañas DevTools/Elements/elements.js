@@ -10,6 +10,7 @@ const domInfo = document.getElementById("domInfo"); // Bloque donde se muestran 
  */
 function actualizarInfo() {
     const styles = getComputedStyle(targetElement); // Obtiene los estilos finales calculados por el navegador
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     domInfo.textContent =
         `classList:   [${[...targetElement.classList].join(", ")}]\n` +
         `data-estado: "${targetElement.dataset.estado}"\n` +
@@ -32,6 +33,7 @@ document.getElementById("btnMutateAttr").addEventListener("click", () => {
 
 // Alterna la clase "extra-pad" para ver cambios en el Box Model / Computed
 document.getElementById("btnPadding").addEventListener("click", () => {
+    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
     targetElement.classList.toggle("extra-pad");
     actualizarInfo();
 });

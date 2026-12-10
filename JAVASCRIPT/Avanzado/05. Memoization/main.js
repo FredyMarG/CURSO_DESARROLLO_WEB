@@ -74,16 +74,19 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 
         // 2. Si no existe, es un Cache Miss: ejecutamos la función original
         stats.misses++;
+        // Declara la constante resultado con su valor inicial para utilizarla en este bloque lógico.
         const resultado = fn(...args);
 
         // 3. Control de memoria: si alcanzamos el límite, eliminamos la entrada más antigua
         if (cache.size >= maxSize) {
+            // Declara la constante claveMasAntigua con su valor inicial para utilizarla en este bloque lógico.
             const claveMasAntigua = cache.keys().next().value;
             cache.delete(claveMasAntigua);
         }
 
         // 4. Guardamos el nuevo resultado en caché y lo retornamos
         cache.set(clave, resultado);
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return resultado;
     };
 
@@ -97,7 +100,9 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 const calculoCostoso = crearMemoizer((x, y) => {
     // Simulamos trabajo matemático
     let total = 0;
+    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
     for (let i = 0; i < 200_000; i++) total += (x + y);
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return total;
 });
 
@@ -123,12 +128,16 @@ const nPrueba = 34;
 
 // Cronómetro para la versión lenta sin caché
 const t0 = performance.now();
+// Declara la constante resLento con su valor inicial para utilizarla en este bloque lógico.
 const resLento = fibSinMemo(nPrueba);
+// Declara la constante tiempoLento con su valor inicial para utilizarla en este bloque lógico.
 const tiempoLento = (performance.now() - t0).toFixed(2);
 
 // Cronómetro para la versión rápida con memoización
 const t1 = performance.now();
+// Declara la constante resRapido con su valor inicial para utilizarla en este bloque lógico.
 const resRapido = fibConMemo(nPrueba);
+// Declara la constante tiempoRapido con su valor inicial para utilizarla en este bloque lógico.
 const tiempoRapido = (performance.now() - t1).toFixed(3);
 
 // Mostramos la comparativa en consola
@@ -149,12 +158,14 @@ const cacheObjetos = new WeakMap();
 const obtenerResumenUsuario = (usuario) => {
     // Si este objeto ya fue procesado antes, lo devolvemos desde WeakMap
     if (cacheObjetos.has(usuario)) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return `${cacheObjetos.get(usuario)} (desde WeakMap)`;
     }
     // Construimos el resumen la primera vez
     const resumen = `${usuario.nombre.toUpperCase()} [${usuario.rol}]`;
     // Guardamos en WeakMap usando el objeto como clave
     cacheObjetos.set(usuario, resumen);
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return resumen;
 };
 
@@ -173,6 +184,7 @@ imprimirTitulo(6, "SOLUCIONARIO OFICIAL: EJERCICIOS NIVEL 1, 2 Y 3");
 const cuadradoMemo = crearMemoizer((n) => {
     // Este mensaje solo aparece en Cache Miss
     console.log(`   ↳ [Nivel 1] Calculando cuadrado de ${n}...`);
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return n * n;
 });
 console.log("📘 Nivel 1 (1ra vez):", cuadradoMemo(8));

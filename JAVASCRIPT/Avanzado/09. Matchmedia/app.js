@@ -173,17 +173,21 @@
         updateCardUI(item, matches, isEvent) {
             // Buscamos los elementos del DOM de la tarjeta
             const cardEl = document.getElementById(item.cardId);
+            // Obtiene la referencia DOM (badgeEl) para leer o actualizar su estado en la interfaz.
             const badgeEl = document.getElementById(item.badgeId);
+            // Obtiene la referencia DOM (countEl) para leer o actualizar su estado en la interfaz.
             const countEl = document.getElementById(item.countId);
 
             // Si los elementos existen en el DOM
             if (cardEl && badgeEl) {
                 // Si la consulta coincide actualmente
                 if (matches) {
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     cardEl.classList.add('active');
                     badgeEl.className = 'mq-badge-match is-true';
                     badgeEl.textContent = 'matches: true'; // Actualiza contenido en el DOM
                 } else {
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     cardEl.classList.remove('active');
                     badgeEl.className = 'mq-badge-match is-false';
                     badgeEl.textContent = 'matches: false'; // Actualiza contenido en el DOM
@@ -192,6 +196,7 @@
 
             // Actualizamos el contador de eventos si corresponde
             if (countEl) {
+                // Declara la constante count con su valor inicial para utilizarla en este bloque lógico.
                 const count = AppState.mqLab.counts[item.key] || 0;
                 countEl.textContent = `${count} ${count === 1 ? 'evento' : 'eventos'}`; // Actualiza contenido en el DOM
             }
@@ -203,20 +208,24 @@
             const refreshMeter = () => {
                 // Leemos las dimensiones reales del viewport
                 const width = AppState.mqLab.emulatedWidth || window.innerWidth;
+                // Declara la constante height con su valor inicial para utilizarla en este bloque lógico.
                 const height = window.innerHeight;
 
                 // Actualizamos los textos de ancho y alto
                 if (this.resWidth) this.resWidth.textContent = width;
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (this.resHeight) this.resHeight.textContent = height;
 
                 // Calculamos el porcentaje visual para la barra de 0 a 1600px
                 const barPercent = Math.min(Math.max((width / 1600) * 100, 10), 100);
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (this.barFill) {
                     this.barFill.style.width = `${barPercent}%`;
                 }
 
                 // Determinamos la etiqueta de categoría de dispositivo
                 if (this.deviceLabel) {
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (width < 600) {
                         this.deviceLabel.textContent = '📱 Móvil'; // Actualiza contenido en el DOM
                         this.deviceLabel.className = 'badge badge-purple';
@@ -240,6 +249,7 @@
         bindControls() {
             // Botón para simular resolución móvil de 375px
             if (this.btnSimMobile) {
+                // Registra el manejador del evento "click" sobre this.btnSimMobile para responder a la interacción sin bloquear el hilo.
                 this.btnSimMobile.addEventListener('click', () => {
                     this.simulateWidth(375, 'Móvil (375px)');
                 });
@@ -247,6 +257,7 @@
 
             // Botón para simular resolución tablet de 768px
             if (this.btnSimTablet) {
+                // Registra el manejador del evento "click" sobre this.btnSimTablet para responder a la interacción sin bloquear el hilo.
                 this.btnSimTablet.addEventListener('click', () => {
                     this.simulateWidth(768, 'Tablet (768px)');
                 });
@@ -254,6 +265,7 @@
 
             // Botón para simular resolución de escritorio de 1200px
             if (this.btnSimDesktop) {
+                // Registra el manejador del evento "click" sobre this.btnSimDesktop para responder a la interacción sin bloquear el hilo.
                 this.btnSimDesktop.addEventListener('click', () => {
                     this.simulateWidth(1200, 'Escritorio (1200px)');
                 });
@@ -261,6 +273,7 @@
 
             // Botón para restablecer la medición real del viewport físico
             if (this.btnSimReal) {
+                // Registra el manejador del evento "click" sobre this.btnSimReal para responder a la interacción sin bloquear el hilo.
                 this.btnSimReal.addEventListener('click', () => {
                     AppState.mqLab.emulatedWidth = null;
                     // Reevaluamos tarjetas con las instancias reales
@@ -275,7 +288,9 @@
 
             // Botón para limpiar los mensajes del terminal
             if (this.btnClearLogs) {
+                // Registra el manejador del evento "click" sobre this.btnClearLogs para responder a la interacción sin bloquear el hilo.
                 this.btnClearLogs.addEventListener('click', () => {
+                    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -291,8 +306,10 @@
 
             // Evaluamos lógicamente cada regla según el ancho simulado
             this.queries.forEach(item => {
+                // Declara la variable simulatedMatch con su valor inicial para utilizarla en este bloque lógico.
                 let simulatedMatch = false;
 
+                // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
                 if (item.key === 'mobile') {
                     simulatedMatch = targetWidth <= 599;
                 } else if (item.key === 'tablet') {
@@ -323,6 +340,7 @@
 
             // Obtenemos la hora, minutos y segundos actuales con formato de dos dígitos
             const now = new Date();
+            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),

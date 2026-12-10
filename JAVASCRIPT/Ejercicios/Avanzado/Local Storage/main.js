@@ -22,9 +22,13 @@ const modal = document.querySelector(".modal-overlay");
 
 // Seleccionamos los elementos de la página principal para actualizar su texto según el idioma elegido
 const estadoStorage = document.getElementById("estadoStorage");
+// Obtiene la referencia DOM (tituloPagina) para leer o actualizar su estado en la interfaz.
 const tituloPagina = document.getElementById("tituloPagina");
+// Obtiene la referencia DOM (descripcionPagina) para leer o actualizar su estado en la interfaz.
 const descripcionPagina = document.getElementById("descripcionPagina");
+// Obtiene la referencia DOM (btnCambiarIdioma) para leer o actualizar su estado en la interfaz.
 const btnCambiarIdioma = document.getElementById("btnCambiarIdioma");
+// Obtiene la referencia DOM (btnBorrarStorage) para leer o actualizar su estado en la interfaz.
 const btnBorrarStorage = document.getElementById("btnBorrarStorage");
 
 
@@ -64,13 +68,17 @@ const aplicarIdiomaUI = (codigoIdioma) => {
 
     // Mostramos en la píldora superior el valor exacto almacenado actualmente en localStorage
     if (estadoStorage) {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         estadoStorage.textContent = `localStorage.getItem("idioma") ➔ "${codigoIdioma}"`;
     }
 
     // Actualizamos el título, la descripción y el texto de los botones en la página principal
     if (tituloPagina) tituloPagina.textContent = textos.titulo;
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (descripcionPagina) descripcionPagina.innerHTML = textos.descripcion;
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (btnCambiarIdioma) btnCambiarIdioma.textContent = textos.btnCambiar;
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (btnBorrarStorage) btnBorrarStorage.textContent = textos.btnBorrar;
 
     // Imprimimos el mensaje de confirmación en la consola del navegador
@@ -136,11 +144,13 @@ const definirIdioma = () => {
 
 // Si el usuario pulsa "Cambiar idioma", reabrimos el modal para que pueda elegir otro
 if (btnCambiarIdioma) {
+    // Registra el manejador del evento "click" sobre btnCambiarIdioma para responder a la interacción sin bloquear el hilo.
     btnCambiarIdioma.addEventListener("click", abrirModal);
 }
 
 // Si el usuario pulsa "Borrar localStorage y reiniciar", eliminamos la clave "idioma" y recargamos
 if (btnBorrarStorage) {
+    // Registra el manejador del evento "click" sobre btnBorrarStorage para responder a la interacción sin bloquear el hilo.
     btnBorrarStorage.addEventListener("click", () => {
         localStorage.removeItem("idioma");
         location.reload();
@@ -149,27 +159,41 @@ if (btnBorrarStorage) {
 
 // Exporta las preferencias actuales en formato JSON descargable
 const btnExportStorage = document.getElementById("btnExportStorage");
+// Obtiene la referencia DOM (storageStats) para leer o actualizar su estado en la interfaz.
 const storageStats = document.getElementById("storageStats");
 
+// Función actualizarEstadisticasStorage(sin parámetros): ejecuta esta operación dentro de main.js.
 function actualizarEstadisticasStorage() {
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (!storageStats) return;
+    // Declara la variable totalBytes con su valor inicial para utilizarla en este bloque lógico.
     let totalBytes = 0;
+    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
     for (let i = 0; i < localStorage.length; i++) {
+        // Declara la constante k con su valor inicial para utilizarla en este bloque lógico.
         const k = localStorage.key(i);
+        // Recupera datos persistidos en localStorage para inicializar v.
         const v = localStorage.getItem(k) || "";
         totalBytes += k.length + v.length;
     }
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     storageStats.textContent = `Claves guardadas en este origen: ${localStorage.length} (${totalBytes} caracteres aprox.)`;
 }
 
+// Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
 if (btnExportStorage) {
+    // Registra el manejador del evento "click" sobre btnExportStorage para responder a la interacción sin bloquear el hilo.
     btnExportStorage.addEventListener("click", () => {
+        // Declara la constante payload con su valor inicial para utilizarla en este bloque lógico.
         const payload = {
             idioma: localStorage.getItem("idioma") || "es",
             exportadoEn: new Date().toISOString()
         };
+        // Serializa los datos de blob a texto JSON para almacenamiento o envío.
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        // Declara la constante url con su valor inicial para utilizarla en este bloque lógico.
         const url = URL.createObjectURL(blob);
+        // Crea dinámicamente un elemento DOM en a para insertarlo sin inyectar HTML inseguro.
         const a = document.createElement("a");
         a.href = url;
         a.download = "preferencias-localstorage.json";

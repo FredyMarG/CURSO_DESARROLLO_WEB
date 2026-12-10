@@ -26,16 +26,22 @@ const screenAPI = esNavegador
           orientation: { type: "landscape-primary", angle: 0 }
       };
 
+// Declara la constante dpr con su valor inicial para utilizarla en este bloque lógico.
 const dpr = esNavegador ? window.devicePixelRatio || 1 : 1;
 
 /* ==========================================================================
    1. MEDICIÓN DE PANTALLA TOTAL VS DISPONIBLE
    ========================================================================== */
 const anchoTotal = screenAPI.width;
+// Declara la constante altoTotal con su valor inicial para utilizarla en este bloque lógico.
 const altoTotal = screenAPI.height;
+// Declara la constante anchoDisponible con su valor inicial para utilizarla en este bloque lógico.
 const anchoDisponible = screenAPI.availWidth;
+// Declara la constante altoDisponible con su valor inicial para utilizarla en este bloque lógico.
 const altoDisponible = screenAPI.availHeight;
+// Declara la constante profundidadDeColor con su valor inicial para utilizarla en este bloque lógico.
 const profundidadDeColor = screenAPI.colorDepth;
+// Declara la constante profundidadDePixel con su valor inicial para utilizarla en este bloque lógico.
 const profundidadDePixel = screenAPI.pixelDepth;
 
 console.log("=== 🖥️ GUÍA PRÁCTICA DEL OBJETO SCREEN ==="); // Imprime salida en consola

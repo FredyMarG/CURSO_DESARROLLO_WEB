@@ -15,15 +15,23 @@ const esNavegador = typeof document !== "undefined";
 
 // Simulador en memoria de document.cookie para ejecutar esta guía en Node.js
 const CookieStore = (() => {
+    // Instancia Map en la constante mapa para gestionar su ciclo de vida o datos.
     const mapa = new Map();
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return {
         set(raw) {
             const [par, ...attrs] = raw.split(";").map(s => s.trim());
+            // Declara la constante eq con su valor inicial para utilizarla en este bloque lógico.
             const eq = par.indexOf("=");
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (eq === -1) return;
+            // Declara la constante clave con su valor inicial para utilizarla en este bloque lógico.
             const clave = par.slice(0, eq);
+            // Declara la constante valor con su valor inicial para utilizarla en este bloque lógico.
             const valor = par.slice(eq + 1);
+            // Declara la constante maxAge con su valor inicial para utilizarla en este bloque lógico.
             const maxAge = attrs.find(a => a.toLowerCase().startsWith("max-age="));
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (maxAge && Number(maxAge.split("=")[1]) <= 0) {
                 mapa.delete(clave);
             } else {
@@ -31,35 +39,53 @@ const CookieStore = (() => {
             }
         },
         getAll() {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return Array.from(mapa.entries()).map(([k, v]) => `${k}=${v}`).join("; ");
         }
     };
 })();
 
+// Función setCookie(nombre, valor, opciones = {}): ejecuta esta operación dentro de main.js.
 function setCookie(nombre, valor, opciones = {}) {
+    // Declara la constante { maxAge, expires, path con su valor inicial para utilizarla en este bloque lógico.
     const { maxAge, expires, path = "/", secure = false, sameSite = "Lax" } = opciones;
+    // Declara la variable cadena con su valor inicial para utilizarla en este bloque lógico.
     let cadena = `${encodeURIComponent(nombre)}=${encodeURIComponent(valor)}; path=${path}; SameSite=${sameSite}`;
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (typeof maxAge === "number") cadena += `; max-age=${maxAge}`;
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (expires) cadena += `; expires=${expires}`;
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (secure) cadena += `; Secure`;
 
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (esNavegador) document.cookie = cadena;
     else CookieStore.set(cadena); // Rama alternativa
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return cadena;
 }
 
+// Función getCookie(nombre): ejecuta esta operación dentro de main.js.
 function getCookie(nombre) {
+    // Declara la constante raw con su valor inicial para utilizarla en este bloque lógico.
     const raw = esNavegador ? document.cookie : CookieStore.getAll();
+    // Declara la constante clave con su valor inicial para utilizarla en este bloque lógico.
     const clave = encodeURIComponent(nombre) + "=";
+    // Itera sobre los elementos o repeticiones definidas hasta completar la condición de salida.
     for (const item of raw.split("; ")) {
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (item.startsWith(clave)) {
+            // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
             return decodeURIComponent(item.slice(clave.length));
         }
     }
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return null;
 }
 
+// Función deleteCookie(nombre, path = "/"): ejecuta esta operación dentro de main.js.
 function deleteCookie(nombre, path = "/") {
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return setCookie(nombre, "", { maxAge: 0, path });
 }
 

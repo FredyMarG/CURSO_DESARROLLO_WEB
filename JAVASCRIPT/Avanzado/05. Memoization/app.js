@@ -195,6 +195,7 @@
             if (!this.terminal) return; // Evalúa condición lógica
 
             const now = new Date(); // Declara e inicializa variable local
+            // Declara la constante timeStr con su valor inicial para utilizarla en este bloque lógico.
             const timeStr = [
                 String(now.getHours()).padStart(2, '0'),
                 String(now.getMinutes()).padStart(2, '0'),
@@ -222,6 +223,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
+        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

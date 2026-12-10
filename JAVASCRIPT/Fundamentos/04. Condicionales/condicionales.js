@@ -56,6 +56,7 @@ document.getElementById("btn-eval-rol").addEventListener("click", () => { // Reg
             permisoSwitch = "Sin permisos asignados";
     }
 
+    // Declara la constante mapa con su valor inicial para utilizarla en este bloque lógico.
     const mapa = {
         admin: "Acceso total al sistema",
         editor: "Edición y moderación de contenido",
@@ -64,6 +65,7 @@ document.getElementById("btn-eval-rol").addEventListener("click", () => { // Reg
     };
     const permisoMapa = mapa[rol] ?? "Sin permisos asignados"; // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-rol").textContent =
         `Rol: "${rol}"\nResultado switch: ${permisoSwitch}\nResultado diccionario: ${permisoMapa}`;
     registrar(`Rol "${rol}" -> ${permisoSwitch}`);
@@ -84,6 +86,7 @@ document.getElementById("btn-eval-truthy").addEventListener("click", () => { // 
     const item = muestrasTruthy[document.getElementById("select-truthy").value]; // Declara e inicializa variable local
     const esTruthy = Boolean(item.val); // Declara e inicializa variable local
 
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     document.getElementById("out-truthy").textContent =
         `Valor: ${item.label}\nBoolean(valor): ${esTruthy}\nClasificación: ${esTruthy ? "✅ TRUTHY (entra al if)" : "❌ FALSY (entra al else)"}`;
     registrar(`${item.label} es ${esTruthy ? "Truthy" : "Falsy"}`, esTruthy ? "ok" : "warn");

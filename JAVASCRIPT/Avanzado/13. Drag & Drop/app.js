@@ -366,8 +366,10 @@ class AppController { // Define clase
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
+        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
         toast.classList.add("active");
         setTimeout(() => {
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             toast.classList.remove("active");
         }, 3000);
     }
@@ -403,6 +405,7 @@ class AppController { // Define clase
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
             line.appendChild(timeSpan);
 
+            // Declara la constante contentText con su valor inicial para utilizarla en este bloque lógico.
             const contentText = args.map(arg => {
                 if (typeof arg === "object" && arg !== null) { // Evalúa condición lógica
                     try { // Inicia bloque protegido contra errores
@@ -476,6 +479,7 @@ class AppController { // Define clase
 
             demoCirculo.addEventListener("dragstart", (e) => { // Registra escuchador de evento en el DOM
                 dragCounter = 0;
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCirculo.classList.add("arrastrando");
                 e.dataTransfer.setData("text-plain", "circulo");
                 if (statusIntro) statusIntro.textContent = "Arrastrando .circulo..."; // Evalúa condición lógica
@@ -497,7 +501,9 @@ class AppController { // Define clase
             });
 
             demoCirculo.addEventListener("dragend", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCirculo.classList.remove("arrastrando");
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCuadrado.classList.remove("zona-activa");
                 const line = document.createElement("div"); // Declara e inicializa variable local
                 line.className = "term-line";
@@ -509,6 +515,7 @@ class AppController { // Define clase
 
             demoCuadrado.addEventListener("dragenter", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCuadrado.classList.add("zona-activa");
                 if (demoCuadradoStatus) demoCuadradoStatus.textContent = "¡Zona activa! Suelta el círculo aquí..."; // Evalúa condición lógica
                 const line = document.createElement("div"); // Declara e inicializa variable local
@@ -523,6 +530,7 @@ class AppController { // Define clase
             });
 
             demoCuadrado.addEventListener("dragleave", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCuadrado.classList.remove("zona-activa");
                 if (demoCuadradoStatus) demoCuadradoStatus.textContent = "Saliste de la zona .cuadrado (dragleave)"; // Evalúa condición lógica
                 const line = document.createElement("div"); // Declara e inicializa variable local
@@ -535,7 +543,9 @@ class AppController { // Define clase
             demoCuadrado.addEventListener("drop", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
                 const claseTransferida = e.dataTransfer.getData("text-plain") || "circulo"; // Declara e inicializa variable local
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCuadrado.classList.remove("zona-activa");
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 demoCuadrado.classList.add("zona-completada");
                 if (demoCuadradoStatus) { // Evalúa condición lógica
                     demoCuadradoStatus.innerHTML = `✅ <strong>¡Drop exitoso!</strong> Recibido: <code>"${claseTransferida}"</code>`; // Actualiza contenido en el DOM
@@ -564,22 +574,27 @@ class AppController { // Define clase
                     dataTransfer.setData("text/plain", currentTarget.id);
                     dataTransfer.setData("text/url-pattern", currentTarget.dataset.url || "");
                     dataTransfer.setData("text/nombre", currentTarget.dataset.nombre || currentTarget.id);
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     currentTarget.classList.add("arrastrando");
                 });
 
                 swatch.addEventListener("dragend", (e) => { // Registra escuchador de evento en el DOM
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     e.currentTarget.classList.remove("arrastrando");
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     canvasDestino.classList.remove("zona-activa");
                 });
             });
 
             canvasDestino.addEventListener("dragenter", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 canvasDestino.classList.add("zona-activa");
             });
 
             canvasDestino.addEventListener("dragleave", (e) => { // Registra escuchador de evento en el DOM
                 if (e.target === canvasDestino) { // Evalúa condición lógica
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     canvasDestino.classList.remove("zona-activa");
                 }
             });
@@ -607,6 +622,7 @@ class AppController { // Define clase
                     }
                     this.showToast(`Textura '${nombreTextura}' aplicada al lienzo`);
                 }
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 canvasDestino.classList.remove("zona-activa");
             });
         }
@@ -673,7 +689,9 @@ class AppController { // Define clase
         const scenarioBtns = document.querySelectorAll("[data-scenario]"); // Declara e inicializa variable local
         scenarioBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
@@ -690,7 +708,9 @@ class AppController { // Define clase
         const flowTabs = document.querySelectorAll("[data-flow]"); // Declara e inicializa variable local
         flowTabs.forEach(tab => {
             tab.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 flowTabs.forEach(t => t.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 tab.classList.add("active");
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`; // Declara e inicializa variable local
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active")); // Obtiene referencia al elemento del DOM
@@ -743,6 +763,7 @@ class AppController { // Define clase
         const texturizerLiveResult = document.getElementById("texturizerLiveResult"); // Declara e inicializa variable local
 
         if (btnTestTexturizerLive && canvasDestino) { // Evalúa condición lógica
+            // Declara la constante listaTexturasDemo con su valor inicial para utilizarla en este bloque lógico.
             const listaTexturasDemo = [
                 {
                     id: "textura-madera",
@@ -783,7 +804,9 @@ class AppController { // Define clase
         const officeBtns = document.querySelectorAll("[data-office]"); // Declara e inicializa variable local
         officeBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 officeBtns.forEach(b => b.classList.remove("active"));
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.add("active");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
                 this.updateOfficeView(AppState.activeOfficeState);
@@ -841,6 +864,7 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol"); // Declara e inicializa variable local
                 const solBox = document.getElementById(solId); // Declara e inicializa variable local
                 if (solBox) { // Evalúa condición lógica
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -859,6 +883,7 @@ class AppController { // Define clase
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat"); // Declara e inicializa variable local
         if (btnCopySummaryCheat) { // Evalúa condición lógica
             btnCopySummaryCheat.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+                // Declara la constante cheatText con su valor inicial para utilizarla en este bloque lógico.
                 const cheatText = `# GUÍA MAESTRA: API DE DRAG & DROP EN JAVASCRIPT
 
 1. **Configuración Inicial en HTML:**
@@ -973,6 +998,7 @@ class AppController { // Define clase
             if (avatarLeft) avatarLeft.textContent = "🏠"; // Evalúa condición lógica
             if (titleLeft) titleLeft.textContent = "1. Casa de Origen (Evento dragstart)"; // Evalúa condición lógica
             if (subLeft) subLeft.textContent = "Carga de Cajas en el Camión con setData()"; // Evalúa condición lógica
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Cargas tus pertenencias en el camión antes de arrancar</div>
                 <div class="ws-item">No puedes meter cajas nuevas al camión a mitad de la autopista</div>
@@ -983,6 +1009,7 @@ class AppController { // Define clase
             if (avatarRight) avatarRight.textContent = "🏡"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. Garaje del Nuevo Hogar (Evento drop)"; // Evalúa condición lógica
             if (subRight) subRight.textContent = "Descarga Segura con getData()"; // Evalúa condición lógica
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Las compuertas se abren únicamente al estacionar en destino</div>
                 <div class="ws-item highlight-item">Se extraen las cajas intactas y se acomodan en la nueva casa</div>
@@ -997,6 +1024,7 @@ class AppController { // Define clase
             if (avatarLeft) avatarLeft.textContent = "🔔"; // Evalúa condición lógica
             if (titleLeft) titleLeft.textContent = "1. Entrar a la Tienda (Evento dragenter)"; // Evalúa condición lógica
             if (subLeft) subLeft.textContent = "Pisas el Tapete de Bienvenida"; // Evalúa condición lógica
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Das el primer paso dentro del local llevando el objeto</div>
                 <div class="ws-item">Suena la campana de aviso y se ilumina el mostrador (.zona-activa)</div>
@@ -1007,6 +1035,7 @@ class AppController { // Define clase
             if (avatarRight) avatarRight.textContent = "🚪"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. Salir del Local (Evento dragleave)"; // Evalúa condición lógica
             if (subRight) subRight.textContent = "Das Marcha Atrás sin Soltar el Objeto"; // Evalúa condición lógica
+            // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Decides salirte de los límites de la tienda sin dejar el paquete</div>
                 <div class="ws-item highlight-item">La campana deja de sonar y la tienda apaga las luces de resaltado</div>

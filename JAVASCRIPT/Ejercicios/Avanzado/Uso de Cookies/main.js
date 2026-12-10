@@ -38,7 +38,9 @@ const crearCookie = (name, dias) => {
 
     // Guardamos copia espejo en localStorage por si se ejecuta desde archivo local (file://)
     try {
+        // Declara la constante [clave, valor] con su valor inicial para utilizarla en este bloque lógico.
         const [clave, valor] = name.split("=");
+        // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
         if (dias <= 0) localStorage.removeItem(`cookie_demo_${clave}`);
         else localStorage.setItem(`cookie_demo_${clave}`, valor);
     } catch (_) {
@@ -67,8 +69,10 @@ const obtenerCookie = (cookieName) => {
 
     // Respaldo para entornos file:// donde algunos navegadores no persisten document.cookie
     try {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return localStorage.getItem(`cookie_demo_${cookieName}`);
     } catch (_) {
+        // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
         return null;
     }
 };
@@ -122,18 +126,23 @@ function actualizarEstadoUI() {
 
     // Aplicamos verde neón si aceptó, rojo neón si rechazó o estilo neutro si está pendiente
     if (estado === "si") {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         cookieStatus.textContent = "✅ Cookies aceptadas (acceptedCookies = si)";
         cookieStatus.className = "cookie-status success";
     } else if (estado === "no") {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         cookieStatus.textContent = "❌ Cookies rechazadas (acceptedCookies = no)";
         cookieStatus.className = "cookie-status error";
     } else {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         cookieStatus.textContent = "⏳ Aún no has elegido una preferencia de cookies.";
         cookieStatus.className = "cookie-status warning";
     }
 }
 
+// Obtiene la referencia DOM (chkAnalytics) para leer o actualizar su estado en la interfaz.
 const chkAnalytics = document.getElementById("chkAnalytics");
+// Obtiene la referencia DOM (chkPrefs) para leer o actualizar su estado en la interfaz.
 const chkPrefs = document.getElementById("chkPrefs");
 
 // Al pulsar "Sí, aceptar", guardamos las cookies (consentimiento + categorías) por 30 días
@@ -162,6 +171,7 @@ btnReopenModal.addEventListener("click", () => {
 // Elimina la cookie asignando expiración en el pasado/0 y vuelve a abrir el modal
 btnClearCookie.addEventListener("click", () => {
     document.cookie = "acceptedCookies=; max-age=0; path=/; SameSite=Lax";
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try { localStorage.removeItem("cookie_demo_acceptedCookies"); } catch (_) {}
     actualizarEstadoUI();
     abrirModal();

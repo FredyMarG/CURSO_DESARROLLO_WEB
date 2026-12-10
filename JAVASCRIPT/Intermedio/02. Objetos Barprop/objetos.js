@@ -4,6 +4,7 @@ const barpropGrid = document.getElementById("barpropGrid"); // Declara e inicial
 const displayModeOutput = document.getElementById("displayModeOutput"); // Declara e inicializa variable local
 
 function leerBarProps() { // Define función reutilizable
+    // Declara la constante barras con su valor inicial para utilizarla en este bloque lógico.
     const barras = [
         ["window.locationbar.visible", window.locationbar?.visible],
         ["window.menubar.visible", window.menubar?.visible],
@@ -27,6 +28,7 @@ function leerBarProps() { // Define función reutilizable
 
     const standalone = window.matchMedia("(display-mode: standalone)").matches; // Declara e inicializa variable local
     const browser = window.matchMedia("(display-mode: browser)").matches; // Declara e inicializa variable local
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     displayModeOutput.textContent =
         `display-mode: standalone → ${standalone}\n` +
         `display-mode: browser    → ${browser}`;

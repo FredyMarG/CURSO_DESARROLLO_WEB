@@ -6,6 +6,7 @@ const userIdInput = document.getElementById("userIdInput"); // Declara e inicial
 const asyncOutput = document.getElementById("asyncOutput"); // Declara e inicializa variable local
 const logTerminal = document.getElementById("logTerminal"); // Declara e inicializa variable local
 
+// Declara la constante usuariosDB con su valor inicial para utilizarla en este bloque lógico.
 const usuariosDB = {
     1: { id: 1, nombre: "Ana García", rol: "Frontend Lead" },
     2: { id: 2, nombre: "Carlos Ruiz", rol: "Backend Dev" },
@@ -32,6 +33,7 @@ function procesarLista(arr, callback) { // Define función reutilizable
 
 document.querySelectorAll("[data-op]").forEach((btn) => {
     btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+        // Declara la constante numeros con su valor inicial para utilizarla en este bloque lógico.
         const numeros = numerosInput.value
             .split(",")
             .map((n) => Number(n.trim()))

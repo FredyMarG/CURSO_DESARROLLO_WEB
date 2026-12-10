@@ -9,6 +9,7 @@
 
 // Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
 const CACHE_PREFIX = "sw-master-level-";
+// Declara la constante NOMBRE_CACHE con su valor inicial para utilizarla en este bloque lógico.
 const NOMBRE_CACHE = `${CACHE_PREFIX}v3`;
 
 // Listamos los recursos mínimos del App Shell a precargar en la instalación

@@ -439,7 +439,9 @@ checkout.avanzar(3); // Método de pago`
             // Slide 4: Escenarios
             this.dom.simPropButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     this.dom.simPropButtons.forEach(b => b.classList.remove('active'));
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     e.currentTarget.classList.add('active');
                     AppState.activeScenario = e.currentTarget.getAttribute('data-scenario');
                     this.renderScenarioPreview();
@@ -471,7 +473,9 @@ checkout.avanzar(3); // Método de pago`
             // Slide 8: Analogías
             this.dom.toolButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     this.dom.toolButtons.forEach(b => b.classList.remove('active'));
+                    // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                     e.currentTarget.classList.add('active');
                     AppState.activeOffice = e.currentTarget.getAttribute('data-office');
                     this.renderAnalogies();
@@ -500,6 +504,7 @@ checkout.avanzar(3); // Método de pago`
                     const isOpen = item.classList.contains('active'); // Declara e inicializa variable local
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
+                        // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                         item.classList.add('active');
                     }
                 });
@@ -520,6 +525,7 @@ checkout.avanzar(3); // Método de pago`
 
             // Copiar Markdown de Chuleta
             if (this.dom.btnCopySummaryCheat) { // Evalúa condición lógica
+                // Registra el manejador del evento "click" sobre this.dom.btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
                 this.dom.btnCopySummaryCheat.addEventListener('click', () => this.copyCheatSheet());
             }
 
@@ -569,9 +575,11 @@ checkout.avanzar(3); // Método de pago`
             if (this.dom.toastIcon) this.dom.toastIcon.textContent = icon; // Evalúa condición lógica
             if (this.dom.toastMsg) this.dom.toastMsg.textContent = msg; // Evalúa condición lógica
 
+            // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
             this.dom.toastNotification.classList.add('active');
             clearTimeout(this.toastTimer);
             this.toastTimer = setTimeout(() => {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 this.dom.toastNotification.classList.remove('active');
             }, 2600);
         }
@@ -770,15 +778,18 @@ checkout.avanzar(3); // Método de pago`
 
         switchFlowTab(flowId) {
             this.dom.charTabButtons.forEach(btn => {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 btn.classList.toggle('active', btn.getAttribute('data-flow') === flowId);
             });
             this.dom.charDetailViews.forEach(view => {
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 view.classList.toggle('active', view.id === `flow-view-${flowId}`);
             });
         }
 
         testHistoryState() {
             const state = window.history.state; // Declara e inicializa variable local
+            // Declara la constante res con su valor inicial para utilizarla en este bloque lógico.
             const res = {
                 valorActual: state,
                 esNull: state === null,
@@ -854,6 +865,7 @@ checkout.avanzar(3); // Método de pago`
             // 2. Actualizar Pestaña Activa
             this.dom.spaTabs.forEach(tab => {
                 const tabRoute = tab.getAttribute('data-sparoute'); // Declara e inicializa variable local
+                // Actualiza las clases CSS del elemento para reflejar visualmente su nuevo estado.
                 tab.classList.toggle('active', tabRoute === route);
             });
 
@@ -1014,7 +1026,9 @@ checkout.avanzar(3); // Método de pago`
             const oldWarn = console.warn; // Declara e inicializa variable local
             const oldError = console.error; // Declara e inicializa variable local
 
+            // Declara la constante formatArgs con su valor inicial para utilizarla en este bloque lógico.
             const formatArgs = (args) => {
+                // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
                 return args.map(arg => {
                     if (arg === null) return 'null'; // Evalúa condición lógica
                     if (arg === undefined) return 'undefined'; // Evalúa condición lógica
@@ -1064,6 +1078,7 @@ checkout.avanzar(3); // Método de pago`
            SLIDE 10: COPIAR CHULETA EN MARKDOWN
            -------------------------------------------------------------------------- */
         copyCheatSheet() {
+            // Declara la constante markdown con su valor inicial para utilizarla en este bloque lógico.
             const markdown = `# 📜 CHULETA RÁPIDA: HISTORY API EN JAVASCRIPT
 
 ## 1. Métodos Básicos de Navegación

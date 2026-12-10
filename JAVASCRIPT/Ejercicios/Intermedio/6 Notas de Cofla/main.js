@@ -66,6 +66,7 @@ const materias = [
  *                            o rechaza con un mensaje de error si no se encuentra.
  */
 const obtenerMateria = (id) => {
+    // Devuelve el resultado calculado o interrumpe la ejecución temprana de la función.
     return new Promise((resolve, reject) => {
         // Accedemos a la materia en el arreglo según el índice recibido
         const materia = materias[id];
@@ -93,50 +94,67 @@ const obtenerMateria = (id) => {
  */
 const devolverMaterias = async () => {
     materiasHTML.innerHTML = "<h2>Notas Cofla — Consultando...</h2>";
+    // Declara la variable sumaNotas con su valor inicial para utilizarla en este bloque lógico.
     let sumaNotas = 0;
 
     // Recorremos secuencialmente todas las materias disponibles
     for (let i = 0; i < materias.length; i++) {
+        // Declara la constante item con su valor inicial para utilizarla en este bloque lógico.
         const item = await obtenerMateria(i);
         sumaNotas += item.nota;
 
+        // Crea dinámicamente un elemento DOM en row para insertarlo sin inyectar HTML inseguro.
         const row = document.createElement("div");
         row.className = "materia";
 
+        // Crea dinámicamente un elemento DOM en nombreEl para insertarlo sin inyectar HTML inseguro.
         const nombreEl = document.createElement("div");
         nombreEl.className = "nombre";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         nombreEl.textContent = item.nombre;
 
+        // Crea dinámicamente un elemento DOM en notaEl para insertarlo sin inyectar HTML inseguro.
         const notaEl = document.createElement("div");
         notaEl.className = "nota";
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         notaEl.textContent = `${item.nota} / 10`;
 
         row.append(nombreEl, notaEl);
         materiasHTML.appendChild(row);
     }
 
+    // Declara la constante promedio con su valor inicial para utilizarla en este bloque lógico.
     const promedio = (sumaNotas / materias.length).toFixed(2);
+    // Crea dinámicamente un elemento DOM en resumen para insertarlo sin inyectar HTML inseguro.
     const resumen = document.createElement("div");
     resumen.className = "materia";
     resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
     resumen.innerHTML = `<div class="nombre"><strong>Promedio General</strong></div><div class="nota"><strong>${promedio}</strong></div>`;
     materiasHTML.appendChild(resumen);
+    // Declara la constante heading con su valor inicial para utilizarla en este bloque lógico.
     const heading = materiasHTML.querySelector("h2");
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (heading) heading.textContent = "Notas Cofla (Completado)";
 };
 
+// Declara la variable cargandoMaterias con su valor inicial para utilizarla en este bloque lógico.
 let cargandoMaterias = false;
 
+// Registra el manejador del evento "click" sobre button para responder a la interacción sin bloquear el hilo.
 button.addEventListener("click", async () => {
+    // Evalúa la condición indicada antes de ejecutar la rama correspondiente y proteger casos límite.
     if (cargandoMaterias) return;
     cargandoMaterias = true;
     button.disabled = true;
 
     solucion.hidden = false; // Muestra el panel común.
 
+    // Protege las operaciones propensas a fallos dentro de un bloque try para capturar excepciones.
     try {
+        // Espera la resolución de la operación asíncrona antes de continuar con la siguiente instrucción.
         await devolverMaterias();
     } catch (error) {
+        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
         materiasHTML.textContent = "No se pudieron consultar las notas: " + error.message;
     } finally {
         cargandoMaterias = false;

@@ -33,6 +33,7 @@ document.getElementById("btnLongTask").addEventListener("click", () => { // Regi
         // Trabajo síncrono bloqueante
     }
     const duracion = (performance.now() - t0).toFixed(2); // Declara e inicializa variable local
+    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
     perfOutput.textContent =
         `Long Task completada en ${duracion} ms (> 50 ms).\n` +
         "Graba en DevTools → Performance para ver el bloque marcado en rojo.";
