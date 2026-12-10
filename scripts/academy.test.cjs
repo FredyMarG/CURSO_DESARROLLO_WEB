@@ -529,3 +529,39 @@ test('Los módulos se referencian por nombre y nivel y Node usa el itinerario co
     assert.match(registry.describeModuleReferences('js','M06–M12'),/Condicionales \(Fundamentos\) a Funciones \(Fundamentos\)/);
     for(const section of Object.values(registry.activitySequences.node)) for(const item of section.items) assert.ok(fs.existsSync(path.join(root,'NODE',item.route)),item.route);
 });
+
+test('CSS Laboratorios: especificidad y modelo de caja cubren los 11 casos y bordes', () => {
+    const { computeSelectorListSpecificity, computeBoxModel } = require('../CSS/Laboratorios/actividad.js');
+
+    // Los 6 casos ya aprobados que deben conservarse.
+    assert.deepEqual(computeSelectorListSpecificity('#id .clase div').items[0].spec, [1, 1, 1]);
+    assert.deepEqual(computeSelectorListSpecificity(':where(#id)').items[0].spec, [0, 0, 0]);
+    assert.deepEqual(computeSelectorListSpecificity(':is(.a,#b)').items[0].spec, [1, 0, 0]);
+    assert.deepEqual(computeSelectorListSpecificity('a::before').items[0].spec, [0, 0, 2]);
+    assert.deepEqual(computeSelectorListSpecificity(':not(.a)').items[0].spec, [0, 1, 0]);
+    assert.deepEqual(computeSelectorListSpecificity('div:has(> .a)').items[0].spec, [0, 1, 1]);
+
+    // Los 5 casos corregidos de la auditoría.
+    assert.deepEqual(computeSelectorListSpecificity(':nth-child(2n of #id)').items[0].spec, [1, 1, 0]);
+    assert.deepEqual(computeSelectorListSpecificity('a:before').items[0].spec, [0, 0, 2]);
+    assert.equal(computeSelectorListSpecificity('div >'), null);
+    const listRes = computeSelectorListSpecificity('#a, div');
+    assert.deepEqual(listRes.items.map(i => i.spec), [[1, 0, 0], [0, 0, 1]]);
+    assert.equal(computeSelectorListSpecificity(':where()'), null);
+
+    // Casos adicionales: nth-last-child of, atributos con comillas, escapes, combinadores inválidos.
+    assert.deepEqual(computeSelectorListSpecificity(':nth-last-child(2n+1 of .activo)').items[0].spec, [0, 2, 0]);
+    assert.deepEqual(computeSelectorListSpecificity('input[data-x="a]b,c"].ok').items[0].spec, [0, 2, 1]);
+    assert.deepEqual(computeSelectorListSpecificity('.btn\\:hover').items[0].spec, [0, 1, 0]);
+    assert.equal(computeSelectorListSpecificity('> div'), null);
+    assert.equal(computeSelectorListSpecificity('div > + p'), null);
+
+    // Modelo de caja: content-box, border-box, padding > width y entradas inválidas.
+    assert.equal(computeBoxModel(240, 20, 'content-box').outerWidth, 280);
+    assert.equal(computeBoxModel(240, 20, 'border-box').outerWidth, 240);
+    assert.equal(computeBoxModel(240, 20, 'border-box').contentWidth, 200);
+    assert.equal(computeBoxModel(100, 60, 'border-box').outerWidth, 120);
+    assert.equal(computeBoxModel(100, 60, 'border-box').contentWidth, 0);
+    assert.equal(computeBoxModel(0, 10, 'border-box').valid, false);
+    assert.equal(computeBoxModel(100, -5, 'border-box').valid, false);
+});
