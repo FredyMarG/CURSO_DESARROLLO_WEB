@@ -60,19 +60,19 @@
         <h2>Ayudas progresivas (14. Mostrar Datos Web)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Valida los campos del formulario de materias pendientes (nombre completo, correo electrónico y materia) antes de permitir el envío.</p>
+            <p>Inspecciona en tiempo real las propiedades del objeto <code>window.location</code> para descomponer la URL actual del navegador en protocolo, dominio/host, ruta interna y dirección completa.</p>
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Usa <code>addEventListener("submit", ...)</code>, <code>event.preventDefault()</code>, validación con expresiones regulares o <code>includes("@")</code> y mensajes de error con <code>textContent</code>.</p>
+            <p>Utiliza <code>window.location</code> (<code>location.protocol</code>, <code>location.hostname</code>, <code>location.pathname</code> y <code>location.href</code>), objetos diccionario con <code>Object.entries()</code> y asignación segura con <code>textContent</code>.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Intercepta el envío del formulario. 2) Verifica longitud del nombre (5–40 caracteres), formato del correo y existencia de la materia. 3) Muestra error específico o confirmación.</p>
+            <p>1) Escucha el clic en <code>#aceptar</code>. 2) Lee <code>location.protocol</code>, <code>location.hostname</code>, <code>location.pathname</code> y <code>location.href</code>. 3) Inserta cada texto en <code>#protocol</code>, <code>#host</code>, <code>#path</code> y <code>#href</code> y muestra <code>#solucion</code>.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con nombre de 2 letras (rechazo), correo sin dominio (rechazo) y datos válidos (confirmación); revisa <code>main.js</code>.</p>
+            <p>Al abrir por servidor local (<code>http://localhost</code>) verás <code>protocol: "http:"</code> y <code>hostname: "localhost"</code>; al abrir por <code>file://</code> verás <code>protocol: "file:"</code> y <code>hostname: ""</code>. Contrasta con <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

@@ -65,19 +65,19 @@
         <h2>Ayudas progresivas (03. Asistencia)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Modela una lista de alumnos con su contador de asistencias durante 30 días para calcular inasistencias acumuladas y detectar reprobación (> 10 % de faltas).</p>
+            <p>Modela una lista de alumnos con su contador de asistencias durante 30 días para calcular inasistencias acumuladas y detectar reprobación cuando superen el 10 % de 30 jornadas (más de 3 faltas).</p>
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Utiliza arreglos bidimensionales <code>[nombre, asistencias]</code>, bucles anidados <code>for</code> / <code>for...in</code> y cálculo de porcentaje <code>30 - asistencias &gt; 18</code> o límite del 10 %.</p>
+            <p>Utiliza arreglos bidimensionales <code>[nombre, asistencias]</code>, bucles anidados <code>for</code> y el cálculo exacto del umbral: <code>ausencias = 30 - asistencias</code> y <code>ausencias &gt; 3</code> (10 % de 30 días).</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Registra la cantidad de alumnos y sus nombres. 2) Itera 30 jornadas incrementando asistencias cuando recibas <code>"P"</code>. 3) Calcula faltas totales y evalúa el umbral del 10 %.</p>
+            <p>1) Registra la cantidad de alumnos y sus nombres. 2) Itera 30 jornadas incrementando asistencias cuando recibas <code>"P"</code> o <code>"p"</code>. 3) Calcula faltas totales y marca REPROBADO si <code>ausencias &gt; 3</code>.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con 30 asistencias (aprobado, 0 faltas) y con 20 asistencias en 30 días (10 faltas, excede el 10 %); verifica el algoritmo en <code>main.js</code>.</p>
+            <p>Casos límite sobre 30 días: <code>30</code> presentes (0 faltas, aprueba), <code>27</code> presentes (3 faltas = 10 % exacto, aprueba) y <code>26</code> presentes (4 faltas &gt; 10 %, REPROBADO); verifica <code>evaluarAsistencia()</code> en <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script>

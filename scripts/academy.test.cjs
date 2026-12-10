@@ -565,3 +565,30 @@ test('CSS Laboratorios: especificidad y modelo de caja cubren los 11 casos y bor
     assert.equal(computeBoxModel(0, 10, 'border-box').valid, false);
     assert.equal(computeBoxModel(100, -5, 'border-box').valid, false);
 });
+
+// Verifica las correcciones funcionales de los ejercicios 02 (Fiesta) y 03 (Asistencia 10 %).
+test('JavaScript Ejercicios 02 y 03: todas las ramas de acceso y límite real del 10 % en 30 días', () => {
+    const { evaluarAsistencia } = require(path.join(root, 'JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/main.js'));
+    assert.equal(evaluarAsistencia(30).reprobado, false);
+    assert.equal(evaluarAsistencia(27).reprobado, false); // 3 faltas = 10 % exacto en 30 días.
+    assert.equal(evaluarAsistencia(27).ausencias, 3);
+    assert.equal(evaluarAsistencia(26).reprobado, true); // 4 faltas > 10 % reprueba.
+    assert.match(evaluarAsistencia(26).estado, /REPROBADO/);
+    assert.equal(evaluarAsistencia(12).reprobado, true);
+
+    const { evaluarEntradaFiesta } = require(path.join(root, 'JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/main.js'));
+    assert.equal(evaluarEntradaFiesta(17, 2.5, false).permitido, false);
+    assert.equal(evaluarEntradaFiesta(20, 0.2, false).permitido, false);
+    assert.equal(evaluarEntradaFiesta(20, 1.5, false).gratis, false);
+    assert.equal(evaluarEntradaFiesta(20, 1.5, false).permitido, true);
+    const primero = evaluarEntradaFiesta(20, 2.5, false);
+    assert.equal(primero.permitido, true);
+    assert.equal(primero.gratis, true);
+    assert.equal(primero.nuevoFree, true);
+    const segundo = evaluarEntradaFiesta(22, 3.0, primero.nuevoFree);
+    assert.equal(segundo.permitido, true);
+    assert.equal(segundo.gratis, false);
+    assert.match(segundo.mensaje, /pase gratuito ya fue otorgado/i);
+    assert.equal(evaluarEntradaFiesta(22, 8.0, true).permitido, false);
+    assert.equal(evaluarEntradaFiesta(Number.NaN, 2.0, false).permitido, false);
+});

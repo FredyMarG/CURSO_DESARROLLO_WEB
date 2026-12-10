@@ -79,19 +79,19 @@
         <h2>Ayudas progresivas (17. Promedio de Notas Corrección)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Calcula la nota final del estudiante validando que ambas calificaciones estén en el rango permitido (0–10) y manejando excepciones explícitas.</p>
+            <p>Calcula el promedio aritmético de <strong>tres notas</strong> (dos calificaciones previas simuladas <code>nota1</code> y <code>nota2</code> más la tercera nota ingresada por el usuario) validando que la entrada esté entre 0 y 10.</p>
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Combina bloques <code>try / catch</code>, lanzamiento de errores con <code>throw</code>, <code>isNaN()</code> y actualización segura del resultado.</p>
+            <p>Combina bloques <code>try / catch</code>, lanzamiento de errores con <code>throw new Error(...)</code>, validación <code>Number.isNaN()</code>, la fórmula <code>(nota1 + nota2 + nota3) / 3</code> y <code>Math.round()</code> para el mensaje cualitativo.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Valida las dos notas ingresadas. 2) Si alguna está fuera de rango o no es numérica, lanza un error y captúralo en <code>catch</code>. 3) Calcula el promedio y determina si aprueba (&ge; 7).</p>
+            <p>1) Convierte la tercera nota ingresada y valida que sea numérica en <code>[0, 10]</code>. 2) Si es inválida, lanza un error y captúralo en <code>catch</code>. 3) Suma las tres notas, divide entre 3 y verifica si aprueba (&ge; 7).</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con notas <code>8</code> y <code>9</code> (promedio 8.5, aprueba), <code>5</code> y <code>6</code> (reprueba) y <code>"abc"</code> (error capturado sin romper la UI); revisa <code>main.js</code>.</p>
+            <p>Con <code>nota1 = 8</code>, <code>nota2 = 9</code> y tercera nota <code>7</code> el promedio es <code>8.00</code> (aprueba); con tercera nota <code>4</code> y previas bajas (&lt; 7) reprueba; con <code>""</code> o <code>12</code> el <code>catch</code> muestra el error sin romper la interfaz; revisa <code>main.js</code>.</p>
         </details>
     </section>
     <script src="main.js"></script> <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->

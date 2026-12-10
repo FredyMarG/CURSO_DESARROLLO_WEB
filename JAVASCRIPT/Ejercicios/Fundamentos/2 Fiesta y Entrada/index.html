@@ -45,7 +45,7 @@
             <li id="hora"></li>
         </ul>
         <div class="result">
-            <p id="msg">Comprate el x helado</p>
+            <p id="msg">Presiona Solución para validar el ingreso.</p>
         </div>
     </div>
     
@@ -65,7 +65,7 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con edad 17 (rechazo), edad 20 a la 1:00 (paga entrada) y edad 22 a las 2:30 (primer pase gratis); revisa la implementación en <code>main.js</code>.</p>
+            <p>Prueba todas las ramas en <code>main.js</code>: edad 17 (rechazo por menor), edad 20 a las 0.2 (muy temprano), 1.5 (paga entrada), 2.5 con <code>free === false</code> (primer pase gratis y cambia <code>free</code> a <code>true</code>), 3.0 con <code>free === true</code> (paga entrada porque el pase ya fue usado) y 8.0 (fuera de horario).</p>
         </details>
     </section>
     <script src="main.js"></script>
