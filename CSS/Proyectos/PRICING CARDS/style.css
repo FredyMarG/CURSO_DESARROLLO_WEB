@@ -91,10 +91,18 @@
 }
 
 /* Resalta la opción activa Mensual vs Anual */
-.opt-month { color: var(--css); }
-.opt-annual { color: var(--muted); }
-.billing-switch:has(.billing-input:checked) .opt-month { color: var(--muted); }
-.billing-switch:has(.billing-input:checked) .opt-annual { color: #fb923c; }
+.opt-month {
+  color: var(--css); /* Define el color del texto y se hereda cuando corresponde. */
+}
+.opt-annual {
+  color: var(--muted); /* Define el color del texto y se hereda cuando corresponde. */
+}
+.billing-switch:has(.billing-input:checked) .opt-month {
+  color: var(--muted); /* Define el color del texto y se hereda cuando corresponde. */
+}
+.billing-switch:has(.billing-input:checked) .opt-annual {
+  color: #fb923c; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
 /* Rejilla responsiva de las 3 tarjetas de precios */
 .plans-grid {
@@ -191,8 +199,12 @@
 }
 
 /* Cuando el checkbox anual está marcado dentro de .pricing-wrap, alterna precios sin JS */
-.pricing-wrap:has(#billing-annual:checked) .price-month { display: none; }
-.pricing-wrap:has(#billing-annual:checked) .price-year { display: inline; }
+.pricing-wrap:has(#billing-annual:checked) .price-month {
+  display: none; /* Retira la caja del layout y normalmente del árbol de accesibilidad. */
+}
+.pricing-wrap:has(#billing-annual:checked) .price-year {
+  display: inline; /* Define el tipo de caja que participa en el flujo. */
+}
 
 /* Lista de características incluidas */
 .plan-list {
