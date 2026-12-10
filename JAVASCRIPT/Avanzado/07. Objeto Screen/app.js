@@ -1,29 +1,6 @@
 /** Simulador educativo: el motor común gestiona la navegación y evaluación. */
 (function () {
     'use strict';
-    const SoundFX = {
-        ctx: null,
-        beep(f1, f2, dur) {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            const AudioCtx = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-            if (!AudioCtx) return; // Evalúa condición lógica
-            if (!this.ctx) this.ctx = new AudioCtx(); // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f1, now);
-            osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + dur);
-        }
-    };
     // LABORATORIO EN VIVO DE window.screen
     // =========================================================================
     const mTotal = document.getElementById('mTotal'); // Declara e inicializa variable local
@@ -68,12 +45,10 @@
 
     document.getElementById('btnRefreshScreen')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
         actualizarMetricasScreen();
-        SoundFX.beep(520, 680, 0.09);
     });
 
     document.getElementById('btnCopyScreen')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
         navigator.clipboard?.writeText(JSON.stringify(ultimoReporte, null, 2));
-        SoundFX.beep(600, 760, 0.08);
     });
 
     window.addEventListener('resize', actualizarMetricasScreen);

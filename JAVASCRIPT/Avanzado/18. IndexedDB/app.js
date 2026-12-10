@@ -23,8 +23,6 @@
         // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
         // Estado del sintetizador de audio para efectos sonoros
-        soundEnabled: true,
-        // Estado del modal de vista general de diapositivas
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de IndexedDB
@@ -46,103 +44,6 @@
        2. MÓDULO DE AUDIO: SINTETIZADOR WEB AUDIO API
        ========================================================================== */
     // Generador de efectos de sonido procedurales sin dependencias de archivos externos
-    const SoundFX = {
-        // Contexto de audio Web Audio API
-        ctx: null,
-
-        // Método para inicializar el contexto de audio con la primera interacción del usuario
-        init() {
-            // Si el contexto aún no existe y el navegador soporta AudioContext
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-                // Creamos una nueva instancia del contexto de audio
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                // Instanciamos el contexto
-                this.ctx = new AudioCtx();
-            }
-        },
-
-        // Sonido suave de transición al cambiar de diapositiva
-        slide() {
-            // Si el sonido está desactivado o no hay soporte, salimos
-            if (!window.AcademySlides.isSoundEnabled()) return;
-            // Inicializamos contexto si es necesario
-            this.init();
-            // Validamos que el contexto exista
-            if (!this.ctx) return;
-
-            // Reanudamos contexto si el navegador lo suspendió por políticas de autoplay
-            if (this.ctx.state === 'suspended') {
-                this.ctx.resume();
-            }
-
-            // Creamos un oscilador de audio
-            const osc = this.ctx.createOscillator();
-            // Creamos un nodo de ganancia para controlar el volumen
-            const gain = this.ctx.createGain();
-
-            // Configuramos onda senoidal suave
-            osc.type = 'sine';
-            // Frecuencia inicial en 420 Hz
-            osc.frequency.setValueAtTime(420, this.ctx.currentTime);
-            // Glissando descendente hasta 280 Hz en 0.12 segundos
-            osc.frequency.exponentialRampToValueAtTime(280, this.ctx.currentTime + 0.12);
-
-            // Volumen inicial suave al 6%
-            gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
-            // Desvanecimiento a silencio en 0.12 segundos
-            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
-
-            // Conectamos el oscilador al nodo de ganancia
-            osc.connect(gain);
-            // Conectamos la ganancia a los altavoces
-            gain.connect(this.ctx.destination);
-
-            // Iniciamos el sonido en el tiempo actual
-            osc.start();
-            // Detenemos el oscilador tras 0.13 segundos
-            osc.stop(this.ctx.currentTime + 0.13);
-        },
-
-        // Sonido de éxito en operaciones de base de datos
-        success() {
-            // Verificamos si los efectos están habilitados
-            if (!window.AcademySlides.isSoundEnabled()) return;
-            // Inicializamos
-            this.init();
-            // Salimos si no hay contexto
-            if (!this.ctx) return;
-
-            // Reanudamos contexto si está suspendido
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos oscilador
-            const osc = this.ctx.createOscillator();
-            // Creamos ganancia
-            const gain = this.ctx.createGain();
-
-            // Onda triangular con cuerpo
-            osc.type = 'triangle';
-            // Frecuencia en tono armónico de 523.25 Hz (Do5)
-            osc.frequency.setValueAtTime(523.25, this.ctx.currentTime);
-            // Ascenso armónico a 659.25 Hz (Mi5)
-            osc.frequency.exponentialRampToValueAtTime(659.25, this.ctx.currentTime + 0.16);
-
-            // Volumen al 7%
-            gain.gain.setValueAtTime(0.07, this.ctx.currentTime);
-            // Desvanecimiento
-            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.16);
-
-            // Conectamos
-            osc.connect(gain);
-            // Salida a altavoces
-            gain.connect(this.ctx.destination);
-
-            // Iniciamos
-            osc.start();
-            // Detenemos
-            osc.stop(this.ctx.currentTime + 0.17);
-        }
-    };
 
     /* ==========================================================================
        3. NAVEGACIÓN Y CONTROLADOR DE DIAPOSITIVAS
@@ -317,7 +218,6 @@
             const req = store.delete(key);
 
             req.onsuccess = () => {
-                SoundFX.success();
                 this.log(`🗑️ [deleteObjeto] Registro con clave #${key} eliminado.`);
                 this.refrescarTabla();
             };
@@ -349,7 +249,6 @@
 
                     const nuevo = { nombre, rol: rol || 'Desarrollador', nivel: nivel || 'Master' };
                     this.insertarRegistroDirecto(nuevo, (keyGenerada) => {
-                        SoundFX.success();
                         this.log(`🟢 [addObjeto] Registro agregado con clave autoincremental: #${keyGenerada}`);
                         if (inputNombre) inputNombre.value = '';
                         if (inputRol) inputRol.value = '';

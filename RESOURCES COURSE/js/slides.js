@@ -10,7 +10,7 @@
 /**
  * ============================================================================
  * MOTOR DE PRESENTACIONES INTERACTIVAS
- * Controla navegación de diapositivas, modo guía, índice rápido, sonido,
+ * Controla navegación de diapositivas, modo guía, índice rápido,
  * laboratorio en vivo, saltos rápidos, quiz interactivo y copia de código.
  * Documentación pedagógica LÍNEA POR LÍNEA en español.
  * ============================================================================
@@ -28,14 +28,6 @@
     let currentSlide = 1;
     // Modo de visualización activo: 'slides' (diapositivas) o 'guide' (documento continuo)
     let viewMode = 'slides';
-    // Bandera booleana que indica si los efectos de audio están activados
-    const soundPreferenceKey = 'academy_slide_sound_enabled'; // Comparte la preferencia entre tecnologías.
-    let soundEnabled = true; // Conserva el comportamiento aprobado si no existe una preferencia.
-    try {
-        soundEnabled = window.localStorage.getItem(soundPreferenceKey) !== 'false'; // Recupera la elección del estudiante.
-    } catch {
-        // El modo privado o file:// puede impedir el almacenamiento; la interfaz sigue funcionando.
-    }
 
     // Monta los botones compartidos antes de resolver sus IDs y registrar eventos.
     // El marcador es optativo: las páginas antiguas conservan sus controles estáticos.
@@ -44,7 +36,6 @@
         // HTML constante del repositorio: no incorpora entradas externas ni del estudiante.
         sharedActions.insertAdjacentHTML('afterend', `<button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
             <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
-            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
             <button class="nav-btn" id="btnOverview">▦</button>
             <button class="nav-btn" id="btnFullscreen">⛶</button>`); // Inserta los controles con sus IDs históricos.
         sharedActions.remove(); // Retira el marcador para evitar montajes repetidos.
@@ -97,53 +88,8 @@
     const overviewGrid = document.getElementById('overviewGrid');
     // Botón superior para activar o salir de pantalla completa
     const btnFullscreen = document.getElementById('btnFullscreen');
-    // Botón superior para activar o silenciar los sonidos
-    const btnToggleSound = document.getElementById('btnToggleSound');
-    // Icono del altavoz dentro del botón de sonido
-    const soundIcon = document.getElementById('soundIcon');
     // Botón superior de acceso directo a la diapositiva del Laboratorio
     const btnGoLab = document.getElementById('btnGoLab');
-
-    // --- Sintetizador ligero de sonido usando Web Audio API ---
-    const SoundFX = {
-        // Contexto de audio reutilizable (se crea bajo demanda tras interacción del usuario)
-        ctx: null,
-        // Genera un tono breve que cambia suavemente de freqStart a freqEnd en dur segundos
-        beep(freqStart, freqEnd, dur) {
-            // Si el usuario silenció el audio, no produce sonido
-            if (!soundEnabled) return;
-            // Obtiene el constructor compatible de AudioContext
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            // Si el navegador no soporta Web Audio API, sale sin error
-            if (!AudioCtx) return;
-            // Inicializa el contexto de audio la primera vez
-            if (!this.ctx) this.ctx = new AudioCtx();
-            // Reanuda el contexto si el navegador lo pausó por política de autoplay
-            if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); // Un bloqueo de audio no impide continuar la actividad.
-
-            // Crea el oscilador (generador de onda) y el nodo de ganancia (volumen)
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            // Obtiene el instante exacto del reloj interno de audio
-            const now = this.ctx.currentTime;
-            // Selecciona onda senoidal suave
-            osc.type = 'sine';
-            // Fija la frecuencia inicial
-            osc.frequency.setValueAtTime(freqStart, now);
-            // Desliza exponencialmente la frecuencia hacia freqEnd
-            osc.frequency.exponentialRampToValueAtTime(freqEnd, now + dur);
-            // Volumen bajo (0.05) para no resultar molesto
-            gain.gain.setValueAtTime(0.05, now);
-            // Atenúa el volumen hasta casi cero para evitar chasquidos al detenerse
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            // Conecta oscilador -> ganancia -> altavoces del dispositivo
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            // Inicia y programa la parada automática del oscilador
-            osc.start(now);
-            osc.stop(now + dur);
-        }
-    };
 
     // --- Navegación principal entre diapositivas ---
     function goToSlide(n) {
@@ -224,8 +170,6 @@
     window.AcademySlides = {
         // Los simuladores pueden saltar a su diapositiva sin duplicar la navegación.
         goToSlide,
-        // Comparte la elección de sonido con los simuladores del curso.
-        isSoundEnabled: () => soundEnabled,
         recordReading(complete = false) {
             const patch = { readingVisited: true }; // Registra lectura al cambiar de diapositiva.
             if (complete) patch.readingCompleted = true; // Una acción explícita acredita que se terminó de leer.
@@ -263,7 +207,6 @@
         // Cambia icono y texto del botón para reflejar el siguiente modo disponible
         if (modeIcon) modeIcon.textContent = viewMode === 'slides' ? '📑' : '🎞️';
         if (modeText) modeText.textContent = viewMode === 'slides' ? 'Modo Guía' : 'Diapositivas';
-        SoundFX.beep(480, 360, 0.1);
     }
 
     // --- Asignación de eventos a los botones de la interfaz ---
@@ -280,29 +223,6 @@
         // Cierra el modal si se hace clic en el fondo oscuro fuera de las tarjetas
         overviewModal.addEventListener('click', (e) => {
             if (e.target === overviewModal) overviewModal.classList.remove('open');
-        });
-    }
-    if (btnToggleSound && soundIcon) {
-        function renderSoundPreference() {
-            soundIcon.textContent = soundEnabled ? '🔊' : '🔇'; // Representa la preferencia real.
-            btnToggleSound.setAttribute('aria-label', 'Sonidos de la presentación'); // Proporciona nombre accesible estable.
-            btnToggleSound.setAttribute('aria-pressed', String(soundEnabled)); // Comunica el estado a tecnologías de asistencia.
-            btnToggleSound.title = soundEnabled ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido'; // Explica la acción siguiente.
-        }
-        renderSoundPreference(); // Sincroniza el botón al abrir cualquier módulo.
-        btnToggleSound.addEventListener('click', () => {
-            soundEnabled = !soundEnabled; // Alterna únicamente efectos de la academia.
-            try {
-                window.localStorage.setItem(soundPreferenceKey, String(soundEnabled)); // Conserva la elección entre páginas.
-            } catch {
-                // Permite usar el control aunque el navegador no permita persistencia.
-            }
-            renderSoundPreference(); // Actualiza icono, etiqueta y estado accesible.
-        });
-        window.addEventListener('storage', event => {
-            if (event.key !== soundPreferenceKey && event.key !== null) return; // Ignora datos ajenos.
-            soundEnabled = event.newValue !== 'false'; // Sincroniza las pestañas del mismo origen.
-            renderSoundPreference(); // Evita estados contradictorios.
         });
     }
     if (btnFullscreen) {
@@ -391,7 +311,6 @@
 
             bar.querySelector('.lab-run-btn').addEventListener('click', () => {
                 updatePreview();
-                SoundFX.beep(520, 680, 0.1);
                 if (runStatusEl) {
                     runStatusEl.textContent = `✓ Ejecutado (${new Date().toLocaleTimeString()})`;
                 }
@@ -401,7 +320,6 @@
                 const activePreset = document.querySelector('.preset-btn.active[data-code]');
                 labEditor.value = activePreset ? activePreset.dataset.code : initialCode;
                 updatePreview();
-                SoundFX.beep(420, 520, 0.08);
                 if (runStatusEl) {
                     runStatusEl.textContent = '↻ Código restaurado y ejecutado';
                 }
@@ -413,7 +331,6 @@
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                 e.preventDefault();
                 updatePreview();
-                SoundFX.beep(520, 680, 0.1);
                 if (runStatusEl) {
                     runStatusEl.textContent = `✓ Ejecutado (${new Date().toLocaleTimeString()})`;
                 }
@@ -429,7 +346,6 @@
                 btn.classList.add('active');
                 labEditor.value = btn.dataset.code;
                 updatePreview();
-                SoundFX.beep(520, 620, 0.08);
             });
         });
         // Una vista previa aislada abre su propio documento cuando el estudiante llega al laboratorio.
@@ -463,7 +379,6 @@
                         goToSlide(labIdx + 1);
                     }
                 }
-                SoundFX.beep(540, 700, 0.12);
             });
         });
     }
@@ -531,7 +446,6 @@
                             feedback.textContent = `✅ ${explainOk}`; // Actualiza contenido en el DOM
                             feedback.className = 'quiz-feedback show ok';
                         }
-                        SoundFX.beep(520, 740, 0.14);
                     } else {
                         // Marca la opción elegida como errónea y muestra explicación
                         opt.classList.add('is-wrong');
@@ -539,7 +453,6 @@
                             feedback.textContent = `❌ ${explainErr}`; // Actualiza contenido en el DOM
                             feedback.className = 'quiz-feedback show err';
                         }
-                        SoundFX.beep(240, 170, 0.16);
                     }
                     updateScore();
                     // Al completar todas las preguntas guarda el resultado en localStorage
@@ -570,7 +483,6 @@
                     }
                 });
                 updateScore();
-                SoundFX.beep(420, 520, 0.1);
             });
         }
 
@@ -596,7 +508,6 @@
         btn.addEventListener('click', () => {
             navigator.clipboard?.writeText(pre.textContent || ''); // Actualiza contenido en el DOM
             btn.textContent = '¡Copiado!'; // Actualiza contenido en el DOM
-            SoundFX.beep(600, 760, 0.08);
             // Restaura el texto original después de 1.4 segundos
             setTimeout(() => { btn.textContent = 'Copiar'; }, 1400); // Actualiza contenido en el DOM
         });

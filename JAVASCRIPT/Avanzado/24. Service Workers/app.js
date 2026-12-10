@@ -18,90 +18,12 @@
         currentSlide: 1,
         totalSlides: 12,
         viewMode: 'slides',
-        soundEnabled: true,
         overviewOpen: false
     };
 
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    const SoundFX = {
-        ctx: null,
-
-        init() {
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        slide() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(320, now);
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-        },
-
-        click() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'triangle';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(600, now);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.04);
-        },
-
-        success() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(560, now);
-            osc.frequency.exponentialRampToValueAtTime(860, now + 0.14);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.16);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -144,7 +66,6 @@
         bindNativeMessages() {
             if (!this.useNative) return; // Evalúa condición lógica
             navigator.serviceWorker.addEventListener('message', (e) => { // Registra escuchador de evento en el DOM
-                SoundFX.success();
                 this.log(`📥 [Mensaje del SW]: ${JSON.stringify(e.data)}`);
             });
         },
@@ -157,8 +78,6 @@
             // 1. Registrar / Simular ciclo de vida
             if (this.btnRegister) { // Evalúa condición lógica
                 this.btnRegister.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
-
                     if (this.useNative) { // Evalúa condición lógica
                         try { // Inicia bloque protegido contra errores
                             const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' }); // Declara e inicializa variable local
@@ -168,7 +87,6 @@
                             this.markStep(this.stepActivate);
                             if (this.banner) this.banner.className = 'sw-status-banner is-active'; // Evalúa condición lógica
                             if (this.stateText) this.stateText.textContent = `Activo (scope: ${reg.scope})`; // Evalúa condición lógica
-                            SoundFX.success();
                             this.log(`🚀 [register] Service Worker real registrado en scope: ${reg.scope}`);
                         } catch (err) {
                             this.log(`❌ Error al registrar SW: ${err.message}`);
@@ -185,7 +103,6 @@
                             this.markStep(this.stepActivate);
                             if (this.banner) this.banner.className = 'sw-status-banner is-active'; // Evalúa condición lógica
                             if (this.stateText) this.stateText.textContent = 'activated (controlando pestaña)'; // Evalúa condición lógica
-                            SoundFX.success();
                             this.log('3️⃣ [activate] Cachés antiguas limpiadas. clients.claim() ejecutado.');
                         }, 550);
                     }
@@ -195,12 +112,10 @@
             // 2. Enviar postMessage() al Service Worker
             if (this.btnMessage) { // Evalúa condición lógica
                 this.btnMessage.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.useNative && navigator.serviceWorker.controller) { // Evalúa condición lógica
                         navigator.serviceWorker.controller.postMessage({ tipo: 'OBTENER_VERSION' });
                         this.log('📤 [Página -> SW] postMessage({ tipo: "OBTENER_VERSION" }) enviado.');
                     } else if (this.isRegistered) {
-                        SoundFX.success();
                         this.log('📤 [Página -> SW] postMessage({ tipo: "OBTENER_VERSION" })');
                         this.log('📥 [SW -> Página] { version: "sw-master-level-v1", estado: "Activo y listo" }');
                     } else {
@@ -212,13 +127,11 @@
             // 3. Simular interceptación de red (evento fetch)
             if (this.btnFetch) { // Evalúa condición lógica
                 this.btnFetch.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (!this.isRegistered) { // Evalúa condición lógica
                         this.log('⚠️ Registra el Service Worker primero para activar el interceptor fetch.');
                         return; // Retorna el resultado de la función
                     }
                     this.markStep(this.stepFetch);
-                    SoundFX.success();
                     this.log('🌐 [Evento fetch] Interceptado GET /index.html -> event.respondWith(caches.match) ⚡ Servido desde Caché.');
                 });
             }
@@ -226,7 +139,6 @@
             // 4. Limpiar terminal
             if (this.btnClear) { // Evalúa condición lógica
                 this.btnClear.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.terminal) { // Evalúa condición lógica
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal limpiado.');

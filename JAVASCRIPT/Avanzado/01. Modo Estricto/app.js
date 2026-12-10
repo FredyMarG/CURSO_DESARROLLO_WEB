@@ -17,91 +17,10 @@ const AppState = {
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     // Booleano: true si los efectos de sonido sintetizados están activos
-    soundEnabled: true,
-    // Almacena la instancia de AudioContext para la síntesis de sonido en el navegador
-    audioCtx: null
 };
 
 // --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
 // Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
-class SoundEffects { // Define clase
-    // Inicializa el contexto de audio únicamente cuando el usuario interactúa (requerido por políticas de navegadores)
-    static init() {
-        // Verifica si el contexto aún no ha sido creado y si el navegador soporta AudioContext
-        if (!AppState.audioCtx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-            // Instancia un nuevo contexto de audio
-            AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    }
-
-    // Reproduce un tono acústico con una frecuencia, tipo de onda, duración y ganancia determinadas
-    static playTone(freq = 440, type = 'sine', duration = 0.08, gainVal = 0.05) {
-        // Si el sonido está silenciado por el usuario, salimos de inmediato
-        if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-
-        try { // Inicia bloque protegido contra errores
-            // Aseguramos que el AudioContext esté inicializado
-            this.init();
-            // Si el navegador no permite audio o falló, cancelamos
-            if (!AppState.audioCtx) return; // Evalúa condición lógica
-
-            // Si el contexto fue suspendido por inactividad, lo reanudamos
-            if (AppState.audioCtx.state === 'suspended') { // Evalúa condición lógica
-                AppState.audioCtx.resume();
-            }
-
-            // Creamos un nodo oscilador para emitir la onda de sonido
-            const osc = AppState.audioCtx.createOscillator(); // Declara e inicializa variable local
-            // Creamos un nodo de ganancia para controlar el volumen del sonido
-            const gain = AppState.audioCtx.createGain(); // Declara e inicializa variable local
-
-            // Asignamos el tipo de onda ('sine', 'triangle', 'sawtooth', 'square')
-            osc.type = type;
-            // Fijamos la frecuencia en hercios en el tiempo actual del contexto
-            osc.frequency.setValueAtTime(freq, AppState.audioCtx.currentTime);
-
-            // Fijamos el volumen inicial en el tiempo actual
-            gain.gain.setValueAtTime(gainVal, AppState.audioCtx.currentTime);
-            // Realizamos un desvanecimiento exponencial (fade out) hacia cero para evitar chasquidos de audio
-            gain.gain.exponentialRampToValueAtTime(0.0001, AppState.audioCtx.currentTime + duration);
-
-            // Conectamos el oscilador a la ganancia de volumen
-            osc.connect(gain);
-            // Conectamos la ganancia a la salida de audio (altavoces del usuario)
-            gain.connect(AppState.audioCtx.destination);
-
-            // Iniciamos la oscilación sonora inmediatamente
-            osc.start();
-            // Detenemos la oscilación al completarse la duración especificada
-            osc.stop(AppState.audioCtx.currentTime + duration);
-        } catch (e) {
-            // Manejo silencioso en caso de bloqueo de políticas de autoplay
-        }
-    }
-
-    // Sonido sutil de clic de interfaz (onda triangular de 600Hz y 40ms)
-    static click() {
-        this.playTone(600, 'triangle', 0.04, 0.03);
-    }
-
-    // Acorde arpegiado ascendente de éxito (Do5 -> Mi5 -> Sol5)
-    static success() {
-        this.playTone(523.25, 'sine', 0.1, 0.05); // C5
-        setTimeout(() => this.playTone(659.25, 'sine', 0.12, 0.05), 80); // E5
-        setTimeout(() => this.playTone(783.99, 'sine', 0.18, 0.06), 160); // G5
-    }
-
-    // Sonido suave de cambio de diapositiva o transición
-    static transition() {
-        this.playTone(320, 'sine', 0.06, 0.03);
-        setTimeout(() => this.playTone(480, 'sine', 0.08, 0.03), 40);
-    }
-
-    // Tono grave de alerta o advertencia (onda diente de sierra de 280 Hz)
-    static alert() {
-        this.playTone(280, 'sawtooth', 0.15, 0.04);
-    }
-}
 
 // --- MÓDULO DE TOAST NOTIFICATIONS (Alertas flotantes) ---
 // Muestra una notificación temporal en la esquina inferior con un mensaje y un icono
@@ -140,8 +59,6 @@ function initSlide2Demo() { // Define función reutilizable
     if (!btnTest || !consoleOut) return; // Evalúa condición lógica
 
     btnTest.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-        SoundEffects.click();
-
         let resultado = ""; // Declara e inicializa variable local
         try { // Inicia bloque protegido contra errores
             // Evaluamos una función en modo estricto que intenta asignar sin declarar
@@ -164,7 +81,6 @@ function initSlide2Demo() { // Define función reutilizable
             status.textContent = "✔ ReferenceError capturado con éxito"; // Actualiza contenido en el DOM
             status.style.color = "#34d399";
         }
-        SoundEffects.success();
     });
 
     document.querySelectorAll(".btn-copy-code").forEach((btn) => {
@@ -174,7 +90,6 @@ function initSlide2Demo() { // Define función reutilizable
             if (codeEl) { // Evalúa condición lógica
                 navigator.clipboard.writeText(codeEl.innerText).then(() => {
                     btn.textContent = "¡Copiado!"; // Actualiza contenido en el DOM
-                    SoundEffects.success();
                     showToast("Código copiado al portapapeles", "📋");
                     setTimeout(() => { btn.textContent = "Copiar"; }, 2000); // Actualiza contenido en el DOM
                 });
@@ -207,7 +122,6 @@ function initSlide3Demo() { // Define función reutilizable
             El cuerpo de las clases de JavaScript siempre se ejecuta bajo <code>"use strict"</code> por especificación oficial de ECMAScript.<br>
             <code>this sin vincular: <strong>undefined</strong></code> (Es estricto: <strong>${esStrict}</strong>).
         `;
-        SoundEffects.success();
     });
 }
 
@@ -255,7 +169,6 @@ class SilentErrorsSimulator { // Define clase
     static bindEvents() {
         this.propButtons.forEach((btn) => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 this.propButtons.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 this.currentCase = btn.getAttribute("data-error-case");
@@ -265,7 +178,6 @@ class SilentErrorsSimulator { // Define clase
 
         if (this.btnCompare) { // Evalúa condición lógica
             this.btnCompare.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 this.updateView(true);
                 showToast("Comparación Sloppy vs Strict ejecutada", "⚡");
             });
@@ -295,7 +207,6 @@ function initSlide5Optimization() { // Define función reutilizable
 
     tabs.forEach((tab) => {
         tab.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-            SoundEffects.click();
             const perfId = tab.getAttribute("data-perf"); // Declara e inicializa variable local
 
             tabs.forEach((t) => t.classList.remove("active"));
@@ -325,7 +236,6 @@ function initSlide5Optimization() { // Define función reutilizable
                 En Modo Estricto, eval() no contamina las variables locales circundantes.<br>
                 <small style="color:#94a3b8">El motor V8 puede optimizar en memoria sin miedo a alteraciones dinámicas.</small>
             `;
-            SoundEffects.success();
         });
     }
 
@@ -349,7 +259,6 @@ function initSlide5Optimization() { // Define función reutilizable
                 <code>arguments[0]</code> original: <strong style="color:#34d399">${res.argCero}</strong><br>
                 <span style="color:#94a3b8">¡Son totalmente independientes! No se gasta memoria ni ciclos de reloj sincronizándolos en caliente.</span>
             `;
-            SoundEffects.success();
         });
     }
 
@@ -371,7 +280,6 @@ function initSlide5Optimization() { // Define función reutilizable
                 <code>${errorMsg}</code><br>
                 <small style="color:#94a3b8">Al eliminar 'with', el compilador sabe con certeza a qué objeto pertenece cada variable antes de ejecutar.</small>
             `;
-            SoundEffects.alert();
         });
     }
 }
@@ -399,13 +307,11 @@ function initSlide6ReservedWords() { // Define función reutilizable
                 <em>SyntaxError: Unexpected strict mode reserved word '${cleanWord}'</em><br>
                 <small style="color:#94a3b8">Protegida por ECMAScript para garantizar compatibilidad con ES6+ y TypeScript.</small>
             `;
-            SoundEffects.alert();
         } else {
             resultBox.innerHTML = `
                 <strong style="color:#34d399;">✅ IDENTIFICADOR VÁLIDO</strong><br>
                 <code>let ${cleanWord} = 10;</code> es una variable legal y permitida en Modo Estricto.
             `;
-            SoundEffects.success();
         }
     };
 
@@ -464,7 +370,6 @@ class LegalEditorSimulator { // Define clase
     static bindEvents() {
         this.buttons.forEach((btn) => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 this.buttons.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 const action = btn.getAttribute("data-action"); // Declara e inicializa variable local
@@ -483,7 +388,6 @@ class LegalEditorSimulator { // Define clase
         if (this.bannerText) this.bannerText.textContent = item.banner; // Evalúa condición lógica
         if (this.bannerIcon) this.bannerIcon.textContent = item.icon; // Evalúa condición lógica
 
-        SoundEffects.transition();
     }
 }
 
@@ -614,14 +518,12 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
         }
         if (this.btnReset) { // Evalúa condición lógica
             this.btnReset.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 this.loadPreset(this.presetSelect.value);
                 showToast("Código restaurado", "↺");
             });
         }
         if (this.presetSelect) { // Evalúa condición lógica
             this.presetSelect.addEventListener("change", (e) => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 this.loadPreset(e.target.value);
             });
         }
@@ -643,7 +545,6 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
                     <span class="log-time">[Consola limpia]</span> Lista para nuevas ejecuciones...
                 </div>
             `;
-            SoundEffects.click();
         }
     }
 
@@ -662,8 +563,6 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
     static runCode() {
         if (!this.editor) return; // Evalúa condición lógica
         const userCode = this.editor.value; // Declara e inicializa variable local
-        SoundEffects.click();
-
         this.appendLog("--- Ejecutando snippet ---", "info");
 
         try { // Inicia bloque protegido contra errores
@@ -690,10 +589,8 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
             const runner = new Function("console", userCode); // Declara e inicializa variable local
             runner(customConsole);
 
-            SoundEffects.success();
             this.appendLog("✔ Ejecución completada.", "success");
         } catch (err) {
-            SoundEffects.alert();
             this.appendLog(`❌ Excepción: ${err.name} - ${err.message}`, "error");
         }
     }
@@ -703,7 +600,6 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
 function initSlide10Exercises() { // Define función reutilizable
     document.querySelectorAll(".btn-ex-solution").forEach((btn) => {
         btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-            SoundEffects.click();
             const targetId = btn.getAttribute("data-sol"); // Declara e inicializa variable local
             const solBox = document.getElementById(targetId); // Declara e inicializa variable local
             if (solBox) { // Evalúa condición lógica
@@ -717,7 +613,6 @@ function initSlide10Exercises() { // Define función reutilizable
     document.querySelectorAll("[data-load-preset]").forEach((btn) => {
         btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
             const presetKey = btn.getAttribute("data-load-preset"); // Declara e inicializa variable local
-            SoundEffects.click();
             PlaygroundManager.loadPreset(presetKey);
             PresentationController.goToSlide(9); // Slide 9: Playground
             showToast("Reto cargado en el Playground. ¡Presiona Ejecutar!", "🚀");
@@ -750,7 +645,6 @@ Coloca siempre \`"use strict";\` en la **primera línea** absoluta de tu archivo
 
         btnCopyCheat.addEventListener("click", () => { // Registra escuchador de evento en el DOM
             navigator.clipboard.writeText(cheatSheetMarkdown).then(() => {
-                SoundEffects.success();
                 showToast("¡Chuleta en Markdown copiada al portapapeles!", "📋");
             });
         });

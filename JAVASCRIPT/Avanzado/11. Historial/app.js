@@ -16,9 +16,6 @@
         currentSlide: 1,
         totalSlides: 11,
         viewMode: 'slides', // 'slides' | 'guide'
-        soundEnabled: true,
-
-        // 1.1 Simulador del Navegador Básico (Slide 2)
         mockHistory: {
             stack: [
                 { url: 'curso.dev/inicio', state: { page: 'inicio' }, title: 'Página Inicial' },
@@ -64,68 +61,8 @@
     /* ==========================================================================
        2. MOTOR DE SONIDO SINTETIZADO (Web Audio API)
        ========================================================================== */
-    class SoundEngine { // Define clase
-        constructor() {
-            this.ctx = null;
-        }
 
-        init() {
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-                const AudioCtx = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-                this.ctx = new AudioCtx();
-            }
-            if (this.ctx && this.ctx.state === 'suspended') { // Evalúa condición lógica
-                this.ctx.resume();
-            }
-        }
-
-        playTone(freq, type = 'sine', duration = 0.1, volume = 0.05) {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            try { // Inicia bloque protegido contra errores
-                this.init();
-                if (!this.ctx) return; // Evalúa condición lógica
-
-                const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-                const gain = this.ctx.createGain(); // Declara e inicializa variable local
-
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-
-                gain.gain.setValueAtTime(volume, this.ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc.start();
-                osc.stop(this.ctx.currentTime + duration);
-            } catch (e) {
-                // Silencioso si el navegador bloquea audio sin interacción
-            }
-        }
-
-        nav() {
-            this.playTone(480, 'sine', 0.08, 0.04);
-        }
-
-        click() {
-            this.playTone(600, 'triangle', 0.06, 0.05);
-        }
-
-        success() {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            this.playTone(523.25, 'sine', 0.09, 0.05);
-            setTimeout(() => this.playTone(783.99, 'sine', 0.12, 0.05), 80);
-        }
-
-        warning() {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            this.playTone(340, 'sawtooth', 0.12, 0.06);
-            setTimeout(() => this.playTone(260, 'sawtooth', 0.15, 0.06), 100);
-        }
-    }
-
-    const sound = new SoundEngine(); // Declara e inicializa variable local
+// Declara e inicializa variable local
 
     /* ==========================================================================
        3. PRESETS DE CÓDIGO EDITABLE PARA EL PLAYGROUND (Slide 9 & Retos)
@@ -387,8 +324,6 @@ checkout.avanzar(3); // Método de pago`
             this.dom.btnToggleMode = document.getElementById('btnToggleMode'); // Obtiene referencia al elemento del DOM
             this.dom.modeIcon = document.getElementById('modeIcon'); // Obtiene referencia al elemento del DOM
             this.dom.modeText = document.getElementById('modeText'); // Obtiene referencia al elemento del DOM
-            this.dom.btnToggleSound = document.getElementById('btnToggleSound'); // Obtiene referencia al elemento del DOM
-            this.dom.soundIcon = document.getElementById('soundIcon'); // Obtiene referencia al elemento del DOM
             this.dom.btnOverview = document.getElementById('btnOverview'); // Obtiene referencia al elemento del DOM
             this.dom.btnFullscreen = document.getElementById('btnFullscreen'); // Obtiene referencia al elemento del DOM
 
@@ -508,7 +443,6 @@ checkout.avanzar(3); // Método de pago`
                     e.currentTarget.classList.add('active');
                     AppState.activeScenario = e.currentTarget.getAttribute('data-scenario');
                     this.renderScenarioPreview();
-                    sound.click();
                 });
             });
             if (this.dom.btnCompareHistoryModes) this.dom.btnCompareHistoryModes.addEventListener('click', () => this.runCompareHistoryModes()); // Evalúa condición lógica
@@ -541,7 +475,6 @@ checkout.avanzar(3); // Método de pago`
                     e.currentTarget.classList.add('active');
                     AppState.activeOffice = e.currentTarget.getAttribute('data-office');
                     this.renderAnalogies();
-                    sound.click();
                 });
             });
 
@@ -568,7 +501,6 @@ checkout.avanzar(3); // Método de pago`
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
                         item.classList.add('active');
-                        sound.click();
                     }
                 });
             });
@@ -583,7 +515,6 @@ checkout.avanzar(3); // Método de pago`
                     }
                     this.loadCodePreset(challengeKey);
                     this.showToast('Reto cargado en el Playground', '✔');
-                    sound.success();
                 });
             });
 
@@ -602,7 +533,6 @@ checkout.avanzar(3); // Método de pago`
                             btn.textContent = '¡Copiado!'; // Actualiza contenido en el DOM
                             setTimeout(() => { btn.textContent = 'Copiar'; }, 2000); // Actualiza contenido en el DOM
                             this.showToast('Código copiado al portapapeles');
-                            sound.success();
                         });
                     }
                 });
@@ -697,7 +627,6 @@ checkout.avanzar(3); // Método de pago`
                 const item = AppState.mockHistory.stack[AppState.mockHistory.pointer]; // Declara e inicializa variable local
                 this.logMockConsole(`> [history.back()] Retrocediste a: ${item.url} | Puntero: Posición ${AppState.mockHistory.pointer + 1} / ${AppState.mockHistory.stack.length}`);
                 if (this.dom.testHistoryIntroStatus) this.dom.testHistoryIntroStatus.textContent = `Retrocedido a ${item.url}`; // Evalúa condición lógica
-                sound.nav();
             }
         }
 
@@ -708,12 +637,10 @@ checkout.avanzar(3); // Método de pago`
                 const item = AppState.mockHistory.stack[AppState.mockHistory.pointer]; // Declara e inicializa variable local
                 this.logMockConsole(`> [history.forward()] Avanzaste a: ${item.url} | Puntero: Posición ${AppState.mockHistory.pointer + 1} / ${AppState.mockHistory.stack.length}`);
                 if (this.dom.testHistoryIntroStatus) this.dom.testHistoryIntroStatus.textContent = `Avanzado a ${item.url}`; // Evalúa condición lógica
-                sound.nav();
             }
         }
 
         mockNavReload() {
-            sound.click();
             if (this.dom.mockUrlText) { // Evalúa condición lógica
                 this.dom.mockUrlText.style.opacity = '0.3';
                 setTimeout(() => {
@@ -726,7 +653,6 @@ checkout.avanzar(3); // Método de pago`
         }
 
         runHistoryIntroTest() {
-            sound.click();
             if (this.dom.testHistoryIntroStatus) this.dom.testHistoryIntroStatus.textContent = 'Ejecutando secuencia...'; // Evalúa condición lógica
             
             // Si estamos al final, retroceder y luego avanzar automáticamente
@@ -737,7 +663,6 @@ checkout.avanzar(3); // Método de pago`
                     setTimeout(() => {
                         this.mockNavForward();
                         if (this.dom.testHistoryIntroStatus) this.dom.testHistoryIntroStatus.textContent = 'Secuencia completada con éxito'; // Evalúa condición lógica
-                        sound.success();
                     }, 800);
                 }, 800);
             } else {
@@ -745,7 +670,6 @@ checkout.avanzar(3); // Método de pago`
                 setTimeout(() => {
                     this.mockNavForward();
                     if (this.dom.testHistoryIntroStatus) this.dom.testHistoryIntroStatus.textContent = 'Secuencia completada con éxito'; // Evalúa condición lógica
-                    sound.success();
                 }, 800);
             }
         }
@@ -754,7 +678,6 @@ checkout.avanzar(3); // Método de pago`
            SLIDE 3: PRUEBAS DE SALTOS CON GO(DELTA)
            -------------------------------------------------------------------------- */
         runGoExamplesTest() {
-            sound.click();
             if (!this.dom.goExamplesResult) return; // Evalúa condición lógica
             this.dom.goExamplesResult.innerHTML = `
                 <div style="font-family: var(--font-code); line-height: 1.6; font-size: 0.9rem;">
@@ -764,7 +687,6 @@ checkout.avanzar(3); // Método de pago`
                     <div>⚡ <strong>history.go(-99):</strong> Si el delta excede el rango del historial, <em>se descarta sin error</em>.</div>
                 </div>
             `;
-            sound.success();
         }
 
         /* --------------------------------------------------------------------------
@@ -835,7 +757,6 @@ checkout.avanzar(3); // Método de pago`
         }
 
         runCompareHistoryModes() {
-            sound.click();
             this.renderScenarioPreview();
             this.showToast('Escenario evaluado en tiempo real', '⚡');
         }
@@ -854,11 +775,9 @@ checkout.avanzar(3); // Método de pago`
             this.dom.charDetailViews.forEach(view => {
                 view.classList.toggle('active', view.id === `flow-view-${flowId}`);
             });
-            sound.click();
         }
 
         testHistoryState() {
-            sound.click();
             const state = window.history.state; // Declara e inicializa variable local
             const res = {
                 valorActual: state,
@@ -872,11 +791,9 @@ checkout.avanzar(3); // Método de pago`
                     <code>${JSON.stringify(res, null, 2)}</code>
                 `;
             }
-            sound.success();
         }
 
         testPopstate() {
-            sound.click();
             if (this.dom.popstateResult) { // Evalúa condición lógica
                 this.dom.popstateResult.innerHTML = `
                     <span style="color: var(--cyan); font-weight: bold;">🔔 [Simulación de popstate]</span><br/>
@@ -885,11 +802,9 @@ checkout.avanzar(3); // Método de pago`
                     3. La función escuchadora lee <code>event.state</code> y monta los componentes en el DOM.
                 `;
             }
-            sound.success();
         }
 
         testNoTriggerRule() {
-            sound.click();
             if (this.dom.noTriggerResult) { // Evalúa condición lógica
                 this.dom.noTriggerResult.innerHTML = `
                     <span style="color: var(--amber); font-weight: bold;">⚠️ Verificación de Regla de Oro:</span><br/>
@@ -898,7 +813,6 @@ checkout.avanzar(3); // Método de pago`
                     <em>Conclusión: Si usas pushState, debes renderizar tú mismo la vista en tu código.</em>
                 `;
             }
-            sound.warning();
         }
 
         /* --------------------------------------------------------------------------
@@ -926,7 +840,6 @@ checkout.avanzar(3); // Método de pago`
             AppState.spa.pointer = AppState.spa.history.length - 1;
 
             this.renderSpaView(route);
-            sound.click();
         }
 
         renderSpaView(route) {
@@ -971,7 +884,6 @@ checkout.avanzar(3); // Método de pago`
                 AppState.spa.pointer--;
                 const item = AppState.spa.history[AppState.spa.pointer]; // Declara e inicializa variable local
                 this.renderSpaView(item.route);
-                sound.nav();
             }
         }
 
@@ -980,7 +892,6 @@ checkout.avanzar(3); // Método de pago`
                 AppState.spa.pointer++;
                 const item = AppState.spa.history[AppState.spa.pointer]; // Declara e inicializa variable local
                 this.renderSpaView(item.route);
-                sound.nav();
             }
         }
 
@@ -1098,9 +1009,6 @@ checkout.avanzar(3); // Método de pago`
             const code = this.dom.liveCodeEditor.value; // Declara e inicializa variable local
 
             this.clearConsole();
-            sound.click();
-
-            // Interceptar console de manera segura
             const oldLog = console.log; // Declara e inicializa variable local
             const oldInfo = console.info; // Declara e inicializa variable local
             const oldWarn = console.warn; // Declara e inicializa variable local
@@ -1142,10 +1050,8 @@ checkout.avanzar(3); // Método de pago`
                 const runFn = new Function(code); // Declara e inicializa variable local
                 runFn();
                 this.printToConsole('--- Ejecución completada sin errores ---', 'info-line');
-                sound.success();
             } catch (err) {
                 this.printToConsole(`Error de ejecución: ${err.name} - ${err.message}`, 'error-line');
-                sound.warning();
             } finally {
                 console.log = oldLog; // Imprime salida en consola
                 console.info = oldInfo; // Imprime salida en consola
@@ -1192,7 +1098,6 @@ checkout.avanzar(3); // Método de pago`
 
             navigator.clipboard.writeText(markdown).then(() => {
                 this.showToast('¡Chuleta copiada al portapapeles!');
-                sound.success();
             }).catch(() => {
                 this.showToast('No se pudo copiar automáticamente. Puedes seleccionar el texto de la pantalla.');
             });

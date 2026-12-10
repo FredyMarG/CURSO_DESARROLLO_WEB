@@ -8,96 +8,10 @@ const AppState = {
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     // Booleano: true si los efectos de sonido sintetizados están activos
-    soundEnabled: true,
-    // Almacena la instancia de AudioContext para la síntesis de sonido en el navegador
-    audioCtx: null
 };
 
 // --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
 // Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
-class SoundEffects { // Define clase
-    // Inicializa el contexto de audio únicamente cuando el usuario interactúa (requerido por políticas de navegadores)
-    static init() {
-        // Verifica si el contexto aún no ha sido creado y si el navegador soporta AudioContext
-        if (!AppState.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-            // Instancia un nuevo contexto de audio
-            AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    }
-
-    // Reproduce un tono acústico con una frecuencia, tipo de onda, duración y ganancia determinadas
-    static playTone(freq = 440, type = 'sine', duration = 0.08, gainVal = 0.05) {
-        // Si el sonido está silenciado por el usuario, salimos de inmediato
-        if (!window.AcademySlides.isSoundEnabled()) return;
-
-        try { // Inicia bloque protegido contra errores
-            // Aseguramos que el AudioContext esté inicializado
-            this.init();
-            // Si el navegador no permite audio o falló, cancelamos
-            if (!AppState.audioCtx) return;
-
-            // Si el contexto fue suspendido por inactividad, lo reanudamos
-            if (AppState.audioCtx.state === 'suspended') {
-                AppState.audioCtx.resume();
-            }
-
-            // Creamos un nodo oscilador para emitir la onda de sonido
-            const osc = AppState.audioCtx.createOscillator();
-            // Creamos un nodo de ganancia para controlar el volumen del sonido
-            const gain = AppState.audioCtx.createGain();
-
-            // Asignamos el tipo de onda ('sine', 'triangle', 'sawtooth', 'square')
-            osc.type = type;
-            // Fijamos la frecuencia en hercios en el tiempo actual del contexto
-            osc.frequency.setValueAtTime(freq, AppState.audioCtx.currentTime);
-
-            // Fijamos el volumen inicial en el tiempo actual
-            gain.gain.setValueAtTime(gainVal, AppState.audioCtx.currentTime);
-            // Realizamos un desvanecimiento exponencial (fade out) hacia cero para evitar chasquidos de audio
-            gain.gain.exponentialRampToValueAtTime(0.0001, AppState.audioCtx.currentTime + duration);
-
-            // Conectamos el oscilador a la ganancia de volumen
-            osc.connect(gain);
-            // Conectamos la ganancia a la salida de audio (altavoces del usuario)
-            gain.connect(AppState.audioCtx.destination);
-
-            // Iniciamos la oscilación sonora inmediatamente
-            osc.start();
-            // Detenemos la oscilación al completarse la duración especificada
-            osc.stop(AppState.audioCtx.currentTime + duration);
-        } catch (e) {
-            // Manejo silencioso en caso de bloqueo de políticas de autoplay
-        }
-    }
-
-    // Sonido sutil de clic de interfaz (onda triangular de 600Hz y 40ms)
-    static click() {
-        this.playTone(600, 'triangle', 0.04, 0.03);
-    }
-
-    // Acorde arpegiado ascendente de éxito (Do5 -> Mi5 -> Sol5)
-    static success() {
-        // Nota C5 (523.25 Hz)
-        this.playTone(523.25, 'sine', 0.1, 0.05);
-        // Nota E5 (659.25 Hz) con retardo de 80ms
-        setTimeout(() => this.playTone(659.25, 'sine', 0.12, 0.05), 80);
-        // Nota G5 (783.99 Hz) con retardo de 160ms
-        setTimeout(() => this.playTone(783.99, 'sine', 0.18, 0.06), 160);
-    }
-
-    // Sonido suave de cambio de diapositiva o transición
-    static transition() {
-        // Tono bajo de 320 Hz
-        this.playTone(320, 'sine', 0.06, 0.03);
-        // Tono medio de 480 Hz con ligero desfase
-        setTimeout(() => this.playTone(480, 'sine', 0.08, 0.03), 40);
-    }
-
-    // Tono grave de alerta o advertencia (onda diente de sierra de 280 Hz)
-    static alert() {
-        this.playTone(280, 'sawtooth', 0.15, 0.04);
-    }
-}
 
 // --- MÓDULO DE TOAST NOTIFICATIONS (Alertas flotantes) ---
 // Muestra una notificación temporal en la esquina inferior con un mensaje y un icono
@@ -150,9 +64,6 @@ function initSlide2Demo() {
 
     // Al hacer clic en el botón de prueba
     btnTest.addEventListener("click", () => {
-        SoundEffects.click();
-
-        // 1. Creamos un objeto literal simple
         const usuario = { nombre: "Carlos" };
         // 2. Leemos su prototipo oculto mediante el estándar Object.getPrototypeOf()
         const proto = Object.getPrototypeOf(usuario);
@@ -172,7 +83,6 @@ function initSlide2Demo() {
             status.style.color = "#34d399";
         }
         // Reproducimos acorde de éxito
-        SoundEffects.success();
     });
 
     // Añadimos la funcionalidad de copiar código al portapapeles en los botones correspondientes
@@ -184,7 +94,6 @@ function initSlide2Demo() {
                 // Copiamos el texto al portapapeles del sistema
                 navigator.clipboard.writeText(codeEl.innerText).then(() => {
                     btn.textContent = "¡Copiado!"; // Actualiza contenido en el DOM
-                    SoundEffects.success();
                     showToast("Código copiado al portapapeles", "📋");
                     // Restauramos el texto original tras 2 segundos
                     setTimeout(() => { btn.textContent = "Copiar"; }, 2000); // Actualiza contenido en el DOM
@@ -228,7 +137,6 @@ function initSlide3Demo() {
             Ambos apuntan exactamente a la misma posición física de memoria en RAM.<br>
             <code>miAuto.__proto__ === Automovil.prototype</code> es <strong>${sonIdenticos}</strong>.
         `;
-        SoundEffects.success();
     });
 }
 
@@ -273,8 +181,6 @@ class PrototypeChainSimulator { // Define clase
             btn.addEventListener("click", () => {
                 // Si la animación está en marcha, bloqueamos la interacción
                 if (this.isAnimating) return;
-                SoundEffects.click();
-                // Desactivamos los otros botones y activamos el seleccionado
                 this.propButtons.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 // Guardamos el nombre de la propiedad elegida
@@ -315,8 +221,6 @@ class PrototypeChainSimulator { // Define clase
         this.isAnimating = true;
         this.btnRun.disabled = true;
         this.resetVisuals();
-        SoundEffects.click();
-
         const prop = this.currentProp;
 
         // PASO 1: Inspeccionar Nodo Hijo (Instancia directa)
@@ -380,8 +284,6 @@ class PrototypeChainSimulator { // Define clase
             if (this.feedback) {
                 this.feedback.innerHTML = message; // Actualiza contenido en el DOM
             }
-            SoundEffects.transition();
-            // Pausa de 850ms para que el usuario aprecie el paso
             setTimeout(resolve, 850);
         });
     }
@@ -420,7 +322,6 @@ class PrototypeChainSimulator { // Define clase
         if (this.feedback) {
             this.feedback.innerHTML = `🎉 ${message}`; // Actualiza contenido en el DOM
         }
-        SoundEffects.success();
     }
 
     // Resalta el estado null cuando no se encontró en ninguna parte
@@ -433,7 +334,6 @@ class PrototypeChainSimulator { // Define clase
         if (this.feedback) {
             this.feedback.innerHTML = `⚠️ ${message}`; // Actualiza contenido en el DOM
         }
-        SoundEffects.alert();
     }
 
     // Restablece los controles al concluir la simulación
@@ -451,8 +351,6 @@ function initSlide5Characteristics() {
 
     tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
-            SoundEffects.click();
-            // Obtenemos el número de característica (1 al 6)
             const charId = tab.getAttribute("data-char");
 
             // Ocultamos las demás pestañas y vistas
@@ -489,7 +387,6 @@ function initSlide5Characteristics() {
                 Llamando a bot1.saludar():<br>
                 <em>"${bot1.saludar()}"</em>
             `;
-            SoundEffects.success();
             showToast("Robot.prototype.saludar() inyectado", "⚡");
         });
     }
@@ -513,7 +410,6 @@ function initSlide5Characteristics() {
 
             // Formateamos como JSON indentado
             inspectOutput.textContent = JSON.stringify(info, null, 2); // Actualiza contenido en el DOM
-            SoundEffects.success();
         });
     }
 
@@ -557,7 +453,6 @@ function initSlide5Characteristics() {
                 Resultado de PrototipoCalculadora.sumar(12, 8): <strong style="color:#34d399">${res}</strong><br>
                 <small style="color:#94a3b8">¡Invocado directamente como cualquier objeto, sin crear instancias 'new'!</small>
             `;
-            SoundEffects.success();
         });
     }
 
@@ -584,7 +479,6 @@ function initSlide5Characteristics() {
                 <strong>${res}</strong><br>
                 <span style="color:#94a3b8">El código de la función vive en el prototipo, pero <code>this</code> resolvió a <code>cuentaAhorros</code>.</span>
             `;
-            SoundEffects.success();
         });
     }
 }
@@ -619,7 +513,6 @@ class ToolboxSimulator { // Define clase
     static bindEvents() {
         this.toolButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
-                SoundEffects.click();
                 this.toolButtons.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 const tool = btn.getAttribute("data-tool");
@@ -645,7 +538,6 @@ class ToolboxSimulator { // Define clase
             this.statuses.grandpa.textContent = "Sin consultas"; // Actualiza contenido en el DOM
 
             this.setBanner("🎉 Destornillador encontrado en tu propio bolsillo (Propiedad Propia). No fue necesario pedir prestado a la familia.", "👦");
-            SoundEffects.success();
         } else if (toolName === "martillo") {
             // Caso 2: Martillo (No lo tienes tú, lo tiene tu Padre en su taller / Prototipo 1)
             this.workshops.you.classList.add("ws-active-search");
@@ -657,7 +549,6 @@ class ToolboxSimulator { // Define clase
             this.statuses.grandpa.textContent = "Sin consultas"; // Actualiza contenido en el DOM
 
             this.setBanner("🔨 No tenías martillo, así que fuiste al taller de tu Padre (Prototipo directo) y te lo prestó.", "👨");
-            SoundEffects.success();
         } else if (toolName === "sierra") {
             // Caso 3: Sierra eléctrica (Ni tú ni tu padre la tienen; tu Abuelo la tiene / Prototipo 2)
             this.workshops.you.classList.add("ws-active-search");
@@ -670,7 +561,6 @@ class ToolboxSimulator { // Define clase
             this.statuses.grandpa.textContent = "✔ ¡Tu abuelo la tiene en el desván!"; // Actualiza contenido en el DOM
 
             this.setBanner("🪚 Ni tú ni tu padre tenían sierra eléctrica, así que tu padre fue al taller del Abuelo (Prototype Chain completa).", "👴");
-            SoundEffects.success();
         } else {
             // Caso 4: Herramienta inexistente (Cúter Láser) -> Recorre toda la familia y llega a null
             this.workshops.you.classList.add("ws-active-search");
@@ -682,7 +572,6 @@ class ToolboxSimulator { // Define clase
             this.statuses.grandpa.textContent = "❌ Nadie la tiene (null)"; // Actualiza contenido en el DOM
 
             this.setBanner("⚠️ Nadie en toda la familia carpintera tiene un cúter láser. Búsqueda llegó a null → undefined.", "❓");
-            SoundEffects.alert();
         }
     }
 
@@ -707,8 +596,6 @@ function initSlide7Bugs() {
     if (!btnBug || !output) return;
 
     btnBug.addEventListener("click", () => {
-        SoundEffects.alert();
-        // Error clásico: colocar un array mutable directamente en el objeto prototipo
         const PrototipoUsuario = {
             amigos: [] // ⚠️ Compartido por referencia física en memoria
         };
@@ -874,14 +761,12 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
         }
         if (this.btnReset) {
             this.btnReset.addEventListener("click", () => {
-                SoundEffects.click();
                 this.loadPreset(this.presetSelect.value);
                 showToast("Código restaurado", "↺");
             });
         }
         if (this.presetSelect) {
             this.presetSelect.addEventListener("change", (e) => {
-                SoundEffects.click();
                 this.loadPreset(e.target.value);
             });
         }
@@ -905,7 +790,6 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
                     <span class="log-time">[Consola limpia]</span> Lista para nuevas ejecuciones...
                 </div>
             `;
-            SoundEffects.click();
         }
     }
 
@@ -927,8 +811,6 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
     static runCode() {
         if (!this.editor) return;
         const userCode = this.editor.value;
-        SoundEffects.click();
-
         this.appendLog("--- Ejecutando snippet ---", "info");
 
         // Almacén de registros capturados
@@ -961,11 +843,9 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
             const runner = new Function("console", userCode);
             runner(customConsole);
 
-            SoundEffects.success();
             this.appendLog("✔ Ejecución finalizada sin errores.", "success");
         } catch (err) {
             // Captura de errores en tiempo de ejecución (ej. sintaxis o referencias inválidas)
-            SoundEffects.alert();
             this.appendLog(`❌ Error en tiempo de ejecución: ${err.message}`, "error");
         }
     }
@@ -976,7 +856,6 @@ function initSlide9Exercises() {
     // Botones para alternar visibilidad de las soluciones
     document.querySelectorAll(".btn-ex-solution").forEach((btn) => {
         btn.addEventListener("click", () => {
-            SoundEffects.click();
             const targetId = btn.getAttribute("data-sol");
             const solBox = document.getElementById(targetId);
             if (solBox) {
@@ -991,8 +870,6 @@ function initSlide9Exercises() {
     document.querySelectorAll("[data-load-preset]").forEach((btn) => {
         btn.addEventListener("click", () => {
             const presetKey = btn.getAttribute("data-load-preset");
-            SoundEffects.click();
-            // Cargamos el código del reto
             PlaygroundManager.loadPreset(presetKey);
             // Saltamos a la diapositiva 8 (Playground)
             PresentationController.goToSlide(8);
@@ -1027,7 +904,6 @@ Define los atributos únicos en el constructor y **todos los métodos en el prot
     btnCopyCheat.addEventListener("click", () => {
         // Copiamos el texto al portapapeles
         navigator.clipboard.writeText(cheatSheetMarkdown).then(() => {
-            SoundEffects.success();
             showToast("¡Chuleta en Markdown copiada al portapapeles!", "📋");
         });
     });

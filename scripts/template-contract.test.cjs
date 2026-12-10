@@ -41,3 +41,22 @@ test('el portal y los lectores exigen sus controladores compartidos correspondie
         assert.equal(violations(duplicated,valid).length,1);
     }
 });
+
+test('la interfaz compartida y las vistas activas carecen de efectos sonoros de UI', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const root = path.resolve(__dirname, '..');
+    const banned = /AudioContext|webkitAudioContext|createOscillator|btnToggleSound|soundIcon|SoundFX|SoundEngine|SoundEffects|academy_slide_sound_enabled/;
+    const targets = [
+        'RESOURCES COURSE/js/slides.js',
+        'RESOURCES COURSE/js/academy.js',
+        'RESOURCES COURSE/js/portal.js',
+        'CSS/Fundamentos/index.html',
+        'CSS/Intermedio/index.html',
+        'CSS/Avanzado/index.html'
+    ];
+    for (const rel of targets) {
+        const content = fs.readFileSync(path.join(root, rel), 'utf8');
+        assert.equal(banned.test(content), false, `Sonido de UI prohibido en ${rel}`);
+    }
+});

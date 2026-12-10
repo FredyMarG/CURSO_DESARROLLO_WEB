@@ -23,8 +23,6 @@
         // Modo de visualización activo: 'slides' (diapositivas) o 'guide' (documento continuo)
         viewMode: 'slides',
         // Indicador booleano para habilitar o silenciar los efectos sonoros
-        soundEnabled: true,
-        // Estado de apertura del modal de vista general
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Page Visibility API
@@ -50,119 +48,6 @@
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
     // Generador de efectos de sonido procedurales sin archivos externos
-    const SoundFX = {
-        // Referencia al contexto único de audio del navegador
-        ctx: null,
-
-        // Inicializa el contexto de audio de forma segura tras la primera acción del usuario
-        init() {
-            // Verificamos si no existe contexto aún y el navegador soporta AudioContext
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-                // Obtenemos el constructor estándar o con prefijo WebKit
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext;
-                // Creamos la instancia del contexto de audio
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        // Sonido suave de transición al cambiar de diapositiva
-        slide() {
-            // Si el sonido está desactivado, salimos
-            if (!AppState.soundEnabled) return;
-            // Inicializamos el contexto si es necesario
-            this.init();
-            // Validamos soporte
-            if (!this.ctx) return;
-            // Reanudamos si el navegador suspendió el contexto
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos oscilador y nodo de ganancia
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            // Onda senoidal suave
-            osc.type = 'sine';
-            // Tiempo actual del reloj de audio
-            const now = this.ctx.currentTime;
-
-            // Frecuencia ascendente de 320 Hz a 480 Hz
-            osc.frequency.setValueAtTime(320, now);
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            // Envolvente de volumen suave
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            // Conexiones y reproducción
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-        },
-
-        // Sonido breve de clic para botones
-        click() {
-            // Salimos si el sonido está apagado
-            if (!AppState.soundEnabled) return;
-            // Inicializamos
-            this.init();
-            // Validamos
-            if (!this.ctx) return;
-            // Reanudamos
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos oscilador y ganancia
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            // Onda triangular percusiva
-            osc.type = 'triangle';
-            // Marca temporal
-            const now = this.ctx.currentTime;
-
-            // Tono agudo corto de 600 Hz
-            osc.frequency.setValueAtTime(600, now);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            // Conexión y disparo
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.04);
-        },
-
-        // Tono notificatorio cuando el usuario regresa a la pestaña visible
-        welcomeBack() {
-            // Verificamos si el audio está activo
-            if (!AppState.soundEnabled) return;
-            // Inicializamos
-            this.init();
-            // Validamos
-            if (!this.ctx) return;
-            // Reanudamos
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos oscilador y ganancia
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            // Onda senoidal limpia
-            osc.type = 'sine';
-            // Tiempo actual
-            const now = this.ctx.currentTime;
-
-            // Tono de bienvenida de 520 Hz a 780 Hz
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(780, now + 0.15);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-
-            // Conexión y ejecución
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.16);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -242,7 +127,6 @@
                 // Restauramos el título original de la pestaña
                 document.title = AppState.vcLab.originalTitle;
                 // Emitimos sonido sutil al regresar
-                SoundFX.welcomeBack();
                 const prefix = isSimulated ? '[Simulación]' : '[Evento Real]';
                 this.log(`👁️ ${prefix} visibilityState === "visible" (hidden: false). Pestaña activa.`);
             }
@@ -256,8 +140,6 @@
             // Botón para pausar o reproducir manualmente el reproductor inteligente
             if (this.btnTogglePlayer) {
                 this.btnTogglePlayer.addEventListener('click', () => {
-                    SoundFX.click();
-                    // Alternamos reproducción
                     AppState.vcLab.isPlaying = !AppState.vcLab.isPlaying;
                     // Al ser acción manual del usuario, limpiamos la bandera automática
                     AppState.vcLab.pausedBySystem = false;
@@ -272,7 +154,6 @@
             // Botón para simular ocultar la pestaña ("hidden")
             if (this.btnSimHide) {
                 this.btnSimHide.addEventListener('click', () => {
-                    SoundFX.click();
                     this.handleVisibilityChange('hidden', true);
                 });
             }
@@ -280,7 +161,6 @@
             // Botón para simular regresar a la pestaña ("visible")
             if (this.btnSimShow) {
                 this.btnSimShow.addEventListener('click', () => {
-                    SoundFX.click();
                     this.handleVisibilityChange('visible', true);
                 });
             }
@@ -288,7 +168,6 @@
             // Botón para limpiar los registros del terminal
             if (this.btnClearLogs) {
                 this.btnClearLogs.addEventListener('click', () => {
-                    SoundFX.click();
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');

@@ -16,9 +16,6 @@
         currentSlide: 1,
         totalSlides: 11,
         viewMode: 'slides', // 'slides' | 'guide'
-        soundEnabled: true,
-
-        // Demos integradas para cuando el usuario no sube archivos locales
         demos: {
             text: `// ==========================================
 // CONFIGURACIÓN DE APLICACIÓN - CONFIG.JSON
@@ -99,67 +96,8 @@
     /* ==========================================================================
        2. MOTOR DE AUDIO SINTETIZADO (Web Audio API)
        ========================================================================== */
-    class SoundEngine { // Define clase
-        constructor() {
-            this.ctx = null;
-        }
 
-        init() {
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-                const AudioCtx = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-                this.ctx = new AudioCtx();
-            }
-            if (this.ctx && this.ctx.state === 'suspended') { // Evalúa condición lógica
-                this.ctx.resume();
-            }
-        }
-
-        playTone(freq, type = 'sine', duration = 0.09, volume = 0.05) {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            try { // Inicia bloque protegido contra errores
-                this.init();
-                if (!this.ctx) return; // Evalúa condición lógica
-
-                const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-                const gain = this.ctx.createGain(); // Declara e inicializa variable local
-
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-
-                gain.gain.setValueAtTime(volume, this.ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc.start();
-                osc.stop(this.ctx.currentTime + duration);
-            } catch (e) {}
-        }
-
-        nav() {
-            this.playTone(480, 'sine', 0.07, 0.04);
-        }
-
-        click() {
-            this.playTone(620, 'triangle', 0.06, 0.05);
-        }
-
-        fileLoaded() {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            this.playTone(523.25, 'sine', 0.08, 0.05);
-            setTimeout(() => this.playTone(659.25, 'sine', 0.08, 0.05), 70);
-            setTimeout(() => this.playTone(783.99, 'sine', 0.12, 0.05), 140);
-        }
-
-        error() {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            this.playTone(320, 'sawtooth', 0.12, 0.06);
-            setTimeout(() => this.playTone(240, 'sawtooth', 0.15, 0.06), 90);
-        }
-    }
-
-    const sound = new SoundEngine(); // Declara e inicializa variable local
+// Declara e inicializa variable local
 
     /* ==========================================================================
        3. PRESETS DE CÓDIGO EDITABLE PARA EL PLAYGROUND (Slide 9 & Retos)
@@ -453,8 +391,6 @@ gestor.iniciar();`
             this.dom.btnToggleMode = document.getElementById('btnToggleMode'); // Obtiene referencia al elemento del DOM
             this.dom.modeIcon = document.getElementById('modeIcon'); // Obtiene referencia al elemento del DOM
             this.dom.modeText = document.getElementById('modeText'); // Obtiene referencia al elemento del DOM
-            this.dom.btnToggleSound = document.getElementById('btnToggleSound'); // Obtiene referencia al elemento del DOM
-            this.dom.soundIcon = document.getElementById('soundIcon'); // Obtiene referencia al elemento del DOM
             this.dom.btnOverview = document.getElementById('btnOverview'); // Obtiene referencia al elemento del DOM
             this.dom.btnFullscreen = document.getElementById('btnFullscreen'); // Obtiene referencia al elemento del DOM
             this.dom.btnPrevSlide = document.getElementById('btnPrevSlide'); // Obtiene referencia al elemento del DOM
@@ -630,7 +566,6 @@ gestor.iniciar();`
                     e.currentTarget.classList.add('active');
                     AppState.activeAnalogy = e.currentTarget.getAttribute('data-analogy');
                     this.renderAnalogies();
-                    sound.click();
                 });
             });
 
@@ -659,7 +594,6 @@ gestor.iniciar();`
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
                         item.classList.add('active');
-                        sound.click();
                     }
                 });
             });
@@ -673,7 +607,6 @@ gestor.iniciar();`
                     }
                     this.loadCodePreset(challengeKey);
                     this.showToast('Solución cargada en el Playground', '✔');
-                    sound.fileLoaded();
                 });
             });
 
@@ -691,7 +624,6 @@ gestor.iniciar();`
                             btn.textContent = '¡Copiado!'; // Actualiza contenido en el DOM
                             setTimeout(() => { btn.textContent = 'Copiar'; }, 2000); // Actualiza contenido en el DOM
                             this.showToast('Snippet copiado al portapapeles');
-                            sound.fileLoaded();
                         });
                     }
                 });
@@ -764,7 +696,6 @@ gestor.iniciar();`
         }
 
         readTextFile(file) {
-            sound.click();
             if (this.dom.textReadStatus) this.dom.textReadStatus.textContent = `Leyendo "${file.name}"...`; // Evalúa condición lógica
 
             const reader = new FileReader(); // Declara e inicializa variable local
@@ -775,27 +706,23 @@ gestor.iniciar();`
                 if (this.dom.textReadStatus) { // Evalúa condición lógica
                     this.dom.textReadStatus.textContent = `✅ "${file.name}" (${(file.size / 1024).toFixed(1)} KB) cargado`; // Actualiza contenido en el DOM
                 }
-                sound.fileLoaded();
                 this.showToast(`Archivo "${file.name}" leído como texto`);
             });
 
             reader.addEventListener('error', () => { // Registra escuchador de evento en el DOM
                 if (this.dom.textReadStatus) this.dom.textReadStatus.textContent = '❌ Error al leer archivo'; // Evalúa condición lógica
-                sound.error();
             });
 
             reader.readAsText(file, 'UTF-8');
         }
 
         loadDemoText() {
-            sound.click();
             if (this.dom.textViewerResult) { // Evalúa condición lógica
                 this.dom.textViewerResult.textContent = AppState.demos.text; // Actualiza contenido en el DOM
             }
             if (this.dom.textReadStatus) { // Evalúa condición lógica
                 this.dom.textReadStatus.textContent = '✅ Documento demo (config.json) cargado'; // Actualiza contenido en el DOM
             }
-            sound.fileLoaded();
             this.showToast('Documento JSON demo cargado');
         }
 
@@ -812,11 +739,9 @@ gestor.iniciar();`
         readImageFile(file) {
             if (!file.type.startsWith('image/')) { // Evalúa condición lógica
                 this.showToast('El archivo debe ser una imagen válida', '⚠️');
-                sound.error();
                 return; // Retorna el resultado de la función
             }
 
-            sound.click();
             if (this.dom.imageReadStatus) this.dom.imageReadStatus.textContent = `Procesando "${file.name}"...`; // Evalúa condición lógica
 
             const reader = new FileReader(); // Declara e inicializa variable local
@@ -829,7 +754,6 @@ gestor.iniciar();`
                 if (this.dom.imageReadStatus) { // Evalúa condición lógica
                     this.dom.imageReadStatus.textContent = `✅ "${file.name}" (${(file.size / 1024).toFixed(1)} KB)`; // Actualiza contenido en el DOM
                 }
-                sound.fileLoaded();
                 this.showToast('Imagen convertida a Data URL (Base64)');
             });
 
@@ -837,7 +761,6 @@ gestor.iniciar();`
         }
 
         loadDemoImage() {
-            sound.click();
             if (this.dom.imagePreviewPlaceholder) this.dom.imagePreviewPlaceholder.style.display = 'none'; // Evalúa condición lógica
             if (this.dom.imagePreviewElement) { // Evalúa condición lógica
                 this.dom.imagePreviewElement.style.display = 'block';
@@ -846,7 +769,6 @@ gestor.iniciar();`
             if (this.dom.imageReadStatus) { // Evalúa condición lógica
                 this.dom.imageReadStatus.textContent = '✅ Imagen vectorial Demo (DataURL) cargada'; // Actualiza contenido en el DOM
             }
-            sound.fileLoaded();
             this.showToast('Imagen vectorial demo cargada');
         }
 
@@ -859,7 +781,6 @@ gestor.iniciar();`
             const files = Array.from(fileList || []); // Declara e inicializa variable local
             if (!files.length) return; // Evalúa condición lógica
 
-            sound.click();
             if (this.dom.multiFilesListContainer) { // Evalúa condición lógica
                 this.dom.multiFilesListContainer.innerHTML = ''; // Actualiza contenido en el DOM
             }
@@ -911,7 +832,6 @@ gestor.iniciar();`
                     });
 
                     if (loadedCount === files.length) { // Evalúa condición lógica
-                        sound.fileLoaded();
                         this.showToast(`¡Lote de ${files.length} archivos procesado con éxito!`);
                     }
                 });
@@ -934,7 +854,6 @@ gestor.iniciar();`
         }
 
         loadDemoMultiFiles() {
-            sound.click();
             if (this.dom.multiFilesListContainer) { // Evalúa condición lógica
                 this.dom.multiFilesListContainer.innerHTML = ''; // Actualiza contenido en el DOM
             }
@@ -956,12 +875,10 @@ gestor.iniciar();`
             });
 
             this.updateMultiFilesStats(AppState.demos.multiFiles.length, totalBytes);
-            sound.fileLoaded();
             this.showToast(`Lote Demo de ${AppState.demos.multiFiles.length} archivos mixtos cargado`);
         }
 
         clearMultiFiles() {
-            sound.click();
             if (this.dom.multiFilesListContainer) { // Evalúa condición lógica
                 this.dom.multiFilesListContainer.innerHTML = `
                     <div style="text-align: center; color: var(--text-dim); padding: 1.2rem; font-size: 0.85rem;">
@@ -1009,7 +926,6 @@ gestor.iniciar();`
         }
 
         previewMultiFile(name, type, content, method) {
-            sound.click();
             if (!this.dom.multiFilePreviewBox || !this.dom.multiFilePreviewBody) return; // Evalúa condición lógica
 
             if (this.dom.multiFilePreviewTitle) { // Evalúa condición lógica
@@ -1058,7 +974,6 @@ gestor.iniciar();`
             const files = Array.from(e.target.files).filter(f => f.type.startsWith('image/')); // Declara e inicializa variable local
             if (!files.length) return; // Evalúa condición lógica
 
-            sound.click();
             if (this.dom.galleryGridContainer) this.dom.galleryGridContainer.innerHTML = ''; // Evalúa condición lógica
             if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = `${files.length} imágenes`; // Evalúa condición lógica
 
@@ -1070,12 +985,10 @@ gestor.iniciar();`
                 reader.readAsDataURL(file);
             });
 
-            sound.fileLoaded();
             this.showToast(`${files.length} imágenes procesadas en paralelo`);
         }
 
         loadDemoGallery() {
-            sound.click();
             if (this.dom.galleryGridContainer) this.dom.galleryGridContainer.innerHTML = ''; // Evalúa condición lógica
             if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = '4 imágenes demo'; // Evalúa condición lógica
 
@@ -1084,7 +997,6 @@ gestor.iniciar();`
                 this.renderGalleryCard(svgCard, item.name, item.size);
             });
 
-            sound.fileLoaded();
             this.showToast('Galería demo cargada con 4 miniaturas');
         }
 
@@ -1106,7 +1018,6 @@ gestor.iniciar();`
         initSlideDropZone() {}
 
         handleMainDropFile(file) {
-            sound.click();
             const out = this.dom.dropZoneResultBox; // Declara e inicializa variable local
             if (!out) return; // Evalúa condición lógica
 
@@ -1130,7 +1041,6 @@ gestor.iniciar();`
                             <img src="${reader.result}" style="max-height: 110px; border-radius: 6px; margin-top: 0.5rem; border: 1px solid var(--border-subtle);" alt="${file.name}">
                         </div>
                     `;
-                    sound.fileLoaded();
                 });
                 reader.readAsDataURL(file);
             } else {
@@ -1142,7 +1052,6 @@ gestor.iniciar();`
                             <pre style="background: rgba(0,0,0,0.4); padding: 0.5rem; border-radius: 4px; font-size: 0.78rem; margin-top: 0.4rem; color: var(--cyan);">${firstLines}</pre>
                         </div>
                     `;
-                    sound.fileLoaded();
                 });
                 reader.readAsText(file, 'UTF-8');
             }
@@ -1157,7 +1066,6 @@ gestor.iniciar();`
             const p = AppState.progressSim; // Declara e inicializa variable local
             if (p.isRunning) return; // Evalúa condición lógica
 
-            sound.click();
             p.isRunning = true;
             p.loaded = 0;
 
@@ -1190,12 +1098,10 @@ gestor.iniciar();`
                             </div>
                         `;
                     }
-                    sound.fileLoaded();
                     this.showToast('Simulación de lectura completada con éxito');
                 } else {
                     const pct = Math.round((p.loaded / p.total) * 100); // Declara e inicializa variable local
                     this.updateProgressUI(pct, p.loaded, p.total);
-                    sound.playTone(300 + pct * 5, 'sine', 0.03, 0.02);
                 }
             }, 120);
         }
@@ -1218,7 +1124,6 @@ gestor.iniciar();`
                 `;
             }
 
-            sound.error();
             this.showToast('Lectura cancelada con abort()', '🛑');
         }
 
@@ -1344,8 +1249,6 @@ gestor.iniciar();`
             const code = this.dom.liveCodeEditor.value; // Declara e inicializa variable local
 
             this.clearConsole();
-            sound.click();
-
             const oldLog = console.log; // Declara e inicializa variable local
             const oldInfo = console.info; // Declara e inicializa variable local
             const oldWarn = console.warn; // Declara e inicializa variable local
@@ -1387,10 +1290,8 @@ gestor.iniciar();`
                 const runFn = new Function(code); // Declara e inicializa variable local
                 runFn();
                 this.printToConsole('--- Ejecución asíncrona despachada sin errores sintácticos ---', 'info-line');
-                sound.fileLoaded();
             } catch (err) {
                 this.printToConsole(`Error de ejecución: ${err.name} - ${err.message}`, 'error-line');
-                sound.error();
             } finally {
                 console.log = oldLog; // Imprime salida en consola
                 console.info = oldInfo; // Imprime salida en consola
@@ -1429,7 +1330,6 @@ gestor.iniciar();`
 
             navigator.clipboard.writeText(markdown).then(() => {
                 this.showToast('¡Chuleta copiada al portapapeles!');
-                sound.fileLoaded();
             }).catch(() => {
                 this.showToast('No se pudo copiar automáticamente. Puedes seleccionar el texto de la pantalla.');
             });

@@ -15,7 +15,6 @@
         currentSlide: 1,
         totalSlides: document.querySelectorAll('.slide').length,
         viewMode: 'slides',
-        soundEnabled: true
     };
 
     // Referencias del DOM para navegación y controles
@@ -27,8 +26,6 @@
     const btnToggleMode = document.getElementById('btnToggleMode'); // Declara e inicializa variable local
     const modeIcon = document.getElementById('modeIcon'); // Declara e inicializa variable local
     const modeText = document.getElementById('modeText'); // Declara e inicializa variable local
-    const btnToggleSound = document.getElementById('btnToggleSound'); // Declara e inicializa variable local
-    const soundIcon = document.getElementById('soundIcon'); // Declara e inicializa variable local
     const btnOverview = document.getElementById('btnOverview'); // Declara e inicializa variable local
     const btnCloseOverview = document.getElementById('btnCloseOverview'); // Declara e inicializa variable local
     const overviewModal = document.getElementById('overviewModal'); // Declara e inicializa variable local
@@ -37,29 +34,6 @@
     const btnGoLab = document.getElementById('btnGoLab'); // Declara e inicializa variable local
 
     // Sintetizador ligero de sonido mediante Web Audio API
-    const SoundFX = {
-        ctx: null,
-        beep(f1, f2, dur) {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            const AudioCtx = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-            if (!AudioCtx) return; // Evalúa condición lógica
-            if (!this.ctx) this.ctx = new AudioCtx(); // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f1, now);
-            osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + dur);
-        }
-    };
 
     // Cambia a la diapositiva solicitada y actualiza barra de progreso y botones
     function goToSlide(n) { // Define función reutilizable
@@ -79,7 +53,6 @@
             });
         }
 
-        SoundFX.beep(320, 480, 0.12);
         if (AppState.viewMode === 'slides') window.scrollTo({ top: 0, behavior: 'smooth' }); // Evalúa condición lógica
     }
 
@@ -107,18 +80,11 @@
         document.body.classList.toggle('mode-guide', AppState.viewMode === 'guide');
         if (modeIcon) modeIcon.textContent = AppState.viewMode === 'slides' ? '📑' : '🎞️'; // Evalúa condición lógica
         if (modeText) modeText.textContent = AppState.viewMode === 'slides' ? 'Modo Guía' : 'Modo Slides'; // Evalúa condición lógica
-        SoundFX.beep(480, 360, 0.1);
     }
 
     if (btnPrev) btnPrev.addEventListener('click', () => goToSlide(AppState.currentSlide - 1)); // Evalúa condición lógica
     if (btnNext) btnNext.addEventListener('click', () => goToSlide(AppState.currentSlide + 1)); // Evalúa condición lógica
     if (btnToggleMode) btnToggleMode.addEventListener('click', toggleMode); // Evalúa condición lógica
-    if (btnToggleSound && soundIcon) { // Evalúa condición lógica
-        btnToggleSound.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-            AppState.soundEnabled = !AppState.soundEnabled;
-            soundIcon.textContent = AppState.soundEnabled ? '🔊' : '🔇'; // Actualiza contenido en el DOM
-        });
-    }
     if (btnOverview && overviewModal) { // Evalúa condición lógica
         btnOverview.addEventListener('click', () => overviewModal.classList.toggle('open'));
         overviewModal.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
@@ -208,12 +174,10 @@
 
     document.getElementById('btnRefreshScreen')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
         actualizarMetricasScreen();
-        SoundFX.beep(520, 680, 0.09);
     });
 
     document.getElementById('btnCopyScreen')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
         navigator.clipboard?.writeText(JSON.stringify(ultimoReporte, null, 2));
-        SoundFX.beep(600, 760, 0.08);
     });
 
     window.addEventListener('resize', actualizarMetricasScreen);
@@ -245,13 +209,11 @@
                         btn.style.color = '#00ff88';
                         msg.textContent = '✅ ¡Correcto!'; // Actualiza contenido en el DOM
                         msg.style.color = '#00ff88';
-                        SoundFX.beep(520, 740, 0.12);
                     } else {
                         btn.style.borderColor = '#ff3358';
                         btn.style.color = '#ff3358';
                         msg.textContent = '❌ Revisa la teoría de las diapositivas anteriores.'; // Actualiza contenido en el DOM
                         msg.style.color = '#ff3358';
-                        SoundFX.beep(240, 170, 0.14);
                     }
                     if (scoreEl) scoreEl.textContent = `Puntaje: ${okCount} / ${cards.length}`; // Evalúa condición lógica
                 });

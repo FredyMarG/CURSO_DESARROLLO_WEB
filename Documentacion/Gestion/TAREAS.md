@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## GLOBAL — Eliminación de sonidos de interfaz (2026-12-10)
+
+- [x] Retirar `SoundFX`, `btnToggleSound`, `soundIcon`, `academy_slide_sound_enabled`, `isSoundEnabled` y llamadas de audio UI en `RESOURCES COURSE/js/slides.js`.
+- [x] Retirar `#btnToggleSound` en `CSS/{Fundamentos,Intermedio,Avanzado}/index.html`, referencia histórica en `GIT y GITHUB` y `15` vistas `JAVASCRIPT/Intermedio/**/*.html`.
+- [x] Retirar `SoundFX`/`SoundEngine`/`SoundEffects` y `AudioContext`/`createOscillator` en `24` archivos `JAVASCRIPT/Avanzado/*/app.js`, conservando medios educativos `<audio>`.
+- [x] Añadir prueba de regresión en `scripts/template-contract.test.cjs` y ejecutar suites completas.
+
 ## CSS — Cierre definitivo V1.0 (2026-12-10)
 
 - [x] Recuperar `origin/main` en `95489bcf9ad5cb39e8f0b2c02ebb2a2eb2c0a7a8` (`CI #1024` `4/4` `success`, `Pages #751` `success`) y preservar las protecciones de recorte en `academy.css`.

@@ -21,10 +21,6 @@ const AppState = {
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     // Booleano: true si los efectos de sonido sintetizados están activos
-    soundEnabled: true,
-    // Almacena la instancia de AudioContext para la síntesis de sonido en el navegador
-    audioCtx: null,
-    // Criterio actualmente seleccionado en el comparador SOAP vs RESTful (Slide 4)
     activeScenario: "formato",
     // Escenario activo en la analogía del camarero en el restaurante (Slide 8: '200' o '404')
     activeWaiterState: "200"
@@ -32,84 +28,6 @@ const AppState = {
 
 // --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
 // Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
-class SoundEffects { // Define clase
-    // Inicializa el contexto de audio únicamente cuando el usuario interactúa (requerido por políticas de navegadores)
-    static init() {
-        // Verifica si el contexto aún no ha sido creado y si el navegador soporta AudioContext
-        if (!AppState.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-            // Instancia un nuevo contexto de audio nativo
-            AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    }
-
-    // Reproduce un tono acústico con una frecuencia, tipo de onda, duración y ganancia determinadas
-    static playTone(freq = 440, type = "sine", duration = 0.08, gainVal = 0.05) {
-        // Si el sonido está silenciado por el usuario, salimos de inmediato
-        if (!window.AcademySlides.isSoundEnabled()) return;
-
-        try { // Inicia bloque protegido contra errores
-            // Aseguramos que el AudioContext esté inicializado
-            this.init();
-            // Si el navegador no permite audio o falló, cancelamos
-            if (!AppState.audioCtx) return;
-
-            // Si el contexto fue suspendido por inactividad, lo reanudamos
-            if (AppState.audioCtx.state === "suspended") {
-                AppState.audioCtx.resume();
-            }
-
-            // Creamos un nodo oscilador para emitir la onda de sonido
-            const osc = AppState.audioCtx.createOscillator();
-            // Creamos un nodo de ganancia para controlar el volumen del sonido
-            const gain = AppState.audioCtx.createGain();
-
-            // Asignamos el tipo de onda ('sine', 'triangle', 'sawtooth', 'square')
-            osc.type = type;
-            // Fijamos la frecuencia en hercios en el tiempo actual del contexto
-            osc.frequency.setValueAtTime(freq, AppState.audioCtx.currentTime);
-
-            // Fijamos el volumen inicial en el tiempo actual
-            gain.gain.setValueAtTime(gainVal, AppState.audioCtx.currentTime);
-            // Realizamos un desvanecimiento exponencial (fade out) hacia cero para evitar chasquidos de audio
-            gain.gain.exponentialRampToValueAtTime(0.0001, AppState.audioCtx.currentTime + duration);
-
-            // Conectamos el oscilador a la ganancia de volumen
-            osc.connect(gain);
-            // Conectamos la ganancia a la salida de audio (altavoces del usuario)
-            gain.connect(AppState.audioCtx.destination);
-
-            // Iniciamos la oscilación sonora inmediatamente
-            osc.start();
-            // Detenemos la oscilación al completarse la duración especificada
-            osc.stop(AppState.audioCtx.currentTime + duration);
-        } catch (e) {
-            // Manejo silencioso en caso de bloqueo de políticas de autoplay
-        }
-    }
-
-    // Sonido sutil de clic de interfaz (onda triangular de 600Hz y 40ms)
-    static click() {
-        this.playTone(600, "triangle", 0.04, 0.03);
-    }
-
-    // Acorde arpegiado ascendente de éxito (Do5 -> Mi5 -> Sol5)
-    static success() {
-        this.playTone(523.25, "sine", 0.1, 0.05); // C5
-        setTimeout(() => this.playTone(659.25, "sine", 0.12, 0.05), 80); // E5
-        setTimeout(() => this.playTone(783.99, "sine", 0.18, 0.06), 160); // G5
-    }
-
-    // Sonido suave de cambio de diapositiva o transición
-    static transition() {
-        this.playTone(320, "sine", 0.06, 0.03);
-        setTimeout(() => this.playTone(480, "sine", 0.08, 0.03), 40);
-    }
-
-    // Tono grave de alerta o advertencia (onda diente de sierra de 280 Hz)
-    static error() {
-        this.playTone(280, "sawtooth", 0.15, 0.04);
-    }
-}
 
 
 // --- SERVIDOR SIMULADO DE FETCH PARA EL PLAYGROUND ---
@@ -561,11 +479,9 @@ class AppController { // Define clase
             );
             await runFn(customConsole, simulatedFetch);
 
-            SoundEffects.success();
             AppController.showToast("Código ejecutado con éxito");
         } catch (err) {
             customConsole.error("Excepción:", err.name, "-", err.message);
-            SoundEffects.error();
             AppController.showToast("Error al ejecutar código", true);
         }
     }
@@ -579,7 +495,6 @@ class AppController { // Define clase
                 const codeEl = document.getElementById(targetId);
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
-                        SoundEffects.click();
                         this.showToast("Código copiado al portapapeles");
                     });
                 }
@@ -596,7 +511,6 @@ class AppController { // Define clase
         const consoleOutput1 = document.getElementById("console-output-1");
         if (btnTestApiIntro && consoleOutput1) {
             btnTestApiIntro.addEventListener("click", () => {
-                SoundEffects.success();
                 if (statusApiIntro) statusApiIntro.textContent = "200 OK (JSON Recibido)";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; GET https://api.ejemplo.com/v1/usuarios/42 ➔ 200 OK</div>
@@ -611,7 +525,6 @@ class AppController { // Define clase
         const httpMethodsResult = document.getElementById("httpMethodsResult");
         if (btnCheckHttpMethods && httpMethodsResult) {
             btnCheckHttpMethods.addEventListener("click", () => {
-                SoundEffects.success();
                 httpMethodsResult.innerHTML = `
                     <code>GET ➔ 200 OK (Lee datos)</code> |
                     <code>POST ➔ 201 Created (Crea con Body JSON)</code><br>
@@ -629,7 +542,6 @@ class AppController { // Define clase
                 scenarioBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
-                SoundEffects.click();
             });
         });
 
@@ -650,7 +562,6 @@ class AppController { // Define clase
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
                 const targetView = document.getElementById(viewId);
                 if (targetView) targetView.classList.add("active");
-                SoundEffects.click();
             });
         });
 
@@ -659,7 +570,6 @@ class AppController { // Define clase
         const jsonParseResult = document.getElementById("jsonParseResult");
         if (btnTestJsonParse && jsonParseResult) {
             btnTestJsonParse.addEventListener("click", () => {
-                SoundEffects.success();
                 const obj = { id: 42, nombre: "Ana López", rol: "Desarrolladora", activo: true };
                 const str = JSON.stringify(obj);
                 const parsed = JSON.parse(str);
@@ -675,7 +585,6 @@ class AppController { // Define clase
         const statusFlowResult = document.getElementById("statusFlowResult");
         if (btnTestStatusFlow && statusFlowResult) {
             btnTestStatusFlow.addEventListener("click", () => {
-                SoundEffects.success();
                 statusFlowResult.innerHTML = `
                     <span style="color: var(--emerald);">✔ Si Código = 200 OK (2xx) ➔ Respuesta Exitosa ➔ Procesar JSON ➔ Renderizar en Pantalla.</span><br>
                     <span style="color: var(--amber);">⚠️ Si Código = 404 / 500 (4xx/5xx) ➔ Error en Petición/Servidor ➔ Capturar en catch ➔ Mostrar alerta.</span>
@@ -688,7 +597,6 @@ class AppController { // Define clase
         const responseOkResult = document.getElementById("responseOkResult");
         if (btnTestResponseOk && responseOkResult) {
             btnTestResponseOk.addEventListener("click", () => {
-                SoundEffects.success();
                 responseOkResult.innerHTML = `
                     <code>Respuesta 404: { ok: false, status: 404 }</code><br>
                     <small style="color: var(--cyan);">Al evaluar <code>if (!response.ok) throw new Error(response.status)</code>, evitamos procesar un cuerpo vacío o inválido y saltamos directo al bloque <code>catch</code>.</small>
@@ -701,7 +609,6 @@ class AppController { // Define clase
         const asyncGetResult = document.getElementById("asyncGetResult");
         if (btnTestAsyncGet && asyncGetResult) {
             btnTestAsyncGet.addEventListener("click", () => {
-                SoundEffects.success();
                 asyncGetResult.innerHTML = `
                     <code>await fetch("https://api.ejemplo.com/perfil") ➔ Estado 200 (res.ok === true)</code><br>
                     <small style="color: var(--emerald);">Datos extraídos: <code>{ id: 42, nombre: "Ana López", rol: "Desarrolladora" }</code></small>
@@ -714,7 +621,6 @@ class AppController { // Define clase
         const asyncPostResult = document.getElementById("asyncPostResult");
         if (btnTestAsyncPost && asyncPostResult) {
             btnTestAsyncPost.addEventListener("click", () => {
-                SoundEffects.success();
                 asyncPostResult.innerHTML = `
                     <code>POST https://api.ficticia.com/productos ➔ Estado 201 Created</code><br>
                     <small style="color: var(--cyan);">Servidor recibió Header <code>Content-Type: application/json</code> y guardó: <code>{"nombre":"Teclado Mecánico","precio":85}</code></small>
@@ -729,7 +635,6 @@ class AppController { // Define clase
                 waiterBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeWaiterState = btn.getAttribute("data-waiter");
-                SoundEffects.click();
                 this.updateWaiterView(AppState.activeWaiterState);
             });
         });
@@ -738,7 +643,6 @@ class AppController { // Define clase
         const codePresetSelect = document.getElementById("codePresetSelect");
         if (codePresetSelect) {
             codePresetSelect.addEventListener("change", (e) => {
-                SoundEffects.click();
                 this.loadPlaygroundPreset(e.target.value);
             });
         }
@@ -747,7 +651,6 @@ class AppController { // Define clase
         const btnResetCode = document.getElementById("btnResetCode");
         if (btnResetCode) {
             btnResetCode.addEventListener("click", () => {
-                SoundEffects.click();
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-api-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -767,7 +670,6 @@ class AppController { // Define clase
         const logsContainer = document.getElementById("consoleLogsContainer");
         if (btnClearConsole && logsContainer) {
             btnClearConsole.addEventListener("click", () => {
-                SoundEffects.click();
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
         }
@@ -776,7 +678,6 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             btn.addEventListener("click", () => {
                 const presetKey = btn.getAttribute("data-load-preset");
-                SoundEffects.transition();
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
                 this.showToast("Reto cargado en el Playground");
@@ -789,7 +690,6 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol");
                 const solBox = document.getElementById(solId);
                 if (solBox) {
-                    SoundEffects.click();
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -800,7 +700,6 @@ class AppController { // Define clase
         const btnRestart = document.getElementById("btnRestartPresentation");
         if (btnRestart) {
             btnRestart.addEventListener("click", () => {
-                SoundEffects.transition();
                 this.goToSlide(1);
             });
         }
@@ -834,7 +733,6 @@ class AppController { // Define clase
    - Nunca exponer API Keys privadas en el Front-end; usar variables de entorno (\`.env\`).
 `;
                 navigator.clipboard.writeText(cheatText).then(() => {
-                    SoundEffects.success();
                     this.showToast("Chuleta Markdown copiada al portapapeles");
                 });
             });
@@ -847,8 +745,6 @@ class AppController { // Define clase
         const terminalRest = document.getElementById("terminalRest");
         const feedbackText = document.getElementById("apiFeedbackText");
         if (!terminalSoap || !terminalRest) return;
-
-        SoundEffects.transition();
 
         if (scenarioKey === "formato") {
             terminalSoap.innerHTML = `

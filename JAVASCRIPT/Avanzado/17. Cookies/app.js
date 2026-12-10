@@ -1,29 +1,6 @@
 /** Simulador educativo: el motor común gestiona la navegación y evaluación. */
 (function () {
     'use strict';
-    const SoundFX = {
-        ctx: null,
-        beep(f1, f2, dur) {
-            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-            const AudioCtx = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-            if (!AudioCtx) return; // Evalúa condición lógica
-            if (!this.ctx) this.ctx = new AudioCtx(); // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f1, now);
-            osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + dur);
-        }
-    };
     // LABORATORIO INTERACTIVO DE COOKIES (document.cookie + respaldo file://)
     // =========================================================================
     const ckName = document.getElementById('ckName'); // Declara e inicializa variable local
@@ -74,14 +51,12 @@
         const n = (ckName.value || '').trim(); // Declara e inicializa variable local
         if (!n) return logLab('⚠️ Ingresa un nombre de cookie.'); // Evalúa condición lógica
         const cadena = escribirCookie(n, ckValue.value, ckMaxAge.value || 3600, ckSameSite.value, ckEncode.checked); // Declara e inicializa variable local
-        SoundFX.beep(520, 680, 0.1);
         logLab(`✅ Cookie guardada:\ndocument.cookie = "${cadena}"`);
     });
 
     document.getElementById('btnGetCookie')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
         const n = (ckName.value || '').trim(); // Declara e inicializa variable local
         const val = obtenerPorNombre(n); // Declara e inicializa variable local
-        SoundFX.beep(440, 560, 0.08);
         logLab(val !== null ? `🔍 obtenerCookie("${n}") => "${val}"` : `❌ La cookie "${n}" no existe.`);
     });
 
@@ -89,7 +64,6 @@
         const n = (ckName.value || '').trim(); // Declara e inicializa variable local
         if (!n) return; // Evalúa condición lógica
         const cadena = escribirCookie(n, '', 0, ckSameSite.value, true); // Declara e inicializa variable local
-        SoundFX.beep(260, 180, 0.12);
         logLab(`🗑️ Cookie eliminada:\ndocument.cookie = "${cadena}"`);
     });
 

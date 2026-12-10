@@ -18,90 +18,12 @@
         currentSlide: 1,
         totalSlides: 12,
         viewMode: 'slides',
-        soundEnabled: true,
         overviewOpen: false
     };
 
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    const SoundFX = {
-        ctx: null,
-
-        init() {
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        slide() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(320, now);
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-        },
-
-        click() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'triangle';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(600, now);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.04);
-        },
-
-        success() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(840, now + 0.14);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.16);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -171,7 +93,6 @@
         bindNetworkEvents() {
             window.addEventListener('online', () => { // Registra escuchador de evento en el DOM
                 this.refreshDiagnostics();
-                SoundFX.success();
                 this.log('🟢 [Evento online] Conexión de red restablecida.');
             });
 
@@ -185,7 +106,6 @@
         bindControls() {
             if (this.btnRefresh) { // Evalúa condición lógica
                 this.btnRefresh.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     this.refreshDiagnostics();
                     this.log('🔄 Diagnóstico de window.navigator actualizado.');
                 });
@@ -193,7 +113,6 @@
 
             if (this.btnEstimate) { // Evalúa condición lógica
                 this.btnEstimate.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (!('storage' in navigator) || !('estimate' in navigator.storage)) { // Evalúa condición lógica
                         if (this.storageEl) this.storageEl.textContent = 'No soportado'; // Evalúa condición lógica
                         this.log('⚠️ navigator.storage.estimate() no está disponible en este contexto.');
@@ -206,7 +125,6 @@
                         const quotaGB = (quota / (1024 * 1024 * 1024)).toFixed(2); // Declara e inicializa variable local
                         const text = `${usedMB} MB / ${quotaGB} GB`; // Declara e inicializa variable local
                         if (this.storageEl) this.storageEl.textContent = text; // Evalúa condición lógica
-                        SoundFX.success();
                         this.log(`💾 [storage.estimate] Uso actual: ${usedMB} MB de ${quotaGB} GB asignados.`);
                     } catch (err) {
                         this.log(`❌ Error al estimar almacenamiento: ${err.message}`);
@@ -216,7 +134,6 @@
 
             if (this.btnCopy) { // Evalúa condición lógica
                 this.btnCopy.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     const report = [
                         `Idioma: ${navigator.language}`,
                         `En línea: ${navigator.onLine}`,
@@ -229,7 +146,6 @@
                     if (navigator.clipboard && navigator.clipboard.writeText) { // Evalúa condición lógica
                         try { // Inicia bloque protegido contra errores
                             await navigator.clipboard.writeText(report);
-                            SoundFX.success();
                             this.log('📋 Reporte copiado al portapapeles con navigator.clipboard.writeText().');
                         } catch (err) {
                             this.log(`⚠️ No se pudo copiar al portapapeles: ${err.message}`);
@@ -242,7 +158,6 @@
 
             if (this.btnClear) { // Evalúa condición lógica
                 this.btnClear.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.terminal) { // Evalúa condición lógica
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de diagnóstico limpiado.');
@@ -255,7 +170,6 @@
             const modernOut = document.getElementById('nv-modern-output'); // Declara e inicializa variable local
             if (btnModern && modernOut) { // Evalúa condición lógica
                 btnModern.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     const uaData = navigator.userAgentData
                         ? `platform=${navigator.userAgentData.platform || 'N/D'}, mobile=${navigator.userAgentData.mobile}`
                         : 'No soportado (fallback userAgent)';
@@ -275,7 +189,6 @@
                         `permissions(notifications): ${perm}`,
                         `clipboard: ${'clipboard' in navigator} | share: ${'share' in navigator} | sendBeacon: ${'sendBeacon' in navigator}`
                     ].join('\n');
-                    SoundFX.success();
                 });
             }
         },

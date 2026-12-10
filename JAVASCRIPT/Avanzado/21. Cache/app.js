@@ -23,91 +23,12 @@
         // Modo activo: 'slides' o 'guide'
         viewMode: 'slides',
         // Estado de audio habilitado/silenciado
-        soundEnabled: true,
-        // Estado de apertura del modal de índice
         overviewOpen: false
     };
 
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    const SoundFX = {
-        ctx: null,
-
-        init() {
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        slide() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(320, now);
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-        },
-
-        click() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'triangle';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(600, now);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.04);
-        },
-
-        success() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(560, now);
-            osc.frequency.exponentialRampToValueAtTime(860, now + 0.14);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.16);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -194,7 +115,6 @@
             // 1. Guardar recursos con cache.put()
             if (this.btnPut) { // Evalúa condición lógica
                 this.btnPut.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.useNative) { // Evalúa condición lógica
                         const cache = await caches.open(this.CACHE_NAME); // Declara e inicializa variable local
                         await cache.put('/api/config', new Response(JSON.stringify({ tema: 'oscuro' }), { headers: { 'Content-Type': 'application/json' } }));
@@ -203,7 +123,6 @@
                         this.memStore.set('/api/config', JSON.stringify({ tema: 'oscuro' }));
                         this.memStore.set('/api/saludo', 'Hola desde el simulador local');
                     }
-                    SoundFX.success();
                     await this.refreshEntries();
                     this.log('💾 [cache.put()] Guardados /api/config y /api/saludo en archivos.estaticos.');
                 });
@@ -212,7 +131,6 @@
             // 2. Consultar /api/saludo con caches.match()
             if (this.btnMatch) { // Evalúa condición lógica
                 this.btnMatch.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     let foundText = null; // Declara e inicializa variable local
 
                     if (this.useNative) { // Evalúa condición lógica
@@ -227,7 +145,6 @@
 
                     if (foundText !== null) { // Evalúa condición lógica
                         this.hits++;
-                        SoundFX.success();
                         this.log(`⚡ [CACHE HIT] caches.match('/api/saludo') -> "${foundText}"`);
                     } else {
                         this.misses++;
@@ -240,7 +157,6 @@
             // 3. Listar llaves actuales con cache.keys()
             if (this.btnKeys) { // Evalúa condición lógica
                 this.btnKeys.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     const paths = await this.getStoredPaths(); // Declara e inicializa variable local
                     this.log(paths.length > 0 ? `📋 [cache.keys()] ${paths.join(', ')}` : '📭 [cache.keys()] El almacén está vacío.');
                 });
@@ -249,7 +165,6 @@
             // 4. Eliminar /api/saludo con cache.delete()
             if (this.btnDeleteOne) { // Evalúa condición lógica
                 this.btnDeleteOne.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     let deleted = false; // Declara e inicializa variable local
                     if (this.useNative) { // Evalúa condición lógica
                         const cache = await caches.open(this.CACHE_NAME); // Declara e inicializa variable local
@@ -265,7 +180,6 @@
             // 5. Vaciar todo el almacén con caches.delete()
             if (this.btnDeleteAll) { // Evalúa condición lógica
                 this.btnDeleteAll.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.useNative) { // Evalúa condición lógica
                         await caches.delete(this.CACHE_NAME);
                     } else {
@@ -279,7 +193,6 @@
             // 6. Limpiar logs
             if (this.btnClearLogs) { // Evalúa condición lógica
                 this.btnClearLogs.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.terminal) { // Evalúa condición lógica
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal limpiado.');

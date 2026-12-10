@@ -21,10 +21,6 @@ const AppState = {
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     // Booleano: true si los efectos de sonido sintetizados están activos
-    soundEnabled: true,
-    // Almacena la instancia de AudioContext para la síntesis de sonido en el navegador
-    audioCtx: null,
-    // Escenario actualmente seleccionado en el comparador de dataTransfer (Slide 4)
     activeScenario: "prevent",
     // Estado de la analogía seleccionada en el Slide 8 ('camion' o 'tapete')
     activeOfficeState: "camion",
@@ -34,84 +30,6 @@ const AppState = {
 
 // --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
 // Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
-class SoundEffects { // Define clase
-    // Inicializa el contexto de audio únicamente cuando el usuario interactúa (requerido por políticas de navegadores)
-    static init() {
-        // Verifica si el contexto aún no ha sido creado y si el navegador soporta AudioContext
-        if (!AppState.audioCtx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-            // Instancia un nuevo contexto de audio nativo
-            AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    }
-
-    // Reproduce un tono acústico con una frecuencia, tipo de onda, duración y ganancia determinadas
-    static playTone(freq = 440, type = "sine", duration = 0.08, gainVal = 0.05) {
-        // Si el sonido está silenciado por el usuario, salimos de inmediato
-        if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-
-        try { // Inicia bloque protegido contra errores
-            // Aseguramos que el AudioContext esté inicializado
-            this.init();
-            // Si el navegador no permite audio o falló, cancelamos
-            if (!AppState.audioCtx) return; // Evalúa condición lógica
-
-            // Si el contexto fue suspendido por inactividad, lo reanudamos
-            if (AppState.audioCtx.state === "suspended") { // Evalúa condición lógica
-                AppState.audioCtx.resume();
-            }
-
-            // Creamos un nodo oscilador para emitir la onda de sonido
-            const osc = AppState.audioCtx.createOscillator(); // Declara e inicializa variable local
-            // Creamos un nodo de ganancia para controlar el volumen del sonido
-            const gain = AppState.audioCtx.createGain(); // Declara e inicializa variable local
-
-            // Asignamos el tipo de onda ('sine', 'triangle', 'sawtooth', 'square')
-            osc.type = type;
-            // Fijamos la frecuencia en hercios en el tiempo actual del contexto
-            osc.frequency.setValueAtTime(freq, AppState.audioCtx.currentTime);
-
-            // Fijamos el volumen inicial en el tiempo actual
-            gain.gain.setValueAtTime(gainVal, AppState.audioCtx.currentTime);
-            // Realizamos un desvanecimiento exponencial (fade out) hacia cero para evitar chasquidos de audio
-            gain.gain.exponentialRampToValueAtTime(0.0001, AppState.audioCtx.currentTime + duration);
-
-            // Conectamos el oscilador a la ganancia de volumen
-            osc.connect(gain);
-            // Conectamos la ganancia a la salida de audio (altavoces del usuario)
-            gain.connect(AppState.audioCtx.destination);
-
-            // Iniciamos la oscilación sonora inmediatamente
-            osc.start();
-            // Detenemos la oscilación al completarse la duración especificada
-            osc.stop(AppState.audioCtx.currentTime + duration);
-        } catch (e) {
-            // Manejo silencioso en caso de bloqueo de políticas de autoplay
-        }
-    }
-
-    // Sonido sutil de clic de interfaz (onda triangular de 600Hz y 40ms)
-    static click() {
-        this.playTone(600, "triangle", 0.04, 0.03);
-    }
-
-    // Acorde arpegiado ascendente de éxito (Do5 -> Mi5 -> Sol5)
-    static success() {
-        this.playTone(523.25, "sine", 0.1, 0.05); // C5
-        setTimeout(() => this.playTone(659.25, "sine", 0.12, 0.05), 80); // E5
-        setTimeout(() => this.playTone(783.99, "sine", 0.18, 0.06), 160); // G5
-    }
-
-    // Sonido suave de cambio de diapositiva o transición
-    static transition() {
-        this.playTone(320, "sine", 0.06, 0.03);
-        setTimeout(() => this.playTone(480, "sine", 0.08, 0.03), 40);
-    }
-
-    // Tono grave de alerta o advertencia (onda diente de sierra de 280 Hz)
-    static error() {
-        this.playTone(280, "sawtooth", 0.15, 0.04);
-    }
-}
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -531,11 +449,9 @@ class AppController { // Define clase
             const runFn = new Function(codeToRun); // Declara e inicializa variable local
             runFn();
 
-            SoundEffects.success();
             AppController.showToast("Código ejecutado con éxito");
         } catch (err) {
             console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            SoundEffects.error();
             AppController.showToast("Error al ejecutar código", true);
         } finally {
             // Restauramos los métodos originales de console
@@ -560,7 +476,6 @@ class AppController { // Define clase
 
             demoCirculo.addEventListener("dragstart", (e) => { // Registra escuchador de evento en el DOM
                 dragCounter = 0;
-                SoundEffects.click();
                 demoCirculo.classList.add("arrastrando");
                 e.dataTransfer.setData("text-plain", "circulo");
                 if (statusIntro) statusIntro.textContent = "Arrastrando .circulo..."; // Evalúa condición lógica
@@ -619,7 +534,6 @@ class AppController { // Define clase
 
             demoCuadrado.addEventListener("drop", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
-                SoundEffects.success();
                 const claseTransferida = e.dataTransfer.getData("text-plain") || "circulo"; // Declara e inicializa variable local
                 demoCuadrado.classList.remove("zona-activa");
                 demoCuadrado.classList.add("zona-completada");
@@ -646,7 +560,6 @@ class AppController { // Define clase
         if (texturasSwatches.length > 0 && canvasDestino) { // Evalúa condición lógica
             texturasSwatches.forEach((swatch) => {
                 swatch.addEventListener("dragstart", (e) => { // Registra escuchador de evento en el DOM
-                    SoundEffects.click();
                     const { dataTransfer, currentTarget } = e; // Declara e inicializa variable local
                     dataTransfer.setData("text/plain", currentTarget.id);
                     dataTransfer.setData("text/url-pattern", currentTarget.dataset.url || "");
@@ -677,7 +590,6 @@ class AppController { // Define clase
 
             canvasDestino.addEventListener("drop", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
-                SoundEffects.success();
                 const idTextura = e.dataTransfer.getData("text/plain"); // Declara e inicializa variable local
                 const patronCSS = e.dataTransfer.getData("text/url-pattern"); // Declara e inicializa variable local
                 const nombreTextura = e.dataTransfer.getData("text/nombre") || idTextura; // Declara e inicializa variable local
@@ -709,7 +621,6 @@ class AppController { // Define clase
                 const codeEl = document.getElementById(targetId); // Declara e inicializa variable local
                 if (codeEl) { // Evalúa condición lógica
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
-                        SoundEffects.click();
                         this.showToast("Código copiado al portapapeles");
                     });
                 }
@@ -729,7 +640,6 @@ class AppController { // Define clase
 
         if (btnTestDragIntro && consoleOutput1) { // Evalúa condición lógica
             btnTestDragIntro.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 if (statusDragIntro) statusDragIntro.textContent = "Ciclo simulado con éxito"; // Evalúa condición lógica
                 if (demoCuadrado) demoCuadrado.classList.add("zona-completada"); // Evalúa condición lógica
                 if (demoCuadradoStatus) { // Evalúa condición lógica
@@ -752,7 +662,6 @@ class AppController { // Define clase
         const lifecycleEventsResult = document.getElementById("lifecycleEventsResult"); // Declara e inicializa variable local
         if (btnCheckLifecycleEvents && lifecycleEventsResult) { // Evalúa condición lógica
             btnCheckLifecycleEvents.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 lifecycleEventsResult.innerHTML = `
                     <code>1. dragstart (Objeto)</code> ➔ <code>2. drag (Objeto)</code> ➔ <code>3. dragenter (Zona)</code> ➔ <code>4. dragover + preventDefault (Zona)</code><br>
                     <code>5. drop + getData (Zona)</code> ➔ <code>6. dragend (Objeto)</code> <small style="color: var(--emerald);">(Si sale sin soltar: dispara <code>dragleave</code>)</small>
@@ -767,7 +676,6 @@ class AppController { // Define clase
                 scenarioBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
-                SoundEffects.click();
             });
         });
 
@@ -788,7 +696,6 @@ class AppController { // Define clase
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active")); // Obtiene referencia al elemento del DOM
                 const targetView = document.getElementById(viewId); // Declara e inicializa variable local
                 if (targetView) targetView.classList.add("active"); // Evalúa condición lógica
-                SoundEffects.click();
             });
         });
 
@@ -797,7 +704,6 @@ class AppController { // Define clase
         const decisionTreeResult = document.getElementById("decisionTreeResult"); // Declara e inicializa variable local
         if (btnTestDecisionTree && decisionTreeResult) { // Evalúa condición lógica
             btnTestDecisionTree.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 decisionTreeResult.innerHTML = `
                     <span style="color: var(--cyan);">Ruta Exitosa:</span> <code>draggable="true"</code> ➔ <code>dragstart (setData)</code> ➔ <code>dragover (preventDefault)</code> ➔ <code>drop (getData)</code> ✅<br>
                     <span style="color: var(--amber);">Ruta Cancelada:</span> Si sale de la zona dispara <code>dragleave</code>; si suelta fuera dispara <code>dragend</code>.
@@ -810,7 +716,6 @@ class AppController { // Define clase
         const tryCatchParseResult = document.getElementById("tryCatchParseResult"); // Declara e inicializa variable local
         if (btnTestTryCatchParse && tryCatchParseResult) { // Evalúa condición lógica
             btnTestTryCatchParse.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 tryCatchParseResult.innerHTML = `
                     <span style="color: var(--rose);">Sin e.preventDefault() en dragover:</span> Cursor 🚫 bloqueado y el evento <code>drop</code> es ignorado.<br>
                     <span style="color: var(--emerald);">Con e.preventDefault() en dragover:</span> Zona receptora habilitada y lista para recibir <code>drop</code> ✅
@@ -823,7 +728,6 @@ class AppController { // Define clase
         const securityCheckResult = document.getElementById("securityCheckResult"); // Declara e inicializa variable local
         if (btnTestSecurityCheck && securityCheckResult) { // Evalúa condición lógica
             btnTestSecurityCheck.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 securityCheckResult.innerHTML = `
                     <span style="color: var(--cyan);">En <code>dragstart</code>:</span> Permiso de Lectura y Escritura (<code>setData</code> habilitado).<br>
                     <span style="color: var(--amber);">En <code>drag / dragenter / dragover / dragleave</code>:</span> Modo Protegido (<code>getData()</code> devuelve <code>""</code>).<br>
@@ -858,7 +762,6 @@ class AppController { // Define clase
             ];
 
             btnTestTexturizerLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 const tex = listaTexturasDemo[AppState.demoTextureIndex % listaTexturasDemo.length]; // Declara e inicializa variable local
                 AppState.demoTextureIndex++;
 
@@ -883,7 +786,6 @@ class AppController { // Define clase
                 officeBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
-                SoundEffects.click();
                 this.updateOfficeView(AppState.activeOfficeState);
             });
         });
@@ -892,7 +794,6 @@ class AppController { // Define clase
         const codePresetSelect = document.getElementById("codePresetSelect"); // Declara e inicializa variable local
         if (codePresetSelect) { // Evalúa condición lógica
             codePresetSelect.addEventListener("change", (e) => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 this.loadPlaygroundPreset(e.target.value);
             });
         }
@@ -901,7 +802,6 @@ class AppController { // Define clase
         const btnResetCode = document.getElementById("btnResetCode"); // Declara e inicializa variable local
         if (btnResetCode) { // Evalúa condición lógica
             btnResetCode.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-drag-1"; // Declara e inicializa variable local
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -921,7 +821,6 @@ class AppController { // Define clase
         const logsContainer = document.getElementById("consoleLogsContainer"); // Declara e inicializa variable local
         if (btnClearConsole && logsContainer) { // Evalúa condición lógica
             btnClearConsole.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
         }
@@ -930,7 +829,6 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 const presetKey = btn.getAttribute("data-load-preset"); // Declara e inicializa variable local
-                SoundEffects.transition();
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
                 this.showToast("Reto cargado en el Playground");
@@ -943,7 +841,6 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol"); // Declara e inicializa variable local
                 const solBox = document.getElementById(solId); // Declara e inicializa variable local
                 if (solBox) { // Evalúa condición lógica
-                    SoundEffects.click();
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -954,7 +851,6 @@ class AppController { // Define clase
         const btnRestart = document.getElementById("btnRestartPresentation"); // Declara e inicializa variable local
         if (btnRestart) { // Evalúa condición lógica
             btnRestart.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.transition();
                 this.goToSlide(1);
             });
         }
@@ -992,7 +888,6 @@ class AppController { // Define clase
    \`\`\`
 `;
                 navigator.clipboard.writeText(cheatText).then(() => {
-                    SoundEffects.success();
                     this.showToast("Chuleta Markdown copiada al portapapeles");
                 });
             });
@@ -1005,8 +900,6 @@ class AppController { // Define clase
         const terminalSerialized = document.getElementById("terminalSerialized"); // Declara e inicializa variable local
         const feedbackText = document.getElementById("storageFeedbackText"); // Declara e inicializa variable local
         if (!terminalImplicit || !terminalSerialized) return; // Evalúa condición lógica
-
-        SoundEffects.transition();
 
         if (scenarioKey === "prevent") { // Evalúa condición lógica
             terminalImplicit.innerHTML = `

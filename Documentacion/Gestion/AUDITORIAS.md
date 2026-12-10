@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## GLOBAL-SIN-SONIDO-UI-20261210
+
+**Roles:** `IA técnica`, `IA ejecutora`, `IA auditora`.
+**Alcance:** Todo el repositorio (`RESOURCES COURSE`, `GIT y GITHUB`, `HTML`, `CSS`, `JAVASCRIPT`, `NODE`, portal y `scripts`).
+
+- **Hallazgo:** Existía un sintetizador de audio Web Audio API (`SoundFX`, `SoundEngine`, `SoundEffects`), el botón `#btnToggleSound` (`#soundIcon` `🔊`/`🔇`) y persistencia `academy_slide_sound_enabled` en `RESOURCES COURSE/js/slides.js`, `CSS/{Fundamentos,Intermedio,Avanzado}/index.html`, `15` archivos HTML de `JAVASCRIPT/Intermedio/` y `24` archivos `JAVASCRIPT/Avanzado/*/app.js`.
+- **Corrección:** Retirados por completo todos los motores de síntesis sonora de interfaz, botones `#btnToggleSound`, preferencias de sonido y llamadas en navegación, cambio de modo, laboratorio, quizzes y copia de código. Conservados intactos los ejemplos y medios educativos que usan `<audio>` (p. ej. `HTML/Recursos/Media/dos-tonos.wav` y Módulo 07 de HTML).
+- **Prevención de regresiones:** Añadida prueba en `scripts/template-contract.test.cjs` verificando ausencia de `AudioContext`, `webkitAudioContext`, `createOscillator`, `btnToggleSound`, `soundIcon`, `SoundFX`, `SoundEngine`, `SoundEffects` y `academy_slide_sound_enabled` en controladores compartidos y vistas CSS.
+
 ## CSS-CIERRE-DEFINITIVO-20261210
 
 **Roles:** `IA auditora`, `IA pedagógica`, `IA técnica`, `IA ejecutora`. Base remota confirmada: `95489bcf9ad5cb39e8f0b2c02ebb2a2eb2c0a7a8` ([CI #1024](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48508025672) `4/4` `success`, [Pages #751](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48508025677) `success`).

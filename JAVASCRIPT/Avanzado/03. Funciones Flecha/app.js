@@ -21,10 +21,6 @@ const AppState = {
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     // Booleano: true si los efectos de sonido sintetizados están activos
-    soundEnabled: true,
-    // Almacena la instancia de AudioContext para la síntesis de sonido en el navegador
-    audioCtx: null,
-    // Caso de prueba actualmente seleccionado en el simulador de 'this' (Slide 4)
     activeThisCase: "callback",
     // Caso seleccionado en las analogías del mundo real (Slide 9: 'mirror' o 'robot')
     activeAnalogy: "mirror",
@@ -34,84 +30,6 @@ const AppState = {
 
 // --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
 // Clase estática que genera efectos de sonido procedimentales sin requerir archivos mp3 externos
-class SoundEffects { // Define clase
-    // Inicializa el contexto de audio únicamente cuando el usuario interactúa (requerido por políticas de navegadores)
-    static init() {
-        // Verifica si el contexto aún no ha sido creado y si el navegador soporta AudioContext
-        if (!AppState.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-            // Instancia un nuevo contexto de audio nativo
-            AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    }
-
-    // Reproduce un tono acústico con una frecuencia, tipo de onda, duración y ganancia determinadas
-    static playTone(freq = 440, type = 'sine', duration = 0.08, gainVal = 0.05) {
-        // Si el sonido está silenciado por el usuario, salimos de inmediato
-        if (!window.AcademySlides.isSoundEnabled()) return;
-
-        try { // Inicia bloque protegido contra errores
-            // Aseguramos que el AudioContext esté inicializado
-            this.init();
-            // Si el navegador no permite audio o falló, cancelamos
-            if (!AppState.audioCtx) return;
-
-            // Si el contexto fue suspendido por inactividad, lo reanudamos
-            if (AppState.audioCtx.state === 'suspended') {
-                AppState.audioCtx.resume();
-            }
-
-            // Creamos un nodo oscilador para emitir la onda de sonido
-            const osc = AppState.audioCtx.createOscillator();
-            // Creamos un nodo de ganancia para controlar el volumen del sonido
-            const gain = AppState.audioCtx.createGain();
-
-            // Asignamos el tipo de onda ('sine', 'triangle', 'sawtooth', 'square')
-            osc.type = type;
-            // Fijamos la frecuencia en hercios en el tiempo actual del contexto
-            osc.frequency.setValueAtTime(freq, AppState.audioCtx.currentTime);
-
-            // Fijamos el volumen inicial en el tiempo actual
-            gain.gain.setValueAtTime(gainVal, AppState.audioCtx.currentTime);
-            // Realizamos un desvanecimiento exponencial (fade out) hacia cero para evitar chasquidos de audio
-            gain.gain.exponentialRampToValueAtTime(0.0001, AppState.audioCtx.currentTime + duration);
-
-            // Conectamos el oscilador a la ganancia de volumen
-            osc.connect(gain);
-            // Conectamos la ganancia a la salida de audio (altavoces del usuario)
-            gain.connect(AppState.audioCtx.destination);
-
-            // Iniciamos la oscilación sonora inmediatamente
-            osc.start();
-            // Detenemos la oscilación al completarse la duración especificada
-            osc.stop(AppState.audioCtx.currentTime + duration);
-        } catch (e) {
-            // Manejo silencioso en caso de bloqueo de políticas de autoplay
-        }
-    }
-
-    // Sonido sutil de clic de interfaz (onda triangular de 600Hz y 40ms)
-    static click() {
-        this.playTone(600, 'triangle', 0.04, 0.03);
-    }
-
-    // Acorde arpegiado ascendente de éxito (Do5 -> Mi5 -> Sol5)
-    static success() {
-        this.playTone(523.25, 'sine', 0.1, 0.05); // C5
-        setTimeout(() => this.playTone(659.25, 'sine', 0.12, 0.05), 80); // E5
-        setTimeout(() => this.playTone(783.99, 'sine', 0.18, 0.06), 160); // G5
-    }
-
-    // Sonido suave de cambio de diapositiva o transición
-    static transition() {
-        this.playTone(320, 'sine', 0.06, 0.03);
-        setTimeout(() => this.playTone(480, 'sine', 0.08, 0.03), 40);
-    }
-
-    // Tono grave de alerta o advertencia (onda diente de sierra de 280 Hz)
-    static error() {
-        this.playTone(280, 'sawtooth', 0.15, 0.04);
-    }
-}
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 10 & RETOS) ---
@@ -473,11 +391,9 @@ class AppController { // Define clase
             const runFn = new Function(codeToRun);
             runFn();
 
-            SoundEffects.success();
             AppController.showToast("Código ejecutado con éxito");
         } catch (err) {
             console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            SoundEffects.error();
             AppController.showToast("Error al ejecutar código", true);
         } finally {
             // Restauramos los métodos originales de console
@@ -497,7 +413,6 @@ class AppController { // Define clase
                 const codeEl = document.getElementById(targetId);
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
-                        SoundEffects.click();
                         this.showToast("Código copiado al portapapeles");
                     });
                 }
@@ -514,7 +429,6 @@ class AppController { // Define clase
         const consoleOutput1 = document.getElementById("console-output-1");
         if (btnTestArrowIntro && consoleOutput1) {
             btnTestArrowIntro.addEventListener("click", () => {
-                SoundEffects.success();
                 if (statusArrowIntro) statusArrowIntro.textContent = "Ejecutado con éxito";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; const duplicarTrad = function(x) { return x * 2; };</div>
@@ -531,7 +445,6 @@ class AppController { // Define clase
         const objectReturnResult = document.getElementById("objectReturnResult");
         if (btnCheckObjectReturn && objectReturnResult) {
             btnCheckObjectReturn.addEventListener("click", () => {
-                SoundEffects.success();
                 const crearUsuario = (id, nombre) => ({ id, nombre });
                 const resultado = crearUsuario(101, "Fredy Martínez");
                 objectReturnResult.innerHTML = `
@@ -549,7 +462,6 @@ class AppController { // Define clase
                 simBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeThisCase = btn.getAttribute("data-this-case");
-                SoundEffects.click();
             });
         });
 
@@ -570,7 +482,6 @@ class AppController { // Define clase
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
                 const targetView = document.getElementById(viewId);
                 if (targetView) targetView.classList.add("active");
-                SoundEffects.click();
             });
         });
 
@@ -579,7 +490,6 @@ class AppController { // Define clase
         const callIgnoredResult = document.getElementById("callIgnoredResult");
         if (btnTestCallIgnored && callIgnoredResult) {
             btnTestCallIgnored.addEventListener("click", () => {
-                SoundEffects.success();
                 callIgnoredResult.innerHTML = `
                     <code>const fn = () =&gt; this.nombre;</code><br>
                     <code>fn.call({ nombre: "Carlos" }); ➔ undefined</code><br>
@@ -593,7 +503,6 @@ class AppController { // Define clase
         const applyIgnoredResult = document.getElementById("applyIgnoredResult");
         if (btnTestApplyIgnored && applyIgnoredResult) {
             btnTestApplyIgnored.addEventListener("click", () => {
-                SoundEffects.success();
                 applyIgnoredResult.innerHTML = `
                     <code>const sumar = (a, b) =&gt; a + b;</code><br>
                     <code>sumar.apply({ contexto: 123 }, [15, 25]); ➔ 40</code><br>
@@ -607,7 +516,6 @@ class AppController { // Define clase
         const strictThisResult = document.getElementById("strictThisResult");
         if (btnTestStrictThis && strictThisResult) {
             btnTestStrictThis.addEventListener("click", () => {
-                SoundEffects.success();
                 strictThisResult.innerHTML = `
                     <strong>En Ámbito Global con "use strict":</strong><br>
                     1. <code>function trad() { return this; }</code> ➔ <code>undefined</code><br>
@@ -622,7 +530,6 @@ class AppController { // Define clase
         const recursionResult = document.getElementById("recursionResult");
         if (btnTestRecursion && recursionResult) {
             btnTestRecursion.addEventListener("click", () => {
-                SoundEffects.success();
                 const factorial = n => (n <= 1 ? 1 : n * factorial(n - 1));
                 const res = factorial(5);
                 recursionResult.innerHTML = `
@@ -638,7 +545,6 @@ class AppController { // Define clase
         const closureResult = document.getElementById("closureResult");
         if (btnTestClosure && closureResult) {
             btnTestClosure.addEventListener("click", () => {
-                SoundEffects.click();
                 if (!AppState.closureCounterInstance) {
                     const crearContador = () => {
                         let cuentaPrivada = 0;
@@ -662,7 +568,6 @@ class AppController { // Define clase
         const destructuringParamResult = document.getElementById("destructuringParamResult");
         if (btnTestDestructuringParam && destructuringParamResult) {
             btnTestDestructuringParam.addEventListener("click", () => {
-                SoundEffects.success();
                 const procesar = ({ id, nombre, precio = 0 }) => `Item #${id}: ${nombre} ($${precio} USD)`;
                 const sample = { id: 701, nombre: "Auriculares Noise-Cancelling", precio: 199, extras: "Bluetooth 5.3" };
                 const output = procesar(sample);
@@ -681,7 +586,6 @@ class AppController { // Define clase
                 analogyBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeAnalogy = btn.getAttribute("data-analogy");
-                SoundEffects.click();
                 this.updateAnalogyView(AppState.activeAnalogy);
             });
         });
@@ -690,7 +594,6 @@ class AppController { // Define clase
         const codePresetSelect = document.getElementById("codePresetSelect");
         if (codePresetSelect) {
             codePresetSelect.addEventListener("change", (e) => {
-                SoundEffects.click();
                 this.loadPlaygroundPreset(e.target.value);
             });
         }
@@ -699,7 +602,6 @@ class AppController { // Define clase
         const btnResetCode = document.getElementById("btnResetCode");
         if (btnResetCode) {
             btnResetCode.addEventListener("click", () => {
-                SoundEffects.click();
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-arrow-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -719,7 +621,6 @@ class AppController { // Define clase
         const logsContainer = document.getElementById("consoleLogsContainer");
         if (btnClearConsole && logsContainer) {
             btnClearConsole.addEventListener("click", () => {
-                SoundEffects.click();
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
         }
@@ -728,7 +629,6 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             btn.addEventListener("click", () => {
                 const presetKey = btn.getAttribute("data-load-preset");
-                SoundEffects.transition();
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(10); // Salta al playground
                 this.showToast("Reto cargado en el Playground");
@@ -741,7 +641,6 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol");
                 const solBox = document.getElementById(solId);
                 if (solBox) {
-                    SoundEffects.click();
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -752,7 +651,6 @@ class AppController { // Define clase
         const btnRestart = document.getElementById("btnRestartPresentation");
         if (btnRestart) {
             btnRestart.addEventListener("click", () => {
-                SoundEffects.transition();
                 this.goToSlide(1);
             });
         }
@@ -789,7 +687,6 @@ class AppController { // Define clase
    - Desestructuración en Firma: ({ nombre, precio }) => ...
 `;
                 navigator.clipboard.writeText(cheatText).then(() => {
-                    SoundEffects.success();
                     this.showToast("Chuleta Markdown copiada al portapapeles");
                 });
             });
@@ -802,8 +699,6 @@ class AppController { // Define clase
         const terminalArrow = document.getElementById("terminalArrow");
         const feedbackText = document.getElementById("thisFeedbackText");
         if (!terminalTrad || !terminalArrow) return;
-
-        SoundEffects.transition();
 
         if (scenarioKey === "callback") {
             terminalTrad.innerHTML = `

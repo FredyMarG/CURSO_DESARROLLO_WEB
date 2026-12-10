@@ -23,8 +23,6 @@
         // Modo de visualización: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
         // Indicador booleano para activar o silenciar efectos sonoros
-        soundEnabled: true,
-        // Estado de apertura de la ventana modal de vista general
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Intersection Observer
@@ -42,133 +40,6 @@
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
     // Generador de efectos de sonido procedurales sin archivos de audio externos
-    const SoundFX = {
-        // Referencia al contexto único de audio del navegador
-        ctx: null,
-
-        // Inicializa el contexto de audio de forma segura tras la primera acción
-        init() {
-            // Comprobamos si no existe contexto y el navegador soporta Web Audio API
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-                // Obtenemos la clase constructora estándar o con prefijo
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext;
-                // Creamos la instancia del contexto de audio
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        // Sonido suave para transiciones entre diapositivas
-        slide() {
-            // Si el sonido está silenciado, salimos
-            if (!AppState.soundEnabled) return;
-            // Inicializamos el contexto si aún no existe
-            this.init();
-            // Si no hay soporte de audio, abortamos
-            if (!this.ctx) return;
-            // Reanudamos el contexto si estuviera suspendido por políticas del navegador
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos un oscilador de audio
-            const osc = this.ctx.createOscillator();
-            // Creamos un nodo de ganancia para la envolvente de volumen
-            const gain = this.ctx.createGain();
-            // Onda senoidal suave
-            osc.type = 'sine';
-            // Marca de tiempo actual del reloj de audio
-            const now = this.ctx.currentTime;
-
-            // Frecuencia inicial de 320 Hz
-            osc.frequency.setValueAtTime(320, now);
-            // Rampa ascendente hasta 480 Hz en 120ms
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            // Volumen inicial casi nulo
-            gain.gain.setValueAtTime(0.001, now);
-            // Ataque rápido hasta 0.08
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            // Desvanecimiento suave en 180ms
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            // Conectamos el oscilador a la ganancia
-            osc.connect(gain);
-            // Conectamos la ganancia a los altavoces
-            gain.connect(this.ctx.destination);
-
-            // Iniciamos la generación del tono
-            osc.start(now);
-            // Detenemos el tono tras 180ms
-            osc.stop(now + 0.18);
-        },
-
-        // Sonido percusivo breve para clics en botones
-        click() {
-            // Salimos si el audio está desactivado
-            if (!AppState.soundEnabled) return;
-            // Aseguramos inicialización
-            this.init();
-            // Validamos existencia del contexto
-            if (!this.ctx) return;
-            // Reanudamos si está suspendido
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Oscilador y nodo de ganancia
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            // Onda triangular ligera
-            osc.type = 'triangle';
-            // Tiempo actual
-            const now = this.ctx.currentTime;
-
-            // Frecuencia de 600 Hz
-            osc.frequency.setValueAtTime(600, now);
-            // Volumen inicial
-            gain.gain.setValueAtTime(0.05, now);
-            // Caída rápida en 40ms
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            // Conexiones del circuito de audio
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-
-            // Disparo y parada
-            osc.start(now);
-            osc.stop(now + 0.04);
-        },
-
-        // Tono agradable cuando un objetivo entra en el área de intersección
-        intersectEnter() {
-            // Verificamos si el audio está activo
-            if (!AppState.soundEnabled) return;
-            // Inicializamos
-            this.init();
-            // Validamos
-            if (!this.ctx) return;
-            // Reanudamos
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Oscilador y ganancia
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            // Onda senoidal pura
-            osc.type = 'sine';
-            // Tiempo actual
-            const now = this.ctx.currentTime;
-
-            // Tono ascendente de confirmación (540 Hz a 820 Hz)
-            osc.frequency.setValueAtTime(540, now);
-            osc.frequency.exponentialRampToValueAtTime(820, now + 0.12);
-
-            // Envolvente suave
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-
-            // Conexión y ejecución
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.14);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -270,7 +141,6 @@
                     if (entry.isIntersecting) {
                         item.el.classList.add('is-visible');
                         // Reproducimos un sonido sutil de confirmación al entrar
-                        SoundFX.intersectEnter();
                     } else {
                         item.el.classList.remove('is-visible');
                     }
@@ -308,7 +178,6 @@
         bindControls() {
             // Función auxiliar para actualizar threshold y reconstruir el observador
             const setThreshold = (value, label) => {
-                SoundFX.click();
                 AppState.ioLab.threshold = value;
                 this.log(`⚙️ Nuevo threshold aplicado: ${label}`);
                 this.createObserver();
@@ -316,7 +185,6 @@
 
             // Función auxiliar para actualizar rootMargin y reconstruir el observador
             const setRootMargin = (value) => {
-                SoundFX.click();
                 AppState.ioLab.rootMargin = value;
                 this.log(`📏 Nuevo rootMargin aplicado: "${value}"`);
                 this.createObserver();
@@ -336,7 +204,6 @@
             // Botón para devolver la caja scrolleable al tope superior
             if (this.btnResetScroll) {
                 this.btnResetScroll.addEventListener('click', () => {
-                    SoundFX.click();
                     if (this.scrollViewport) {
                         this.scrollViewport.scrollTo({ top: 0, behavior: 'smooth' });
                         this.log('⬆️ Scroll restablecido al inicio.');
@@ -347,7 +214,6 @@
             // Botón para limpiar los registros del terminal
             if (this.btnClearLogs) {
                 this.btnClearLogs.addEventListener('click', () => {
-                    SoundFX.click();
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');

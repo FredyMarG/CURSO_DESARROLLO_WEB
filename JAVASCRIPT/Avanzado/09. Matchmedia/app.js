@@ -23,8 +23,6 @@
         // Modo de visualización actual: 'slides' para presentación o 'guide' para lectura continua
         viewMode: 'slides',
         // Indicador booleano para habilitar o silenciar los efectos del sintetizador de audio
-        soundEnabled: true,
-        // Estado booleano de visibilidad de la ventana modal con la cuadrícula de diapositivas
         overviewOpen: false,
 
         // Estado del laboratorio de Media Queries interactivas
@@ -53,152 +51,6 @@
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
     // Generador de audio sin dependencias externas mediante síntesis de ondas
-    const SoundFX = {
-        // Variable para almacenar la instancia única de AudioContext
-        ctx: null,
-
-        // Método de inicialización segura del contexto tras la primera acción del usuario
-        init() {
-            // Verificamos si el contexto aún no ha sido instanciado y existe compatibilidad
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-                // Obtenemos la referencia a la clase constructora estándar o con prefijo
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext;
-                // Instanciamos el contexto de audio del navegador
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        // Sonido armónico suave para transiciones de diapositiva
-        slide() {
-            // Verificamos que el usuario tenga el sonido habilitado
-            if (!AppState.soundEnabled) return;
-            // Inicializamos el contexto si aún no existe
-            this.init();
-            // Salimos de inmediato si el navegador no soporta Web Audio API
-            if (!this.ctx) return;
-
-            // Reanudamos el contexto en caso de que esté suspendido por políticas de ahorro de energía
-            if (this.ctx.state === 'suspended') {
-                // Reanudamos de forma asíncrona
-                this.ctx.resume();
-            }
-
-            // Creamos un oscilador para generar la onda periódica
-            const osc = this.ctx.createOscillator();
-            // Creamos un nodo de ganancia para modelar la envolvente de volumen
-            const gain = this.ctx.createGain();
-
-            // Configuramos una forma de onda senoidal suave y agradable
-            osc.type = 'sine';
-            // Obtenemos el tiempo actual del reloj del motor de audio
-            const now = this.ctx.currentTime;
-
-            // Fijamos la frecuencia inicial en 320 Hz
-            osc.frequency.setValueAtTime(320, now);
-            // Efectuamos una rampa exponencial ascendente hasta 480 Hz en 120 milisegundos
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            // Fijamos el volumen inicial en cero absoluto
-            gain.gain.setValueAtTime(0.001, now);
-            // Rampa lineal rápida de ataque a volumen audible
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            // Decaimiento exponencial suave hasta extinguirse en 180 milisegundos
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            // Conectamos el oscilador al nodo de ganancia
-            osc.connect(gain);
-            // Conectamos la ganancia a los altavoces o auriculares del dispositivo
-            gain.connect(this.ctx.destination);
-
-            // Iniciamos la oscilación inmediatamente
-            osc.start(now);
-            // Detenemos el generador al culminar los 180 milisegundos
-            osc.stop(now + 0.18);
-        },
-
-        // Sonido de clic sutil para botones y controles de interfaz
-        click() {
-            // Si el sonido está apagado, salimos
-            if (!AppState.soundEnabled) return;
-            // Inicializamos el contexto
-            this.init();
-            // Si no hay soporte, abortamos
-            if (!this.ctx) return;
-
-            // Reanudamos el contexto si estuviera suspendido
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos el oscilador de audio
-            const osc = this.ctx.createOscillator();
-            // Creamos el nodo de volumen
-            const gain = this.ctx.createGain();
-
-            // Usamos onda triangular de ataque percusivo
-            osc.type = 'triangle';
-            // Tiempo actual
-            const now = this.ctx.currentTime;
-
-            // Frecuencia fija aguda de 600 Hz
-            osc.frequency.setValueAtTime(600, now);
-            // Volumen inicial
-            gain.gain.setValueAtTime(0.05, now);
-            // Desvanecimiento veloz en 40 milisegundos
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            // Conexión del circuito de audio
-            osc.connect(gain);
-            // Salida de audio
-            gain.connect(this.ctx.destination);
-
-            // Disparo instantáneo
-            osc.start(now);
-            // Parada inmediata
-            osc.stop(now + 0.04);
-        },
-
-        // Tono brillante al disparar un evento reactivo de cambio de breakpoint
-        matchEvent() {
-            // Verificamos que el sonido esté encendido
-            if (!AppState.soundEnabled) return;
-            // Aseguramos contexto activo
-            this.init();
-            // Salida si no hay soporte
-            if (!this.ctx) return;
-
-            // Reanudar contexto si está pausado
-            if (this.ctx.state === 'suspended') this.ctx.resume();
-
-            // Creamos el oscilador
-            const osc = this.ctx.createOscillator();
-            // Creamos el nodo de ganancia
-            const gain = this.ctx.createGain();
-
-            // Onda senoidal pura
-            osc.type = 'sine';
-            // Marca de tiempo
-            const now = this.ctx.currentTime;
-
-            // Frecuencia inicial en tono medio (520 Hz)
-            osc.frequency.setValueAtTime(520, now);
-            // Modulación en rampa hacia un tono más agudo (880 Hz)
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.15);
-
-            // Volumen inicial
-            gain.gain.setValueAtTime(0.06, now);
-            // Decaimiento natural
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
-
-            // Conectamos componentes
-            osc.connect(gain);
-            // Conexión a bocinas
-            gain.connect(this.ctx.destination);
-
-            // Ejecución
-            osc.start(now);
-            // Finalización
-            osc.stop(now + 0.15);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE DIAPOSITIVAS Y NAVEGACIÓN (SlideNavigation)
@@ -311,8 +163,6 @@
                     // Actualizamos la tarjeta con el nuevo estado booleano
                     this.updateCardUI(item, e.matches, true);
                     // Disparamos sonido armónico de detección de cambio
-                    SoundFX.matchEvent();
-                    // Registramos la notificación en el terminal interactivo
                     const statusText = e.matches ? 'CUMPLE (matches: true)' : 'DEJÓ DE CUMPLIR (matches: false)';
                     this.log(`⚡ [Evento 'change'] ${item.name}: ${statusText}`);
                 });
@@ -391,7 +241,6 @@
             // Botón para simular resolución móvil de 375px
             if (this.btnSimMobile) {
                 this.btnSimMobile.addEventListener('click', () => {
-                    SoundFX.click();
                     this.simulateWidth(375, 'Móvil (375px)');
                 });
             }
@@ -399,7 +248,6 @@
             // Botón para simular resolución tablet de 768px
             if (this.btnSimTablet) {
                 this.btnSimTablet.addEventListener('click', () => {
-                    SoundFX.click();
                     this.simulateWidth(768, 'Tablet (768px)');
                 });
             }
@@ -407,7 +255,6 @@
             // Botón para simular resolución de escritorio de 1200px
             if (this.btnSimDesktop) {
                 this.btnSimDesktop.addEventListener('click', () => {
-                    SoundFX.click();
                     this.simulateWidth(1200, 'Escritorio (1200px)');
                 });
             }
@@ -415,7 +262,6 @@
             // Botón para restablecer la medición real del viewport físico
             if (this.btnSimReal) {
                 this.btnSimReal.addEventListener('click', () => {
-                    SoundFX.click();
                     AppState.mqLab.emulatedWidth = null;
                     // Reevaluamos tarjetas con las instancias reales
                     this.queries.forEach(item => {
@@ -430,7 +276,6 @@
             // Botón para limpiar los mensajes del terminal
             if (this.btnClearLogs) {
                 this.btnClearLogs.addEventListener('click', () => {
-                    SoundFX.click();
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -466,8 +311,6 @@
             });
 
             // Emitimos sonido de evento
-            SoundFX.matchEvent();
-            // Registramos en el terminal
             this.log(`🎯 [Simulador] Ancho fijado a ${labelName}. Evaluadas consultas dinámicas.`);
             // Disparamos evento de resize para actualizar la barra y la etiqueta
             window.dispatchEvent(new Event('resize'));

@@ -23,8 +23,6 @@
         // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
         // Indicador booleano para habilitar o silenciar efectos sonoros
-        soundEnabled: true,
-        // Estado de apertura de la ventana modal de vista general
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Web Workers
@@ -42,88 +40,6 @@
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
     // Generador de efectos de sonido procedurales sin archivos externos
-    const SoundFX = {
-        // Referencia al contexto único de audio del navegador
-        ctx: null,
-
-        // Inicializa el contexto de audio tras la primera acción del usuario
-        init() {
-            if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-                const AudioConstructor = window.AudioContext || window.webkitAudioContext; // Declara e inicializa variable local
-                this.ctx = new AudioConstructor();
-            }
-        },
-
-        // Sonido suave de transición entre diapositivas
-        slide() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(320, now);
-            osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-        },
-
-        // Sonido breve de clic para botones
-        click() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'triangle';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(600, now);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.04);
-        },
-
-        // Tono de confirmación cuando el Worker devuelve el resultado
-        complete() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
-            this.init();
-            if (!this.ctx) return; // Evalúa condición lógica
-            if (this.ctx.state === 'suspended') this.ctx.resume(); // Evalúa condición lógica
-
-            const osc = this.ctx.createOscillator(); // Declara e inicializa variable local
-            const gain = this.ctx.createGain(); // Declara e inicializa variable local
-            osc.type = 'sine';
-            const now = this.ctx.currentTime; // Declara e inicializa variable local
-
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.16);
-            gain.gain.setValueAtTime(0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-        }
-    };
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -187,7 +103,6 @@
             // Botón para probar que la interfaz nunca se congela durante el cálculo
             if (this.btnTestUi) { // Evalúa condición lógica
                 this.btnTestUi.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     AppState.wwLab.uiClicks++;
                     if (this.uiClicksEl) this.uiClicksEl.textContent = AppState.wwLab.uiClicks; // Evalúa condición lógica
                 });
@@ -196,8 +111,6 @@
             // Botón para iniciar el cálculo pesado en el Web Worker
             if (this.btnStart) { // Evalúa condición lógica
                 this.btnStart.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
-
                     if (typeof window.Worker === 'undefined') { // Evalúa condición lógica
                         this.log('❌ Tu navegador no soporta Web Workers.');
                         return; // Retorna el resultado de la función
@@ -239,7 +152,6 @@
                         if (this.workerResultEl) this.workerResultEl.textContent = e.data.toLocaleString('es-ES'); // Evalúa condición lógica
                         if (this.elapsedTimeEl) this.elapsedTimeEl.textContent = `${elapsed} ms`; // Evalúa condición lógica
 
-                        SoundFX.complete();
                         this.log(`📥 [onmessage] Resultado recibido en ${elapsed} ms: ${e.data.toLocaleString('es-ES')}`);
                         this.cleanupWorker();
                     };
@@ -257,7 +169,6 @@
             // Botón para abortar manualmente el worker con terminate()
             if (this.btnTerminate) { // Evalúa condición lógica
                 this.btnTerminate.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (AppState.wwLab.worker) { // Evalúa condición lógica
                         this.cleanupWorker();
                         if (this.banner) this.banner.className = 'ww-status-banner'; // Evalúa condición lógica
@@ -275,7 +186,6 @@
             // Botón para limpiar el terminal del laboratorio
             if (this.btnClearLogs) { // Evalúa condición lógica
                 this.btnClearLogs.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    SoundFX.click();
                     if (this.terminal) { // Evalúa condición lógica
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');

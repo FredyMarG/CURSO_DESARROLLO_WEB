@@ -21,67 +21,12 @@ const AppState = {
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     // Booleano: true si los efectos de sonido sintetizados están activos
-    soundEnabled: true,
-    // Instancia de AudioContext para la síntesis de sonido en el navegador
-    audioCtx: null,
-    // Escenario seleccionado en el comparador de errores (Slide 4)
     activeScenario: "denied",
     // Estado de la analogía seleccionada en el Slide 8 ('gps' o 'foto')
     activeOfficeState: "gps"
 };
 
 // --- MÓDULO DE EFECTOS DE SONIDO SINTETIZADOS (Web Audio API) ---
-class SoundEffects { // Define clase
-    static init() {
-        if (!AppState.audioCtx && (window.AudioContext || window.webkitAudioContext)) { // Evalúa condición lógica
-            AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    }
-
-    static playTone(freq = 440, type = "sine", duration = 0.08, gainVal = 0.05) {
-        if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
-        try { // Inicia bloque protegido contra errores
-            this.init();
-            if (!AppState.audioCtx) return; // Evalúa condición lógica
-            if (AppState.audioCtx.state === "suspended") { // Evalúa condición lógica
-                AppState.audioCtx.resume();
-            }
-            const osc = AppState.audioCtx.createOscillator(); // Declara e inicializa variable local
-            const gain = AppState.audioCtx.createGain(); // Declara e inicializa variable local
-
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, AppState.audioCtx.currentTime);
-            gain.gain.setValueAtTime(gainVal, AppState.audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, AppState.audioCtx.currentTime + duration);
-
-            osc.connect(gain);
-            gain.connect(AppState.audioCtx.destination);
-            osc.start();
-            osc.stop(AppState.audioCtx.currentTime + duration);
-        } catch (e) {
-            // Manejo silencioso de autoplay policies
-        }
-    }
-
-    static click() {
-        this.playTone(600, "triangle", 0.04, 0.03);
-    }
-
-    static success() {
-        this.playTone(523.25, "sine", 0.1, 0.05); // C5
-        setTimeout(() => this.playTone(659.25, "sine", 0.12, 0.05), 80); // E5
-        setTimeout(() => this.playTone(783.99, "sine", 0.18, 0.06), 160); // G5
-    }
-
-    static transition() {
-        this.playTone(320, "sine", 0.06, 0.03);
-        setTimeout(() => this.playTone(480, "sine", 0.08, 0.03), 40);
-    }
-
-    static error() {
-        this.playTone(280, "sawtooth", 0.15, 0.04);
-    }
-}
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -408,11 +353,9 @@ class AppController { // Define clase
             const runFn = new Function(codeToRun); // Declara e inicializa variable local
             runFn();
 
-            SoundEffects.success();
             AppController.showToast("Código ejecutado");
         } catch (err) {
             console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            SoundEffects.error();
             AppController.showToast("Error al ejecutar código", true);
         } finally {
             console.log = originalLog; // Imprime salida en consola
@@ -442,12 +385,10 @@ class AppController { // Define clase
         if (btnTestWatchLive) { // Evalúa condición lógica
             btnTestWatchLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 if (!navigator.geolocation) { // Evalúa condición lógica
-                    SoundEffects.error();
                     AppController.showToast("Geolocalización no compatible", true);
                     return; // Retorna el resultado de la función
                 }
 
-                SoundEffects.click();
                 liveWatchTick = 0;
                 btnTestWatchLive.style.display = "none";
                 if (btnStopWatchLive) btnStopWatchLive.style.display = "inline-flex"; // Evalúa condición lógica
@@ -461,7 +402,6 @@ class AppController { // Define clase
                 liveWatchId = navigator.geolocation.watchPosition(
                     (pos) => {
                         liveWatchTick++;
-                        SoundEffects.success();
                         const { latitude, longitude, accuracy, speed } = pos.coords; // Declara e inicializa variable local
                         if (statusBanner) { // Evalúa condición lógica
                             statusBanner.className = "geo-status-banner success";
@@ -481,7 +421,6 @@ class AppController { // Define clase
                         }
                     },
                     (err) => {
-                        SoundEffects.error();
                         if (statusBanner) { // Evalúa condición lógica
                             statusBanner.className = "geo-status-banner error";
                             statusText.textContent = `Error en watch (${err.code}): ${err.message}`; // Actualiza contenido en el DOM
@@ -498,7 +437,6 @@ class AppController { // Define clase
             btnStopWatchLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 if (liveWatchId !== null) { // Evalúa condición lógica
                     navigator.geolocation.clearWatch(liveWatchId);
-                    SoundEffects.transition();
                     if (statusBanner) { // Evalúa condición lógica
                         statusBanner.className = "geo-status-banner";
                         statusText.textContent = `🛑 clearWatch(#${liveWatchId}) ejecutado. Rastreo detenido.`; // Actualiza contenido en el DOM
@@ -523,7 +461,6 @@ class AppController { // Define clase
         if (btnTestGeoLive) { // Evalúa condición lógica
             btnTestGeoLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 if (!navigator.geolocation) { // Evalúa condición lógica
-                    SoundEffects.error();
                     if (statusBanner) { // Evalúa condición lógica
                         statusBanner.className = "geo-status-banner error";
                         statusText.textContent = "Geolocalización no soportada en este entorno"; // Actualiza contenido en el DOM
@@ -531,7 +468,6 @@ class AppController { // Define clase
                     return; // Retorna el resultado de la función
                 }
 
-                SoundEffects.click();
                 if (statusBanner) { // Evalúa condición lógica
                     statusBanner.className = "geo-status-banner warning";
                     statusText.textContent = "Consultando sensores y satélites..."; // Actualiza contenido en el DOM
@@ -540,7 +476,6 @@ class AppController { // Define clase
 
                 navigator.geolocation.getCurrentPosition(
                     (pos) => {
-                        SoundEffects.success();
                         const { latitude, longitude, accuracy } = pos.coords; // Declara e inicializa variable local
                         if (statusBanner) { // Evalúa condición lógica
                             statusBanner.className = "geo-status-banner success";
@@ -561,7 +496,6 @@ class AppController { // Define clase
                         AppController.showToast("Ubicación real capturada con éxito");
                     },
                     (err) => {
-                        SoundEffects.error();
                         const errorTexts = {
                             1: "El usuario denegó el permiso de ubicación (PERMISSION_DENIED).",
                             2: "Posición no disponible en este momento (POSITION_UNAVAILABLE).",
@@ -599,14 +533,12 @@ class AppController { // Define clase
 
         if (btnRunTrackerDemo) { // Evalúa condición lógica
             btnRunTrackerDemo.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 if (trackerBanner) { // Evalúa condición lógica
                     trackerBanner.className = "geo-status-banner warning";
                     trackerBannerText.textContent = "Conectando con hardware GPS..."; // Actualiza contenido en el DOM
                 }
 
                 const procesarExito = (lat, lng, acc) => {
-                    SoundEffects.success();
                     if (trackerBanner) { // Evalúa condición lógica
                         trackerBanner.className = "geo-status-banner success";
                         trackerBannerText.textContent = "Coordenadas fijadas en mapa ✅"; // Actualiza contenido en el DOM
@@ -653,7 +585,6 @@ class AppController { // Define clase
                 const codeEl = document.getElementById(targetId); // Declara e inicializa variable local
                 if (codeEl) { // Evalúa condición lógica
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
-                        SoundEffects.click();
                         this.showToast("Código copiado al portapapeles");
                     });
                 }
@@ -665,7 +596,6 @@ class AppController { // Define clase
         const coordsExampleResult = document.getElementById("coordsExampleResult"); // Declara e inicializa variable local
         if (btnCheckCoordsExample && coordsExampleResult) { // Evalúa condición lógica
             btnCheckCoordsExample.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 coordsExampleResult.innerHTML = `
                     <code>const { latitude, longitude, accuracy } = position.coords;</code><br>
                     <span style="color: var(--cyan);">Latitud:</span> 4.710989° | <span style="color: var(--cyan);">Longitud:</span> -74.072092° | <span style="color: var(--emerald);">Precisión:</span> ±12 m ✅
@@ -680,7 +610,6 @@ class AppController { // Define clase
                 scenarioBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
-                SoundEffects.click();
             });
         });
 
@@ -701,7 +630,6 @@ class AppController { // Define clase
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active")); // Obtiene referencia al elemento del DOM
                 const targetView = document.getElementById(viewId); // Declara e inicializa variable local
                 if (targetView) targetView.classList.add("active"); // Evalúa condición lógica
-                SoundEffects.click();
             });
         });
 
@@ -710,7 +638,6 @@ class AppController { // Define clase
         const highAccuracyResult = document.getElementById("highAccuracyResult"); // Declara e inicializa variable local
         if (btnTestHighAccuracy && highAccuracyResult) { // Evalúa condición lógica
             btnTestHighAccuracy.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 highAccuracyResult.innerHTML = `
                     <span style="color: var(--amber);">enableHighAccuracy: false</span> ➔ Triangulación por Wi-Fi/IP (±100m a ±1km, 50ms, 0% batería extra)<br>
                     <span style="color: var(--emerald);">enableHighAccuracy: true</span>  ➔ Chip GPS activo (±3m a ±15m, mayor demora, consumo alto de batería) ✅
@@ -723,7 +650,6 @@ class AppController { // Define clase
         const timeoutResult = document.getElementById("timeoutResult"); // Declara e inicializa variable local
         if (btnTestTimeout && timeoutResult) { // Evalúa condición lógica
             btnTestTimeout.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 timeoutResult.innerHTML = `
                     <span style="color: var(--cyan);">timeout: 5000 (5 segundos):</span> Si el GPS no fija satélites antes de 5000ms, aborta y dispara <code>error.TIMEOUT</code>.<br>
                     <small style="color: var(--emerald);">Nota clave: El tiempo que el usuario tarda en aceptar el diálogo de permisos NO descuenta del timeout.</small>
@@ -736,7 +662,6 @@ class AppController { // Define clase
         const maxAgeResult = document.getElementById("maxAgeResult"); // Declara e inicializa variable local
         if (btnTestMaxAge && maxAgeResult) { // Evalúa condición lógica
             btnTestMaxAge.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.success();
                 maxAgeResult.innerHTML = `
                     <span style="color: var(--amber);">maximumAge: 0:</span> Fuerza un nuevo cálculo satelital sin aceptar caché.<br>
                     <span style="color: var(--emerald);">maximumAge: 60000:</span> Si hay una lectura de hace menos de 1 minuto, la devuelve al instante (0ms de espera).
@@ -751,7 +676,6 @@ class AppController { // Define clase
                 officeBtns.forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
-                SoundEffects.click();
                 this.updateOfficeView(AppState.activeOfficeState);
             });
         });
@@ -760,7 +684,6 @@ class AppController { // Define clase
         const codePresetSelect = document.getElementById("codePresetSelect"); // Declara e inicializa variable local
         if (codePresetSelect) { // Evalúa condición lógica
             codePresetSelect.addEventListener("change", (e) => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 this.loadPlaygroundPreset(e.target.value);
             });
         }
@@ -768,7 +691,6 @@ class AppController { // Define clase
         const btnResetCode = document.getElementById("btnResetCode"); // Declara e inicializa variable local
         if (btnResetCode) { // Evalúa condición lógica
             btnResetCode.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-geo-1"; // Declara e inicializa variable local
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -786,7 +708,6 @@ class AppController { // Define clase
         const logsContainer = document.getElementById("consoleLogsContainer"); // Declara e inicializa variable local
         if (btnClearConsole && logsContainer) { // Evalúa condición lógica
             btnClearConsole.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
         }
@@ -795,7 +716,6 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 const presetKey = btn.getAttribute("data-load-preset"); // Declara e inicializa variable local
-                SoundEffects.transition();
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9);
                 this.showToast("Reto cargado en el Playground");
@@ -807,7 +727,6 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol"); // Declara e inicializa variable local
                 const solBox = document.getElementById(solId); // Declara e inicializa variable local
                 if (solBox) { // Evalúa condición lógica
-                    SoundEffects.click();
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -817,7 +736,6 @@ class AppController { // Define clase
         const btnRestart = document.getElementById("btnRestartPresentation"); // Declara e inicializa variable local
         if (btnRestart) { // Evalúa condición lógica
             btnRestart.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.transition();
                 this.goToSlide(1);
             });
         }
@@ -849,7 +767,6 @@ class AppController { // Define clase
    - \`maximumAge: 0\` (Forzar lectura en tiempo real).
 `;
                 navigator.clipboard.writeText(cheatText).then(() => {
-                    SoundEffects.success();
                     this.showToast("Chuleta Markdown copiada al portapapeles");
                 });
             });
@@ -861,8 +778,6 @@ class AppController { // Define clase
         const terminalSerialized = document.getElementById("terminalSerialized"); // Declara e inicializa variable local
         const feedbackText = document.getElementById("storageFeedbackText"); // Declara e inicializa variable local
         if (!terminalImplicit || !terminalSerialized) return; // Evalúa condición lógica
-
-        SoundEffects.transition();
 
         if (scenarioKey === "denied") { // Evalúa condición lógica
             terminalImplicit.innerHTML = `
