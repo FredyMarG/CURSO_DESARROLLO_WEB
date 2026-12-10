@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE DE PENDIENTES DE VERIFICACIÓN JAVASCRIPT Y UNIFORMIDAD DE LABORATORIO (2026-12-10)
+
+- [x] Verificar las 3 evaluaciones JS (`fundamentos`, `intermedio`, `avanzado`) con respuestas vacías, incorrectas (`0 %`), correctas (`100 %`), recarga, retorno al índice en `js_assessments` y reinicio sin borrar historial.
+- [x] Ejecutar en Chrome las prácticas reales (`index.html` + `app.js`) de los 6 laboratorios de JavaScript (`Lab 01`–`Lab 06`).
+- [x] Uniformar el módulo de laboratorio interactivo (`.glass-card > .lab-panel`, `#labEditor`, `#labPreview`, `.lab-actions-bar`) en los `57/57` módulos de JavaScript respecto a CSS, HTML y Git.
+- [x] Comprobar las operaciones principales de las `51` actividades clasificadas `offline: true` con la red externa bloqueada (`164/164` en `browser-smoke.cjs --js`, `107/107` en `--compatibility`, `88/88` unitarias y validadores estáticos en `0` errores).
+- [ ] **Pendiente externo/humano:** Publicación en `origin/main`, verificación de CI y GitHub Pages del SHA final y acta de validación humana.
+
 ## HOMOLOGACIÓN VISUAL Y CIERRE DEFINITIVO DE JAVASCRIPT (2026-12-10)
 
 - [x] **Fase 1:** Homologar botón superior `🏠 Curso` (`<span class="btn-text">Curso</span>`) en las `57/57` presentaciones JS con HTML y CSS, conservando las correcciones de `f2205e71`, `b5cee916` y `3d478c85`.

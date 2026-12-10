@@ -64,7 +64,21 @@ console.timeEnd(&quot;bucle-millon&quot;); // &quot;bucle-millon: 2.45 ms&quot;<
           <li>Prefiere <code>const</code> por defecto y nombres descriptivos antes de optimizar.</li>
           <li>Prueba tus casos límite (<code>null</code>, <code>undefined</code>, strings vacíos y arreglos vacíos) en el laboratorio inferior.</li>
         </ul></div></div></section>
-<section class="slide" data-slide="10" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 04</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada resultado, cambia las entradas y compara con la salida del navegador. Registra los casos límite y explica tus conclusiones.</p><div class="grid">
+<section class="slide" data-slide="10" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 04</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada resultado, cambia las entradas y compara con la salida del navegador. Registra los casos límite y explica tus conclusiones.</p>
+            <div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;pre id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;line-height:1.6&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+  const usuario = { nombre: &quot;Ana&quot;, rol: &quot;Estudiante&quot; };
+  console.log(&quot;Registro:&quot;, usuario);
+  document.getElementById(&quot;out&quot;).textContent =
+    &quot;LOG: &quot; + JSON.stringify(usuario, null, 2);
+&lt;/script&gt;">Ejemplo: Consola y depuración</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;pre id="out" style="font-family:monospace;padding:12px;line-height:1.6"&gt;&lt;/pre&gt;
+&lt;script&gt;
+  const usuario = { nombre: "Ana", rol: "Estudiante" };
+  console.log("Registro:", usuario);
+  document.getElementById("out").textContent =
+    "LOG: " + JSON.stringify(usuario, null, 2);
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
+            <div class="grid">
             <section class="card" aria-labelledby="co1">
                 <h2 id="co1">1. Niveles de Registro y <code>assert</code></h2>
                 <p class="note">Diferencia mensajes informativos, advertencias, errores y aserciones condicionales.</p>

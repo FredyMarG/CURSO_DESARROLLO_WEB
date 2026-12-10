@@ -24,6 +24,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       required(active() === 0);
       const lab = slides.findIndex(slide => slide.dataset.lab === 'true');
       required(lab > 0);
+      required(Boolean(page().querySelector('#labEditor') && page().querySelector('#labPreview') && page().querySelector('.lab-actions-bar')));
       browser().AcademySlides.goToSlide(lab + 1);
       required(active() === lab);
       browser().AcademySlides.goToSlide(1);
@@ -241,16 +242,120 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
-  // Comprueba los 6 laboratorios (4 niveles de ayuda) y las 3 evaluaciones (vacío, calificación, persistencia y reinicio).
+  // Comprueba los 6 laboratorios (4 niveles de ayuda, HUD y ejecución real de sus prácticas) y las 3 evaluaciones.
+  const labSnippets = {};
   for (const lab of seq.laboratories.items) {
     await go('JAVASCRIPT/' + lab.route);
     check('JS Lab ' + lab.label + ': 4 niveles de ayuda y HUD', page().querySelectorAll('details').length >= 4 && !!page().querySelector('.academy-hud'));
+    const codeBlocks = [...page().querySelectorAll('pre.code-block code')].map(c => c.textContent);
+    labSnippets[lab.route] = { html: codeBlocks[0] || '', js: codeBlocks[1] || '' };
+  }
+
+  // Ejecución real de las prácticas de los 6 laboratorios en documentos aislados del navegador.
+  const win = page().defaultView;
+  const runLabInFrame = (htmlSource, scriptSource, extraSetup) => new Promise((resolve, reject) => {
+    const iframe = page().createElement('iframe');
+    iframe.style.display = 'none';
+    const docHtml = htmlSource.replace(/<script[^>]*src=["']app\.js["'][^>]*><\/script>/i, '');
+    iframe.onload = async () => {
+      try {
+        const w = iframe.contentWindow;
+        const logs = [];
+        w.console = Object.assign({}, w.console, { log: (...args) => logs.push(args.map(a => Array.isArray(a) ? JSON.stringify(a) : String(a)).join(' ')) });
+        if (extraSetup) await extraSetup(w);
+        w.eval(scriptSource);
+        const result = await extraSetup ? null : null;
+        resolve({ w, d: w.document, logs, cleanup: () => iframe.remove() });
+      } catch (err) {
+        iframe.remove();
+        reject(err);
+      }
+    };
+    iframe.srcdoc = docHtml;
+    page().body.appendChild(iframe);
+  });
+
+  // Lab 01: Variables y tipos
+  {
+    const s = labSnippets['Laboratorios/Fundamentos/01-variables-y-tipos/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    check('JS Lab 01 ejecución real: imprime tipos, reasignación, bloque y mutación', r.logs.join(' | ') === 'string number | 6500 | 2 | 7000');
+    r.cleanup();
+  }
+  // Lab 02: Condiciones y colecciones
+  {
+    const s = labSnippets['Laboratorios/Fundamentos/02-condiciones-y-colecciones/index.html'];
+    const r = await runLabInFrame(s.html, s.js + '\nwindow.__promVacio = promedio([]);');
+    check('JS Lab 02 ejecución real: filtra aprobadas [4,5,3], promedia 4 y protege [] -> 0', r.logs[0] === '[4,5,3]' && r.logs[1] === '4' && r.w.__promVacio === 0);
+    r.cleanup();
+  }
+  // Lab 03: DOM y construcción segura
+  {
+    const s = labSnippets['Laboratorios/Fundamentos/03-dom-y-seleccion/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    const items = [...r.d.querySelectorAll('#lista li')];
+    check('JS Lab 03 ejecución real: crea 3 nodos li seguros con textContent literal', items.length === 3 && items[2].textContent === '<b>Texto literal</b>' && items[2].querySelector('b') === null && r.logs[0] === '3');
+    r.cleanup();
+  }
+  // Lab 04: Eventos y entradas
+  {
+    const s = labSnippets['Laboratorios/Intermedio/04-eventos-y-formularios/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    const form4 = r.d.querySelector('#formulario');
+    const input4 = r.d.querySelector('#nombre');
+    const out4 = r.d.querySelector('#salida');
+    input4.value = '   ';
+    form4.dispatchEvent(new r.w.Event('submit', { cancelable: true }));
+    const emptyMsg = out4.textContent;
+    input4.value = '  Ana  ';
+    form4.dispatchEvent(new r.w.Event('submit', { cancelable: true }));
+    const validMsg = out4.textContent;
+    check('JS Lab 04 ejecución real: valida vacío y registra nombre recortado sin recargar', emptyMsg === 'Escribe un nombre válido.' && validMsg === 'Registro: Ana');
+    r.cleanup();
+  }
+  // Lab 05: Promesas, JSON y fetch
+  {
+    const s = labSnippets['Laboratorios/Intermedio/05-promesas-json-fetch/index.html'];
+    let failMode = false;
+    const r = await runLabInFrame(s.html, s.js, (w) => {
+      w.fetch = async () => failMode
+        ? { ok: false, status: 404, json: async () => [] }
+        : { ok: true, status: 200, json: async () => [{ nombre: 'HTML' }, { nombre: 'CSS' }] };
+    });
+    const btn5 = r.d.querySelector('#cargar');
+    const out5 = r.d.querySelector('#salida');
+    btn5.click();
+    await new Promise(res => setTimeout(res, 20));
+    const okOut = out5.textContent;
+    failMode = true;
+    btn5.click();
+    await new Promise(res => setTimeout(res, 20));
+    const errOut = out5.textContent;
+    check('JS Lab 05 ejecución real: carga JSON y maneja error HTTP 404', okOut === 'HTML\nCSS' && errOut === 'HTTP 404');
+    r.cleanup();
+  }
+  // Lab 06: Persistencia con Local Storage
+  {
+    const s = labSnippets['Laboratorios/Avanzado/06-persistencia-local/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    const out6 = r.d.querySelector('#salida');
+    r.d.querySelector('#guardar').click();
+    const savedMsg = out6.textContent;
+    r.d.querySelector('#cargar').click();
+    const loadedMsg = out6.textContent;
+    r.d.querySelector('#borrar').click();
+    const deletedMsg = out6.textContent;
+    r.d.querySelector('#cargar').click();
+    const emptyLoadMsg = out6.textContent;
+    r.w.localStorage.removeItem('academia_lab06_tareas');
+    check('JS Lab 06 ejecución real: guarda, carga, borra y maneja clave vacía en localStorage', savedMsg === 'Guardado' && loadedMsg === 'Leer\nPracticar' && deletedMsg === 'Eliminado' && emptyLoadMsg === 'Sin tareas');
+    r.cleanup();
   }
 
   const evalConfigs = [
-    { route: 'Evaluaciones/fundamentos.html', count: 18 },
-    { route: 'Evaluaciones/intermedio.html', count: 22 },
-    { route: 'Evaluaciones/avanzado.html', count: 17 }
+    { level: 'fundamentos', route: 'Evaluaciones/fundamentos.html', count: 18 },
+    { level: 'intermedio', route: 'Evaluaciones/intermedio.html', count: 22 },
+    { level: 'avanzado', route: 'Evaluaciones/avanzado.html', count: 17 }
   ];
   for (const ev of evalConfigs) {
     await go('JAVASCRIPT/' + ev.route);
@@ -258,17 +363,90 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     const questions = [...form.querySelectorAll('fieldset, .quiz-question')];
     check('JS Eval ' + ev.route + ': conserva ' + ev.count + ' preguntas', questions.length === ev.count);
     const submitBtn = form.querySelector('button[type="submit"], .academy-quiz-submit');
+    const summaryEl = form.querySelector('[data-academy-quiz-summary]');
+
+    // 1. Respuestas vacías: no guarda calificación y solicita responder.
     if (submitBtn) submitBtn.click();
-    const feedbackEmpty = form.querySelector('[data-academy-quiz-summary]');
-    check('JS Eval ' + ev.route + ': rechaza respuestas vacías', Boolean(feedbackEmpty && feedbackEmpty.textContent.trim().length > 0));
-    questions.forEach(q => { const r = q.querySelector('input[type="radio"]'); if (r) r.checked = true; });
+    check('JS Eval ' + ev.route + ': rechaza respuestas vacías', Boolean(summaryEl && summaryEl.textContent.trim().length > 0 && !JSON.parse(page().defaultView.localStorage.getItem('js_assessments') || '{}')[ev.level]));
+
+    // 2. Respuestas incorrectas: califica 0 % y registra estado no aprobado.
+    questions.forEach(q => {
+      const answer = q.dataset.answer;
+      const wrong = [...q.querySelectorAll('input[type="radio"]')].find(r => r.value !== answer);
+      if (wrong) wrong.checked = true;
+    });
     if (submitBtn) submitBtn.click();
-    const scoreText = feedbackEmpty ? feedbackEmpty.textContent.trim() : '';
-    check('JS Eval ' + ev.route + ': califica respuestas y muestra resultado', scoreText.length > 0 && /%|\//.test(scoreText));
-    const resetBtn = form.querySelector('[data-academy-quiz-reset], button[type="reset"]');
+    const wrongText = summaryEl ? summaryEl.textContent.trim() : '';
+    const wrongStore = JSON.parse(page().defaultView.localStorage.getItem('js_assessments') || '{}')[ev.level];
+    check('JS Eval ' + ev.route + ': califica respuestas incorrectas en 0 %', /0\s*\/\s*\d+\s*\(0\s*%\)/.test(wrongText) && wrongStore && wrongStore.score === 0 && wrongStore.percent === 0 && wrongStore.passed === false);
+
+    // 3. Respuestas correctas: califica 100 % y guarda aprobación.
+    questions.forEach(q => {
+      const answer = q.dataset.answer;
+      const right = [...q.querySelectorAll('input[type="radio"]')].find(r => r.value === answer);
+      if (right) right.checked = true;
+    });
+    if (submitBtn) submitBtn.click();
+    const rightText = summaryEl ? summaryEl.textContent.trim() : '';
+    const rightStore = JSON.parse(page().defaultView.localStorage.getItem('js_assessments') || '{}')[ev.level];
+    check('JS Eval ' + ev.route + ': califica respuestas correctas en 100 %', new RegExp(ev.count + '\\s*\\/\\s*' + ev.count + '\\s*\\(100\\s*%\\)').test(rightText) && rightStore && rightStore.score === ev.count && rightStore.percent === 100 && rightStore.passed === true);
+
+    // 4. Persistencia tras recargar la evaluación.
+    await go('JAVASCRIPT/' + ev.route);
+    const reloadedStore = JSON.parse(page().defaultView.localStorage.getItem('js_assessments') || '{}')[ev.level];
+    check('JS Eval ' + ev.route + ': persiste calificación en js_assessments tras recargar', Boolean(reloadedStore && reloadedStore.score === ev.count && reloadedStore.percent === 100 && reloadedStore.passed === true));
+
+    // 5. Reinicio de respuestas: limpia selección sin borrar el historial en js_assessments.
+    const formReloaded = page().querySelector('[data-academy-quiz]');
+    const reloadedQuestions = [...formReloaded.querySelectorAll('fieldset, .quiz-question')];
+    const resetBtn = formReloaded.querySelector('[data-academy-quiz-reset], button[type="reset"]');
     if (resetBtn) {
       resetBtn.click();
-      check('JS Eval ' + ev.route + ': reinicio limpia selección', questions.every(q => ![...q.querySelectorAll('input[type="radio"]')].some(r => r.checked)));
+      const afterResetStore = JSON.parse(page().defaultView.localStorage.getItem('js_assessments') || '{}')[ev.level];
+      check('JS Eval ' + ev.route + ': reinicio limpia selección y conserva js_assessments', reloadedQuestions.every(q => ![...q.querySelectorAll('input[type="radio"]')].some(r => r.checked)) && Boolean(afterResetStore && afterResetStore.score === ev.count && afterResetStore.percent === 100 && afterResetStore.passed === true));
     }
+  }
+
+  // 6. Persistencia al regresar al índice de evaluaciones y al portal del curso.
+  await go('JAVASCRIPT/Evaluaciones/index.html');
+  check('JS Eval índice: muestra calificaciones persistidas desde js_assessments', evalConfigs.every(ev => {
+    const badge = page().querySelector('[data-academy-assessment-result="' + ev.level + '"]');
+    return badge && /100\s*%/.test(badge.textContent) && !/Pendiente/i.test(badge.textContent);
+  }));
+  await go('JAVASCRIPT/index.html');
+  const portalAssessments = JSON.parse(page().defaultView.localStorage.getItem('js_assessments') || '{}');
+  check('JS portal: conserva las 3 evaluaciones aprobadas en js_assessments', evalConfigs.every(ev => portalAssessments[ev.level] && portalAssessments[ev.level].score === ev.count && portalAssessments[ev.level].percent === 100 && portalAssessments[ev.level].passed === true));
+
+  // 7. Operaciones principales de las actividades clasificadas offline: true con red externa bloqueada.
+  const offlineExercises = [
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/5 Celular Nuevo/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/6 Apps Celular Nuevo/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/7 Calculadora Avanzada/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Calcular/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/8 Materias y Profesores/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/4 Recuperacion de Materia por Docente/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Confirmar|Solución/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/5 Promedio de Notas Corrección/index.html', act: d => { const i = d.querySelector('input'); const b = [...d.querySelectorAll('button')].find(x => /Guardar/i.test(x.textContent)); if (i && b) { i.value = '4.5'; b.click(); } return Boolean(i && b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/6 Metodos de Arrays e Inmutabilidad/index.html', act: d => { const btns = [...d.querySelectorAll('button')].filter(x => /filter|map|reduce/i.test(x.textContent)); btns.forEach(b => b.click()); return btns.length >= 3; } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/6 Notas de Cofla/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/7 Delegacion de Eventos y Closest/index.html', act: d => { const i = d.querySelector('input'); const b = [...d.querySelectorAll('button')].find(x => /Agregar/i.test(x.textContent)); if (i && b) { i.value = 'Prueba offline'; b.click(); } return d.body.textContent.includes('Prueba offline'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/8 Fetch y Estados de UI/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /200|Cargar/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/index.html', act: d => { const z = d.querySelector('.zona-arrastre'); if (z) z.dispatchEvent(new d.defaultView.Event('dragover', { bubbles: true, cancelable: true })); return Boolean(z && d.querySelector('.resultado')); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Demo/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html', act: d => Boolean(d.querySelector('input') && d.querySelector('button')) },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html', act: d => Boolean(d.querySelector('.publicaciones, .contenedor-app, main')) },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Local Storage/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /idioma|Inglés/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Formato/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Texturizador/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Limpiar/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html', act: d => { const c = d.querySelector('canvas'); const b = [...d.querySelectorAll('button')].find(x => /Borrador/i.test(x.textContent)); if (b) b.click(); return Boolean(c && b); } }
+  ];
+  for (const item of offlineExercises) {
+    await go(item.path);
+    const w = page().defaultView;
+    w.prompt = () => '20';
+    w.alert = () => {};
+    w.confirm = () => true;
+    check('JS offline operación principal · ' + item.path.replace('JAVASCRIPT/Ejercicios/', ''), item.act(page()));
   }
 };

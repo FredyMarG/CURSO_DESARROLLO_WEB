@@ -147,7 +147,22 @@ function calcularCuadrado(entradaTexto) {
 <section class="slide" data-slide="11" data-title="10. Guía Completa y Autoevaluación (Variables)"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 01</span><h2 class="slide-title">10. Guía Completa y Autoevaluación (Variables)</h2></div><div class="glass-card">
                 <div><p>Usa el botón <strong>📖 Guía</strong> de esta misma barra para revisar la documentación completa (<code>VARIABLES.md</code>) sin salir de la lección, y valida lo aprendido en la consola interactiva de abajo.</p></div>
             </div></section>
-<section class="slide" data-slide="12" data-title="Laboratorio interactivo" id="lab" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PRÁCTICA</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="academy-js-simulator"><div class="grid">
+<section class="slide" data-slide="12" data-title="Laboratorio interactivo" id="lab" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PRÁCTICA</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="academy-js-simulator">
+            <div class="glass-card"><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const nombre = &quot;Cuaderno&quot;;
+  let precio = 5000;
+  precio = 6500;
+  document.getElementById(&quot;out&quot;).textContent =
+    `${nombre} (${typeof nombre}) → $${precio} (${typeof precio})`;
+&lt;/script&gt;">Ejemplo: Variables y tipos</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id="out" style="font-family:system-ui;padding:12px;line-height:1.6"&gt;&lt;/div&gt;
+&lt;script&gt;
+  const nombre = "Cuaderno";
+  let precio = 5000;
+  precio = 6500;
+  document.getElementById("out").textContent =
+    `${nombre} (${typeof nombre}) → $${precio} (${typeof precio})`;
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div></div><div class="grid">
             <!-- Tarjeta 1: Inspector de typeof -->
             <section class="card glass-card" aria-labelledby="t1">
                 <h2 id="t1">1. Inspector de Tipos (<code>typeof</code>)</h2>

@@ -70,7 +70,19 @@ Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)</code></
           <li>Prefiere <code>const</code> por defecto y nombres descriptivos antes de optimizar.</li>
           <li>Prueba tus casos límite (<code>null</code>, <code>undefined</code>, strings vacíos y arreglos vacíos) en el laboratorio inferior.</li>
         </ul></div></div></section>
-<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
+<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p>
+            <div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const valor = 4.7;
+  document.getElementById(&quot;out&quot;).textContent =
+    `floor: ${Math.floor(valor)} | ceil: ${Math.ceil(valor)} | round: ${Math.round(valor)} | max: ${Math.max(3, 9, 5)}`;
+&lt;/script&gt;">Ejemplo: Objeto Math</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id="out" style="font-family:system-ui;padding:12px;line-height:1.6"&gt;&lt;/div&gt;
+&lt;script&gt;
+  const valor = 4.7;
+  document.getElementById("out").textContent =
+    `floor: ${Math.floor(valor)} | ceil: ${Math.ceil(valor)} | round: ${Math.round(valor)} | max: ${Math.max(3, 9, 5)}`;
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
+            <div class="grid">
             <section class="card" aria-labelledby="m1">
                 <h2 id="m1">1. Redondeo: <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>trunc</code></h2>
                 <p class="note">Prueba un número negativo como <code>-4.2</code> para ver la diferencia entre <code>Math.floor()</code> y <code>Math.trunc()</code>.</p>

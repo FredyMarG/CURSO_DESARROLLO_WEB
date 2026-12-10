@@ -250,6 +250,15 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                     <span class="slide-tag">08 / LABORATORIO EN VIVO</span>
                     <h2>🧪 Inspector Real de tu Pantalla (<code>window.screen</code>)</h2>
                 </div>
+            <div class="glass-card"><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById(&quot;out&quot;).textContent =
+    `Pantalla: ${screen.width}x${screen.height} | Disponible: ${screen.availWidth}x${screen.availHeight}`;
+&lt;/script&gt;">Ejemplo: Objeto Screen</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id="out" style="font-family:monospace;padding:12px;line-height:1.6"&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById("out").textContent =
+    `Pantalla: ${screen.width}x${screen.height} | Disponible: ${screen.availWidth}x${screen.availHeight}`;
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div></div>
 
                 <div class="glass-card">
                     <div class="academy-display-flex academy-gap-10 academy-flex-wrap academy-mb-16">

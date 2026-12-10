@@ -1,5 +1,16 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-CIERRE-PENDIENTES-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `13d18d289ba97ea3d87a6587ef79abc0fbfa0511`.
+
+- **Evaluaciones (3/3):** Verificadas `fundamentos.html` (`18`), `intermedio.html` (`22`) y `avanzado.html` (`17`) con respuestas vacías, todas incorrectas (`0 %`), todas correctas (`100 %`), recarga y retorno a `Evaluaciones/index.html` y `JAVASCRIPT/index.html` conservando `localStorage.js_assessments`, y reinicio sin borrar la calificación histórica.
+- **Laboratorios (6/6):** Ejecutadas las prácticas reales (`index.html` + `app.js`) de `Lab 01`–`Lab 06` en documentos aislados en Chrome (`0` fallos).
+- **Uniformidad de laboratorio en módulos (57/57):** Incorporado `.glass-card > .lab-panel` (`#labEditor`, `#labPreview`, `.lab-actions-bar`) en los `12` módulos restantes (`12. Console.log`, `04. Condicionales`, `05. Arrays`, `06. Bucles`, `07. For`, `08. Funciones`, `10. Cadenas(Metodos)`, `11. Math`, `09. POO`, `13. Dom`, `07. Objeto Screen`, `17. Cookies`), alcanzando `57/57` módulos uniformes con CSS, HTML y Git.
+- **Offline real (51/51):** Ejecutadas las operaciones principales de las actividades `offline: true` de `catalog.json` en Chrome con `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1` (`0` errores).
+- **Resultados:** `browser-smoke.cjs --js` (`164/164`, `0` errores, `0` recursos faltantes), `--compatibility` (`107/107`), `88/88` pruebas unitarias Node, `check-links.cjs` (`0` errores), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`0` errores), `check-template-contract.cjs` (`365` rutas, `0` regresiones).
+
 ## JS-DEFINITIVO-HOMOLOGACION-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

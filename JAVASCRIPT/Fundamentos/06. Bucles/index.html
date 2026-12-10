@@ -92,7 +92,19 @@ for (let fila = 0; fila &lt; 3; fila++) {
 <tr><td><strong><code>Object.entries</code> + <code>for...of</code></strong></td><td>Recorrer clave y valor de objetos de forma segura</td><td><code>for (const [k, v] of Object.entries(obj))</code></td></tr>
 <tr><td><strong><code>break</code> / <code>continue</code></strong></td><td>Terminar el bucle / saltar a la siguiente vuelta</td><td><code>if (encontrado) break;</code></td></tr>
 </tbody></table></div></div></section>
-<section class="slide" data-slide="12" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 10</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
+<section class="slide" data-slide="12" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 10</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p>
+            <div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  let paso = 1, pasos = [];
+  while (paso &lt;= 4) { pasos.push(&quot;#&quot; + paso); paso++; }
+  document.getElementById(&quot;out&quot;).textContent = &quot;Iteraciones: &quot; + pasos.join(&quot;, &quot;);
+&lt;/script&gt;">Ejemplo: Bucles while</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id="out" style="font-family:system-ui;padding:12px;line-height:1.6"&gt;&lt;/div&gt;
+&lt;script&gt;
+  let paso = 1, pasos = [];
+  while (paso &lt;= 4) { pasos.push("#" + paso); paso++; }
+  document.getElementById("out").textContent = "Iteraciones: " + pasos.join(", ");
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
+            <div class="grid">
             <section class="card" aria-labelledby="b1">
                 <h2 id="b1">1. <code>while</code> vs <code>do...while</code></h2>
                 <p class="note">Prueba un límite inicial de <code>0</code>: <code>while</code> no se ejecuta ninguna vez; <code>do...while</code> se ejecuta al menos 1 vez.</p>

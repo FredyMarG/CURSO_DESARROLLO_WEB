@@ -107,7 +107,25 @@ console.log(Validador.esNombreValido(&quot;Ana&quot;));   // false</code></pre><
           <li>Prefiere <code>const</code> por defecto y nombres descriptivos antes de optimizar.</li>
           <li>Prueba tus casos límite (<code>null</code>, <code>undefined</code>, strings vacíos y arreglos vacíos) en el laboratorio inferior.</li>
         </ul></div></div></section>
-<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 16</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
+<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 16</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p>
+            <div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  class Estudiante {
+    constructor(nombre, nivel) { this.nombre = nombre; this.nivel = nivel; }
+    presentar() { return `${this.nombre} (${this.nivel})`; }
+  }
+  const ana = new Estudiante(&quot;Ana&quot;, &quot;Fundamentos&quot;);
+  document.getElementById(&quot;out&quot;).textContent = ana.presentar();
+&lt;/script&gt;">Ejemplo: Programación orientada a objetos</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id="out" style="font-family:system-ui;padding:12px;line-height:1.6"&gt;&lt;/div&gt;
+&lt;script&gt;
+  class Estudiante {
+    constructor(nombre, nivel) { this.nombre = nombre; this.nivel = nivel; }
+    presentar() { return `${this.nombre} (${this.nivel})`; }
+  }
+  const ana = new Estudiante("Ana", "Fundamentos");
+  document.getElementById("out").textContent = ana.presentar();
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
+            <div class="grid">
             <!-- Tarjeta 1: Herencia y Polimorfismo -->
             <section class="card" aria-labelledby="p1">
                 <h2 id="p1">1. Clases, Herencia (<code>extends</code>) & <code>instanceof</code></h2>

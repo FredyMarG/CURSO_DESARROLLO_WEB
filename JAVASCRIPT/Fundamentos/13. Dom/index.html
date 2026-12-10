@@ -299,7 +299,25 @@ document.body.appendChild(tarjeta)</code></pre>
 ├── 👤 Fredy
 └── 💻 Desarrollador</code></pre>
 <p># 🚀 createDocumentFragment()</p></div></div></section>
-<section class="slide" data-slide="12" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
+<section class="slide" data-slide="12" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p>
+            <div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;ul id=&quot;lista&quot; style=&quot;font-family:system-ui;padding:12px 28px;line-height:1.6&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const lista = document.getElementById(&quot;lista&quot;);
+  [&quot;Nodo 1&quot;, &quot;Nodo 2&quot;, &quot;&lt;b&gt;Texto literal seguro&lt;/b&gt;&quot;].forEach(txt =&gt; {
+    const li = document.createElement(&quot;li&quot;);
+    li.textContent = txt;
+    lista.append(li);
+  });
+&lt;/script&gt;">Ejemplo: DOM seguro</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;ul id="lista" style="font-family:system-ui;padding:12px 28px;line-height:1.6"&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const lista = document.getElementById("lista");
+  ["Nodo 1", "Nodo 2", "&lt;b&gt;Texto literal seguro&lt;/b&gt;"].forEach(txt =&gt; {
+    const li = document.createElement("li");
+    li.textContent = txt;
+    lista.append(li);
+  });
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
+            <div class="grid">
             <!-- Tarjeta 1: classList y textContent -->
             <section class="card" aria-labelledby="d1">
                 <h2 id="d1">1. <code>classList</code> y <code>textContent</code></h2>

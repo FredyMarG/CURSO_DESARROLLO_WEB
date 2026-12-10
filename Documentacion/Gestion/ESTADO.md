@@ -1,5 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS-CIERRE-PENDIENTES — Evaluaciones completas, ejecución real de 6 labs, offline bloqueado y lab-panel uniforme (57/57)
+
+Sobre `13d18d289ba97ea3d87a6587ef79abc0fbfa0511`:
+- **Evaluaciones (3/3):** Ampliado `scripts/js-browser-cases.cjs` y verificado en Chrome para `Evaluaciones/fundamentos.html` (`18`), `intermedio.html` (`22`) y `avanzado.html` (`17`) con respuestas **vacías** (rechazo sin guardar), **incorrectas** (`0 %`), **correctas** (`100 %`, `passed: true`), **persistencia tras recarga** y al volver a `Evaluaciones/index.html` y `JAVASCRIPT/index.html` mediante `js_assessments`, y **reinicio** (`button[type="reset"]`) limpiando selección sin borrar el historial en `js_assessments`.
+- **Laboratorios (6/6 ejecución real):** Verificada en `scripts/js-browser-cases.cjs` la ejecución real en Chrome de los bloques `index.html` + `app.js` de `Lab 01`–`Lab 06` (`typeof`/reasignación/bloque, filtrado/promedio `[] -> 0`, DOM seguro con `textContent`, validación de formulario con `submit`/`preventDefault`, `fetch` JSON + HTTP `404`, y `localStorage` guardar/cargar/borrar/vacío).
+- **Módulos (57/57 lab interactivo uniforme):** Añadido `<div class="glass-card"><div class="lab-panel">` (`#labEditor`, `#labPreview`, `.lab-actions-bar`) en los `12` módulos que aún carecían de él (completando `57/57` uniformes con CSS, HTML y Git, conservando `.academy-js-simulator`).
+- **Actividades `offline: true` (51/51):** Comprobadas sus operaciones principales en Chrome con red externa bloqueada (`--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1`).
+- **Validación ejecutada:** `browser-smoke.cjs --js` (`164/164` OK, `0` fallos, `0` errores de navegador, `0` recursos faltantes), `--compatibility` (`107/107` OK), `88/88` pruebas unitarias Node, `check-links.cjs` (`914` archivos, `5916` comprobaciones, `0` errores), `validate-catalog.cjs` (`0` errores, `7` advertencias CSS previas), `check-frontend-syntax.cjs` (`249` JS, `55` JSON, `0` errores) y `check-template-contract.cjs` (`365` rutas, `0` regresiones). Pendiente: publicación remota en `main` (si persiste bloqueo TLS local), CI/Pages y aceptación humana. [Evidencia](AUDITORIAS.md#js-cierre-pendientes-20261210).
+
 ## 2026-12-10 · JS-DEFINITIVO-HOMOLOGACION — Botón Curso, offline real y pruebas completas de labs/evaluaciones
 
 Sobre `3d478c851a5d728ee4865ca21761c2a0dfb916c6` (conservando las 3 correcciones de portada, evaluaciones y laboratorios de ChatGPT):

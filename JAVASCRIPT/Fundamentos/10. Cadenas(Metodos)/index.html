@@ -78,7 +78,21 @@ console.log(crearSlug("  Guía de JavaScript: ¡Nivel Pro!  "));
 <tr><td><code>.match(regex)</code></td><td>Extraer coincidencias con RegExp</td><td><code>"a1b2".match(/\d/g)</code> → <code>["1", "2"]</code></td></tr>
 <tr><td><code>.localeCompare(otro, "es")</code></td><td>Ordenar respetando tildes y ñ</td><td><code>"árbol".localeCompare("casa", "es")</code></td></tr>
 </tbody></table></div></div></section>
-<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 14</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
+<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 14</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card academy-js-simulator"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p>
+            <div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const entrada = &quot;   javascript moderno   &quot;;
+  const limpio = entrada.trim().toUpperCase();
+  document.getElementById(&quot;out&quot;).textContent =
+    `Original: &quot;${entrada}&quot; | Limpio: &quot;${limpio}&quot; | Incluye MODERNO: ${limpio.includes(&quot;MODERNO&quot;)}`;
+&lt;/script&gt;">Ejemplo: Métodos de cadenas</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id="out" style="font-family:system-ui;padding:12px;line-height:1.6"&gt;&lt;/div&gt;
+&lt;script&gt;
+  const entrada = "   javascript moderno   ";
+  const limpio = entrada.trim().toUpperCase();
+  document.getElementById("out").textContent =
+    `Original: "${entrada}" | Limpio: "${limpio}" | Incluye MODERNO: ${limpio.includes("MODERNO")}`;
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
+            <div class="grid">
             <section class="card" aria-labelledby="s1">
                 <h2 id="s1">1. Transformador y Limpiador de Texto</h2>
                 <p class="note">Escribe una frase con espacios extra o mayúsculas mezcladas y aplica métodos sin mutar el original.</p>
