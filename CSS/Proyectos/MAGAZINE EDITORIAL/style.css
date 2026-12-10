@@ -9,101 +9,157 @@
  * Propósito: diseño editorial responsive con tipografía fluida y CSS Grid.
  */
 
-& * { box-sizing: border-box; margin: 0; padding: 0; }
+& * {
+  box-sizing: border-box; /* Incluye borde y relleno en las dimensiones declaradas. */
+  margin: 0; /* Controla la separación exterior de la caja. */
+  padding: 0; /* Reserva espacio interior entre el contenido y el borde. */
+}
 
 
 & {
-  background: #070a13;
-  color: #f8fafc;
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.65;
-  padding-bottom: 96px;
+  background: #070a13; /* Define la superficie visual sin modificar el flujo. */
+  color: #f8fafc; /* Define el color del texto y se hereda cuando corresponde. */
+  font-family: Georgia, "Times New Roman", serif; /* Establece la familia tipográfica y sus alternativas. */
+  line-height: 1.65; /* Controla la separación vertical entre líneas. */
+  padding-bottom: 96px; /* Reserva espacio interior inferior. */
 }
 
 
 .mag-header {
-  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 23, 42, 0.9);
-  padding: 28px 16px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22); /* Dibuja una separación en el borde inferior. */
+  background: rgba(15, 23, 42, 0.9); /* Define la superficie visual sin modificar el flujo. */
+  padding: 28px 16px 20px; /* Reserva espacio interior entre el contenido y el borde. */
 }
 
 
-.mag-inner, .mag-main { max-width: 1040px; margin: 0 auto; }
+.mag-inner, .mag-main {
+  max-width: 1040px; /* Limita el ancho sin imponer un tamaño mínimo. */
+  margin: 0 auto; /* Controla la separación exterior de la caja. */
+}
 
 
 .mag-kicker, .mag-tag {
-  font-family: system-ui, sans-serif;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #fb923c;
+  font-family: system-ui, sans-serif; /* Establece la familia tipográfica y sus alternativas. */
+  font-size: 0.74rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  font-weight: 800; /* Controla el grosor tipográfico solicitado. */
+  letter-spacing: 0.08em; /* Ajusta la separación entre caracteres. */
+  color: #fb923c; /* Define el color del texto y se hereda cuando corresponde. */
 }
 
 
 .mag-header h2 {
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  line-height: 1.1;
-  margin: 6px 0 14px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem); /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  line-height: 1.1; /* Controla la separación vertical entre líneas. */
+  margin: 6px 0 14px; /* Controla la separación exterior de la caja. */
 }
 
 
-.mag-header nav { display: flex; flex-wrap: wrap; gap: 14px; font-family: system-ui, sans-serif; }
+.mag-header nav {
+  display: flex; /* Activa Flexbox para distribuir los hijos directos. */
+  flex-wrap: wrap; /* Permite distribuir los hijos flexibles en varias líneas. */
+  gap: 14px; /* Separa las pistas o elementos sin añadir margen exterior. */
+  font-family: system-ui, sans-serif; /* Establece la familia tipográfica y sus alternativas. */
+}
 
-.mag-header a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.mag-header a {
+  color: #38bdf8; /* Define el color del texto y se hereda cuando corresponde. */
+  text-decoration: none; /* Controla el subrayado y otras decoraciones del texto. */
+  font-weight: 600; /* Controla el grosor tipográfico solicitado. */
+  font-size: 0.92rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
-.mag-header a:hover { text-decoration: underline; }
+.mag-header a:hover {
+  text-decoration: underline; /* Controla el subrayado y otras decoraciones del texto. */
+}
 
 
-.mag-main { padding: 28px 16px; display: flex; flex-direction: column; gap: 24px; }
+.mag-main {
+  padding: 28px 16px; /* Reserva espacio interior entre el contenido y el borde. */
+  display: flex; /* Activa Flexbox para distribuir los hijos directos. */
+  flex-direction: column; /* Define la dirección del eje principal de Flexbox. */
+  gap: 24px; /* Separa las pistas o elementos sin añadir margen exterior. */
+}
 
 
 .mag-feature {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 22px;
-  align-items: start;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 16px;
-  padding: 24px;
+  display: grid; /* Activa Grid para distribuir los hijos directos. */
+  grid-template-columns: 1.6fr 1fr; /* Define las pistas de columna y el reparto del ancho disponible. */
+  gap: 22px; /* Separa las pistas o elementos sin añadir margen exterior. */
+  align-items: start; /* Alinea los hijos en el eje transversal o de bloque según el layout. */
+  background: rgba(15, 23, 42, 0.8); /* Define la superficie visual sin modificar el flujo. */
+  border: 1px solid rgba(148, 163, 184, 0.2); /* Dibuja un contorno alrededor de la caja. */
+  border-radius: 16px; /* Redondea las esquinas de la caja. */
+  padding: 24px; /* Reserva espacio interior entre el contenido y el borde. */
 }
 
 
-.mag-feature h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.25; margin: 8px 0 12px; }
+.mag-feature h2 {
+  font-size: clamp(1.4rem, 2.8vw, 2rem); /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  line-height: 1.25; /* Controla la separación vertical entre líneas. */
+  margin: 8px 0 12px; /* Controla la separación exterior de la caja. */
+}
 
-.lead { font-size: 1.08rem; color: #e2e8f0; margin-bottom: 10px; }
+.lead {
+  font-size: 1.08rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #e2e8f0; /* Define el color del texto y se hereda cuando corresponde. */
+  margin-bottom: 10px; /* Reserva separación exterior inferior. */
+}
 
-.mag-feature p { color: #cbd5e1; }
+.mag-feature p {
+  color: #cbd5e1; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
 
 .mag-quote {
-  background: rgba(2, 6, 23, 0.65);
-  border-left: 4px solid #38bdf8;
-  padding: 18px;
-  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.65); /* Define la superficie visual sin modificar el flujo. */
+  border-left: 4px solid #38bdf8; /* Dibuja una franja en el borde izquierdo. */
+  padding: 18px; /* Reserva espacio interior entre el contenido y el borde. */
+  border-radius: 10px; /* Redondea las esquinas de la caja. */
 }
 
-.mag-quote blockquote { font-style: italic; font-size: 1.02rem; color: #f8fafc; margin-bottom: 8px; }
+.mag-quote blockquote {
+  font-style: italic; /* Selecciona la variante tipográfica normal o inclinada. */
+  font-size: 1.02rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #f8fafc; /* Define el color del texto y se hereda cuando corresponde. */
+  margin-bottom: 8px; /* Reserva separación exterior inferior. */
+}
 
-.mag-quote cite { font-family: system-ui, sans-serif; font-size: 0.82rem; color: #94a3b8; }
+.mag-quote cite {
+  font-family: system-ui, sans-serif; /* Establece la familia tipográfica y sus alternativas. */
+  font-size: 0.82rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #94a3b8; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
 
-.mag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.mag-grid {
+  display: grid; /* Activa Grid para distribuir los hijos directos. */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Define las pistas de columna y el reparto del ancho disponible. */
+  gap: 16px; /* Separa las pistas o elementos sin añadir margen exterior. */
+}
 
 .mag-card {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 14px;
-  padding: 20px;
+  background: rgba(15, 23, 42, 0.8); /* Define la superficie visual sin modificar el flujo. */
+  border: 1px solid rgba(148, 163, 184, 0.2); /* Dibuja un contorno alrededor de la caja. */
+  border-radius: 14px; /* Redondea las esquinas de la caja. */
+  padding: 20px; /* Reserva espacio interior entre el contenido y el borde. */
 }
 
-.mag-card h3 { font-size: 1.15rem; margin: 8px 0; }
+.mag-card h3 {
+  font-size: 1.15rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  margin: 8px 0; /* Controla la separación exterior de la caja. */
+}
 
-.mag-card p { font-family: system-ui, sans-serif; font-size: 0.9rem; color: #cbd5e1; }
+.mag-card p {
+  font-family: system-ui, sans-serif; /* Establece la familia tipográfica y sus alternativas. */
+  font-size: 0.9rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #cbd5e1; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
 
 @media (max-width: 760px) {
-  .mag-feature { grid-template-columns: 1fr; }
+  .mag-feature {
+    grid-template-columns: 1fr; /* Define las pistas de columna y el reparto del ancho disponible. */
+  }
 }
 
 
