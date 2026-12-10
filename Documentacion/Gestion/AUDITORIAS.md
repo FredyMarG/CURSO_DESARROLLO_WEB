@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-ACEPTACION-FINAL-20261210
+
+**Roles:** IA auditora y ejecutora. Base `51409ccea34fca563c374c7364cbd5da9d488aa5`. Comparación de blobs CSS: diez grupos idénticos de imágenes y fuentes; ningún grupo de archivos CSS o JS idénticos. Se conservan recursos educativos independientes para no romper rutas; esta comprobación no acredita ausencia de reglas redundantes. Proyecto 14: cinco pesos suman 100; se conserva el umbral histórico de 80 mediante `minimumPassingScore` en `b9fb4b90`. Es un criterio documental, no certificación automática de dominio. Pendientes: CI y Pages del SHA final, inspección visual, Narrador y evidencias personales. No se ejecutaron pruebas locales en esta intervención.
+
 ## CSS-CIERRE-FINAL-BLOQUES-1-11-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
