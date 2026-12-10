@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-07-09
+
+- [x] M07: registrar la comparación de sombra, gradiente, dimensiones y foco.
+- [x] M08: incorporar tamaños intrínsecos y un laboratorio reproducible de flujo y desbordamiento.
+- [x] M09: incorporar un laboratorio reproducible de referencias y contextos de apilamiento.
+- [x] Verificar navegación, catálogo, sintaxis y ejecutar en Chrome los ejemplos de los nuevos laboratorios.
+- [ ] Completar CI, Pages y aceptación humana aplicable al bloque.
+
 ## CSS-FUND-04-06
 
 - [x] M04: retirar `box-sizing` de la práctica de unidades y mantener las mediciones de tamaños relativos.

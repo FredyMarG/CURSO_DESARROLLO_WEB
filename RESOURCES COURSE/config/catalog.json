@@ -3016,6 +3016,42 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-lab-m08",
+    "title": "Lab 08 · Flujo, visibilidad y desbordamiento",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/08-lab-flujo-y-display/index.html",
+    "topics": [
+      "css",
+      "flujo y display"
+    ],
+    "prerequisites": [
+      "css-doc-08"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m09",
+    "title": "Lab 09 · Posicionamiento y contextos de apilamiento",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/09-lab-posicionamiento/index.html",
+    "topics": [
+      "css",
+      "posicionamiento"
+    ],
+    "prerequisites": [
+      "css-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-ex-m07",
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",

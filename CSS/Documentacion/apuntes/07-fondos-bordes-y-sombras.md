@@ -133,6 +133,7 @@ Respuesta: border-radius. border-radius define los radios de las esquinas.
 Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampliar texto y reducir el ancho.
 
 ## Referencias
+- https://www.w3.org/TR/css-backgrounds-3/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
 
 ## Práctica independiente y evidencia de dominio
@@ -143,3 +144,5 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 Entrega HTML y CSS, capturas con y sin gradiente/sombra, medidas de borde y contraste comprobado sobre ambos fondos.
 
 **Transferencia:** Personaliza la tarjeta de presentación del curso con una combinación legible. Distingue borde, sombra y outline sin retirar el foco.
+
+En el laboratorio registra el ancho de borde en Box Model y enfoca el enlace con Tab. Desactiva temporalmente la sombra de la tarjeta y comprueba que el ancho de borde se conserva y que el foco sigue visible. Desactiva después el gradiente y verifica que el texto se mantiene legible sobre el fondo sólido. Restaura ambas declaraciones al concluir.

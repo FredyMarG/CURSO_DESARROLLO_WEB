@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-07-09
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Base `2fe153fd7af89a6dfb7808bbec69a8581c980ebb`.
+
+| Hallazgo | Evidencia y corrección | Estado |
+| --- | --- | --- |
+| CSS-F07 | La práctica pedía comprobar dimensiones, sombra y foco sin enlazar las observaciones en un procedimiento. La guía indica cómo medir borde, quitar sombra y gradiente, y comprobar foco y respaldo. | Corrección documental. Evidencia humana pendiente. |
+| CSS-I08 | La guía omitía tamaños intrínsecos y el módulo carecía de laboratorio independiente. Se añade la comparación `min-content`/`max-content` y se registra el Lab 08 con prueba de visibilidad, desbordamiento y teclado. | Chrome verificó la conservación de ancho con `visibility`, la eliminación de caja con `display: none` y el desbordamiento del ejemplo. |
+| CSS-I09 | El módulo carecía de laboratorio independiente sobre bloque contenedor y contextos. Se incorpora un ejemplo de solapamiento que permite modificar el nivel de una tarjeta y diagnosticar su margen negativo. | Chrome verificó el referente, el límite del `z-index` del hijo y la corrección del solapamiento. |
+
+Los dos laboratorios se enlazan desde los módulos y los apuntes, el centro, el registro y el catálogo. Cada uno incluye archivos reproducibles, evidencia, transferencia y cuatro ayudas. Chrome `--css` completó 710 comprobaciones con cero fallos, errores de navegador o recursos locales faltantes. Academia y contrato de plantilla pasaron 29/29. Catálogo con 166 recursos (52 documentos, 72 ejercicios, 42 proyectos en la taxonomía del validador), 0 errores y 93 advertencias. Queda pendiente la aceptación humana y la evidencia de CI y Pages del SHA de este bloque.
+
 ## CSS-FUND-04-06
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Se cotejaron guías, presentación y prácticas de los módulos M04–M06.

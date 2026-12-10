@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 09 · Posicionamiento y contextos de apilamiento | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/09-lab-posicionamiento/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 09 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 09 · Posicionamiento y contextos de apilamiento</h1>
+            <p class="academy-practice-description">Identifica la referencia de un elemento absoluto y corrige un solapamiento entre contextos.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/09-posicionamiento/index.html">módulo 09</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Necesitas un editor de texto y DevTools. Los archivos de práctica abren directamente sin conexión.</p>
+                <ol>
+                    <li>Crea index.html y style.css en la misma carpeta. Copia ambos ejemplos y abre index.html.</li>
+                    <li>Busca la insignia en el borde inferior derecho de la primera tarjeta. Cambia su z-index a 999 y explica por qué la segunda tarjeta sigue tapando parte de ella.</li>
+                    <li>Invierte los niveles de las dos tarjetas y comprueba el cambio. Restáuralos y desactiva position: relative en la primera tarjeta para detectar la nueva referencia de la insignia.</li>
+                    <li>Devuelve la referencia a la primera tarjeta. Elimina el margen negativo de la segunda para comprobar que el fallo de lectura desaparece sin competir por z-index.</li>
+                    <li>Comprueba ambos títulos a 320 px y con zoom al 200 %. Conserva valores y capturas de cada estado.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Posicionamiento y contextos de apilamiento&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Tarjetas de seguimiento&lt;/h1&gt;
+  &lt;article class="tarjeta primera"&gt;
+    &lt;h2&gt;Primera tarjeta&lt;/h2&gt;
+    &lt;span class="insignia"&gt;Nueva&lt;/span&gt;
+    &lt;p&gt;Guía de lectura y práctica.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="tarjeta segunda"&gt;
+    &lt;h2&gt;Segunda tarjeta&lt;/h2&gt;
+    &lt;p&gt;Recursos de consulta.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.tarjeta {
+    position: relative; /* Establece la referencia de sus descendientes absolutos. */
+    box-sizing: border-box; /* Incluye relleno y borde en el ancho asignado. */
+    width: 15rem; /* Permite reproducir el solapamiento en una ventana estrecha. */
+    max-width: 100%; /* Ajusta el ancho si el espacio disponible es menor. */
+    padding: 1rem 1rem 2rem; /* Reserva espacio inferior para la insignia. */
+    border: 1px solid #075985; /* Dibuja el límite de cada área. */
+    background: #fff; /* Hace visible qué tarjeta queda encima. */
+}
+.primera {
+    z-index: 1; /* Crea un contexto con nivel inferior al de la segunda tarjeta. */
+}
+.segunda {
+    z-index: 2; /* Sitúa este contexto por encima de la primera tarjeta. */
+    margin-top: -2rem; /* Invade la tarjeta anterior para provocar el fallo. */
+}
+.insignia {
+    position: absolute; /* Coloca la etiqueta sin ocupar espacio en el flujo. */
+    bottom: 0; /* Alinea la etiqueta con el borde inferior de su referencia. */
+    right: 0; /* Alinea la etiqueta con el borde derecho. */
+    z-index: 3; /* Ordena la etiqueta dentro del contexto de la primera tarjeta. */
+    background: #e0f2fe; /* Resalta el estado de la tarjeta. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega los archivos y una explicación de qué caja sirve de referencia y qué contexto se pinta encima en cada variante.</p>
+                <h3>Reto autónomo</h3>
+                <p>Si el solapamiento es deliberado, justifica qué contenido debe quedar arriba y verifica que la lectura y el foco sigan visibles.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>El bloque contenedor determina desde dónde se mide el desplazamiento. Los contextos determinan el orden de pintura.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa Styles para activar y desactivar position, z-index y el margen negativo.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Compara los niveles de las dos tarjetas antes de cambiar el nivel de la insignia.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>La segunda tarjeta cubre la insignia porque su contexto está por encima del contexto completo de la primera. Quitar el margen negativo conserva ambas cajas legibles en el flujo. Para un solapamiento intencional, modifica el nivel del contexto que debe quedar arriba.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

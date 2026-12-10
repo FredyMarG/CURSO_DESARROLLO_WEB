@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 08 · Flujo, visibilidad y desbordamiento | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/08-lab-flujo-y-display/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 08 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 08 · Flujo, visibilidad y desbordamiento</h1>
+            <p class="academy-practice-description">Diagnostica qué caja ocupa espacio y cómo recuperar contenido recortado sin cambiar el orden del documento.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/08-flujo-y-display/index.html">módulo 08</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Necesitas un editor de texto y DevTools. Los archivos de práctica abren directamente sin conexión.</p>
+                <ol>
+                    <li>Crea index.html y style.css en la misma carpeta. Copia los ejemplos y abre index.html en el navegador.</li>
+                    <li>Inspecciona la etiqueta de Borrador. Cambia display de inline-block a inline y compara el ancho visible con width en Styles.</li>
+                    <li>Prueba visibility: hidden y después display: none en la etiqueta. Observa la posición de la palabra que le sigue y registra qué cambio elimina el espacio.</li>
+                    <li>Alterna overflow entre auto, hidden y visible en el panel. Con Tab, llega al panel y al enlace. Prueba las flechas para desplazar el panel con overflow: auto y confirma que el contenido final queda accesible.</li>
+                    <li>Restaura la etiqueta y elimina max-height y overflow para que el panel pueda crecer. Repite a 320 px y con zoom al 200 %.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Flujo, visibilidad y desbordamiento&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Estado de lectura&lt;/h1&gt;
+&lt;p&gt;Estado: &lt;span class="etiqueta"&gt;Borrador&lt;/span&gt; pendiente de revisión.&lt;/p&gt;
+&lt;section class="panel" tabindex="0" aria-label="Notas de lectura"&gt;
+  &lt;h2&gt;Notas de lectura&lt;/h2&gt;
+  &lt;p&gt;Cada sección debe conservar su encabezado y quedar accesible cuando aumentamos el tamaño de letra.&lt;/p&gt;
+  &lt;p&gt;&lt;a href="#cierre"&gt;Ir a la conclusión&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;p id="cierre"&gt;Conclusión&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.etiqueta {
+    display: inline-block; /* Conserva el lugar en la línea y permite fijar un ancho. */
+    width: 8rem; /* Deja espacio visible para comparar con una caja inline. */
+    background: #e0f2fe; /* Distingue la caja del texto que la rodea. */
+}
+.panel {
+    max-width: 18rem; /* Limita la medida del panel en ventanas amplias. */
+    max-height: 7rem; /* Fuerza el desbordamiento para reproducir el diagnóstico. */
+    overflow: auto; /* Añade desplazamiento cuando el contenido excede la altura. */
+    border: 1px solid #075985; /* Marca el límite del área de lectura. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega ambos archivos y una tabla que indique qué espacio ocupa la etiqueta y qué contenido resulta visible o alcanzable en cada variante.</p>
+                <h3>Reto autónomo</h3>
+                <p>Aplica el diagnóstico a un panel de tu portafolio. Si tiene una altura fija, aumenta el texto y compara qué sucede al dejar que crezca.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Separa el espacio que conserva una caja del contenido que se dibuja dentro de ella.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona Display y Overflow en Computed. Prueba el desplazamiento también con el teclado.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Cambia una sola declaración y registra el efecto antes de pasar a la siguiente.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Con inline se ignora width en esta etiqueta de texto. visibility: hidden conserva su espacio y display: none lo elimina. overflow: auto permite desplazar el panel; para este texto corrido, dejar crecer el panel evita el recorte y el desplazamiento interno.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

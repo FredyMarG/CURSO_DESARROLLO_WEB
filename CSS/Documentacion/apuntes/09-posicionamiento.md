@@ -37,8 +37,8 @@ z-index compara niveles dentro de un contexto de apilamiento. Un descendiente no
 }
 .insignia {
   position: absolute; /* Retira la insignia del flujo. */
-  inset-block-start: 0; /* Alinea al inicio del eje de bloque. */
-  inset-inline-end: 0; /* Alinea al final del eje en línea. */
+  top: 0; /* Alinea con el borde superior del bloque contenedor. */
+  right: 0; /* Alinea con el borde derecho del bloque contenedor. */
   background: #e0f2fe; /* Destaca el indicador. */
 }
 ```
@@ -65,5 +65,8 @@ Respuesta: relative. relative desplaza la caja sin retirarla del flujo.
 ## Evidencia
 Conserva el HTML, CSS y capturas en dos anchos de pantalla. Comprueba teclado, lectura y zoom.
 
+- [Lab 09 · Posicionamiento y contextos de apilamiento](../../Laboratorios/Intermedio/09-lab-posicionamiento/index.html)
+
 ## Referencias
+- https://www.w3.org/TR/css-position-3/
 - https://developer.mozilla.org/en-US/docs/Web/CSS

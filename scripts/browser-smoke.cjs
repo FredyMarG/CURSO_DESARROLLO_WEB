@@ -676,6 +676,41 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         await go('CSS/' + item.route);
         check('CSS: laboratorio con navegación y código ' + item.label,
           !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
+        if (!['Lab 08', 'Lab 09'].includes(item.label)) continue;
+        check('CSS: cuatro niveles de ayuda en ' + item.label,
+          page().querySelectorAll('.academy-hints-list details').length === 4);
+        // Ejecuta el código entregado al alumno en una vista local sin dependencias.
+        const [markup, stylesheet] = [...page().querySelectorAll('pre code')].map(node => node.textContent);
+        const example = page().createElement('iframe');
+        example.title = 'Verificación del código del laboratorio';
+        example.width = '320';
+        example.height = '450';
+        example.srcdoc = markup.replace('<link rel="stylesheet" href="style.css">', '<style>' + stylesheet + '</style>');
+        const loaded = new Promise(resolve => example.addEventListener('load', resolve, { once: true }));
+        page().body.append(example);
+        await loaded;
+        const sample = example.contentDocument;
+        if (item.label === 'Lab 08') {
+          const label = sample.querySelector('.etiqueta');
+          const panel = sample.querySelector('.panel');
+          const originalWidth = label.getBoundingClientRect().width;
+          label.style.visibility = 'hidden';
+          check('CSS Lab 08: visibility conserva el ancho e inicia con contenido desplazable',
+            label.getBoundingClientRect().width === originalWidth && panel.scrollHeight > panel.clientHeight);
+          label.style.display = 'none';
+          check('CSS Lab 08: display none elimina la caja', label.getBoundingClientRect().width === 0);
+        } else {
+          const badge = sample.querySelector('.insignia');
+          const secondCard = sample.querySelector('.segunda');
+          const point = badge.getBoundingClientRect();
+          const elementAbove = () => sample.elementFromPoint(point.x + point.width / 2, point.y + point.height / 2);
+          badge.style.zIndex = '999';
+          check('CSS Lab 09: el nivel del hijo queda dentro de su contexto',
+            badge.offsetParent === sample.querySelector('.primera') && elementAbove()?.closest('.segunda') === secondCard);
+          secondCard.style.marginTop = '0';
+          check('CSS Lab 09: corregir el margen elimina el solapamiento', elementAbove() === badge);
+        }
+        example.remove();
       }
       for (const level of ['fundamentos', 'intermedio', 'avanzado']) {
         await go('CSS/Evaluaciones/' + level + '.html');

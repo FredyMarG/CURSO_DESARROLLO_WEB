@@ -15,6 +15,10 @@ block genera una caja de bloque; inline participa en una línea; inline-block pe
 ### Overflow y dimensiones
 overflow:auto crea desplazamiento cuando hace falta; hidden recorta; clip no crea contenedor desplazable. Comprueba el contenido a distintos tamaños y zoom.
 
+### Tamaños intrínsecos
+
+`max-content` mide el contenido sin saltos de línea opcionales. `min-content` aprovecha los saltos permitidos para obtener el ancho más pequeño posible. Prueba ambos valores de `width` en una caja que contenga «Avance del portafolio» y predice qué palabra determina el ancho mínimo. Añade después una palabra larga para observar que incluso el tamaño mínimo puede superar el espacio disponible.
+
 ### Float y texto
 float permite que texto rodee una caja; clear evita rodear flotantes anteriores. Para maquetación general se estudiarán Flexbox y Grid.
 
@@ -62,5 +66,8 @@ Respuesta: visibility: hidden. visibility:hidden conserva la caja en el flujo.
 ## Evidencia
 Conserva el HTML, CSS y capturas en dos anchos de pantalla. Comprueba teclado, lectura y zoom.
 
+- [Lab 08 · Flujo, visibilidad y desbordamiento](../../Laboratorios/Intermedio/08-lab-flujo-y-display/index.html)
+
 ## Referencias
+- https://www.w3.org/TR/css-sizing-3/
 - https://developer.mozilla.org/en-US/docs/Web/CSS

@@ -63,6 +63,14 @@ El bloque tiene correcciones locales. Los resultados automatizados disponibles y
 | 05 | Presentación, guía, ejercicio histórico de caja y laboratorio 05 | Calcular la caja en ambos modelos y deducir el efecto de un límite de ancho | Entregar tabla de medidas y captura de Box Model desde archivos propios |
 | 06 | Presentación, guía, ejercicio y laboratorio 06 | Identificar la fuente dibujada y diagnosticar el cambio al respaldo | Reproducir carga y fallo con la fuente local y comparar la lectura ampliada |
 
+### Verificación inicial del bloque M07–M09 (2026-12-10)
+
+| Módulo | Evidencia incorporada | Evidencia pendiente |
+| --- | --- | --- |
+| 07 | Procedimiento para contrastar fondo de respaldo, sombra, dimensiones y foco en la tarjeta | Capturas y comprobación de contraste y teclado |
+| 08 | Conceptos de tamaño intrínseco y Lab 08 con aislamientos comprobados en Chrome | Transferencia a un panel propio, prueba de teclado y zoom |
+| 09 | Lab 09 con verificación en Chrome de referencia y solapamiento entre contextos | Resolver un contexto nuevo, documentar sus niveles y verificar navegación y zoom |
+
 
 ## Contraste de Fundamentos — 2026-12-04
 

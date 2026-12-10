@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS M07–M09
+
+El curso tiene 24 módulos y 9 laboratorios independientes tras registrar los laboratorios de flujo y posicionamiento como 08 y 09. El recorrido de CSS superó 710 comprobaciones en Chrome. M10–M24 y la auditoría integral de proyectos y evaluaciones siguen pendientes. [Evidencia](AUDITORIAS.md#css-07-09).
+
 ## 2026-12-10 · CSS M04–M06
 
 Tras publicar M01–M03 en `6745a3bb`, se prepara el bloque M04–M06. Conserva rúbricas, rutas y claves históricas. El recorrido específico de CSS en Chrome completó 692 comprobaciones con cero fallos, errores de navegador o recursos locales faltantes. Incluye reflujo en los ocho anchos del contrato y las comprobaciones del ejercicio M05. Quedan pendientes la evidencia en navegador del SHA de publicación y las comprobaciones manuales.
