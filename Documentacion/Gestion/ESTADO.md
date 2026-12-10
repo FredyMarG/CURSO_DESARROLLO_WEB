@@ -1,5 +1,12 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-PLANTILLA-GLOBAL-CIERRE — Precisión pedagógica, equivalencia y validación 200 %
+
+Base remota integrada: `d08524dd98ead7552d1b7461287841ee77000ad7` (`Pages #783` `success`, `CI #1056` en curso al recuperar). Cerrada integralmente la plantilla global `RESOURCES COURSE/css/academy.css`:
+- **Precisión pedagógica (`30 903` líneas, `14 771` declaraciones):** Sustituidos `3 683` comentarios genéricos o breves por explicaciones específicas de valor, unidad, contexto Flexbox/Grid, cascada y accesibilidad, desglosadas las reglas compactas restantes (`0` declaraciones sin comentar, `0` multi-declaración, `0` comentarios genéricos).
+- **Equivalencia sintáctica y funcional:** Verificada mediante tokenizador CSS completo frente a `3ca26102` (`146 530` tokens idénticos, `exactTokenMatch: true`, preservando espacios significativos, selectores, `@media`, `@container`, `@keyframes` y orden de cascada).
+- **Validación en navegador y accesibilidad:** `browser-smoke.cjs --css` (`851` comprobaciones, `0` fallos), `--git` (`2 455` comprobaciones, `0` fallos) y verificación CDP en Chrome sobre las `5` tecnologías + portal (`8` vistas) en `7` resoluciones (`320`–`1920` px), **zoom real al 200 %** (`pageScaleFactor: 2`), `prefers-reduced-motion: reduce`, `forced-colors: active` y foco por teclado (`Tab`, `outline: 2px solid`). Narrador de Windows permanece como validación humana exclusiva. [Evidencia](AUDITORIAS.md#css-plantilla-global-cierre-20261210).
+
 ## 2026-12-10 · DOC-AUDITORIA-CIERRE — Cierre de auditoría documental y calculadora de especificidad
 
 Base remota integrada: `3ca2610274473caead2e37629e4f5885ba88b827` (`Pages #780` `success`). Completado el cierre definitivo de la auditoría documental y técnica:

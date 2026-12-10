@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE DEFINITIVO DE LA PLANTILLA CSS GLOBAL (2026-12-10)
+
+- [x] Integrar `d08524dd` (`origin/main`) y auditar la totalidad de `RESOURCES COURSE/css/academy.css` (`30 903` líneas, `14 771` declaraciones).
+- [x] Sustituir `3 683` comentarios genéricos o incompletos por explicaciones pedagógicas con valor, unidad y efecto en layout/accesibilidad, y desglosar reglas compactas (`0` sin comentar, `0` multi-declaración).
+- [x] Verificar equivalencia sintáctica completa por tokens CSS frente a `3ca26102` (`146 530` tokens idénticos).
+- [x] Ejecutar `check-links`, `validate-catalog`, `check-frontend-syntax`, `check-template-contract`, `87` pruebas unitarias, `browser-smoke --css` (`851`), `--git` (`2 455`) y verificación CDP de **zoom real 200 %**, `7` resoluciones, `prefers-reduced-motion`, `forced-colors` y foco por teclado en las `5` tecnologías.
+- [ ] **Pendiente humano externo:** Verificación física con **Narrador de Windows** sobre el SHA final.
+
 ## CIERRE DE AUDITORÍA DOCUMENTAL Y ESPECIFICIDAD (2026-12-10)
 
 - [x] Integrar `3ca26102` (`origin/main`) y verificar ausencia de conflictos Git reales sin resolver.

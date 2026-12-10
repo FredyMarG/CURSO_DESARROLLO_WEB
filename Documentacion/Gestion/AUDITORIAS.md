@@ -1,5 +1,22 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-PLANTILLA-GLOBAL-CIERRE-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `d08524dd98ead7552d1b7461287841ee77000ad7` (`Pages #783` `success`).
+
+- **Precisión pedagógica en `RESOURCES COURSE/css/academy.css`:** Auditadas `30 903` líneas y `14 771` declaraciones. Se reemplazaron `3 683` comentarios genéricos o de mera traducción (incluyendo correcciones de eje en `align-items`/`justify-content` dentro de `flex-direction: column` y contraste en `@media (forced-colors: active)`) y se desglosaron las reglas compactas restantes (`0` sin comentar, `0` multi-declaración, `0` genéricos).
+- **Equivalencia sintáctica y funcional:** Tokenizador CSS preservando combinadores y espacios significativos confirma `146 530` tokens antes y después de la intervención (`exactTokenMatch: true`, `0` diferencias de selectores, propiedades, valores o cascada).
+- **Pruebas automatizadas y navegador real (Chrome):**
+  - `node scripts/check-links.cjs`: `921` archivos, `5 871` comprobaciones, `0` errores.
+  - `node scripts/validate-catalog.cjs`: `0` errores (`93` advertencias históricas fuera de alcance).
+  - `node scripts/check-frontend-syntax.cjs`: `249` JS, `55` JSON, `0` errores.
+  - `node scripts/check-template-contract.cjs`: `365` rutas, `0` regresiones.
+  - `node --test`: `87/87` aprobadas (`0` fallos).
+  - `browser-smoke.cjs --css` (`851` OK, `0` fallos) y `--git` (`2 455` OK, `0` fallos).
+  - **CDP Chrome (`8` vistas, `5` tecnologías + portal):** `0` desbordamientos en `320`, `375`, `390`, `768`, `1024`, `1366`, `1920` px; **zoom real 200 %** (`pageScaleFactor: 2`, `scrollW 673 <= innerW 683`) aprobado; `prefers-reduced-motion: reduce` y `forced-colors: active` activos sin desbordamiento; foco visible (`outline: solid 2px`) conservando acentos cromáticos de cada tecnología.
+- **Pendiente humano real:** Ejecución física con **Narrador de Windows** (no ejecutada por la IA).
+
 ## DOC-AUDITORIA-CIERRE-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
