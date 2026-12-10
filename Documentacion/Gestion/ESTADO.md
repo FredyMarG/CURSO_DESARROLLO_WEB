@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-16-18
+
+El curso tiene 18 laboratorios independientes registrados. Chrome completó 790 comprobaciones de CSS. La revisión continúa con M19–M24 y la auditoría integral de proyectos y evaluaciones. [Evidencia](AUDITORIAS.md#css-16-18).
+
 ## 2026-12-10 · CSS M13–M15
 
 Quince laboratorios independientes registrados. Recorrido local de CSS con 765 comprobaciones aprobadas. M16–M24 y la auditoría integral de proyectos y evaluaciones siguen pendientes. [Evidencia](AUDITORIAS.md#css-13-15).

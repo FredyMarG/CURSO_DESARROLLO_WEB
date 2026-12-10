@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 16 · Caja de layout y caja transformada | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/16-lab-transformaciones/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 16 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 16 · Caja de layout y caja transformada</h1>
+            <p class="academy-practice-description">Compara la geometría original con la transformación visual, el origen y la perspectiva.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/16-transformaciones/index.html">módulo 16</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Compara el ancho del diagrama Box Model con la silueta de la ficha. Activa y desactiva transform y observa la posición del párrafo vecino.</li>
+                    <li>Cambia el origen a center y compara qué borde se desplaza. Luego desactiva perspective en el contenedor y examina el girado.</li>
+                    <li>Prueba translateX(1rem) rotate(10deg) y luego rotate(10deg) translateX(1rem). Mantén los mismos valores y compara el resultado visual.</li>
+                    <li>Restaura la rotación inicial y prueba a 320px. Si la ficha invade contenido cercano, reduce el giro o agrega espacio de layout.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 16 · Caja de layout y caja transformada&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Transformación de una ficha&lt;/h1&gt;
+    &lt;section class="escena" aria-label="Ensayo de transformación"&gt;
+        &lt;div class="ficha"&gt;Ficha de práctica&lt;/div&gt;
+        &lt;p&gt;Esta línea permanece en el flujo.&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.escena {
+    perspective: 24rem; /* Da profundidad a las rotaciones tridimensionales de sus hijos. */
+    padding: 2rem; /* Reserva espacio para observar la ficha transformada. */
+}
+.ficha {
+    width: 12rem; /* Fija el ancho de la caja en el layout. */
+    padding: 1rem; /* Deja espacio interior para el texto. */
+    background: #e0f2fe; /* Distingue la forma que se transforma. */
+    transform-origin: left center; /* Hace girar la ficha alrededor de su borde izquierdo. */
+    transform: rotateY(35deg); /* Gira la ficha en tres dimensiones sobre su eje vertical. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega capturas con dos orígenes y dos órdenes distintos de transformaciones. Explica qué dimensiones y posiciones del flujo se conservan.</p>
+                <h3>Reto autónomo</h3>
+                <p>Aplica una transformación decorativa a una ficha de tu portafolio y deja espacio para que su silueta no tape texto cercano.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Distingue coordenadas de la caja original y transformación visual.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa el diagrama de caja y activa o desactiva las declaraciones desde Styles.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Compara los mismos valores variando únicamente el orden, el origen o la perspectiva.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Transform conserva el espacio de la ficha en el flujo, aunque su forma visible cambie. El origen define el pivote y cambiar el orden altera el sistema de ejes de la traslación.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

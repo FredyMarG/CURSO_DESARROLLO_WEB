@@ -62,4 +62,5 @@ Respuesta: backdrop-filter.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 18 · Filtros, máscaras y respaldo visual](../../Laboratorios/Avanzado/18-lab-filtros-mascaras-y-efectos/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

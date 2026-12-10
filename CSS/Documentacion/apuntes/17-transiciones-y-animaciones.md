@@ -64,4 +64,5 @@ Respuesta: prefers-reduced-motion.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 17 · Movimiento con alternativa reducida](../../Laboratorios/Avanzado/17-lab-transiciones-y-animaciones/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

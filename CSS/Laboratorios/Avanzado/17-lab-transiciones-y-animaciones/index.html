@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 17 · Movimiento con alternativa reducida | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/17-lab-transiciones-y-animaciones/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 17 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 17 · Movimiento con alternativa reducida</h1>
+            <p class="academy-practice-description">Añade una transición de interacción y una animación puntual que respeten la preferencia de movimiento.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/17-transiciones-y-animaciones/index.html">módulo 17</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Usa Tab y Enter para abrir el detalle. Comprueba que la información se lee y que el foco permanece en el resumen.</li>
+                    <li>En DevTools activa la emulación de prefers-reduced-motion: reduce y cierra y abre el detalle. Comprueba que el mensaje aparece de inmediato.</li>
+                    <li>Restaura la preferencia y cambia temporalmente el tiempo, la curva y la distancia por separado. Identifica qué modifica cada valor.</li>
+                    <li>Desactiva la sección @media completa y vuelve a recorrer la práctica. Verifica que la acción, el estado y el foco se conservan.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 17 · Movimiento con alternativa reducida&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Progreso de una práctica&lt;/h1&gt;
+    &lt;details class="progreso"&gt;
+        &lt;summary&gt;Ver estado&lt;/summary&gt;
+        &lt;p class="senal"&gt;Práctica lista para revisión.&lt;/p&gt;
+    &lt;/details&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.progreso {
+    max-width: 28rem; /* Mantiene una medida de lectura breve. */
+}
+.progreso summary {
+    padding: .75rem; /* Amplía la superficie de interacción. */
+    background: #e0f2fe; /* Indica que el resumen puede activarse. */
+}
+.progreso summary:focus-visible {
+    outline: 3px solid #075985; /* Hace visible la posición del foco. */
+}
+.progreso summary:hover {
+    background-color: #bae6fd; /* Cambia el estado visual al usar el puntero. */
+}
+@media (prefers-reduced-motion: no-preference) {
+    .progreso summary {
+        transition: background-color 160ms ease-out; /* Suaviza únicamente el cambio de color. */
+    }
+    .progreso[open] .senal {
+        animation: entrada 220ms ease-out; /* Reproduce una entrada breve al abrir el detalle. */
+    }
+}
+@keyframes entrada {
+    from {
+        opacity: .65; /* Empieza con el texto visible, pero atenuado. */
+        transform: translateY(.25rem); /* Parte ligeramente por debajo de su posición final. */
+    }
+    to {
+        opacity: 1; /* Recupera la opacidad plena. */
+        transform: translateY(0); /* Termina en su posición original. */
+    }
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega archivos y un registro en modo normal y reducido, indicando qué propiedades cambian, qué duración se observa y cómo se accede con teclado.</p>
+                <h3>Reto autónomo</h3>
+                <p>Aplica el patrón a una confirmación breve de tu portafolio y comprueba que su estado se entiende también sin animación.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>La transición responde a un cambio de estado; los fotogramas definen una secuencia.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa la emulación de movimiento reducido y examina transition-duration y animation-name en Computed.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Prueba el detalle antes y después de cambiar la preferencia, sin eliminar el indicador de foco.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>La capa base conserva la acción y el mensaje. Con preferencia de reducir movimiento no se aplican transition ni animation. El efecto de entrada solo usa opacidad y transformación.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

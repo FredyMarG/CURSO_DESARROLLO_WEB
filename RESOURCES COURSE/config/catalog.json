@@ -3160,6 +3160,60 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-lab-m16",
+    "title": "Lab 16 · Caja de layout y caja transformada",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/16-lab-transformaciones/index.html",
+    "topics": [
+      "css",
+      "transformaciones"
+    ],
+    "prerequisites": [
+      "css-doc-16"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m17",
+    "title": "Lab 17 · Movimiento con alternativa reducida",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/17-lab-transiciones-y-animaciones/index.html",
+    "topics": [
+      "css",
+      "transiciones y animaciones"
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m18",
+    "title": "Lab 18 · Filtros, máscaras y respaldo visual",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/18-lab-filtros-mascaras-y-efectos/index.html",
+    "topics": [
+      "css",
+      "filtros mascaras y efectos"
+    ],
+    "prerequisites": [
+      "css-doc-18"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-ex-m07",
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",

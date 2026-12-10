@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 18 · Filtros, máscaras y respaldo visual | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/18-lab-filtros-mascaras-y-efectos/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 18 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 18 · Filtros, máscaras y respaldo visual</h1>
+            <p class="academy-practice-description">Distingue el filtro del elemento, el de su fondo y la diferencia entre recorte y enmascarado.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/18-filtros-mascaras-y-efectos/index.html">módulo 18</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Desactiva clip-path en Styles y compara el borde geométrico. Restaura el recorte y desactiva mask-image para distinguir el desvanecimiento del borde.</li>
+                    <li>Activa y desactiva filter y observa el color de la figura. Haz lo mismo con backdrop-filter y comprueba que afecta al patrón tras la nota.</li>
+                    <li>Prueba la condición de respaldo retirando temporalmente el bloque @supports. Comprueba que el texto conserva fondo y contraste.</li>
+                    <li>Amplía al 200% y reduce el ancho a 320px. Mantén el contenido de la nota visible en todas las variantes.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 18 · Filtros, máscaras y respaldo visual&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Efectos visuales de una tarjeta&lt;/h1&gt;
+    &lt;article class="tarjeta"&gt;
+        &lt;div class="figura" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;section class="nota"&gt;
+            &lt;h2&gt;Recursos del curso&lt;/h2&gt;
+            &lt;p&gt;El texto conserva un fondo legible.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.tarjeta {
+    max-width: 26rem; /* Limita la medida del ejemplo. */
+    padding: 1rem; /* Separa el contenido del borde. */
+    background: repeating-linear-gradient(45deg, #dbeafe 0 14px, #fff 14px 28px); /* Proporciona un fondo visible para observar el desenfoque. */
+}
+.figura {
+    height: 5rem; /* Define el área de la decoración. */
+    background: linear-gradient(90deg, #1d4ed8, #14b8a6); /* Hace visibles los cambios de color y transparencia. */
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%); /* Recorta la silueta con un borde definido. */
+    mask-image: linear-gradient(to right, #000 55%, transparent); /* Desvanece progresivamente el extremo derecho. */
+    filter: saturate(.6); /* Reduce la intensidad de color de la propia figura. */
+}
+.nota {
+    padding: 1rem; /* Preserva espacio de lectura. */
+    color: #172554; /* Usa texto oscuro para mantener contraste. */
+    background: #eff6ff; /* Conserva un fondo sólido legible como respaldo. */
+}
+@supports (backdrop-filter: blur(4px)) {
+    .nota {
+        background: rgb(239 246 255 / 85%); /* Deja ver parte del fondo sin perder la base clara. */
+        backdrop-filter: blur(4px); /* Desenfoca el patrón que queda detrás de la tarjeta. */
+    }
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega capturas con las capas activadas y desactivadas. Identifica el elemento, el fondo afectado y la declaración que conserva la legibilidad.</p>
+                <h3>Reto autónomo</h3>
+                <p>Diseña un adorno para una tarjeta de tu portafolio y comprueba que los datos y enlaces siguen disponibles al retirar los efectos.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Distingue silueta recortada, transparencia parcial y filtro aplicado al color.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa Styles para alternar cada declaración y Computed para verificar su valor.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Retira un efecto cada vez. Prueba el respaldo de la nota antes de quitar su fondo base.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>clip-path limita el contorno visible; mask-image atenúa la figura. filter cambia la propia figura y backdrop-filter afecta a lo que se ve detrás de la nota. El fondo sólido cubre la variante sin soporte.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

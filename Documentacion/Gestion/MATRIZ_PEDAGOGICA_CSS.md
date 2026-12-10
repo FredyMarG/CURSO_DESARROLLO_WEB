@@ -1,5 +1,13 @@
 # Matriz pedagógica — CSS
 
+### Verificación inicial CSS-16-18 (2026-12-10)
+
+| Módulo | Evidencia incorporada | Evidencia humana pendiente |
+| --- | --- | --- |
+| 16 | El giro cambia la silueta sin desplazar el texto vecino. | Comparar dos orígenes y registrar el resultado a 320 px. |
+| 17 | Chrome comprobó la apertura del detalle y el nombre de la animación conforme a la preferencia activa. | Emular el modo reducido y recorrer con teclado. |
+| 18 | Chrome identificó los efectos calculados y el fondo sólido al retirar la mejora condicional. | Comparar la legibilidad y el aspecto con y sin los efectos. |
+
 Rol: IA pedagógica. Propuesta de itinerario para separación autorizada; pendiente de contraste individual con fuentes oficiales y de validación de implementación. Estándar Maestro V1.0 intacto. Ningún módulo se declara cerrado por esta matriz.
 
 | Nº | Nivel | Módulo | Conceptos | Prerrequisito | Evidencia de dominio |

@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-16-18
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Se incorporan los tres laboratorios independientes con ejemplos ejecutables, cuatro pistas y transferencia.
+
+| Hallazgo | Corrección | Evidencia local |
+| --- | --- | --- |
+| CSS-A16 | Se añade un diagnóstico de origen, orden y perspectiva que distingue caja de layout y caja transformada. | El giro cambia la silueta sin desplazar el texto vecino. |
+| CSS-A17 | Se incorpora una animación puntual con alternativa de movimiento reducido y estado nativo mediante details. | Chrome comprobó la apertura del detalle y el nombre de la animación conforme a la preferencia activa. |
+| CSS-A18 | Se combinan filtro, recorte, máscara y fondo de respaldo en capas separadas. | Chrome identificó los efectos calculados y el fondo sólido al retirar la mejora condicional. |
+
+Chrome con 790 comprobaciones y cero fallos, errores o recursos faltantes. Enlaces con 5.776 comprobados y 0 errores. Catálogo con 0 errores y 93 advertencias. Academia y contrato con 29/29. Sintaxis de 249 fuentes JavaScript y 55 JSON sin errores. La evidencia humana y la validación de publicación por SHA se mantienen pendientes al registrar el bloque.
+
 ## CSS-13-15
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Se incorporan tres laboratorios independientes con guías de reproducción, cuatro pistas y evidencia exigible.

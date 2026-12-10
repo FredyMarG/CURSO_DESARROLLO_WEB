@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-16-18
+
+- [x] Añadir y registrar los laboratorios de transformaciones, animaciones y efectos.
+- [x] Vincularlos desde presentación, guía y centro, y comprobar código y navegación en Chrome.
+- [ ] Confirmar CI y Pages del SHA publicado y las comprobaciones humanas aplicables.
+
 ## CSS-13-15
 
 - [x] Registrar los laboratorios de formularios, diseño adaptable y propiedades personalizadas.

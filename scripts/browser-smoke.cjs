@@ -676,7 +676,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         await go('CSS/' + item.route);
         check('CSS: laboratorio con navegación y código ' + item.label,
           !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
-        if (!['Lab 08', 'Lab 09', 'Lab 10', 'Lab 11', 'Lab 12', 'Lab 13', 'Lab 14', 'Lab 15'].includes(item.label)) continue;
+        if (!['Lab 08', 'Lab 09', 'Lab 10', 'Lab 11', 'Lab 12', 'Lab 13', 'Lab 14', 'Lab 15', 'Lab 16', 'Lab 17', 'Lab 18'].includes(item.label)) continue;
         check('CSS: cuatro niveles de ayuda en ' + item.label,
           page().querySelectorAll('.academy-hints-list details').length === 4);
         // Ejecuta el código entregado al alumno en una vista local sin dependencias.
@@ -756,6 +756,33 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
             style.paddingTop === '24px' && style.fontSize === '16px');
           featured.style.setProperty('--relleno', 'doble');
           check('CSS Lab 15: el token registrado rechaza el valor inválido', style.paddingTop === '16px');
+        } else if (item.label === 'Lab 16') {
+          const card = sample.querySelector('.ficha');
+          const sibling = sample.querySelector('.escena p');
+          const initialWidth = card.getBoundingClientRect().width;
+          const initialTop = sibling.offsetTop;
+          card.style.transform = 'none';
+          check('CSS Lab 16: el giro cambia la silueta y conserva el flujo del texto',
+            initialWidth !== card.getBoundingClientRect().width &&
+            card.getBoundingClientRect().width === card.offsetWidth && sibling.offsetTop === initialTop);
+        } else if (item.label === 'Lab 17') {
+          const detail = sample.querySelector('details');
+          const summary = detail.querySelector('summary');
+          summary.click();
+          const motion = example.contentWindow.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+          check('CSS Lab 17: el detalle se abre y el efecto respeta la preferencia de movimiento',
+            detail.open && example.contentWindow.getComputedStyle(detail.querySelector('.senal')).animationName === (motion ? 'entrada' : 'none'));
+        } else if (item.label === 'Lab 18') {
+          const figure = sample.querySelector('.figura');
+          const note = sample.querySelector('.nota');
+          const view = example.contentWindow;
+          check('CSS Lab 18: la figura combina recorte, máscara y saturación',
+            ['clipPath', 'maskImage', 'filter'].every(property => view.getComputedStyle(figure)[property] !== 'none'));
+          const sheet = sample.styleSheets[0];
+          const featureRule = [...sheet.cssRules].findIndex(rule => rule.cssText.startsWith('@supports'));
+          sheet.deleteRule(featureRule);
+          check('CSS Lab 18: el fondo sólido permanece sin la mejora condicional',
+            view.getComputedStyle(note).backgroundColor === 'rgb(239, 246, 255)');
         }
         example.remove();
       }

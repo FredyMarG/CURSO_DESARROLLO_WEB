@@ -58,4 +58,5 @@ Respuesta: transform-origin.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 16 · Caja de layout y caja transformada](../../Laboratorios/Avanzado/16-lab-transformaciones/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
