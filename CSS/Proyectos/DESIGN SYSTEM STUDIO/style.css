@@ -2,153 +2,247 @@
 .css-project-demo {
     isolation: isolate; /* Separa las capas visuales de la muestra. */
     min-width: 0; /* Permite adaptarse al ancho del curso. */
-/* Tokens de diseño globales en :root */
+/* Tokens de diseño locales: & representa .css-project-demo, no :root. */
 /*
  * CURSO_WEB_DOC_CSS v1
- * Archivo: HTML y CSS/PROYECTOS/DESIGN SYSTEM STUDIO/style.css
+ * Archivo: CSS/Proyectos/DESIGN SYSTEM STUDIO/style.css
  * Propósito: tokens centralizados y estilos de componentes accesibles.
  */
 
 & {
-  --ds-bg: #070a13;
-  --ds-surface: rgba(15, 23, 42, 0.86);
-  --ds-border: rgba(148, 163, 184, 0.22);
-  --ds-text: #f8fafc;
-  --ds-muted: #94a3b8;
-  --ds-primary: #38bdf8;
-  --ds-accent: #f97316;
-  --ds-success: #34d399;
-  --ds-danger: #fb7185;
-  --ds-radius: 14px;
+  --ds-bg: #070a13; /* Fondo oscuro base de la demostración. */
+  --ds-surface: rgba(15, 23, 42, 0.86); /* Superficie azul oscura con 86 % de opacidad. */
+  --ds-border: rgba(148, 163, 184, 0.22); /* Contorno gris azulado semitransparente. */
+  --ds-text: #f8fafc; /* Texto claro sobre superficies oscuras. */
+  --ds-muted: #94a3b8; /* Texto secundario de menor énfasis. */
+  --ds-primary: #38bdf8; /* Azul de acciones principales e información. */
+  --ds-accent: #f97316; /* Token naranja disponible para acentos. */
+  --ds-success: #34d399; /* Verde que identifica resultados correctos. */
+  --ds-danger: #fb7185; /* Rojo que identifica errores y acciones peligrosas. */
+  --ds-radius: 14px; /* Radio reutilizable de las tarjetas. */
 }
 
 
-& * { box-sizing: border-box; margin: 0; padding: 0; }
+& * {
+  box-sizing: border-box; /* Incluye relleno y borde en las dimensiones declaradas. */
+  margin: 0; /* Controla el espacio exterior; auto centra cuando sobra espacio horizontal. */
+  padding: 0; /* Reserva espacio interior entre contenido y borde. */
+}
 
 
 & {
-  background: var(--ds-bg);
-  color: var(--ds-text);
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.55;
-  padding: 32px 16px 96px;
+  background: var(--ds-bg); /* Pinta la superficie del componente sin alterar su tamaño. */
+  color: var(--ds-text); /* Define el color del texto heredable por sus descendientes. */
+  font-family: system-ui, -apple-system, sans-serif; /* Selecciona la familia tipográfica y sus alternativas. */
+  line-height: 1.55; /* Establece la altura de línea relativa al tamaño del texto. */
+  padding: 32px 16px 96px; /* Reserva espacio interior entre contenido y borde. */
 }
 
 
-.ds-wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.ds-wrap {
+  max-width: 980px; /* Limita el ancho en pantallas grandes sin fijar un mínimo. */
+  margin: 0 auto; /* Controla el espacio exterior; auto centra cuando sobra espacio horizontal. */
+  display: flex; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  flex-direction: column; /* Organiza los hijos flexibles en una columna. */
+  gap: 22px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+}
 
 
 .ds-badge {
-  display: inline-block;
-  font-family: monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--ds-primary);
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 8px;
+  display: inline-block; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  font-family: monospace; /* Selecciona la familia tipográfica y sus alternativas. */
+  font-size: 0.75rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
+  font-weight: 700; /* Aumenta el peso visual del texto. */
+  color: var(--ds-primary); /* Define el color del texto heredable por sus descendientes. */
+  background: rgba(56, 189, 248, 0.14); /* Pinta la superficie del componente sin alterar su tamaño. */
+  border: 1px solid rgba(56, 189, 248, 0.35); /* Dibuja un contorno que forma parte del modelo de caja. */
+  padding: 4px 12px; /* Reserva espacio interior entre contenido y borde. */
+  border-radius: 999px; /* Redondea las esquinas sin modificar el flujo. */
+  margin-bottom: 8px; /* Separa este elemento del contenido que le sigue. */
 }
 
 
-.ds-hero h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 6px; }
+.ds-hero h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem); /* Ajusta el tamaño del texto; rem depende de la raíz. */
+  margin-bottom: 6px; /* Separa este elemento del contenido que le sigue. */
+}
 
-.ds-hero p { color: var(--ds-muted); }
+.ds-hero p {
+  color: var(--ds-muted); /* Define el color del texto heredable por sus descendientes. */
+}
 
 
 .ds-section {
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius);
-  padding: 20px;
+  background: var(--ds-surface); /* Pinta la superficie del componente sin alterar su tamaño. */
+  border: 1px solid var(--ds-border); /* Dibuja un contorno que forma parte del modelo de caja. */
+  border-radius: var(--ds-radius); /* Redondea las esquinas sin modificar el flujo. */
+  padding: 20px; /* Reserva espacio interior entre contenido y borde. */
 }
 
 
-.ds-section h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--ds-primary); }
+.ds-section h2 {
+  font-size: 1.05rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
+  margin-bottom: 14px; /* Separa este elemento del contenido que le sigue. */
+  color: var(--ds-primary); /* Define el color del texto heredable por sus descendientes. */
+}
 
 
-.token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.token-grid {
+  display: grid; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); /* Crea columnas adaptables con un mínimo y reparto del espacio restante. */
+  gap: 12px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+}
 
 .token-card {
-  background: rgba(2, 6, 23, 0.55);
-  border: 1px solid var(--ds-border);
-  border-radius: 10px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.85rem;
+  background: rgba(2, 6, 23, 0.55); /* Pinta la superficie del componente sin alterar su tamaño. */
+  border: 1px solid var(--ds-border); /* Dibuja un contorno que forma parte del modelo de caja. */
+  border-radius: 10px; /* Redondea las esquinas sin modificar el flujo. */
+  padding: 12px; /* Reserva espacio interior entre contenido y borde. */
+  display: flex; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  flex-direction: column; /* Organiza los hijos flexibles en una columna. */
+  gap: 6px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+  font-size: 0.85rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
 }
 
-.swatch { height: 28px; border-radius: 6px; display: block; }
+.swatch {
+  height: 28px; /* Establece la altura de la muestra de color. */
+  border-radius: 6px; /* Redondea las esquinas sin modificar el flujo. */
+  display: block; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+}
 
 
-.ds-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ds-row {
+  display: flex; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  flex-wrap: wrap; /* Permite que los elementos pasen a otra línea cuando no caben. */
+  gap: 10px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+}
 
 
 .ds-btn {
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  border: 1px solid transparent; /* Dibuja un contorno que forma parte del modelo de caja. */
+  border-radius: 10px; /* Redondea las esquinas sin modificar el flujo. */
+  padding: 10px 16px; /* Reserva espacio interior entre contenido y borde. */
+  font-size: 0.9rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
+  font-weight: 700; /* Aumenta el peso visual del texto. */
+  cursor: pointer; /* Comunica visualmente si el control admite interacción. */
+  transition: transform 0.15s ease, opacity 0.15s ease; /* Interpola transformación y opacidad durante 150 ms con suavizado. */
 }
 
 
-.ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ds-btn:focus-visible {
+  outline: 2px solid #fff; /* Dibuja un indicador de foco sin ocupar espacio en el layout. */
+  outline-offset: 3px; /* Separa el indicador de foco del borde del control. */
+}
 
-.ds-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.ds-btn:hover:not(:disabled) {
+  transform: translateY(-1px); /* Desplaza el botón un píxel hacia arriba sin reorganizar las cajas vecinas. */
+}
 
-.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ds-btn:disabled {
+  opacity: 0.45; /* Reduce la opacidad del control deshabilitado y sus descendientes. */
+  cursor: not-allowed; /* Comunica visualmente si el control admite interacción. */
+}
 
-.ds-btn--primary { background: var(--ds-primary); color: #070a13; }
+.ds-btn--primary {
+  background: var(--ds-primary); /* Pinta la superficie del componente sin alterar su tamaño. */
+  color: #070a13; /* Define el color del texto heredable por sus descendientes. */
+}
 
-.ds-btn--secondary { background: rgba(148, 163, 184, 0.18); color: var(--ds-text); border-color: var(--ds-border); }
+.ds-btn--secondary {
+  background: rgba(148, 163, 184, 0.18); /* Pinta la superficie del componente sin alterar su tamaño. */
+  color: var(--ds-text); /* Define el color del texto heredable por sus descendientes. */
+  border-color: var(--ds-border); /* Cambia el color del borde para distinguir la variante o estado. */
+}
 
-.ds-btn--danger { background: var(--ds-danger); color: #070a13; }
+.ds-btn--danger {
+  background: var(--ds-danger); /* Pinta la superficie del componente sin alterar su tamaño. */
+  color: #070a13; /* Define el color del texto heredable por sus descendientes. */
+}
 
 
-.ds-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
+.ds-form {
+  display: grid; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Crea columnas adaptables con un mínimo y reparto del espacio restante. */
+  gap: 14px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+  align-items: end; /* Alinea los elementos al extremo final del eje de bloque en la cuadrícula. */
+}
 
-.ds-field { display: flex; flex-direction: column; gap: 6px; }
+.ds-field {
+  display: flex; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  flex-direction: column; /* Organiza los hijos flexibles en una columna. */
+  gap: 6px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+}
 
-.ds-field label { font-size: 0.85rem; font-weight: 600; color: #cbd5e1; }
+.ds-field label {
+  font-size: 0.85rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
+  font-weight: 600; /* Aumenta el peso visual del texto. */
+  color: #cbd5e1; /* Define el color del texto heredable por sus descendientes. */
+}
 
 .ds-field input {
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--ds-border);
-  background: #0b1120;
-  color: var(--ds-text);
-  font-size: 0.92rem;
+  padding: 10px 12px; /* Reserva espacio interior entre contenido y borde. */
+  border-radius: 8px; /* Redondea las esquinas sin modificar el flujo. */
+  border: 1px solid var(--ds-border); /* Dibuja un contorno que forma parte del modelo de caja. */
+  background: #0b1120; /* Pinta la superficie del componente sin alterar su tamaño. */
+  color: var(--ds-text); /* Define el color del texto heredable por sus descendientes. */
+  font-size: 0.92rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
 }
 
-.ds-field input:user-invalid { border-color: var(--ds-danger); }
+.ds-field input:user-invalid {
+  border-color: var(--ds-danger); /* Cambia el color del borde para distinguir la variante o estado. */
+}
 
-.ds-field input:valid { border-color: var(--ds-success); }
-
-
-.ds-alerts { display: flex; flex-direction: column; gap: 10px; }
-
-.ds-alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; border-left: 4px solid; background: rgba(2, 6, 23, 0.6); }
-
-.ds-alert--info { border-color: var(--ds-primary); }
-
-.ds-alert--ok { border-color: var(--ds-success); }
-
-.ds-alert--err { border-color: var(--ds-danger); }
+.ds-field input:valid {
+  border-color: var(--ds-success); /* Cambia el color del borde para distinguir la variante o estado. */
+}
 
 
-.ds-table-wrap { overflow-x: auto; }
+.ds-alerts {
+  display: flex; /* Selecciona el modelo de distribución de la caja y sus hijos. */
+  flex-direction: column; /* Organiza los hijos flexibles en una columna. */
+  gap: 10px; /* Separa elementos del layout sin añadir márgenes exteriores. */
+}
 
-.ds-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ds-alert {
+  padding: 12px 14px; /* Reserva espacio interior entre contenido y borde. */
+  border-radius: 10px; /* Redondea las esquinas sin modificar el flujo. */
+  font-size: 0.9rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
+  border-left: 4px solid; /* Añade una franja izquierda que identifica el tipo de alerta. */
+  background: rgba(2, 6, 23, 0.6); /* Pinta la superficie del componente sin alterar su tamaño. */
+}
 
-.ds-table th, .ds-table td { padding: 10px 12px; border-bottom: 1px solid var(--ds-border); text-align: left; }
+.ds-alert--info {
+  border-color: var(--ds-primary); /* Cambia el color del borde para distinguir la variante o estado. */
+}
 
-.ds-table th { color: var(--ds-primary); }
+.ds-alert--ok {
+  border-color: var(--ds-success); /* Cambia el color del borde para distinguir la variante o estado. */
+}
+
+.ds-alert--err {
+  border-color: var(--ds-danger); /* Cambia el color del borde para distinguir la variante o estado. */
+}
+
+
+.ds-table-wrap {
+  overflow-x: auto; /* Permite desplazamiento horizontal interno si la tabla supera el ancho disponible. */
+}
+
+.ds-table {
+  width: 100%; /* Hace que la tabla ocupe el ancho disponible de su contenedor. */
+  border-collapse: collapse; /* Fusiona bordes contiguos de las celdas. */
+  font-size: 0.9rem; /* Ajusta el tamaño del texto; rem depende de la raíz. */
+}
+
+.ds-table th, .ds-table td {
+  padding: 10px 12px; /* Reserva espacio interior entre contenido y borde. */
+  border-bottom: 1px solid var(--ds-border); /* Separa visualmente las filas con una línea inferior. */
+  text-align: left; /* Alinea el contenido de las celdas a la izquierda. */
+}
+
+.ds-table th {
+  color: var(--ds-primary); /* Define el color del texto heredable por sus descendientes. */
+}
 
 
 /* Estilos de tabla adaptable y estados */
