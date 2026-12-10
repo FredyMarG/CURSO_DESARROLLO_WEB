@@ -12364,6 +12364,16 @@ html:root:root body.jr-unified .jr-card > .glass-card:has(> .quiz-container) {
     background: transparent; /* Evita superponer superficies. */
     box-shadow: none; /* Elimina el relieve duplicado. */
 }
+/* Reserva espacio para los glifos de las instrucciones del laboratorio sin recortar texto. */
+html:root:root body.jr-unified .jr-card > .glass-card:has(> .lab-panel) {
+    overflow: visible; /* Evita recortar letras en los límites de la tarjeta sin relleno. */
+    padding-inline: 4px; /* Protege los extremos de los glifos. */
+    padding-block: 4px; /* Protege ascendentes y descendentes. */
+}
+html:root:root body.jr-unified .jr-card > .glass-card:has(> .lab-panel) > p {
+    line-height: 1.55; /* Mantiene una altura de línea suficiente. */
+    overflow-wrap: anywhere; /* Permite ajustar instrucciones largas en pantallas estrechas. */
+}
 /* Ejercicios de aplicación de HTML: espaciado común para la lista, la solución y sus destinos. */
 html:root:root body[data-tech="html"] .glass-card:has(> .lab-panel) {
     > h3:has(+ ol + details) {
