@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS — Aceptación humana y cierre del propietario (2026-12-10)
+
+Base validada: `b1c94e5c5309de5678bd9b7f5162e9289f8f2945`. CI y Pages aprobados (runs 48569379234 y 48569379089). El propietario confirma pull, funcionamiento visual, Narrador de Windows, lectura, controles y navegación por teclado sin observaciones. Evidencia humana declarada por el propietario, no ejecutada por la IA. Se registra aceptación y cierre administrativo de CSS bajo V1.0; mantenimiento por regresiones demostradas. La CI global no incluye recorrido específico CSS en Chrome; la evidencia específica anterior no se atribuye a este SHA. Este commit documental requiere su propia CI. No se certifica dominio del estudiante.
+
 ## CSS-ACEPTACION-FINAL-20261210
 
 **Roles:** IA auditora y ejecutora. Base `51409ccea34fca563c374c7364cbd5da9d488aa5`. Comparación de blobs CSS: diez grupos idénticos de imágenes y fuentes; ningún grupo de archivos CSS o JS idénticos. Se conservan recursos educativos independientes para no romper rutas; esta comprobación no acredita ausencia de reglas redundantes. Proyecto 14: cinco pesos suman 100; se conserva el umbral histórico de 80 mediante `minimumPassingScore` en `b9fb4b90`. Es un criterio documental, no certificación automática de dominio. Pendientes: CI y Pages del SHA final, inspección visual, Narrador y evidencias personales. No se ejecutaron pruebas locales en esta intervención.
