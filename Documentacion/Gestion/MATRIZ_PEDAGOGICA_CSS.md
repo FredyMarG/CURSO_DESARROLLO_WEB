@@ -67,7 +67,7 @@ Evaluación acumulativa al finalizar cada nivel (7, 14, 24); teoría más eviden
 
 ## Estado
 
-Rutas, actividades y evidencias propuestas; todavía no implementadas ni verificadas. Conservar matriz combinada e inventario como referencia de migración hasta completar la separación. Git permanece cerrado.
+Estado histórico de la propuesta de separación: inicialmente las rutas, actividades y evidencias estaban pendientes de implementación. Consultar las verificaciones posteriores de esta matriz para el estado vigente; la existencia de recursos no acredita por sí sola su funcionamiento ni el dominio del estudiante. Git permanece cerrado.
 
 ### Verificación inicial del bloque M01–M03 (2026-12-10)
 
@@ -137,16 +137,16 @@ Validación: CI #899 aprobó navegador, incluidos los seis correctores CSS y sie
 - **Presentaciones (`24/24`):** `M01`–`M03` (`10–12` diapositivas) y `M04`–`M24` ampliados en 2026-12-10 a `11–19` diapositivas por módulo (`M04`: 12, `M05`: 12, `M06`: 11, `M07`: 11, `M08`: 12, `M09`: 14, `M10`: 14, `M11 Flexbox`: 19, `M12 Grid`: 19, `M13`: 12, `M14`: 14, `M15`: 12, `M16`: 12, `M17`: 16, `M18`: 12, `M19`: 11, `M20`: 14, `M21 Arquitectura CSS`: 15, `M22`: 14, `M23`: 12, `M24`: 11), con código comentado, analogías, errores frecuentes, compatibilidad, referencias oficiales MDN/W3C y autoevaluación de 4 preguntas y 3 opciones.
 - **Prácticas guiadas (`24/24`):** Escenarios propios registrados en `RESOURCES COURSE/config/courses.js` (`guidedLessons.css`) y montados mediante `AcademyGuidedLesson`.
 - **Ejercicios independientes (`13` carpetas):** Todos incluyen 4 niveles progresivos de ayuda (`<details>`) y solución razonada separada:
-  - Fundamentos (`6`): `01-primeros-estilos`, `02-selectores-base`, `03-cascada-especificidad`, `04-colores-unidades`, `05-modelo-de-caja`, `06-tipografia`, `07-fondos-bordes`.
-  - Intermedio (`4`): `08-flujo-posicionamiento`, `09-flexbox-alineacion`, `10-grid-estructura`, `11-formularios-responsive`.
-  - Avanzado (`2`): `12-variables-transiciones-efectos`, `13-arquitectura-calidad-publicacion`.
+  - Fundamentos (`7`): `01-primera-hoja-de-estilos`, `02-selectores-y-combinadores`, `03-cascada-y-herencia`, `04-colores-y-unidades`, `04. Box Model y Especificidad CSS`, `06-tipografia`, `07-fondos-bordes-y-sombras`.
+  - Intermedio (`3`): `01. Reto Flexbox y Grid`, `05. Position y Z-Index`, `08. Responsive Media y Clamp`.
+  - Avanzado (`3`): `06. Variables CSS y Modo Oscuro`, `07. Transiciones y Keyframes`, `09. Container Queries y Selector Has`.
 - **Laboratorios independientes (`24/24`):** Uno por cada módulo (`01`–`24`), cada uno con entorno reproducible, editor/vista previa, restauración, `4`–`5` ayudas `<details>` y reto autónomo.
 - **Proyectos integradores (`14/14`):** Todos cuentan con `rubrica.json` verificable (`4`–`5` criterios), guía de construcción, modalidades (guiada, semiguiada, autónoma) y solucionario.
 - **Evaluaciones acumulativas (`3/3`):** Fundamentos (`18` preguntas, M01–M07), Intermedio (`14` preguntas, M08–M14), Avanzado (`20` preguntas, M15–M24).
 
 ### Clasificación de carpetas educativas históricas
 
-Las carpetas heredadas (`CSS/Fundamentos/` ejemplos originales, `CSS/Intermedio/06. Flexbox/`, `07. Grid/`, `10. Responsive Design/`, y `CSS/Avanzado/` ejemplos originales) se **conservan intencionalmente** porque son referenciadas directamente desde la diapositiva 7 de los módulos canónicos (`M04`–`M21`) como material de contraste histórico y laboratorio comparativo, sin interferir con el diseño de la academia (`academy.css`).
+Las carpetas heredadas (`CSS/Fundamentos/` ejemplos originales, `CSS/Intermedio/06. Flexbox/`, `07. Grid/`, `10. Responsive Design/`, y `CSS/Avanzado/` ejemplos originales) se **conservan intencionalmente** porque son referenciadas directamente desde las secciones de ejemplos originales de los módulos canónicos (la numeración puede variar tras la ampliación; verificar cada enlace antes de retirar recursos) como material de contraste histórico y laboratorio comparativo, sin interferir con el diseño de la academia (`academy.css`).
 
 ### Protocolo de verificación manual con Narrador de Windows (Pendiente humano)
 
