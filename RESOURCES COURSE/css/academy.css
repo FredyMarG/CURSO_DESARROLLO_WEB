@@ -18155,12 +18155,13 @@ html:root:root body [data-project-demo="mini-ecommerce"] .coupon-input {
     background: #0b0904; /* Establece el fondo #0b0904 en el control de formulario para diferenciar su plano visual dentro de la jerarquía de superficies. */
     color: #fefce8; /* Establece el color de primer plano (#fefce8) para textos e iconos dentro de el control de formulario (html:root:root body [data-project-demo="mini-ecommerce"] .shop-input, html:root:root body [data-project-demo="mini-ecommerce"] .shop-select, html:root:root body [data-project-demo="mini-ecommerce"] .coupon-input). */
     font-size: 0.9rem; /* Fija el tamaño tipográfico en 0.9rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
+    max-width: 100%; /* Impide que el control de formulario exceda el ancho disponible en pantallas estrechas (320 px). */
 }
 
 
 html:root:root body [data-project-demo="mini-ecommerce"] .shop-input {
-    flex: 1; /* Crece para ocupar el espacio disponible */
-    min-width: 210px; /* Fija min-width: 210px en el control de formulario (html:root:root body [data-project-demo="mini-ecommerce"] .shop-input), determinando su dimensión horizontal dentro del diseño del componente. */
+    flex: 1 1 210px; /* Crece para ocupar el espacio disponible con base de 210 px sin desbordar en móviles. */
+    min-width: 0; /* Permite que el buscador se encoja por debajo de su tamaño intrínseco dentro de Flexbox en 320 px. */
 }
 
 /* Grupo de píldoras de categoría */
@@ -18208,10 +18209,14 @@ html:root:root body [data-project-demo="mini-ecommerce"] .shop-layout {
 
 }
 
+html:root:root body [data-project-demo="mini-ecommerce"] .shop-layout > * {
+    min-width: 0; /* Evita que las columnas del catálogo o carrito expandan la rejilla por encima del viewport móvil. */
+}
+
 /* Rejilla de tarjetas del catálogo */
 html:root:root body [data-project-demo="mini-ecommerce"] .catalog-grid {
     display: grid; /* Activa CSS Grid (grid) para organizar los hijos directos en filas y columnas bidimensionales. */
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Define la estructura de columnas del Grid (repeat(auto-fill, minmax(220px, 1fr))) para repartir el ancho disponible de forma adaptable. */
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); /* Limita la pista mínima al 100 % disponible para evitar desbordamiento a 320 px. */
     gap: 16px; /* Separación entre productos */
 }
 
@@ -18316,6 +18321,7 @@ html:root:root body [data-project-demo="mini-ecommerce"] .prod-stock {
 /* Fila para ingresar cupón de descuento */
 html:root:root body [data-project-demo="mini-ecommerce"] .coupon-row {
     display: flex; /* Activa Flexbox para alinear y distribuir los hijos directos en un eje. */
+    flex-wrap: wrap; /* Permite que el botón Aplicar baje si el viewport es muy estrecho (320 px). */
     gap: 8px;
     margin-bottom: 4px; /* Aplica separación exterior (margin-bottom: 4px) en el cuerpo base de la vista (html:root:root body [data-project-demo="mini-ecommerce"] .coupon-row) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
 }

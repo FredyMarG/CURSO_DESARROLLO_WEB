@@ -74,8 +74,8 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
-  // Los once proyectos migrados se comprueban individualmente en los ocho tamaños acordados.
-  const migrated = ["Algorithm Visualizer","Appointment Scheduler","Calculator Pro","Data Analytics Studio","GitHub Profile Explorer","Inventory Manager","Notes Workspace","Object-Oriented RPG","Offline Productivity PWA","Spreadsheet Lite","Student Manager"];
+  // Los 16 proyectos de JavaScript se comprueban individualmente en los ocho tamaños acordados.
+  const migrated = ["Algorithm Visualizer","Appointment Scheduler","Buscador de Peliculas","Calculator Pro","Data Analytics Studio","Finanzas APP","GitHub Profile Explorer","Inventory Manager","Mini Ecommerce","Notes Workspace","Object-Oriented RPG","Offline Productivity PWA","Quiz Tecnico","Spreadsheet Lite","Student Manager","Tablero Kanban"];
   const failuresByProject = [];
   for (const name of migrated) {
     try {
@@ -137,12 +137,26 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
         ok(by('sheetBody').querySelectorAll('input').length>0,'Celdas no inicializadas');
       }else if(name==='Student Manager'){
         by('stName').value='Prueba CI';by('stSubject').value='HTML';by('stGrades').value='8,9';submit('studentForm');ok(by('stList').textContent.includes('Prueba CI'),'Registro de estudiante');
+      }else if(name==='Buscador de Peliculas'){
+        ok(by('buscador') && by('grid-peliculas'),'Controles de catálogo de películas ausentes');
+      }else if(name==='Finanzas APP'){
+        by('concepto').value='Prueba CI';by('monto').value='25000';submit('form-transaccion');ok(by('lista').textContent.includes('Prueba CI'),'Registro de transacción financiera');
+      }else if(name==='Mini Ecommerce'){
+        const addBtn=work.querySelector('button[data-id], .btn-add, .product-card button');
+        ok(Boolean(addBtn),'Botón de compra ausente en catálogo');
+        addBtn.click();ok(by('sumTotal').textContent!=='$0','Carrito no actualiza total');
+      }else if(name==='Quiz Tecnico'){
+        await waitFor('Pregunta Quiz cargada',()=>by('optionsGrid').querySelectorAll('button').length>=2);
+        by('optionsGrid').querySelector('button').click();
+        ok(by('qFeedback').textContent.trim().length>0,'Retroalimentación de Quiz ausente');
+      }else if(name==='Tablero Kanban'){
+        by('texto-tarea').value='Prueba CI';submit('form-tarea');ok(work.textContent.includes('Prueba CI'),'Registro de tarea Kanban');
       }
       check('Proyecto '+name+': estructura, recursos, ocho resoluciones y función principal',true);
     }catch(error){failuresByProject.push(name+': '+error.message);}
   }
   frame.style.width='1366px';
-  check('Once proyectos migrados: '+failuresByProject.join(' | '),failuresByProject.length===0);
+  check('Dieciséis proyectos JS: '+failuresByProject.join(' | '),failuresByProject.length===0);
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));
