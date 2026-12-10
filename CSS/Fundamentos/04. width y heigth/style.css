@@ -1,6 +1,6 @@
 /*
  * CURSO_WEB_DOC_CSS v1
- * Archivo: HTML y CSS/CSS Basico/Width y heigth/style.css
+ * Archivo: CSS/Fundamentos/04. width y heigth/style.css
  * Carpeta del tema: «Width y Height». Hoja: «style».
  * Propósito: Estilizar el formulario de captura de datos, aplicando técnicas de centrado y diseño moderno.
  * Cómo leerlo: Cada bloque define la estética de los elementos del formulario sin necesidad de clases adicionales.
@@ -12,9 +12,9 @@
 */
 * {
     box-sizing: border-box; /* El padding no afecta el ancho total definido. */
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0; /* Elimina márgenes predeterminados para controlar el espacio exterior. */
+    padding: 0; /* Elimina rellenos predeterminados antes de definir los del formulario. */
+    font-family: 'Segoe UI', Tahoma, sans-serif; /* Prioriza Segoe UI y recurre a fuentes alternativas locales. */
 }
 
 /* 
@@ -23,7 +23,7 @@
 */
 body {
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* Fondo degradado suave. */
-    display: flex;
+    display: flex; /* Activa Flexbox para distribuir los hijos directos. */
     justify-content: center; /* Centrado horizontal. */
     align-items: center;     /* Centrado vertical. */
     min-height: 100vh;       /* Altura total de la ventana. */
@@ -34,13 +34,13 @@ body {
    Aquí aplicamos sombras y bordes redondeados para un look moderno.
 */
 form {
-    background-color: #ffffff;
-    padding: 40px;
-    border-radius: 20px;
+    background-color: #ffffff; /* Pinta de blanco la superficie del formulario. */
+    padding: 40px; /* Reserva 40 px interiores en cada lado del formulario. */
+    border-radius: 20px; /* Redondea las esquinas del formulario. */
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* Sombra difuminada para dar profundidad. */
-    width: 90%;
+    width: 90%; /* Usa el 90 % del ancho disponible del contenedor. */
     max-width: 400px; /* Evita que el formulario sea demasiado ancho en pantallas grandes. */
-    display: flex;
+    display: flex; /* Activa Flexbox para distribuir los hijos directos. */
     flex-direction: column; /* Alinea los inputs verticalmente. */
     gap: 20px; /* Espaciado uniforme entre los elementos internos. */
 }
@@ -51,17 +51,17 @@ form {
 */
 input[type="email"],
 input[type="password"] {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid #e1e8ef;
-    border-radius: 10px;
-    font-size: 16px;
-    color: #333;
-    outline: none; /* Quitamos el borde azul por defecto. */
+    width: 100%; /* Ocupa todo el ancho disponible de la caja contenedora. */
+    padding: 15px; /* Separa el contenido del borde 15 px por lado. */
+    border: 2px solid #e1e8ef; /* Delimita el campo con un borde sólido claro de 2 px. */
+    border-radius: 10px; /* Redondea las esquinas del control. */
+    font-size: 16px; /* Establece un tamaño de texto de 16 píxeles CSS. */
+    color: #333; /* Usa gris oscuro para el texto de entrada. */
+    outline: none; /* Retira el contorno nativo; la regla :focus aporta un indicador alternativo. */
     transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transición suave para el foco. */
 }
 
-/* Estado de foco: cuando el usuario hace clic para escribir. */
+/* Estado de foco: al seleccionar el campo con teclado, puntero u otro mecanismo. */
 input[type="email"]:focus,
 input[type="password"]:focus {
     border-color: #2563eb; /* Color azul corporativo. */
@@ -74,16 +74,16 @@ input[type="password"]:focus {
 */
 input[type="submit"] {
     background: linear-gradient(180deg, #2f6ad6 0%, #1f4fb5 100%); /* Degradado profesional. */
-    color: white;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: transform 0.2s ease, filter 0.2s ease;
+    color: white; /* Pinta de blanco el texto del botón. */
+    padding: 15px; /* Separa el contenido del borde 15 px por lado. */
+    border: none; /* Retira el borde nativo del botón. */
+    border-radius: 10px; /* Redondea las esquinas del control. */
+    font-weight: 700; /* Aplica un peso tipográfico equivalente a negrita. */
+    font-size: 16px; /* Establece un tamaño de texto de 16 píxeles CSS. */
+    text-transform: uppercase; /* Presenta el texto en mayúsculas sin cambiar su contenido. */
+    letter-spacing: 1px; /* Añade un píxel de separación entre caracteres. */
+    cursor: pointer; /* Indica que el botón admite activación con el puntero. */
+    transition: transform 0.2s ease, filter 0.2s ease; /* Suaviza los cambios de posición visual y brillo durante 200 ms. */
 }
 
 /* Efectos visuales al interactuar con el botón. */
