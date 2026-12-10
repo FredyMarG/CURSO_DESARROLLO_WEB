@@ -9,108 +9,200 @@
  * Propósito: maquetación Grid de dashboard administrativo responsive.
  */
 
-& * { box-sizing: border-box; margin: 0; padding: 0; }
+& * {
+  box-sizing: border-box; /* Incluye borde y relleno en las dimensiones declaradas. */
+  margin: 0; /* Controla la separación exterior de la caja. */
+  padding: 0; /* Reserva espacio interior entre el contenido y el borde. */
+}
 
 
 & {
-  background: #070a13;
-  color: #f8fafc;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  padding: 20px 14px 96px;
+  background: #070a13; /* Define la superficie visual sin modificar el flujo. */
+  color: #f8fafc; /* Define el color del texto y se hereda cuando corresponde. */
+  font-family: system-ui, -apple-system, sans-serif; /* Establece la familia tipográfica y sus alternativas. */
+  line-height: 1.5; /* Controla la separación vertical entre líneas. */
+  padding: 20px 14px 96px; /* Reserva espacio interior entre el contenido y el borde. */
 }
 
 
 .dash-shell {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 18px;
+  max-width: 1180px; /* Limita el ancho sin imponer un tamaño mínimo. */
+  margin: 0 auto; /* Controla la separación exterior de la caja. */
+  display: grid; /* Activa Grid para distribuir los hijos directos. */
+  grid-template-columns: 230px 1fr; /* Define las pistas de columna y el reparto del ancho disponible. */
+  gap: 18px; /* Separa las pistas o elementos sin añadir margen exterior. */
 }
 
 
 .dash-side, .dash-top, .kpi-card, .dash-panel {
-  background: rgba(15, 23, 42, 0.86);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.86); /* Define la superficie visual sin modificar el flujo. */
+  border: 1px solid rgba(148, 163, 184, 0.2); /* Dibuja un contorno alrededor de la caja. */
+  border-radius: 14px; /* Redondea las esquinas de la caja. */
 }
 
 
-.dash-side { padding: 18px; align-self: start; }
+.dash-side {
+  padding: 18px; /* Reserva espacio interior entre el contenido y el borde. */
+  align-self: start; /* Ajusta la alineación de este elemento dentro de su área. */
+}
 
-.dash-brand { font-size: 1.1rem; font-weight: 800; color: #38bdf8; margin-bottom: 14px; }
+.dash-brand {
+  font-size: 1.1rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  font-weight: 800; /* Controla el grosor tipográfico solicitado. */
+  color: #38bdf8; /* Define el color del texto y se hereda cuando corresponde. */
+  margin-bottom: 14px; /* Reserva separación exterior inferior. */
+}
 
-.dash-side nav { display: flex; flex-direction: column; gap: 6px; }
+.dash-side nav {
+  display: flex; /* Activa Flexbox para distribuir los hijos directos. */
+  flex-direction: column; /* Define la dirección del eje principal de Flexbox. */
+  gap: 6px; /* Separa las pistas o elementos sin añadir margen exterior. */
+}
 
 .dash-side a {
-  text-decoration: none;
-  color: #cbd5e1;
-  padding: 9px 12px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  text-decoration: none; /* Controla el subrayado y otras decoraciones del texto. */
+  color: #cbd5e1; /* Define el color del texto y se hereda cuando corresponde. */
+  padding: 9px 12px; /* Reserva espacio interior entre el contenido y el borde. */
+  border-radius: 8px; /* Redondea las esquinas de la caja. */
+  font-weight: 600; /* Controla el grosor tipográfico solicitado. */
+  font-size: 0.9rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
 }
 
-.dash-side a:hover, .dash-side a.is-active { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+.dash-side a:hover, .dash-side a.is-active {
+  background: rgba(56, 189, 248, 0.16); /* Define la superficie visual sin modificar el flujo. */
+  color: #38bdf8; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
-.dash-side a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.dash-side a:focus-visible {
+  outline: 2px solid #38bdf8; /* Dibuja un contorno sin ocupar espacio en el flujo. */
+  outline-offset: 2px; /* Separa el contorno del borde de la caja. */
+}
 
 
-.dash-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.dash-main {
+  display: flex; /* Activa Flexbox para distribuir los hijos directos. */
+  flex-direction: column; /* Define la dirección del eje principal de Flexbox. */
+  gap: 16px; /* Separa las pistas o elementos sin añadir margen exterior. */
+  min-width: 0; /* Establece el mínimo de ancho; cero permite encoger la caja. */
+}
 
 
 .dash-top {
-  padding: 18px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  padding: 18px 20px; /* Reserva espacio interior entre el contenido y el borde. */
+  display: flex; /* Activa Flexbox para distribuir los hijos directos. */
+  justify-content: space-between; /* Distribuye el espacio libre en el eje de alineación correspondiente. */
+  align-items: center; /* Alinea los hijos en el eje transversal o de bloque según el layout. */
+  flex-wrap: wrap; /* Permite distribuir los hijos flexibles en varias líneas. */
+  gap: 10px; /* Separa las pistas o elementos sin añadir margen exterior. */
 }
 
-.dash-top h2 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+.dash-top h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem); /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
-.dash-top p { color: #94a3b8; font-size: 0.9rem; }
+.dash-top p {
+  color: #94a3b8; /* Define el color del texto y se hereda cuando corresponde. */
+  font-size: 0.9rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
-.dash-pill { font-family: monospace; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
-
-
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-
-.kpi-card { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-
-.kpi-card span { color: #94a3b8; font-size: 0.84rem; }
-
-.kpi-card strong { font-size: 1.6rem; color: #f8fafc; }
-
-.kpi-card small { color: #38bdf8; font-size: 0.8rem; }
-
-
-.dash-panel { padding: 18px 20px; }
-
-.dash-panel h2 { font-size: 1.05rem; margin-bottom: 12px; }
+.dash-pill {
+  font-family: monospace; /* Establece la familia tipográfica y sus alternativas. */
+  font-size: 0.78rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  padding: 5px 12px; /* Reserva espacio interior entre el contenido y el borde. */
+  border-radius: 999px; /* Redondea las esquinas de la caja. */
+  background: rgba(56, 189, 248, 0.14); /* Define la superficie visual sin modificar el flujo. */
+  color: #38bdf8; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
 
-.table-scroll { overflow-x: auto; }
+.kpi-grid {
+  display: grid; /* Activa Grid para distribuir los hijos directos. */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Define las pistas de columna y el reparto del ancho disponible. */
+  gap: 12px; /* Separa las pistas o elementos sin añadir margen exterior. */
+}
 
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.kpi-card {
+  padding: 16px; /* Reserva espacio interior entre el contenido y el borde. */
+  display: flex; /* Activa Flexbox para distribuir los hijos directos. */
+  flex-direction: column; /* Define la dirección del eje principal de Flexbox. */
+  gap: 4px; /* Separa las pistas o elementos sin añadir margen exterior. */
+}
 
-th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; }
+.kpi-card span {
+  color: #94a3b8; /* Define el color del texto y se hereda cuando corresponde. */
+  font-size: 0.84rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
-th { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }
+.kpi-card strong {
+  font-size: 1.6rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #f8fafc; /* Define el color del texto y se hereda cuando corresponde. */
+}
+
+.kpi-card small {
+  color: #38bdf8; /* Define el color del texto y se hereda cuando corresponde. */
+  font-size: 0.8rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
 
-.tag { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.dash-panel {
+  padding: 18px 20px; /* Reserva espacio interior entre el contenido y el borde. */
+}
 
-.tag.ok { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+.dash-panel h2 {
+  font-size: 1.05rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  margin-bottom: 12px; /* Reserva separación exterior inferior. */
+}
 
-.tag.info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+
+.table-scroll {
+  overflow-x: auto; /* Permite desplazamiento horizontal cuando el contenido excede la caja. */
+}
+
+table {
+  width: 100%; /* Define el ancho de la caja; el porcentaje depende de su contenedor. */
+  border-collapse: collapse; /* Fusiona los bordes contiguos de las celdas. */
+  font-size: 0.9rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
+
+th, td {
+  padding: 10px 12px; /* Reserva espacio interior entre el contenido y el borde. */
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16); /* Dibuja una separación en el borde inferior. */
+  text-align: left; /* Alinea el contenido en línea dentro de la caja. */
+}
+
+th {
+  color: #94a3b8; /* Define el color del texto y se hereda cuando corresponde. */
+  font-size: 0.8rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  text-transform: uppercase; /* Cambia la presentación de mayúsculas sin alterar el texto original. */
+}
+
+
+.tag {
+  font-size: 0.76rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  font-weight: 700; /* Controla el grosor tipográfico solicitado. */
+  padding: 3px 9px; /* Reserva espacio interior entre el contenido y el borde. */
+  border-radius: 999px; /* Redondea las esquinas de la caja. */
+}
+
+.tag.ok {
+  background: rgba(52, 211, 153, 0.16); /* Define la superficie visual sin modificar el flujo. */
+  color: #6ee7b7; /* Define el color del texto y se hereda cuando corresponde. */
+}
+
+.tag.info {
+  background: rgba(56, 189, 248, 0.16); /* Define la superficie visual sin modificar el flujo. */
+  color: #7dd3fc; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
 
 @media (max-width: 780px) {
-  .dash-shell { grid-template-columns: 1fr; }
-  .dash-side nav { flex-direction: row; flex-wrap: wrap; }
+  .dash-shell {
+    grid-template-columns: 1fr; /* Define las pistas de columna y el reparto del ancho disponible. */
+  }
+  .dash-side nav {
+    flex-direction: row; /* Define la dirección del eje principal de Flexbox. */
+    flex-wrap: wrap; /* Permite distribuir los hijos flexibles en varias líneas. */
+  }
 }
 
 
