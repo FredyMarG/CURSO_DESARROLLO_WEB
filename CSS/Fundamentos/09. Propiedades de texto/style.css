@@ -12,7 +12,7 @@ p{ /* Selector de la etiqueta p, aplica estilos a todos los párrafos del docume
     color: red; /* Establece el color del texto del párrafo en rojo. */
     font-family: monserrat, sans-serif; /* Define la familia tipográfica 'Montserrat' con 'sans-serif' como alternativa. */
     font-size: 18px; /* Establece el tamaño de la fuente en 18 píxeles. */
-    font-weight: 500; /* Aplica un grosor de fuente medio (semi-bold). */
+    font-weight: 500; /* Solicita peso medio (500); si no existe, el navegador selecciona un peso disponible según su algoritmo. */
     font-style: oblique; /* Inclina el texto ligeramente, dándole un estilo oblicuo. */
     text-align: justify; /* Alinea el texto de forma justificada, distribuyéndolo uniformemente entre los márgenes. */
     text-decoration: none; /* Elimina cualquier decoración de texto, como subrayados o tachados. */
