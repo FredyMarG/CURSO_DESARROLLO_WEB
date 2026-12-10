@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS — Aceptación final 2026-12-10
+
+- [x] Comparar blobs duplicados y conservar recursos educativos independientes sin borrados.
+- [x] Restaurar el umbral histórico de 80 puntos de la rúbrica 14 como criterio documental.
+- [ ] Confirmar CI y Pages del SHA final.
+- [ ] Registrar inspección visual, Narrador y evidencias personales; aceptación del propietario.
+
 ## CSS — Ejecución final bloques 1–11 (2026-12-10)
 
 - [x] Integrar `b35b9507` desde `origin/main` y verificar los `24` módulos (`314` secciones), `24` guías, `24` prácticas guiadas, `24` laboratorios, `13` ejercicios (`7`/`3`/`3`), `14` proyectos y `3` evaluaciones (`52` preguntas).
