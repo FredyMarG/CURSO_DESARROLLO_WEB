@@ -61,4 +61,5 @@ Respuesta: clamp().
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 15 · Alcance, respaldo y escala fluida](../../Laboratorios/Avanzado/15-lab-variables-y-funciones-css/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

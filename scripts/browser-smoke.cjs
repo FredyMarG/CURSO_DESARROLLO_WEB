@@ -676,14 +676,14 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         await go('CSS/' + item.route);
         check('CSS: laboratorio con navegación y código ' + item.label,
           !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
-        if (!['Lab 08', 'Lab 09', 'Lab 10', 'Lab 11', 'Lab 12'].includes(item.label)) continue;
+        if (!['Lab 08', 'Lab 09', 'Lab 10', 'Lab 11', 'Lab 12', 'Lab 13', 'Lab 14', 'Lab 15'].includes(item.label)) continue;
         check('CSS: cuatro niveles de ayuda en ' + item.label,
           page().querySelectorAll('.academy-hints-list details').length === 4);
         // Ejecuta el código entregado al alumno en una vista local sin dependencias.
         const [markup, stylesheet] = [...page().querySelectorAll('pre code')].map(node => node.textContent);
         const example = page().createElement('iframe');
         example.title = 'Verificación del código del laboratorio';
-        example.width = ['Lab 11', 'Lab 12'].includes(item.label) ? '560' : '320';
+        example.width = item.label === 'Lab 14' ? '680' : ['Lab 11', 'Lab 12'].includes(item.label) ? '560' : '320';
         example.height = '450';
         example.srcdoc = markup.replace('<link rel="stylesheet" href="style.css">', '<style>' + stylesheet + '</style>');
         const loaded = new Promise(resolve => example.addEventListener('load', resolve, { once: true }));
@@ -733,6 +733,29 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           panel.style.gridTemplateColumns = 'repeat(auto-fit, minmax(120px, 1fr))';
           check('CSS Lab 12: auto-fit amplía las dos pistas ocupadas',
             firstCard.getBoundingClientRect().width === 264);
+        } else if (item.label === 'Lab 13') {
+          const email = sample.getElementById('correo');
+          check('CSS Lab 13: el formulario detecta el campo obligatorio vacío', email.validity.valueMissing);
+          email.value = 'prueba';
+          check('CSS Lab 13: el formulario distingue un formato incorrecto', email.validity.typeMismatch);
+          email.value = 'prueba@example.test';
+          check('CSS Lab 13: el navegador admite una dirección de prueba', email.checkValidity());
+        } else if (item.label === 'Lab 14') {
+          const article = sample.querySelector('.portafolio article');
+          const aside = sample.querySelector('.portafolio aside');
+          check('CSS Lab 14: la consulta sitúa ambas regiones en la misma fila',
+            article.offsetTop === aside.offsetTop);
+          example.width = '320';
+          await waitFor('CSS Lab 14: el visor alcanza 320 px', () => example.contentWindow.innerWidth === 320);
+          check('CSS Lab 14: en móvil la región secundaria pasa debajo',
+            aside.offsetTop > article.offsetTop && sample.documentElement.scrollWidth <= 320);
+        } else if (item.label === 'Lab 15') {
+          const featured = sample.querySelector('.destacada');
+          const style = example.contentWindow.getComputedStyle(featured);
+          check('CSS Lab 15: la variante resuelve su token local y clamp respeta el mínimo',
+            style.paddingTop === '24px' && style.fontSize === '16px');
+          featured.style.setProperty('--relleno', 'doble');
+          check('CSS Lab 15: el token registrado rechaza el valor inválido', style.paddingTop === '16px');
         }
         example.remove();
       }

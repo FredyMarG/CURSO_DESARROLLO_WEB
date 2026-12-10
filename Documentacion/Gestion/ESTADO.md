@@ -1,5 +1,18 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS M13–M15
+
+Quince laboratorios independientes registrados. Recorrido local de CSS con 765 comprobaciones aprobadas. M16–M24 y la auditoría integral de proyectos y evaluaciones siguen pendientes. [Evidencia](AUDITORIAS.md#css-13-15).
+
+### Publicación de bloques anteriores
+
+| Bloque | SHA | CI | Pages |
+| --- | --- | --- | --- |
+| M01–M03 | `6745a3bb0aad219e63be26d2ce23b5e577ac25dc` | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48496255034) | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48496255123) |
+| M04–M06 | `2fe153fd7af89a6dfb7808bbec69a8581c980ebb` | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48496369736) | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48496369107) |
+| M07–M09 | `a50ed69f39ff2b350f7e3e32e11437824f0ffafa` | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48497098730) | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48497098689) |
+| M10–M12 | `9cd34706989ba1723085c1850c52ad0a6f09cbf5` | [En ejecución al consultar](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48497812948) | [Aprobado](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48497812846) |
+
 ## 2026-12-10 · CSS M10–M12
 
 El curso tiene 12 laboratorios independientes registrados. El recorrido de CSS en Chrome superó 737 comprobaciones. M13–M24 y la auditoría integral de proyectos y evaluaciones siguen pendientes. [Evidencia](AUDITORIAS.md#css-10-12).

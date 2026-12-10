@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-13-15
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Se incorporan tres laboratorios independientes con guías de reproducción, cuatro pistas y evidencia exigible.
+
+| Hallazgo | Corrección | Evidencia |
+| --- | --- | --- |
+| CSS-I13 | Faltaba un laboratorio que diferenciara la validación nativa de su estilo. Se añadió un formulario local con etiquetas, ayuda persistente, foco y estado inválido. | Chrome distinguió el campo vacío, el formato incorrecto y la dirección ficticia válida. |
+| CSS-I14 | El reto Intermedio pedía analizar el tamaño fluido antes de estudiar `clamp()`. Se exige comprobar columnas y media queries y se deja la explicación de la función como ampliación de M15. Se incorpora un laboratorio adaptable. | Chrome comprobó dos regiones en la misma fila a 680 px y una columna sin desbordamiento a 320 px. |
+| CSS-A15 | Faltaba una práctica publicada para diagnosticar valores inválidos con y sin registro. Se añade el laboratorio de alcance, respaldo y escala fluida. | Chrome comprobó 24 px en la variante, el mínimo de 16 px de `clamp()` y la recuperación del valor inicial registrado ante un valor inválido. |
+
+Chrome `--css` superó 765 comprobaciones con cero fallos, errores o recursos faltantes. Enlaces con 5.751 comprobados y 0 errores. Catálogo con 0 errores y 93 advertencias. Sintaxis de 249 fuentes JavaScript y 55 JSON sin errores. Academia y contrato con 29/29. Pendientes la validación de publicación por SHA y las prácticas manuales de foco, zoom, respaldo y lectura.
+
 ## CSS-10-12
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Los tres módulos contaban con ejemplos integrados y carecían de un laboratorio independiente en el itinerario. Se registran los laboratorios 10, 11 y 12 con archivos ejecutables, cuatro ayudas y transferencia.

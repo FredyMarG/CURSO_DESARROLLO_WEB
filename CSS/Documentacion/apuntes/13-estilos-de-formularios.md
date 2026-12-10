@@ -74,4 +74,5 @@ Respuesta: accent-color. accent-color mantiene el control nativo mientras person
 Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido perdido.
 
 ## Referencias
+- [Lab 13 · Validación nativa y foco de un formulario](../../Laboratorios/Intermedio/13-lab-estilos-de-formularios/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

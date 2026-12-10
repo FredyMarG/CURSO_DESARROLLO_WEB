@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 13 · Validación nativa y foco de un formulario | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/13-lab-estilos-de-formularios/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 13 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 13 · Validación nativa y foco de un formulario</h1>
+            <p class="academy-practice-description">Estiliza un formulario que sigue siendo operable con teclado y comunica errores sin depender del color.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/13-estilos-de-formularios/index.html">módulo 13</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Usa Tab para recorrer el correo, la casilla y el botón. Pulsa Espacio para marcar la casilla y comprueba que su etiqueta sigue activándola.</li>
+                    <li>Intenta continuar con el correo vacío. Repite con «prueba» y explica el mensaje nativo de cada caso.</li>
+                    <li>Introduce prueba@example.test. Comprueba que el correo deja de ser inválido. No uses datos personales.</li>
+                    <li>Desactiva la regla :user-invalid en DevTools y repite el intento con un valor incorrecto. Verifica que el mensaje nativo sigue disponible y que la ayuda persistente se conserva.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 13 · Validación nativa y foco de un formulario&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Prueba de contacto&lt;/h1&gt;
+    &lt;form action="#resultado"&gt;
+        &lt;label for="correo"&gt;Correo de prueba (obligatorio)&lt;/label&gt;
+        &lt;input id="correo" name="correo" type="email" required aria-describedby="formato"&gt;
+        &lt;p id="formato"&gt;Usa una dirección ficticia como prueba@example.test.&lt;/p&gt;
+        &lt;label&gt;&lt;input type="checkbox" name="guardar"&gt; Guardar esta opción&lt;/label&gt;
+        &lt;button&gt;Comprobar&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;p id="resultado"&gt;Fin de la práctica.&lt;/p&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>form {
+    display: grid; /* Distribuye etiquetas, campos y ayuda en filas. */
+    gap: .75rem; /* Mantiene distancia entre los controles. */
+    max-width: 25rem; /* Limita el ancho de lectura. */
+}
+input, button {
+    box-sizing: border-box; /* Conserva las dimensiones al agregar relleno. */
+    font: inherit; /* Usa la tipografía de la página. */
+}
+input[type="email"], button {
+    padding: .5rem; /* Separa el contenido del borde de los controles. */
+}
+input[type="checkbox"] {
+    accent-color: #075985; /* Colorea la casilla manteniendo su apariencia nativa. */
+}
+form :focus-visible {
+    outline: 3px solid #075985; /* Hace visible el control enfocado por teclado. */
+    outline-offset: 3px; /* Separa la señal de foco del borde. */
+}
+input:user-invalid {
+    border-color: #b91c1c; /* Refuerza el estado inválido tras la interacción. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega los archivos y un registro de foco, orden, mensaje nativo y estado de la casilla en cada intento.</p>
+                <h3>Reto autónomo</h3>
+                <p>Estiliza un formulario HTML propio y conserva sus restricciones y su ayuda visible al desactivar la hoja externa.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Distingue el estado HTML del estilo que lo representa.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona la etiqueta asociada, aria-describedby, el foco y el estado de validación.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Compara vacío, formato incorrecto y formato válido cambiando únicamente el valor del correo.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El navegador bloquea ambos valores inválidos y aporta mensajes. :user-invalid añade una señal visual. El texto de ayuda y el estado de la casilla se conservan sin esa regla.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

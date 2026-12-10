@@ -79,6 +79,14 @@ El bloque tiene correcciones locales. Los resultados automatizados disponibles y
 | 11 | Lab 11 con cálculo del espacio libre, reparto y salto de línea | Tabla de medidas y verificación del orden de foco en un portafolio |
 | 12 | Lab 12 con medición de pistas vacías y ocupadas | Captura de una fila implícita y elección del patrón en un diseño real |
 
+### Verificación inicial del bloque M13–M15 (2026-12-10)
+
+| Módulo | Evidencia incorporada | Evidencia pendiente |
+| --- | --- | --- |
+| 13 | Lab 13 con tres resultados de la validación nativa comprobados en Chrome | Documentar el orden y foco por teclado y los mensajes del navegador |
+| 14 | Lab 14 con cambio de una a dos columnas comprobado en Chrome | Justificar un nuevo punto de ruptura y comprobar contenido ampliado |
+| 15 | Lab 15 con alcance, respaldo, registro y valores calculados | Reproducir sin registro y entregar la tabla de tres anchos |
+
 
 ## Contraste de Fundamentos — 2026-12-04
 

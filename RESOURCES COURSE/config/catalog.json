@@ -3106,6 +3106,60 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-lab-m13",
+    "title": "Lab 13 · Validación nativa y foco de un formulario",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/13-lab-estilos-de-formularios/index.html",
+    "topics": [
+      "css",
+      "estilos de formularios"
+    ],
+    "prerequisites": [
+      "css-doc-13"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m14",
+    "title": "Lab 14 · Punto de ruptura por contenido",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/14-lab-responsive-design/index.html",
+    "topics": [
+      "css",
+      "responsive design"
+    ],
+    "prerequisites": [
+      "css-doc-14"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m15",
+    "title": "Lab 15 · Alcance, respaldo y escala fluida",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/15-lab-variables-y-funciones-css/index.html",
+    "topics": [
+      "css",
+      "variables y funciones css"
+    ],
+    "prerequisites": [
+      "css-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-ex-m07",
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",

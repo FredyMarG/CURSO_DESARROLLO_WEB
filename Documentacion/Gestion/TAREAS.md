@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-13-15
+
+- [x] Registrar los laboratorios de formularios, diseño adaptable y propiedades personalizadas.
+- [x] Mantener `clamp()` como ampliación posterior a M15 en el reto Intermedio.
+- [x] Comprobar enlaces, sintaxis, contrato y resultados ejecutables en Chrome.
+- [ ] Confirmar CI y Pages del SHA publicado y las evidencias humanas de los ejercicios.
+
 ## CSS-10-12
 
 - [x] Incorporar y registrar laboratorios de pseudoclases, Flexbox y Grid.

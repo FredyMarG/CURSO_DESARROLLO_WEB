@@ -69,4 +69,5 @@ Respuesta: Mobile first. Mobile first parte de una composición sencilla y añad
 Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido perdido.
 
 ## Referencias
+- [Lab 14 · Punto de ruptura por contenido](../../Laboratorios/Intermedio/14-lab-responsive-design/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

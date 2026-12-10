@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 15 · Alcance, respaldo y escala fluida | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/15-lab-variables-y-funciones-css/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 15 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 15 · Alcance, respaldo y escala fluida</h1>
+            <p class="academy-practice-description">Comprueba cómo una propiedad registrada responde a un valor inválido y cómo clamp limita el tamaño de texto.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/15-variables-y-funciones-css/index.html">módulo 15</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Compara los colores computados y modifica solo el acento de .destacada. Confirma que la tarjeta base mantiene el color global.</li>
+                    <li>Cambia temporalmente --relleno: 24px por --relleno: doble. En un navegador que admita @property, el valor inicial registrado es 16px.</li>
+                    <li>Comenta el bloque @property y repite con doble. Observa el relleno computado y explica por qué el argumento de respaldo de var() no repara un valor definido pero incompatible con padding.</li>
+                    <li>Restaura los valores válidos. Con raíz de 16px, mide font-size en 320px, 768px y 1366px. Predice dónde actúan los límites de clamp.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 15 · Alcance, respaldo y escala fluida&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Variantes de una tarjeta&lt;/h1&gt;
+    &lt;article class="tarjeta"&gt;
+        &lt;h2&gt;Base&lt;/h2&gt;
+        &lt;p&gt;Usa el acento compartido.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article class="tarjeta destacada"&gt;
+        &lt;h2&gt;Destacada&lt;/h2&gt;
+        &lt;p&gt;Tiene su propio acento y relleno.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>@property --relleno {
+    syntax: "&lt;length&gt;"; /* Acepta longitudes, como px o rem. */
+    inherits: false; /* Mantiene el valor local de cada tarjeta. */
+    initial-value: 16px; /* Define un inicio independiente del contexto. */
+}
+:root {
+    --acento: #075985; /* Proporciona el color heredado a ambas tarjetas. */
+}
+.tarjeta {
+    --relleno: 1rem; /* Declara un valor local válido aunque se ignore el registro. */
+    padding: var(--relleno, 16px); /* Lee el token y usa 16px si el token falta y está sin registrar. */
+    color: var(--acento, #075985); /* Lee la variante o el acento compartido. */
+    font-size: clamp(1rem, 2vw + .5rem, 2rem); /* Limita el tamaño entre dos tamaños relativos. */
+    border: 1px solid currentColor; /* Hace visible el contorno usando el acento. */
+}
+.destacada {
+    --acento: #166534; /* Sobrescribe el color únicamente en esta tarjeta. */
+    --relleno: 24px; /* Da más espacio interior a esta variante. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega código, tabla de rellenos válidos e inválidos y medidas de la escala con los tres anchos e indicación de qué valor de clamp intervino.</p>
+                <h3>Reto autónomo</h3>
+                <p>Elige un token de un sitio propio. Comprueba su alcance y deja una declaración funcional en un navegador que ignore el registro.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Distingue token ausente de token definido con valor inválido para la propiedad de destino.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Consulta los valores computados de --relleno, padding y font-size.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Prueba el valor incompatible primero con el registro y luego sin él en el mismo ancho.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Con registro y valor inválido se usa 16px. Sin registro, doble se sustituye en padding y produce un valor inválido, que vuelve al inicial 0px. A 320px actúa 1rem, a 768px la expresión fluida y a 1366px el máximo de 2rem.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

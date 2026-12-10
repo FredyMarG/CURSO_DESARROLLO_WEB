@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 14 · Punto de ruptura por contenido | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/14-lab-responsive-design/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 14 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 14 · Punto de ruptura por contenido</h1>
+            <p class="academy-practice-description">Elige un punto de ruptura a partir del espacio necesario para leer y navegar.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/14-responsive-design/index.html">módulo 14</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre la página a 320px y registra el orden de lectura y tabulación. Busca cualquier desplazamiento horizontal.</li>
+                    <li>Con la configuración de fuentes predeterminada, prueba a ambos lados de 640px y registra cuándo aparecen dos columnas.</li>
+                    <li>Añade una descripción más larga en el bloque secundario. Si la lectura queda demasiado estrecha, ajusta la consulta y justifica el nuevo punto de ruptura.</li>
+                    <li>Comprueba el resultado al 200% de zoom y con Tab. Verifica que el pie continúa abarcando todas las columnas en la versión ancha.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 14 · Punto de ruptura por contenido&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class="portafolio"&gt;
+    &lt;article&gt;
+        &lt;h1&gt;Portafolio de aprendizaje&lt;/h1&gt;
+        &lt;p&gt;Reúne prácticas y notas que muestran cómo se construyó el sitio.&lt;/p&gt;
+        &lt;a href="#proyecto"&gt;Ir al proyecto&lt;/a&gt;
+    &lt;/article&gt;
+    &lt;aside id="proyecto"&gt;
+        &lt;h2&gt;Proyecto&lt;/h2&gt;
+        &lt;p&gt;Tarjeta y pruebas de lectura.&lt;/p&gt;
+        &lt;a href="#evidencia"&gt;Ver evidencia&lt;/a&gt;
+    &lt;/aside&gt;
+    &lt;footer id="evidencia"&gt;Evidencia del proyecto&lt;/footer&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.portafolio {
+    display: grid; /* Inicia con una sola columna según el orden del HTML. */
+    gap: 1rem; /* Separa los bloques en cualquier ancho. */
+}
+.portafolio &gt; * {
+    min-width: 0; /* Permite que las regiones se adapten al ancho de la pista. */
+    padding: 1rem; /* Mantiene el texto separado del borde. */
+    background: #e0f2fe; /* Marca los límites de las regiones. */
+    overflow-wrap: break-word; /* Evita que un texto largo empuje la caja. */
+}
+@media (min-width: 40rem) {
+    .portafolio {
+        grid-template-columns: 2fr 1fr; /* Abre una columna secundaria si hay espacio. */
+    }
+    .portafolio footer {
+        grid-column: 1 / -1; /* Hace que el pie abarque ambas pistas. */
+    }
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega anchos de comprobación, capturas por debajo y por encima del punto de ruptura y una justificación basada en la legibilidad del bloque secundario.</p>
+                <h3>Reto autónomo</h3>
+                <p>Prueba la misma estrategia en un portafolio propio. Compara cuándo basta con Flexbox o Grid sin una consulta explícita.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Parte del espacio mínimo que necesita el contenido.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa el visor adaptable y la superposición de Grid en DevTools.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Reduce el visor hasta que espaciar dos columnas empeore la lectura y prueba una columna alrededor de ese punto.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Con fuente inicial de 16px, 40rem equivale a 640px en la consulta. Por debajo hay una columna y el orden es el del HTML. Puedes elegir otro umbral si justificas cuándo la columna secundaria gana legibilidad.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
