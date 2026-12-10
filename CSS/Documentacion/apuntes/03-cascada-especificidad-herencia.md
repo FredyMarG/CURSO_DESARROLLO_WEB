@@ -28,6 +28,16 @@ El color y muchas propiedades tipográficas se heredan de forma natural; el marg
 - revert: retrocede al origen anterior aplicable de la cascada.
 - revert-layer: revierte la capa actual; ampliación en M21.
 
+En el HTML del laboratorio de esta guía, añade `<h1>Avisos</h1>` al principio de `body`. Compara `initial` y `revert` sobre ese encabezado.
+
+```css
+h1 {
+  font-weight: initial; /* Usa el peso inicial de la propiedad, normal (400). */
+}
+```
+
+Inspecciona `font-weight` en Computed y cambia `initial` por `revert`. Sin estilos de usuario aplicables, el encabezado recupera el peso definido por la hoja del navegador. Registra ambos valores y la regla de origen. Si hay una hoja de usuario, verifica primero si contiene una declaración para el encabezado.
+
 ## Analogía y proceso de decisión
 Imagina varias instrucciones para pintar una habitación. Primero importa quién emite la instrucción y si está vigente; solo después se compara su precisión. CSS no elige simplemente la regla que aparece al final.
 
@@ -110,6 +120,7 @@ No elimines contornos de foco ni marcadores de listas indiscriminadamente. Prefi
 Explica la diferencia entre cascada, especificidad y herencia. Guarda el HTML y CSS del laboratorio, captura el panel Computed y describe qué regla ganó y por qué.
 
 ## Referencias
+- [Cascada y herencia — W3C](https://www.w3.org/TR/css-cascade-5/).
 - https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade
 - https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity
 

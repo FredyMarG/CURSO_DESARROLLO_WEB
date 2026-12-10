@@ -94,6 +94,11 @@ Cambia únicamente el título a otro azul oscuro y añade un segundo párrafo. V
 ## Referencia y ampliación
 - [Material original de fundamentos](CSS.md).
 - [Curso CSS](../../index.html).
+- [Sintaxis CSS — W3C](https://www.w3.org/TR/css-syntax-3/).
+
+### Estilos del navegador
+
+Abre el HTML del laboratorio con la hoja vinculada y desactiva temporalmente el elemento `link` desde Elements. Inspecciona el título de nuevo. En Chrome y Edge, Styles muestra las reglas predeterminadas bajo «user agent stylesheet». Anota qué tamaño y márgenes aporta el navegador y qué declaración de autor desaparece al desactivar la hoja. Vuelve a activar el enlace y comprueba el valor resultante en Computed.
 
 ## Práctica independiente y dominio
 - [Ejercicio 01 — Primera hoja de estilos](../../Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html)

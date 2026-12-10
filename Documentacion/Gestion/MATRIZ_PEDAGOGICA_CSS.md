@@ -45,6 +45,16 @@ Evaluación acumulativa al finalizar cada nivel (7, 14, 24); teoría más eviden
 
 Rutas, actividades y evidencias propuestas; todavía no implementadas ni verificadas. Conservar matriz combinada e inventario como referencia de migración hasta completar la separación. Git permanece cerrado.
 
+### Verificación inicial del bloque M01–M03 (2026-12-10)
+
+| Módulo | Recursos localizados | Competencia reforzada | Evidencia pendiente |
+| --- | --- | --- | --- |
+| 01 | 12 secciones de presentación, guía, ejercicio 01 y laboratorio 01 | Distinguir reglas predeterminadas de las declaraciones de la hoja de autor y diagnosticar su carga | Comparar la hoja vinculada y desactivada en DevTools |
+| 02 | 11 secciones de presentación, guía, ejercicio 02 y laboratorio 02 | Seleccionar descendientes, hijos y hermanos, y verificar el alcance mediante estilos calculados | Ejecutar el caso de borde de color incorrecto y la solución en navegador |
+| 03 | 12 secciones de presentación, guía, ejercicio 03 y laboratorio 03 | Justificar qué valor resulta al volver al valor inicial de una propiedad o al origen anterior | Reproducir la comparación de pesos de un encabezado con DevTools |
+
+El bloque tiene correcciones locales. Los resultados automatizados disponibles y la publicación pendiente se registran en [AUDITORIAS.md](AUDITORIAS.md#css-fund-01-03).
+
 
 ## Contraste de Fundamentos — 2026-12-04
 

@@ -1,5 +1,19 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-FUND-01-03
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Revisión inicial del 2026-12-10 en `main` local, base `39f406969dedd22219f232e1a985602b91fd76a5`. Los tres módulos disponen de presentación (12, 11 y 12 secciones), apunte, actividad independiente y laboratorio registrado. La inspección no certifica dominio ni aceptación manual.
+
+| Hallazgo | Evidencia y corrección | Estado |
+| --- | --- | --- |
+| CSS-F01 | La guía de introducción tenía diagnóstico de carga y carecía de un paso para identificar las reglas predeterminadas. Se añade contraste con la hoja de autor mediante Styles y Computed, y referencia a CSS Syntax del W3C. | Cambio local. Reproducción práctica pendiente. |
+| CSS-F02 | El corrector del ejercicio validaba el ancho del borde, pero admitía un color diferente al pedido. Se aclara el enunciado, se agregan comprobaciones de estilo y color y un caso de regresión con ancho y estilo correctos y color incorrecto. La guía conserva el mismo criterio y enlaza Selectors del W3C. | Cambio local. Evidencia de navegador del caso nuevo pendiente. |
+| CSS-F03 | La guía describía `initial` y `revert` sin una comparación directa de sus valores observados. Se incorpora una comprobación reproducible de `font-weight` y el contraste con CSS Cascading and Inheritance del W3C. | Cambio local. Reproducción práctica pendiente. |
+
+Validaciones locales observadas. Enlaces con 5.683 referencias comprobadas y 0 errores. Catálogo con 0 errores y 93 advertencias de recursos sin registrar. Sintaxis con 249 fuentes JavaScript, 55 JSON y 0 errores. Pruebas de academia, validadores, progreso y curso Git con 75/75. Contrato de plantilla y estructura HTML con 10/10. Chrome dentro del sandbox falló al iniciar su proceso gráfico. La evidencia de CI y Pages indicada en ESTADO corresponde al SHA remoto de base. Sigue pendiente la publicación del bloque y su validación por SHA.
+
+Verificación posterior. El recorrido combinado agotó su tiempo fuera del sandbox. Se añadió la opción `--css` al recorrido existente para ejecutar las comprobaciones de CSS, incluida la comparación visual con HTML, sin recorrer los demás cursos completos. Chrome superó 690 comprobaciones, con cero fallos, errores de navegador o recursos locales faltantes. El caso del borde incorrecto pasó y se verificó el reflujo de los módulos a 320, 375, 390, 768, 1024, 1366, 1440 y 1920 px. Los laboratorios Git en carpetas temporales superaron 52/52.
+
 ## CIERRE-INTEGRAL-GIT-Y-HTML-20261206
 
 **Roles:** IA auditora y ejecutora. Base `9403c4e15c9a7923ca1d1ecc50b3b22ef1fecacf` en `main` ([CI #915](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47692151051) y [Pages #642](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47692151098) en `success`).

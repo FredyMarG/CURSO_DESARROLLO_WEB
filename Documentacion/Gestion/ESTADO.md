@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS M01–M03
+
+El propietario autoriza comenzar el cierre de CSS y da por cerrados administrativamente Git/GitHub y HTML. Las evidencias humanas de HTML quedan pendientes bajo su acta. Se conserva V1.0.
+
+Base inicial `39f406969dedd22219f232e1a985602b91fd76a5`. Con autorización expresa del propietario se avanzó `main` hasta `80b672886c3592f33a54fa2ca4551a16e492c45e` y Git reaplicó sin conflictos las correcciones locales. La base remota tiene [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48185042411) y [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48185042532) en éxito.
+
+El registro de CSS tiene 24 módulos (7/7/10), 13 ejercicios, 7 laboratorios independientes, 14 proyectos y 3 evaluaciones. El paquete de documentación contiene 24 guías canónicas y 7 apuntes históricos. El inventario cuenta recursos publicados y no acredita su cumplimiento pedagógico.
+
 ## Cierre integral de Git, GitHub y HTML — 28 prácticas guiadas y HTML M06–M15 (2026-12-06)
 
 Base `9403c4e15c9a7923ca1d1ecc50b3b22ef1fecacf` confirmada en `main`, con [CI #915](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47692151051) y [Pages #642](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47692151098) en `success`. Se completaron los `14` escenarios guiados de HTML `02`–`15` en `RESOURCES COURSE/config/courses.js` (sustituyendo textos genéricos por `3` pasos progresivos y `2` distractores cada uno, alcanzando `28/28` escenarios completos junto a los `13` de Git y HTML `01`), se enriquecieron las `10` presentaciones `HTML/Intermedio/06..10` y `HTML/Avanzado/11..15` con mini laboratorio aislado (`#labEditor`/`#labPreview`) y autoevaluación integrada (`.quiz-box` de `4` preguntas con reinicio), se ampliaron sus `10` guías `.md` (`Buenas prácticas y errores frecuentes` y `Solucionario separado`) y se regeneró `HTML/Documentacion/docs-data.js` (`15` guías). Pruebas de regresión añadidas en `scripts/html-course.test.cjs`; suites locales aprobadas (`75/75` en `validators + progress + git-course + html-course + html-labs` y `1789/1789` en `browser-smoke.cjs --html`). Queda únicamente la audición física con lector de pantalla (Narrador/NVDA) por parte del propietario. [Evidencia](AUDITORIAS.md#cierre-integral-git-y-html-20261206).

@@ -12,6 +12,7 @@ const REFERENCE_BASE = '/referencia/'; // Sirve una revisión completa bajo una 
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
 const htmlChecks = process.argv.includes('--html') ? require('./html-browser-cases.cjs') : null;
+const cssChecks = process.argv.includes('--css');
 const jsChecks = process.argv.includes('--compatibility') ? require('./legacy-browser-cases.cjs') : process.argv.includes('--js') ? require('./js-browser-cases.cjs') : null;
 // Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
 const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
@@ -81,7 +82,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visitJs) {
+async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visitJs, visitCss) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -470,7 +471,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git / HTML.
     if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
     if (visitHtml) await visitHtml({ go, page, browser, frame, check, waitFor, navigate });
-    if (visitHtml) {
+    if (visitHtml || visitCss) {
       // Contrasta geometría y tipografía de componentes reales, sin confundir el tema con el diseño.
       const snapshot = (selector) => {
         const node = page().querySelector(selector);
@@ -642,6 +643,14 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         page().querySelector('[data-css-run]').click();
         await waitFor('CSS: rechaza intento incompleto ' + route, () => feedback.textContent.startsWith('Faltan requisitos'));
         check('CSS: detecta intento incompleto ' + route, true);
+        if (route === '02-selectores-y-combinadores') {
+          // Conserva el ancho y el estilo del borde para aislar el requisito de color.
+          editor.value = solution.replace('4px solid #075985', '4px solid #991b1b');
+          page().querySelector('[data-css-run]').click();
+          await waitFor('CSS: detecta el color incorrecto del borde', () =>
+            feedback.textContent === 'Faltan requisitos: El borde izquierdo es azul');
+          check('CSS: valida el color del borde del primer párrafo', true);
+        }
         editor.value = solution;
         page().querySelector('[data-css-run]').click();
         await waitFor('CSS: acepta solución correcta ' + route, () => feedback.textContent.startsWith('Correcto:'));
@@ -680,6 +689,11 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           }
         }
       }
+    }
+    if (visitCss && !visitGit && !visitHtml && !compareCss) {
+      // Devuelve la evidencia de CSS antes de los recorridos de otras tecnologías.
+      report.textContent = encodeURIComponent(JSON.stringify({ checks, consoleErrors, failure, measurements, cssInventory }));
+      return;
     }
     // El servidor de pruebas añade una segunda configuración sin modificar el portal publicado.
     await go('/curso/index.html?fixture=registro&filter=prueba');
@@ -929,7 +943,7 @@ async function serve(request, response, failures) {
         (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ',' +
         (htmlChecks ? '(' + htmlChecks.toString() + ')' : 'null') + ',' +
         Boolean(referenceCss || referenceRoot) + ',' + JSON.stringify(referenceRoot ? REFERENCE_BASE : null) + ',' +
-        (jsChecks ? '(' + jsChecks.toString() + ')' : 'null') + ')</script>');
+        (jsChecks ? '(' + jsChecks.toString() + ')' : 'null') + ',' + cssChecks + ')</script>');
       return;
     }
 
@@ -1003,7 +1017,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, (gitChecks || htmlChecks || jsChecks) ? 240000 : 45000);
+    }, (gitChecks || htmlChecks || jsChecks || cssChecks) ? 240000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });

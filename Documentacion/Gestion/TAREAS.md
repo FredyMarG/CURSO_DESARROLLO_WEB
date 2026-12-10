@@ -1,5 +1,19 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-FUND-01-03
+
+- [x] Registrar autorización de inicio y conservar evidencia humana pendiente de HTML.
+- [x] M01: añadir contraste reproducible entre la hoja de autor y los estilos del navegador.
+- [x] M02: precisar el enunciado y validar ancho, estilo y color del borde en el corrector.
+- [x] M03: añadir comparación de `initial` y `revert` con evidencia en DevTools.
+- [x] Regenerar `CSS/Documentacion/docs-data.js` desde sus apuntes.
+- [x] Ejecutar el recorrido específico de CSS y confirmar la regresión del borde del ejercicio 02.
+- [ ] Completar las comprobaciones de CSS con recorrido por teclado, accesibilidad y funcionamiento offline.
+- [ ] Publicar y comprobar CI y Pages del mismo SHA.
+- [ ] Completar auditoría curricular M04–M24, proyectos, evaluaciones y cobertura de laboratorios de Intermedio y Avanzado.
+
+La evidencia y los hallazgos se registran en [AUDITORIAS.md](AUDITORIAS.md#css-fund-01-03).
+
 ## GIT-AUDIT-V10
 
 - [x] Confirmar inventario, base `fe3cd7e` y condiciones de mantenimiento. Confirmar pruebas de las correcciones de correo de M01.
