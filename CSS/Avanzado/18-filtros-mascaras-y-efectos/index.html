@@ -28,7 +28,7 @@
   background: rgb(15 23 42 / 78%);
   backdrop-filter: blur(8px);
 }</code></pre></div></section>
-<section class="slide" data-slide="5" data-title="Respaldo con @supports"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Degradación progresiva con @supports</h2></div><div class="glass-card"><p>Declara siempre primero un fondo sólido legible y envuelve la transparencia + <code>backdrop-filter</code> dentro de <code>@supports (backdrop-filter: blur(8px))</code> para asegurar contraste si no hay soporte o se desactiva la aceleración gráfica.</p><pre><code>.panel-cristal { background: #0f172a; }
+<section class="slide" data-slide="5" data-title="Respaldo con @supports"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Degradación progresiva con @supports</h2></div><div class="glass-card"><p>Declara primero un fondo sólido legible y envuelve la transparencia + <code>backdrop-filter</code> dentro de <code>@supports (backdrop-filter: blur(8px))</code>. Ten en cuenta que <code>@supports</code> solo comprueba que el navegador reconoce la sintaxis: no garantiza rendimiento fluido ni ausencia de errores gráficos, por lo que el respaldo sólido y el contraste siguen siendo obligatorios.</p><pre><code>.panel-cristal { background: #0f172a; }
 @supports (backdrop-filter: blur(8px)) {
   .panel-cristal { background: rgb(15 23 42 / 78%); backdrop-filter: blur(8px); }
 }</code></pre></div></section>

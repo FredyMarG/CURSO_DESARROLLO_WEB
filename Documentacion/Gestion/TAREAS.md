@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS — Cierre técnico definitivo V1.0 (2026-12-10)
+
+- [x] Aplicar las correcciones de precisión técnica en `M04`–`M24` (destacando cálculo de `gap` + `fr` en `M12`, `flex-grow`/`shrink` en `M11`, colapso positivo/negativo en `M05`, `forced-colors` en `M07`, `@scope`/`revert-layer` en `M21`, `304` en `M24` y laboratorio vs RUM en `M23`).
+- [x] Verificar el inventario exacto de `314` secciones en los `24` módulos canónicos, `24` guías, `24` prácticas guiadas, `24` laboratorios, `13` carpetas de ejercicios, `14` proyectos y `3` evaluaciones (`52` preguntas).
+- [ ] **Pendiente humano externo:** Ejecución física del protocolo de **Narrador de Windows** sobre CSS.
+
 ## CSS — Cierre definitivo de presentaciones y cobertura V1.0 (2026-12-10)
 
 - [x] Recuperar `7fd846ca` (`CI #1026` / `Pages #753` `success`) y conservar cambios válidos locales (`CSS/Fundamentos/index.html`, `CSS/Avanzado/index.html`).

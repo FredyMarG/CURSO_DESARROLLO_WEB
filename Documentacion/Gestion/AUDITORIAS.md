@@ -1,5 +1,16 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-CIERRE-TECNICO-V10-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA pedagógica`, `IA ejecutora`.
+**Base:** `fe208107de6b32e0e3299314050a462ec631a472` (`314` secciones en `24` módulos).
+
+- **Correcciones técnicas aplicadas (Sección 5):**
+  - **Fundamentos (`M04`–`M07`):** Referencia exacta de `%` según propiedad y dimensiones WCAG AA (`M04`); colapso de márgenes positivos/negativos/mixtos, excepciones y `%` de `padding` (`M05`); evaluación carácter por carácter en `font-family`, distinción sistema vs `@font-face` y comentarios completos (`M06`); respaldo por incompatibilidad vs `forced-colors` (`M07`).
+  - **Intermedio (`M08`–`M13`):** Elementos inline no reemplazados, `fit-content` y `overflow: hidden` vs `clip` (`M08`); bloque contenedor de `fixed` bajo ancestros con `transform`/`filter` (`M09`); especificidad de `:is()`/`:not()`/`:has()` vs `:where()` (`M10`); cálculos reproducibles de `flex-grow`/`flex-shrink` y `writing-mode` (`M11`); corregida la afirmación sobre `gap` y `fr` con cálculo reproducible `620 - 20 = 600px` (`M12`); `:valid`/`:invalid` vs `:user-valid`/`:user-invalid` (`M13`).
+  - **Avanzado (`M15`–`M24`):** Error de sustitución vs fallo en tiempo de cómputo en `var()` (`M15`); precisión sobre GPU/composición (`M17`), alcance sintáctico de `@supports` (`M18`, `M20`), fallback de `cqi`/`cqw` sin contenedor elegible (`M19`), `revert-layer` y `@scope` (`M21`), laboratorio vs RUM en LCP/INP/CLS (`M23`) y HTTP `304 Not Modified` válido en producción (`M24`).
+- **Pendiente humano real:** Verificación física con **Narrador de Windows** siguiendo el protocolo de `MATRIZ_PEDAGOGICA_CSS.md`.
+
 ## CSS-CIERRE-DEFINITIVO-PRESENTACIONES-20261210
 
 **Roles:** `IA auditora`, `IA pedagógica`, `IA ejecutora`.
