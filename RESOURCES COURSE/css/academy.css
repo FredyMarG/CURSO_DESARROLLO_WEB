@@ -470,11 +470,10 @@
     /* --- Laboratorio Interactivo en Vivo --- */
     /* Contenedor principal del editor y vista previa */
     .lab-panel:where(&, & *) {
-        background: var(--bg-card); /* Conserva la superficie del laboratorio. */
-        border: 0; /* Elimina el marco exterior decorativo. */
-        border-radius: 0; /* Mantiene las esquinas rectas. */
-        box-shadow: none; /* Evita un contorno visual adicional. */
-        padding: 18px; /* Conserva el espacio interior de los controles. */
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: 16px;
+        padding: 18px;
     }
     /* Solución desplegable del laboratorio. */
     .lab-solution > summary:where(&, & *) {
@@ -601,11 +600,8 @@
         width: 100%;
         min-height: 270px;
         background: #0b1020;
-        border: 0; /* Elimina el marco visible de la vista previa. */
-        border-radius: 0; /* Evita recortar el contenido en las esquinas. */
-        box-shadow: none; /* Evita contornos decorativos. */
-        padding: 12px; /* Separa el contenido del límite del marco. */
-        box-sizing: border-box; /* Incluye el relleno en el ancho disponible. */
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
     }
 
     /* --- Prácticas de la carpeta --- */
@@ -7338,13 +7334,11 @@
         width: 100%; /* La vista previa se ajusta a la columna. */
         max-width: 100%; /* Impide que el marco desborde pantallas de 320 px. */
         min-width: 0; /* Permite encoger dentro de rejillas y paneles flexibles. */
-        box-sizing: border-box; /* Incluye el relleno dentro del 100 % de ancho. */
+        box-sizing: border-box; /* Incluye el borde de 1 px dentro del 100 % de ancho. */
         min-height: 150px; /* Reserva espacio para inspeccionar el resultado inicial. */
         background: #fff; /* Mantiene la superficie de la vista previa del ejemplo. */
-        border: 0; /* Elimina el marco visible de la vista previa. */
-        border-radius: 0; /* Evita recortar las esquinas del contenido. */
-        box-shadow: none; /* Evita contornos decorativos. */
-        padding: 12px; /* Separa el contenido del límite del marco. */
+        border: 1px solid var(--hc-line); /* Usa el borde temático del panel. */
+        border-radius: 8px; /* Acompaña las esquinas de los controles de práctica. */
         margin-top: 10px; /* Separa la vista previa de la retroalimentación. */
     }
 
@@ -11562,6 +11556,7 @@ html:root:root body :is(
     .jr-doc-slides,
     .jr-doc-slide,
     .jr-card,
+    .lab-panel,
     .file-card,
     .sim-panel,
     .jr-md-panel,
