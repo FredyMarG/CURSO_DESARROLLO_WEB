@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## CSS — Aceptación humana y cierre del propietario (2026-12-10)
+
+Base validada: `b1c94e5c5309de5678bd9b7f5162e9289f8f2945`. CI y Pages aprobados (runs 48569379234 y 48569379089). El propietario confirma pull, funcionamiento visual, Narrador de Windows, lectura, controles y navegación por teclado sin observaciones. Evidencia humana declarada por el propietario, no ejecutada por la IA. Se registra aceptación y cierre administrativo de CSS bajo V1.0; mantenimiento por regresiones demostradas. La CI global no incluye recorrido específico CSS en Chrome; la evidencia específica anterior no se atribuye a este SHA. Este commit documental requiere su propia CI. No se certifica dominio del estudiante.
+
 ## 2026-12-10 · CSS — Aceptación final
 
 Inventario y desarrollo registrados en el cierre anterior. Restaurado el umbral documental de 80 puntos del proyecto 14 (`b9fb4b90`); comparación de blobs sin duplicados CSS/JS exactos, conservando diez grupos de recursos gráficos y tipográficos. Pendiente validación automatizada del SHA final y aceptación humana; no se certifica dominio ni se inicia JavaScript.
