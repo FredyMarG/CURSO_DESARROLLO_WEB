@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-CIERRE-DEFINITIVO-PRESENTACIONES-20261210
+
+**Roles:** `IA auditora`, `IA pedagógica`, `IA ejecutora`.
+**Base:** `7fd846ca0d6e4b8f4f7b2efedc6edbc7da6b96e1` (`CI #1026` / `Pages #753` `success`).
+
+- **Hallazgo:** Los módulos `M04`–`M24` (incluidos `11. Flexbox`, `12. Grid` y `21. Arquitectura CSS`) conservaban solo `8` secciones (4 bloques teóricos comprimidos), insuficiente para cubrir las competencias del currículo de forma autodidacta.
+- **Corrección (Bloques 3–9):** Ampliados los `21` módulos `M04`–`M24` desglosando cada concepto en diapositivas dedicadas (`11–19` secciones por módulo) con actualización exacta de `data-slide` y `#slideIndicator`:
+  - Fundamentos: `M04` (`8 → 12`), `M05` (`8 → 12`), `M06` (`8 → 11`), `M07` (`8 → 11`).
+  - Intermedio: `M08` (`8 → 12`), `M09` (`8 → 14`), `M10` (`8 → 14`), `M11 Flexbox` (`8 → 19`), `M12 Grid` (`8 → 19`), `M13` (`8 → 12`), `M14` (`8 → 14`).
+  - Avanzado: `M15` (`8 → 12`), `M16` (`8 → 12`), `M17` (`8 → 16`), `M18` (`8 → 12`), `M19` (`8 → 11`), `M20` (`8 → 14`), `M21 Arquitectura CSS` (`8 → 15`), `M22` (`8 → 14`), `M23` (`8 → 12`), `M24` (`8 → 11`).
+- **Pendiente humano real:** Verificación física con **Narrador de Windows** según protocolo en `MATRIZ_PEDAGOGICA_CSS.md`.
+
 ## GLOBAL-SIN-SONIDO-UI-20261210
 
 **Roles:** `IA técnica`, `IA ejecutora`, `IA auditora`.

@@ -134,7 +134,7 @@ Validación: CI #899 aprobó navegador, incluidos los seis correctores CSS y sie
 
 ### Cobertura de ejercicios, laboratorios y presentaciones (`M01`–`M24`)
 
-- **Presentaciones (`24/24`):** Cada módulo cuenta con 8 diapositivas (`M01`–`M03` de referencia + `M04`–`M24` enriquecidos en 2026-12-10 con código comentado, analogías, errores frecuentes, compatibilidad, referencias oficiales MDN/W3C y autoevaluación de 4 preguntas y 3 opciones).
+- **Presentaciones (`24/24`):** `M01`–`M03` (`10–12` diapositivas) y `M04`–`M24` ampliados en 2026-12-10 a `11–19` diapositivas por módulo (`M04`: 12, `M05`: 12, `M06`: 11, `M07`: 11, `M08`: 12, `M09`: 14, `M10`: 14, `M11 Flexbox`: 19, `M12 Grid`: 19, `M13`: 12, `M14`: 14, `M15`: 12, `M16`: 12, `M17`: 16, `M18`: 12, `M19`: 11, `M20`: 14, `M21 Arquitectura CSS`: 15, `M22`: 14, `M23`: 12, `M24`: 11), con código comentado, analogías, errores frecuentes, compatibilidad, referencias oficiales MDN/W3C y autoevaluación de 4 preguntas y 3 opciones.
 - **Prácticas guiadas (`24/24`):** Escenarios propios registrados en `RESOURCES COURSE/config/courses.js` (`guidedLessons.css`) y montados mediante `AcademyGuidedLesson`.
 - **Ejercicios independientes (`13` carpetas):** Todos incluyen 4 niveles progresivos de ayuda (`<details>`) y solución razonada separada:
   - Fundamentos (`6`): `01-primeros-estilos`, `02-selectores-base`, `03-cascada-especificidad`, `04-colores-unidades`, `05-modelo-de-caja`, `06-tipografia`, `07-fondos-bordes`.

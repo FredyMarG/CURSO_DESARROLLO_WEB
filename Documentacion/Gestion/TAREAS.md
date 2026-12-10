@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS — Cierre definitivo de presentaciones y cobertura V1.0 (2026-12-10)
+
+- [x] Recuperar `7fd846ca` (`CI #1026` / `Pages #753` `success`) y conservar cambios válidos locales (`CSS/Fundamentos/index.html`, `CSS/Avanzado/index.html`).
+- [x] Expandir las `21` presentaciones `M04`–`M24` a profundidad autodidacta (`11–19` diapositivas, destacando Flexbox `19`, Grid `19`, Animaciones `16` y Arquitectura CSS `15`) con contadores `#slideIndicator` y `data-slide` actualizados.
+- [x] Verificar ausencia total de sonidos de interfaz (`57130bb7`), `24` prácticas guiadas, `24` laboratorios, `13` ejercicios (`4` ayudas), `14` proyectos (`rubrica.json`) y `3` evaluaciones (`52` preguntas).
+- [ ] **Pendiente humano externo:** Ejecución física del protocolo de **Narrador de Windows** sobre CSS.
+
 ## GLOBAL — Eliminación de sonidos de interfaz (2026-12-10)
 
 - [x] Retirar `SoundFX`, `btnToggleSound`, `soundIcon`, `academy_slide_sound_enabled`, `isSoundEnabled` y llamadas de audio UI en `RESOURCES COURSE/js/slides.js`.
