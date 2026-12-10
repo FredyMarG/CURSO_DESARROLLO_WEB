@@ -568,18 +568,29 @@
         border-radius: 6px;
     }
 
-    /* Bloques de código multilínea (<pre class="code-block">) */
-    .code-block:where(&, & *) {
-        background: #050811; /* Aplica el fondo visual del componente (#050811). */
-        border: 1px solid var(--border-subtle);
+    /* Bloques de código multilínea globales (<pre class="code-block">, .code-preview en tarjetas y <pre> sin clase) */
+    :is(.code-block, .glass-card pre.code-preview, .slide pre:not([class])):where(&, & *) {
+        background: #050811; /* Aplica el fondo oscuro uniforme del componente (#050811). */
+        border: 1px solid var(--border-subtle); /* Delimita el bloque con el borde global sutil de la plantilla. */
         border-radius: 12px; /* Redondea las esquinas de la caja (12px). */
-        padding: 16px;
+        padding: 16px; /* Reserva espacio interior cómodo alrededor de todo el código. */
         overflow-x: auto; /* Controla el desbordamiento horizontal (auto). */
-        font-family: var(--font-mono);
+        font-family: var(--font-mono); /* Aplica la familia monoespaciada definida por el sistema. */
         font-size: 0.84rem; /* Establece el tamaño tipográfico (0.84rem). */
-        line-height: 1.6;
+        line-height: 1.6; /* Facilita la lectura de múltiples líneas de código. */
         color: #e2e8f0; /* Establece el color del texto manteniendo contraste legible (#e2e8f0). */
-        margin-top: 10px;
+        margin-block: 10px; /* Separa el bloque de código respecto al texto anterior y posterior. */
+        white-space: pre-wrap; /* Ajusta líneas largas sin deformar tarjetas ni provocar desbordamiento en móvil. */
+        overflow-wrap: anywhere; /* Parte identificadores o URLs extensas si superan el ancho del contenedor. */
+    }
+    /* Restablece el <code> interno de <pre> para evitar fondos y bordes de píldora por cada línea. */
+    pre code:where(&, & *) {
+        display: block; /* Convierte el código interno en bloque continuo dentro del contenedor <pre>. */
+        background: transparent; /* Elimina el fondo semitransparente heredado de <code> en línea. */
+        padding: 0; /* Evita relleno duplicado respecto al contenedor <pre> padre. */
+        border-radius: 0; /* Suprime el redondeado individual en cada línea de código. */
+        color: inherit; /* Hereda el color legible definido por el bloque <pre>. */
+        font-size: inherit; /* Mantiene el tamaño tipográfico uniforme del bloque. */
     }
     /* Colores opcionales para resaltado manual de sintaxis */
     .code-block .cm:where(&, & *) {
