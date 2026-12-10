@@ -68,11 +68,32 @@
 }
 
 
-.orb-1 { width: 380px; height: 380px; background: var(--cyan); top: -100px; left: -100px; }
+.orb-1 {
+  width: 380px; /* Define el ancho de la caja; el porcentaje depende de su contenedor. */
+  height: 380px; /* Define la altura de la caja. */
+  background: var(--cyan); /* Define la superficie visual sin modificar el flujo. */
+  top: -100px; /* Establece el desplazamiento respecto al borde superior de referencia. */
+  left: -100px; /* Establece el desplazamiento respecto al borde izquierdo de referencia. */
+}
 
-.orb-2 { width: 420px; height: 420px; background: var(--violet); bottom: -120px; right: -100px; animation-delay: -4s; }
+.orb-2 {
+  width: 420px; /* Define el ancho de la caja; el porcentaje depende de su contenedor. */
+  height: 420px; /* Define la altura de la caja. */
+  background: var(--violet); /* Define la superficie visual sin modificar el flujo. */
+  bottom: -120px; /* Establece el desplazamiento respecto al borde inferior de referencia. */
+  right: -100px; /* Establece el desplazamiento respecto al borde derecho de referencia. */
+  animation-delay: -4s; /* Desplaza el inicio de la animación; un valor negativo adelanta su progreso. */
+}
 
-.orb-3 { width: 260px; height: 260px; background: var(--emerald); top: 45%; left: 55%; opacity: 0.16; animation-delay: -7s; }
+.orb-3 {
+  width: 260px; /* Define el ancho de la caja; el porcentaje depende de su contenedor. */
+  height: 260px; /* Define la altura de la caja. */
+  background: var(--emerald); /* Define la superficie visual sin modificar el flujo. */
+  top: 45%; /* Establece el desplazamiento respecto al borde superior de referencia. */
+  left: 55%; /* Establece el desplazamiento respecto al borde izquierdo de referencia. */
+  opacity: 0.16; /* Controla la transparencia de la caja y su contenido. */
+  animation-delay: -7s; /* Desplaza el inicio de la animación; un valor negativo adelanta su progreso. */
+}
 
 
 /* Cabecera con efecto vidrio */
@@ -120,7 +141,9 @@
 }
 
 
-.header__checkbox { display: none; }
+.header__checkbox {
+  display: none; /* Retira la caja del layout y normalmente del árbol de accesibilidad. */
+}
 
 .header__open-nav-button { /* Regla para .header__open-nav-button */
     display: none; /* Tipo de caja o modelo de layout (flex, grid, block) */
@@ -473,9 +496,16 @@
 }
 
 
-.p-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+.p-card h3 {
+  margin-bottom: 8px; /* Reserva separación exterior inferior. */
+  font-size: 1.2rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
-.p-card p { color: var(--muted); line-height: 1.55; font-size: 0.94rem; }
+.p-card p {
+  color: var(--muted); /* Define el color del texto y se hereda cuando corresponde. */
+  line-height: 1.55; /* Controla la separación vertical entre líneas. */
+  font-size: 0.94rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+}
 
 
 /* 1. Shine Sweep */
@@ -488,13 +518,20 @@
     transition: transform 0.7s ease; /* Interpolación suave al cambiar propiedades */
 }
 
-.p-card--shine:hover::after { transform: translateX(120%); }
+.p-card--shine:hover::after {
+  transform: translateX(120%); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+}
 
-.p-card--shine:hover { transform: translateY(-6px); border-color: var(--cyan); }
+.p-card--shine:hover {
+  transform: translateY(-6px); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+  border-color: var(--cyan); /* Modifica el color del contorno existente. */
+}
 
 
 /* 2. Levitation */
-.p-card--float { animation: cardFloat 4s ease-in-out infinite alternate; }
+.p-card--float {
+  animation: cardFloat 4s ease-in-out infinite alternate; /* Configura la secuencia de fotogramas, duración y repetición. */
+}
 
 
 /* 3. 3D Tilt */
@@ -506,7 +543,9 @@
 
 
 /* 4. Neon Pulse */
-.p-card--pulse { animation: neonPulse 3s ease-in-out infinite; }
+.p-card--pulse {
+  animation: neonPulse 3s ease-in-out infinite; /* Configura la secuencia de fotogramas, duración y repetición. */
+}
 
 
 /* 5. Border Morph */
@@ -541,7 +580,9 @@
 }
 
 
-.field--full { grid-column: 1 / -1; }
+.field--full {
+  grid-column: 1 / -1; /* Determina las líneas de columna que abarca el elemento. */
+}
 
 
 .field label { /* Regla para .field label */
@@ -590,10 +631,19 @@
 
 
 @media (max-width: 780px) {
-    .hero__grid { grid-template-columns: 1fr; text-align: center; }
-    .hero__actions { justify-content: center; }
-    .contact__form { grid-template-columns: 1fr; }
-    .header__open-nav-button { display: block; }
+    .hero__grid {
+      grid-template-columns: 1fr; /* Define las pistas de columna y el reparto del ancho disponible. */
+      text-align: center; /* Alinea el contenido en línea dentro de la caja. */
+    }
+    .hero__actions {
+      justify-content: center; /* Distribuye el espacio libre en el eje de alineación correspondiente. */
+    }
+    .contact__form {
+      grid-template-columns: 1fr; /* Define las pistas de columna y el reparto del ancho disponible. */
+    }
+    .header__open-nav-button {
+      display: block; /* Define el tipo de caja que participa en el flujo. */
+    }
     .header__nav { /* Regla para .header__nav */
         display: none; /* Tipo de caja o modelo de layout (flex, grid, block) */
         position: absolute; /* Esquema de posicionamiento en el flujo */
@@ -604,8 +654,13 @@
         padding: 16px 28px; /* Relleno interior del elemento */
         border-bottom: 1px solid var(--border); /* Borde inferior */
     }
-    .header__checkbox:checked ~ .header__nav { display: block; }
-    .header__nav-list { flex-direction: column; gap: 12px; }
+    .header__checkbox:checked ~ .header__nav {
+      display: block; /* Define el tipo de caja que participa en el flujo. */
+    }
+    .header__nav-list {
+      flex-direction: column; /* Define la dirección del eje principal de Flexbox. */
+      gap: 12px; /* Separa las pistas o elementos sin añadir margen exterior. */
+    }
 }
 
 
@@ -621,65 +676,112 @@
 
 
 @keyframes growScrollBar {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    from {
+      transform: scaleX(0); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
+    to {
+      transform: scaleX(1); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 
 @keyframes floatOrb {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(45px, -35px) scale(1.14); }
+    0% {
+      transform: translate(0, 0) scale(1); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
+    100% {
+      transform: translate(45px, -35px) scale(1.14); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 
 @keyframes heroFadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0; /* Controla la transparencia de la caja y su contenido. */
+      transform: translateY(28px); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
+    to {
+      opacity: 1; /* Controla la transparencia de la caja y su contenido. */
+      transform: translateY(0); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 
 @keyframes spinOrbit {
-    to { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 
 @keyframes pulseDot {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    50% { transform: scale(1.25); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    0%, 100% {
+      transform: scale(1); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); /* Pinta una sombra sin cambiar las dimensiones del layout. */
+    }
+    50% {
+      transform: scale(1.25); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+      box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); /* Pinta una sombra sin cambiar las dimensiones del layout. */
+    }
 }
 
 
 @keyframes shimmerText {
-    to { background-position: 250% center; }
+    to {
+      background-position: 250% center; /* Desplaza la posición de las capas de fondo. */
+    }
 }
 
 
 @keyframes marqueeLoop {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+      transform: translateX(0); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
+    to {
+      transform: translateX(-50%); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 
 @keyframes fillSkill {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    from {
+      transform: scaleX(0); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
+    to {
+      transform: scaleX(1); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 @keyframes cardFloat {
-    from { transform: translateY(0); }
-    to { transform: translateY(-8px); }
+    from {
+      transform: translateY(0); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
+    to {
+      transform: translateY(-8px); /* Aplica una transformación visual sin redistribuir las cajas vecinas. */
+    }
 }
 
 @keyframes neonPulse {
-    0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
-    50% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); border-color: rgba(56, 189, 248, 0.6); }
+    0%, 100% {
+      box-shadow: 0 0 0 rgba(56, 189, 248, 0); /* Pinta una sombra sin cambiar las dimensiones del layout. */
+    }
+    50% {
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); /* Pinta una sombra sin cambiar las dimensiones del layout. */
+      border-color: rgba(56, 189, 248, 0.6); /* Modifica el color del contorno existente. */
+    }
 }
 
 @keyframes morphRadius {
-    0% { border-radius: 18px 34px 18px 34px; }
-    100% { border-radius: 34px 18px 34px 18px; }
+    0% {
+      border-radius: 18px 34px 18px 34px; /* Redondea las esquinas de la caja. */
+    }
+    100% {
+      border-radius: 34px 18px 34px 18px; /* Redondea las esquinas de la caja. */
+    }
 }
 
 @keyframes borderFlow {
-    to { background-position: 0 0, 250% center; }
+    to {
+      background-position: 0 0, 250% center; /* Desplaza la posición de las capas de fondo. */
+    }
 }
