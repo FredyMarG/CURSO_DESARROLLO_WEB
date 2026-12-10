@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-DEFINITIVO-HOMOLOGACION-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `3d478c851a5d728ee4865ca21761c2a0dfb916c6`.
+
+- **Fase 1 (Homologación visual):** Homologado el botón superior `<a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>` en las `57/57` presentaciones de JavaScript para coincidir con HTML y CSS. Conservadas intactas las correcciones de portada (`f2205e71`), evaluaciones (`b5cee916`) y laboratorios (`3d478c85`).
+- **Fase 2 (Offline y pruebas funcionales):** Ejecutadas las `56` actividades JS en Chrome sin red externa (`0` excepciones de ejecución); actualizados `51` registros `"offline": true` en `catalog.json` y mantenidos `"offline": false` los `5` recursos dependientes de HTTP/Internet (`js-ex-20`, `js-ex-30`, `js-project-10`, `js-project-11`, `js-project-16`). Añadidas verificaciones en `scripts/js-browser-cases.cjs` para los `6/6` laboratorios y las `3/3` evaluaciones (`18`, `22`, `17` preguntas, rechazo en vacío, calificación y reinicio).
+- **Fase 4 (Acta humana):** Creada [ACTA_VALIDACION_HUMANA_JS.md](ACTA_VALIDACION_HUMANA_JS.md) para inspección visual, zoom 200 %, teclado y Narrador de Windows/NVDA por el propietario.
+
 ## JS-CIERRE-INTEGRAL-V10-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

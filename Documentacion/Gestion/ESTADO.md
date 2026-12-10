@@ -1,5 +1,12 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS-DEFINITIVO-HOMOLOGACION — Botón Curso, offline real y pruebas completas de labs/evaluaciones
+
+Sobre `3d478c851a5d728ee4865ca21761c2a0dfb916c6` (conservando las 3 correcciones de portada, evaluaciones y laboratorios de ChatGPT):
+- **Fase 1 (Homologación visual):** Homologado el botón superior `🏠 Curso` (`<span class="btn-text">Curso</span>`) en las `57` presentaciones JS para igualar a HTML y CSS.
+- **Fase 2 (Pruebas funcionales y offline):** Probadas en Chrome con red externa bloqueada las `56` actividades JS (`0` errores de consola/runtime); actualizados `51` indicadores `"offline": true` en `RESOURCES COURSE/config/catalog.json` (conservando `offline: false` en `js-ex-20`, `js-ex-30`, `js-project-10`, `js-project-11`, `js-project-16` que requieren HTTP o Internet). Ampliado `scripts/js-browser-cases.cjs` para validar también los `6` laboratorios (`4` `<details>` + HUD) y las `3` evaluaciones (`18`, `22`, `17` preguntas, rechazo vacío, calificación y reinicio). Verificados por CDP `8` anchos (`320`–`1920` px), zoom real al `200 %` y foco por teclado.
+- **Fase 4 (Acta humana):** Creada `Documentacion/Gestion/ACTA_VALIDACION_HUMANA_JS.md` con enlaces directos, pasos y criterios sin marcar casillas no ejecutadas por el propietario. [Evidencia](AUDITORIAS.md#js-definitivo-homologacion-20261210).
+
 ## 2026-12-10 · JS-CIERRE-INTEGRAL-V10 — Conciliación documental, 16 proyectos verificados y cierre técnico
 
 Sobre `21e5d4dad1b8709d45bf25285eb05b94958f5c17` (`Pages #796` `success`):

@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## HOMOLOGACIÓN VISUAL Y CIERRE DEFINITIVO DE JAVASCRIPT (2026-12-10)
+
+- [x] **Fase 1:** Homologar botón superior `🏠 Curso` (`<span class="btn-text">Curso</span>`) en las `57/57` presentaciones JS con HTML y CSS, conservando las correcciones de `f2205e71`, `b5cee916` y `3d478c85`.
+- [x] **Fase 2:** Verificar ejecución sin red de `56` actividades (`0` errores), actualizar `51` indicadores `"offline": true` en `catalog.json` (manteniendo `5` en `false`) y ampliar `scripts/js-browser-cases.cjs` con `6` laboratorios y `3` evaluaciones.
+- [x] **Fase 3:** Ejecutar validadores estáticos, `88/88` pruebas unitarias y `browser-smoke.cjs` (`--js`, `--compatibility`, `--css`, `--git`).
+- [x] **Fase 4:** Preparar `Documentacion/Gestion/ACTA_VALIDACION_HUMANA_JS.md`.
+- [ ] **Pendiente humano:** Publicar en `origin/main` (si aplica bloqueo TLS local), confirmar CI/Pages y completar el acta de validación humana.
+
 ## CIERRE INTEGRAL DE JAVASCRIPT V1.0 (2026-12-10)
 
 - [x] **Fase 1:** Actualizar `MATRIZ_PEDAGOGICA_JS.md` con rutas reales y estados (histórico/corregido/pendiente); corregir asociación `14. Mostrar Datos Web` → `25. Location` (`catalog.json`, `courses.js`, matriz).
