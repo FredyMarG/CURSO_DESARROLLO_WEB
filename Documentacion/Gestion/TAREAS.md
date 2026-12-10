@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE INTEGRAL DE JAVASCRIPT V1.0 (2026-12-10)
+
+- [x] **Fase 1:** Actualizar `MATRIZ_PEDAGOGICA_JS.md` con rutas reales y estados (histórico/corregido/pendiente); corregir asociación `14. Mostrar Datos Web` → `25. Location` (`catalog.json`, `courses.js`, matriz).
+- [x] **Fases 2–3:** Verificar `57` módulos, `70` guías, `31` ejercicios, `6` laboratorios, `3` evaluaciones y ampliar `scripts/js-browser-cases.cjs` a los `16/16` proyectos (añadiendo los `5` restantes).
+- [x] **Fase 4:** Corregir desbordamiento a `320 px` en `Mini Ecommerce` (`academy.css`) y validar `8` resoluciones, **zoom 200 %** y foco por teclado en Chrome.
+- [x] **Fase 5:** Ejecutar validadores estáticos, `88/88` pruebas unitarias y `browser-smoke.cjs` (`--js`, `--compatibility`).
+- [ ] **Pendientes humanos / publicación:** Publicar en `origin/main` (bloqueo local TLS), confirmar CI/Pages y aceptación humana (incluyendo Narrador de Windows).
+
 ## CIERRE DE AUDITORÍA 40C972DF — JAVASCRIPT (2026-12-10)
 
 - [x] **Prioridad 1:** Corregir Ejercicio `03 Asistencia` (`10 %` en `30` días = `3` faltas máx.), `02 Fiesta y Entrada` (todas las ramas tras primer pase gratis), `14 Mostrar Datos Web` (`window.location`), `17 Promedio de Notas` (`3` notas), contrastar los `31` ejercicios y añadir pruebas de regresión en `scripts/academy.test.cjs` (`788ac962`).

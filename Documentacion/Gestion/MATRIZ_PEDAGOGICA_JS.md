@@ -83,7 +83,7 @@ La vinculación es una propuesta de preparación mínima basada en los títulos 
 | Ejercicio | Fundamentos | 11. Ordenar Tareas | 11 |
 | Ejercicio | Fundamentos | 12. La Llave Correcta | 18 |
 | Ejercicio | Intermedio | 13. Comprar Computador | 28 |
-| Ejercicio | Intermedio | 14. Mostrar Datos Web | 18 |
+| Ejercicio | Intermedio | 14. Mostrar Datos Web | 25 |
 | Ejercicio | Intermedio | 15. Materia Pendiente | 22 |
 | Ejercicio | Intermedio | 16. Recuperacion de Materia por Docente | 22 |
 | Ejercicio | Intermedio | 17. Promedio de Notas Corrección | 09 |
@@ -129,9 +129,9 @@ La vinculación es una propuesta de preparación mínima basada en los títulos 
 
 ## Conciliación de rutas físicas y curriculares
 
-Inventario de discrepancias y destino propuesto, sin mover archivos. Antes de migrar, verificar enlaces relativos, referencias en HTML/JS/Markdown, catálogo, registro, rutas de compatibilidad y persistencia. Los nombres de apuntes deben seguir siendo únicos para docs-data.js.
+Migración ejecutada en `8841153e` conservando `progressKey` históricos, enlaces relativos, `JAVASCRIPT/index.html`, `courses.js`, `catalog.json`, mapeo en `check-template-contract.cjs` y vistas de compatibilidad con `legacy-route.js` en las nueve ubicaciones anteriores. `JAVASCRIPT/Documentacion/docs-data.js` se regeneró con las `70` guías `.md`.
 
-| Módulo | Ruta actual | Destino propuesto |
+| Módulo | Ruta histórica (con enlace `legacy-route.js`) | Ruta canónica vigente |
 |---|---|---|
 | 05 | `JAVASCRIPT/Avanzado/01. Modo Estricto/index.html` | `JAVASCRIPT/Fundamentos/01. Modo Estricto/index.html` |
 | 07 | `JAVASCRIPT/Intermedio/07. Switch/index.html` | `JAVASCRIPT/Fundamentos/07. Switch/index.html` |
@@ -143,9 +143,9 @@ Inventario de discrepancias y destino propuesto, sin mover archivos. Antes de mi
 | 27 | `JAVASCRIPT/Avanzado/07. Objeto Screen/index.html` | `JAVASCRIPT/Intermedio/07. Objeto Screen/index.html` |
 | 28 | `JAVASCRIPT/Avanzado/08. Navigator/index.html` | `JAVASCRIPT/Intermedio/08. Navigator/index.html` |
 
-### Apuntes
+### Apuntes trasladados
 
-| Módulo | Ruta actual | Destino propuesto |
+| Módulo | Ruta histórica | Ruta canónica vigente |
 |---|---|---|
 | 05 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/MODO ESTRICTO.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/MODO ESTRICTO.md` |
 | 07 | `JAVASCRIPT/Documentacion/apuntes/Intermedio/SWITCH.md` | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md` |
@@ -164,9 +164,14 @@ Inventario de discrepancias y destino propuesto, sin mover archivos. Antes de mi
 | 28 | `JAVASCRIPT/Documentacion/apuntes/Avanzado/OBJETO NAVIGATOR.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO NAVIGATOR.md` |
 | 31 | `JAVASCRIPT/Documentacion/apuntes/TEMPORIZADORES.md` | `JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md` |
 
-## Hallazgos de cobertura
+## Estado de hallazgos (Histórico vs Corregido vs Pendiente)
 
-- 57 módulos (18/22/17), 70 apuntes asociados, 31 ejercicios, 6 laboratorios, 16 proyectos y 3 evaluaciones. La asociación no acredita suficiencia pedagógica.
-- Prioridad Fundamentos: modo estricto exige distinguir contenido básico de funciones/objetos avanzados; funciones flecha introduce this antes de POO; concatenación introduce XSS/DOM antes de su módulo. Guiar o diferir ejemplos avanzados sin eliminar material.
-- Auditoría preliminar: 2 334 candidatos de comentarios en 102 de 133 JS de código; docs-data.js es generado y se verifica aparte. Los 18 CSS locales no aparecen enlazados desde sus páginas hermanas, pendiente rastreo transversal antes de eliminar.
-- No declarar módulos completos hasta comprobar documentación, presentación, código, práctica, solución, evaluación, proyecto aplicable y pruebas conforme a V1.0.
+- **Inventario verificado:** `57` módulos (`18` Fundamentos, `22` Intermedio, `17` Avanzado), `70` apuntes asociados en `docs-data.js`, `31` ejercicios (`4` niveles `<details>` individualizados), `6` laboratorios (`4` niveles `<details>`), `16` proyectos (`rubrica.json` + `documentacion/`) y `3` evaluaciones (`18` + `22` + `17` = `57` preguntas).
+- **Corregido:**
+  - Reorganización física de los `9` módulos y `16` apuntes manteniendo `progressKey` y rutas `legacy-route.js` (`8841153e`).
+  - Retirados los `18` CSS locales sin dependencias activas (`8841153e`).
+  - Documentados los `133` archivos `.js` propios con equivalencia de tokens JS, sincronizados `6` conteos de diapositivas (`13`) y eliminados `37` comentarios obsoletos de audio (`fe9f4e29`, `40c972df`, `fbe72a7b`).
+  - Añadidas notas de alcance progresivo en `01. Modo Estricto`, `03. Funciones Flecha` y `03. Concatenacion` (`ee8a24e5`).
+  - Corregida la lógica y pistas de los ejercicios `02 Fiesta y Entrada`, `03 Asistencia` (`10 %` = `3` faltas máx. en `30` días), `14 Mostrar Datos Web` (vinculado a M25 `Location`) y `17 Promedio de Notas` (`3` notas), con pruebas de regresión en `scripts/academy.test.cjs` (`788ac962`).
+  - Enriquecidas las `5` guías breves y regenerado `docs-data.js` (`40c972df`).
+- **Pendiente exclusivamente humano:** Aceptación visual final, verificación con Narrador de Windows y confirmación manual por el propietario en GitHub Pages.

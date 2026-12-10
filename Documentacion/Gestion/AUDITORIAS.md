@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-CIERRE-INTEGRAL-V10-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `21e5d4dad1b8709d45bf25285eb05b94958f5c17`.
+
+- **Fase 1 (Conciliación):** Corregida la asociación curricular de `14. Mostrar Datos Web` (`js-doc-18` → `js-doc-25` / `Location`) en `catalog.json`, `courses.js` y `MATRIZ_PEDAGOGICA_JS.md`; conciliados `57` módulos, `70` guías, `31` ejercicios, `6` laboratorios, `16` proyectos y `3` evaluaciones con sus rutas canónicas y enlaces de compatibilidad `legacy-route.js`.
+- **Fases 2–4 (16/16 proyectos y 320 px):** Incorporados `Buscador de Peliculas`, `Finanzas APP`, `Mini Ecommerce`, `Quiz Tecnico` y `Tablero Kanban` a `scripts/js-browser-cases.cjs` (completando `16/16` proyectos en `8` resoluciones). Detectado y corregido desbordamiento real a `320 px` en `Mini Ecommerce` dentro de `RESOURCES COURSE/css/academy.css`. Verificados por CDP `6` vistas representativas JS en `8` anchos (`320`–`1920` px) y **zoom real 200 %** (`0` fallos).
+- **Fase 5 (Pruebas ejecutadas):** `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs`, `check-template-contract.cjs`, `88/88` pruebas unitarias Node, `browser-smoke.cjs --js` y `--compatibility` (`107` OK, `0` fallos).
+- **Pendientes exclusivamente humanos:** Aceptación visual final, Narrador de Windows y verificación manual en GitHub Pages tras el push.
+
 ## JS-AUDITORIA-40C972DF-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

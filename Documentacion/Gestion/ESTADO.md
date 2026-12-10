@@ -1,5 +1,12 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS-CIERRE-INTEGRAL-V10 — Conciliación documental, 16 proyectos verificados y cierre técnico
+
+Sobre `21e5d4dad1b8709d45bf25285eb05b94958f5c17` (`Pages #796` `success`):
+- **Fase 1 (Conciliación documental):** Actualizada `Documentacion/Gestion/MATRIZ_PEDAGOGICA_JS.md` con las rutas reales vigentes (`8841153e`), diferenciando hallazgos históricos, corregidos y pendientes humanos; corregida la asociación de `14. Mostrar Datos Web` hacia `M25 · Location` (`js-doc-25`) en `MATRIZ_PEDAGOGICA_JS.md`, `RESOURCES COURSE/config/catalog.json` y `RESOURCES COURSE/config/courses.js`.
+- **Fases 2–4 (Cobertura, 16 proyectos y accesibilidad):** Ampliado `scripts/js-browser-cases.cjs` para validar funcionalmente y en las `8` resoluciones (`320`–`1920` px) los **16/16 proyectos** de JavaScript (incluyendo los `5` que faltaban: `Buscador de Peliculas`, `Finanzas APP`, `Mini Ecommerce`, `Quiz Tecnico` y `Tablero Kanban`). Al probar `Mini Ecommerce` a `320 px` se detectó y corrigió un desbordamiento horizontal real en `RESOURCES COURSE/css/academy.css` (`.shop-layout > *`, `.shop-input`, `.catalog-grid` con `minmax(min(220px, 100%), 1fr)` y `.coupon-row` con `flex-wrap: wrap`). Verificados por CDP `8` anchos, **zoom real 200 %** (`pageScaleFactor: 2`), `Tab`/foco (`outline: solid 2px`) y tema amarillo JS.
+- **Fase 5 (Validación técnica):** Aprobados validadores estáticos, `88/88` pruebas unitarias Node, `browser-smoke.cjs --js` (`16/16` proyectos, `57/57` módulos) y `--compatibility` (`107/107`). Pendiente publicación remota en `main`, CI/Pages del SHA final y aceptación humana (Narrador de Windows). [Evidencia](AUDITORIAS.md#js-cierre-integral-v10-20261210).
+
 ## 2026-12-10 · JS-AUDITORIA-40C972DF — Correcciones funcionales (02, 03, 14, 17), pruebas y comentarios JS
 
 Sobre `40c972dfdd61994369fdd80f026947d2c30a96cb`, se resuelven los hallazgos demostrados de la auditoría independiente en dos commits separados (funcional y documental):
