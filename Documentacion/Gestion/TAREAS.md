@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## REFINAMIENTO CONTEXTUAL DE ACADEMY.CSS (2026-12-10)
+
+- [x] Recuperar `13a6dca3` y revisar las `30 903` líneas de `RESOURCES COURSE/css/academy.css`.
+- [x] Corregir `1 692` comentarios contextuales (cubriendo las `541` coincidencias candidatas de anchos, alturas, fondos/colores, padding, display, posicionamiento, variables y márgenes) y `46` contradicciones `none`/`0` (`border: none`, `box-shadow: none`, `outline: none`, `text-decoration: none`).
+- [x] Comprobar equivalencia sintáctica (`146 530` tokens idénticos), validadores estáticos, `87` pruebas unitarias y `browser-smoke --css`.
+
 ## CIERRE DEFINITIVO DE LA PLANTILLA CSS GLOBAL (2026-12-10)
 
 - [x] Integrar `d08524dd` (`origin/main`) y auditar la totalidad de `RESOURCES COURSE/css/academy.css` (`30 903` líneas, `14 771` declaraciones).

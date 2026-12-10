@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-PLANTILLA-CONTEXTO — Corrección de 1 692 comentarios contextuales y contradicciones
+
+Base remota integrada: `13a6dca3b05a89ec21d416cc7d563c05d9eb53a3` (`00d4158e` + `13a6dca3`). Atendidos íntegramente los `541` candidatos de auditoría (`164` anchos, `92` alturas, `185` fondos/colores, `27` padding, `23` display, `18` posicionamiento, `18` variables CSS y `14` márgenes) y `46` explicaciones contradictorias o ambiguas en declaraciones `none`/`0` (`border: none`, `box-shadow: none`, `outline: none`, `text-decoration: none`), corrigiendo `1 692` comentarios en `RESOURCES COURSE/css/academy.css` con contexto real de selector y componente. Equivalencia sintáctica y funcional verificada frente a `13a6dca3` y `3ca26102` (`146 530` tokens CSS idénticos). [Evidencia](AUDITORIAS.md#css-plantilla-contexto-20261210).
+
 ## 2026-12-10 · CSS-PLANTILLA-GLOBAL-CIERRE — Precisión pedagógica, equivalencia y validación 200 %
 
 Base remota integrada: `d08524dd98ead7552d1b7461287841ee77000ad7` (`Pages #783` `success`, `CI #1056` en curso al recuperar). Cerrada integralmente la plantilla global `RESOURCES COURSE/css/academy.css`:

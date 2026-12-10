@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-PLANTILLA-CONTEXTO-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `13a6dca3b05a89ec21d416cc7d563c05d9eb53a3`.
+
+- **Corrección contextual en `RESOURCES COURSE/css/academy.css`:** Revisadas las `30 903` líneas y corregidos `1 692` comentarios en contexto de componente y selector (incluyendo las `541` coincidencias candidatas en anchos, alturas, fondos/colores, padding, display, posicionamiento, variables CSS y márgenes, más `46` contradicciones de `border: none`, `box-shadow: none`, `outline: none` y `text-decoration: none`), dejando `0` candidatos pendientes y `0` contradicciones `none`/`0`.
+- **Equivalencia sintáctica:** Tokenizador CSS preservando combinadores y espacios significativos confirma `146 530` tokens antes y después (`exactTokenMatch: true` frente a `13a6dca3`).
+- **Validaciones ejecutadas:** `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs`, `check-template-contract.cjs`, `87/87` pruebas unitarias Node y `browser-smoke.cjs --css` tras la edición final.
+
 ## CSS-PLANTILLA-GLOBAL-CIERRE-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
