@@ -147,8 +147,12 @@ h1{
     border-radius: 0; /* Estado inicial de esquinas rectas. */
     /* Transiciones suaves para múltiples propiedades al interactuar. */
     transition: background-color 0.24s, border-radius 0.2s, outline 0.2s, outline-offset 0.2s;
-    outline: 0; /* Oculta el outline predeterminado. */
-    outline-offset: 0; /* Reset del offset del contorno. */
+}
+
+/* Estado accesible :focus-visible: garantiza indicador claro al navegar con teclado. */
+.nav__link:focus-visible{
+    outline: 2px solid #075985; /* Anillo de foco visible de alto contraste. */
+    outline-offset: 2px; /* Separa el indicador del borde del enlace. */
 }
 
 
@@ -177,7 +181,12 @@ h1{
 /* Estado o pseudo-clase .link--login:hover: estilo cuando el usuario interactúa. */
 .link--login:hover{
     background-color: #d60; /* Oscurece el botón al pasar el mouse. */
-    outline: none; /* Elimina el contorno para un estilo más limpio. */
+}
+
+/* Estado accesible :focus-visible para el botón de acceso. */
+.link--login:focus-visible{
+    outline: 3px solid #0f172a; /* Mantiene foco visible al tabular por teclado. */
+    outline-offset: 3px; /* Separa el anillo del fondo naranja. */
 }
 
 

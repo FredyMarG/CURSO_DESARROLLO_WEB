@@ -42,7 +42,7 @@ test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un
         const weight = block.match(/font-weight:\s*([^;]+);/)?.[1].trim();
         return family + ':' + weight; // Identifica cada cara por familia y peso.
     });
-    assert.deepEqual(faces.sort(), ['Montserrat:100','Montserrat:400','Montserrat:700','Outfit:300 800'].sort()); // Impide familias o pesos duplicados o no aprobados.
+    assert.deepEqual(faces.sort(), ['Montserrat:200','Montserrat:400','Montserrat:800','Outfit:300 800'].sort()); // Impide familias o pesos duplicados o no aprobados.
     assert.equal((css.match(/font-family:\s*["']Outfit["']\s*;/g) || []).length >= 1, true);
     assert.doesNotMatch(css, /["'](?:Academia Outfit|Outfit Git|Outfit HC)["']/); // Detecta alias tipográficos retirados.
     assert.equal(fs.existsSync(path.join(root, 'RESOURCES COURSE/assets/fonts/OFL-Outfit.txt')), true);

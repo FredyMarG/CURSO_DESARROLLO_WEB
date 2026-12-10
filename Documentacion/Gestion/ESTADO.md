@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · DOC-CODIGO-INTEGRAL — Comentación completa y correcciones técnicas (Sección 10)
+
+Integrado `fccd79f6566db3a9c1858ee6a8b4da39204c6382` (`Pages #776` `success`). Completada la auditoría integral de documentación y comentarios del código (`29` CSS educativos, `1` CSS global, `25` JS Git, `2` JS HTML, `3` JS CSS, `11` JS compartidos, `317` HTML y `116` Markdown) y aplicadas tres correcciones técnicas funcionales demostradas: (1) `CSS/Laboratorios/actividad.js` — cálculo completo de Box Model (`2×padding`, validación numérica, ancho declarado/contenido/exterior), analizador real de especificidad con soporte para `:where()`, `:is()`, `:not()`, `:has()`, combinadores, `::pseudoelementos` y listas, y resumen Flexbox sin presuponer ejes fijos; (2) `RESOURCES COURSE/css/academy.css` — corregidos pesos `@font-face` de `Montserrat-ExtraBold.ttf` (`700 → 800`) y `Montserrat-ExtraLight.ttf` (`100 → 200`); (3) `CSS/Intermedio/06. Flexbox/07. Layout/style.css` — añadidos indicadores `:focus-visible` accesibles en `.nav__link` y `.link--login`. Se conserva el cierre administrativo y aceptación humana previa de CSS. [Evidencia](AUDITORIAS.md#doc-codigo-integral-20261210).
+
 ## CSS — Aceptación humana y cierre del propietario (2026-12-10)
 
 Base validada: `b1c94e5c5309de5678bd9b7f5162e9289f8f2945`. CI y Pages aprobados (runs 48569379234 y 48569379089). El propietario confirma pull, funcionamiento visual, Narrador de Windows, lectura, controles y navegación por teclado sin observaciones. Evidencia humana declarada por el propietario, no ejecutada por la IA. Se registra aceptación y cierre administrativo de CSS bajo V1.0; mantenimiento por regresiones demostradas. La CI global no incluye recorrido específico CSS en Chrome; la evidencia específica anterior no se atribuye a este SHA. Este commit documental requiere su propia CI. No se certifica dominio del estudiante.

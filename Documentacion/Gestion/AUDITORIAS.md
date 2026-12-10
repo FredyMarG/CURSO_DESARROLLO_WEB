@@ -1,5 +1,16 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## DOC-CODIGO-INTEGRAL-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `fccd79f6566db3a9c1858ee6a8b4da39204c6382` (`Pages #776` `success`).
+
+- **Correcciones funcionales (separadas de cambios documentales):**
+  1. `CSS/Laboratorios/actividad.js`: corregida calculadora de Box Model (`width + 2×padding`, validación de entradas negativas/NaN y desglose de ancho declarado, contenido y exterior); sustituido el cálculo regex simplificado de especificidad por un analizador estructural con soporte de listas `,`, combinadores, `*`, `::pseudoelementos`, `:where()`, `:is()`, `:not()`, `:has()` y rechazo de sintaxis inválida; corregido el resumen de Flexbox para no presuponer eje principal siempre horizontal.
+  2. `RESOURCES COURSE/css/academy.css` (líneas 18088–18099): corregidos pesos `@font-face` de `Montserrat-ExtraBold.ttf` (`700 → 800`) y `Montserrat-ExtraLight.ttf` (`100 → 200`).
+  3. `CSS/Intermedio/06. Flexbox/07. Layout/style.css` (líneas 150–183): retirado `outline: 0`/`outline: none` sin reemplazo accesible y añadidos estados `:focus-visible` de alto contraste en `.nav__link` y `.link--login`.
+- **Auditoría documental y comentarios:** Verificadas `29/29` hojas CSS educativas (`>= 90 %` declaraciones comentadas), `academy.css`, `25` JS Git, `2` JS HTML, `3` JS CSS, `11` JS compartidos, `317` HTML y `116` Markdown.
+
 ## CSS — Aceptación humana y cierre del propietario (2026-12-10)
 
 Base validada: `b1c94e5c5309de5678bd9b7f5162e9289f8f2945`. CI y Pages aprobados (runs 48569379234 y 48569379089). El propietario confirma pull, funcionamiento visual, Narrador de Windows, lectura, controles y navegación por teclado sin observaciones. Evidencia humana declarada por el propietario, no ejecutada por la IA. Se registra aceptación y cierre administrativo de CSS bajo V1.0; mantenimiento por regresiones demostradas. La CI global no incluye recorrido específico CSS en Chrome; la evidencia específica anterior no se atribuye a este SHA. Este commit documental requiere su propia CI. No se certifica dominio del estudiante.

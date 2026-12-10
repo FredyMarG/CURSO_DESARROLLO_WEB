@@ -18088,13 +18088,13 @@ main[data-css-project="sidebar-menu"] {
 @font-face {
     font-family: "Montserrat"; /* Fuente educativa compartida por ambos portafolios. */
     src: url("../../CSS/Proyectos/WEB%20PAGE/fonts/Montserrat-ExtraBold.ttf") format("truetype"); /* Reutiliza el archivo versionado idéntico. */
-    font-weight: 700; /* Peso de la variante. */
+    font-weight: 800; /* Peso real ExtraBold (800) acorde al archivo tipográfico. */
     font-display: swap; /* Mantiene texto visible durante la carga. */
 }
 @font-face {
     font-family: "Montserrat"; /* Fuente educativa compartida por ambos portafolios. */
     src: url("../../CSS/Proyectos/WEB%20PAGE/fonts/Montserrat-ExtraLight.ttf") format("truetype"); /* Reutiliza el archivo versionado idéntico. */
-    font-weight: 100; /* Peso de la variante. */
+    font-weight: 200; /* Peso real ExtraLight (200) acorde al archivo tipográfico. */
     font-display: swap; /* Mantiene texto visible durante la carga. */
 }
 

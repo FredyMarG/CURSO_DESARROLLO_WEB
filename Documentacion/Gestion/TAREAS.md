@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## DOCUMENTACIÓN Y COMENTACIÓN INTEGRAL DEL CÓDIGO (2026-12-10)
+
+- [x] Integrar `fccd79f6` (`origin/main`) y verificar inventario real (`29` CSS educativo, `1` CSS global, `25` JS Git, `2` JS HTML, `3` JS CSS, `11` JS compartido, `317` HTML, `116` Markdown).
+- [x] Corregir calculadoras Box Model, Especificidad y ejes Flexbox + añadir JSDoc y comentarios en `CSS/Laboratorios/actividad.js`.
+- [x] Corregir pesos reales `@font-face` (`800` y `200`) en `RESOURCES COURSE/css/academy.css`.
+- [x] Añadir `:focus-visible` accesible en `CSS/Intermedio/06. Flexbox/07. Layout/style.css`.
+
 ## CSS — Aceptación humana y cierre del propietario (2026-12-10)
 
 Base validada: `b1c94e5c5309de5678bd9b7f5162e9289f8f2945`. CI y Pages aprobados (runs 48569379234 y 48569379089). El propietario confirma pull, funcionamiento visual, Narrador de Windows, lectura, controles y navegación por teclado sin observaciones. Evidencia humana declarada por el propietario, no ejecutada por la IA. Se registra aceptación y cierre administrativo de CSS bajo V1.0; mantenimiento por regresiones demostradas. La CI global no incluye recorrido específico CSS en Chrome; la evidencia específica anterior no se atribuye a este SHA. Este commit documental requiere su propia CI. No se certifica dominio del estudiante.
