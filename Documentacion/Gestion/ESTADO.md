@@ -1,5 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS-CONSOLIDACION-INTEGRAL — Reorganización curricular, limpieza CSS, documentación JS y ayudas V1.0
+
+Base remota integrada: `7e46a9704e7ae9f38872f5abb8ecdc189694b86e`. Ejecutadas las Fases 1–5 de consolidación del curso JavaScript:
+- **Fase 1 (Organización curricular):** Reubicados los `9` módulos (`05`, `07`, `08`, `13`, `17`, `20`, `21`, `27`, `28`) y `16` guías `.md` a sus niveles curriculares (`Fundamentos` / `Intermedio`), conservando `progressKey` históricos, creando `9` rutas de compatibilidad con `legacy-route.js`, actualizando `courses.js`, `catalog.json`, `JAVASCRIPT/index.html` y `scripts/check-template-contract.cjs`, y regenerando `JAVASCRIPT/Documentacion/docs-data.js` (`70` guías `.md`). (`8841153e`)
+- **Fase 2 (Limpieza de arquitectura):** Retirados los `18` archivos `style.css` históricos sin dependencias activas, actualizando las menciones en `5` guías de construcción de proyectos y conservando `academy.css` y el tema amarillo JS. (`8841153e`)
+- **Fase 3 (Documentación de código JS):** Auditados los `133` archivos `.js` propios (verificando `docs-data.js` por separado como archivo generado); añadidos `1 810` comentarios en `68` archivos manteniendo 100 % de equivalencia de tokens JS. (`fe9f4e29`)
+- **Fase 4 (Consolidación pedagógica):** Incorporadas ayudas progresivas de `4` niveles (`<details>`) en los `31` ejercicios y en los `5` laboratorios que solo tenían `1` nivel (`Lab 02`–`Lab 06`), completando `6/6` laboratorios y `31/31` ejercicios; añadidas notas de alcance progresivo en `01. Modo Estricto`, `03. Funciones Flecha` y `03. Concatenacion`. (`ee8a24e5`)
+- **Fase 5 (Validación):** Aprobadas `87/87` pruebas unitarias Node, `browser-smoke.cjs --js` (`106` OK, `0` fallos) y `--compatibility` (`107` OK, `0` fallos), y validadores estáticos. Pendiente push remoto/CI y validación humana aplicable. [Evidencia](AUDITORIAS.md#js-consolidacion-integral-20261210).
+
 ## 2026-12-10 · JS — Matriz pedagógica e incorporación al catálogo
 
 Base `1c9716876bf4a53e3ebccdeae56c6f04b222fd6e`. Inventario de 57 módulos, 70 apuntes y 56 actividades evaluables/prácticas (31 ejercicios, 6 laboratorios, 16 proyectos, 3 evaluaciones). Matriz inicial y 126 registros del catálogo incorporados; rutas y grafo comprobados estáticamente. Migraciones físicas, referencias a CSS histórico, precisión pedagógica y validaciones CI/Pages pendientes. [Matriz](MATRIZ_PEDAGOGICA_JS.md) · [Auditoría](AUDITORIAS.md#js-inventario-matriz-catalogo-20261210).

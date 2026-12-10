@@ -1,14 +1,23 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CONSOLIDACIÓN INTEGRAL DE JAVASCRIPT (2026-12-10)
+
+- [x] **Fase 1:** Reorganizar `9` módulos y `16` guías `.md` por nivel (`18` Fundamentos, `22` Intermedio, `17` Avanzado), conservar `progressKey` históricos, crear `9` rutas de compatibilidad `legacy-route.js`, actualizar `courses.js`, `catalog.json`, `JAVASCRIPT/index.html` y regenerar `docs-data.js` (`70` guías). (`8841153e`)
+- [x] **Fase 2:** Auditar y retirar los `18` `style.css` históricos sin dependencias activas, conservando `academy.css` y el tema amarillo JS. (`8841153e`)
+- [x] **Fase 3:** Documentar `68` de `133` archivos `.js` propios (`1 810` comentarios con equivalencia de tokens JS) verificando `docs-data.js` por separado. (`fe9f4e29`)
+- [x] **Fase 4:** Completar ayudas progresivas de `4` niveles en `31/31` ejercicios y `6/6` laboratorios, más notas de alcance progresivo en `01. Modo Estricto`, `03. Funciones Flecha` y `03. Concatenacion`. (`ee8a24e5`)
+- [x] **Fase 5:** Ejecutar validadores estáticos, `87/87` pruebas unitarias y recorridos Chrome `--js` y `--compatibility` (`0` fallos).
+- [ ] **Pendiente externo:** Publicar commits en `origin/main` (bloqueo local TLS), confirmar CI/Pages y validación humana aplicable.
+
 ## JAVASCRIPT — INVENTARIO Y MATRIZ INICIAL (2026-12-10)
 
 - [x] Inventariar 57 módulos y asociar las 70 guías.
 - [x] Crear matriz pedagógica inicial con competencias y evidencias propuestas.
 - [x] Incorporar 126 recursos JS al catálogo y comprobar rutas, unicidad y grafo.
 - [x] Identificar nueve módulos y 16 apuntes con discrepancias de ubicación y documentar destinos.
-- [ ] Verificar prerrequisitos/actividad, contenido offline generado, y migrar rutas con compatibilidad.
-- [ ] Verificar dependencias de 18 CSS históricos antes de retirar.
-- [ ] Auditar y corregir comentarios de JS por módulo; 2 334 candidatos iniciales.
+- [x] Verificar prerrequisitos/actividad, contenido offline generado, y migrar rutas con compatibilidad.
+- [x] Verificar dependencias de 18 CSS históricos antes de retirar.
+- [x] Auditar y corregir comentarios de JS por módulo (`1 810` comentarios en `68/133` archivos, equivalencia verificada).
 - [ ] Confirmar CI/Pages y aceptación humana aplicable.
 
 ## ESTADO INMEDIATO DE FLECHA DEL PORTAL (2026-12-10)

@@ -1,5 +1,16 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-CONSOLIDACION-INTEGRAL-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `7e46a9704e7ae9f38872f5abb8ecdc189694b86e`.
+
+- **Fase 1 (Reorganización curricular):** Trasladados `9` módulos (`05. Modo estricto`, `07. Switch`, `08. Operador ternario`, `13. Funciones flecha`, `17. Herramientas DevTools`, `20. Prototipos`, `21. Objeto Date`, `27. Objeto Screen`, `28. Navigator`) y `16` guías `.md` a `Fundamentos/` e `Intermedio/`. Preservados los `progressKey` históricos; creadas `9` vistas de compatibilidad con `legacy-route.js`; actualizados `courses.js`, `catalog.json`, `JAVASCRIPT/index.html` y `scripts/check-template-contract.cjs` (manteniendo `BASE`); regenerado `JAVASCRIPT/Documentacion/docs-data.js` (`70` guías `.md`).
+- **Fase 2 (Limpieza CSS):** Eliminados `18` `style.css` locales sin consumidores activos (`9` en ejercicios avanzados, `4` en Ajax/Axios y `5` en proyectos), actualizando `5` guías `01-guia-construccion.md` de proyectos.
+- **Fase 3 (Documentación JS):** Revisados los `133` archivos `.js` propios de `JAVASCRIPT/` (excluyendo `docs-data.js` generado); añadidos `1 810` comentarios en `68` archivos con verificación previa de equivalencia de tokens JS.
+- **Fase 4 (Consolidación pedagógica):** Añadidos paneles de `4` niveles de ayuda (`<details>`) en los `31` ejercicios y completados a `4` niveles los `5` laboratorios pendientes (`Lab 02`–`Lab 06`); añadidas notas de alcance progresivo en `01. Modo Estricto`, `03. Funciones Flecha` y `03. Concatenacion` según `MATRIZ_PEDAGOGICA_JS.md`.
+- **Fase 5 (Pruebas ejecutadas):** `87/87` pruebas unitarias Node aprobadas (`academy.test.cjs`, `template-contract.test.cjs`, `validators.test.cjs`, `progress.test.cjs`, `git-course.test.cjs`, `html-course.test.cjs`); `browser-smoke.cjs --js` (`0` fallos) y `--compatibility` (`107` OK, `0` fallos); validadores estáticos de enlaces, catálogo, sintaxis y contrato aprobados. Pendiente publicación en `origin/main`, CI/Pages y validación humana.
+
 ## JS-INVENTARIO-MATRIZ-CATALOGO-20261210
 
 **Roles:** IA pedagógica, auditora y ejecutora. Base: `1c9716876bf4a53e3ebccdeae56c6f04b222fd6e`.
