@@ -20,13 +20,13 @@
 /* Definición para el peso negrita (ExtraBold). */
 @font-face {
     font-family: "monserrat"; /* Se usa el mismo nombre para agrupar diferentes pesos bajo una misma familia tipográfica. */
-    src: url("fonts/Montserrat-ExtraBold.ttf") format("truetype");
-    font-weight: 700; /* Asocia este archivo al peso 'bold' (700). */
+    src: url("fonts/Montserrat-ExtraBold.ttf") format("truetype"); /* Carga el archivo local ExtraBold; no requiere conexión. */
+    font-weight: 700; /* Registra ExtraBold como 700 en esta demostración; su peso nominal habitual es 800. */
 }
 
 /* Definición para el peso muy ligero (ExtraLight). */
 @font-face {
-    font-family: monserrat;
-    src: url("fonts/Montserrat-ExtraLight.ttf") format("truetype");
-    font-weight: 100; /* Asocia este archivo al peso más fino (100). */
+    font-family: monserrat; /* Agrupa esta variante bajo el mismo nombre CSS. */
+    src: url("fonts/Montserrat-ExtraLight.ttf") format("truetype"); /* Carga la variante ligera desde la carpeta local. */
+    font-weight: 100; /* Registra ExtraLight como 100 en esta demostración; su peso nominal habitual es 200. */
 }
