@@ -477,10 +477,11 @@
     }
     /* Solución desplegable del laboratorio. */
     .lab-solution > summary:where(&, & *) {
-        display: flex; /* Alinea el indicador y el título en una fila. */
-        align-items: center; /* Centra el indicador respecto al texto. */
-        gap: .75rem; /* Deja espacio entre la flecha y el título. */
-        padding: .625rem .75rem; /* Amplía el área que activa el desplegable. */
+        display: grid; /* Da columnas separadas al indicador y al título. */
+        grid-template-columns: 1.5rem minmax(0, 1fr); /* Reserva espacio para la flecha completa en ambos estados. */
+        align-items: center; /* Mantiene la flecha centrada respecto al título. */
+        gap: .5rem; /* Separa el indicador del inicio del texto. */
+        padding: .75rem; /* Deja aire entre el indicador y los bordes del área pulsable. */
         border-radius: .5rem; /* Suaviza los bordes del estado enfocado. */
         list-style: none; /* Sustituye el marcador por el indicador personalizado. */
         cursor: pointer; /* Indica que el título es interactivo. */
@@ -488,22 +489,28 @@
     .lab-solution > summary:where(&, & *)::-webkit-details-marker {
         display: none; /* Oculta el marcador propio de WebKit. */
     }
-    .lab-solution > summary:where(&, & *)::before {
-        content: ""; /* Crea un indicador decorativo sin texto adicional. */
-        box-sizing: border-box; /* Incluye los trazos dentro del tamaño indicado. */
-        width: .625rem; /* Da al indicador una anchura legible. */
-        height: .625rem; /* Usa una altura igual para un giro simétrico. */
-        flex-shrink: 0; /* Conserva el tamaño si el título necesita varias líneas. */
-        border-right: 2px solid var(--tech-accent, currentColor); /* Dibuja un trazo con el color del curso. */
-        border-bottom: 2px solid var(--tech-accent, currentColor); /* Completa la punta del indicador. */
-        transform: rotate(-45deg); /* Apunta hacia la derecha con el panel cerrado. */
+    .lab-solution-icon:where(&, & *) {
+        justify-self: center; /* Centra la flecha dentro de su propia columna. */
+        inline-size: 1rem; /* Mantiene completo el ancho visible de la punta. */
+        block-size: 1rem; /* Reserva la misma medida vertical después de girar. */
+        background: var(--tech-accent, currentColor); /* Rellena la figura con el color del curso. */
+        clip-path: polygon(26% 8%, 72% 50%, 26% 92%, 12% 77%, 42% 50%, 12% 23%); /* Dibuja el chevrón completo dentro de su caja. */
     }
-    .lab-solution[open] > summary:where(&, & *)::before {
-        transform: rotate(45deg); /* Apunta hacia abajo al mostrar la solución. */
+    .lab-solution[open] .lab-solution-icon:where(&, & *) {
+        transform: rotate(90deg); /* Gira la figura hacia abajo sin ampliar su caja. */
     }
     .lab-solution > summary:focus-visible:where(&, & *) {
         outline: 2px solid var(--tech-accent, currentColor); /* Marca el título al recibir foco de teclado. */
-        outline-offset: 2px; /* Distingue el contorno del área pulsable. */
+        outline-offset: -2px; /* Mantiene el foco dentro del encabezado, separado del contenido desplegado. */
+    }
+    .lab-solution > p:where(&, & *) {
+        margin: .5rem .75rem .75rem 2.75rem; /* Alinea el texto con el título y lo separa de su contorno. */
+    }
+    @media (forced-colors: active) {
+        .lab-solution-icon:where(&, & *) {
+            forced-color-adjust: none; /* Conserva el relleno que dibuja el indicador. */
+            background: CanvasText; /* Usa el color de texto elegido para alto contraste. */
+        }
     }
     /* Fila de botones para cargar ejemplos predefinidos */
     .lab-presets:where(&, & *) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

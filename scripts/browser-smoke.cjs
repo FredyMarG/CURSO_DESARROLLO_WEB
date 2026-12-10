@@ -514,12 +514,30 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           check('CSS: el primer laboratorio conserva el control nativo del solucionario', !!solutionToggle);
         }
         if (solutionToggle) {
-          const closed = browser().getComputedStyle(solutionToggle, '::before').transform;
-          solutionToggle.click();
-          const opened = browser().getComputedStyle(solutionToggle, '::before').transform;
-          check('CSS: la flecha distingue los dos estados del solucionario',
-            solutionToggle.parentElement.open && closed !== 'none' && opened !== 'none' && closed !== opened);
-          solutionToggle.click();
+          const icon = solutionToggle.querySelector('.lab-solution-icon');
+          const solution = solutionToggle.parentElement;
+          for (const width of [320, 1366]) {
+            frame.style.width = width + 'px';
+            await waitFor('CSS: ancho del solucionario ' + width, () => browser().innerWidth === width);
+            const iconFits = () => {
+              const bounds = icon.getBoundingClientRect();
+              const toggleBounds = solutionToggle.getBoundingClientRect();
+              const style = browser().getComputedStyle(icon);
+              return bounds.width >= 16 && bounds.height >= 16 &&
+                bounds.left - toggleBounds.left >= 8 && bounds.top - toggleBounds.top >= 8 &&
+                toggleBounds.right - bounds.right >= 8 && toggleBounds.bottom - bounds.bottom >= 8 &&
+                style.borderTopWidth === '0px' && style.clipPath.startsWith('polygon(');
+            };
+            const fitsClosed = iconFits();
+            const closed = browser().getComputedStyle(icon).transform;
+            solutionToggle.click();
+            const opened = browser().getComputedStyle(icon).transform;
+            check('CSS: flecha íntegra y separada del contenido en ambos estados a ' + width + ' px',
+              solution.open && closed !== opened && fitsClosed && iconFits() &&
+              Number.parseFloat(browser().getComputedStyle(solution.querySelector('p')).marginTop) > 0 &&
+              solution.querySelector('p').getBoundingClientRect().top > solutionToggle.getBoundingClientRect().bottom);
+            solutionToggle.click();
+          }
         }
         for (const width of [320,375,390,768,1024,1366,1440,1920]) {
           frame.style.width=width+'px';
