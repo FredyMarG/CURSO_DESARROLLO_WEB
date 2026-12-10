@@ -28,5 +28,6 @@
       "description": "Comentarios técnicos y documentación",
       "weight": 10
     }
-  ]
+  ],
+  "minimumPassingScore": 80
 }
