@@ -3240,10 +3240,9 @@
         color: var(--cyan);
     }
 
-    /* Rotación del icono de flecha según estado expandido o contraído */
+    /* La dirección del icono debe coincidir inmediatamente con la acción accesible del botón. */
     .sidebar-toggle-icon svg:where(&, & *) {
-        /* Transición suave de giro */
-        transition: transform 0.25s ease;
+        transition: none; /* Evita estados intermedios de giro al alternar el menú o cruzar el breakpoint móvil. */
     }
 
     /* Al contraer el menú en escritorio, la cabecera centra el botón */

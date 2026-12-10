@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## PORTAL-FLECHA-ESTADO-INMEDIATO-20261210
+
+**Roles:** IA auditora, IA técnica, IA ejecutora. Base: `b510911c843e8286a194f4561f35b75ec58eafd7`.
+
+- CI [48591231297](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48591231297): fallo «Menú contraído: la flecha debe apuntar a la derecha». Frontend Ubuntu/Windows, inventario, Pages, JS (106) y compatibilidad (107) aprobados.
+- Hipótesis técnica: la transición de 250ms permite estados intermedios de la matriz de transformación y puede interferir con el recorrido de Chrome de tiempo virtual. El icono comunica una acción inmediata, por lo que se elimina exclusivamente esa transición; se conservan el SVG, la rotación final, la corrección responsive, la sincronización ARIA y todas las aserciones de navegador.
+- Pendiente confirmar nueva CI y verificación humana al 200 %. No se afirma que el diagnóstico temporal esté probado ni se atribuyen pruebas locales no ejecutadas.
+
 ## PORTAL-REGRESION-SINCRONIZACION-20261210
 
 **Roles:** IA auditora, IA técnica, IA ejecutora. Base: `b652dc51c8165fddce379b406dd550fca73a06d9`.

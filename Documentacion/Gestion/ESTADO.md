@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · PORTAL-FLECHA-ESTADO-INMEDIATO
+
+CI de `b510911` falló en la dirección de flecha contraída. Se elimina únicamente la transición de giro del icono para que represente inmediatamente la acción del botón; se preservan las pruebas y el diseño restante. CI/Pages y aceptación humana del nuevo SHA pendientes. [Auditoría](AUDITORIAS.md#portal-flecha-estado-inmediato-20261210).
+
 ## 2026-12-10 · PORTAL-REGRESION-SINCRONIZACION
 
 CI del SHA `b652dc5` falló en la preparación de la preferencia contraída de la prueba de flecha; Pages, frontend Windows/Ubuntu, inventario, recorrido JS y compatibilidad aprobaron. Se aísla la preparación mediante recarga con preferencia persistida y espera del estado real. Sin cambios al código de producción. Nueva CI y confirmación humana pendientes. Diagnóstico JS iniciado solo en lectura (57 módulos, 9 discrepancias físicas/curriculares). [Auditoría](AUDITORIAS.md#portal-regresion-sincronizacion-20261210).

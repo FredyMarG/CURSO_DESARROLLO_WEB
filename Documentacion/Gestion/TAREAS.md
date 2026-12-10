@@ -1,5 +1,10 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## ESTADO INMEDIATO DE FLECHA DEL PORTAL (2026-12-10)
+
+- [x] Recuperar el fallo de CI de `b510911` y retirar la transición del icono sin reducir pruebas.
+- [ ] Confirmar CI y Pages y repetir verificación visual al 200 %.
+
 ## CORRECCIÓN DE PREPARACIÓN DE PRUEBA RESPONSIVE (2026-12-10)
 
 - [x] Recuperar el fallo exacto de CI de `b652dc5` y ajustar la preparación de la prueba sin reducir las aserciones.
