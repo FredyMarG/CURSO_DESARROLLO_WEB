@@ -509,6 +509,18 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         check('CSS: módulo '+item.title+' usa exclusivamente la hoja global',
           doc.querySelectorAll('link[rel="stylesheet"]').length===1 &&
           doc.querySelector('link[rel="stylesheet"]').href.endsWith('/academy.css'));
+        const solutionToggle = doc.querySelector('.lab-solution > summary');
+        if (item.title.startsWith('01.')) {
+          check('CSS: el primer laboratorio conserva el control nativo del solucionario', !!solutionToggle);
+        }
+        if (solutionToggle) {
+          const closed = browser().getComputedStyle(solutionToggle, '::before').transform;
+          solutionToggle.click();
+          const opened = browser().getComputedStyle(solutionToggle, '::before').transform;
+          check('CSS: la flecha distingue los dos estados del solucionario',
+            solutionToggle.parentElement.open && closed !== 'none' && opened !== 'none' && closed !== opened);
+          solutionToggle.click();
+        }
         for (const width of [320,375,390,768,1024,1366,1440,1920]) {
           frame.style.width=width+'px';
           await waitFor('CSS módulo viewport '+width,()=>browser().innerWidth===width);

@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-UI-SOLUCION-M01
+
+Rol de IA ejecutora y técnica. El propietario pidió mejorar la flecha de «Solución y evidencia» del laboratorio de introducción. El marcador nativo era pequeño. Se añade un indicador con el color del curso, orientación derecha o abajo, área pulsable ampliada y foco visible. El estado sigue dependiendo del control nativo details/summary. Chrome verificó las dos orientaciones y la apertura del panel. El recorrido local registró 810 comprobaciones aprobadas con cero fallos, errores de navegador o recursos faltantes en el árbol que también contiene el lote de laboratorios M19–M21 en preparación.
+
 ## CSS-16-18
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Se incorporan los tres laboratorios independientes con ejemplos ejecutables, cuatro pistas y transferencia.

@@ -1,5 +1,7 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+- [x] CSS-UI-SOLUCION-M01. Mejorar la flecha de «Solución y evidencia» y comprobar en Chrome los estados del control. [Evidencia](AUDITORIAS.md#css-ui-solucion-m01).
+
 ## CSS-16-18
 
 - [x] Añadir y registrar los laboratorios de transformaciones, animaciones y efectos.

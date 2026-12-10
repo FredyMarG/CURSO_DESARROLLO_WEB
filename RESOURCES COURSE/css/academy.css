@@ -475,6 +475,36 @@
         border-radius: 16px;
         padding: 18px;
     }
+    /* Solución desplegable del laboratorio. */
+    .lab-solution > summary:where(&, & *) {
+        display: flex; /* Alinea el indicador y el título en una fila. */
+        align-items: center; /* Centra el indicador respecto al texto. */
+        gap: .75rem; /* Deja espacio entre la flecha y el título. */
+        padding: .625rem .75rem; /* Amplía el área que activa el desplegable. */
+        border-radius: .5rem; /* Suaviza los bordes del estado enfocado. */
+        list-style: none; /* Sustituye el marcador por el indicador personalizado. */
+        cursor: pointer; /* Indica que el título es interactivo. */
+    }
+    .lab-solution > summary:where(&, & *)::-webkit-details-marker {
+        display: none; /* Oculta el marcador propio de WebKit. */
+    }
+    .lab-solution > summary:where(&, & *)::before {
+        content: ""; /* Crea un indicador decorativo sin texto adicional. */
+        box-sizing: border-box; /* Incluye los trazos dentro del tamaño indicado. */
+        width: .625rem; /* Da al indicador una anchura legible. */
+        height: .625rem; /* Usa una altura igual para un giro simétrico. */
+        flex-shrink: 0; /* Conserva el tamaño si el título necesita varias líneas. */
+        border-right: 2px solid var(--tech-accent, currentColor); /* Dibuja un trazo con el color del curso. */
+        border-bottom: 2px solid var(--tech-accent, currentColor); /* Completa la punta del indicador. */
+        transform: rotate(-45deg); /* Apunta hacia la derecha con el panel cerrado. */
+    }
+    .lab-solution[open] > summary:where(&, & *)::before {
+        transform: rotate(45deg); /* Apunta hacia abajo al mostrar la solución. */
+    }
+    .lab-solution > summary:focus-visible:where(&, & *) {
+        outline: 2px solid var(--tech-accent, currentColor); /* Marca el título al recibir foco de teclado. */
+        outline-offset: 2px; /* Distingue el contorno del área pulsable. */
+    }
     /* Fila de botones para cargar ejemplos predefinidos */
     .lab-presets:where(&, & *) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     /* Botón individual de preset */
