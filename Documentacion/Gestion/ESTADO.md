@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS — Aceptación final
+
+Inventario y desarrollo registrados en el cierre anterior. Restaurado el umbral documental de 80 puntos del proyecto 14 (`b9fb4b90`); comparación de blobs sin duplicados CSS/JS exactos, conservando diez grupos de recursos gráficos y tipográficos. Pendiente validación automatizada del SHA final y aceptación humana; no se certifica dominio ni se inicia JavaScript.
+
 ## 2026-12-10 · CSS-CIERRE-FINAL-BLOQUES-1-11 — Conciliación con b35b9507 y homologación de rubrica.json
 
 Integrado `b35b95078013f6530346be4e3844d019212d1708` (`CI #1029` / `Pages #756` en `origin/main`) y verificados los bloques 1–11 del cierre definitivo de CSS: `24` guías `.md` sincronizadas con `CSS/Documentacion/docs-data.js`, `24` presentaciones (`314` secciones totales), `24` prácticas guiadas (`guidedLessons.css`), `13` ejercicios independientes (`7` Fundamentos, `3` Intermedio, `3` Avanzado, todos con `4` niveles `<details>`), `24` laboratorios independientes, `14` proyectos integradores (homologado el esquema de `CSS/Proyectos/DESIGN SYSTEM STUDIO/rubrica.json` a `projectId: "css-proyecto-14"` + `criteria` para alinear los `14/14` archivos) y `3` evaluaciones acumulativas (`18` + `14` + `20` = `52` preguntas). [Evidencia](AUDITORIAS.md#css-cierre-final-bloques-1-11-20261210).
