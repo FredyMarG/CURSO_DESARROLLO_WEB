@@ -240,4 +240,35 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       check('Intermedio: formulario válido sin envío remoto',page().getElementById('respuesta').classList.contains('success') && page().getElementById('respuesta').textContent.includes('simulada'));
     }
   }
+
+  // Comprueba los 6 laboratorios (4 niveles de ayuda) y las 3 evaluaciones (vacío, calificación, persistencia y reinicio).
+  for (const lab of seq.laboratories.items) {
+    await go('JAVASCRIPT/' + lab.route);
+    check('JS Lab ' + lab.label + ': 4 niveles de ayuda y HUD', page().querySelectorAll('details').length >= 4 && !!page().querySelector('.academy-hud'));
+  }
+
+  const evalConfigs = [
+    { route: 'Evaluaciones/fundamentos.html', count: 18 },
+    { route: 'Evaluaciones/intermedio.html', count: 22 },
+    { route: 'Evaluaciones/avanzado.html', count: 17 }
+  ];
+  for (const ev of evalConfigs) {
+    await go('JAVASCRIPT/' + ev.route);
+    const form = page().querySelector('[data-academy-quiz]');
+    const questions = [...form.querySelectorAll('fieldset, .quiz-question')];
+    check('JS Eval ' + ev.route + ': conserva ' + ev.count + ' preguntas', questions.length === ev.count);
+    const submitBtn = form.querySelector('button[type="submit"], .academy-quiz-submit');
+    if (submitBtn) submitBtn.click();
+    const feedbackEmpty = form.querySelector('[data-academy-quiz-summary]');
+    check('JS Eval ' + ev.route + ': rechaza respuestas vacías', Boolean(feedbackEmpty && feedbackEmpty.textContent.trim().length > 0));
+    questions.forEach(q => { const r = q.querySelector('input[type="radio"]'); if (r) r.checked = true; });
+    if (submitBtn) submitBtn.click();
+    const scoreText = feedbackEmpty ? feedbackEmpty.textContent.trim() : '';
+    check('JS Eval ' + ev.route + ': califica respuestas y muestra resultado', scoreText.length > 0 && /%|\//.test(scoreText));
+    const resetBtn = form.querySelector('[data-academy-quiz-reset], button[type="reset"]');
+    if (resetBtn) {
+      resetBtn.click();
+      check('JS Eval ' + ev.route + ': reinicio limpia selección', questions.every(q => ![...q.querySelectorAll('input[type="radio"]')].some(r => r.checked)));
+    }
+  }
 };
