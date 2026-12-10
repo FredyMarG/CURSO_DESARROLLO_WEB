@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-10-12
+
+- [x] Incorporar y registrar laboratorios de pseudoclases, Flexbox y Grid.
+- [x] Mantener destinos reales en la guía y las presentaciones, y comprobar ejemplos y navegación en Chrome.
+- [ ] Verificar CI y Pages del SHA publicado, además de teclado, zoom y evidencias humanas.
+
 ## CSS-07-09
 
 - [x] M07: registrar la comparación de sombra, gradiente, dimensiones y foco.

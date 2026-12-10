@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 10 · Estados de un formulario y decoración | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/10-lab-pseudoclases-y-pseudoelementos/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 10 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 10 · Estados de un formulario y decoración</h1>
+            <p class="academy-practice-description">Distingue el estado del control y el contenido generado, y conserva el foco al usar el teclado.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/10-pseudoclases-y-pseudoelementos/index.html">módulo 10</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css juntos. Ábrelos con un editor y un navegador. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre el HTML y usa Tab para llegar a la casilla. Pulsa Espacio para marcarla y comprueba el borde de foco y el peso de la etiqueta.</li>
+                    <li>Inserta una actividad al principio de la lista. Predice qué textos quedan con fondo antes de recargar.</li>
+                    <li>Desactiva la declaración content del pseudoelemento y verifica que se pierde el punto y que la instrucción permanece completa.</li>
+                    <li>Sustituye temporalmente :checked por :hover en la regla de la etiqueta. Compara el comportamiento al usar Espacio y al mover el puntero. Recupera :checked.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 10 · Estados de un formulario y decoración&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Lista de revisión&lt;/h1&gt;
+  &lt;p class="instruccion"&gt;Marca el paso cuando esté listo.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;input id="revisado" type="checkbox"&gt;
+    &lt;label for="revisado"&gt;Revisé el índice&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;ul class="pasos"&gt;
+    &lt;li&gt;Leer&lt;/li&gt;
+    &lt;li&gt;Practicar&lt;/li&gt;
+    &lt;li&gt;Comprobar&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.instruccion::before {
+    content: ""; /* Genera una caja decorativa sin duplicar el texto. */
+    display: inline-block; /* Permite definir el ancho y el alto en la misma línea. */
+    width: .5rem; /* Define el ancho del indicador. */
+    height: .5rem; /* Igual altura para dibujar un punto. */
+    margin-right: .5rem; /* Separa el punto de la instrucción. */
+    border-radius: 50%; /* Redondea toda la caja decorativa. */
+    background: #075985; /* Hace visible el punto. */
+}
+#revisado:focus-visible {
+    outline: 3px solid #075985; /* Señala dónde está el foco al usar el teclado. */
+    outline-offset: 3px; /* Separa el indicador del control. */
+}
+#revisado:checked + label {
+    font-weight: 700; /* Resalta la etiqueta del control marcado. */
+}
+.pasos li:nth-child(even) {
+    background: #e0f2fe; /* Distingue los elementos de posición par. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega archivos y capturas de la casilla enfocada, marcada y desmarcada. Identifica las posiciones pares de la lista después de insertar un elemento.</p>
+                <h3>Reto autónomo</h3>
+                <p>Añade estados a una casilla de tu portafolio y comprueba que la información de la etiqueta se conserva sin CSS.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Separa estado seleccionado, foco y posición entre hermanos.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Busca :focus-visible, :checked y ::before en el inspector; usa Tab y Espacio en la página.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Prueba los tres estados cambiando una regla cada vez. Inserta el elemento al comienzo de la lista antes de comprobar las posiciones.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El selector de hermano aplica negrita mientras la casilla está marcada. nth-child vuelve a contar desde el primer hermano y el pseudoelemento solo dibuja el punto. La casilla comunica su estado de forma nativa.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

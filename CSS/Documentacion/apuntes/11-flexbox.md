@@ -144,5 +144,9 @@ Respuesta: justify-content. justify-content distribuye el espacio libre en el ej
 ## Evidencia
 Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido perdido.
 
+## Práctica independiente
+- [Lab 11 · Reparto y salto de línea con Flexbox](../../Laboratorios/Intermedio/11-lab-flexbox/index.html)
+
 ## Referencias
+- https://www.w3.org/TR/css-flexbox-1/
 - https://developer.mozilla.org/en-US/docs/Web/CSS

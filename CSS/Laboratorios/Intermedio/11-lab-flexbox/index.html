@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 11 · Reparto y salto de línea con Flexbox | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/11-lab-flexbox/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 11 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 11 · Reparto y salto de línea con Flexbox</h1>
+            <p class="academy-practice-description">Calcula el reparto del espacio libre y comprueba cómo cambia la distribución al reducir el ancho.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/11-flexbox/index.html">módulo 11</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css juntos. Ábrelos con un editor y un navegador. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Con una ventana amplia, calcula cuánto queda después de restar las bases y los dos espacios de 12px a los 420px del contenedor.</li>
+                    <li>Verifica el ancho de las tres piezas con DevTools. Cambia flex-grow de la pieza central a 1 y vuelve a calcular el reparto.</li>
+                    <li>Reduce la ventana a 320px y confirma qué pieza pasa a la línea siguiente. Prueba nowrap y compara el encogimiento de las tres piezas.</li>
+                    <li>Restaura wrap y comprueba que el orden de las piezas se mantiene. Repite el experimento colocando una etiqueta de texto larga en la pieza central.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 11 · Reparto y salto de línea con Flexbox&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Proporciones de una fila&lt;/h1&gt;
+  &lt;div class="fila"&gt;
+    &lt;div class="pieza"&gt;Uno&lt;/div&gt;
+    &lt;div class="pieza principal"&gt;Dos&lt;/div&gt;
+    &lt;div class="pieza"&gt;Tres&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.fila {
+    display: flex; /* Distribuye los hijos en el eje principal de una fila. */
+    flex-wrap: wrap; /* Permite crear otra línea cuando no caben las bases. */
+    width: 420px; /* Fija un punto de partida para verificar el cálculo. */
+    max-width: 100%; /* Ajusta la fila cuando la ventana es más estrecha. */
+    gap: 12px; /* Reserva esta separación entre piezas adyacentes. */
+}
+.pieza {
+    flex: 1 1 100px; /* Propone una base de 100px y reparte el sobrante con factor uno. */
+    min-width: 0; /* Permite encoger la pieza si el contenido impone un mínimo superior. */
+    background: #e0f2fe; /* Hace visible el ancho de cada pieza. */
+}
+.principal {
+    flex-grow: 2; /* Recibe el doble de incremento que cada pieza lateral. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega la cuenta del espacio sobrante y una tabla con las medidas de la fila a ambos anchos, indicando qué valores de flex-wrap y flex-grow usaste.</p>
+                <h3>Reto autónomo</h3>
+                <p>Usa flex-wrap para una barra de enlaces de tu portafolio y verifica que la navegación por Tab siga el mismo orden de lectura.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Los espacios entre piezas se descuentan antes de distribuir el sobrante.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa el inspector de Flexbox y el panel Box Model para comparar los anchos.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Suma bases y separaciones, resta del ancho de la fila y reparte el resultado entre los cuatro factores de crecimiento.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Sobran 96px. Con los factores 1:2:1 se reparten 24px, 48px y 24px. Con 320px de viewport y el margen predeterminado del documento, las tres bases más los huecos no caben y la última pieza baja.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -23,7 +23,8 @@ Distingue estados, relaciones y partes de elementos; conserva accesibilidad.
 2. Copia el fragmento HTML dentro de body.
 
 ```html
-<button class="accion" type="button">Abrir detalles</button>
+<a class="accion" href="#detalle">Ir a los detalles</a>
+<p id="detalle">Puedes recorrer el índice con Tab.</p>
 ```
 
 3. Copia las reglas en la hoja externa.
@@ -31,7 +32,7 @@ Distingue estados, relaciones y partes de elementos; conserva accesibilidad.
 ```css
 .accion {
   color: #075985; /* Mantiene texto oscuro. */
-  background: #e0f2fe; /* Distingue el botón del fondo. */
+  background: #e0f2fe; /* Distingue el enlace del fondo. */
   padding: .5rem 1rem; /* Amplía la zona de interacción. */
 }
 .accion:hover {
@@ -42,7 +43,13 @@ Distingue estados, relaciones y partes de elementos; conserva accesibilidad.
   outline-offset: 3px; /* Separa el indicador del borde. */
 }
 .accion::before {
-  content: ""; /* Añade decoración sin información semántica. */
+  content: ""; /* Genera una caja decorativa. */
+  display: inline-block; /* Permite dimensionar la caja junto al texto. */
+  width: .5rem; /* Define el ancho del indicador. */
+  height: .5rem; /* Define un alto igual al ancho. */
+  margin-right: .5rem; /* Separa el indicador del texto. */
+  border-radius: 50%; /* Redondea el indicador hasta formar un círculo. */
+  background: currentColor; /* Usa el color de texto del enlace. */
 }
 ```
 
@@ -68,5 +75,8 @@ Respuesta: :focus-visible. :focus-visible selecciona un elemento enfocado cuando
 ## Evidencia
 Conserva el HTML, CSS y capturas en dos anchos de pantalla. Comprueba teclado, lectura y zoom.
 
+- [Lab 10 · Estados de un formulario y decoración](../../Laboratorios/Intermedio/10-lab-pseudoclases-y-pseudoelementos/index.html)
+
 ## Referencias
+- https://www.w3.org/TR/selectors-4/
 - https://developer.mozilla.org/en-US/docs/Web/CSS

@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS M10–M12
+
+El curso tiene 12 laboratorios independientes registrados. El recorrido de CSS en Chrome superó 737 comprobaciones. M13–M24 y la auditoría integral de proyectos y evaluaciones siguen pendientes. [Evidencia](AUDITORIAS.md#css-10-12).
+
 ## 2026-12-10 · CSS M07–M09
 
 El curso tiene 24 módulos y 9 laboratorios independientes tras registrar los laboratorios de flujo y posicionamiento como 08 y 09. El recorrido de CSS superó 710 comprobaciones en Chrome. M10–M24 y la auditoría integral de proyectos y evaluaciones siguen pendientes. [Evidencia](AUDITORIAS.md#css-07-09).

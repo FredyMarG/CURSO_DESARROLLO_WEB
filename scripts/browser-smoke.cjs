@@ -676,14 +676,14 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         await go('CSS/' + item.route);
         check('CSS: laboratorio con navegación y código ' + item.label,
           !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
-        if (!['Lab 08', 'Lab 09'].includes(item.label)) continue;
+        if (!['Lab 08', 'Lab 09', 'Lab 10', 'Lab 11', 'Lab 12'].includes(item.label)) continue;
         check('CSS: cuatro niveles de ayuda en ' + item.label,
           page().querySelectorAll('.academy-hints-list details').length === 4);
         // Ejecuta el código entregado al alumno en una vista local sin dependencias.
         const [markup, stylesheet] = [...page().querySelectorAll('pre code')].map(node => node.textContent);
         const example = page().createElement('iframe');
         example.title = 'Verificación del código del laboratorio';
-        example.width = '320';
+        example.width = ['Lab 11', 'Lab 12'].includes(item.label) ? '560' : '320';
         example.height = '450';
         example.srcdoc = markup.replace('<link rel="stylesheet" href="style.css">', '<style>' + stylesheet + '</style>');
         const loaded = new Promise(resolve => example.addEventListener('load', resolve, { once: true }));
@@ -699,7 +699,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
             label.getBoundingClientRect().width === originalWidth && panel.scrollHeight > panel.clientHeight);
           label.style.display = 'none';
           check('CSS Lab 08: display none elimina la caja', label.getBoundingClientRect().width === 0);
-        } else {
+        } else if (item.label === 'Lab 09') {
           const badge = sample.querySelector('.insignia');
           const secondCard = sample.querySelector('.segunda');
           const point = badge.getBoundingClientRect();
@@ -709,6 +709,30 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
             badge.offsetParent === sample.querySelector('.primera') && elementAbove()?.closest('.segunda') === secondCard);
           secondCard.style.marginTop = '0';
           check('CSS Lab 09: corregir el margen elimina el solapamiento', elementAbove() === badge);
+        } else if (item.label === 'Lab 10') {
+          const checkbox = sample.getElementById('revisado');
+          const label = sample.querySelector('label[for="revisado"]');
+          checkbox.click();
+          check('CSS Lab 10: el estado marcado cambia el peso de la etiqueta',
+            checkbox.checked && example.contentWindow.getComputedStyle(label).fontWeight === '700');
+          checkbox.click();
+          check('CSS Lab 10: el estado desmarcado restaura el peso de la etiqueta',
+            !checkbox.checked && example.contentWindow.getComputedStyle(label).fontWeight === '400');
+        } else if (item.label === 'Lab 11') {
+          const pieces = [...sample.querySelectorAll('.pieza')];
+          check('CSS Lab 11: Flexbox reparte las tres bases en proporción 1:2:1',
+            pieces.map(piece => piece.getBoundingClientRect().width).join(',') === '124,148,124');
+          sample.querySelector('.fila').style.width = '300px';
+          check('CSS Lab 11: la última pieza salta de línea',
+            pieces[0].offsetTop === pieces[1].offsetTop && pieces[2].offsetTop > pieces[1].offsetTop);
+        } else if (item.label === 'Lab 12') {
+          const panel = sample.querySelector('.panel');
+          const firstCard = panel.querySelector('article');
+          check('CSS Lab 12: auto-fill conserva sitio para las pistas vacías',
+            firstCard.getBoundingClientRect().width === 126);
+          panel.style.gridTemplateColumns = 'repeat(auto-fit, minmax(120px, 1fr))';
+          check('CSS Lab 12: auto-fit amplía las dos pistas ocupadas',
+            firstCard.getBoundingClientRect().width === 264);
         }
         example.remove();
       }

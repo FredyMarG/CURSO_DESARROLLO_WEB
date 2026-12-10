@@ -71,6 +71,14 @@ El bloque tiene correcciones locales. Los resultados automatizados disponibles y
 | 08 | Conceptos de tamaño intrínseco y Lab 08 con aislamientos comprobados en Chrome | Transferencia a un panel propio, prueba de teclado y zoom |
 | 09 | Lab 09 con verificación en Chrome de referencia y solapamiento entre contextos | Resolver un contexto nuevo, documentar sus niveles y verificar navegación y zoom |
 
+### Verificación inicial del bloque M10–M12 (2026-12-10)
+
+| Módulo | Evidencia incorporada | Evidencia pendiente |
+| --- | --- | --- |
+| 10 | Lab 10 para comparar foco, estado marcado, posición estructural y decoración | Recorrido por teclado y transferencia a un formulario propio |
+| 11 | Lab 11 con cálculo del espacio libre, reparto y salto de línea | Tabla de medidas y verificación del orden de foco en un portafolio |
+| 12 | Lab 12 con medición de pistas vacías y ocupadas | Captura de una fila implícita y elección del patrón en un diseño real |
+
 
 ## Contraste de Fundamentos — 2026-12-04
 

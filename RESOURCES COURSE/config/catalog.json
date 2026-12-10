@@ -3052,6 +3052,60 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-lab-m10",
+    "title": "Lab 10 · Estados de un formulario y decoración",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/10-lab-pseudoclases-y-pseudoelementos/index.html",
+    "topics": [
+      "css",
+      "pseudoclases y pseudoelementos"
+    ],
+    "prerequisites": [
+      "css-doc-10"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m11",
+    "title": "Lab 11 · Reparto y salto de línea con Flexbox",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/11-lab-flexbox/index.html",
+    "topics": [
+      "css",
+      "flexbox"
+    ],
+    "prerequisites": [
+      "css-doc-11"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m12",
+    "title": "Lab 12 · Pistas vacías y filas implícitas con Grid",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Intermedio/12-lab-grid/index.html",
+    "topics": [
+      "css",
+      "grid"
+    ],
+    "prerequisites": [
+      "css-doc-12"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-ex-m07",
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",

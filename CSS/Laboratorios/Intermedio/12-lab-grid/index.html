@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 12 · Pistas vacías y filas implícitas con Grid | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Intermedio/12-lab-grid/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 12 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 12 · Pistas vacías y filas implícitas con Grid</h1>
+            <p class="academy-practice-description">Compara auto-fill y auto-fit y verifica cuándo se crea una fila implícita.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Intermedio/12-grid/index.html">módulo 12</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css juntos. Ábrelos con un editor y un navegador. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>En una ventana amplia activa la superposición de Grid. Anota cuántas columnas caben en 540px y cuántas tienen contenido.</li>
+                    <li>Cambia auto-fill por auto-fit y mide el ancho de las dos tarjetas. Examina qué ocurre con las pistas sin contenido.</li>
+                    <li>Reduce la ventana y comprueba cómo se adapta el número de columnas.</li>
+                    <li>Usa repeat(2, minmax(0, 1fr)) y añade un tercer article en el HTML. Identifica su fila y modifica grid-auto-rows para confirmar dónde se aplica.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 12 · Pistas vacías y filas implícitas con Grid&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Panel de recursos&lt;/h1&gt;
+  &lt;section class="panel" aria-label="Recursos disponibles"&gt;
+    &lt;article&gt;Guía&lt;/article&gt;
+    &lt;article&gt;Práctica&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.panel {
+    display: grid; /* Activa la cuadrícula para los hijos directos. */
+    width: 540px; /* Proporciona un ancho medible para contar las pistas. */
+    max-width: 100%; /* Mantiene la caja dentro de la ventana. */
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Crea las pistas que caben y conserva las vacías. */
+    grid-auto-rows: minmax(64px, auto); /* Da una altura mínima a las filas creadas automáticamente. */
+    gap: 12px; /* Separa filas y columnas. */
+}
+.panel article {
+    background: #e0f2fe; /* Identifica qué pistas tienen contenido. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega la comparación de pistas vacías y ocupadas, una medida de cada tarjeta y una captura de la segunda fila con la superposición de Grid.</p>
+                <h3>Reto autónomo</h3>
+                <p>Aplica el patrón al índice de tarjetas de un portafolio. Elige auto-fit si quieres ampliar las tarjetas existentes y auto-fill si quieres conservar capacidad para más tarjetas.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>La cuenta de pistas posibles se basa en el ancho disponible, el mínimo y los huecos.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Activa el indicador grid en el inspector y usa las líneas numeradas para identificar posiciones.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Calcula primero cuántas pistas de 120px más sus huecos caben en 540px. Sustituye auto-fill y añade el tercer hijo solo después de medir.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Con auto-fill caben cuatro pistas y se conservan dos vacías. Con auto-fit se colapsan las vacías y quedan dos tarjetas de 264px. Con dos columnas explícitas, un tercer hijo provoca una segunda fila implícita.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

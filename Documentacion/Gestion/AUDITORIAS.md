@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-10-12
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Los tres módulos contaban con ejemplos integrados y carecían de un laboratorio independiente en el itinerario. Se registran los laboratorios 10, 11 y 12 con archivos ejecutables, cuatro ayudas y transferencia.
+
+| Hallazgo | Corrección | Evidencia |
+| --- | --- | --- |
+| CSS-I10 | Se cambia un botón sin acción por un enlace funcional en la guía. El laboratorio compara el foco, una casilla marcada, cambios de posición de lista y decoración generada. | Chrome verificó el cambio de peso en la etiqueta al marcar y desmarcar. |
+| CSS-I11 | Se incorpora un escenario para calcular el reparto 1:2:1 y observar el salto de línea al reducir el ancho. | Chrome verificó 124, 148 y 124 px, y el salto de la última pieza. |
+| CSS-I12 | Se incorpora un escenario para comparar pistas vacías y provocar una fila implícita. | Chrome verificó la diferencia entre auto-fill y auto-fit, 126 y 264 px por tarjeta. |
+
+Chrome `--css` superó 737 comprobaciones sin errores o recursos faltantes. Enlaces con 5.726 comprobados y 0 errores. Academia y contrato con 29/29. Catálogo con 0 errores y 93 advertencias. Sintaxis de 249 fuentes JavaScript y 55 JSON sin errores. Quedan pendientes CI y Pages del SHA publicado y las pruebas humanas de los ejercicios.
+
 ## CSS-07-09
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Base `2fe153fd7af89a6dfb7808bbec69a8581c980ebb`.

@@ -126,5 +126,9 @@ Respuesta: minmax(). minmax() define los límites de tamaño de una pista.
 ## Evidencia
 Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido perdido.
 
+## Práctica independiente
+- [Lab 12 · Pistas vacías y filas implícitas con Grid](../../Laboratorios/Intermedio/12-lab-grid/index.html)
+
 ## Referencias
+- https://www.w3.org/TR/css-grid-2/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
