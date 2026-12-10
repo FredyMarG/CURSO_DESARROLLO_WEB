@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE DE AUDITORÍA DOCUMENTAL Y ESPECIFICIDAD (2026-12-10)
+
+- [x] Integrar `3ca26102` (`origin/main`) y verificar ausencia de conflictos Git reales sin resolver.
+- [x] Corregir analizador de especificidad en `CSS/Laboratorios/actividad.js` (`:nth-child(... of ...)`, `:before` histórico, listas `,`, rechazo de sintaxis inválida `div >` y `:where()`, comillas/escapes) y añadir pruebas de regresión para los 11 casos en `scripts/academy.test.cjs`.
+- [x] Conservar `outerWidth = Math.max(width, paddingBothSides)` en Box Model y ejes dinámicos en Flexbox (`CSS/Laboratorios/actividad.js`).
+- [x] Completar las `146` declaraciones restantes de `RESOURCES COURSE/css/academy.css` (`0` pendientes, integridad de tokens verificada).
+- [x] Ejecutar validadores, pruebas unitarias y smoke tests de navegador tras la edición final y registrar evidencias reales.
+
 ## DOCUMENTACIÓN Y COMENTACIÓN INTEGRAL DEL CÓDIGO (2026-12-10)
 
 - [x] Integrar `fccd79f6` (`origin/main`) y verificar inventario real (`29` CSS educativo, `1` CSS global, `25` JS Git, `2` JS HTML, `3` JS CSS, `11` JS compartido, `317` HTML, `116` Markdown).

@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## DOC-AUDITORIA-CIERRE-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `3ca2610274473caead2e37629e4f5885ba88b827` (`Pages #780` `success`).
+
+- **Bloque 1 (Integridad):** `git grep -n -E "^(<{7}|={7}|>{7})"` confirma ausencia de conflictos reales sin resolver (solo líneas 44, 46 y 48 del ejemplo educativo en `GIT y GITHUB/Documentacion/apuntes/RESOLUCION DE CONFLICTOS.md`).
+- **Bloque 2 y 3 (Especificidad, Box Model y Flexbox):** En `CSS/Laboratorios/actividad.js` se reemplazó el cálculo anterior por un analizador estructural de selectores que resuelve los 11 casos auditados (`:nth-child(2n of #id)` → `(1, 1, 0)`, `a:before` → `(0, 0, 2)`, `div >` rechazado, `#a, div` con especificidad individual, `:where()` rechazado, más `:nth-last-child`, comillas, escapes y validación de combinadores). Se preserva `outerWidth = Math.max(width, paddingBothSides)` para `border-box` y la explicación de ejes Flexbox dependiente de `flex-direction` y modo de escritura. Pruebas de regresión añadidas en `scripts/academy.test.cjs`.
+- **Bloque 4 (`RESOURCES COURSE/css/academy.css`):** Completada la comentación de las `146` declaraciones finales en una sola línea (`;}`), verificando `0` declaraciones simples sin comentar y 100 % de equivalencia de tokens CSS sin comentarios.
+- **Separación de commits:** Corrección funcional publicada por separado de los cambios documentales y de registros de gestión.
+
 ## DOC-CODIGO-CONFLICTO-20261210
 
 Se detectaron cuatro bloques de conflicto sin resolver en `CSS/Laboratorios/actividad.js` en `ac6a77ec`. Corregidos en `9db4a2948a89869d0ec32b1927c5e7590eaf4808`, conservando las calculadoras nuevas y ajustando ancho exterior y explicación de ejes. Verificada ausencia de marcadores en ese archivo. Pendientes pruebas de sintaxis, precisión de especificidad y navegador. La revisión documental anterior no certifica comentarios completos línea a línea; queda pendiente evidencia por archivo y CI del SHA final.
