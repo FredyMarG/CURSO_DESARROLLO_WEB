@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## DOC-CODIGO-CONFLICTO-20261210
+
+Se detectaron cuatro bloques de conflicto sin resolver en `CSS/Laboratorios/actividad.js` en `ac6a77ec`. Corregidos en `9db4a2948a89869d0ec32b1927c5e7590eaf4808`, conservando las calculadoras nuevas y ajustando ancho exterior y explicación de ejes. Verificada ausencia de marcadores en ese archivo. Pendientes pruebas de sintaxis, precisión de especificidad y navegador. La revisión documental anterior no certifica comentarios completos línea a línea; queda pendiente evidencia por archivo y CI del SHA final.
+
 ## DOC-CODIGO-INTEGRAL-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
