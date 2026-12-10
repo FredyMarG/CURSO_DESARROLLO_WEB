@@ -98,6 +98,35 @@
     </section>
   </section>
     </div>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada, semiguiada y autónoma</h2>
+        <p>Prerrequisitos: M15, M20, M21, M22 y M23. Consulta la <a href="documentacion/01-GUIA-CONSTRUCCION.md">guía de construcción</a> y la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+        <h3>Modalidad guiada</h3>
+        <ol>
+            <li>Define los tokens primitivos y semánticos en <code>:root</code> (superficies, textos, acentos, bordes y radios).</li>
+            <li>Construye los componentes base (botones, tarjetas, formularios, alertas y tabla adaptable) consumiendo únicamente tokens semánticos.</li>
+            <li>Organiza la hoja por capas o bloques claros y verifica estados <code>:hover</code>, <code>:focus-visible</code>, <code>:disabled</code> y <code>:user-invalid</code>.</li>
+        </ol>
+        <h3>Modalidad semiguiada</h3>
+        <p>Añade una variante de botón o alerta consumiendo tokens semánticos existentes y comprueba que mantiene contraste ≥ 4.5:1.</p>
+        <h3>Modalidad autónoma</h3>
+        <p>Documenta e implementa un segundo tema (claro o alto contraste) redefiniendo solo los tokens semánticos, verificando todos los componentes con teclado.</p>
+        <details><summary>1. Concepto</summary><p>Separar tokens primitivos de tokens semánticos desacopla la paleta de los componentes y habilita temas mantenibles.</p></details>
+        <details><summary>2. Herramienta</summary><p>Inspecciona las variables computadas en DevTools → Computed y el contraste de cada estado interactivo.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Define la escala de tokens, implementa los componentes base, añade variantes y valida finalmente en 320 px y 1366 px.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La <a href="style.css">hoja comentada</a> centraliza tokens en <code>:root</code>, mantiene especificidad baja en variantes, protege la tabla con envoltorio desplazable y conserva contraste AA.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-design-system-studio">
+            <p><label><input type="checkbox" name="tokens"> Explico la separación entre tokens primitivos y semánticos.</label></p>
+            <p><label><input type="checkbox" name="estados"> Compruebo :hover, :focus-visible, :disabled y validación en controles.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Verifico todos los componentes sin desbordamiento a 320 y 1366 px.</label></p>
+            <label for="project-notes-p14">Notas y evidencias</label><textarea id="project-notes-p14" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
     </main>
 </body>
 </html>

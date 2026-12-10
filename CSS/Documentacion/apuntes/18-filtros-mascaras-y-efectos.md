@@ -64,3 +64,20 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 18 · Filtros, máscaras y respaldo visual](../../Laboratorios/Avanzado/18-lab-filtros-mascaras-y-efectos/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** `filter` coloca una lente de color o desenfoque sobre la propia caja y su contenido; `backdrop-filter` es un cristal esmerilado que desenfoca únicamente lo que queda **detrás** de la tarjeta translúcida.
+- **Ejemplo comentado línea por línea:**
+```css
+.cristal {
+  background: rgba(15, 23, 42, 0.92); /* Respaldo sólido legible si no hay backdrop-filter. */
+}
+@supports (backdrop-filter: blur(8px)) {
+  .cristal {
+    background: rgba(15, 23, 42, 0.72); /* Reduce opacidad solo cuando el desenfoque existe. */
+    backdrop-filter: blur(8px);         /* Desenfoca el fondo detrás del panel. */
+  }
+}
+```
+- **Buenas prácticas, accesibilidad y errores frecuentes:** un error común es usar `background` muy transparente con `backdrop-filter` sin respaldo `@supports`, dejando el texto ilegible en entornos sin soporte o con transparencia reducida; recuerda que `clip-path` recorta visualmente (y su área de clic) pero no cambia el espacio reservado en el layout.
+- **Compatibilidad y hoja de consulta:** `filter` y `clip-path` tienen soporte universal; `backdrop-filter` y `mask` requieren `@supports` para degradación progresiva limpia. **Solucionario:** combina un fondo casi opaco de respaldo con `@supports (backdrop-filter: blur(...))`.

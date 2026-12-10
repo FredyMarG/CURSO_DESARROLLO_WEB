@@ -2560,10 +2560,10 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (!host && root.document.querySelector('.presentation-wrapper')) {
         // Compara rutas decodificadas para admitir espacios y prefijos de despliegue.
         const pathname = decodeURIComponent(root.location.pathname);
-        const module = root.ACADEMY_PORTAL_REGISTRY?.resources?.find(item => item.kind === 'module' && item.courseId === 'html' && pathname.endsWith('/' + item.href));
-        // El número curricular HTML identifica el escenario, no la posición de un archivo histórico.
+        const module = root.ACADEMY_PORTAL_REGISTRY?.resources?.find(item => item.kind === 'module' && (item.courseId === 'html' || item.courseId === 'css') && pathname.endsWith('/' + item.href));
+        // El número curricular identifica el escenario, no la posición de un archivo histórico.
         const number = Number(module?.title?.match(/^\s*(\d+)/)?.[1]);
-        if (module && root.ACADEMY_PORTAL_REGISTRY.guidedLessons.html?.[number - 1]) {
+        if (module && root.ACADEMY_PORTAL_REGISTRY.guidedLessons?.[module.courseId]?.[number - 1]) {
             // Crea una región accesible con las clases compartidas existentes.
             host = root.document.createElement('section');
             host.className = 'git-practice';

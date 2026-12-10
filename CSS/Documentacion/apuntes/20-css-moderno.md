@@ -71,3 +71,18 @@ No confundas una característica antigua con una obsoleta. Identifica el estado 
 Ejercicio: compara el fondo sólido del laboratorio con color-mix(). Desactiva la mejora y verifica que el contenido siga siendo legible; explica por qué conservarías o retirarías un prefijo histórico concreto.
 
 Referencias: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Supporting_Older_Browsers y https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** las propiedades lógicas (`margin-inline`, `padding-block`, `border-inline-start`) son instrucciones relativas al sentido de lectura ("al inicio de la línea"), mientras que `left`/`right` son puntos cardinales fijos que se rompen al cambiar de LTR a RTL.
+- **Ejemplo comentado línea por línea:**
+```css
+.aviso {
+  border-inline-start: 4px solid #38bdf8; /* Se adapta automáticamente a LTR y RTL. */
+  background: #0f172a;                    /* Respaldo sólido si color-mix() no aplica. */
+  min-height: 100dvh;                     /* Viewport dinámico: evita cortes con barras móviles. */
+}
+@supports (background: color-mix(in srgb, #38bdf8 20%, #0f172a)) {
+  .aviso { background: color-mix(in srgb, #38bdf8 18%, #0f172a); } /* Mejora progresiva segura. */
+}
+```
+- **Buenas prácticas, hoja de consulta y solucionario:** declara primero el valor clásico de respaldo (`100vh`, `#0f172a`) y después la mejora moderna (`100dvh`, `color-mix()`) dentro o fuera de `@supports`; comprueba con `dir="rtl"` que `border-inline-start` cambia al borde derecho sin duplicar reglas.

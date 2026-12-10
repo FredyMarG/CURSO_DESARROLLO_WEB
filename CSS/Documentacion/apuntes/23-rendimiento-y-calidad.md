@@ -63,3 +63,15 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 23 · Línea base de estilos y estabilidad del layout](../../Laboratorios/Avanzado/23-lab-rendimiento-y-calidad/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** *Coverage* de DevTools es como contar qué habitaciones visitaste en un solo recorrido: que no entraras al sótano hoy no significa que puedas demolerlo sin revisar si otra ruta o estado (`:hover`, modal, móvil) lo usa.
+- **Ejemplo comentado línea por línea:**
+```css
+.galeria-media {
+  aspect-ratio: 16 / 9;  /* Reserva proporción antes de que cargue la imagen o vídeo (CLS = 0). */
+  width: 100%;           /* Escala al ancho disponible del contenedor. */
+  object-fit: cover;     /* Mantiene el encuadre sin deformar la proporción. */
+}
+```
+- **Buenas prácticas, accesibilidad y errores frecuentes:** evita animar propiedades que disparan *layout* (`width`, `top`, `margin`) y prioriza `transform`/`opacity`; reduce hojas bloqueantes innecesarias y reserva siempre espacio para imágenes, banners y fuentes (`font-display: swap`); audita contraste, teclado y reflujo a `320`–`1920` px. **Hoja de consulta y solucionario:** `CLS` mide estabilidad visual, `LCP` velocidad del elemento principal; comprueba consumidores reales antes de eliminar reglas detectadas por *Coverage*.

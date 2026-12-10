@@ -146,3 +146,8 @@ Entrega HTML y CSS, capturas con y sin gradiente/sombra, medidas de borde y cont
 **Transferencia:** Personaliza la tarjeta de presentación del curso con una combinación legible. Distingue borde, sombra y outline sin retirar el foco.
 
 En el laboratorio registra el ancho de borde en Box Model y enfoca el enlace con Tab. Desactiva temporalmente la sombra de la tarjeta y comprueba que el ancho de borde se conserva y que el foco sigue visible. Desactiva después el gradiente y verifica que el texto se mantiene legible sobre el fondo sólido. Restaura ambas declaraciones al concluir.
+
+## Buenas prácticas, errores frecuentes, compatibilidad y hoja de consulta
+- **Buenas prácticas y errores frecuentes:** declara siempre un `background-color` sólido antes de `background-image: linear-gradient(...)` como respaldo para alto contraste o fallo de carga; nunca sustituyas `outline` de `:focus-visible` por un `box-shadow` tenue sin contraste (`>= 3:1`). Recuerda que `border` suma al tamaño total si no usas `box-sizing: border-box`, mientras que `box-shadow` y `outline` no alteran las dimensiones del layout.
+- **Compatibilidad:** `background`, `linear-gradient()`, `border-radius`, `box-shadow` y `text-shadow` tienen soporte universal en navegadores modernos.
+- **Hoja de consulta y solucionario:** `background-color` (respaldo) + `background-image` (gradiente o imagen); `border: ancho estilo color`; `box-shadow: x y desenfoque extensión color`. Al desactivar la sombra, `Box Model` conserva idéntico el ancho de `border`.

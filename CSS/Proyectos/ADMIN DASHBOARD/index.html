@@ -74,6 +74,35 @@
     </div>
   </div>
     </div>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada, semiguiada y autónoma</h2>
+        <p>Prerrequisitos: M08, M11, M12 y M14. Consulta la <a href="documentacion/01-GUIA-CONSTRUCCION.md">guía de construcción</a> y la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+        <h3>Modalidad guiada</h3>
+        <ol>
+            <li>Define el contenedor principal <code>.dash-shell</code> con CSS Grid para separar la barra lateral en escritorio y apilarla arriba en móvil.</li>
+            <li>Distribuye las tarjetas KPI (<code>.kpi-grid</code>) con <code>repeat(auto-fit, minmax(min(200px, 100%), 1fr))</code> y <code>gap</code> uniforme.</li>
+            <li>Envuelve la tabla de actividad en <code>.table-scroll</code> con <code>overflow-x: auto</code> para evitar desbordamientos a 320 px.</li>
+        </ol>
+        <h3>Modalidad semiguiada</h3>
+        <p>Incorpora una quinta tarjeta KPI y una nueva fila de actividad, comprobando que el desplazamiento interno de la tabla sigue activo en móvil.</p>
+        <h3>Modalidad autónoma</h3>
+        <p>Diseña desde cero un panel de métricas propio con al menos dos regiones semánticas, tabla accesible con <code>scope</code> y cero scroll horizontal de página.</p>
+        <details><summary>1. Concepto</summary><p>CSS Grid organiza el esqueleto bidimensional del panel mientras <code>overflow-x: auto</code> protege tablas anchas en pantallas estrechas.</p></details>
+        <details><summary>2. Herramienta</summary><p>Activa el inspector Grid de DevTools para comprobar líneas, pistas y áreas en 320 px y 1366 px.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Construye primero la vista móvil de una columna, luego añade la columna lateral y finalmente verifica la tabla desplazable.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La <a href="style.css">hoja comentada</a> separa la navegación lateral mediante Grid, usa <code>min-width: 0</code> en <code>.dash-main</code> para permitir el scroll interno de la tabla y conserva contraste en etiquetas de estado.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-admin-dashboard">
+            <p><label><input type="checkbox" name="grid"> Explico el reparto de pistas Grid entre barra lateral y área principal.</label></p>
+            <p><label><input type="checkbox" name="tabla"> Compruebo que la tabla no desborda la página a 320 px.</label></p>
+            <p><label><input type="checkbox" name="accesibilidad"> Verifico navegación con teclado, foco visible y contraste de insignias.</label></p>
+            <label for="project-notes-p11">Notas y evidencias</label><textarea id="project-notes-p11" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
     </main>
 </body>
 </html>

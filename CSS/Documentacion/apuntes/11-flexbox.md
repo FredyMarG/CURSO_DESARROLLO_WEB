@@ -150,3 +150,8 @@ Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido pe
 ## Referencias
 - https://www.w3.org/TR/css-flexbox-1/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Buenas prácticas, errores frecuentes, hoja de consulta y solucionario
+- **Buenas prácticas y errores frecuentes:** recuerda que los ítems flexibles tienen `min-width: auto` por defecto, lo que puede impedir que se encojan si contienen código `<pre>` o palabras largas (corrígelo con `min-width: 0`); evita usar `order` para alterar visualmente el orden lógico de lectura respecto al DOM y teclado.
+- **Hoja de consulta:** `flex-direction` define el eje principal; `justify-content` reparte en el eje principal; `align-items` alinea en el eje cruzado; `flex-wrap: wrap` permite saltar de fila; `gap` separa ítems sin márgenes externos; `flex: 1 1 240px` combina `grow`, `shrink` y `basis`.
+- **Solucionario y referencias:** [MDN Flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox). Si una tarjeta flex desborda en móvil, añade `flex-wrap: wrap` al contenedor y `min-width: 0` al ítem hijo.

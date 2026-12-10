@@ -176,6 +176,35 @@
         <strong>Fredy Martínez</strong> · Sitio Web Editorial HTML5 &amp; CSS3
     </footer>
     </div>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada, semiguiada y autónoma</h2>
+        <p>Prerrequisitos: M06, M11, M12, M14 y M15. Consulta también la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+        <h3>Modalidad guiada</h3>
+        <ol>
+            <li>Estructura la cabecera fija con navegación responsiva sin JavaScript (<code>.nav-toggle</code> + <code>:checked</code>) y enlace accesible de marca.</li>
+            <li>Construye la tarjeta de presentación (<code>.hero-card</code>) con Flexbox/Grid y las barras de habilidades con anchos declarados en CSS.</li>
+            <li>Maqueta el formulario de contacto con etiquetas vinculadas (<code>label for</code>), validación nativa y foco visible.</li>
+        </ol>
+        <h3>Modalidad semiguiada</h3>
+        <p>Añade una nueva tarjeta de proyecto en la sección de portafolio usando las mismas variables CSS de color y espaciado, verificando que no desborda a 320 px.</p>
+        <h3>Modalidad autónoma</h3>
+        <p>Reconstruye la portada desde cero con tu propia paleta accesible, documentando tus puntos de ruptura por contenido y comprobando contraste AA y teclado.</p>
+        <details><summary>1. Concepto</summary><p>Las variables en <code>:root</code> centralizan la identidad visual y permiten escalar la maquetación con Grid y Flexbox sin repetir valores.</p></details>
+        <details><summary>2. Herramienta</summary><p>Usa DevTools → Elements (Computed y Box Model) y la vista adaptable a 320, 768 y 1366 px.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Define primero la estructura semántica HTML y tokens, luego maqueta en Mobile First y añade las consultas <code>@media</code> necesarias.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La <a href="style.css">hoja comentada</a> resuelve la navegación móvil mediante casilla oculta accesible con foco, aplica Grid adaptable en habilidades/portafolio y conserva contraste en formularios y botones.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-web-page">
+            <p><label><input type="checkbox" name="estructura"> Explico la estructura semántica y el alcance de las variables CSS.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Compruebo navegación, rejilla y formulario a 320, 768 y 1366 px.</label></p>
+            <p><label><input type="checkbox" name="accesibilidad"> Verifico contraste, etiquetas de formulario y foco visible con teclado.</label></p>
+            <label for="project-notes-p10">Notas y evidencias</label><textarea id="project-notes-p10" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
     </main>
 </body>
 </html>

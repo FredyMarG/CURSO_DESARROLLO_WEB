@@ -80,3 +80,19 @@ Conserva el HTML, CSS y capturas en dos anchos de pantalla. Comprueba teclado, l
 ## Referencias
 - https://www.w3.org/TR/selectors-4/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, especificidad de :is/:where/:has y errores frecuentes
+- **Analogía:** las pseudoclases (`:hover`, `:focus-visible`, `:checked`) reaccionan a un **estado o condición** del elemento; los pseudoelementos (`::before`, `::after`) crean una **pieza virtual** dentro de él sin tocar el HTML.
+- **Ejemplo comentado línea por línea:**
+```css
+/* :where() aporta especificidad 0; :is() toma la del argumento más específico. */
+:where(.tarjeta, .panel) a:focus-visible {
+  outline: 3px solid #38bdf8; /* Indicador de foco visible solo cuando el teclado lo requiere. */
+  outline-offset: 2px;        /* Separa el contorno del borde del enlace. */
+}
+.campo:has(input:invalid) {
+  border-color: #f87171;      /* Estiliza el contenedor padre según el estado de su hijo. */
+}
+```
+- **Buenas prácticas, accesibilidad y errores frecuentes:** nunca pongas información esencial solo en `::before`/`::after` (los lectores de pantalla no la garantizan ni puede seleccionarse); declara siempre `content: ""` en `::before`/`::after` o no se dibujarán; mantén el orden `:link` → `:visited` → `:hover` → `:focus-visible` → `:active`.
+- **Compatibilidad y hoja de consulta:** `:is()`, `:where()` y `:has()` tienen soporte moderno amplio en Chrome, Edge, Firefox y Safari actuales. **Solucionario:** usa `:where()` para estilos base fáciles de sobrescribir y `:focus-visible` para conservar el foco de teclado sin mostrar anillo al hacer clic con ratón.

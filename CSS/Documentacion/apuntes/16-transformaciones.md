@@ -60,3 +60,15 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 16 · Caja de layout y caja transformada](../../Laboratorios/Avanzado/16-lab-transformaciones/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** `transform` mueve, gira o escala la **pintura visual** de la caja sin alterar el hueco que ocupa en el flujo normal (los vecinos no se recolocan).
+- **Ejemplo comentado línea por línea:**
+```css
+.insignia-girada {
+  transform-origin: center center;           /* Fija el pivote de rotación en el centro. */
+  transform: translateY(-4px) rotate(6deg);  /* El orden importa: primero traslada y luego gira. */
+}
+```
+- **Buenas prácticas, accesibilidad y errores frecuentes:** recuerda que el orden de funciones en `transform` no es conmutativo (`translateX(40px) rotate(45deg)` ≠ `rotate(45deg) translateX(40px)`); evita `scale()` que empuje texto fuera del viewport en `320px`; ten en cuenta que `transform` distinto de `none` crea un nuevo *stacking context* y bloque contenedor para `position: fixed` descendiente.
+- **Compatibilidad y hoja de consulta:** `translate`, `rotate`, `scale`, `skew`, `transform-origin` y `perspective` tienen soporte universal moderno. **Solucionario:** para girar sin desplazar vecinos usa `transform: rotate(...)` y ajusta el pivote con `transform-origin`.

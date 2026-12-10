@@ -126,3 +126,9 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 Entrega HTML y CSS, tabla de ancho de contenido y borde para ambos modelos y captura del diagrama. Explica el colapso de márgenes sin confundirlo con padding.
 
 **Transferencia:** Aplica border-box a una tarjeta de tu portafolio y comprueba que no desborda. Explica por qué los márgenes no se incluyen en el ancho declarado.
+
+## Buenas prácticas, accesibilidad, hoja de consulta y solucionario
+- **Buenas prácticas:** aplica `box-sizing: border-box;` de forma consistente para que `padding` y `border` no aumenten el ancho total declarado y evita alturas fijas (`height`) en contenedores con texto variable.
+- **Accesibilidad:** evita que un contenedor con `height` fijo recorte o solape texto al ampliar la fuente al `200 %`.
+- **Hoja de consulta:** `content-box` suma `width + padding + border`; `border-box` incluye `padding + border` dentro de `width`; los márgenes verticales adyacentes en flujo normal colapsan al mayor.
+- **Solucionario y referencias oficiales:** en una caja con `width: 300px`, `padding: 20px` y `border: 2px`, en `content-box` ocupa `344px` totales y en `border-box` ocupa `300px` (`256px` de contenido). [MDN Box Model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model).

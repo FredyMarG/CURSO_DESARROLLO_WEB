@@ -63,3 +63,16 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 15 · Alcance, respaldo y escala fluida](../../Laboratorios/Avanzado/15-lab-variables-y-funciones-css/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** una variable CSS (`--espacio`) es una etiqueta viva en la cascada (si la redefines dentro de `.tarjeta`, cambia solo allí y en sus hijos), a diferencia de una constante fija; `clamp(min, ideal, max)` actúa como un termostato con topes mínimo y máximo.
+- **Ejemplo comentado línea por línea:**
+```css
+:root {
+  --titulo-fluido: clamp(1.5rem, 1.1rem + 2vw, 2.5rem); /* Escala con vw sin bajar de 1.5rem ni pasar de 2.5rem. */
+}
+.tarjeta {
+  padding: var(--espacio-tarjeta, 1rem); /* Usa 1rem como respaldo si --espacio-tarjeta no existe. */
+}
+```
+- **Buenas prácticas, accesibilidad, compatibilidad y errores frecuentes:** en `clamp()`, incluye siempre una base en `rem` dentro del valor central (`1.1rem + 2vw`, nunca solo `4vw`) para que el zoom del navegador siga ampliando el texto (WCAG 1.4.4); recuerda que `calc(10px + 2rem)` exige espacios alrededor de `+` y `-`. Custom properties, `calc()`, `min()`, `max()` y `clamp()` tienen soporte universal moderno; `@property` requiere respaldo para navegadores antiguos. **Solucionario:** si falta `--token`, `var(--token, respaldo)` aplica el respaldo sin romper la declaración.

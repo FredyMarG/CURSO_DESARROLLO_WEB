@@ -67,3 +67,17 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 19 · Tarjetas que responden a su contenedor](../../Laboratorios/Avanzado/19-lab-container-queries/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** una `@media` query pregunta qué tamaño tiene toda la **pantalla**; una `@container` query pregunta qué tamaño tiene la **estantería concreta** donde se colocó el componente, permitiéndole adaptarse si vive en una barra lateral estrecha o en el cuerpo principal.
+- **Ejemplo comentado línea por línea:**
+```css
+.zona-tarjeta {
+  container-type: inline-size; /* Convierte la zona en contenedor consultable por ancho. */
+  container-name: tarjeta;     /* Nombra el contenedor para consultas explícitas. */
+}
+@container tarjeta (min-width: 28rem) {
+  .ficha { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; } /* Cambia solo si la zona supera 28rem. */
+}
+```
+- **Buenas prácticas, compatibilidad y errores frecuentes:** un error frecuente es aplicar `@container` sin haber declarado `container-type: inline-size` en un ancestro (o intentar consultar un elemento que es el mismo contenedor); usa `inline-size` y evita `size` salvo que fijes también la altura. Soporte moderno amplio en Chrome 105+, Edge 105+, Firefox 110+ y Safari 16+. **Hoja de consulta y solucionario:** `container-type: inline-size` + `@container (min-width: ...)`; las unidades `cqi`/`cqw` escalan según el contenedor.

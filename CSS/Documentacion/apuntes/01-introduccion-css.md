@@ -109,3 +109,7 @@ Entrega ambos archivos, captura de Styles con el origen de color y explicación 
 **Transferencia:** Añade otra página en una subcarpeta y enlaza la misma hoja mediante ../style.css; verifica la carga.
 
 **Criterio de dominio:** Aplica #075985 únicamente al título mediante una regla h1. Configura font-size: 16px para los dos párrafos con una regla p. Conserva el contenido HTML y verifica que la regla se reutiliza. Explica por qué funciona sin depender del color solamente.
+
+## Buenas prácticas y hoja de consulta
+- **Buenas prácticas:** mantén el CSS en hojas externas (`.css`) enlazadas en `<head>`, evita estilos `style=""` en línea y comenta el propósito de cada bloque o regla no obvia.
+- **Hoja de consulta rápida:** `<link rel="stylesheet" href="estilos.css">` conecta la hoja; `selector { propiedad: valor; }` define una regla; en DevTools, *Elements → Styles* muestra el origen y *Computed* el valor final aplicado.

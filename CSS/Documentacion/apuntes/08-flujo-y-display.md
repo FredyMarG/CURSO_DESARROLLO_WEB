@@ -71,3 +71,16 @@ Conserva el HTML, CSS y capturas en dos anchos de pantalla. Comprueba teclado, l
 ## Referencias
 - https://www.w3.org/TR/css-sizing-3/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, propiedades comentadas y errores frecuentes
+- **Analogía:** `block` es una caja apilada que ocupa todo el ancho de la estantería; `inline` fluye como palabras en un renglón (ignora `width`/`height`); `inline-block` fluye en línea pero conserva caja dimensionable.
+- **Ejemplo comentado línea por línea:**
+```css
+.panel-scroll {
+  display: block;        /* Ocupa todo el ancho disponible en el flujo normal. */
+  max-width: 100%;       /* Evita desbordar pantallas estrechas de 320 px. */
+  overflow-x: auto;      /* Añade desplazamiento interno solo si el contenido lo exige. */
+}
+```
+- **Buenas prácticas, accesibilidad y errores frecuentes:** evita `float` para maquetación general (usa Flexbox o Grid) y recuerda que `display: none` retira el elemento tanto visualmente como del árbol de accesibilidad, mientras `visibility: hidden` oculta visualmente pero conserva su espacio. Un error frecuente es usar `overflow: hidden` sobre contenedores con texto dinámico, recortando contenido al hacer zoom.
+- **Compatibilidad y hoja de consulta:** `display` (`block`, `inline`, `inline-block`, `none`), `visibility` y `overflow` (`visible`, `hidden`, `auto`, `scroll`) tienen soporte universal. **Solucionario:** para ocultar visualmente conservando espacio usa `visibility: hidden`; para evitar desbordamiento sin recortar contenido usa `overflow: auto`.

@@ -71,3 +71,19 @@ Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido pe
 ## Referencias
 - [Lab 14 · Punto de ruptura por contenido](../../Laboratorios/Intermedio/14-lab-responsive-design/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** *Mobile First* construye primero un puente peatonal sólido que cabe en cualquier calle estrecha y luego añade carriles con `@media (min-width: ...)` cuando el espacio real lo permite, en lugar de encoger una autopista a golpes de sobrescritura.
+- **Ejemplo comentado línea por línea:**
+```css
+img {
+  display: block;          /* Elimina el espacio inferior de línea base en imágenes. */
+  max-width: 100%;         /* Evita que una imagen supere el ancho del contenedor móvil. */
+  height: auto;            /* Conserva la proporción original al escalar horizontalmente. */
+  object-fit: cover;       /* Recorta sin deformar cuando se fija relación de aspecto. */
+}
+@media (min-width: 48rem) {
+  .reja { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Amplía solo cuando hay espacio. */
+}
+```
+- **Buenas prácticas, compatibilidad y errores frecuentes:** define puntos de ruptura según el **contenido** (cuando el texto o tarjeta empieza a apretarse o estirarse de más), nunca por marcas de teléfonos; usa unidades `rem`/`em` en `@media` para respetar el zoom de fuente del usuario. Soporte universal en navegadores modernos. **Hoja de consulta y solucionario:** `max-width: 100%` + `height: auto` evita deformación; `object-fit: cover` rellena un marco con `aspect-ratio` sin estirar píxeles.

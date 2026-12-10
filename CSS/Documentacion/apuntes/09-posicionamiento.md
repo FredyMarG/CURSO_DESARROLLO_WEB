@@ -70,3 +70,20 @@ Conserva el HTML, CSS y capturas en dos anchos de pantalla. Comprueba teclado, l
 ## Referencias
 - https://www.w3.org/TR/css-position-3/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** el flujo normal es una fila de asientos numerados; `relative` te permite inclinarte sin perder tu asiento; `absolute` te saca de la fila y te ubica respecto a la sala (`containing block` posicionado más cercano); `sticky` se comporta normal hasta tocar el borde de desplazamiento.
+- **Ejemplo comentado línea por línea:**
+```css
+.tarjeta-aviso {
+  position: relative;    /* Crea el bloque contenedor para la insignia absoluta hija. */
+  z-index: 1;            /* Aísla un contexto de apilamiento local sin valores extremos. */
+}
+.insignia {
+  position: absolute;    /* Se posiciona respecto a .tarjeta-aviso y sale del flujo normal. */
+  inset-block-start: 8px;/* Separa 8 px desde el borde superior lógico. */
+  inset-inline-end: 8px; /* Separa 8 px desde el borde derecho en lectura LTR. */
+}
+```
+- **Buenas prácticas, accesibilidad y errores frecuentes:** un error clásico es olvidar `position: relative` en el contenedor padre y hacer que `position: absolute` se posicione respecto al `<body>`; otro error es usar `z-index: 99999` sin entender qué propiedad (`position` + `z-index`, `opacity < 1`, `transform`) creó un nuevo *stacking context*. En `sticky`, recuerda que un ancestro con `overflow: hidden` bloquea el pegado.
+- **Compatibilidad y hoja de consulta:** `static`, `relative`, `absolute`, `fixed` y `sticky` cuentan con soporte universal moderno. **Solucionario:** solo `z-index` funciona en elementos posicionados (o hijos flex/grid); comprueba el contexto de apilamiento padre antes de subir el número.

@@ -60,3 +60,16 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 24 · Rutas y verificación de un sitio estático](../../Laboratorios/Avanzado/24-lab-publicacion-web/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** las rutas relativas dentro de `url(...)` en un archivo `.css` se calculan desde la **dirección de la propia hoja CSS**, no desde el archivo HTML que la importó (igual que dar indicaciones desde la estación de tren, no desde tu casa).
+- **Ejemplo comentado línea por línea:**
+```css
+/* Si la hoja vive en css/estilos.css y la fuente en assets/fuentes/outfit.woff2: */
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fuentes/outfit.woff2") format("woff2"); /* Sube desde css/ hacia la raíz. */
+  font-display: swap;                                         /* Muestra respaldo mientras carga. */
+}
+```
+- **Buenas prácticas, compatibilidad y errores frecuentes:** un error frecuente es escribir `url("/assets/...")` con barra inicial: en un sitio de proyecto en GitHub Pages (`usuario.github.io/repo/`), `/` apunta a la raíz del dominio y devuelve `404`; también revisa mayúsculas/minúsculas exactas porque los servidores Linux distinguen `Estilos.css` de `estilos.css`. **Hoja de consulta y solucionario:** `../` sube desde la carpeta del `.css`; verifica en *DevTools → Network* que CSS, fuentes e imágenes respondan `200 OK` bajo subruta HTTPS.

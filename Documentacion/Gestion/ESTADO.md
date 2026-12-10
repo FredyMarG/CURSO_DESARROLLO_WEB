@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-FASE-1 — Recuperación y cierre administrativo de Git y HTML
+
+Base remota confirmada en `5b346ca353e317c0baa0ea493ed47c0b9a08021c` ([CI #1018](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48500618901) y [Pages #745](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48500618875) en `success`), más corrección local `296e11a9` sobre `<details>`/`<summary>` en `RESOURCES COURSE/css/academy.css` (`2455/2455` en `browser-smoke.cjs --git`). Por autorización del propietario, **Git y GitHub (`13/13` módulos)** y **HTML (`15/15` módulos)** quedan en **cierre administrativo dentro de V1.0**, conservando como pendientes humanos externos la audición física con lector de pantalla (Narrador/NVDA) y las prácticas alojadas en GitHub del estudiante. Se inicia el cierre integral de **CSS (`24` módulos)** cubriendo guías, `24` prácticas guiadas compartidas y proyectos `10`–`14`.
+
 ## 2026-12-10 · CSS-22-24
 
 Hay 24 módulos, 24 guías canónicas, 24 laboratorios independientes, 14 proyectos y 3 evaluaciones. Chrome completó 851 comprobaciones locales. Continúa la auditoría de proyectos y las evidencias manuales de evaluación. [Evidencia](AUDITORIAS.md#css-22-24).

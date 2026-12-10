@@ -587,8 +587,8 @@
         min-height: 270px;
         background: #050811;
         color: #34d399;
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
+        border: 1px solid transparent; /* Conserva el borde invisible para no recargar el editor. */
+        border-radius: 0; /* Evita esquinas redondeadas que recortan la primera línea o la barra de desplazamiento. */
         padding: 14px;
         font-family: var(--font-mono);
         font-size: 0.83rem;
@@ -12149,6 +12149,22 @@ html:root:root body.jr-unified .course-learning-guide summary {
     font-weight: 600; /* Conserva el énfasis. */
     cursor: pointer; /* Indica que puede abrirse. */
 }
+/* Garantiza contraste alto, subrayado legible y estado visitado uniforme en enlaces de .course-learning-guide para todos los cursos. */
+html:root:root body .course-learning-guide a:not([class]),
+html:root:root body .course-learning-guide a:not([class]):visited {
+    color: var(--academy-light, #93c5fd); /* Usa el tono claro del tema activo para superar 7:1 sobre fondo oscuro, evitando azul/morado por defecto. */
+    font-weight: 500; /* Mejora la legibilidad del enlace frente al texto adyacente. */
+    text-decoration: underline; /* Mantiene una señal visual independiente del color. */
+    text-underline-offset: .18em; /* Separa el subrayado de las letras descendentes. */
+}
+html:root:root body .course-learning-guide a:not([class]):hover {
+    color: #f8fafc; /* Eleva el contraste a blanco casi puro al pasar el cursor. */
+}
+html:root:root body .course-learning-guide a:not([class]):focus-visible {
+    outline: 2px solid var(--academy-light, #93c5fd); /* Proporciona anillo de foco nítido al navegar con teclado. */
+    outline-offset: 2px; /* Separa el contorno del texto para no pisar las letras. */
+    border-radius: 4px; /* Suaviza las esquinas del indicador de foco. */
+}
 html:root:root body.jr-unified .jr-doc-slides {
     padding: clamp(14px, 2.5vw, 24px); /* Iguala los márgenes de teoría. */
 }
@@ -12397,7 +12413,7 @@ html:root:root body .academy-practice .academy-card-panel summary:focus-visible 
 }
 
 /* Garantiza marcador ▸ completo y separación limpia respecto al borde en todos los desplegables <details> compartidos. */
-html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details:not(.course-learning-guide) {
+html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details:not(.course-learning-guide):not(.lab-solution) {
     box-sizing: border-box; /* Incluye relleno y borde dentro del ancho total para evitar desbordamientos. */
     max-width: 100%; /* Impide que el desplegable supere el ancho de su contenedor padre. */
     margin-top: 0.75rem; /* Separa el bloque desplegable del contenido previo. */
@@ -12407,7 +12423,7 @@ html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practic
     background: rgba(7, 10, 19, 0.65); /* Aporta contraste oscuro legible sin romper la tarjeta contenedora. */
     overflow: visible; /* Evita que el contenedor recorte el triángulo marcador o el contorno de foco. */
 }
-html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details:not(.course-learning-guide) > summary {
+html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details:not(.course-learning-guide):not(.lab-solution) > summary {
     display: list-item; /* Conserva el marcador nativo de apertura y cierre en todos los navegadores. */
     list-style-position: inside; /* Mantiene el triángulo ▸ dentro de la caja de contenido para evitar recortes en el borde izquierdo. */
     padding-inline-start: 0.25rem; /* Añade respiro izquierdo adicional para que la flecha ▸ se vea completa. */
@@ -12415,18 +12431,18 @@ html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practic
     font-weight: 600; /* Destaca el título interactivo del bloque desplegable. */
     cursor: pointer; /* Indica visualmente que el encabezado es clicable. */
 }
-html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide) > :not(summary) {
+html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide):not(.lab-solution) > :not(summary) {
     margin-top: 0.65rem; /* Separa la información desplegada respecto al título summary. */
     max-width: 100%; /* Mantiene párrafos, listas y bloques dentro del ancho disponible. */
     overflow-wrap: anywhere; /* Ajusta rutas o comandos largos para que no invadan el borde derecho. */
 }
-html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide) > :last-child {
+html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide):not(.lab-solution) > :last-child {
     margin-bottom: 0; /* Evita margen inferior acumulado contra el borde inferior del desplegable. */
 }
-html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide) > :is(ul, ol) {
+html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide):not(.lab-solution) > :is(ul, ol) {
     padding-inline-start: 1.4rem; /* Reserva espacio interior para viñetas o números sin tocar el borde izquierdo. */
 }
-html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide) > :is(pre, .code-block) {
+html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practice, .academy-practice, .academy-hints-list, .hc-hints-list) details[open]:not(.course-learning-guide):not(.lab-solution) > :is(pre, .code-block) {
     box-sizing: border-box; /* Incluye relleno y borde en el ancho máximo del bloque de código. */
     max-width: 100%; /* Impide que el código desborde el borde derecho al desplegarse. */
     overflow-x: auto; /* Permite desplazamiento horizontal interno cuando una línea de código no puede partirse. */

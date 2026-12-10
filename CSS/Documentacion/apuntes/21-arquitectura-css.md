@@ -117,3 +117,8 @@ Pistas: 1) identifica reglas compartidas; 2) introduce un token y un modificador
 Comprueba a 320px y 1366px, zoom y teclado. Registra cambios, referencias y capturas antes/después. No elimines archivos educativos necesarios para ejecutar los proyectos de manera independiente.
 
 Referencia: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/HTML_and_CSS
+
+## Analogía, errores frecuentes, hoja de consulta y solucionario
+- **Analogía:** `@layer` funciona como pisos numerados en un edificio de reglas: una regla en un piso superior (`@layer utilidades`) gana aunque en el piso inferior (`@layer componentes`) hubiera un selector con ID, y las reglas **sin capa** siempre se sitúan por encima de todas las capas declaradas.
+- **Buenas prácticas y errores frecuentes:** declara el orden de capas al inicio del archivo (`@layer base, componentes, utilidades;`) para que no dependa del orden en que se importen los módulos; en BEM (`.bloque__elemento--modificador`), no encadenes niveles (`.bloque__a__b`) ni mezcles estado con modificador si `aria-*` o `[data-state]` lo expresan mejor.
+- **Hoja de consulta y solucionario:** `@layer base, componentes, utilidades;` fija la precedencia explícita; el nesting nativo (`&`) mantiene la especificidad del selector padre, por lo que conviene no anidar más de 2–3 niveles. [W3C CSS Cascade Layers](https://www.w3.org/TR/css-cascade-5/#layering).

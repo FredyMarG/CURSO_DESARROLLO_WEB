@@ -199,6 +199,35 @@
         <strong>Fredy Martínez</strong> · Portfolio Animado CSS3 (60 FPS &amp; Accesible)
     </footer>
     </div>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada, semiguiada y autónoma</h2>
+        <p>Prerrequisitos: M16, M17, M18 y M23. Consulta la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+        <h3>Modalidad guiada</h3>
+        <ol>
+            <li>Implementa la cinta continua (<code>.marquee__track</code>) animando exclusivamente <code>transform: translateX(...)</code> mediante <code>@keyframes</code>.</li>
+            <li>Configura las transiciones de tarjetas y botones con <code>transform</code> y <code>opacity</code> para evitar recálculos de layout.</li>
+            <li>Añade la regla <code>@media (prefers-reduced-motion: reduce)</code> para detener animaciones continuas sin ocultar el contenido.</li>
+        </ol>
+        <h3>Modalidad semiguiada</h3>
+        <p>Añade una nueva tarjeta de proyecto con transición de elevación en <code>:hover</code> y <code>:focus-visible</code>, respetando el modo de movimiento reducido.</p>
+        <h3>Modalidad autónoma</h3>
+        <p>Construye una sección animada desde cero justificando por qué cada propiedad animada no provoca reflow y validando la alternativa estática accesible.</p>
+        <details><summary>1. Concepto</summary><p>Animar <code>transform</code> y <code>opacity</code> mantiene la composición rápida y evita desplazamientos de elementos vecinos.</p></details>
+        <details><summary>2. Herramienta</summary><p>En DevTools → Rendering activa <em>Emulate CSS media feature prefers-reduced-motion: reduce</em> para verificar la alternativa.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Diseña primero los estados finales estáticos legibles, añade luego <code>@keyframes</code>/<code>transition</code> y por último las reglas de movimiento reducido.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La <a href="style.css">hoja comentada</a> anima propiedades compuestas, mantiene legibles las barras y tarjetas en modo reducido y conserva contraste en controles.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-web-page-animations">
+            <p><label><input type="checkbox" name="rendimiento"> Explico por qué animar transform y opacity evita reflow.</label></p>
+            <p><label><input type="checkbox" name="reduced"> Compruebo prefers-reduced-motion: reduce en el navegador.</label></p>
+            <p><label><input type="checkbox" name="accesibilidad"> Verifico foco visible, contraste y ausencia de desbordamiento a 320 px.</label></p>
+            <label for="project-notes-p13">Notas y evidencias</label><textarea id="project-notes-p13" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
     </main>
 </body>
 </html>

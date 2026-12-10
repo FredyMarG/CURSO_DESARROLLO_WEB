@@ -134,3 +134,8 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 Entrega los archivos, tabla de tamaños y pesos, capturas de lectura normal y ampliada, y nombre de la fuente realmente utilizada.
 
 **Transferencia:** Prueba una fuente local instalada y una familia inexistente con respaldo sans-serif. Compara la fuente renderizada sin descargar recursos externos.
+
+## Buenas prácticas, errores frecuentes, compatibilidad y hoja de consulta
+- **Buenas prácticas y errores frecuentes:** declara siempre una pila de respaldo terminada en familia genérica (`sans-serif`, `serif`, `monospace`), usa `line-height` sin unidad (`1.5`–`1.65`) y limita el ancho de lectura con `max-width: 65ch`. Un error común es usar `line-height: 24px` fijo en títulos grandes, provocando solapamiento de líneas.
+- **Compatibilidad:** `@font-face` con `woff2` y `font-display: swap` cuenta con soporte universal en navegadores modernos y evita texto invisible durante la carga.
+- **Hoja de consulta, solucionario y referencias oficiales:** en `@font-face`, `src: local(...), url('...') format('woff2')` prioriza copia local; si la fuente principal falla, *DevTools → Computed → Rendered Fonts* muestra la fuente de respaldo realmente dibujada. [MDN Styling text](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling).

@@ -132,3 +132,8 @@ Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido pe
 ## Referencias
 - https://www.w3.org/TR/css-grid-2/
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Errores frecuentes, compatibilidad, hoja de consulta y solucionario
+- **Errores frecuentes:** usar `repeat(auto-fit, minmax(260px, 1fr))` sin `min(260px, 100%)` provoca desbordamiento horizontal en pantallas de `240`–`250` px; confundir `auto-fit` (colapsa pistas vacías estirando las ocupadas) con `auto-fill` (conserva pistas vacías reservando su ancho).
+- **Compatibilidad:** CSS Grid (`fr`, `repeat`, `minmax`, `grid-template-areas`, `gap`) tiene soporte universal; `subgrid` cuenta con soporte moderno en Chrome, Edge, Firefox y Safari actuales.
+- **Hoja de consulta y solucionario:** `grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));` crea rejillas adaptables sin media queries; `grid-auto-rows` controla la altura de las filas implícitas; recuerda respetar el orden del DOM para navegación con `Tab`. [MDN CSS Grid](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids).

@@ -108,3 +108,9 @@ Entrega los archivos y una tabla selector → elementos coincidentes antes y des
 **Transferencia:** Añade un tercer enlace anidado y un párrafo aviso fuera de section. Limita el selector a section p.aviso y justifica la diferencia.
 
 **Criterio de dominio:** Colorea ambos enlaces con #075985. Aplica negrita exclusivamente a Inicio. Añade al primer párrafo un borde izquierdo sólido de 4px de color #075985. Colorea el texto del párrafo aviso con #991b1b. Explica qué elementos quedan fuera del alcance de cada selector.
+
+## Objetivos, buenas prácticas, compatibilidad y hoja de consulta
+- **Objetivos:** distinguir selectores de tipo, clase, ID y atributo, y combinar relaciones de descendencia (` `), hijo directo (`>`), hermano adyacente (`+`) y hermanos generales (`~`).
+- **Buenas prácticas y errores frecuentes:** evita cadenas largas de descendientes o selectores por ID para estilos reutilizables; recuerda que `+` y `~` solo seleccionan hermanos **posteriores** y nunca anteriores.
+- **Compatibilidad:** todos los selectores básicos y combinadores (` `, `>`, `+`, `~`) cuentan con soporte universal en navegadores modernos.
+- **Hoja de consulta y solucionario:** `.clase` selecciona múltiples elementos; `#id` identifica un elemento único; `nav > a` selecciona hijos directos; en el reto, `h2 ~ p` ignora párrafos anteriores a `<h2>`.

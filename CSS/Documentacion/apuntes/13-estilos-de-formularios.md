@@ -76,3 +76,17 @@ Conserva HTML, CSS y capturas, verifica teclado, zoom y ausencia de contenido pe
 ## Referencias
 - [Lab 13 · Validación nativa y foco de un formulario](../../Laboratorios/Intermedio/13-lab-estilos-de-formularios/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** `accent-color` cambia la pintura del volante nativo sin desmontar la dirección; `appearance: none` desmonta el aspecto nativo para redibujarlo, lo que exige reconstruir foco, contraste y estados manualmente.
+- **Ejemplo comentado línea por línea:**
+```css
+input, textarea, select {
+  font: inherit;           /* Hereda la tipografía legible del documento en controles nativos. */
+  accent-color: #38bdf8;   /* Tiñe checkbox/radio nativos conservando teclado y lector. */
+}
+input:user-invalid {
+  border-color: #f87171;   /* Marca error solo tras interacción real del usuario. */
+}
+```
+- **Buenas prácticas, compatibilidad y errores frecuentes:** evita `outline: none` en `:focus-visible`; recuerda que `:invalid` marca errores incluso antes de que el usuario empiece a escribir, por lo que `:user-invalid` mejora la experiencia donde sea compatible (`@supports selector(:user-invalid)` o `:focus:invalid`). Mantén áreas táctiles mínimas de `44px` de alto en botones e inputs. **Hoja de consulta y solucionario:** usa `font: inherit` + `accent-color` + `box-sizing: border-box` + `:focus-visible` antes de recurrir a `appearance: none`.

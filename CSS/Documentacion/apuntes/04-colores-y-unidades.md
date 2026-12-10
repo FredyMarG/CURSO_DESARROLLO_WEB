@@ -123,3 +123,9 @@ Explica por qué rem resulta útil para tamaños de texto, cuándo un porcentaje
 - [Laboratorio 04 — Colores, contraste y unidades](../../Laboratorios/Fundamentos/04-lab-colores-y-unidades/index.html)
 
 Predice y comprueba la fuente, el relleno y el tamaño del título para raíces de 16px y 20px. Entrega HTML, CSS, valores calculados, comprobación de contraste y explicación de la diferencia entre alfa y opacity. Aplica lo aprendido al proyecto de tarjeta de presentación sin exigir contenidos de niveles posteriores.
+
+## Objetivos, analogía, buenas prácticas y hoja de consulta
+- **Objetivos:** elegir entre `hex`, `rgb()`, `hsl()` y canales alfa sin afectar la legibilidad, y distinguir unidades absolutas (`px`) de relativas (`%`, `em`, `rem`, `vw`/`vh`).
+- **Analogía:** `rem` es como medir en múltiplos de la regla maestra del documento (`html`), mientras que `em` cambia de escala según el tamaño de fuente de cada caja local.
+- **Buenas prácticas:** usa `rem` para tipografía y espaciados globales, respeta el contraste mínimo WCAG (`4.5:1` en texto normal y `3:1` en texto grande), y prefiere `rgba()`/`hsla()` sobre `opacity` cuando solo el fondo deba ser translúcido.
+- **Referencias oficiales y hoja de consulta:** [MDN CSS Values and Units](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Usa `max-width: 100%` para evitar desbordamientos con `px` fijos.

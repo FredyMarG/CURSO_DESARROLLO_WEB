@@ -65,3 +65,19 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 ## Referencias
 - [Lab 22 · Tokens, temas y estados de un componente](../../Laboratorios/Avanzado/22-lab-design-systems/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+## Analogía, ejemplo comentado y errores frecuentes
+- **Analogía:** los **tokens primitivos** (`--azul-400: #38bdf8`) son los frascos de pintura en almacén; los **tokens semánticos** (`--color-accion-primaria: var(--azul-400)`) indican dónde va cada color en la interfaz, permitiendo cambiar de tema sin reescribir cada componente.
+- **Ejemplo comentado línea por línea:**
+```css
+:root {
+  --superficie: #0f172a;     /* Token semántico de fondo en tema oscuro. */
+  --texto: #f8fafc;          /* Contraste superior a 12:1 sobre --superficie. */
+  --foco: #38bdf8;           /* Anillo visible compartido entre botones y enlaces. */
+}
+[data-tema="claro"] {
+  --superficie: #f8fafc;     /* Invierte solo el token semántico sin duplicar componentes. */
+  --texto: #0f172a;          /* Conserva contraste alto en el tema alternativo. */
+}
+```
+- **Buenas prácticas, compatibilidad y errores frecuentes:** un error frecuente es usar nombres ligados al aspecto (`--gris-oscuro`) en lugar del rol (`--borde-tarjeta`), rompiendo la coherencia al cambiar de tema; comprueba siempre el contraste de estados `:hover`, `:disabled` y `:focus-visible` en ambos temas. Soporte universal con Custom Properties. **Hoja de consulta y solucionario:** primitivos → semánticos → componentes; documenta cada variante y su criterio de uso.

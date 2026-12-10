@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-FASE-1 — Recuperación, cierre administrativo Git/HTML y diagnóstico CSS
+
+**Roles:** IA auditora, pedagógica y ejecutora. Base remota `5b346ca353e317c0baa0ea493ed47c0b9a08021c` confirmada con [CI #1018](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48500618901) y [Pages #745](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48500618875) en `success`, más `296e11a9` (`fix(css): evitar recorte del marcador de details y proteger bordes al desplegar`, `2455/2455` en `browser-smoke.cjs --git`).
+
+- **Cierre administrativo registrado:** **Git y GitHub (`13/13` módulos, `38` ejercicios, `12` laboratorios, `14` proyectos, `3` evaluaciones)** y **HTML (`15/15` módulos, `15` guías, `15` ejercicios, `15` laboratorios, `4` proyectos, `3` evaluaciones)** quedan administrativamente cerrados bajo V1.0; se conservan exclusivamente las pruebas humanas externas (Narrador/NVDA y repositorios alojados del estudiante).
+- **Brechas detectadas en CSS para las Fases 2–7:**
+  1. `guidedLessons.css` ausente (`0/24`) en `RESOURCES COURSE/config/courses.js`, y `RESOURCES COURSE/js/academy.js` limitado a `courseId === 'html'` para el automontaje en presentaciones.
+  2. Guías `.md` de `M08`–`M10`, `M13`–`M20` y `M22`–`M24` (`63`–`83` líneas) más breves que el estándar del bloque `M01`–`M07` (`111`–`149` líneas); requieren ampliación y sincronización de `CSS/Documentacion/docs-data.js`.
+  3. Proyectos `10`–`14` (`Portafolio editorial`, `Panel administrativo`, `Revista editorial`, `Portafolio animado`, `Sistema de diseño`) sin las `3` modalidades explícitas (`guiada`, `semiguiada`, `autónoma`) ni `<details><summary>Solución razonada</summary>` en su ficha HTML.
+
 ## CSS-22-24
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Se publican los últimos tres laboratorios independientes y se amplía la comprobación automática de las tres evaluaciones de CSS.

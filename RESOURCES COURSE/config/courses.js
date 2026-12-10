@@ -1818,6 +1818,343 @@ const guidedLessons = { git: [
                 ['Ignorar errores 404 en consola si la página parece verse bien', 'Un recurso ausente puede romper estilos, scripts o medios en otras secciones.']
             ]
         }
+    ], css: [
+        {
+            // CSS 01: Introducción a CSS.
+            title: 'Vincula y depura una hoja de estilos externa',
+            initial: 'index.html muestra estilos del navegador (user agent stylesheet); estilos.css aún no está conectado.',
+            steps: [
+                ['Conecta la hoja externa desde la cabecera del documento HTML.', 'Añadir <link rel="stylesheet" href="estilos.css"> en <head>', 'estilos.css carga con estado 200 OK y aplica reglas al documento.', 'El elemento link en head descarga la hoja antes de pintar la página.'],
+                ['Distingue las reglas de autor de las predeterminadas del navegador.', 'Inspeccionar h1 en DevTools → Elements → Styles', 'Styles muestra las declaraciones de estilos.css sobre user agent.', 'Las reglas del navegador actúan como base; las de autor las sobrescriben.'],
+                ['Comprueba el valor final resultante tras aplicar la hoja.', 'Verificar color y font-size en el panel Computed', 'Valores calculados coinciden con la hoja externa.', 'Computed refleja el valor definitivo tras resolver la cascada.']
+            ],
+            distractors: [
+                ['Escribir style="..." en cada etiqueta HTML', 'Duplica estilos en el marcado y dificulta el mantenimiento del sitio.'],
+                ['Usar <script src="estilos.css">', 'script carga JavaScript, no hojas de estilo CSS.']
+            ]
+        },
+        {
+            // CSS 02: Selectores y combinadores.
+            title: 'Selecciona objetivos sin afectar elementos vecinos',
+            initial: 'Menú <nav> con enlaces directos y un enlace adicional dentro de un <div>.',
+            steps: [
+                ['Aplica estilos únicamente a los enlaces hijos directos de <nav>.', 'Usar el combinador hijo directo nav > a', 'Solo los enlaces de primer nivel reciben el estilo.', 'El combinador > limita la selección a hijos directos, excluyendo nietos.'],
+                ['Estiliza los párrafos con aviso sin usar identificadores únicos.', 'Usar selector de tipo y clase p.aviso', 'Todos los párrafos .aviso comparten la regla reutilizable.', 'Las clases agrupan múltiples elementos; los ID deben ser únicos.'],
+                ['Destaca únicamente el párrafo inmediatamente posterior al h2.', 'Aplicar el combinador adyacente h2 + p', 'Solo el primer hermano posterior cambia; los previos quedan intactos.', 'El combinador + selecciona exclusivamente al hermano inmediato siguiente.']
+            ],
+            distractors: [
+                ['Usar nav a cuando quieres excluir enlaces anidados', 'El combinador descendiente (espacio) alcanza cualquier nivel de profundidad.'],
+                ['Repetir el mismo id="aviso" en varios párrafos', 'Un id debe ser único en el documento; usa una clase para repetir estilos.']
+            ]
+        },
+        {
+            // CSS 03: Cascada, especificidad y herencia.
+            title: 'Resuelve un conflicto de cascada sin !important',
+            initial: 'Un párrafo .mensaje hereda color del padre y compite con una regla #aviso.',
+            steps: [
+                ['Compara el peso de los selectores en conflicto.', 'Calcular especificidad (ID, clase, tipo) de #aviso vs p.mensaje', '#aviso (1,0,0) supera a p.mensaje (0,1,1).', 'Una sola columna de ID pesa más que cualquier número de clases.'],
+                ['Elimina la dependencia del ID para mantener la especificidad baja.', 'Sustituir #aviso por una clase de variante .mensaje--alerta', 'Ambos selectores quedan en nivel de clase (0,1,0).', 'Mantener especificidad plana evita escaladas con !important.'],
+                ['Ordena las reglas para que la variante prevalezca limpiamente.', 'Colocar .mensaje--alerta después de .mensaje', 'A igual especificidad, gana la última declaración.', 'El orden de aparición desempata reglas equivalentes en la misma capa.']
+            ],
+            distractors: [
+                ['Añadir !important en todas las reglas del proyecto', 'Rompe la cascada natural y vuelve impredecible el mantenimiento.'],
+                ['Confiar en la herencia del padre cuando el hijo tiene regla directa', 'Una declaración directa sobre el elemento siempre prevalece sobre la herencia.']
+            ]
+        },
+        {
+            // CSS 04: Colores y unidades.
+            title: 'Escala tipografía y garantiza contraste accesible',
+            initial: 'Texto gris claro sobre fondo blanco con font-size en px fijos.',
+            steps: [
+                ['Define tamaños tipográficos relativos a la raíz del documento.', 'Cambiar font-size del texto a 1.125rem', 'El texto escala proporcionalmente si el usuario cambia la base.', 'rem depende de html, manteniendo coherencia sin efecto cascada de em.'],
+                ['Ajusta la opacidad solo del fondo sin atenuar el texto interior.', 'Usar rgba(...) o hsla(...) en background-color', 'El fondo es translúcido y el texto conserva opacidad completa.', 'opacity afecta a toda la caja e hijos; el canal alfa solo al color declarado.'],
+                ['Verifica la legibilidad cumpliendo WCAG 2.2.', 'Comprobar relación de contraste >= 4.5:1 en DevTools', 'Contraste aprobado para texto normal.', 'Un contraste suficiente asegura lectura en pantallas y baja visión.']
+            ],
+            distractors: [
+                ['Usar opacity: 0.4 en toda la tarjeta para aclarar el fondo', 'Reduce también la opacidad del texto y rompe el contraste.'],
+                ['Fijar width: 600px sin max-width en móvil', 'Provoca desbordamiento horizontal en pantallas de 320 px.']
+            ]
+        },
+        {
+            // CSS 05: Modelo de caja.
+            title: 'Controla el ancho total con box-sizing: border-box',
+            initial: 'Tarjeta con width: 300px, padding: 20px y border: 2px que mide 344px y desborda.',
+            steps: [
+                ['Cambia el modelo de cálculo para incluir relleno y borde en width.', 'Aplicar box-sizing: border-box', 'El ancho exterior pasa de 344px a 300px exactos.', 'border-box resta padding y border dentro del ancho declarado.'],
+                ['Inspecciona las cuatro capas de la caja en el navegador.', 'Revisar diagrama Box Model en DevTools', 'Content: 256px, padding: 20px, border: 2px, margin fuera.', 'margin separa cajas vecinas y nunca forma parte de width.'],
+                ['Evita cortes cuando el usuario amplía la fuente.', 'Sustituir height fijo por min-height y max-width: 100%', 'La tarjeta crece verticalmente sin recortar el texto.', 'Las alturas fijas rompen el diseño al hacer zoom de texto.']
+            ],
+            distractors: [
+                ['Reducir width a ojo con content-box cada vez que cambia el padding', 'Obliga a recalcular manualmente cada modificación de borde o relleno.'],
+                ['Usar padding negativo para compensar el borde', 'CSS no admite valores negativos en padding.']
+            ]
+        },
+        {
+            // CSS 06: Tipografía.
+            title: 'Configura jerarquía tipográfica legible y offline',
+            initial: 'Párrafos largos de lado a lado con line-height: 1 y fuente única sin respaldo.',
+            steps: [
+                ['Añade una pila de fuentes segura y local.', 'Declarar font-family con respaldo genérico sans-serif', 'Si falla la fuente principal, el texto sigue legible en sans-serif.', 'Las pilas de respaldo evitan depender de redes externas.'],
+                ['Mejora el ritmo vertical y la longitud máxima de línea.', 'Aplicar line-height: 1.6 y max-width: 65ch', 'Líneas cómodas de lectura sin apretamiento vertical.', 'line-height sin unidad escala proporcionalmente con cada tamaño de texto.'],
+                ['Comprueba qué tipografía dibujó realmente el navegador.', 'Consultar Rendered Fonts en DevTools → Computed', 'Confirma la fuente activa en uso.', 'Permite detectar si una regla @font-face falló o cargó el respaldo.']
+            ],
+            distractors: [
+                ['Fijar line-height: 16px para títulos de 32px', 'El interlineado fijo menor que la fuente hace que las líneas se monten.'],
+                ['Usar font-display: block sin respaldo en fuentes grandes', 'Oculta el texto durante la carga (FOIT).']
+            ]
+        },
+        {
+            // CSS 07: Fondos, bordes y sombras.
+            title: 'Estiliza superficies con respaldo sólido y foco visible',
+            initial: 'Tarjeta con gradiente sin color base y outline: none en enlaces.',
+            steps: [
+                ['Garantiza legibilidad si el gradiente no se renderiza.', 'Declarar background-color sólido antes de background-image', 'El texto mantiene contraste sobre el color sólido de respaldo.', 'El fondo sólido actúa como red de seguridad ante fallos o alto contraste.'],
+                ['Añade profundidad sin alterar las medidas del layout.', 'Aplicar border-radius y box-shadow sutil', 'La tarjeta gana relieve sin desplazar vecinos.', 'box-shadow no ocupa espacio en el Box Model.'],
+                ['Restaura el indicador accesible de teclado.', 'Usar :focus-visible con outline contrastado y outline-offset', 'El foco es nítido al navegar con Tab.', 'Nunca debe ocultarse el foco sin una alternativa visible de >= 3:1.']
+            ],
+            distractors: [
+                ['Eliminar outline globalmente porque "se ve un recuadro"', 'Deja sin orientación a quienes navegan por teclado.'],
+                ['Usar text-shadow fuerte sobre texto pequeño de bajo contraste', 'Emborrona los caracteres y empeora la lectura.']
+            ]
+        },
+        {
+            // CSS 08: Flujo y display.
+            title: 'Diagnostica cajas en flujo y evita recortes por overflow',
+            initial: 'Un <span> intenta usar width: 200px sin efecto y un panel con overflow: hidden recorta texto.',
+            steps: [
+                ['Identifica por qué un elemento en línea ignora dimensiones.', 'Cambiar display: inline a inline-block (o block)', 'El elemento acepta width, height y padding vertical.', 'Las cajas inline puras fluyen en el renglón e ignoran width/height.'],
+                ['Corrige el recorte de contenido largo en pantallas estrechas.', 'Sustituir overflow: hidden por overflow-x: auto y max-width: 100%', 'El panel permite desplazarse sin perder texto.', 'overflow: hidden oculta contenido desbordado de forma irrecuperable.'],
+                ['Elige correctamente entre ocultar visualmente y retirar del árbol.', 'Usar display: none solo cuando no deba anunciarse ni ocupar espacio', 'Visibilidad coherente con el lector de pantalla.', 'visibility: hidden oculta visualmente pero conserva el hueco en el flujo.']
+            ],
+            distractors: [
+                ['Usar float: left sin clear para crear columnas modernas', 'Descoloca el contenedor padre y complica el flujo; usa Flex o Grid.'],
+                ['Aplicar visibility: hidden esperando que desaparezca el espacio vacío', 'visibility: hidden mantiene intacto el espacio ocupado en el layout.']
+            ]
+        },
+        {
+            // CSS 09: Posicionamiento.
+            title: 'Ancla una insignia y corrige un solapamiento de z-index',
+            initial: 'Insignia con position: absolute que salta a la esquina de la página y queda detrás de un encabezado.',
+            steps: [
+                ['Fija el bloque contenedor de referencia en la tarjeta padre.', 'Añadir position: relative en la tarjeta padre', 'La insignia se posiciona dentro de los límites de la tarjeta.', 'absolute busca el ancestro posicionado más cercano.'],
+                ['Ubica la insignia usando propiedades lógicas.', 'Aplicar inset-block-start: 12px e inset-inline-end: 12px', 'Queda alineada en la esquina superior final.', 'inset-* sustituye top/right adaptándose a la dirección de lectura.'],
+                ['Resuelve el apilamiento sin inflar números arbitrarios.', 'Ajustar z-index dentro del mismo contexto de apilamiento', 'La insignia queda visible sobre la imagen sin tapar modales.', 'z-index solo ordena elementos dentro del mismo stacking context.']
+            ],
+            distractors: [
+                ['Poner z-index: 999999 sin comprobar el contexto padre', 'Si el padre tiene z-index menor en otro contexto, el hijo no lo superará.'],
+                ['Poner overflow: hidden en un ancestro de un elemento sticky', 'Bloquea el desplazamiento pegajoso de position: sticky.']
+            ]
+        },
+        {
+            // CSS 10: Pseudoclases y pseudoelementos.
+            title: 'Construye estados interactivos y selectores de baja especificidad',
+            initial: 'Enlace sin foco de teclado y selector largo que cuesta sobrescribir.',
+            steps: [
+                ['Destaca el foco únicamente al navegar con teclado.', 'Aplicar :focus-visible con outline de alto contraste', 'Aparece con Tab y no molesta al hacer clic con ratón.', ':focus-visible distingue interacción de teclado de puntero.'],
+                ['Reduce el peso de estilos base reutilizables.', 'Agrupar selectores base dentro de :where(...)', 'Especificidad 0 fácil de personalizar después.', 'A diferencia de :is(), :where() nunca suma peso de especificidad.'],
+                ['Añade un adorno visual sin ensuciar el HTML.', 'Usar ::after con content: "" y estilo decorativo', 'Decoración puramente CSS sin texto esencial oculto.', 'Los pseudoelementos requieren content para renderizarse y no deben alojar contenido crítico.']
+            ],
+            distractors: [
+                ['Omitir content en ::before esperando ver el elemento', 'Sin la propiedad content, el navegador no genera el pseudoelemento.'],
+                ['Usar :hover antes de :visited rompiendo el orden LVFHA', 'Invertir el orden hace que :visited oculte el estado :hover.']
+            ]
+        },
+        {
+            // CSS 11: Flexbox.
+            title: 'Alinea una barra de navegación adaptable con Flexbox',
+            initial: 'Ítems en fila que se aplastan y desbordan a 320 px porque no envuelven.',
+            steps: [
+                ['Activa el contenedor flexible y permite saltos de línea.', 'Declarar display: flex; flex-wrap: wrap; gap: 0.75rem', 'Los botones pasan a la siguiente fila cuando falta espacio.', 'flex-wrap: wrap evita el aplastamiento horizontal en móvil.'],
+                ['Distribuye el espacio en ambos ejes.', 'Usar justify-content: space-between y align-items: center', 'Marca a la izquierda, acciones a la derecha y alineación vertical.', 'justify-content actúa sobre el eje principal y align-items sobre el cruzado.'],
+                ['Evita que un hijo con texto largo fuerce el ancho mínimo.', 'Añadir min-width: 0 en los ítems flexibles', 'El contenido largo se ajusta sin ensanchar la barra.', 'Por defecto los ítems flex tienen min-width: auto.']
+            ],
+            distractors: [
+                ['Usar order: -1 para cambiar el orden visual de lectura importante', 'Altera el orden visual pero no el orden de Tab en el DOM.'],
+                ['Añadir márgenes externos en lugar de gap', 'Complica los extremos de cada fila al envolver.']
+            ]
+        },
+        {
+            // CSS 12: Grid.
+            title: 'Diseña una rejilla bidimensional adaptable sin media queries',
+            initial: 'Rejilla de 3 columnas fijas repeat(3, 1fr) que se vuelve ilegible en 320 px.',
+            steps: [
+                ['Configura columnas automáticas con límite mínimo seguro.', 'Declarar grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))', 'Las tarjetas pasan de 3 columnas a 1 columna fluida en móvil.', 'min(240px, 100%) impide desbordar si el viewport es menor a 240 px.'],
+                ['Separa filas y columnas de forma uniforme.', 'Añadir gap: 1rem', 'Espaciado consistente en ambos ejes sin márgenes colapsados.', 'gap solo separa pistas internas sin añadir margen exterior.'],
+                ['Controla la altura de filas generadas dinámicamente.', 'Definir grid-auto-rows: minmax(120px, auto)', 'Las filas implícitas mantienen altura mínima y crecen si hay más texto.', 'Evita filas recortadas cuando el contenido varía.']
+            ],
+            distractors: [
+                ['Usar grid-template-columns: repeat(3, 300px) fijos', 'Desborda pantallas por debajo de 900 px.'],
+                ['Colocar alturas fijas height: 150px en cada celda', 'Corta el texto al hacer zoom o en títulos largos.']
+            ]
+        },
+        {
+            // CSS 13: Estilos de formularios.
+            title: 'Estiliza controles nativos conservando teclado y validación',
+            initial: 'Inputs con fuente diminuta del sistema y checkbox gris sin estado visible.',
+            steps: [
+                ['Hereda la tipografía legible del documento.', 'Aplicar font: inherit a input, textarea, select y button', 'Todos los controles igualan fuente y tamaño del sitio.', 'Por defecto los controles de formulario ignoran font-family del body.'],
+                ['Personaliza controles nativos sin destruir su accesibilidad.', 'Aplicar accent-color con el azul del tema', 'Checkboxes y radios adoptan el acento conservando foco y lector.', 'Evita reimplementar controles nativos desde cero.'],
+                ['Marca errores solo después de la interacción real.', 'Combinar :focus-visible claro con :user-invalid (o respaldo)', 'El usuario ve el error tras editar, no al cargar la página.', ':invalid puro marca rojo antes de que el usuario empiece a escribir.']
+            ],
+            distractors: [
+                ['Usar appearance: none sin redibujar foco ni estados checked', 'Hace invisible el estado seleccionado y el foco de teclado.'],
+                ['Reducir la altura de los inputs a 24px', 'Dificulta el toque en pantallas táctiles (mínimo recomendado 44px).']
+            ]
+        },
+        {
+            // CSS 14: Responsive Design.
+            title: 'Aplica enfoque Mobile First con imágenes fluidas',
+            initial: 'Diseño pensado para 1440 px con max-width negativos e imágenes que desbordan en 320 px.',
+            steps: [
+                ['Parte de una sola columna limpia para pantallas estrechas.', 'Definir flujo base de 1 columna y max-width: 100% en imágenes', 'Cero desplazamiento horizontal a 320 px.', 'Mobile First evita sobrescribir estilos complejos de escritorio.'],
+                ['Amplía la rejilla usando puntos de ruptura basados en contenido.', 'Añadir @media (min-width: 48rem) cuando las tarjetas lo pidan', 'Pasa a dos columnas solo donde el texto respira bien.', 'Usar rem/em en media queries respeta el zoom de fuente del usuario.'],
+                ['Evita deformar fotografías dentro de marcos con proporción fija.', 'Aplicar aspect-ratio y object-fit: cover en la imagen', 'Encuadre limpio sin estirar ni aplastar píxeles.', 'object-fit controla cómo se ajusta la imagen a su caja.']
+            ],
+            distractors: [
+                ['Crear breakpoints exactos para cada modelo de teléfono', 'Los dispositivos cambian constantemente; el punto de ruptura lo dicta el contenido.'],
+                ['Fijar width: 400px y height: 200px sin object-fit', 'Deforma la relación de aspecto original de la fotografía.']
+            ]
+        },
+        {
+            // CSS 15: Variables y funciones CSS.
+            title: 'Crea una escala fluida con Custom Properties y clamp()',
+            initial: 'Títulos con 4vw (ilegibles en móvil) y colores repetidos en diez reglas.',
+            steps: [
+                ['Centraliza los valores en variables CSS con respaldo.', 'Definir :root { --acento: #38bdf8; } y usar var(--acento, #0284c7)', 'Un solo punto de cambio actualiza todo el tema.', 'El segundo parámetro de var() actúa como respaldo si falta la variable.'],
+                ['Sustituye el tamaño de viewport puro por una función acotada.', 'Usar clamp(1.4rem, 1rem + 2vw, 2.4rem)', 'Escala suavemente sin bajar del mínimo ni exceder el máximo.', 'Incluir rem junto a vw garantiza que el zoom del navegador siga funcionando.'],
+                ['Reutiliza el alcance local de las variables en una variante.', 'Redefinir --acento dentro de .tarjeta--destacada', 'Solo esa tarjeta y sus hijos adoptan el nuevo acento.', 'Las custom properties participan en la cascada y herencia.']
+            ],
+            distractors: [
+                ['Usar font-size: 4vw sin mínimo ni base rem', 'Impide que el zoom del usuario amplíe el texto y queda diminuto en móvil.'],
+                ['Escribir calc(10px+2rem) sin espacios', 'En CSS, + y - dentro de calc() requieren espacios a ambos lados.']
+            ]
+        },
+        {
+            // CSS 16: Transformaciones.
+            title: 'Aplica transformaciones sin desplazar el layout vecino',
+            initial: 'Tarjeta que al pasar el cursor cambia margin-top, haciendo vibrar toda la página.',
+            steps: [
+                ['Sustituye desplazamientos de layout por transformación visual.', 'Aplicar transform: translateY(-4px) en hover/focus', 'La tarjeta se eleva suavemente sin mover el resto de cajas.', 'transform opera en composición visual sin recalcular el flujo normal.'],
+                ['Ajusta el punto de pivote antes de rotar un icono.', 'Declarar transform-origin: center center antes de rotate(90deg)', 'El giro ocurre sobre su centro exacto.', 'transform-origin define el eje de rotación o escalado.'],
+                ['Combina funciones en el orden correcto.', 'Escribir transform: translateX(12px) rotate(8deg)', 'Traslada primero y gira en su nueva posición.', 'El orden de funciones en transform altera el resultado final.']
+            ],
+            distractors: [
+                ['Animar top o margin-left en lugar de transform', 'Obliga al navegador a recalcular el layout en cada fotograma.'],
+                ['Escalar una tarjeta a scale(1.4) cerca del borde de 320px', 'Puede provocar desbordamiento horizontal al salirse del viewport.']
+            ]
+        },
+        {
+            // CSS 17: Transiciones y animaciones.
+            title: 'Anima con rendimiento y respeta prefers-reduced-motion',
+            initial: 'Animación infinita que anima width y no se detiene con preferencia reducida.',
+            steps: [
+                ['Limita la transición a propiedades rápidas de composición.', 'Declarar transition: transform 0.2s ease, opacity 0.2s ease', 'Transición fluida sin tirones de layout.', 'Evita transition: all que anima propiedades costosas por accidente.'],
+                ['Crea una secuencia reutilizable con @keyframes.', 'Definir @keyframes aparecer con opacity y transform', 'Animación controlada con duración y curva definidas.', '@keyframes describe los estados intermedios de la animación.'],
+                ['Respeta la sensibilidad al movimiento del usuario.', 'Añadir @media (prefers-reduced-motion: reduce) { animation: none; }', 'El contenido sigue visible y utilizable sin movimiento continuo.', 'WCAG 2.2 exige alternativa cuando el usuario solicita movimiento reducido.']
+            ],
+            distractors: [
+                ['Ocultar el elemento completo dentro de prefers-reduced-motion', 'Debe desactivarse o simplificarse el movimiento, nunca la información.'],
+                ['Usar transition: all 0.5s en todos los elementos', 'Genera animaciones no deseadas al cambiar tema o tamaño de ventana.']
+            ]
+        },
+        {
+            // CSS 18: Filtros, máscaras y efectos.
+            title: 'Aplica backdrop-filter con respaldo legible mediante @supports',
+            initial: 'Panel casi transparente con backdrop-filter que deja el texto ilegible si no hay soporte.',
+            steps: [
+                ['Establece primero un fondo sólido o casi opaco legible.', 'Declarar background: rgba(15, 23, 42, 0.94)', 'El texto supera el contraste mínimo en cualquier navegador.', 'La regla base garantiza legibilidad sin depender del efecto.'],
+                ['Activa el desenfoque de fondo solo cuando el navegador lo soporte.', 'Envolver backdrop-filter: blur(10px) en @supports (backdrop-filter: blur(10px))', 'Mejora progresiva limpia en navegadores compatibles.', '@supports permite degradación elegante sin romper la interfaz.'],
+                ['Recorta una figura manteniendo la legibilidad interior.', 'Aplicar clip-path o mask sin cortar texto esencial', 'Silueta limpia conservando márgenes interiores.', 'Comprueba que el recorte no invada texto o botones interactivos.']
+            ],
+            distractors: [
+                ['Usar background: rgba(255,255,255,0.05) sin respaldo @supports', 'Si backdrop-filter falla, el texto queda casi invisible sobre el fondo.'],
+                ['Aplicar filter: blur(4px) sobre el contenedor con texto', 'filter desenfoca también el texto hijo; usa backdrop-filter para el fondo.']
+            ]
+        },
+        {
+            // CSS 19: Container Queries.
+            title: 'Adapta un componente al ancho de su contenedor real',
+            initial: 'Tarjeta en barra lateral estrecha que usa @media (min-width: 900px) y se rompe.',
+            steps: [
+                ['Declara el contenedor padre como contexto consultable.', 'Aplicar container-type: inline-size; container-name: tarjeta', 'El padre habilita consultas por ancho inline.', 'inline-size permite que la altura siga fluyendo con el contenido.'],
+                ['Sustituye la media query de ventana por una consulta de contenedor.', 'Escribir @container tarjeta (min-width: 28rem) { ... }', 'En barra lateral queda vertical; en cuerpo amplio pasa a 2 columnas.', 'Dos instancias del mismo componente pueden verse distintas a la vez.'],
+                ['Ajusta tipografía o relleno con unidades del contenedor.', 'Usar unidades cqi donde corresponda con respaldo clamp()', 'Proporción armónica dentro de cualquier hueco.', 'cqi representa el 1 % del tamaño inline del contenedor.']
+            ],
+            distractors: [
+                ['Poner container-type: size sin altura fija', 'Colapsa la altura del contenedor a 0 si no tiene tamaño explícito.'],
+                ['Consultar el mismo elemento en su propio @container', '@container siempre consulta a un ancestro contenedor, nunca a sí mismo.']
+            ]
+        },
+        {
+            // CSS 20: CSS moderno.
+            title: 'Incorpora propiedades lógicas, color-mix() y 100dvh con respaldo',
+            initial: 'Barra lateral con border-left fija y altura 100vh cortada en navegador móvil.',
+            steps: [
+                ['Reemplaza lados físicos por propiedades lógicas.', 'Cambiar border-left por border-inline-start', 'El borde sigue automáticamente el inicio del texto en LTR y RTL.', 'Las propiedades lógicas preparan la interfaz para múltiples idiomas.'],
+                ['Evita cortes por la barra de direcciones móvil.', 'Declarar min-height: 100vh seguido de min-height: 100dvh', 'Usa viewport dinámico donde exista y 100vh como respaldo.', 'La segunda declaración válida sobrescribe a la primera si es soportada.'],
+                ['Mezcla tintes dinámicos con respaldo sólido.', 'Declarar fondo base sólido y mejorar con color-mix() en @supports', 'Misma legibilidad en navegadores antiguos y modernos.', 'La mejora progresiva evita pantallas rotas por sintaxis nueva.']
+            ],
+            distractors: [
+                ['Eliminar el respaldo sólido al introducir color-mix()', 'Si un navegador antiguo no entiende color-mix(), ignora la regla y queda sin fondo.'],
+                ['Usar 100dvh sin min-height', 'Puede recortar contenido si la página crece más que la pantalla.']
+            ]
+        },
+        {
+            // CSS 21: Arquitectura CSS.
+            title: 'Organiza estilos por capas con @layer y nomenclatura clara',
+            initial: 'Hoja con conflictos entre utilidades, componentes y un selector ID difícil de anular.',
+            steps: [
+                ['Declara la jerarquía explícita de capas al inicio del CSS.', 'Escribir @layer base, componentes, utilidades;', 'El orden de precedencia queda fijado sin importar el orden de archivos.', 'Las capas posteriores ganan a las anteriores sin depender de especificidad.'],
+                ['Ubica cada bloque dentro de su capa correspondiente.', 'Envolver reglas en @layer componentes y @layer utilidades', 'Una utilidad en capa superior vence a un selector complejo inferior.', 'Evita peleas de especificidad y uso de !important.'],
+                ['Nombra variantes siguiendo una convención predecible.', 'Usar BEM (.tarjeta__titulo, .tarjeta--destacada) y nesting acotado', 'Código legible con alcance claro y bajo acoplamiento.', 'Limita el anidamiento a 2–3 niveles para no inflar selectores.']
+            ],
+            distractors: [
+                ['Dejar estilos globales sueltos fuera de @layer esperando que pierdan', 'Las reglas sin capa tienen siempre mayor prioridad que cualquier @layer.'],
+                ['Anidar selectores a 6 niveles de profundidad', 'Crea alta especificidad difícil de mantener y acopla el CSS al DOM.']
+            ]
+        },
+        {
+            // CSS 22: Design Systems.
+            title: 'Diseña tokens semánticos reutilizables y dos temas accesibles',
+            initial: 'Colores literales (--azul-1, #fff) dispersos y tema claro con enlaces de bajo contraste.',
+            steps: [
+                ['Separa tokens primitivos de tokens semánticos por rol.', 'Definir --superficie-tarjeta y --texto-principal desde primitivos', 'Los componentes solo consumen tokens semánticos.', 'Permite cambiar paletas completas sin tocar las reglas de cada componente.'],
+                ['Implementa el tema alternativo redefiniendo tokens semánticos.', 'Declarar [data-tema="claro"] con sus valores contrastados', 'Ambos temas cambian de forma uniforme.', 'No dupliques estilos de componentes por cada tema.'],
+                ['Audita contraste y foco en todos los estados del componente.', 'Verificar :hover, :focus-visible y :disabled en ambos temas', 'Todos los estados cumplen WCAG 2.2.', 'Un sistema de diseño exige consistencia accesible en cada estado.']
+            ],
+            distractors: [
+                ['Usar el nombre --fondo-negro como token semántico', 'Pierde sentido lógico si el tema claro cambia ese fondo a blanco.'],
+                ['Omitir :focus-visible en el tema claro', 'El anillo blanco del tema oscuro desaparece sobre fondo claro.']
+            ]
+        },
+        {
+            // CSS 23: Rendimiento y calidad.
+            title: 'Optimiza estabilidad visual (CLS) y audita CSS sin romper consumidores',
+            initial: 'Galería sin aspect-ratio que salta al cargar y reglas marcadas como no usadas en Coverage.',
+            steps: [
+                ['Reserva el espacio de medios antes de la carga.', 'Añadir aspect-ratio y dimensiones intrínsecas en contenedores de imagen', 'CLS cercano a 0 sin saltos del título inferior.', 'Evita que el navegador recalcule el layout cuando llegan los activos.'],
+                ['Interpreta correctamente el informe Coverage de DevTools.', 'Verificar si reglas "no usadas" aplican a móvil, :hover u otras páginas', 'Evitas borrar estilos activos en otros estados o vistas.', 'Coverage solo registra el recorrido concreto ejecutado en esa sesión.'],
+                ['Valida calidad integral en múltiples anchos y teclado.', 'Comprobar 320–1920 px, foco visible, contraste y fuentes locales', 'Calidad técnica y accesible verificada.', 'La optimización nunca debe sacrificar accesibilidad ni legibilidad.']
+            ],
+            distractors: [
+                ['Borrar automáticamente todo el CSS rojo de Coverage', 'Romperá estados :hover, modales, vistas móviles u otras rutas del sitio.'],
+                ['Animar height y width en lugar de transform', 'Genera recálculos costosos de layout (reflow) en cada cuadro.']
+            ]
+        },
+        {
+            // CSS 24: Publicación web.
+            title: 'Prepara rutas CSS portables y verifica el despliegue en HTTPS',
+            initial: 'Sitio con url("/assets/bg.png") que funciona en raíz local pero da 404 en GitHub Pages.',
+            steps: [
+                ['Corrige rutas relativas tomando como origen la hoja CSS.', 'Cambiar url("/assets/...") por url("../assets/...") desde css/', 'El recurso resuelve correctamente bajo cualquier subruta (/repo/).', 'En CSS, url() es relativo a la ubicación del archivo .css, no del HTML.'],
+                ['Verifica exactitud de nombres en servidores Linux.', 'Comprobar minúsculas exactas en archivos y referencias', 'Cero errores 404 por diferencia de mayúsculas.', 'Windows ignora mayúsculas en nombres, pero GitHub Pages (Linux) no.'],
+                ['Comprueba la entrega real tras publicar.', 'Abrir DevTools → Network y Console en la URL HTTPS publicada', 'HTML, CSS, fuentes e imágenes responden 200 OK sin errores.', 'Confirma en producción que estilos calculados y navegación funcionan.']
+            ],
+            distractors: [
+                ['Usar rutas absolutas C:\\Proyecto\\estilos.css', 'Fallan inmediatamente fuera de tu equipo local.'],
+                ['Asumir que funciona en GitHub Pages porque abrió con file://', 'Solo un servidor HTTP bajo subruta revela fallos de barra inicial / o CORS.']
+            ]
+        }
     ] };
 // Resuelve las conexiones entre etapas a partir de los cursos realmente publicados.
 function stageDestination(id, stage) {

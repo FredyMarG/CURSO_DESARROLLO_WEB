@@ -129,3 +129,8 @@ Explica la diferencia entre cascada, especificidad y herencia. Guarda el HTML y 
 - [Laboratorio 03 — Cascada y DevTools](../../Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html)
 
 Entrega los archivos HTML y CSS y una tabla de colores calculados, reglas ganadoras y motivos. Distingue declaraciones directas, herencia, importancia, especificidad y orden. Resuelve el conflicto sin ID ni !important innecesario; el corrector verifica resultados, no certifica la estrategia completa.
+
+## Objetivos, errores frecuentes y hoja de consulta
+- **Objetivos:** predecir qué declaración gana combinando origen, `@layer`, importancia (`!important`), especificidad `(A,B,C)` y orden de aparición, así como distinguir propiedades heredables de no heredables.
+- **Errores frecuentes:** abusar de `!important` para tapar conflictos de especificidad, o confundir `initial` (valor inicial de la especificación) con `inherit` (valor computado del padre) o `revert` (origen anterior).
+- **Hoja de consulta:** orden de cascada: `Origen + importancia` → `Capas (@layer)` → `Especificidad (ID, clase/atributo/pseudoclase, tipo/pseudoelemento)` → `Orden de aparición`. Usa `:where()` cuando quieras peso `0` fácil de sobrescribir.

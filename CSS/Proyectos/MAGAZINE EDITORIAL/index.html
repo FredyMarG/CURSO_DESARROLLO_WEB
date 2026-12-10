@@ -75,6 +75,35 @@
     </section>
   </section>
     </div>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada, semiguiada y autónoma</h2>
+        <p>Prerrequisitos: M06, M12, M14 y M15. Consulta la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+        <h3>Modalidad guiada</h3>
+        <ol>
+            <li>Configura la cabecera editorial con tipografía fluida <code>clamp()</code> y navegación por anclas internas.</li>
+            <li>Organiza el artículo principal y el manifiesto lateral (<code>.mag-feature</code>) con CSS Grid asimétrico en escritorio y columna única en móvil.</li>
+            <li>Distribuye las tarjetas de artículos (<code>.mag-grid</code>) limitando el ancho de lectura con unidades <code>ch</code> y buen interlineado.</li>
+        </ol>
+        <h3>Modalidad semiguiada</h3>
+        <p>Añade una cuarta tarjeta editorial y ajusta la escala tipográfica con <code>clamp()</code> comprobando la lectura al 200 % de zoom.</p>
+        <h3>Modalidad autónoma</h3>
+        <p>Crea desde cero una portada editorial de tema libre manteniendo jerarquía <code>h1</code>–<code>h3</code>, citas con <code>blockquote</code>/<code>cite</code> y lectura fluida sin media queries innecesarias.</p>
+        <details><summary>1. Concepto</summary><p>La tipografía fluida con <code>clamp(min, base + vw, max)</code> y medidas en <code>ch</code> optimizan la legibilidad editorial en cualquier pantalla.</p></details>
+        <details><summary>2. Herramienta</summary><p>Inspecciona en DevTools el tamaño computado de encabezados a 320 px y 1366 px y verifica el ancho de línea.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Define primero la escala tipográfica en variables, luego la rejilla asimétrica de portada y finalmente la cuadrícula de artículos.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La <a href="style.css">hoja comentada</a> combina Grid adaptable, <code>clamp()</code> con base <code>rem</code> para respetar el zoom y contraste editorial alto entre texto y fondo.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-magazine-editorial">
+            <p><label><input type="checkbox" name="tipografia"> Explico la escala tipográfica fluida con clamp() y el uso de ch.</label></p>
+            <p><label><input type="checkbox" name="grid"> Compruebo la composición asimétrica y su apilado en 320 px.</label></p>
+            <p><label><input type="checkbox" name="accesibilidad"> Verifico jerarquía de encabezados, zoom al 200 % y foco visible.</label></p>
+            <label for="project-notes-p12">Notas y evidencias</label><textarea id="project-notes-p12" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
     </main>
 </body>
 </html>
