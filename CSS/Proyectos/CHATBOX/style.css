@@ -51,17 +51,37 @@
     border-radius: 50%; /* Círculo */
 }
 
-.contact-item strong { display: block; font-size: 0.9rem; color: #f8fafc; }
-.contact-item small { display: block; font-size: 0.76rem; color: #94a3b8; }
+.contact-item strong {
+  display: block; /* Define el tipo de caja que participa en el flujo. */
+  font-size: 0.9rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #f8fafc; /* Define el color del texto y se hereda cuando corresponde. */
+}
+.contact-item small {
+  display: block; /* Define el tipo de caja que participa en el flujo. */
+  font-size: 0.76rem; /* Define el tamaño tipográfico; rem se refiere a la raíz. */
+  color: #94a3b8; /* Define el color del texto y se hereda cuando corresponde. */
+}
 
-.chat-shell .chat { flex: 1; min-width: 0; }
+.chat-shell .chat {
+  flex: 1; /* Define la capacidad de crecimiento, reducción y base flexible. */
+  min-width: 0; /* Establece el mínimo de ancho; cero permite encoger la caja. */
+}
 
 /* Adaptación móvil: apila contactos arriba del chat */
 @media (max-width: 760px) {
-    .chat-shell { flex-direction: column; }
-    .chat-contacts { width: 100%; }
-    .contacts-list { flex-direction: row; overflow-x: auto; }
-    .contact-item { flex-shrink: 0; }
+    .chat-shell {
+      flex-direction: column; /* Define la dirección del eje principal de Flexbox. */
+    }
+    .chat-contacts {
+      width: 100%; /* Define el ancho de la caja; el porcentaje depende de su contenedor. */
+    }
+    .contacts-list {
+      flex-direction: row; /* Define la dirección del eje principal de Flexbox. */
+      overflow-x: auto; /* Permite desplazamiento horizontal cuando el contenido excede la caja. */
+    }
+    .contact-item {
+      flex-shrink: 0; /* Controla cuánto puede reducirse el elemento cuando falta espacio. */
+    }
 }
 
 /* Contenedor principal de la ventana de chat */
