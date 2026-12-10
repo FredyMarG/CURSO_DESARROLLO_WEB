@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## PORTAL-REGRESION-SINCRONIZACION-20261210
+
+**Roles:** IA auditora, IA técnica, IA ejecutora. Base: `b652dc51c8165fddce379b406dd550fca73a06d9`.
+
+- CI [48590253893](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48590253893): inventario, frontend Ubuntu/Windows, JS (106 comprobaciones) y compatibilidad (107) aprobados; recorrido Git detenido por «No se activó la preferencia contraída antes de pasar a móvil». Pages aprobado.
+- Se aísla el escenario mediante preferencia persistida y recarga a 1366px, y se espera el estado accesible y la rotación efectiva antes de abrir el cajón a 375px. Se mantienen todas las comprobaciones de dirección, cierre y foco; no se modifica CSS ni JS de producción. Es una corrección de preparación/sincronización de la prueba, pendiente de confirmación por CI.
+- Diagnóstico inicial JS, exclusivamente lectura: 57 módulos registrados (18/22/17), 9 discrepancias entre nivel físico y curricular, 116 entradas JS con rutas existentes, 423 archivos bajo JAVASCRIPT. Se conserva V1.0 y no se inicia la modificación curricular hasta confirmar CI y cierre aplicable.
+
 ## PORTAL-FLECHA-RESPONSIVE-20261210
 
 **Roles:** IA auditora, IA ejecutora, IA técnica. Base: `7f96a8909d7bcb2ef62c77d1b83ad4bd5a3df84a`.

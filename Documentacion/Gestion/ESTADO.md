@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · PORTAL-REGRESION-SINCRONIZACION
+
+CI del SHA `b652dc5` falló en la preparación de la preferencia contraída de la prueba de flecha; Pages, frontend Windows/Ubuntu, inventario, recorrido JS y compatibilidad aprobaron. Se aísla la preparación mediante recarga con preferencia persistida y espera del estado real. Sin cambios al código de producción. Nueva CI y confirmación humana pendientes. Diagnóstico JS iniciado solo en lectura (57 módulos, 9 discrepancias físicas/curriculares). [Auditoría](AUDITORIAS.md#portal-regresion-sincronizacion-20261210).
+
 ## 2026-12-10 · PORTAL-FLECHA-RESPONSIVE — Corrección de dirección del botón lateral
 
 Se corrige una regresión demostrada por el propietario al 200 %: el cajón móvil abierto conserva la preferencia contraída de escritorio pero debe mostrar flecha izquierda para cerrar. Se limita el cambio al breakpoint móvil de la plantilla global y se añade una prueba de regresión en el recorrido existente. CI y Pages de la base `7f96a89` aprobadas; pendientes las del nuevo commit y la confirmación visual humana. [Auditoría](AUDITORIAS.md#portal-flecha-responsive-20261210).

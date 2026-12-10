@@ -416,12 +416,20 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       Math.round(page().getElementById('portalSidebar').getBoundingClientRect().width) === 280);
     checks.push('Menú lateral: restaura estado expandido de 280 px');
 
-    // Reproduce la regresión: la preferencia contraída persiste al pasar al cajón móvil.
-    page().getElementById('sidebarToggleBtn').click();
-    await waitFor('No se activó la preferencia contraída antes de pasar a móvil',
-      () => page().documentElement.dataset.sidebarCollapsed === 'true' && sidebarArrowDirection('right'));
+    // Prepara la preferencia persistida y recarga, aislando el caso móvil de las transiciones del recorrido anterior.
+    frame.style.width = '1366px';
+    browser().localStorage.setItem('curso_web_sidebar_collapsed', 'true');
+    await go('index.html');
+    await waitFor('No se restauró la preferencia contraída antes de pasar a móvil',
+      () => browser().innerWidth === 1366 && page().documentElement.dataset.sidebarCollapsed === 'true' &&
+        page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'false' &&
+        sidebarArrowDirection('right'));
     frame.style.width = '375px';
-    await pending(100);
+    await waitFor('No se inicializó el cajón móvil con la preferencia persistida',
+      () => browser().innerWidth === 375 &&
+        page().documentElement.dataset.sidebarCollapsed === 'true' &&
+        page().getElementById('sidebarToggleBtn').getAttribute('aria-label') === 'Cerrar menú de cursos' &&
+        sidebarArrowDirection('left'));
     page().getElementById('mobileMenuBtn').click();
     await pending(350);
     check('Menú móvil: abre el cajón lateral con fondo discreto',

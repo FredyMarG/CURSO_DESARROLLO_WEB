@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CORRECCIÓN DE PREPARACIÓN DE PRUEBA RESPONSIVE (2026-12-10)
+
+- [x] Recuperar el fallo exacto de CI de `b652dc5` y ajustar la preparación de la prueba sin reducir las aserciones.
+- [ ] Confirmar ejecución satisfactoria de la prueba y CI/Pages del nuevo SHA.
+- [ ] Confirmar aceptación visual de la flecha al 200 % antes de cerrar la regresión.
+- [x] Recuperar inventario inicial de JS y contrastar rutas registradas (solo lectura).
+- [ ] Completar diagnóstico pedagógico y conciliación del inventario JS antes de modificar módulos.
+
 ## CORRECCIÓN DE FLECHA DEL MENÚ LATERAL (2026-12-10)
 
 - [x] Identificar la causa en la regla responsive y corregir el giro sin modificar el diseño ni las etiquetas accesibles existentes.
