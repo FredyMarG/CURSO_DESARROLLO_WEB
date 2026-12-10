@@ -105,15 +105,16 @@ test('HTML: las vistas usan lang, viewport y main, y los ejemplos autónomos pre
     }
 });
 
-test('28 prácticas guiadas (13 Git + 15 HTML): escenarios completos, sin textos genéricos y con montaje en módulos', () => {
+test('52 prácticas guiadas (13 Git + 15 HTML + 24 CSS): escenarios completos y sin textos genéricos', () => {
     const context = vm.createContext({ window: {} });
     vm.runInContext(read(path.join(ROOT, 'RESOURCES COURSE', 'config', 'courses.js')), context);
     const { guidedLessons, resources } = context.window.ACADEMY_PORTAL_REGISTRY;
 
     assert.equal(guidedLessons.git.length, 13, 'Git debe registrar exactamente 13 prácticas guiadas');
     assert.equal(guidedLessons.html.length, 15, 'HTML debe registrar exactamente 15 prácticas guiadas');
+    assert.equal(guidedLessons.css.length, 24, 'CSS debe registrar exactamente 24 prácticas guiadas');
 
-    for (const [courseId, expectedCount] of [['git', 13], ['html', 15]]) {
+    for (const [courseId, expectedCount] of [['git', 13], ['html', 15], ['css', 24]]) {
         const modules = resources.filter((r) => r.courseId === courseId && r.kind === 'module');
         assert.equal(modules.length, expectedCount, `Módulos registrados en ${courseId}`);
         guidedLessons[courseId].forEach((scenario, index) => {

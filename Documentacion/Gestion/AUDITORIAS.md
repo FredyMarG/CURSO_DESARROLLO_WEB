@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-CIERRE-INTEGRAL-20261210
+
+**Roles:** IA auditora, pedagógica y ejecutora. Continuación directa desde `5b346ca353e317c0baa0ea493ed47c0b9a08021c` (`CI #1018` / `Pages #745` en `success`) y `296e11a9`.
+
+1. **Fase 2 · Guías `M01`–`M24` y `docs-data.js`:** auditadas las `24` guías canónicas en bloques de `3`; completadas analogías, ejemplos comentados línea por línea, buenas prácticas, errores frecuentes, compatibilidad, hojas de consulta, solucionarios separados y referencias oficiales; regenerado `CSS/Documentacion/docs-data.js` (`31` guías).
+2. **Fase 3 · 24 prácticas guiadas CSS:** añadidas `24` prácticas guiadas en `RESOURCES COURSE/config/courses.js` (`guidedLessons.css`) y habilitado el automontaje compartido para `css` en `RESOURCES COURSE/js/academy.js`. Prueba de regresión ampliada a `52` escenarios (`13` Git + `15` HTML + `24` CSS) en `scripts/html-course.test.cjs`.
+3. **Fase 4 · Proyectos `10`–`14`:** incorporadas modalidades guiada, semiguiada y autónoma, `4` ayudas progresivas, solución razonada y formulario de evidencias en `WEB PAGE`, `ADMIN DASHBOARD`, `MAGAZINE EDITORIAL`, `WEB PAGE ANIMATIONS` y `DESIGN SYSTEM STUDIO`; corregidos `2` enlaces sensibles a mayúsculas (`01-GUIA-CONSTRUCCION.md`).
+4. **Fases 5–7 · Homologación y validación:** corregido contraste y estado `:visited` de enlaces en `.course-learning-guide`, retirado `border-radius` de `.lab-editor` manteniendo borde invisible, y excluido `.lab-solution` de la regla genérica de `<details>` para preservar su chevrón en `320` y `1366` px. Resultados: `85/85` Node, `851/851` `browser-smoke.cjs --css` (`0` fallos, `0` errores), `check-links`, `validate-catalog`, `check-frontend-syntax` y `check-template-contract` en `0` errores.
+
 ## CSS-FASE-1 — Recuperación, cierre administrativo Git/HTML y diagnóstico CSS
 
 **Roles:** IA auditora, pedagógica y ejecutora. Base remota `5b346ca353e317c0baa0ea493ed47c0b9a08021c` confirmada con [CI #1018](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48500618901) y [Pages #745](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/48500618875) en `success`, más `296e11a9` (`fix(css): evitar recorte del marcador de details y proteger bordes al desplegar`, `2455/2455` en `browser-smoke.cjs --git`).

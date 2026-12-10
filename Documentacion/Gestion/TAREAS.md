@@ -3,10 +3,10 @@
 ## CSS — Cierre integral de 24 módulos (2026-12-10)
 
 - [x] **Fase 1:** Recuperar SHA `5b346ca3` (`CI #1018` y `Pages #745` en `success`), conservar `296e11a9` y registrar cierre administrativo de Git/GitHub y HTML (conservando pendientes humanos externos).
-- [ ] **Fase 2:** Auditar los `24` módulos CSS en bloques de `3` y ampliar las guías `M08`–`M10`, `M13`–`M20`, `M22`–`M24` + regenerar `CSS/Documentacion/docs-data.js`.
-- [ ] **Fase 3:** Registrar `24` prácticas guiadas `guidedLessons.css` en `courses.js` y habilitar automontaje CSS en `academy.js`.
-- [ ] **Fase 4:** Completar modalidades guiada, semiguiada, autónoma y `<details><summary>Solución razonada</summary>` en proyectos `10`–`14`.
-- [ ] **Fases 5–7:** Homologación visual/funcional, verificación de `3` evaluaciones, pruebas completas y publicación en `main`.
+- [x] **Fase 2:** Auditar los `24` módulos CSS en bloques de `3` y ampliar las guías `M01`–`M24` faltantes + regenerar `CSS/Documentacion/docs-data.js` (`31` guías).
+- [x] **Fase 3:** Registrar `24` prácticas guiadas `guidedLessons.css` en `courses.js` y habilitar automontaje CSS en `academy.js` (`52/52` escenarios Git/HTML/CSS verificados).
+- [x] **Fase 4:** Completar modalidades guiada, semiguiada, autónoma, `4` ayudas y `<details><summary>4. Solución razonada</summary>` en proyectos `10`–`14`.
+- [x] **Fases 5–7:** Homologación visual/funcional (`.course-learning-guide` enlaces, `.lab-editor` sin redondeo, `<details>`/`<summary>`), verificación de `3` evaluaciones, pruebas (`85/85` Node, `851/851` Chrome CSS, `check-links`, `validate-catalog`, `check-frontend-syntax`, `check-template-contract`). Pendiente: `git push` desde Git Bash local por certificado TLS local y pruebas humanas físicas.
 
 ## CSS-22-24
 
