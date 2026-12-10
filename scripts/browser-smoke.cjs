@@ -369,11 +369,28 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     // Al pulsar el botón de alternancia, actualiza estado accesible y preferencia persistente.
     await waitFor('El menú lateral no restauró el estado expandido tras el redimensionado',
       () => page().documentElement.dataset.sidebarCollapsed !== 'true' && toggleBtn.getAttribute('aria-expanded') === 'true');
+    // La trayectoria SVG original apunta a la izquierda; el giro de 180 grados indica expansión.
+    const sidebarArrowDirection = direction => {
+      const icon = page().querySelector('#sidebarToggleBtn .sidebar-toggle-icon svg');
+      if (!icon || icon.querySelector('path')?.getAttribute('d') !== 'm15 18-6-6 6-6') return false;
+      const transform = browser().getComputedStyle(icon).transform;
+      const matrix = transform === 'none' ? new (browser().DOMMatrix)() : new (browser().DOMMatrix)(transform);
+      // Comprueba el giro efectivo sin depender de la serialización de la matriz.
+      const sign = direction === 'left' ? 1 : -1;
+      return Math.abs(matrix.a - sign) < 0.001 && Math.abs(matrix.b) < 0.001 &&
+        Math.abs(matrix.c) < 0.001 && Math.abs(matrix.d - sign) < 0.001;
+    };
+    await waitFor('Menú expandido: la flecha debe apuntar a la izquierda',
+      () => sidebarArrowDirection('left') && toggleBtn.getAttribute('aria-label') === 'Contraer menú lateral');
+    checks.push('Menú expandido: flecha izquierda y etiqueta Contraer');
     toggleBtn.click();
     check('Menú lateral: botón contrae estado, aria-expanded=false y guarda preferencia',
       page().documentElement.dataset.sidebarCollapsed === 'true' &&
       toggleBtn.getAttribute('aria-expanded') === 'false' &&
       browser().localStorage.getItem('curso_web_sidebar_collapsed') === 'true');
+    await waitFor('Menú contraído: la flecha debe apuntar a la derecha',
+      () => sidebarArrowDirection('right') && toggleBtn.getAttribute('aria-label') === 'Expandir menú lateral');
+    checks.push('Menú contraído: flecha derecha y etiqueta Expandir');
 
     // Recarga con ?filter=git para comprobar dimensiones reales (76 px y 48x48) sin salto visual y filtro por URL.
     await go('index.html?filter=git');
@@ -399,6 +416,10 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       Math.round(page().getElementById('portalSidebar').getBoundingClientRect().width) === 280);
     checks.push('Menú lateral: restaura estado expandido de 280 px');
 
+    // Reproduce la regresión: la preferencia contraída persiste al pasar al cajón móvil.
+    page().getElementById('sidebarToggleBtn').click();
+    await waitFor('No se activó la preferencia contraída antes de pasar a móvil',
+      () => page().documentElement.dataset.sidebarCollapsed === 'true' && sidebarArrowDirection('right'));
     frame.style.width = '375px';
     await pending(100);
     page().getElementById('mobileMenuBtn').click();
@@ -406,13 +427,32 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     check('Menú móvil: abre el cajón lateral con fondo discreto',
       page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
       page().getElementById('sidebarBackdrop').hidden === false);
+    await waitFor('Menú móvil: la flecha debe apuntar a la izquierda pese a la preferencia contraída',
+      () => page().documentElement.dataset.sidebarCollapsed === 'true' && sidebarArrowDirection('left') &&
+        page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'true' &&
+        page().getElementById('sidebarToggleBtn').getAttribute('aria-label') === 'Cerrar menú de cursos');
+    checks.push('Menú móvil: flecha izquierda y etiqueta Cerrar con preferencia contraída');
+    // El botón interior cierra el cajón y devuelve el foco al disparador.
+    page().getElementById('sidebarToggleBtn').click();
+    await waitFor('El botón interior no cerró el cajón móvil',
+      () => !page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
+        page().activeElement === page().getElementById('mobileMenuBtn'));
+    checks.push('Menú móvil: cierre mediante botón interior y restauración de foco');
+    page().getElementById('mobileMenuBtn').click();
+    await pending(350);
     page().dispatchEvent(new (browser().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
     await pending(350);
     check('Menú móvil: cierra con Escape y restaura el foco',
       !page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
       page().activeElement === page().getElementById('mobileMenuBtn'));
     frame.style.width = '1366px';
-    await pending(100);
+    await waitFor('El menú no recuperó el estado contraído de escritorio',
+      () => browser().innerWidth === 1366 && sidebarArrowDirection('right') &&
+        page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'false');
+    // Restablece el estado expandido que esperaba el resto del recorrido.
+    page().getElementById('sidebarToggleBtn').click();
+    await waitFor('No se restauró la flecha izquierda tras volver a escritorio',
+      () => sidebarArrowDirection('left') && page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'true');
 
     // Contrato de equivalencia: todos los módulos registrados deben compartir la misma geometría y tipografía.
     if (visitGit && visitHtml) {

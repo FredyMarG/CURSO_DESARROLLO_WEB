@@ -3961,6 +3961,10 @@
         html[data-sidebar-collapsed="true"] .portal-sidebar:where(&, & *) {
             width: min(290px, 86vw); /* Anula el ancho contraído de 76 px cuando se abre en móvil */
         }
+        /* El cajón móvil se cierra hacia la izquierda aunque el escritorio conserve la preferencia contraída. */
+        html[data-sidebar-collapsed="true"] .sidebar-toggle-icon svg:where(&, & *) {
+            transform: none; /* Conserva el chevron izquierdo original; el giro de 180deg indica expansión solo en escritorio/tablet. */
+        }
         html[data-sidebar-collapsed="true"] .sidebar-header:where(&, & *) {
             justify-content: space-between; /* Separa marca y botón de cierre en móvil */
             padding: 16px 14px; /* Restaura el relleno estándar de cabecera */

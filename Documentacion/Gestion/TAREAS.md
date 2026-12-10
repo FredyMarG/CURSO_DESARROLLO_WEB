@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CORRECCIÓN DE FLECHA DEL MENÚ LATERAL (2026-12-10)
+
+- [x] Identificar la causa en la regla responsive y corregir el giro sin modificar el diseño ni las etiquetas accesibles existentes.
+- [x] Incorporar comprobaciones de regresión en el recorrido de navegador.
+- [ ] Confirmar CI, Pages y prueba de navegador del nuevo SHA.
+- [ ] Confirmar visualmente la flecha y el cierre al 200 % por el propietario.
+
 ## CIERRE PUNTUAL DE 44 COMENTARIOS DE ACADEMY.CSS (2026-12-10)
 
 - [x] Revisar y corregir 18 desplazamientos, 12 variables CSS y 14 márgenes sobre `4c10beb8`.

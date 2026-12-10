@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## PORTAL-FLECHA-RESPONSIVE-20261210
+
+**Roles:** IA auditora, IA ejecutora, IA técnica. Base: `7f96a8909d7bcb2ef62c77d1b83ad4bd5a3df84a`.
+
+- Hallazgo humano: al 200 % de zoom, el cajón lateral abierto muestra una flecha hacia la derecha pese a cerrar hacia la izquierda. La regla de rotación por `data-sidebar-collapsed` permanece activa en móvil aunque las tarjetas vuelvan a mostrarse expandidas.
+- Corrección localizada en `academy.css`: bajo el breakpoint existente de 768px, anular únicamente el giro del icono de cierre cuando se conserva la preferencia contraída del escritorio. El SVG base ya apunta a la izquierda y el JS existente sincroniza `aria-expanded`, `aria-label` y foco; se conservan.
+- Regresión añadida en `scripts/browser-smoke.cjs`: flechas de escritorio expandido/contraído, transición a 375px conservando preferencia, dirección de cierre y etiqueta, cierre mediante botón y Escape, restauración de estado al volver al escritorio.
+- CI #1062 y Pages #789 del SHA base: aprobadas. Pruebas nuevas, CI/Pages del SHA corregido y confirmación humana al 200 %: pendientes de ejecución o verificación. No se atribuye ejecución local a la IA.
+
 ## CSS-PLANTILLA-44-CIERRE-20261210
 
 **Roles:** `IA auditora`, `IA pedagógica`, `IA ejecutora`, `IA técnica`. **Base:** `4c10beb8d366021bd0a77dc8aca86932f4ce609a`.
