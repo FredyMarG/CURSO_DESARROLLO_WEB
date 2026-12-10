@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-19-21
+
+- [x] Añadir y registrar los laboratorios de consultas de contenedor, CSS moderno y arquitectura.
+- [x] Vincularlos desde presentación, guía y centro, y comprobar código y navegación en Chrome.
+- [ ] Confirmar CI y Pages del SHA publicado y las comprobaciones humanas aplicables.
+
 - [x] CSS-UI-SOLUCION-M01. Mejorar la flecha de «Solución y evidencia» y comprobar en Chrome los estados del control. [Evidencia](AUDITORIAS.md#css-ui-solucion-m01).
 
 ## CSS-16-18

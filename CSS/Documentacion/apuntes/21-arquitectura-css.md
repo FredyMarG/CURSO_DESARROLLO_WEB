@@ -60,6 +60,7 @@ Respuesta: @layer.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 21 · Migración de reglas a capas y componentes](../../Laboratorios/Avanzado/21-lab-arquitectura-css/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
 
 

@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-19-21
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Se incorporan los tres laboratorios independientes, vinculados a los módulos y apuntes correspondientes.
+
+| Hallazgo | Corrección | Evidencia local |
+| --- | --- | --- |
+| CSS-A19 | Se añaden dos instancias en un mismo viewport para evitar confundir una consulta del contenedor con una consulta de ventana. | Chrome comprobó la diferencia de pistas y su cambio al reducir solo el contenedor. |
+| CSS-A20 | Se añade una comparación LTR/RTL con borde lógico, color de respaldo y altura dinámica. | Chrome comprobó el lado del borde y el fondo sólido al quitar la condición de mejora. |
+| CSS-A21 | Se añade una refactorización de avisos para comparar ID, orden de capas y reglas sin capa. | Chrome comprobó que la capa de variantes gana al ID y que una regla normal sin capa prevalece. |
+
+Chrome con 819 comprobaciones en la primera pasada y 820 tras corregir el recorte de la flecha de M01, ambas sin fallos, errores o recursos faltantes. Enlaces con 5.802 comprobados y 0 errores. Catálogo con 0 errores y 93 advertencias. Academia y contrato con 29/29. Sintaxis sin errores. La evidencia humana y la validación de publicación por SHA se mantienen pendientes al registrar el bloque.
+
 ## CSS-UI-SOLUCION-M01
 
 Rol de IA ejecutora y técnica. El propietario pidió mejorar la flecha de «Solución y evidencia» del laboratorio de introducción. El marcador nativo era pequeño. Se añade un indicador con el color del curso, orientación derecha o abajo, área pulsable ampliada y foco visible. El estado sigue dependiendo del control nativo details/summary. Chrome verificó las dos orientaciones y la apertura del panel. El recorrido local registró 810 comprobaciones aprobadas con cero fallos, errores de navegador o recursos faltantes en el árbol que también contiene el lote de laboratorios M19–M21 en preparación.

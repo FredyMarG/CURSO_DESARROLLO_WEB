@@ -65,4 +65,5 @@ Respuesta: @container.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 19 · Tarjetas que responden a su contenedor](../../Laboratorios/Avanzado/19-lab-container-queries/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS

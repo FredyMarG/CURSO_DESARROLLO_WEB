@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 21 · Migración de reglas a capas y componentes | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/21-lab-arquitectura-css/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 21 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 21 · Migración de reglas a capas y componentes</h1>
+            <p class="academy-practice-description">Mantén una variante BEM estable al refactorizar reglas heredadas y verifica la precedencia entre capas.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/21-arquitectura-css/index.html">módulo 21</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Inspecciona el color computado de ambos avisos. Identifica el criterio que permite que la clase de la variante gane al ID.</li>
+                    <li>Añade fuera de cualquier capa una regla .aviso con color #7c2d12 y predice qué ocurre con los dos textos.</li>
+                    <li>Elimina la regla sin capa y retira el ID histórico del CSS. Conserva el ID del HTML si se usa como enlace. Verifica que los colores visibles coinciden con los del inicio.</li>
+                    <li>Documenta qué reglas pertenecen a la base, al componente y a la variante. Comprueba que añadir un aviso general nuevo no requiere copiar reglas.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 21 · Migración de reglas a capas y componentes&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Refactorización de avisos&lt;/h1&gt;
+    &lt;p class="aviso"&gt;Aviso general&lt;/p&gt;
+    &lt;p class="aviso aviso--destacado" id="publicacion"&gt;Aviso destacado&lt;/p&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>@layer base, componentes, variantes; /* Declara la precedencia normal de menor a mayor. */
+@layer base {
+    p { color: #334155; } /* Aplica un color general a los párrafos. */
+}
+@layer componentes {
+    .aviso {
+        padding: .75rem; /* Reserva espacio interior en el componente. */
+        color: #075985; /* Proporciona un color base específico del componente. */
+    }
+    #publicacion { color: #7c2d12; } /* Simula una personalización histórica con mayor especificidad. */
+}
+@layer variantes {
+    .aviso--destacado { color: #166534; } /* Sobrescribe el color normal por la prioridad de su capa. */
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega hojas antes y después, captura de las declaraciones ganadoras y una explicación de qué cambió al sacar la regla de las capas.</p>
+                <h3>Reto autónomo</h3>
+                <p>Refactoriza dos variantes de un componente de tu proyecto y coteja sus estados antes y después sin depender de un selector de ID.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>El orden de capas se compara antes de la especificidad.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Lee en Styles el nombre de la capa de cada regla y los valores de color tachados.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Registra primero la apariencia inicial; quita la regla histórica únicamente después de comprobar que la variante ya gana.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>En declaraciones normales, la capa variantes prevalece frente a componentes. Una regla normal fuera de capas prevalece sobre declaraciones normales dentro de capas. Quitar el ID histórico conserva el resultado inicial en este escenario.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

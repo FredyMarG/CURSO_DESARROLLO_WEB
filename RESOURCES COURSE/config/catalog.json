@@ -3214,6 +3214,60 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-lab-m19",
+    "title": "Lab 19 · Tarjetas que responden a su contenedor",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/19-lab-container-queries/index.html",
+    "topics": [
+      "css",
+      "container queries"
+    ],
+    "prerequisites": [
+      "css-doc-19"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m20",
+    "title": "Lab 20 · Mejora progresiva con color y propiedades lógicas",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/20-lab-css-moderno/index.html",
+    "topics": [
+      "css",
+      "css moderno"
+    ],
+    "prerequisites": [
+      "css-doc-20"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m21",
+    "title": "Lab 21 · Migración de reglas a capas y componentes",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Avanzado/21-lab-arquitectura-css/index.html",
+    "topics": [
+      "css",
+      "arquitectura css"
+    ],
+    "prerequisites": [
+      "css-doc-21"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-ex-m07",
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",

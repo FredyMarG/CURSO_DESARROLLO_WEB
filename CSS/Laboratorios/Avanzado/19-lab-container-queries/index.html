@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 19 · Tarjetas que responden a su contenedor | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/19-lab-container-queries/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 19 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 19 · Tarjetas que responden a su contenedor</h1>
+            <p class="academy-practice-description">Compara dos instancias en la misma ventana y adapta cada una al ancho local del contenedor.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/19-container-queries/index.html">módulo 19</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre el documento en una ventana de al menos 640px. Compara ambas tarjetas sin cambiar el ancho del viewport.</li>
+                    <li>Mide el ancho del contenido de ambas regiones y el relleno de las tarjetas. Predice en cuál se activa la regla de 23rem.</li>
+                    <li>Reduce solo el ancho de .region--ancha a 22rem. Comprueba que ambas tarjetas vuelven a una columna.</li>
+                    <li>Desactiva la consulta y la declaración con cqi. Comprueba que se conserva la disposición base.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 19 · Tarjetas que responden a su contenedor&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Tarjeta reutilizable&lt;/h1&gt;
+    &lt;section class="region region--estrecha" aria-label="Sector estrecho"&gt;
+        &lt;article class="tarjeta"&gt;&lt;h2&gt;Guía&lt;/h2&gt;&lt;p&gt;La descripción ocupa otra fila.&lt;/p&gt;&lt;/article&gt;
+    &lt;/section&gt;
+    &lt;section class="region region--ancha" aria-label="Sector ancho"&gt;
+        &lt;article class="tarjeta"&gt;&lt;h2&gt;Guía&lt;/h2&gt;&lt;p&gt;La descripción puede ocupar una columna.&lt;/p&gt;&lt;/article&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>.region {
+    container: recursos / inline-size; /* Nombra el contenedor y habilita consultas de ancho en línea. */
+    max-width: 100%; /* Evita que la región exceda el espacio disponible. */
+    border: 1px solid #075985; /* Marca el borde de cada contexto de medida. */
+    box-sizing: border-box; /* Incluye el borde en el ancho de la región. */
+}
+.region--estrecha { width: 14rem; } /* Limita el primer contexto a catorce rem. */
+.region--ancha { width: 29rem; } /* Da al segundo contexto más espacio inicial. */
+.tarjeta {
+    display: grid; /* Activa una cuadrícula de una columna por defecto. */
+    gap: .5rem; /* Separa los textos en cualquier disposición. */
+    padding: .75rem; /* Conserva un relleno base compatible. */
+    padding: clamp(.75rem, 4cqi, 1rem); /* Ajusta el relleno según el ancho del contenedor cuando hay soporte. */
+}
+@container recursos (inline-size &gt;= 23rem) {
+    .tarjeta {
+        grid-template-columns: 1fr 2fr; /* Divide la tarjeta cuando su contenedor permite ambas columnas. */
+    }
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega el ancho de cada región, número de pistas y relleno observado antes y después del cambio, distinguiendo contenido de borde.</p>
+                <h3>Reto autónomo</h3>
+                <p>Coloca la tarjeta en la cabecera y en una barra lateral. Justifica cuándo es preferible consultar el contenedor y cuándo el viewport.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Ambas instancias comparten viewport y tienen contenedores distintos.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Activa el indicador de contenedor e inspecciona grid-template-columns y padding.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Edita solamente el ancho de la región ancha para conservar la ventana igual.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>La tarjeta estrecha queda en una columna. La ancha pasa a dos cuando su caja de contenido llega a 23rem. Si el navegador ignora la consulta o cqi, siguen disponibles la columna única y el relleno anterior.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

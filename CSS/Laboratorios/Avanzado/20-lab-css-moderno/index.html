@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 20 · Mejora progresiva con color y propiedades lógicas | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Avanzado/20-lab-css-moderno/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 20 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 20 · Mejora progresiva con color y propiedades lógicas</h1>
+            <p class="academy-practice-description">Aplica una mejora de color opcional, conserva un respaldo legible y valida el comportamiento en distintas direcciones de escritura.</p>
+            <p>Prerrequisito. Completa el <a href="../../../Avanzado/20-css-moderno/index.html">módulo 20</a>.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones</h2>
+                <p>Crea index.html y style.css en la misma carpeta. Los ejemplos funcionan sin conexión.</p>
+                <ol>
+                    <li>Abre la página e inspecciona qué lado tiene el borde en la nota izquierda-a-derecha y en la derecha-a-izquierda.</li>
+                    <li>Reemplaza temporalmente border-inline-start por border-left y compara qué instancia pierde el comportamiento esperado.</li>
+                    <li>Desactiva el bloque @supports. Comprueba el color de respaldo y el contraste. Restaura el bloque y modifica el token de acento.</li>
+                    <li>En un navegador móvil compara la altura calculada al mostrar y ocultar la barra del navegador. Si solo tienes un emulador, registra qué parte de la prueba quedó sin reproducir.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Lab 20 · Mejora progresiva con color y propiedades lógicas&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;Estilos de una nota&lt;/h1&gt;
+    &lt;article class="nota"&gt;
+        &lt;h2&gt;Nota del curso&lt;/h2&gt;
+        &lt;p&gt;La marca lateral acompaña el inicio del texto.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article class="nota" dir="rtl" lang="ar"&gt;
+        &lt;h2&gt;ملاحظة&lt;/h2&gt;
+        &lt;p&gt;نص تجريبي.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>style.css</h3>
+                <pre class="code-block"><code>body {
+    min-height: 100vh; /* Cubre el viewport en navegadores sin unidades dinámicas. */
+    min-height: 100dvh; /* Sigue la altura dinámica cuando el navegador la admite. */
+    margin: 0; /* Evita sumar margen exterior a la altura mínima. */
+}
+.nota {
+    --acento: #075985; /* Define el color de la marca y de la mezcla. */
+    margin-block: 1rem; /* Separa notas en el eje de bloque. */
+    padding-inline: 1rem; /* Crea espacio a ambos extremos del eje en línea. */
+    border-inline-start: 4px solid var(--acento); /* Marca el inicio a la izquierda o a la derecha según la dirección. */
+    color: #0f172a; /* Mantiene texto oscuro. */
+    background-color: #e0f2fe; /* Proporciona un respaldo claro. */
+}
+@supports (background-color: color-mix(in srgb, white, blue)) {
+    .nota {
+        background-color: color-mix(in srgb, var(--acento) 15%, white); /* Deriva un fondo suave del acento si se admite la función. */
+    }
+}</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencia y transferencia</h2>
+                <p>Entrega capturas de ambos sentidos, valores computados de fondo con y sin mejora y el registro de la prueba de altura disponible.</p>
+                <h3>Reto autónomo</h3>
+                <p>Convierte un borde físico de un componente propio a una propiedad lógica y valida que cambiar dir no altera el orden del DOM.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Una mejora progresiva empieza con una declaración que funciona por sí sola.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Consulta la dirección del texto y las propiedades físicas computadas border-left-width y border-right-width.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Prueba la dirección y después el respaldo de color en experimentos separados.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El borde lógico se mueve al inicio del texto al pasar de LTR a RTL. Fuera de @supports permanece el fondo sólido, y la unidad vh permanece como alternativa al valor dinámico.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -60,6 +60,7 @@ Respuesta: @supports.
 Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
 
 ## Referencias
+- [Lab 20 · Mejora progresiva con color y propiedades lógicas](../../Laboratorios/Avanzado/20-lab-css-moderno/index.html)
 - https://developer.mozilla.org/en-US/docs/Web/CSS
 
 

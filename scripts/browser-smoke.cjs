@@ -702,18 +702,20 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       secondSelector.dispatchEvent(new Event('change'));
       check('CSS: un selector de tipo supera al universal',
         page().getElementById('specWinner').textContent.includes('Selector B (p (0,0,1))'));
+      const labWidths = { 11: 560, 12: 560, 14: 680, 19: 640 };
       for (const item of registry.activitySequences.css.laboratories.items) {
         await go('CSS/' + item.route);
         check('CSS: laboratorio con navegación y código ' + item.label,
           !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
-        if (!['Lab 08', 'Lab 09', 'Lab 10', 'Lab 11', 'Lab 12', 'Lab 13', 'Lab 14', 'Lab 15', 'Lab 16', 'Lab 17', 'Lab 18'].includes(item.label)) continue;
+        const labNumber = Number(item.label.slice('Lab '.length));
+        if (!(labNumber >= 8 && labNumber <= 21)) continue;
         check('CSS: cuatro niveles de ayuda en ' + item.label,
           page().querySelectorAll('.academy-hints-list details').length === 4);
         // Ejecuta el código entregado al alumno en una vista local sin dependencias.
         const [markup, stylesheet] = [...page().querySelectorAll('pre code')].map(node => node.textContent);
         const example = page().createElement('iframe');
         example.title = 'Verificación del código del laboratorio';
-        example.width = item.label === 'Lab 14' ? '680' : ['Lab 11', 'Lab 12'].includes(item.label) ? '560' : '320';
+        example.width = String(labWidths[labNumber] ?? 320);
         example.height = '450';
         example.srcdoc = markup.replace('<link rel="stylesheet" href="style.css">', '<style>' + stylesheet + '</style>');
         const loaded = new Promise(resolve => example.addEventListener('load', resolve, { once: true }));
@@ -813,6 +815,29 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           sheet.deleteRule(featureRule);
           check('CSS Lab 18: el fondo sólido permanece sin la mejora condicional',
             view.getComputedStyle(note).backgroundColor === 'rgb(239, 246, 255)');
+        } else if (item.label === 'Lab 19') {
+          const [narrowCard, wideCard] = sample.querySelectorAll('.tarjeta');
+          const trackCount = card => example.contentWindow.getComputedStyle(card).gridTemplateColumns.split(' ').length;
+          check('CSS Lab 19: dos contenedores responden de manera distinta en el mismo viewport',
+            trackCount(narrowCard) === 1 && trackCount(wideCard) === 2);
+          wideCard.parentElement.style.width = '22rem';
+          check('CSS Lab 19: reducir solo el contenedor devuelve la tarjeta a una pista',
+            trackCount(wideCard) === 1 && example.contentWindow.innerWidth === 640);
+        } else if (item.label === 'Lab 20') {
+          const [ltr, rtl] = [...sample.querySelectorAll('.nota')].map(note => example.contentWindow.getComputedStyle(note));
+          check('CSS Lab 20: el borde de inicio cambia de lado según la dirección',
+            ltr.borderLeftWidth === '4px' && rtl.borderLeftWidth === '0px' && rtl.borderRightWidth === '4px');
+          const sheet = sample.styleSheets[0];
+          sheet.deleteRule([...sheet.cssRules].findIndex(rule => rule.cssText.startsWith('@supports')));
+          check('CSS Lab 20: al retirar la mejora queda el fondo compatible',
+            ltr.backgroundColor === 'rgb(224, 242, 254)' && rtl.backgroundColor === 'rgb(224, 242, 254)');
+        } else if (item.label === 'Lab 21') {
+          const featured = example.contentWindow.getComputedStyle(sample.getElementById('publicacion'));
+          check('CSS Lab 21: la capa de variantes prevalece sobre el ID de la capa anterior',
+            featured.color === 'rgb(22, 101, 52)');
+          sample.styleSheets[0].insertRule('.aviso { color: #7c2d12; }');
+          check('CSS Lab 21: la regla normal sin capa prevalece sobre ambas capas',
+            featured.color === 'rgb(124, 45, 18)');
         }
         example.remove();
       }

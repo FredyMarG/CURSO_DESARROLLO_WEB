@@ -1,5 +1,13 @@
 # Matriz pedagógica — CSS
 
+### Verificación inicial CSS-19-21 (2026-12-10)
+
+| Módulo | Evidencia incorporada | Evidencia humana pendiente |
+| --- | --- | --- |
+| 19 | Chrome comprobó la diferencia de pistas y su cambio al reducir solo el contenedor. | Medir el relleno con y sin unidades de contenedor. |
+| 20 | Chrome comprobó el lado del borde y el fondo sólido al quitar la condición de mejora. | Probar el viewport dinámico en un navegador móvil real. |
+| 21 | Chrome comprobó que la capa de variantes gana al ID y que una regla normal sin capa prevalece. | Refactorizar un componente propio y documentar sus estados. |
+
 ### Verificación inicial CSS-16-18 (2026-12-10)
 
 | Módulo | Evidencia incorporada | Evidencia humana pendiente |
