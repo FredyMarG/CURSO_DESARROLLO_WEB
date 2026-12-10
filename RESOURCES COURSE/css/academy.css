@@ -16,11 +16,11 @@
 @keyframes fadeSlideIn {
     from {
         opacity: 0; /* Comienza o permanece totalmente transparente. */
-        transform: translateY(10px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(10px); /* Desplaza la caja 10 px hacia abajo sin cambiar su espacio en el flujo. */
     }
     to {
         opacity: 1; /* Establece opacidad completa. */
-        transform: translateY(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(0); /* Elimina el desplazamiento vertical de esta transformación. */
     }
 }
 
@@ -57,11 +57,11 @@
 @keyframes jrFade { /* Definición de animación por fotogramas clave */
     from {
         opacity: 0; /* Comienza o permanece totalmente transparente. */
-        transform: translateY(6px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(6px); /* Desplaza la caja 6 px hacia abajo sin alterar el flujo. */
     }
     to {
         opacity: 1; /* Establece opacidad completa. */
-        transform: translateY(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(0); /* Elimina el desplazamiento vertical de esta transformación. */
     }
 }
 
@@ -73,11 +73,11 @@
 @keyframes neonFadeUp { /* Definición de animación por fotogramas clave */
     from {
         opacity: 0; /* Comienza o permanece totalmente transparente. */
-        transform: translateY(8px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(8px); /* Desplaza la caja 8 px hacia abajo sin alterar el flujo. */
     }
     to {
         opacity: 1; /* Establece opacidad completa. */
-        transform: translateY(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(0); /* Elimina el desplazamiento vertical de esta transformación. */
     }
 }
 
@@ -751,11 +751,11 @@
         transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .lab-run-btn:hover:where(&, & *) {
-        transform: translateY(-1px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(-1px); /* Eleva visualmente la caja 1 px sin modificar el espacio que ocupa en el flujo. */
         box-shadow: 0 6px 22px var(--primary-glow); /* Proyecta una sombra o anillo visual (0 6px 22px var(--primary-glow)) que aporta profundidad o refuerza el estado de foco. */
     }
     .lab-run-btn:active:where(&, & *) {
-        transform: translateY(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(0); /* Elimina el desplazamiento vertical de esta transformación. */
     }
     /* Botón secundario para restaurar el código inicial */
     .lab-reset-btn:where(&, & *) {
@@ -834,7 +834,7 @@
     /* Eleva levemente la tarjeta al pasar el ratón */
     .file-card:hover:where(&, & *) {
         border-color: var(--primary); /* Ajusta únicamente el color del borde existente a el token de diseño --primary definido en el ámbito activo sin alterar su grosor ni su estilo. */
-        transform: translateY(-2px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(-2px); /* Eleva visualmente la caja 2 px sin modificar el espacio que ocupa en el flujo. */
     }
     /* Nombre principal del archivo */
     .file-name:where(&, & *) {
@@ -973,7 +973,7 @@
     /* Eleva y resalta la tarjeta al pasar el cursor */
     .hero-card[data-jump]:hover:where(&, & *) {
         border-color: var(--primary); /* Ajusta únicamente el color del borde existente a el token de diseño --primary definido en el ámbito activo sin alterar su grosor ni su estilo. */
-        transform: translateY(-4px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(-4px); /* Eleva visualmente la caja 4 px sin modificar el espacio que ocupa en el flujo. */
         box-shadow: 0 12px 28px rgba(56, 189, 248, 0.16); /* Proyecta una sombra o anillo visual (0 12px 28px rgba(56, 189, 248, 0.16)) que aporta profundidad o refuerza el estado de foco. */
     }
     /* Añade una indicación visual automática al pie de las tarjetas con salto */
@@ -15112,7 +15112,7 @@ body[data-tech="js"] .academy-js-module-content .comparison-card {flex: 1;
     
     transition: transform var(--transition-smooth); /* Interpola suavemente los cambios de estado (transform var(--transition-smooth)). */}
 body[data-tech="js"] .academy-js-module-content .comparison-card:hover {
-    transform: translateY(-3px); /* Aplica la transformación geométrica indicada. */
+    transform: translateY(-3px); /* Eleva visualmente la caja 3 px sin modificar el espacio que ocupa en el flujo. */
 }
 body[data-tech="js"] .academy-js-module-content .card-constructor { border-top: 3px solid var(--tech-accent); /* Configura el borde superior. */ }
 body[data-tech="js"] .academy-js-module-content .card-instance { border-top: 3px solid var(--emerald); /* Configura el borde superior. */ }
@@ -20268,7 +20268,7 @@ main[data-css-project="design-system-studio"] {
 }
 
 .ds-btn:hover:not(:disabled) {
-    transform: translateY(-1px); /* Aplica la transformación geométrica indicada. */
+    transform: translateY(-1px); /* Eleva visualmente la caja 1 px sin modificar el espacio que ocupa en el flujo. */
 }
 
 .ds-btn:disabled {
@@ -21176,11 +21176,11 @@ main[data-css-project="web-page-animations"] {
 }
 
 .p-card--shine:hover::after {
-    transform: translateX(120%); /* Aplica la transformación geométrica indicada. */
+    transform: translateX(120%); /* Desplaza la caja a la derecha un 120 % del ancho de referencia de la transformación. */
 }
 
 .p-card--shine:hover {
-    transform: translateY(-6px); /* Aplica la transformación geométrica indicada. */
+    transform: translateY(-6px); /* Eleva visualmente la caja 6 px sin modificar el espacio que ocupa en el flujo. */
     border-color: var(--cyan); /* Ajusta únicamente el color del borde existente a el token de diseño --cyan definido en el ámbito activo sin alterar su grosor ni su estilo. */
 }
 
@@ -22029,42 +22029,42 @@ main[data-css-project="holy-grail"] {
 }
 @keyframes css-demo-web-page-animations-growScrollBar {
     from {
-        transform: scaleX(0); /* Aplica la transformación geométrica indicada. */
+        transform: scaleX(0); /* Reduce a cero la escala horizontal alrededor del origen de transformación. */
     }
     to {
-        transform: scaleX(1); /* Aplica la transformación geométrica indicada. */
+        transform: scaleX(1); /* Restablece la escala horizontal al tamaño original. */
     }
 }
 @keyframes css-demo-web-page-animations-floatOrb {
     0% {
-        transform: translate(0, 0) scale(1); /* Aplica la transformación geométrica indicada. */
+        transform: translate(0, 0) scale(1); /* Mantiene la posición y escala originales. */
     }
     100% {
-        transform: translate(45px, -35px) scale(1.14); /* Aplica la transformación geométrica indicada. */
+        transform: translate(45px, -35px) scale(1.14); /* Desplaza 45 px a la derecha y 35 px hacia arriba, con una escala del 114 %. */
     }
 }
 @keyframes css-demo-web-page-animations-heroFadeUp {
     from {
         opacity: 0; /* Comienza o permanece totalmente transparente. */
-        transform: translateY(28px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(28px); /* Desplaza la caja 28 px hacia abajo sin alterar el flujo. */
     }
     to {
         opacity: 1; /* Establece opacidad completa. */
-        transform: translateY(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(0); /* Elimina el desplazamiento vertical de esta transformación. */
     }
 }
 @keyframes css-demo-web-page-animations-spinOrbit {
     to {
-        transform: rotate(360deg); /* Aplica la transformación geométrica indicada. */
+        transform: rotate(360deg); /* Completa una vuelta en el sentido positivo de rotación. */
     }
 }
 @keyframes css-demo-web-page-animations-pulseDot {
     0%, 100% {
-        transform: scale(1); /* Aplica la transformación geométrica indicada. */
+        transform: scale(1); /* Mantiene el tamaño visual original. */
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); /* Proyecta una sombra o anillo visual (0 0 0 0 rgba(16, 185, 129, 0.7)) que aporta profundidad o refuerza el estado de foco. */
     }
     50% {
-        transform: scale(1.25); /* Aplica la transformación geométrica indicada. */
+        transform: scale(1.25); /* Amplía visualmente ambos ejes al 125 % sin cambiar el espacio reservado en el flujo. */
         box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); /* Proyecta una sombra o anillo visual (0 0 0 10px rgba(16, 185, 129, 0)) que aporta profundidad o refuerza el estado de foco. */
     }
 }
@@ -22073,26 +22073,26 @@ main[data-css-project="holy-grail"] {
 }
 @keyframes css-demo-web-page-animations-marqueeLoop {
     from {
-        transform: translateX(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateX(0); /* Elimina el desplazamiento horizontal de esta transformación. */
     }
     to {
-        transform: translateX(-50%); /* Aplica la transformación geométrica indicada. */
+        transform: translateX(-50%); /* Desplaza la caja a la izquierda la mitad del ancho de referencia de la transformación. */
     }
 }
 @keyframes css-demo-web-page-animations-fillSkill {
     from {
-        transform: scaleX(0); /* Aplica la transformación geométrica indicada. */
+        transform: scaleX(0); /* Reduce a cero la escala horizontal alrededor del origen de transformación. */
     }
     to {
-        transform: scaleX(1); /* Aplica la transformación geométrica indicada. */
+        transform: scaleX(1); /* Restablece la escala horizontal al tamaño original. */
     }
 }
 @keyframes css-demo-web-page-animations-cardFloat {
     from {
-        transform: translateY(0); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(0); /* Elimina el desplazamiento vertical de esta transformación. */
     }
     to {
-        transform: translateY(-8px); /* Aplica la transformación geométrica indicada. */
+        transform: translateY(-8px); /* Eleva visualmente la caja 8 px sin modificar el espacio que ocupa en el flujo. */
     }
 }
 @keyframes css-demo-web-page-animations-neonPulse {
@@ -22463,15 +22463,15 @@ main[data-css-exercise="container-queries-y-selector-has"] {
 @keyframes css-exercise-slideBounce {
             /* Estilos para 0% */
             0% {
-                transform: translateX(0) rotate(0deg); /* Aplica la transformación geométrica indicada. */
+                transform: translateX(0) rotate(0deg); /* Inicia sin desplazamiento horizontal ni rotación. */
             }
             /* Estilos para 50% */
             50% {
-                transform: translateX(min(260px, 35vw)) rotate(180deg) scale(1.1); /* Aplica la transformación geométrica indicada. */
+                transform: translateX(min(260px, 35vw)) rotate(180deg) scale(1.1); /* Desplaza a la derecha el menor valor entre 260 px y el 35 % del ancho del viewport, gira media vuelta y amplía al 110 %. */
             }
             /* Estilos para 100% */
             100% {
-                transform: translateX(0) rotate(360deg); /* Aplica la transformación geométrica indicada. */
+                transform: translateX(0) rotate(360deg); /* Regresa al desplazamiento horizontal cero tras completar una vuelta. */
             }
         }
 
@@ -24385,11 +24385,11 @@ html:root:root body [data-js-demo="gallery"] {
 }
 @keyframes academy-js-gallery-zoomInLightbox {
     from {
-        transform: scale(0.9); /* Aplica la transformación geométrica indicada. */
+        transform: scale(0.9); /* Reduce visualmente ambos ejes al 90 % sin cambiar el espacio reservado en el flujo. */
         opacity: 0; /* Comienza o permanece totalmente transparente. */
     }
     to {
-        transform: scale(1); /* Aplica la transformación geométrica indicada. */
+        transform: scale(1); /* Mantiene el tamaño visual original. */
         opacity: 1; /* Establece opacidad completa. */
     }
 }
