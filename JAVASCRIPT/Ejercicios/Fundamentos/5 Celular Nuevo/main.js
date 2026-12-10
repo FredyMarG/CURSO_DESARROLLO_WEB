@@ -3,7 +3,7 @@
  * Se listan en tablas HTML y se prueban métodos como encendido, fotos y video.
  */
 
-// Obtiene la referencia DOM (mobiles) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "mobile" en mobiles para leer entradas o reflejar cambios en pantalla.
 let mobiles = document.getElementById("mobile"),
     func = document.getElementById("func"),
     altag = document.getElementById("altag"),
@@ -36,7 +36,7 @@ let mobiles = document.getElementById("mobile"),
         /** Solicita reinicio si el equipo está encendido (ojo: usa asignación = en la condición) */
         reiniciar(){
             if (this.encendido = true) { // Evalúa condición lógica
-                // Retorna "Reiniciando el Celular" como salida de la función actual.
+                // Entrega "Reiniciando el Celular" al invocador.
                 return "Reiniciando el Celular"
             }else{
                 return "El celular esta apagado"; // Retorna el resultado de la función
@@ -54,7 +54,7 @@ let mobiles = document.getElementById("mobile"),
         }
         /** Resumen HTML con color, peso, tamaño, cámara y RAM */
         mobileInfo(){
-            // Retorna ` como salida de la función actual.
+            // Entrega ` al invocador.
             return `
             Color: <b>${this.color}</b><br>
             Peso: <b>${this.peso}</b><br>
@@ -75,11 +75,11 @@ let mobiles = document.getElementById("mobile"),
             return `Tiene Video en Cámara Lenta`; // Retorna el resultado de la función
         }
         reconocimientoFacial(){
-            // Retorna "Tiene Reconocimiento Facial" como salida de la función actual.
+            // Entrega "Tiene Reconocimiento Facial" al invocador.
             return "Tiene Reconocimiento Facial"
         }
         infoAltaGama(){
-            // Retorna this.mobileInfo() + `Resolución de cámara extra: <b>… como salida de la función actual.
+            // Entrega this.mobileInfo() + `Resolución de cámara ex al invocador.
             return this.mobileInfo() + `Resolución de cámara extra: <b>${this.resolucionDeCamaraExtra}</b>`
         }
     }

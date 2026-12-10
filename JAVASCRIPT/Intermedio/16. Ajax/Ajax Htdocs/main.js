@@ -8,7 +8,7 @@ const salidaRespuesta = document.querySelector("#response-output"); // Guarda el
 // Define el endpoint de demostración que recibirá los datos del usuario.
 const urlUsuarios = "https://reqres.in/api/users"; // Almacena la dirección de la API.
 
-// Registra el manejador que se ejecuta al enviar el formulario.
+// Escucha el evento "submit" en formulario para actualizar el estado y la vista ante la interacción.
 formulario.addEventListener("submit", (evento) => { // Recibe el evento de envío del formulario.
     evento.preventDefault(); // Evita que el navegador recargue o navegue a otra página.
 

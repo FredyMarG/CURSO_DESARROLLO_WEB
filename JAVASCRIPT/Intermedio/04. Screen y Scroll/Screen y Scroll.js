@@ -27,7 +27,7 @@ function renderStats() { // Define función reutilizable
     });
 }
 
-// Registra el manejador del evento "scroll" sobre window para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "scroll" en window para actualizar el estado y la vista ante la interacción.
 window.addEventListener("scroll", renderStats, { passive: true });
 renderStats();
 
@@ -39,13 +39,13 @@ document.getElementById("btnScrollTop").addEventListener("click", () => { // Reg
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// Instancia IntersectionObserver en la constante io para gestionar su ciclo de vida o datos.
+// Prepara io con el valor derivado de new IntersectionObserver((entries) => {.
 const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        // Aplica classList.toggle("visible", entry.isIntersecting) sobre targetCard para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (targetCard.classList.toggle("visible", entry).
         targetCard.classList.toggle("visible", entry.isIntersecting);
         observerStatus.className = entry.isIntersecting ? "output ok" : "output";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         observerStatus.textContent = entry.isIntersecting
             ? "Estado: ¡Visible en el viewport del contenedor!"
             : "Estado: Fuera de vista";

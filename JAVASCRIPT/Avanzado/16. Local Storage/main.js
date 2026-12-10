@@ -48,7 +48,7 @@ function imprimirSeparador(numeroBloque, titulo) {
 function crearStorageCompatible() {
     // Constante almacen: construye el objeto de configuración o estado para 16. Local Storage.
     const almacen = {};
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         setItem(clave, valor) {
             // Web Storage convierte siempre la clave y el valor a cadena de texto (String)
@@ -64,13 +64,13 @@ function crearStorageCompatible() {
             delete almacen[String(clave)];
         },
         clear() {
-            // Recorre la secuencia (const k of Object.keys(almacen)) aplicando la lógica por iteración.
+            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
             for (const k of Object.keys(almacen)) {
                 delete almacen[k];
             }
         },
         get length() {
-            // Retorna Object.keys(almacen).length como salida de la función actual.
+            // Entrega Object.keys(almacen).length al invocador.
             return Object.keys(almacen).length;
         }
     };
@@ -80,7 +80,7 @@ function crearStorageCompatible() {
 if (typeof globalThis.localStorage === "undefined" || typeof globalThis.localStorage.setItem !== "function") {
     globalThis.localStorage = crearStorageCompatible();
 }
-// Verifica el tipo en tiempo de ejecución (typeof globalThis.sessionStorage === "undefined") para evitar errores de tipo.
+// Compara valor y tipo sin coerción implícita (typeof globalThis.sessionStorage === "undefi).
 if (typeof globalThis.sessionStorage === "undefined" || typeof globalThis.sessionStorage.setItem !== "function") {
     globalThis.sessionStorage = crearStorageCompatible();
 }
@@ -278,7 +278,7 @@ const cargarAjustesSeguros = (clave) => {
         return datos ? JSON.parse(datos) : null;
     } catch (error) {
         console.warn(`⚠️ Alerta: El contenido de '${clave}' no es un JSON válido. Retornando null.`);
-        // Retorna null como salida de la función actual.
+        // Entrega null al invocador.
         return null;
     }
 };
@@ -405,7 +405,7 @@ const obtenerHistorial = () => {
 
     // Si datosRaw es null (no existe la clave), retornamos un array vacío []
     if (!datosRaw) {
-        // Retorna [] como salida de la función actual.
+        // Entrega [] al invocador.
         return [];
     }
 
@@ -415,14 +415,14 @@ const obtenerHistorial = () => {
         return JSON.parse(datosRaw);
     } catch (error) {
         console.error("Historial corrupto, reseteando...", error);
-        // Retorna [] como salida de la función actual.
+        // Entrega [] al invocador.
         return [];
     }
 };
 
 // Probamos las funciones del Nivel 2:
 guardarHistorial(["cursos js", "fetch api", "flexbox css"]);
-// Asigna a historialRecuperado el resultado de obtenerHistorial() para su uso en 16. Local Storage.
+// Prepara historialRecuperado con el valor derivado de obtenerHistorial().
 const historialRecuperado = obtenerHistorial();
 console.log("Historial recuperado (Array real):", historialRecuperado, "| ¿Es Array?:", Array.isArray(historialRecuperado));
 
@@ -452,10 +452,10 @@ const inicializarIdioma = () => {
     // Recupera datos persistidos en localStorage para inicializar idiomaGuardado.
     const idiomaGuardado = localStorage.getItem(IDIOMA_KEY);
 
-    // Evalúa la condición (idiomaGuardado) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (idiomaGuardado).
     if (idiomaGuardado) {
         console.log(`Idioma cargado del usuario       : ${idiomaGuardado}`);
-        // Retorna idiomaGuardado como salida de la función actual.
+        // Entrega idiomaGuardado al invocador.
         return idiomaGuardado;
     }
 
@@ -464,7 +464,7 @@ const inicializarIdioma = () => {
     // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem(IDIOMA_KEY, idiomaPorDefecto);
     console.log(`Primera visita. Idioma defecto   : ${idiomaPorDefecto}`);
-    // Retorna idiomaPorDefecto como salida de la función actual.
+    // Entrega idiomaPorDefecto al invocador.
     return idiomaPorDefecto;
 };
 

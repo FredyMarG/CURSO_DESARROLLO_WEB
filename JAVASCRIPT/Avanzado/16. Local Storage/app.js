@@ -16,11 +16,10 @@
 const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
-    // Cantidad total de diapositivas en la presentación (10 diapositivas)
+    // Cantidad total de diapositivas en la presentación (13 diapositivas)
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "objeto",
     // Estado de la analogía de la oficina (Slide 8: 'local' o 'session')
     activeOfficeState: "local",
@@ -28,8 +27,6 @@ const AppState = {
     demoLangToggle: "es"
 };
 
-// Indicador heredado de configuración visual (sin audio en la interfaz).
-// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -263,41 +260,41 @@ class AppController { // Define clase
 
     // Muestra una notificación flotante (Toast)
     static showToast(message, isError = false) {
-        // Obtiene la referencia DOM (toast) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastNotification" en toast para leer entradas o reflejar cambios en pantalla.
         const toast = document.getElementById("toastNotification");
-        // Obtiene la referencia DOM (toastMsg) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastMsg" en toastMsg para leer entradas o reflejar cambios en pantalla.
         const toastMsg = document.getElementById("toastMsg");
-        // Obtiene la referencia DOM (toastIcon) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastIcon" en toastIcon para leer entradas o reflejar cambios en pantalla.
         const toastIcon = document.getElementById("toastIcon");
-        // Valida la ausencia o falsedad de toast || !toastMsg para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta toast || !toastMsg para evitar referencias nulas.
         if (!toast || !toastMsg) return;
 
         toastMsg.textContent = message; // Actualiza contenido en el DOM
-        // Evalúa la condición (toastIcon) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (toastIcon).
         if (toastIcon) {
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
+        // Muestra la notificación emergente activando su estado visible.
         toast.classList.add("active");
         setTimeout(() => {
-            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
+            // Oculta la notificación emergente tras expirar su temporizador.
             toast.classList.remove("active");
         }, 3000);
     }
 
     // Carga un preset de código en el textarea del Playground
     static loadPlaygroundPreset(presetKey) {
-        // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Valida la ausencia o falsedad de textarea para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta textarea para evitar referencias nulas.
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
 
-        // Obtiene la referencia DOM (select) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "codePresetSelect" en select para leer entradas o reflejar cambios en pantalla.
         const select = document.getElementById("codePresetSelect");
-        // Evalúa la condición (select && CodePresets[presetKey]) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (select && CodePresets[presetKey]).
         if (select && CodePresets[presetKey]) {
             select.value = presetKey;
         }
@@ -305,23 +302,23 @@ class AppController { // Define clase
 
     // Ejecuta el código del Playground capturando la consola virtual
     static runPlaygroundCode() {
-        // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Valida la ausencia o falsedad de textarea || !logsContainer para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
         if (!textarea || !logsContainer) return;
 
-        // Asigna a codeToRun el resultado de textarea.value para su uso en 16. Local Storage.
+        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
         const codeToRun = textarea.value;
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
         // Función auxiliar para agregar líneas al panel de consola virtual
         const appendVirtualLog = (type, args) => {
-            // Crea dinámicamente un elemento DOM en line para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
             const line = document.createElement("div");
             line.className = `log-line ${type}-line`;
-            // Crea dinámicamente un elemento DOM en timeSpan para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
             const timeSpan = document.createElement("span");
             timeSpan.className = "log-time";
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
@@ -329,21 +326,21 @@ class AppController { // Define clase
 
             // Constante contentText: almacena la función flecha que procesa esta acción en 16. Local Storage.
             const contentText = args.map(arg => {
-                // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
+                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
                 if (typeof arg === "object" && arg !== null) {
                     try { // Inicia bloque protegido contra errores
-                        // Retorna JSON.stringify(arg, null, 2) como salida de la función actual.
+                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
                         return JSON.stringify(arg, null, 2);
                     } catch (e) {
-                        // Retorna String(arg) como salida de la función actual.
+                        // Entrega String(arg) al invocador.
                         return String(arg);
                     }
                 }
-                // Retorna String(arg) como salida de la función actual.
+                // Entrega String(arg) al invocador.
                 return String(arg);
             }).join(" ");
 
-            // Asigna a textNode el resultado de document.createTextNode(" " + contentText) para su uso en 16. Local Storage.
+            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
             const textNode = document.createTextNode(" " + contentText);
             line.appendChild(textNode);
             logsContainer.appendChild(line);
@@ -352,11 +349,11 @@ class AppController { // Define clase
 
         // Guardamos los métodos originales de console
         const originalLog = console.log;
-        // Asigna a originalError el resultado de console.error para su uso en 16. Local Storage.
+        // Prepara originalError con el valor derivado de console.error.
         const originalError = console.error;
-        // Asigna a originalWarn el resultado de console.warn para su uso en 16. Local Storage.
+        // Prepara originalWarn con el valor derivado de console.warn.
         const originalWarn = console.warn;
-        // Asigna a originalInfo el resultado de console.info para su uso en 16. Local Storage.
+        // Prepara originalInfo con el valor derivado de console.info.
         const originalInfo = console.info;
 
         try { // Inicia bloque protegido contra errores
@@ -399,13 +396,13 @@ class AppController { // Define clase
     static bindEvents() {
         // Navegación y atajos pertenecen al motor compartido.
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en 16. Local Storage.
+                // Prepara targetId con el valor derivado de btn.getAttribute("data-target").
                 const targetId = btn.getAttribute("data-target");
-                // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo targetId en codeEl para leer entradas o reflejar cambios en pantalla.
                 const codeEl = document.getElementById(targetId);
-                // Evalúa la condición (codeEl) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (codeEl).
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
@@ -420,20 +417,20 @@ class AppController { // Define clase
 
         // Slide 2: Guardar y Leer en LocalStorage en Vivo
         const btnTestStorageIntro = document.getElementById("btnTestStorageIntro");
-        // Obtiene la referencia DOM (statusStorageIntro) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "testStorageIntroStatus" en statusStorageIntro para leer entradas o reflejar cambios en pantalla.
         const statusStorageIntro = document.getElementById("testStorageIntroStatus");
-        // Obtiene la referencia DOM (consoleOutput1) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "console-output-1" en consoleOutput1 para leer entradas o reflejar cambios en pantalla.
         const consoleOutput1 = document.getElementById("console-output-1");
-        // Evalúa la condición (btnTestStorageIntro && consoleOutput1) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestStorageIntro && consoleOutput1).
         if (btnTestStorageIntro && consoleOutput1) {
-            // Registra el manejador del evento "click" sobre btnTestStorageIntro para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestStorageIntro para actualizar el estado y la vista ante la interacción.
             btnTestStorageIntro.addEventListener("click", () => {
                 // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
                 localStorage.setItem("nombre", "Fredy");
                 // Recupera datos persistidos en localStorage para inicializar nombre.
                 const nombre = localStorage.getItem("nombre");
 
-                // Evalúa la condición (statusStorageIntro) para decidir la rama de ejecución.
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 if (statusStorageIntro) statusStorageIntro.textContent = "Guardado en Navegador";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; localStorage.setItem("nombre", "Fredy");</div>
@@ -446,17 +443,17 @@ class AppController { // Define clase
 
         // Slide 3: Probar Ciclo de los 4 Métodos en Tiempo Real
         const btnCheckStorageMethods = document.getElementById("btnCheckStorageMethods");
-        // Obtiene la referencia DOM (storageMethodsResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "storageMethodsResult" en storageMethodsResult para leer entradas o reflejar cambios en pantalla.
         const storageMethodsResult = document.getElementById("storageMethodsResult");
-        // Evalúa la condición (btnCheckStorageMethods && storageMethodsResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCheckStorageMethods && storageMethodsResu).
         if (btnCheckStorageMethods && storageMethodsResult) {
-            // Registra el manejador del evento "click" sobre btnCheckStorageMethods para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCheckStorageMethods para actualizar el estado y la vista ante la interacción.
             btnCheckStorageMethods.addEventListener("click", () => {
                 sessionStorage.setItem("usuario_demo", "Carlos");
-                // Asigna a leido el resultado de sessionStorage.getItem("usuario_demo") para su uso en 16. Local Storage.
+                // Prepara leido con el valor derivado de sessionStorage.getItem("usuario_demo").
                 const leido = sessionStorage.getItem("usuario_demo");
                 sessionStorage.removeItem("usuario_demo");
-                // Asigna a trasBorrar el resultado de sessionStorage.getItem("usuario_demo") para su uso en 16. Local Storage.
+                // Prepara trasBorrar con el valor derivado de sessionStorage.getItem("usuario_demo").
                 const trasBorrar = sessionStorage.getItem("usuario_demo");
 
                 storageMethodsResult.innerHTML = `
@@ -472,21 +469,21 @@ class AppController { // Define clase
         // Slide 4: Comparador de Conversión Implícita vs Serialización JSON
         const scenarioBtns = document.querySelectorAll("[data-scenario]");
         scenarioBtns.forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
         });
 
-        // Obtiene la referencia DOM (btnCompareStorageModes) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "btnCompareStorageModes" en btnCompareStorageModes para leer entradas o reflejar cambios en pantalla.
         const btnCompareStorageModes = document.getElementById("btnCompareStorageModes");
-        // Evalúa la condición (btnCompareStorageModes) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCompareStorageModes).
         if (btnCompareStorageModes) {
-            // Registra el manejador del evento "click" sobre btnCompareStorageModes para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCompareStorageModes para actualizar el estado y la vista ante la interacción.
             btnCompareStorageModes.addEventListener("click", () => {
                 this.runScenarioSimulation(AppState.activeScenario);
             });
@@ -495,30 +492,30 @@ class AppController { // Define clase
         // Slide 5: Pestañas de Flujo de Decisión, try...catch y Seguridad
         const flowTabs = document.querySelectorAll("[data-flow]");
         flowTabs.forEach(tab => {
-            // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
             tab.addEventListener("click", () => {
-                // Ejecuta la instrucción (flowTabs.forEach(t => t.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 flowTabs.forEach(t => t.classList.remove("active"));
-                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 tab.classList.add("active");
-                // Inicializa viewId con el valor `flow-view-${tab.getAttribute("data-flow")}` (referencia inmutable) en 16. Local Storage.
+                // Prepara viewId con el valor derivado de `flow-view-${tab.getAttribute("data-flow")}`.
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`;
-                // Ejecuta la instrucción (document.querySelectorAll(".char-detail-view").forEach(v…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
-                // Obtiene la referencia DOM (targetView) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo viewId en targetView para leer entradas o reflejar cambios en pantalla.
                 const targetView = document.getElementById(viewId);
-                // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
+                // Marca visualmente este control como activo tras la selección.
                 if (targetView) targetView.classList.add("active");
             });
         });
 
         // Slide 5.1: Botón Árbol de Decisión
         const btnTestDecisionTree = document.getElementById("btnTestDecisionTree");
-        // Obtiene la referencia DOM (decisionTreeResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "decisionTreeResult" en decisionTreeResult para leer entradas o reflejar cambios en pantalla.
         const decisionTreeResult = document.getElementById("decisionTreeResult");
-        // Evalúa la condición (btnTestDecisionTree && decisionTreeResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestDecisionTree && decisionTreeResult).
         if (btnTestDecisionTree && decisionTreeResult) {
-            // Registra el manejador del evento "click" sobre btnTestDecisionTree para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestDecisionTree para actualizar el estado y la vista ante la interacción.
             btnTestDecisionTree.addEventListener("click", () => {
                 decisionTreeResult.innerHTML = `
                     <span style="color: var(--cyan);">1. ¿Persiste al cerrar navegador?</span> SÍ ➔ <code>localStorage</code> (NO ➔ <code>sessionStorage</code>)<br>
@@ -529,11 +526,11 @@ class AppController { // Define clase
 
         // Slide 5.2: Botón Lectura Blindada con try...catch
         const btnTestTryCatchParse = document.getElementById("btnTestTryCatchParse");
-        // Obtiene la referencia DOM (tryCatchParseResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "tryCatchParseResult" en tryCatchParseResult para leer entradas o reflejar cambios en pantalla.
         const tryCatchParseResult = document.getElementById("tryCatchParseResult");
-        // Evalúa la condición (btnTestTryCatchParse && tryCatchParseResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestTryCatchParse && tryCatchParseResult).
         if (btnTestTryCatchParse && tryCatchParseResult) {
-            // Registra el manejador del evento "click" sobre btnTestTryCatchParse para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestTryCatchParse para actualizar el estado y la vista ante la interacción.
             btnTestTryCatchParse.addEventListener("click", () => {
                 tryCatchParseResult.innerHTML = `
                     <span style="color: var(--amber);">Dato dañado en Storage:</span> <code>"{tema: oscuro"</code> (JSON inválido)<br>
@@ -544,11 +541,11 @@ class AppController { // Define clase
 
         // Slide 5.3: Botón Auditoría de Seguridad
         const btnTestSecurityCheck = document.getElementById("btnTestSecurityCheck");
-        // Obtiene la referencia DOM (securityCheckResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "securityCheckResult" en securityCheckResult para leer entradas o reflejar cambios en pantalla.
         const securityCheckResult = document.getElementById("securityCheckResult");
-        // Evalúa la condición (btnTestSecurityCheck && securityCheckResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestSecurityCheck && securityCheckResult).
         if (btnTestSecurityCheck && securityCheckResult) {
-            // Registra el manejador del evento "click" sobre btnTestSecurityCheck para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestSecurityCheck para actualizar el estado y la vista ante la interacción.
             btnTestSecurityCheck.addEventListener("click", () => {
                 securityCheckResult.innerHTML = `
                     <span style="color: var(--rose);">❌ PROHIBIDO:</span> Contraseñas, tarjetas de crédito, CVV, datos médicos (expuestos a XSS).<br>
@@ -559,11 +556,11 @@ class AppController { // Define clase
 
         // Slide 7: Probar Persistencia de Historial en Vivo
         const btnTestHistoryStorage = document.getElementById("btnTestHistoryStorage");
-        // Obtiene la referencia DOM (historyStorageResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "historyStorageResult" en historyStorageResult para leer entradas o reflejar cambios en pantalla.
         const historyStorageResult = document.getElementById("historyStorageResult");
-        // Evalúa la condición (btnTestHistoryStorage && historyStorageResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestHistoryStorage && historyStorageResul).
         if (btnTestHistoryStorage && historyStorageResult) {
-            // Registra el manejador del evento "click" sobre btnTestHistoryStorage para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestHistoryStorage para actualizar el estado y la vista ante la interacción.
             btnTestHistoryStorage.addEventListener("click", () => {
                 // Constante busquedas: inicializa el arreglo de elementos (["cursos js", "fetch api", "flexbox css"…).
                 const busquedas = ["cursos js", "fetch api", "flexbox css"];
@@ -596,11 +593,11 @@ class AppController { // Define clase
         // Slide 8: Metáfora del Archivador de Oficina
         const officeBtns = document.querySelectorAll("[data-office]");
         officeBtns.forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (officeBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 officeBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
                 this.updateOfficeView(AppState.activeOfficeState);
@@ -609,9 +606,9 @@ class AppController { // Define clase
 
         // Slide 9: Playground select preset
         const codePresetSelect = document.getElementById("codePresetSelect");
-        // Evalúa la condición (codePresetSelect) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (codePresetSelect).
         if (codePresetSelect) {
-            // Registra el manejador del evento "change" sobre codePresetSelect para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "change" en codePresetSelect para actualizar el estado y la vista ante la interacción.
             codePresetSelect.addEventListener("change", (e) => {
                 this.loadPlaygroundPreset(e.target.value);
             });
@@ -619,11 +616,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón restaurar preset
         const btnResetCode = document.getElementById("btnResetCode");
-        // Evalúa la condición (btnResetCode) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnResetCode).
         if (btnResetCode) {
-            // Registra el manejador del evento "click" sobre btnResetCode para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnResetCode para actualizar el estado y la vista ante la interacción.
             btnResetCode.addEventListener("click", () => {
-                // Asigna a currentPreset el resultado de codePresetSelect ? codePresetSelect.value : "pre… para su uso en 16. Local Storage.
+                // Captura el valor actual ingresado en el control para procesarlo en currentPreset.
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-storage-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -632,9 +629,9 @@ class AppController { // Define clase
 
         // Slide 9: Botón ejecutar código
         const btnRunEditorCode = document.getElementById("btnRunEditorCode");
-        // Evalúa la condición (btnRunEditorCode) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnRunEditorCode).
         if (btnRunEditorCode) {
-            // Registra el manejador del evento "click" sobre btnRunEditorCode para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnRunEditorCode para actualizar el estado y la vista ante la interacción.
             btnRunEditorCode.addEventListener("click", () => {
                 this.runPlaygroundCode();
             });
@@ -642,11 +639,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón limpiar consola
         const btnClearConsole = document.getElementById("btnClearConsole");
-        // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición (btnClearConsole && logsContainer) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnClearConsole && logsContainer).
         if (btnClearConsole && logsContainer) {
-            // Registra el manejador del evento "click" sobre btnClearConsole para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
@@ -654,9 +651,9 @@ class AppController { // Define clase
 
         // Slide 10: Botones "Cargar en Playground" de los retos
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en 16. Local Storage.
+                // Prepara presetKey con el valor derivado de btn.getAttribute("data-load-preset").
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
@@ -666,15 +663,15 @@ class AppController { // Define clase
 
         // Slide 10: Botones "Ver Solución"
         document.querySelectorAll("[data-sol]").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a solId el resultado de btn.getAttribute("data-sol") para su uso en 16. Local Storage.
+                // Prepara solId con el valor derivado de btn.getAttribute("data-sol").
                 const solId = btn.getAttribute("data-sol");
-                // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo solId en solBox para leer entradas o reflejar cambios en pantalla.
                 const solBox = document.getElementById(solId);
-                // Evalúa la condición (solBox) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (solBox).
                 if (solBox) {
-                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("active");).
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -683,9 +680,9 @@ class AppController { // Define clase
 
         // Slide 10: Reiniciar presentación
         const btnRestart = document.getElementById("btnRestartPresentation");
-        // Evalúa la condición (btnRestart) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnRestart).
         if (btnRestart) {
-            // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnRestart para actualizar el estado y la vista ante la interacción.
             btnRestart.addEventListener("click", () => {
                 this.goToSlide(1);
             });
@@ -693,11 +690,11 @@ class AppController { // Define clase
 
         // Slide 10: Copiar chuleta rápida en markdown
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat");
-        // Evalúa la condición (btnCopySummaryCheat) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCopySummaryCheat).
         if (btnCopySummaryCheat) {
-            // Registra el manejador del evento "click" sobre btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCopySummaryCheat para actualizar el estado y la vista ante la interacción.
             btnCopySummaryCheat.addEventListener("click", () => {
-                // Inicializa cheatText con el valor `# GUÍA MAESTRA: LOCALSTORAGE Y SESSIONSTORAGE EN JAVASCRIPT (referencia inmutable) en 16. Local Storage.
+                // Prepara cheatText con el valor derivado de `# GUÍA MAESTRA: LOCALSTORAGE Y SESSIONSTORA….
                 const cheatText = `# GUÍA MAESTRA: LOCALSTORAGE Y SESSIONSTORAGE EN JAVASCRIPT
 
 1. **Diferencia Clave:**
@@ -731,16 +728,16 @@ class AppController { // Define clase
 
     // Ejecuta la simulación comparativa entre Conversión Implícita y JSON en el Slide 4
     static runScenarioSimulation(scenarioKey) {
-        // Obtiene la referencia DOM (terminalImplicit) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "terminalImplicit" en terminalImplicit para leer entradas o reflejar cambios en pantalla.
         const terminalImplicit = document.getElementById("terminalImplicit");
-        // Obtiene la referencia DOM (terminalSerialized) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "terminalSerialized" en terminalSerialized para leer entradas o reflejar cambios en pantalla.
         const terminalSerialized = document.getElementById("terminalSerialized");
-        // Obtiene la referencia DOM (feedbackText) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "storageFeedbackText" en feedbackText para leer entradas o reflejar cambios en pantalla.
         const feedbackText = document.getElementById("storageFeedbackText");
-        // Valida la ausencia o falsedad de terminalImplicit || !terminalSerialized para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta terminalImplicit || !terminalSerialized para evitar referencias nulas.
         if (!terminalImplicit || !terminalSerialized) return;
 
-        // Comprueba la igualdad estricta (scenarioKey === "objeto") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (scenarioKey === "objeto").
         if (scenarioKey === "objeto") {
             terminalImplicit.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; localStorage.setItem("cfg", { tema: "oscuro" });</div>
@@ -750,7 +747,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; localStorage.setItem("cfg", JSON.stringify({ tema: "oscuro" }));</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; JSON.parse(localStorage.getItem("cfg")).tema ➔ "oscuro" ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Obje…) para decidir la rama de ejecución.
+            // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
             if (feedbackText) feedbackText.innerHTML = "<strong>Objeto Literal:</strong> Guardar un objeto sin <code>JSON.stringify()</code> invoca <code>.toString()</code> y destruye tus datos en <code>'[object Object]'</code>.";
         } else if (scenarioKey === "array") {
             terminalImplicit.innerHTML = `
@@ -761,7 +758,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; localStorage.setItem("items", JSON.stringify(["js", "css"]));</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; JSON.parse(getItem("items")) ➔ ["js", "css"] (Array real) ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Arra…) para decidir la rama de ejecución.
+            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
             if (feedbackText) feedbackText.innerHTML = "<strong>Arrays:</strong> Con <code>JSON.stringify()</code> y <code>JSON.parse()</code> conservas un Array auténtico con acceso a <code>.map()</code> y <code>.push()</code>.";
         } else if (scenarioKey === "booleano") {
             terminalImplicit.innerHTML = `
@@ -772,7 +769,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const activo = JSON.parse(localStorage.getItem("login"));</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; if (activo) ➔ Da FALSE correctamente (booleano real) ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Bool…) para decidir la rama de ejecución.
+            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
             if (feedbackText) feedbackText.innerHTML = "<strong>Booleanos:</strong> El string <code>'false'</code> no está vacío y evalúa como <em>truthy</em>; usa <code>JSON.parse()</code> o compara <code>=== 'true'</code>.";
         } else if (scenarioKey === "corrupto") {
             terminalImplicit.innerHTML = `
@@ -783,68 +780,68 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; try { return JSON.parse(raw); } catch (e) { return null; }</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // Captura el error silenciosamente y aplica valores por defecto ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>Blin…) para decidir la rama de ejecución.
+            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
             if (feedbackText) feedbackText.innerHTML = "<strong>Blindaje con try...catch:</strong> Protege siempre <code>JSON.parse()</code> por si el almacenamiento fue editado o corrompido externamente.";
         }
     }
 
     // Actualiza la visualización de la analogía del Archivador de Oficina en el Slide 8
     static updateOfficeView(officeState) {
-        // Obtiene la referencia DOM (titleRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeTitleRight" en titleRight para leer entradas o reflejar cambios en pantalla.
         const titleRight = document.getElementById("officeTitleRight");
-        // Obtiene la referencia DOM (subRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeSubRight" en subRight para leer entradas o reflejar cambios en pantalla.
         const subRight = document.getElementById("officeSubRight");
-        // Obtiene la referencia DOM (avatarRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeAvatarRight" en avatarRight para leer entradas o reflejar cambios en pantalla.
         const avatarRight = document.getElementById("officeAvatarRight");
-        // Obtiene la referencia DOM (itemsRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeItemsRight" en itemsRight para leer entradas o reflejar cambios en pantalla.
         const itemsRight = document.getElementById("officeItemsRight");
-        // Obtiene la referencia DOM (statusRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeStatusRight" en statusRight para leer entradas o reflejar cambios en pantalla.
         const statusRight = document.getElementById("officeStatusRight");
-        // Obtiene la referencia DOM (bannerText) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeBannerText" en bannerText para leer entradas o reflejar cambios en pantalla.
         const bannerText = document.getElementById("officeBannerText");
-        // Obtiene la referencia DOM (bannerIcon) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "officeBannerIcon" en bannerIcon para leer entradas o reflejar cambios en pantalla.
         const bannerIcon = document.getElementById("officeBannerIcon");
 
-        // Comprueba la igualdad estricta (officeState === "local") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (officeState === "local").
         if (officeState === "local") {
-            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (avatarRight) avatarRight.textContent = "🗄️";
-            // Evalúa la condición (titleRight) titleRight.textContent = "2. El Archivad…) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "2. El Archivador Metálico (LocalStorage)";
-            // Evalúa la condición (subRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (subRight) subRight.textContent = "Persistencia Permanente en el Rincón de la Oficina";
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Lo que guardes ahí permanece intacto para siempre</div>
                 <div class="ws-item highlight-item">Aunque apagues la luz y cierres la oficina por vacaciones, sigue ahí</div>
             `;
-            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusRight) statusRight.textContent = "Sobrevive al cierre de pestañas, reinicios del navegador y del sistema";
 
-            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "🗄️";
-            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Archivador Metálico (LocalStorage):</strong> Ideal para guardar preferencias permanentes que deben seguir ahí cuando el usuario regrese días después."; // Actualiza contenido en el DOM
             }
         } else {
-            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (avatarRight) avatarRight.textContent = "📝";
-            // Evalúa la condición (titleRight) titleRight.textContent = "2. El Bloc de …) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "2. El Bloc de Notas Temporal (SessionStorage)";
-            // Evalúa la condición (subRight) subRight.textContent = "Aislado para el Cl…) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (subRight) subRight.textContent = "Aislado para el Cliente Actual (Una Sola Pestaña)";
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Mientras atiendes al cliente (pestaña abierta), el bloc mantiene sus notas</div>
                 <div class="ws-item highlight-item">En cuanto el cliente se va y cierras la pestaña, tiras el papel</div>
             `;
-            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusRight) statusRight.textContent = "Se destruye automáticamente al cerrar la pestaña del navegador";
 
-            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "📝";
-            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Bloc de Notas (SessionStorage):</strong> Perfecto para asistentes o formularios multipaso que no deben persistir una vez cerrada la pestaña."; // Actualiza contenido en el DOM
             }

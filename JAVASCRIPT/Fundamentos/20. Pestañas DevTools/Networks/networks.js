@@ -1,6 +1,6 @@
 // DevTools Lab — Pestaña Network
 
-// Obtiene la referencia DOM (netOutput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "netOutput" en netOutput para leer entradas o reflejar cambios en pantalla.
 const netOutput = document.getElementById("netOutput");
 
 // Función asíncrona ejecutarPeticion (recibiendo (url, options = {})): encapsula esta lógica de Networks.
@@ -12,9 +12,9 @@ async function ejecutarPeticion(url, options = {}) {
             ...options,
             signal: AbortSignal.timeout(5000)
         });
-        // Asigna a text el resultado de await res.text() para su uso en Networks.
+        // Prepara text con el valor derivado de await res.text().
         const text = await res.text();
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         netOutput.textContent =
             `Status: ${res.status} ${res.statusText} (ok=${res.ok})\n\n${text.slice(0, 350)}`;
     } catch (err) {

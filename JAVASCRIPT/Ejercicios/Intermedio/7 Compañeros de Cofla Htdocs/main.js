@@ -24,26 +24,26 @@ const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
 botonInfo.addEventListener("click", async () => {
     if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
     botonInfo.disabled = true;
-    // Inicializa data con el valor null (estado reasignable) en 7 Compañeros de Cofla Htdocs.
+    // Prepara data con el valor derivado de null.
     let data = null;
-    // Inicializa origen con el valor "servidor" (estado reasignable) en 7 Compañeros de Cofla Htdocs.
+    // Prepara origen con el valor derivado de "servidor".
     let origen = "servidor";
 
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 7 Compañeros de Cofla Htdocs.
     try {
-        // Verifica el tipo en tiempo de ejecución (typeof axios !== "undefined") para evitar errores de tipo.
+        // Compara valor y tipo sin coerción implícita (typeof axios !== "undefined").
         if (typeof axios !== "undefined") {
-            // Asigna a resultado el resultado de await axios.get("informacion.txt") para su uso en 7 Compañeros de Cofla Htdocs.
+            // Prepara resultado con el valor derivado de await axios.get("informacion.txt").
             const resultado = await axios.get("informacion.txt");
             data = typeof resultado.data === "string" ? JSON.parse(resultado.data) : resultado.data;
         } else {
             // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
             const res = await fetch("informacion.txt");
-            // Valida la ausencia o falsedad de res.ok) throw new Error("HTTP " + res.status para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta res.ok) throw new Error("HTTP " + res.s para evitar referencias nulas.
             if (!res.ok) throw new Error("HTTP " + res.status);
             data = await res.json();
         }
-        // Valida la ausencia o falsedad de [data?.aprobados,data?.desaprobados].every(n para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta [data?.aprobados,data?.desaprobados].ev para evitar referencias nulas.
         if (![data?.aprobados,data?.desaprobados].every(n => Number.isInteger(n) && n >= 0)) throw new Error("Datos inválidos");
     } catch (error) {
         // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
@@ -54,29 +54,29 @@ botonInfo.addEventListener("click", async () => {
 
     botonInfo.disabled = false;
     aprobados.replaceChildren("Aprobados: ");
-    // Crea dinámicamente un elemento DOM en totalAprobados para insertarlo sin inyectar HTML inseguro.
+    // Prepara totalAprobados con el valor derivado de document.createElement("b").
     const totalAprobados = document.createElement("b");
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     totalAprobados.textContent = data.aprobados;
     aprobados.append(totalAprobados);
 
     desaprobados.replaceChildren("Desaprobados: ");
-    // Crea dinámicamente un elemento DOM en totalDesaprobados para insertarlo sin inyectar HTML inseguro.
+    // Prepara totalDesaprobados con el valor derivado de document.createElement("b").
     const totalDesaprobados = document.createElement("b");
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     totalDesaprobados.textContent = data.desaprobados;
     desaprobados.append(totalDesaprobados);
 
-    // Comprueba la igualdad estricta (origen === "offline") evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (origen === "offline").
     if (origen === "offline") {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
-        // Aplica classList.remove("error") sobre errorMsg para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
         errorMsg.classList.remove("error");
     } else {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         errorMsg.textContent = "";
-        // Aplica classList.remove("error") sobre errorMsg para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
         errorMsg.classList.remove("error");
     }
 });

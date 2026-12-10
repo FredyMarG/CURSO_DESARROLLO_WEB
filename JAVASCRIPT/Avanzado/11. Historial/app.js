@@ -62,7 +62,7 @@
        2. MOTOR DE SONIDO SINTETIZADO (Web Audio API)
        ========================================================================== */
 
-// Declara e inicializa variable local
+// Ejecuta esta operación dentro del flujo interactivo ().
 
     /* ==========================================================================
        3. PRESETS DE CÓDIGO EDITABLE PARA EL PLAYGROUND (Slide 9 & Retos)
@@ -439,9 +439,9 @@ checkout.avanzar(3); // Método de pago`
             // Slide 4: Escenarios
             this.dom.simPropButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    // Ejecuta la instrucción (this.dom.simPropButtons.forEach(b => b.classList.remove(…) manteniendo el flujo del módulo.
+                    // Limpia la selección visual previa antes de resaltar el elemento activo.
                     this.dom.simPropButtons.forEach(b => b.classList.remove('active'));
-                    // Aplica classList.add('active') sobre e.currentTarget para actualizar su estado visual en el DOM.
+                    // Marca visualmente este control como activo tras la selección.
                     e.currentTarget.classList.add('active');
                     AppState.activeScenario = e.currentTarget.getAttribute('data-scenario');
                     this.renderScenarioPreview();
@@ -473,9 +473,9 @@ checkout.avanzar(3); // Método de pago`
             // Slide 8: Analogías
             this.dom.toolButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    // Ejecuta la instrucción (this.dom.toolButtons.forEach(b => b.classList.remove('ac…) manteniendo el flujo del módulo.
+                    // Limpia la selección visual previa antes de resaltar el elemento activo.
                     this.dom.toolButtons.forEach(b => b.classList.remove('active'));
-                    // Aplica classList.add('active') sobre e.currentTarget para actualizar su estado visual en el DOM.
+                    // Marca visualmente este control como activo tras la selección.
                     e.currentTarget.classList.add('active');
                     AppState.activeOffice = e.currentTarget.getAttribute('data-office');
                     this.renderAnalogies();
@@ -504,7 +504,7 @@ checkout.avanzar(3); // Método de pago`
                     const isOpen = item.classList.contains('active'); // Declara e inicializa variable local
                     document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active')); // Obtiene referencia al elemento del DOM
                     if (!isOpen) { // Evalúa condición lógica
-                        // Aplica classList.add('active') sobre item para actualizar su estado visual en el DOM.
+                        // Marca visualmente este control como activo tras la selección.
                         item.classList.add('active');
                     }
                 });
@@ -525,7 +525,7 @@ checkout.avanzar(3); // Método de pago`
 
             // Copiar Markdown de Chuleta
             if (this.dom.btnCopySummaryCheat) { // Evalúa condición lógica
-                // Registra el manejador del evento "click" sobre this.dom.btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.dom.btnCopySummaryCheat para actualizar el estado y la vista ante la interacción.
                 this.dom.btnCopySummaryCheat.addEventListener('click', () => this.copyCheatSheet());
             }
 
@@ -575,11 +575,11 @@ checkout.avanzar(3); // Método de pago`
             if (this.dom.toastIcon) this.dom.toastIcon.textContent = icon; // Evalúa condición lógica
             if (this.dom.toastMsg) this.dom.toastMsg.textContent = msg; // Evalúa condición lógica
 
-            // Aplica classList.add('active') sobre this.dom.toastNotification para actualizar su estado visual en el DOM.
+            // Muestra la notificación emergente activando su estado visible.
             this.dom.toastNotification.classList.add('active');
             clearTimeout(this.toastTimer);
             this.toastTimer = setTimeout(() => {
-                // Aplica classList.remove('active') sobre this.dom.toastNotification para actualizar su estado visual en el DOM.
+                // Oculta la notificación emergente tras expirar su temporizador.
                 this.dom.toastNotification.classList.remove('active');
             }, 2600);
         }
@@ -778,11 +778,11 @@ checkout.avanzar(3); // Método de pago`
 
         switchFlowTab(flowId) {
             this.dom.charTabButtons.forEach(btn => {
-                // Aplica classList.toggle('active', btn.getAttribute('data-flow') sobre btn para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (btn.classList.toggle('active', btn.getAttrib).
                 btn.classList.toggle('active', btn.getAttribute('data-flow') === flowId);
             });
             this.dom.charDetailViews.forEach(view => {
-                // Aplica classList.toggle('active', view.id === `flow-view-${flowId}`) sobre view para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (view.classList.toggle('active', view.id === ).
                 view.classList.toggle('active', view.id === `flow-view-${flowId}`);
             });
         }
@@ -865,7 +865,7 @@ checkout.avanzar(3); // Método de pago`
             // 2. Actualizar Pestaña Activa
             this.dom.spaTabs.forEach(tab => {
                 const tabRoute = tab.getAttribute('data-sparoute'); // Declara e inicializa variable local
-                // Aplica classList.toggle('active', tabRoute === route) sobre tab para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (tab.classList.toggle('active', tabRoute === ).
                 tab.classList.toggle('active', tabRoute === route);
             });
 
@@ -1028,7 +1028,7 @@ checkout.avanzar(3); // Método de pago`
 
             // Constante formatArgs: almacena la función flecha que procesa esta acción en 11. Historial.
             const formatArgs = (args) => {
-                // Retorna args.map(arg => { como salida de la función actual.
+                // Entrega args.map(arg => { al invocador.
                 return args.map(arg => {
                     if (arg === null) return 'null'; // Evalúa condición lógica
                     if (arg === undefined) return 'undefined'; // Evalúa condición lógica
@@ -1078,7 +1078,7 @@ checkout.avanzar(3); // Método de pago`
            SLIDE 10: COPIAR CHULETA EN MARKDOWN
            -------------------------------------------------------------------------- */
         copyCheatSheet() {
-            // Inicializa markdown con el valor `# 📜 CHULETA RÁPIDA: HISTORY API EN JAVASCRIPT (referencia inmutable) en 11. Historial.
+            // Prepara markdown con el valor derivado de `# 📜 CHULETA RÁPIDA: HISTORY API EN JAVASCR….
             const markdown = `# 📜 CHULETA RÁPIDA: HISTORY API EN JAVASCRIPT
 
 ## 1. Métodos Básicos de Navegación

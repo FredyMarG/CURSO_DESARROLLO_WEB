@@ -20,7 +20,7 @@ const promesa = new Promise((resolve, reject) => {
     
     // Al crearse la promesa, entra en estado "PENDIENTE" (Pending)
 
-    // Comprueba la igualdad estricta (nombre !== 'fredy') evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (nombre !== 'fredy').
     if (nombre !== 'fredy') {
         // Si el nombre es incorrecto, rechazamos la promesa.
         // Esto cambia el estado a "RECHAZADA" (Rejected).
@@ -68,15 +68,15 @@ const data = [
 
 // Creamos un array de instancias de la clase Persona a partir de la matriz de datos
 const personas = [];
-// Recorre la secuencia (let i = 0; i < data.length; i++) aplicando la lógica por iteración.
+// Itera paso a paso sobre la colección o rango hasta agotar la condición.
 for (let i = 0; i < data.length; i++) {
     personas[i] = new Persona(data[i][0], data[i][1]);
 }
 
 // 6. Función para obtener una Persona por su ID (índice del array)
-// Retorna una promesa para simular una consulta asíncrona a una base de datos.
+// Define el helper obtenerPersona sobre (id) manteniendo el léxico del ámbito contenedor.
 const obtenerPersona = (id) => {
-    // Retorna new Promise((res, rej) => { como salida de la función actual.
+    // Entrega new Promise((res, rej) => { al invocador.
     return new Promise((res, rej) => {
         // Si el elemento no existe en el índice indicado, rechazamos la promesa
         if (personas[id] == undefined) {
@@ -91,7 +91,7 @@ const obtenerPersona = (id) => {
 // 7. Función para obtener el Instagram de una Persona por su ID
 // También retorna una promesa que resuelve con el handle de instagram.
 const obtenerInstagram = (id) => {
-    // Retorna new Promise((res, rej) => { como salida de la función actual.
+    // Entrega new Promise((res, rej) => { al invocador.
     return new Promise((res, rej) => {
         // Si la propiedad instagram no existe o no está definida, rechazamos la promesa
         if (personas[id].instagram == undefined) {
@@ -130,36 +130,36 @@ obtenerPersona(id)
 // LÓGICA DE INTERACCIÓN CON EL DOM (DASHBOARD INTERACTIVO)
 // ===================================================================
 
-// Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
 document.addEventListener('DOMContentLoaded', () => {
     
     // --- 1. CONTROL DE PESTAÑAS (TABS) ---
     const tabSingle = document.getElementById('tabSingle');
-    // Obtiene la referencia DOM (tabChain) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'tabChain' en tabChain para leer entradas o reflejar cambios en pantalla.
     const tabChain = document.getElementById('tabChain');
-    // Obtiene la referencia DOM (singleTabContent) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'single-tab' en singleTabContent para leer entradas o reflejar cambios en pantalla.
     const singleTabContent = document.getElementById('single-tab');
-    // Obtiene la referencia DOM (chainTabContent) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'chain-tab' en chainTabContent para leer entradas o reflejar cambios en pantalla.
     const chainTabContent = document.getElementById('chain-tab');
 
     // Constante switchTab: almacena la función flecha que procesa esta acción en 11. Promesas.
     const switchTab = (activeBtn, activeContent, inactiveBtn, inactiveContent) => {
-        // Aplica classList.add('active') sobre activeBtn para actualizar su estado visual en el DOM.
+        // Marca visualmente este control como activo tras la selección.
         activeBtn.classList.add('active');
-        // Aplica classList.remove('hidden') sobre activeContent para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (activeContent.classList.remove('hidden');).
         activeContent.classList.remove('hidden');
-        // Aplica classList.remove('active') sobre inactiveBtn para actualizar su estado visual en el DOM.
+        // Limpia la selección visual previa antes de resaltar el elemento activo.
         inactiveBtn.classList.remove('active');
-        // Aplica classList.add('hidden') sobre inactiveContent para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (inactiveContent.classList.add('hidden');).
         inactiveContent.classList.add('hidden');
     };
 
-    // Registra el manejador del evento "click" sobre tabSingle para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en tabSingle para actualizar el estado y la vista ante la interacción.
     tabSingle.addEventListener('click', () => {
         switchTab(tabSingle, singleTabContent, tabChain, chainTabContent);
     });
 
-    // Registra el manejador del evento "click" sobre tabChain para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en tabChain para actualizar el estado y la vista ante la interacción.
     tabChain.addEventListener('click', () => {
         switchTab(tabChain, chainTabContent, tabSingle, singleTabContent);
         // Resalta la fila inicial seleccionada al entrar a la pestaña
@@ -168,42 +168,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 2. DEMO 1: PROMESA ÚNICA ---
     const runPromiseBtn = document.getElementById('runPromiseBtn');
-    // Obtiene la referencia DOM (delaySelect) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'delaySelect' en delaySelect para leer entradas o reflejar cambios en pantalla.
     const delaySelect = document.getElementById('delaySelect');
-    // Obtiene la referencia DOM (behaviorSelect) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'behaviorSelect' en behaviorSelect para leer entradas o reflejar cambios en pantalla.
     const behaviorSelect = document.getElementById('behaviorSelect');
-    // Obtiene la referencia DOM (promiseIndicator) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'promiseIndicator' en promiseIndicator para leer entradas o reflejar cambios en pantalla.
     const promiseIndicator = document.getElementById('promiseIndicator');
-    // Obtiene la referencia DOM (promiseStateText) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'promiseStateText' en promiseStateText para leer entradas o reflejar cambios en pantalla.
     const promiseStateText = document.getElementById('promiseStateText');
-    // Obtiene la referencia DOM (progressBar) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'progressBar' en progressBar para leer entradas o reflejar cambios en pantalla.
     const progressBar = document.getElementById('progressBar');
-    // Obtiene la referencia DOM (resultText) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'result' en resultText para leer entradas o reflejar cambios en pantalla.
     const resultText = document.getElementById('result');
-    // Obtiene la referencia DOM (demoNote) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'demoNote' en demoNote para leer entradas o reflejar cambios en pantalla.
     const demoNote = document.getElementById('demoNote');
 
     let animationFrameId;
 
     // Constante animateProgressBar: almacena la función flecha que procesa esta acción en 11. Promesas.
     const animateProgressBar = (duration, onComplete) => {
-        // Inicializa startTime con el valor null (estado reasignable) en 11. Promesas.
+        // Prepara startTime con el valor derivado de null.
         let startTime = null;
         // Constante step: almacena la función flecha que procesa esta acción en 11. Promesas.
         const step = (timestamp) => {
-            // Valida la ausencia o falsedad de startTime para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta startTime para evitar referencias nulas.
             if (!startTime) startTime = timestamp;
-            // Asigna a elapsed el resultado de timestamp - startTime para su uso en 11. Promesas.
+            // Prepara elapsed con el valor derivado de timestamp - startTime.
             const elapsed = timestamp - startTime;
-            // Asigna a progress el resultado de Math.min((elapsed / duration) * 100, 100) para su uso en 11. Promesas.
+            // Calcula progress aplicando operaciones numéricas nativas de Math.
             const progress = Math.min((elapsed / duration) * 100, 100);
             progressBar.style.width = `${progress}%`;
 
-            // Evalúa la condición (elapsed < duration) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (elapsed < duration).
             if (elapsed < duration) {
                 animationFrameId = requestAnimationFrame(step);
             } else {
-                // Evalúa la condición (onComplete) onComplete() para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (onComplete) onComplete().
                 if (onComplete) onComplete();
             }
         };
@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animationFrameId = requestAnimationFrame(step);
     };
 
-    // Registra el manejador del evento "click" sobre runPromiseBtn para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en runPromiseBtn para actualizar el estado y la vista ante la interacción.
     runPromiseBtn.addEventListener('click', () => {
         // Deshabilitar botón temporalmente durante la ejecución
         runPromiseBtn.disabled = true;
@@ -226,14 +226,14 @@ document.addEventListener('DOMContentLoaded', () => {
         resultText.textContent = 'Esperando resolución de la promesa...'; // Actualiza contenido en el DOM
         demoNote.textContent = 'Estado: Operación asíncrona iniciada'; // Actualiza contenido en el DOM
 
-        // Asigna a delay el resultado de parseInt(delaySelect.value) para su uso en 11. Promesas.
+        // Captura el valor actual ingresado en el control para procesarlo en delay.
         const delay = parseInt(delaySelect.value);
-        // Asigna a behavior el resultado de behaviorSelect.value para su uso en 11. Promesas.
+        // Captura el valor actual ingresado en el control para procesarlo en behavior.
         const behavior = behaviorSelect.value;
 
         // Determinar el resultado (éxito o fracaso)
         let shouldResolve = true;
-        // Comprueba la igualdad estricta (behavior === 'reject') evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (behavior === 'reject').
         if (behavior === 'reject') {
             shouldResolve = false;
         } else if (behavior === 'random') {
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Crear la Promesa interactiva
         const promesaInteractiva = new Promise((resolve, reject) => {
             setTimeout(() => {
-                // Evalúa la condición (shouldResolve) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (shouldResolve).
                 if (shouldResolve) {
                     resolve("¡Promesa Resuelta con éxito! 🎉");
                 } else {
@@ -280,45 +280,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 3. DEMO 2: ENCADENAMIENTO DE PROMESAS (CHAINING) ---
     const runChainBtn = document.getElementById('runChainBtn');
-    // Obtiene la referencia DOM (chainUserSelect) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'chainUserSelect' en chainUserSelect para leer entradas o reflejar cambios en pantalla.
     const chainUserSelect = document.getElementById('chainUserSelect');
-    // Obtiene la referencia DOM (chainResult) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'chainResult' en chainResult para leer entradas o reflejar cambios en pantalla.
     const chainResult = document.getElementById('chainResult');
-    // Obtiene la referencia DOM (chainDemoNote) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'chainDemoNote' en chainDemoNote para leer entradas o reflejar cambios en pantalla.
     const chainDemoNote = document.getElementById('chainDemoNote');
 
     // Pasos del Timeline
     const step1Circle = document.getElementById('step1Circle');
-    // Obtiene la referencia DOM (step1Status) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'step1Status' en step1Status para leer entradas o reflejar cambios en pantalla.
     const step1Status = document.getElementById('step1Status');
-    // Obtiene la referencia DOM (step2Circle) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'step2Circle' en step2Circle para leer entradas o reflejar cambios en pantalla.
     const step2Circle = document.getElementById('step2Circle');
-    // Obtiene la referencia DOM (step2Status) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'step2Status' en step2Status para leer entradas o reflejar cambios en pantalla.
     const step2Status = document.getElementById('step2Status');
 
     // Función para resaltar la fila seleccionada de la base de datos
     const updateSelectedRow = (selectedId) => {
         // Limpiar selecciones previas
         for (let i = 0; i <= 3; i++) {
-            // Obtiene la referencia DOM (row) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo `db-row-${i}` en row para leer entradas o reflejar cambios en pantalla.
             const row = document.getElementById(`db-row-${i}`);
-            // Evalúa la condición (row) row.classList.remove('selected-row') para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (row) row.classList.remove('selected-row').
             if (row) row.classList.remove('selected-row');
         }
         // Resaltar la fila correspondiente (si existe)
         const activeRow = document.getElementById(`db-row-${selectedId}`);
-        // Evalúa la condición (activeRow) activeRow.classList.add('selected-row') para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (activeRow) activeRow.classList.add('selected).
         if (activeRow) activeRow.classList.add('selected-row');
     };
 
-    // Registra el manejador del evento "change" sobre chainUserSelect para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "change" en chainUserSelect para actualizar el estado y la vista ante la interacción.
     chainUserSelect.addEventListener('change', (e) => {
         updateSelectedRow(e.target.value);
     });
 
     // Ejecución de la consulta encadenada interactiva
     runChainBtn.addEventListener('click', () => {
-        // Asigna a idConsulta el resultado de parseInt(chainUserSelect.value) para su uso en 11. Promesas.
+        // Captura el valor actual ingresado en el control para procesarlo en idConsulta.
         const idConsulta = parseInt(chainUserSelect.value);
         runChainBtn.disabled = true;
 
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 step2Status.className = 'step-status-text state-pending-text';
                 step2Status.textContent = 'Buscando Instagram...'; // Actualiza contenido en el DOM
 
-                // Retorna new Promise((resolve) => setTimeout(resolve, 1200)) como salida de la función actual.
+                // Entrega new Promise((resolve) => setTimeout(resolve, al invocador.
                 return new Promise((resolve) => setTimeout(resolve, 1200))
                     .then(() => {
                         // Ejecutamos la promesa real de instagram

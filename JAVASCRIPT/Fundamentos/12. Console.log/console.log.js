@@ -4,14 +4,14 @@
 
 "use strict"; // Activa el modo estricto de JavaScript
 
-// Obtiene la referencia DOM (liveConsole) para leer o actualizar su estado en la interfaz.
+// Conecta con el panel de consola simulada para mostrar salidas al estudiante.
 const liveConsole = document.getElementById("live-console");
-// Inicializa contadorClicks con el valor 0 (estado reasignable) en 12. Console.log.
+// Valor numérico inicial contadorClicks (0) usado como punto de partida o límite.
 let contadorClicks = 0;
 
 // Función registrar (recibiendo (mensaje, tipo = "ok")): encapsula esta lógica de 12. Console.log.
 function registrar(mensaje, tipo = "ok") {
-    // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const linea = document.createElement("div");
     linea.className = `log-line ${tipo}`;
     linea.textContent = `> ${mensaje}`; // Actualiza contenido en el DOM
@@ -27,12 +27,12 @@ const usuariosDemo = [
 ];
 
 document.querySelectorAll("[data-con]").forEach((btn) => {
-    // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
     btn.addEventListener("click", () => {
-        // Asigna a cmd el resultado de btn.dataset.con para su uso en 12. Console.log.
+        // Lee el metadato HTML data-* asociado en cmd para decidir la variante a ejecutar.
         const cmd = btn.dataset.con;
 
-        // Comprueba la igualdad estricta (cmd === "log") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (cmd === "log").
         if (cmd === "log") {
             // Constante estado: construye el objeto de configuración o estado para 12. Console.log.
             const estado = { usuario: "Alice", activo: true };
@@ -53,7 +53,7 @@ document.querySelectorAll("[data-con]").forEach((btn) => {
             registrar("console.assert(5 < 4) falló y emitió error.", "err"); // Imprime salida en consola
         } else if (cmd === "table") {
             console.table(usuariosDemo, ["nombre", "rol"]); // Imprime salida en consola
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             document.getElementById("out-con-estruc").textContent =
                 "Tabla enviada a DevTools:\n" + usuariosDemo.map((u) => `${u.id} | ${u.nombre} | ${u.rol}`).join("\n");
             registrar("console.table(usuariosDemo) renderizada en DevTools."); // Imprime salida en consola
@@ -74,15 +74,15 @@ document.querySelectorAll("[data-con]").forEach((btn) => {
             document.getElementById("out-con-estruc").textContent = "Mensaje estilizado con %c enviado a DevTools."; // Actualiza contenido en el DOM
             registrar("console.log('%c...') con CSS enviado a DevTools."); // Imprime salida en consola
         } else if (cmd === "time") {
-            // Asigna a inicio el resultado de performance.now() para su uso en 12. Console.log.
+            // Prepara inicio con el valor derivado de performance.now().
             const inicio = performance.now();
             console.time("bucle-500k"); // Imprime salida en consola
-            // Inicializa suma con el valor 0 (estado reasignable) en 12. Console.log.
+            // Valor numérico inicial suma (0) usado como punto de partida o límite.
             let suma = 0;
-            // Recorre la secuencia (let i = 0; i < 500_000; i++) aplicando la lógica por iteración.
+            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
             for (let i = 0; i < 500_000; i++) suma += i;
             console.timeEnd("bucle-500k"); // Imprime salida en consola
-            // Calcula el valor numérico ms a partir de (performance.now() - inicio).toFixed(2).
+            // Prepara ms con el valor derivado de (performance.now() - inicio).toFixed(2).
             const ms = (performance.now() - inicio).toFixed(2);
             document.getElementById("out-con-perf").textContent = `Bucle 500,000 iteraciones: ${ms} ms (suma=${suma})`; // Actualiza contenido en el DOM
             registrar(`console.timeEnd('bucle-500k'): ${ms} ms`); // Imprime salida en consola

@@ -36,7 +36,7 @@ document.getElementById("aceptar").addEventListener("click",()=> {
     renderizar(); // Crea los registros una sola vez.
     panel.hidden = false; // Muestra la solución.
 });
-// Registra el manejador del evento "click" sobre confirmar para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "click" en confirmar para actualizar el estado y la vista ante la interacción.
 confirmar.addEventListener("click",()=> {
     if (confirmado) return; // Evita una segunda confirmación.
     const selects = [...grid.querySelectorAll("select")]; // Recupera los controles.
@@ -44,7 +44,7 @@ confirmar.addEventListener("click",()=> {
     if (selects.length !== alumnos.length || selects.some(s=>!s.value)) { // Verifica todas las selecciones.
         resultado.className = "resultado-msg error"; // Estado de error.
         resultado.textContent = "Selecciona una semana para cada alumno."; // Indica la corrección necesaria.
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     for (const [i,select] of selects.entries()) { // Guarda los datos validados.

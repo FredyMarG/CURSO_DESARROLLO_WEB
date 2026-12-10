@@ -38,51 +38,51 @@ const copia = structuredClone(obj);`,
     }
 };
 
-// Obtiene la referencia DOM (oldCode) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "oldCode" en oldCode para leer entradas o reflejar cambios en pantalla.
 const oldCode = document.getElementById("oldCode");
-// Obtiene la referencia DOM (newCode) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "newCode" en newCode para leer entradas o reflejar cambios en pantalla.
 const newCode = document.getElementById("newCode");
-// Obtiene la referencia DOM (topicNote) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "topicNote" en topicNote para leer entradas o reflejar cambios en pantalla.
 const topicNote = document.getElementById("topicNote");
-// Obtiene la referencia DOM (topicButtons) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "topicButtons" en topicButtons para leer entradas o reflejar cambios en pantalla.
 const topicButtons = document.getElementById("topicButtons");
-// Obtiene la referencia DOM (uriInput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "uriInput" en uriInput para leer entradas o reflejar cambios en pantalla.
 const uriInput = document.getElementById("uriInput");
-// Obtiene la referencia DOM (uriOutput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "uriOutput" en uriOutput para leer entradas o reflejar cambios en pantalla.
 const uriOutput = document.getElementById("uriOutput");
 
 // Función renderTopic (recibiendo (key)): encapsula esta lógica de 19. Codigo Obsoleto.
 function renderTopic(key) {
-    // Asigna a t el resultado de temas[key] para su uso en 19. Codigo Obsoleto.
+    // Prepara t con el valor derivado de temas[key].
     const t = temas[key];
     oldCode.textContent = t.old; // Actualiza contenido en el DOM
     newCode.textContent = t.modern; // Actualiza contenido en el DOM
     topicNote.textContent = t.note; // Actualiza contenido en el DOM
 
     topicButtons.querySelectorAll("button").forEach((b) => {
-        // Aplica classList.toggle("primary", b.dataset.topic === key) sobre b para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (b.classList.toggle("primary", b.dataset.topi).
         b.classList.toggle("primary", b.dataset.topic === key);
     });
 }
 
-// Registra el manejador del evento "click" sobre topicButtons para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "click" en topicButtons para actualizar el estado y la vista ante la interacción.
 topicButtons.addEventListener("click", (e) => {
-    // Asigna a btn el resultado de e.target.closest("button[data-topic]") para su uso en 19. Codigo Obsoleto.
+    // Prepara btn con el valor derivado de e.target.closest("button[data-topic]").
     const btn = e.target.closest("button[data-topic]");
-    // Evalúa la condición (btn) renderTopic(btn.dataset.topic) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (btn) renderTopic(btn.dataset.topic).
     if (btn) renderTopic(btn.dataset.topic);
 });
 
 // Función updateUriDemo (sin parámetros): encapsula esta lógica de 19. Codigo Obsoleto.
 function updateUriDemo() {
-    // Asigna a val el resultado de uriInput.value para su uso en 19. Codigo Obsoleto.
+    // Captura el valor actual ingresado en el control para procesarlo en val.
     const val = uriInput.value;
-    // Asigna a moderno el resultado de encodeURIComponent(val) para su uso en 19. Codigo Obsoleto.
+    // Prepara moderno con el valor derivado de encodeURIComponent(val).
     const moderno = encodeURIComponent(val);
     uriOutput.textContent = `encodeURIComponent("${val}") → "${moderno}"`; // Actualiza contenido en el DOM
 }
 
-// Registra el manejador del evento "input" sobre uriInput para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "input" en uriInput para actualizar el estado y la vista ante la interacción.
 uriInput.addEventListener("input", updateUriDemo);
 renderTopic("var");
 updateUriDemo();

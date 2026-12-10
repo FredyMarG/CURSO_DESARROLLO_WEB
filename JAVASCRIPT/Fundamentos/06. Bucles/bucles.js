@@ -33,7 +33,7 @@ document.getElementById("btn-while-cmp").addEventListener("click", () => { // Re
         j++;
     } while (j < limite);
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-while-cmp").textContent =
         `Límite: ${limite}\nwhile:      ${JSON.stringify(pasosWhile)} (${pasosWhile.length} ejecuciones)\ndo...while: ${JSON.stringify(pasosDo)} (${pasosDo.length} ejecuciones)`;
     registrar(`while vs do...while con límite=${limite} -> while: ${pasosWhile.length}, do...while: ${pasosDo.length}`);

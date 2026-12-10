@@ -3,7 +3,7 @@
  * Cada app puede instalarse, abrirse, cerrarse y desinstalarse; se listan en una tabla.
  */
 
-// Obtiene la referencia DOM (mobile) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "mobile" en mobile para leer entradas o reflejar cambios en pantalla.
 let mobile = document.getElementById("mobile"),
     sol = document.getElementById("main-sol")
 /** Representa una aplicación móvil con estado de instalación y ejecución */
@@ -46,7 +46,7 @@ class App { // Define clase
     }
     /** Devuelve un resumen HTML con descargas, puntuación y peso */
     appInfo(){
-        // Retorna ` como salida de la función actual.
+        // Entrega ` al invocador.
         return `
         Descargas: <b>${this.descargas}</b><br>
         Puntuación: <b>${this.puntuacion}</b><br>

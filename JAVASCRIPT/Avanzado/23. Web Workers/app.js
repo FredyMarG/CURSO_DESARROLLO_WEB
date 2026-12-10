@@ -22,7 +22,6 @@
         totalSlides: 12,
         // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Web Workers
@@ -39,7 +38,6 @@
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -52,7 +50,7 @@
        ========================================================================== */
     // Gestiona la ejecución real de un Worker en segundo plano y mide la fluidez del hilo principal
     const WWLabController = {
-        // Inicializa referencias del DOM y vincula controles
+        // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
             this.banner = document.getElementById('wwStatusBanner'); // Obtiene referencia al elemento del DOM
             this.statusText = document.getElementById('wwStatusText'); // Obtiene referencia al elemento del DOM
@@ -237,7 +235,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

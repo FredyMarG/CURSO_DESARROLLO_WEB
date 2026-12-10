@@ -47,7 +47,7 @@ class WorkerSimulado {
         if (datos && datos.accion === "calcular") {
             // Calculamos la suma solicitada
             let suma = 0;
-            // Recorre la secuencia (let i = 0; i < datos.iteraciones; i++) aplicando la lógica por iteración.
+            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
             for (let i = 0; i < datos.iteraciones; i++) {
                 suma += i;
             }
@@ -249,7 +249,7 @@ imprimirTitulo(10, "SOLUCIONARIO OFICIAL: EJERCICIOS NIVEL 1, NIVEL 2 Y NIVEL 3"
 
 // --- NIVEL 1: Enviar un número al worker y calcular su cuadrado ---
 console.log("📘 [NIVEL 1] Calcular el cuadrado de un número en segundo plano:");
-// Valida la ausencia o falsedad de esEntornoNavegador para cortar el flujo de forma segura.
+// Corta la ejecución temprana si falta esEntornoNavegador para evitar referencias nulas.
 if (!esEntornoNavegador) {
     // Creamos un worker dedicado para el ejercicio 1
     const workerN1 = new WorkerAPI("worker-nivel1.js", { name: "nivel-1-cuadrado" });
@@ -266,14 +266,14 @@ if (!esEntornoNavegador) {
 console.log("\n📗 [NIVEL 2] Filtrar y contar elementos pares en 1,000,000 de registros:");
 // Medimos el tiempo usando performance.now()
 const inicioN2 = performance.now();
-// Inicializa paresEncontrados con el valor 0 (estado reasignable) en 23. Web Workers.
+// Valor numérico inicial paresEncontrados (0) usado como punto de partida o límite.
 let paresEncontrados = 0;
 // Simulamos el recorrido que ejecutaría el worker en segundo plano
 for (let i = 1; i <= 1_000_000; i++) {
-    // Comprueba la igualdad estricta (i % 2 === 0) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (i % 2 === 0).
     if (i % 2 === 0) paresEncontrados++;
 }
-// Calcula el valor numérico duracionN2 a partir de (performance.now() - inicioN2).toFixed(2).
+// Prepara duracionN2 con el valor derivado de (performance.now() - inicioN2).toFixed(2).
 const duracionN2 = (performance.now() - inicioN2).toFixed(2);
 console.log(`   ↳ Números pares encontrados: ${paresEncontrados.toLocaleString("es-ES")} en ${duracionN2} ms`);
 
@@ -284,7 +284,7 @@ function crearWorkerSeguro(ruta, onSuccess, onError) {
     // Verificamos si el entorno soporta Worker
     if (typeof WorkerAPI === "undefined") {
         console.log("   ⚠️ Este entorno no soporta Web Workers.");
-        // Retorna null como salida de la función actual.
+        // Entrega null al invocador.
         return null;
     }
     // Instanciamos el worker con un nombre descriptivo
@@ -302,7 +302,7 @@ const wSeguro = crearWorkerSeguro(
     (res, inst) => { console.log(`   ↳ [Éxito Nivel 3] Respuesta: ${res}`); inst.terminate(); },
     (err, inst) => { console.log(`   ↳ [Error Nivel 3] ${err.message}`); inst.terminate(); }
 );
-// Evalúa la condición (wSeguro && !esEntornoNavegador) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (wSeguro && !esEntornoNavegador).
 if (wSeguro && !esEntornoNavegador) {
     wSeguro.postMessage({ accion: "calcular", iteraciones: 1000 });
 }

@@ -175,7 +175,7 @@ imprimirSeparador(6, "MODOS ESTRICTOS Y SU IMPACTO EN 'this'");
 
 // En modo estricto, una función tradicional suelta en ámbito global tiene 'this = undefined'.
 function tradicionalGlobal() {
-    // Retorna this como salida de la función actual.
+    // Entrega this al invocador.
     return this;
 }
 
@@ -202,14 +202,14 @@ const contextoInyectado = { apodo: "Usuario_VIP" };
 const operacionFlecha = (a, b) => {
     // Verificamos si this fue alterado por call
     const nombreEncontrado = this ? this.apodo : undefined;
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         contextoDetectado: nombreEncontrado,
         total: a + b
     };
 };
 
-// Asigna a resultadoInyeccion el resultado de operacionFlecha.call(contextoInyectado, 15, 25) para su uso en Funciones flecha.
+// Prepara resultadoInyeccion con el valor derivado de operacionFlecha.call(contextoInyectado, 15, ….
 const resultadoInyeccion = operacionFlecha.call(contextoInyectado, 15, 25);
 console.log("Resultado con .call()         :", resultadoInyeccion);
 console.log("-> Nótese: contextoDetectado es undefined (call NO pudo cambiar 'this').");
@@ -233,7 +233,7 @@ console.log("Método flecha en objeto       :", autoErroneo.obtenerMarca()); // 
 const autoCorrecto = {
     marca: "Tesla",
     obtenerMarca() {
-        // Retorna `Auto: ${this.marca}` como salida de la función actual.
+        // Entrega `Auto: ${this.marca}` al invocador.
         return `Auto: ${this.marca}`;
     }
 };
@@ -256,7 +256,7 @@ const CreadorUsuario = (nombre) => {
 
 // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Funciones flecha.
 try {
-    // Asigna a usuario el resultado de new CreadorUsuario("Ana") para su uso en Funciones flecha.
+    // Prepara usuario con el valor derivado de new CreadorUsuario("Ana").
     const usuario = new CreadorUsuario("Ana");
 } catch (error) {
     console.log("❌ [EXCEPCIÓN CAPTURADA AL INSTANCIAR CON 'new']:");
@@ -337,7 +337,7 @@ const crearContador = () => {
     // Variable privada encapsulada dentro del closure
     let cuentaPrivada = 0;
 
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         // Incrementa la variable privada
         incrementar: () => ++cuentaPrivada,
@@ -348,7 +348,7 @@ const crearContador = () => {
     };
 };
 
-// Asigna a contadorA el resultado de crearContador() para su uso en Funciones flecha.
+// Prepara contadorA con el valor derivado de crearContador().
 const contadorA = crearContador();
 console.log("Closure - Incremento 1        :", contadorA.incrementar()); // 1
 console.log("Closure - Incremento 2        :", contadorA.incrementar()); // 2
@@ -364,7 +364,7 @@ imprimirSeparador(15, "PARÁMETROS POR DEFECTO: ANTIGUO VS. ES6+");
 function configurarServidorAntiguo(puerto, timeout) {
     puerto = puerto || 8080;
     timeout = (typeof timeout !== "undefined") ? timeout : 5000;
-    // Retorna `[Antiguo] Puerto: ${puerto}, Timeout: ${timeout}ms` como salida de la función actual.
+    // Entrega `[Antiguo] Puerto: ${puerto}, Timeout: ${tim al invocador.
     return `[Antiguo] Puerto: ${puerto}, Timeout: ${timeout}ms`;
 }
 
@@ -390,9 +390,9 @@ imprimirSeparador(16, "PARÁMETROS REST (...param)");
 const calcularTotalConImpuesto = (tasaImpuesto, ...precios) => {
     // Verificamos que 'precios' sea un Array auténtico
     const subtotal = precios.reduce((acumulado, p) => acumulado + p, 0);
-    // Asigna a impuesto el resultado de subtotal * tasaImpuesto para su uso en Funciones flecha.
+    // Prepara impuesto con el valor derivado de subtotal * tasaImpuesto.
     const impuesto = subtotal * tasaImpuesto;
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         subtotal: subtotal,
         impuesto: impuesto,
@@ -421,7 +421,7 @@ console.log(`Desestructuración Objeto      : Tema: ${tema}, Rol: ${rol}, Zona: 
 
 // 2. Desestructuración de Arrays (por posición ordinal)
 const coordenadasGPS = [4.6097, -74.0817, 2600]; // Latitud, Longitud, Altitud
-// Asigna a [latitud, longitud] el resultado de coordenadasGPS para su uso en Funciones flecha.
+// Prepara [latitud, longitud] con el valor derivado de coordenadasGPS.
 const [latitud, longitud] = coordenadasGPS;
 const [, , altitud] = coordenadasGPS; // Omisión de elementos con coma vacía
 console.log(`Desestructuración Array       : Lat: ${latitud}, Lon: ${longitud}, Alt: ${altitud}m`);
@@ -531,21 +531,21 @@ const crearCarrito = () => {
     // Array privado protegido por el entorno léxico del closure
     const lista = [];
 
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         // Método que recibe un objeto y desestructura nombre y precio en su firma
         agregarProducto: ({ nombre, precio }) => {
             lista.push({ nombre, precio });
             console.log(`  + Producto agregado: ${nombre} ($${precio})`);
         },
-        // Calcula el total acumulado usando reduce funcional
+        // Ejecuta esta operación dentro del flujo interactivo (obtenerTotal: () => lista.reduce((total, pro).
         obtenerTotal: () => lista.reduce((total, prod) => total + prod.precio, 0),
         // Permite inspeccionar la cantidad de artículos
         obtenerCantidad: () => lista.length
     };
 };
 
-// Asigna a miCarrito el resultado de crearCarrito() para su uso en Funciones flecha.
+// Prepara miCarrito con el valor derivado de crearCarrito().
 const miCarrito = crearCarrito();
 miCarrito.agregarProducto({ nombre: "Monitor 4K", precio: 350 });
 miCarrito.agregarProducto({ nombre: "Mouse Ergonómico", precio: 60 });
@@ -568,7 +568,7 @@ console.log("Prueba .call()                : El contexto fue ignorado exitosamen
 
 // 2. Intento con 'new'
 try {
-    // Asigna a instancia el resultado de new ServicioApi("https://api.real.com") para su uso en Funciones flecha.
+    // Prepara instancia con el valor derivado de new ServicioApi("https://api.real.com").
     const instancia = new ServicioApi("https://api.real.com");
 } catch (error) {
     console.log("✅ Excepción técnica capturada con try/catch:");

@@ -20,7 +20,7 @@ let frutas = ["Manzana", "Pera", "Naranja"]; // Declara e inicializa variable lo
 const outMut = document.getElementById("out-arr-mut"); // Declara e inicializa variable local
 
 function renderFrutas(accion = "Estado inicial") { // Define función reutilizable
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     outMut.textContent =
         `Acción: ${accion}\nArray: ${JSON.stringify(frutas)}\nLongitud: ${frutas.length} | Último (.at(-1)): ${frutas.at(-1) ?? "vacío"}`;
 }
@@ -62,7 +62,7 @@ document.getElementById("btn-pipeline").addEventListener("click", () => { // Reg
     const conDescuento = filtrados.map((p) => Number((p * 0.9).toFixed(2))); // Declara e inicializa variable local
     const total = conDescuento.reduce((acc, n) => acc + n, 0); // Declara e inicializa variable local
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-pipeline").textContent =
         `Original (intacto): ${JSON.stringify(preciosBase)}\n1) filter(>= ${min}): ${JSON.stringify(filtrados)}\n2) map(-10%): ${JSON.stringify(conDescuento)}\n3) reduce(suma): $${total.toFixed(2)}`;
     registrar(`Pipeline >= ${min} -> Total: $${total.toFixed(2)}`);
@@ -88,7 +88,7 @@ document.querySelectorAll("[data-es2023]").forEach((btn) => {
             etiqueta = ".with(-1, 999)";
         }
 
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         document.getElementById("out-es2023").textContent =
             `Método: ${etiqueta}\nOriginal (intacto): ${JSON.stringify(numerosES2023)}\nNuevo Array:        ${JSON.stringify(copia)}`;
         registrar(`${etiqueta} -> ${JSON.stringify(copia)} (original intacto)`);

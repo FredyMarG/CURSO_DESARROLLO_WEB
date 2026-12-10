@@ -51,7 +51,7 @@ imprimirSeparador(1, "DEFINICIÓN DEL OPERADOR TERNARIO");
 // Operando 2: La expresión que se ejecuta y devuelve si la condición es verdadera (tras el '?').
 // Operando 3: La expresión que se ejecuta y devuelve si la condición es falsa (tras el ':').
 
-// Inicializa hora con el valor 14 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial hora (14) usado como punto de partida o límite.
 const hora = 14;
 // Evaluamos si la hora es menor a 12 para determinar el saludo
 const saludo = hora < 12 ? "Buenos días" : "Buenas tardes";
@@ -69,7 +69,7 @@ imprimirSeparador(2, "EXPRESIÓN (DEVUELVE VALOR) VS. DECLARACIÓN");
 // El Operador Ternario es una EXPRESIÓN (expression): produce y devuelve un valor inmediatamente.
 // Esto permite usarlo a la derecha del signo igual '=' o como argumento directo de una función.
 
-// Inicializa puntaje con el valor 85 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial puntaje (85) usado como punto de partida o límite.
 const puntaje = 85;
 // Asignamos directamente el valor producido por la expresión ternaria
 const resultadoPrueba = puntaje >= 60 ? "Aprobado" : "Reprobado";
@@ -90,9 +90,9 @@ imprimirSeparador(3, "ANATOMÍA DE LOS 3 OPERANDOS ( ? : )");
 //      │      └─────────────────────────────────── Operador de interrogación ("¿Es verdad?")
 //      └────────────────────────────────────────── Pregunta lógica a resolver
 
-// Inicializa temperatura con el valor 28 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial temperatura (28) usado como punto de partida o límite.
 const temperatura = 28;
-// Asigna a recomendacion el resultado de temperatura > 25 ? "Llevar ropa ligera" : "Lleva… para su uso en 02. Operador Ternario.
+// Prepara recomendacion con el valor derivado de temperatura > 25 ? "Llevar ropa ligera" : "L….
 const recomendacion = temperatura > 25 ? "Llevar ropa ligera" : "Llevar abrigo";
 console.log("Temperatura actual: 28°C        ->", recomendacion);
 
@@ -108,12 +108,12 @@ imprimirSeparador(4, "EVALUACIÓN DE VALORES TRUTHY Y FALSY");
 // Truthy values: Cualquier otro valor (cadenas con texto, números != 0, arrays [], objetos {}).
 
 const nombreUsuario = ""; // Cadena vacía es FALSY
-// Asigna a nombreMostrado el resultado de nombreUsuario ? nombreUsuario : "Invitado Anónim… para su uso en 02. Operador Ternario.
+// Prepara nombreMostrado con el valor derivado de nombreUsuario ? nombreUsuario : "Invitado An….
 const nombreMostrado = nombreUsuario ? nombreUsuario : "Invitado Anónimo";
 console.log("Usuario con string vacío \"\"     :", nombreMostrado); // Imprime: "Invitado Anónimo"
 
 const saldoCuenta = 500; // Número distinto de 0 es TRUTHY
-// Asigna a estadoCuenta el resultado de saldoCuenta ? "Cuenta con fondos" : "Cuenta en c… para su uso en 02. Operador Ternario.
+// Prepara estadoCuenta con el valor derivado de saldoCuenta ? "Cuenta con fondos" : "Cuenta ….
 const estadoCuenta = saldoCuenta ? "Cuenta con fondos" : "Cuenta en ceros";
 console.log("Saldo numérico 500 (Truthy)     :", estadoCuenta);
 
@@ -126,10 +126,10 @@ imprimirSeparador(5, "INMUTABILIDAD CON CONST MEDIANTE EL TERNARIO");
 // Con 'if...else', te ves forzado a declarar la variable con 'let' fuera del bloque
 // para poder reasignarla dentro, perdiendo la seguridad de las constantes inmutables.
 let categoriaSloppy;
-// Inicializa aniosExperiencia con el valor 6 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial aniosExperiencia (6) usado como punto de partida o límite.
 const aniosExperiencia = 6;
 
-// Evalúa la condición (aniosExperiencia >= 5) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (aniosExperiencia >= 5).
 if (aniosExperiencia >= 5) {
     categoriaSloppy = "Senior";
 } else {
@@ -152,7 +152,7 @@ const esSocioClub = true;
 
 // 1. Forma con if...else (6 líneas de código, variable mutable)
 let tarifaIfElse;
-// Evalúa la condición (esSocioClub) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (esSocioClub).
 if (esSocioClub) {
     tarifaIfElse = "$2.00 USD";
 } else {
@@ -174,9 +174,9 @@ imprimirSeparador(7, "PRECEDENCIA Y ASOCIATIVIDAD");
 // El operador ternario tiene una precedencia menor que los operadores aritméticos y lógicos (+, -, >, <, &&, ||).
 // Por lo tanto, las operaciones de comparación a la izquierda se resuelven antes de evaluar el ternario:
 const precioBase = 100;
-// Inicializa descuento con el valor 20 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial descuento (20) usado como punto de partida o límite.
 const descuento = 20;
-// Inicializa limite con el valor 70 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial limite (70) usado como punto de partida o límite.
 const limite = 70;
 
 // Aquí 'precioBase - descuento' se evalúa primero (80), luego '80 > limite' (true):
@@ -232,7 +232,7 @@ imprimirSeparador(10, "BUENAS PRÁCTICAS EN LA INDUSTRIA");
 
 // 1. Usar paréntesis para delimitar condiciones compuestas y favorecer la lectura:
 const puntajeCredito = 750;
-// Inicializa ingresosMensuales con el valor 4000 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial ingresosMensuales (4000) usado como punto de partida o límite.
 const ingresosMensuales = 4000;
 
 // Los paréntesis hacen visible de inmediato dónde termina la lógica de evaluación:
@@ -263,7 +263,7 @@ const mapaNiveles = {
     2: "Intermedio",
     3: "Avanzado"
 };
-// Asigna a etiquetaLimpia el resultado de mapaNiveles[nivel] || "Experto" para su uso en 02. Operador Ternario.
+// Prepara etiquetaLimpia con el valor derivado de mapaNiveles[nivel] || "Experto".
 const etiquetaLimpia = mapaNiveles[nivel] || "Experto";
 console.log("Solución limpia con Object Lookup:", etiquetaLimpia);
 
@@ -277,7 +277,7 @@ console.log("Solución limpia con Object Lookup:", etiquetaLimpia);
 // ==============================================================================
 imprimirSeparador(12, "ANTIPATRÓN BOOLEANO REDUNDANTE");
 
-// Inicializa edadUsuario con el valor 22 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial edadUsuario (22) usado como punto de partida o límite.
 const edadUsuario = 22;
 
 // ❌ Antipatrón innecesario:
@@ -314,13 +314,13 @@ imprimirSeparador(14, "INYECCIÓN EN TEMPLATE LITERALS (${ ? : })");
 // Como el operador ternario es una expresión, se puede incrustar directamente dentro de `${}`
 // en una plantilla literal (Template Literal), algo imposible con un 'if...else':
 
-// Inicializa totalItems con el valor 1 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial totalItems (1) usado como punto de partida o límite.
 const totalItems = 1;
 // Inyectamos dinámicamente el plural o singular de la palabra:
 const textoCarrito = `Tienes ${totalItems} producto${totalItems === 1 ? "" : "s"} en tu carrito.`;
 console.log("Inyección dinámica en Template   :", textoCarrito);
 
-// Inicializa totalItemsVarios con el valor 4 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial totalItemsVarios (4) usado como punto de partida o límite.
 const totalItemsVarios = 4;
 console.log("Inyección en plural              :", `Tienes ${totalItemsVarios} producto${totalItemsVarios === 1 ? "" : "s"} en tu carrito.`);
 
@@ -333,7 +333,7 @@ imprimirSeparador(15, "RESOLUCIÓN DE LOS 3 EJERCICIOS DEL CURSO");
 // --- EJERCICIO 1 (Nivel Junior) ---
 // Enunciado: Evaluar si un número es par o impar y asignar "Par" o "Impar" a una constante 'resultado'.
 console.log("--- EJERCICIO 1 (Nivel Junior): Número Par o Impar ---");
-// Inicializa numero con el valor 7 (referencia inmutable) en 02. Operador Ternario.
+// Valor numérico inicial numero (7) usado como punto de partida o límite.
 const numero = 7;
 // Si el resto de dividir por 2 es 0, es par; de lo contrario, impar:
 const resultado = numero % 2 === 0 ? "Par" : "Impar";
@@ -342,7 +342,7 @@ console.log(`¿El número ${numero} es par o impar?     :`, resultado);
 // --- EJERCICIO 2 (Nivel Semi-Senior) ---
 // Enunciado: Optimizar el bloque tradicional de rol 'admin' a un operador ternario dinámico:
 console.log("\n--- EJERCICIO 2 (Nivel Semi-Senior): Optimización de Rol ---");
-// Inicializa rol con el valor "admin" (estado reasignable) en 02. Operador Ternario.
+// Prepara rol con el valor derivado de "admin".
 let rol = "admin";
 
 // Implementación con operador ternario inmutable:

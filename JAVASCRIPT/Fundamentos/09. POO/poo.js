@@ -4,12 +4,12 @@
 
 "use strict"; // Activa el modo estricto de JavaScript
 
-// Obtiene la referencia DOM (liveConsole) para leer o actualizar su estado en la interfaz.
+// Conecta con el panel de consola simulada para mostrar salidas al estudiante.
 const liveConsole = document.getElementById("live-console");
 
 // Función registrar (recibiendo (mensaje, tipo = "ok")): encapsula esta lógica de 09. POO.
 function registrar(mensaje, tipo = "ok") {
-    // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const linea = document.createElement("div");
     linea.className = `log-line ${tipo}`;
     linea.textContent = `> ${mensaje}`; // Actualiza contenido en el DOM
@@ -26,12 +26,12 @@ class Animal { // Define clase
     }
 
     sonido() {
-        // Retorna "Sonido genérico" como salida de la función actual.
+        // Entrega "Sonido genérico" al invocador.
         return "Sonido genérico";
     }
 
     describir() {
-        // Retorna `${this.nombre} (${this.especie}) dice: ${this.sonid… como salida de la función actual.
+        // Entrega `${this.nombre} (${this.especie}) dice: ${th al invocador.
         return `${this.nombre} (${this.especie}) dice: ${this.sonido()}`;
     }
 }
@@ -43,20 +43,20 @@ class Perro extends Animal { // Define clase
     }
 
     sonido() {
-        // Retorna "¡Guau!" como salida de la función actual.
+        // Entrega "¡Guau!" al invocador.
         return "¡Guau!";
     }
 }
 
 document.getElementById("btn-crear-perro").addEventListener("click", () => {
-    // Obtiene la referencia DOM (nombre) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "poo-nombre" en nombre para leer entradas o reflejar cambios en pantalla.
     const nombre = document.getElementById("poo-nombre").value.trim() || "Rex";
-    // Obtiene la referencia DOM (raza) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "poo-raza" en raza para leer entradas o reflejar cambios en pantalla.
     const raza = document.getElementById("poo-raza").value.trim() || "Mestizo";
-    // Asigna a perro el resultado de new Perro(nombre, raza) para su uso en 09. POO.
+    // Prepara perro con el valor derivado de new Perro(nombre, raza).
     const perro = new Perro(nombre, raza);
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-poo-herencia").textContent =
         `${perro.describir()}\nRaza: ${perro.raza}\n` +
         `perro instanceof Perro:  ${perro instanceof Perro}\n` +
@@ -69,12 +69,12 @@ class CuentaBancaria { // Define clase
     #saldo = 100;
 
     get saldo() {
-        // Retorna this.#saldo como salida de la función actual.
+        // Entrega this.#saldo al invocador.
         return this.#saldo;
     }
 
     depositar(monto) {
-        // Evalúa la condición (Number.isNaN(monto) || monto <= 0) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (Number.isNaN(monto) || monto <= 0).
         if (Number.isNaN(monto) || monto <= 0) {
             throw new Error("El depósito debe ser mayor a 0."); // Lanza excepción controlada
         }
@@ -82,11 +82,11 @@ class CuentaBancaria { // Define clase
     }
 
     retirar(monto) {
-        // Evalúa la condición (Number.isNaN(monto) || monto <= 0) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (Number.isNaN(monto) || monto <= 0).
         if (Number.isNaN(monto) || monto <= 0) {
             throw new Error("El retiro debe ser mayor a 0."); // Lanza excepción controlada
         }
-        // Evalúa la condición (monto > this.#saldo) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (monto > this.#saldo).
         if (monto > this.#saldo) {
             throw new Error("Fondos insuficientes."); // Lanza excepción controlada
         }
@@ -94,13 +94,13 @@ class CuentaBancaria { // Define clase
     }
 }
 
-// Asigna a cuenta el resultado de new CuentaBancaria() para su uso en 09. POO.
+// Prepara cuenta con el valor derivado de new CuentaBancaria().
 const cuenta = new CuentaBancaria();
-// Obtiene la referencia DOM (outCuenta) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "out-poo-cuenta" en outCuenta para leer entradas o reflejar cambios en pantalla.
 const outCuenta = document.getElementById("out-poo-cuenta");
 
 document.getElementById("btn-depositar").addEventListener("click", () => {
-    // Obtiene la referencia DOM (monto) para leer o actualizar su estado en la interfaz.
+    // Captura el valor actual ingresado en el control para procesarlo en monto.
     const monto = Number(document.getElementById("poo-monto").value);
     try { // Inicia bloque protegido contra errores
         cuenta.depositar(monto);
@@ -113,7 +113,7 @@ document.getElementById("btn-depositar").addEventListener("click", () => {
 });
 
 document.getElementById("btn-retirar").addEventListener("click", () => {
-    // Obtiene la referencia DOM (monto) para leer o actualizar su estado en la interfaz.
+    // Captura el valor actual ingresado en el control para procesarlo en monto.
     const monto = Number(document.getElementById("poo-monto").value);
     try { // Inicia bloque protegido contra errores
         cuenta.retirar(monto);
@@ -130,17 +130,17 @@ class Validador { // Define clase
     static MIN_CARACTERES = 3;
 
     static esNombreValido(texto) {
-        // Retorna typeof texto === "string" && texto.trim().length >= … como salida de la función actual.
+        // Entrega typeof texto === "string" && texto.trim().le al invocador.
         return typeof texto === "string" && texto.trim().length >= this.MIN_CARACTERES;
     }
 }
 
 document.getElementById("btn-static").addEventListener("click", () => {
-    // Obtiene la referencia DOM (texto) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "poo-validar-nombre" en texto para leer entradas o reflejar cambios en pantalla.
     const texto = document.getElementById("poo-validar-nombre").value;
-    // Asigna a valido el resultado de Validador.esNombreValido(texto) para su uso en 09. POO.
+    // Prepara valido con el valor derivado de Validador.esNombreValido(texto).
     const valido = Validador.esNombreValido(texto);
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-poo-static").textContent =
         `Validador.esNombreValido(${JSON.stringify(texto)}) -> ${valido} (mín. ${Validador.MIN_CARACTERES} caracteres)`;
     registrar(`Validador.esNombreValido("${texto}") -> ${valido}`);

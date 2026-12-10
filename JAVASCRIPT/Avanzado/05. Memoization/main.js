@@ -74,19 +74,19 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 
         // 2. Si no existe, es un Cache Miss: ejecutamos la función original
         stats.misses++;
-        // Asigna a resultado el resultado de fn(...args) para su uso en 05. Memoization.
+        // Prepara resultado con el valor derivado de fn(...args).
         const resultado = fn(...args);
 
         // 3. Control de memoria: si alcanzamos el límite, eliminamos la entrada más antigua
         if (cache.size >= maxSize) {
-            // Asigna a claveMasAntigua el resultado de cache.keys().next().value para su uso en 05. Memoization.
+            // Captura el valor actual ingresado en el control para procesarlo en claveMasAntigua.
             const claveMasAntigua = cache.keys().next().value;
             cache.delete(claveMasAntigua);
         }
 
         // 4. Guardamos el nuevo resultado en caché y lo retornamos
         cache.set(clave, resultado);
-        // Retorna resultado como salida de la función actual.
+        // Entrega resultado al invocador.
         return resultado;
     };
 
@@ -100,9 +100,9 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 const calculoCostoso = crearMemoizer((x, y) => {
     // Simulamos trabajo matemático
     let total = 0;
-    // Recorre la secuencia (let i = 0; i < 200_000; i++) total += (x + y) aplicando la lógica por iteración.
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (let i = 0; i < 200_000; i++) total += (x + y);
-    // Retorna total como salida de la función actual.
+    // Entrega total al invocador.
     return total;
 });
 
@@ -128,16 +128,16 @@ const nPrueba = 34;
 
 // Cronómetro para la versión lenta sin caché
 const t0 = performance.now();
-// Asigna a resLento el resultado de fibSinMemo(nPrueba) para su uso en 05. Memoization.
+// Prepara resLento con el valor derivado de fibSinMemo(nPrueba).
 const resLento = fibSinMemo(nPrueba);
-// Calcula el valor numérico tiempoLento a partir de (performance.now() - t0).toFixed(2).
+// Prepara tiempoLento con el valor derivado de (performance.now() - t0).toFixed(2).
 const tiempoLento = (performance.now() - t0).toFixed(2);
 
 // Cronómetro para la versión rápida con memoización
 const t1 = performance.now();
-// Asigna a resRapido el resultado de fibConMemo(nPrueba) para su uso en 05. Memoization.
+// Prepara resRapido con el valor derivado de fibConMemo(nPrueba).
 const resRapido = fibConMemo(nPrueba);
-// Calcula el valor numérico tiempoRapido a partir de (performance.now() - t1).toFixed(3).
+// Prepara tiempoRapido con el valor derivado de (performance.now() - t1).toFixed(3).
 const tiempoRapido = (performance.now() - t1).toFixed(3);
 
 // Mostramos la comparativa en consola
@@ -158,14 +158,14 @@ const cacheObjetos = new WeakMap();
 const obtenerResumenUsuario = (usuario) => {
     // Si este objeto ya fue procesado antes, lo devolvemos desde WeakMap
     if (cacheObjetos.has(usuario)) {
-        // Retorna `${cacheObjetos.get(usuario)} (desde WeakMap)` como salida de la función actual.
+        // Entrega `${cacheObjetos.get(usuario)} (desde WeakMap al invocador.
         return `${cacheObjetos.get(usuario)} (desde WeakMap)`;
     }
     // Construimos el resumen la primera vez
     const resumen = `${usuario.nombre.toUpperCase()} [${usuario.rol}]`;
     // Guardamos en WeakMap usando el objeto como clave
     cacheObjetos.set(usuario, resumen);
-    // Retorna resumen como salida de la función actual.
+    // Entrega resumen al invocador.
     return resumen;
 };
 
@@ -184,7 +184,7 @@ imprimirTitulo(6, "SOLUCIONARIO OFICIAL: EJERCICIOS NIVEL 1, 2 Y 3");
 const cuadradoMemo = crearMemoizer((n) => {
     // Este mensaje solo aparece en Cache Miss
     console.log(`   ↳ [Nivel 1] Calculando cuadrado de ${n}...`);
-    // Retorna n * n como salida de la función actual.
+    // Entrega n * n al invocador.
     return n * n;
 });
 console.log("📘 Nivel 1 (1ra vez):", cuadradoMemo(8));

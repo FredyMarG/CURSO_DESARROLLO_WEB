@@ -9,42 +9,42 @@
 
 // 1. CONFIGURACIÓN Y REFERENCIAS AL DOM
 const apiKeyInput = document.getElementById("omdb-key");
-// Obtiene la referencia DOM (buscadorInput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "buscador" en buscadorInput para leer entradas o reflejar cambios en pantalla.
 const buscadorInput = document.getElementById("buscador");
-// Obtiene la referencia DOM (contenedorSugerencias) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "sugerencias-peliculas" en contenedorSugerencias para leer entradas o reflejar cambios en pantalla.
 const contenedorSugerencias = document.getElementById("sugerencias-peliculas");
-// Obtiene la referencia DOM (gridPeliculas) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "grid-peliculas" en gridPeliculas para leer entradas o reflejar cambios en pantalla.
 const gridPeliculas = document.getElementById("grid-peliculas");
-// Obtiene la referencia DOM (modal) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "modal-detalle" en modal para leer entradas o reflejar cambios en pantalla.
 const modal = document.getElementById("modal-detalle");
-// Obtiene la referencia DOM (modalContenido) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "modal-contenido" en modalContenido para leer entradas o reflejar cambios en pantalla.
 const modalContenido = document.getElementById("modal-contenido");
-// Obtiene la referencia DOM (btnCerrarModal) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "btn-cerrar-modal" en btnCerrarModal para leer entradas o reflejar cambios en pantalla.
 const btnCerrarModal = document.getElementById("btn-cerrar-modal");
-// Obtiene la referencia DOM (filtroTipo) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "filtro-tipo" en filtroTipo para leer entradas o reflejar cambios en pantalla.
 const filtroTipo = document.getElementById("filtro-tipo");
-// Obtiene la referencia DOM (estadoBusqueda) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "estado-busqueda" en estadoBusqueda para leer entradas o reflejar cambios en pantalla.
 const estadoBusqueda = document.getElementById("estado-busqueda");
-// Obtiene la referencia DOM (favCountEl) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "favCount" en favCountEl para leer entradas o reflejar cambios en pantalla.
 const favCountEl = document.getElementById("favCount");
-// Obtiene la referencia DOM (watchCountEl) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "watchCount" en watchCountEl para leer entradas o reflejar cambios en pantalla.
 const watchCountEl = document.getElementById("watchCount");
-// Obtiene la referencia DOM (tabButtons) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo ".cine-tab" en tabButtons para leer entradas o reflejar cambios en pantalla.
 const tabButtons = document.querySelectorAll(".cine-tab");
 
 // Claves de persistencia en localStorage
 const LS_FAV = "cinesearch_favorites_v1";
-// Inicializa LS_WATCH con el valor "cinesearch_watchlist_v1" (referencia inmutable) en Buscador de Peliculas.
+// Prepara LS_WATCH con el valor derivado de "cinesearch_watchlist_v1".
 const LS_WATCH = "cinesearch_watchlist_v1";
 
 // Caché en memoria para evitar llamadas repetidas a la API
 const searchCache = new Map();
-// Instancia Map en la constante detailCache para gestionar su ciclo de vida o datos.
+// Prepara detailCache con el valor derivado de new Map().
 const detailCache = new Map();
 
-// Inicializa debounceTimer con el valor null (estado reasignable) en Buscador de Peliculas.
+// Prepara debounceTimer con el valor derivado de null.
 let debounceTimer = null;
-// Inicializa activeController con el valor null (estado reasignable) en Buscador de Peliculas.
+// Prepara activeController con el valor derivado de null.
 let activeController = null;
 let currentView = "explore"; // "explore" | "favorites" | "watchlist"
 // Variable currentResults: inicializa el arreglo de elementos ([]).
@@ -116,11 +116,11 @@ const DEMO_CATALOG = [
 
 // Función generarPosterSVG (recibiendo (titulo, anio, tipo)): encapsula esta lógica de Buscador de Peliculas.
 function generarPosterSVG(titulo, anio, tipo) {
-  // Asigna a safeTitle el resultado de String(titulo).slice(0, 26).replace(/[<>&"]/g, "… para su uso en Buscador de Peliculas.
+  // Prepara safeTitle con el valor derivado de String(titulo).slice(0, 26).replace(/[<>&"]/….
   const safeTitle = String(titulo).slice(0, 26).replace(/[<>&"]/g, "");
-  // Asigna a badge el resultado de tipo === "series" ? "SERIE" : "PELÍCULA" para su uso en Buscador de Peliculas.
+  // Prepara badge con el valor derivado de tipo === "series" ? "SERIE" : "PELÍCULA".
   const badge = tipo === "series" ? "SERIE" : "PELÍCULA";
-  // Inicializa svg con el valor `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420"> (referencia inmutable) en Buscador de Peliculas.
+  // Prepara svg con el valor derivado de `<svg xmlns="http://www.w3.org/2000/svg" vie….
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
     <rect width="300" height="420" fill="url(#g)"/>
@@ -129,7 +129,7 @@ function generarPosterSVG(titulo, anio, tipo) {
     <text x="34" y="210" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${safeTitle}</text>
     <text x="34" y="376" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12">CineSearch Offline Poster</text>
   </svg>`;
-  // Retorna `data:image/svg+xml;utf8,${encodeURIComponent(svg)}` como salida de la función actual.
+  // Entrega `data:image/svg+xml;utf8,${encodeURIComponen al invocador.
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
@@ -139,10 +139,10 @@ function readList(key) {
   try {
     // Recupera datos persistidos en localStorage para inicializar parsed.
     const parsed = JSON.parse(localStorage.getItem(key) || "[]");
-    // Retorna Array.isArray(parsed) ? parsed : [] como salida de la función actual.
+    // Entrega Array.isArray(parsed) ? parsed : [] al invocador.
     return Array.isArray(parsed) ? parsed : [];
   } catch {
-    // Retorna [] como salida de la función actual.
+    // Entrega [] al invocador.
     return [];
   }
 }
@@ -160,19 +160,19 @@ function saveList(key, items) {
 
 // Función syncCounters (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
 function syncCounters() {
-  // Evalúa la condición (favCountEl) favCountEl.textContent = String(readList…) para decidir la rama de ejecución.
+  // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   if (favCountEl) favCountEl.textContent = String(readList(LS_FAV).length);
-  // Evalúa la condición (watchCountEl) watchCountEl.textContent = String(read…) para decidir la rama de ejecución.
+  // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   if (watchCountEl) watchCountEl.textContent = String(readList(LS_WATCH).length);
 }
 
 // Función toggleItemInList (recibiendo (key, movie)): encapsula esta lógica de Buscador de Peliculas.
 function toggleItemInList(key, movie) {
-  // Asigna a list el resultado de readList(key) para su uso en Buscador de Peliculas.
+  // Prepara list con el valor derivado de readList(key).
   const list = readList(key);
   // Constante idx: almacena la función flecha que procesa esta acción en Buscador de Peliculas.
   const idx = list.findIndex((item) => item.imdbID === movie.imdbID);
-  // Evalúa la condición (idx >= 0) list.splice(idx, 1) para decidir la rama de ejecución.
+  // Bifurca la lógica cuando se cumple (idx >= 0) list.splice(idx, 1).
   if (idx >= 0) list.splice(idx, 1);
   else list.push(movie);
   saveList(key, list);
@@ -182,9 +182,9 @@ function toggleItemInList(key, movie) {
 // 3. SKELETONS Y RENDERIZADO SEGURO
 function renderSkeletons(count = 4) {
   gridPeliculas.innerHTML = "";
-  // Recorre la secuencia (let i = 0; i < count; i++) aplicando la lógica por iteración.
+  // Itera paso a paso sobre la colección o rango hasta agotar la condición.
   for (let i = 0; i < count; i++) {
-    // Crea dinámicamente un elemento DOM en sk para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const sk = document.createElement("div");
     sk.className = "skeleton-card";
     sk.setAttribute("aria-hidden", "true");
@@ -194,23 +194,23 @@ function renderSkeletons(count = 4) {
 
 // Función getFilteredList (recibiendo (items)): encapsula esta lógica de Buscador de Peliculas.
 function getFilteredList(items) {
-  // Asigna a typeFilter el resultado de filtroTipo ? filtroTipo.value : "all" para su uso en Buscador de Peliculas.
+  // Captura el valor actual ingresado en el control para procesarlo en typeFilter.
   const typeFilter = filtroTipo ? filtroTipo.value : "all";
-  // Comprueba la igualdad estricta (typeFilter === "all") evitando coerciones implícitas.
+  // Compara valor y tipo sin coerción implícita (typeFilter === "all").
   if (typeFilter === "all") return items;
-  // Retorna items.filter((m) => (m.Type || "movie") === typeFilt… como salida de la función actual.
+  // Entrega items.filter((m) => (m.Type || "movie") ===  al invocador.
   return items.filter((m) => (m.Type || "movie") === typeFilter);
 }
 
 // Función renderActiveView (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
 function renderActiveView() {
-  // Asigna a source el resultado de currentResults para su uso en Buscador de Peliculas.
+  // Prepara source con el valor derivado de currentResults.
   let source = currentResults;
-  // Comprueba la igualdad estricta (currentView === "favorites") source = readList(L) evitando coerciones implícitas.
+  // Compara valor y tipo sin coerción implícita (currentView === "favorites") source = readLi).
   if (currentView === "favorites") source = readList(LS_FAV);
   else if (currentView === "watchlist") source = readList(LS_WATCH);
 
-  // Asigna a filtered el resultado de getFilteredList(source) para su uso en Buscador de Peliculas.
+  // Prepara filtered con el valor derivado de getFilteredList(source).
   const filtered = getFilteredList(source);
   renderizarPeliculas(filtered);
 }
@@ -218,36 +218,36 @@ function renderActiveView() {
 // Función renderizarPeliculas (recibiendo (peliculas)): encapsula esta lógica de Buscador de Peliculas.
 function renderizarPeliculas(peliculas) {
   gridPeliculas.innerHTML = "";
-  // Valida la ausencia o falsedad de peliculas.length para cortar el flujo de forma segura.
+  // Corta la ejecución temprana si falta peliculas.length para evitar referencias nulas.
   if (!peliculas.length) {
-    // Crea dinámicamente un elemento DOM en msg para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
     const msg = document.createElement("p");
     msg.className = "mensaje";
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     msg.textContent = currentView === "explore"
       ? "No hay títulos que coincidan con tu filtro."
       : "Aún no tienes títulos guardados en esta lista.";
     gridPeliculas.appendChild(msg);
-    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+    // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
 
-  // Instancia Set en la constante favIds para gestionar su ciclo de vida o datos.
+  // Prepara favIds con el valor derivado de new Set(readList(LS_FAV).map((m) => m.imdbID….
   const favIds = new Set(readList(LS_FAV).map((m) => m.imdbID));
-  // Instancia Set en la constante watchIds para gestionar su ciclo de vida o datos.
+  // Prepara watchIds con el valor derivado de new Set(readList(LS_WATCH).map((m) => m.imdb….
   const watchIds = new Set(readList(LS_WATCH).map((m) => m.imdbID));
 
   peliculas.forEach((pelicula) => {
-    // Crea dinámicamente un elemento DOM en tarjeta para insertarlo sin inyectar HTML inseguro.
+    // Prepara tarjeta con el valor derivado de document.createElement("article").
     const tarjeta = document.createElement("article");
     tarjeta.className = "card-pelicula";
 
-    // Asigna a fallbackSvg el resultado de generarPosterSVG(pelicula.Title, pelicula.Year, … para su uso en Buscador de Peliculas.
+    // Prepara fallbackSvg con el valor derivado de generarPosterSVG(pelicula.Title, pelicula.Ye….
     const fallbackSvg = generarPosterSVG(pelicula.Title, pelicula.Year, pelicula.Type);
-    // Asigna a urlPoster el resultado de pelicula.Poster && pelicula.Poster !== "N/A" ? p… para su uso en Buscador de Peliculas.
+    // Prepara urlPoster con el valor derivado de pelicula.Poster && pelicula.Poster !== "N/A"….
     const urlPoster = pelicula.Poster && pelicula.Poster !== "N/A" ? pelicula.Poster : fallbackSvg;
 
-    // Crea dinámicamente un elemento DOM en img para insertarlo sin inyectar HTML inseguro.
+    // Prepara img con el valor derivado de document.createElement("img").
     const img = document.createElement("img");
     img.src = urlPoster;
     img.alt = pelicula.Title;
@@ -257,48 +257,48 @@ function renderizarPeliculas(peliculas) {
       img.src = fallbackSvg;
     };
 
-    // Crea dinámicamente un elemento DOM en info para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const info = document.createElement("div");
     info.className = "info";
 
-    // Crea dinámicamente un elemento DOM en h3 para insertarlo sin inyectar HTML inseguro.
+    // Prepara h3 con el valor derivado de document.createElement("h3").
     const h3 = document.createElement("h3");
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     h3.textContent = pelicula.Title;
 
-    // Crea dinámicamente un elemento DOM en year para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
     const year = document.createElement("p");
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     year.textContent = `${pelicula.Year} · ${pelicula.Type === "series" ? "Serie" : "Película"}`;
 
-    // Crea dinámicamente un elemento DOM en btnDetail para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
     const btnDetail = document.createElement("button");
     btnDetail.type = "button";
     btnDetail.dataset.action = "detail";
     btnDetail.dataset.id = pelicula.imdbID;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     btnDetail.textContent = "Ver Detalle";
 
-    // Crea dinámicamente un elemento DOM en actions para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const actions = document.createElement("div");
     actions.className = "card-actions";
 
-    // Crea dinámicamente un elemento DOM en btnFav para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
     const btnFav = document.createElement("button");
     btnFav.type = "button";
     btnFav.className = "btn-icon" + (favIds.has(pelicula.imdbID) ? " is-active" : "");
     btnFav.dataset.action = "fav";
     btnFav.dataset.id = pelicula.imdbID;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     btnFav.textContent = favIds.has(pelicula.imdbID) ? "⭐ Favorita" : "☆ Favorita";
 
-    // Crea dinámicamente un elemento DOM en btnWatch para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
     const btnWatch = document.createElement("button");
     btnWatch.type = "button";
     btnWatch.className = "btn-icon" + (watchIds.has(pelicula.imdbID) ? " is-active" : "");
     btnWatch.dataset.action = "watch";
     btnWatch.dataset.id = pelicula.imdbID;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     btnWatch.textContent = watchIds.has(pelicula.imdbID) ? "✓ Por Ver" : "+ Por Ver";
 
     actions.append(btnFav, btnWatch);
@@ -310,10 +310,10 @@ function renderizarPeliculas(peliculas) {
 
 // 4. BÚSQUEDA CON DEBOUNCE, CACHÉ, ABORTCONTROLLER Y RESPALDO OFFLINE
 function omdbUrl(params, apiKey) {
-  // Instancia URL en la constante url para gestionar su ciclo de vida o datos.
+  // Prepara url con el valor derivado de new URL("https://www.omdbapi.com/").
   const url = new URL("https://www.omdbapi.com/");
   url.search = new URLSearchParams({ ...params, apikey: apiKey });
-  // Retorna url como salida de la función actual.
+  // Entrega url al invocador.
   return url;
 }
 
@@ -322,7 +322,7 @@ function mostrarCatalogoLocal(key) {
   // Constante locales: almacena la función flecha que procesa esta acción en Buscador de Peliculas.
   const locales = DEMO_CATALOG.filter(item => item.Title.toLowerCase().includes(key));
   currentResults = locales.length ? locales : DEMO_CATALOG;
-  // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+  // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   estadoBusqueda.textContent = locales.length
     ? `📦 Modo offline: mostrando ${locales.length} coincidencia(s) del catálogo local.`
     : "📦 Modo offline: mostrando catálogo demo destacado.";
@@ -331,31 +331,31 @@ function mostrarCatalogoLocal(key) {
 
 // Función asíncrona buscarPeliculas (recibiendo (consulta)): encapsula esta lógica de Buscador de Peliculas.
 async function buscarPeliculas(consulta) {
-  // Normaliza el texto en key mediante consulta.toLowerCase().
+  // Prepara key con el valor derivado de consulta.toLowerCase().
   const key = consulta.toLowerCase();
-  // Normaliza el texto en apiKey mediante apiKeyInput.value.trim().
+  // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
   activeController?.abort();
-  // Valida la ausencia o falsedad de apiKey para cortar el flujo de forma segura.
+  // Corta la ejecución temprana si falta apiKey para evitar referencias nulas.
   if (!apiKey) {
     mostrarCatalogoLocal(key);
-    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+    // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
-  // Evalúa la condición (searchCache.has(key) para decidir la rama de ejecución.
+  // Bifurca la lógica cuando se cumple (searchCache.has(key).
   if (searchCache.has(key)) {
     currentResults = searchCache.get(key);
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoBusqueda.textContent = `⚡ Resultados cargados desde caché (${currentResults.length}).`;
     renderActiveView();
-    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+    // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
 
   activeController = new AbortController();
 
   renderSkeletons(4);
-  // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+  // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   estadoBusqueda.textContent = `Buscando "${consulta}"...`;
 
   // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
@@ -365,22 +365,22 @@ async function buscarPeliculas(consulta) {
       omdbUrl({ s: consulta }, apiKey),
       { signal: activeController.signal }
     );
-    // Asigna a datos el resultado de await respuesta.json() para su uso en Buscador de Peliculas.
+    // Prepara datos con el valor derivado de await respuesta.json().
     const datos = await respuesta.json();
 
-    // Comprueba la igualdad estricta (respuesta.ok && datos.Response === "True" && Arr) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (respuesta.ok && datos.Response === "True" &&).
     if (respuesta.ok && datos.Response === "True" && Array.isArray(datos.Search)) {
       searchCache.set(key, datos.Search);
       currentResults = datos.Search;
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       estadoBusqueda.textContent = `✅ ${datos.Search.length} resultados en vivo desde OMDb.`;
       renderActiveView();
     } else {
-      // Propaga el error (new Error(datos.Error || "Sin resultados en A) para que lo capture el bloque try/catch superior.
+      // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
       throw new Error(datos.Error || "Sin resultados en API");
     }
   } catch (error) {
-    // Comprueba la igualdad estricta (error.name === "AbortError") evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (error.name === "AbortError").
     if (error.name === "AbortError") return;
     mostrarCatalogoLocal(key);
   }
@@ -388,20 +388,20 @@ async function buscarPeliculas(consulta) {
 
 // 5. DETALLES EN <dialog> CON CACHÉ Y RESPALDO LOCAL
 async function verDetalles(imdbID) {
-  // Calcula pelicula transformando o filtrando la colección mediante find().
+  // Prepara pelicula con el valor derivado de detailCache.get(imdbID) || DEMO_CATALOG.find….
   let pelicula = detailCache.get(imdbID) || DEMO_CATALOG.find((m) => m.imdbID === imdbID);
-  // Normaliza el texto en apiKey mediante apiKeyInput.value.trim().
+  // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
 
-  // Evalúa la condición (apiKey && (!pelicula || !pelicula.Plot) para decidir la rama de ejecución.
+  // Bifurca la lógica cuando se cumple (apiKey && (!pelicula || !pelicula.Plot).
   if (apiKey && (!pelicula || !pelicula.Plot)) {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
     try {
       // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
       const res = await fetch(omdbUrl({ i: imdbID, plot: "full" }, apiKey));
-      // Asigna a data el resultado de await res.json() para su uso en Buscador de Peliculas.
+      // Prepara data con el valor derivado de await res.json().
       const data = await res.json();
-      // Comprueba la igualdad estricta (res.ok && data.Response === "True") evitando coerciones implícitas.
+      // Compara valor y tipo sin coerción implícita (res.ok && data.Response === "True").
       if (res.ok && data.Response === "True") {
         pelicula = data;
         detailCache.set(imdbID, data);
@@ -411,32 +411,32 @@ async function verDetalles(imdbID) {
     }
   }
 
-  // Valida la ausencia o falsedad de pelicula para cortar el flujo de forma segura.
+  // Corta la ejecución temprana si falta pelicula para evitar referencias nulas.
   if (!pelicula) {
     modalContenido.innerHTML = "<h2>⚠️ Detalle no disponible</h2><p>Se necesita una clave de OMDb y conexión para consultar la ficha completa.</p>";
     modal.showModal();
-    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+    // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
 
   modalContenido.innerHTML = "";
-  // Crea dinámicamente un elemento DOM en title para insertarlo sin inyectar HTML inseguro.
+  // Prepara title con el valor derivado de document.createElement("h2").
   const title = document.createElement("h2");
-  // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+  // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   title.textContent = `${pelicula.Title} (${pelicula.Year})`;
-  // Crea dinámicamente un elemento DOM en genre para insertarlo sin inyectar HTML inseguro.
+  // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const genre = document.createElement("p");
   genre.innerHTML = `<strong>Género:</strong> `;
   genre.append(pelicula.Genre || "No especificado");
-  // Crea dinámicamente un elemento DOM en dir para insertarlo sin inyectar HTML inseguro.
+  // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const dir = document.createElement("p");
   dir.innerHTML = `<strong>Director:</strong> `;
   dir.append(pelicula.Director || "No especificado");
-  // Crea dinámicamente un elemento DOM en plot para insertarlo sin inyectar HTML inseguro.
+  // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const plot = document.createElement("p");
   plot.innerHTML = `<strong>Sinopsis:</strong> `;
   plot.append(pelicula.Plot || "Sin sinopsis disponible.");
-  // Crea dinámicamente un elemento DOM en rating para insertarlo sin inyectar HTML inseguro.
+  // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const rating = document.createElement("p");
   rating.innerHTML = `<strong>Calificación IMDb:</strong> ⭐ `;
   rating.append(pelicula.imdbRating || "N/A");
@@ -448,16 +448,16 @@ async function verDetalles(imdbID) {
 // 6. EVENTOS Y ARRANQUE INICIAL
 buscadorInput.addEventListener("input", (evento) => {
   clearTimeout(debounceTimer);
-  // Normaliza el texto en busqueda mediante evento.target.value.trim().
+  // Captura el valor actual ingresado en el control para procesarlo en busqueda.
   const busqueda = evento.target.value.trim();
 
-  // Evalúa la condición (busqueda.length < 3) para decidir la rama de ejecución.
+  // Bifurca la lógica cuando se cumple (busqueda.length < 3).
   if (busqueda.length < 3) {
     currentResults = DEMO_CATALOG;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoBusqueda.textContent = "Mostrando catálogo destacado (escribe 3+ letras para buscar).";
     renderActiveView();
-    // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+    // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
 
@@ -468,18 +468,18 @@ buscadorInput.addEventListener("input", (evento) => {
   }, 450);
 });
 
-// Registra el manejador del evento "click" sobre contenedorSugerencias para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "click" en contenedorSugerencias para actualizar el estado y la vista ante la interacción.
 contenedorSugerencias.addEventListener("click", (evento) => {
-  // Asigna a boton el resultado de evento.target.closest(".btn-sugerencia") para su uso en Buscador de Peliculas.
+  // Prepara boton con el valor derivado de evento.target.closest(".btn-sugerencia").
   const boton = evento.target.closest(".btn-sugerencia");
-  // Valida la ausencia o falsedad de boton para cortar el flujo de forma segura.
+  // Corta la ejecución temprana si falta boton para evitar referencias nulas.
   if (!boton) return;
-  // Asigna a peliculaSugerida el resultado de boton.dataset.pelicula para su uso en Buscador de Peliculas.
+  // Lee el metadato HTML data-* asociado en peliculaSugerida para decidir la variante a ejecutar.
   const peliculaSugerida = boton.dataset.pelicula;
   clearTimeout(debounceTimer);
   buscadorInput.value = peliculaSugerida;
   contenedorSugerencias.querySelectorAll(".btn-sugerencia").forEach((btn) => {
-    // Aplica classList.toggle("activo", btn === boton) sobre btn para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (btn.classList.toggle("activo", btn === boton).
     btn.classList.toggle("activo", btn === boton);
   });
   currentView = "explore";
@@ -487,13 +487,13 @@ contenedorSugerencias.addEventListener("click", (evento) => {
   buscarPeliculas(peliculaSugerida);
 });
 
-// Registra el manejador del evento "click" sobre gridPeliculas para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "click" en gridPeliculas para actualizar el estado y la vista ante la interacción.
 gridPeliculas.addEventListener("click", (evento) => {
-  // Asigna a btn el resultado de evento.target.closest("button[data-action]") para su uso en Buscador de Peliculas.
+  // Prepara btn con el valor derivado de evento.target.closest("button[data-action]").
   const btn = evento.target.closest("button[data-action]");
-  // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
+  // Corta la ejecución temprana si falta btn para evitar referencias nulas.
   if (!btn) return;
-  // Asigna a id el resultado de btn.dataset.id para su uso en Buscador de Peliculas.
+  // Lee el metadato HTML data-* asociado en id para decidir la variante a ejecutar.
   const id = btn.dataset.id;
   const movie =
     currentResults.find((m) => m.imdbID === id) ||
@@ -501,7 +501,7 @@ gridPeliculas.addEventListener("click", (evento) => {
     readList(LS_WATCH).find((m) => m.imdbID === id) ||
     DEMO_CATALOG.find((m) => m.imdbID === id);
 
-  // Comprueba la igualdad estricta (btn.dataset.action === "detail") verDetalles(id) evitando coerciones implícitas.
+  // Compara valor y tipo sin coerción implícita (btn.dataset.action === "detail") verDetalles).
   if (btn.dataset.action === "detail") verDetalles(id);
   else if (btn.dataset.action === "fav" && movie) {
     toggleItemInList(LS_FAV, movie);
@@ -515,16 +515,16 @@ gridPeliculas.addEventListener("click", (evento) => {
 // Función updateTabUI (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
 function updateTabUI() {
   tabButtons.forEach((tab) => {
-    // Asigna a active el resultado de tab.dataset.view === currentView para su uso en Buscador de Peliculas.
+    // Lee el metadato HTML data-* asociado en active para decidir la variante a ejecutar.
     const active = tab.dataset.view === currentView;
-    // Aplica classList.toggle("is-active", active) sobre tab para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (tab.classList.toggle("is-active", active);).
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
   });
 }
 
 tabButtons.forEach((tab) => {
-  // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
   tab.addEventListener("click", () => {
     currentView = tab.dataset.view;
     updateTabUI();
@@ -532,18 +532,18 @@ tabButtons.forEach((tab) => {
   });
 });
 
-// Evalúa la condición (filtroTipo) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (filtroTipo).
 if (filtroTipo) {
-  // Registra el manejador del evento "change" sobre filtroTipo para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "change" en filtroTipo para actualizar el estado y la vista ante la interacción.
   filtroTipo.addEventListener("change", renderActiveView);
 }
 
-// Registra el manejador del evento "click" sobre btnCerrarModal para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "click" en btnCerrarModal para actualizar el estado y la vista ante la interacción.
 btnCerrarModal.addEventListener("click", () => modal.close());
 
 // Carga inicial del catálogo destacado
 syncCounters();
 currentResults = DEMO_CATALOG;
-// Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+// Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
 estadoBusqueda.textContent = "Catálogo demo listo. Puedes activar la búsqueda en OMDb con tu propia clave.";
 renderActiveView();

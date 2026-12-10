@@ -25,7 +25,7 @@ document.querySelectorAll("[data-op]").forEach((btn) => {
         const previo = valor; // Declara e inicializa variable local
         let expresion = ""; // Declara e inicializa variable local
 
-        // Comprueba la igualdad estricta (op === "add") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (op === "add").
         if (op === "add") { valor += 5; expresion = `${previo} += 5`; }
         else if (op === "sub") { valor -= 3; expresion = `${previo} -= 3`; }
         else if (op === "mul") { valor *= 2; expresion = `${previo} *= 2`; }
@@ -53,7 +53,7 @@ document.getElementById("btn-comparar").addEventListener("click", () => { // Reg
     const debil = par.a == par.b; // Declara e inicializa variable local
     const estricta = par.a === par.b; // Declara e inicializa variable local
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-comparar").textContent =
         `Comparando ${par.label}:\n  ==  (débil):    ${debil}\n  === (estricta): ${estricta}`;
     registrar(`Comparar ${par.label} -> ==: ${debil}, ===: ${estricta}`, debil !== estricta ? "warn" : "ok");
@@ -73,7 +73,7 @@ document.getElementById("btn-nullish").addEventListener("click", () => { // Regi
     const conOr = item.v || 100; // Declara e inicializa variable local
     const conNullish = item.v ?? 100; // Declara e inicializa variable local
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-nullish").textContent =
         `Entrada: ${item.label}\n  entrada || 100 -> ${JSON.stringify(conOr)}\n  entrada ?? 100 -> ${JSON.stringify(conNullish)}`;
     registrar(`OR vs Nullish (${item.label}) -> ||: ${conOr}, ??: ${conNullish}`);
@@ -82,7 +82,7 @@ document.getElementById("btn-nullish").addEventListener("click", () => { // Regi
 // 4. Optional Chaining ?.
 function evaluarCadena(usuario, etiqueta) { // Define función reutilizable
     const ciudad = usuario.perfil?.direccion?.ciudad ?? "Sin ciudad registrada"; // Declara e inicializa variable local
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-chain").textContent =
         `${etiqueta}\nResultado seguro: "${ciudad}" (cero errores lanzados)`;
     registrar(`Optional Chaining (${etiqueta}) -> "${ciudad}"`);

@@ -45,14 +45,14 @@ const guardarEstado = () => { // Declara función de guardado en historial
     redoStack.length = 0; // Limpia la pila de rehacer al realizar un nuevo trazo
 };
 
-// Inicializa el lienzo con el fondo oscuro base y guarda el estado inicial
+// Define el helper inicializarLienzo manteniendo el léxico del ámbito contenedor.
 const inicializarLienzo = () => { // Declara función de inicialización
     ctx.fillStyle = canvasBg; // Selecciona color de fondo oscuro
     ctx.fillRect(0, 0, canvas.width, canvas.height); // Rellena todo el rectángulo del lienzo
     guardarEstado(); // Registra el lienzo vacío como primer estado en historial
 };
 
-// Calcula las coordenadas exactas del puntero escaladas al tamaño real del canvas
+// Define el helper obtenerCoordenadas sobre (e) manteniendo el léxico del ámbito contenedor.
 const obtenerCoordenadas = (e) => { // Declara función de cálculo de posición
     const rect = canvas.getBoundingClientRect(); // Obtiene posición y tamaño CSS actuales en pantalla
     const scaleX = canvas.width / rect.width; // Factor de escala horizontal
@@ -154,15 +154,15 @@ window.addEventListener("keydown", (e) => { // Escucha atajos de teclado globale
 // Cambia el color rápido desde las muestras de paleta
 swatchesEl?.addEventListener("click", (e) => {
     const sw = e.target.closest(".swatch"); // Detecta muestra clicada
-    // Valida la ausencia o falsedad de sw para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta sw para evitar referencias nulas.
     if (!sw) return;
     colorInput.value = sw.dataset.color; // Actualiza el selector de color
     eraserMode = false; // Vuelve automáticamente al modo pincel
-    // Aplica classList.add("active") sobre btnBrush para actualizar su estado visual en el DOM.
+    // Marca visualmente este control como activo tras la selección.
     btnBrush.classList.add("active");
-    // Aplica classList.remove("active") sobre btnEraser para actualizar su estado visual en el DOM.
+    // Limpia la selección visual previa antes de resaltar el elemento activo.
     btnEraser.classList.remove("active");
-    // Ejecuta la instrucción (swatchesEl.querySelectorAll(".swatch").forEach((s) => s.…) manteniendo el flujo del módulo.
+    // Ejecuta esta operación dentro del flujo interactivo (swatchesEl.querySelectorAll(".swatch").forEa).
     swatchesEl.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s === sw));
 });
 
@@ -193,39 +193,39 @@ btnDownload.addEventListener("click", () => { // Escucha clic en botón Descarga
 // Ejecuta la inicialización al cargar el script y restaura borrador si existe
 inicializarLienzo(); // Prepara el lienzo y su primer estado en el historial
 
-// Inicializa DRAFT_KEY con el valor "webpaint_draft_v1" (referencia inmutable) en Web Paint.
+// Prepara DRAFT_KEY con el valor derivado de "webpaint_draft_v1".
 const DRAFT_KEY = "webpaint_draft_v1";
-// Obtiene la referencia DOM (alphaRange) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "alphaRange" en alphaRange para leer entradas o reflejar cambios en pantalla.
 const alphaRange = document.getElementById("alphaRange");
-// Obtiene la referencia DOM (alphaVal) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "alphaVal" en alphaVal para leer entradas o reflejar cambios en pantalla.
 const alphaVal = document.getElementById("alphaVal");
-// Obtiene la referencia DOM (btnSaveDraft) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "btnSaveDraft" en btnSaveDraft para leer entradas o reflejar cambios en pantalla.
 const btnSaveDraft = document.getElementById("btnSaveDraft");
 
-// Evalúa la condición (alphaRange) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (alphaRange).
 if (alphaRange) {
-    // Registra el manejador del evento "input" sobre alphaRange para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "input" en alphaRange para actualizar el estado y la vista ante la interacción.
     alphaRange.addEventListener("input", () => {
-        // Asigna a pct el resultado de Number(alphaRange.value) para su uso en Web Paint.
+        // Captura el valor actual ingresado en el control para procesarlo en pct.
         const pct = Number(alphaRange.value);
         ctx.globalAlpha = pct / 100;
-        // Evalúa la condición (alphaVal) para decidir la rama de ejecución.
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         if (alphaVal) alphaVal.textContent = `${pct}%`;
     });
 }
 
-// Evalúa la condición (btnSaveDraft) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (btnSaveDraft).
 if (btnSaveDraft) {
-    // Registra el manejador del evento "click" sobre btnSaveDraft para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnSaveDraft para actualizar el estado y la vista ante la interacción.
     btnSaveDraft.addEventListener("click", () => {
         // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Web Paint.
         try {
             // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(DRAFT_KEY, canvas.toDataURL("image/png"));
-            // Evalúa la condición (modeLabel) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (modeLabel) modeLabel.textContent = "✅ Borrador guardado en localStorage";
         } catch {
-            // Evalúa la condición (modeLabel) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (modeLabel) modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
         }
     });
@@ -235,9 +235,9 @@ if (btnSaveDraft) {
 try {
     // Recupera datos persistidos en localStorage para inicializar savedDraft.
     const savedDraft = localStorage.getItem(DRAFT_KEY);
-    // Evalúa la condición (savedDraft) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (savedDraft).
     if (savedDraft) {
-        // Asigna a img el resultado de new Image() para su uso en Web Paint.
+        // Prepara img con el valor derivado de new Image().
         const img = new Image();
         img.onload = () => {
             ctx.drawImage(img, 0, 0);

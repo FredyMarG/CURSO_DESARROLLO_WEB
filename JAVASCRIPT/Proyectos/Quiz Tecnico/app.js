@@ -7,11 +7,11 @@
 (() => {
     "use strict";
 
-    // Inicializa RANK_KEY con el valor "curso_quiz_tecnico_top5_v1" (referencia inmutable) en Quiz Tecnico.
+    // Prepara RANK_KEY con el valor derivado de "curso_quiz_tecnico_top5_v1".
     const RANK_KEY = "curso_quiz_tecnico_top5_v1";
-    // Inicializa MISSED_KEY con el valor "curso_quiz_tecnico_missed_v1" (referencia inmutable) en Quiz Tecnico.
+    // Prepara MISSED_KEY con el valor derivado de "curso_quiz_tecnico_missed_v1".
     const MISSED_KEY = "curso_quiz_tecnico_missed_v1";
-    // Inicializa SECONDS_PER_QUESTION con el valor 15 (referencia inmutable) en Quiz Tecnico.
+    // Valor numérico inicial SECONDS_PER_QUESTION (15) usado como punto de partida o límite.
     const SECONDS_PER_QUESTION = 15;
 
     // Banco ampliado de 15 preguntas con explicación técnica
@@ -143,65 +143,65 @@
         }
     ];
 
-    // Obtiene la referencia DOM (progressEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qProgress" en progressEl para leer entradas o reflejar cambios en pantalla.
     const progressEl = document.getElementById("qProgress");
-    // Obtiene la referencia DOM (scoreEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qScore" en scoreEl para leer entradas o reflejar cambios en pantalla.
     const scoreEl = document.getElementById("qScore");
-    // Obtiene la referencia DOM (streakEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qStreak" en streakEl para leer entradas o reflejar cambios en pantalla.
     const streakEl = document.getElementById("qStreak");
-    // Obtiene la referencia DOM (timerEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qTimer" en timerEl para leer entradas o reflejar cambios en pantalla.
     const timerEl = document.getElementById("qTimer");
-    // Obtiene la referencia DOM (fillEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "progressFill" en fillEl para leer entradas o reflejar cambios en pantalla.
     const fillEl = document.getElementById("progressFill");
-    // Obtiene la referencia DOM (topicEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qTopic" en topicEl para leer entradas o reflejar cambios en pantalla.
     const topicEl = document.getElementById("qTopic");
-    // Obtiene la referencia DOM (textEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qText" en textEl para leer entradas o reflejar cambios en pantalla.
     const textEl = document.getElementById("qText");
-    // Obtiene la referencia DOM (optionsEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "optionsGrid" en optionsEl para leer entradas o reflejar cambios en pantalla.
     const optionsEl = document.getElementById("optionsGrid");
-    // Obtiene la referencia DOM (fbEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qFeedback" en fbEl para leer entradas o reflejar cambios en pantalla.
     const fbEl = document.getElementById("qFeedback");
-    // Obtiene la referencia DOM (expEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "qExplanation" en expEl para leer entradas o reflejar cambios en pantalla.
     const expEl = document.getElementById("qExplanation");
-    // Obtiene la referencia DOM (btnNext) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "btnNext" en btnNext para leer entradas o reflejar cambios en pantalla.
     const btnNext = document.getElementById("btnNext");
-    // Obtiene la referencia DOM (qStage) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "questionStage" en qStage para leer entradas o reflejar cambios en pantalla.
     const qStage = document.getElementById("questionStage");
-    // Obtiene la referencia DOM (rStage) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "resultStage" en rStage para leer entradas o reflejar cambios en pantalla.
     const rStage = document.getElementById("resultStage");
-    // Obtiene la referencia DOM (rTitle) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "resultTitle" en rTitle para leer entradas o reflejar cambios en pantalla.
     const rTitle = document.getElementById("resultTitle");
-    // Obtiene la referencia DOM (rDesc) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "resultDesc" en rDesc para leer entradas o reflejar cambios en pantalla.
     const rDesc = document.getElementById("resultDesc");
-    // Obtiene la referencia DOM (nameInput) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "playerName" en nameInput para leer entradas o reflejar cambios en pantalla.
     const nameInput = document.getElementById("playerName");
-    // Obtiene la referencia DOM (btnSave) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "btnSaveScore" en btnSave para leer entradas o reflejar cambios en pantalla.
     const btnSave = document.getElementById("btnSaveScore");
-    // Obtiene la referencia DOM (btnRestart) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "btnRestart" en btnRestart para leer entradas o reflejar cambios en pantalla.
     const btnRestart = document.getElementById("btnRestart");
-    // Obtiene la referencia DOM (rankList) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "rankList" en rankList para leer entradas o reflejar cambios en pantalla.
     const rankList = document.getElementById("rankList");
-    // Obtiene la referencia DOM (modeButtons) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo ".mode-pill" en modeButtons para leer entradas o reflejar cambios en pantalla.
     const modeButtons = document.querySelectorAll(".mode-pill");
-    // Obtiene la referencia DOM (topicFilter) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "topicFilter" en topicFilter para leer entradas o reflejar cambios en pantalla.
     const topicFilter = document.getElementById("topicFilter");
-    // Obtiene la referencia DOM (reviewCountEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "reviewCount" en reviewCountEl para leer entradas o reflejar cambios en pantalla.
     const reviewCountEl = document.getElementById("reviewCount");
 
     let mode = "exam"; // "exam" | "study" | "review"
     // Variable activeQuestions: inicializa el arreglo de elementos ([...QUESTION_BANK]).
     let activeQuestions = [...QUESTION_BANK];
-    // Inicializa idx con el valor 0 (estado reasignable) en Quiz Tecnico.
+    // Valor numérico inicial idx (0) usado como punto de partida o límite.
     let idx = 0;
-    // Inicializa score con el valor 0 (estado reasignable) en Quiz Tecnico.
+    // Valor numérico inicial score (0) usado como punto de partida o límite.
     let score = 0;
-    // Inicializa streak con el valor 0 (estado reasignable) en Quiz Tecnico.
+    // Valor numérico inicial streak (0) usado como punto de partida o límite.
     let streak = 0;
-    // Asigna a timeLeft el resultado de SECONDS_PER_QUESTION para su uso en Quiz Tecnico.
+    // Prepara timeLeft con el valor derivado de SECONDS_PER_QUESTION.
     let timeLeft = SECONDS_PER_QUESTION;
-    // Inicializa timerId con el valor null (estado reasignable) en Quiz Tecnico.
+    // Prepara timerId con el valor derivado de null.
     let timerId = null;
-    // Inicializa answered con el valor false (estado reasignable) en Quiz Tecnico.
+    // Bandera booleana answered (false) que controla el estado activo de esta operación.
     let answered = false;
 
     // Función loadJson (recibiendo (key, fallback)): encapsula esta lógica de Quiz Tecnico.
@@ -210,10 +210,10 @@
         try {
             // Recupera datos persistidos en localStorage para inicializar raw.
             const raw = localStorage.getItem(key);
-            // Retorna raw ? JSON.parse(raw) : fallback como salida de la función actual.
+            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
             return raw ? JSON.parse(raw) : fallback;
         } catch {
-            // Retorna fallback como salida de la función actual.
+            // Entrega fallback al invocador.
             return fallback;
         }
     }
@@ -231,17 +231,17 @@
 
     // Función updateReviewCounter (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function updateReviewCounter() {
-        // Asigna a missed el resultado de loadJson(MISSED_KEY, []) para su uso en Quiz Tecnico.
+        // Prepara missed con el valor derivado de loadJson(MISSED_KEY, []).
         const missed = loadJson(MISSED_KEY, []);
-        // Evalúa la condición (reviewCountEl) reviewCountEl.textContent = String(mi…) para decidir la rama de ejecución.
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         if (reviewCountEl) reviewCountEl.textContent = String(missed.length);
     }
 
     // Función recordMissed (recibiendo (questionId, wasCorrect)): encapsula esta lógica de Quiz Tecnico.
     function recordMissed(questionId, wasCorrect) {
-        // Asigna a missed el resultado de loadJson(MISSED_KEY, []) para su uso en Quiz Tecnico.
+        // Prepara missed con el valor derivado de loadJson(MISSED_KEY, []).
         let missed = loadJson(MISSED_KEY, []);
-        // Evalúa la condición (wasCorrect) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (wasCorrect).
         if (wasCorrect) {
             missed = missed.filter((id) => id !== questionId);
         } else if (!missed.includes(questionId)) {
@@ -253,19 +253,19 @@
 
     // Función renderRank (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function renderRank() {
-        // Asigna a list el resultado de loadJson(RANK_KEY, []) para su uso en Quiz Tecnico.
+        // Prepara list con el valor derivado de loadJson(RANK_KEY, []).
         const list = loadJson(RANK_KEY, []);
         rankList.innerHTML = "";
-        // Valida la ausencia o falsedad de list.length para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta list.length para evitar referencias nulas.
         if (!list.length) {
             rankList.innerHTML = '<li style="list-style:none;margin-left:-20px;color:#e5ddc0;">Aún no hay puntajes guardados.</li>';
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
         list.forEach((entry) => {
-            // Crea dinámicamente un elemento DOM en li para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <li> en memoria para renderizar el resultado sin usar innerHTML.
             const li = document.createElement("li");
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             li.textContent = `${entry.name} — ${entry.score} pts`;
             rankList.appendChild(li);
         });
@@ -273,7 +273,7 @@
 
     // Función stopTimer (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function stopTimer() {
-        // Comprueba la igualdad estricta (timerId !== null) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (timerId !== null).
         if (timerId !== null) {
             clearInterval(timerId);
             timerId = null;
@@ -283,21 +283,21 @@
     // Función startTimer (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function startTimer() {
         stopTimer();
-        // Comprueba la igualdad estricta (mode !== "exam") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (mode !== "exam").
         if (mode !== "exam") {
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             timerEl.textContent = mode === "study" ? "📖 Sin límite" : "🔁 Refuerzo";
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
         timeLeft = SECONDS_PER_QUESTION;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         timerEl.textContent = `⏳ ${timeLeft}s`;
         timerId = setInterval(() => {
             timeLeft -= 1;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             timerEl.textContent = `⏳ ${timeLeft}s`;
-            // Evalúa la condición (timeLeft <= 0) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (timeLeft <= 0).
             if (timeLeft <= 0) {
                 stopTimer();
                 resolveQuestion(-1);
@@ -307,62 +307,62 @@
 
     // Función buildPool (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function buildPool() {
-        // Asigna a selectedTopic el resultado de topicFilter ? topicFilter.value : "ALL" para su uso en Quiz Tecnico.
+        // Captura el valor actual ingresado en el control para procesarlo en selectedTopic.
         const selectedTopic = topicFilter ? topicFilter.value : "ALL";
-        // Asigna a pool el resultado de selectedTopic === "ALL" para su uso en Quiz Tecnico.
+        // Prepara pool con el valor derivado de selectedTopic === "ALL".
         let pool = selectedTopic === "ALL"
             ? [...QUESTION_BANK]
             : QUESTION_BANK.filter((q) => q.topic === selectedTopic);
 
-        // Comprueba la igualdad estricta (mode === "review") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (mode === "review").
         if (mode === "review") {
-            // Instancia Set en la constante missed para gestionar su ciclo de vida o datos.
+            // Prepara missed con el valor derivado de new Set(loadJson(MISSED_KEY, [])).
             const missed = new Set(loadJson(MISSED_KEY, []));
             // Constante missedPool: almacena la función flecha que procesa esta acción en Quiz Tecnico.
             const missedPool = pool.filter((q) => missed.has(q.id));
-            // Evalúa la condición (missedPool.length > 0) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (missedPool.length > 0).
             if (missedPool.length > 0) pool = missedPool;
         }
-        // Retorna pool como salida de la función actual.
+        // Entrega pool al invocador.
         return pool;
     }
 
     // Función showQuestion (sin parámetros): encapsula esta lógica de Quiz Tecnico.
     function showQuestion() {
         answered = false;
-        // Asigna a q el resultado de activeQuestions[idx] para su uso en Quiz Tecnico.
+        // Prepara q con el valor derivado de activeQuestions[idx].
         const q = activeQuestions[idx];
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         progressEl.textContent = `Pregunta ${idx + 1} / ${activeQuestions.length}`;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         scoreEl.textContent = `Puntos: ${score}`;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         streakEl.textContent = `Racha: ${streak} 🔥`;
         fillEl.style.width = `${Math.round((idx / activeQuestions.length) * 100)}%`;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         topicEl.textContent = q.topic;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         textEl.textContent = q.text;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         fbEl.textContent = "";
-        // Evalúa la condición (expEl) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (expEl).
         if (expEl) {
             expEl.hidden = true;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             expEl.textContent = "";
         }
         btnNext.hidden = true;
 
         optionsEl.innerHTML = "";
-        // Asigna a frag el resultado de document.createDocumentFragment() para su uso en Quiz Tecnico.
+        // Prepara frag con el valor derivado de document.createDocumentFragment().
         const frag = document.createDocumentFragment();
         q.options.forEach((opt, i) => {
-            // Crea dinámicamente un elemento DOM en btn para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "opt-btn";
             btn.dataset.idx = String(i);
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
             frag.appendChild(btn);
         });
@@ -372,58 +372,58 @@
 
     // Función resolveQuestion (recibiendo (chosenIdx)): encapsula esta lógica de Quiz Tecnico.
     function resolveQuestion(chosenIdx) {
-        // Evalúa la condición (answered) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (answered).
         if (answered) return;
         answered = true;
         stopTimer();
 
-        // Asigna a q el resultado de activeQuestions[idx] para su uso en Quiz Tecnico.
+        // Prepara q con el valor derivado de activeQuestions[idx].
         const q = activeQuestions[idx];
-        // Asigna a buttons el resultado de optionsEl.querySelectorAll(".opt-btn") para su uso en Quiz Tecnico.
+        // Prepara buttons con el valor derivado de optionsEl.querySelectorAll(".opt-btn").
         const buttons = optionsEl.querySelectorAll(".opt-btn");
         buttons.forEach((b) => {
-            // Asigna a i el resultado de Number(b.dataset.idx) para su uso en Quiz Tecnico.
+            // Lee el metadato HTML data-* asociado en i para decidir la variante a ejecutar.
             const i = Number(b.dataset.idx);
             b.disabled = true;
-            // Comprueba la igualdad estricta (i === q.answer) b.classList.add("is-correct") evitando coerciones implícitas.
+            // Compara valor y tipo sin coerción implícita (i === q.answer) b.classList.add("is-correct").
             if (i === q.answer) b.classList.add("is-correct");
             else if (i === chosenIdx) b.classList.add("is-wrong");
         });
 
-        // Asigna a isCorrect el resultado de chosenIdx === q.answer para su uso en Quiz Tecnico.
+        // Prepara isCorrect con el valor derivado de chosenIdx === q.answer.
         const isCorrect = chosenIdx === q.answer;
         recordMissed(q.id, isCorrect);
 
-        // Evalúa la condición (isCorrect) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (isCorrect).
         if (isCorrect) {
             streak += 1;
-            // Asigna a bonus el resultado de streak >= 3 ? 5 : 0 para su uso en Quiz Tecnico.
+            // Prepara bonus con el valor derivado de streak >= 3 ? 5 : 0.
             const bonus = streak >= 3 ? 5 : 0;
             score += 10 + bonus;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             fbEl.textContent = `✅ ¡Correcto! +${10 + bonus} puntos${bonus ? " (incluye bono de racha)" : ""}.`;
         } else if (chosenIdx === -1) {
             streak = 0;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             fbEl.textContent = `⌛ Tiempo agotado. La respuesta correcta era la ${String.fromCharCode(65 + q.answer)}.`;
         } else {
             streak = 0;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             fbEl.textContent = `❌ Incorrecto. La respuesta correcta era la ${String.fromCharCode(65 + q.answer)}.`;
         }
 
-        // Evalúa la condición (expEl && q.explanation) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (expEl && q.explanation).
         if (expEl && q.explanation) {
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             expEl.textContent = `💡 ${q.explanation}`;
             expEl.hidden = false;
         }
 
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         scoreEl.textContent = `Puntos: ${score}`;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         streakEl.textContent = `Racha: ${streak} 🔥`;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         btnNext.textContent = idx === activeQuestions.length - 1 ? "Ver resultado final 🏁" : "Siguiente pregunta ➡";
         btnNext.hidden = false;
     }
@@ -434,11 +434,11 @@
         fillEl.style.width = "100%";
         qStage.hidden = true;
         rStage.hidden = false;
-        // Almacena en maxBase la cantidad de elementos o caracteres evaluados (activeQuestions.length * 10).
+        // Prepara maxBase con el valor derivado de activeQuestions.length * 10.
         const maxBase = activeQuestions.length * 10;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         rTitle.textContent = score >= maxBase * 0.8 ? "🏆 ¡Excelente dominio!" : "🎯 ¡Buen entrenamiento!";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         rDesc.textContent = `Obtuviste ${score} puntos en ${activeQuestions.length} preguntas (${mode === "study" ? "Modo Estudio" : mode === "review" ? "Modo Refuerzo" : "Modo Examen"}).`;
         btnSave.disabled = mode !== "exam";
     }
@@ -455,28 +455,28 @@
         showQuestion();
     }
 
-    // Registra el manejador del evento "click" sobre optionsEl para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en optionsEl para actualizar el estado y la vista ante la interacción.
     optionsEl.addEventListener("click", (e) => {
-        // Asigna a btn el resultado de e.target.closest(".opt-btn") para su uso en Quiz Tecnico.
+        // Prepara btn con el valor derivado de e.target.closest(".opt-btn").
         const btn = e.target.closest(".opt-btn");
-        // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta btn para evitar referencias nulas.
         if (!btn) return;
         resolveQuestion(Number(btn.dataset.idx));
     });
 
-    // Registra el manejador del evento "click" sobre btnNext para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnNext para actualizar el estado y la vista ante la interacción.
     btnNext.addEventListener("click", () => {
         idx += 1;
-        // Evalúa la condición (idx < activeQuestions.length) showQuestion() para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (idx < activeQuestions.length) showQuestion().
         if (idx < activeQuestions.length) showQuestion();
         else showResults();
     });
 
-    // Registra el manejador del evento "click" sobre btnSave para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnSave para actualizar el estado y la vista ante la interacción.
     btnSave.addEventListener("click", () => {
-        // Normaliza el texto en name mediante nameInput.value.trim() || "Estudiante".
+        // Captura el valor actual ingresado en el control para procesarlo en name.
         const name = nameInput.value.trim() || "Estudiante";
-        // Asigna a list el resultado de loadJson(RANK_KEY, []) para su uso en Quiz Tecnico.
+        // Prepara list con el valor derivado de loadJson(RANK_KEY, []).
         const list = loadJson(RANK_KEY, []);
         list.push({ name, score });
         list.sort((a, b) => b.score - a.score);
@@ -485,22 +485,22 @@
         renderRank();
     });
 
-    // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnRestart para actualizar el estado y la vista ante la interacción.
     btnRestart.addEventListener("click", restartQuiz);
 
     modeButtons.forEach((btn) => {
-        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
         btn.addEventListener("click", () => {
             mode = btn.dataset.mode;
-            // Ejecuta la instrucción (modeButtons.forEach((b) => b.classList.toggle("is-active…) manteniendo el flujo del módulo.
+            // Ejecuta esta operación dentro del flujo interactivo (modeButtons.forEach((b) => b.classList.toggl).
             modeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
             restartQuiz();
         });
     });
 
-    // Evalúa la condición (topicFilter) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (topicFilter).
     if (topicFilter) {
-        // Registra el manejador del evento "change" sobre topicFilter para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "change" en topicFilter para actualizar el estado y la vista ante la interacción.
         topicFilter.addEventListener("change", restartQuiz);
     }
 

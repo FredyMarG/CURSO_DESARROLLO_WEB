@@ -66,7 +66,7 @@ function solucion(e) {
     before.style.display = after.style.display = "none"; // Oculta ambos hasta tener datos.
     if (!alumno || !Object.hasOwn(materias, materia)) { // Valida que los campos y la materia sean válidos.
         avisar("error", "Completa todos los campos."); // Informa el problema.
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     const alumnos = materias[materia]; // Obtiene la lista de la materia.
@@ -76,12 +76,12 @@ function solucion(e) {
     mostrarLista(before, "Antes", alumnos, existente); // Conserva el estado previo.
     if (existente) { // Impide la segunda inscripción del mismo estudiante.
         avisar("warning", alumno + " ya está inscrito en " + etiqueta + ".");
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     if (alumnos.length >= 20) { // Comprueba el límite definido en el enunciado.
         avisar("error", "Cupo lleno en " + etiqueta + ".");
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     alumnos.push(alumno); // Registra el estudiante solo si cumple las reglas.

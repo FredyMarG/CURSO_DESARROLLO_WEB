@@ -9,7 +9,7 @@
 (() => {
   'use strict';
 
-  // Inicializa LS_KEY con el valor 'transacciones' (referencia inmutable) en Finanzas APP.
+  // Prepara LS_KEY con el valor derivado de 'transacciones'.
   const LS_KEY = 'transacciones';
 
   // Carga segura desde localStorage con recuperación ante JSON inválido
@@ -18,116 +18,116 @@
     try {
       // Recupera datos persistidos en localStorage para inicializar raw.
       const raw = localStorage.getItem(LS_KEY);
-      // Valida la ausencia o falsedad de raw para cortar el flujo de forma segura.
+      // Corta la ejecución temprana si falta raw para evitar referencias nulas.
       if (!raw) return [];
       // Convierte la cadena JSON en estructura JavaScript accesible dentro de parsed.
       const parsed = JSON.parse(raw);
-      // Retorna Array.isArray(parsed) ? parsed : [] como salida de la función actual.
+      // Entrega Array.isArray(parsed) ? parsed : [] al invocador.
       return Array.isArray(parsed) ? parsed : [];
     } catch {
-      // Retorna [] como salida de la función actual.
+      // Entrega [] al invocador.
       return [];
     }
   }
 
-  // Asigna a transacciones el resultado de cargarTransacciones() para su uso en Finanzas APP.
+  // Prepara transacciones con el valor derivado de cargarTransacciones().
   let transacciones = cargarTransacciones();
-  // Inicializa ultimoRespaldo con el valor null (estado reasignable) en Finanzas APP.
+  // Prepara ultimoRespaldo con el valor derivado de null.
   let ultimoRespaldo = null;
-  // Inicializa confirmarLimpieza con el valor false (estado reasignable) en Finanzas APP.
+  // Bandera booleana confirmarLimpieza (false) que controla el estado activo de esta operación.
   let confirmarLimpieza = false;
-  // Inicializa filtroActual con el valor 'todos' (estado reasignable) en Finanzas APP.
+  // Prepara filtroActual con el valor derivado de 'todos'.
   let filtroActual = 'todos';
-  // Inicializa textoBusqueda con el valor '' (estado reasignable) en Finanzas APP.
+  // Prepara textoBusqueda con el valor derivado de ''.
   let textoBusqueda = '';
 
-  // Obtiene la referencia DOM (formulario) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'form-transaccion' en formulario para leer entradas o reflejar cambios en pantalla.
   const formulario = document.getElementById('form-transaccion');
-  // Obtiene la referencia DOM (inputConcepto) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'concepto' en inputConcepto para leer entradas o reflejar cambios en pantalla.
   const inputConcepto = document.getElementById('concepto');
-  // Obtiene la referencia DOM (inputMonto) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'monto' en inputMonto para leer entradas o reflejar cambios en pantalla.
   const inputMonto = document.getElementById('monto');
-  // Obtiene la referencia DOM (selectTipo) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'tipo' en selectTipo para leer entradas o reflejar cambios en pantalla.
   const selectTipo = document.getElementById('tipo');
-  // Obtiene la referencia DOM (selectCategoria) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'categoria' en selectCategoria para leer entradas o reflejar cambios en pantalla.
   const selectCategoria = document.getElementById('categoria');
-  // Obtiene la referencia DOM (inputBuscar) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'buscar-movimiento' en inputBuscar para leer entradas o reflejar cambios en pantalla.
   const inputBuscar = document.getElementById('buscar-movimiento');
-  // Obtiene la referencia DOM (contenedorFiltros) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'filtros-lista' en contenedorFiltros para leer entradas o reflejar cambios en pantalla.
   const contenedorFiltros = document.getElementById('filtros-lista');
-  // Obtiene la referencia DOM (listaMovimientos) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'lista' en listaMovimientos para leer entradas o reflejar cambios en pantalla.
   const listaMovimientos = document.getElementById('lista');
-  // Obtiene la referencia DOM (estadoEl) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'estado-finanzas' en estadoEl para leer entradas o reflejar cambios en pantalla.
   const estadoEl = document.getElementById('estado-finanzas');
-  // Obtiene la referencia DOM (lienzoGrafico) para leer o actualizar su estado en la interfaz.
+  // Referencia el nodo 'grafico-resumen' en lienzoGrafico para leer entradas o reflejar cambios en pantalla.
   const lienzoGrafico = document.getElementById('grafico-resumen');
-  // Asigna a ctx el resultado de lienzoGrafico.getContext('2d') para su uso en Finanzas APP.
+  // Prepara ctx con el valor derivado de lienzoGrafico.getContext('2d').
   const ctx = lienzoGrafico.getContext('2d');
 
   // Función formatearMiles (recibiendo (numero)): encapsula esta lógica de Finanzas APP.
   function formatearMiles(numero) {
-    // Retorna Math.round(numero).toLocaleString('es-CO', { maximum… como salida de la función actual.
+    // Entrega Math.round(numero).toLocaleString('es-CO', { al invocador.
     return Math.round(numero).toLocaleString('es-CO', { maximumFractionDigits: 0 });
   }
 
   // Función generarId (sin parámetros): encapsula esta lógica de Finanzas APP.
   function generarId() {
-    // Verifica el tipo en tiempo de ejecución (typeof crypto !== 'undefined' && typeof crypto.r) para evitar errores de tipo.
+    // Compara valor y tipo sin coerción implícita (typeof crypto !== 'undefined' && typeof cryp).
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      // Retorna crypto.randomUUID() como salida de la función actual.
+      // Entrega crypto.randomUUID() al invocador.
       return crypto.randomUUID();
     }
-    // Retorna `${Date.now()}-${Math.random().toString(36).slice(2,… como salida de la función actual.
+    // Entrega `${Date.now()}-${Math.random().toString(36). al invocador.
     return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
   }
 
   // Función escaparCeldaCSV (recibiendo (valor)): encapsula esta lógica de Finanzas APP.
   function escaparCeldaCSV(valor) {
-    // Asigna a texto el resultado de String(valor ?? '') para su uso en Finanzas APP.
+    // Prepara texto con el valor derivado de String(valor ?? '').
     let texto = String(valor ?? '');
-    // Evalúa la condición (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(texto) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(texto).
     if (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(texto)) {
       texto = `'${texto}`;
     }
-    // Retorna `"${texto.replace(/"/g, '""')}"` como salida de la función actual.
+    // Entrega `"${texto.replace(/"/g, '""')}"` al invocador.
     return `"${texto.replace(/"/g, '""')}"`;
   }
 
-  // Registra el manejador del evento "input" sobre inputMonto para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "input" en inputMonto para actualizar el estado y la vista ante la interacción.
   inputMonto.addEventListener('input', () => {
-    // Asigna a soloDigitos el resultado de inputMonto.value.replace(/\D/g, '') para su uso en Finanzas APP.
+    // Captura el valor actual ingresado en el control para procesarlo en soloDigitos.
     const soloDigitos = inputMonto.value.replace(/\D/g, '');
     inputMonto.value = soloDigitos === '' ? '' : formatearMiles(parseInt(soloDigitos, 10));
   });
 
   // Función actualizarTotales (sin parámetros): encapsula esta lógica de Finanzas APP.
   function actualizarTotales() {
-    // Asigna a totalIngresos el resultado de transacciones para su uso en Finanzas APP.
+    // Prepara totalIngresos con el valor derivado de transacciones.
     const totalIngresos = transacciones
       .filter((t) => t.tipo === 'ingreso')
       .reduce((acc, t) => acc + t.monto, 0);
 
-    // Asigna a totalGastos el resultado de transacciones para su uso en Finanzas APP.
+    // Prepara totalGastos con el valor derivado de transacciones.
     const totalGastos = transacciones
       .filter((t) => t.tipo === 'gasto')
       .reduce((acc, t) => acc + t.monto, 0);
 
-    // Asigna a balanceTotal el resultado de totalIngresos - totalGastos para su uso en Finanzas APP.
+    // Prepara balanceTotal con el valor derivado de totalIngresos - totalGastos.
     const balanceTotal = totalIngresos - totalGastos;
-    // Calcula el valor numérico tasaAhorro a partir de totalIngresos > 0 ? Math.max(0, Math.round.
+    // Calcula tasaAhorro aplicando operaciones numéricas nativas de Math.
     const tasaAhorro = totalIngresos > 0 ? Math.max(0, Math.round((balanceTotal / totalIngresos) * 100)) : 0;
 
-    // Obtiene la referencia DOM (balanceEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'balance' en balanceEl para leer entradas o reflejar cambios en pantalla.
     const balanceEl = document.getElementById('balance');
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     balanceEl.textContent = `${balanceTotal < 0 ? '-' : ''}$${formatearMiles(Math.abs(balanceTotal))}`;
     balanceEl.className = balanceTotal > 0 ? 'balance-pos' : balanceTotal < 0 ? 'balance-neg' : '';
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById('ingresos').textContent = `$${formatearMiles(totalIngresos)}`;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById('gastos').textContent = `$${formatearMiles(totalGastos)}`;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById('tasa-ahorro').textContent = `${tasaAhorro}%`;
 
     dibujarGrafico(totalIngresos, totalGastos, tasaAhorro);
@@ -135,20 +135,20 @@
 
   // Función dibujarGrafico (recibiendo (totalIngresos, totalGastos, tasaAhorro)): encapsula esta lógica de Finanzas APP.
   function dibujarGrafico(totalIngresos, totalGastos, tasaAhorro) {
-    // Asigna a sumaTotal el resultado de totalIngresos + totalGastos para su uso en Finanzas APP.
+    // Prepara sumaTotal con el valor derivado de totalIngresos + totalGastos.
     const sumaTotal = totalIngresos + totalGastos;
-    // Asigna a centroX el resultado de lienzoGrafico.width / 2 para su uso en Finanzas APP.
+    // Prepara centroX con el valor derivado de lienzoGrafico.width / 2.
     const centroX = lienzoGrafico.width / 2;
-    // Asigna a centroY el resultado de lienzoGrafico.height / 2 para su uso en Finanzas APP.
+    // Prepara centroY con el valor derivado de lienzoGrafico.height / 2.
     const centroY = lienzoGrafico.height / 2;
-    // Inicializa radio con el valor 66 (referencia inmutable) en Finanzas APP.
+    // Valor numérico inicial radio (66) usado como punto de partida o límite.
     const radio = 66;
-    // Inicializa grosor con el valor 22 (referencia inmutable) en Finanzas APP.
+    // Valor numérico inicial grosor (22) usado como punto de partida o límite.
     const grosor = 22;
 
     ctx.clearRect(0, 0, lienzoGrafico.width, lienzoGrafico.height);
 
-    // Comprueba la igualdad estricta (sumaTotal === 0) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (sumaTotal === 0).
     if (sumaTotal === 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, 0, Math.PI * 2);
@@ -162,32 +162,32 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('Sin datos', centroX, centroY);
 
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       document.getElementById('porcentaje-ingresos').textContent = '0%';
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       document.getElementById('porcentaje-gastos').textContent = '0%';
-      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+      // Sale de la función sin ejecutar acciones adicionales.
       return;
     }
 
-    // Asigna a propIngresos el resultado de totalIngresos / sumaTotal para su uso en Finanzas APP.
+    // Prepara propIngresos con el valor derivado de totalIngresos / sumaTotal.
     const propIngresos = totalIngresos / sumaTotal;
-    // Calcula el valor numérico pctIngresos a partir de Math.round(propIngresos * 100).
+    // Calcula pctIngresos aplicando operaciones numéricas nativas de Math.
     const pctIngresos = Math.round(propIngresos * 100);
-    // Asigna a pctGastos el resultado de 100 - pctIngresos para su uso en Finanzas APP.
+    // Prepara pctGastos con el valor derivado de 100 - pctIngresos.
     const pctGastos = 100 - pctIngresos;
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById('porcentaje-ingresos').textContent = `${pctIngresos}%`;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById('porcentaje-gastos').textContent = `${pctGastos}%`;
 
-    // Asigna a angInicio el resultado de -Math.PI / 2 para su uso en Finanzas APP.
+    // Calcula angInicio aplicando operaciones numéricas nativas de Math.
     const angInicio = -Math.PI / 2;
-    // Asigna a angFinIng el resultado de angInicio + propIngresos * Math.PI * 2 para su uso en Finanzas APP.
+    // Calcula angFinIng aplicando operaciones numéricas nativas de Math.
     const angFinIng = angInicio + propIngresos * Math.PI * 2;
 
-    // Evalúa la condición (totalIngresos > 0) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (totalIngresos > 0).
     if (totalIngresos > 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, angInicio, angFinIng);
@@ -196,7 +196,7 @@
       ctx.stroke();
     }
 
-    // Evalúa la condición (totalGastos > 0) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (totalGastos > 0).
     if (totalGastos > 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, angFinIng, angInicio + Math.PI * 2);
@@ -221,82 +221,82 @@
 
     // Constante visibles: almacena la función flecha que procesa esta acción en Finanzas APP.
     const visibles = transacciones.filter((t) => {
-      // Asigna a okTipo el resultado de filtroActual === 'todos' || t.tipo === filtroAct… para su uso en Finanzas APP.
+      // Prepara okTipo con el valor derivado de filtroActual === 'todos' || t.tipo === filtr….
       const okTipo = filtroActual === 'todos' || t.tipo === filtroActual;
-      // Normaliza el texto en cat mediante (t.categoria || 'General').toLowerCase().
+      // Prepara cat con el valor derivado de (t.categoria || 'General').toLowerCase().
       const cat = (t.categoria || 'General').toLowerCase();
-      // Normaliza el texto en okTexto mediante !textoBusqueda || String(t.concepto || '').
+      // Prepara okTexto con el valor derivado de !textoBusqueda || String(t.concepto || '').t….
       const okTexto = !textoBusqueda || String(t.concepto || '').toLowerCase().includes(textoBusqueda) || cat.includes(textoBusqueda);
-      // Retorna okTipo && okTexto como salida de la función actual.
+      // Entrega okTipo && okTexto al invocador.
       return okTipo && okTexto;
     });
 
-    // Comprueba la igualdad estricta (visibles.length === 0) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (visibles.length === 0).
     if (visibles.length === 0) {
-      // Crea dinámicamente un elemento DOM en empty para insertarlo sin inyectar HTML inseguro.
+      // Construye un nodo <li> en memoria para renderizar el resultado sin usar innerHTML.
       const empty = document.createElement('li');
       empty.style.cssText = 'justify-content:center;color:#e5ddc0;border:1px dashed rgba(250,204,21,0.28);';
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       empty.textContent = transacciones.length === 0
         ? 'Aún no hay movimientos registrados. Agrega tu primer ingreso o gasto arriba.'
         : 'Ningún movimiento coincide con el filtro actual.';
       listaMovimientos.appendChild(empty);
     } else {
-      // Asigna a frag el resultado de document.createDocumentFragment() para su uso en Finanzas APP.
+      // Prepara frag con el valor derivado de document.createDocumentFragment().
       const frag = document.createDocumentFragment();
       visibles.forEach((t) => {
-        // Crea dinámicamente un elemento DOM en li para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <li> en memoria para renderizar el resultado sin usar innerHTML.
         const li = document.createElement('li');
-        // Asigna a esIngreso el resultado de t.tipo === 'ingreso' para su uso en Finanzas APP.
+        // Prepara esIngreso con el valor derivado de t.tipo === 'ingreso'.
         const esIngreso = t.tipo === 'ingreso';
-        // Asigna a signo el resultado de esIngreso ? '+' : '-' para su uso en Finanzas APP.
+        // Prepara signo con el valor derivado de esIngreso ? '+' : '-'.
         const signo = esIngreso ? '+' : '-';
         li.className = esIngreso ? 'item-ingreso' : 'item-gasto';
 
-        // Crea dinámicamente un elemento DOM en info para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const info = document.createElement('div');
         info.className = 'item-info';
 
-        // Crea dinámicamente un elemento DOM en conceptoEl para insertarlo sin inyectar HTML inseguro.
+        // Prepara conceptoEl con el valor derivado de document.createElement('strong').
         const conceptoEl = document.createElement('strong');
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         conceptoEl.textContent = t.concepto;
 
-        // Crea dinámicamente un elemento DOM en metaEl para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const metaEl = document.createElement('div');
         metaEl.className = 'item-meta';
 
-        // Crea dinámicamente un elemento DOM en catBadge para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
         const catBadge = document.createElement('span');
         catBadge.className = 'badge-cat';
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         catBadge.textContent = t.categoria || 'General';
 
-        // Crea dinámicamente un elemento DOM en fechaEl para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
         const fechaEl = document.createElement('span');
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         fechaEl.textContent = t.fecha || new Date().toISOString().slice(0, 10);
 
         metaEl.append(catBadge, fechaEl);
         info.append(conceptoEl, metaEl);
 
-        // Crea dinámicamente un elemento DOM en right para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const right = document.createElement('div');
         right.className = 'item-right';
 
-        // Crea dinámicamente un elemento DOM en montoEl para insertarlo sin inyectar HTML inseguro.
+        // Prepara montoEl con el valor derivado de document.createElement('strong').
         const montoEl = document.createElement('strong');
         montoEl.className = 'monto-item';
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         montoEl.textContent = `${signo}$${formatearMiles(t.monto)}`;
 
-        // Crea dinámicamente un elemento DOM en btnDel para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
         const btnDel = document.createElement('button');
         btnDel.type = 'button';
         btnDel.className = 'btn-del-mov';
         btnDel.dataset.deleteId = String(t.id);
         btnDel.title = 'Eliminar movimiento';
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         btnDel.textContent = '✕';
 
         right.append(montoEl, btnDel);
@@ -312,27 +312,27 @@
       // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
       localStorage.setItem(LS_KEY, JSON.stringify(transacciones));
     } catch {
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       estadoEl.textContent = '⚠️ No se pudo guardar en localStorage (cuota o modo privado).';
     }
   }
 
-  // Registra el manejador del evento "submit" sobre formulario para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "submit" en formulario para actualizar el estado y la vista ante la interacción.
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    // Asigna a montoLimpio el resultado de parseInt(inputMonto.value.replace(/\D/g, ''), 10… para su uso en Finanzas APP.
+    // Captura el valor actual ingresado en el control para procesarlo en montoLimpio.
     const montoLimpio = parseInt(inputMonto.value.replace(/\D/g, ''), 10);
-    // Normaliza el texto en conceptoLimpio mediante inputConcepto.value.trim().
+    // Captura el valor actual ingresado en el control para procesarlo en conceptoLimpio.
     const conceptoLimpio = inputConcepto.value.trim();
-    // Valida la ausencia o falsedad de conceptoLimpio || !Number.isFinite(montoLimp para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta conceptoLimpio || !Number.isFinite(mont para evitar referencias nulas.
     if (!conceptoLimpio || !Number.isFinite(montoLimpio) || montoLimpio <= 0) {
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       estadoEl.textContent = '⚠️ Ingresa un concepto válido y un monto entero positivo.';
-      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+      // Sale de la función sin ejecutar acciones adicionales.
       return;
     }
 
-    // Instancia Date en la constante fechaISO para gestionar su ciclo de vida o datos.
+    // Obtiene la marca temporal actual en fechaISO para formatear o medir el instante.
     const fechaISO = new Date().toISOString().slice(0, 10);
     transacciones.unshift({
       id: generarId(),
@@ -344,48 +344,48 @@
     });
 
     confirmarLimpieza = false;
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoEl.textContent = '';
     renderizarTransacciones();
     formulario.reset();
   });
 
-  // Registra el manejador del evento "click" sobre contenedorFiltros para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "click" en contenedorFiltros para actualizar el estado y la vista ante la interacción.
   contenedorFiltros.addEventListener('click', (evento) => {
-    // Asigna a boton el resultado de evento.target.closest('.filtro-btn') para su uso en Finanzas APP.
+    // Prepara boton con el valor derivado de evento.target.closest('.filtro-btn').
     const boton = evento.target.closest('.filtro-btn');
-    // Valida la ausencia o falsedad de boton para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta boton para evitar referencias nulas.
     if (!boton) return;
     filtroActual = boton.dataset.filtro;
-    // Ejecuta la instrucción (contenedorFiltros.querySelectorAll('.filtro-btn').forEac…) manteniendo el flujo del módulo.
+    // Ejecuta esta operación dentro del flujo interactivo (contenedorFiltros.querySelectorAll('.filtro-).
     contenedorFiltros.querySelectorAll('.filtro-btn').forEach((b) => b.classList.toggle('activo', b === boton));
     renderizarTransacciones();
   });
 
-  // Registra el manejador del evento "input" sobre inputBuscar para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "input" en inputBuscar para actualizar el estado y la vista ante la interacción.
   inputBuscar.addEventListener('input', () => {
     textoBusqueda = inputBuscar.value.trim().toLowerCase();
     renderizarTransacciones();
   });
 
-  // Registra el manejador del evento "click" sobre listaMovimientos para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "click" en listaMovimientos para actualizar el estado y la vista ante la interacción.
   listaMovimientos.addEventListener('click', (evento) => {
-    // Asigna a btn el resultado de evento.target.closest('[data-delete-id]') para su uso en Finanzas APP.
+    // Prepara btn con el valor derivado de evento.target.closest('[data-delete-id]').
     const btn = evento.target.closest('[data-delete-id]');
-    // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta btn para evitar referencias nulas.
     if (!btn) return;
-    // Asigna a id el resultado de btn.dataset.deleteId para su uso en Finanzas APP.
+    // Lee el metadato HTML data-* asociado en id para decidir la variante a ejecutar.
     const id = btn.dataset.deleteId;
     transacciones = transacciones.filter((t) => String(t.id) !== id);
     renderizarTransacciones();
   });
 
   document.getElementById('btn-exportar').addEventListener('click', () => {
-    // Comprueba la igualdad estricta (transacciones.length === 0) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (transacciones.length === 0).
     if (transacciones.length === 0) {
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       estadoEl.textContent = 'No hay movimientos para exportar.';
-      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+      // Sale de la función sin ejecutar acciones adicionales.
       return;
     }
     // Constante filas: inicializa el arreglo de elementos (['Fecha,Concepto,Categoria,Tipo,Monto']).
@@ -399,48 +399,48 @@
         t.monto
       ].join(','));
     });
-    // Asigna a blob el resultado de new Blob([filas.join('\n')], { type: 'text/csv;c… para su uso en Finanzas APP.
+    // Prepara blob con el valor derivado de new Blob([filas.join('\n')], { type: 'text/c….
     const blob = new Blob([filas.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    // Asigna a url el resultado de URL.createObjectURL(blob) para su uso en Finanzas APP.
+    // Prepara url con el valor derivado de URL.createObjectURL(blob).
     const url = URL.createObjectURL(blob);
-    // Crea dinámicamente un elemento DOM en link para insertarlo sin inyectar HTML inseguro.
+    // Prepara link con el valor derivado de document.createElement('a').
     const link = document.createElement('a');
     link.href = url;
     link.download = 'finanzas-curso.csv';
     link.click();
     URL.revokeObjectURL(url);
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoEl.textContent = '📥 Archivo finanzas-curso.csv exportado de forma segura.';
   });
 
   document.getElementById('btn-limpiar').addEventListener('click', () => {
-    // Comprueba la igualdad estricta (transacciones.length === 0) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (transacciones.length === 0).
     if (transacciones.length === 0) {
-      // Evalúa la condición (ultimoRespaldo) para decidir la rama de ejecución.
+      // Bifurca la lógica cuando se cumple (ultimoRespaldo).
       if (ultimoRespaldo) {
         transacciones = ultimoRespaldo;
         ultimoRespaldo = null;
         renderizarTransacciones();
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoEl.textContent = '↩️ Historial restaurado.';
       }
-      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+      // Sale de la función sin ejecutar acciones adicionales.
       return;
     }
-    // Valida la ausencia o falsedad de confirmarLimpieza para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta confirmarLimpieza para evitar referencias nulas.
     if (!confirmarLimpieza) {
       confirmarLimpieza = true;
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       estadoEl.textContent = '⚠️ Pulsa "Limpiar" otra vez para confirmar el borrado completo.';
       setTimeout(() => { confirmarLimpieza = false; }, 4000);
-      // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+      // Sale de la función sin ejecutar acciones adicionales.
       return;
     }
     ultimoRespaldo = [...transacciones];
     confirmarLimpieza = false;
     transacciones = [];
     renderizarTransacciones();
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoEl.textContent = '🗑️ Historial limpiado. Pulsa "Limpiar" nuevamente si deseas deshacer.';
   });
 

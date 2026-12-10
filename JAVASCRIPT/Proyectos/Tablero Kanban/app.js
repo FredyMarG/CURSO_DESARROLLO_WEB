@@ -22,23 +22,23 @@ function cargarEstado() {
   try {
     // Recupera datos persistidos en localStorage para inicializar raw.
     const raw = localStorage.getItem("kanban_estado");
-    // Valida la ausencia o falsedad de raw) return structuredClone(DEFAULT_STATE para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta raw) return structuredClone(DEFAULT_STA para evitar referencias nulas.
     if (!raw) return structuredClone(DEFAULT_STATE);
     // Convierte la cadena JSON en estructura JavaScript accesible dentro de parsed.
     const parsed = JSON.parse(raw);
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
       pendiente: Array.isArray(parsed.pendiente) ? parsed.pendiente : [],
       progreso: Array.isArray(parsed.progreso) ? parsed.progreso : [],
       completado: Array.isArray(parsed.completado) ? parsed.completado : []
     };
   } catch {
-    // Retorna structuredClone(DEFAULT_STATE) como salida de la función actual.
+    // Entrega structuredClone(DEFAULT_STATE) al invocador.
     return structuredClone(DEFAULT_STATE);
   }
 }
 
-// Asigna a estadoKanban el resultado de cargarEstado() para su uso en Tablero Kanban.
+// Prepara estadoKanban con el valor derivado de cargarEstado().
 let estadoKanban = cargarEstado();
 
 // Función guardarEstado (sin parámetros): encapsula esta lógica de Tablero Kanban.
@@ -52,26 +52,26 @@ function guardarEstado() {
   }
 }
 
-// Obtiene la referencia DOM (formTarea) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "form-tarea" en formTarea para leer entradas o reflejar cambios en pantalla.
 const formTarea = document.getElementById("form-tarea");
-// Obtiene la referencia DOM (inputTarea) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "texto-tarea" en inputTarea para leer entradas o reflejar cambios en pantalla.
 const inputTarea = document.getElementById("texto-tarea");
-// Obtiene la referencia DOM (prioridadSelect) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "prioridad-tarea" en prioridadSelect para leer entradas o reflejar cambios en pantalla.
 const prioridadSelect = document.getElementById("prioridad-tarea");
-// Obtiene la referencia DOM (buscarInput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "buscar-kanban" en buscarInput para leer entradas o reflejar cambios en pantalla.
 const buscarInput = document.getElementById("buscar-kanban");
-// Obtiene la referencia DOM (filtroPrioridad) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "filtro-prioridad" en filtroPrioridad para leer entradas o reflejar cambios en pantalla.
 const filtroPrioridad = document.getElementById("filtro-prioridad");
 
 // Función moverTarea (recibiendo (id, origen, destino)): encapsula esta lógica de Tablero Kanban.
 function moverTarea(id, origen, destino) {
-  // Comprueba la igualdad estricta (!estadoKanban[origen] || !estadoKanban[destino] ) evitando coerciones implícitas.
+  // Corta la ejecución temprana si falta estadoKanban[origen] || !estadoKanban[d para evitar referencias nulas.
   if (!estadoKanban[origen] || !estadoKanban[destino] || origen === destino) return;
   // Constante indice: almacena la función flecha que procesa esta acción en Tablero Kanban.
   const indice = estadoKanban[origen].findIndex((t) => t.id === id);
-  // Comprueba la igualdad estricta (indice === -1) evitando coerciones implícitas.
+  // Compara valor y tipo sin coerción implícita (indice === -1).
   if (indice === -1) return;
-  // Asigna a [tareaMovida] el resultado de estadoKanban[origen].splice(indice, 1) para su uso en Tablero Kanban.
+  // Prepara [tareaMovida] con el valor derivado de estadoKanban[origen].splice(indice, 1).
   const [tareaMovida] = estadoKanban[origen].splice(indice, 1);
   estadoKanban[destino].push(tareaMovida);
   guardarEstado();
@@ -80,7 +80,7 @@ function moverTarea(id, origen, destino) {
 
 // Función eliminarTarea (recibiendo (id, origen)): encapsula esta lógica de Tablero Kanban.
 function eliminarTarea(id, origen) {
-  // Valida la ausencia o falsedad de estadoKanban[origen] para cortar el flujo de forma segura.
+  // Corta la ejecución temprana si falta estadoKanban[origen] para evitar referencias nulas.
   if (!estadoKanban[origen]) return;
   estadoKanban[origen] = estadoKanban[origen].filter((t) => t.id !== id);
   guardarEstado();
@@ -89,115 +89,115 @@ function eliminarTarea(id, origen) {
 
 // Función renderizarTablero (sin parámetros): encapsula esta lógica de Tablero Kanban.
 function renderizarTablero() {
-  // Normaliza el texto en query mediante (buscarInput ? buscarInput.value : "").tri.
+  // Captura el valor actual ingresado en el control para procesarlo en query.
   const query = (buscarInput ? buscarInput.value : "").trim().toLowerCase();
-  // Asigna a prioFilter el resultado de filtroPrioridad ? filtroPrioridad.value : "todas… para su uso en Tablero Kanban.
+  // Captura el valor actual ingresado en el control para procesarlo en prioFilter.
   const prioFilter = filtroPrioridad ? filtroPrioridad.value : "todas";
 
   document.querySelectorAll(".columna").forEach((columnaEl) => {
-    // Asigna a claveColumna el resultado de columnaEl.dataset.columna para su uso en Tablero Kanban.
+    // Lee el metadato HTML data-* asociado en claveColumna para decidir la variante a ejecutar.
     const claveColumna = columnaEl.dataset.columna;
-    // Asigna a colIndex el resultado de COLUMNS.indexOf(claveColumna) para su uso en Tablero Kanban.
+    // Prepara colIndex con el valor derivado de COLUMNS.indexOf(claveColumna).
     const colIndex = COLUMNS.indexOf(claveColumna);
-    // Asigna a contenedor el resultado de columnaEl.querySelector(".contenedor-tarjetas") para su uso en Tablero Kanban.
+    // Prepara contenedor con el valor derivado de columnaEl.querySelector(".contenedor-tarjeta….
     const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
-    // Asigna a countEl el resultado de columnaEl.querySelector(`[data-count="${claveCol… para su uso en Tablero Kanban.
+    // Prepara countEl con el valor derivado de columnaEl.querySelector(`[data-count="${clav….
     const countEl = columnaEl.querySelector(`[data-count="${claveColumna}"]`);
     contenedor.innerHTML = "";
 
-    // Asigna a todas el resultado de estadoKanban[claveColumna] || [] para su uso en Tablero Kanban.
+    // Prepara todas con el valor derivado de estadoKanban[claveColumna] || [].
     const todas = estadoKanban[claveColumna] || [];
     // Constante visibles: almacena la función flecha que procesa esta acción en Tablero Kanban.
     const visibles = todas.filter((t) => {
-      // Asigna a prio el resultado de t.prioridad || "media" para su uso en Tablero Kanban.
+      // Prepara prio con el valor derivado de t.prioridad || "media".
       const prio = t.prioridad || "media";
-      // Normaliza el texto en matchTexto mediante !query || t.texto.toLowerCase().includes(q.
+      // Prepara matchTexto con el valor derivado de !query || t.texto.toLowerCase().includes(que….
       const matchTexto = !query || t.texto.toLowerCase().includes(query);
-      // Asigna a matchPrio el resultado de prioFilter === "todas" || prio === prioFilter para su uso en Tablero Kanban.
+      // Prepara matchPrio con el valor derivado de prioFilter === "todas" || prio === prioFilte….
       const matchPrio = prioFilter === "todas" || prio === prioFilter;
-      // Retorna matchTexto && matchPrio como salida de la función actual.
+      // Entrega matchTexto && matchPrio al invocador.
       return matchTexto && matchPrio;
     });
 
-    // Evalúa la condición (countEl) countEl.textContent = String(visibles.lengt…) para decidir la rama de ejecución.
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     if (countEl) countEl.textContent = String(visibles.length);
 
     visibles.forEach((tarea) => {
-      // Asigna a prio el resultado de tarea.prioridad || "media" para su uso en Tablero Kanban.
+      // Prepara prio con el valor derivado de tarea.prioridad || "media".
       const prio = tarea.prioridad || "media";
-      // Crea dinámicamente un elemento DOM en tarjeta para insertarlo sin inyectar HTML inseguro.
+      // Prepara tarjeta con el valor derivado de document.createElement("article").
       const tarjeta = document.createElement("article");
       tarjeta.className = "tarjeta";
       tarjeta.draggable = true;
       tarjeta.dataset.id = tarea.id;
 
-      // Crea dinámicamente un elemento DOM en top para insertarlo sin inyectar HTML inseguro.
+      // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
       const top = document.createElement("div");
       top.className = "tarjeta-top";
 
-      // Crea dinámicamente un elemento DOM en badge para insertarlo sin inyectar HTML inseguro.
+      // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
       const badge = document.createElement("span");
       badge.className = `prio-badge prio-${prio}`;
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       badge.textContent = prio;
 
-      // Crea dinámicamente un elemento DOM en actions para insertarlo sin inyectar HTML inseguro.
+      // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
       const actions = document.createElement("div");
       actions.className = "tarjeta-actions";
 
-      // Evalúa la condición (colIndex > 0) para decidir la rama de ejecución.
+      // Bifurca la lógica cuando se cumple (colIndex > 0).
       if (colIndex > 0) {
-        // Crea dinámicamente un elemento DOM en btnPrev para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
         const btnPrev = document.createElement("button");
         btnPrev.type = "button";
         btnPrev.className = "tarjeta-btn";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         btnPrev.textContent = "⬅";
         btnPrev.title = "Mover a la columna anterior";
         btnPrev.setAttribute("aria-label", `Mover "${tarea.texto}" a la columna anterior`);
-        // Registra el manejador del evento "click" sobre btnPrev para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnPrev para actualizar el estado y la vista ante la interacción.
         btnPrev.addEventListener("click", () => moverTarea(tarea.id, claveColumna, COLUMNS[colIndex - 1]));
         actions.appendChild(btnPrev);
       }
 
-      // Evalúa la condición (colIndex < COLUMNS.length - 1) para decidir la rama de ejecución.
+      // Bifurca la lógica cuando se cumple (colIndex < COLUMNS.length - 1).
       if (colIndex < COLUMNS.length - 1) {
-        // Crea dinámicamente un elemento DOM en btnNext para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
         const btnNext = document.createElement("button");
         btnNext.type = "button";
         btnNext.className = "tarjeta-btn";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         btnNext.textContent = "➡";
         btnNext.title = "Mover a la siguiente columna";
         btnNext.setAttribute("aria-label", `Mover "${tarea.texto}" a la siguiente columna`);
-        // Registra el manejador del evento "click" sobre btnNext para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnNext para actualizar el estado y la vista ante la interacción.
         btnNext.addEventListener("click", () => moverTarea(tarea.id, claveColumna, COLUMNS[colIndex + 1]));
         actions.appendChild(btnNext);
       }
 
-      // Crea dinámicamente un elemento DOM en btnDel para insertarlo sin inyectar HTML inseguro.
+      // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
       const btnDel = document.createElement("button");
       btnDel.type = "button";
       btnDel.className = "tarjeta-btn";
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       btnDel.textContent = "✕";
       btnDel.title = "Eliminar tarea";
       btnDel.setAttribute("aria-label", `Eliminar "${tarea.texto}"`);
-      // Registra el manejador del evento "click" sobre btnDel para responder a la interacción sin bloquear el hilo.
+      // Escucha el evento "click" en btnDel para actualizar el estado y la vista ante la interacción.
       btnDel.addEventListener("click", () => eliminarTarea(tarea.id, claveColumna));
       actions.appendChild(btnDel);
 
       top.append(badge, actions);
 
-      // Crea dinámicamente un elemento DOM en textoEl para insertarlo sin inyectar HTML inseguro.
+      // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
       const textoEl = document.createElement("p");
       textoEl.style.margin = "0";
-      // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       textoEl.textContent = tarea.texto;
 
       tarjeta.append(top, textoEl);
 
-      // Registra el manejador del evento "dragstart" sobre tarjeta para responder a la interacción sin bloquear el hilo.
+      // Escucha el evento "dragstart" en tarjeta para actualizar el estado y la vista ante la interacción.
       tarjeta.addEventListener("dragstart", (evento) => {
         evento.dataTransfer.setData("text/plain", JSON.stringify({
           id: tarea.id,
@@ -212,26 +212,26 @@ function renderizarTablero() {
 
 // Configuración de zonas de suelta (Dropzones)
 document.querySelectorAll(".columna").forEach((columnaEl) => {
-  // Asigna a contenedor el resultado de columnaEl.querySelector(".contenedor-tarjetas") para su uso en Tablero Kanban.
+  // Prepara contenedor con el valor derivado de columnaEl.querySelector(".contenedor-tarjeta….
   const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
 
-  // Registra el manejador del evento "dragover" sobre contenedor para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "dragover" en contenedor para actualizar el estado y la vista ante la interacción.
   contenedor.addEventListener("dragover", (evento) => {
     evento.preventDefault();
-    // Aplica classList.add("drag-over") sobre columnaEl para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (columnaEl.classList.add("drag-over");).
     columnaEl.classList.add("drag-over");
   });
 
-  // Registra el manejador del evento "dragleave" sobre contenedor para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "dragleave" en contenedor para actualizar el estado y la vista ante la interacción.
   contenedor.addEventListener("dragleave", () => {
-    // Aplica classList.remove("drag-over") sobre columnaEl para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (columnaEl.classList.remove("drag-over");).
     columnaEl.classList.remove("drag-over");
   });
 
-  // Registra el manejador del evento "drop" sobre contenedor para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "drop" en contenedor para actualizar el estado y la vista ante la interacción.
   contenedor.addEventListener("drop", (evento) => {
     evento.preventDefault();
-    // Aplica classList.remove("drag-over") sobre columnaEl para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (columnaEl.classList.remove("drag-over");).
     columnaEl.classList.remove("drag-over");
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
     try {
@@ -244,14 +244,14 @@ document.querySelectorAll(".columna").forEach((columnaEl) => {
   });
 });
 
-// Evalúa la condición (formTarea) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (formTarea).
 if (formTarea) {
-  // Registra el manejador del evento "submit" sobre formTarea para responder a la interacción sin bloquear el hilo.
+  // Escucha el evento "submit" en formTarea para actualizar el estado y la vista ante la interacción.
   formTarea.addEventListener("submit", (e) => {
     e.preventDefault();
-    // Normaliza el texto en textoLimpio mediante inputTarea.value.trim().
+    // Captura el valor actual ingresado en el control para procesarlo en textoLimpio.
     const textoLimpio = inputTarea.value.trim();
-    // Valida la ausencia o falsedad de textoLimpio para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta textoLimpio para evitar referencias nulas.
     if (!textoLimpio) return;
 
     estadoKanban.pendiente.push({
@@ -265,9 +265,9 @@ if (formTarea) {
   });
 }
 
-// Evalúa la condición (buscarInput) buscarInput.addEventListener("input", r…) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (buscarInput) buscarInput.addEventListener("i).
 if (buscarInput) buscarInput.addEventListener("input", renderizarTablero);
-// Evalúa la condición (filtroPrioridad) filtroPrioridad.addEventListener("c…) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (filtroPrioridad) filtroPrioridad.addEventLis).
 if (filtroPrioridad) filtroPrioridad.addEventListener("change", renderizarTablero);
 
 renderizarTablero();

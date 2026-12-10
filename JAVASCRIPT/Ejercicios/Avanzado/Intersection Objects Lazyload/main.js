@@ -6,15 +6,15 @@ const publicaciones = document.querySelector(".publicaciones");
 
 // Contador global que lleva el índice de la siguiente publicación a mostrar
 let contador = 0;
-// Inicializa lotesCargados con el valor 0 (estado reasignable) en Intersection Objects Lazyload.
+// Valor numérico inicial lotesCargados (0) usado como punto de partida o límite.
 let lotesCargados = 0;
 
 // Panel compacto de métricas de intersección
 const lazyHud = document.createElement("div");
 lazyHud.style.cssText = "position:sticky;top:12px;z-index:20;max-width:640px;margin:0 auto 14px;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(250,204,21,0.35);color:#fde047;font-size:0.84rem;text-align:center;";
-// Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+// Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
 lazyHud.textContent = "👀 IntersectionObserver activo · Lotes: 0";
-// Evalúa la condición (publicaciones && publicaciones.parentNode) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (publicaciones && publicaciones.parentNode).
 if (publicaciones && publicaciones.parentNode) {
     publicaciones.parentNode.insertBefore(lazyHud, publicaciones);
 }
@@ -91,7 +91,7 @@ const cargarMasPublis = (entries, obs) => {
         // Dejamos de observar el elemento actual para que no vuelva a disparar la carga al subir/bajar
         obs.unobserve(entries[0].target);
         lotesCargados += 1;
-        // Evalúa la condición (lazyHud) para decidir la rama de ejecución.
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         if (lazyHud) lazyHud.textContent = `👀 IntersectionObserver activo · Lotes observados: ${lotesCargados} · Publicaciones: ${contador + 4}`;
         // Cargamos el siguiente lote de 4 publicaciones
         cargarPublicaciones(4);

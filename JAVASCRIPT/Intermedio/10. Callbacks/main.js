@@ -33,7 +33,7 @@ function procesarLista(arr, callback) { // Define función reutilizable
 
 document.querySelectorAll("[data-op]").forEach((btn) => {
     btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-        // Asigna a numeros el resultado de numerosInput.value para su uso en 10. Callbacks.
+        // Captura el valor actual ingresado en el control para procesarlo en numeros.
         const numeros = numerosInput.value
             .split(",")
             .map((n) => Number(n.trim()))

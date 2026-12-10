@@ -1,34 +1,34 @@
 // Guía Interactiva — Eventos de Teclado
 
-// Obtiene la referencia DOM (keyInput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "keyInput" en keyInput para leer entradas o reflejar cambios en pantalla.
 const keyInput = document.getElementById("keyInput");
-// Obtiene la referencia DOM (valKey) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "valKey" en valKey para leer entradas o reflejar cambios en pantalla.
 const valKey = document.getElementById("valKey");
-// Obtiene la referencia DOM (valCode) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "valCode" en valCode para leer entradas o reflejar cambios en pantalla.
 const valCode = document.getElementById("valCode");
-// Obtiene la referencia DOM (valMods) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "valMods" en valMods para leer entradas o reflejar cambios en pantalla.
 const valMods = document.getElementById("valMods");
-// Obtiene la referencia DOM (keyLog) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "keyLog" en keyLog para leer entradas o reflejar cambios en pantalla.
 const keyLog = document.getElementById("keyLog");
 
-// Registra el manejador del evento "keydown" sobre keyInput para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "keydown" en keyInput para actualizar el estado y la vista ante la interacción.
 keyInput.addEventListener("keydown", (e) => {
     valKey.textContent = e.key === " " ? "Space" : e.key; // Actualiza contenido en el DOM
     valCode.textContent = e.code; // Actualiza contenido en el DOM
 
     // Constante mods: inicializa el arreglo de elementos ([]).
     const mods = [];
-    // Evalúa la condición (e.ctrlKey) mods.push("Ctrl") para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (e.ctrlKey) mods.push("Ctrl").
     if (e.ctrlKey) mods.push("Ctrl");
-    // Evalúa la condición (e.shiftKey) mods.push("Shift") para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (e.shiftKey) mods.push("Shift").
     if (e.shiftKey) mods.push("Shift");
-    // Evalúa la condición (e.altKey) mods.push("Alt") para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (e.altKey) mods.push("Alt").
     if (e.altKey) mods.push("Alt");
-    // Evalúa la condición (e.metaKey) mods.push("Meta") para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (e.metaKey) mods.push("Meta").
     if (e.metaKey) mods.push("Meta");
     valMods.textContent = mods.length ? mods.join(" + ") : "Ninguno"; // Actualiza contenido en el DOM
 
-    // Crea dinámicamente un elemento DOM en line para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const line = document.createElement("div");
     line.textContent = `keydown → key="${e.key}" | code="${e.code}"${mods.length ? ` | [${mods.join("+")}]` : ""}`; // Actualiza contenido en el DOM
     keyLog.prepend(line);

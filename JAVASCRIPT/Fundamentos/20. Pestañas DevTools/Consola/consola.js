@@ -1,6 +1,6 @@
 // DevTools Lab — Pestaña Console
 
-// Obtiene la referencia DOM (consoleMirror) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "consoleMirror" en consoleMirror para leer entradas o reflejar cambios en pantalla.
 const consoleMirror = document.getElementById("consoleMirror");
 // Constante usuarios: inicializa el arreglo de elementos ([).
 const usuarios = [
@@ -9,12 +9,12 @@ const usuarios = [
 ];
 
 document.querySelectorAll("[data-cmd]").forEach((btn) => {
-    // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
     btn.addEventListener("click", () => {
-        // Asigna a cmd el resultado de btn.dataset.cmd para su uso en Consola.
+        // Lee el metadato HTML data-* asociado en cmd para decidir la variante a ejecutar.
         const cmd = btn.dataset.cmd;
 
-        // Comprueba la igualdad estricta (cmd === "log") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (cmd === "log").
         if (cmd === "log") {
             console.log("Log informativo:", { fecha: new Date().toISOString() }); // Imprime salida en consola
             consoleMirror.textContent = "console.log() enviado a DevTools."; // Imprime salida en consola
@@ -29,9 +29,9 @@ document.querySelectorAll("[data-cmd]").forEach((btn) => {
             consoleMirror.textContent = `console.table() enviado:\n${JSON.stringify(usuarios, null, 2)}`; // Imprime salida en consola
         } else if (cmd === "time") {
             console.time("calculo"); // Imprime salida en consola
-            // Inicializa total con el valor 0 (estado reasignable) en Consola.
+            // Valor numérico inicial total (0) usado como punto de partida o límite.
             let total = 0;
-            // Recorre la secuencia (let i = 0; i < 100000; i++) aplicando la lógica por iteración.
+            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
             for (let i = 0; i < 100000; i++) total += i;
             console.timeEnd("calculo"); // Imprime salida en consola
             consoleMirror.textContent = `Medición completada (ver tiempo exacto en Console). Suma: ${total}`; // Actualiza contenido en el DOM

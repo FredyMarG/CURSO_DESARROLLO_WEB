@@ -136,18 +136,18 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
     const connectionStatus = document.getElementById('axiosConnectionStatus'); // Aviso accesible dentro del simulador.
     const consoleDemo = document.getElementById('runAxiosConsole'); // Conserva las cinco prácticas originales bajo un botón explícito.
     const available = () => { // No simula respuestas HTTP cuando falta la dependencia.
-        // Evalúa la condición (hasAxios() para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (hasAxios().
         if (hasAxios()) return true;
         connectionStatus.textContent = axiosUnavailable; // Explica el requisito real al estudiante.
-        // Retorna false como salida de la función actual.
+        // Entrega false al invocador.
         return false;
     };
     available(); // Informa también al entrar sin conexión.
     consoleDemo.addEventListener('click', async () => { // Ejecuta las demostraciones solo bajo solicitud.
-        // Valida la ausencia o falsedad de available( para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta available( para evitar referencias nulas.
         if (!available()) return;
         consoleDemo.disabled = true;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         connectionStatus.textContent = 'Ejecutando demostraciones reales. Abre la consola del navegador.';
         // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Axios Editor.
         try {
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
             await demoAxiosDelete();
             // Aguarda la resolución de la promesa (demoAxiosErrorCatch()) antes de procesar el resultado.
             await demoAxiosErrorCatch();
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             connectionStatus.textContent = 'Demostraciones finalizadas; consulta los resultados y errores en la consola.';
         } finally {
             consoleDemo.disabled = false; // Permite repetir la práctica.

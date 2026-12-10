@@ -35,7 +35,7 @@
        ========================================================================== */
     // Lee propiedades reales de window.navigator y escucha eventos de red en tiempo real
     const NVLabController = {
-        // Inicializa referencias del DOM, carga diagnóstico inicial y escucha eventos de red
+        // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
             this.onlineBanner = document.getElementById('nvOnlineBanner'); // Obtiene referencia al elemento del DOM
             this.onlineText = document.getElementById('nvOnlineText'); // Obtiene referencia al elemento del DOM
@@ -172,11 +172,11 @@
             const modernOut = document.getElementById('nv-modern-output'); // Declara e inicializa variable local
             if (btnModern && modernOut) { // Evalúa condición lógica
                 btnModern.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    // Asigna a uaData el resultado de navigator.userAgentData para su uso en 08. Navigator.
+                    // Prepara uaData con el valor derivado de navigator.userAgentData.
                     const uaData = navigator.userAgentData
                         ? `platform=${navigator.userAgentData.platform || 'N/D'}, mobile=${navigator.userAgentData.mobile}`
                         : 'No soportado (fallback userAgent)';
-                    // Asigna a conn el resultado de navigator.connection para su uso en 08. Navigator.
+                    // Prepara conn con el valor derivado de navigator.connection.
                     const conn = navigator.connection
                         ? `${navigator.connection.effectiveType || 'N/D'} (~${navigator.connection.downlink ?? '?'} Mbps)`
                         : 'No soportado';
@@ -187,7 +187,7 @@
                             perm = status.state;
                         } catch { perm = 'No consultable'; }
                     }
-                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+                    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                     modernOut.textContent = [
                         `userAgentData: ${uaData}`,
                         `connection: ${conn}`,
@@ -231,7 +231,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

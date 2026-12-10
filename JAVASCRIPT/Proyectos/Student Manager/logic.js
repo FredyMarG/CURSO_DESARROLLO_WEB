@@ -8,43 +8,43 @@
 
   // Función calcularPromedio (recibiendo (notas)): encapsula esta lógica de Student Manager.
   function calcularPromedio(notas) {
-    // Comprueba la igualdad estricta (!Array.isArray(notas) || notas.length === 0) evitando coerciones implícitas.
+    // Corta la ejecución temprana si falta Array.isArray(notas) || notas.length == para evitar referencias nulas.
     if (!Array.isArray(notas) || notas.length === 0) return 0;
-    // Recorre la secuencia (const n of notas) aplicando la lógica por iteración.
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (const n of notas) {
-      // Valida la ausencia o falsedad de Number.isFinite(n) || n < 0 || n > 10 para cortar el flujo de forma segura.
+      // Corta la ejecución temprana si falta Number.isFinite(n) || n < 0 || n > 10 para evitar referencias nulas.
       if (!Number.isFinite(n) || n < 0 || n > 10) {
-        // Propaga el error (new Error(`Nota fuera de rango (0-10): ${n}`)) para que lo capture el bloque try/catch superior.
+        // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
         throw new Error(`Nota fuera de rango (0-10): ${n}`);
       }
     }
     // Constante suma: almacena la función flecha que procesa esta acción en Student Manager.
     const suma = notas.reduce((acc, n) => acc + n, 0);
-    // Retorna Number((suma / notas.length).toFixed(2)) como salida de la función actual.
+    // Entrega Number((suma / notas.length).toFixed(2)) al invocador.
     return Number((suma / notas.length).toFixed(2));
   }
 
   // Función clasificarEstudiante (recibiendo (promedio)): encapsula esta lógica de Student Manager.
   function clasificarEstudiante(promedio) {
-    // Evalúa la condición (promedio >= 9) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (promedio >= 9).
     if (promedio >= 9) return "Sobresaliente";
-    // Evalúa la condición (promedio >= 7) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (promedio >= 7).
     if (promedio >= 7) return "Aprobado";
-    // Retorna "Requiere refuerzo" como salida de la función actual.
+    // Entrega "Requiere refuerzo" al invocador.
     return "Requiere refuerzo";
   }
 
   // Función agregarEstudiante (recibiendo (lista, { nombre, materia, notas })): encapsula esta lógica de Student Manager.
   function agregarEstudiante(lista, { nombre, materia, notas }) {
-    // Normaliza el texto en cleanName mediante String(nombre || "").trim().
+    // Prepara cleanName con el valor derivado de String(nombre || "").trim().
     const cleanName = String(nombre || "").trim();
-    // Normaliza el texto en cleanSubject mediante String(materia || "").trim().
+    // Prepara cleanSubject con el valor derivado de String(materia || "").trim().
     const cleanSubject = String(materia || "").trim();
-    // Valida la ausencia o falsedad de cleanName || !cleanSubject) throw new Error( para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta cleanName || !cleanSubject) throw new E para evitar referencias nulas.
     if (!cleanName || !cleanSubject) throw new Error("Nombre y materia son obligatorios.");
-    // Asigna a promedio el resultado de calcularPromedio(notas) para su uso en Student Manager.
+    // Prepara promedio con el valor derivado de calcularPromedio(notas).
     const promedio = calcularPromedio(notas);
-    // Retorna [ como salida de la función actual.
+    // Entrega [ al invocador.
     return [
       ...lista,
       {
@@ -60,7 +60,7 @@
 
   // Constante api: construye el objeto de configuración o estado para Student Manager.
   const api = { calcularPromedio, clasificarEstudiante, agregarEstudiante };
-  // Verifica el tipo en tiempo de ejecución (typeof module !== "undefined" && module.exports) para evitar errores de tipo.
+  // Compara valor y tipo sin coerción implícita (typeof module !== "undefined" && module.expo).
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.StudentLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

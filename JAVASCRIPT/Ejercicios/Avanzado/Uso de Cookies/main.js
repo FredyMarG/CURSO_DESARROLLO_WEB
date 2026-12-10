@@ -38,9 +38,9 @@ const crearCookie = (name, dias) => {
 
     // Guardamos copia espejo en localStorage por si se ejecuta desde archivo local (file://)
     try {
-        // Normaliza el texto en [clave, valor] mediante name.split("=").
+        // Prepara [clave, valor] con el valor derivado de name.split("=").
         const [clave, valor] = name.split("=");
-        // Evalúa la condición (dias <= 0) localStorage.removeItem(`cookie_demo_${cl…) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (dias <= 0) localStorage.removeItem(`cookie_d).
         if (dias <= 0) localStorage.removeItem(`cookie_demo_${clave}`);
         else localStorage.setItem(`cookie_demo_${clave}`, valor);
     } catch (_) {
@@ -69,10 +69,10 @@ const obtenerCookie = (cookieName) => {
 
     // Respaldo para entornos file:// donde algunos navegadores no persisten document.cookie
     try {
-        // Retorna localStorage.getItem(`cookie_demo_${cookieName}`) como salida de la función actual.
+        // Lee el estado guardado previamente en localStorage si existe una sesión anterior.
         return localStorage.getItem(`cookie_demo_${cookieName}`);
     } catch (_) {
-        // Retorna null como salida de la función actual.
+        // Entrega null al invocador.
         return null;
     }
 };
@@ -126,23 +126,23 @@ function actualizarEstadoUI() {
 
     // Aplicamos verde neón si aceptó, rojo neón si rechazó o estilo neutro si está pendiente
     if (estado === "si") {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "✅ Cookies aceptadas (acceptedCookies = si)";
         cookieStatus.className = "cookie-status success";
     } else if (estado === "no") {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "❌ Cookies rechazadas (acceptedCookies = no)";
         cookieStatus.className = "cookie-status error";
     } else {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "⏳ Aún no has elegido una preferencia de cookies.";
         cookieStatus.className = "cookie-status warning";
     }
 }
 
-// Obtiene la referencia DOM (chkAnalytics) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "chkAnalytics" en chkAnalytics para leer entradas o reflejar cambios en pantalla.
 const chkAnalytics = document.getElementById("chkAnalytics");
-// Obtiene la referencia DOM (chkPrefs) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "chkPrefs" en chkPrefs para leer entradas o reflejar cambios en pantalla.
 const chkPrefs = document.getElementById("chkPrefs");
 
 // Al pulsar "Sí, aceptar", guardamos las cookies (consentimiento + categorías) por 30 días

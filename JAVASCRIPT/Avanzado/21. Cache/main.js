@@ -44,14 +44,14 @@ async function aprenderCachePasoAPaso() {
         const llaves = await cache.keys();
         console.log("3️⃣ [keys] Archivos en caché:", llaves.map((req) => req.url)); // Imprime salida en consola
 
-        // Asigna a encontrado el resultado de await cachesRef.match("/api/saludo") para su uso en 21. Cache.
+        // Prepara encontrado con el valor derivado de await cachesRef.match("/api/saludo").
         const encontrado = await cachesRef.match("/api/saludo");
-        // Evalúa la condición (encontrado) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (encontrado).
         if (encontrado) {
             console.log("4️⃣ [match] ¡Encontrado al instante! ->", await encontrado.text()); // Imprime salida en consola
         }
 
-        // Asigna a todas el resultado de await cache.matchAll() para su uso en 21. Cache.
+        // Prepara todas con el valor derivado de await cache.matchAll().
         const todas = await cache.matchAll();
         console.log("5️⃣ [matchAll] Total de respuestas almacenadas:", todas.length); // Imprime salida en consola
 
@@ -72,7 +72,7 @@ aprenderCachePasoAPaso();
    SIMULADOR PARA NODE.JS (Permite ejecutar 'node main.js' sin navegador)
    ============================================================================ */
 function crearSimuladorCache() {
-    // Instancia Map en la constante almacenes para gestionar su ciclo de vida o datos.
+    // Prepara almacenes con el valor derivado de new Map().
     const almacenes = new Map();
     class CacheSimulada { // Define clase
         constructor(nombre) {
@@ -83,46 +83,46 @@ function crearSimuladorCache() {
             this.entradas.set(url, { url, status: 200, text: async () => `Archivo ${url}` });
         }
         async addAll(urls) {
-            // Recorre la secuencia (const u of urls) await this.add(u) aplicando la lógica por iteración.
+            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
             for (const u of urls) await this.add(u);
         }
         async put(req, res) {
             this.entradas.set(typeof req === "string" ? req : req.url, res);
         }
         async match(req) {
-            // Retorna this.entradas.get(typeof req === "string" ? req : re… como salida de la función actual.
+            // Entrega this.entradas.get(typeof req === "string" ?  al invocador.
             return this.entradas.get(typeof req === "string" ? req : req.url);
         }
         async matchAll() {
-            // Retorna Array.from(this.entradas.values()) como salida de la función actual.
+            // Entrega Array.from(this.entradas.values()) al invocador.
             return Array.from(this.entradas.values());
         }
         async keys() {
-            // Retorna Array.from(this.entradas.keys()).map((u) => ({ url: … como salida de la función actual.
+            // Entrega Array.from(this.entradas.keys()).map((u) =>  al invocador.
             return Array.from(this.entradas.keys()).map((u) => ({ url: u }));
         }
         async delete(req) {
-            // Retorna this.entradas.delete(typeof req === "string" ? req :… como salida de la función actual.
+            // Entrega this.entradas.delete(typeof req === "string" al invocador.
             return this.entradas.delete(typeof req === "string" ? req : req.url);
         }
     }
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         async open(nombre) {
-            // Valida la ausencia o falsedad de almacenes.has(nombre)) almacenes.set(nombre, para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta almacenes.has(nombre)) almacenes.set(no para evitar referencias nulas.
             if (!almacenes.has(nombre)) almacenes.set(nombre, new CacheSimulada(nombre));
-            // Retorna almacenes.get(nombre) como salida de la función actual.
+            // Entrega almacenes.get(nombre) al invocador.
             return almacenes.get(nombre);
         },
         async match(req) {
-            // Recorre la secuencia (const c of almacenes.values()) aplicando la lógica por iteración.
+            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
             for (const c of almacenes.values()) {
-                // Asigna a hit el resultado de await c.match(req) para su uso en 21. Cache.
+                // Prepara hit con el valor derivado de await c.match(req).
                 const hit = await c.match(req);
-                // Evalúa la condición (hit) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (hit).
                 if (hit) return hit;
             }
-            // Retorna undefined como salida de la función actual.
+            // Entrega undefined al invocador.
             return undefined;
         },
         async keys() { return Array.from(almacenes.keys()); },

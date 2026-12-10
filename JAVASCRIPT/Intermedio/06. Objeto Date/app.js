@@ -16,18 +16,15 @@
 const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
-    // Cantidad total de diapositivas en la presentación (10 diapositivas)
+    // Cantidad total de diapositivas en la presentación (13 diapositivas)
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "diaSemana",
     // Estado del reloj astronómico en la analogía (Slide 8: 'snapshot' o 'wheels')
     activeClockState: "snapshot"
 };
 
-// Indicador heredado de configuración visual (sin audio en la interfaz).
-// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -228,41 +225,41 @@ class AppController { // Define clase
 
     // Muestra una notificación flotante (Toast)
     static showToast(message, isError = false) {
-        // Obtiene la referencia DOM (toast) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastNotification" en toast para leer entradas o reflejar cambios en pantalla.
         const toast = document.getElementById("toastNotification");
-        // Obtiene la referencia DOM (toastMsg) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastMsg" en toastMsg para leer entradas o reflejar cambios en pantalla.
         const toastMsg = document.getElementById("toastMsg");
-        // Obtiene la referencia DOM (toastIcon) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastIcon" en toastIcon para leer entradas o reflejar cambios en pantalla.
         const toastIcon = document.getElementById("toastIcon");
-        // Valida la ausencia o falsedad de toast || !toastMsg para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta toast || !toastMsg para evitar referencias nulas.
         if (!toast || !toastMsg) return;
 
         toastMsg.textContent = message; // Actualiza contenido en el DOM
-        // Evalúa la condición (toastIcon) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (toastIcon).
         if (toastIcon) {
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
+        // Muestra la notificación emergente activando su estado visible.
         toast.classList.add("active");
         setTimeout(() => {
-            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
+            // Oculta la notificación emergente tras expirar su temporizador.
             toast.classList.remove("active");
         }, 3000);
     }
 
     // Carga un preset de código en el textarea del Playground
     static loadPlaygroundPreset(presetKey) {
-        // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Valida la ausencia o falsedad de textarea para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta textarea para evitar referencias nulas.
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
 
-        // Obtiene la referencia DOM (select) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "codePresetSelect" en select para leer entradas o reflejar cambios en pantalla.
         const select = document.getElementById("codePresetSelect");
-        // Evalúa la condición (select && CodePresets[presetKey]) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (select && CodePresets[presetKey]).
         if (select && CodePresets[presetKey]) {
             select.value = presetKey;
         }
@@ -270,23 +267,23 @@ class AppController { // Define clase
 
     // Ejecuta el código del Playground capturando la consola virtual
     static runPlaygroundCode() {
-        // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Valida la ausencia o falsedad de textarea || !logsContainer para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
         if (!textarea || !logsContainer) return;
 
-        // Asigna a codeToRun el resultado de textarea.value para su uso en 06. Objeto Date.
+        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
         const codeToRun = textarea.value;
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
         // Función auxiliar para agregar líneas al panel de consola virtual
         const appendVirtualLog = (type, args) => {
-            // Crea dinámicamente un elemento DOM en line para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
             const line = document.createElement("div");
             line.className = `log-line ${type}-line`;
-            // Crea dinámicamente un elemento DOM en timeSpan para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
             const timeSpan = document.createElement("span");
             timeSpan.className = "log-time";
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
@@ -294,26 +291,26 @@ class AppController { // Define clase
 
             // Constante contentText: almacena la función flecha que procesa esta acción en 06. Objeto Date.
             const contentText = args.map(arg => {
-                // Evalúa la condición (arg instanceof Date) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (arg instanceof Date).
                 if (arg instanceof Date) {
-                    // Retorna arg.toString() como salida de la función actual.
+                    // Entrega arg.toString() al invocador.
                     return arg.toString();
                 }
-                // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
+                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
                 if (typeof arg === "object" && arg !== null) {
                     try { // Inicia bloque protegido contra errores
-                        // Retorna JSON.stringify(arg, null, 2) como salida de la función actual.
+                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
                         return JSON.stringify(arg, null, 2);
                     } catch (e) {
-                        // Retorna String(arg) como salida de la función actual.
+                        // Entrega String(arg) al invocador.
                         return String(arg);
                     }
                 }
-                // Retorna String(arg) como salida de la función actual.
+                // Entrega String(arg) al invocador.
                 return String(arg);
             }).join(" ");
 
-            // Asigna a textNode el resultado de document.createTextNode(" " + contentText) para su uso en 06. Objeto Date.
+            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
             const textNode = document.createTextNode(" " + contentText);
             line.appendChild(textNode);
             logsContainer.appendChild(line);
@@ -322,11 +319,11 @@ class AppController { // Define clase
 
         // Guardamos los métodos originales de console
         const originalLog = console.log;
-        // Asigna a originalError el resultado de console.error para su uso en 06. Objeto Date.
+        // Prepara originalError con el valor derivado de console.error.
         const originalError = console.error;
-        // Asigna a originalWarn el resultado de console.warn para su uso en 06. Objeto Date.
+        // Prepara originalWarn con el valor derivado de console.warn.
         const originalWarn = console.warn;
-        // Asigna a originalInfo el resultado de console.info para su uso en 06. Objeto Date.
+        // Prepara originalInfo con el valor derivado de console.info.
         const originalInfo = console.info;
 
         try { // Inicia bloque protegido contra errores
@@ -369,13 +366,13 @@ class AppController { // Define clase
     static bindEvents() {
         // El motor común gestiona navegación y atajos; conservamos los eventos de las prácticas.
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en 06. Objeto Date.
+                // Prepara targetId con el valor derivado de btn.getAttribute("data-target").
                 const targetId = btn.getAttribute("data-target");
-                // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo targetId en codeEl para leer entradas o reflejar cambios en pantalla.
                 const codeEl = document.getElementById(targetId);
-                // Evalúa la condición (codeEl) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (codeEl).
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
@@ -390,30 +387,30 @@ class AppController { // Define clase
 
         // Slide 2: Capturar Fecha y Hora Actual en Vivo
         const btnTestDateIntro = document.getElementById("btnTestDateIntro");
-        // Obtiene la referencia DOM (statusDateIntro) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "testDateIntroStatus" en statusDateIntro para leer entradas o reflejar cambios en pantalla.
         const statusDateIntro = document.getElementById("testDateIntroStatus");
-        // Obtiene la referencia DOM (consoleOutput1) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "console-output-1" en consoleOutput1 para leer entradas o reflejar cambios en pantalla.
         const consoleOutput1 = document.getElementById("console-output-1");
-        // Evalúa la condición (btnTestDateIntro && consoleOutput1) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestDateIntro && consoleOutput1).
         if (btnTestDateIntro && consoleOutput1) {
-            // Registra el manejador del evento "click" sobre btnTestDateIntro para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestDateIntro para actualizar el estado y la vista ante la interacción.
             btnTestDateIntro.addEventListener("click", () => {
-                // Instancia Date en la constante ahora para gestionar su ciclo de vida o datos.
+                // Obtiene la marca temporal actual en ahora para formatear o medir el instante.
                 const ahora = new Date();
-                // Asigna a dia el resultado de ahora.getDate() para su uso en 06. Objeto Date.
+                // Prepara dia con el valor derivado de ahora.getDate().
                 const dia = ahora.getDate();
-                // Asigna a mes el resultado de ahora.getMonth() + 1 para su uso en 06. Objeto Date.
+                // Prepara mes con el valor derivado de ahora.getMonth() + 1.
                 const mes = ahora.getMonth() + 1;
-                // Asigna a anio el resultado de ahora.getFullYear() para su uso en 06. Objeto Date.
+                // Prepara anio con el valor derivado de ahora.getFullYear().
                 const anio = ahora.getFullYear();
-                // Asigna a h el resultado de String(ahora.getHours()).padStart(2, "0") para su uso en 06. Objeto Date.
+                // Prepara h con el valor derivado de String(ahora.getHours()).padStart(2, "0").
                 const h = String(ahora.getHours()).padStart(2, "0");
-                // Asigna a m el resultado de String(ahora.getMinutes()).padStart(2, "0") para su uso en 06. Objeto Date.
+                // Prepara m con el valor derivado de String(ahora.getMinutes()).padStart(2, "0").
                 const m = String(ahora.getMinutes()).padStart(2, "0");
-                // Asigna a s el resultado de String(ahora.getSeconds()).padStart(2, "0") para su uso en 06. Objeto Date.
+                // Prepara s con el valor derivado de String(ahora.getSeconds()).padStart(2, "0").
                 const s = String(ahora.getSeconds()).padStart(2, "0");
 
-                // Evalúa la condición (statusDateIntro) para decidir la rama de ejecución.
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 if (statusDateIntro) statusDateIntro.textContent = "Instanciado con éxito";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; const fechaActual = new Date(); // Epoch: ${ahora.getTime()} ms</div>
@@ -425,13 +422,13 @@ class AppController { // Define clase
 
         // Slide 3: Extraer los 7 Métodos Getters en Tiempo Real
         const btnCheckAllGetters = document.getElementById("btnCheckAllGetters");
-        // Obtiene la referencia DOM (allGettersResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "allGettersResult" en allGettersResult para leer entradas o reflejar cambios en pantalla.
         const allGettersResult = document.getElementById("allGettersResult");
-        // Evalúa la condición (btnCheckAllGetters && allGettersResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCheckAllGetters && allGettersResult).
         if (btnCheckAllGetters && allGettersResult) {
-            // Registra el manejador del evento "click" sobre btnCheckAllGetters para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCheckAllGetters para actualizar el estado y la vista ante la interacción.
             btnCheckAllGetters.addEventListener("click", () => {
-                // Instancia Date en la constante d para gestionar su ciclo de vida o datos.
+                // Obtiene la marca temporal actual en d para formatear o medir el instante.
                 const d = new Date();
                 allGettersResult.innerHTML = `
                     <code>getDate(): ${d.getDate()}</code> |
@@ -449,21 +446,21 @@ class AppController { // Define clase
         // Slide 4: Comparador de Trampas vs Estándar Moderno
         const scenarioBtns = document.querySelectorAll("[data-scenario]");
         scenarioBtns.forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
         });
 
-        // Obtiene la referencia DOM (btnCompareDateModes) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "btnCompareDateModes" en btnCompareDateModes para leer entradas o reflejar cambios en pantalla.
         const btnCompareDateModes = document.getElementById("btnCompareDateModes");
-        // Evalúa la condición (btnCompareDateModes) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCompareDateModes).
         if (btnCompareDateModes) {
-            // Registra el manejador del evento "click" sobre btnCompareDateModes para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCompareDateModes para actualizar el estado y la vista ante la interacción.
             btnCompareDateModes.addEventListener("click", () => {
                 this.runScenarioSimulation(AppState.activeScenario);
             });
@@ -472,32 +469,32 @@ class AppController { // Define clase
         // Slide 5: Pestañas de Flujo de Extracción y Formateo
         const flowTabs = document.querySelectorAll("[data-flow]");
         flowTabs.forEach(tab => {
-            // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
             tab.addEventListener("click", () => {
-                // Ejecuta la instrucción (flowTabs.forEach(t => t.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 flowTabs.forEach(t => t.classList.remove("active"));
-                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 tab.classList.add("active");
-                // Inicializa viewId con el valor `flow-view-${tab.getAttribute("data-flow")}` (referencia inmutable) en 06. Objeto Date.
+                // Prepara viewId con el valor derivado de `flow-view-${tab.getAttribute("data-flow")}`.
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`;
-                // Ejecuta la instrucción (document.querySelectorAll(".char-detail-view").forEach(v…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
-                // Obtiene la referencia DOM (targetView) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo viewId en targetView para leer entradas o reflejar cambios en pantalla.
                 const targetView = document.getElementById(viewId);
-                // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
+                // Marca visualmente este control como activo tras la selección.
                 if (targetView) targetView.classList.add("active");
             });
         });
 
         // Slide 5.1: Botón Árbol Completo de Extracción
         const btnTestExtractionTree = document.getElementById("btnTestExtractionTree");
-        // Obtiene la referencia DOM (extractionTreeResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "extractionTreeResult" en extractionTreeResult para leer entradas o reflejar cambios en pantalla.
         const extractionTreeResult = document.getElementById("extractionTreeResult");
-        // Evalúa la condición (btnTestExtractionTree && extractionTreeResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestExtractionTree && extractionTreeResul).
         if (btnTestExtractionTree && extractionTreeResult) {
-            // Registra el manejador del evento "click" sobre btnTestExtractionTree para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestExtractionTree para actualizar el estado y la vista ante la interacción.
             btnTestExtractionTree.addEventListener("click", () => {
-                // Instancia Date en la constante d para gestionar su ciclo de vida o datos.
+                // Obtiene la marca temporal actual en d para formatear o medir el instante.
                 const d = new Date();
                 extractionTreeResult.innerHTML = `
                     <span style="color: var(--cyan);">📅 Calendario:</span> <code>getDate()=${d.getDate()} | getMonth()=${d.getMonth()} | getFullYear()=${d.getFullYear()}</code><br>
@@ -509,11 +506,11 @@ class AppController { // Define clase
 
         // Slide 5.2: Botón padStart(2, "0")
         const btnTestPadStart = document.getElementById("btnTestPadStart");
-        // Obtiene la referencia DOM (padStartResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "padStartResult" en padStartResult para leer entradas o reflejar cambios en pantalla.
         const padStartResult = document.getElementById("padStartResult");
-        // Evalúa la condición (btnTestPadStart && padStartResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestPadStart && padStartResult).
         if (btnTestPadStart && padStartResult) {
-            // Registra el manejador del evento "click" sobre btnTestPadStart para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestPadStart para actualizar el estado y la vista ante la interacción.
             btnTestPadStart.addEventListener("click", () => {
                 padStartResult.innerHTML = `
                     <span style="color: var(--amber);">⚠️ Sin padStart:</span> <code>"8:5:9"</code> (Difícil de leer y desalineado)<br>
@@ -524,13 +521,13 @@ class AppController { // Define clase
 
         // Slide 5.3: Botón Arrays Indexados en Cero
         const btnTestArrayNames = document.getElementById("btnTestArrayNames");
-        // Obtiene la referencia DOM (arrayNamesResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "arrayNamesResult" en arrayNamesResult para leer entradas o reflejar cambios en pantalla.
         const arrayNamesResult = document.getElementById("arrayNamesResult");
-        // Evalúa la condición (btnTestArrayNames && arrayNamesResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestArrayNames && arrayNamesResult).
         if (btnTestArrayNames && arrayNamesResult) {
-            // Registra el manejador del evento "click" sobre btnTestArrayNames para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestArrayNames para actualizar el estado y la vista ante la interacción.
             btnTestArrayNames.addEventListener("click", () => {
-                // Instancia Date en la constante d para gestionar su ciclo de vida o datos.
+                // Obtiene la marca temporal actual en d para formatear o medir el instante.
                 const d = new Date();
                 // Constante dias: inicializa el arreglo de elementos (["Domingo", "Lunes", "Martes", "Miércole…).
                 const dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
@@ -546,15 +543,15 @@ class AppController { // Define clase
 
         // Slide 7: Obtener Día de la Semana en Vivo
         const btnTestDayArray = document.getElementById("btnTestDayArray");
-        // Obtiene la referencia DOM (dayArrayResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "dayArrayResult" en dayArrayResult para leer entradas o reflejar cambios en pantalla.
         const dayArrayResult = document.getElementById("dayArrayResult");
-        // Evalúa la condición (btnTestDayArray && dayArrayResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestDayArray && dayArrayResult).
         if (btnTestDayArray && dayArrayResult) {
-            // Registra el manejador del evento "click" sobre btnTestDayArray para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestDayArray para actualizar el estado y la vista ante la interacción.
             btnTestDayArray.addEventListener("click", () => {
                 // Constante dias: inicializa el arreglo de elementos (["Domingo", "Lunes", "Martes", "Miércole…).
                 const dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-                // Instancia Date en la constante hoy para gestionar su ciclo de vida o datos.
+                // Obtiene la marca temporal actual en hoy para formatear o medir el instante.
                 const hoy = new Date();
                 dayArrayResult.innerHTML = `
                     <code>hoy.getDay() ➔ ${hoy.getDay()} ➔ "${dias[hoy.getDay()]}"</code><br>
@@ -565,19 +562,19 @@ class AppController { // Define clase
 
         // Slide 7: Generar Marca de Reloj Digital HH:MM:SS
         const btnTestDigitalClock = document.getElementById("btnTestDigitalClock");
-        // Obtiene la referencia DOM (digitalClockResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "digitalClockResult" en digitalClockResult para leer entradas o reflejar cambios en pantalla.
         const digitalClockResult = document.getElementById("digitalClockResult");
-        // Evalúa la condición (btnTestDigitalClock && digitalClockResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestDigitalClock && digitalClockResult).
         if (btnTestDigitalClock && digitalClockResult) {
-            // Registra el manejador del evento "click" sobre btnTestDigitalClock para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestDigitalClock para actualizar el estado y la vista ante la interacción.
             btnTestDigitalClock.addEventListener("click", () => {
-                // Instancia Date en la constante d para gestionar su ciclo de vida o datos.
+                // Obtiene la marca temporal actual en d para formatear o medir el instante.
                 const d = new Date();
-                // Asigna a h el resultado de String(d.getHours()).padStart(2, "0") para su uso en 06. Objeto Date.
+                // Prepara h con el valor derivado de String(d.getHours()).padStart(2, "0").
                 const h = String(d.getHours()).padStart(2, "0");
-                // Asigna a m el resultado de String(d.getMinutes()).padStart(2, "0") para su uso en 06. Objeto Date.
+                // Prepara m con el valor derivado de String(d.getMinutes()).padStart(2, "0").
                 const m = String(d.getMinutes()).padStart(2, "0");
-                // Asigna a s el resultado de String(d.getSeconds()).padStart(2, "0") para su uso en 06. Objeto Date.
+                // Prepara s con el valor derivado de String(d.getSeconds()).padStart(2, "0").
                 const s = String(d.getSeconds()).padStart(2, "0");
                 digitalClockResult.innerHTML = `
                     <code>relojDigital() ➔ "${h}:${m}:${s}"</code><br>
@@ -589,11 +586,11 @@ class AppController { // Define clase
         // Slide 8: Metáfora del Reloj Astronómico de Pared
         const clockBtns = document.querySelectorAll("[data-clock]");
         clockBtns.forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (clockBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 clockBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeClockState = btn.getAttribute("data-clock");
                 this.updateClockView(AppState.activeClockState);
@@ -602,9 +599,9 @@ class AppController { // Define clase
 
         // Slide 9: Playground select preset
         const codePresetSelect = document.getElementById("codePresetSelect");
-        // Evalúa la condición (codePresetSelect) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (codePresetSelect).
         if (codePresetSelect) {
-            // Registra el manejador del evento "change" sobre codePresetSelect para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "change" en codePresetSelect para actualizar el estado y la vista ante la interacción.
             codePresetSelect.addEventListener("change", (e) => {
                 this.loadPlaygroundPreset(e.target.value);
             });
@@ -612,11 +609,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón restaurar preset
         const btnResetCode = document.getElementById("btnResetCode");
-        // Evalúa la condición (btnResetCode) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnResetCode).
         if (btnResetCode) {
-            // Registra el manejador del evento "click" sobre btnResetCode para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnResetCode para actualizar el estado y la vista ante la interacción.
             btnResetCode.addEventListener("click", () => {
-                // Asigna a currentPreset el resultado de codePresetSelect ? codePresetSelect.value : "pre… para su uso en 06. Objeto Date.
+                // Captura el valor actual ingresado en el control para procesarlo en currentPreset.
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-date-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -625,9 +622,9 @@ class AppController { // Define clase
 
         // Slide 9: Botón ejecutar código
         const btnRunEditorCode = document.getElementById("btnRunEditorCode");
-        // Evalúa la condición (btnRunEditorCode) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnRunEditorCode).
         if (btnRunEditorCode) {
-            // Registra el manejador del evento "click" sobre btnRunEditorCode para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnRunEditorCode para actualizar el estado y la vista ante la interacción.
             btnRunEditorCode.addEventListener("click", () => {
                 this.runPlaygroundCode();
             });
@@ -635,11 +632,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón limpiar consola
         const btnClearConsole = document.getElementById("btnClearConsole");
-        // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición (btnClearConsole && logsContainer) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnClearConsole && logsContainer).
         if (btnClearConsole && logsContainer) {
-            // Registra el manejador del evento "click" sobre btnClearConsole para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
@@ -647,9 +644,9 @@ class AppController { // Define clase
 
         // Slide 10: Botones "Cargar en Playground" de los retos
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en 06. Objeto Date.
+                // Prepara presetKey con el valor derivado de btn.getAttribute("data-load-preset").
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
@@ -659,15 +656,15 @@ class AppController { // Define clase
 
         // Slide 10: Botones "Ver Solución"
         document.querySelectorAll("[data-sol]").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a solId el resultado de btn.getAttribute("data-sol") para su uso en 06. Objeto Date.
+                // Prepara solId con el valor derivado de btn.getAttribute("data-sol").
                 const solId = btn.getAttribute("data-sol");
-                // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo solId en solBox para leer entradas o reflejar cambios en pantalla.
                 const solBox = document.getElementById(solId);
-                // Evalúa la condición (solBox) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (solBox).
                 if (solBox) {
-                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("active");).
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -676,9 +673,9 @@ class AppController { // Define clase
 
         // Slide 10: Reiniciar presentación
         const btnRestart = document.getElementById("btnRestartPresentation");
-        // Evalúa la condición (btnRestart) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnRestart).
         if (btnRestart) {
-            // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnRestart para actualizar el estado y la vista ante la interacción.
             btnRestart.addEventListener("click", () => {
                 this.goToSlide(1);
             });
@@ -686,11 +683,11 @@ class AppController { // Define clase
 
         // Slide 10: Copiar chuleta rápida en markdown
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat");
-        // Evalúa la condición (btnCopySummaryCheat) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCopySummaryCheat).
         if (btnCopySummaryCheat) {
-            // Registra el manejador del evento "click" sobre btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCopySummaryCheat para actualizar el estado y la vista ante la interacción.
             btnCopySummaryCheat.addEventListener("click", () => {
-                // Inicializa cheatText con el valor `# GUÍA MAESTRA: EL OBJETO DATE EN JAVASCRIPT (referencia inmutable) en 06. Objeto Date.
+                // Prepara cheatText con el valor derivado de `# GUÍA MAESTRA: EL OBJETO DATE EN JAVASCRIP….
                 const cheatText = `# GUÍA MAESTRA: EL OBJETO DATE EN JAVASCRIPT
 
 1. **Instanciación Obligatoria:**
@@ -723,16 +720,16 @@ class AppController { // Define clase
 
     // Ejecuta la simulación comparativa entre Trampas y Estándar Moderno en el Slide 4
     static runScenarioSimulation(scenarioKey) {
-        // Obtiene la referencia DOM (terminalTraps) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "terminalTraps" en terminalTraps para leer entradas o reflejar cambios en pantalla.
         const terminalTraps = document.getElementById("terminalTraps");
-        // Obtiene la referencia DOM (terminalModern) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "terminalModern" en terminalModern para leer entradas o reflejar cambios en pantalla.
         const terminalModern = document.getElementById("terminalModern");
-        // Obtiene la referencia DOM (feedbackText) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "dateFeedbackText" en feedbackText para leer entradas o reflejar cambios en pantalla.
         const feedbackText = document.getElementById("dateFeedbackText");
-        // Valida la ausencia o falsedad de terminalTraps || !terminalModern para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta terminalTraps || !terminalModern para evitar referencias nulas.
         if (!terminalTraps || !terminalModern) return;
 
-        // Comprueba la igualdad estricta (scenarioKey === "diaSemana") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (scenarioKey === "diaSemana").
         if (scenarioKey === "diaSemana") {
             terminalTraps.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; const dia = fecha.getDays();</div>
@@ -742,7 +739,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const diaSemana = fecha.getDay(); // En singular</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // Devuelve 0 (Domingo) a 6 (Sábado) ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>getD…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText) feedbackText.innerHTML = "<str).
             if (feedbackText) feedbackText.innerHTML = "<strong>getDays() vs. getDay():</strong> En apuntes suele escribirse con 's' al final por error, pero en JavaScript oficial es singular: <code>getDay()</code>.";
         } else if (scenarioKey === "anio") {
             terminalTraps.innerHTML = `
@@ -753,7 +750,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const anio = new Date("2026-10-29").getFullYear();</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // Devuelve: 2026 (Año completo de 4 dígitos) ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>getY…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText) feedbackText.innerHTML = "<str).
             if (feedbackText) feedbackText.innerHTML = "<strong>getYear() vs. getFullYear():</strong> <code>getYear()</code> está desaprobado por el Efecto Y2K; usa siempre <code>getFullYear()</code>.";
         } else if (scenarioKey === "mes") {
             terminalTraps.innerHTML = `
@@ -764,7 +761,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; // Ajustado para lectura humana (1 a 12):</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; fecha.getMonth() + 1; ➔ Devuelve 10 (Octubre) ✅</div>
             `;
-            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText).
             if (feedbackText) feedbackText.innerHTML = "<strong>Indexación del Mes:</strong> Como Enero es el mes <code>0</code>, recuerda sumar <code>+ 1</code> cuando armes cadenas numéricas como <code>DD/MM/YYYY</code>.";
         } else if (scenarioKey === "diaMes") {
             terminalTraps.innerHTML = `
@@ -775,89 +772,89 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; // Método correcto para el número del calendario (1-31):</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; fecha.getDate(); ➔ Devuelve 29 ✅</div>
             `;
-            // Evalúa la condición (feedbackText) feedbackText.innerHTML = "<strong>getD…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText) feedbackText.innerHTML = "<str).
             if (feedbackText) feedbackText.innerHTML = "<strong>getDate() vs. getDay():</strong> Usa <code>getDate()</code> para el número del mes (1-31) y <code>getDay()</code> para el día de la semana (0-6).";
         }
     }
 
     // Actualiza la visualización de la analogía del Reloj Astronómico en el Slide 8
     static updateClockView(clockState) {
-        // Obtiene la referencia DOM (titleRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockTitleRight" en titleRight para leer entradas o reflejar cambios en pantalla.
         const titleRight = document.getElementById("clockTitleRight");
-        // Obtiene la referencia DOM (subRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockSubRight" en subRight para leer entradas o reflejar cambios en pantalla.
         const subRight = document.getElementById("clockSubRight");
-        // Obtiene la referencia DOM (avatarRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockAvatarRight" en avatarRight para leer entradas o reflejar cambios en pantalla.
         const avatarRight = document.getElementById("clockAvatarRight");
-        // Obtiene la referencia DOM (itemsRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockItemsRight" en itemsRight para leer entradas o reflejar cambios en pantalla.
         const itemsRight = document.getElementById("clockItemsRight");
-        // Obtiene la referencia DOM (statusRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockStatusRight" en statusRight para leer entradas o reflejar cambios en pantalla.
         const statusRight = document.getElementById("clockStatusRight");
-        // Obtiene la referencia DOM (bannerText) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockBannerText" en bannerText para leer entradas o reflejar cambios en pantalla.
         const bannerText = document.getElementById("clockBannerText");
-        // Obtiene la referencia DOM (bannerIcon) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockBannerIcon" en bannerIcon para leer entradas o reflejar cambios en pantalla.
         const bannerIcon = document.getElementById("clockBannerIcon");
 
-        // Obtiene la referencia DOM (itemsLeft) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockItemsLeft" en itemsLeft para leer entradas o reflejar cambios en pantalla.
         const itemsLeft = document.getElementById("clockItemsLeft");
-        // Obtiene la referencia DOM (statusLeft) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "clockStatusLeft" en statusLeft para leer entradas o reflejar cambios en pantalla.
         const statusLeft = document.getElementById("clockStatusLeft");
 
-        // Comprueba la igualdad estricta (clockState === "snapshot") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (clockState === "snapshot").
         if (clockState === "snapshot") {
-            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Al hacer const foto = new Date(), tomas una foto del reloj</div>
                 <div class="ws-item">Las agujas dentro de esa variable quedan fijas en ese instante</div>
             `;
-            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusLeft) statusLeft.textContent = "Para saber la hora 5 segundos después, debes tomar una nueva foto";
 
-            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (avatarRight) avatarRight.textContent = "🕰️";
-            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "2. Mirar las Agujas en la Foto";
-            // Evalúa la condición (subRight) subRight.textContent = "getHours(), getMin…) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (subRight) subRight.textContent = "getHours(), getMinutes() y getSeconds()";
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Llamar a getHours() es observar dónde quedó la aguja de las horas</div>
                 <div class="ws-item highlight-item">Llamar a getMinutes() o getSeconds() lee el minutero y segundero</div>
             `;
-            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusRight) statusRight.textContent = "Lectura directa e instantánea sin alterar la fotografía original";
 
-            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "📸";
-            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
                 bannerText.innerHTML = "<strong>La Fotografía Instantánea:</strong> <code>new Date()</code> captura y congela las agujas del reloj en el milisegundo exacto en que fue invocado."; // Actualiza contenido en el DOM
             }
         } else {
-            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El reloj tiene dos rueditas mecánicas para Mes y Día de Semana</div>
                 <div class="ws-item">Ambas rueditas fueron fabricadas empezando desde el número 0</div>
             `;
-            // Evalúa la condición (statusLeft) statusLeft.textContent = "Posición 0 = E…) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusLeft) statusLeft.textContent = "Posición 0 = Enero (en meses) y Posición 0 = Domingo (en semana)";
 
-            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (avatarRight) avatarRight.textContent = "⚙️";
-            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "2. Rueditas Indexadas en Cero";
-            // Evalúa la condición (subRight) subRight.textContent = "getMonth() (0-11) …) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (subRight) subRight.textContent = "getMonth() (0-11) y getDay() (0-6)";
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">getMonth() lee la ruedita de meses (0 = Enero ... 11 = Diciembre)</div>
                 <div class="ws-item highlight-item">getDay() lee la ruedita semanal (0 = Domingo ... 6 = Sábado)</div>
             `;
-            // Evalúa la condición (statusRight) statusRight.textContent = "Mientras tan…) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusRight) statusRight.textContent = "Mientras tanto, la ventanilla getDate() sí cuenta del 1 al 31";
 
-            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "⚙️";
-            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Las Rueditas en Cero:</strong> Tanto <code>getMonth()</code> como <code>getDay()</code> arrancan en la posición <code>0</code>, encajando directo con los índices de un Array."; // Actualiza contenido en el DOM
             }

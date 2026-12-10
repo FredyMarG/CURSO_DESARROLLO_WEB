@@ -7,11 +7,8 @@ const AppState = {
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
 };
 
-// Indicador heredado de configuración visual (sin audio en la interfaz).
-// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 // --- MÓDULO DE TOAST NOTIFICATIONS (Alertas flotantes) ---
 // Muestra una notificación temporal en la esquina inferior con un mensaje y un icono
@@ -37,7 +34,7 @@ function showToast(message, icon = "✔") {
     clearTimeout(toast._timeout);
     // Programamos la desaparición automática tras 2.8 segundos (2800 ms)
     toast._timeout = setTimeout(() => {
-        // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
+        // Oculta la notificación emergente tras expirar su temporizador.
         toast.classList.remove("active");
     }, 2800);
 }
@@ -89,13 +86,13 @@ function initSlide2Demo() {
 
     // Añadimos la funcionalidad de copiar código al portapapeles en los botones correspondientes
     document.querySelectorAll(".btn-copy-code").forEach((btn) => {
-        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
         btn.addEventListener("click", () => {
-            // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en 04. Prototipos.
+            // Prepara targetId con el valor derivado de btn.getAttribute("data-target").
             const targetId = btn.getAttribute("data-target");
-            // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo targetId en codeEl para leer entradas o reflejar cambios en pantalla.
             const codeEl = document.getElementById(targetId);
-            // Evalúa la condición (codeEl) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (codeEl).
             if (codeEl) {
                 // Copiamos el texto al portapapeles del sistema
                 navigator.clipboard.writeText(codeEl.innerText).then(() => {
@@ -116,10 +113,10 @@ function initSlide3Demo() {
     // Obtenemos la caja de resultado
     const resultBox = document.getElementById("identityResult");
 
-    // Valida la ausencia o falsedad de btnCheck || !resultBox para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta btnCheck || !resultBox para evitar referencias nulas.
     if (!btnCheck || !resultBox) return;
 
-    // Registra el manejador del evento "click" sobre btnCheck para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnCheck para actualizar el estado y la vista ante la interacción.
     btnCheck.addEventListener("click", () => {
         // Función constructora Automovil
         function Automovil(marca) {
@@ -127,7 +124,7 @@ function initSlide3Demo() {
         }
         // Asignamos el método en Automovil.prototype
         Automovil.prototype.encender = function() {
-            // Retorna `Auto ${this.marca} listo` como salida de la función actual.
+            // Entrega `Auto ${this.marca} listo` al invocador.
             return `Auto ${this.marca} listo`;
         };
 
@@ -187,13 +184,13 @@ class PrototypeChainSimulator { // Define clase
     static bindEvents() {
         // Escuchador de clics para cada botón de propiedad a buscar
         this.propButtons.forEach((btn) => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
                 // Si la animación está en marcha, bloqueamos la interacción
                 if (this.isAnimating) return;
-                // Ejecuta la instrucción (this.propButtons.forEach((b) => b.classList.remove("acti…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 this.propButtons.forEach((b) => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 // Guardamos el nombre de la propiedad elegida
                 this.currentProp = btn.getAttribute("data-prop");
@@ -208,9 +205,9 @@ class PrototypeChainSimulator { // Define clase
 
         // Botón que arranca la búsqueda animada
         if (this.btnRun) {
-            // Registra el manejador del evento "click" sobre this.btnRun para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en this.btnRun para actualizar el estado y la vista ante la interacción.
             this.btnRun.addEventListener("click", () => {
-                // Evalúa la condición (this.isAnimating) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (this.isAnimating).
                 if (this.isAnimating) return;
                 this.runSimulation();
             });
@@ -220,17 +217,17 @@ class PrototypeChainSimulator { // Define clase
     // Limpia los estilos visuales de pasos anteriores
     static resetVisuals() {
         Object.values(this.nodes).forEach((n) => {
-            // Evalúa la condición (n) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (n).
             if (n) {
-                // Aplica classList.remove("current-step", "found-here", "not-found-here") sobre n para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (n.classList.remove("current-step", "found-he).
                 n.classList.remove("current-step", "found-here", "not-found-here");
             }
         });
         Object.values(this.links).forEach((l) => {
-            // Evalúa la condición (l) l.classList.remove("link-active") para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (l) l.classList.remove("link-active").
             if (l) l.classList.remove("link-active");
         });
-        // Ejecuta la instrucción (document.querySelectorAll(".prop-item").forEach((p) => p…) manteniendo el flujo del módulo.
+        // Desmarca todos los controles del grupo antes de activar el seleccionado.
         document.querySelectorAll(".prop-item").forEach((p) => p.classList.remove("prop-highlight"));
     }
 
@@ -239,17 +236,17 @@ class PrototypeChainSimulator { // Define clase
         this.isAnimating = true;
         this.btnRun.disabled = true;
         this.resetVisuals();
-        // Asigna a prop el resultado de this.currentProp para su uso en 04. Prototipos.
+        // Prepara prop con el valor derivado de this.currentProp.
         const prop = this.currentProp;
 
         // PASO 1: Inspeccionar Nodo Hijo (Instancia directa)
         await this.stepNode(1, "Buscando en la instancia propia <code>hijo</code>...");
-        // Comprueba la igualdad estricta (prop === "nombre") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (prop === "nombre").
         if (prop === "nombre") {
             // Si la propiedad es 'nombre', está directamente en hijo
             this.highlightFound(1, prop, `¡Encontrado en el Eslabón 1 (Instancia)! Valor propio: <strong>"Lucas"</strong>. No fue necesario subir en la cadena.`);
             this.finishSimulation(true);
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
         // Si no está, lo marcamos en rojo tenue y animamos el cable al nodo padre
@@ -259,12 +256,12 @@ class PrototypeChainSimulator { // Define clase
 
         // PASO 2: Inspeccionar Nodo Padre (Primer prototipo)
         await this.stepNode(2, `No está en <code>hijo</code>. Saltando a través de <code>[[Prototype]]</code> al taller de <code>padre</code>...`);
-        // Comprueba la igualdad estricta (prop === "profesion") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (prop === "profesion").
         if (prop === "profesion") {
             // Si la propiedad es 'profesion', se encuentra aquí
             this.highlightFound(2, prop, `¡Encontrado en el Eslabón 2 (padre)! Valor heredado: <strong>"Ingeniero"</strong>.`);
             this.finishSimulation(true);
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
         this.markNotFound(2);
@@ -273,12 +270,12 @@ class PrototypeChainSimulator { // Define clase
 
         // PASO 3: Inspeccionar Nodo Abuelo (Segundo prototipo en la cadena)
         await this.stepNode(3, `No está en <code>padre</code>. Subiendo otro eslabón al prototipo <code>abuelo</code>...`);
-        // Comprueba la igualdad estricta (prop === "apellido") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (prop === "apellido").
         if (prop === "apellido") {
             // Si es 'apellido', está en el abuelo
             this.highlightFound(3, prop, `¡Encontrado en el Eslabón 3 (abuelo)! Valor heredado: <strong>"Pérez"</strong>.`);
             this.finishSimulation(true);
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
         this.markNotFound(3);
@@ -287,12 +284,12 @@ class PrototypeChainSimulator { // Define clase
 
         // PASO 4: Inspeccionar Object.prototype (Raíz universal de todos los objetos)
         await this.stepNode(4, `No está en <code>abuelo</code>. Subiendo a la raíz universal de JavaScript: <code>Object.prototype</code>...`);
-        // Comprueba la igualdad estricta (prop === "toString") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (prop === "toString").
         if (prop === "toString") {
             // Si es 'toString', se encuentra en Object.prototype
             this.highlightFound(4, prop, `¡Encontrado en el Eslabón 4 (Object.prototype)! Método nativo heredado: <strong>f toString()</strong>.`);
             this.finishSimulation(true);
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
         this.markNotFound(4);
@@ -307,16 +304,16 @@ class PrototypeChainSimulator { // Define clase
 
     // Resalta un nodo como paso activo durante la búsqueda
     static stepNode(nodeNum, message) {
-        // Retorna new Promise((resolve) => { como salida de la función actual.
+        // Entrega new Promise((resolve) => { al invocador.
         return new Promise((resolve) => {
-            // Asigna a node el resultado de this.nodes[nodeNum] para su uso en 04. Prototipos.
+            // Prepara node con el valor derivado de this.nodes[nodeNum].
             const node = this.nodes[nodeNum];
-            // Evalúa la condición (node) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (node).
             if (node) {
-                // Aplica classList.add("current-step") sobre node para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (node.classList.add("current-step");).
                 node.classList.add("current-step");
             }
-            // Evalúa la condición (this.feedback) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.feedback).
             if (this.feedback) {
                 this.feedback.innerHTML = message; // Actualiza contenido en el DOM
             }
@@ -326,13 +323,13 @@ class PrototypeChainSimulator { // Define clase
 
     // Activa la animación del pulso de luz en el cable conector
     static stepLink(linkKey) {
-        // Retorna new Promise((resolve) => { como salida de la función actual.
+        // Entrega new Promise((resolve) => { al invocador.
         return new Promise((resolve) => {
-            // Asigna a link el resultado de this.links[linkKey] para su uso en 04. Prototipos.
+            // Prepara link con el valor derivado de this.links[linkKey].
             const link = this.links[linkKey];
-            // Evalúa la condición (link) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (link).
             if (link) {
-                // Aplica classList.add("link-active") sobre link para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (link.classList.add("link-active");).
                 link.classList.add("link-active");
             }
             // Duración del viaje de la luz por el cable
@@ -342,33 +339,33 @@ class PrototypeChainSimulator { // Define clase
 
     // Marca un nodo como no poseedor de la propiedad buscada
     static markNotFound(nodeNum) {
-        // Asigna a node el resultado de this.nodes[nodeNum] para su uso en 04. Prototipos.
+        // Prepara node con el valor derivado de this.nodes[nodeNum].
         const node = this.nodes[nodeNum];
-        // Evalúa la condición (node) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (node).
         if (node) {
-            // Aplica classList.remove("current-step") sobre node para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (node.classList.remove("current-step");).
             node.classList.remove("current-step");
-            // Aplica classList.add("not-found-here") sobre node para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (node.classList.add("not-found-here");).
             node.classList.add("not-found-here");
         }
     }
 
     // Resalta el nodo ganador con borde verde y resplandor
     static highlightFound(nodeNum, prop, message) {
-        // Asigna a node el resultado de this.nodes[nodeNum] para su uso en 04. Prototipos.
+        // Prepara node con el valor derivado de this.nodes[nodeNum].
         const node = this.nodes[nodeNum];
-        // Evalúa la condición (node) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (node).
         if (node) {
-            // Aplica classList.remove("current-step") sobre node para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (node.classList.remove("current-step");).
             node.classList.remove("current-step");
-            // Aplica classList.add("found-here") sobre node para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (node.classList.add("found-here");).
             node.classList.add("found-here");
             // Ilumina la propiedad exacta dentro del nodo
             const propItem = node.querySelector(`[data-has="${prop}"]`);
-            // Evalúa la condición (propItem) propItem.classList.add("prop-highlight") para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (propItem) propItem.classList.add("prop-highl).
             if (propItem) propItem.classList.add("prop-highlight");
         }
-        // Evalúa la condición (this.feedback) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.feedback).
         if (this.feedback) {
             this.feedback.innerHTML = `🎉 ${message}`; // Actualiza contenido en el DOM
         }
@@ -376,16 +373,16 @@ class PrototypeChainSimulator { // Define clase
 
     // Resalta el estado null cuando no se encontró en ninguna parte
     static highlightNull(message) {
-        // Asigna a node el resultado de this.nodes[5] para su uso en 04. Prototipos.
+        // Prepara node con el valor derivado de this.nodes[5].
         const node = this.nodes[5];
-        // Evalúa la condición (node) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (node).
         if (node) {
-            // Aplica classList.remove("current-step") sobre node para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (node.classList.remove("current-step");).
             node.classList.remove("current-step");
-            // Aplica classList.add("found-here") sobre node para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (node.classList.add("found-here");).
             node.classList.add("found-here");
         }
-        // Evalúa la condición (this.feedback) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.feedback).
         if (this.feedback) {
             this.feedback.innerHTML = `⚠️ ${message}`; // Actualiza contenido en el DOM
         }
@@ -394,7 +391,7 @@ class PrototypeChainSimulator { // Define clase
     // Restablece los controles al concluir la simulación
     static finishSimulation() {
         this.isAnimating = false;
-        // Evalúa la condición (this.btnRun) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.btnRun).
         if (this.btnRun) this.btnRun.disabled = false;
     }
 }
@@ -403,34 +400,34 @@ class PrototypeChainSimulator { // Define clase
 function initSlide5Characteristics() {
     // Selector de pestañas y paneles de las 6 características
     const tabs = document.querySelectorAll(".char-tab-btn");
-    // Obtiene la referencia DOM (views) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo ".char-detail-view" en views para leer entradas o reflejar cambios en pantalla.
     const views = document.querySelectorAll(".char-detail-view");
 
     tabs.forEach((tab) => {
-        // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
         tab.addEventListener("click", () => {
-            // Asigna a charId el resultado de tab.getAttribute("data-char") para su uso en 04. Prototipos.
+            // Prepara charId con el valor derivado de tab.getAttribute("data-char").
             const charId = tab.getAttribute("data-char");
 
             // Ocultamos las demás pestañas y vistas
             tabs.forEach((t) => t.classList.remove("active"));
-            // Ejecuta la instrucción (views.forEach((v) => v.classList.remove("active"));) manteniendo el flujo del módulo.
+            // Limpia la selección visual previa antes de resaltar el elemento activo.
             views.forEach((v) => v.classList.remove("active"));
 
             // Activamos la pestaña clicada
             tab.classList.add("active");
             // Mostramos el panel de detalle correspondiente
             const targetView = document.getElementById(`char-view-${charId}`);
-            // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
+            // Marca visualmente este control como activo tras la selección.
             if (targetView) targetView.classList.add("active");
         });
     });
 
     // 4.1 Mutabilidad en caliente del prototipo
     const btnMutate = document.getElementById("btnMutateProto");
-    // Obtiene la referencia DOM (mutResult) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "mutationResult" en mutResult para leer entradas o reflejar cambios en pantalla.
     const mutResult = document.getElementById("mutationResult");
-    // Evalúa la condición (btnMutate && mutResult) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (btnMutate && mutResult).
     if (btnMutate && mutResult) {
         // Constructor Robot
         function Robot(nombre) {
@@ -439,11 +436,11 @@ function initSlide5Characteristics() {
         // Creamos la instancia ANTES de agregar el método
         const bot1 = new Robot("R2-D2");
 
-        // Registra el manejador del evento "click" sobre btnMutate para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnMutate para actualizar el estado y la vista ante la interacción.
         btnMutate.addEventListener("click", () => {
             // Modificamos el prototipo en tiempo de ejecución (en caliente)
             Robot.prototype.saludar = function() {
-                // Retorna `Beep boop! Soy ${this.nombre} y ahora hablo gracias… como salida de la función actual.
+                // Entrega `Beep boop! Soy ${this.nombre} y ahora hablo al invocador.
                 return `Beep boop! Soy ${this.nombre} y ahora hablo gracias a la mutabilidad del prototipo.`;
             };
             // bot1 puede invocar inmediatamente el nuevo método sin haber sido reiniciado
@@ -458,11 +455,11 @@ function initSlide5Characteristics() {
 
     // 4.2 Es en sí mismo un objeto
     const btnInspect = document.getElementById("btnInspectProtoObject");
-    // Obtiene la referencia DOM (inspectOutput) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "inspectProtoObjectOutput" en inspectOutput para leer entradas o reflejar cambios en pantalla.
     const inspectOutput = document.getElementById("inspectProtoObjectOutput");
-    // Evalúa la condición (btnInspect && inspectOutput) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (btnInspect && inspectOutput).
     if (btnInspect && inspectOutput) {
-        // Registra el manejador del evento "click" sobre btnInspect para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnInspect para actualizar el estado y la vista ante la interacción.
         btnInspect.addEventListener("click", () => {
             // Función Persona (sin parámetros): encapsula esta lógica de 04. Prototipos.
             function Persona() {}
@@ -484,16 +481,16 @@ function initSlide5Characteristics() {
 
     // 4.3 Existencia en memoria RAM y calculadora de ahorro
     const slider = document.getElementById("instanceCountSlider");
-    // Obtiene la referencia DOM (sliderVal) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "instanceCountVal" en sliderVal para leer entradas o reflejar cambios en pantalla.
     const sliderVal = document.getElementById("instanceCountVal");
-    // Obtiene la referencia DOM (badFill) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "badMemFill" en badFill para leer entradas o reflejar cambios en pantalla.
     const badFill = document.getElementById("badMemFill");
-    // Obtiene la referencia DOM (badText) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "badMemText" en badText para leer entradas o reflejar cambios en pantalla.
     const badText = document.getElementById("badMemText");
 
-    // Evalúa la condición (slider && sliderVal && badFill && badText) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (slider && sliderVal && badFill && badText).
     if (slider && sliderVal && badFill && badText) {
-        // Registra el manejador del evento "input" sobre slider para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "input" en slider para actualizar el estado y la vista ante la interacción.
         slider.addEventListener("input", (e) => {
             // Leemos el valor del control deslizante (100 a 10,000)
             const count = parseInt(e.target.value, 10);
@@ -511,19 +508,19 @@ function initSlide5Characteristics() {
 
     // 4.4 Modificado y llamado directamente sin instanciar
     const btnCallDirect = document.getElementById("btnTestDirectCall");
-    // Obtiene la referencia DOM (directResult) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "directCallResult" en directResult para leer entradas o reflejar cambios en pantalla.
     const directResult = document.getElementById("directCallResult");
-    // Evalúa la condición (btnCallDirect && directResult) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (btnCallDirect && directResult).
     if (btnCallDirect && directResult) {
         // Objeto prototipo con método sumar
         const PrototipoCalculadora = {
             sumar: function(a, b) {
-                // Retorna a + b como salida de la función actual.
+                // Entrega a + b al invocador.
                 return a + b;
             }
         };
 
-        // Registra el manejador del evento "click" sobre btnCallDirect para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnCallDirect para actualizar el estado y la vista ante la interacción.
         btnCallDirect.addEventListener("click", () => {
             // Invocación directa del método en el prototipo
             const res = PrototipoCalculadora.sumar(12, 8);
@@ -536,15 +533,15 @@ function initSlide5Characteristics() {
 
     // 4.6 Hereda valores y métodos con contexto 'this' dinámico
     const btnThis = document.getElementById("btnTestThisContext");
-    // Obtiene la referencia DOM (thisResult) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "thisContextResult" en thisResult para leer entradas o reflejar cambios en pantalla.
     const thisResult = document.getElementById("thisContextResult");
-    // Evalúa la condición (btnThis && thisResult) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (btnThis && thisResult).
     if (btnThis && thisResult) {
         // Prototipo con propiedad moneda y método que usa 'this'
         const PrototipoCuenta = {
             moneda: "USD",
             mostrarSaldo: function() {
-                // Retorna `Saldo actual de ${this.titular}: $${this.saldo} ${t… como salida de la función actual.
+                // Entrega `Saldo actual de ${this.titular}: $${this.sa al invocador.
                 return `Saldo actual de ${this.titular}: $${this.saldo} ${this.moneda}`;
             }
         };
@@ -553,7 +550,7 @@ function initSlide5Characteristics() {
         cuentaAhorros.titular = "Ana Gómez";
         cuentaAhorros.saldo = 3450;
 
-        // Registra el manejador del evento "click" sobre btnThis para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnThis para actualizar el estado y la vista ante la interacción.
         btnThis.addEventListener("click", () => {
             // El método se ejecuta en el prototipo pero 'this' apunta a cuentaAhorros
             const res = cuentaAhorros.mostrarSaldo();
@@ -594,13 +591,13 @@ class ToolboxSimulator { // Define clase
 
     static bindEvents() {
         this.toolButtons.forEach((btn) => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (this.toolButtons.forEach((b) => b.classList.remove("acti…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 this.toolButtons.forEach((b) => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
-                // Asigna a tool el resultado de btn.getAttribute("data-tool") para su uso en 04. Prototipos.
+                // Prepara tool con el valor derivado de btn.getAttribute("data-tool").
                 const tool = btn.getAttribute("data-tool");
                 this.selectTool(tool);
             });
@@ -611,15 +608,15 @@ class ToolboxSimulator { // Define clase
     static selectTool(toolName) {
         // Reiniciamos clases de búsqueda
         Object.values(this.workshops).forEach((ws) => {
-            // Evalúa la condición (ws) ws.classList.remove("ws-active-search", "ws-foun…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (ws) ws.classList.remove("ws-active-search", ).
             if (ws) ws.classList.remove("ws-active-search", "ws-found");
         });
-        // Ejecuta la instrucción (document.querySelectorAll(".ws-item").forEach((it) => it…) manteniendo el flujo del módulo.
+        // Desmarca todos los controles del grupo antes de activar el seleccionado.
         document.querySelectorAll(".ws-item").forEach((it) => it.classList.remove("highlight-item"));
 
         // Caso 1: Destornillador (Vive en tu propio bolsillo / Propiedad Propia)
         if (toolName === "destornillador") {
-            // Aplica classList.add("ws-found") sobre this.workshops.you para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (this.workshops.you.classList.add("ws-found")).
             this.workshops.you.classList.add("ws-found");
             this.highlightToolItem("destornillador");
             this.statuses.you.textContent = "✔ ¡La tienes en tu propio bolsillo!"; // Actualiza contenido en el DOM
@@ -630,7 +627,7 @@ class ToolboxSimulator { // Define clase
         } else if (toolName === "martillo") {
             // Caso 2: Martillo (No lo tienes tú, lo tiene tu Padre en su taller / Prototipo 1)
             this.workshops.you.classList.add("ws-active-search");
-            // Aplica classList.add("ws-found") sobre this.workshops.father para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (this.workshops.father.classList.add("ws-foun).
             this.workshops.father.classList.add("ws-found");
             this.highlightToolItem("martillo");
 
@@ -642,9 +639,9 @@ class ToolboxSimulator { // Define clase
         } else if (toolName === "sierra") {
             // Caso 3: Sierra eléctrica (Ni tú ni tu padre la tienen; tu Abuelo la tiene / Prototipo 2)
             this.workshops.you.classList.add("ws-active-search");
-            // Aplica classList.add("ws-active-search") sobre this.workshops.father para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (this.workshops.father.classList.add("ws-acti).
             this.workshops.father.classList.add("ws-active-search");
-            // Aplica classList.add("ws-found") sobre this.workshops.grandpa para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (this.workshops.grandpa.classList.add("ws-fou).
             this.workshops.grandpa.classList.add("ws-found");
             this.highlightToolItem("sierra");
 
@@ -656,9 +653,9 @@ class ToolboxSimulator { // Define clase
         } else {
             // Caso 4: Herramienta inexistente (Cúter Láser) -> Recorre toda la familia y llega a null
             this.workshops.you.classList.add("ws-active-search");
-            // Aplica classList.add("ws-active-search") sobre this.workshops.father para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (this.workshops.father.classList.add("ws-acti).
             this.workshops.father.classList.add("ws-active-search");
-            // Aplica classList.add("ws-active-search") sobre this.workshops.grandpa para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (this.workshops.grandpa.classList.add("ws-act).
             this.workshops.grandpa.classList.add("ws-active-search");
 
             this.statuses.you.textContent = "❌ No existe"; // Actualiza contenido en el DOM
@@ -671,32 +668,32 @@ class ToolboxSimulator { // Define clase
 
     // Resalta el elemento de herramienta visual en el taller
     static highlightToolItem(tool) {
-        // Obtiene la referencia DOM (item) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo `[data-has-item="${tool}"]` en item para leer entradas o reflejar cambios en pantalla.
         const item = document.querySelector(`[data-has-item="${tool}"]`);
-        // Evalúa la condición (item) item.classList.add("highlight-item") para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (item) item.classList.add("highlight-item").
         if (item) item.classList.add("highlight-item");
     }
 
-    // Actualiza el texto del banner informativo
+    // Ejecuta esta operación dentro del flujo interactivo (static setBanner(text, icon) {).
     static setBanner(text, icon) {
-        // Evalúa la condición (this.bannerText) para decidir la rama de ejecución.
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         if (this.bannerText) this.bannerText.textContent = text;
-        // Evalúa la condición (this.bannerIcon) para decidir la rama de ejecución.
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         if (this.bannerIcon) this.bannerIcon.textContent = icon;
     }
 }
 
 // --- MÓDULO 6: SIMULADOR DE ERROR CON ARRAYS COMPARTIDOS (SLIDE 7) ---
 function initSlide7Bugs() {
-    // Obtiene la referencia DOM (btnBug) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "btnTriggerBugDemo" en btnBug para leer entradas o reflejar cambios en pantalla.
     const btnBug = document.getElementById("btnTriggerBugDemo");
-    // Obtiene la referencia DOM (output) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "bugSimOutput" en output para leer entradas o reflejar cambios en pantalla.
     const output = document.getElementById("bugSimOutput");
 
-    // Valida la ausencia o falsedad de btnBug || !output para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta btnBug || !output para evitar referencias nulas.
     if (!btnBug || !output) return;
 
-    // Registra el manejador del evento "click" sobre btnBug para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnBug para actualizar el estado y la vista ante la interacción.
     btnBug.addEventListener("click", () => {
         // Constante PrototipoUsuario: construye el objeto de configuración o estado para 04. Prototipos.
         const PrototipoUsuario = {
@@ -705,7 +702,7 @@ function initSlide7Bugs() {
 
         // Creamos dos instancias
         const user1 = Object.create(PrototipoUsuario);
-        // Asigna a user2 el resultado de Object.create(PrototipoUsuario) para su uso en 04. Prototipos.
+        // Prepara user2 con el valor derivado de Object.create(PrototipoUsuario).
         const user2 = Object.create(PrototipoUsuario);
 
         // user1 añade a su amigo 'Ana' al array
@@ -857,27 +854,27 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
     }
 
     static bindEvents() {
-        // Evalúa la condición (this.btnRun) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.btnRun).
         if (this.btnRun) {
-            // Registra el manejador del evento "click" sobre this.btnRun para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en this.btnRun para actualizar el estado y la vista ante la interacción.
             this.btnRun.addEventListener("click", () => this.runCode());
         }
-        // Evalúa la condición (this.btnClear) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.btnClear).
         if (this.btnClear) {
-            // Registra el manejador del evento "click" sobre this.btnClear para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en this.btnClear para actualizar el estado y la vista ante la interacción.
             this.btnClear.addEventListener("click", () => this.clearConsole());
         }
-        // Evalúa la condición (this.btnReset) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.btnReset).
         if (this.btnReset) {
-            // Registra el manejador del evento "click" sobre this.btnReset para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en this.btnReset para actualizar el estado y la vista ante la interacción.
             this.btnReset.addEventListener("click", () => {
                 this.loadPreset(this.presetSelect.value);
                 showToast("Código restaurado", "↺");
             });
         }
-        // Evalúa la condición (this.presetSelect) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.presetSelect).
         if (this.presetSelect) {
-            // Registra el manejador del evento "change" sobre this.presetSelect para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "change" en this.presetSelect para actualizar el estado y la vista ante la interacción.
             this.presetSelect.addEventListener("change", (e) => {
                 this.loadPreset(e.target.value);
             });
@@ -886,10 +883,10 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Carga un snippet de código en el textarea del editor
     static loadPreset(key) {
-        // Evalúa la condición (this.editor && this.presets[key]) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.editor && this.presets[key]).
         if (this.editor && this.presets[key]) {
             this.editor.value = this.presets[key];
-            // Evalúa la condición (this.presetSelect && this.presets[key] && !key.start…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.presetSelect && this.presets[key] && !k).
             if (this.presetSelect && this.presets[key] && !key.startsWith("preset-ex")) {
                 this.presetSelect.value = key;
             }
@@ -898,7 +895,7 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Limpia las líneas impresas en la consola virtual
     static clearConsole() {
-        // Evalúa la condición (this.consoleContainer) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (this.consoleContainer).
         if (this.consoleContainer) {
             this.consoleContainer.innerHTML = `
                 <div class="log-line info-line">
@@ -910,14 +907,14 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Inserta una línea de mensaje con timestamp y clase de color en la consola
     static appendLog(message, type = "normal") {
-        // Valida la ausencia o falsedad de this.consoleContainer para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta this.consoleContainer para evitar referencias nulas.
         if (!this.consoleContainer) return;
-        // Instancia Date en la constante now para gestionar su ciclo de vida o datos.
+        // Obtiene la marca temporal actual en now para formatear o medir el instante.
         const now = new Date();
-        // Normaliza el texto en timeStr mediante now.toTimeString().split(" ")[0].
+        // Prepara timeStr con el valor derivado de now.toTimeString().split(" ")[0].
         const timeStr = now.toTimeString().split(" ")[0];
 
-        // Crea dinámicamente un elemento DOM en line para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const line = document.createElement("div");
         line.className = `log-line log-${type}`;
         line.innerHTML = `<span class="log-time">[${timeStr}]</span> ${message}`; // Actualiza contenido en el DOM
@@ -928,9 +925,9 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Ejecuta el código JavaScript escrito por el usuario de forma segura en un sandbox
     static runCode() {
-        // Valida la ausencia o falsedad de this.editor para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta this.editor para evitar referencias nulas.
         if (!this.editor) return;
-        // Asigna a userCode el resultado de this.editor.value para su uso en 04. Prototipos.
+        // Captura el valor actual ingresado en el control para procesarlo en userCode.
         const userCode = this.editor.value;
         this.appendLog("--- Ejecutando snippet ---", "info");
 
@@ -943,24 +940,24 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
                 log: (...args) => {
                     // Constante formatted: almacena la función flecha que procesa esta acción en 04. Prototipos.
                     const formatted = args.map((arg) => {
-                        // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
+                        // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
                         if (typeof arg === "object" && arg !== null) {
                             try { // Inicia bloque protegido contra errores
-                                // Retorna JSON.stringify(arg, (k, v) => typeof v === "function… como salida de la función actual.
+                                // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
                                 return JSON.stringify(arg, (k, v) => typeof v === "function" ? "[Function]" : v);
                             } catch (e) {
-                                // Retorna String(arg) como salida de la función actual.
+                                // Entrega String(arg) al invocador.
                                 return String(arg);
                             }
                         }
-                        // Retorna String(arg) como salida de la función actual.
+                        // Entrega String(arg) al invocador.
                         return String(arg);
                     }).join(" ");
                     logsCaptured.push(formatted);
                     this.appendLog(formatted, "normal");
                 },
                 error: (...args) => {
-                    // Asigna a formatted el resultado de args.join(" ") para su uso en 04. Prototipos.
+                    // Prepara formatted con el valor derivado de args.join(" ").
                     const formatted = args.join(" ");
                     this.appendLog(formatted, "error");
                 }
@@ -982,17 +979,17 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 function initSlide9Exercises() {
     // Botones para alternar visibilidad de las soluciones
     document.querySelectorAll(".btn-ex-solution").forEach((btn) => {
-        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
         btn.addEventListener("click", () => {
-            // Asigna a targetId el resultado de btn.getAttribute("data-sol") para su uso en 04. Prototipos.
+            // Prepara targetId con el valor derivado de btn.getAttribute("data-sol").
             const targetId = btn.getAttribute("data-sol");
-            // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo targetId en solBox para leer entradas o reflejar cambios en pantalla.
             const solBox = document.getElementById(targetId);
-            // Evalúa la condición (solBox) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (solBox).
             if (solBox) {
-                // Asigna a isVisible el resultado de solBox.classList.contains("visible") para su uso en 04. Prototipos.
+                // Prepara isVisible con el valor derivado de solBox.classList.contains("visible").
                 const isVisible = solBox.classList.contains("visible");
-                // Aplica classList.toggle("visible") sobre solBox para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("visible");).
                 solBox.classList.toggle("visible");
                 btn.textContent = isVisible ? "Ver Solución Paso a Paso" : "Ocultar Solución"; // Actualiza contenido en el DOM
             }
@@ -1001,9 +998,9 @@ function initSlide9Exercises() {
 
     // Botones para cargar el reto directamente en el playground interactivo
     document.querySelectorAll("[data-load-preset]").forEach((btn) => {
-        // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
         btn.addEventListener("click", () => {
-            // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en 04. Prototipos.
+            // Prepara presetKey con el valor derivado de btn.getAttribute("data-load-preset").
             const presetKey = btn.getAttribute("data-load-preset");
             PlaygroundManager.loadPreset(presetKey);
             // Saltamos a la diapositiva 8 (Playground)
@@ -1015,9 +1012,9 @@ function initSlide9Exercises() {
 
 // --- MÓDULO 9: CHULETA RÁPIDA (SLIDE 10) ---
 function initSlide10Summary() {
-    // Obtiene la referencia DOM (btnCopyCheat) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "btnCopySummaryCheat" en btnCopyCheat para leer entradas o reflejar cambios en pantalla.
     const btnCopyCheat = document.getElementById("btnCopySummaryCheat");
-    // Valida la ausencia o falsedad de btnCopyCheat para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta btnCopyCheat para evitar referencias nulas.
     if (!btnCopyCheat) return;
 
     // Resumen estructurado en formato Markdown para estudio del alumno
@@ -1038,7 +1035,7 @@ Si busca una propiedad y no existe, devuelve \`undefined\`.
 ## 4. Regla de Oro de Memoria
 Define los atributos únicos en el constructor y **todos los métodos en el prototipo** (\`Clase.prototype.metodo = ...\`) para que solo existan una sola vez en la memoria RAM.`;
 
-    // Registra el manejador del evento "click" sobre btnCopyCheat para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnCopyCheat para actualizar el estado y la vista ante la interacción.
     btnCopyCheat.addEventListener("click", () => {
         // Copiamos el texto al portapapeles
         navigator.clipboard.writeText(cheatSheetMarkdown).then(() => {

@@ -22,7 +22,6 @@
         totalSlides: 12,
         // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de IndexedDB
@@ -43,7 +42,6 @@
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR WEB AUDIO API
        ========================================================================== */
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. NAVEGACIÓN Y CONTROLADOR DE DIAPOSITIVAS
@@ -69,7 +67,7 @@
             // Validamos que el navegador soporte IndexedDB
             if (!('indexedDB' in window)) {
                 this.log('❌ IndexedDB no es compatible con este navegador.');
-                // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+                // Sale de la función sin ejecutar acciones adicionales.
                 return;
             }
 
@@ -78,11 +76,11 @@
 
             // Evento upgradeneeded para crear almacén
             request.addEventListener('upgradeneeded', (e) => {
-                // Asigna a db el resultado de e.target.result para su uso en 18. IndexedDB.
+                // Prepara db con el valor derivado de e.target.result.
                 const db = e.target.result;
                 this.log("🛠️ Evento 'upgradeneeded': Inicializando Object Store 'usuarios'...");
 
-                // Valida la ausencia o falsedad de db.objectStoreNames.contains(AppState.idbLab para cortar el flujo de forma segura.
+                // Corta la ejecución temprana si falta db.objectStoreNames.contains(AppState.i para evitar referencias nulas.
                 if (!db.objectStoreNames.contains(AppState.idbLab.storeName)) {
                     // Creamos con clave autoincremental
                     db.createObjectStore(AppState.idbLab.storeName, { autoIncrement: true });
@@ -106,17 +104,17 @@
 
         // Escribe una línea en el terminal visual del laboratorio
         log(mensaje) {
-            // Obtiene la referencia DOM (terminal) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbLogTerminal' en terminal para leer entradas o reflejar cambios en pantalla.
             const terminal = document.getElementById('idbLogTerminal');
-            // Valida la ausencia o falsedad de terminal para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta terminal para evitar referencias nulas.
             if (!terminal) return;
 
-            // Instancia Date en la constante ahora para gestionar su ciclo de vida o datos.
+            // Obtiene la marca temporal actual en ahora para formatear o medir el instante.
             const ahora = new Date();
-            // Normaliza el texto en tiempo mediante ahora.toTimeString().split(' ')[0].
+            // Prepara tiempo con el valor derivado de ahora.toTimeString().split(' ')[0].
             const tiempo = ahora.toTimeString().split(' ')[0];
 
-            // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
             const linea = document.createElement('div');
             linea.className = 'idb-log-line';
             linea.innerHTML = `<span class="idb-log-time">[${tiempo}]</span> ${mensaje}`; // Actualiza contenido en el DOM
@@ -127,20 +125,20 @@
 
         // Si la base está vacía, inserta 2 registros de muestra
         inicializarRegistrosSiVacia() {
-            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
+            // Prepara db con el valor derivado de AppState.idbLab.dbInstance.
             const db = AppState.idbLab.dbInstance;
-            // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta db para evitar referencias nulas.
             if (!db) return;
 
-            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'reado… para su uso en 18. IndexedDB.
+            // Prepara tx con el valor derivado de db.transaction(AppState.idbLab.storeName, 'r….
             const tx = db.transaction(AppState.idbLab.storeName, 'readonly');
-            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
+            // Prepara store con el valor derivado de tx.objectStore(AppState.idbLab.storeName).
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Asigna a countReq el resultado de store.count() para su uso en 18. IndexedDB.
+            // Prepara countReq con el valor derivado de store.count().
             const countReq = store.count();
 
             countReq.onsuccess = () => {
-                // Comprueba la igualdad estricta (countReq.result === 0) evitando coerciones implícitas.
+                // Compara valor y tipo sin coerción implícita (countReq.result === 0).
                 if (countReq.result === 0) {
                     this.log('ℹ️ Base vacía: insertando registros de ejemplo...');
                     this.insertarRegistroDirecto({ nombre: 'Fredy Developer', rol: 'Tech Lead', nivel: 'Master' }, () => {
@@ -156,65 +154,65 @@
 
         // Inserción directa de registro
         insertarRegistroDirecto(objeto, callback) {
-            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
+            // Prepara db con el valor derivado de AppState.idbLab.dbInstance.
             const db = AppState.idbLab.dbInstance;
-            // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta db para evitar referencias nulas.
             if (!db) return;
 
-            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'readw… para su uso en 18. IndexedDB.
+            // Prepara tx con el valor derivado de db.transaction(AppState.idbLab.storeName, 'r….
             const tx = db.transaction(AppState.idbLab.storeName, 'readwrite');
-            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
+            // Prepara store con el valor derivado de tx.objectStore(AppState.idbLab.storeName).
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Asigna a req el resultado de store.add(objeto) para su uso en 18. IndexedDB.
+            // Prepara req con el valor derivado de store.add(objeto).
             const req = store.add(objeto);
 
             req.onsuccess = () => {
-                // Evalúa la condición (callback) callback(req.result) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (callback) callback(req.result).
                 if (callback) callback(req.result);
             };
         },
 
         // Refresca la tabla del DOM leyendo con cursor
         refrescarTabla() {
-            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
+            // Prepara db con el valor derivado de AppState.idbLab.dbInstance.
             const db = AppState.idbLab.dbInstance;
-            // Obtiene la referencia DOM (tbody) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbTableBody' en tbody para leer entradas o reflejar cambios en pantalla.
             const tbody = document.getElementById('idbTableBody');
-            // Obtiene la referencia DOM (badgeCount) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbRecordCount' en badgeCount para leer entradas o reflejar cambios en pantalla.
             const badgeCount = document.getElementById('idbRecordCount');
-            // Valida la ausencia o falsedad de db || !tbody para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta db || !tbody para evitar referencias nulas.
             if (!db || !tbody) return;
 
             tbody.innerHTML = ''; // Actualiza contenido en el DOM
             // Constante lista: inicializa el arreglo de elementos ([]).
             const lista = [];
 
-            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'reado… para su uso en 18. IndexedDB.
+            // Prepara tx con el valor derivado de db.transaction(AppState.idbLab.storeName, 'r….
             const tx = db.transaction(AppState.idbLab.storeName, 'readonly');
-            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
+            // Prepara store con el valor derivado de tx.objectStore(AppState.idbLab.storeName).
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Asigna a cursorReq el resultado de store.openCursor() para su uso en 18. IndexedDB.
+            // Prepara cursorReq con el valor derivado de store.openCursor().
             const cursorReq = store.openCursor();
 
-            // Registra el manejador del evento "success" sobre cursorReq para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "success" en cursorReq para actualizar el estado y la vista ante la interacción.
             cursorReq.addEventListener('success', (e) => {
-                // Asigna a cursor el resultado de e.target.result para su uso en 18. IndexedDB.
+                // Prepara cursor con el valor derivado de e.target.result.
                 const cursor = e.target.result;
-                // Evalúa la condición (cursor) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (cursor).
                 if (cursor) {
                     lista.push({ key: cursor.key, val: cursor.value });
                     cursor.continue();
                 } else {
                     AppState.idbLab.registros = lista;
-                    // Evalúa la condición (badgeCount) para decidir la rama de ejecución.
+                    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                     if (badgeCount) badgeCount.textContent = `${lista.length} registros`;
 
-                    // Comprueba la igualdad estricta (lista.length === 0) evitando coerciones implícitas.
+                    // Compara valor y tipo sin coerción implícita (lista.length === 0).
                     if (lista.length === 0) {
                         tbody.innerHTML = `<tr><td colspan="5" class="idb-table-empty">El almacén 'usuarios' está vacío. Utiliza el formulario superior para agregar registros.</td></tr>`; // Actualiza contenido en el DOM
                     } else {
                         lista.forEach(item => {
-                            // Crea dinámicamente un elemento DOM en tr para insertarlo sin inyectar HTML inseguro.
+                            // Construye un nodo <tr> en memoria para renderizar el resultado sin usar innerHTML.
                             const tr = document.createElement('tr');
                             tr.innerHTML = `
                                 <td><span class="idb-badge-pk">#${item.key}</span></td>
@@ -232,9 +230,9 @@
 
                         // Eventos para botones de borrado individual
                         tbody.querySelectorAll('[data-del]').forEach(btn => {
-                            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+                            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
                             btn.addEventListener('click', () => {
-                                // Asigna a k el resultado de parseInt(btn.getAttribute('data-del'), 10) para su uso en 18. IndexedDB.
+                                // Prepara k con el valor derivado de parseInt(btn.getAttribute('data-del'), 10).
                                 const k = parseInt(btn.getAttribute('data-del'), 10);
                                 this.eliminarRegistro(k);
                             });
@@ -246,16 +244,16 @@
 
         // Elimina un registro por clave
         eliminarRegistro(key) {
-            // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
+            // Prepara db con el valor derivado de AppState.idbLab.dbInstance.
             const db = AppState.idbLab.dbInstance;
-            // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
+            // Corta la ejecución temprana si falta db para evitar referencias nulas.
             if (!db) return;
 
-            // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'readw… para su uso en 18. IndexedDB.
+            // Prepara tx con el valor derivado de db.transaction(AppState.idbLab.storeName, 'r….
             const tx = db.transaction(AppState.idbLab.storeName, 'readwrite');
-            // Asigna a store el resultado de tx.objectStore(AppState.idbLab.storeName) para su uso en 18. IndexedDB.
+            // Prepara store con el valor derivado de tx.objectStore(AppState.idbLab.storeName).
             const store = tx.objectStore(AppState.idbLab.storeName);
-            // Asigna a req el resultado de store.delete(key) para su uso en 18. IndexedDB.
+            // Prepara req con el valor derivado de store.delete(key).
             const req = store.delete(key);
 
             req.onsuccess = () => {
@@ -266,38 +264,38 @@
 
         // Vincula controles interactivos
         bindControls() {
-            // Obtiene la referencia DOM (btnAdd) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbBtnAdd' en btnAdd para leer entradas o reflejar cambios en pantalla.
             const btnAdd = document.getElementById('idbBtnAdd');
-            // Obtiene la referencia DOM (btnRefresh) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbBtnRefresh' en btnRefresh para leer entradas o reflejar cambios en pantalla.
             const btnRefresh = document.getElementById('idbBtnRefresh');
-            // Obtiene la referencia DOM (btnClear) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbBtnClear' en btnClear para leer entradas o reflejar cambios en pantalla.
             const btnClear = document.getElementById('idbBtnClear');
 
-            // Obtiene la referencia DOM (inputNombre) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbInputNombre' en inputNombre para leer entradas o reflejar cambios en pantalla.
             const inputNombre = document.getElementById('idbInputNombre');
-            // Obtiene la referencia DOM (inputRol) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbInputRol' en inputRol para leer entradas o reflejar cambios en pantalla.
             const inputRol = document.getElementById('idbInputRol');
-            // Obtiene la referencia DOM (inputNivel) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo 'idbInputNivel' en inputNivel para leer entradas o reflejar cambios en pantalla.
             const inputNivel = document.getElementById('idbInputNivel');
 
             // Agregar registro
             if (btnAdd) {
-                // Registra el manejador del evento "click" sobre btnAdd para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en btnAdd para actualizar el estado y la vista ante la interacción.
                 btnAdd.addEventListener('click', (e) => {
                     e.preventDefault();
-                    // Normaliza el texto en nombre mediante inputNombre ? inputNombre.value.trim() : '.
+                    // Captura el valor actual ingresado en el control para procesarlo en nombre.
                     const nombre = inputNombre ? inputNombre.value.trim() : '';
-                    // Normaliza el texto en rol mediante inputRol ? inputRol.value.trim() : ''.
+                    // Captura el valor actual ingresado en el control para procesarlo en rol.
                     const rol = inputRol ? inputRol.value.trim() : '';
-                    // Normaliza el texto en nivel mediante inputNivel ? inputNivel.value.trim() : ''.
+                    // Captura el valor actual ingresado en el control para procesarlo en nivel.
                     const nivel = inputNivel ? inputNivel.value.trim() : '';
 
-                    // Valida la ausencia o falsedad de nombre para cortar el flujo de forma segura.
+                    // Corta la ejecución temprana si falta nombre para evitar referencias nulas.
                     if (!nombre) {
                         this.log('⚠️ Por favor introduce un nombre para el registro.');
-                        // Evalúa la condición (inputNombre) inputNombre.focus() para decidir la rama de ejecución.
+                        // Bifurca la lógica cuando se cumple (inputNombre) inputNombre.focus().
                         if (inputNombre) inputNombre.focus();
-                        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+                        // Sale de la función sin ejecutar acciones adicionales.
                         return;
                     }
 
@@ -305,9 +303,9 @@
                     const nuevo = { nombre, rol: rol || 'Desarrollador', nivel: nivel || 'Master' };
                     this.insertarRegistroDirecto(nuevo, (keyGenerada) => {
                         this.log(`🟢 [addObjeto] Registro agregado con clave autoincremental: #${keyGenerada}`);
-                        // Evalúa la condición (inputNombre) para decidir la rama de ejecución.
+                        // Bifurca la lógica cuando se cumple (inputNombre).
                         if (inputNombre) inputNombre.value = '';
-                        // Evalúa la condición (inputRol) para decidir la rama de ejecución.
+                        // Bifurca la lógica cuando se cumple (inputRol).
                         if (inputRol) inputRol.value = '';
                         this.refrescarTabla();
                     });
@@ -316,7 +314,7 @@
 
             // Refrescar lista con cursor
             if (btnRefresh) {
-                // Registra el manejador del evento "click" sobre btnRefresh para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en btnRefresh para actualizar el estado y la vista ante la interacción.
                 btnRefresh.addEventListener('click', () => {
                     this.log("🔄 [leerObjetos] Recorriendo almacén con openCursor()...");
                     this.refrescarTabla();
@@ -325,16 +323,16 @@
 
             // Vaciar almacén con .clear()
             if (btnClear) {
-                // Registra el manejador del evento "click" sobre btnClear para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en btnClear para actualizar el estado y la vista ante la interacción.
                 btnClear.addEventListener('click', () => {
-                    // Valida la ausencia o falsedad de confirm("¿Deseas vaciar todos los registros  para cortar el flujo de forma segura.
+                    // Corta la ejecución temprana si falta confirm("¿Deseas vaciar todos los regis para evitar referencias nulas.
                     if (!confirm("¿Deseas vaciar todos los registros del almacén 'usuarios'?")) return;
-                    // Asigna a db el resultado de AppState.idbLab.dbInstance para su uso en 18. IndexedDB.
+                    // Prepara db con el valor derivado de AppState.idbLab.dbInstance.
                     const db = AppState.idbLab.dbInstance;
-                    // Valida la ausencia o falsedad de db para cortar el flujo de forma segura.
+                    // Corta la ejecución temprana si falta db para evitar referencias nulas.
                     if (!db) return;
 
-                    // Asigna a tx el resultado de db.transaction(AppState.idbLab.storeName, 'readw… para su uso en 18. IndexedDB.
+                    // Prepara tx con el valor derivado de db.transaction(AppState.idbLab.storeName, 'r….
                     const tx = db.transaction(AppState.idbLab.storeName, 'readwrite');
                     tx.objectStore(AppState.idbLab.storeName).clear().onsuccess = () => {
                         this.log("🧹 [clear] Almacén de objetos vaciado completamente.");

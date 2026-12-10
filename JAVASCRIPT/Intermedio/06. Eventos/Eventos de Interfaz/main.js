@@ -19,7 +19,7 @@ function actualizarViewport() { // Define función reutilizable
     resizeOutput.textContent = `Viewport: ${window.innerWidth}px × ${window.innerHeight}px`; // Actualiza contenido en el DOM
 }
 
-// Registra el manejador del evento "resize" sobre window para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "resize" en window para actualizar el estado y la vista ante la interacción.
 window.addEventListener("resize", actualizarViewport);
 actualizarViewport();
 

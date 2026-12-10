@@ -43,7 +43,7 @@ opcionesCliente.forEach((opcion) => { // Inicia el registro de opciones.
 
         // Recorre las opciones para actualizar su estado visual y accesible.
         opcionesCliente.forEach((elemento) => { // Inicia la actualización de opciones.
-            // Comprueba si este botón es la opción que se acaba de pulsar.
+            // Prepara seleccionado con el valor derivado de elemento === opcion.
             const seleccionado = elemento === opcion;
             // Añade o quita el estilo visual de selección.
             elemento.classList.toggle("is-selected", seleccionado);
@@ -53,7 +53,7 @@ opcionesCliente.forEach((opcion) => { // Inicia el registro de opciones.
 
         // Muestra la descripción del cliente que quedó seleccionado.
         descripcionCliente.textContent = descripcionesCliente[clienteSeleccionado];
-        // Actualiza el texto del botón de envío para reflejar la selección.
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         botonEnviar.querySelector("span:first-child").textContent = `Enviar con ${clienteSeleccionado === "axios" ? "Axios" : "Fetch"}`;
     }); // Termina el controlador del clic de una opción.
 }); // Termina el registro de eventos de las opciones.
@@ -87,12 +87,12 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
 
     // Inicia el bloque que gestiona el resultado y los posibles errores.
     try { // Comienza la operación de red.
-        // Declara el espacio donde se guardarán el estado HTTP y los datos recibidos.
+        // Ejecuta esta operación dentro del flujo interactivo (let respuesta;).
         let respuesta;
 
-        // Comprueba si el usuario eligió Axios.
+        // Compara valor y tipo sin coerción implícita (clienteSeleccionado === "axios").
         if (clienteSeleccionado === "axios") { // Inicia la rama de Axios.
-            // Comprueba si la biblioteca Axios está disponible en la página.
+            // Compara valor y tipo sin coerción implícita (typeof axios === "undefined").
             if (typeof axios === "undefined") { // Inicia la comprobación de Axios.
                 // Informa de forma explícita que no se pudo cargar Axios.
                 throw new Error("No se pudo cargar Axios. Comprueba tu conexión e inténtalo de nuevo.");
@@ -100,7 +100,7 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
 
             // Envía los datos con Axios y limita la espera a diez segundos.
             const resultado = await axios.post(urlUsuarios, usuario, {
-                // Declara que el contenido enviado está codificado como JSON.
+                // Ejecuta esta operación dentro del flujo interactivo (headers: { "Content-Type": "application/json).
                 headers: { "Content-Type": "application/json" },
                 // Cancela la petición si tarda más de diez segundos.
                 timeout: 10000
@@ -112,7 +112,7 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
             const resultado = await fetch(urlUsuarios, {
                 // Indica que se enviarán datos para crear un recurso.
                 method: "POST",
-                // Declara que el cuerpo de la petición contiene JSON.
+                // Ejecuta esta operación dentro del flujo interactivo (headers: { "Content-Type": "application/json).
                 headers: { "Content-Type": "application/json" },
                 // Convierte el objeto del usuario a texto JSON para enviarlo.
                 body: JSON.stringify(usuario)
@@ -136,7 +136,7 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
         // Indica que la petición terminó correctamente y muestra su estado HTTP.
         actualizarEstado("success", `Respuesta recibida correctamente (HTTP ${respuesta.status}).`);
     } catch (error) { // Captura errores HTTP, de red o de configuración.
-        // Comprueba si Axios adjuntó una respuesta HTTP al error.
+        // Bifurca la lógica cuando se cumple (error.response).
         if (error.response) { // Inicia el manejo de errores de respuesta Axios.
             // Muestra los detalles JSON que acompañan la respuesta fallida.
             salidaRespuesta.textContent = JSON.stringify(error.response.data, null, 2);
@@ -181,7 +181,7 @@ async function cargarDato(propiedad, salida, boton) { // Declara el cargador com
     try { // Comienza la petición del archivo de información.
         // Solicita el archivo local que contiene el nombre y la edad.
         const respuesta = await fetch("informacion.txt");
-        // Comprueba que la respuesta del servidor indique éxito.
+        // Corta la ejecución temprana si falta respuesta.ok para evitar referencias nulas.
         if (!respuesta.ok) { // Inicia la validación de la respuesta.
             // Informa del código HTTP si no se pudo leer el archivo.
             throw new Error(`No se pudo leer informacion.txt (HTTP ${respuesta.status}).`);
@@ -189,7 +189,7 @@ async function cargarDato(propiedad, salida, boton) { // Declara el cargador com
 
         // Convierte el JSON del archivo en un objeto JavaScript.
         const informacion = await respuesta.json();
-        // Verifica que el archivo incluya la propiedad solicitada por este botón.
+        // Corta la ejecución temprana si falta (propiedad in informacion para evitar referencias nulas.
         if (!(propiedad in informacion)) { // Inicia la validación del campo solicitado.
             // Informa qué propiedad falta en el archivo de datos.
             throw new Error(`No se encontró el campo "${propiedad}" en informacion.txt.`);

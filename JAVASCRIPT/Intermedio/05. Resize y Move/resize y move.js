@@ -1,21 +1,21 @@
 // Guía Interactiva — ResizeObserver, matchMedia y Resize/Move
 
-// Obtiene la referencia DOM (resizableBox) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "resizableBox" en resizableBox para leer entradas o reflejar cambios en pantalla.
 const resizableBox = document.getElementById("resizableBox");
-// Obtiene la referencia DOM (boxSizeLabel) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "boxSizeLabel" en boxSizeLabel para leer entradas o reflejar cambios en pantalla.
 const boxSizeLabel = document.getElementById("boxSizeLabel");
-// Obtiene la referencia DOM (windowMetrics) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "windowMetrics" en windowMetrics para leer entradas o reflejar cambios en pantalla.
 const windowMetrics = document.getElementById("windowMetrics");
-// Obtiene la referencia DOM (popupStatus) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "popupStatus" en popupStatus para leer entradas o reflejar cambios en pantalla.
 const popupStatus = document.getElementById("popupStatus");
 
 // 1. ResizeObserver moderno sobre un elemento específico
 const observer = new ResizeObserver((entries) => {
-    // Recorre la secuencia (const entry of entries) aplicando la lógica por iteración.
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (const entry of entries) {
-        // Calcula el valor numérico w a partir de Math.round(entry.contentRect.width).
+        // Calcula w aplicando operaciones numéricas nativas de Math.
         const w = Math.round(entry.contentRect.width);
-        // Calcula el valor numérico h a partir de Math.round(entry.contentRect.height).
+        // Calcula h aplicando operaciones numéricas nativas de Math.
         const h = Math.round(entry.contentRect.height);
         boxSizeLabel.textContent = `${w}px × ${h}px`; // Actualiza contenido en el DOM
     }
@@ -37,13 +37,13 @@ function renderWindowMetrics() {
 
     windowMetrics.innerHTML = ""; // Actualiza contenido en el DOM
     items.forEach(([k, v]) => {
-        // Crea dinámicamente un elemento DOM en div para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const div = document.createElement("div");
         div.className = "kv-item";
-        // Crea dinámicamente un elemento DOM en span para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
         const span = document.createElement("span");
         span.textContent = k; // Actualiza contenido en el DOM
-        // Crea dinámicamente un elemento DOM en strong para insertarlo sin inyectar HTML inseguro.
+        // Prepara strong con el valor derivado de document.createElement("strong").
         const strong = document.createElement("strong");
         strong.textContent = v; // Actualiza contenido en el DOM
         div.append(span, strong);
@@ -51,19 +51,19 @@ function renderWindowMetrics() {
     });
 }
 
-// Registra el manejador del evento "resize" sobre window para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "resize" en window para actualizar el estado y la vista ante la interacción.
 window.addEventListener("resize", renderWindowMetrics);
-// Registra el manejador del evento "change" sobre mqMobile para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "change" en mqMobile para actualizar el estado y la vista ante la interacción.
 mqMobile.addEventListener("change", renderWindowMetrics);
 renderWindowMetrics();
 
 document.getElementById("btnTryPopup").addEventListener("click", () => {
-    // Asigna a win el resultado de window.open("", "demoPopup", "width=360,height=2… para su uso en 05. Resize y Move.
+    // Prepara win con el valor derivado de window.open("", "demoPopup", "width=360,heig….
     const win = window.open("", "demoPopup", "width=360,height=260");
-    // Valida la ausencia o falsedad de win para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta win para evitar referencias nulas.
     if (!win) {
         popupStatus.textContent = "El navegador bloqueó el popup emergente."; // Actualiza contenido en el DOM
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     win.document.body.innerHTML = "<p style='font-family:sans-serif;padding:16px'>Popup de prueba</p>"; // Actualiza contenido en el DOM

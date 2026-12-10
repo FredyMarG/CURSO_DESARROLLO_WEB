@@ -26,22 +26,22 @@ const screenAPI = esNavegador
           orientation: { type: "landscape-primary", angle: 0 }
       };
 
-// Asigna a dpr el resultado de esNavegador ? window.devicePixelRatio || 1 : 1 para su uso en 07. Objeto Screen.
+// Prepara dpr con el valor derivado de esNavegador ? window.devicePixelRatio || 1 :….
 const dpr = esNavegador ? window.devicePixelRatio || 1 : 1;
 
 /* ==========================================================================
    1. MEDICIÓN DE PANTALLA TOTAL VS DISPONIBLE
    ========================================================================== */
 const anchoTotal = screenAPI.width;
-// Asigna a altoTotal el resultado de screenAPI.height para su uso en 07. Objeto Screen.
+// Prepara altoTotal con el valor derivado de screenAPI.height.
 const altoTotal = screenAPI.height;
-// Asigna a anchoDisponible el resultado de screenAPI.availWidth para su uso en 07. Objeto Screen.
+// Prepara anchoDisponible con el valor derivado de screenAPI.availWidth.
 const anchoDisponible = screenAPI.availWidth;
-// Asigna a altoDisponible el resultado de screenAPI.availHeight para su uso en 07. Objeto Screen.
+// Prepara altoDisponible con el valor derivado de screenAPI.availHeight.
 const altoDisponible = screenAPI.availHeight;
-// Asigna a profundidadDeColor el resultado de screenAPI.colorDepth para su uso en 07. Objeto Screen.
+// Prepara profundidadDeColor con el valor derivado de screenAPI.colorDepth.
 const profundidadDeColor = screenAPI.colorDepth;
-// Asigna a profundidadDePixel el resultado de screenAPI.pixelDepth para su uso en 07. Objeto Screen.
+// Prepara profundidadDePixel con el valor derivado de screenAPI.pixelDepth.
 const profundidadDePixel = screenAPI.pixelDepth;
 
 console.log("=== 🖥️ GUÍA PRÁCTICA DEL OBJETO SCREEN ==="); // Imprime salida en consola

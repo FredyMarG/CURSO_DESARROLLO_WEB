@@ -16,11 +16,8 @@ const AppState = {
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
 };
 
-// Indicador heredado de configuración visual (sin audio en la interfaz).
-// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 // --- MÓDULO DE TOAST NOTIFICATIONS (Alertas flotantes) ---
 // Muestra una notificación temporal en la esquina inferior con un mensaje y un icono
@@ -34,11 +31,11 @@ function showToast(message, icon = "✔") { // Define función reutilizable
     toastMsg.textContent = message; // Actualiza contenido en el DOM
     if (toastIcon) toastIcon.textContent = icon; // Evalúa condición lógica
 
-    // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
+    // Muestra la notificación emergente activando su estado visible.
     toast.classList.add("active");
     clearTimeout(toast._timeout);
     toast._timeout = setTimeout(() => {
-        // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
+        // Oculta la notificación emergente tras expirar su temporizador.
         toast.classList.remove("active");
     }, 2800);
 }
@@ -171,9 +168,9 @@ class SilentErrorsSimulator { // Define clase
     static bindEvents() {
         this.propButtons.forEach((btn) => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Ejecuta la instrucción (this.propButtons.forEach((b) => b.classList.remove("acti…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 this.propButtons.forEach((b) => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 this.currentCase = btn.getAttribute("data-error-case");
                 this.updateView();
@@ -213,12 +210,12 @@ function initSlide5Optimization() { // Define función reutilizable
         tab.addEventListener("click", () => { // Registra escuchador de evento en el DOM
             const perfId = tab.getAttribute("data-perf"); // Declara e inicializa variable local
 
-            // Ejecuta la instrucción (tabs.forEach((t) => t.classList.remove("active"));) manteniendo el flujo del módulo.
+            // Limpia la selección visual previa antes de resaltar el elemento activo.
             tabs.forEach((t) => t.classList.remove("active"));
-            // Ejecuta la instrucción (views.forEach((v) => v.classList.remove("active"));) manteniendo el flujo del módulo.
+            // Limpia la selección visual previa antes de resaltar el elemento activo.
             views.forEach((v) => v.classList.remove("active"));
 
-            // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
+            // Marca visualmente este control como activo tras la selección.
             tab.classList.add("active");
             const targetView = document.getElementById(`perf-view-${perfId}`); // Declara e inicializa variable local
             if (targetView) targetView.classList.add("active"); // Evalúa condición lógica
@@ -251,7 +248,7 @@ function initSlide5Optimization() { // Define función reutilizable
     const argsResult = document.getElementById("argumentsIndependenceResult"); // Declara e inicializa variable local
     if (btnArgs && argsResult) { // Evalúa condición lógica
         btnArgs.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-            // Asigna a testFn el resultado de new Function(` para su uso en Modo estricto ("use strict").
+            // Prepara testFn con el valor derivado de new Function(`.
             const testFn = new Function(`
                 "use strict";
                 function demo(a) {
@@ -325,7 +322,7 @@ function initSlide6ReservedWords() { // Define función reutilizable
     };
 
     if (btnTest && input) { // Evalúa condición lógica
-        // Registra el manejador del evento "click" sobre btnTest para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnTest para actualizar el estado y la vista ante la interacción.
         btnTest.addEventListener("click", () => evaluateWord(input.value));
         input.addEventListener("keydown", (e) => { // Registra escuchador de evento en el DOM
             if (e.key === "Enter") evaluateWord(input.value); // Evalúa condición lógica
@@ -380,9 +377,9 @@ class LegalEditorSimulator { // Define clase
     static bindEvents() {
         this.buttons.forEach((btn) => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Ejecuta la instrucción (this.buttons.forEach((b) => b.classList.remove("active")…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 this.buttons.forEach((b) => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 const action = btn.getAttribute("data-action"); // Declara e inicializa variable local
                 this.selectAction(action);
@@ -523,11 +520,11 @@ console.log("Pedido procesado limpiamente:", procesarPedido(101, 50, 2));`
 
     static bindEvents() {
         if (this.btnRun) { // Evalúa condición lógica
-            // Registra el manejador del evento "click" sobre this.btnRun para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en this.btnRun para actualizar el estado y la vista ante la interacción.
             this.btnRun.addEventListener("click", () => this.runCode());
         }
         if (this.btnClear) { // Evalúa condición lógica
-            // Registra el manejador del evento "click" sobre this.btnClear para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en this.btnClear para actualizar el estado y la vista ante la interacción.
             this.btnClear.addEventListener("click", () => this.clearConsole());
         }
         if (this.btnReset) { // Evalúa condición lógica
@@ -620,7 +617,7 @@ function initSlide10Exercises() { // Define función reutilizable
             const solBox = document.getElementById(targetId); // Declara e inicializa variable local
             if (solBox) { // Evalúa condición lógica
                 const isVisible = solBox.classList.contains("visible"); // Declara e inicializa variable local
-                // Aplica classList.toggle("visible") sobre solBox para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("visible");).
                 solBox.classList.toggle("visible");
                 btn.textContent = isVisible ? "Ver Solución" : "Ocultar Solución"; // Actualiza contenido en el DOM
             }
@@ -638,7 +635,7 @@ function initSlide10Exercises() { // Define función reutilizable
 
     const btnCopyCheat = document.getElementById("btnCopySummaryCheat"); // Declara e inicializa variable local
     if (btnCopyCheat) { // Evalúa condición lógica
-        // Inicializa cheatSheetMarkdown con el valor `# CHULETA MAESTRA — Modo Estricto ("use strict") en JavaScript (referencia inmutable) en Modo estricto ("use strict").
+        // Prepara cheatSheetMarkdown con el valor derivado de `# CHULETA MAESTRA — Modo Estricto ("use str….
         const cheatSheetMarkdown = `# CHULETA MAESTRA — Modo Estricto ("use strict") en JavaScript
 
 ## 1. Regla de Oro

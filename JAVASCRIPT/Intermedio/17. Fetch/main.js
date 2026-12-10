@@ -167,9 +167,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const step = (timestamp) => {
             // Asigna la marca de tiempo en el primer fotograma
             if (!startTime) startTime = timestamp;
-            // Calcula los milisegundos transcurridos
+            // Prepara elapsed con el valor derivado de timestamp - startTime.
             const elapsed = timestamp - startTime;
-            // Calcula el porcentaje completado limitándolo al 100%
+            // Calcula progress aplicando operaciones numéricas nativas de Math.
             const progress = Math.min((elapsed / duration) * 100, 100);
             // Aplica el porcentaje al ancho de la barra CSS
             progressBar.style.width = `${progress}%`;
@@ -206,14 +206,14 @@ document.addEventListener("DOMContentLoaded", () => {
         // Actualiza el indicador visual a estado pendiente (amarillo)
         promiseIndicator.className = "promise-indicator state-pending";
         promiseStateText.className = "state-pending-text";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         promiseStateText.textContent = `Fase 1: Esperando cabeceras de red (${latencia} ms)...`;
 
         // Aplica color de carga a la caja de resultados
         resultText.className = "pending";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         resultText.textContent = "Paso 1: Solicitud en tránsito esperando objeto Response...";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         demoNote.textContent = "Fase 1: fetch() en curso | Cabeceras no recibidas aún";
 
         // Registra en la terminal virtual el inicio de la llamada Fetch
@@ -230,24 +230,24 @@ document.addEventListener("DOMContentLoaded", () => {
             // Demuestra que Fetch resuelve con response.ok === false y NO entra al catch
             promiseIndicator.className = "promise-indicator state-rejected";
             promiseStateText.className = "state-rejected-text";
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             promiseStateText.textContent = "Fase 1 completada con Status 404 (response.ok = false)";
 
             resultText.className = "rejected";
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             resultText.textContent = `¡OJO DE DESARROLLADOR!\nEl servidor respondió con código 404 Not Found.\n\nEn Fetch nativo, ¡ESTO NO VA AL CATCH!\nDebes validar obligatoriamente:\nif (!response.ok) { throw new Error('Error 404'); }`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             demoNote.textContent = `Status: 404 | response.ok: false | La promesa se resolvió (no fue rechazada)`;
 
             logToTerminal(`[FETCH 404] response.ok es FALSE. Fetch NO rechaza la promesa en 404.`, "error");
             runFetchBtn.disabled = false;
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         } // Fin de evaluación de 404
 
         // Fase 1 completada exitosamente: Cabeceras y status 200 recibidos
         promiseStateText.textContent = "Fase 2: Cabeceras recibidas (200 OK). Leyendo el cuerpo...";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         demoNote.textContent = "Fase 1: OK (200) | Fase 2: Ejecutando lector del Body Mixin...";
 
         // Simula la descarga y lectura del cuerpo (Fase 2)
@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Cambia el indicador a resuelto exitoso (verde)
         promiseIndicator.className = "promise-indicator state-fulfilled";
         promiseStateText.className = "state-fulfilled-text";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         promiseStateText.textContent = `Fase 2 completada: Cuerpo leído con .${opcionLector}()`;
 
         resultText.className = "fulfilled";
@@ -265,26 +265,26 @@ document.addEventListener("DOMContentLoaded", () => {
         if (opcionLector === "json") {
             // Simula response.json()
             resultText.textContent = JSON.stringify(baseDatosServidor.usuarios, null, 2);
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             demoNote.textContent = `Lector: response.json() | Retorna: Objeto/Array JavaScript nativo`;
             logToTerminal(`[FETCH BODY] response.json() resolvió la colección de usuarios.`, "success");
         } else if (opcionLector === "text") {
             // Simula response.text()
             resultText.textContent = baseDatosServidor.terminosTexto;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             demoNote.textContent = `Lector: response.text() | Retorna: string plano de texto`;
             logToTerminal(`[FETCH BODY] response.text() entregó la cadena de texto plano.`, "success");
         } else if (opcionLector === "blob") {
             // Simula response.blob() y generación de URL con URL.createObjectURL
             resultText.textContent = `Objeto Blob recibido:\n{\n  size: 24580 bytes,\n  type: "image/svg+xml"\n}\nURL generada: blob:http://localhost/8a92-f01e`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             demoNote.textContent = `Lector: response.blob() | Objeto binario convertido con URL.createObjectURL()`;
 
             // Creamos un gráfico SVG dinámico en memoria simulando la imagen descargada
             const svgData = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#0284c7"/><text x="50" y="55" font-size="28" text-anchor="middle" fill="#ffffff" font-family="sans-serif">⚡</text></svg>`;
-            // Asigna a svgBlob el resultado de new Blob([svgData], { type: "image/svg+xml" }) para su uso en 17. Fetch.
+            // Prepara svgBlob con el valor derivado de new Blob([svgData], { type: "image/svg+xml" ….
             const svgBlob = new Blob([svgData], { type: "image/svg+xml" });
-            // Asigna a blobUrl el resultado de URL.createObjectURL(svgBlob) para su uso en 17. Fetch.
+            // Prepara blobUrl con el valor derivado de URL.createObjectURL(svgBlob).
             const blobUrl = URL.createObjectURL(svgBlob);
 
             // Muestra la imagen en la interfaz
@@ -317,10 +317,10 @@ document.addEventListener("DOMContentLoaded", () => {
         runCompareFetchBtn.disabled = true;
         runCompareAxiosBtn.disabled = true;
 
-        // Asigna a escenario el resultado de compareScenarioSelect.value para su uso en 17. Fetch.
+        // Captura el valor actual ingresado en el control para procesarlo en escenario.
         const escenario = compareScenarioSelect.value;
         compareResult.className = "pending";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         compareResult.textContent = "Ejecutando con Fetch Nativo...";
 
         logToTerminal(`[PRUEBA FETCH] Iniciando escenario: ${escenario}`, "info");
@@ -328,28 +328,28 @@ document.addEventListener("DOMContentLoaded", () => {
         // Simula la latencia de red
         await new Promise((resolve) => setTimeout(resolve, 800));
 
-        // Comprueba la igualdad estricta (escenario === "get-success") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (escenario === "get-success").
         if (escenario === "get-success") {
             // Caso de éxito GET con Fetch
             compareResult.className = "fulfilled";
             compareResult.textContent = `[FETCH - 200 OK]\n1. const res = await fetch('/api/usuarios');\n2. if (!res.ok) throw ...;\n3. const data = await res.json(); // Segundo await obligatorio!\n\nResultado: ${JSON.stringify(baseDatosServidor.usuarios[0])}`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareDemoNote.textContent = `Fetch: Requiere 2 pasos (llegada de Response y llamada await res.json())`;
             logToTerminal(`[FETCH OK] Requiere llamar a .json() para acceder a los datos.`, "success");
         } else if (escenario === "get-404") {
             // Caso 404 con Fetch
             compareResult.className = "rejected";
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareResult.textContent = `[FETCH - 404 NOT FOUND]\nFetch NO lanza error automáticamente en 404!\nEntra al bloque try como si nada hubiera fallado.\nDebes escribir manualmente:\nif (!res.ok) {\n    throw new Error('Recurso no encontrado');\n}`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareDemoNote.textContent = `Fetch: No rechaza la promesa en códigos 4xx/5xx`;
             logToTerminal(`[FETCH ADVERTENCIA] Código 404 recibido pero no cayó al catch directo.`, "warning");
         } else {
             // Caso POST con Fetch
             compareResult.className = "fulfilled";
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareResult.textContent = `[FETCH - POST]\nRequiere configurar headers y serializar a mano:\nawait fetch('/api/usuarios', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify(nuevoUsuario)\n});`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareDemoNote.textContent = `Fetch: Obliga a usar JSON.stringify() y configurar Content-Type`;
             logToTerminal(`[FETCH POST] Objeto serializado con JSON.stringify manualmente.`, "log");
         } // Fin de evaluación de escenarios
@@ -365,10 +365,10 @@ document.addEventListener("DOMContentLoaded", () => {
         runCompareFetchBtn.disabled = true;
         runCompareAxiosBtn.disabled = true;
 
-        // Asigna a escenario el resultado de compareScenarioSelect.value para su uso en 17. Fetch.
+        // Captura el valor actual ingresado en el control para procesarlo en escenario.
         const escenario = compareScenarioSelect.value;
         compareResult.className = "pending";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         compareResult.textContent = "Ejecutando con biblioteca Axios...";
 
         logToTerminal(`[PRUEBA AXIOS] Iniciando escenario: ${escenario}`, "info");
@@ -376,26 +376,26 @@ document.addEventListener("DOMContentLoaded", () => {
         // Simula la latencia de red
         await new Promise((resolve) => setTimeout(resolve, 800));
 
-        // Comprueba la igualdad estricta (escenario === "get-success") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (escenario === "get-success").
         if (escenario === "get-success") {
             // Caso de éxito GET con Axios
             compareResult.className = "fulfilled";
             compareResult.textContent = `[AXIOS - 200 OK]\n1. const res = await axios.get('/api/usuarios');\n// ¡Listo en un solo paso! Los datos ya vienen parseados:\nconsole.log(res.data);\n\nResultado: ${JSON.stringify(baseDatosServidor.usuarios[0])}`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareDemoNote.textContent = `Axios: Transforma el JSON automáticamente directo en res.data`;
             logToTerminal(`[AXIOS OK] Datos disponibles inmediatamente en res.data.`, "success");
         } else if (escenario === "get-404") {
             // Caso 404 con Axios
             compareResult.className = "rejected";
             compareResult.textContent = `[AXIOS - 404 NOT FOUND]\n¡Axios sí arroja una excepción automática al catch!\n\ntry {\n    await axios.get('/api/no-existe');\n} catch (error) {\n    // Cae aquí automáticamente sin condicionales extras!\n    console.log(error.response.status); // 404\n}`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareDemoNote.textContent = `Axios: Arroja automáticamente al catch cualquier estatus fuera de 2xx`;
             logToTerminal(`[AXIOS CATCH] Error 404 capturado de forma automática en el catch.`, "error");
         } else {
             // Caso POST con Axios
             compareResult.className = "fulfilled";
             compareResult.textContent = `[AXIOS - POST]\nPasa el objeto JavaScript directo, ¡Axios lo serializa por ti!:\n\nawait axios.post('/api/usuarios', nuevoUsuario);\n// No necesitas JSON.stringify ni cabeceras manuales!`;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             compareDemoNote.textContent = `Axios: Serializa a JSON y configura Content-Type automáticamente`;
             logToTerminal(`[AXIOS POST] Objeto JS enviado directamente sin JSON.stringify manual.`, "success");
         } // Fin de evaluación de escenarios
@@ -415,7 +415,7 @@ fetch("https://reqres.in/api/users",{
     .then(res=>res.json())
     .then(res=>console.log(res))
 
-// Obtiene la referencia DOM (imagen) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo ".imagen" en imagen para leer entradas o reflejar cambios en pantalla.
 const imagen = document.querySelector(".imagen")
 
 fetch("diferencia.jpg")

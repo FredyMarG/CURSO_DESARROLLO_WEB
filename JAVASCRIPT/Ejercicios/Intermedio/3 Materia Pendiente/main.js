@@ -14,7 +14,7 @@ function validarCampos() {
     if (materia.value.trim().length < 4 || materia.value.trim().length > 40) return "La materia debe tener entre 4 y 40 caracteres."; // Valida la materia.
     return ""; // Sin errores.
 }
-// Registra el manejador del evento "submit" sobre form para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "submit" en form para actualizar el estado y la vista ante la interacción.
 form.addEventListener("submit", evento => {
     evento.preventDefault(); // Evita recargar o enviar datos a un servidor.
     const error = validarCampos(); // Evalúa los campos.

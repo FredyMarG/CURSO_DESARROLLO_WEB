@@ -39,14 +39,14 @@ const navigatorSimulado = {
     pdfViewerEnabled: true,
     // Interfaz NavigatorStorageUtils: estimación y persistencia de almacenamiento
     storage: {
-        // Retorna una promesa simulada con uso y cuota total en bytes
+        // Ejecuta esta operación dentro del flujo interactivo (async estimate() {).
         async estimate() {
-            // Retorna { usage: 2_450_000, quota: 2_147_483_648 } como salida de la función actual.
+            // Entrega { usage: 2_450_000, quota: 2_147_483_648 } al invocador.
             return { usage: 2_450_000, quota: 2_147_483_648 };
         },
         // Solicita persistencia de datos simulada
         async persist() {
-            // Retorna true como salida de la función actual.
+            // Entrega true al invocador.
             return true;
         }
     },
@@ -57,7 +57,7 @@ const navigatorSimulado = {
     // Interfaz NavigatorUserMedia: acceso simulado a cámara y micrófono
     mediaDevices: {
         async getUserMedia(constraints) {
-            // Retorna { id: "stream-simulado-01", constraints, active: tru… como salida de la función actual.
+            // Entrega { id: "stream-simulado-01", constraints, act al invocador.
             return { id: "stream-simulado-01", constraints, active: true };
         }
     }
@@ -166,11 +166,11 @@ imprimirTitulo(6, "NavigatorStorageUtils (ALMACENAMIENTO) Y NavigatorUserMedia (
 async function ejecutarDiagnosticoAsincrono() {
     // 1. Storage API: estimación de uso y cuota asignada al origen
     if (navRef.storage && navRef.storage.estimate) {
-        // Asigna a { usage, quota } el resultado de await navRef.storage.estimate() para su uso en 08. Navigator.
+        // Prepara { usage, quota } con el valor derivado de await navRef.storage.estimate().
         const { usage, quota } = await navRef.storage.estimate();
-        // Calcula el valor numérico usadoMB a partir de (usage / (1024 * 1024)).toFixed(2).
+        // Prepara usadoMB con el valor derivado de (usage / (1024 * 1024)).toFixed(2).
         const usadoMB = (usage / (1024 * 1024)).toFixed(2);
-        // Calcula el valor numérico totalMB a partir de (quota / (1024 * 1024)).toFixed(2).
+        // Prepara totalMB con el valor derivado de (quota / (1024 * 1024)).toFixed(2).
         const totalMB = (quota / (1024 * 1024)).toFixed(2);
         console.log(`💾 Espacio usado: ${usadoMB} MB de ${totalMB} MB disponibles.`);
     }

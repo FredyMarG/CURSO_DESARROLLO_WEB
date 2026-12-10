@@ -10,7 +10,7 @@ const objeto = {
 
 // Declaramos una función flecha constante que simula una consulta de red asíncrona
 const obtenerInformacion = (text) => {
-    // Retorna una nueva promesa ejecutora con callbacks resolve y reject
+    // Entrega new Promise((resolve, reject) => { al invocador.
     return new Promise((resolve, reject) => {
         // Ejecuta un temporizador para simular un retraso de procesamiento
         setTimeout(() => {
@@ -83,7 +83,7 @@ const obtenerPersona = async (id) => {
         // Lanza (throw) una excepción que equivale a rechazar la Promesa
         throw "No se ha encontrado la persona";
     } // Fin de la condición
-    // Retorna el objeto persona encontrado, lo cual resuelve implícitamente la Promesa
+    // Entrega personas[id] al invocador.
     return personas[id];
 }; // Fin de la función asíncrona
 
@@ -96,7 +96,7 @@ const obtenerInstagram = async (id) => {
         // Lanza una excepción indicando que la búsqueda falló
         throw "No se ha encontrado el Instagram";
     } // Fin de la condición
-    // Retorna la cadena de instagram, resolviendo implícitamente la Promesa
+    // Entrega personas[id].instagram al invocador.
     return personas[id].instagram;
 }; // Fin de la función asíncrona
 
@@ -162,15 +162,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Función que implementa animación suave de la barra mediante requestAnimationFrame
     const animateProgressBar = (duration, onComplete) => {
-        // Inicializa la variable de tiempo de referencia de inicio en nulo
+        // Prepara startTime con el valor derivado de null.
         let startTime = null;
         // Función interna recursiva por cada cuadro de fotograma
         const step = (timestamp) => {
             // Si es el primer cuadro, guarda la marca de tiempo inicial
             if (!startTime) startTime = timestamp;
-            // Calcula los milisegundos transcurridos desde el inicio
+            // Prepara elapsed con el valor derivado de timestamp - startTime.
             const elapsed = timestamp - startTime;
-            // Calcula el porcentaje lineal completado limitándolo al 100%
+            // Calcula progress aplicando operaciones numéricas nativas de Math.
             const progress = Math.min((elapsed / duration) * 100, 100);
             // Modifica la anchura de la barra CSS con el porcentaje calculado
             progressBar.style.width = `${progress}%`;
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Definimos una Promesa simulada que resuelve o rechaza según corresponda
         const simulacionPromesa = () => {
-            // Retorna la instancia de Promesa
+            // Entrega new Promise((resolve, reject) => { al invocador.
             return new Promise((resolve, reject) => {
                 // Configura el temporizador asíncrono
                 setTimeout(() => {

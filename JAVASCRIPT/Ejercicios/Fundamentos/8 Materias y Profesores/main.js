@@ -45,13 +45,13 @@ const mat = Object.keys(materias);
  * para evitar que el navegador recalcule el diseño (Reflow) innecesariamente.
  */
 const mostrarInformacion = () => {
-        // Inicializa htmlBuffer con el valor "" (estado reasignable) en 8 Materias y Profesores.
+        // Prepara htmlBuffer con el valor derivado de "".
         let htmlBuffer = "";
-        // Recorre la secuencia (let i = 0; i < mat.length; i++) aplicando la lógica por iteración.
+        // Itera paso a paso sobre la colección o rango hasta agotar la condición.
         for (let i = 0; i < mat.length; i++) {
-            // Asigna a informacion el resultado de obtenerInformacion(mat[i]) para su uso en 8 Materias y Profesores.
+            // Prepara informacion con el valor derivado de obtenerInformacion(mat[i]).
             let informacion = obtenerInformacion(mat[i]);
-            // Comprueba la igualdad estricta (informacion !== false) evitando coerciones implícitas.
+            // Compara valor y tipo sin coerción implícita (informacion !== false).
             if (informacion !== false) {
                 // Destructuring: Forma moderna y legible de extraer datos de un array.
                 const [profesor, ...alumnos] = informacion[0];
@@ -77,15 +77,15 @@ mostrarInformacion()
 const clasesAlumno = (alumno) => {
     // Variable clases: inicializa el arreglo de elementos ([]).
     let clases = [];
-    // Recorre la secuencia (let i = 0; i < mat.length; i++) aplicando la lógica por iteración.
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (let i = 0; i < mat.length; i++) {
-        // Asigna a informacion el resultado de obtenerInformacion(mat[i]) para su uso en 8 Materias y Profesores.
+        // Prepara informacion con el valor derivado de obtenerInformacion(mat[i]).
         let informacion = obtenerInformacion(mat[i]);
-        // Comprueba la igualdad estricta (informacion !== false) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (informacion !== false).
         if (informacion !== false) {
-            // Asigna a profesor el resultado de informacion[0][0] para su uso en 8 Materias y Profesores.
+            // Prepara profesor con el valor derivado de informacion[0][0].
             let profesor = informacion[0][0];
-            // Asigna a alumnos el resultado de informacion[0].slice(1) para su uso en 8 Materias y Profesores.
+            // Prepara alumnos con el valor derivado de informacion[0].slice(1).
             let alumnos = informacion[0].slice(1);
 
             // Si el alumno está en la lista de alumnos de la materia, se agrega a la lista de clases del alumno.
@@ -100,7 +100,7 @@ const clasesAlumno = (alumno) => {
         }
     }
 
-    // Retorna clases como salida de la función actual.
+    // Entrega clases al invocador.
     return clases;
 }
 
@@ -115,7 +115,7 @@ const clasesAlumno = (alumno) => {
  * 4. Spread operator [...]: Convierte el Set de vuelta a un Array.
  */
 const obtenerTodosLosAlumnos = () => {
-    // Asigna a listaAplanada el resultado de Object.values(materias).flatMap(data => data.sli… para su uso en 8 Materias y Profesores.
+    // Prepara listaAplanada con el valor derivado de Object.values(materias).flatMap(data => data….
     const listaAplanada = Object.values(materias).flatMap(data => data.slice(1));
     // Set es ideal aquí: O(n) de complejidad y garantiza que no haya nombres repetidos
     return [...new Set(listaAplanada)];
@@ -127,10 +127,10 @@ const obtenerTodosLosAlumnos = () => {
 const mostrarTodosLosAlumnos = () => {
     // Obtiene un array con todos los alumnos únicos.
     const alumnos = obtenerTodosLosAlumnos();
-    // Inicializa html con el valor "" (estado reasignable) en 8 Materias y Profesores.
+    // Prepara html con el valor derivado de "".
     let html = "";
     alumnos.forEach(alumno => {
-        // Asigna a clases el resultado de clasesAlumno(alumno) para su uso en 8 Materias y Profesores.
+        // Prepara clases con el valor derivado de clasesAlumno(alumno).
         let clases = clasesAlumno(alumno);
         html += `
             <tr>
@@ -151,14 +151,14 @@ mostrarTodosLosAlumnos()
  * Si lo es, insertamos la celda del nombre con el atributo 'rowspan' igual al total de sus clases.
  */
 const mostrarTabla = () => {
-    // Inicializa html con el valor "" (estado reasignable) en 8 Materias y Profesores.
+    // Prepara html con el valor derivado de "".
     let html = "";
-    // Asigna a alumnos el resultado de obtenerTodosLosAlumnos() para su uso en 8 Materias y Profesores.
+    // Prepara alumnos con el valor derivado de obtenerTodosLosAlumnos().
     const alumnos = obtenerTodosLosAlumnos();
     alumnos.forEach(alumno => {
-        // Asigna a clases el resultado de clasesAlumno(alumno) para su uso en 8 Materias y Profesores.
+        // Prepara clases con el valor derivado de clasesAlumno(alumno).
         const clases = clasesAlumno(alumno);
-        // Comprueba la igualdad estricta (clases.length === 0) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (clases.length === 0).
         if (clases.length === 0) return;
         clases.forEach((c, i) => {
             html += `

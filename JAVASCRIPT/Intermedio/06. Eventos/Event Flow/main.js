@@ -40,7 +40,7 @@ function bindListeners() { // Define función reutilizable
     }, { signal: controller.signal });
 }
 
-// Registra el manejador del evento "change" sobre chkCapture para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "change" en chkCapture para actualizar el estado y la vista ante la interacción.
 chkCapture.addEventListener("change", bindListeners);
 document.getElementById("btnClear").addEventListener("click", () => { // Registra escuchador de evento en el DOM
     flowLog.innerHTML = "Haz clic en el botón \"Hijo\" para observar el flujo."; // Actualiza contenido en el DOM

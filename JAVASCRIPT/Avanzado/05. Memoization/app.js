@@ -34,7 +34,7 @@
        4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE MEMOIZATION (MMLabController)
        ========================================================================== */
     const MMLabController = {
-        // Inicializa caché Map, contadores y eventos del laboratorio
+        // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
             this.cache = new Map();
             this.hits = 0;
@@ -223,7 +223,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

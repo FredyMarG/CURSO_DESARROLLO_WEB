@@ -16,18 +16,15 @@
 const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
-    // Cantidad total de diapositivas en la presentación (10 diapositivas)
+    // Cantidad total de diapositivas en la presentación (13 diapositivas)
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "tarifa",
     // Estado del interruptor en la analogía de la luz (Slide 8: 'on' o 'off')
     activeSwitchState: "on"
 };
 
-// Indicador heredado de configuración visual (sin audio en la interfaz).
-// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -207,41 +204,41 @@ class AppController { // Define clase
 
     // Muestra una notificación flotante (Toast)
     static showToast(message, isError = false) {
-        // Obtiene la referencia DOM (toast) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastNotification" en toast para leer entradas o reflejar cambios en pantalla.
         const toast = document.getElementById("toastNotification");
-        // Obtiene la referencia DOM (toastMsg) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastMsg" en toastMsg para leer entradas o reflejar cambios en pantalla.
         const toastMsg = document.getElementById("toastMsg");
-        // Obtiene la referencia DOM (toastIcon) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "toastIcon" en toastIcon para leer entradas o reflejar cambios en pantalla.
         const toastIcon = document.getElementById("toastIcon");
-        // Valida la ausencia o falsedad de toast || !toastMsg para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta toast || !toastMsg para evitar referencias nulas.
         if (!toast || !toastMsg) return;
 
         toastMsg.textContent = message; // Actualiza contenido en el DOM
-        // Evalúa la condición (toastIcon) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (toastIcon).
         if (toastIcon) {
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
+        // Muestra la notificación emergente activando su estado visible.
         toast.classList.add("active");
         setTimeout(() => {
-            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
+            // Oculta la notificación emergente tras expirar su temporizador.
             toast.classList.remove("active");
         }, 3000);
     }
 
     // Carga un preset de código en el textarea del Playground
     static loadPlaygroundPreset(presetKey) {
-        // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Valida la ausencia o falsedad de textarea para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta textarea para evitar referencias nulas.
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
 
-        // Obtiene la referencia DOM (select) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "codePresetSelect" en select para leer entradas o reflejar cambios en pantalla.
         const select = document.getElementById("codePresetSelect");
-        // Evalúa la condición (select && CodePresets[presetKey]) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (select && CodePresets[presetKey]).
         if (select && CodePresets[presetKey]) {
             select.value = presetKey;
         }
@@ -249,23 +246,23 @@ class AppController { // Define clase
 
     // Ejecuta el código del Playground capturando la consola virtual
     static runPlaygroundCode() {
-        // Obtiene la referencia DOM (textarea) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Valida la ausencia o falsedad de textarea || !logsContainer para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
         if (!textarea || !logsContainer) return;
 
-        // Asigna a codeToRun el resultado de textarea.value para su uso en 02. Operador Ternario.
+        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
         const codeToRun = textarea.value;
         logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
         // Función auxiliar para agregar líneas al panel de consola virtual
         const appendVirtualLog = (type, args) => {
-            // Crea dinámicamente un elemento DOM en line para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
             const line = document.createElement("div");
             line.className = `log-line ${type}-line`;
-            // Crea dinámicamente un elemento DOM en timeSpan para insertarlo sin inyectar HTML inseguro.
+            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
             const timeSpan = document.createElement("span");
             timeSpan.className = "log-time";
             timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
@@ -273,21 +270,21 @@ class AppController { // Define clase
 
             // Constante contentText: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
             const contentText = args.map(arg => {
-                // Verifica el tipo en tiempo de ejecución (typeof arg === "object" && arg !== null) para evitar errores de tipo.
+                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
                 if (typeof arg === "object" && arg !== null) {
                     try { // Inicia bloque protegido contra errores
-                        // Retorna JSON.stringify(arg, null, 2) como salida de la función actual.
+                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
                         return JSON.stringify(arg, null, 2);
                     } catch (e) {
-                        // Retorna String(arg) como salida de la función actual.
+                        // Entrega String(arg) al invocador.
                         return String(arg);
                     }
                 }
-                // Retorna String(arg) como salida de la función actual.
+                // Entrega String(arg) al invocador.
                 return String(arg);
             }).join(" ");
 
-            // Asigna a textNode el resultado de document.createTextNode(" " + contentText) para su uso en 02. Operador Ternario.
+            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
             const textNode = document.createTextNode(" " + contentText);
             line.appendChild(textNode);
             logsContainer.appendChild(line);
@@ -296,11 +293,11 @@ class AppController { // Define clase
 
         // Guardamos los métodos originales de console
         const originalLog = console.log;
-        // Asigna a originalError el resultado de console.error para su uso en 02. Operador Ternario.
+        // Prepara originalError con el valor derivado de console.error.
         const originalError = console.error;
-        // Asigna a originalWarn el resultado de console.warn para su uso en 02. Operador Ternario.
+        // Prepara originalWarn con el valor derivado de console.warn.
         const originalWarn = console.warn;
-        // Asigna a originalInfo el resultado de console.info para su uso en 02. Operador Ternario.
+        // Prepara originalInfo con el valor derivado de console.info.
         const originalInfo = console.info;
 
         try { // Inicia bloque protegido contra errores
@@ -343,13 +340,13 @@ class AppController { // Define clase
     static bindEvents() {
         // El motor común gestiona navegación y atajos; conservamos los eventos de las prácticas.
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a targetId el resultado de btn.getAttribute("data-target") para su uso en 02. Operador Ternario.
+                // Prepara targetId con el valor derivado de btn.getAttribute("data-target").
                 const targetId = btn.getAttribute("data-target");
-                // Obtiene la referencia DOM (codeEl) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo targetId en codeEl para leer entradas o reflejar cambios en pantalla.
                 const codeEl = document.getElementById(targetId);
-                // Evalúa la condición (codeEl) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (codeEl).
                 if (codeEl) {
                     navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
@@ -364,15 +361,15 @@ class AppController { // Define clase
 
         // Slide 2: Probar Expresión en Vivo
         const btnTestTernaryIntro = document.getElementById("btnTestTernaryIntro");
-        // Obtiene la referencia DOM (statusTernaryIntro) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "testTernaryIntroStatus" en statusTernaryIntro para leer entradas o reflejar cambios en pantalla.
         const statusTernaryIntro = document.getElementById("testTernaryIntroStatus");
-        // Obtiene la referencia DOM (consoleOutput1) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "console-output-1" en consoleOutput1 para leer entradas o reflejar cambios en pantalla.
         const consoleOutput1 = document.getElementById("console-output-1");
-        // Evalúa la condición (btnTestTernaryIntro && consoleOutput1) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestTernaryIntro && consoleOutput1).
         if (btnTestTernaryIntro && consoleOutput1) {
-            // Registra el manejador del evento "click" sobre btnTestTernaryIntro para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestTernaryIntro para actualizar el estado y la vista ante la interacción.
             btnTestTernaryIntro.addEventListener("click", () => {
-                // Evalúa la condición (statusTernaryIntro) para decidir la rama de ejecución.
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 if (statusTernaryIntro) statusTernaryIntro.textContent = "Evaluado con éxito";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; const edad = 20;</div>
@@ -385,11 +382,11 @@ class AppController { // Define clase
 
         // Slide 3: Probar valores Truthy / Falsy
         const btnCheckTruthy = document.getElementById("btnCheckTruthy");
-        // Obtiene la referencia DOM (truthyResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "truthyResult" en truthyResult para leer entradas o reflejar cambios en pantalla.
         const truthyResult = document.getElementById("truthyResult");
-        // Evalúa la condición (btnCheckTruthy && truthyResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCheckTruthy && truthyResult).
         if (btnCheckTruthy && truthyResult) {
-            // Registra el manejador del evento "click" sobre btnCheckTruthy para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCheckTruthy para actualizar el estado y la vista ante la interacción.
             btnCheckTruthy.addEventListener("click", () => {
                 // Constante evalua: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const evalua = v => v ? "Truthy ✅" : "Falsy ❌";
@@ -408,21 +405,21 @@ class AppController { // Define clase
         // Slide 4: Comparador de Escenarios if/else vs Ternario
         const scenarioBtns = document.querySelectorAll("[data-scenario]");
         scenarioBtns.forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
         });
 
-        // Obtiene la referencia DOM (btnCompareTernaryModes) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "btnCompareTernaryModes" en btnCompareTernaryModes para leer entradas o reflejar cambios en pantalla.
         const btnCompareTernaryModes = document.getElementById("btnCompareTernaryModes");
-        // Evalúa la condición (btnCompareTernaryModes) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCompareTernaryModes).
         if (btnCompareTernaryModes) {
-            // Registra el manejador del evento "click" sobre btnCompareTernaryModes para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCompareTernaryModes para actualizar el estado y la vista ante la interacción.
             btnCompareTernaryModes.addEventListener("click", () => {
                 this.runScenarioSimulation(AppState.activeScenario);
             });
@@ -431,36 +428,36 @@ class AppController { // Define clase
         // Slide 5: Pestañas de Precedencia y Flujo
         const precedenceTabs = document.querySelectorAll("[data-flow]");
         precedenceTabs.forEach(tab => {
-            // Registra el manejador del evento "click" sobre tab para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
             tab.addEventListener("click", () => {
-                // Ejecuta la instrucción (precedenceTabs.forEach(t => t.classList.remove("active")…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 precedenceTabs.forEach(t => t.classList.remove("active"));
-                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 tab.classList.add("active");
-                // Inicializa viewId con el valor `flow-view-${tab.getAttribute("data-flow")}` (referencia inmutable) en 02. Operador Ternario.
+                // Prepara viewId con el valor derivado de `flow-view-${tab.getAttribute("data-flow")}`.
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`;
-                // Ejecuta la instrucción (document.querySelectorAll(".char-detail-view").forEach(v…) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
-                // Obtiene la referencia DOM (targetView) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo viewId en targetView para leer entradas o reflejar cambios en pantalla.
                 const targetView = document.getElementById(viewId);
-                // Evalúa la condición (targetView) targetView.classList.add("active") para decidir la rama de ejecución.
+                // Marca visualmente este control como activo tras la selección.
                 if (targetView) targetView.classList.add("active");
             });
         });
 
         // Slide 5: Botón Cortocircuito
         const btnTestShortCircuit = document.getElementById("btnTestShortCircuit");
-        // Obtiene la referencia DOM (shortCircuitResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "shortCircuitResult" en shortCircuitResult para leer entradas o reflejar cambios en pantalla.
         const shortCircuitResult = document.getElementById("shortCircuitResult");
-        // Evalúa la condición (btnTestShortCircuit && shortCircuitResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestShortCircuit && shortCircuitResult).
         if (btnTestShortCircuit && shortCircuitResult) {
-            // Registra el manejador del evento "click" sobre btnTestShortCircuit para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestShortCircuit para actualizar el estado y la vista ante la interacción.
             btnTestShortCircuit.addEventListener("click", () => {
-                // Inicializa funcionFalsaEjecutada con el valor false (estado reasignable) en 02. Operador Ternario.
+                // Bandera booleana funcionFalsaEjecutada (false) que controla el estado activo de esta operación.
                 let funcionFalsaEjecutada = false;
                 // Constante fnFalsa: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const fnFalsa = () => { funcionFalsaEjecutada = true; return "Falso"; };
-                // Asigna a valor el resultado de true ? "Respuesta Verdadera" : fnFalsa() para su uso en 02. Operador Ternario.
+                // Prepara valor con el valor derivado de true ? "Respuesta Verdadera" : fnFalsa().
                 const valor = true ? "Respuesta Verdadera" : fnFalsa();
                 shortCircuitResult.innerHTML = `
                     <code>true ? "Respuesta Verdadera" : fnFalsa(); ➔ "${valor}"</code><br>
@@ -471,13 +468,13 @@ class AppController { // Define clase
 
         // Slide 5: Botón Precedencia
         const btnTestPrecedence = document.getElementById("btnTestPrecedence");
-        // Obtiene la referencia DOM (precedenceResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "precedenceResult" en precedenceResult para leer entradas o reflejar cambios en pantalla.
         const precedenceResult = document.getElementById("precedenceResult");
-        // Evalúa la condición (btnTestPrecedence && precedenceResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestPrecedence && precedenceResult).
         if (btnTestPrecedence && precedenceResult) {
-            // Registra el manejador del evento "click" sobre btnTestPrecedence para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestPrecedence para actualizar el estado y la vista ante la interacción.
             btnTestPrecedence.addEventListener("click", () => {
-                // Asigna a calc el resultado de 100 - 20 > 50 ? "Mayor a 50" : "Menor a 50" para su uso en 02. Operador Ternario.
+                // Prepara calc con el valor derivado de 100 - 20 > 50 ? "Mayor a 50" : "Menor a 50".
                 const calc = 100 - 20 > 50 ? "Mayor a 50" : "Menor a 50";
                 precedenceResult.innerHTML = `
                     <code>100 - 20 &gt; 50 ? "Mayor a 50" : "Menor a 50" ➔ "${calc}"</code><br>
@@ -488,13 +485,13 @@ class AppController { // Define clase
 
         // Slide 5: Botón Paréntesis
         const btnTestParentheses = document.getElementById("btnTestParentheses");
-        // Obtiene la referencia DOM (parenthesesResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "parenthesesResult" en parenthesesResult para leer entradas o reflejar cambios en pantalla.
         const parenthesesResult = document.getElementById("parenthesesResult");
-        // Evalúa la condición (btnTestParentheses && parenthesesResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestParentheses && parenthesesResult).
         if (btnTestParentheses && parenthesesResult) {
-            // Registra el manejador del evento "click" sobre btnTestParentheses para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestParentheses para actualizar el estado y la vista ante la interacción.
             btnTestParentheses.addEventListener("click", () => {
-                // Asigna a credito el resultado de (750 > 700 && 4000 > 3000) ? "Aprobado 🏦" : "Re… para su uso en 02. Operador Ternario.
+                // Prepara credito con el valor derivado de (750 > 700 && 4000 > 3000) ? "Aprobado 🏦" :….
                 const credito = (750 > 700 && 4000 > 3000) ? "Aprobado 🏦" : "Rechazado ⚠️";
                 parenthesesResult.innerHTML = `
                     <code>(750 &gt; 700 &amp;&amp; 4000 &gt; 3000) ? "Aprobado" : "Rechazado" ➔ "${credito}"</code><br>
@@ -505,11 +502,11 @@ class AppController { // Define clase
 
         // Slide 7: Prueba Flecha con Ternario
         const btnTestArrowTernary = document.getElementById("btnTestArrowTernary");
-        // Obtiene la referencia DOM (arrowTernaryResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "arrowTernaryResult" en arrowTernaryResult para leer entradas o reflejar cambios en pantalla.
         const arrowTernaryResult = document.getElementById("arrowTernaryResult");
-        // Evalúa la condición (btnTestArrowTernary && arrowTernaryResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestArrowTernary && arrowTernaryResult).
         if (btnTestArrowTernary && arrowTernaryResult) {
-            // Registra el manejador del evento "click" sobre btnTestArrowTernary para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestArrowTernary para actualizar el estado y la vista ante la interacción.
             btnTestArrowTernary.addEventListener("click", () => {
                 // Constante evaluarNota: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const evaluarNota = nota => nota >= 90 ? "Sobresaliente 🌟" : "Estándar 👍";
@@ -523,11 +520,11 @@ class AppController { // Define clase
 
         // Slide 7: Prueba Template con Ternario
         const btnTestTemplateTernary = document.getElementById("btnTestTemplateTernary");
-        // Obtiene la referencia DOM (templateTernaryResult) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "templateTernaryResult" en templateTernaryResult para leer entradas o reflejar cambios en pantalla.
         const templateTernaryResult = document.getElementById("templateTernaryResult");
-        // Evalúa la condición (btnTestTemplateTernary && templateTernaryResult) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnTestTemplateTernary && templateTernaryRes).
         if (btnTestTemplateTernary && templateTernaryResult) {
-            // Registra el manejador del evento "click" sobre btnTestTemplateTernary para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnTestTemplateTernary para actualizar el estado y la vista ante la interacción.
             btnTestTemplateTernary.addEventListener("click", () => {
                 // Constante formatear: almacena la función flecha que procesa esta acción en 02. Operador Ternario.
                 const formatear = n => `Tienes ${n} artículo${n === 1 ? "" : "s"} en el pedido`;
@@ -542,11 +539,11 @@ class AppController { // Define clase
         // Slide 8: Metáfora del Interruptor
         const switchBtns = document.querySelectorAll("[data-switch]");
         switchBtns.forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Ejecuta la instrucción (switchBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 switchBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeSwitchState = btn.getAttribute("data-switch");
                 this.updateSwitchView(AppState.activeSwitchState);
@@ -555,9 +552,9 @@ class AppController { // Define clase
 
         // Slide 9: Playground select preset
         const codePresetSelect = document.getElementById("codePresetSelect");
-        // Evalúa la condición (codePresetSelect) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (codePresetSelect).
         if (codePresetSelect) {
-            // Registra el manejador del evento "change" sobre codePresetSelect para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "change" en codePresetSelect para actualizar el estado y la vista ante la interacción.
             codePresetSelect.addEventListener("change", (e) => {
                 this.loadPlaygroundPreset(e.target.value);
             });
@@ -565,11 +562,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón restaurar preset
         const btnResetCode = document.getElementById("btnResetCode");
-        // Evalúa la condición (btnResetCode) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnResetCode).
         if (btnResetCode) {
-            // Registra el manejador del evento "click" sobre btnResetCode para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnResetCode para actualizar el estado y la vista ante la interacción.
             btnResetCode.addEventListener("click", () => {
-                // Asigna a currentPreset el resultado de codePresetSelect ? codePresetSelect.value : "pre… para su uso en 02. Operador Ternario.
+                // Captura el valor actual ingresado en el control para procesarlo en currentPreset.
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-ternary-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
@@ -578,9 +575,9 @@ class AppController { // Define clase
 
         // Slide 9: Botón ejecutar código
         const btnRunEditorCode = document.getElementById("btnRunEditorCode");
-        // Evalúa la condición (btnRunEditorCode) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnRunEditorCode).
         if (btnRunEditorCode) {
-            // Registra el manejador del evento "click" sobre btnRunEditorCode para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnRunEditorCode para actualizar el estado y la vista ante la interacción.
             btnRunEditorCode.addEventListener("click", () => {
                 this.runPlaygroundCode();
             });
@@ -588,11 +585,11 @@ class AppController { // Define clase
 
         // Slide 9: Botón limpiar consola
         const btnClearConsole = document.getElementById("btnClearConsole");
-        // Obtiene la referencia DOM (logsContainer) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Evalúa la condición (btnClearConsole && logsContainer) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnClearConsole && logsContainer).
         if (btnClearConsole && logsContainer) {
-            // Registra el manejador del evento "click" sobre btnClearConsole para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
@@ -600,9 +597,9 @@ class AppController { // Define clase
 
         // Slide 10: Botones "Cargar en Playground" de los retos
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a presetKey el resultado de btn.getAttribute("data-load-preset") para su uso en 02. Operador Ternario.
+                // Prepara presetKey con el valor derivado de btn.getAttribute("data-load-preset").
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
@@ -612,15 +609,15 @@ class AppController { // Define clase
 
         // Slide 10: Botones "Ver Solución"
         document.querySelectorAll("[data-sol]").forEach(btn => {
-            // Registra el manejador del evento "click" sobre btn para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
-                // Asigna a solId el resultado de btn.getAttribute("data-sol") para su uso en 02. Operador Ternario.
+                // Prepara solId con el valor derivado de btn.getAttribute("data-sol").
                 const solId = btn.getAttribute("data-sol");
-                // Obtiene la referencia DOM (solBox) para leer o actualizar su estado en la interfaz.
+                // Referencia el nodo solId en solBox para leer entradas o reflejar cambios en pantalla.
                 const solBox = document.getElementById(solId);
-                // Evalúa la condición (solBox) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (solBox).
                 if (solBox) {
-                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("active");).
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -629,9 +626,9 @@ class AppController { // Define clase
 
         // Slide 10: Reiniciar presentación
         const btnRestart = document.getElementById("btnRestartPresentation");
-        // Evalúa la condición (btnRestart) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnRestart).
         if (btnRestart) {
-            // Registra el manejador del evento "click" sobre btnRestart para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnRestart para actualizar el estado y la vista ante la interacción.
             btnRestart.addEventListener("click", () => {
                 this.goToSlide(1);
             });
@@ -639,11 +636,11 @@ class AppController { // Define clase
 
         // Slide 10: Copiar chuleta rápida en markdown
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat");
-        // Evalúa la condición (btnCopySummaryCheat) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (btnCopySummaryCheat).
         if (btnCopySummaryCheat) {
-            // Registra el manejador del evento "click" sobre btnCopySummaryCheat para responder a la interacción sin bloquear el hilo.
+            // Escucha el evento "click" en btnCopySummaryCheat para actualizar el estado y la vista ante la interacción.
             btnCopySummaryCheat.addEventListener("click", () => {
-                // Inicializa cheatText con el valor `# GUÍA MAESTRA: EL OPERADOR TERNARIO (? :) EN JAVASCRIPT (referencia inmutable) en 02. Operador Ternario.
+                // Prepara cheatText con el valor derivado de `# GUÍA MAESTRA: EL OPERADOR TERNARIO (? :) ….
                 const cheatText = `# GUÍA MAESTRA: EL OPERADOR TERNARIO (? :) EN JAVASCRIPT
 
 1. **Sintaxis y Anatomía:**
@@ -672,16 +669,16 @@ class AppController { // Define clase
 
     // Ejecuta la simulación comparativa de escenarios para Slide 4
     static runScenarioSimulation(scenarioKey) {
-        // Obtiene la referencia DOM (terminalIfElse) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "terminalIfElse" en terminalIfElse para leer entradas o reflejar cambios en pantalla.
         const terminalIfElse = document.getElementById("terminalIfElse");
-        // Obtiene la referencia DOM (terminalTernary) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "terminalTernary" en terminalTernary para leer entradas o reflejar cambios en pantalla.
         const terminalTernary = document.getElementById("terminalTernary");
-        // Obtiene la referencia DOM (feedbackText) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "ternaryFeedbackText" en feedbackText para leer entradas o reflejar cambios en pantalla.
         const feedbackText = document.getElementById("ternaryFeedbackText");
-        // Valida la ausencia o falsedad de terminalIfElse || !terminalTernary para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta terminalIfElse || !terminalTernary para evitar referencias nulas.
         if (!terminalIfElse || !terminalTernary) return;
 
-        // Comprueba la igualdad estricta (scenarioKey === "tarifa") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (scenarioKey === "tarifa").
         if (scenarioKey === "tarifa") {
             terminalIfElse.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; let tarifa;</div>
@@ -695,7 +692,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const tarifa = esSocio ? "$2.00" : "$10.00";</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // 1 sola línea + inmutable con const ✅</div>
             `;
-            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText).
             if (feedbackText) feedbackText.innerHTML = "<strong>Tarifa:</strong> El operador ternario condensa la evaluación y garantiza inmutabilidad con <code>const</code>.";
         } else if (scenarioKey === "descuento") {
             terminalIfElse.innerHTML = `
@@ -706,7 +703,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--emerald);">&gt; const descuento = total &gt; 100 ? 0.20 : 0.05;</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; totalConDesc = total * (1 - descuento);</div>
             `;
-            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText).
             if (feedbackText) feedbackText.innerHTML = "<strong>Descuento por Volumen:</strong> Cálculo directo sin estados intermedios mutables.";
         } else if (scenarioKey === "autenticacion") {
             terminalIfElse.innerHTML = `
@@ -716,7 +713,7 @@ class AppController { // Define clase
             terminalTernary.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; const destino = autenticado ? "/dashboard" : "/login";</div>
             `;
-            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText).
             if (feedbackText) feedbackText.innerHTML = "<strong>Autenticación:</strong> Muy común en routers modernos de React y Next.js.";
         } else if (scenarioKey === "tema") {
             terminalIfElse.innerHTML = `
@@ -726,89 +723,89 @@ class AppController { // Define clase
             terminalTernary.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; const claseTema = esModoNoche ? "dark" : "light";</div>
             `;
-            // Evalúa la condición (feedbackText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (feedbackText).
             if (feedbackText) feedbackText.innerHTML = "<strong>Tema Visual:</strong> Asignación directa e inmediata para atributos HTML o clases CSS.";
         }
     }
 
     // Actualiza la visualización de la analogía del interruptor en el Slide 8
     static updateSwitchView(switchState) {
-        // Obtiene la referencia DOM (titleRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchTitleRight" en titleRight para leer entradas o reflejar cambios en pantalla.
         const titleRight = document.getElementById("switchTitleRight");
-        // Obtiene la referencia DOM (subRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchSubRight" en subRight para leer entradas o reflejar cambios en pantalla.
         const subRight = document.getElementById("switchSubRight");
-        // Obtiene la referencia DOM (avatarRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchAvatarRight" en avatarRight para leer entradas o reflejar cambios en pantalla.
         const avatarRight = document.getElementById("switchAvatarRight");
-        // Obtiene la referencia DOM (itemsRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchItemsRight" en itemsRight para leer entradas o reflejar cambios en pantalla.
         const itemsRight = document.getElementById("switchItemsRight");
-        // Obtiene la referencia DOM (statusRight) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchStatusRight" en statusRight para leer entradas o reflejar cambios en pantalla.
         const statusRight = document.getElementById("switchStatusRight");
-        // Obtiene la referencia DOM (bannerText) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchBannerText" en bannerText para leer entradas o reflejar cambios en pantalla.
         const bannerText = document.getElementById("switchBannerText");
-        // Obtiene la referencia DOM (bannerIcon) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchBannerIcon" en bannerIcon para leer entradas o reflejar cambios en pantalla.
         const bannerIcon = document.getElementById("switchBannerIcon");
 
-        // Obtiene la referencia DOM (itemsLeft) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchItemsLeft" en itemsLeft para leer entradas o reflejar cambios en pantalla.
         const itemsLeft = document.getElementById("switchItemsLeft");
-        // Obtiene la referencia DOM (statusLeft) para leer o actualizar su estado en la interfaz.
+        // Referencia el nodo "switchStatusLeft" en statusLeft para leer entradas o reflejar cambios en pantalla.
         const statusLeft = document.getElementById("switchStatusLeft");
 
-        // Comprueba la igualdad estricta (switchState === "on") evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (switchState === "on").
         if (switchState === "on") {
-            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El interruptor se presiona hacia arriba</div>
                 <div class="ws-item">condicion = true</div>
             `;
-            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusLeft) statusLeft.textContent = "El circuito eléctrico queda cerrado";
 
-            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (avatarRight) avatarRight.textContent = "💡";
-            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "Bombilla Encendida";
-            // Evalúa la condición (subRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (subRight) subRight.textContent = "Expresión 1 Retornada";
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">La bombilla ilumina la habitación al 100%</div>
                 <div class="ws-item highlight-item">Retorno inmediato: "Luz Encendida"</div>
             `;
-            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusRight) statusRight.textContent = "Bifurcación resuelta: la rama falsa se descarta";
 
-            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "💡";
-            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Interruptor ARRIBA (true):</strong> Se evalúa y devuelve únicamente la primera expresión ('Luz Encendida')."; // Actualiza contenido en el DOM
             }
         } else {
-            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">El interruptor se presiona hacia abajo</div>
                 <div class="ws-item">condicion = false</div>
             `;
-            // Evalúa la condición (statusLeft) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusLeft) statusLeft.textContent = "El circuito eléctrico queda abierto";
 
-            // Evalúa la condición (avatarRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (avatarRight) avatarRight.textContent = "🌑";
-            // Evalúa la condición (titleRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "Habitación a Oscuras";
-            // Evalúa la condición (subRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (subRight) subRight.textContent = "Expresión 2 Retornada";
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">No hay corriente, bombilla apagada</div>
                 <div class="ws-item highlight-item">Retorno inmediato: "Luz Apagada"</div>
             `;
-            // Evalúa la condición (statusRight) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (statusRight) statusRight.textContent = "Bifurcación resuelta: la rama verdadera se descarta";
 
-            // Evalúa la condición (bannerIcon) para decidir la rama de ejecución.
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "🌑";
-            // Evalúa la condición (bannerText) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
                 bannerText.innerHTML = "<strong>Interruptor ABAJO (false):</strong> Se evalúa y devuelve únicamente la segunda expresión ('Luz Apagada')."; // Actualiza contenido en el DOM
             }

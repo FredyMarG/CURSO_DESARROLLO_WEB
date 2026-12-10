@@ -53,7 +53,7 @@ document.querySelectorAll("[data-cb]").forEach((btn) => {
 // 3. Closures
 function crearContador(inicial = 0) { // Define función reutilizable
     let cuenta = inicial; // Declara e inicializa variable local
-    // Retorna { como salida de la función actual.
+    // Entrega { al invocador.
     return {
         incrementar: () => ++cuenta,
         reiniciar: () => {

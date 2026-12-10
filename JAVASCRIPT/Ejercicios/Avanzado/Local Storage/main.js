@@ -22,13 +22,13 @@ const modal = document.querySelector(".modal-overlay");
 
 // Seleccionamos los elementos de la página principal para actualizar su texto según el idioma elegido
 const estadoStorage = document.getElementById("estadoStorage");
-// Obtiene la referencia DOM (tituloPagina) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "tituloPagina" en tituloPagina para leer entradas o reflejar cambios en pantalla.
 const tituloPagina = document.getElementById("tituloPagina");
-// Obtiene la referencia DOM (descripcionPagina) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "descripcionPagina" en descripcionPagina para leer entradas o reflejar cambios en pantalla.
 const descripcionPagina = document.getElementById("descripcionPagina");
-// Obtiene la referencia DOM (btnCambiarIdioma) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "btnCambiarIdioma" en btnCambiarIdioma para leer entradas o reflejar cambios en pantalla.
 const btnCambiarIdioma = document.getElementById("btnCambiarIdioma");
-// Obtiene la referencia DOM (btnBorrarStorage) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "btnBorrarStorage" en btnBorrarStorage para leer entradas o reflejar cambios en pantalla.
 const btnBorrarStorage = document.getElementById("btnBorrarStorage");
 
 
@@ -68,17 +68,17 @@ const aplicarIdiomaUI = (codigoIdioma) => {
 
     // Mostramos en la píldora superior el valor exacto almacenado actualmente en localStorage
     if (estadoStorage) {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoStorage.textContent = `localStorage.getItem("idioma") ➔ "${codigoIdioma}"`;
     }
 
     // Actualizamos el título, la descripción y el texto de los botones en la página principal
     if (tituloPagina) tituloPagina.textContent = textos.titulo;
-    // Evalúa la condición (descripcionPagina) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (descripcionPagina).
     if (descripcionPagina) descripcionPagina.innerHTML = textos.descripcion;
-    // Evalúa la condición (btnCambiarIdioma) para decidir la rama de ejecución.
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     if (btnCambiarIdioma) btnCambiarIdioma.textContent = textos.btnCambiar;
-    // Evalúa la condición (btnBorrarStorage) para decidir la rama de ejecución.
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     if (btnBorrarStorage) btnBorrarStorage.textContent = textos.btnBorrar;
 
     // Imprimimos el mensaje de confirmación en la consola del navegador
@@ -144,13 +144,13 @@ const definirIdioma = () => {
 
 // Si el usuario pulsa "Cambiar idioma", reabrimos el modal para que pueda elegir otro
 if (btnCambiarIdioma) {
-    // Registra el manejador del evento "click" sobre btnCambiarIdioma para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnCambiarIdioma para actualizar el estado y la vista ante la interacción.
     btnCambiarIdioma.addEventListener("click", abrirModal);
 }
 
 // Si el usuario pulsa "Borrar localStorage y reiniciar", eliminamos la clave "idioma" y recargamos
 if (btnBorrarStorage) {
-    // Registra el manejador del evento "click" sobre btnBorrarStorage para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnBorrarStorage para actualizar el estado y la vista ante la interacción.
     btnBorrarStorage.addEventListener("click", () => {
         localStorage.removeItem("idioma");
         location.reload();
@@ -159,30 +159,30 @@ if (btnBorrarStorage) {
 
 // Exporta las preferencias actuales en formato JSON descargable
 const btnExportStorage = document.getElementById("btnExportStorage");
-// Obtiene la referencia DOM (storageStats) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "storageStats" en storageStats para leer entradas o reflejar cambios en pantalla.
 const storageStats = document.getElementById("storageStats");
 
 // Función actualizarEstadisticasStorage (sin parámetros): encapsula esta lógica de Local Storage.
 function actualizarEstadisticasStorage() {
-    // Valida la ausencia o falsedad de storageStats para cortar el flujo de forma segura.
+    // Corta la ejecución temprana si falta storageStats para evitar referencias nulas.
     if (!storageStats) return;
-    // Inicializa totalBytes con el valor 0 (estado reasignable) en Local Storage.
+    // Valor numérico inicial totalBytes (0) usado como punto de partida o límite.
     let totalBytes = 0;
-    // Recorre la secuencia (let i = 0; i < localStorage.length; i++) aplicando la lógica por iteración.
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (let i = 0; i < localStorage.length; i++) {
-        // Asigna a k el resultado de localStorage.key(i) para su uso en Local Storage.
+        // Prepara k con el valor derivado de localStorage.key(i).
         const k = localStorage.key(i);
         // Recupera datos persistidos en localStorage para inicializar v.
         const v = localStorage.getItem(k) || "";
         totalBytes += k.length + v.length;
     }
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     storageStats.textContent = `Claves guardadas en este origen: ${localStorage.length} (${totalBytes} caracteres aprox.)`;
 }
 
-// Evalúa la condición (btnExportStorage) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (btnExportStorage).
 if (btnExportStorage) {
-    // Registra el manejador del evento "click" sobre btnExportStorage para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnExportStorage para actualizar el estado y la vista ante la interacción.
     btnExportStorage.addEventListener("click", () => {
         // Constante payload: construye el objeto de configuración o estado para Local Storage.
         const payload = {
@@ -191,9 +191,9 @@ if (btnExportStorage) {
         };
         // Serializa los datos de blob a texto JSON para almacenamiento o envío.
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        // Asigna a url el resultado de URL.createObjectURL(blob) para su uso en Local Storage.
+        // Prepara url con el valor derivado de URL.createObjectURL(blob).
         const url = URL.createObjectURL(blob);
-        // Crea dinámicamente un elemento DOM en a para insertarlo sin inyectar HTML inseguro.
+        // Prepara a con el valor derivado de document.createElement("a").
         const a = document.createElement("a");
         a.href = url;
         a.download = "preferencias-localstorage.json";

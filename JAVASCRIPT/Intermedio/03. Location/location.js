@@ -32,7 +32,7 @@ function analizarUrl() { // Define función reutilizable
     try { // Inicia bloque protegido contra errores
         const parsed = new URL(urlInput.value.trim()); // Declara e inicializa variable local
         const paramsObj = Object.fromEntries(parsed.searchParams.entries()); // Declara e inicializa variable local
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         urlOutput.textContent = [
             `origin:   ${parsed.origin}`,
             `hostname: ${parsed.hostname}`,
@@ -41,7 +41,7 @@ function analizarUrl() { // Define función reutilizable
             `params:   ${JSON.stringify(paramsObj, null, 2)}`
         ].join("\n");
     } catch {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         urlOutput.textContent = "Error: Ingresa una URL válida (incluyendo https:// o http://).";
     }
 }

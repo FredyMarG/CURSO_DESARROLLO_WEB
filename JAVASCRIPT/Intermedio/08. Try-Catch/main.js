@@ -7,20 +7,20 @@ class ValidationError extends Error { // Define clase
     }
 }
 
-// Obtiene la referencia DOM (jsonInput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "jsonInput" en jsonInput para leer entradas o reflejar cambios en pantalla.
 const jsonInput = document.getElementById("jsonInput");
-// Obtiene la referencia DOM (jsonOutput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "jsonOutput" en jsonOutput para leer entradas o reflejar cambios en pantalla.
 const jsonOutput = document.getElementById("jsonOutput");
-// Obtiene la referencia DOM (edadInput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "edadInput" en edadInput para leer entradas o reflejar cambios en pantalla.
 const edadInput = document.getElementById("edadInput");
-// Obtiene la referencia DOM (errorOutput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "errorOutput" en errorOutput para leer entradas o reflejar cambios en pantalla.
 const errorOutput = document.getElementById("errorOutput");
-// Obtiene la referencia DOM (traceTerminal) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "traceTerminal" en traceTerminal para leer entradas o reflejar cambios en pantalla.
 const traceTerminal = document.getElementById("traceTerminal");
 
 // Función addTrace (recibiendo (texto, clase = "")): encapsula esta lógica de 08. Try-Catch.
 function addTrace(texto, clase = "") {
-    // Crea dinámicamente un elemento DOM en div para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const div = document.createElement("div");
     div.className = clase;
     div.textContent = `[${new Date().toLocaleTimeString()}] ${texto}`; // Actualiza contenido en el DOM
@@ -52,16 +52,16 @@ document.getElementById("btnParseJson").addEventListener("click", () => {
 
 document.getElementById("btnValidarEdad").addEventListener("click", () => {
     traceTerminal.innerHTML = ""; // Actualiza contenido en el DOM
-    // Asigna a edad el resultado de Number(edadInput.value) para su uso en 08. Try-Catch.
+    // Captura el valor actual ingresado en el control para procesarlo en edad.
     const edad = Number(edadInput.value);
     addTrace(`try { validarEdad(${edad}) }`);
 
     try { // Inicia bloque protegido contra errores
-        // Evalúa la condición (Number.isNaN(edad) || edad < 0) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (Number.isNaN(edad) || edad < 0).
         if (Number.isNaN(edad) || edad < 0) {
             throw new TypeError("La edad debe ser un número positivo."); // Lanza excepción controlada
         }
-        // Evalúa la condición (edad < 18) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (edad < 18).
         if (edad < 18) {
             throw new ValidationError("Acceso denegado: debes ser mayor de 18 años."); // Lanza excepción controlada
         }

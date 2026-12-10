@@ -22,7 +22,6 @@
         totalSlides: 12,
         // Modo de visualización actual: 'slides' para presentación o 'guide' para lectura continua
         viewMode: 'slides',
-        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio de Media Queries interactivas
@@ -63,7 +62,7 @@
        ========================================================================== */
     // Gestiona los monitores en tiempo real, eventos 'change', tarjetas y simulador de anchos
     const MQLabController = {
-        // Inicializa el laboratorio y registra las Media Queries nativas del navegador
+        // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
             // Referencias del panel del medidor de resolución
             this.resWidth = document.getElementById('mqResWidth');
@@ -173,21 +172,21 @@
         updateCardUI(item, matches, isEvent) {
             // Buscamos los elementos del DOM de la tarjeta
             const cardEl = document.getElementById(item.cardId);
-            // Obtiene la referencia DOM (badgeEl) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo item.badgeId en badgeEl para leer entradas o reflejar cambios en pantalla.
             const badgeEl = document.getElementById(item.badgeId);
-            // Obtiene la referencia DOM (countEl) para leer o actualizar su estado en la interfaz.
+            // Referencia el nodo item.countId en countEl para leer entradas o reflejar cambios en pantalla.
             const countEl = document.getElementById(item.countId);
 
             // Si los elementos existen en el DOM
             if (cardEl && badgeEl) {
                 // Si la consulta coincide actualmente
                 if (matches) {
-                    // Aplica classList.add('active') sobre cardEl para actualizar su estado visual en el DOM.
+                    // Marca visualmente este control como activo tras la selección.
                     cardEl.classList.add('active');
                     badgeEl.className = 'mq-badge-match is-true';
                     badgeEl.textContent = 'matches: true'; // Actualiza contenido en el DOM
                 } else {
-                    // Aplica classList.remove('active') sobre cardEl para actualizar su estado visual en el DOM.
+                    // Limpia la selección visual previa antes de resaltar el elemento activo.
                     cardEl.classList.remove('active');
                     badgeEl.className = 'mq-badge-match is-false';
                     badgeEl.textContent = 'matches: false'; // Actualiza contenido en el DOM
@@ -196,7 +195,7 @@
 
             // Actualizamos el contador de eventos si corresponde
             if (countEl) {
-                // Asigna a count el resultado de AppState.mqLab.counts[item.key] || 0 para su uso en 09. Matchmedia.
+                // Prepara count con el valor derivado de AppState.mqLab.counts[item.key] || 0.
                 const count = AppState.mqLab.counts[item.key] || 0;
                 countEl.textContent = `${count} ${count === 1 ? 'evento' : 'eventos'}`; // Actualiza contenido en el DOM
             }
@@ -208,24 +207,24 @@
             const refreshMeter = () => {
                 // Leemos las dimensiones reales del viewport
                 const width = AppState.mqLab.emulatedWidth || window.innerWidth;
-                // Asigna a height el resultado de window.innerHeight para su uso en 09. Matchmedia.
+                // Prepara height con el valor derivado de window.innerHeight.
                 const height = window.innerHeight;
 
                 // Actualizamos los textos de ancho y alto
                 if (this.resWidth) this.resWidth.textContent = width;
-                // Evalúa la condición (this.resHeight) para decidir la rama de ejecución.
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 if (this.resHeight) this.resHeight.textContent = height;
 
                 // Calculamos el porcentaje visual para la barra de 0 a 1600px
                 const barPercent = Math.min(Math.max((width / 1600) * 100, 10), 100);
-                // Evalúa la condición (this.barFill) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (this.barFill).
                 if (this.barFill) {
                     this.barFill.style.width = `${barPercent}%`;
                 }
 
                 // Determinamos la etiqueta de categoría de dispositivo
                 if (this.deviceLabel) {
-                    // Evalúa la condición (width < 600) para decidir la rama de ejecución.
+                    // Bifurca la lógica cuando se cumple (width < 600).
                     if (width < 600) {
                         this.deviceLabel.textContent = '📱 Móvil'; // Actualiza contenido en el DOM
                         this.deviceLabel.className = 'badge badge-purple';
@@ -249,7 +248,7 @@
         bindControls() {
             // Botón para simular resolución móvil de 375px
             if (this.btnSimMobile) {
-                // Registra el manejador del evento "click" sobre this.btnSimMobile para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnSimMobile para actualizar el estado y la vista ante la interacción.
                 this.btnSimMobile.addEventListener('click', () => {
                     this.simulateWidth(375, 'Móvil (375px)');
                 });
@@ -257,7 +256,7 @@
 
             // Botón para simular resolución tablet de 768px
             if (this.btnSimTablet) {
-                // Registra el manejador del evento "click" sobre this.btnSimTablet para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnSimTablet para actualizar el estado y la vista ante la interacción.
                 this.btnSimTablet.addEventListener('click', () => {
                     this.simulateWidth(768, 'Tablet (768px)');
                 });
@@ -265,7 +264,7 @@
 
             // Botón para simular resolución de escritorio de 1200px
             if (this.btnSimDesktop) {
-                // Registra el manejador del evento "click" sobre this.btnSimDesktop para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnSimDesktop para actualizar el estado y la vista ante la interacción.
                 this.btnSimDesktop.addEventListener('click', () => {
                     this.simulateWidth(1200, 'Escritorio (1200px)');
                 });
@@ -273,7 +272,7 @@
 
             // Botón para restablecer la medición real del viewport físico
             if (this.btnSimReal) {
-                // Registra el manejador del evento "click" sobre this.btnSimReal para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnSimReal para actualizar el estado y la vista ante la interacción.
                 this.btnSimReal.addEventListener('click', () => {
                     AppState.mqLab.emulatedWidth = null;
                     // Reevaluamos tarjetas con las instancias reales
@@ -288,9 +287,9 @@
 
             // Botón para limpiar los mensajes del terminal
             if (this.btnClearLogs) {
-                // Registra el manejador del evento "click" sobre this.btnClearLogs para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnClearLogs para actualizar el estado y la vista ante la interacción.
                 this.btnClearLogs.addEventListener('click', () => {
-                    // Evalúa la condición (this.terminal) para decidir la rama de ejecución.
+                    // Bifurca la lógica cuando se cumple (this.terminal).
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -306,10 +305,10 @@
 
             // Evaluamos lógicamente cada regla según el ancho simulado
             this.queries.forEach(item => {
-                // Inicializa simulatedMatch con el valor false (estado reasignable) en 09. Matchmedia.
+                // Bandera booleana simulatedMatch (false) que controla el estado activo de esta operación.
                 let simulatedMatch = false;
 
-                // Comprueba la igualdad estricta (item.key === 'mobile') evitando coerciones implícitas.
+                // Compara valor y tipo sin coerción implícita (item.key === 'mobile').
                 if (item.key === 'mobile') {
                     simulatedMatch = targetWidth <= 599;
                 } else if (item.key === 'tablet') {

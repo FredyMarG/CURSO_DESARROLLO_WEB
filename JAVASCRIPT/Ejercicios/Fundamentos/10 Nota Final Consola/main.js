@@ -63,7 +63,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
 
     // Se crea un elemento div para representar la fila de cada materia, y se le asigna la clase "fila" para aplicar estilos específicos a esta sección de la interfaz.
     const fila = document.createElement("div");
-    // Aplica classList.add("fila") sobre fila para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (fila.classList.add("fila");).
     fila.classList.add("fila");
 
     fila.innerHTML = `
@@ -74,9 +74,9 @@ Object.entries(materias).forEach(([nombre, data]) => {
         <span class="estado"></span>
     `;
 
-    // Asigna a inputs el resultado de fila.querySelectorAll("input") para su uso en 10 Nota Final Consola.
+    // Prepara inputs con el valor derivado de fila.querySelectorAll("input").
     const inputs = fila.querySelectorAll("input");
-    // Asigna a estado el resultado de fila.querySelector(".estado") para su uso en 10 Nota Final Consola.
+    // Prepara estado con el valor derivado de fila.querySelector(".estado").
     const estado = fila.querySelector(".estado");
 
     /**
@@ -86,7 +86,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * @returns {number}
      */
     function limitarDecimales(valor, maxDecimales = 2) {
-        // Retorna Number(parseFloat(valor || 0).toFixed(maxDecimales)) como salida de la función actual.
+        // Entrega Number(parseFloat(valor || 0).toFixed(maxDec al invocador.
         return Number(parseFloat(valor || 0).toFixed(maxDecimales));
     }
 
@@ -96,7 +96,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
      * @returns {number}
      */
     function soloEnteros(valor) {
-        // Retorna Math.floor(Number(valor || 0)) como salida de la función actual.
+        // Entrega Math.floor(Number(valor || 0)) al invocador.
         return Math.floor(Number(valor || 0));
     }
 
@@ -133,7 +133,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
     }
 
     inputs.forEach(inp => {
-        // Registra el manejador del evento "input" sobre inp para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "input" en inp para actualizar el estado y la vista ante la interacción.
         inp.addEventListener("input", actualizar);
     });
 

@@ -106,7 +106,7 @@
         if (widthVal) widthVal.textContent = `${widthInput.value}px`; // Actualiza texto visual
     });
 
-    // Calcula coordenadas reales del ratón ajustadas al tamaño interno del canvas
+    // Encapsula la operación obtenerCoords a partir de (e).
     function obtenerCoords(e) { // Declara función de coordenadas
         const rect = canvas.getBoundingClientRect(); // Obtiene posición y tamaño CSS actual
         const scaleX = canvas.width / rect.width; // Factor de escala horizontal

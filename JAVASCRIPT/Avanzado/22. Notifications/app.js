@@ -22,14 +22,12 @@
         totalSlides: 12,
         // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false
     };
 
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -42,7 +40,7 @@
        ========================================================================== */
     // Gestiona permisos reales, emisión de notificaciones nativas y registro de eventos
     const NTLabController = {
-        // Inicializa referencias del DOM y actualiza el estado inicial
+        // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
             this.banner = document.getElementById('ntPermissionBanner'); // Obtiene referencia al elemento del DOM
             this.permText = document.getElementById('ntPermissionText'); // Obtiene referencia al elemento del DOM
@@ -67,7 +65,7 @@
             const supported = 'Notification' in window; // Declara e inicializa variable local
 
             if (this.supportBadge) { // Evalúa condición lógica
-                // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 this.supportBadge.textContent = supported
                     ? 'Soporte Nativo: Disponible ✔️'
                     : 'Soporte Nativo: No disponible ❌';
@@ -140,9 +138,9 @@
                         noti.close();
                         this.log('🖱️ [Evento click] Usuario pulsó la notificación -> window.focus() + close().');
                     });
-                    // Registra el manejador del evento "close" sobre noti para responder a la interacción sin bloquear el hilo.
+                    // Escucha el evento "close" en noti para actualizar el estado y la vista ante la interacción.
                     noti.addEventListener('close', () => this.log('❎ [Evento close] La notificación fue cerrada.'));
-                    // Registra el manejador del evento "error" sobre noti para responder a la interacción sin bloquear el hilo.
+                    // Escucha el evento "error" en noti para actualizar el estado y la vista ante la interacción.
                     noti.addEventListener('error', () => this.log('❌ [Evento error] Ocurrió un error al mostrar la notificación.'));
                 });
             }
@@ -201,7 +199,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

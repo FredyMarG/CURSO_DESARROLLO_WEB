@@ -1,29 +1,29 @@
 // DevTools Lab — Pestaña Sources (Debugging)
 
-// Obtiene la referencia DOM (sourcesOutput) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "sourcesOutput" en sourcesOutput para leer entradas o reflejar cambios en pantalla.
 const sourcesOutput = document.getElementById("sourcesOutput");
 
 // Función aplicarDescuento (recibiendo (precio, porcentaje)): encapsula esta lógica de Resources.
 function aplicarDescuento(precio, porcentaje) {
-    // Retorna precio - precio * (porcentaje / 100) como salida de la función actual.
+    // Entrega precio - precio * (porcentaje / 100) al invocador.
     return precio - precio * (porcentaje / 100);
 }
 
 // Función calcularTotal (sin parámetros): encapsula esta lógica de Resources.
 function calcularTotal() {
-    // Inicializa acumulado con el valor 0 (estado reasignable) en Resources.
+    // Valor numérico inicial acumulado (0) usado como punto de partida o límite.
     let acumulado = 0;
-    // Recorre la secuencia (let i = 1; i <= 10; i++) aplicando la lógica por iteración.
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (let i = 1; i <= 10; i++) {
         // Ideal para practicar Conditional Breakpoint: i === 5
         acumulado += aplicarDescuento(i * 10, 10);
     }
-    // Retorna acumulado como salida de la función actual.
+    // Entrega acumulado al invocador.
     return acumulado;
 }
 
 document.getElementById("btnRunLoop").addEventListener("click", () => {
-    // Asigna a total el resultado de calcularTotal() para su uso en Resources.
+    // Prepara total con el valor derivado de calcularTotal().
     const total = calcularTotal();
     sourcesOutput.textContent = `calcularTotal() completado.\nResultado final: $${total.toFixed(2)}`; // Actualiza contenido en el DOM
 });

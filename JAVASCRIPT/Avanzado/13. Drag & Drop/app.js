@@ -16,11 +16,10 @@
 const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
-    // Cantidad total de diapositivas en la presentación (10 diapositivas)
+    // Cantidad total de diapositivas en la presentación (13 diapositivas)
     totalSlides: 11,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
     activeScenario: "prevent",
     // Estado de la analogía seleccionada en el Slide 8 ('camion' o 'tapete')
     activeOfficeState: "camion",
@@ -28,8 +27,6 @@ const AppState = {
     demoTextureIndex: 0
 };
 
-// Indicador heredado de configuración visual (sin audio en la interfaz).
-// Indicador heredado de configuración visual (sin audio en la interfaz).
 
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
@@ -366,10 +363,10 @@ class AppController { // Define clase
             toastIcon.textContent = isError ? "⚠️" : "✔"; // Actualiza contenido en el DOM
         }
 
-        // Aplica classList.add("active") sobre toast para actualizar su estado visual en el DOM.
+        // Muestra la notificación emergente activando su estado visible.
         toast.classList.add("active");
         setTimeout(() => {
-            // Aplica classList.remove("active") sobre toast para actualizar su estado visual en el DOM.
+            // Oculta la notificación emergente tras expirar su temporizador.
             toast.classList.remove("active");
         }, 3000);
     }
@@ -479,7 +476,7 @@ class AppController { // Define clase
 
             demoCirculo.addEventListener("dragstart", (e) => { // Registra escuchador de evento en el DOM
                 dragCounter = 0;
-                // Aplica classList.add("arrastrando") sobre demoCirculo para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCirculo.classList.add("arrastrando");).
                 demoCirculo.classList.add("arrastrando");
                 e.dataTransfer.setData("text-plain", "circulo");
                 if (statusIntro) statusIntro.textContent = "Arrastrando .circulo..."; // Evalúa condición lógica
@@ -501,9 +498,9 @@ class AppController { // Define clase
             });
 
             demoCirculo.addEventListener("dragend", () => { // Registra escuchador de evento en el DOM
-                // Aplica classList.remove("arrastrando") sobre demoCirculo para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCirculo.classList.remove("arrastrando");).
                 demoCirculo.classList.remove("arrastrando");
-                // Aplica classList.remove("zona-activa") sobre demoCuadrado para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.remove("zona-activa")).
                 demoCuadrado.classList.remove("zona-activa");
                 const line = document.createElement("div"); // Declara e inicializa variable local
                 line.className = "term-line";
@@ -515,7 +512,7 @@ class AppController { // Define clase
 
             demoCuadrado.addEventListener("dragenter", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
-                // Aplica classList.add("zona-activa") sobre demoCuadrado para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.add("zona-activa");).
                 demoCuadrado.classList.add("zona-activa");
                 if (demoCuadradoStatus) demoCuadradoStatus.textContent = "¡Zona activa! Suelta el círculo aquí..."; // Evalúa condición lógica
                 const line = document.createElement("div"); // Declara e inicializa variable local
@@ -530,7 +527,7 @@ class AppController { // Define clase
             });
 
             demoCuadrado.addEventListener("dragleave", () => { // Registra escuchador de evento en el DOM
-                // Aplica classList.remove("zona-activa") sobre demoCuadrado para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.remove("zona-activa")).
                 demoCuadrado.classList.remove("zona-activa");
                 if (demoCuadradoStatus) demoCuadradoStatus.textContent = "Saliste de la zona .cuadrado (dragleave)"; // Evalúa condición lógica
                 const line = document.createElement("div"); // Declara e inicializa variable local
@@ -543,9 +540,9 @@ class AppController { // Define clase
             demoCuadrado.addEventListener("drop", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
                 const claseTransferida = e.dataTransfer.getData("text-plain") || "circulo"; // Declara e inicializa variable local
-                // Aplica classList.remove("zona-activa") sobre demoCuadrado para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.remove("zona-activa")).
                 demoCuadrado.classList.remove("zona-activa");
-                // Aplica classList.add("zona-completada") sobre demoCuadrado para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.add("zona-completada").
                 demoCuadrado.classList.add("zona-completada");
                 if (demoCuadradoStatus) { // Evalúa condición lógica
                     demoCuadradoStatus.innerHTML = `✅ <strong>¡Drop exitoso!</strong> Recibido: <code>"${claseTransferida}"</code>`; // Actualiza contenido en el DOM
@@ -574,27 +571,27 @@ class AppController { // Define clase
                     dataTransfer.setData("text/plain", currentTarget.id);
                     dataTransfer.setData("text/url-pattern", currentTarget.dataset.url || "");
                     dataTransfer.setData("text/nombre", currentTarget.dataset.nombre || currentTarget.id);
-                    // Aplica classList.add("arrastrando") sobre currentTarget para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (currentTarget.classList.add("arrastrando");).
                     currentTarget.classList.add("arrastrando");
                 });
 
                 swatch.addEventListener("dragend", (e) => { // Registra escuchador de evento en el DOM
-                    // Aplica classList.remove("arrastrando") sobre e.currentTarget para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (e.currentTarget.classList.remove("arrastrand).
                     e.currentTarget.classList.remove("arrastrando");
-                    // Aplica classList.remove("zona-activa") sobre canvasDestino para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (canvasDestino.classList.remove("zona-activa").
                     canvasDestino.classList.remove("zona-activa");
                 });
             });
 
             canvasDestino.addEventListener("dragenter", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
-                // Aplica classList.add("zona-activa") sobre canvasDestino para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (canvasDestino.classList.add("zona-activa");).
                 canvasDestino.classList.add("zona-activa");
             });
 
             canvasDestino.addEventListener("dragleave", (e) => { // Registra escuchador de evento en el DOM
                 if (e.target === canvasDestino) { // Evalúa condición lógica
-                    // Aplica classList.remove("zona-activa") sobre canvasDestino para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (canvasDestino.classList.remove("zona-activa").
                     canvasDestino.classList.remove("zona-activa");
                 }
             });
@@ -622,7 +619,7 @@ class AppController { // Define clase
                     }
                     this.showToast(`Textura '${nombreTextura}' aplicada al lienzo`);
                 }
-                // Aplica classList.remove("zona-activa") sobre canvasDestino para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (canvasDestino.classList.remove("zona-activa").
                 canvasDestino.classList.remove("zona-activa");
             });
         }
@@ -689,9 +686,9 @@ class AppController { // Define clase
         const scenarioBtns = document.querySelectorAll("[data-scenario]"); // Declara e inicializa variable local
         scenarioBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Ejecuta la instrucción (scenarioBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 scenarioBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
@@ -708,9 +705,9 @@ class AppController { // Define clase
         const flowTabs = document.querySelectorAll("[data-flow]"); // Declara e inicializa variable local
         flowTabs.forEach(tab => {
             tab.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Ejecuta la instrucción (flowTabs.forEach(t => t.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 flowTabs.forEach(t => t.classList.remove("active"));
-                // Aplica classList.add("active") sobre tab para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 tab.classList.add("active");
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`; // Declara e inicializa variable local
                 document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active")); // Obtiene referencia al elemento del DOM
@@ -804,9 +801,9 @@ class AppController { // Define clase
         const officeBtns = document.querySelectorAll("[data-office]"); // Declara e inicializa variable local
         officeBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Ejecuta la instrucción (officeBtns.forEach(b => b.classList.remove("active"));) manteniendo el flujo del módulo.
+                // Limpia la selección visual previa antes de resaltar el elemento activo.
                 officeBtns.forEach(b => b.classList.remove("active"));
-                // Aplica classList.add("active") sobre btn para actualizar su estado visual en el DOM.
+                // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
                 this.updateOfficeView(AppState.activeOfficeState);
@@ -864,7 +861,7 @@ class AppController { // Define clase
                 const solId = btn.getAttribute("data-sol"); // Declara e inicializa variable local
                 const solBox = document.getElementById(solId); // Declara e inicializa variable local
                 if (solBox) { // Evalúa condición lógica
-                    // Aplica classList.toggle("active") sobre solBox para actualizar su estado visual en el DOM.
+                    // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("active");).
                     solBox.classList.toggle("active");
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
@@ -883,7 +880,7 @@ class AppController { // Define clase
         const btnCopySummaryCheat = document.getElementById("btnCopySummaryCheat"); // Declara e inicializa variable local
         if (btnCopySummaryCheat) { // Evalúa condición lógica
             btnCopySummaryCheat.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                // Inicializa cheatText con el valor `# GUÍA MAESTRA: API DE DRAG & DROP EN JAVASCRIPT (referencia inmutable) en 13. Drag & Drop.
+                // Prepara cheatText con el valor derivado de `# GUÍA MAESTRA: API DE DRAG & DROP EN JAVAS….
                 const cheatText = `# GUÍA MAESTRA: API DE DRAG & DROP EN JAVASCRIPT
 
 1. **Configuración Inicial en HTML:**
@@ -998,7 +995,7 @@ class AppController { // Define clase
             if (avatarLeft) avatarLeft.textContent = "🏠"; // Evalúa condición lógica
             if (titleLeft) titleLeft.textContent = "1. Casa de Origen (Evento dragstart)"; // Evalúa condición lógica
             if (subLeft) subLeft.textContent = "Carga de Cajas en el Camión con setData()"; // Evalúa condición lógica
-            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Cargas tus pertenencias en el camión antes de arrancar</div>
                 <div class="ws-item">No puedes meter cajas nuevas al camión a mitad de la autopista</div>
@@ -1009,7 +1006,7 @@ class AppController { // Define clase
             if (avatarRight) avatarRight.textContent = "🏡"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. Garaje del Nuevo Hogar (Evento drop)"; // Evalúa condición lógica
             if (subRight) subRight.textContent = "Descarga Segura con getData()"; // Evalúa condición lógica
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Las compuertas se abren únicamente al estacionar en destino</div>
                 <div class="ws-item highlight-item">Se extraen las cajas intactas y se acomodan en la nueva casa</div>
@@ -1024,7 +1021,7 @@ class AppController { // Define clase
             if (avatarLeft) avatarLeft.textContent = "🔔"; // Evalúa condición lógica
             if (titleLeft) titleLeft.textContent = "1. Entrar a la Tienda (Evento dragenter)"; // Evalúa condición lógica
             if (subLeft) subLeft.textContent = "Pisas el Tapete de Bienvenida"; // Evalúa condición lógica
-            // Evalúa la condición (itemsLeft) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
                 <div class="ws-item">Das el primer paso dentro del local llevando el objeto</div>
                 <div class="ws-item">Suena la campana de aviso y se ilumina el mostrador (.zona-activa)</div>
@@ -1035,7 +1032,7 @@ class AppController { // Define clase
             if (avatarRight) avatarRight.textContent = "🚪"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. Salir del Local (Evento dragleave)"; // Evalúa condición lógica
             if (subRight) subRight.textContent = "Das Marcha Atrás sin Soltar el Objeto"; // Evalúa condición lógica
-            // Evalúa la condición (itemsRight) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">Decides salirte de los límites de la tienda sin dejar el paquete</div>
                 <div class="ws-item highlight-item">La campana deja de sonar y la tienda apaga las luces de resaltado</div>

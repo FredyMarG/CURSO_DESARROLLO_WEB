@@ -60,26 +60,26 @@ if (typeof matchMedia === "undefined") {
         const evaluarMatches = () => {
             // Evaluamos max-width
             const matchMaxWidth = mediaQueryString.match(/\(max-width:\s*(\d+)px\)/);
-            // Evalúa la condición (matchMaxWidth) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (matchMaxWidth).
             if (matchMaxWidth) {
-                // Retorna simulatedWidth <= parseInt(matchMaxWidth[1], 10) como salida de la función actual.
+                // Entrega simulatedWidth <= parseInt(matchMaxWidth[1], al invocador.
                 return simulatedWidth <= parseInt(matchMaxWidth[1], 10);
             }
             // Evaluamos min-width
             const matchMinWidth = mediaQueryString.match(/\(min-width:\s*(\d+)px\)/);
-            // Evalúa la condición (matchMinWidth) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (matchMinWidth).
             if (matchMinWidth) {
-                // Retorna simulatedWidth >= parseInt(matchMinWidth[1], 10) como salida de la función actual.
+                // Entrega simulatedWidth >= parseInt(matchMinWidth[1], al invocador.
                 return simulatedWidth >= parseInt(matchMinWidth[1], 10);
             }
             // Evaluamos prefers-color-scheme: dark
             if (mediaQueryString.includes("prefers-color-scheme: dark")) {
-                // Retorna simulatedDarkMode como salida de la función actual.
+                // Entrega simulatedDarkMode al invocador.
                 return simulatedDarkMode;
             }
             // Evaluamos orientation: landscape
             if (mediaQueryString.includes("orientation: landscape")) {
-                // Retorna true como salida de la función actual.
+                // Entrega true al invocador.
                 return true;
             }
             // Por defecto retornamos falso si no coincide con las reglas emuladas
@@ -98,21 +98,21 @@ if (typeof matchMedia === "undefined") {
             _listeners: [],
             // Método estándar para registrar escuchadores del evento 'change'
             addEventListener(evento, callback) {
-                // Comprueba la igualdad estricta (evento === "change") evitando coerciones implícitas.
+                // Compara valor y tipo sin coerción implícita (evento === "change").
                 if (evento === "change") {
                     this._listeners.push(callback);
                 }
             },
             // Método estándar para remover escuchadores
             removeEventListener(evento, callback) {
-                // Comprueba la igualdad estricta (evento === "change") evitando coerciones implícitas.
+                // Compara valor y tipo sin coerción implícita (evento === "change").
                 if (evento === "change") {
                     this._listeners = this._listeners.filter(cb => cb !== callback);
                 }
             },
             // Método deprecado conservado únicamente por retrocompatibilidad
             addListener(callback) {
-                // Registra el manejador del evento "change" sobre this para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "change" en this para actualizar el estado y la vista ante la interacción.
                 this.addEventListener("change", callback);
             },
             // Método deprecado de remoción
@@ -124,7 +124,7 @@ if (typeof matchMedia === "undefined") {
                 this.matches = nuevoEstadoMatches;
                 // Constante eventObj: construye el objeto de configuración o estado para 09. Matchmedia.
                 const eventObj = { matches: nuevoEstadoMatches, media: this.media };
-                // Verifica el tipo en tiempo de ejecución (typeof this.onchange === "function") para evitar errores de tipo.
+                // Compara valor y tipo sin coerción implícita (typeof this.onchange === "function").
                 if (typeof this.onchange === "function") {
                     this.onchange(eventObj);
                 }
@@ -291,14 +291,14 @@ const configurarNavegacionAdaptativa = () => {
         if (evento.matches) {
             // Si nos encontramos en navegador con DOM real
             if (typeof document !== "undefined") {
-                // Aplica classList.add("desktop-nav") sobre document.body para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (document.body.classList.add("desktop-nav");).
                 document.body.classList.add("desktop-nav");
             }
             console.log("  ↳ [Nivel 3]: Ancho >= 992px detectado. Clase 'desktop-nav' aplicada.");
         } else {
             // Si es menor a 992px
             if (typeof document !== "undefined") {
-                // Aplica classList.remove("desktop-nav") sobre document.body para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (document.body.classList.remove("desktop-nav").
                 document.body.classList.remove("desktop-nav");
             }
             console.log("  ↳ [Nivel 3]: Ancho < 992px detectado. Clase 'desktop-nav' removida.");
@@ -329,13 +329,13 @@ const breakpoints = {
 
 // Función que inspecciona y determina la categoría de pantalla actual
 const diagnosticarPantalla = () => {
-    // Evalúa la condición (breakpoints.movil.matches) return "📱 Dispositivo Mó…) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (breakpoints.movil.matches) return "📱 Dispos).
     if (breakpoints.movil.matches) return "📱 Dispositivo Móvil (Smartphone)";
-    // Evalúa la condición (breakpoints.tablet.matches) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (breakpoints.tablet.matches).
     if (breakpoints.tablet.matches) return "📟 Tablet / Pantalla Intermedia";
-    // Evalúa la condición (breakpoints.escritorio.matches) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (breakpoints.escritorio.matches).
     if (breakpoints.escritorio.matches) return "💻 Pantalla Grande de Escritorio";
-    // Retorna "🌐 Desconocido" como salida de la función actual.
+    // Entrega "🌐 Desconocido" al invocador.
     return "🌐 Desconocido";
 };
 

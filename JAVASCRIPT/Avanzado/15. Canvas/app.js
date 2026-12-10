@@ -41,7 +41,7 @@
         if (n > AppState.totalSlides) n = AppState.totalSlides; // Evalúa condición lógica
         AppState.currentSlide = n;
 
-        // Ejecuta la instrucción (slides.forEach((s, idx) => s.classList.toggle('active', …) manteniendo el flujo del módulo.
+        // Ejecuta esta operación dentro del flujo interactivo (slides.forEach((s, idx) => s.classList.toggl).
         slides.forEach((s, idx) => s.classList.toggle('active', idx + 1 === n));
         if (progressBar) progressBar.style.width = `${(n / AppState.totalSlides) * 100}%`; // Evalúa condición lógica
         if (slideIndicator) slideIndicator.textContent = `${n} / ${AppState.totalSlides}`; // Evalúa condición lógica
@@ -50,7 +50,7 @@
 
         if (overviewGrid) { // Evalúa condición lógica
             overviewGrid.querySelectorAll('.overview-card').forEach((card, idx) => {
-                // Aplica classList.toggle('active', idx + 1 === n) sobre card para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (card.classList.toggle('active', idx + 1 === ).
                 card.classList.toggle('active', idx + 1 === n);
             });
         }
@@ -69,7 +69,7 @@
             card.addEventListener('click', () => { // Registra escuchador de evento en el DOM
                 if (AppState.viewMode === 'guide') toggleMode(); // Evalúa condición lógica
                 goToSlide(idx + 1);
-                // Aplica classList.remove('open') sobre overviewModal para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (overviewModal.classList.remove('open');).
                 overviewModal.classList.remove('open');
             });
             overviewGrid.appendChild(card);
@@ -79,9 +79,9 @@
     // Alterna entre Modo Diapositivas y Modo Guía continua
     function toggleMode() { // Define función reutilizable
         AppState.viewMode = AppState.viewMode === 'slides' ? 'guide' : 'slides';
-        // Aplica classList.toggle('mode-presentation', AppState.viewMode === 'slides') sobre document.body para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (document.body.classList.toggle('mode-present).
         document.body.classList.toggle('mode-presentation', AppState.viewMode === 'slides');
-        // Aplica classList.toggle('mode-guide', AppState.viewMode === 'guide') sobre document.body para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (document.body.classList.toggle('mode-guide',).
         document.body.classList.toggle('mode-guide', AppState.viewMode === 'guide');
         if (modeIcon) modeIcon.textContent = AppState.viewMode === 'slides' ? '📑' : '🎞️'; // Evalúa condición lógica
         if (modeText) modeText.textContent = AppState.viewMode === 'slides' ? 'Modo Guía' : 'Modo Slides'; // Evalúa condición lógica
@@ -91,14 +91,14 @@
     if (btnNext) btnNext.addEventListener('click', () => goToSlide(AppState.currentSlide + 1)); // Evalúa condición lógica
     if (btnToggleMode) btnToggleMode.addEventListener('click', toggleMode); // Evalúa condición lógica
     if (btnOverview && overviewModal) { // Evalúa condición lógica
-        // Registra el manejador del evento "click" sobre btnOverview para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnOverview para actualizar el estado y la vista ante la interacción.
         btnOverview.addEventListener('click', () => overviewModal.classList.toggle('open'));
         overviewModal.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
             if (e.target === overviewModal) overviewModal.classList.remove('open'); // Evalúa condición lógica
         });
     }
     if (btnCloseOverview && overviewModal) { // Evalúa condición lógica
-        // Registra el manejador del evento "click" sobre btnCloseOverview para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnCloseOverview para actualizar el estado y la vista ante la interacción.
         btnCloseOverview.addEventListener('click', () => overviewModal.classList.remove('open'));
     }
     if (btnFullscreen) { // Evalúa condición lógica
@@ -123,16 +123,16 @@
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return; // Evalúa condición lógica
 
         if (e.key === 'ArrowRight' || e.key === ' ') { // Evalúa condición lógica
-            // Comprueba la igualdad estricta (AppState.viewMode === 'slides') { e.preventDefau) evitando coerciones implícitas.
+            // Cancela la acción predeterminada del navegador (recarga o arrastre) para manejarla con JS.
             if (AppState.viewMode === 'slides') { e.preventDefault(); goToSlide(AppState.currentSlide + 1); }
         } else if (e.key === 'ArrowLeft') {
-            // Comprueba la igualdad estricta (AppState.viewMode === 'slides') { e.preventDefau) evitando coerciones implícitas.
+            // Cancela la acción predeterminada del navegador (recarga o arrastre) para manejarla con JS.
             if (AppState.viewMode === 'slides') { e.preventDefault(); goToSlide(AppState.currentSlide - 1); }
         } else if (e.key.toLowerCase() === 'o' && overviewModal) {
-            // Aplica classList.toggle('open') sobre overviewModal para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (overviewModal.classList.toggle('open');).
             overviewModal.classList.toggle('open');
         } else if (e.key === 'Escape' && overviewModal) {
-            // Aplica classList.remove('open') sobre overviewModal para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (overviewModal.classList.remove('open');).
             overviewModal.classList.remove('open');
         } else if (e.key.toLowerCase() === 'f') {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); // Evalúa condición lógica
@@ -191,7 +191,7 @@
         navigator.clipboard?.writeText(JSON.stringify(ultimoReporte, null, 2));
     });
 
-    // Registra el manejador del evento "resize" sobre window para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "resize" en window para actualizar el estado y la vista ante la interacción.
     window.addEventListener('resize', actualizarMetricasScreen);
     screen.orientation?.addEventListener('change', actualizarMetricasScreen);
     actualizarMetricasScreen();

@@ -5,21 +5,21 @@
 
 "use strict"; // Activa el modo estricto de JavaScript
 
-// Obtiene la referencia DOM (liveConsole) para leer o actualizar su estado en la interfaz.
+// Conecta con el panel de consola simulada para mostrar salidas al estudiante.
 const liveConsole = document.getElementById("live-console");
 
 /**
  * Registra un mensaje tanto en el panel visual del DOM como en la consola real del navegador.
  */
 function registrar(mensaje, tipo = "normal") {
-    // Crea dinámicamente un elemento DOM en linea para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const linea = document.createElement("div");
     linea.className = `log-line ${tipo}`;
     linea.textContent = `> ${mensaje}`; // Actualiza contenido en el DOM
     liveConsole.append(linea);
     liveConsole.scrollTop = liveConsole.scrollHeight;
 
-    // Comprueba la igualdad estricta (tipo === "err") console.error(mensaje) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (tipo === "err") console.error(mensaje).
     if (tipo === "err") console.error(mensaje);
     else if (tipo === "warn") console.warn(mensaje); // Evalúa condición alternativa
     else console.log(mensaje); // Rama alternativa
@@ -41,21 +41,21 @@ const muestras = {
 };
 
 document.getElementById("btn-inspeccionar").addEventListener("click", () => {
-    // Obtiene la referencia DOM (clave) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "preset-tipo" en clave para leer entradas o reflejar cambios en pantalla.
     const clave = document.getElementById("preset-tipo").value;
-    // Asigna a { valor, etiqueta } el resultado de muestras[clave] para su uso en Variables, scope y tipos.
+    // Prepara { valor, etiqueta } con el valor derivado de muestras[clave].
     const { valor, etiqueta } = muestras[clave];
-    // Asigna a tipo el resultado de typeof valor para su uso en Variables, scope y tipos.
+    // Prepara tipo con el valor derivado de typeof valor.
     const tipo = typeof valor;
 
-    // Inicializa notaExtra con el valor "Comportamiento estándar." (estado reasignable) en Variables, scope y tipos.
+    // Prepara notaExtra con el valor derivado de "Comportamiento estándar.".
     let notaExtra = "Comportamiento estándar.";
-    // Comprueba la igualdad estricta (valor === null) evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (valor === null).
     if (valor === null) notaExtra = "⚠️ typeof null devuelve 'object' por un bug histórico de 1995. Valida con valor === null.";
     else if (Array.isArray(valor)) notaExtra = "⚠️ typeof [] devuelve 'object'. Valida siempre con Array.isArray(valor)."; // Evalúa condición alternativa
     else if (Number.isNaN(valor)) notaExtra = "⚠️ typeof NaN devuelve 'number'. Valida con Number.isNaN(valor)."; // Evalúa condición alternativa
 
-    // Inicializa salida con el valor `Valor: ${etiqueta}\ntypeof: "${tipo}"\nArray.isArray: ${Array.isArray(valor)}\nNumber.isNaN: ${Number.isNaN(valor)}\n\n${notaExtra}` (referencia inmutable) en Variables, scope y tipos.
+    // Prepara salida con el valor derivado de `Valor: ${etiqueta}\ntypeof: "${tipo}"\nArra….
     const salida = `Valor: ${etiqueta}\ntypeof: "${tipo}"\nArray.isArray: ${Array.isArray(valor)}\nNumber.isNaN: ${Number.isNaN(valor)}\n\n${notaExtra}`;
     document.getElementById("out-tipo").textContent = salida; // Actualiza contenido en el DOM
     registrar(`typeof ${etiqueta} -> "${tipo}"`, tipo === "object" ? "warn" : "ok");
@@ -63,32 +63,32 @@ document.getElementById("btn-inspeccionar").addEventListener("click", () => {
 
 // 2. Conversión segura de inputs del DOM
 document.getElementById("btn-calcular").addEventListener("click", () => {
-    // Obtiene la referencia DOM (nombre) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "input-nombre" en nombre para leer entradas o reflejar cambios en pantalla.
     const nombre = document.getElementById("input-nombre").value.trim() || "Estudiante";
-    // Obtiene la referencia DOM (entrada) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "input-numero" en entrada para leer entradas o reflejar cambios en pantalla.
     const entrada = document.getElementById("input-numero").value.trim();
-    // Obtiene la referencia DOM (out) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo "out-calculo" en out para leer entradas o reflejar cambios en pantalla.
     const out = document.getElementById("out-calculo");
 
-    // Comprueba la igualdad estricta (entrada === "") evitando coerciones implícitas.
+    // Compara valor y tipo sin coerción implícita (entrada === "").
     if (entrada === "") {
         out.textContent = "❌ Por favor ingresa un número."; // Actualiza contenido en el DOM
         registrar("Entrada vacía al calcular cuadrado.", "err");
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
 
-    // Asigna a numero el resultado de Number(entrada) para su uso en Variables, scope y tipos.
+    // Prepara numero con el valor derivado de Number(entrada).
     const numero = Number(entrada);
-    // Evalúa la condición (Number.isNaN(numero) || !Number.isFinite(numero) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (Number.isNaN(numero) || !Number.isFinite(num).
     if (Number.isNaN(numero) || !Number.isFinite(numero)) {
         out.textContent = `❌ "${entrada}" es de tipo string y no se pudo convertir a un número válido.`; // Actualiza contenido en el DOM
         registrar(`Conversión fallida para "${entrada}"`, "err");
-        // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+        // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
 
-    // Asigna a resultado el resultado de numero ** 2 para su uso en Variables, scope y tipos.
+    // Prepara resultado con el valor derivado de numero ** 2.
     const resultado = numero ** 2;
     out.textContent = `Hola ${nombre} 👋\nEntrada original: "${entrada}" (string)\nConvertido: ${numero} (number)\nResultado (${numero}²): ${resultado}`; // Actualiza contenido en el DOM
     registrar(`Hola ${nombre}: ${numero}² = ${resultado}`, "ok");
@@ -96,13 +96,13 @@ document.getElementById("btn-calcular").addEventListener("click", () => {
 
 // 3. Scope de Bloque y TDZ
 document.getElementById("btn-scope-block").addEventListener("click", () => {
-    // Inicializa mensaje con el valor "" (estado reasignable) en Variables, scope y tipos.
+    // Prepara mensaje con el valor derivado de "".
     let mensaje = "";
-    // Evalúa la condición (true) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (true).
     if (true) {
-        // Inicializa filtrada con el valor "Soy var (me escapo del bloque if)" (estado reasignable) en Variables, scope y tipos.
+        // Prepara filtrada con el valor derivado de "Soy var (me escapo del bloque if)".
         var filtrada = "Soy var (me escapo del bloque if)";
-        // Inicializa privada con el valor "Soy let (solo vivo dentro del if)" (estado reasignable) en Variables, scope y tipos.
+        // Prepara privada con el valor derivado de "Soy let (solo vivo dentro del if)".
         let privada = "Soy let (solo vivo dentro del if)";
         mensaje += `Dentro del bloque:\n  var filtrada = "${filtrada}"\n  let privada = "${privada}"\n\n`;
     }
@@ -117,11 +117,11 @@ document.getElementById("btn-tdz").addEventListener("click", () => {
         (() => {
             // @ts-ignore - demostración intencional de TDZ
             console.log(temporal); // Imprime salida en consola
-            // Inicializa temporal con el valor 100 (estado reasignable) en Variables, scope y tipos.
+            // Valor numérico inicial temporal (100) usado como punto de partida o límite.
             let temporal = 100;
         })();
     } catch (error) {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         document.getElementById("out-scope").textContent =
             `TDZ activada al leer 'let temporal' antes de su declaración:\n${error.name}: ${error.message}`;
         registrar(`TDZ capturada: ${error.name} - ${error.message}`, "err");
@@ -135,7 +135,7 @@ document.getElementById("btn-ref-compartida").addEventListener("click", () => {
     const copiaPorReferencia = original; // Apuntan al mismo objeto
     copiaPorReferencia.rol = "Senior";
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-ref").textContent =
         `Al usar '=' ambos apuntan al mismo objeto:\noriginal.rol = "${original.rol}" ⚠️ (cambió también)\ncopia.rol = "${copiaPorReferencia.rol}"`;
     registrar("Referencia compartida: mutar la copia afectó al objeto original.", "warn");
@@ -144,11 +144,11 @@ document.getElementById("btn-ref-compartida").addEventListener("click", () => {
 document.getElementById("btn-ref-clon").addEventListener("click", () => {
     // Constante original: construye el objeto de configuración o estado para Variables, scope y tipos.
     const original = { nombre: "Ana", rol: "Junior" };
-    // Asigna a clonReal el resultado de structuredClone(original) para su uso en Variables, scope y tipos.
+    // Prepara clonReal con el valor derivado de structuredClone(original).
     const clonReal = structuredClone(original);
     clonReal.rol = "Senior";
 
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-ref").textContent =
         `Al usar structuredClone():\noriginal.rol = "${original.rol}" ✅ (intacto)\nclonReal.rol = "${clonReal.rol}"`;
     registrar("structuredClone(): copia independiente sin mutar el original.", "ok");

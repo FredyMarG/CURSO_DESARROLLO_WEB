@@ -28,7 +28,7 @@ function leerBarProps() { // Define función reutilizable
 
     const standalone = window.matchMedia("(display-mode: standalone)").matches; // Declara e inicializa variable local
     const browser = window.matchMedia("(display-mode: browser)").matches; // Declara e inicializa variable local
-    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     displayModeOutput.textContent =
         `display-mode: standalone → ${standalone}\n` +
         `display-mode: browser    → ${browser}`;

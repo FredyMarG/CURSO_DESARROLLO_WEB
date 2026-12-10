@@ -325,7 +325,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el botón personalizado "📁 Seleccionar Fotos", disparamos el input file oculto
     if (btnSeleccionar) {
-        // Registra el manejador del evento "click" sobre btnSeleccionar para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnSeleccionar para actualizar el estado y la vista ante la interacción.
         btnSeleccionar.addEventListener("click", () => {
             // Invocamos el método click() del input nativo
             archivo.click();
@@ -334,7 +334,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el área de la zona drop, también permitimos abrir el selector
     if (zonaDrop) {
-        // Registra el manejador del evento "click" sobre zonaDrop para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en zonaDrop para actualizar el estado y la vista ante la interacción.
         zonaDrop.addEventListener("click", () => {
             // Abrimos el explorador
             archivo.click();
@@ -352,19 +352,19 @@ if (typeof document !== "undefined") {
 
         // Al entrar con un archivo arrastrado, añadimos la clase visual 'dragover'
         zonaDrop.addEventListener("dragenter", () => {
-            // Aplica classList.add("dragover") sobre zonaDrop para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (zonaDrop.classList.add("dragover");).
             zonaDrop.classList.add("dragover");
         });
 
         // Mientras el archivo se mueva por encima, aseguramos la clase 'dragover'
         zonaDrop.addEventListener("dragover", () => {
-            // Aplica classList.add("dragover") sobre zonaDrop para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (zonaDrop.classList.add("dragover");).
             zonaDrop.classList.add("dragover");
         });
 
         // Al salir del área de arrastre, removemos la clase de resaltado visual
         zonaDrop.addEventListener("dragleave", () => {
-            // Aplica classList.remove("dragover") sobre zonaDrop para actualizar su estado visual en el DOM.
+            // Ejecuta esta operación dentro del flujo interactivo (zonaDrop.classList.remove("dragover");).
             zonaDrop.classList.remove("dragover");
         });
 
@@ -381,7 +381,7 @@ if (typeof document !== "undefined") {
 
     // Botón para limpiar toda la galería
     if (btnLimpiar) {
-        // Registra el manejador del evento "click" sobre btnLimpiar para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnLimpiar para actualizar el estado y la vista ante la interacción.
         btnLimpiar.addEventListener("click", () => {
             // Si la galería ya estaba vacía, no hacemos nada
             if (coleccionFotos.length === 0) return;
@@ -399,7 +399,7 @@ if (typeof document !== "undefined") {
 
     // Botón para cargar fotos de demostración generadas en vectores SVG DataURL
     if (btnCargarDemo) {
-        // Registra el manejador del evento "click" sobre btnCargarDemo para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnCargarDemo para actualizar el estado y la vista ante la interacción.
         btnCargarDemo.addEventListener("click", () => {
             // Colección de imágenes demo con colores y temáticas variadas
             const demos = [
@@ -487,7 +487,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el botón de cerrar ✕
     if (btnCerrarModal) {
-        // Registra el manejador del evento "click" sobre btnCerrarModal para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en btnCerrarModal para actualizar el estado y la vista ante la interacción.
         btnCerrarModal.addEventListener("click", () => {
             // Cerramos el modal
             cerrarLightbox();
@@ -496,7 +496,7 @@ if (typeof document !== "undefined") {
 
     // Al hacer clic en el fondo semitransparente oscuro (fuera de la foto)
     if (modalLightbox) {
-        // Registra el manejador del evento "click" sobre modalLightbox para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "click" en modalLightbox para actualizar el estado y la vista ante la interacción.
         modalLightbox.addEventListener("click", (e) => {
             // Verificamos si el clic ocurrió exactamente en el fondo overlay y no en la foto
             if (e.target === modalLightbox) {

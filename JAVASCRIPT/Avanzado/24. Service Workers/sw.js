@@ -9,7 +9,7 @@
 
 // Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
 const CACHE_PREFIX = "sw-master-level-";
-// Inicializa NOMBRE_CACHE con el valor `${CACHE_PREFIX}v3` (referencia inmutable) en 24. Service Workers.
+// Prepara NOMBRE_CACHE con el valor derivado de `${CACHE_PREFIX}v3`.
 const NOMBRE_CACHE = `${CACHE_PREFIX}v3`;
 
 // Listamos los recursos mínimos del App Shell a precargar en la instalación

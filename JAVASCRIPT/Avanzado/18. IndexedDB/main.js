@@ -52,12 +52,12 @@ if (typeof indexedDB === "undefined") {
                     error: null,
                     _listeners: {},
                     addEventListener(evento, callback) {
-                        // Valida la ausencia o falsedad de this._listeners[evento] para cortar el flujo de forma segura.
+                        // Corta la ejecución temprana si falta this._listeners[evento] para evitar referencias nulas.
                         if (!this._listeners[evento]) this._listeners[evento] = [];
                         this._listeners[evento].push(callback);
                     },
                     _emit(evento, arg) {
-                        // Evalúa la condición (this._listeners[evento]) para decidir la rama de ejecución.
+                        // Bifurca la lógica cuando se cumple (this._listeners[evento]).
                         if (this._listeners[evento]) {
                             this._listeners[evento].forEach(cb => cb(arg));
                         }
@@ -89,12 +89,12 @@ if (typeof indexedDB === "undefined") {
                         version: version,
                         objectStoreNames: {
                             contains(storeName) {
-                                // Retorna Object.prototype.hasOwnProperty.call(dbData.almacene… como salida de la función actual.
+                                // Entrega Object.prototype.hasOwnProperty.call(dbData. al invocador.
                                 return Object.prototype.hasOwnProperty.call(dbData.almacenes, storeName);
                             }
                         },
                         createObjectStore(storeName, opciones = {}) {
-                            // Valida la ausencia o falsedad de dbData.almacenes[storeName] para cortar el flujo de forma segura.
+                            // Corta la ejecución temprana si falta dbData.almacenes[storeName] para evitar referencias nulas.
                             if (!dbData.almacenes[storeName]) {
                                 dbData.almacenes[storeName] = {
                                     opciones: opciones,
@@ -102,7 +102,7 @@ if (typeof indexedDB === "undefined") {
                                     autoIncrementCounter: 1
                                 };
                             }
-                            // Retorna { como salida de la función actual.
+                            // Entrega { al invocador.
                             return {
                                 createIndex(indexName, keyPath, indexOptions = {}) {
                                     // Simulación de creación de índices
@@ -115,81 +115,81 @@ if (typeof indexedDB === "undefined") {
                                 mode: modo,
                                 _listeners: {},
                                 addEventListener(evento, callback) {
-                                    // Valida la ausencia o falsedad de this._listeners[evento] para cortar el flujo de forma segura.
+                                    // Corta la ejecución temprana si falta this._listeners[evento] para evitar referencias nulas.
                                     if (!this._listeners[evento]) this._listeners[evento] = [];
                                     this._listeners[evento].push(callback);
                                 },
                                 _emit(evento) {
-                                    // Evalúa la condición (this._listeners[evento]) para decidir la rama de ejecución.
+                                    // Bifurca la lógica cuando se cumple (this._listeners[evento]).
                                     if (this._listeners[evento]) {
                                         this._listeners[evento].forEach(cb => cb());
                                     }
                                 },
                                 objectStore(sName) {
-                                    // Asigna a s el resultado de dbData.almacenes[sName] para su uso en 18. IndexedDB.
+                                    // Prepara s con el valor derivado de dbData.almacenes[sName].
                                     const s = dbData.almacenes[sName];
-                                    // Valida la ausencia o falsedad de s) throw new Error(`Almacén '${sName}' no ex para cortar el flujo de forma segura.
+                                    // Corta la ejecución temprana si falta s) throw new Error(`Almacén '${sName}'  para evitar referencias nulas.
                                     if (!s) throw new Error(`Almacén '${sName}' no existe.`);
-                                    // Retorna { como salida de la función actual.
+                                    // Entrega { al invocador.
                                     return {
                                         add(valor, clave) {
                                             // Constante req: construye el objeto de configuración o estado para 18. IndexedDB.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
-                                                // Asigna a pk el resultado de clave para su uso en 18. IndexedDB.
+                                                // Prepara pk con el valor derivado de clave.
                                                 let pk = clave;
-                                                // Verifica el tipo en tiempo de ejecución (s.opciones.keyPath && valor && typeof valor === ) para evitar errores de tipo.
+                                                // Compara valor y tipo sin coerción implícita (s.opciones.keyPath && valor && typeof valor ).
                                                 if (s.opciones.keyPath && valor && typeof valor === "object") {
                                                     pk = valor[s.opciones.keyPath];
                                                 }
-                                                // Comprueba la igualdad estricta (pk === undefined && s.opciones.autoIncrement) evitando coerciones implícitas.
+                                                // Compara valor y tipo sin coerción implícita (pk === undefined && s.opciones.autoIncrement).
                                                 if (pk === undefined && s.opciones.autoIncrement) {
                                                     pk = s.autoIncrementCounter++;
                                                 }
                                                 s.datos.set(pk, JSON.parse(JSON.stringify(valor)));
                                                 req.result = pk;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         put(valor, clave) {
                                             // Constante req: construye el objeto de configuración o estado para 18. IndexedDB.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
-                                                // Asigna a pk el resultado de clave para su uso en 18. IndexedDB.
+                                                // Prepara pk con el valor derivado de clave.
                                                 let pk = clave;
-                                                // Verifica el tipo en tiempo de ejecución (s.opciones.keyPath && valor && typeof valor === ) para evitar errores de tipo.
+                                                // Compara valor y tipo sin coerción implícita (s.opciones.keyPath && valor && typeof valor ).
                                                 if (s.opciones.keyPath && valor && typeof valor === "object") {
                                                     pk = valor[s.opciones.keyPath];
                                                 }
-                                                // Comprueba la igualdad estricta (pk === undefined && s.opciones.autoIncrement) evitando coerciones implícitas.
+                                                // Compara valor y tipo sin coerción implícita (pk === undefined && s.opciones.autoIncrement).
                                                 if (pk === undefined && s.opciones.autoIncrement) {
                                                     pk = s.autoIncrementCounter++;
                                                 }
                                                 s.datos.set(pk, JSON.parse(JSON.stringify(valor)));
                                                 req.result = pk;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         get(pk) {
                                             // Constante req: construye el objeto de configuración o estado para 18. IndexedDB.
                                             const req = { result: null, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
-                                                // Asigna a val el resultado de s.datos.get(pk) para su uso en 18. IndexedDB.
+                                                // Prepara val con el valor derivado de s.datos.get(pk).
                                                 const val = s.datos.get(pk);
                                                 req.result = val !== undefined ? JSON.parse(JSON.stringify(val)) : undefined;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         getAll() {
@@ -199,11 +199,11 @@ if (typeof indexedDB === "undefined") {
                                                 // Convierte la cadena JSON en estructura JavaScript accesible dentro de lista.
                                                 const lista = Array.from(s.datos.values()).map(v => JSON.parse(JSON.stringify(v)));
                                                 req.result = lista;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         delete(pk) {
@@ -212,11 +212,11 @@ if (typeof indexedDB === "undefined") {
                                             setTimeout(() => {
                                                 s.datos.delete(pk);
                                                 req.result = undefined;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         clear() {
@@ -225,11 +225,11 @@ if (typeof indexedDB === "undefined") {
                                             setTimeout(() => {
                                                 s.datos.clear();
                                                 req.result = undefined;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         count() {
@@ -237,25 +237,25 @@ if (typeof indexedDB === "undefined") {
                                             const req = { result: 0, error: null, onsuccess: null, onerror: null };
                                             setTimeout(() => {
                                                 req.result = s.datos.size;
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                                 tx._emit("complete");
                                             }, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         },
                                         openCursor() {
                                             // Constante req: construye el objeto de configuración o estado para 18. IndexedDB.
                                             const req = { result: null, error: null, _listeners: {}, addEventListener(e, cb) { this._listeners[e] = cb; } };
-                                            // Asigna a entries el resultado de Array.from(s.datos.entries()) para su uso en 18. IndexedDB.
+                                            // Prepara entries con el valor derivado de Array.from(s.datos.entries()).
                                             const entries = Array.from(s.datos.entries());
-                                            // Inicializa index con el valor 0 (estado reasignable) en 18. IndexedDB.
+                                            // Valor numérico inicial index (0) usado como punto de partida o límite.
                                             let index = 0;
                                             // Constante avanzar: almacena la función flecha que procesa esta acción en 18. IndexedDB.
                                             const avanzar = () => {
-                                                // Evalúa la condición (index < entries.length) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (index < entries.length).
                                                 if (index < entries.length) {
-                                                    // Asigna a [k, v] el resultado de entries[index] para su uso en 18. IndexedDB.
+                                                    // Prepara [k, v] con el valor derivado de entries[index].
                                                     const [k, v] = entries[index];
                                                     index++;
                                                     req.result = {
@@ -266,19 +266,19 @@ if (typeof indexedDB === "undefined") {
                                                 } else {
                                                     req.result = null;
                                                 }
-                                                // Evalúa la condición (req._listeners["success"]) req._listeners["success"]…) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req._listeners["success"]) req._listeners["s).
                                                 if (req._listeners["success"]) req._listeners["success"]({ target: req });
-                                                // Evalúa la condición (req.onsuccess) req.onsuccess({ target: req }) para decidir la rama de ejecución.
+                                                // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
                                             };
                                             setTimeout(avanzar, 2);
-                                            // Retorna req como salida de la función actual.
+                                            // Entrega req al invocador.
                                             return req;
                                         }
                                     };
                                 }
                             };
-                            // Retorna tx como salida de la función actual.
+                            // Entrega tx al invocador.
                             return tx;
                         }
                     };
@@ -290,17 +290,17 @@ if (typeof indexedDB === "undefined") {
                     if (version > versionPrevia) {
                         dbData.version = version;
                         request._emit("upgradeneeded", { target: request });
-                        // Evalúa la condición (request.onupgradeneeded) request.onupgradeneeded({ t…) para decidir la rama de ejecución.
+                        // Bifurca la lógica cuando se cumple (request.onupgradeneeded) request.onupgradene).
                         if (request.onupgradeneeded) request.onupgradeneeded({ target: request });
                     }
 
                     // Disparamos success para confirmar la conexión
                     request._emit("success", { target: request });
-                    // Evalúa la condición (request.onsuccess) request.onsuccess({ target: reque…) para decidir la rama de ejecución.
+                    // Bifurca la lógica cuando se cumple (request.onsuccess) request.onsuccess({ targe).
                     if (request.onsuccess) request.onsuccess({ target: request });
                 }, 10);
 
-                // Retorna request como salida de la función actual.
+                // Entrega request al invocador.
                 return request;
             }
         };

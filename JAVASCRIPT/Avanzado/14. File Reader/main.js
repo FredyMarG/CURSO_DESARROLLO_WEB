@@ -944,7 +944,7 @@ setTimeout(() => {
     console.log("\n--- RETO NIVEL 2: Discriminación de Tipo MIME en Drag & Drop ---");
     // Definición de la función de procesamiento según tipo
     function procesarArchivoDrop(archivo) {
-        // Instancia de lector
+        // Prepara lector con el valor derivado de new ReaderClass().
         const lector = new ReaderClass();
         // Si el archivo es una imagen
         if (archivo.type.startsWith("image/")) {

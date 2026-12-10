@@ -83,7 +83,7 @@ class SimuladorHistory {
 
     // Getter que emula la propiedad 'history.length' devolviendo el número total de entradas en la pila
     get length() {
-        // Retorna la cantidad de elementos almacenados en el array de la pila
+        // Entrega this._stack.length al invocador.
         return this._stack.length;
     }
 
@@ -91,7 +91,7 @@ class SimuladorHistory {
     get state() {
         // Obtiene la entrada correspondiente a la posición actual del puntero
         const item = this._stack[this._pointer];
-        // Retorna una copia clonada profunda (serializada) o null si no posee estado
+        // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
         return item && item.state ? JSON.parse(JSON.stringify(item.state)) : null;
     }
 
@@ -116,9 +116,9 @@ class SimuladorHistory {
             // Sale inmediatamente para evitar bucles o recargas reales no deseadas
             return;
         }
-        // Calcula el nuevo índice objetivo sumando el delta algebraico al puntero actual
+        // Prepara nuevoIndex con el valor derivado de this._pointer + delta.
         const nuevoIndex = this._pointer + delta;
-        // Valida que el nuevo índice esté dentro de los límites válidos del array
+        // Bifurca la lógica cuando se cumple (nuevoIndex >= 0 && nuevoIndex < this._stack.).
         if (nuevoIndex >= 0 && nuevoIndex < this._stack.length) {
             // Actualiza el puntero interno a la nueva posición alcanzada
             this._pointer = nuevoIndex;
@@ -185,7 +185,7 @@ class SimuladorHistory {
         if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
             // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
             try {
-                // Instancia un objeto URL para descomponer y validar el origen
+                // Prepara parsed con el valor derivado de new URL(url).
                 const parsed = new URL(url);
                 // Si el origen difiere, bloquea la ejecución de inmediato
                 if (parsed.origin !== this._origen) {
@@ -193,7 +193,7 @@ class SimuladorHistory {
                     throw new Error("SecurityError: No se permite cambiar el origen (Same-Origin Policy)");
                 }
             } catch (err) {
-                // Propaga el error de seguridad si fue detectado
+                // Bifurca la lógica cuando se cumple (err.message.includes("SecurityError").
                 if (err.message.includes("SecurityError")) throw err;
             }
         }
@@ -224,7 +224,7 @@ class SimuladorHistory {
 
     // Método para desuscribir un callback de un evento específico
     removeEventListener(event, callback) {
-        // Verifica si el tipo de evento está registrado
+        // Bifurca la lógica cuando se cumple (this._listeners[event]).
         if (this._listeners[event]) {
             // Filtra el array removiendo la referencia de la función que coincide
             this._listeners[event] = this._listeners[event].filter(fn => fn !== callback);
@@ -698,7 +698,7 @@ class SimpleSPARouter {
     on(path, renderCallback) {
         // Asocia la cadena de ruta con su respectiva función de renderizado en el mapa
         this.rutas.set(path, renderCallback);
-        // Retorna this para permitir fluidez y llamadas encadenadas (fluent interface)
+        // Entrega this al invocador.
         return this;
     }
 
@@ -879,7 +879,7 @@ setTimeout(() => {
         }
     }
 
-    // Instancia el asistente de checkout
+    // Prepara wizard con el valor derivado de new WizardCheckout().
     const wizard = new WizardCheckout();
     // Avanza al paso 2 (datos de entrega)
     wizard.siguientePaso(2); // Datos de entrega

@@ -30,29 +30,29 @@
 
     // Referencias a elementos del DOM
     const catalogEl = document.getElementById('catalogGrid');
-    // Obtiene la referencia DOM (cartEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'cartItems' en cartEl para leer entradas o reflejar cambios en pantalla.
     const cartEl = document.getElementById('cartItems');
-    // Obtiene la referencia DOM (countEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'cartCount' en countEl para leer entradas o reflejar cambios en pantalla.
     const countEl = document.getElementById('cartCount');
-    // Obtiene la referencia DOM (subEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'sumSub' en subEl para leer entradas o reflejar cambios en pantalla.
     const subEl = document.getElementById('sumSub');
-    // Obtiene la referencia DOM (discRowEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'discountRow' en discRowEl para leer entradas o reflejar cambios en pantalla.
     const discRowEl = document.getElementById('discountRow');
-    // Obtiene la referencia DOM (discEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'sumDisc' en discEl para leer entradas o reflejar cambios en pantalla.
     const discEl = document.getElementById('sumDisc');
-    // Obtiene la referencia DOM (taxEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'sumTax' en taxEl para leer entradas o reflejar cambios en pantalla.
     const taxEl = document.getElementById('sumTax');
-    // Obtiene la referencia DOM (totalEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'sumTotal' en totalEl para leer entradas o reflejar cambios en pantalla.
     const totalEl = document.getElementById('sumTotal');
-    // Obtiene la referencia DOM (msgEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'checkoutMsg' en msgEl para leer entradas o reflejar cambios en pantalla.
     const msgEl = document.getElementById('checkoutMsg');
-    // Obtiene la referencia DOM (searchEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'searchInput' en searchEl para leer entradas o reflejar cambios en pantalla.
     const searchEl = document.getElementById('searchInput');
-    // Obtiene la referencia DOM (sortEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'sortSelect' en sortEl para leer entradas o reflejar cambios en pantalla.
     const sortEl = document.getElementById('sortSelect');
-    // Obtiene la referencia DOM (catPillsEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'catPills' en catPillsEl para leer entradas o reflejar cambios en pantalla.
     const catPillsEl = document.getElementById('catPills');
-    // Obtiene la referencia DOM (couponInputEl) para leer o actualizar su estado en la interfaz.
+    // Referencia el nodo 'couponInput' en couponInputEl para leer entradas o reflejar cambios en pantalla.
     const couponInputEl = document.getElementById('couponInput');
 
     // Estado de la aplicación
@@ -68,10 +68,10 @@
         try {
             // Recupera datos persistidos en localStorage para inicializar raw.
             const raw = localStorage.getItem(STORAGE_KEY);
-            // Retorna raw ? JSON.parse(raw) : [] como salida de la función actual.
+            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
             return raw ? JSON.parse(raw) : [];
         } catch (_) {
-            // Retorna [] como salida de la función actual.
+            // Entrega [] al invocador.
             return [];
         }
     }
@@ -85,11 +85,11 @@
         } catch (_) {}
     }
 
-    // Calcula unidades disponibles restantes de un producto según lo que ya está en el carrito
+    // Encapsula la operación getRemainingStock a partir de (product).
     function getRemainingStock(product) {
         // Constante inCart: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const inCart = cart.find((it) => it.id === product.id)?.qty || 0;
-        // Retorna Math.max(0, product.stock - inCart) como salida de la función actual.
+        // Entrega Math.max(0, product.stock - inCart) al invocador.
         return Math.max(0, product.stock - inCart);
     }
 
@@ -97,11 +97,11 @@
     function renderCatalog() {
         // Constante filtered: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const filtered = PRODUCTS.filter((p) => {
-            // Asigna a matchesCat el resultado de activeCategory === 'Todos' || p.category === act… para su uso en Mini Ecommerce.
+            // Prepara matchesCat con el valor derivado de activeCategory === 'Todos' || p.category ===….
             const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
-            // Normaliza el texto en matchesText mediante p.name.toLowerCase().includes(searchTerm).
+            // Prepara matchesText con el valor derivado de p.name.toLowerCase().includes(searchTerm).
             const matchesText = p.name.toLowerCase().includes(searchTerm);
-            // Retorna matchesCat && matchesText como salida de la función actual.
+            // Entrega matchesCat && matchesText al invocador.
             return matchesCat && matchesText;
         });
 
@@ -110,18 +110,18 @@
         else if (sortMode === 'desc') filtered.sort((a, b) => b.price - a.price);
 
         catalogEl.innerHTML = '';
-        // Comprueba la igualdad estricta (filtered.length === 0) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (filtered.length === 0).
         if (filtered.length === 0) {
             catalogEl.innerHTML = '<p style="color:#e5ddc0;">No hay productos que coincidan con tu búsqueda.</p>';
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
 
-        // Asigna a frag el resultado de document.createDocumentFragment() para su uso en Mini Ecommerce.
+        // Prepara frag con el valor derivado de document.createDocumentFragment().
         const frag = document.createDocumentFragment();
         filtered.forEach((p) => {
             const left = getRemainingStock(p); // Stock restante real
-            // Crea dinámicamente un elemento DOM en card para insertarlo sin inyectar HTML inseguro.
+            // Prepara card con el valor derivado de document.createElement('article').
             const card = document.createElement('article');
             card.className = 'prod-card';
             card.innerHTML = `
@@ -181,24 +181,24 @@
         const totalUnits = cart.reduce((acc, it) => acc + it.qty, 0);
         // Constante subtotal: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const subtotal = cart.reduce((acc, it) => acc + it.price * it.qty, 0);
-        // Calcula el valor numérico discount a partir de Math.round(subtotal * discountRate).
+        // Calcula discount aplicando operaciones numéricas nativas de Math.
         const discount = Math.round(subtotal * discountRate);
-        // Asigna a taxableBase el resultado de Math.max(0, subtotal - discount) para su uso en Mini Ecommerce.
+        // Calcula taxableBase aplicando operaciones numéricas nativas de Math.
         const taxableBase = Math.max(0, subtotal - discount);
         const tax = Math.round(taxableBase * 0.19); // IVA del 19%
-        // Asigna a total el resultado de taxableBase + tax para su uso en Mini Ecommerce.
+        // Prepara total con el valor derivado de taxableBase + tax.
         const total = taxableBase + tax;
 
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         countEl.textContent = String(totalUnits);
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         subEl.textContent = moneyFmt.format(subtotal);
         discRowEl.hidden = discount <= 0;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         discEl.textContent = `-${moneyFmt.format(discount)}`;
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         taxEl.textContent = moneyFmt.format(tax);
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         totalEl.textContent = moneyFmt.format(total);
         saveCart();
         renderCatalog(); // Actualiza botones y stock restante en el catálogo
@@ -208,49 +208,49 @@
     function addToCart(productId) {
         // Constante prod: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const prod = PRODUCTS.find((p) => p.id === productId);
-        // Valida la ausencia o falsedad de prod || getRemainingStock(prod) <= 0 para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta prod || getRemainingStock(prod) <= 0 para evitar referencias nulas.
         if (!prod || getRemainingStock(prod) <= 0) return;
         // Constante existing: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const existing = cart.find((it) => it.id === productId);
-        // Evalúa la condición (existing) para decidir la rama de ejecución.
+        // Bifurca la lógica cuando se cumple (existing).
         if (existing) existing.qty += 1;
         else cart.push({ ...prod, qty: 1 });
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         msgEl.textContent = '';
         renderCart();
     }
 
     // Delegación de eventos en el catálogo para añadir productos
     catalogEl.addEventListener('click', (e) => {
-        // Asigna a btn el resultado de e.target.closest('[data-add-id]') para su uso en Mini Ecommerce.
+        // Prepara btn con el valor derivado de e.target.closest('[data-add-id]').
         const btn = e.target.closest('[data-add-id]');
-        // Valida la ausencia o falsedad de btn || btn.disabled para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta btn || btn.disabled para evitar referencias nulas.
         if (!btn || btn.disabled) return;
         addToCart(Number(btn.dataset.addId));
     });
 
     // Delegación de eventos en el carrito para +, - y eliminar
     cartEl.addEventListener('click', (e) => {
-        // Asigna a btn el resultado de e.target.closest('[data-action]') para su uso en Mini Ecommerce.
+        // Prepara btn con el valor derivado de e.target.closest('[data-action]').
         const btn = e.target.closest('[data-action]');
-        // Valida la ausencia o falsedad de btn || btn.disabled para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta btn || btn.disabled para evitar referencias nulas.
         if (!btn || btn.disabled) return;
-        // Asigna a id el resultado de Number(btn.dataset.id) para su uso en Mini Ecommerce.
+        // Lee el metadato HTML data-* asociado en id para decidir la variante a ejecutar.
         const id = Number(btn.dataset.id);
-        // Asigna a action el resultado de btn.dataset.action para su uso en Mini Ecommerce.
+        // Lee el metadato HTML data-* asociado en action para decidir la variante a ejecutar.
         const action = btn.dataset.action;
         // Constante idx: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const idx = cart.findIndex((it) => it.id === id);
-        // Comprueba la igualdad estricta (idx === -1) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (idx === -1).
         if (idx === -1) return;
 
         // Constante maxStock: almacena la función flecha que procesa esta acción en Mini Ecommerce.
         const maxStock = PRODUCTS.find((p) => p.id === id)?.stock ?? 99;
-        // Comprueba la igualdad estricta (action === 'inc' && cart[idx].qty < maxStock) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (action === 'inc' && cart[idx].qty < maxStock).
         if (action === 'inc' && cart[idx].qty < maxStock) cart[idx].qty += 1;
         else if (action === 'dec') {
             cart[idx].qty -= 1;
-            // Evalúa la condición (cart[idx].qty <= 0) cart.splice(idx, 1) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (cart[idx].qty <= 0) cart.splice(idx, 1).
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
         } else if (action === 'del') {
             cart.splice(idx, 1);
@@ -260,12 +260,12 @@
 
     // Delegación en píldoras de categoría
     catPillsEl.addEventListener('click', (e) => {
-        // Asigna a btn el resultado de e.target.closest('[data-cat]') para su uso en Mini Ecommerce.
+        // Prepara btn con el valor derivado de e.target.closest('[data-cat]').
         const btn = e.target.closest('[data-cat]');
-        // Valida la ausencia o falsedad de btn para cortar el flujo de forma segura.
+        // Corta la ejecución temprana si falta btn para evitar referencias nulas.
         if (!btn) return;
         activeCategory = btn.dataset.cat;
-        // Ejecuta la instrucción (catPillsEl.querySelectorAll('.cat-btn').forEach((b) => b…) manteniendo el flujo del módulo.
+        // Ejecuta esta operación dentro del flujo interactivo (catPillsEl.querySelectorAll('.cat-btn').forE).
         catPillsEl.querySelectorAll('.cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
         renderCatalog();
     });
@@ -275,7 +275,7 @@
         searchTerm = searchEl.value.trim().toLowerCase();
         renderCatalog();
     });
-    // Registra el manejador del evento "change" sobre sortEl para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "change" en sortEl para actualizar el estado y la vista ante la interacción.
     sortEl.addEventListener('change', () => {
         sortMode = sortEl.value;
         renderCatalog();
@@ -283,16 +283,16 @@
 
     // Validación del cupón promocional DEV10 (-10%)
     document.getElementById('btnApplyCoupon').addEventListener('click', () => {
-        // Normaliza el texto en code mediante couponInputEl.value.trim().toUpperCase().
+        // Captura el valor actual ingresado en el control para procesarlo en code.
         const code = couponInputEl.value.trim().toUpperCase();
-        // Comprueba la igualdad estricta (code === 'DEV10') evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (code === 'DEV10').
         if (code === 'DEV10') {
             discountRate = 0.1;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             msgEl.textContent = '🎟️ Cupón DEV10 aplicado: 10% de descuento.';
         } else {
             discountRate = 0;
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             msgEl.textContent = code ? '❌ Cupón inválido. Prueba con DEV10.' : '';
         }
         renderCart();
@@ -301,30 +301,30 @@
     // Botón para vaciar todo el carrito
     document.getElementById('btnClearCart').addEventListener('click', () => {
         cart = [];
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         msgEl.textContent = '';
         renderCart();
     });
 
     // Botón de finalizar compra simulada
     document.getElementById('btnCheckout').addEventListener('click', () => {
-        // Comprueba la igualdad estricta (cart.length === 0) evitando coerciones implícitas.
+        // Compara valor y tipo sin coerción implícita (cart.length === 0).
         if (cart.length === 0) {
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             msgEl.textContent = 'Agrega al menos 1 producto antes de finalizar.';
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
-        // Asigna a paid el resultado de totalEl.textContent para su uso en Mini Ecommerce.
+        // Prepara paid con el valor derivado de totalEl.textContent.
         const paid = totalEl.textContent;
         cart = [];
         discountRate = 0;
         couponInputEl.value = '';
         renderCart();
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         msgEl.textContent = `✅ ¡Pedido confirmado por ${paid}! Gracias por tu compra.`;
     });
 
-    // Inicializa carrito (que a su vez renderiza el catálogo con stock sincronizado)
+    // Ejecuta esta operación dentro del flujo interactivo (renderCart();).
     renderCart();
 })();

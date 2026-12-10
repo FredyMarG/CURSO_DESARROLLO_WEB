@@ -302,7 +302,7 @@ imprimirSeparador(8, "PROTECCIÓN DE PALABRAS RESERVADAS (ES6+) Y OCTALES");
 
 // ✅ Forma moderna y correcta en ES6+:
 const esPrivado = true;
-// Inicializa nombreInterfaz con el valor "Ethernet" (referencia inmutable) en Modo estricto ("use strict").
+// Prepara nombreInterfaz con el valor derivado de "Ethernet".
 const nombreInterfaz = "Ethernet";
 
 // Si realmente necesitamos un valor octal, usamos el prefijo '0o' introducido en ES6:

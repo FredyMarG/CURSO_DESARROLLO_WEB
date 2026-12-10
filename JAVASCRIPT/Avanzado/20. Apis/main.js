@@ -60,7 +60,7 @@ function fetchSimulado(url, opciones = {}) {
                 url: url,
                 json: async () => ({ error: "Recurso no encontrado en el servidor" })
             });
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
 
@@ -79,7 +79,7 @@ function fetchSimulado(url, opciones = {}) {
                     datosGuardados: cuerpoRecibido
                 })
             });
-            // Finaliza anticipadamente la función actual sin continuar con el resto del bloque.
+            // Sale de la función sin ejecutar acciones adicionales.
             return;
         }
 
@@ -312,10 +312,10 @@ imprimirSeparador(10, "BUENA PRÁCTICA 1: VALIDAR SIEMPRE 'response.ok'");
 function verificarRespuestaHTTP(respuestaSimulada) {
     // response.ok es true únicamente cuando el código HTTP está entre 200 y 299 (2xx)
     if (!respuestaSimulada.ok) {
-        // Retorna `❌ Error HTTP detectado: Estado ${respuestaSimulada.… como salida de la función actual.
+        // Entrega `❌ Error HTTP detectado: Estado ${respuestaS al invocador.
         return `❌ Error HTTP detectado: Estado ${respuestaSimulada.status} (${respuestaSimulada.statusText})`;
     }
-    // Retorna `✅ Respuesta válida: Estado ${respuestaSimulada.stat… como salida de la función actual.
+    // Entrega `✅ Respuesta válida: Estado ${respuestaSimul al invocador.
     return `✅ Respuesta válida: Estado ${respuestaSimulada.status} (${respuestaSimulada.statusText})`;
 }
 
@@ -426,7 +426,7 @@ async function conseguirDatos(clienteFetch = fetchSimulado) {
 
         // 2. Validamos explícitamente que el código de estado sea exitoso (200-299)
         if (!respuesta.ok) {
-            // Propaga el error (new Error(`Error HTTP al obtener perfil: Esta) para que lo capture el bloque try/catch superior.
+            // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
             throw new Error(`Error HTTP al obtener perfil: Estado ${respuesta.status} (${respuesta.statusText})`);
         }
 
@@ -438,7 +438,7 @@ async function conseguirDatos(clienteFetch = fetchSimulado) {
     } catch (error) {
         // Capturamos cualquier fallo de red o error HTTP lanzado manualmente
         console.error("Fallo capturado en conseguirDatos():", error.message);
-        // Retorna null como salida de la función actual.
+        // Entrega null al invocador.
         return null;
     }
 }
@@ -474,17 +474,17 @@ async function registrarProducto(clienteFetch = fetchSimulado) {
 
         // Verificamos si la creación fue exitosa (código 200 o 201 Created)
         if (!response.ok) {
-            // Propaga el error (new Error(`No se pudo crear el producto. Códi) para que lo capture el bloque try/catch superior.
+            // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
             throw new Error(`No se pudo crear el producto. Código HTTP: ${response.status}`);
         }
 
         // Extraemos la respuesta JSON del servidor
         const resultado = await response.json();
-        // Retorna resultado como salida de la función actual.
+        // Entrega resultado al invocador.
         return resultado;
     } catch (error) {
         console.error("Error al registrar producto:", error.message);
-        // Retorna null como salida de la función actual.
+        // Entrega null al invocador.
         return null;
     }
 }
@@ -497,12 +497,12 @@ async function ejecutarLaboratorioAsincrono() {
     imprimirSeparador(15, "EJECUCIÓN ASÍNCRONA EN VIVO (EJERCICIOS 2 Y 3)");
 
     console.log("--- Ejecutando Ejercicio 2: conseguirDatos() con async/await ---");
-    // Asigna a perfilUsuario el resultado de await conseguirDatos() para su uso en 20. Apis.
+    // Prepara perfilUsuario con el valor derivado de await conseguirDatos().
     const perfilUsuario = await conseguirDatos();
     console.log("Usuario obtenido exitosamente    :", JSON.stringify(perfilUsuario));
 
     console.log("\n--- Ejecutando Ejercicio 3: registrarProducto() con POST y JSON ---");
-    // Asigna a confirmacionPost el resultado de await registrarProducto() para su uso en 20. Apis.
+    // Prepara confirmacionPost con el valor derivado de await registrarProducto().
     const confirmacionPost = await registrarProducto();
     console.log("Respuesta del servidor (201)     :", JSON.stringify(confirmacionPost));
 

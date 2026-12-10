@@ -42,7 +42,7 @@
         // Nombre del almacén utilizado en el laboratorio
         CACHE_NAME: 'archivos.estaticos',
 
-        // Inicializa referencias, detecta soporte real vs file:// y actualiza la UI
+        // Ejecuta esta operación dentro del flujo interactivo (async init() {).
         async init() {
             this.hits = 0;
             this.misses = 0;
@@ -65,7 +65,7 @@
             this.terminal = document.getElementById('caLogTerminal'); // Obtiene referencia al elemento del DOM
 
             if (this.modeBadge) { // Evalúa condición lógica
-                // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 this.modeBadge.textContent = this.useNative
                     ? 'CacheStorage Real (HTTPS/localhost) ✅'
                     : 'Simulador Local (Protocolo file://)';
@@ -242,7 +242,7 @@
     }
 
     if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();

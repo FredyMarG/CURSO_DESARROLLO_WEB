@@ -66,7 +66,7 @@ const materias = [
  *                            o rechaza con un mensaje de error si no se encuentra.
  */
 const obtenerMateria = (id) => {
-    // Retorna new Promise((resolve, reject) => { como salida de la función actual.
+    // Entrega new Promise((resolve, reject) => { al invocador.
     return new Promise((resolve, reject) => {
         // Accedemos a la materia en el arreglo según el índice recibido
         const materia = materias[id];
@@ -94,55 +94,55 @@ const obtenerMateria = (id) => {
  */
 const devolverMaterias = async () => {
     materiasHTML.innerHTML = "<h2>Notas Cofla — Consultando...</h2>";
-    // Inicializa sumaNotas con el valor 0 (estado reasignable) en 6 Notas de Cofla.
+    // Valor numérico inicial sumaNotas (0) usado como punto de partida o límite.
     let sumaNotas = 0;
 
     // Recorremos secuencialmente todas las materias disponibles
     for (let i = 0; i < materias.length; i++) {
-        // Asigna a item el resultado de await obtenerMateria(i) para su uso en 6 Notas de Cofla.
+        // Prepara item con el valor derivado de await obtenerMateria(i).
         const item = await obtenerMateria(i);
         sumaNotas += item.nota;
 
-        // Crea dinámicamente un elemento DOM en row para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const row = document.createElement("div");
         row.className = "materia";
 
-        // Crea dinámicamente un elemento DOM en nombreEl para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const nombreEl = document.createElement("div");
         nombreEl.className = "nombre";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         nombreEl.textContent = item.nombre;
 
-        // Crea dinámicamente un elemento DOM en notaEl para insertarlo sin inyectar HTML inseguro.
+        // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const notaEl = document.createElement("div");
         notaEl.className = "nota";
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         notaEl.textContent = `${item.nota} / 10`;
 
         row.append(nombreEl, notaEl);
         materiasHTML.appendChild(row);
     }
 
-    // Calcula el valor numérico promedio a partir de (sumaNotas / materias.length).toFixed(2).
+    // Prepara promedio con el valor derivado de (sumaNotas / materias.length).toFixed(2).
     const promedio = (sumaNotas / materias.length).toFixed(2);
-    // Crea dinámicamente un elemento DOM en resumen para insertarlo sin inyectar HTML inseguro.
+    // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const resumen = document.createElement("div");
     resumen.className = "materia";
     resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
     resumen.innerHTML = `<div class="nombre"><strong>Promedio General</strong></div><div class="nota"><strong>${promedio}</strong></div>`;
     materiasHTML.appendChild(resumen);
-    // Asigna a heading el resultado de materiasHTML.querySelector("h2") para su uso en 6 Notas de Cofla.
+    // Prepara heading con el valor derivado de materiasHTML.querySelector("h2").
     const heading = materiasHTML.querySelector("h2");
-    // Evalúa la condición (heading) heading.textContent = "Notas Cofla (Complet…) para decidir la rama de ejecución.
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     if (heading) heading.textContent = "Notas Cofla (Completado)";
 };
 
-// Inicializa cargandoMaterias con el valor false (estado reasignable) en 6 Notas de Cofla.
+// Bandera booleana cargandoMaterias (false) que controla el estado activo de esta operación.
 let cargandoMaterias = false;
 
-// Registra el manejador del evento "click" sobre button para responder a la interacción sin bloquear el hilo.
+// Escucha el evento "click" en button para actualizar el estado y la vista ante la interacción.
 button.addEventListener("click", async () => {
-    // Evalúa la condición (cargandoMaterias) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (cargandoMaterias).
     if (cargandoMaterias) return;
     cargandoMaterias = true;
     button.disabled = true;
@@ -154,7 +154,7 @@ button.addEventListener("click", async () => {
         // Aguarda la resolución de la promesa (devolverMaterias()) antes de procesar el resultado.
         await devolverMaterias();
     } catch (error) {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         materiasHTML.textContent = "No se pudieron consultar las notas: " + error.message;
     } finally {
         cargandoMaterias = false;

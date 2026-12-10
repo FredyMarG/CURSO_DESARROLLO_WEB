@@ -144,7 +144,7 @@ if (typeof document !== "undefined") {
 
                 // Mostramos el porcentaje numérico en tiempo real en la etiqueta central
                 if (porcentajeCarga) {
-                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+                    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                     porcentajeCarga.textContent = `${porcentajeActual}%`;
                 }
 
@@ -182,7 +182,7 @@ if (typeof document !== "undefined") {
         reader.addEventListener("loadstart", () => {
             // Mostramos el contenedor pista de la barra activando la clase CSS '.activo'
             if (contenedorBarra) {
-                // Aplica classList.add("activo") sobre contenedorBarra para actualizar su estado visual en el DOM.
+                // Ejecuta esta operación dentro del flujo interactivo (contenedorBarra.classList.add("activo");).
                 contenedorBarra.classList.add("activo");
             }
             // Reiniciamos el acumulador de porcentaje a cero
@@ -195,7 +195,7 @@ if (typeof document !== "undefined") {
             }
             // Mostramos el porcentaje inicial claramente en 0%
             if (porcentajeCarga) {
-                // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                 porcentajeCarga.textContent = "0%";
             }
         });
@@ -214,7 +214,7 @@ if (typeof document !== "undefined") {
             animarPorcentaje(100, () => {
                 // Al llegar al 100%, mostramos con orgullo el porcentaje y mensaje de completado
                 if (porcentajeCarga) {
-                    // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+                    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                     porcentajeCarga.textContent = "100% - ¡Carga Completa!";
                 }
                 // Cambiamos el color de la barra a un gradiente de éxito verde esmeralda

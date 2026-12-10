@@ -49,7 +49,7 @@ imprimirSeparador(1, "DEFINICIÓN DEL OBJETO DATE Y UNIX EPOCH");
 // Internamente, almacena un único número entero que representa los milisegundos transcurridos
 // desde el 1 de enero de 1970 a las 00:00:00 UTC (conocido como 'Unix Epoch').
 
-// Instancia Date en la constante instanteActual para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en instanteActual para formatear o medir el instante.
 const instanteActual = new Date();
 console.log("Instancia actual (new Date())    :", instanteActual.toString());
 console.log("Milisegundos desde Unix Epoch    :", instanteActual.getTime(), "ms");
@@ -66,7 +66,7 @@ imprimirSeparador(2, "INSTANCIACIÓN OBLIGATORIA CON 'new Date()'");
 // Si olvidas 'new' y escribes 'Date()', JavaScript devuelve simplemente un string
 // estático que carece de métodos como .getDate() o .getFullYear().
 
-// Instancia Date en la constante objetoFechaReal para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en objetoFechaReal para formatear o medir el instante.
 const objetoFechaReal = new Date();
 const cadenaFechaSimple = Date(); // Sin 'new'
 
@@ -146,17 +146,17 @@ imprimirSeparador(7, "EXTRACCIÓN Y FORMATEO PRÁCTICO COMBINADO");
 // Ejemplo oficial del temario desglosando la marca temporal en variables legibles:
 const fechaActual = new Date();
 
-// Asigna a diaMes el resultado de fechaActual.getDate() para su uso en 06. Objeto Date.
+// Prepara diaMes con el valor derivado de fechaActual.getDate().
 const diaMes = fechaActual.getDate();
 const mes = fechaActual.getMonth() + 1; // Se suma 1 porque Enero es 0
-// Asigna a anio el resultado de fechaActual.getFullYear() para su uso en 06. Objeto Date.
+// Prepara anio con el valor derivado de fechaActual.getFullYear().
 const anio = fechaActual.getFullYear();
 
-// Asigna a horas el resultado de fechaActual.getHours() para su uso en 06. Objeto Date.
+// Prepara horas con el valor derivado de fechaActual.getHours().
 const horas = fechaActual.getHours();
-// Asigna a minutos el resultado de fechaActual.getMinutes() para su uso en 06. Objeto Date.
+// Prepara minutos con el valor derivado de fechaActual.getMinutes().
 const minutos = fechaActual.getMinutes();
-// Asigna a segundos el resultado de fechaActual.getSeconds() para su uso en 06. Objeto Date.
+// Prepara segundos con el valor derivado de fechaActual.getSeconds().
 const segundos = fechaActual.getSeconds();
 
 console.log(`Fecha: ${diaMes}/${mes}/${anio} - Hora: ${horas}:${minutos}:${segundos}`);
@@ -170,7 +170,7 @@ imprimirSeparador(8, "COMPARATIVA: TRAMPAS DE APUNTES VS. ESTÁNDAR MODERNO");
 // En apuntes o pizarras suele escribirse por error 'getDays()' (en plural) y 'getYear()'.
 // Comprobemos qué ocurre realmente en el motor V8 de JavaScript:
 
-// Instancia Date en la constante fechaComparativa para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en fechaComparativa para formatear o medir el instante.
 const fechaComparativa = new Date("2026-10-29T14:30:00");
 
 // 1. Intentar invocar fecha.getDays() en plural:
@@ -236,11 +236,11 @@ imprimirSeparador(11, "BUENA PRÁCTICA: RELOJES DIGITALES CON .padStart(2, '0')"
 // en lugar de "08:05:09".
 // Al convertir el número a String y aplicar .padStart(2, "0"), garantizamos siempre 2 dígitos:
 
-// Instancia Date en la constante fechaTemprano para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en fechaTemprano para formatear o medir el instante.
 const fechaTemprano = new Date("2026-10-05T08:05:09");
-// Inicializa sinPad con el valor `${fechaTemprano.getHours()}:${fechaTemprano.getMinutes()}:${fechaTemprano.getSeconds()}` (referencia inmutable) en 06. Objeto Date.
+// Prepara sinPad con el valor derivado de `${fechaTemprano.getHours()}:${fechaTemprano….
 const sinPad = `${fechaTemprano.getHours()}:${fechaTemprano.getMinutes()}:${fechaTemprano.getSeconds()}`;
-// Inicializa conPad con el valor `${String(fechaTemprano.getHours()).padStart(2, "0")}:${String(fechaTemprano.getMinutes()).padStart(2, "0")}:${String(fechaTemprano.getSeconds()).padStart(2, "0")}` (referencia inmutable) en 06. Objeto Date.
+// Prepara conPad con el valor derivado de `${String(fechaTemprano.getHours()).padStart….
 const conPad = `${String(fechaTemprano.getHours()).padStart(2, "0")}:${String(fechaTemprano.getMinutes()).padStart(2, "0")}:${String(fechaTemprano.getSeconds()).padStart(2, "0")}`;
 
 console.log("Hora sin formatear (⚠️)          :", sinPad); // "8:5:9"
@@ -302,14 +302,14 @@ imprimirSeparador(15, "RESOLUCIÓN PASO A PASO DE LOS 3 EJERCICIOS OFICIALES");
 // e imprime en consola una cadena con el formato "DD/MM/YYYY".
 console.log("--- EJERCICIO 1 (Nivel 1): Fecha Formateada DD/MM/YYYY ---");
 
-// Instancia Date en la constante hoy para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en hoy para formatear o medir el instante.
 const hoy = new Date();
-// Asigna a dia el resultado de hoy.getDate() para su uso en 06. Objeto Date.
+// Prepara dia con el valor derivado de hoy.getDate().
 const dia = hoy.getDate();
 const mesAjustado = hoy.getMonth() + 1; // Sumamos 1 porque Enero es 0
 const anioCompleto = hoy.getFullYear(); // Evitamos getYear() para obtener los 4 dígitos
 
-// Inicializa fechaFormateada con el valor `${dia}/${mesAjustado}/${anioCompleto}` (referencia inmutable) en 06. Objeto Date.
+// Prepara fechaFormateada con el valor derivado de `${dia}/${mesAjustado}/${anioCompleto}`.
 const fechaFormateada = `${dia}/${mesAjustado}/${anioCompleto}`;
 console.log("Resultado Ejercicio 1 (DD/MM/YYYY):", fechaFormateada);
 
@@ -333,13 +333,13 @@ function obtenerNombreDia(fecha) {
         "Sábado"
     ];
 
-    // Asigna a indiceDia el resultado de fecha.getDay() para su uso en 06. Objeto Date.
+    // Prepara indiceDia con el valor derivado de fecha.getDay().
     const indiceDia = fecha.getDay();
-    // Retorna diasSemana[indiceDia] como salida de la función actual.
+    // Entrega diasSemana[indiceDia] al invocador.
     return diasSemana[indiceDia];
 }
 
-// Instancia Date en la constante miFechaPrueba para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en miFechaPrueba para formatear o medir el instante.
 const miFechaPrueba = new Date();
 console.log("Hoy es                           :", obtenerNombreDia(miFechaPrueba));
 console.log("Prueba con 2026-10-29 (Jueves)   :", obtenerNombreDia(new Date("2026-10-29T12:00:00")));
@@ -352,16 +352,16 @@ console.log("Prueba con 2026-10-29 (Jueves)   :", obtenerNombreDia(new Date("202
 // izquierda (por ejemplo, "08:05:09").
 console.log("\n--- EJERCICIO 3 (Nivel 3): Función Flecha relojDigital() ---");
 
-// Instancia Date en la constante relojDigital para gestionar su ciclo de vida o datos.
+// Obtiene la marca temporal actual en relojDigital para formatear o medir el instante.
 const relojDigital = (fechaReferencia = new Date()) => {
-    // Asigna a horasStr el resultado de String(fechaReferencia.getHours()).padStart(2, "… para su uso en 06. Objeto Date.
+    // Prepara horasStr con el valor derivado de String(fechaReferencia.getHours()).padStart(….
     const horasStr = String(fechaReferencia.getHours()).padStart(2, "0");
-    // Asigna a minutosStr el resultado de String(fechaReferencia.getMinutes()).padStart(2,… para su uso en 06. Objeto Date.
+    // Prepara minutosStr con el valor derivado de String(fechaReferencia.getMinutes()).padStar….
     const minutosStr = String(fechaReferencia.getMinutes()).padStart(2, "0");
-    // Asigna a segundosStr el resultado de String(fechaReferencia.getSeconds()).padStart(2,… para su uso en 06. Objeto Date.
+    // Prepara segundosStr con el valor derivado de String(fechaReferencia.getSeconds()).padStar….
     const segundosStr = String(fechaReferencia.getSeconds()).padStart(2, "0");
 
-    // Retorna `${horasStr}:${minutosStr}:${segundosStr}` como salida de la función actual.
+    // Entrega `${horasStr}:${minutosStr}:${segundosStr}` al invocador.
     return `${horasStr}:${minutosStr}:${segundosStr}`;
 };
 

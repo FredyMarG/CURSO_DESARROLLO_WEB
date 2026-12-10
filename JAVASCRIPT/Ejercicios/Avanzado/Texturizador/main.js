@@ -26,7 +26,7 @@ const hijos = document.querySelector(".texturas");
 
 // Seleccionamos los elementos auxiliares de la interfaz (píldora de estado y botón de reinicio)
 const estadoTransfer = document.getElementById("estadoTransfer");
-// Obtiene la referencia DOM (btnResetZona) para leer o actualizar su estado en la interfaz.
+// Referencia el nodo "btnResetZona" en btnResetZona para leer entradas o reflejar cambios en pantalla.
 const btnResetZona = document.getElementById("btnResetZona");
 
 
@@ -45,7 +45,7 @@ const cambiarTextura = (n, e) => {
 
     // Actualizamos la píldora superior para mostrar en vivo qué valor viaja dentro de dataTransfer
     if (estadoTransfer) {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoTransfer.textContent = `dragstart ➔ e.dataTransfer.setData("textura", "${n}")`;
     }
 
@@ -65,21 +65,21 @@ const aplicarTextura = (n) => {
 
     // Usamos style.backgroundImage para preservar background-size: cover y background-repeat
     zona.style.backgroundImage = `url("${ruta}")`;
-    // Aplica classList.remove("zona-activa") sobre zona para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (zona.classList.remove("zona-activa");).
     zona.classList.remove("zona-activa");
-    // Aplica classList.add("zona-aplicada") sobre zona para actualizar su estado visual en el DOM.
+    // Ejecuta esta operación dentro del flujo interactivo (zona.classList.add("zona-aplicada");).
     zona.classList.add("zona-aplicada");
     zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (${ruta})`);
 
     // Resalta la miniatura activa en la galería superior
     Array.from(hijos.children).forEach((el, idx) => {
-        // Aplica classList.toggle("textura-activa", idx + 1 === Number(n) sobre el para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (el.classList.toggle("textura-activa", idx + ).
         el.classList.toggle("textura-activa", idx + 1 === Number(n));
     });
 
-    // Evalúa la condición (estadoTransfer) para decidir la rama de ejecución.
+    // Bifurca la lógica cuando se cumple (estadoTransfer).
     if (estadoTransfer) {
-        // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
     }
     console.log(`[textura] Textura #${n} aplicada con éxito: url("${ruta}")`);
@@ -161,13 +161,13 @@ zona.addEventListener("drop", (e) => {
 // 5. BOTÓN PARA REINICIAR EL LIENZO EN CUALQUIER MOMENTO
 // ==============================================================================
 
-// Evalúa la condición (btnResetZona) para decidir la rama de ejecución.
+// Bifurca la lógica cuando se cumple (btnResetZona).
 if (btnResetZona) {
-    // Registra el manejador del evento "click" sobre btnResetZona para responder a la interacción sin bloquear el hilo.
+    // Escucha el evento "click" en btnResetZona para actualizar el estado y la vista ante la interacción.
     btnResetZona.addEventListener("click", () => {
         // Limpiamos la imagen de fondo en línea y las clases de estado
         zona.style.backgroundImage = "none";
-        // Aplica classList.remove("zona-activa", "zona-aplicada") sobre zona para actualizar su estado visual en el DOM.
+        // Ejecuta esta operación dentro del flujo interactivo (zona.classList.remove("zona-activa", "zona-a).
         zona.classList.remove("zona-activa", "zona-aplicada");
         zona.setAttribute("data-mensaje", "Arrastra y suelta una textura aquí");
 
@@ -176,7 +176,7 @@ if (btnResetZona) {
 
         // Restauramos la píldora informativa superior
         if (estadoTransfer) {
-            // Actualiza el texto visible mediante textContent para evitar interpretación de HTML (prevención XSS).
+            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             estadoTransfer.textContent = `e.dataTransfer.getData("textura") ➔ esperando arrastre...`;
         }
 

@@ -22,7 +22,6 @@
         totalSlides: 12,
         // Modo de visualización: 'slides' (presentación) o 'guide' (documento continuo)
         viewMode: 'slides',
-        // Indicador heredado de configuración visual (sin audio en la interfaz).
         overviewOpen: false,
 
         // Estado del laboratorio interactivo de Intersection Observer
@@ -39,7 +38,6 @@
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
        ========================================================================== */
-    // Indicador heredado de configuración visual (sin audio en la interfaz).
 
     /* ==========================================================================
        3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
@@ -52,7 +50,7 @@
        ========================================================================== */
     // Implementa un IntersectionObserver REAL sobre un contenedor scrolleable del DOM
     const IOLabController = {
-        // Inicializa referencias, eventos y crea el observador nativo
+        // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
             // Contenedor scrollable que actúa como root del observador
             this.scrollViewport = document.getElementById('ioScrollViewport');
@@ -139,11 +137,11 @@
 
                     // Aplicamos o removemos la clase visual luminosa en la tarjeta objetivo
                     if (entry.isIntersecting) {
-                        // Aplica classList.add('is-visible') sobre item.el para actualizar su estado visual en el DOM.
+                        // Ejecuta esta operación dentro del flujo interactivo (item.el.classList.add('is-visible');).
                         item.el.classList.add('is-visible');
                         // Reproducimos un sonido sutil de confirmación al entrar
                     } else {
-                        // Aplica classList.remove('is-visible') sobre item.el para actualizar su estado visual en el DOM.
+                        // Ejecuta esta operación dentro del flujo interactivo (item.el.classList.remove('is-visible');).
                         item.el.classList.remove('is-visible');
                     }
 
@@ -157,7 +155,7 @@
 
                     // Actualizamos el texto y la barra de progreso de intersectionRatio
                     if (item.ratioText) item.ratioText.textContent = `${pct}%`;
-                    // Evalúa la condición (item.ratioBar) para decidir la rama de ejecución.
+                    // Bifurca la lógica cuando se cumple (item.ratioBar).
                     if (item.ratioBar) item.ratioBar.style.width = `${pct}%`;
 
                     // Registramos la transición en el terminal de eventos
@@ -171,7 +169,7 @@
 
             // Ponemos bajo vigilancia a cada uno de los 3 elementos objetivo
             this.targets.forEach((item) => {
-                // Evalúa la condición (item.el) para decidir la rama de ejecución.
+                // Bifurca la lógica cuando se cumple (item.el).
                 if (item.el) {
                     observer.observe(item.el);
                 }
@@ -196,25 +194,25 @@
 
             // Botones de threshold
             if (this.btnThresh0) this.btnThresh0.addEventListener('click', () => setThreshold(0, '0'));
-            // Evalúa la condición (this.btnThresh05) this.btnThresh05.addEventListener(…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.btnThresh05) this.btnThresh05.addEventL).
             if (this.btnThresh05) this.btnThresh05.addEventListener('click', () => setThreshold(0.5, '0.5'));
-            // Evalúa la condición (this.btnThresh1) this.btnThresh1.addEventListener('c…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.btnThresh1) this.btnThresh1.addEventLis).
             if (this.btnThresh1) this.btnThresh1.addEventListener('click', () => setThreshold(1.0, '1.0'));
-            // Evalúa la condición (this.btnThreshArray) this.btnThreshArray.addEventLis…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.btnThreshArray) this.btnThreshArray.add).
             if (this.btnThreshArray) this.btnThreshArray.addEventListener('click', () => setThreshold([0, 0.25, 0.5, 0.75, 1], '[0, 0.25, 0.5, 0.75, 1]'));
 
             // Botones de rootMargin
             if (this.btnMargin0) this.btnMargin0.addEventListener('click', () => setRootMargin('0px'));
-            // Evalúa la condición (this.btnMarginPos) this.btnMarginPos.addEventListene…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.btnMarginPos) this.btnMarginPos.addEven).
             if (this.btnMarginPos) this.btnMarginPos.addEventListener('click', () => setRootMargin('40px'));
-            // Evalúa la condición (this.btnMarginNeg) this.btnMarginNeg.addEventListene…) para decidir la rama de ejecución.
+            // Bifurca la lógica cuando se cumple (this.btnMarginNeg) this.btnMarginNeg.addEven).
             if (this.btnMarginNeg) this.btnMarginNeg.addEventListener('click', () => setRootMargin('-40px'));
 
             // Botón para devolver la caja scrolleable al tope superior
             if (this.btnResetScroll) {
-                // Registra el manejador del evento "click" sobre this.btnResetScroll para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnResetScroll para actualizar el estado y la vista ante la interacción.
                 this.btnResetScroll.addEventListener('click', () => {
-                    // Evalúa la condición (this.scrollViewport) para decidir la rama de ejecución.
+                    // Bifurca la lógica cuando se cumple (this.scrollViewport).
                     if (this.scrollViewport) {
                         this.scrollViewport.scrollTo({ top: 0, behavior: 'smooth' });
                         this.log('⬆️ Scroll restablecido al inicio.');
@@ -224,9 +222,9 @@
 
             // Botón para limpiar los registros del terminal
             if (this.btnClearLogs) {
-                // Registra el manejador del evento "click" sobre this.btnClearLogs para responder a la interacción sin bloquear el hilo.
+                // Escucha el evento "click" en this.btnClearLogs para actualizar el estado y la vista ante la interacción.
                 this.btnClearLogs.addEventListener('click', () => {
-                    // Evalúa la condición (this.terminal) para decidir la rama de ejecución.
+                    // Bifurca la lógica cuando se cumple (this.terminal).
                     if (this.terminal) {
                         this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de eventos limpiado.');
@@ -279,7 +277,7 @@
 
     // Verificamos si el DOM ya terminó de cargarse
     if (document.readyState === 'loading') {
-        // Registra el manejador del evento "DOMContentLoaded" sobre document para responder a la interacción sin bloquear el hilo.
+        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
         document.addEventListener('DOMContentLoaded', startApplication);
     } else {
         startApplication();
