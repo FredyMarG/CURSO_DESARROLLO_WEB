@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## PRECISIÓN PEDAGÓGICA Y CONTEXTUAL FINAL DE ACADEMY.CSS (2026-12-10)
+
+- [x] Rectificar el registro previo de cero candidatos pendientes y corregir `1 872` comentarios contextuales en `RESOURCES COURSE/css/academy.css` (incluyendo las `960` ocurrencias de «este componente de la plantilla», `27` de `padding`, `18` de `position`, `18` de variables CSS, `14` de `margin` y las líneas `174`, `175`, `294`, `9497`, `13084`, `27275`).
+- [x] Retirar `731` afirmaciones de contraste garantizado sin evidencia y precisar estados `none`/`0`, porcentajes, dimensiones y valores `auto`.
+- [x] Verificar equivalencia sintáctica (`146 530` tokens), validadores estáticos, `87` pruebas unitarias y `browser-smoke --css`.
+
 ## REFINAMIENTO CONTEXTUAL DE ACADEMY.CSS (2026-12-10)
 
 - [x] Recuperar `13a6dca3` y revisar las `30 903` líneas de `RESOURCES COURSE/css/academy.css`.

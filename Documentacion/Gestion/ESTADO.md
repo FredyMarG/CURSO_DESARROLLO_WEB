@@ -1,5 +1,11 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS-PLANTILLA-PRECISION-FINAL — Refinamiento contextual de 1 872 comentarios y rectificación de registro
+
+Sobre `30e6acf176c6cf2331a17650a8615c67213f8bf3`, se rectifica el registro anterior (que reportó prematuramente cero candidatos pendientes por coincidencia de patrones) y se ejecuta revisión contextual real en `RESOURCES COURSE/css/academy.css`:
+- Corregidos `1 872` comentarios tomando el selector específico, las declaraciones vecinas y el rol del componente, eliminando las `960` menciones genéricas de «este componente de la plantilla», los comentarios genéricos de `padding` (`27`), `position` (`18`), variables CSS (`18`) y `margin` (`14`), las líneas señaladas (`174`, `175`, `294`, `9497`, `13084`, `27275`), el falso emparejamiento en `::-webkit-scrollbar` y `731` afirmaciones de contraste garantizado sin medición directa.
+- Equivalencia sintáctica y funcional CSS verificada frente a `13a6dca3` (`146 530` tokens CSS idénticos, `exactTokenMatch: true`). [Evidencia](AUDITORIAS.md#css-plantilla-precision-final-20261210).
+
 ## 2026-12-10 · CSS-PLANTILLA-CONTEXTO — Corrección de 1 692 comentarios contextuales y contradicciones
 
 Base remota integrada: `13a6dca3b05a89ec21d416cc7d563c05d9eb53a3` (`00d4158e` + `13a6dca3`). Atendidos íntegramente los `541` candidatos de auditoría (`164` anchos, `92` alturas, `185` fondos/colores, `27` padding, `23` display, `18` posicionamiento, `18` variables CSS y `14` márgenes) y `46` explicaciones contradictorias o ambiguas en declaraciones `none`/`0` (`border: none`, `box-shadow: none`, `outline: none`, `text-decoration: none`), corrigiendo `1 692` comentarios en `RESOURCES COURSE/css/academy.css` con contexto real de selector y componente. Equivalencia sintáctica y funcional verificada frente a `13a6dca3` y `3ca26102` (`146 530` tokens CSS idénticos). [Evidencia](AUDITORIAS.md#css-plantilla-contexto-20261210).

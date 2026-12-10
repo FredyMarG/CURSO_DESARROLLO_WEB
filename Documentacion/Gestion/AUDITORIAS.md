@@ -1,5 +1,18 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-PLANTILLA-PRECISION-FINAL-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `30e6acf176c6cf2331a17650a8615c67213f8bf3`.
+
+- **Rectificación de hallazgo previo:** El cierre anterior (`30e6acf1`) declaró cero candidatos pendientes basándose en patrones de texto mientras persistían `960` comentarios con la expresión genérica «este componente de la plantilla», `27` de `padding`, `18` de `position`, `18` de variables CSS, `14` de `margin`, `731` afirmaciones de contraste sin evidencia directa y falsos emparejamientos en `::-webkit-scrollbar` y `#color`.
+- **Corrección aplicada en `RESOURCES COURSE/css/academy.css` (`1 872` comentarios corregidos):**
+  - Sustitución de las `960` menciones genéricas usando el selector real y las declaraciones adyacentes del bloque.
+  - Corrección específica de las líneas `174`–`175` (`.glow-1` orbe ambiental), `294` (`.progress-bar-fill` porcentaje inicial `12%` dinámico), `9497` (`.ask #solucion.solucion` ocultación inicial con `!important`), `13084` (`::-webkit-scrollbar` grosor vertical de `10px`) y `27275` (`#color` selector nativo de color).
+  - Eliminación de afirmaciones de contraste garantizado sin cálculo directo y precisión en estados `none`/`0`, porcentajes, dimensiones y valores `auto`.
+- **Equivalencia sintáctica CSS:** `146 530` tokens idénticos frente a `13a6dca3` (`exactTokenMatch: true`, `firstDiffIndex: -1`).
+- **Nota de cierre:** No se declara certificación pedagógica definitiva sin revisión humana y confirmación de CI/Pages tras la publicación del commit en `main`.
+
 ## CSS-PLANTILLA-CONTEXTO-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
