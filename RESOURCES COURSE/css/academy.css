@@ -13185,43 +13185,86 @@ html:root:root body.jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
     align-items: center; /* Alinea los controles verticalmente. */
 }
 
-/* Simuladores educativos de JavaScript: solo disposición de controles, sin un segundo tema. */
-[data-tech="js"] .academy-js-simulator .grid {
-    display: grid; /* Activa la cuadrícula para los hijos directos. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Define las pistas de columnas de la cuadrícula. */
-    gap: 1rem; /* Separa los elementos del contenedor. */
+/* Simuladores educativos globales: disposición, bordes y márgenes uniformes para cualquier curso. */
+.academy-js-simulator .grid {
+    display: grid; /* Activa la cuadrícula para distribuir las tarjetas del simulador. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Crea columnas adaptables con mínimo de 320 px sin desbordar móvil. */
+    gap: 1.125rem; /* Separa uniformemente las tarjetas en filas y columnas. */
+    margin-top: 1.25rem; /* Separa la cuadrícula respecto al panel superior del laboratorio. */
 }
-[data-tech="js"] .academy-js-simulator .controls {
-    display: flex; /* Activa Flexbox (flex) en el selector [data-tech="js"] .academy-js-simulator .controls para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    flex-wrap: wrap; /* Controla el salto de línea de elementos flexibles. */
-    align-items: end; /* Alinea los elementos en el eje de alineación. */
-    gap: .75rem; /* Separa los hijos directos con un canal de .75rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) sin añadir márgenes externos que rompan los bordes. */
-    margin-block: .75rem; /* Define los márgenes en el eje de bloque. */
+.academy-js-simulator .grid > .card {
+    display: flex; /* Organiza el contenido interno de cada tarjeta en columna flexible. */
+    flex-direction: column; /* Apila título, descripción, controles, código y salida verticalmente. */
+    gap: 0.75rem; /* Garantiza separación uniforme entre bloques para evitar bordes pegados. */
+    box-sizing: border-box; /* Incluye relleno y borde en el ancho total de la tarjeta. */
 }
-[data-tech="js"] .academy-js-simulator label {
-    display: block; /* Establece display: block en el control de formulario ([data-tech="js"] .academy-js-simulator label) para controlar su participación en el flujo y admitir dimensiones y márgenes verticales. */
-    margin-bottom: .25rem; /* Separa la caja de lo que sigue. */
+.academy-js-simulator .grid > .card > :is(h2, h3, p, pre, .controls, .output) {
+    margin: 0; /* Delega el espaciado vertical al gap de la tarjeta para mantener ritmo uniforme. */
 }
-[data-tech="js"] .academy-js-simulator :is(input, select, button) {
-    max-width: 100%; /* Hace que el botón de acción ocupe todo el ancho disponible de su contenedor padre (100 %) evitando espacios vacíos o cortes. */
-    font: inherit; /* Configura la tipografía mediante la propiedad abreviada. */
-    color: inherit; /* Hereda el color activo del elemento padre (inherit) en el botón de acción para mantener consistencia automática al cambiar de tema o estado. */
-    background: var(--tech-accent-soft, #252525); /* Establece el fondo var(--tech-accent-soft, #252525) en el botón de acción para diferenciar su plano visual dentro de la jerarquía de superficies. */
-    border: 1px solid var(--tech-accent-border, #8b7526); /* Traza el borde en todo el perímetro (1px solid var(--tech-accent-border, #8b7526)), delimitando la caja entre el relleno interior y el margen exterior. */
-    border-radius: .5rem; /* Suaviza las cuatro esquinas de la caja con radio .5rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) según la escala visual del sistema de diseño. */
-    padding: .5rem .75rem; /* Añade relleno interior (padding: .5rem .75rem) en el botón de acción para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
+.academy-js-simulator .controls {
+    display: flex; /* Activa Flexbox para alinear etiquetas, campos y botones de acción. */
+    flex-wrap: wrap; /* Permite saltar de línea cuando el ancho del contenedor se reduce. */
+    align-items: end; /* Alinea controles y botones por su base inferior. */
+    gap: 0.75rem; /* Separa los controles en ambos ejes sin añadir márgenes externos. */
 }
-[data-tech="js"] .academy-js-simulator button {
-    cursor: pointer; /* Define el cursor del puntero. */
+.academy-js-simulator .row {
+    display: flex; /* Agrupa botones relacionados en una fila flexible. */
+    flex-wrap: wrap; /* Evita recortes pasando botones completos a la línea siguiente en móvil. */
+    align-items: center; /* Centra verticalmente los botones dentro de la fila. */
+    gap: 0.625rem; /* Mantiene espacio limpio entre botones adyacentes. */
 }
-[data-tech="js"] .academy-js-simulator :is(pre, .output, .console-log) {
-    white-space: pre-wrap; /* Controla espacios y saltos de línea. */
-    overflow-wrap: anywhere; /* Permite ajustar cadenas largas según el valor indicado. */
-    padding: .75rem; /* Añade relleno interior (padding: .75rem) en el bloque de código para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
-    border: 1px solid var(--tech-accent-border, #8b7526); /* Traza el borde en todo el perímetro (1px solid var(--tech-accent-border, #8b7526)), delimitando la caja entre el relleno interior y el margen exterior. */
-    border-radius: .5rem; /* Suaviza las cuatro esquinas de la caja con radio .5rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) según la escala visual del sistema de diseño. */
+.academy-js-simulator label {
+    display: block; /* Sitúa cada etiqueta encima de su campo para mejorar legibilidad y toque. */
+    margin-bottom: 0.35rem; /* Separa la etiqueta del control asociado sin alejarla visualmente. */
 }
-[data-tech="js"] .academy-js-simulator .console-panel { margin-top: 1rem; /* Añade espacio exterior superior. */ }
+.academy-js-simulator :is(input, select, button) {
+    box-sizing: border-box; /* Incluye borde y relleno dentro del tamaño máximo disponible. */
+    max-width: 100%; /* Impide que campos o botones sobresalgan de su tarjeta en pantallas estrechas. */
+    font: inherit; /* Hereda la tipografía global del tema activo. */
+    color: inherit; /* Hereda el color de texto para conservar contraste en cada curso. */
+    background: var(--tech-accent-soft, #252525); /* Usa el fondo suave del acento tecnológico global. */
+    border: 1px solid var(--tech-accent-border, #8b7526); /* Traza un borde uniforme acorde al acento del curso activo. */
+    border-radius: 0.5rem; /* Suaviza las esquinas según la escala global de controles. */
+    padding: 0.5rem 0.75rem; /* Reserva área cómoda de lectura e interacción táctil. */
+}
+.academy-js-simulator :is(input, select, button):focus-visible {
+    outline: 2px solid var(--tech-accent, #facc15); /* Muestra un contorno de foco visible para navegación por teclado. */
+    outline-offset: 2px; /* Separa el contorno respecto al borde del control. */
+}
+.academy-js-simulator button {
+    cursor: pointer; /* Indica visualmente que el control responde al clic. */
+}
+.academy-js-simulator :is(pre, .output, .console-log) {
+    box-sizing: border-box; /* Mantiene relleno y borde dentro del ancho útil de la tarjeta. */
+    margin: 0; /* Evita márgenes predeterminados del navegador sobre pre y bloques de salida. */
+    white-space: pre-wrap; /* Conserva saltos de línea y ajusta líneas largas sin desbordar. */
+    overflow-wrap: anywhere; /* Parte cadenas largas o rutas sin romper el borde derecho. */
+    padding: 0.75rem 0.875rem; /* Da aire interior uniforme entre el texto y el borde del bloque. */
+    background: rgba(7, 10, 19, 0.45); /* Aporta superficie oscura sutil para distinguir código y resultados. */
+    border: 1px solid var(--tech-accent-border, #8b7526); /* Delimita el bloque con el borde global del tema activo. */
+    border-radius: 0.625rem; /* Armoniza el radio con las tarjetas y paneles de la plantilla. */
+    line-height: 1.5; /* Mejora la legibilidad de fragmentos de código y salidas multilínea. */
+}
+.academy-js-simulator .console-panel {
+    margin-top: 1.25rem; /* Separa la consola en vivo respecto a la cuadrícula superior. */
+    padding: 1rem; /* Reserva relleno interior uniforme alrededor de la cabecera y el registro. */
+    border: 1px solid var(--tech-accent-border, #8b7526); /* Enmarca la consola como panel homogéneo dentro del simulador. */
+    border-radius: 1rem; /* Mantiene la curvatura estándar de tarjetas y paneles globales. */
+    background: rgba(7, 10, 19, 0.35); /* Diferencia suavemente la superficie del panel respecto al fondo. */
+    box-sizing: border-box; /* Evita desbordamientos horizontales al incluir relleno y borde. */
+}
+.academy-js-simulator .console-header {
+    display: flex; /* Alinea el título y el botón Limpiar en una cabecera ordenada. */
+    flex-wrap: wrap; /* Permite que el botón baje limpiamente en pantallas estrechas. */
+    align-items: center; /* Centra verticalmente título y botón de acción. */
+    justify-content: space-between; /* Ubica título a la izquierda y botón Limpiar a la derecha. */
+    gap: 0.75rem; /* Mantiene separación clara entre ambos elementos cuando se apilan. */
+    margin-bottom: 0.75rem; /* Separa la cabecera y el botón Limpiar respecto al borde del registro. */
+}
+.academy-js-simulator .console-header :is(h2, h3) {
+    margin: 0; /* Elimina el margen inferior nativo del encabezado para centrarlo en la fila. */
+    font-size: 1.05rem; /* Mantiene jerarquía equilibrada dentro del panel de consola. */
+}
 
 /* Notas y aclaraciones de prácticas: componente compartido, no un tema local. */
 html:root:root body .academy-practice .academy-card-panel details {
