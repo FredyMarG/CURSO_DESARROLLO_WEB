@@ -1,5 +1,16 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · JS-AUDITORIA-40C972DF — Correcciones funcionales (02, 03, 14, 17), pruebas y comentarios JS
+
+Sobre `40c972dfdd61994369fdd80f026947d2c30a96cb`, se resuelven los hallazgos demostrados de la auditoría independiente en dos commits separados (funcional y documental):
+- **Correcciones funcionales y coherencia de ejercicios (`788ac962`):**
+  - `03 Asistencia`: corregido el umbral real de `10 %` de ausencias sobre `30` jornadas (`ausencias > 3` reprueba; `<= 3` aprueba) mediante `evaluarAsistencia()`, actualizando sus `4` pistas.
+  - `02 Fiesta y Entrada`: completadas todas las ramas de acceso en `evaluarEntradaFiesta()` (menor de edad, `< 0.5`, `< 2`, primer pase gratis `>= 2 && < 7`, ingresos posteriores pagos tras `free === true`, `>= 7` y entradas inválidas), retirando el texto residual `"Comprate el x helado"`.
+  - `14 Mostrar Datos Web`: sustituidas las `4` pistas por explicaciones y casos de prueba de `window.location` (`protocol`, `hostname`, `pathname`, `href`).
+  - `17 Promedio de Notas`: actualizadas las `4` pistas para explicar el cálculo real de **tres notas** `(nota1 + nota2 + nota3) / 3`.
+  - Añadidas pruebas de regresión unitarias en `scripts/academy.test.cjs` para los ejercicios `02` y `03` (`25/25` en `academy.test.cjs`).
+- **Comentarios JS y sincronización de diapositivas:** Refinados `2 540` comentarios en `118` archivos `.js` explicando intención, parámetros y efectos (reduciendo a `0` las `228` coincidencias genéricas en Variables, Operadores, Modo estricto, Funciones flecha y Geolocalización), eliminados `37` comentarios obsoletos de audio y corregidos `6` comentarios desfasados de `(10 diapositivas)` a `(13 diapositivas)` conservando equivalencia de tokens JS. [Evidencia](AUDITORIAS.md#js-auditoria-40c972df-20261210).
+
 ## 2026-12-10 · JS-CIERRE-PEDAGOGICO-CALIDAD — Contextualización de 133 JS, ayudas individualizadas y guías enriquecidas
 
 Sobre `de98c821ac0ddcc98cf3dbac466bf99b4e3993a3`, se completan las correcciones de calidad pedagógica solicitadas por auditoría independiente sin alterar la estructura aprobada:

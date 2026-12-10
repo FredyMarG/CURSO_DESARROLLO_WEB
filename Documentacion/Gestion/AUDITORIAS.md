@@ -1,5 +1,21 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-AUDITORIA-40C972DF-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `40c972dfdd61994369fdd80f026947d2c30a96cb`.
+
+- **Prioridad 1 — Correcciones funcionales y coherencia (`788ac962`):**
+  - `JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/main.js` + `index.html`: conciliado el límite real del `10 %` en `30` días (`ausencias > 3` reprueba; `27` presentes / `3` faltas aprueba; `26` presentes / `4` faltas reprueba).
+  - `JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/main.js` + `index.html`: completadas todas las ramas de acceso en `evaluarEntradaFiesta()`, incluyendo asistentes posteriores al primer pase gratuito (`free === true`), fuera de horario (`>= 7`) y entradas inválidas.
+  - `JAVASCRIPT/Ejercicios/Intermedio/2 Mostrar Datos Web/index.html`: alineadas las `4` pistas con `window.location` (`protocol`, `hostname`, `pathname`, `href`).
+  - `JAVASCRIPT/Ejercicios/Intermedio/5 Promedio de Notas Corrección/index.html`: alineadas las `4` pistas con el promedio real de **tres notas**.
+  - Contrastados los `31` ejercicios (`0` inconsistencias de `<details>` o referencias a `main.js`) y añadidas pruebas de regresión en `scripts/academy.test.cjs`.
+- **Prioridad 2 — Comentarios JavaScript (equivalencia de tokens JS verificada):**
+  - Refinados `2 540` comentarios de intención en `118/133` archivos `.js` (`0` coincidencias restantes de los patrones genéricos en Variables, Operadores, Modo estricto, Funciones flecha y Geolocalización).
+  - Eliminados `37` comentarios obsoletos sobre audio y sincronizados `6` comentarios `(10 diapositivas)` → `(13 diapositivas)` con el conteo real HTML.
+- **Prioridad 3 — Validación:** Ejecutados validadores estáticos, `88/88` pruebas unitarias Node y `browser-smoke.cjs --js` + `--compatibility` tras la edición final.
+
 ## JS-CIERRE-PEDAGOGICO-CALIDAD-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

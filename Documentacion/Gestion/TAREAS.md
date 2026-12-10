@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CIERRE DE AUDITORÍA 40C972DF — JAVASCRIPT (2026-12-10)
+
+- [x] **Prioridad 1:** Corregir Ejercicio `03 Asistencia` (`10 %` en `30` días = `3` faltas máx.), `02 Fiesta y Entrada` (todas las ramas tras primer pase gratis), `14 Mostrar Datos Web` (`window.location`), `17 Promedio de Notas` (`3` notas), contrastar los `31` ejercicios y añadir pruebas de regresión en `scripts/academy.test.cjs` (`788ac962`).
+- [x] **Prioridad 2:** Refinar `2 540` comentarios genéricos en `118/133` archivos `.js` (`0` pendientes en Variables, Operadores, Modo estricto, Funciones flecha y Geolocalización), retirar `37` comentarios obsoletos de audio y sincronizar `6` conteos de diapositivas (`13`).
+- [x] **Prioridad 3:** Ejecutar validadores estáticos, `88/88` pruebas unitarias Node y `browser-smoke.cjs` (`--js`, `--compatibility`).
+- [ ] **Pendiente externo:** Publicar commits en `origin/main` y confirmar CI/Pages.
+
 ## CIERRE PEDAGÓGICO Y DE CALIDAD DE JAVASCRIPT (2026-12-10)
 
 - [x] Sustituir `1 849` comentarios genéricos en `133` archivos `.js` propios por explicaciones contextualizadas (incluyendo Variables, Operadores, Modo Estricto, Funciones Flecha y Geolocalización) con equivalencia de tokens JS.
