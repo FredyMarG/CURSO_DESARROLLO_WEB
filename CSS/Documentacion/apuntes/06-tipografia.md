@@ -68,6 +68,16 @@ Para una fuente propia, guarda un archivo WOFF2 con licencia compatible junto al
 }
 ```
 
+### Comprueba qué fuente se dibuja
+
+Copia [Montserrat Regular del ejemplo del curso](../../Fundamentos/09.%20Propiedades%20de%20texto/fonts/Montserrat-Regular.ttf) a una carpeta `fonts` junto a tu hoja de práctica. En el bloque `@font-face` anterior, sustituye la declaración de origen por esta:
+
+```css
+src: url("fonts/Montserrat-Regular.ttf") format("truetype"); /* Carga el archivo regular desde el disco. */
+```
+
+Inspecciona el párrafo en Computed → Rendered Fonts y registra el nombre de la fuente dibujada. Cambia temporalmente la URL a un archivo inexistente y recarga. En Network comprueba el fallo de carga y en Rendered Fonts identifica la fuente de respaldo. Restaura la ruta y repite la comprobación sin conexión. Usa el resultado para explicar por qué el valor declarado de `font-family` puede diferir de la fuente dibujada.
+
 ## Truncamiento y accesibilidad
 text-overflow:ellipsis suele requerir overflow:hidden, white-space:nowrap y un ancho limitado para una sola línea; no lo uses para ocultar instrucciones esenciales. Prefiere envolver el texto. La justificación puede crear espacios incómodos entre palabras; text-align:start es una base legible. Verifica que no se pierda contenido al ampliar al 200% y al aplicar interlineado 1.5, espaciado entre párrafos de 2em, letras de .12em y palabras de .16em (criterio WCAG de espaciado de texto, cuando corresponda).
 

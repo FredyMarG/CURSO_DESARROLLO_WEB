@@ -55,6 +55,14 @@ Rutas, actividades y evidencias propuestas; todavía no implementadas ni verific
 
 El bloque tiene correcciones locales. Los resultados automatizados disponibles y la publicación pendiente se registran en [AUDITORIAS.md](AUDITORIAS.md#css-fund-01-03).
 
+### Verificación inicial del bloque M04–M06 (2026-12-10)
+
+| Módulo | Recursos localizados | Competencia reforzada | Evidencia pendiente |
+| --- | --- | --- | --- |
+| 04 | Presentación, guía, ejercicio y laboratorio 04 | Calcular unidades relativas a partir de la raíz y medir porcentajes respecto al contenedor | Capturar estilos calculados a dos tamaños de pantalla y comprobar contraste |
+| 05 | Presentación, guía, ejercicio histórico de caja y laboratorio 05 | Calcular la caja en ambos modelos y deducir el efecto de un límite de ancho | Entregar tabla de medidas y captura de Box Model desde archivos propios |
+| 06 | Presentación, guía, ejercicio y laboratorio 06 | Identificar la fuente dibujada y diagnosticar el cambio al respaldo | Reproducir carga y fallo con la fuente local y comparar la lectura ampliada |
+
 
 ## Contraste de Fundamentos — 2026-12-04
 

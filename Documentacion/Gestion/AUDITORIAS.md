@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-FUND-04-06
+
+Roles de IA ejecutora, pedagógica y auditora técnica. Se cotejaron guías, presentación y prácticas de los módulos M04–M06.
+
+| Hallazgo | Evidencia y corrección | Estado |
+| --- | --- | --- |
+| CSS-F04 | El laboratorio del módulo y el apunte exigían `box-sizing`, que se enseña en M05. La tarjeta conserva ancho automático y límite relativo. Se preserva la práctica porcentual en un encabezado y se ajusta la reparación del ancho fijo. | Corregido. Reproducción manual pendiente. |
+| CSS-F05 | El simulador pedía `:where()` de M10 e introducía una cuarta columna sin uso. Se reutilizan el selector universal y la tupla de tres valores de M03. La guía añade el paso con `max-width` y resultados esperados. | Dos comprobaciones en Chrome aprobaron el ancho real de 292 px y la prioridad del selector de tipo. |
+| CSS-F06 | El ejemplo `@font-face` requería conseguir un archivo externo. La ampliación indica cómo reutilizar Montserrat Regular del repositorio y observar carga, fallo y sustitución de fuente. | Corrección documental. Reproducción manual pendiente. |
+
+Resultados locales del bloque. Chrome `--css` con 692 comprobaciones superadas y cero errores de navegador o recursos faltantes. Enlaces con 5.685 comprobados y 0 errores. Sintaxis con 249 fuentes JavaScript y 55 JSON sin errores. Academia y contrato de plantilla con 29/29. La prueba de navegador cubre el reflujo a 320, 375, 390, 768, 1024, 1366, 1440 y 1920 px. Falta la evidencia de publicación por SHA y el recorrido humano.
+
 ## CSS-FUND-01-03
 
 Roles de IA ejecutora, pedagógica y auditora técnica. Revisión inicial del 2026-12-10 en `main` local, base `39f406969dedd22219f232e1a985602b91fd76a5`. Los tres módulos disponen de presentación (12, 11 y 12 secciones), apunte, actividad independiente y laboratorio registrado. La inspección no certifica dominio ni aceptación manual.

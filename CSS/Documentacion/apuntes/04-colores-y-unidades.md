@@ -85,11 +85,9 @@ Crea un HTML válido con una hoja externa style.css. Dentro de body añade:
 
 ```css
 .tarjeta {
-  width: 90%; /* Porcentaje del ancho disponible. */
   max-width: 36rem; /* Limita el ancho en pantallas grandes. */
   margin: 1rem auto; /* Centra horizontalmente y separa verticalmente. */
   padding: 1rem; /* Espacio interior basado en la raíz. */
-  box-sizing: border-box; /* Incluye relleno en el ancho. */
   background-color: #fff; /* Fondo claro. */
   color: #1e293b; /* Texto oscuro. */
   font-size: 1rem; /* Respeta el tamaño base del navegador. */
@@ -102,14 +100,14 @@ Crea un HTML válido con una hoja externa style.css. Dentro de body añade:
 }
 ```
 
-Prueba el ancho a 320px y 1024px, amplía el zoom al 200% y cambia el tamaño de fuente predeterminado. Inspecciona width, font-size y padding computados. No fijes la fuente raíz en píxeles solo para simplificar conversiones.
+Prueba el ancho a 320px y 1024px, amplía el zoom al 200% y cambia el tamaño de fuente predeterminado. Inspecciona width, font-size y padding computados. La tarjeta usa el ancho automático del bloque. Para estudiar porcentajes sin sumar relleno al ancho declarado, prueba `width: 50%` en el encabezado y mide el resultado respecto al espacio que tiene dentro de la tarjeta. Conserva el tamaño raíz predeterminado al terminar.
 
 ## Ejercicios y solucionario
 1. Convierte #ff0000 a RGB. Solución: rgb(255 0 0).
 2. Si la raíz mide 20px, calcula 1.25rem. Solución: 25px.
 3. Una caja con font-size: 18px tiene padding: 2em. Solución: 36px en cada lado.
 4. Diferencia rgba con alfa de opacity: la primera afecta al color, la segunda al grupo visual completo.
-5. Corrige una tarjeta que desborda a 320px por width: 600px. Solución: usa width: 90%, max-width: 600px y box-sizing: border-box; comprueba también el contenido.
+5. Corrige una tarjeta que desborda a 320px porque tiene `width: 600px`. Solución: retira el ancho fijo y conserva `max-width: 600px`. Comprueba el ancho calculado y que se lea todo el texto. En M05 estudiarás cómo el relleno y el borde influyen en la medida exterior.
 
 ## Autoevaluación y evidencia
 Explica por qué rem resulta útil para tamaños de texto, cuándo un porcentaje depende de la propiedad y cómo validar contraste. Guarda los archivos del laboratorio y registra los valores computados a dos tamaños de pantalla.

@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS-FUND-04-06
+
+- [x] M04: retirar `box-sizing` de la práctica de unidades y mantener las mediciones de tamaños relativos.
+- [x] M05: limitar el ejercicio a selectores enseñados y completar el procedimiento para medir `max-width`.
+- [x] M06: añadir carga y diagnóstico offline de la fuente del ejemplo del curso.
+- [x] Sincronizar documentación y ejecutar validaciones locales.
+- [ ] Verificar CI y Pages del SHA publicado, más las comprobaciones humanas aplicables.
+
 ## CSS-FUND-01-03
 
 - [x] Registrar autorización de inicio y conservar evidencia humana pendiente de HTML.

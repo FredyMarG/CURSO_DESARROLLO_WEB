@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-10 · CSS M04–M06
+
+Tras publicar M01–M03 en `6745a3bb`, se prepara el bloque M04–M06. Conserva rúbricas, rutas y claves históricas. El recorrido específico de CSS en Chrome completó 692 comprobaciones con cero fallos, errores de navegador o recursos locales faltantes. Incluye reflujo en los ocho anchos del contrato y las comprobaciones del ejercicio M05. Quedan pendientes la evidencia en navegador del SHA de publicación y las comprobaciones manuales.
+
 ## 2026-12-10 · CSS M01–M03
 
 El propietario autoriza comenzar el cierre de CSS y da por cerrados administrativamente Git/GitHub y HTML. Las evidencias humanas de HTML quedan pendientes bajo su acta. Se conserva V1.0.

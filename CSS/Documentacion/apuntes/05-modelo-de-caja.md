@@ -62,7 +62,7 @@ width y height no siempre significan ancho y alto del contenido: dependen de box
 }
 .formulario label {
   display: block; /* Presenta cada etiqueta en su propia línea. */
-  margin-block-start: .75rem; /* Separa grupos de campos. */
+  margin-top: .75rem; /* Añade separación encima de cada etiqueta. */
 }
 .formulario input {
   box-sizing: border-box; /* Evita exceder el ancho por el relleno. */
@@ -93,7 +93,8 @@ No uses width:100% más padding sin comprobar box-sizing. No confundas margin co
 ```
 
 3. Abre DevTools e inspecciona los estilos computados.
-4. Cambia content-box por border-box, mide ambas cajas y explica el efecto de max-width.
+4. Cambia `content-box` por `border-box` y mide ambas cajas. Con `border-box` el borde exterior debe medir 200px y el contenido 164px.
+5. Añade `max-width: 160px` a la misma regla. Predice y comprueba los nuevos anchos de borde y contenido (160px y 124px). Retira el límite y confirma que se recupera la medida anterior.
 
 ## Ejercicios progresivos
 1. Reproduce el ejemplo y explica cada declaración con tus palabras.

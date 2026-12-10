@@ -658,6 +658,20 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         page().querySelector('[data-css-reset]').click();
         check('CSS: restauración del editor ' + route, editor.value === editor.defaultValue);
       }
+      await go('CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html');
+      const boxModel = page().getElementById('bsMode');
+      boxModel.value = 'content-box';
+      boxModel.dispatchEvent(new Event('input'));
+      check('CSS: el simulador suma relleno y bordes en content-box',
+        page().getElementById('demoBox').getBoundingClientRect().width === 292 &&
+        page().getElementById('boxResult').textContent.endsWith('292px'));
+      const firstSelector = page().getElementById('selA');
+      const secondSelector = page().getElementById('selB');
+      firstSelector.value = '0,0,0';
+      secondSelector.value = '0,0,1';
+      secondSelector.dispatchEvent(new Event('change'));
+      check('CSS: un selector de tipo supera al universal',
+        page().getElementById('specWinner').textContent.includes('Selector B (p (0,0,1))'));
       for (const item of registry.activitySequences.css.laboratories.items) {
         await go('CSS/' + item.route);
         check('CSS: laboratorio con navegación y código ' + item.label,
