@@ -387,7 +387,7 @@
 
 
     /* Cabecera estándar de una diapositiva */
-    .slide-header:where(&, & *) { margin-bottom: 22px; }
+    .slide-header:where(&, & *) { margin-bottom: 22px; /* Separa la caja de lo que sigue. */ }
     /* Antetítulo pequeño en mayúsculas con número de diapositiva */
     .slide-kicker:where(&, & *) {
         font-family: var(--font-mono); /* Define la pila tipográfica con fuentes de respaldo (var(--font-mono)). */
@@ -422,7 +422,7 @@
         padding: 20px 0 8px; /* Establece el espacio interior. */
     }
     /* Fila de insignias superiores de la portada */
-    .hero-badges:where(&, & *) { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .hero-badges:where(&, & *) { display: flex; /* Determina el tipo de caja y distribución. */ justify-content: center; /* Distribuye el espacio en el eje de justificación. */ flex-wrap: wrap; /* Controla el salto de línea de elementos flexibles. */ gap: 10px; /* Separa los elementos. */ margin-bottom: 20px; /* Separa la caja de lo que sigue. */ }
     /* Estilo base para insignias de tema */
     .badge:where(&, & *) {
         font-family: var(--font-mono); /* Define la pila tipográfica con fuentes de respaldo (var(--font-mono)). */
@@ -449,7 +449,7 @@
     }
 
     /* Gran título de bienvenida en portada */
-    .hero-title:where(&, & *) { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    .hero-title:where(&, & *) { font-size: clamp(2rem, 4.8vw, 3.2rem); /* Define el tamaño tipográfico. */ font-weight: 800; /* Define el peso tipográfico. */ line-height: 1.15; /* Define la altura de línea. */ margin-bottom: 14px; /* Separa la caja de lo que sigue. */ }
     /* Texto con degradado aplicado únicamente a las letras mediante background-clip */
     .gradient-text:where(&, & *) {
         background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%); /* Aplica el fondo visual del componente (linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%)). */
@@ -488,9 +488,9 @@
         border-color: var(--border-light); /* Define el color del borde. */
     }
     /* Icono grande superior dentro de tarjetas hero */
-    .hero-card-icon:where(&, & *) { font-size: 1.7rem; margin-bottom: 10px; }
+    .hero-card-icon:where(&, & *) { font-size: 1.7rem; /* Define el tamaño tipográfico. */ margin-bottom: 10px; /* Separa la caja de lo que sigue. */ }
     /* Títulos internos de tarjetas */
-    .hero-card :is(h2, h3):where(&, & *), .glass-card h3:where(&, & *) { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .hero-card :is(h2, h3):where(&, & *), .glass-card h3:where(&, & *) { font-size: 1.05rem; /* Define el tamaño tipográfico. */ margin-bottom: 8px; /* Separa la caja de lo que sigue. */ color: #fff; /* Define el color del texto. */ }
     /* Párrafos descriptivos dentro de tarjetas */
     .hero-card p:where(&, & *), .glass-card p:where(&, & *) {
         font-size: 0.92rem; /* Establece el tamaño tipográfico. */
@@ -500,12 +500,12 @@
 
     /* --- Grids y tarjetas de contenido --- */
     /* Cuadrícula adaptable de 2 columnas */
-    .grid-2:where(&, & *) { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .grid-2:where(&, & *) { display: grid; /* Determina el tipo de caja y distribución. */ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Define las pistas de columna. */ gap: 18px; /* Separa los elementos. */ margin-bottom: 18px; /* Separa la caja de lo que sigue. */ }
     /* Cuadrícula adaptable de 3 columnas */
-    .grid-3:where(&, & *) { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-3:where(&, & *) { display: grid; /* Determina el tipo de caja y distribución. */ grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Define las pistas de columna. */ gap: 16px; /* Separa los elementos. */ margin-bottom: 18px; /* Separa la caja de lo que sigue. */ }
 
     /* Lista sin viñetas nativas con separación vertical uniforme */
-    .styled-list:where(&, & *) { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .styled-list:where(&, & *) { list-style: none; /* Configura los marcadores de lista. */ display: flex; /* Determina el tipo de caja y distribución. */ flex-direction: column; /* Define la dirección del eje principal. */ gap: 10px; /* Separa los elementos. */ }
     /* Cada ítem reserva espacio a la izquierda para la viñeta personalizada */
     .styled-list li:where(&, & *) {
         position: relative; /* Conserva el flujo normal y crea referencia para hijos absolutos. */
@@ -588,7 +588,7 @@
 
     /* --- Tablas comparativas --- */
     /* Tabla simple sin bordes dobles */
-    .data-table:where(&, & *) { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    .data-table:where(&, & *) { width: 100%; /* Establece el ancho. */ border-collapse: collapse; /* Controla si los bordes de las celdas se fusionan. */ margin-top: 10px; /* Añade espacio exterior superior. */ font-size: 0.9rem; /* Define el tamaño tipográfico. */ }
     /* Celdas de cabecera y cuerpo */
     .data-table th:where(&, & *), .data-table td:where(&, & *) {
         text-align: left; /* Alinea horizontalmente el contenido en línea (left). */
@@ -652,7 +652,7 @@
         }
     }
     /* Fila de botones para cargar ejemplos predefinidos */
-    .lab-presets:where(&, & *) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .lab-presets:where(&, & *) { display: flex; /* Determina el tipo de caja y distribución. */ flex-wrap: wrap; /* Controla el salto de línea de elementos flexibles. */ gap: 8px; /* Separa los elementos. */ margin-bottom: 14px; /* Separa la caja de lo que sigue. */ }
     /* Botón individual de preset */
     .preset-btn:where(&, & *) {
         background: rgba(255, 255, 255, 0.06); /* Aplica el fondo visual del componente (rgba(255, 255, 255, 0.06)). */
@@ -767,7 +767,7 @@
 
     /* --- Prácticas de la carpeta --- */
     /* Cuadrícula automática para listar archivos y subcarpetas del tema */
-    .files-grid:where(&, & *) { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .files-grid:where(&, & *) { display: grid; /* Determina el tipo de caja y distribución. */ grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Define las pistas de columna. */ gap: 12px; /* Separa los elementos. */ margin-top: 12px; /* Añade espacio exterior superior. */ }
     /* Tarjeta clicable hacia cada archivo de práctica */
     .file-card:where(&, & *) {
         background: rgba(14, 21, 38, 0.85); /* Aplica el fondo visual del componente (rgba(14, 21, 38, 0.85)). */
@@ -793,7 +793,7 @@
         color: #fff; /* Define el color del texto. */
     }
     /* Ruta relativa en fuente monoespaciada */
-    .file-path:where(&, & *) { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); word-break: break-all; }
+    .file-path:where(&, & *) { font-family: var(--font-mono); /* Selecciona las familias tipográficas. */ font-size: 0.72rem; /* Define el tamaño tipográfico. */ color: var(--text-muted); /* Define el color del texto. */ word-break: break-all; /* Controla los puntos de ruptura de palabras. */ }
 
     /* --- Controles inferiores --- */
     /* Cápsula flotante centrada abajo para avanzar y retroceder diapositivas */
@@ -885,7 +885,7 @@
         background: var(--bg-card-hover); /* Define el fondo. */
     }
     /* Etiqueta "SLIDE N" dentro de cada tarjeta del índice */
-    .overview-num:where(&, & *) { font-family: var(--font-mono); font-size: 0.75rem; color: var(--primary); margin-bottom: 6px; display: block; }
+    .overview-num:where(&, & *) { font-family: var(--font-mono); /* Selecciona las familias tipográficas. */ font-size: 0.75rem; /* Define el tamaño tipográfico. */ color: var(--primary); /* Define el color del texto. */ margin-bottom: 6px; /* Separa la caja de lo que sigue. */ display: block; /* Determina el tipo de caja y distribución. */ }
 
     /* Ajustes responsivos para pantallas móviles y tablets pequeñas */
     @media (max-width: 780px) {
@@ -943,11 +943,11 @@
         color: #fff; /* Define el color del texto. */
     }
     /* Variante verde neón para consejos prácticos */
-    .callout-tip:where(&, & *) { border-left: 4px solid var(--emerald); background: rgba(0, 255, 136, 0.09); box-shadow: 0 0 16px rgba(0, 255, 136, 0.14); }
+    .callout-tip:where(&, & *) { border-left: 4px solid var(--emerald); /* Configura el borde izquierdo. */ background: rgba(0, 255, 136, 0.09); /* Configura el fondo. */ box-shadow: 0 0 16px rgba(0, 255, 136, 0.14); /* Configura las sombras de caja. */ }
     /* Variante rojo neón para advertencias y errores */
-    .callout-warn:where(&, & *) { border-left: 4px solid var(--rose); background: rgba(255, 51, 88, 0.09); box-shadow: 0 0 16px rgba(255, 51, 88, 0.14); }
+    .callout-warn:where(&, & *) { border-left: 4px solid var(--rose); /* Configura el borde izquierdo. */ background: rgba(255, 51, 88, 0.09); /* Configura el fondo. */ box-shadow: 0 0 16px rgba(255, 51, 88, 0.14); /* Configura las sombras de caja. */ }
     /* Variante púrpura neón para analogías del mundo real */
-    .callout-analogy:where(&, & *) { border-left: 4px solid var(--indigo); background: rgba(168, 85, 247, 0.1); box-shadow: 0 0 16px rgba(168, 85, 247, 0.14); }
+    .callout-analogy:where(&, & *) { border-left: 4px solid var(--indigo); /* Configura el borde izquierdo. */ background: rgba(168, 85, 247, 0.1); /* Configura el fondo. */ box-shadow: 0 0 16px rgba(168, 85, 247, 0.14); /* Configura las sombras de caja. */ }
 
     /* --- Tablas Comparativas --- */
     /* Tabla estilizada con bordes redondeados y fondo oscuro */
@@ -977,7 +977,7 @@
         letter-spacing: 0.04em;
     }
     /* Elimina la línea inferior de la última fila */
-    .compare-table tr:last-child td:where(&, & *) { border-bottom: none; }
+    .compare-table tr:last-child td:where(&, & *) { border-bottom: none; /* Configura el borde inferior. */ }
     /* Estilo de código en línea dentro de tablas comparativas */
     .compare-table code:where(&, & *) {
         font-family: var(--font-mono); /* Define la pila tipográfica con fuentes de respaldo (var(--font-mono)). */
@@ -1032,7 +1032,7 @@
         font-size: 0.82rem;
     }
     /* Personaliza el color del deslizador range */
-    .sim-control input[type="range"]:where(&, & *) { padding: 0; accent-color: var(--primary); cursor: pointer; }
+    .sim-control input[type="range"]:where(&, & *) { padding: 0; /* Configura el relleno. */ accent-color: var(--primary); /* Define el acento de los controles nativos. */ cursor: pointer; /* Define el cursor. */ }
     /* Contenedor derecho del escenario visual + código CSS generado */
     .sim-stage-wrap:where(&, & *) {
         display: flex; /* Activa la distribución flexible de los hijos directos. */
@@ -1120,7 +1120,7 @@
         padding: 18px;
     }
     /* Enunciado de la pregunta */
-    .quiz-q-title:where(&, & *) { font-weight: 700; font-size: 1rem; margin-bottom: 12px; color: #fff; }
+    .quiz-q-title:where(&, & *) { font-weight: 700; /* Define el peso tipográfico. */ font-size: 1rem; /* Define el tamaño tipográfico. */ margin-bottom: 12px; /* Separa la caja de lo que sigue. */ color: #fff; /* Define el color del texto. */ }
     /* Cuadrícula responsiva para las opciones de respuesta */
     .quiz-options:where(&, & *) {
         display: grid; /* Activa la cuadrícula para los hijos directos. */
@@ -1741,7 +1741,7 @@
                 gap:12px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
                 margin:14px 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             }
-            @media (max-width:740px){ .diff-grid:where(&, & *) { grid-template-columns:1fr; } }
+            @media (max-width:740px){ .diff-grid:where(&, & *) { grid-template-columns:1fr; /* Define las pistas de columna. */ } }
             /* Estilos para .diff-box */
             .diff-box:where(&, & *) {
                 border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
@@ -2089,7 +2089,7 @@
                 gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
                 margin-top:16px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             }
-            @media (max-width:840px){ .grid:where(&, & *) { grid-template-columns:1fr; } }
+            @media (max-width:840px){ .grid:where(&, & *) { grid-template-columns:1fr; /* Define las pistas de columna. */ } }
             /* Estilos para .card */
             .card:where(&, & *) {
                 background:var(--card); /* Aplica la superficie de tarjeta de la paleta para separar esta unidad del fondo ambiental. */
@@ -4022,11 +4022,11 @@
 
 
     /* Paletas de color por módulo (idénticas a la variedad visual de Junior Level) */
-    body[data-theme="cyan"]:where(&, & *) { --polish-accent: #00f0ff; --polish-accent-2: #38bdf8; --polish-top-glow: #083344; --polish-glow: rgba(0, 240, 255, 0.28); --polish-bg-tint: rgba(0, 240, 255, 0.13); }
-    body[data-theme="purple"]:where(&, & *) { --polish-accent: #a855f7; --polish-accent-2: #c084fc; --polish-top-glow: #3b0764; --polish-glow: rgba(168, 85, 247, 0.28); --polish-bg-tint: rgba(168, 85, 247, 0.15); }
-    body[data-theme="emerald"]:where(&, & *) { --polish-accent: #10b981; --polish-accent-2: #00ff88; --polish-top-glow: #064e3b; --polish-glow: rgba(0, 255, 136, 0.26); --polish-bg-tint: rgba(16, 185, 129, 0.14); }
-    body[data-theme="amber"]:where(&, & *) { --polish-accent: #f59e0b; --polish-accent-2: #fbbf24; --polish-top-glow: #451a03; --polish-glow: rgba(251, 191, 36, 0.26); --polish-bg-tint: rgba(245, 158, 11, 0.14); }
-    body[data-theme="rose"]:where(&, & *) { --polish-accent: #f43f5e; --polish-accent-2: #fb7185; --polish-top-glow: #4c0519; --polish-glow: rgba(255, 51, 88, 0.26); --polish-bg-tint: rgba(244, 63, 94, 0.14); }
+    body[data-theme="cyan"]:where(&, & *) { --polish-accent: #00f0ff; /* Define el token de acento principal. */ --polish-accent-2: #38bdf8; /* Define el token de acento secundario. */ --polish-top-glow: #083344; /* Define el token de halo superior. */ --polish-glow: rgba(0, 240, 255, 0.28); /* Define el token de halo de acento. */ --polish-bg-tint: rgba(0, 240, 255, 0.13); /* Define el token de tinte del fondo. */ }
+    body[data-theme="purple"]:where(&, & *) { --polish-accent: #a855f7; /* Define el token de acento principal. */ --polish-accent-2: #c084fc; /* Define el token de acento secundario. */ --polish-top-glow: #3b0764; /* Define el token de halo superior. */ --polish-glow: rgba(168, 85, 247, 0.28); /* Define el token de halo de acento. */ --polish-bg-tint: rgba(168, 85, 247, 0.15); /* Define el token de tinte del fondo. */ }
+    body[data-theme="emerald"]:where(&, & *) { --polish-accent: #10b981; /* Define el token de acento principal. */ --polish-accent-2: #00ff88; /* Define el token de acento secundario. */ --polish-top-glow: #064e3b; /* Define el token de halo superior. */ --polish-glow: rgba(0, 255, 136, 0.26); /* Define el token de halo de acento. */ --polish-bg-tint: rgba(16, 185, 129, 0.14); /* Define el token de tinte del fondo. */ }
+    body[data-theme="amber"]:where(&, & *) { --polish-accent: #f59e0b; /* Define el token de acento principal. */ --polish-accent-2: #fbbf24; /* Define el token de acento secundario. */ --polish-top-glow: #451a03; /* Define el token de halo superior. */ --polish-glow: rgba(251, 191, 36, 0.26); /* Define el token de halo de acento. */ --polish-bg-tint: rgba(245, 158, 11, 0.14); /* Define el token de tinte del fondo. */ }
+    body[data-theme="rose"]:where(&, & *) { --polish-accent: #f43f5e; /* Define el token de acento principal. */ --polish-accent-2: #fb7185; /* Define el token de acento secundario. */ --polish-top-glow: #4c0519; /* Define el token de halo superior. */ --polish-glow: rgba(255, 51, 88, 0.26); /* Define el token de halo de acento. */ --polish-bg-tint: rgba(244, 63, 94, 0.14); /* Define el token de tinte del fondo. */ }
 
     /* Fondo con textura radial vibrante + cuadrícula sutil */
     body.jr-unified:where(&, & *) { /* Regla de estilo para body.jr-unified */
@@ -4353,7 +4353,7 @@
         resize: vertical; /* Propiedad CSS: resize */
     }
 
-    .challenge-editor:focus:where(&, & *) { outline: 2px solid var(--polish-accent); }
+    .challenge-editor:focus:where(&, & *) { outline: 2px solid var(--polish-accent); /* Configura el contorno exterior sin ocupar espacio. */ }
 
     .challenge-actions:where(&, & *) {
         display: flex; /* Activa la distribución flexible de los hijos directos. */
@@ -4514,20 +4514,20 @@
         margin: 14px 0 8px;
         line-height: 1.3; /* Controla el interlineado para facilitar la lectura (1.3). */
     }
-    .jr-md-body h1:where(&, & *) { font-size: 1.25rem; color: var(--polish-accent, #38bdf8); margin-top: 0; }
-    .jr-md-body h2:where(&, & *) { font-size: 1.08rem; color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding-bottom: 4px; }
+    .jr-md-body h1:where(&, & *) { font-size: 1.25rem; /* Define el tamaño tipográfico. */ color: var(--polish-accent, #38bdf8); /* Define el color del texto. */ margin-top: 0; /* Añade espacio exterior superior. */ }
+    .jr-md-body h2:where(&, & *) { font-size: 1.08rem; /* Define el tamaño tipográfico. */ color: #38bdf8; /* Define el color del texto. */ border-bottom: 1px solid rgba(56, 189, 248, 0.2); /* Configura el borde inferior. */ padding-bottom: 4px; /* Añade relleno inferior. */ }
     .jr-md-body h3:where(&, & *) {
         font-size: 0.96rem; /* Establece el tamaño tipográfico. */
         color: #34d399; /* Define el color del texto. */
     }
-    .jr-md-body p:where(&, & *) { color: #cbd5e1; line-height: 1.6; margin-bottom: 10px; font-size: 0.92rem; }
+    .jr-md-body p:where(&, & *) { color: #cbd5e1; /* Define el color del texto. */ line-height: 1.6; /* Define la altura de línea. */ margin-bottom: 10px; /* Separa la caja de lo que sigue. */ font-size: 0.92rem; /* Define el tamaño tipográfico. */ }
     .jr-md-body ul:where(&, & *), .jr-md-body ol:where(&, & *) {
         margin: 6px 0 12px 20px; /* Establece el espacio exterior. */
         color: #cbd5e1; /* Define el color del texto. */
         font-size: 0.9rem; /* Establece el tamaño tipográfico. */
         line-height: 1.55; /* Define la altura de línea. */
     }
-    .jr-md-body li:where(&, & *) { margin-bottom: 4px; }
+    .jr-md-body li:where(&, & *) { margin-bottom: 4px; /* Separa la caja de lo que sigue. */ }
     .jr-md-body code:where(&, & *) {
         font-family: "Fira Code", monospace; /* Define la pila tipográfica con fuentes de respaldo ("Fira Code", monospace). */
         background: rgba(15, 23, 42, 0.9);
@@ -4559,7 +4559,7 @@
         color: #fde68a;
         font-size: 0.88rem; /* Establece el tamaño tipográfico (0.88rem). */
     }
-    .jr-md-body table:where(&, & *) { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.86rem; }
+    .jr-md-body table:where(&, & *) { width: 100%; /* Establece el ancho. */ border-collapse: collapse; /* Controla si los bordes de las celdas se fusionan. */ margin: 10px 0 14px; /* Configura los márgenes. */ font-size: 0.86rem; /* Define el tamaño tipográfico. */ }
     .jr-md-body th:where(&, & *), .jr-md-body td:where(&, & *) {
         border: 1px solid rgba(148, 163, 184, 0.22); /* Define ancho, estilo y color del borde. */
         padding: 7px 9px; /* Establece el espacio interior. */
@@ -5103,14 +5103,14 @@
 /* Lector de documentación */
 :where([data-academy-view~="documentation-template"]) {
     /* Personaliza únicamente --primary según el color del nivel (ej. #38bdf8, #f59e0b, #10b981) */
-            :root:where(&, & *) { --bg: #070a13; --card: rgba(16, 24, 42, 0.85); --border: rgba(255, 255, 255, 0.1); --primary: #38bdf8; --cyan: #10b981; --text: #f1f5f9; --muted: #94a3b8; --sans: "Outfit", system-ui, sans-serif; --mono: "Fira Code", monospace; }
+            :root:where(&, & *) { --bg: #070a13; /* Define el token de fondo. */ --card: rgba(16, 24, 42, 0.85); /* Define el token de superficie de tarjeta. */ --border: rgba(255, 255, 255, 0.1); /* Define el token de borde. */ --primary: #38bdf8; /* Define el token de acento principal. */ --cyan: #10b981; /* Define el token de acento complementario. */ --text: #f1f5f9; /* Define el token de texto. */ --muted: #94a3b8; /* Define el token de texto secundario. */ --sans: "Outfit", system-ui, sans-serif; /* Define el token de tipografía general. */ --mono: "Fira Code", monospace; /* Define el token de tipografía monoespaciada. */ }
             *:where(&, & *) {
                 box-sizing: border-box; /* Determina cómo se contabilizan relleno y borde en las dimensiones. */
                 margin: 0; /* Establece el espacio exterior. */
                 padding: 0; /* Establece el espacio interior. */
             }
-            body:where(&, & *) { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-            .topbar:where(&, & *) { position: sticky; top: 0; z-index: 40; background: rgba(7, 10, 19, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+            body:where(&, & *) { background: var(--bg); /* Configura el fondo. */ color: var(--text); /* Define el color del texto. */ font-family: var(--sans); /* Selecciona las familias tipográficas. */ min-height: 100vh; /* Establece la altura mínima. */ display: flex; /* Determina el tipo de caja y distribución. */ flex-direction: column; /* Define la dirección del eje principal. */ overflow-x: hidden; /* Controla el desbordamiento horizontal. */ }
+            .topbar:where(&, & *) { position: sticky; /* Determina el esquema de posicionamiento. */ top: 0; /* Define el desplazamiento superior. */ z-index: 40; /* Define el nivel de apilamiento. */ background: rgba(7, 10, 19, 0.92); /* Configura el fondo. */ backdrop-filter: blur(14px); /* Filtra el contenido situado detrás de la caja. */ border-bottom: 1px solid var(--border); /* Configura el borde inferior. */ padding: 12px 24px; /* Configura el relleno. */ display: flex; /* Determina el tipo de caja y distribución. */ align-items: center; /* Alinea los elementos en el eje de alineación. */ justify-content: space-between; /* Distribuye el espacio en el eje de justificación. */ gap: 14px; /* Separa los elementos. */ flex-wrap: wrap; /* Controla el salto de línea de elementos flexibles. */ }
             .brand:where(&, & *) {
                 display: flex; /* Activa la distribución flexible de los hijos directos. */
                 align-items: center; /* Alinea los elementos en el eje transversal de Flexbox o de bloque de Grid. */
@@ -5133,7 +5133,7 @@
                 font-weight: 700; /* Define el peso tipográfico. */
                 font-size: 1.05rem; /* Establece el tamaño tipográfico. */
             }
-            .btn:where(&, & *) { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 14px; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+            .btn:where(&, & *) { background: rgba(255, 255, 255, 0.06); /* Configura el fondo. */ color: var(--text); /* Define el color del texto. */ border: 1px solid var(--border); /* Configura el borde. */ border-radius: 10px; /* Redondea las esquinas. */ padding: 7px 14px; /* Configura el relleno. */ font-family: var(--sans); /* Selecciona las familias tipográficas. */ font-size: 0.85rem; /* Define el tamaño tipográfico. */ font-weight: 600; /* Define el peso tipográfico. */ text-decoration: none; /* Configura la decoración del texto. */ cursor: pointer; /* Define el cursor. */ }
             .btn:hover:where(&, & *) {
                 border-color: var(--primary); /* Define el color del borde. */
             }
@@ -5147,8 +5147,8 @@
                 padding: 22px; /* Establece el espacio interior. */
                 flex: 1; /* Configura crecimiento, contracción y base flexible. */
             }
-            .sidebar:where(&, & *), .toc:where(&, & *) { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; height: fit-content; position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
-            .search-box:where(&, & *) { width: 100%; background: #060913; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-family: var(--sans); font-size: 0.88rem; margin-bottom: 12px; outline: none; }
+            .sidebar:where(&, & *), .toc:where(&, & *) { background: var(--card); /* Configura el fondo. */ border: 1px solid var(--border); /* Configura el borde. */ border-radius: 16px; /* Redondea las esquinas. */ padding: 16px; /* Configura el relleno. */ height: fit-content; /* Establece la altura. */ position: sticky; /* Determina el esquema de posicionamiento. */ top: 80px; /* Define el desplazamiento superior. */ max-height: calc(100vh - 100px); /* Limita la altura máxima. */ overflow-y: auto; /* Controla el desbordamiento vertical. */ }
+            .search-box:where(&, & *) { width: 100%; /* Establece el ancho. */ background: #060913; /* Configura el fondo. */ color: var(--text); /* Define el color del texto. */ border: 1px solid var(--border); /* Configura el borde. */ border-radius: 10px; /* Redondea las esquinas. */ padding: 9px 12px; /* Configura el relleno. */ font-family: var(--sans); /* Selecciona las familias tipográficas. */ font-size: 0.88rem; /* Define el tamaño tipográfico. */ margin-bottom: 12px; /* Separa la caja de lo que sigue. */ outline: none; /* Configura el contorno exterior sin ocupar espacio. */ }
             .search-box:focus:where(&, & *) {
                 border-color: var(--primary); /* Define el color del borde. */
             }
@@ -5186,17 +5186,17 @@
                 color: var(--muted); /* Define el color del texto. */
                 font-family: var(--mono); /* Selecciona la familia tipográfica. */
             }
-            .toc-title:where(&, & *) { font-size: 0.78rem; font-family: var(--mono); color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+            .toc-title:where(&, & *) { font-size: 0.78rem; /* Define el tamaño tipográfico. */ font-family: var(--mono); /* Selecciona las familias tipográficas. */ color: var(--primary); /* Define el color del texto. */ text-transform: uppercase; /* Controla la presentación de mayúsculas y minúsculas. */ letter-spacing: 0.06em; /* Ajusta la separación entre caracteres. */ margin-bottom: 10px; /* Separa la caja de lo que sigue. */ }
             .toc-list:where(&, & *) {
                 display: flex; /* Activa la distribución flexible de los hijos directos. */
                 flex-direction: column; /* Define la dirección del eje principal. */
                 gap: 6px; /* Separa los elementos del contenedor. */
             }
-            .toc-link:where(&, & *) { color: var(--muted); text-decoration: none; font-size: 0.82rem; line-height: 1.35; }
+            .toc-link:where(&, & *) { color: var(--muted); /* Define el color del texto. */ text-decoration: none; /* Configura la decoración del texto. */ font-size: 0.82rem; /* Define el tamaño tipográfico. */ line-height: 1.35; /* Define la altura de línea. */ }
             .toc-link:hover:where(&, & *) {
                 color: var(--primary); /* Define el color del texto. */
             }
-            .toc-link.lvl-3:where(&, & *) { padding-left: 14px; font-size: 0.78rem; }
+            .toc-link.lvl-3:where(&, & *) { padding-left: 14px; /* Añade relleno izquierdo. */ font-size: 0.78rem; /* Define el tamaño tipográfico. */ }
             .reader:where(&, & *) {
                 background: var(--card); /* Define el fondo. */
                 border: 1px solid var(--border); /* Define ancho, estilo y color del borde. */
@@ -5204,7 +5204,7 @@
                 padding: 28px 34px; /* Establece el espacio interior. */
                 min-width: 0; /* Establece el ancho mínimo. */
             }
-            .reader-head:where(&, & *) { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+            .reader-head:where(&, & *) { display: flex; /* Determina el tipo de caja y distribución. */ justify-content: space-between; /* Distribuye el espacio en el eje de justificación. */ align-items: center; /* Alinea los elementos en el eje de alineación. */ flex-wrap: wrap; /* Controla el salto de línea de elementos flexibles. */ gap: 12px; /* Separa los elementos. */ padding-bottom: 16px; /* Añade relleno inferior. */ margin-bottom: 22px; /* Separa la caja de lo que sigue. */ border-bottom: 1px solid var(--border); /* Configura el borde inferior. */ }
             .reader-head h1:where(&, & *) {
                 font-size: 1.7rem; /* Establece el tamaño tipográfico. */
                 font-weight: 800; /* Define el peso tipográfico. */
@@ -5215,10 +5215,10 @@
                 color: #cbd5e1; /* Define el color del texto. */
                 font-size: 0.98rem; /* Establece el tamaño tipográfico. */
             }
-            .md-body h1:where(&, & *), .md-body h2:where(&, & *), .md-body h3:where(&, & *) { color: #fff; margin: 1.4em 0 0.6em; line-height: 1.3; scroll-margin-top: 84px; }
-            .md-body h2:where(&, & *) { font-size: 1.38rem; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-            .md-body p:where(&, & *) { margin-bottom: 0.95em; }
-            .md-body ul:where(&, & *), .md-body ol:where(&, & *) { padding-left: 22px; margin-bottom: 1em; }
+            .md-body h1:where(&, & *), .md-body h2:where(&, & *), .md-body h3:where(&, & *) { color: #fff; /* Define el color del texto. */ margin: 1.4em 0 0.6em; /* Configura los márgenes. */ line-height: 1.3; /* Define la altura de línea. */ scroll-margin-top: 84px; /* Reserva margen superior al desplazar la caja a la vista. */ }
+            .md-body h2:where(&, & *) { font-size: 1.38rem; /* Define el tamaño tipográfico. */ color: var(--primary); /* Define el color del texto. */ border-bottom: 1px solid var(--border); /* Configura el borde inferior. */ padding-bottom: 6px; /* Añade relleno inferior. */ }
+            .md-body p:where(&, & *) { margin-bottom: 0.95em; /* Separa la caja de lo que sigue. */ }
+            .md-body ul:where(&, & *), .md-body ol:where(&, & *) { padding-left: 22px; /* Añade relleno izquierdo. */ margin-bottom: 1em; /* Separa la caja de lo que sigue. */ }
             .md-body code:where(&, & *) {
                 font-family: var(--mono); /* Selecciona la familia tipográfica. */
                 font-size: 0.84em; /* Establece el tamaño tipográfico. */
@@ -5248,15 +5248,15 @@
                 background: var(--primary); /* Define el fondo. */
                 color: #070a13; /* Define el color del texto. */
             }
-            .md-body pre:where(&, & *) { background: #050811; border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; }
+            .md-body pre:where(&, & *) { background: #050811; /* Configura el fondo. */ border: 1px solid var(--border); /* Configura el borde. */ border-radius: 12px; /* Redondea las esquinas. */ padding: 16px; /* Configura el relleno. */ overflow-x: auto; /* Controla el desbordamiento horizontal. */ }
             .md-body pre code:where(&, & *) {
                 background: none; /* Define el fondo. */
                 color: #34d399; /* Define el color del texto. */
                 padding: 0; /* Establece el espacio interior. */
                 font-size: 0.85rem; /* Establece el tamaño tipográfico. */
             }
-            .md-body blockquote:where(&, & *) { border-left: 4px solid var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); padding: 10px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; }
-            .md-body table:where(&, & *) { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; overflow-x: auto; display: block; }
+            .md-body blockquote:where(&, & *) { border-left: 4px solid var(--primary); /* Configura el borde izquierdo. */ background: color-mix(in srgb, var(--primary) 10%, transparent); /* Configura el fondo. */ padding: 10px 16px; /* Configura el relleno. */ border-radius: 0 10px 10px 0; /* Redondea las esquinas. */ margin: 12px 0; /* Configura los márgenes. */ }
+            .md-body table:where(&, & *) { width: 100%; /* Establece el ancho. */ border-collapse: collapse; /* Controla si los bordes de las celdas se fusionan. */ margin: 14px 0; /* Configura los márgenes. */ font-size: 0.9rem; /* Define el tamaño tipográfico. */ overflow-x: auto; /* Controla el desbordamiento horizontal. */ display: block; /* Determina el tipo de caja y distribución. */ }
             .md-body th:where(&, & *), .md-body td:where(&, & *) {
                 border: 1px solid var(--border); /* Define ancho, estilo y color del borde. */
                 padding: 9px 12px; /* Establece el espacio interior. */
@@ -5267,10 +5267,10 @@
                 color: var(--primary); /* Define el color del texto. */
                 font-weight: 700; /* Define el peso tipográfico. */
             }
-            .md-body hr:where(&, & *) { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
-            .md-body .mermaid:where(&, & *) { background: #050811; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
-            @media (max-width: 1120px) { .layout:where(&, & *) { grid-template-columns: 260px 1fr; } .toc:where(&, & *) { display: none; } }
-            @media (max-width: 820px) { .layout:where(&, & *) { grid-template-columns: 1fr; padding: 14px; } .sidebar:where(&, & *) { position: static; max-height: none; min-width: 0; } .reader:where(&, & *) { padding: 18px 16px; } }
+            .md-body hr:where(&, & *) { border: none; /* Configura el borde. */ border-top: 1px solid var(--border); /* Configura el borde superior. */ margin: 20px 0; /* Configura los márgenes. */ }
+            .md-body .mermaid:where(&, & *) { background: #050811; /* Configura el fondo. */ border: 1px solid var(--border); /* Configura el borde. */ border-radius: 12px; /* Redondea las esquinas. */ padding: 16px; /* Configura el relleno. */ margin: 14px 0; /* Configura los márgenes. */ overflow-x: auto; /* Controla el desbordamiento horizontal. */ text-align: center; /* Alinea el contenido en línea. */ }
+            @media (max-width: 1120px) { .layout:where(&, & *) { grid-template-columns: 260px 1fr; /* Define las pistas de columna. */ } .toc:where(&, & *) { display: none; /* Determina el tipo de caja y distribución. */ } }
+            @media (max-width: 820px) { .layout:where(&, & *) { grid-template-columns: 1fr; /* Define las pistas de columna. */ padding: 14px; /* Configura el relleno. */ } .sidebar:where(&, & *) { position: static; /* Determina el esquema de posicionamiento. */ max-height: none; /* Limita la altura máxima. */ min-width: 0; /* Establece el ancho mínimo. */ } .reader:where(&, & *) { padding: 18px 16px; /* Configura el relleno. */ } }
 }
 
 /* academy-panel */
@@ -6435,7 +6435,7 @@
                 gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
                 margin-top:18px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             }
-            @media (max-width:880px){ .grid:where(&, & *) { grid-template-columns:1fr; } }
+            @media (max-width:880px){ .grid:where(&, & *) { grid-template-columns:1fr; /* Define las pistas de columna. */ } }
             /* Estilos para .card */
             .card:where(&, & *) {
                 background:var(--card); /* Aplica la superficie de tarjeta de la paleta para separar esta unidad del fondo ambiental. */
@@ -10431,7 +10431,7 @@
                 gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             }
             /* Apila a una sola columna en pantallas menores a 860px */
-            @media (max-width:860px){ .grid:where(&, & *) { grid-template-columns:1fr; } }
+            @media (max-width:860px){ .grid:where(&, & *) { grid-template-columns:1fr; /* Define las pistas de columna. */ } }
             /* Tarjeta translúcida con efecto cristal */
             .card:where(&, & *) {
                 background:var(--card); /* Aplica la superficie de tarjeta de la paleta para separar esta unidad del fondo ambiental. */
@@ -12733,12 +12733,12 @@ html:root:root body.jr-unified:is([data-tech], [data-git-module]) :is(.jr-doc-sl
 }
 
 /* Referencias de diseño para tecnologías futuras (no implica creación de cursos ni carpetas todavía). */
-:is([data-tech="ts"], html:has(body[data-tech="ts"])) { --tech-accent: #3178c6; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(49, 120, 198, 0.16); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-:is([data-tech="react"], html:has(body[data-tech="react"])) { --tech-accent: #06b6d4; --tech-accent-2: #22d3ee; --tech-accent-soft: rgba(6, 182, 212, 0.15); --tech-accent-border: rgba(34, 211, 238, 0.45); --tech-on-accent: #070a13; }
-:is([data-tech="angular"], html:has(body[data-tech="angular"])) { --tech-accent: #dd0031; --tech-accent-2: #fb7185; --tech-accent-soft: rgba(221, 0, 49, 0.16); --tech-accent-border: rgba(251, 113, 133, 0.45); --tech-on-accent: #ffffff; }
-:is([data-tech="mongodb"], html:has(body[data-tech="mongodb"])) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
-:is([data-tech="postgresql"], html:has(body[data-tech="postgresql"])) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-:is([data-tech="docker"], html:has(body[data-tech="docker"])) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
+:is([data-tech="ts"], html:has(body[data-tech="ts"])) { --tech-accent: #3178c6; /* Define el token de acento tecnológico. */ --tech-accent-2: #60a5fa; /* Define el token de acento tecnológico secundario. */ --tech-accent-soft: rgba(49, 120, 198, 0.16); /* Define el token de fondo suave del acento. */ --tech-accent-border: rgba(96, 165, 250, 0.45); /* Define el token de borde del acento. */ --tech-on-accent: #ffffff; /* Define el token de texto sobre el acento. */ }
+:is([data-tech="react"], html:has(body[data-tech="react"])) { --tech-accent: #06b6d4; /* Define el token de acento tecnológico. */ --tech-accent-2: #22d3ee; /* Define el token de acento tecnológico secundario. */ --tech-accent-soft: rgba(6, 182, 212, 0.15); /* Define el token de fondo suave del acento. */ --tech-accent-border: rgba(34, 211, 238, 0.45); /* Define el token de borde del acento. */ --tech-on-accent: #070a13; /* Define el token de texto sobre el acento. */ }
+:is([data-tech="angular"], html:has(body[data-tech="angular"])) { --tech-accent: #dd0031; /* Define el token de acento tecnológico. */ --tech-accent-2: #fb7185; /* Define el token de acento tecnológico secundario. */ --tech-accent-soft: rgba(221, 0, 49, 0.16); /* Define el token de fondo suave del acento. */ --tech-accent-border: rgba(251, 113, 133, 0.45); /* Define el token de borde del acento. */ --tech-on-accent: #ffffff; /* Define el token de texto sobre el acento. */ }
+:is([data-tech="mongodb"], html:has(body[data-tech="mongodb"])) { --tech-accent: #10b981; /* Define el token de acento tecnológico. */ --tech-accent-2: #34d399; /* Define el token de acento tecnológico secundario. */ --tech-accent-soft: rgba(16, 185, 129, 0.15); /* Define el token de fondo suave del acento. */ --tech-accent-border: rgba(52, 211, 153, 0.45); /* Define el token de borde del acento. */ --tech-on-accent: #070a13; /* Define el token de texto sobre el acento. */ }
+:is([data-tech="postgresql"], html:has(body[data-tech="postgresql"])) { --tech-accent: #336791; /* Define el token de acento tecnológico. */ --tech-accent-2: #60a5fa; /* Define el token de acento tecnológico secundario. */ --tech-accent-soft: rgba(51, 103, 145, 0.18); /* Define el token de fondo suave del acento. */ --tech-accent-border: rgba(96, 165, 250, 0.45); /* Define el token de borde del acento. */ --tech-on-accent: #ffffff; /* Define el token de texto sobre el acento. */ }
+:is([data-tech="docker"], html:has(body[data-tech="docker"])) { --tech-accent: #2496ed; /* Define el token de acento tecnológico. */ --tech-accent-2: #38bdf8; /* Define el token de acento tecnológico secundario. */ --tech-accent-soft: rgba(36, 150, 237, 0.16); /* Define el token de fondo suave del acento. */ --tech-accent-border: rgba(56, 189, 248, 0.45); /* Define el token de borde del acento. */ --tech-on-accent: #070a13; /* Define el token de texto sobre el acento. */ }
 
 /* Desplazamiento universal: una sola configuración para todas las vistas. */
 :root {
@@ -12859,14 +12859,14 @@ html:root:root body.jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Define las pistas de columnas de la cuadrícula. */
     gap: 1rem; /* Separa los elementos del contenedor. */
 }
-[data-tech="js"] .academy-js-simulator .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-block: .75rem; }
-[data-tech="js"] .academy-js-simulator label { display: block; margin-bottom: .25rem; }
-[data-tech="js"] .academy-js-simulator :is(input, select, button) { max-width: 100%; font: inherit; color: inherit; background: var(--tech-accent-soft, #252525); border: 1px solid var(--tech-accent-border, #8b7526); border-radius: .5rem; padding: .5rem .75rem; }
+[data-tech="js"] .academy-js-simulator .controls { display: flex; /* Determina el tipo de caja y distribución. */ flex-wrap: wrap; /* Controla el salto de línea de elementos flexibles. */ align-items: end; /* Alinea los elementos en el eje de alineación. */ gap: .75rem; /* Separa los elementos. */ margin-block: .75rem; /* Define los márgenes en el eje de bloque. */ }
+[data-tech="js"] .academy-js-simulator label { display: block; /* Determina el tipo de caja y distribución. */ margin-bottom: .25rem; /* Separa la caja de lo que sigue. */ }
+[data-tech="js"] .academy-js-simulator :is(input, select, button) { max-width: 100%; /* Limita el ancho máximo. */ font: inherit; /* Configura la tipografía mediante la propiedad abreviada. */ color: inherit; /* Define el color del texto. */ background: var(--tech-accent-soft, #252525); /* Configura el fondo. */ border: 1px solid var(--tech-accent-border, #8b7526); /* Configura el borde. */ border-radius: .5rem; /* Redondea las esquinas. */ padding: .5rem .75rem; /* Configura el relleno. */ }
 [data-tech="js"] .academy-js-simulator button {
     cursor: pointer; /* Define el cursor del puntero. */
 }
-[data-tech="js"] .academy-js-simulator :is(pre, .output, .console-log) { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; border: 1px solid var(--tech-accent-border, #8b7526); border-radius: .5rem; }
-[data-tech="js"] .academy-js-simulator .console-panel { margin-top: 1rem; }
+[data-tech="js"] .academy-js-simulator :is(pre, .output, .console-log) { white-space: pre-wrap; /* Controla espacios y saltos de línea. */ overflow-wrap: anywhere; /* Permite ajustar cadenas largas según el valor indicado. */ padding: .75rem; /* Configura el relleno. */ border: 1px solid var(--tech-accent-border, #8b7526); /* Configura el borde. */ border-radius: .5rem; /* Redondea las esquinas. */ }
+[data-tech="js"] .academy-js-simulator .console-panel { margin-top: 1rem; /* Añade espacio exterior superior. */ }
 
 /* Notas y aclaraciones de prácticas: componente compartido, no un tema local. */
 html:root:root body .academy-practice .academy-card-panel details {
@@ -14575,7 +14575,7 @@ body[data-tech="js"] .academy-js-module-content .gradient-text {background: line
 body[data-tech="js"] .academy-js-module-content .mini-card-icon {font-size: 2rem;
     
     margin-bottom: 0.75rem; /* Añade separación exterior inferior (0.75rem). */}
-body[data-tech="js"] .academy-js-module-content .card-badge-header {margin-bottom: 1rem;}
+body[data-tech="js"] .academy-js-module-content .card-badge-header { margin-bottom: 1rem; /* Separa la caja de lo que sigue. */ }
 body[data-tech="js"] .academy-js-module-content .highlight-callout {background: rgba(99, 102, 241, 0.08);
     
     border-left: 3px solid var(--tech-accent); /* Dibuja la línea de borde izquierda (3px solid var(--tech-accent)). */
@@ -14762,9 +14762,9 @@ body[data-tech="js"] .academy-js-module-content .comparison-card {flex: 1;
 body[data-tech="js"] .academy-js-module-content .comparison-card:hover {
     transform: translateY(-3px); /* Aplica la transformación geométrica indicada. */
 }
-body[data-tech="js"] .academy-js-module-content .card-constructor {border-top: 3px solid var(--tech-accent);}
-body[data-tech="js"] .academy-js-module-content .card-instance {border-top: 3px solid var(--emerald);}
-body[data-tech="js"] .academy-js-module-content .comp-badge {margin-bottom: 0.75rem;}
+body[data-tech="js"] .academy-js-module-content .card-constructor { border-top: 3px solid var(--tech-accent); /* Configura el borde superior. */ }
+body[data-tech="js"] .academy-js-module-content .card-instance { border-top: 3px solid var(--emerald); /* Configura el borde superior. */ }
+body[data-tech="js"] .academy-js-module-content .comp-badge { margin-bottom: 0.75rem; /* Separa la caja de lo que sigue. */ }
 body[data-tech="js"] .academy-js-module-content .comparison-card h3 {font-family: var(--font-mono);
     
     font-size: 1.35rem; /* Establece el tamaño tipográfico (1.35rem). */
@@ -14965,7 +14965,7 @@ body[data-tech="js"] .academy-js-module-content .sim-prop-btn.active {background
     color: #c7d2fe; /* Establece el color del texto manteniendo contraste legible (#c7d2fe). */
     
     box-shadow: 0 0 10px var(--primary-glow); /* Proyecta sombra decorativa alrededor de la caja (0 0 10px var(--primary-glow)). */}
-body[data-tech="js"] .academy-js-module-content .btn-run-chain {margin-left: auto;}
+body[data-tech="js"] .academy-js-module-content .btn-run-chain { margin-left: auto; /* Define el margen izquierdo. */ }
 body[data-tech="js"] .academy-js-module-content .silent-error-comparison-grid {display: grid;
     
     grid-template-columns: 1fr 1fr; /* Define las pistas de columnas de la cuadrícula (1fr 1fr). */
@@ -14987,8 +14987,8 @@ body[data-tech="js"] .academy-js-module-content .error-mode-card {background: #0
     justify-content: space-between; /* Distribuye el espacio libre entre ítems en el eje principal (space-between). */
     
     transition: all var(--transition-smooth); /* Interpola suavemente los cambios de estado (all var(--transition-smooth)). */}
-body[data-tech="js"] .academy-js-module-content .card-sloppy {border-top: 4px solid var(--amber);}
-body[data-tech="js"] .academy-js-module-content .card-strict {border-top: 4px solid var(--emerald);}
+body[data-tech="js"] .academy-js-module-content .card-sloppy { border-top: 4px solid var(--amber); /* Configura el borde superior. */ }
+body[data-tech="js"] .academy-js-module-content .card-strict { border-top: 4px solid var(--emerald); /* Configura el borde superior. */ }
 body[data-tech="js"] .academy-js-module-content .mode-header {display: flex;
     
     align-items: center; /* Alinea los ítems en el eje cruzado (center). */
@@ -15124,7 +15124,7 @@ body[data-tech="js"] .academy-js-module-content .char-detail-view {display: none
 body[data-tech="js"] .academy-js-module-content .char-detail-view.active {
     display: block; /* Determina el modelo de distribución o la visibilidad. */
 }
-body[data-tech="js"] .academy-js-module-content .char-view-header {margin-bottom: 1.25rem;}
+body[data-tech="js"] .academy-js-module-content .char-view-header { margin-bottom: 1.25rem; /* Separa la caja de lo que sigue. */ }
 body[data-tech="js"] .academy-js-module-content .char-view-header h3 {font-size: 1.4rem;
     
     color: #fff; /* Establece el color del texto manteniendo contraste legible (#fff). */
@@ -15176,8 +15176,8 @@ body[data-tech="js"] .academy-js-module-content .practice-card {background: rgba
     flex-direction: column;
     
     justify-content: space-between; /* Distribuye el espacio libre entre ítems en el eje principal (space-between). */}
-body[data-tech="js"] .academy-js-module-content .practice-card.good {border-top: 3px solid var(--emerald);}
-body[data-tech="js"] .academy-js-module-content .practice-card.bad {border-top: 3px solid var(--rose);}
+body[data-tech="js"] .academy-js-module-content .practice-card.good { border-top: 3px solid var(--emerald); /* Configura el borde superior. */ }
+body[data-tech="js"] .academy-js-module-content .practice-card.bad { border-top: 3px solid var(--rose); /* Configura el borde superior. */ }
 body[data-tech="js"] .academy-js-module-content .status-pill {font-size: 0.7rem;
     
     font-weight: 700; /* Define el peso o grosor del trazo tipográfico (700). */
@@ -15545,8 +15545,8 @@ body[data-tech="js"] .academy-js-module-content .exercise-card {background: rgba
     flex-direction: column;
     
     text-align: left; /* Alinea horizontalmente el contenido en línea (left). */}
-body[data-tech="js"] .academy-js-module-content .ex-header {margin-bottom: 1rem;}
-body[data-tech="js"] .academy-js-module-content .ex-level {margin-bottom: 0.5rem;}
+body[data-tech="js"] .academy-js-module-content .ex-header { margin-bottom: 1rem; /* Separa la caja de lo que sigue. */ }
+body[data-tech="js"] .academy-js-module-content .ex-level { margin-bottom: 0.5rem; /* Separa la caja de lo que sigue. */ }
 body[data-tech="js"] .academy-js-module-content .ex-header h3 {font-size: 1.2rem;
     
     color: #fff; /* Establece el color del texto manteniendo contraste legible (#fff). */}
@@ -15727,7 +15727,7 @@ body[data-tech="js"] .academy-js-module-content .ws-arrow-flow {transform: rotat
 body[data-tech="js"] .academy-js-module-content :is(canvas, img, video, svg) {
     max-width: 100%; /* Limita el ancho máximo. */
 }
-body[data-tech="js"] .academy-js-module-content #canvasLab { height: auto; touch-action: none; border: 1px solid var(--tech-accent-border); }
+body[data-tech="js"] .academy-js-module-content #canvasLab { height: auto; /* Establece la altura. */ touch-action: none; /* Controla los gestos táctiles gestionados por el navegador. */ border: 1px solid var(--tech-accent-border); /* Configura el borde. */ }
 body[data-tech="js"] .academy-js-module-content .canvas-toolbar {
     display: flex; /* Activa la distribución flexible de los hijos directos. */
     flex-wrap: wrap; /* Controla si los elementos flexibles pueden pasar a otra línea. */
@@ -15741,8 +15741,8 @@ body[data-tech="js"] .academy-js-module-content :is(.code-preview, .console-pane
 body[data-tech="js"] .academy-js-module-content :is(input, select, textarea, button) {
     max-width: 100%; /* Limita el ancho máximo. */
 }
-body[data-tech="js"] .academy-js-module-content :is(.toast-notification) { position: fixed; z-index: 30; right: 1rem; bottom: 5rem; max-width: calc(100% - 2rem); padding: .75rem 1rem; border: 1px solid var(--tech-accent-border); border-radius: .75rem; background: #111827; visibility: hidden; }
-body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.active,.visible) { visibility: visible; }
+body[data-tech="js"] .academy-js-module-content :is(.toast-notification) { position: fixed; /* Determina el esquema de posicionamiento. */ z-index: 30; /* Define el nivel de apilamiento. */ right: 1rem; /* Define el desplazamiento derecho. */ bottom: 5rem; /* Define el desplazamiento inferior. */ max-width: calc(100% - 2rem); /* Limita el ancho máximo. */ padding: .75rem 1rem; /* Configura el relleno. */ border: 1px solid var(--tech-accent-border); /* Configura el borde. */ border-radius: .75rem; /* Redondea las esquinas. */ background: #111827; /* Configura el fondo. */ visibility: hidden; /* Controla la visibilidad sin retirar la caja del flujo. */ }
+body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.active,.visible) { visibility: visible; /* Controla la visibilidad sin retirar la caja del flujo. */ }
 
 /* Las actividades JS históricas consumen el HUD universal sin remaquetar su aplicación. */
 :where([data-academy-view~="ejercicio-template"]) {
@@ -16095,7 +16095,7 @@ html:root body .academy-nav-symbol {
 html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-practice-menu a,.topbar .git-flex-row a.btn):has(> .academy-nav-symbol) {
     display:inline-flex; align-items:center; gap:.4em; /* Alinea el texto y el icono. */
 }
-@media(forced-colors:active) { html:root body .academy-nav-symbol { background-color:LinkText; forced-color-adjust:none; } }
+@media(forced-colors:active) { html:root body .academy-nav-symbol { background-color:LinkText; /* Define el color de fondo. */ forced-color-adjust:none; /* Controla la adaptación automática a colores forzados. */ } }
 
 /* Diseño de tarjetas-enlace exclusivamente para la lista de ejemplos conservados en "Prácticas originales". */
 :where(.glass-card) > ul:has(> li > a[href^="../../Fundamentos/"]) {
@@ -16585,8 +16585,8 @@ html:root:root body [data-project-demo="buscador-de-peliculas"] .skeleton-card {
 
 
 @keyframes cineShimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from { background-position: 200% 0; /* Sitúa la imagen de fondo. */ }
+  to { background-position: -200% 0; /* Sitúa la imagen de fondo. */ }
 }
 
 
@@ -16711,13 +16711,13 @@ html:root:root body [data-project-demo="finanzas-app"] .punto-color {
 }
 
 
-html:root:root body [data-project-demo="finanzas-app"] .punto-ingresos { background-color: var(--esmeralda); }
+html:root:root body [data-project-demo="finanzas-app"] .punto-ingresos { background-color: var(--esmeralda); /* Define el color de fondo. */ }
 
 
-html:root:root body [data-project-demo="finanzas-app"] .punto-gastos { background-color: var(--rosa); }
+html:root:root body [data-project-demo="finanzas-app"] .punto-gastos { background-color: var(--rosa); /* Define el color de fondo. */ }
 
 
-html:root:root body [data-project-demo="finanzas-app"] .punto-ahorro { background-color: var(--amarillo); }
+html:root:root body [data-project-demo="finanzas-app"] .punto-ahorro { background-color: var(--amarillo); /* Define el color de fondo. */ }
 
 /* Formulario de registro en cuadrícula */
 html:root:root body [data-project-demo="finanzas-app"] #form-transaccion {
@@ -16846,10 +16846,10 @@ html:root:root body [data-project-demo="finanzas-app"] #lista li {
 }
 
 /* Borde izquierdo semántico para ingresos y gastos */
-html:root:root body [data-project-demo="finanzas-app"] #lista li.item-ingreso { border-left: 4px solid var(--esmeralda); }
+html:root:root body [data-project-demo="finanzas-app"] #lista li.item-ingreso { border-left: 4px solid var(--esmeralda); /* Configura el borde izquierdo. */ }
 
 
-html:root:root body [data-project-demo="finanzas-app"] #lista li.item-gasto { border-left: 4px solid var(--rosa); }
+html:root:root body [data-project-demo="finanzas-app"] #lista li.item-gasto { border-left: 4px solid var(--rosa); /* Configura el borde izquierdo. */ }
 
 
 html:root:root body [data-project-demo="finanzas-app"] .item-info {
@@ -18064,8 +18064,8 @@ main[data-css-project="chatbox"] {
     .chat-contacts {
         width: 100%; /* Establece el ancho. */
     }
-    .contacts-list { flex-direction: row; overflow-x: auto; }
-    .contact-item { flex-shrink: 0; }
+    .contacts-list { flex-direction: row; /* Define la dirección del eje principal. */ overflow-x: auto; /* Controla el desbordamiento horizontal. */ }
+    .contact-item { flex-shrink: 0; /* Define el factor de contracción flexible. */ }
 }
 
 /* Contenedor principal de la ventana de chat */
@@ -18740,9 +18740,9 @@ main[data-css-project="admin-dashboard"] {
 }
 
 
-.dash-side { padding: 18px; align-self: start; }
+.dash-side { padding: 18px; /* Configura el relleno. */ align-self: start; /* Ajusta la alineación individual. */ }
 
-.dash-brand { font-size: 1.1rem; font-weight: 800; color: #38bdf8; margin-bottom: 14px; }
+.dash-brand { font-size: 1.1rem; /* Define el tamaño tipográfico. */ font-weight: 800; /* Define el peso tipográfico. */ color: #38bdf8; /* Define el color del texto. */ margin-bottom: 14px; /* Separa la caja de lo que sigue. */ }
 
 .dash-side nav {
     display: flex; /* Activa la distribución flexible de los hijos directos. */
@@ -18764,7 +18764,7 @@ main[data-css-project="admin-dashboard"] {
     color: #38bdf8; /* Define el color del texto. */
 }
 
-.dash-side a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.dash-side a:focus-visible { outline: 2px solid #38bdf8; /* Configura el contorno exterior sin ocupar espacio. */ outline-offset: 2px; /* Separa el contorno de la caja. */ }
 
 
 .dash-main {
@@ -18836,16 +18836,16 @@ main[data-css-project="admin-dashboard"] {
     padding: 18px 20px; /* Establece el espacio interior. */
 }
 
-.dash-panel h2 { font-size: 1.05rem; margin-bottom: 12px; }
+.dash-panel h2 { font-size: 1.05rem; /* Define el tamaño tipográfico. */ margin-bottom: 12px; /* Separa la caja de lo que sigue. */ }
 
 
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; /* Controla el desbordamiento horizontal. */ }
 
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table { width: 100%; /* Establece el ancho. */ border-collapse: collapse; /* Controla si los bordes de las celdas se fusionan. */ font-size: 0.9rem; /* Define el tamaño tipográfico. */ }
 
-th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; }
+th, td { padding: 10px 12px; /* Configura el relleno. */ border-bottom: 1px solid rgba(148, 163, 184, 0.16); /* Configura el borde inferior. */ text-align: left; /* Alinea el contenido en línea. */ }
 
-th { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }
+th { color: #94a3b8; /* Define el color del texto. */ font-size: 0.8rem; /* Define el tamaño tipográfico. */ text-transform: uppercase; /* Controla la presentación de mayúsculas y minúsculas. */ }
 
 
 .tag {
@@ -18949,7 +18949,7 @@ main[data-css-project="design-system-studio"] {
 }
 
 
-.ds-hero h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 6px; }
+.ds-hero h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); /* Define el tamaño tipográfico. */ margin-bottom: 6px; /* Separa la caja de lo que sigue. */ }
 
 .ds-hero p {
     color: var(--ds-muted); /* Define el color del texto. */
@@ -18964,7 +18964,7 @@ main[data-css-project="design-system-studio"] {
 }
 
 
-.ds-section h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--ds-primary); }
+.ds-section h2 { font-size: 1.05rem; /* Define el tamaño tipográfico. */ margin-bottom: 14px; /* Separa la caja de lo que sigue. */ color: var(--ds-primary); /* Define el color del texto. */ }
 
 
 .token-grid {
@@ -19021,7 +19021,7 @@ main[data-css-project="design-system-studio"] {
 }
 
 
-.ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ds-btn:focus-visible { outline: 2px solid #fff; /* Configura el contorno exterior sin ocupar espacio. */ outline-offset: 3px; /* Separa el contorno de la caja. */ }
 
 .ds-btn:hover:not(:disabled) {
     transform: translateY(-1px); /* Aplica la transformación geométrica indicada. */
@@ -19092,7 +19092,7 @@ main[data-css-project="design-system-studio"] {
     gap: 10px; /* Separa los elementos del contenedor. */
 }
 
-.ds-alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; border-left: 4px solid; background: rgba(2, 6, 23, 0.6); }
+.ds-alert { padding: 12px 14px; /* Configura el relleno. */ border-radius: 10px; /* Redondea las esquinas. */ font-size: 0.9rem; /* Define el tamaño tipográfico. */ border-left: 4px solid; /* Configura el borde izquierdo. */ background: rgba(2, 6, 23, 0.6); /* Configura el fondo. */ }
 
 .ds-alert--info {
     border-color: var(--ds-primary); /* Define el color del borde. */
@@ -19107,11 +19107,11 @@ main[data-css-project="design-system-studio"] {
 }
 
 
-.ds-table-wrap { overflow-x: auto; }
+.ds-table-wrap { overflow-x: auto; /* Controla el desbordamiento horizontal. */ }
 
-.ds-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ds-table { width: 100%; /* Establece el ancho. */ border-collapse: collapse; /* Controla si los bordes de las celdas se fusionan. */ font-size: 0.9rem; /* Define el tamaño tipográfico. */ }
 
-.ds-table th, .ds-table td { padding: 10px 12px; border-bottom: 1px solid var(--ds-border); text-align: left; }
+.ds-table th, .ds-table td { padding: 10px 12px; /* Configura el relleno. */ border-bottom: 1px solid var(--ds-border); /* Configura el borde inferior. */ text-align: left; /* Alinea el contenido en línea. */ }
 
 .ds-table th {
     color: var(--ds-primary); /* Define el color del texto. */
@@ -19189,9 +19189,9 @@ main[data-css-project="magazine-editorial"] {
     font-family: system-ui, sans-serif; /* Selecciona la familia tipográfica. */
 }
 
-.mag-header a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.mag-header a { color: #38bdf8; /* Define el color del texto. */ text-decoration: none; /* Configura la decoración del texto. */ font-weight: 600; /* Define el peso tipográfico. */ font-size: 0.92rem; /* Define el tamaño tipográfico. */ }
 
-.mag-header a:hover { text-decoration: underline; }
+.mag-header a:hover { text-decoration: underline; /* Configura la decoración del texto. */ }
 
 
 .mag-main {
@@ -19220,7 +19220,7 @@ main[data-css-project="magazine-editorial"] {
     margin: 8px 0 12px; /* Establece el espacio exterior. */
 }
 
-.lead { font-size: 1.08rem; color: #e2e8f0; margin-bottom: 10px; }
+.lead { font-size: 1.08rem; /* Define el tamaño tipográfico. */ color: #e2e8f0; /* Define el color del texto. */ margin-bottom: 10px; /* Separa la caja de lo que sigue. */ }
 
 .mag-feature p {
     color: #cbd5e1; /* Define el color del texto. */
@@ -19234,7 +19234,7 @@ main[data-css-project="magazine-editorial"] {
   border-radius: 10px;
 }
 
-.mag-quote blockquote { font-style: italic; font-size: 1.02rem; color: #f8fafc; margin-bottom: 8px; }
+.mag-quote blockquote { font-style: italic; /* Define el estilo tipográfico. */ font-size: 1.02rem; /* Define el tamaño tipográfico. */ color: #f8fafc; /* Define el color del texto. */ margin-bottom: 8px; /* Separa la caja de lo que sigue. */ }
 
 .mag-quote cite {
     font-family: system-ui, sans-serif; /* Selecciona la familia tipográfica. */
@@ -19440,9 +19440,9 @@ main[data-css-project="web-page-animations"] {
     left: -100px; /* Define el desplazamiento izquierdo de posicionamiento. */
 }
 
-.orb-2 { width: 420px; height: 420px; background: var(--violet); bottom: -120px; right: -100px; animation-delay: -4s; }
+.orb-2 { width: 420px; /* Establece el ancho. */ height: 420px; /* Establece la altura. */ background: var(--violet); /* Configura el fondo. */ bottom: -120px; /* Define el desplazamiento inferior. */ right: -100px; /* Define el desplazamiento derecho. */ animation-delay: -4s; /* Define el retraso o avance inicial de la animación. */ }
 
-.orb-3 { width: 260px; height: 260px; background: var(--emerald); top: 45%; left: 55%; opacity: 0.16; animation-delay: -7s; }
+.orb-3 { width: 260px; /* Establece el ancho. */ height: 260px; /* Establece la altura. */ background: var(--emerald); /* Configura el fondo. */ top: 45%; /* Define el desplazamiento superior. */ left: 55%; /* Define el desplazamiento izquierdo. */ opacity: 0.16; /* Define la opacidad. */ animation-delay: -7s; /* Define el retraso o avance inicial de la animación. */ }
 
 
 /* Cabecera con efecto vidrio */
@@ -19866,7 +19866,7 @@ main[data-css-project="web-page-animations"] {
 }
 
 
-.p-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+.p-card h3 { margin-bottom: 8px; /* Separa la caja de lo que sigue. */ font-size: 1.2rem; /* Define el tamaño tipográfico. */ }
 
 .p-card p {
     color: var(--muted); /* Define el color del texto. */
@@ -19947,7 +19947,7 @@ main[data-css-project="web-page-animations"] {
 }
 
 
-.field--full { grid-column: 1 / -1; }
+.field--full { grid-column: 1 / -1; /* Define la colocación entre líneas de columna. */ }
 
 
 .field label { /* Regla para .field label */
@@ -20779,7 +20779,7 @@ main[data-css-project="holy-grail"] {
     }
 }
 @keyframes css-demo-web-page-animations-shimmerText {
-    to { background-position: 250% center; }
+    to { background-position: 250% center; /* Sitúa la imagen de fondo. */ }
 }
 @keyframes css-demo-web-page-animations-marqueeLoop {
     from {
@@ -20823,7 +20823,7 @@ main[data-css-project="holy-grail"] {
     }
 }
 @keyframes css-demo-web-page-animations-borderFlow {
-    to { background-position: 0 0, 250% center; }
+    to { background-position: 0 0, 250% center; /* Sitúa la imagen de fondo. */ }
 }
 
 /* Estados iniciales y disposición de los simuladores CSS. Los valores dinámicos siguen bajo control de sus scripts. */
@@ -20864,7 +20864,7 @@ main[data-css-exercise="box-model-y-especificidad-css"] {
 /* Simulador Intermedio/01. Reto Flexbox y Grid: los estilos se limitan a esta práctica. */
 main[data-css-exercise="reto-flexbox-y-grid"] {
 /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .stage { min-height:210px; background:#04070f; border:1px dashed rgba(56,189,248,.4); border-radius:14px; padding:14px; }
+        .stage { min-height:210px; /* Establece la altura mínima. */ background:#04070f; /* Configura el fondo. */ border:1px dashed rgba(56,189,248,.4); /* Configura el borde. */ border-radius:14px; /* Redondea las esquinas. */ padding:14px; /* Configura el relleno. */ }
         /* Estilos para .box */
         .box {
             background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(249,115,22,.22)); /* Define el fondo. */
@@ -20875,7 +20875,7 @@ main[data-css-exercise="reto-flexbox-y-grid"] {
             text-align:center; /* Alinea el contenido en línea. */
         }
         /* Estilos para .fb */
-        .fb { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.9rem; display:none; }
+        .fb { margin-top:10px; /* Añade espacio exterior superior. */ padding:10px 12px; /* Configura el relleno. */ border-radius:10px; /* Redondea las esquinas. */ font-size:.9rem; /* Define el tamaño tipográfico. */ display:none; /* Determina el tipo de caja y distribución. */ }
         /* Estilos para .fb.ok */
         .fb.ok {
             display:block; /* Determina el modelo de distribución o la visibilidad. */
@@ -20963,18 +20963,18 @@ main[data-css-exercise="responsive-media-y-clamp"] {
 /* Simulador Avanzado/06. Variables CSS y Modo Oscuro: los estilos se limitan a esta práctica. */
 main[data-css-exercise="variables-css-y-modo-oscuro"] {
 /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .theme-preview { --pv-bg:#f8fafc; --pv-text:#0f172a; --pv-accent:#0284c7; background:var(--pv-bg); color:var(--pv-text); border-radius:14px; padding:22px; margin-top:14px; transition:all .25s ease; }
+        .theme-preview { --pv-bg:#f8fafc; /* Define el token de fondo de la vista previa. */ --pv-text:#0f172a; /* Define el token de texto de la vista previa. */ --pv-accent:#0284c7; /* Define el token de acento de la vista previa. */ background:var(--pv-bg); /* Configura el fondo. */ color:var(--pv-text); /* Define el color del texto. */ border-radius:14px; /* Redondea las esquinas. */ padding:22px; /* Configura el relleno. */ margin-top:14px; /* Añade espacio exterior superior. */ transition:all .25s ease; /* Configura la transición. */ }
         /* Estilos para .theme-preview[data-theme="dark"] */
-        .theme-preview[data-theme="dark"] { --pv-bg:#0f172a; --pv-text:#f8fafc; }
+        .theme-preview[data-theme="dark"] { --pv-bg:#0f172a; /* Define el token de fondo de la vista previa. */ --pv-text:#f8fafc; /* Define el token de texto de la vista previa. */ }
         /* Estilos para .pv-btn */
-        .pv-btn { background:var(--pv-accent); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-weight:700; margin-top:10px; cursor:pointer; }
+        .pv-btn { background:var(--pv-accent); /* Configura el fondo. */ color:#fff; /* Define el color del texto. */ border:none; /* Configura el borde. */ border-radius:10px; /* Redondea las esquinas. */ padding:9px 16px; /* Configura el relleno. */ font-weight:700; /* Define el peso tipográfico. */ margin-top:10px; /* Añade espacio exterior superior. */ cursor:pointer; /* Define el cursor. */ }
 }
 
 
 /* Simulador Avanzado/07. Transiciones y Keyframes: los estilos se limitan a esta práctica. */
 main[data-css-exercise="transiciones-y-keyframes"] {
 /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .track { height:120px; background:#04070f; border-radius:14px; border:1px solid rgba(56,189,248,.26); display:flex; align-items:center; padding:18px; margin-top:14px; }
+        .track { height:120px; /* Establece la altura. */ background:#04070f; /* Configura el fondo. */ border-radius:14px; /* Redondea las esquinas. */ border:1px solid rgba(56,189,248,.26); /* Configura el borde. */ display:flex; /* Determina el tipo de caja y distribución. */ align-items:center; /* Alinea los elementos en el eje de alineación. */ padding:18px; /* Configura el relleno. */ margin-top:14px; /* Añade espacio exterior superior. */ }
         /* Estilos para .ball */
         .ball {
             width:64px; /* Establece el ancho. */
@@ -20993,7 +20993,7 @@ main[data-css-exercise="transiciones-y-keyframes"] {
 /* Simulador Avanzado/09. Container Queries y Selector Has: los estilos se limitan a esta práctica. */
 main[data-css-exercise="container-queries-y-selector-has"] {
 /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .controls { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
+        .controls { display:flex; /* Determina el tipo de caja y distribución. */ flex-wrap:wrap; /* Controla el salto de línea de elementos flexibles. */ align-items:center; /* Alinea los elementos en el eje de alineación. */ gap:14px; /* Separa los elementos. */ margin-bottom:16px; /* Separa la caja de lo que sigue. */ }
         /* Etiqueta de control deslizante */
         .controls label {
             font-size:.9rem; /* Establece el tamaño tipográfico. */
@@ -21003,7 +21003,7 @@ main[data-css-exercise="container-queries-y-selector-has"] {
             gap:8px; /* Separa los elementos del contenedor. */
         }
         /* Color de acento del control deslizante */
-        input[type="range"] { accent-color:#38bdf8; }
+        input[type="range"] { accent-color:#38bdf8; /* Define el acento de los controles nativos. */ }
 
         /* Contenedor padre con container-type para activar consultas @container */
         .demo-container {
@@ -21044,9 +21044,9 @@ main[data-css-exercise="container-queries-y-selector-has"] {
         }
 
         /* Bloque visual de miniatura con degradado HTML5 -> CSS3 */
-        .thumb { height: 110px; border-radius: 10px; background: linear-gradient(135deg, #f97316, #38bdf8); display:grid; place-items:center; font-weight:800; color:#070a13; }
+        .thumb { height: 110px; /* Establece la altura. */ border-radius: 10px; /* Redondea las esquinas. */ background: linear-gradient(135deg, #f97316, #38bdf8); /* Configura el fondo. */ display:grid; /* Determina el tipo de caja y distribución. */ place-items:center; /* Configura la alineación de elementos en ambos ejes. */ font-weight:800; /* Define el peso tipográfico. */ color:#070a13; /* Define el color del texto. */ }
         /* Píldora interactiva para marcar el checkbox interno */
-        .fav-label { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); cursor:pointer; font-size:.84rem; font-weight:600; }
+        .fav-label { display:inline-flex; /* Determina el tipo de caja y distribución. */ align-items:center; /* Alinea los elementos en el eje de alineación. */ gap:8px; /* Separa los elementos. */ margin-top:10px; /* Añade espacio exterior superior. */ padding:6px 12px; /* Configura el relleno. */ border-radius:999px; /* Redondea las esquinas. */ background:rgba(255,255,255,.07); /* Configura el fondo. */ cursor:pointer; /* Define el cursor. */ font-size:.84rem; /* Define el tamaño tipográfico. */ font-weight:600; /* Define el peso tipográfico. */ }
 }
 
 @keyframes css-exercise-slideBounce {
@@ -21363,7 +21363,7 @@ html:root:root body .academy-p-16 {
 }
 
 /* Contenedor de demostraciones JS: conserva el ancho disponible y la navegación exterior. */
-.academy-js-demo { width: 100%; min-width: 0; max-width: 1220px; margin-inline: auto; }
+.academy-js-demo { width: 100%; /* Establece el ancho. */ min-width: 0; /* Establece el ancho mínimo. */ max-width: 1220px; /* Limita el ancho máximo. */ margin-inline: auto; /* Define los márgenes en el eje en línea. */ }
 
 /* Escenario educativo: Drag & Drop File Reader. Los selectores no alcanzan la cabecera ni el HUD. */
 html:root:root body [data-js-demo="drag-file"] {
@@ -25065,20 +25065,20 @@ html:root:root body [data-js-demo="texture"] {
 }
 
 /* Nuevas texturas SVG 4..8 añadidas manteniendo la estructura .texturaN */
-.textura4 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura4.svg"); }
-.textura4::after { content: "Hexagonal"; }
+.textura4 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura4.svg"); /* Selecciona la imagen de fondo. */ }
+.textura4::after { content: "Hexagonal"; /* Define el contenido generado. */ }
 
-.textura5 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura5.svg"); }
-.textura5::after { content: "Carbono"; }
+.textura5 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura5.svg"); /* Selecciona la imagen de fondo. */ }
+.textura5::after { content: "Carbono"; /* Define el contenido generado. */ }
 
-.textura6 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura6.svg"); }
-.textura6::after { content: "Ondas"; }
+.textura6 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura6.svg"); /* Selecciona la imagen de fondo. */ }
+.textura6::after { content: "Ondas"; /* Define el contenido generado. */ }
 
-.textura7 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura7.svg"); }
-.textura7::after { content: "Circuito"; }
+.textura7 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura7.svg"); /* Selecciona la imagen de fondo. */ }
+.textura7::after { content: "Circuito"; /* Define el contenido generado. */ }
 
-.textura8 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura8.svg"); }
-.textura8::after { content: "Mármol"; }
+.textura8 { background-image: url("../../JAVASCRIPT/Ejercicios/Avanzado/Texturizador/img/textura8.svg"); /* Selecciona la imagen de fondo. */ }
+.textura8::after { content: "Mármol"; /* Define el contenido generado. */ }
 
 /* --- 5. ZONA RECEPTORA / LIENZO DE DESTINO (.zona) --- */
 /* Contenedor donde el usuario suelta la textura para previsualizarla a gran escala */
@@ -27356,7 +27356,7 @@ code { /* Regla para code */
     font-size: 0.95rem; /* Tamaño de fuente */
 }
 
-[data-js-http-demo="ajax-htdocs"] #user-form input:focus { outline: 2px solid var(--blue); border-color: transparent; }
+[data-js-http-demo="ajax-htdocs"] #user-form input:focus { outline: 2px solid var(--blue); /* Configura el contorno exterior sin ocupar espacio. */ border-color: transparent; /* Define el color del borde. */ }
 
 [data-js-http-demo="ajax-htdocs"] #submit-button { /* Regla para #submit-button */
     margin-top: 0.4rem; /* Margen superior */
@@ -27393,7 +27393,7 @@ code { /* Regla para code */
     color: var(--muted); /* Color del texto */
 }
 
-[data-js-http-demo="ajax-htdocs"] .status-indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+[data-js-http-demo="ajax-htdocs"] .status-indicator { width: 10px; /* Establece el ancho. */ height: 10px; /* Establece la altura. */ border-radius: 50%; /* Redondea las esquinas. */ background: var(--muted); /* Configura el fondo. */ flex-shrink: 0; /* Define el factor de contracción flexible. */ }
 
 [data-js-http-demo="ajax-htdocs"] .status-loading {
     border-color: rgba(251, 191, 36, 0.4); /* Define el color del borde. */
@@ -27458,7 +27458,7 @@ code { /* Regla para code */
     box-shadow: var(--shadow); /* Sombra proyectada alrededor de la caja */
 }
 
-[data-js-http-demo="ajax-htdocs"] .explanation-heading h2 { font-size: 1.4rem; color: #f8fafc; margin-bottom: 1.1rem; }
+[data-js-http-demo="ajax-htdocs"] .explanation-heading h2 { font-size: 1.4rem; /* Define el tamaño tipográfico. */ color: #f8fafc; /* Define el color del texto. */ margin-bottom: 1.1rem; /* Separa la caja de lo que sigue. */ }
 
 [data-js-http-demo="ajax-htdocs"] .steps { /* Regla para .steps */
     display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
@@ -27489,7 +27489,7 @@ code { /* Regla para code */
     flex-shrink: 0; /* Configura la propiedad flex-shrink */
 }
 
-[data-js-http-demo="ajax-htdocs"] .step h3 { font-size: 1rem; color: #f8fafc; margin-bottom: 0.3rem; }
+[data-js-http-demo="ajax-htdocs"] .step h3 { font-size: 1rem; /* Define el tamaño tipográfico. */ color: #f8fafc; /* Define el color del texto. */ margin-bottom: 0.3rem; /* Separa la caja de lo que sigue. */ }
 
 [data-js-http-demo="ajax-htdocs"] .step p {
     font-size: 0.88rem; /* Establece el tamaño tipográfico. */
@@ -28971,7 +28971,7 @@ code { /* Regla para code */
     font-size: 0.95rem; /* Tamaño de fuente */
 }
 
-[data-js-http-demo="axios-fetch"] #user-form input:focus { outline: 2px solid #c084fc; border-color: transparent; }
+[data-js-http-demo="axios-fetch"] #user-form input:focus { outline: 2px solid #c084fc; /* Configura el contorno exterior sin ocupar espacio. */ border-color: transparent; /* Define el color del borde. */ }
 
 [data-js-http-demo="axios-fetch"] #submit-button { /* Regla para #submit-button */
     margin-top: 0.4rem; /* Margen superior */
@@ -29008,7 +29008,7 @@ code { /* Regla para code */
     color: var(--muted); /* Color del texto */
 }
 
-[data-js-http-demo="axios-fetch"] .status-indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+[data-js-http-demo="axios-fetch"] .status-indicator { width: 10px; /* Establece el ancho. */ height: 10px; /* Establece la altura. */ border-radius: 50%; /* Redondea las esquinas. */ background: var(--muted); /* Configura el fondo. */ flex-shrink: 0; /* Define el factor de contracción flexible. */ }
 
 [data-js-http-demo="axios-fetch"] .status-loading {
     border-color: rgba(251, 191, 36, 0.4); /* Define el color del borde. */
@@ -29075,7 +29075,7 @@ code { /* Regla para code */
 }
 
 [data-js-http-demo="axios-fetch"] .explanation-heading h2,
-[data-js-http-demo="axios-fetch"] .comparison h2 { font-size: 1.4rem; color: #f8fafc; margin-bottom: 1.1rem; }
+[data-js-http-demo="axios-fetch"] .comparison h2 { font-size: 1.4rem; /* Define el tamaño tipográfico. */ color: #f8fafc; /* Define el color del texto. */ margin-bottom: 1.1rem; /* Separa la caja de lo que sigue. */ }
 
 [data-js-http-demo="axios-fetch"] .steps,
 [data-js-http-demo="axios-fetch"] .comparison-grid { /* Regla para .steps, .comparison-grid */
@@ -29114,7 +29114,7 @@ code { /* Regla para code */
 }
 
 [data-js-http-demo="axios-fetch"] .step h3,
-[data-js-http-demo="axios-fetch"] .comparison-card h3 { font-size: 1rem; color: #f8fafc; margin-bottom: 0.3rem; }
+[data-js-http-demo="axios-fetch"] .comparison-card h3 { font-size: 1rem; /* Define el tamaño tipográfico. */ color: #f8fafc; /* Define el color del texto. */ margin-bottom: 0.3rem; /* Separa la caja de lo que sigue. */ }
 
 [data-js-http-demo="axios-fetch"] .step p,
 [data-js-http-demo="axios-fetch"] .comparison-card p {
@@ -29147,7 +29147,7 @@ code { /* Regla para code */
     min-width:0; /* Establece el ancho mínimo. */
     max-width:100%; /* Limita el ancho máximo. */
 }
-.jr-card [data-js-http-demo] :is(.db-container,.terminal-body,.response-output,pre) { overflow-x:auto; }
+.jr-card [data-js-http-demo] :is(.db-container,.terminal-body,.response-output,pre) { overflow-x:auto; /* Controla el desbordamiento horizontal. */ }
 @media (max-width: 640px) {
     .jr-card [data-js-http-demo] :is(.controls-row,.tabs-nav,.form-row) {
         flex-wrap:wrap; /* Controla si los elementos flexibles pueden pasar a otra línea. */
