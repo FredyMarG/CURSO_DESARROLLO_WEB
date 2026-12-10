@@ -295,7 +295,7 @@
         background: linear-gradient(90deg, var(--primary), var(--indigo)); /* Pinta un fondo con degradado (linear-gradient(90deg, var(--primary), var…) para generar profundidad visual sin recursos de imagen externos. */
         border-radius: 999px; /* Define el redondeo de las esquinas. */
         box-shadow: 0 0 12px var(--primary-glow); /* Proyecta una sombra o anillo visual (0 0 12px var(--primary-glow)) que aporta profundidad o refuerza el estado de foco. */
-        transition: width 0.3s ease; /* Define la interpolación entre estados. */
+        transition: width 0.3s ease; /* Anima los cambios de ancho durante 300 ms con aceleración y desaceleración según la curva ease. */
     }
     /* Etiqueta numérica (ej. "1 / 8") */
     .progress-label:where(&, & *) {
@@ -20718,7 +20718,7 @@ main[data-css-project="web-page-animations"] {
     background: var(--violet); /* Define el fondo del elemento con el token de diseño --violet definido en el ámbito activo para delimitar visualmente su superficie y sostener el contraste del contenido. */
     bottom: -120px; /* Define el desplazamiento inferior. */
     right: -100px; /* Define el desplazamiento derecho. */
-    animation-delay: -4s; /* Define el retraso o avance inicial de la animación. */
+    animation-delay: -4s; /* Inicia la animación como si ya hubieran transcurrido 4 segundos, desfasándola respecto a las demás. */
 }
 
 .orb-3 {
@@ -20728,7 +20728,7 @@ main[data-css-project="web-page-animations"] {
     top: 45%; /* Define el desplazamiento superior. */
     left: 55%; /* Define el desplazamiento izquierdo. */
     opacity: 0.16; /* Ajusta la transparencia global del elemento y sus descendientes al nivel 0.16 (de 0 invisible a 1 opaco). */
-    animation-delay: -7s; /* Define el retraso o avance inicial de la animación. */
+    animation-delay: -7s; /* Inicia la animación como si ya hubieran transcurrido 7 segundos, desfasándola respecto a las demás. */
 }
 
 
@@ -22296,7 +22296,7 @@ main[data-css-exercise="responsive-media-y-clamp"] {
             border:2px solid rgba(56,189,248,.4); /* Define ancho, estilo y color del borde. */
             border-radius:14px; /* Define el redondeo de las esquinas. */
             padding:16px; /* Establece el espacio interior. */
-            transition:width .2s ease; /* Define la interpolación entre estados. */
+            transition:width .2s ease; /* Anima los cambios de ancho durante 200 ms con aceleración y desaceleración según la curva ease. */
         }
         /* Estilos para .vp-grid */
         .vp-grid {
