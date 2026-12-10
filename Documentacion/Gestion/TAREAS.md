@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS — Ejecución final bloques 1–11 (2026-12-10)
+
+- [x] Integrar `b35b9507` desde `origin/main` y verificar los `24` módulos (`314` secciones), `24` guías, `24` prácticas guiadas, `24` laboratorios, `13` ejercicios (`7`/`3`/`3`), `14` proyectos y `3` evaluaciones (`52` preguntas).
+- [x] Homologar el esquema de `CSS/Proyectos/DESIGN SYSTEM STUDIO/rubrica.json` (`css-proyecto-14`, `criteria`) con los otros `13` proyectos.
+- [ ] **Pendiente humano externo:** Ejecución física del protocolo de **Narrador de Windows** sobre CSS.
+
 ## CSS — Cierre técnico definitivo V1.0 (2026-12-10)
 
 - [x] Aplicar las correcciones de precisión técnica en `M04`–`M24` (destacando cálculo de `gap` + `fr` en `M12`, `flex-grow`/`shrink` en `M11`, colapso positivo/negativo en `M05`, `forced-colors` en `M07`, `@scope`/`revert-layer` en `M21`, `304` en `M24` y laboratorio vs RUM en `M23`).

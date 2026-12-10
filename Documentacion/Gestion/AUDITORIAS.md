@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS-CIERRE-FINAL-BLOQUES-1-11-20261210
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `b35b95078013f6530346be4e3844d019212d1708` (`MATRIZ_PEDAGOGICA_CSS.md` conciliada).
+
+- **Bloques 1–5 verificados:** `24/24` guías `.md` en `docs-data.js` (`0` faltantes), `13/13` ejercicios (`7` Fundamentos, `3` Intermedio, `3` Avanzado, todos con `>= 4` `<details>`), `24/24` prácticas guiadas en `courses.js`, `24/24` laboratorios (`academy.js` + `4–5` `<details>`) y `3/3` evaluaciones (`52` preguntas).
+- **Bloque 4 (hallazgo y corrección real):** `CSS/Proyectos/DESIGN SYSTEM STUDIO/rubrica.json` usaba un esquema distinto (`"proyecto"`, `"criterios"`, `"puntos"`) respecto a los otros `13` proyectos (`"projectId"`, `"title"`, `"level"`, `"criteria"`). Homologado a `"projectId": "css-proyecto-14"` con sus `5` criterios (`weight: 100`).
+- **Bloques 6–9 verificados:** Ausencia total de sonidos de UI (`0` ocurrencias en código), protección contra recortes vigente en `academy.css`, plantilla global y pruebas responsive (`320–1920` px) / zoom / accesibilidad automatizada.
+- **Pendiente humano real:** Verificación física con **Narrador de Windows** siguiendo el protocolo de `MATRIZ_PEDAGOGICA_CSS.md`.
+
 ## CSS-CIERRE-TECNICO-V10-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA pedagógica`, `IA ejecutora`.
