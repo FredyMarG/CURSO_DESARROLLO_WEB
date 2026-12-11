@@ -31059,6 +31059,8 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar),
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .btn {
+    box-sizing: border-box; /* Incluye relleno y borde dentro del 100 % para no sobresalir de la tarjeta. */
+    max-width: 100%; /* Impide cualquier desbordamiento lateral respecto al contenedor padre. */
     display: inline-flex; /* Alinea icono y etiqueta del botón en una sola línea centrada. */
     align-items: center; /* Centra verticalmente el contenido del botón. */
     justify-content: center; /* Centra horizontalmente el texto de lado a lado. */
