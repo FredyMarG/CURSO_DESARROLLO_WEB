@@ -8,6 +8,7 @@
 
     function mostrarVista(vista) {
         if (!botones.some(btn => btn.dataset.ex31bView === vista)) vista = "inicial"; // Valida vistas conocidas.
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = `Vista activa: ${vista} | Query actual: ${window.location.search || "(ninguno)"}`;
     }
 
