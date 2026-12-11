@@ -23,9 +23,22 @@
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 10 · AVANZADO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>10. Container Queries y :has()</h1><p class="academy-practice-description">Ajusta el ancho del contenedor padre para disparar <code>@container (min-width: 480px)</code> y activa la casilla interna para estilizar al padre con <code>:has()</code>.</p></header>
 
-        <!-- Panel interactivo de demostración -->
-        <section class="academy-card-panel">
-            <!-- Control deslizante para cambiar el ancho del contenedor -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+                <p>Prueba la tarjeta con un ancho disponible inferior y superior a 480 px. Activa y desactiva la casilla y explica cómo cambia el padre.</p>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul>
+                    <li>Comprueba el cambio de diseño de la tarjeta por debajo y por encima de 480 px de contenedor.</li>
+                    <li>Activa y desactiva la casilla verificando cómo <code>:has()</code> estiliza el elemento padre.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+                <!-- Control deslizante para cambiar el ancho del contenedor -->
             <div class="controls">
                 <label for="widthRange">Ancho del contenedor: <strong id="widthVal">620px</strong></label>
                 <input type="range" id="widthRange" min="280" max="860" value="620" />
@@ -45,13 +58,10 @@
                     </div>
                 </article>
             </div>
+            </article>
         </section>
-        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
-        <section class="academy-card-panel">
-            <h2>Enunciado y criterios de aceptación</h2>
-            <p>Prueba la tarjeta con un ancho disponible inferior y superior a 480 px. Activa y desactiva la casilla y explica cómo cambia el padre.</p>
-            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
-            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
             <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Una consulta de contenedor depende del espacio de su contenedor, no directamente del viewport; :has() permite seleccionar un elemento según sus descendientes.</p></details>

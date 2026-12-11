@@ -21,15 +21,19 @@
         </header>
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Un bloque <code>&lt;details&gt;</code> con <code>&lt;summary&gt;</code>.</li>
                     <li>Un <code>&lt;button type="button" popovertarget="ayuda"&gt;</code> y un <code>&lt;div id="ayuda" popover&gt;</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-11"
                      data-expect='[{"label":"Desplegable con título y botón con texto que abre el panel ayuda","checks":["+details &gt; summary:first-child","+button[type=button i][popovertarget=ayuda]:not([disabled])","+div#ayuda[popover]"]}]'>
-                <h2>Editor y comprobación</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;details&gt;
     &lt;summary&gt;¿Requiere JS este acordeón?&lt;/summary&gt;
     &lt;p&gt;No, es 100 % HTML nativo.&lt;/p&gt;

@@ -25,7 +25,7 @@
 
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Requisitos del bloque de enlaces</h2>
+                <h2>Enunciado</h2>
                 <p>Imagina que estás editando el archivo <code>cursos/html/guia.html</code> y debes enlazar al <code>index.html</code> de la raíz.</p>
                 <ul>
                     <li>Un enlace relativo que suba dos niveles: <code>href="../../index.html"</code>.</li>
@@ -34,12 +34,16 @@
                     <li>Un enlace de correo con <code>mailto:</code> y texto descriptivo (nunca «haz clic aquí»).</li>
                 </ul>
                 <p><strong>Variante adicional:</strong> añade un enlace con el atributo <code>download</code>.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-04"
                      data-expect='[{"label":"ruta relativa ../../index.html","checks":["a[href=\"../../index.html\"]"]},{"label":"fragmento #resumen y su id","checks":["a[href=\"#resumen\"]","#resumen"]},{"label":"target=\"_blank\" con rel=\"noopener noreferrer\"","checks":["a[href][target=\"_blank\" i][rel~=\"noopener\" i][rel~=\"noreferrer\" i]"]},{"label":"enlace mailto:","checks":["a[href^=\"mailto:\" i]:not([href=\"mailto:\"])"]}]'>
-                <h2>Editor de navegación y rutas</h2>
+                <h2>Práctica interactiva</h2>
                 <label for="editor-04">Completa los enlaces:</label>
                 <textarea id="editor-04" data-html-editor rows="10">&lt;nav aria-label="Principal"&gt;
     &lt;a href="../../index.html"&gt;Volver al inicio&lt;/a&gt;

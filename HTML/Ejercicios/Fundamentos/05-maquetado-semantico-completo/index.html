@@ -25,19 +25,23 @@
 
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Requisitos de la refactorización</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Sustituye las cajas genéricas por <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code>.</li>
                     <li>Incluye <code>&lt;address&gt;</code> para la información de contacto en el pie.</li>
                     <li>Conserva un único <code>&lt;main&gt;</code> visible.</li>
                 </ul>
                 <p><strong>Variante adicional:</strong> divide el <code>&lt;article&gt;</code> en dos <code>&lt;section&gt;</code> con sus propios <code>&lt;h3&gt;</code>.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-05"
                      data-expect='[{"label":"&lt;header&gt;","checks":["+body header"]},{"label":"&lt;nav&gt;","checks":["+body nav"]},{"label":"&lt;main&gt;","checks":["+body &gt; main"]},{"label":"&lt;article&gt;","checks":["+main article"]},{"label":"&lt;aside&gt;","checks":["+body aside"]},{"label":"&lt;footer&gt; con &lt;address&gt;","checks":["+body footer address"]}]'>
-                <h2>Editor de refactorización semántica</h2>
+                <h2>Práctica interactiva</h2>
                 <label for="editor-05">Reemplaza los div genéricos:</label>
                 <textarea id="editor-05" data-html-editor rows="10">&lt;div class="cabecera"&gt;&lt;h1&gt;Mi Sitio&lt;/h1&gt;&lt;div class="menu"&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="principal"&gt;

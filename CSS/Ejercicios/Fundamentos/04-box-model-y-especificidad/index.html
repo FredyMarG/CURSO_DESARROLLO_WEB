@@ -16,17 +16,31 @@
         <h1>04-box-model-y-especificidad</h1>
         <p class="academy-practice-description">Compara <code>content-box</code> vs <code>border-box</code> en vivo y descubre qué selector CSS gana en la cascada.</p></header>
 
-        <section class="academy-horizontal-grid" aria-label="Simuladores de CSS">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>1. Simulador <code>box-sizing</code> (width: 240px, border: 6px)</h2>
+                <h2>Enunciado</h2>
+                <p>Revisa los módulos 03 y 05. Predice el ancho exterior con padding de 20 px y 40 px en ambos modelos. Después compara <code>#aviso</code> con <code>.texto</code> y el selector universal <code>*</code> con <code>p</code>. Registra las cuatro medidas y justifica los dos ganadores.</p>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul>
+                    <li>Predice y comprueba los resultados en ambos simuladores interactivos.</li>
+                    <li>Justifica cada comportamiento usando las propiedades CSS del módulo.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con estos simuladores funcionales.</p>
+                <div class="academy-mb-12">
+                <h3>1. Simulador <code>box-sizing</code> (width: 240px, border: 6px)</h3>
                 <label for="bsMode">Modelo de caja</label><select id="bsMode"><option value="border-box">box-sizing: border-box</option><option value="content-box">box-sizing: content-box (Por defecto)</option></select>
                 <label>Padding: <strong id="padVal">20px</strong><input id="padRange" type="range" min="0" max="40" value="20" /></label>
                 <div id="boxResult" class="academy-feedback" role="status"></div>
                 <div class="box-model-demo-scroll"><div id="demoBox" class="demo-box">Caja 240px</div></div>
-            </article>
+            </div>
 
-            <article class="academy-card-panel">
-                <h2>2. ¿Qué selector gana?</h2>
+            <div class="academy-mb-12">
+                <h3>2. ¿Qué selector gana?</h3>
                 <p>Elemento: <code>&lt;p id="aviso" class="texto"&gt;Hola&lt;/p&gt;</code></p>
                 <label for="selA">Selector A</label><select id="selA">
                     <option value="1,0,0">#aviso (1,0,0)</option>
@@ -39,14 +53,11 @@
                     <option value="0,0,1">p (0,0,1)</option>
                 </select>
                 <div id="specWinner" class="academy-feedback" role="status"></div><p>La comparación presupone reglas del mismo origen, importancia y capa; ambas coinciden con el elemento.</p>
+            </div>
             </article>
         </section>
-        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
-        <section class="academy-card-panel">
-            <h2>Enunciado y criterios de aceptación</h2>
-            <p>Revisa los módulos 03 y 05. Predice el ancho exterior con padding de 20 px y 40 px en ambos modelos. Después compara <code>#aviso</code> con <code>.texto</code> y el selector universal <code>*</code> con <code>p</code>. Registra las cuatro medidas y justifica los dos ganadores.</p>
-            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
-            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
             <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>El ancho declarado no representa necesariamente el ancho de la caja de borde. En especificidad, compara primero ID, luego clase y finalmente tipo.</p></details>

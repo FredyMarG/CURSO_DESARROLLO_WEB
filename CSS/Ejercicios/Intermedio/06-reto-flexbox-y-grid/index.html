@@ -16,8 +16,22 @@
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 06 · INTERMEDIO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>06. Reto Flexbox y Grid</h1><p class="academy-practice-description">Escribe las propiedades CSS para completar los 2 retos de maquetación moderna y observa el resultado en vivo.</p></header>
 
-        <div class="academy-horizontal-grid">
-            <section class="academy-card-panel">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+                <p>Completa los dos retos: una barra horizontal con elementos separados y centrados, y una galería de tres columnas iguales con 14 px de separación.</p>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul>
+                    <li>Predice y comprueba los resultados en ambos simuladores interactivos.</li>
+                    <li>Justifica cada comportamiento usando las propiedades CSS del módulo.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con estos simuladores funcionales.</p>
+                <div class="academy-mb-12">
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn active" data-ch="0" aria-pressed="true">Reto 1: Navbar Flexbox</button>
                     <button type="button" class="nav-btn" data-ch="1" aria-pressed="false">Reto 2: Galería CSS Grid</button>
@@ -30,24 +44,20 @@
                     <button type="button" class="nav-btn" id="resetBtn">Restaurar código inicial</button>
                 </div>
                 <div id="fb" class="academy-feedback" role="status"></div>
-            </section>
+            </div>
 
-            <section class="academy-card-panel">
-                <h2 >🖥️ Vista Previa en Vivo (<code>.contenedor</code>)</h2>
+            <div class="academy-mb-12">
+                <h3>🖥️ Vista Previa en Vivo (<code>.contenedor</code>)</h3>
                 <div id="stage" class="stage">
                     <div class="box">Inicio</div>
                     <div class="box">Módulos</div>
                     <div class="box">Proyectos</div>
                 </div>
-            </section>
-        </div>
-    
-        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
-        <section class="academy-card-panel">
-            <h2>Enunciado y criterios de aceptación</h2>
-            <p>Completa los dos retos: una barra horizontal con elementos separados y centrados, y una galería de tres columnas iguales con 14 px de separación.</p>
-            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
-            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </div>
+            </article>
+        </section>
+
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
             <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Flexbox distribuye elementos a lo largo de un eje principal; Grid define pistas de columnas.</p></details>

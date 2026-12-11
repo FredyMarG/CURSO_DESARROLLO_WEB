@@ -21,16 +21,20 @@
         </header>
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Incluye <code>&lt;!doctype html&gt;</code>, <code>lang="es"</code> y <code>&lt;meta charset="utf-8"&gt;</code>.</li>
                     <li>Elimina la etiqueta obsoleta <code>&lt;center&gt;</code> y sustitúyela por <code>&lt;header&gt;</code> y <code>&lt;main&gt;</code>.</li>
                     <li>Corrige la ruta local <code>C:\sitio\guia.html</code> por la ruta relativa <code>guias/guia.html</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-15"
                      data-expect='[{"label":"Documento HTML5 en español con codificación UTF-8","checks":["!doctype","html[lang=es i]","head &gt; meta[charset=utf-8 i]"]},{"label":"Estructura semántica y enlace relativo en el contenido","checks":["!no-center","!no-local-path","+body &gt; header","+body &gt; main a[href=&#39;guias/guia.html&#39;]"]}]'>
-                <h2>Editor de auditoría previa</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;html&gt;
 &lt;head&gt;&lt;title&gt;Mi web&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;

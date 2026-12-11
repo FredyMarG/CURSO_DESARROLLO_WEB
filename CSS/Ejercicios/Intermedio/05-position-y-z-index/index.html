@@ -15,9 +15,23 @@
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 05 · INTERMEDIO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>05-position-y-z-index</h1><p class="academy-practice-description">Experimenta cómo <code>relative</code> sirve de ancla a <code>absolute</code> y cómo <code>z-index</code> controla qué capa queda encima.</p></header>
 
-        <div class="academy-horizontal-grid">
-            <section class="academy-card-panel">
-                <h2 >1. Anclaje <code>relative</code> + <code>absolute</code></h2>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+                <p>Coloca NUEVO en la esquina superior izquierda y después en la inferior derecha. Haz que la capa naranja quede por encima de la azul.</p>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul>
+                    <li>Predice y comprueba los resultados en ambos simuladores interactivos.</li>
+                    <li>Justifica cada comportamiento usando las propiedades CSS del módulo.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con estos simuladores funcionales.</p>
+                <div class="academy-mb-12">
+                <h3>1. Anclaje <code>relative</code> + <code>absolute</code></h3>
                 <label for="badgePos">Posición de la insignia</label><select id="badgePos">
                     <option value="top:12px;right:12px;">Esquina Superior Derecha</option>
                     <option value="top:12px;left:12px;">Esquina Superior Izquierda</option>
@@ -27,24 +41,21 @@
                     <span>Tarjeta Contenedora (relative)</span>
                     <span id="badgeDot" class="badge-dot">NUEVO</span>
                 </div>
-            </section>
+            </div>
 
-            <section class="academy-card-panel">
-                <h2 >2. Batalla de <code>z-index</code></h2>
+            <div class="academy-mb-12">
+                <h3>2. Batalla de <code>z-index</code></h3>
                 <label>z-index Capa Azul: <input id="zA" type="number" value="2" min="0" max="10" /></label>
                 <label>z-index Capa Naranja: <input id="zB" type="number" value="1" min="0" max="10" /></label>
                 <div class="academy-demo-5">
                     <div id="layerA" class="layer academy-demo-6">Azul</div>
                     <div id="layerB" class="layer academy-demo-7">Naranja</div>
                 </div>
-            </section>
-        </div>
-        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
-        <section class="academy-card-panel">
-            <h2>Enunciado y criterios de aceptación</h2>
-            <p>Coloca NUEVO en la esquina superior izquierda y después en la inferior derecha. Haz que la capa naranja quede por encima de la azul.</p>
-            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
-            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </div>
+            </article>
+        </section>
+
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
             <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un elemento absoluto se sitúa respecto a su bloque contenedor; z-index compara capas dentro del mismo contexto de apilamiento.</p></details>

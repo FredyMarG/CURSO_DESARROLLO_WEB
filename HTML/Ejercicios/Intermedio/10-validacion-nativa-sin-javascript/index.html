@@ -22,16 +22,20 @@
 
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Un <code>&lt;form method="post"&gt;</code> con una ruta de destino en <code>action</code>. Usa datos ficticios. El servidor estático puede mostrar un error al enviar porque la actividad no incluye un receptor POST.</li>
                     <li>Campo de texto con <code>required</code>, <code>minlength</code> y <code>pattern</code>.</li>
                     <li>Campo numérico con <code>min</code>, <code>max</code> y <code>step</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-10"
                      data-expect='[{"label":"Formulario POST con campos habilitados, patrón válido e intervalo numérico válido","checks":["!valid-post-constraints"]}]'>
-                <h2>Editor y comprobación</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;form action="/registro" method="post"&gt;
     &lt;label for="alias"&gt;Alias&lt;/label&gt;
     &lt;input id="alias" name="alias" type="text" required minlength="3" pattern="[a-z0-9]+"&gt;

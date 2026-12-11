@@ -22,17 +22,21 @@
 
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Un bloque <code>&lt;figure&gt;</code> con <code>&lt;img src="..." alt="..." width="..." height="..."&gt;</code> y <code>&lt;figcaption&gt;</code>.</li>
                     <li>Usa enteros positivos sin unidades. Para el diagrama local declara 640 × 360 y comprueba en la vista previa que cargue.</li>
                     <li>Una segunda imagen decorativa con <code>alt=""</code>.</li>
                 </ul>
                 <p><strong>Variante adicional:</strong> agrega una segunda figura comparando SVG frente a mapa de bits.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-06"
                      data-expect='[{"label":"Figura con pie e imagen informativa con dimensiones enteras positivas","checks":["!informative-figure"]},{"label":"Imagen decorativa con alt vacío y ruta","checks":["img[src]:not([src=\"\"])[alt=\"\"]"]}]'>
-                <h2>Editor y comprobación</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;figure&gt;
     &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="Diagrama cliente-servidor HTTP" width="640" height="360"&gt;
     &lt;figcaption&gt;Arquitectura cliente-servidor.&lt;/figcaption&gt;

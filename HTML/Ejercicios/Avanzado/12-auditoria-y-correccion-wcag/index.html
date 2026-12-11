@@ -21,16 +21,20 @@
         </header>
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Reemplaza el falso botón <code>div</code> por un <code>&lt;button type="button" aria-label="..."&gt;</code> real.</li>
                     <li>Asocia un <code>&lt;label for="buscar"&gt;</code> al campo de búsqueda.</li>
                     <li>Agrega una región de estado con <code>role="status"</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-12"
                      data-expect='[{"label":"Botón habilitado con nombre accesible y etiqueta del campo de búsqueda","checks":["button[type=button i][aria-label]:not([aria-label=\"\"]):not([disabled])","+label[for=buscar]","input#buscar[type=search i]:not([disabled])"]},{"label":"Región de estado","checks":["[role=status]"]}]'>
-                <h2>Editor de corrección WCAG</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;div role="button"&gt;✕&lt;/div&gt;
 &lt;input id="buscar" type="search" placeholder="Buscar..."&gt;
 &lt;p&gt;Sin resultados.&lt;/p&gt;</textarea>

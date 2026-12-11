@@ -21,16 +21,20 @@
         </header>
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li><code>&lt;meta name="description" content="..."&gt;</code> y <code>&lt;meta name="robots" content="index, follow"&gt;</code>.</li>
                     <li><code>&lt;link rel="canonical" href="https://..."&gt;</code>.</li>
                     <li><code>og:title</code> y <code>og:description</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-13"
                      data-expect='[{"label":"Descripción y robots de la consigna","checks":["head &gt; meta[name=description i][content]:not([content=\"\"])","head &gt; meta[name=robots i][content=\"index, follow\" i]"]},{"label":"URL canónica y metadatos sociales","checks":["head &gt; link[rel~=canonical i][href^=\"https://\" i]:not([href=\"https://\"])","head &gt; meta[property=\"og:title\"][content]:not([content=\"\"])","head &gt; meta[property=\"og:description\"][content]:not([content=\"\"])"]}]'>
-                <h2>Editor SEO</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;head&gt;
     &lt;meta charset="utf-8"&gt;
     &lt;title&gt;Manual HTML5 | Academia Web&lt;/title&gt;

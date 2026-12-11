@@ -25,7 +25,7 @@
 
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Requisitos del fragmento HTML</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Un <code>&lt;h1&gt;</code> y al menos un <code>&lt;h2&gt;</code> sin saltar niveles.</li>
                     <li>Una fecha con <code>&lt;time datetime="..."&gt;</code> y una abreviatura con <code>&lt;abbr title="..."&gt;</code>.</li>
@@ -34,12 +34,16 @@
                 </ul>
                 <p><strong>Errores frecuentes:</strong> usar <code>&lt;br&gt;&lt;br&gt;</code> para separar secciones o poner sublistas fuera de un <code>&lt;li&gt;</code>.</p>
                 <p><strong>Variante adicional:</strong> incluye un bloque <code>&lt;blockquote&gt;</code> con una cita sobre estándares abiertos.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-03"
                      data-expect='[{"label":"&lt;h1&gt;...&lt;/h1&gt;","checks":["+h1"]},{"label":"&lt;h2&gt;...&lt;/h2&gt;","checks":["+h2"]},{"label":"&lt;time datetime=\"...\"&gt;","checks":["+time[datetime]:not([datetime=\"\"])"]},{"label":"&lt;abbr title=\"...\"&gt;","checks":["+abbr[title]:not([title=\"\"])"]},{"label":"&lt;ol&gt; con &lt;li&gt;","checks":["+ol &gt; li"]},{"label":"&lt;dl&gt; con &lt;dt&gt; y &lt;dd&gt;","checks":["+dl &gt; dt","+dl &gt; dt + dd"]}]'>
-                <h2>Editor de textos y listas</h2>
+                <h2>Práctica interactiva</h2>
                 <label for="editor-03">Escribe el contenido estructurado:</label>
                 <textarea id="editor-03" data-html-editor rows="10">&lt;h1&gt;Guía de estándares web&lt;/h1&gt;
 &lt;p&gt;Actualizado el &lt;time datetime="2026-12-02"&gt;2 de diciembre&lt;/time&gt;.&lt;/p&gt;

@@ -21,15 +21,19 @@
         </header>
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2><p>Usa los diagramas SVG locales como alternativas de composición. Para cambiar resolución de una fotografía rasterizada, ofrece archivos con el mismo contenido y anchos reales distintos. Comprueba el recurso seleccionado en Network; sizes no define el ancho CSS.</p>
+                <h2>Enunciado</h2><p>Usa los diagramas SVG locales como alternativas de composición. Para cambiar resolución de una fotografía rasterizada, ofrece archivos con el mismo contenido y anchos reales distintos. Comprueba el recurso seleccionado en Network; sizes no define el ancho CSS.</p>
                 <ul>
                     <li><code>&lt;picture&gt;</code> con <code>&lt;source srcset="..." sizes="..." media="(max-width: 600px)" type="image/svg+xml"&gt;</code> y respaldo <code>&lt;img fetchpriority="high"&gt;</code>.</li>
                     <li>Una imagen secundaria con <code>loading="lazy"</code> y <code>decoding="async"</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-14"
                      data-expect='[{"label":"Fuente móvil SVG y respaldo prioritario en el mismo picture","checks":["picture:has(&gt; source[srcset]:not([srcset=\"\"])[sizes]:not([sizes=\"\"])[media=\"(max-width: 600px)\"][type=\"image/svg+xml\" i]) &gt; img[src]:not([src=\"\"])[alt][fetchpriority=high i]:not([loading=lazy i])"]},{"label":"Imagen secundaria con carga diferida y decodificación asíncrona","checks":["img[src]:not([src=\"\"])[alt][loading=lazy i][decoding=async i]:not(picture &gt; img)"]}]'>
-                <h2>Editor de rendimiento</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;picture&gt;
     &lt;!-- Añade aquí source con srcset y sizes --&gt;
     &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="El navegador solicita un recurso y el servidor responde" width="288" height="162" fetchpriority="high"&gt;

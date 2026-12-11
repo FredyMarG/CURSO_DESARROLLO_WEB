@@ -22,16 +22,20 @@
 
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li><code>&lt;form&gt;</code> con <code>&lt;fieldset&gt;</code> y <code>&lt;legend&gt;</code>.</li>
                     <li>Un campo con <code>&lt;label for="..."&gt;</code> e <code>&lt;input id="..." name="..."&gt;</code>.</li>
                     <li>Un <code>&lt;select&gt;</code> con <code>&lt;optgroup&gt;</code> y un <code>&lt;datalist&gt;</code> vinculado por <code>list</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-09"
                      data-expect='[{"label":"Grupo de campos con título","checks":["+form fieldset &gt; legend"]},{"label":"Etiqueta asociada a campo con nombre","checks":["!named-label"]},{"label":"Selector con grupo y opciones","checks":["form select &gt; optgroup[label]:not([label=\"\"]):has(&gt; option)"]},{"label":"Lista de sugerencias vinculada al campo","checks":["!linked-datalist"]}]'>
-                <h2>Editor y comprobación</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="10" aria-label="Código HTML del ejercicio">&lt;form&gt;
     &lt;fieldset&gt;
         &lt;legend&gt;Inscripción&lt;/legend&gt;

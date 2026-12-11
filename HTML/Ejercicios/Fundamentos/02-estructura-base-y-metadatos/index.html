@@ -25,7 +25,7 @@
 
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Requisitos del documento corregido</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li>Declaración <code>&lt;!doctype html&gt;</code> y atributo <code>lang="es"</code> en <code>&lt;html&gt;</code>.</li>
                     <li>Etiquetas <code>&lt;meta charset="utf-8"&gt;</code> y <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</li>
@@ -34,12 +34,16 @@
                 </ul>
                 <p><strong>Errores frecuentes:</strong> cerrar primero <code>&lt;/p&gt;</code> antes que <code>&lt;/strong&gt;</code> u olvidar <code>viewport</code>.</p>
                 <p><strong>Variante adicional:</strong> añade <code>&lt;meta name="description" content="..."&gt;</code> dentro de <code>&lt;head&gt;</code>.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-02"
                      data-expect='[{"label":"&lt;!doctype html&gt;","checks":["!doctype"]},{"label":"lang=\"es\"","checks":["html[lang=\"es\" i]"]},{"label":"meta charset utf-8","checks":["head &gt; meta[charset=\"utf-8\" i]"]},{"label":"meta viewport","checks":["head &gt; meta[name=\"viewport\" i][content]:not([content=\"\"])"]},{"label":"comentario HTML","checks":["!comment"]},{"label":"anidamiento correcto &lt;p&gt;...&lt;strong&gt;...&lt;/strong&gt;...&lt;/p&gt;","checks":["+body p &gt; strong"]}]'>
-                <h2>Editor de depuración HTML</h2>
+                <h2>Práctica interactiva</h2>
                 <label for="editor-02">Corrige el siguiente documento:</label>
                 <textarea id="editor-02" data-html-editor rows="10">&lt;html&gt;
 &lt;head&gt;

@@ -22,15 +22,19 @@
 
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li><code>&lt;video controls preload="metadata"&gt;</code> con al menos un <code>&lt;source&gt;</code> y un <code>&lt;track kind="subtitles" srclang="es"&gt;</code>.</li>
                     <li>Un <code>&lt;iframe&gt;</code> con atributos <code>title="..."</code> y <code>sandbox</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-07"
                      data-expect='[{"label":"Un mismo vídeo con controles, fuente local y pista WebVTT en español","checks":["video[controls][preload=metadata i]:not([autoplay]):has(> source[src$=\"/flores.mp4\"][type=\"video/mp4\"]):has(> track[kind=subtitles i][srclang=es i][src$=\"/flores-es.vtt\"][label]:not([label=\"\"]))"]},{"label":"Marco local con título y sandbox sin permisos adicionales","checks":["iframe[title]:not([title=\"\"])[sandbox=\"\"][srcdoc]:not([srcdoc=\"\"])"]}]'>
-                <h2>Editor y comprobación</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;video controls preload="metadata" width="480" height="270"&gt;
     &lt;source src="../../../Recursos/Media/flores.mp4" type="video/mp4"&gt;
     &lt;!-- Añade aquí track kind="subtitles" --&gt;

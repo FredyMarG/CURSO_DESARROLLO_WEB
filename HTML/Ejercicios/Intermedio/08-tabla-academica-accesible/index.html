@@ -22,16 +22,20 @@
 
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
-                <h2>Requisitos</h2>
+                <h2>Enunciado</h2>
                 <ul>
                     <li><code>&lt;table&gt;</code> con <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> y <code>&lt;tfoot&gt;</code>.</li>
                     <li>Encabezados de columna <code>scope="col"</code> y de fila <code>scope="row"</code>.</li>
                     <li>Una celda resumen en <code>&lt;tfoot&gt;</code> usando <code>colspan="2"</code>.</li>
                 </ul>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-08"
                      data-expect='[{"label":"Una tabla con pie, encabezados de columna y de fila y resumen de dos columnas","checks":["+table:has(&gt; thead &gt; tr &gt; th[scope=col i]):has(&gt; tbody &gt; tr &gt; th[scope=row i]):has(&gt; tfoot &gt; tr &gt; :is(th,td)[colspan=\"2\"]) &gt; caption"]}]'>
-                <h2>Editor y comprobación</h2>
+                <h2>Práctica interactiva</h2>
                 <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;table&gt;
     &lt;caption&gt;Calificaciones HTML5&lt;/caption&gt;
     &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Alumno&lt;/th&gt;&lt;th scope="col"&gt;Práctica&lt;/th&gt;&lt;th scope="col"&gt;Examen&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
