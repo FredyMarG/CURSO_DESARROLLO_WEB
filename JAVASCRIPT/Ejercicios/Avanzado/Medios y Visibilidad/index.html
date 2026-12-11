@@ -19,7 +19,7 @@
             <h1>31A. Medios y Visibilidad</h1>
             <p class="academy-practice-description">Consulta preferencias de movimiento reducido, ancho de viewport y estado de visibilidad del documento.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M42 · matchMedia y M43 · Visibility Change para interfaces adaptables y eficientes.</p>
@@ -72,6 +72,7 @@
             `Movimiento reducido: ${mqReduced.matches}`,
             `Visibilidad: ${document.visibilityState}`
         ].join(" | ");
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = estado;
     }
 
