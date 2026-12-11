@@ -30,8 +30,13 @@
         </header>
         <!-- section delimita el enunciado y aria-label proporciona un nombre a la región para localizarla con tecnologías de asistencia. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+        <h2>Enunciado</h2>
         <p><strong>Nivel:</strong> Fundamentos. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Aprender a separar modificaciones independientes de un mismo archivo antes de confirmar.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
         <section>
@@ -64,6 +69,11 @@
             <details>
                 <summary>4. Solución razonada</summary>
                 <p>Ejecuta git diff --staged y git diff. El primero debe contener la modificación de la línea 2 y el segundo la de la línea 19. Confirma con git commit -m &quot;docs: corrige introducción&quot;. Verifica con git show HEAD:manual.txt y git status -s. Si ambos cambios quedaron en un bloque, usa s para dividirlo cuando Git lo permita o, como adelanto opcional de recuperación (Módulo 06), restaura solo el índice con git restore --staged -- manual.txt y vuelve a preparar. No descartes las ediciones del disco.</p>
+            <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>seq 1 20 &gt; manual.txt
+git add -- manual.txt
+git commit -m "docs: inicia manual"
+git add -p -- manual.txt</code></pre>
             </details>
         </section>
         <section>

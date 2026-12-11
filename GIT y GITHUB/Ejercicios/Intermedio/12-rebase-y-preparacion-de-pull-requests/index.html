@@ -31,6 +31,7 @@
             <p class="academy-practice-description" data-activity-description>Organiza el historial de una rama privada y prepara una revisión de cambios.</p>
         </header>
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+        <h2>Enunciado</h2>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Intermedio. Estudia antes:</strong> 07–08.</p>
         <p><strong>Criterio de aprobación:</strong> Verifica por separado el orden de los cambios y el borrador del PR.</p>
@@ -50,7 +51,11 @@
                 <pre id="rebase-graph" role="group" aria-label="Historial simulado" class="git-pre-plain">base → main: cambios publicados
 base → a101 → b202 → c303 → d404 (rama privada)</pre>
                 <div class="fb" id="rbFb" role="status"></div>
-            </section>
+            <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+        </section>
 
             <section class="card">
                 <h2 class="git-h-sm">2. Cierre de Issue y Seguridad del PR</h2>
@@ -68,7 +73,8 @@ base → a101 → b202 → c303 → d404 (rama privada)</pre>
             </section>
         </div>
         <!-- details separa el resultado explicado del intento inicial. -->
-        <details><summary>Solución explicada</summary><p>Conserva a101 con pick, integra b202 y c303 con squash o fixup después del formulario y omite d404 con drop. El resultado es un commit sobre main. En el PR usa <code>Closes #35</code>, confirma que el check corresponde a esa revisión y verifica que la rama está actualizada y sin secretos.</p></details>
+        <h2>Ayudas progresivas</h2>
+            <details><summary>Solución explicada</summary><p>Conserva a101 con pick, integra b202 y c303 con squash o fixup después del formulario y omite d404 con drop. El resultado es un commit sobre main. En el PR usa <code>Closes #35</code>, confirma que el check corresponde a esa revisión y verifica que la rama está actualizada y sin secretos.</p></details>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
         <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
@@ -94,6 +100,10 @@ base → a101 → b202 → c303 → d404 (rama privada)</pre>
                 <summary>Solución y criterio de aprobación</summary>
                 <p>El resultado tiene dos commits en la serie y git diff respaldo HEAD no muestra diferencias. Los hashes pueden cambiar. Prepara un borrador de PR con alcance y verificación sin afirmar que creaste un PR real.</p>
                 <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git rebase -i main
+Closes #35
+git rebase -i HEAD~3</code></pre>
             </details>
         </section>
     </main>

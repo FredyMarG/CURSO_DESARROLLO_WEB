@@ -44,7 +44,7 @@
             </article>
         </div>
         <section class="academy-card-panel">
-            <h2>Pistas progresivas (4 niveles)</h2>
+            <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Primera regla de ARIA: usa <code>&lt;button&gt;</code> nativo en lugar de <code>&lt;div role="button"&gt;</code>.</p></details>
                 <details><summary>Nivel 2 · Pista específica</summary><p>Añade <code>&lt;label for="buscar"&gt;Buscar en el sitio&lt;/label&gt;</code> y <code>role="status"</code> al párrafo de estado.</p></details>
@@ -52,7 +52,9 @@
                 <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;button type="button" aria-label="Cerrar panel"&gt;✕&lt;/button&gt;
 &lt;label for="buscar"&gt;Buscar en el sitio&lt;/label&gt;
 &lt;input id="buscar" type="search"&gt;
-&lt;p role="status" aria-live="polite"&gt;Sin resultados.&lt;/p&gt;</code></pre></details>
+&lt;p role="status" aria-live="polite"&gt;Sin resultados.&lt;/p&gt;</code></pre>
+                <p><strong>Casos de prueba:</strong> Normal: código conforme a los requisitos. Límite: caso mínimo válido o borde de regla. Inválido: entrada vacía o sintaxis incorrecta detectada por el corrector. <strong>Alternativa válida:</strong> puedes organizar las etiquetas semánticas equivalentes manteniendo la jerarquía de encabezados y atributos accesibles.</p>
+                </details>
             </div>
         </section>
     </main>

@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## HOMOLOGACIÓN UNIVERSAL DE EJERCICIOS DE TODA LA ACADEMIA (2026-12-11)
+
+- [x] **CSS (`13/13`) y HTML (`15/15`):** Homologar encabezados (`Enunciado`, `Práctica interactiva`, `Ayudas progresivas`), `Criterios de aceptación`, rejilla `.academy-horizontal-grid` (`07`–`10` en CSS) y `Pista 4` con código y casos de prueba.
+- [x] **Git y GitHub (`38/38`):** Añadir `Enunciado`, `Criterios de aceptación`, `Resultado esperado`, `Ayudas progresivas` y bloques de comandos Git Bash + casos en el nivel 4 sin romper `git-exercises.js` ni `git-pilot-audit.cjs`.
+- [x] **Node.js (`1/1`):** Homologar `NODE/Ejercicios/Fundamentos/01-primer-programa/index.html` con Git Bash, cuadrícula `2` columnas, práctica interactiva y `4` pistas.
+- [x] **Plantilla maestra:** Conservar `.academy-hints-list` en `RESOURCES COURSE/templates/practice.html`.
+- [ ] **Pendiente externo/humano:** Publicación en `origin/main` (bloqueo TLS local `SEC_E_UNTRUSTED_ROOT`), confirmación CI/Pages y validación humana en [ACTA_VALIDACION_HUMANA_JS.md](ACTA_VALIDACION_HUMANA_JS.md).
+
 ## CONSOLIDACIÓN DEFINITIVA DE EJERCICIOS Y LABORATORIOS DE TODA LA ACADEMIA (2026-12-11)
 
 - [x] **Referencia `132eb41f` y `37/37` ejercicios JS:** Separar `Enunciado` y `Práctica interactiva` en `.academy-horizontal-grid` en los `37/37` ejercicios, incluir `Criterios de aceptación`, `Pista 4` con `<pre><code>` + casos normal/límite/inválido + alternativa válida, mover pistas fuera de `<head>` en `Uso de Cookies` y retirar el `style=` residual en `06 Metodos de Arrays`.

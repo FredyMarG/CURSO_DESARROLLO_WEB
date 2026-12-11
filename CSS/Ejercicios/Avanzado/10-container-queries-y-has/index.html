@@ -48,14 +48,25 @@
         </section>
         <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
         <section class="academy-card-panel">
-            <h2>Reto de comprobación</h2>
+            <h2>Enunciado y criterios de aceptación</h2>
             <p>Prueba la tarjeta con un ancho disponible inferior y superior a 480 px. Activa y desactiva la casilla y explica cómo cambia el padre.</p>
-            <h2>Pistas progresivas</h2>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Una consulta de contenedor depende del espacio de su contenedor, no directamente del viewport; :has() permite seleccionar un elemento según sus descendientes.</p></details>
                 <details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona container-type: inline-size, container-name, @container y el selector que contiene :has().</p></details>
                 <details><summary>Nivel 3 · Procedimiento</summary><p>En una ventana suficientemente amplia, fija 400 px y luego 620 px. Observa la disposición. Marca y desmarca la casilla en ambos tamaños; en móvil comprueba el ancho real con DevTools.</p></details>
-                <details><summary>Nivel 4 · Solución razonada</summary><p>Por debajo de 480 px de ancho en línea del contenedor, la tarjeta se apila; desde 480 px cambia a dos columnas. El selector .product-card:has(.fav-check:checked) permite destacar la tarjeta si la casilla interna está marcada. La anchura solicitada por el control puede quedar limitada por max-width: 100%.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Por debajo de 480 px de ancho en línea del contenedor, la tarjeta se apila; desde 480 px cambia a dos columnas. El selector .product-card:has(.fav-check:checked) permite destacar la tarjeta si la casilla interna está marcada. La anchura solicitada por el control puede quedar limitada por max-width: 100%.</p>
+                <p><strong>Casos de prueba:</strong> Normal: valores estándar. Límite: valores en frontera (0 px / máximo). Inválido: desbordamiento o conflicto de especificidad. <strong>Alternativa válida:</strong> puedes aplicar propiedades modernas equivalentes verificando Computed en DevTools.</p>
+                <pre class="code-block"><code>.contenedor-tarjeta {
+  container-type: inline-size;
+}
+@container (min-width: 420px) {
+  .tarjeta { display: grid; grid-template-columns: 1fr 2fr; }
+}
+.formulario:has(input:invalid) { border-color: #f87171; }</code></pre>
+                </details>
             </div>
         </section>
     </main>

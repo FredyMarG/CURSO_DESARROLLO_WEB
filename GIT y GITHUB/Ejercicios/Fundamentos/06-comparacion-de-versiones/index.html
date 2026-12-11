@@ -31,6 +31,7 @@
         </header>
         <!-- section delimita el enunciado y aria-label proporciona un nombre a la región para localizarla con tecnologías de asistencia. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+        <h2>Enunciado</h2>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Fundamentos. Estudia antes:</strong> 02 y 04.</p>
         <p><strong>Criterio de aprobación:</strong> Selecciona los extremos correctos de cada comparación.</p>
@@ -38,6 +39,10 @@
         <p><strong>Competencia</strong> Elegir los extremos de una comparación.</p>
         <p>Has preparado una primera edición y después modificaste otra vez el mismo archivo.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
@@ -48,6 +53,7 @@
             <p>Con dos commits y una edición sin preparar, predice qué muestra git diff, git diff --staged y git diff HEAD~1 HEAD. Prepara la edición y repite.</p>
             <p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p>
             <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
+            <h2>Ayudas progresivas</h2>
             <details>
                 <summary>Pista conceptual</summary>
                 <p>La orden con dos commits compara snapshots históricos. Los otros dos diff dependen de si el cambio se preparó.</p>
@@ -64,6 +70,8 @@
                 <summary>Solución y criterio de aprobación</summary>
                 <p>diff compara índice y disco; --staged compara HEAD e índice; HEAD~1 HEAD compara los dos commits. Preparar la edición cambia los dos primeros resultados, no la comparación de commits.</p>
                 <p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p>
+            <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git diff --staged</code></pre>
             </details>
         </section>
     </main>

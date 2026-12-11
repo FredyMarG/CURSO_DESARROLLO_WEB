@@ -31,10 +31,15 @@
             <p class="academy-practice-description" data-activity-description>Recupera cambios y referencias mediante stash, restore, reset y reflog.</p>
         </header>
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+        <h2>Enunciado</h2>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Intermedio. Estudia antes:</strong> 06.</p>
         <p><strong>Criterio de aprobación:</strong> Verifica el resultado de cada intento de recuperación sin borrar trabajo ajeno al caso.</p>
         <p class="git-lead-muted">Elige el comando exacto para resolver cada situación sin perder código ni romper el historial compartido.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
 
         <section class="card" id="quizArea" aria-label="Casos de recuperación"></section>
@@ -47,6 +52,7 @@
             <p>En un repositorio temporal crea A y B, guarda el hash de B y una rama respaldo. Guarda además una edición no confirmada mediante stash. Mueve la rama a A con reset --hard únicamente en esta copia y recupera B y el borrador.</p>
             <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
             <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <h2>Ayudas progresivas</h2>
             <details>
                 <summary>Pista conceptual</summary>
                 <p>El commit B y el borrador son dos piezas distintas. Una rama de respaldo conserva B y un stash conserva la edición sin confirmar.</p>
@@ -94,7 +100,9 @@
                 <li>Consulta git reflog y fija el commit perdido con git switch --detach c002 seguido de git switch -c rescate.</li>
                 <li>Usa git revert HEAD para mantener la historia compartida y restaurar el contenido anterior.</li>
             </ul>
-        </details>
+        <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git reflog</code></pre>
+            </details>
         <!-- El formulario agrupa las entradas de una misma comprobación. La lógica escucha su envío para mantener el recorrido por teclado. -->
         <form id="rescue-form">
             <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->

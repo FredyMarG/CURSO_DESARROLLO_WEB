@@ -52,6 +52,7 @@
             <p>En una carpeta desechable crea main y hotfix. Crea el repositorio principal y el worktree de hotfix como carpetas hermanas dentro del mismo directorio temporal único. Edita un archivo allí y prepara el cambio; compara status de ambos directorios y las referencias.</p>
             <p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p>
             <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <h2>Ayudas progresivas</h2>
             <details>
                 <summary>Pista conceptual</summary>
                 <p>Los árboles de trabajo comparten el almacén de objetos y mantienen su propio directorio, índice y HEAD.</p>
@@ -68,6 +69,8 @@
                 <summary>Solución y criterio de aprobación</summary>
                 <p>Cada árbol tiene su propio HEAD e índice; los objetos y muchas referencias son compartidos. La edición preparada del árbol adicional no aparece en el índice de main. Confirma o restaura únicamente en el árbol correspondiente y elimina el árbol cuando esté limpio.</p>
                 <p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p>
+            <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git worktree list</code></pre>
             </details>
         </section>
     </main>

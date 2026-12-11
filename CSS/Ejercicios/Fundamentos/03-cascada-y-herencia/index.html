@@ -19,11 +19,11 @@
             <h1>03. Cascada y herencia</h1>
             <p class="academy-practice-description">Predice los valores aplicados, distingue cascada de herencia y resuelve conflictos sin aumentar innecesariamente la especificidad.</p>
         </header>
-<section class="academy-horizontal-grid" aria-label="Práctica interactiva"><article class="academy-card-panel"><h2>Contexto e instrucciones</h2><p>El HTML permanece fijo. Modifica solo CSS y predice el color de cada texto.</p><ol><li>Define #075985 en .panel.</li><li>Asigna #334155 a los párrafos.</li><li>Aplica #991b1b mediante la clase mensaje, sin ID ni !important.</li></ol><pre class="code-block"><code>&lt;section class=&quot;panel&quot;&gt;
+<section class="academy-horizontal-grid" aria-label="Práctica interactiva"><article class="academy-card-panel"><h2>Enunciado</h2><p>El HTML permanece fijo. Modifica solo CSS y predice el color de cada texto.</p><ol><li>Define #075985 en .panel.</li><li>Asigna #334155 a los párrafos.</li><li>Aplica #991b1b mediante la clase mensaje, sin ID ni !important.</li></ol><pre class="code-block"><code>&lt;section class=&quot;panel&quot;&gt;
     &lt;p id=&quot;aviso&quot; class=&quot;mensaje&quot;&gt;Aviso importante&lt;/p&gt;
     &lt;p class=&quot;secundario&quot;&gt;Texto secundario&lt;/p&gt;
     &lt;span&gt;Texto heredado&lt;/span&gt;
-&lt;/section&gt;</code></pre><p>El corrector verifica los colores calculados; revisa en DevTools que realmente se cumpla la estrategia de selectores solicitada.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-03" data-css-expect="[[&quot;Aviso rojo oscuro&quot;,&quot;#aviso&quot;,&quot;color&quot;,&quot;rgb(153, 27, 27)&quot;],[&quot;Párrafo secundario gris oscuro&quot;,&quot;.secundario&quot;,&quot;color&quot;,&quot;rgb(51, 65, 85)&quot;],[&quot;Span hereda azul&quot;,&quot;.panel span&quot;,&quot;color&quot;,&quot;rgb(7, 89, 133)&quot;]]"><h2>Editor y comprobación inmediata</h2><template data-css-markup><section class="panel">
+&lt;/section&gt;</code></pre><p>El corrector verifica los colores calculados; revisa en DevTools que realmente se cumpla la estrategia de selectores solicitada.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-03" data-css-expect="[[&quot;Aviso rojo oscuro&quot;,&quot;#aviso&quot;,&quot;color&quot;,&quot;rgb(153, 27, 27)&quot;],[&quot;Párrafo secundario gris oscuro&quot;,&quot;.secundario&quot;,&quot;color&quot;,&quot;rgb(51, 65, 85)&quot;],[&quot;Span hereda azul&quot;,&quot;.panel span&quot;,&quot;color&quot;,&quot;rgb(7, 89, 133)&quot;]]"><h2>Práctica interactiva</h2><template data-css-markup><section class="panel">
     <p id="aviso" class="mensaje">Aviso importante</p>
     <p class="secundario">Texto secundario</p>
     <span>Texto heredado</span>
@@ -36,7 +36,7 @@ p {
 /* Resuelve el aviso mediante una clase. */
 .mensaje {
 }</textarea><div class="git-flex-row"><button type="button" class="nav-btn" data-css-preview>Vista previa</button><button type="button" class="nav-btn" data-css-run>Comprobar solución</button><button type="button" class="nav-btn" data-css-reset>Restaurar código inicial</button></div><div class="academy-feedback" data-css-feedback role="status" aria-live="polite">Completa las reglas y comprueba el resultado.</div><iframe sandbox="" title="Vista previa aislada" data-css-frame></iframe></article></section>
-<section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Una declaración directa evita recurrir a la herencia ordinaria.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona Styles y Computed. Identifica el origen de color para cada elemento.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Define color en .panel, p y .mensaje. Compara la clase con el selector de tipo.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>.panel {
+<section class="academy-card-panel"><h2>Ayudas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Una declaración directa evita recurrir a la herencia ordinaria.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona Styles y Computed. Identifica el origen de color para cada elemento.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Define color en .panel, p y .mensaje. Compara la clase con el selector de tipo.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>.panel {
     color: #075985; /* Color heredable del panel. */
 }
 p {
@@ -44,7 +44,9 @@ p {
 }
 .mensaje {
     color: #991b1b; /* La clase supera al tipo en igual precedencia. */
-}</code></pre><p>El span hereda el azul; el párrafo secundario recibe gris directamente; la clase mensaje supera al selector p en igualdad de precedencia. No se necesita ID ni !important.</p></details></div></section>
+}</code></pre><p>El span hereda el azul; el párrafo secundario recibe gris directamente; la clase mensaje supera al selector p en igualdad de precedencia. No se necesita ID ni !important.</p>
+                <p><strong>Casos de prueba:</strong> Normal: código conforme a los requisitos. Límite: caso mínimo válido o borde de regla. Inválido: entrada vacía o sintaxis incorrecta detectada por el corrector. <strong>Alternativa válida:</strong> puedes usar selectores o propiedades equivalentes en cascada siempre que el valor calculado final coincida.</p>
+                </details></div></section>
     </main>
 </body>
 </html>

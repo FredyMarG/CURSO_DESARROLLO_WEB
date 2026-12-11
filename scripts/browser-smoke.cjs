@@ -1124,11 +1124,11 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         doc.querySelectorAll('nav[aria-label="Elegir nivel"] a').length===3 &&
         levels.slice(0,3).length===3 && levels.slice(0,3).every(node=>node.querySelector('a[href*="Evaluaciones/"]')));
     }
-    await go('JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/index.html',doc=>!!doc.querySelector('main.academy-legacy-practice-main'));
-    check('JS práctica histórica: contenedor, cabecera y controles originales',
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/index.html',doc=>!!doc.querySelector('main.academy-practice'));
+    check('JS práctica homologada: contenedor, cabecera y controles originales',
       page().querySelectorAll('main').length===1 &&
       !!page().querySelector('main > header.academy-practice-header h1') &&
-      !!page().querySelector('main #main-sol') && !!page().querySelector('main .enunciado button'));
+      !!page().querySelector('main #main-sol') && !!page().querySelector('main button[onclick="solucion()"]'));
     await go('CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html',doc=>!!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
     check('Proyecto CSS: navegación común y recurso comentado conservado',
       page().querySelector('[data-academy-practice-nav]').querySelectorAll('a').length>=7 &&

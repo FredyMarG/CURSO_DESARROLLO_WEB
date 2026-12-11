@@ -30,6 +30,7 @@
             <p class="academy-practice-description" data-activity-description>Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.</p>
         </header>
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+        <h2>Enunciado</h2>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Intermedio. Estudia antes:</strong> 03–05.</p>
         <p><strong>Criterio de aprobación:</strong> Identifica la divergencia y conserva los commits de ambos lados.</p>
@@ -37,6 +38,10 @@
         <p><strong>Competencia</strong> Interpretar ahead y behind.</p>
         <p>git rev-list --left-right --count HEAD...origin/main devuelve 2 y 1 después de fetch.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
@@ -47,6 +52,7 @@
             <p>Desde dos clones de un remoto local, genera dos commits exclusivos en A y uno en B. Publica A y ejecuta fetch en B. Predice la comparación B frente a origin/main.</p>
             <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
             <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <h2>Ayudas progresivas</h2>
             <details>
                 <summary>Pista conceptual</summary>
                 <p>Numera los commits alcanzables desde cada referencia y elimina los compartidos antes de comparar ambas cantidades.</p>
@@ -63,6 +69,8 @@
                 <summary>Solución y criterio de aprobación</summary>
                 <p>La salida esperada es 1 y 2 si no existen otros commits exclusivos. Integra mediante merge en B si el ejercicio requiere conservar ambos linajes; verifica ambos cambios.</p>
                 <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git rev-list --left-right --count HEAD...origin/main</code></pre>
             </details>
         </section>
     </main>

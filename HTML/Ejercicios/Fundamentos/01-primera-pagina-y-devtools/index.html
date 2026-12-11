@@ -25,7 +25,7 @@
 
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Contexto, requisitos e instrucciones</h2>
+                <h2>Enunciado</h2>
                 <p>Acabas de crear la carpeta <code>mi-primer-sitio/</code> en Visual Studio Code y necesitas su archivo <code>index.html</code> inicial.</p>
                 <ul>
                     <li>Incluye <code>&lt;!doctype html&gt;</code> y <code>&lt;html lang="es"&gt;</code>.</li>
@@ -34,13 +34,17 @@
                 </ul>
                 <p><strong>Errores frecuentes:</strong> olvidar cerrar <code>&lt;/title&gt;</code> o escribir contenido visible fuera de <code>&lt;body&gt;</code>.</p>
                 <p><strong>Variante adicional:</strong> añade un segundo párrafo explicando la diferencia entre HTTP y HTTPS.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
+                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
                 <p><strong>Comprobación real:</strong> guarda tu solución en una carpeta de práctica como index.html, ábrela con Live Server y registra la URL y el estado del documento en Network. El corrector integrado verifica requisitos concretos del HTML, no ejecuta Live Server ni certifica la conformidad completa.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-01"
                      data-expect='[{"label":"&lt;!doctype html&gt;","checks":["!doctype"]},{"label":"&lt;html lang=\"es\"&gt;","checks":["html[lang=\"es\" i]"]},{"label":"&lt;meta charset=\"utf-8\"&gt;","checks":["head &gt; meta[charset=\"utf-8\" i]"]},{"label":"&lt;title&gt;...&lt;/title&gt;","checks":["+head &gt; title"]},{"label":"&lt;h1&gt;...&lt;/h1&gt;","checks":["+body h1"]},{"label":"&lt;p&gt;...&lt;/p&gt;","checks":["+body p"]}]'>
-                <h2>Editor y comprobación inmediata</h2>
+                <h2>Práctica interactiva</h2>
                 <label for="editor-01">Escribe tu código HTML5:</label>
                 <textarea id="editor-01" data-html-editor rows="10">&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
@@ -63,14 +67,13 @@
         </section>
 
         <section class="academy-card-panel" aria-label="Pistas progresivas y solución">
-            <h2>Pistas progresivas (4 niveles)</h2>
+            <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un documento HTML5 separa metadatos (<code>&lt;head&gt;</code>) de contenido visible (<code>&lt;body&gt;</code>).</p></details>
                 <details><summary>Nivel 2 · Pista específica</summary><p>Comprueba que el <code>&lt;h1&gt;</code> no esté vacío y añade debajo un elemento <code>&lt;p&gt;...&lt;/p&gt;</code>.</p></details>
                 <details><summary>Nivel 3 · Guía parcial</summary><p>Dentro de <code>&lt;body&gt;</code>: <code>&lt;h1&gt;Hola Web&lt;/h1&gt;</code> seguido de <code>&lt;p&gt;Mi primer proyecto con Live Server.&lt;/p&gt;</code>.</p></details>
                 <details>
-                    <summary>Nivel 4 · Solución completa y explicación</summary>
-                    <pre class="code-block" data-hc-solution="true"><code>&lt;!doctype html&gt;
+                    <summary>Nivel 4 · Solución completa y explicación</summary><pre class="code-block" data-hc-solution="true"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
 &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -82,6 +85,7 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
                     <p><strong>Por qué funciona:</strong> <code>&lt;!doctype html&gt;</code> activa el modo estándar; <code>lang="es"</code> y <code>charset="utf-8"</code> declaran idioma y codificación; ayudan a tecnologías de asistencia y a interpretar caracteres si el archivo está realmente guardado en UTF-8.</p>
+                <p><strong>Casos de prueba:</strong> Normal: código conforme a los requisitos. Límite: caso mínimo válido o borde de regla. Inválido: entrada vacía o sintaxis incorrecta detectada por el corrector. <strong>Alternativa válida:</strong> puedes organizar las etiquetas semánticas equivalentes manteniendo la jerarquía de encabezados y atributos accesibles.</p>
                 </details>
             </div>
         </section>

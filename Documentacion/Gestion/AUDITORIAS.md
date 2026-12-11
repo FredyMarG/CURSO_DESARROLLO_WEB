@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## ACADEMIA-HOMOLOGACION-UNIVERSAL-EJERCICIOS-20261211
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `54c71797258c9179772379c24b7f1798727a542d`.
+
+- **CSS (`13/13`) y HTML (`15/15`):** Normalizada la estructura pedagógica (`Enunciado`, `Práctica interactiva`, `Criterios de aceptación`, `Resultado esperado`, `Ayudas progresivas` con código y casos normal/límite/inválido + alternativa válida), envolviendo `07`–`10` de CSS en `.academy-horizontal-grid` sin alterar `data-html-check` ni `data-css-check`.
+- **Git y GitHub (`38/38`):** Homologados los `38` ejercicios conservando `git-exercises.js`, `data-git-exercise`, `reto-autonomo` y los simuladores de terminal; incorporados `Enunciado`, `Criterios de aceptación`, `Ayudas progresivas` y bloques `code-block` en el cuarto nivel.
+- **Node.js (`1/1`):** Homologado `NODE/Ejercicios/Fundamentos/01-primer-programa/index.html` bajo `ejercicio-template` con tema verde, Git Bash (`pwd`, `node hola.js`), simulador interactivo y `4` pistas.
+- **Plantilla compartida:** Restaurado `.academy-hints-list` dentro de `RESOURCES COURSE/templates/practice.html`.
+
 ## ACADEMIA-CONSOLIDACION-EJERCICIOS-LABS-20261211
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

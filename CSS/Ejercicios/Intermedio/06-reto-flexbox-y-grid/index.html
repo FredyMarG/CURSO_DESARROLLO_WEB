@@ -44,14 +44,29 @@
     
         <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
         <section class="academy-card-panel">
-            <h2>Reto de comprobación</h2>
+            <h2>Enunciado y criterios de aceptación</h2>
             <p>Completa los dos retos: una barra horizontal con elementos separados y centrados, y una galería de tres columnas iguales con 14 px de separación.</p>
-            <h2>Pistas progresivas</h2>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Flexbox distribuye elementos a lo largo de un eje principal; Grid define pistas de columnas.</p></details>
                 <details><summary>Nivel 2 · Herramienta</summary><p>En Flexbox usa display, justify-content y align-items. En Grid usa display, grid-template-columns y gap.</p></details>
                 <details><summary>Nivel 3 · Procedimiento</summary><p>Selecciona el primer reto, escribe las tres declaraciones y comprueba. Selecciona el segundo, define tres columnas iguales y ajusta el espacio. Observa también la vista previa.</p></details>
-                <details><summary>Nivel 4 · Solución razonada</summary><p>Reto 1: display: flex; justify-content: space-between; align-items: center; gap: 12px; (gap es opcional en este reto). Reto 2: display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; . El verificador exige las declaraciones del enunciado; comprueba visualmente cualquier alternativa equivalente.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Reto 1: display: flex; justify-content: space-between; align-items: center; gap: 12px; (gap es opcional en este reto). Reto 2: display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; . El verificador exige las declaraciones del enunciado; comprueba visualmente cualquier alternativa equivalente.</p>
+                <p><strong>Casos de prueba:</strong> Normal: valores estándar. Límite: valores en frontera (0 px / máximo). Inválido: desbordamiento o conflicto de especificidad. <strong>Alternativa válida:</strong> puedes aplicar propiedades modernas equivalentes verificando Computed en DevTools.</p>
+                <pre class="code-block"><code>.barra-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.rejilla-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}</code></pre>
+                </details>
             </div>
         </section>
     </main>

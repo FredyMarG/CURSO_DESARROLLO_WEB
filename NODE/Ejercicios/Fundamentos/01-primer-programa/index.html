@@ -13,31 +13,74 @@
 <body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Ejercicios/Fundamentos/01-primer-programa/index.html">
     <main class="academy-practice">
         <header class="academy-practice-header">
-            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 01 · FUNDAMENTOS</span>
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/node.svg" alt="" width="16" height="16">EJERCICIO 01 · FUNDAMENTOS</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
             <h1>01. Primer programa de Node.js</h1>
-            <p class="academy-practice-description">Después de M03 · Ejecuta JavaScript fuera del navegador.</p>
+            <p class="academy-practice-description"><strong>Competencias:</strong> ejecución de scripts con Node.js en Git Bash. <strong>Prerrequisitos:</strong> M03 · Instalación.</p>
             <a class="academy-pill-btn" href="../../../Fundamentos/03.%20Instalacion/index.html">M03 · Instalación</a>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y comprobación">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo y requisitos</h2><p>Necesitas Node.js instalado, VS Code y PowerShell. No necesitas conexión.</p>
-                <ol><li>Crea una carpeta y un archivo hola.js.</li><li>Declara una constante nombre.</li><li>Muestra un saludo con console.log.</li><li>Desde la carpeta, ejecuta node hola.js.</li><li>Cambia el nombre y repite la ejecución.</li></ol>
-                <h3>Resultado esperado</h3><pre class="code-block"><code>Hola, estudiante</code></pre>
+                <h2>Enunciado</h2>
+                <p>Necesitas Node.js instalado, VS Code y Git Bash. Esta práctica funciona sin conexión.</p>
+                <ol type="A">
+                    <li>Crea una carpeta de trabajo y un archivo <code>hola.js</code>.</li>
+                    <li>Declara una constante <code>nombre</code> y valida que no esté vacía.</li>
+                    <li>Muestra un saludo con <code>console.log()</code> y ejecuta <code>node hola.js</code> en Git Bash.</li>
+                </ol>
+                <h3>Criterios de aceptación</h3>
+                <ul>
+                    <li>El script imprime el saludo con el nombre configurado.</li>
+                    <li>Si el nombre está vacío, muestra un aviso controlado sin lanzar excepción.</li>
+                </ul>
+                <p><strong>Resultado esperado:</strong> <code>Hola, estudiante</code> en la salida de terminal.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Pistas y solución</h2>
-                <div class="academy-hints-list">
-                    <details><summary>Nivel 1 · Concepto</summary><p>Node.js ejecuta JavaScript sin un documento HTML.</p></details>
-                    <details><summary>Nivel 2 · Herramienta</summary><p>Abre una terminal en la carpeta del archivo.</p></details>
-                    <details><summary>Nivel 3 · Procedimiento</summary><p>Usa const para el texto y console.log para mostrarlo.</p></details>
-                    <details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>const nombre = "estudiante"; // Guarda el nombre que mostraremos.
-console.log("Hola, " + nombre); // Imprime el saludo en la terminal.</code></pre><p>Ejecuta node hola.js. Si no encuentra el archivo, revisa el directorio con Get-Location.</p></details>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado simulando la ejecución de <code>node hola.js</code> y reprodúcelo después en Git Bash.</p>
+                <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
+                    <label class="academy-sr-only" for="nodeNameInput">Nombre para el saludo</label>
+                    <input class="academy-control-flex academy-control-min-200" id="nodeNameInput" type="text" value="estudiante" placeholder="Escribe un nombre...">
+                    <button type="button" id="btnRunNode">▶ Ejecutar node hola.js</button>
+                    <button type="button" id="btnResetNode">Reiniciar</button>
                 </div>
-                <h3>Evidencia</h3><p>Conserva hola.js, dos ejecuciones con nombres distintos y una explicación de lo que hace Node.js.</p>
+                <div id="nodeSimOut" class="academy-practice-output academy-font-monospace" role="status" aria-live="polite">$ node hola.js -> Hola, estudiante</div>
             </article>
+        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 01. Primer programa">
+            <h2>Ayudas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Pista 1 · Orientación conceptual</summary><p>Node.js ejecuta archivos JavaScript directamente desde la terminal sin necesidad de un documento HTML.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Usa <code>const</code>, <code>console.log()</code> y el comando <code>node hola.js</code> en Git Bash.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Abre Git Bash en la carpeta del proyecto (verifica con <code>pwd</code>). 2) Crea <code>hola.js</code>. 3) Ejecuta <code>node hola.js</code> y prueba con otro nombre.</p></details>
+                <details>
+                    <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                    <p><strong>Casos de prueba:</strong> Normal: <code>nombre = "estudiante"</code> → <code>Hola, estudiante</code>. Límite: nombre con espacios recortado con <code>trim()</code>. Inválido: cadena vacía muestra aviso controlado. <strong>Alternativa válida:</strong> usar plantilla literal <code>`Hola, ${nombre}`</code>.</p>
+                    <pre class="code-block"><code>const nombre = "estudiante"; // Guarda el nombre que mostraremos.
+if (!nombre.trim()) {
+    console.log("Ingresa un nombre válido.");
+} else {
+    console.log(`Hola, ${nombre.trim()}`); // Imprime el saludo en Git Bash.
+}</code></pre>
+                </details>
+            </div>
         </section>
         <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Guía de ejercicios</a><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/01-entorno-y-cli/index.html">Laboratorio 01 · Entorno y CLI</a></nav>
     </main>
+    <script>
+        (() => {
+            const input = document.getElementById('nodeNameInput');
+            const out = document.getElementById('nodeSimOut');
+            document.getElementById('btnRunNode').addEventListener('click', () => {
+                const name = input.value.trim();
+                out.textContent = name ? `$ node hola.js -> Hola, ${name}` : 'Error controlado: ingresa un nombre válido antes de ejecutar.';
+            });
+            document.getElementById('btnResetNode').addEventListener('click', () => {
+                input.value = 'estudiante';
+                out.textContent = '$ node hola.js -> Hola, estudiante';
+            });
+        })();
+    </script>
 </body>
 </html>

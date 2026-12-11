@@ -21,23 +21,32 @@
         <p class="academy-practice-description" data-activity-description>Separa cambios por intención y demuestra qué contiene cada commit.</p>
     </header>
     <section class="git-exercise-intro" aria-label="Preparación y objetivos">
+        <h2>Enunciado</h2>
         <p><strong>Prerrequisitos:</strong> M01 y <a href="../../../Fundamentos/02-primer-repositorio-y-commits/index.html">M02</a>. No requiere programación.</p>
         <p>Abre Git Bash y prepara una carpeta nueva según el <a href="../../../Laboratorios/index.html#preparacion">centro de laboratorios</a>. Usa identidad local ficticia. Ejecuta cada orden por separado y detente si falla. No trabajes sobre el repositorio del curso.</p>
         <p><strong>Escenario:</strong> Confirma un README.md y un manual.txt iniciales. Corrige el README, añade instrucciones al manual y crea un borrador sin rastrear. Registra exactamente dos commits de mejora, cada uno con un propósito independiente, sin incluir el borrador.</p>
         <p>Predice los resultados antes de ejecutar los comandos. La práctica se evalúa con evidencias de Git real, no por visitar la página.</p>
-    </section>
+    <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+        </section>
     <section aria-labelledby="reto-autonomo">
         <h2 id="reto-autonomo">Reto autónomo · Resolución y evidencias</h2>
         <p>Entrega los tres mensajes, los dos diffs preparados y el estado final.</p>
         <!-- Las ayudas nativas no revelan la solución hasta que se solicita. -->
-        <details><summary>1. Pista conceptual</summary><p>Separa cambios por intención y demuestra qué contiene cada commit. Distingue disco, índice e historial antes de cambiar el estado.</p></details>
+        <h2>Ayudas progresivas</h2>
+            <details><summary>1. Pista conceptual</summary><p>Separa cambios por intención y demuestra qué contiene cada commit. Distingue disco, índice e historial antes de cambiar el estado.</p></details>
         <details><summary>2. Pista de preparación</summary><pre><code>printf 'Portada\n' &gt; README.md
 printf 'Manual\n' &gt; manual.txt</code></pre><p>Completa el escenario descrito y verifica el resultado de cada orden.</p></details>
         <details><summary>3. Pista de herramientas</summary><pre><code>git add -- README.md
 git diff --staged
 git log --oneline
 git show --stat HEAD</code></pre><p>Ejecuta solo las órdenes pertinentes después de preparar el escenario.</p></details>
-        <details><summary>4. Solución razonada y criterio</summary><p>Prepara y confirma README.md primero; luego manual.txt. Comprueba cada commit con git show --stat HEAD y git show --stat HEAD~1. El borrador conserva ?? y el historial tiene tres commits.</p><p>Entrega los tres mensajes, los dos diffs preparados y el estado final. Corrige cualquier discrepancia y explica su causa.</p></details>
+        <details><summary>4. Solución razonada y criterio</summary><p>Prepara y confirma README.md primero; luego manual.txt. Comprueba cada commit con git show --stat HEAD y git show --stat HEAD~1. El borrador conserva ?? y el historial tiene tres commits.</p><p>Entrega los tres mensajes, los dos diffs preparados y el estado final. Corrige cualquier discrepancia y explica su causa.</p><p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git status
+git log --oneline -n 5</code></pre>
+            </details>
     </section>
     <section><h2>Recursos</h2><p><a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Guía de M02</a> · <a href="../../../Evaluaciones/fundamentos.html">Evaluación de Fundamentos</a></p></section>
 </main>

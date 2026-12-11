@@ -29,8 +29,13 @@
             <p class="academy-practice-description" data-activity-description>Revisa cambios de una rama y prepara observaciones justificadas para un pull request.</p>
         </header>
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+        <h2>Enunciado</h2>
         <p><strong>Nivel:</strong> Intermedio. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Producir una revisión accionable y verificar que la corrección corresponde a la revisión actual.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
+        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
         <section>
@@ -63,6 +68,8 @@
             <details>
                 <summary>4. Solución razonada</summary>
                 <p>La primera revisión debe mostrar la eliminación de Seguridad. La observación debe identificar README.md, el requisito incumplido y la condición de aprobación. El autor restaura la sección y confirma otro cambio. Tras fetch, la revisión final debe conservar Seguridad y la mejora de Instalación. Los hashes anterior y posterior deben diferir. Un remoto local no aloja PR; la revisión se documenta manualmente. Para practicar PR real usa solo un repositorio autorizado.</p>
+            <p><strong>Casos de prueba:</strong> Normal: flujo limpio sobre rama o carpeta temporal. Límite: conflicto, archivo sin seguimiento o estado vacío. Inválido: comando incompleto o ruta inexistente rechazada con error de Git. <strong>Alternativa válida:</strong> puedes inspeccionar primero con <code>git status</code> y <code>git diff</code> antes de ejecutar el cambio.</p>
+                <pre class="code-block"><code>git diff origin/main...origin/docs/manual</code></pre>
             </details>
         </section>
         <section>

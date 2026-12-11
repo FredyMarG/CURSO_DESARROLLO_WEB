@@ -1,5 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-11 · ACADEMIA-HOMOLOGACION-UNIVERSAL-EJERCICIOS — Homologación de ejercicios en Git (38), HTML (15), CSS (13), JS (37) y Node.js (1)
+
+Sobre `54c71797258c9179772379c24b7f1798727a542d`:
+- **CSS (`13/13` ejercicios):** Homologados los `13` ejercicios bajo `Enunciado` + `Práctica interactiva` + `Criterios de aceptación` + `Ayudas progresivas` con `<pre class="code-block"><code>` y casos normal/límite/inválido + alternativa válida (`07`–`10` envueltos en `.academy-horizontal-grid`).
+- **HTML (`15/15` ejercicios):** Alineados títulos (`Enunciado`, `Práctica interactiva`, `Ayudas progresivas`), `Criterios de aceptación`, `Resultado esperado` y casos de prueba + alternativa válida en Nivel 4 sin alterar `data-html-check` ni `data-expect`.
+- **Git y GitHub (`38/38` ejercicios):** Incorporados `Enunciado`, `Criterios de aceptación`, `Resultado esperado`, `Ayudas progresivas` y `<pre class="code-block"><code>` con comandos Git Bash y casos de prueba en el cuarto nivel, conservando intactos `git-exercises.js`, `data-git-exercise`, los simuladores de terminal y los retos autónomos.
+- **Node.js (`1/1` ejercicio existente):** Homologado [01-primer-programa](../../NODE/Ejercicios/Fundamentos/01-primer-programa/index.html) con tema verde `#10b981`, cuadrícula de 2 columnas, simulador interactivo `node hola.js`, Git Bash como terminal oficial y `4` pistas con código comentado.
+- **Plantilla compartida:** Restaurado `.academy-hints-list` dentro de [practice.html](../../RESOURCES%20COURSE/templates/practice.html). [Evidencia](AUDITORIAS.md#academia-homologacion-universal-ejercicios-20261211).
+
 ## 2026-12-11 · ACADEMIA-CONSOLIDACION-EJERCICIOS-LABS — 37/37 ejercicios JS homologados a 132eb41f, Pista 4 con código, 12/12 labs y preparación transversal
 
 Sobre `132eb41fb6e337bde6000e4440d4131b393be8cf` (`feat(js): separar enunciado y practica de delegacion de eventos`):

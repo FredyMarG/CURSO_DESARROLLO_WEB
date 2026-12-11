@@ -41,14 +41,25 @@
         </div>
         <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
         <section class="academy-card-panel">
-            <h2>Reto de comprobación</h2>
+            <h2>Enunciado y criterios de aceptación</h2>
             <p>Coloca NUEVO en la esquina superior izquierda y después en la inferior derecha. Haz que la capa naranja quede por encima de la azul.</p>
-            <h2>Pistas progresivas</h2>
+            <p><strong>Resultado esperado:</strong> predice y comprueba los resultados en ambos simuladores antes de abrir las ayudas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            <h2>Ayudas progresivas</h2>
             <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un elemento absoluto se sitúa respecto a su bloque contenedor; z-index compara capas dentro del mismo contexto de apilamiento.</p></details>
                 <details><summary>Nivel 2 · Herramienta</summary><p>Usa position: relative en el padre, position: absolute en la insignia y las propiedades top, bottom, left y right. Cambia z-index de las dos capas.</p></details>
                 <details><summary>Nivel 3 · Procedimiento</summary><p>Selecciona cada esquina. Establece azul = 2 y naranja = 3; comprueba el área de solapamiento. Intercambia los valores y vuelve a observar.</p></details>
-                <details><summary>Nivel 4 · Solución razonada</summary><p>El padre relativo sirve de ancla. Superior izquierda: top: 12px; left: 12px; inferior derecha: bottom: 12px; right: 12px. Naranja con z-index: 3 queda delante de azul con 2 en este mismo contexto; si se intercambian, gana azul. En contextos distintos no basta comparar números.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El padre relativo sirve de ancla. Superior izquierda: top: 12px; left: 12px; inferior derecha: bottom: 12px; right: 12px. Naranja con z-index: 3 queda delante de azul con 2 en este mismo contexto; si se intercambian, gana azul. En contextos distintos no basta comparar números.</p>
+                <p><strong>Casos de prueba:</strong> Normal: valores estándar. Límite: valores en frontera (0 px / máximo). Inválido: desbordamiento o conflicto de especificidad. <strong>Alternativa válida:</strong> puedes aplicar propiedades modernas equivalentes verificando Computed en DevTools.</p>
+                <pre class="code-block"><code>.padre { position: relative; } /* Crea el contexto de posicionamiento. */
+.etiqueta {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2; /* Superpone el aviso sobre el contenido hermano. */
+}</code></pre>
+                </details>
             </div>
         </section>
     </main>
