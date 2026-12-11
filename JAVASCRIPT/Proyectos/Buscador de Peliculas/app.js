@@ -111,6 +111,46 @@ const DEMO_CATALOG = [
     Director: "Vince Gilligan",
     Plot: "Un profesor de química diagnosticado con cáncer terminal recurre a fabricar metanfetamina para asegurar el futuro de su familia.",
     imdbRating: "9.5"
+  },
+  {
+    imdbID: "tt1160419",
+    Title: "Dune",
+    Year: "2021",
+    Type: "movie",
+    Genre: "Aventura, Drama, Ciencia Ficción",
+    Director: "Denis Villeneuve",
+    Plot: "Paul Atreides viaja al planeta desértico Arrakis para proteger el recurso más valioso del universo.",
+    imdbRating: "8.0"
+  },
+  {
+    imdbID: "tt0499549",
+    Title: "Avatar",
+    Year: "2009",
+    Type: "movie",
+    Genre: "Acción, Aventura, Fantasía",
+    Director: "James Cameron",
+    Plot: "Un exmarine en Pandora queda dividido entre cumplir sus órdenes y proteger el mundo que siente como su hogar.",
+    imdbRating: "7.9"
+  },
+  {
+    imdbID: "tt4574334",
+    Title: "Stranger Things",
+    Year: "2016–2025",
+    Type: "series",
+    Genre: "Drama, Fantasía, Terror",
+    Director: "Matt & Ross Duffer",
+    Plot: "La desaparición de un niño en Hawkins destapa experimentos secretos y fuerzas sobrenaturales.",
+    imdbRating: "8.7"
+  },
+  {
+    imdbID: "tt3581920",
+    Title: "The Last of Us",
+    Year: "2023–",
+    Type: "series",
+    Genre: "Acción, Aventura, Drama",
+    Director: "Craig Mazin, Neil Druckmann",
+    Plot: "Joel y Ellie atraviesan un país devastado por una pandemia fúngica en busca de supervivencia.",
+    imdbRating: "8.7"
   }
 ];
 
@@ -319,13 +359,21 @@ function omdbUrl(params, apiKey) {
 
 // Función mostrarCatalogoLocal (recibiendo (key)): encapsula esta lógica de Buscador de Peliculas.
 function mostrarCatalogoLocal(key) {
-  // Constante locales: almacena la función flecha que procesa esta acción en Buscador de Peliculas.
-  const locales = DEMO_CATALOG.filter(item => item.Title.toLowerCase().includes(key));
-  currentResults = locales.length ? locales : DEMO_CATALOG;
+  // Busca coincidencias por título, género, director o año dentro del catálogo local.
+  const query = String(key || "").trim().toLowerCase();
+  const locales = query
+    ? DEMO_CATALOG.filter((item) =>
+        [item.Title, item.Genre, item.Director, item.Year]
+          .some((field) => String(field || "").toLowerCase().includes(query))
+      )
+    : DEMO_CATALOG;
+  currentResults = locales;
   // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-  estadoBusqueda.textContent = locales.length
-    ? `📦 Modo offline: mostrando ${locales.length} coincidencia(s) del catálogo local.`
-    : "📦 Modo offline: mostrando catálogo demo destacado.";
+  estadoBusqueda.textContent = !query
+    ? "Catálogo demo listo. Puedes activar la búsqueda en OMDb con tu propia clave."
+    : locales.length
+      ? `📦 Catálogo local: ${locales.length} coincidencia(s) para "${query}".`
+      : `Sin coincidencias para "${query}" en el catálogo local. Prueba otro título, género o activa tu clave OMDb.`;
   renderActiveView();
 }
 
@@ -451,13 +499,17 @@ buscadorInput.addEventListener("input", (evento) => {
   // Captura el valor actual ingresado en el control para procesarlo en busqueda.
   const busqueda = evento.target.value.trim();
 
-  // Bifurca la lógica cuando se cumple (busqueda.length < 3).
-  if (busqueda.length < 3) {
+  // Si el campo está vacío, restaura el catálogo destacado; si hay clave OMDb exige 3+ letras, y en modo local filtra desde 2 letras.
+  const apiKey = apiKeyInput.value.trim();
+  if (!busqueda) {
+    contenedorSugerencias.querySelectorAll(".btn-sugerencia").forEach((btn) => btn.classList.remove("activo"));
     currentResults = DEMO_CATALOG;
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    estadoBusqueda.textContent = "Mostrando catálogo destacado (escribe 3+ letras para buscar).";
+    estadoBusqueda.textContent = "Mostrando catálogo destacado (escribe para buscar).";
     renderActiveView();
-    // Sale de la función sin ejecutar acciones adicionales.
+    return;
+  }
+  if (apiKey && busqueda.length < 3) {
+    estadoBusqueda.textContent = "Escribe al menos 3 letras para consultar OMDb.";
     return;
   }
 
@@ -465,7 +517,7 @@ buscadorInput.addEventListener("input", (evento) => {
     currentView = "explore";
     updateTabUI();
     buscarPeliculas(busqueda);
-  }, 450);
+  }, 250);
 });
 
 // Escucha el evento "click" en contenedorSugerencias para actualizar el estado y la vista ante la interacción.

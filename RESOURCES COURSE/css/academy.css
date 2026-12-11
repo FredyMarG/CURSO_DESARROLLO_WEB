@@ -31057,7 +31057,7 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .ask > label {
     margin: 0; /* Delega el espaciado en el gap del contenedor .ask. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar):not(.paint-btn),
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar):not(.paint-btn):not(.btn-sugerencia):not(.cine-tab):not(.btn-icon),
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .btn {
     box-sizing: border-box; /* Incluye relleno y borde dentro del 100 % para no sobresalir de la tarjeta. */
     max-width: 100%; /* Impide cualquier desbordamiento lateral respecto al contenedor padre. */
@@ -31077,7 +31077,7 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     cursor: pointer; /* Indica interactividad al pasar el puntero. */
     text-decoration: none; /* Evita subrayados cuando .btn se aplica a enlaces. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.git-flex-row, .academy-display-flex, .controls, .add-nombres, .barra-idb, .acciones-pagina, .modal-actions, .grupo-botones, .barra-acciones, .paint-toolbar, .lab-actions-bar) > :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar):not(.paint-btn), .btn) {
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.git-flex-row, .academy-display-flex, .controls, .add-nombres, .barra-idb, .acciones-pagina, .modal-actions, .grupo-botones, .barra-acciones, .paint-toolbar, .lab-actions-bar) > :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar):not(.paint-btn):not(.btn-sugerencia):not(.cine-tab):not(.btn-icon), .btn) {
     flex: 1 1 160px; /* Reparte equitativamente los botones de una fila de lado a lado con texto centrado. */
     width: auto; /* Permite compartir fila en escritorio y apilar a todo lo ancho en móvil. */
 }
@@ -31121,7 +31121,7 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     gap: 12px; /* Separa los controles del formulario sin márgenes ad hoc. */
     margin-block: 12px; /* Aísla el formulario respecto al texto adyacente. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) {
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select:not(.cine-select), textarea) {
     box-sizing: border-box; /* Evita desbordamientos al sumar padding y borde. */
     width: 100%; /* Adapta el control al ancho de la columna disponible. */
     padding: 10px 12px; /* Reserva espacio interior legible para el texto escrito. */
@@ -31395,6 +31395,138 @@ html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .mensaje.succe
 html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .resultado.error-res,
 html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .mensaje.error-res {
     color: #fca5a5; /* Rojo claro legible sobre fondo oscuro para desaprobado o error. */
+}
+/* Controles compactos, tarjetas y modal legible para el proyecto CineSearch (Buscador de Películas). */
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .sugerencias {
+    display: flex; /* Alinea las sugerencias rápidas en fila adaptable. */
+    flex-wrap: wrap; /* Permite saltar de línea limpiamente en móviles. */
+    gap: 8px; /* Mantiene separación uniforme entre píldoras de búsqueda. */
+    margin-block: 12px; /* Separa el bloque de sugerencias del input y de las pestañas. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .btn-sugerencia {
+    display: inline-flex; /* Centra icono y título de película dentro de la píldora. */
+    align-items: center; /* Alinea verticalmente el texto. */
+    gap: 6px; /* Separa el emoji del nombre de la película. */
+    width: auto; /* Evita que la píldora se estire al 100 % del contenedor. */
+    padding: 7px 14px; /* Dimensiona la píldora con área táctil equilibrada. */
+    border: 1px solid var(--tech-accent-border); /* Delimita con borde sutil de 1 px. */
+    border-radius: 999px; /* Forma de cápsula limpia para filtros rápidos. */
+    background: rgba(15, 23, 42, 0.88); /* Superficie oscura legible frente al panel. */
+    color: #f8fafc; /* Texto claro de alto contraste. */
+    font: inherit; /* Hereda la tipografía global del curso. */
+    font-size: 0.9rem; /* Tamaño cómodo para etiquetas rápidas. */
+    font-weight: 600; /* Destaca la etiqueta interactiva. */
+    cursor: pointer; /* Indica interactividad al pasar el cursor. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .btn-sugerencia:is(.activo, :hover) {
+    background: var(--tech-accent); /* Resalta la sugerencia activa o enfocada en amarillo. */
+    color: var(--tech-on-accent); /* Contraste oscuro legible sobre amarillo. */
+    border-color: var(--tech-accent); /* Unifica el borde con el estado activo. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .cine-controls {
+    display: flex; /* Ubica pestañas a la izquierda y selector de tipo a la derecha. */
+    flex-wrap: wrap; /* Permite apilar limpiamente en pantallas estrechas. */
+    align-items: center; /* Centra verticalmente pestañas y select. */
+    justify-content: space-between; /* Aprovecha el ancho disponible del panel. */
+    gap: 12px; /* Mantiene separación uniforme al envolver. */
+    margin-block: 12px; /* Separa los controles respecto al estado de búsqueda. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .cine-tabs {
+    display: flex; /* Alinea Explorar, Favoritas y Por Ver en fila horizontal. */
+    flex-wrap: wrap; /* Permite envolver en móviles sin desbordar. */
+    gap: 8px; /* Separa las pestañas de vista. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .cine-tab {
+    display: inline-flex; /* Centra texto y contador dentro de la pestaña. */
+    align-items: center; /* Alinea verticalmente el contenido. */
+    gap: 6px; /* Separa icono, etiqueta y contador. */
+    width: auto; /* Mantiene cada pestaña con ancho natural. */
+    padding: 8px 14px; /* Reserva área táctil cómoda. */
+    border: 1px solid var(--tech-accent-border); /* Borde uniforme de 1 px. */
+    border-radius: 10px; /* Esquinas homologadas con los controles del curso. */
+    background: rgba(15, 23, 42, 0.88); /* Superficie oscura para pestañas inactivas. */
+    color: #f8fafc; /* Texto claro legible. */
+    font: inherit; /* Hereda la tipografía global. */
+    font-size: 0.9rem; /* Tamaño uniforme de pestaña. */
+    font-weight: 600; /* Diferencia las pestañas interactivas. */
+    cursor: pointer; /* Indica clicabilidad. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .cine-tab.is-active {
+    background: var(--tech-accent); /* Destaca la pestaña seleccionada en amarillo. */
+    color: var(--tech-on-accent); /* Contraste oscuro sobre amarillo. */
+    border-color: var(--tech-accent); /* Unifica el borde con el fondo activo. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice [data-project-demo="buscador-de-peliculas"] .academy-card-panel select.cine-select {
+    box-sizing: border-box; /* Mantiene padding y borde dentro del ancho del selector. */
+    width: auto; /* Evita ocupar toda la línea junto a las pestañas en escritorio. */
+    min-width: 170px; /* Garantiza ancho legible para las opciones de tipo. */
+    padding: 8px 12px; /* Alinea la altura del selector con las pestañas vecinas. */
+    border: 1px solid var(--tech-accent-border); /* Mantiene borde uniforme de 1 px. */
+    border-radius: 10px; /* Homologa las esquinas con las pestañas. */
+    background: #0b1120; /* Superficie oscura de alto contraste. */
+    color: #f8fafc; /* Texto claro legible. */
+    font: inherit; /* Hereda la tipografía global. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] #grid-peliculas.grid {
+    display: grid; /* Distribuye las tarjetas de películas en rejilla adaptable. */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Ajusta columnas limpias desde escritorio hasta móvil. */
+    gap: 16px; /* Separa tarjetas con aire uniforme. */
+    margin-top: 16px; /* Separa la rejilla del panel superior de búsqueda. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .card-pelicula {
+    display: flex; /* Organiza póster e información en columna dentro de cada tarjeta. */
+    flex-direction: column; /* Apila imagen sobre ficha informativa. */
+    overflow: hidden; /* Recorta la imagen siguiendo el radio de la tarjeta. */
+    border: 1px solid var(--tech-accent-border); /* Enmarca cada película con borde de 1 px. */
+    border-radius: 14px; /* Suaviza las esquinas de la tarjeta. */
+    background: rgba(15, 23, 42, 0.9); /* Fondo oscuro uniforme para la ficha. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .card-pelicula img {
+    width: 100%; /* Ajusta el póster al ancho de la tarjeta. */
+    aspect-ratio: 3 / 4; /* Mantiene proporción vertical uniforme entre tarjetas. */
+    object-fit: cover; /* Recorta sin deformar la imagen. */
+    display: block; /* Elimina espacio inferior en línea. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .card-pelicula .info {
+    display: grid; /* Organiza título, año y botones con espaciado regular. */
+    gap: 8px; /* Separa los bloques internos de la ficha. */
+    padding: 14px; /* Reserva aire interior alrededor del texto y acciones. */
+    flex: 1; /* Alinea las acciones al pie cuando cambia la longitud del título. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .card-pelicula .card-actions {
+    display: flex; /* Ubica Favorita y Por Ver lado a lado. */
+    gap: 8px; /* Separa ambos botones de acción rápida. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .card-pelicula .btn-icon {
+    flex: 1; /* Reparte ambos botones de forma equilibrada en la fila. */
+    padding: 7px 10px; /* Dimensiona botones secundarios compactos. */
+    border: 1px solid var(--tech-accent-border); /* Borde sutil de 1 px. */
+    border-radius: 8px; /* Radio uniforme con controles secundarios. */
+    background: rgba(2, 6, 23, 0.72); /* Fondo oscuro para estado no marcado. */
+    color: #f8fafc; /* Texto claro legible. */
+    font: inherit; /* Hereda la tipografía del curso. */
+    font-size: 0.85rem; /* Tamaño compacto acorde al ancho de la tarjeta. */
+    font-weight: 600; /* Destaca la acción. */
+    cursor: pointer; /* Indica clicabilidad. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] .card-pelicula .btn-icon.is-active {
+    background: var(--tech-accent); /* Destaca en amarillo las películas marcadas. */
+    color: var(--tech-on-accent); /* Contraste oscuro sobre amarillo. */
+    border-color: var(--tech-accent); /* Unifica el borde activo. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] #modal-detalle {
+    margin: auto; /* Centra el cuadro modal de detalle en la pantalla. */
+    width: min(92vw, 34rem); /* Mantiene ancho legible en escritorio y móvil. */
+    padding: 24px; /* Separa el texto respecto al borde del diálogo. */
+    border: 2px solid var(--tech-accent-border); /* Enmarca el detalle con borde claro. */
+    border-radius: 16px; /* Esquinas redondeadas uniformes. */
+    background: #0f172a; /* Superficie oscura de alto contraste. */
+    color: #f8fafc; /* Texto blanco legible. */
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); /* Eleva el modal sobre el fondo atenuado. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-project-demo="buscador-de-peliculas"] #modal-detalle::backdrop {
+    background: rgba(2, 6, 23, 0.86); /* Oscurece el fondo para destacar la sinopsis. */
+    backdrop-filter: blur(4px); /* Desenfoca suavemente el contenido posterior. */
 }
 /* Barra compartida de filtro por nivel y tema en índices de Ejercicios, Laboratorios y Proyectos. */
 .academy-filter-bar {
