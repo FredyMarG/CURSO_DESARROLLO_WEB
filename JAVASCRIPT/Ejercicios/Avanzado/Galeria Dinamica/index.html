@@ -259,10 +259,10 @@ if (typeof document !== "undefined") {
         // Si la galería no tiene fotos, mostramos el mensaje de estado vacío
         if (coleccionFotos.length === 0) {
             // Mostramos el mensaje informativo
-            if (estadoVacio) estadoVacio.style.display = "block";
+            if (estadoVacio) estadoVacio.hidden = false;
         } else {
             // Si ya hay al menos una foto, ocultamos el mensaje de estado vacío
-            if (estadoVacio) estadoVacio.style.display = "none";
+            if (estadoVacio) estadoVacio.hidden = true;
         }
     };
 
@@ -358,8 +358,8 @@ if (typeof document !== "undefined") {
             // Detenemos la propagación para evitar que se abra el modal Lightbox al hacer clic en eliminar
             evento.stopPropagation();
             // Animamos la salida de la tarjeta reduciendo su escala y opacidad
-            tarjeta.style.transform = "scale(0.8)";
-            tarjeta.style.opacity = "0";
+            tarjeta.classList.add("academy-removing"); // Activa la salida definida en la plantilla.
+            // La opacidad también se controla desde el CSS compartido.
             // Esperamos 250 milisegundos a que concluya la transición CSS
             setTimeout(() =&gt; {
                 // Removemos el nodo de la tarjeta del DOM
