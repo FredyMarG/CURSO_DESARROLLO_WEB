@@ -17062,9 +17062,13 @@ html:root body .academy-nav-symbol {
     width:18px; /* Fija el ancho del icono de navegación en 18 px para mantener proporción uniforme. */
     height: 18px; /* Asigna height: 18px en el cuerpo base de la vista (html:root body .academy-nav-symbol) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     flex:0 0 18px; /* Impide que Flexbox encoja o estire el icono cuando el texto del botón cambia de longitud. */
-    background-color:currentColor; /* Sigue el color y contraste del botón. */
+    background-color: var(--academy-accent, var(--tech-accent, #f97316)); /* Resalta cada icono del menú superior e inferior con el color oficial del curso activo. */
     mask: var(--academy-nav-mask) center / contain no-repeat; /* Configura la propiedad mask con el valor var(--academy-nav-mask) center / contain no-repeat para ajustar el comportamiento o acabado de este componente. */
     -webkit-mask: var(--academy-nav-mask) center / contain no-repeat; /* Configura la propiedad -webkit-mask con el valor var(--academy-nav-mask) center / contain no-repeat para ajustar el comportamiento o acabado de este componente. */
+}
+html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-practice-menu a,.topbar .git-flex-row a.btn) > svg.academy-card-icon {
+    color: var(--academy-accent, var(--tech-accent, #f97316)); /* Resalta también los SVG en línea (Anterior, Siguiente, Evaluaciones) con el acento tecnológico. */
+    flex: 0 0 18px; /* Conserva tamaño uniforme junto a .academy-nav-symbol. */
 }
 html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-practice-menu a,.topbar .git-flex-row a.btn):has(> .academy-nav-symbol) {
     display:inline-flex; /* Alinea en línea texto e icono mediante Flexbox sin convertir el botón en bloque completo. */
