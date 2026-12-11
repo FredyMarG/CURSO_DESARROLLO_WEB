@@ -31668,3 +31668,35 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-recovery-grid {
         animation: academy-practice-reveal .42s ease both;
     }
 }
+
+
+/* Estados de interacción de las prácticas: la lógica decide el estado, no el color. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo[data-js-demo="drag-file"] .zona-arrastre[data-feedback="drag"] {
+    color: var(--tech-accent) !important; /* Usa el acento de la tecnología durante el arrastre. */
+    border-color: var(--tech-accent) !important; /* Destaca la zona sin modificar su geometría. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo[data-js-demo="drag-file"] .zona-arrastre[data-feedback="success"] {
+    color: #86efac !important; /* Confirma la lectura mediante el color semántico positivo. */
+    border-color: #34d399 !important; /* Conserva el ancho del borde existente. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo[data-js-demo="drag-file"] .barra-de-carga.academy-load-complete {
+    background: linear-gradient(90deg, #10b981, #06b6d4) !important; /* Diferencia una carga completa de una en curso. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo[data-js-demo="gallery"] .tarjeta-foto.academy-removing {
+    animation: none; /* Evita que la animación de entrada sobrescriba la salida. */
+    transform: scale(.8); /* Reduce suavemente la tarjeta que se elimina. */
+    opacity: 0; /* Desvanece el elemento antes de retirarlo del DOM. */
+    transition: transform .25s ease, opacity .25s ease; /* Sincroniza la salida con la eliminación. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo[data-js-demo="indexed-db"] [contenteditable].academy-field-fail {
+    outline: 2px solid #fb7185; /* Identifica la edición rechazada. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo [hidden] {
+    display: none !important; /* Respeta el estado semántico oculto frente a los layouts del escenario. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo[data-js-demo="gallery"] .tarjeta-foto.academy-removing {
+        transition: none; /* Evita movimientos si el usuario solicita reducirlos. */
+        transform: none; /* Conserva la geometría hasta retirar el nodo. */
+    }
+}
