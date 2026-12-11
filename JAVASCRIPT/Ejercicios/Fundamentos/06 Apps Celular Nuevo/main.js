@@ -76,10 +76,10 @@ function mostrar(){ // Define función reutilizable
                             <td>${app[i].descargas}</td>
                             <td>${app[i].puntuacion}</td>
                             <td>${app[i].peso}</td>
-                            <td>${app[i].instalar()}</td>
-                            <td>${app[i].abrir()}</td>
-                            <td>${app[i].cerrar()}</td>
-                            <td>${app[i].desinstalar()}</td>
+                            <td class="academy-feedback-success">${app[i].instalar()}</td>
+                            <td class="academy-feedback-success">${app[i].abrir()}</td>
+                            <td class="academy-feedback-warning">${app[i].cerrar()}</td>
+                            <td class="academy-feedback-success">${app[i].desinstalar()}</td>
                         </tr>`;
         }
 

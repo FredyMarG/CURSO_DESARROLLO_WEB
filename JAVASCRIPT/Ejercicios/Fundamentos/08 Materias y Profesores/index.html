@@ -28,7 +28,7 @@
             <h1>08. 📚 Materias y Profesores — Búsqueda y Filtrado</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Materias y Profesores. <strong>Prerrequisitos:</strong> js-doc-16.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="stack">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>La facultad de Cofla requiere organizar la información de las 12 materias inscritas con sus respectivos profesores y alumnos.</p>
@@ -63,7 +63,8 @@
     <!-- Contenedor principal de resultados, oculto por defecto (display: none) mediante CSS -->
     <div class="sol" id="main-sol"> 
         <h2>Resultado</h2>
-        <table>
+        <p class="academy-feedback-result academy-feedback-success" role="status">Consulta las materias, sus profesores y las inscripciones en las tres tablas.</p>
+        <div class="academy-table-scroll" tabindex="0" role="region" aria-label="Tabla de resultados desplazable"><table>
             <thead>
                 <tr>
                     <th class="title" colspan="3">DASHBOARD</th>
@@ -77,9 +78,9 @@
             <!-- 'tabla-contenido' es el punto de inserción para la información de materias -->
             <tbody id="tabla-contenido">
             </tbody>
-        </table>
+        </table></div>
 
-        <table>
+        <div class="academy-table-scroll" tabindex="0" role="region" aria-label="Tabla de resultados desplazable"><table>
             <thead>
                 <tr>
                     <th class="title" colspan="2">ALUMNOS Y NUMERO DE MATERIAS INSCRITAS</th>
@@ -92,9 +93,9 @@
             <!-- 'info-alumno' es el punto de inserción para el resumen de asistencia de alumnos -->
             <tbody id="info-alumno">
             </tbody>
-        </table>
+        </table></div>
 
-        <table>
+        <div class="academy-table-scroll" tabindex="0" role="region" aria-label="Tabla de resultados desplazable"><table>
             <thead>
                 <tr>
                     <th class="title" colspan="3">ALUMNOS, MATERIAS Y PROFESORES</th>
@@ -108,7 +109,7 @@
             <!-- 'info-complete' es el punto de inserción para la vista detallada con rowspan -->
             <tbody id="info-complete">
             </tbody>
-        </table>
+        </table></div>
     </div>
 
     <!-- Lógica principal que gestiona el renderizado y los datos de las materias -->

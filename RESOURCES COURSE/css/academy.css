@@ -31548,3 +31548,41 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-table-scroll ta
         animation: academy-practice-reveal .42s ease both; /* Entrada suave de respuestas. */
     }
 }
+/* Indicadores de validación y planificación compartidos. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel input.academy-field-pass {
+    border-color: #34d399; /* Identifica un requisito satisfecho. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel input.academy-field-fail {
+    border-color: #fb7185; /* Identifica el requisito que requiere revisión. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-week .academy-plan-grid {
+    display: grid; /* Aprovecha el ancho útil con tarjetas de cada jornada. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 12px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-day {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--tech-accent-border);
+    border-radius: 12px;
+    background: rgba(11, 17, 32, .72);
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-activity {
+    border-inline-start: 3px solid var(--tech-accent); /* Conserva la jerarquía de cada actividad. */
+    padding: 5px 9px;
+    margin-block: 5px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-activity[data-activity="practicos"] { border-inline-start-color: #60a5fa; }
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-activity[data-activity="trabajo"] { border-inline-start-color: #c084fc; }
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-activity[data-activity="casa"] { border-inline-start-color: #2dd4bf; }
+html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-total {
+    font-weight: 700;
+    color: #86efac;
+    border-top: 1px solid var(--tech-accent-border);
+    padding-top: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-week[open] .academy-plan-day {
+        animation: academy-practice-reveal .42s ease both;
+    }
+}
