@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-project-preview="04-proyecto-integrador-final-html">
+<head>
+  <!-- UTF-8 conserva los caracteres. viewport ajusta el ancho a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo · Portal documental</title>
+  <meta name="description" content="Guías disponibles y tiempo estimado de estudio.">
+  <link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css">
+</head>
+<body>
+  <!-- El fragmento coincide con el id de main para saltar el menú con teclado. -->
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Academia Abierta</a></li>
+        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a href="multimedia.html">Recursos visuales</a></li>
+        <li><a href="inscripcion.html">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Catálogo</h1>
+    <!-- caption identifica los datos. scope asocia las cabeceras de fila y columna. -->
+    <table>
+      <caption>Tiempo estimado por guía</caption>
+      <colgroup><col><col></colgroup>
+      <thead><tr><th scope="col">Guía</th><th scope="col">Minutos</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Estructura del documento</th><td>25</td></tr>
+        <tr><th scope="row">Enlaces y rutas</th><td>35</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>60</td></tr></tfoot>
+    </table>
+    <h2>Glosario</h2>
+    <dl>
+      <dt>Ruta relativa</dt><dd>Destino que se resuelve desde el documento actual.</dd>
+      <dt>Fragmento</dt><dd>Parte de una URL que puede identificar un elemento del documento.</dd>
+    </dl>
+  </main>
+  <footer><p>Proyecto integrador de HTML</p></footer>
+</body>
+</html>

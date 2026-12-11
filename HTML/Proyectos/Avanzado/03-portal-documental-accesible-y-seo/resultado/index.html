@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-project-preview="03-portal-documental-accesible-y-seo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Biblioteca de HTML</title>
+  <meta name="description" content="Inicio de Biblioteca de HTML.">
+  <meta name="robots" content="index, follow">
+  <!-- URL reservada para mostrar la sintaxis de canonical y Open Graph. -->
+  <link rel="canonical" href="https://example.com/biblioteca/">
+  <meta property="og:url" content="https://example.com/biblioteca/">
+  <meta property="og:title" content="Biblioteca de HTML">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Guía documental para estudiar HTML.">
+  <!-- JSON-LD describe el sitio. El navegador trata este bloque como datos. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Biblioteca de HTML",
+    "url": "https://example.com/biblioteca/"
+  }
+  </script>
+  <link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css">
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <p>Biblioteca de HTML</p>
+    <!-- Las rutas se resuelven desde la carpeta de la página actual. -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="faq.html">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Inicio</h1>
+    <!-- Selecciona la representación más detallada para una ventana amplia. -->
+    <picture>
+      <source media="(min-width: 640px)" srcset="../../../../Recursos/Media/ejemplo-diagrama.svg 640w" sizes="320px" width="320" height="180">
+      <img src="../../../../Recursos/Media/diagrama-compacto.svg" srcset="../../../../Recursos/Media/diagrama-compacto.svg 320w, ../../../../Recursos/Media/ejemplo-diagrama.svg 640w" sizes="(min-width: 640px) 320px, 192px" alt="Diagrama de comunicación entre navegador y servidor" width="192" height="108" fetchpriority="high">
+    </picture>
+    <article><h2>Manual de consulta</h2>
+      <p>La portada usa metadatos de muestra. Actualiza las URL de example.com al publicar.</p>
+      <p><a href="faq.html">Leer las preguntas frecuentes</a></p>
+    </article>
+  </main>
+  <footer><p>Proyecto de práctica del curso HTML.</p></footer>
+</body>
+</html>

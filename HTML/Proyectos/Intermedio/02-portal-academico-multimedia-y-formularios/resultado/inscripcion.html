@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es" data-project-preview="02-portal-academico-multimedia-y-formularios">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripción · Portal de clases</title>
+  <meta name="description" content="Inscripción de Portal de clases.">
+  <link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css">
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <p>Portal de clases</p>
+    <!-- Las rutas se resuelven desde la carpeta de la página actual. -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="clases.html">Clases</a></li>
+        <li><a href="inscripcion.html" aria-current="page">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Inscripción</h1>
+    <!-- GET permite observar la consulta en una referencia estática. -->
+    <form method="get" action="inscripcion.html"><fieldset><legend>Reserva de práctica</legend>
+      <p><label for="alias">Alias ficticio (al menos tres letras minúsculas)</label> <input id="alias" name="alias" required minlength="3" pattern="[a-z]+"></p>
+      <p><label for="plazas">Plazas solicitadas (1 a 4)</label> <input id="plazas" name="plazas" type="number" min="1" max="4" step="1" required></p>
+      <p><label for="clase">Clase</label> <select id="clase" name="clase" required>
+        <option value="">Selecciona una clase</option><option value="multimedia">Multimedia</option><option value="formularios">Formularios</option>
+      </select></p>
+      <button type="submit">Probar envío</button>
+    </fieldset></form>
+    <p>Usa datos ficticios. Para practicar POST, apunta el formulario a un servidor de prácticas que acepte ese método y observa la solicitud en Red.</p>
+  </main>
+  <footer><p>Proyecto de práctica del curso HTML.</p></footer>
+</body>
+</html>

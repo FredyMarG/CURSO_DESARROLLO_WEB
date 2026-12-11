@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" data-project-preview="03-portal-documental-accesible-y-seo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preguntas frecuentes · Biblioteca de HTML</title>
+  <meta name="description" content="Preguntas frecuentes de Biblioteca de HTML.">
+  <link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css">
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <p>Biblioteca de HTML</p>
+    <!-- Las rutas se resuelven desde la carpeta de la página actual. -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="faq.html" aria-current="page">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Preguntas frecuentes</h1>
+    <!-- name agrupa reveladores mutuamente excluyentes. -->
+    <details name="faq"><summary>¿Qué describe la cabecera?</summary><p>El título, la descripción y la URL preferida.</p></details>
+    <details name="faq"><summary>¿Cómo pruebo la navegación?</summary><p>Usa Tab y activa los controles con Enter o Espacio.</p></details>
+    <button type="button" popovertarget="ayuda">Ver ayuda</button>
+    <p id="ayuda" popover>Pulsa Esc para cerrar el panel flotante.</p>
+  </main>
+  <footer><p>Proyecto de práctica del curso HTML.</p></footer>
+</body>
+</html>

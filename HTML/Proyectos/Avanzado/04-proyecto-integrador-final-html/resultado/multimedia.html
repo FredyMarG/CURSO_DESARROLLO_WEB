@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-project-preview="04-proyecto-integrador-final-html">
+<head>
+  <!-- UTF-8 conserva los caracteres. viewport ajusta el ancho a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos visuales · Portal documental</title>
+  <meta name="description" content="Diagrama local y documento de apoyo para el portal.">
+  <link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css">
+</head>
+<body>
+  <!-- El fragmento coincide con el id de main para saltar el menú con teclado. -->
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Academia Abierta</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="multimedia.html" aria-current="page">Recursos visuales</a></li>
+        <li><a href="inscripcion.html">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Recursos visuales</h1>
+    <!-- El recurso se carga desde el curso. Las dimensiones reservan su espacio. -->
+    <figure>
+      <picture>
+        <source media="(min-width: 640px)" srcset="../../../../Recursos/Media/ejemplo-diagrama.svg 640w" sizes="320px" width="320" height="180">
+        <img src="../../../../Recursos/Media/diagrama-compacto.svg" srcset="../../../../Recursos/Media/diagrama-compacto.svg 320w, ../../../../Recursos/Media/ejemplo-diagrama.svg 640w" sizes="(min-width: 640px) 320px, 192px" alt="Diagrama de comunicación entre navegador y servidor" width="192" height="108" decoding="async">
+      </picture>
+      <figcaption>El navegador solicita un recurso y el servidor devuelve una respuesta.</figcaption>
+    </figure>
+    <!-- source declara el formato. track proporciona una pista de ejemplo en español. -->
+    <h2>Demostración de reproducción</h2>
+    <video controls preload="none" width="288">
+      <source src="../../../../Recursos/Media/flores.mp4" type="video/mp4">
+      <track src="../../../../Recursos/Media/flores-es.vtt" kind="subtitles" srclang="es" label="Español (demostración)">
+    </video>
+    <p>El clip muestra un primer plano de flores. Prueba el selector de subtítulos desde un servidor HTTP local.</p>
+    <h2>Audio de prueba</h2>
+    <audio controls preload="none" src="../../../../Recursos/Media/dos-tonos.wav"></audio>
+    <p>Transcripción descriptiva: suena un tono grave, seguido de una pausa y un tono más agudo.</p>
+    <!-- srcdoc incluye un aviso breve. sandbox restringe el documento incrustado. -->
+    <iframe srcdoc="&lt;html lang='es'&gt;&lt;title&gt;Nota del catálogo&lt;/title&gt;&lt;p&gt;El catálogo reúne dos guías para empezar.&lt;/p&gt;&lt;/html&gt;" title="Nota sobre el catálogo" sandbox></iframe>
+    <p><a href="catalogo.html">Abrir el catálogo como página independiente</a></p>
+  </main>
+  <footer><p>Proyecto integrador de HTML</p></footer>
+</body>
+</html>

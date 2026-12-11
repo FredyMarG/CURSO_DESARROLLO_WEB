@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-project-preview="04-proyecto-integrador-final-html">
+<head>
+  <!-- UTF-8 conserva los caracteres. viewport ajusta el ancho a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academia Abierta · Portal documental</title>
+  <meta name="description" content="Guías y actividades de un portal documental construido con HTML.">
+  <meta name="robots" content="index, follow">
+  <!-- URL de muestra para ilustrar canonical y Open Graph antes de publicar. -->
+  <link rel="canonical" href="https://example.com/academia-abierta/">
+  <meta property="og:url" content="https://example.com/academia-abierta/">
+  <meta property="og:title" content="Academia Abierta · Portal documental">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Guías y actividades de un portal documental construido con HTML.">
+  <link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css">
+</head>
+<body>
+  <!-- El fragmento coincide con el id de main para saltar el menú con teclado. -->
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Academia Abierta</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="multimedia.html">Recursos visuales</a></li>
+        <li><a href="inscripcion.html">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Academia Abierta</h1>
+    <!-- article agrupa la introducción. aside ofrece una lectura complementaria. -->
+    <article>
+      <h2>Bienvenida</h2>
+      <p>Explora el catálogo, observa cómo se relacionan los recursos y practica con un formulario de inscripción.</p>
+      <ol>
+        <li>Elige una guía del catálogo.</li>
+        <li>Revisa el material de apoyo.</li>
+        <li>Prueba una inscripción con datos ficticios.</li>
+      </ol>
+      <details>
+        <summary>¿Por qué está escrito en HTML puro?</summary>
+        <p>El navegador interpreta la estructura, los enlaces y los controles nativos sin dependencias.</p>
+      </details>
+      <!-- El comando declarativo abre el diálogo cuyo id coincide con commandfor. -->
+      <button type="button" commandfor="orientacion" command="show-modal">Ver orientación</button>
+      <dialog id="orientacion" aria-labelledby="titulo-orientacion">
+        <h2 id="titulo-orientacion">Orientación</h2>
+        <p>Empieza por una guía del catálogo y registra la evidencia de tu práctica.</p>
+        <form method="dialog"><button>Cerrar</button></form>
+      </dialog>
+    </article>
+    <aside>
+      <h2>Publicación</h2>
+      <p>Al publicar, verifica por HTTPS cada una de las rutas relativas del menú.</p>
+    </aside>
+  </main>
+  <footer><p>Proyecto integrador de HTML</p></footer>
+</body>
+</html>
