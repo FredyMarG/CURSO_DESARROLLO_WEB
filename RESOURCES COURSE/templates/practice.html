@@ -27,22 +27,44 @@
             </p>
         </header>
 
-        <!-- Distribución horizontal adaptable para tarjetas de trabajo y verificación. -->
-        <section class="academy-horizontal-grid" aria-label="Área de práctica">
+        <!-- Distribución horizontal adaptable: Enunciado y Práctica interactiva en dos columnas. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo y pasos</h2>
-                <p>Explica qué debe construir o comprobar el estudiante paso a paso.</p>
-                <div id="resultado" class="academy-feedback" role="status" aria-live="polite">Listo para comenzar.</div>
+                <h2>Enunciado</h2>
+                <p>Contextualiza el problema real que debe resolver el estudiante.</p>
+                <ol type="A">
+                    <li>Requisito funcional A con datos de entrada esperados.</li>
+                    <li>Requisito funcional B y manejo de casos límite.</li>
+                </ol>
+                <h3>Criterios de aceptación</h3>
+                <ul>
+                    <li>Condición verificable de éxito para entradas válidas.</li>
+                    <li>Mensaje claro ante entradas vacías o inválidas.</li>
+                </ul>
+                <p><strong>Resultado esperado:</strong> salida verificable en consola o interfaz.</p>
+                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Pistas progresivas (4 niveles)</h2>
-                <div class="academy-hints-list">
-                    <details><summary>Nivel 1 · Pista conceptual</summary><p>Orientación inicial sin revelar comandos ni código.</p></details>
-                    <details><summary>Nivel 2 · Herramienta</summary><p>Qué etiqueta, propiedad o herramienta usar.</p></details>
-                    <details><summary>Nivel 3 · Procedimiento</summary><p>Pasos ordenados para resolver el reto.</p></details>
-                    <details><summary>Nivel 4 · Solucionario razonado</summary><p data-hc-solution="true">Solución completa y explicación técnica.</p></details>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+                <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
+                    <button type="button" id="btnRun">Ejecutar</button>
+                    <button type="button" id="btnReset">Reiniciar</button>
                 </div>
+                <div id="resultado" class="academy-practice-output academy-feedback" role="status" aria-live="polite">Listo para comenzar.</div>
             </article>
+        </section>
+
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
+            <h2>Ayudas progresivas</h2>
+            <details><summary>Pista 1 · Orientación conceptual</summary><p>Orientación inicial sin revelar comandos ni código.</p></details>
+            <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Qué etiqueta, propiedad, comando o API usar.</p></details>
+            <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>Pasos ordenados para resolver el reto.</p></details>
+            <details>
+                <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                <p data-hc-solution="true">Explicación técnica de la solución, casos normal, límite e inválido, y alternativa válida.</p>
+                <pre><code>// Código de solución comentado línea por línea.</code></pre>
+            </details>
         </section>
     </main>
 </body>

@@ -21,16 +21,18 @@
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo, competencias y enunciado</h2>
+                <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M42 · matchMedia y M43 · Visibility Change para interfaces adaptables y eficientes.</p>
                 <p><strong>Prerrequisitos:</strong> M19 · Eventos, M24 · Window.</p>
                 <p><strong>Enunciado:</strong> Consulta en tiempo real window.matchMedia("(max-width: 768px)"), prefers-reduced-motion y document.visibilityState, registrando transiciones sin consumir recursos cuando la pestaña está oculta.</p>
                 <p><strong>Datos de ejemplo:</strong> Consulta actual -> Estado de viewport, preferencia de animación y estado visible/hidden.</p>
                 <h3>Criterios de aceptación</h3>
                 <ul><li>Consulta matchMedia correctamente</li><li>Escucha visibilitychange en document</li><li>No falla si solo se consulta manualmente.</li></ul>
+                            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Práctica ejecutable en vivo</h2>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
                 
                 <div class="academy-js-simulator">
                     <div class="controls">
@@ -40,15 +42,35 @@
                 </div>
             </article>
         </section>
-        <section class="academy-card-panel">
-            <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="academy-hints-list">
-                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>window.matchMedia(consulta)</code> devuelve un objeto <code>MediaQueryList</code> cuya propiedad <code>.matches</code> es booleana.</p></details>
-                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Escucha el evento <code>change</code> sobre <code>MediaQueryList</code> y <code>visibilitychange</code> sobre <code>document</code>.</p></details>
-                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Crea las consultas de medios. 2) Lee <code>.matches</code> y <code>document.visibilityState</code>. 3) Reacciona solo cuando cambie el estado.</p></details>
-                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p>Con <code>prefers-reduced-motion: reduce</code> debes desactivar animaciones intensas; con <code>visibilityState === "hidden"</code> debes pausar sondeos o animaciones.</p></details>
-            </div>
-        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 31A. Medios y Visibilidad">
+            <h2>Ayudas progresivas (31A. Medios y Visibilidad)</h2>
+                <details><summary>Pista 1 · Orientación conceptual</summary><p><code>window.matchMedia(consulta)</code> devuelve un objeto <code>MediaQueryList</code> cuya propiedad <code>.matches</code> es booleana.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Escucha el evento <code>change</code> sobre <code>MediaQueryList</code> y <code>visibilitychange</code> sobre <code>document</code>.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Crea las consultas de medios. 2) Lee <code>.matches</code> y <code>document.visibilityState</code>. 3) Reacciona solo cuando cambie el estado.</p></details>
+                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                <p>Con <code>prefers-reduced-motion: reduce</code> debes desactivar animaciones intensas; con <code>visibilityState === "hidden"</code> debes pausar sondeos o animaciones.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>(function () {
+    const btn = document.getElementById("ex31a-check");
+    const salida = document.getElementById("ex31a-out");
+    if (!btn || !salida) return;
+    const mqMobile = window.matchMedia("(max-width: 768px)");
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function actualizarEstado(origen) {
+        const estado = [
+            `Origen: ${origen}`,
+            `Móvil (&lt;=768px): ${mqMobile.matches}`,
+            `Movimiento reducido: ${mqReduced.matches}`,
+            `Visibilidad: ${document.visibilityState}`
+        ].join(" | ");
+        salida.textContent = estado;
+    }
+    btn.addEventListener("click", () =&gt; actualizarEstado("consulta manual"));
+    mqMobile.addEventListener("change", () =&gt; actualizarEstado("cambio de viewport"));
+    document.addEventListener("visibilitychange", () =&gt; actualizarEstado("visibilitychange"));
+})();</code></pre>
+            </details>
+            </section>
     </main>
 </body>
 </html>

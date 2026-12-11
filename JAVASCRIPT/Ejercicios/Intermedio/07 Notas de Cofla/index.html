@@ -7,7 +7,7 @@
 -->
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="ejercicio-template"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
     <!-- Cabecera (head): metadatos técnicos, título de la pestaña y enlaces a hojas de estilo externas -->
@@ -23,12 +23,19 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/07 Notas de Cofla/index.html" data-level="intermedio">
-    <!-- Cuerpo del documento (body): contiene todos los elementos visuales e interactivos de la aplicación -->
-
-    <!-- TARJETA 1: Contexto y enunciado del ejercicio -->
-    <div class="enunciado"> <!-- Contenedor principal del enunciado con diseño tipo tarjeta. -->
-        <h1 class="title">19. ⏳ Notas de Cofla — Promesas y Asincronía</h1> <!-- Título principal del ejercicio. -->
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/07 Notas de Cofla/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 19 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>19. ⏳ Notas de Cofla — Promesas y Asincronía</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Notas de Cofla. <strong>Prerrequisitos:</strong> js-doc-33.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <!-- Contenedor principal del enunciado con diseño tipo tarjeta. -->
+         <!-- Título principal del ejercicio. -->
         <p> <!-- Descripción del escenario de Cofla y la necesidad de consultar datos en otro servidor. -->
            Cofla esta en su último año y necesita recuperar todas sus notas para que le puedan decir si efectivamente pasó al último semestre, de ser así... cofla ya estaría a un solo paso de finalizar su carrera como ingeniero! peeero, hay un problema: estas notas estan almacenadas en otro servidor.
         </p>
@@ -37,7 +44,19 @@
                 Crear un sistema que almacene toda la información de las materias y las muestre en pantalla de forma ordenada
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Obtiene las calificaciones de forma asíncrona con async/await.</li><li>Calcula el promedio general con precisión decimal.</li><li>Maneja errores asíncronos mediante try/catch sin bloquear la interfaz.</li></ul>
+            <p><strong>Resultado esperado:</strong> carga las materias asíncronamente, lista sus notas y muestra el promedio general.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo del documento (body): contiene todos los elementos visuales e interactivos de la aplicación -->
+
+    <!-- TARJETA 1: Contexto y enunciado del ejercicio -->
+    
 
     <!-- TARJETA 2: Sección de interacción previa -->
     <div class="ask"> <!-- Contenedor para el llamado a la acción inicial. -->
@@ -53,8 +72,10 @@
     </div>
 
     <!-- Carga del archivo JavaScript al final del body para garantizar que todo el DOM esté disponible antes de ejecutar la lógica -->
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 19. Notas de Cofla">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 19. Notas de Cofla">
         <h2>Ayudas progresivas (19. Notas de Cofla)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -71,10 +92,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba consultar una materia válida y una inexistente (rechazo de promesa capturado) en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>// ==========================================================================
+// 1. REFERENCIAS A ELEMENTOS DEL DOM
+// ==========================================================================
+// Contenedor principal donde se inyectará dinámicamente el HTML de cada materia
+const materiasHTML = document.querySelector(".materias");
+// Botón de interacción que inicia la visualización y consulta de notas
+const button = document.querySelector("#aceptar");
+// Contenedor de la sección de solución (oculto inicialmente mediante CSS)
+const solucion = document.querySelector("#solucion");
+// ==========================================================================
+// 2. FUENTE DE DATOS (Simulación de Base de Datos en Servidor Remoto)
+// ==========================================================================
+/**
+ * Arreglo de objetos que simula el registro académico del estudiante en la base de datos.
+ * Cada objeto contiene el nombre de la asignatura y su respectiva calificación final.
+ */
+const materias = [
+    {
+        nombre: "Fisica 4",
+        nota: 7
+    },
+    {
+        nombre: "Calculo 4",
+        nota: 8
+    },
+    {</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

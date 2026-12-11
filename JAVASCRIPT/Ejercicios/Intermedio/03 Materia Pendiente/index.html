@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="ejercicio-template"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -25,11 +25,19 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/03 Materia Pendiente/index.html" data-level="intermedio">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado"> <!-- Contenedor principal para el enunciado del ejercicio. -->
-        <h1 class="title">15. 📚 Materia Pendiente — Validación de Formularios</h1> <!-- Título principal del ejercicio, con una clase para estilos. -->
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/03 Materia Pendiente/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 15 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>15. 📚 Materia Pendiente — Validación de Formularios</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Materia Pendiente. <strong>Prerrequisitos:</strong> js-doc-22.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <!-- Contenedor principal para el enunciado del ejercicio. -->
+         <!-- Título principal del ejercicio, con una clase para estilos. -->
         <p> <!-- Párrafo que describe la situación del ejercicio. -->
             Cofla reprobó dos materias y ahora tiene que enviar un formulario para
             registrarse en la materia que debe.
@@ -45,7 +53,18 @@
                 Simular el envío de los datos validados; no se utiliza un servidor real.
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Valida nombre, correo con formato básico y selección de materia.</li><li>Rechaza campos vacíos o correos inválidos mostrando el motivo exacto.</li><li>Confirma la solicitud cuando todos los datos son válidos.</li></ul>
+            <p><strong>Resultado esperado:</strong> el formulario valida antes de enviar y muestra retroalimentación accesible.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
         <form autocomplete="off" novalidate>
@@ -63,7 +82,12 @@
     </div>
 
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 15. Materia Pendiente">
+    
+     <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 15. Materia Pendiente">
         <h2>Ayudas progresivas (15. Materia Pendiente)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -80,10 +104,32 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba enviar campos vacíos, correo mal formado (<code>usuario@</code>) y datos completos; contrasta con <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>const form = document.querySelector(".ask form"); // Captura el formulario.
+const nombre = document.getElementById("nombre"); // Nombre completo.
+const mail = document.getElementById("mail"); // Correo electrónico.
+const materia = document.getElementById("materia"); // Materia adeudada.
+const solucion = document.getElementById("solucion"); // Panel de respuesta.
+const respuesta = document.getElementById("respuesta"); // Mensaje accesible.
+// Función validarCampos (sin parámetros): encapsula esta lógica de 3 Materia Pendiente.
+function validarCampos() {
+    const valor = nombre.value.trim(); // Elimina espacios exteriores.
+    if (valor.length &lt; 5 || valor.length &gt; 40 || !/^\p{L}[\p{L}\p{M} .'’-]*$/u.test(valor)) return "Escribe un nombre válido de 5 a 40 caracteres."; // Valida formato, no identidad.
+    if (!mail.value.trim() || !mail.validity.valid) return "Escribe un correo electrónico válido."; // Usa la validación nativa de email.
+    if (materia.value.trim().length &lt; 4 || materia.value.trim().length &gt; 40) return "La materia debe tener entre 4 y 40 caracteres."; // Valida la materia.
+    return ""; // Sin errores.
+}
+// Escucha el evento "submit" en form para actualizar el estado y la vista ante la interacción.
+form.addEventListener("submit", evento =&gt; {
+    evento.preventDefault(); // Evita recargar o enviar datos a un servidor.
+    const error = validarCampos(); // Evalúa los campos.
+    respuesta.className = "resultado-msg " + (error ? "error" : "success"); // Estado de respuesta.
+    respuesta.textContent = error || "Solicitud simulada correctamente para " + nombre.value.trim() + "."; // Inserta texto sin interpretar HTML.
+    solucion.hidden = false; // Muestra la respuesta.
+});</code></pre>
         </details>
     </section>
-    <script src="main.js"></script> <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

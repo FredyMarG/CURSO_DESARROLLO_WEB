@@ -24,26 +24,37 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 22 · INTERMEDIO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Fetch y Estados de UI · <strong>Prerrequisitos:</strong> 37. Fetch</p>
+            <h1>22. 🌐 Fetch API y Estados de UI</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Fetch y Estados de UI. <strong>Prerrequisitos:</strong> js-doc-37.</p>
         </header>
-    <!-- Contenedor principal del ejercicio -->
-    <div class="enunciado">
-        <h1 class="title">22. 🌐 Fetch API y Estados de UI</h1>
-        <p>Simula peticiones asíncronas con <code>async/await</code>, <code>try/catch/finally</code> y <code>AbortController</code> para controlar los 4 estados esenciales de cualquier interfaz profesional.</p>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Simula peticiones asíncronas con <code>async/await</code>, <code>try/catch/finally</code> y <code>AbortController</code> para controlar los 4 estados esenciales de cualquier interfaz profesional.</p>
         <!-- Botones para disparar cada escenario asíncrono o abortar la solicitud en curso -->
-        <div class="academy-display-flex academy-flex-wrap academy-gap-8 academy-my-14">
-            <button type="button" data-mode="ok">✅ Cargar datos (200)</button>
-            <button type="button" data-mode="empty">📭 Lista vacía</button>
-            <button type="button" data-mode="error">❌ Error de red (500)</button>
-            <button type="button" id="btnAbort">🛑 Cancelar petición</button>
-        </div>
+        
         <!-- Contenedor dinámico que refleja el estado actual de la interfaz -->
         <div class="academy-practice-output academy-p-16 academy-leading-160" id="uiStateBox">
             Elige un escenario arriba para observar la transición de estados en la interfaz.
         </div>
-    </div>
-
-    <script>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Deshabilita o indica estado de carga mientras la operación está en curso.</li><li>Captura AbortError sin mostrarlo como fallo inesperado de red.</li><li>Renderiza mensajes mediante createElement y textContent sin estilos en línea.</li></ul>
+            <p><strong>Resultado esperado:</strong> cada botón simula su estado de UI y AbortController cancela correctamente la consulta activa.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14"><div class="academy-display-flex academy-flex-wrap academy-gap-8 academy-my-14">
+            <button type="button" data-mode="ok">✅ Cargar datos (200)</button>
+            <button type="button" data-mode="empty">📭 Lista vacía</button>
+            <button type="button" data-mode="error">❌ Error de red (500)</button>
+            <button type="button" id="btnAbort">🛑 Cancelar petición</button>
+        </div></div>
+        <!-- Contenedor principal del ejercicio -->
+            </article>
+        </section>
+        <script>
         /* Simulador de Fetch con manejo de estados Loading / Success / Empty / Error y AbortController */
         (() => {
             const box = document.getElementById('uiStateBox'); // Panel de estado visible
@@ -114,8 +125,7 @@
             });
         })();
     </script>
-
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 22. Fetch y Estados de UI">
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 22. Fetch y Estados de UI">
         <h2>Ayudas progresivas (22. Fetch y Estados de UI)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -132,6 +142,8 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba una URL válida (lista renderizada) y una ruta inexistente 404 (estado de error con reintento); revisa el <code>&lt;script&gt;</code> integrado en este HTML.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>// Implementa la solución modular separando lectura, validación y actualización del DOM.</code></pre>
         </details>
     </section>
     </main>

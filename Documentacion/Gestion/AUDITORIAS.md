@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## ACADEMIA-CONSOLIDACION-EJERCICIOS-LABS-20261211
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `132eb41fb6e337bde6000e4440d4131b393be8cf`.
+
+- **Homologación `37/37` con `132eb41f`:** Separados `Enunciado` y `Práctica interactiva` en `<section class="academy-horizontal-grid">` en los `37/37` ejercicios JS, añadiendo `Criterios de aceptación`, `Resultado esperado`, intento autónomo y `Pista 4` con `<pre><code>` comentado, casos normal/límite/inválido y alternativa válida (`0` `style=` en línea, `0` menciones `Junior`/`Mid`/`Master`). Movido `<section class="ask academy-hints-panel">` de `<head>` a `<main>` en `Avanzado/Uso de Cookies/index.html`.
+- **CSS global y pruebas JS:** Ocultado `.academy-js-demo > .bg-glow` y añadido `flex-wrap: wrap` + `min-width: 0` en `.add-nombres` / `#name` en `RESOURCES COURSE/css/academy.css` (eliminando `65 px` de desbordamiento en `IndexedDB` a `768 px` y al `200 %`). Actualizadas las rutas `01`–`03` en `scripts/js-browser-cases.cjs`.
+- **Preparación transversal:** Homologada `RESOURCES COURSE/templates/practice.html` e inventariada la compatibilidad previa en `HTML` (`15/15` plantilla y rejilla), `CSS` (`13/13` plantilla, `9/13` rejilla), `Git` (`38` ejercicios con terminal propia) y `NODE` (`Ejercicios/Fundamentos/01-primer-programa`), dejando la propagación definitiva supeditada a la aceptación humana de la referencia JS.
+
 ## JS-EJERCICIOS-HOMOLOGACION-20261211
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

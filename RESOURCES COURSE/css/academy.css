@@ -12795,8 +12795,9 @@ html:root:root body:has([data-git-solution]) {
 @media (prefers-reduced-motion: reduce) {
     html:root:root body::before { animation: none; } /* Respeta la preferencia de movimiento reducido. */
 }
-html:root:root body:is([data-tech], [data-git-module]) > :is(.bg-grid-pattern, .bg-glow, .glow, .glow-1, .glow-2) {
-    display: none !important; /* Impide superponer halos históricos con intensidades diferentes. */
+html:root:root body:is([data-tech], [data-git-module]) > :is(.bg-grid-pattern, .bg-glow, .glow, .glow-1, .glow-2),
+html:root:root body:is([data-tech], [data-git-module]) .academy-js-demo > :is(.bg-grid-pattern, .bg-glow, .glow, .glow-1, .glow-2) {
+    display: none !important; /* Impide superponer halos históricos con intensidades diferentes y evita desbordamientos horizontales. */
 }
 /* Los módulos comparten los tokens del motor de presentaciones. */
 html:root:root body.jr-unified {
@@ -24629,6 +24630,8 @@ html:root:root body [data-js-demo="indexed-db"] {
 .add-nombres {
     /* Disposición flexible en fila */
     display: flex;
+    /* Permite envolver el botón en columnas estrechas sin desbordar la tarjeta */
+    flex-wrap: wrap;
     /* Espacio entre el input y el botón */
     gap: 8px;
     /* Margen inferior para separar de la lista */
@@ -24639,6 +24642,8 @@ html:root:root body [data-js-demo="indexed-db"] {
 #name {
     /* Ocupa todo el espacio horizontal disponible */
     flex: 1;
+    /* Permite encoger por debajo del ancho intrínseco del input en Flexbox */
+    min-width: 0;
     /* Fondo oscuro para contraste */
     background: rgba(15, 23, 42, 0.8);
     /* Borde fino sutil */

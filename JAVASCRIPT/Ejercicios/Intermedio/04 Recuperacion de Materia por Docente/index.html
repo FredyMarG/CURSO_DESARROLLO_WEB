@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="ejercicio-template"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -25,11 +25,19 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/index.html" data-level="intermedio">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado"> <!-- Contenedor principal para el enunciado del ejercicio. -->
-        <h1 class="title">16. 👩‍🏫 Recuperación por Docente — Eventos y Estado</h1> <!-- Título principal del ejercicio, con una clase para estilos. -->
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 16 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>16. 👩‍🏫 Recuperación por Docente — Eventos y Estado</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Recuperacion de Materia por Docente. <strong>Prerrequisitos:</strong> js-doc-22.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <!-- Contenedor principal para el enunciado del ejercicio. -->
+         <!-- Título principal del ejercicio, con una clase para estilos. -->
         <p> <!-- Párrafo que describe la situación del ejercicio. -->
             Los datos de cofla y de otros alumnos fueron recibidos y ya están almacenados ahora hay que crear un sistema que muestre esa información y se pueda asignar cuando rinde.
         </p>
@@ -47,7 +55,18 @@
                 Si el profesor confirma, los datos se deben actualizar y reemplazar el espacio de seleccion de semana por la semana seleccionada.
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Renderiza dinámicamente la lista de alumnos con selector de semana.</li><li>Guarda o actualiza la semana asignada al confirmar el envío.</li><li>Evita confirmaciones cuando falta seleccionar semana.</li></ul>
+            <p><strong>Resultado esperado:</strong> cada alumno queda asignado a su semana de recuperación y se muestra el resumen.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
         <p>Realizaremos una tabla con los datos que nos estan pidiendo y la semana que le corresponde a cada alumno.</p>
@@ -64,7 +83,12 @@
     </div>
 
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 16. Recuperacion de Materia por Docente">
+    
+     <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 16. Recuperacion de Materia por Docente">
         <h2>Ayudas progresivas (16. Recuperacion de Materia por Docente)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -80,11 +104,37 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Comprueba que al elegir una semana para un alumno no se alteren las selecciones de los demás; revisa <code>main.js</code>.</p>
+            <p>Comprueba que al elegir una semana para un alumno no se alteren las selecciones de los demás; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>const panel = document.getElementById("solucion"); // Panel de solución.
+const grid = document.querySelector(".grid-container"); // Lista de estudiantes.
+const confirmar = document.getElementById("confirmar"); // Acción de confirmación.
+const resultado = document.getElementById("resultado"); // Mensaje accesible.
+// Constante alumnos: inicializa el arreglo de elementos ([).
+const alumnos = [
+    {nombre:"Juan Perez",email:"juan@example.com",materia:"Matemáticas"},
+    {nombre:"Ana Gomez",email:"ana@example.com",materia:"Cálculo 2"},
+    {nombre:"Facundo Lopez",email:"facundo@example.com",materia:"Física 1"}
+]; // Datos ficticios para la práctica.
+let confirmado = false; // Mantiene el estado al volver a abrir el panel.
+// Función renderizar (sin parámetros): encapsula esta lógica de 4 Recuperacion de Materia por Docente.
+function renderizar() {
+    if (grid.children.length) return; // Evita duplicar filas o perder selecciones.
+    for (const alumno of alumnos) { // Recorre los registros.
+        for (const campo of ["nombre","email","materia"]) { // Crea las tres columnas de datos.
+            const celda = document.createElement("div"); // Contenedor de la celda.
+            celda.className = campo; // Identifica el tipo de dato.
+            celda.textContent = alumno[campo]; // Inserta texto seguro.
+            grid.append(celda); // Agrega la celda.
+        }
+        const celda = document.createElement("div"); // Contenedor de selección.
+        celda.className = "semana"; // Identifica la cuarta columna.
+        const select = document.createElement("select"); // Control nativo.
+        select.className = "semana-elegida"; // Permite recuperar las selecciones.
+        select.setAttribute("aria-label","Semana para "+alumno.nombre); // Nombre accesible.</code></pre>
         </details>
     </section>
-    <script src="main.js"></script> <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

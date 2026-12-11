@@ -21,16 +21,18 @@
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo, competencias y enunciado</h2>
+                <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M02 · Operadores (??, ?., ===) y validación segura de valores falsy válidos.</p>
                 <p><strong>Prerrequisitos:</strong> M01 · Variables y tipos, M02 · Operadores.</p>
                 <p><strong>Enunciado:</strong> Dado un perfil de usuario con propiedades opcionales, lee el límite de intentos (puede ser 0) y la ciudad anidada sin lanzar TypeError si perfil o dirección faltan.</p>
                 <p><strong>Datos de ejemplo:</strong> Entrada: { nombre: "Ana", intentos: 0, direccion: null } -> Intentos: 0, Ciudad: "Sin registrar".</p>
                 <h3>Criterios de aceptación</h3>
                 <ul><li>Respeta 0 como valor válido mediante ??</li><li>Evita TypeError si direccion es null con ?.</li><li>Rechaza texto no numérico con mensaje claro.</li></ul>
+                            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Práctica ejecutable en vivo</h2>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
                 
                 <div class="academy-js-simulator">
                     <div class="controls">
@@ -48,15 +50,42 @@
                 </div>
             </article>
         </section>
-        <section class="academy-card-panel">
-            <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="academy-hints-list">
-                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Recuerda que <code>0</code>, <code>""</code> y <code>false</code> son valores válidos aunque sean <em>falsy</em> para el operador <code>||</code>.</p></details>
-                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Combina el encadenamiento opcional <code>usuario.direccion?.ciudad</code> con el operador nullish <code>?? "Sin registrar"</code>.</p></details>
-                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Convierte la entrada vacía a <code>null</code> y valida <code>Number.isNaN</code>. 2) Lee <code>usuario.config?.intentos ?? 3</code>. 3) Compara el resultado cuando <code>intentos</code> vale <code>0</code>.</p></details>
-                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p><code>const intentos = usuario.config?.intentos ?? 3;</code> devuelve <code>0</code> si existe y <code>3</code> solo si es <code>null</code> o <code>undefined</code>. Casos: normal (<code>2</code> -> <code>2</code>), límite (<code>0</code> -> <code>0</code>), error (<code>"abc"</code> -> error controlado).</p></details>
-            </div>
-        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 12A. Configuración Segura (?? y ?.)">
+            <h2>Ayudas progresivas (12A. Configuración Segura (?? y ?.))</h2>
+                <details><summary>Pista 1 · Orientación conceptual</summary><p>Recuerda que <code>0</code>, <code>""</code> y <code>false</code> son valores válidos aunque sean <em>falsy</em> para el operador <code>||</code>.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Combina el encadenamiento opcional <code>usuario.direccion?.ciudad</code> con el operador nullish <code>?? "Sin registrar"</code>.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Convierte la entrada vacía a <code>null</code> y valida <code>Number.isNaN</code>. 2) Lee <code>usuario.config?.intentos ?? 3</code>. 3) Compara el resultado cuando <code>intentos</code> vale <code>0</code>.</p></details>
+                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                <p><code>const intentos = usuario.config?.intentos ?? 3;</code> devuelve <code>0</code> si existe y <code>3</code> solo si es <code>null</code> o <code>undefined</code>. Casos: normal (<code>2</code> -> <code>2</code>), límite (<code>0</code> -> <code>0</code>), error (<code>"abc"</code> -> error controlado).</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>(function () {
+    // Selecciona los controles de entrada y salida del ejercicio.
+    const inputIntentos = document.getElementById("ex12a-intentos");
+    const inputCiudad = document.getElementById("ex12a-ciudad");
+    const btnRun = document.getElementById("ex12a-run");
+    const salida = document.getElementById("ex12a-out");
+    if (!btnRun || !salida) return;
+    /**
+     * Calcula los valores efectivos con ?? y ?. a partir de entradas crudas.
+     * @param {string} rawIntentos - Texto recibido del campo intentos.
+     * @param {string} rawCiudad - Texto recibido del campo ciudad.
+     * @returns {{ intentosNullish: number, intentosOr: number, ciudad: string }}
+     */
+    function resolverConfig(rawIntentos, rawCiudad) {
+        const texto = String(rawIntentos ?? "").trim();
+        const numero = texto === "" ? null : Number(texto);
+        if (numero !== null &amp;&amp; Number.isNaN(numero)) {
+            throw new Error("El límite de intentos debe ser un número válido o vacío.");
+        }
+        // Construye un objeto simulando ausencia de dirección cuando el campo está vacío.
+        const usuario = {
+            config: { intentos: numero },
+            direccion: String(rawCiudad ?? "").trim() ? { ciudad: rawCiudad.trim() } : null
+        };
+        // ?? solo aplica el respaldo cuando el valor es null o undefined (respeta 0).
+        const intentosNullish = usuario.config?.intentos ?? 3;</code></pre>
+            </details>
+            </section>
     </main>
 </body>
 </html>

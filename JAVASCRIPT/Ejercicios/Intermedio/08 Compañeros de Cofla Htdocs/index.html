@@ -7,7 +7,7 @@
 -->
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="ejercicio-template"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
     <!-- Cabecera (head): metadatos técnicos, título de la pestaña y enlaces a hojas de estilo externas -->
@@ -23,12 +23,19 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/08 Compañeros de Cofla Htdocs/index.html" data-level="intermedio">
-    <!-- Cuerpo del documento (body): contiene todos los elementos visuales e interactivos de la aplicación -->
-
-    <!-- TARJETA 1: Contexto y enunciado del ejercicio -->
-    <div class="enunciado"> <!-- Contenedor principal del enunciado con diseño tipo tarjeta. -->
-        <h1 class="title">20. 👥 Compañeros de Cofla — Fetch y Axios</h1> <!-- Título principal del ejercicio. -->
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/08 Compañeros de Cofla Htdocs/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 20 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>20. 👥 Compañeros de Cofla — Fetch y Axios</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Compañeros de Cofla Htdocs. <strong>Prerrequisitos:</strong> js-doc-37.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <!-- Contenedor principal del enunciado con diseño tipo tarjeta. -->
+         <!-- Título principal del ejercicio. -->
         <p> <!-- Descripción del escenario de Cofla y la necesidad de consultar datos en otro servidor. -->
            Cofla ya esta cursando su último semestre en la universidad. Efectivamente tuvo todo lo necesario para pasar de año, pero el tiene una duda, quiere saber cuantas personas que cursan el último semestre, se reciben y cuantas no, esta información la tiene una API de su universidad a la que el tiene fácil acceso.
         </p>
@@ -40,7 +47,19 @@
                 Mostrarla ordenadamente en un sitio web
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Consulta datos JSON mediante Fetch API o respaldo local si se abre por file://.</li><li>Muestra contadores separados de aprobados y desaprobados.</li><li>Gestiona errores de red o respuesta HTTP no exitosa con mensaje claro.</li></ul>
+            <p><strong>Resultado esperado:</strong> el botón de consulta actualiza las cifras de aprobados y desaprobados sin romper la UI.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo del documento (body): contiene todos los elementos visuales e interactivos de la aplicación -->
+
+    <!-- TARJETA 1: Contexto y enunciado del ejercicio -->
+    
 
     <!-- Aviso con la ubicación requerida para ejecutar el proyecto desde un servidor local. -->
     <aside class="aviso-servidor" aria-label="Instrucciones para ejecutar el proyecto">
@@ -72,8 +91,11 @@
     </div>
 
     <!-- Carga del archivo JavaScript al final del body para garantizar que todo el DOM esté disponible antes de ejecutar la lógica -->
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 20. Compañeros de Cofla Htdocs">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 20. Compañeros de Cofla Htdocs">
         <h2>Ayudas progresivas (20. Compañeros de Cofla Htdocs)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -90,10 +112,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba en servidor local HTTP (respuesta 200 JSON) y verifica el mensaje de respaldo si falla la red en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>const aprobados = document.querySelector(".aprobados");
+// Busca el contenedor donde se mostrará la cantidad de personas desaprobadas.
+const desaprobados = document.querySelector(".desaprobados");
+// Busca el panel que se muestra cuando el usuario elige ver la solución.
+const solucion = document.querySelector(".solucion");
+// Busca el botón que revela el panel de la solución.
+const aceptar = document.querySelector("#aceptar");
+// Busca el botón que solicita los datos del archivo.
+const botonInfo = document.querySelector("#getInfo");
+// Busca el espacio reservado para mostrar errores de carga.
+const errorMsg = document.querySelector(".error-msg");
+// Al hacer clic en "Solución", añade la clase que hace visible el panel.
+aceptar.addEventListener("click", () =&gt; {
+    // La clase .mostrar activa la animación CSS y revela el panel.
+    solucion.hidden = false;
+});
+// Respaldo local equivalente a informacion.txt para funcionar sin servidor HTTP o sin conexión
+const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
+// Al hacer clic en "Obtener Info", solicita los datos y actualiza la página.
+botonInfo.addEventListener("click", async () =&gt; {
+    if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
+    botonInfo.disabled = true;
+    // Prepara data con el valor derivado de null.
+    let data = null;
+    // Prepara origen con el valor derivado de "servidor".
+    let origen = "servidor";</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

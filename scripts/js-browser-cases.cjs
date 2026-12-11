@@ -213,24 +213,24 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   check('Fundamentos: selección de llave confirmada',keys[0].getAttribute('aria-pressed')==='true' && page().getElementById('resultBox').classList.contains('ok'));
 
   // Comprueba las tres prácticas de Intermedio migradas al panel común.
-  const firstIntermediate = ['1 Comprar Computador','2 Mostrar Datos Web','3 Materia Pendiente'];
+  const firstIntermediate = ['01 Comprar Computador','02 Mostrar Datos Web','03 Materia Pendiente'];
   for (const folder of firstIntermediate) {
     await go('JAVASCRIPT/Ejercicios/Intermedio/'+folder+'/index.html');
     const sheets=[...page().querySelectorAll('link[rel="stylesheet"]')];
     check('Intermedio: plantilla única '+folder,sheets.length===1 && sheets[0].href.endsWith('/academy.css'));
-    if(folder.startsWith('1')) {
+    if(folder.startsWith('01')) {
       page().querySelector('.aceptar').click();
       const meets=browser().screen.width>=1920 && browser().screen.height>=1080;
       check('Intermedio: compra respeta resolución mínima',!page().getElementById('solucion').hidden && page().getElementById('msg-respuesta').classList.contains(meets?'success':'error'));
       page().querySelector('.cancelar').click();
       check('Intermedio: cancelación visible',page().getElementById('msg-respuesta').textContent.includes('cancelada'));
     }
-    if(folder.startsWith('2')) {
+    if(folder.startsWith('02')) {
       page().getElementById('aceptar').click();
       check('Intermedio: consulta datos reales de navegación',!page().getElementById('solucion').hidden && page().getElementById('href').textContent.includes(browser().location.href));
     }
-    if(folder.startsWith('3')) {
-      const form=page().querySelector('.ask form');
+    if(folder.startsWith('03')) {
+      const form=page().querySelector('form');
       const submit=()=>form.dispatchEvent(new (browser().Event)('submit',{cancelable:true,bubbles:true}));
       submit();
       check('Intermedio: formulario rechaza campos vacíos',page().getElementById('respuesta').classList.contains('error'));

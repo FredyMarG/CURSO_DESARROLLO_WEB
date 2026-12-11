@@ -18,9 +18,27 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 31 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Web Paint · <strong>Prerrequisitos:</strong> 48. Canvas</p>
+            <h1>31. 🎨 Web Paint — Pizarra Canvas 2D</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Web Paint. <strong>Prerrequisitos:</strong> js-doc-48.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Dibuja en tiempo real sobre HTML5 Canvas con selector de color, grosor, borrador, historial Deshacer y descarga en PNG</p>
+            <ol type="A">
+                <li>Obtener el contexto 2D de <code>&lt;canvas&gt;</code> y dibujar trazos continuos con <code>beginPath()</code>, <code>moveTo()</code> y <code>lineTo()</code>.</li>
+                <li>Permitir cambiar color y grosor del pincel mediante controles accesibles.</li>
+                <li>Limpiar el lienzo con <code>clearRect()</code> y exportar la imagen con <code>toDataURL()</code>.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Dibuja trazos suaves siguiendo las coordenadas relativas al canvas.</li><li>Cambia color y grosor sin borrar el dibujo previo.</li><li>Soporta puntero/ratón y reinicio limpio del lienzo.</li></ul>
+            <p><strong>Resultado esperado:</strong> el usuario puede dibujar libremente en el lienzo, ajustar el pincel, borrar y descargar.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="paint">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
@@ -31,7 +49,7 @@
         <!-- Encabezado estándar de los ejercicios -->
         <header class="encabezado">
             <span class="badge-modulo">JavaScript (Avanzado)</span>
-            <h1>31. 🎨 Web Paint — Pizarra Canvas 2D</h1>
+            
             <p>Dibuja en tiempo real sobre HTML5 Canvas con selector de color, grosor, borrador, historial Deshacer y descarga en PNG</p>
         </header>
 
@@ -91,7 +109,13 @@
 
     <!-- Lógica JavaScript del ejercicio -->
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 31. Web Paint">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 31. Web Paint">
         <h2>Ayudas progresivas (31. Web Paint)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -107,11 +131,36 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Traza líneas cambiando color (<code>#color</code>) y grosor (<code>#lw</code>), y comprueba que al soltar el puntero deja de dibujar; revisa <code>main.js</code>.</p>
+            <p>Traza líneas cambiando color (<code>#color</code>) y grosor (<code>#lw</code>), y comprueba que al soltar el puntero deja de dibujar; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>"use strict"; // Activa el modo estricto para prevenir errores silenciosos
+// Seleccionamos el elemento &lt;canvas&gt; del DOM y obtenemos su contexto 2D
+const canvas = document.getElementById("canvas"); // Referencia al lienzo HTML5
+const ctx = canvas.getContext("2d"); // Contexto de renderizado bidimensional
+// Seleccionamos los controles de color, grosor y barra de estado
+const colorInput = document.getElementById("color"); // Selector de color del trazo
+const lwInput = document.getElementById("lw"); // Control deslizante del grosor
+const lwVal = document.getElementById("lwVal"); // Etiqueta que muestra el grosor en píxeles
+const coordsLabel = document.getElementById("paintCoords"); // Indicador de coordenadas (x, y)
+const modeLabel = document.getElementById("paintMode"); // Indicador de herramienta activa
+// Seleccionamos los botones de herramientas y acciones
+const btnBrush = document.getElementById("btnBrush"); // Botón de modo pincel
+const btnEraser = document.getElementById("btnEraser"); // Botón de modo borrador
+const btnFill = document.getElementById("btnFill"); // Botón para rellenar fondo con el color actual
+const btnUndo = document.getElementById("btnUndo"); // Botón para deshacer último trazo
+const btnRedo = document.getElementById("btnRedo"); // Botón para rehacer trazo deshecho
+const btnClear = document.getElementById("btnClear"); // Botón para limpiar todo el lienzo
+const btnDownload = document.getElementById("btnDownload"); // Botón para descargar como PNG
+const swatchesEl = document.getElementById("colorSwatches"); // Paleta rápida de colores
+// Variables de estado interno del editor
+let canvasBg = "#0b0904"; // Color de fondo vigente del lienzo (usado al limpiar y borrar)
+let painting = false; // Indica si el botón/puntero está presionado dibujando
+let eraserMode = false; // Indica si está activo el borrador en lugar del pincel
+let difX = 0; // Última coordenada horizontal registrada
+let difY = 0; // Última coordenada vertical registrada
+const history = []; // Pila de capturas ImageData para deshacer cambios (Undo)</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

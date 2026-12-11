@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-11 · ACADEMIA-CONSOLIDACION-EJERCICIOS-LABS — 37/37 ejercicios JS homologados a 132eb41f, Pista 4 con código, 12/12 labs y preparación transversal
+
+Sobre `132eb41fb6e337bde6000e4440d4131b393be8cf` (`feat(js): separar enunciado y practica de delegacion de eventos`):
+- **37/37 ejercicios JS homologados al modelo `132eb41f`:** Todos presentan cabecera unificada, cuadrícula de 2 columnas (`.academy-horizontal-grid`) con tarjetas separadas de `Enunciado` (requisitos, `Criterios de aceptación`, `Resultado esperado`, intento autónomo) y `Práctica interactiva` (controles/ejecución/resultados), `Pista 4` con código comentado (`<pre><code>`), casos normal/límite/inválido y alternativa válida, cero atributos `style=` y cero menciones `Junior`/`Mid`/`Master`. Corregido `<section class="ask academy-hints-panel">` fuera de `<main>` en [Uso de Cookies](../../JAVASCRIPT/Ejercicios/Avanzado/Uso%20de%20Cookies/index.html) y el último `style=` inline en [06 Metodos de Arrays](../../JAVASCRIPT/Ejercicios/Intermedio/06%20Metodos%20de%20Arrays%20e%20Inmutabilidad/index.html).
+- **Corrección responsive en [academy.css](../../RESOURCES%20COURSE/css/academy.css):** Ocultado `.academy-js-demo > .bg-glow` junto a los halos heredados y añadido `flex-wrap: wrap` / `min-width: 0` en `.add-nombres` / `#name` para eliminar el desbordamiento de `65 px` detectado en `IndexedDB` a `768 px` y al `200 %`.
+- **12/12 laboratorios JS y pruebas Chrome:** Actualizadas las `3` rutas `01`–`03` en `scripts/js-browser-cases.cjs`; superadas `182/182` comprobaciones en `browser-smoke.cjs --js` (incluyendo los `12` laboratorios reales) y verificado en Chrome CDP `IndexedDB` + `Cache API` + `Service Worker`, `8` anchos (`320`–`1920` px), zoom real al `200 %` (`0 px` desbordamiento), foco por teclado y modo offline.
+- **Preparación de homologación en demás cursos (previa aceptación humana):** Actualizada [practice.html](../../RESOURCES%20COURSE/templates/practice.html) al patrón `Enunciado` + `Práctica interactiva` + `4` pistas con código; inventariado el estado actual de ejercicios (`HTML: 15/15`, `CSS: 13/13` con `9/13` rejilla, `Git: 0/38` en `ejercicio-template` usando su modelo terminal, `NODE/Ejercicios/Fundamentos/01-primer-programa`). [Evidencia](AUDITORIAS.md#academia-consolidacion-ejercicios-labs-20261211).
+
 ## 2026-12-11 · JS-EJERCICIOS-HOMOLOGACION-DEFINITIVA — Corrección CI #1078, 37/37 ejercicios homologados y eliminación de XSS/style/Junior-Mid-Master
 
 Sobre `6b06c067781a4fc593e75587acd9624fee8fb526`:

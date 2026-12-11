@@ -18,9 +18,27 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 25 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, IndexedDB · <strong>Prerrequisitos:</strong> 51. IndexedDB</p>
+            <h1>25. 🗄️ Gestor de Nombres</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> IndexedDB. <strong>Prerrequisitos:</strong> js-doc-51.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Almacenamiento persistente con IndexedDB</p>
+            <ol type="A">
+                <li>Abrir o crear la base de datos IndexedDB en el evento <code>onupgradeneeded</code>.</li>
+                <li>Ejecutar transacciones <code>readwrite</code> para agregar, editar y eliminar nombres.</li>
+                <li>Consultar el almacén con un cursor en <code>readonly</code> y permitir vaciar la base.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Persiste los registros tras recargar la página.</li><li>Evita guardar nombres vacíos.</li><li>Muestra un estado vacío claro cuando no existen registros.</li></ul>
+            <p><strong>Resultado esperado:</strong> los nombres agregados, editados o eliminados se reflejan en tiempo real y sobreviven a recargas.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="indexed-db">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
@@ -31,7 +49,7 @@
         <!-- Encabezado con título del ejercicio -->
         <header class="encabezado">
             <span class="badge-modulo">JavaScript (Avanzado)</span>
-            <h1>25. 🗄️ Gestor de Nombres</h1>
+            
             <p>Almacenamiento persistente con IndexedDB</p>
         </header>
 
@@ -57,7 +75,13 @@
 
     <!-- Script con la lógica de IndexedDB -->
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 25. IndexedDB">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 25. IndexedDB">
         <h2>Ayudas progresivas (25. IndexedDB)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -73,11 +97,36 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Crea, edita y elimina un registro y recarga la página para comprobar que persiste en IndexedDB; revisa <code>main.js</code>.</p>
+            <p>Crea, edita y elimina un registro y recarga la página para comprobar que persiste en IndexedDB; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>"use strict";
+// Verificamos si nos encontramos en el entorno del navegador web con acceso al DOM
+if (typeof document !== "undefined") {
+    // Solicitamos al motor de IndexedDB abrir o crear la base de datos denominada "BD" en su versión 1
+    const IDBRequest = indexedDB.open("BD", 1);
+    // Escuchamos el evento 'upgradeneeded', que se dispara únicamente si la base es nueva o la versión se incrementa
+    IDBRequest.addEventListener("upgradeneeded", () =&gt; {
+        // Obtenemos la instancia de la base de datos desde la propiedad result de la solicitud
+        const db = IDBRequest.result;
+        // Creamos el almacén de objetos (Object Store) llamado "nombres" con clave primaria autoincremental
+        db.createObjectStore("nombres", {
+            // Habilitamos autoIncrement en true para que cada objeto reciba una clave numérica automática (1, 2, 3...)
+            autoIncrement: true
+        });
+    });
+    // Escuchamos el evento 'success', que se ejecuta cuando la base de datos se abre y conecta satisfactoriamente
+    IDBRequest.addEventListener("success", () =&gt; {
+        // Invocamos la lectura de los objetos para poblar la lista visual inicial
+        leerObjetos();
+    });
+    // Escuchamos el evento 'error', que se dispara en caso de presentarse algún fallo de acceso o cuota en la base
+    IDBRequest.addEventListener("error", (err) =&gt; console.log("Error", err));
+    // Seleccionamos el campo de entrada de texto del formulario por su id 'name'
+    const nameInput = document.getElementById("name");
+    // Seleccionamos el botón para añadir nuevos nombres por su id 'add'
+    const addBtn = document.getElementById("add");</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

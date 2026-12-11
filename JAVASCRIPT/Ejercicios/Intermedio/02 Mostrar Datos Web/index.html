@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -24,12 +24,18 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/02 Mostrar Datos Web/index.html" data-level="intermedio">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">14. 🌐 Mostrar Datos Web — Window y Location</h1>
-        <p>
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/02 Mostrar Datos Web/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 14 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>14. 🌐 Mostrar Datos Web — Window y Location</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Mostrar Datos Web. <strong>Prerrequisitos:</strong> js-doc-25.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
             Cofla llega a su casa y abre una página y apirieta F11, desde ahí se pone a navegar pero hay un problema...como ahora esta en pantalla completa no puede ver ni la barra de marcadores, ni el protocolo, ni la URL, ni ninguna información que nos puede otorgar la interfaz que contiene la barra de busqueda.
         </p>
         <ol type="A">
@@ -37,7 +43,18 @@
                 Crear un sistema que muestre los suficientes datos como para conocer en sitio web
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Extrae href, hostname, pathname y protocol desde window.location.</li><li>Formatea cada propiedad en tarjetas o filas legibles.</li><li>Funciona tanto en servidor HTTP local como en GitHub Pages.</li></ul>
+            <p><strong>Resultado esperado:</strong> despliega los cuatro componentes reales de la URL actual sin errores.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask">
         <h2>Información de la web</h2>
@@ -54,9 +71,10 @@
         <p id="path" class="resultado-msg"></p>
         <p id="href" class="resultado-msg"></p>
     </div>
-
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 14. Mostrar Datos Web">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 14. Mostrar Datos Web">
         <h2>Ayudas progresivas (14. Mostrar Datos Web)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -73,10 +91,18 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Al abrir por servidor local (<code>http://localhost</code>) verás <code>protocol: "http:"</code> y <code>hostname: "localhost"</code>; al abrir por <code>file://</code> verás <code>protocol: "file:"</code> y <code>hostname: ""</code>. Contrasta con <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>const solucion = document.getElementById("solucion"); // Contenedor de resultados.
+document.getElementById("aceptar").addEventListener("click", () =&gt; {
+    const datos = {protocol: "Protocolo: " + location.protocol, host: "Host: " + location.hostname, path: "Ruta: " + location.pathname, href: "URL completa: " + location.href}; // Lee los campos disponibles.
+    for (const [id, texto] of Object.entries(datos)) { // Recorre cada campo de navegación.
+        document.getElementById(id).textContent = texto; // Renderiza como texto seguro.
+    }
+    solucion.hidden = false; // Presenta los resultados.
+});</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -24,12 +24,18 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/01 Comprar Computador/index.html" data-level="intermedio">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">13. 💻 Comprar Computador — Objetos y Presupuesto</h1>
-        <p>
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/01 Comprar Computador/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 13 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>13. 💻 Comprar Computador — Objetos y Presupuesto</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Comprar Computador. <strong>Prerrequisitos:</strong> js-doc-28.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
             Despues de aprobar, cofla se compra una mejor computadora para poder programar mejor y hacer todo de una forma mas óptima pero necesita una resolución óptima para poder trabajarla.
         </p>
         <ol type="A">
@@ -40,7 +46,18 @@
                 Cuando la este por comprar, preguntarle si está seguro de eso.
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Lee las propiedades reales de window.screen y window.location.</li><li>Comprueba resolución mínima suficiente para el escenario.</li><li>Muestra confirmación de compra únicamente cuando el usuario acepta.</li></ul>
+            <p><strong>Resultado esperado:</strong> presenta los datos reales de pantalla/URL y procesa la confirmación del usuario.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask">
         <h2>El computador correcto</h2>
@@ -55,9 +72,10 @@
         <h2>Solución</h2>
         <p id="msg-respuesta" class="resultado-msg" role="status"></p>
     </div>
-
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 13. Comprar Computador">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 13. Comprar Computador">
         <h2>Ayudas progresivas (13. Comprar Computador)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -74,10 +92,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba en escritorio y móvil verificando cómo cambian las dimensiones reportadas en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>const solucion = document.getElementById("solucion"); // Contenedor del resultado.
+const mensaje = document.getElementById("msg-respuesta"); // Mensaje visible.
+const validacion = document.querySelector(".validacion"); // Información de la pantalla.
+let temporizador; // Guarda un solo temporizador para evitar carreras entre clics.
+// Función cumpleResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
+function cumpleResolucion() {
+    return screen.width &gt;= 1920 &amp;&amp; screen.height &gt;= 1080; // Full HD mínimo en dimensiones reportadas por el navegador.
+}
+// Función actualizarResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
+function actualizarResolucion() {
+    validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple la resolución mínima reportada." : "No cumple la resolución mínima reportada."); // Distingue pantalla de ventana.
+}
+// Función mostrarResultado (recibiendo (texto, correcto)): encapsula esta lógica de 1 Comprar Computador.
+function mostrarResultado(texto, correcto) {
+    clearTimeout(temporizador); // Cancela un ocultamiento anterior.
+    mensaje.textContent = texto; // Inserta la respuesta como texto.
+    mensaje.className = "resultado-msg " + (correcto ? "success" : "error"); // Estado semántico.
+    solucion.hidden = false; // Presenta el resultado.
+    temporizador = setTimeout(() =&gt; { solucion.hidden = true; }, 4000); // Oculta después de cuatro segundos.
+}
+document.querySelector(".aceptar").addEventListener("click", () =&gt; {
+    const valido = cumpleResolucion(); // Comprueba la condición del ejercicio.
+    mostrarResultado(valido ? "Compra simulada confirmada." : "La resolución reportada es inferior a Full HD.", valido); // No simula éxito si no cumple.
+});
+document.querySelector(".cancelar").addEventListener("click", () =&gt; mostrarResultado("Compra cancelada.", false)); // Cancela la decisión.
+window.addEventListener("resize", actualizarResolucion); // Refresca las dimensiones.</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

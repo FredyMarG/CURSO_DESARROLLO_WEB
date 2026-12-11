@@ -18,9 +18,29 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 28 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Reloj · <strong>Prerrequisitos:</strong> 21. Objeto Date</p>
+            <h1>28. 🕰️ Reloj Digital en Tiempo Real</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Reloj. <strong>Prerrequisitos:</strong> js-doc-21.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
+                Sincronización segundo a segundo obteniendo la hora del sistema con <code>new Date()</code> y <code>setInterval()</code>.
+            </p>
+            <ol type="A">
+                <li>Leer hora, minutos y segundos actuales con <code>new Date()</code>.</li>
+                <li>Formatear cada componente a dos dígitos con <code>padStart(2, "0")</code>.</li>
+                <li>Actualizar la vista cada segundo con <code>setInterval()</code> evitando fugas al reiniciar.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Muestra siempre dos dígitos (00–23, 00–59).</li><li>Sincroniza el primer pintado sin esperar 1 segundo inicial.</li><li>Permite pausar/reanudar o cambiar formato sin crear intervalos duplicados.</li></ul>
+            <p><strong>Resultado esperado:</strong> el reloj digital avanza cada segundo con formato uniforme y sin saltos visuales.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="clock">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
@@ -31,7 +51,7 @@
         <!-- Encabezado editorial del módulo -->
         <header class="encabezado">
             <span class="badge-modulo">JavaScript (Avanzado)</span>
-            <h1 class="titulo-principal">28. 🕰️ Reloj Digital en Tiempo Real</h1>
+            
             <p class="subtitulo">
                 Sincronización segundo a segundo obteniendo la hora del sistema con <code>new Date()</code> y <code>setInterval()</code>.
             </p>
@@ -68,7 +88,13 @@
     </div>
 
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 28. Reloj">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 28. Reloj">
         <h2>Ayudas progresivas (28. Reloj)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -85,10 +111,35 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Comprueba que valores menores a 10 se muestren como <code>00</code>–<code>09</code> y que el reloj avance cada segundo en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>"use strict";
+// Constante addZeros: almacena la función flecha que procesa esta acción en Reloj.
+const addZeros = (n) =&gt; String(n).padStart(2, "0");
+// Bandera booleana use12h (false) que controla el estado activo de esta operación.
+let use12h = false;
+// Prepara timeZone con el valor derivado de "local".
+let timeZone = "local";
+// Referencia el nodo ".hora" en horaEl para leer entradas o reflejar cambios en pantalla.
+const horaEl = document.querySelector(".hora");
+// Referencia el nodo ".min" en minEl para leer entradas o reflejar cambios en pantalla.
+const minEl = document.querySelector(".min");
+// Referencia el nodo ".seg" en segEl para leer entradas o reflejar cambios en pantalla.
+const segEl = document.querySelector(".seg");
+// Referencia el nodo "relojFecha" en fechaEl para leer entradas o reflejar cambios en pantalla.
+const fechaEl = document.getElementById("relojFecha");
+// Referencia el nodo "btnFormato" en btnFormato para leer entradas o reflejar cambios en pantalla.
+const btnFormato = document.getElementById("btnFormato");
+// Referencia el nodo "zonaHoraria" en zonaSelect para leer entradas o reflejar cambios en pantalla.
+const zonaSelect = document.getElementById("zonaHoraria");
+// Constante actualizarHora: almacena la función flecha que procesa esta acción en Reloj.
+const actualizarHora = () =&gt; {
+    // Obtiene la marca temporal actual en now para formatear o medir el instante.
+    const now = new Date();
+    // Prepara h con el valor derivado de now.getHours().
+    let h = now.getHours();
+    // Prepara m con el valor derivado de now.getMinutes().</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -22,12 +22,18 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/05 Celular Nuevo/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">05. 📱 Celular Nuevo — Clases y POO</h1>
-        <p>Cofla entró a una tienda que vende celulares porque le pareció bastante bueno comprarse un nuevo celular.
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/05 Celular Nuevo/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 05 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>05. 📱 Celular Nuevo — Clases y POO</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Celular Nuevo. <strong>Prerrequisitos:</strong> js-doc-16.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Cofla entró a una tienda que vende celulares porque le pareció bastante bueno comprarse un nuevo celular.
         De todos los modelos que hay disponibles en esa tienda, a Cofla le llamaron la atención 3 telefonos especificamente,
         El problema es que ningun vendedor sabe nada al respecto entonces no pueden recomendarle absolutaente nada... pero claro:
         el antes de comprar esos celulares quiere ver las cualidades y comportamientos de cada uno para poder comprarlos, ahí
@@ -45,7 +51,18 @@
         <ol type="A">
             <li>Implementar todas estas cualidades en los celulares de alta gama</li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Modela celulares mediante una clase con color, peso, resolución, cámara y RAM.</li><li>Implementa encender, reiniciar, apagar, tomar fotos y grabar.</li><li>Evita acciones de cámara o apagado cuando el dispositivo está apagado.</li></ul>
+            <p><strong>Resultado esperado:</strong> los tres modelos responden coherentemente a sus métodos y estados.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask">
         <button class="btn" onclick="mostrar()">Solución</button>
@@ -108,8 +125,10 @@
             </tbody>
         </table>
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 05. Celular Nuevo">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 05. Celular Nuevo">
         <h2>Ayudas progresivas (05. Celular Nuevo)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -126,9 +145,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba encender un equipo dos veces seguidas (debe indicar que ya está encendido o apagarlo) y verifica las 3 instancias en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>// Referencia el nodo "mobile" en mobiles para leer entradas o reflejar cambios en pantalla.
+let mobiles = document.getElementById("mobile"),
+    func = document.getElementById("func"),
+    altag = document.getElementById("altag"),
+    sol = document.getElementById("main-sol")
+    class Celular{ // Define clase
+        /** Guarda las características físicas y de hardware del teléfono */
+        constructor(color,peso, tamaño, rdc,ram){
+            this.color = color,
+            this.peso = peso,
+            this.tamaño  = tamaño,
+            this.resolucionDeCamara = rdc,
+            this.memoriaRam = ram,
+            this.encendido = false
+        }
+    /** Alterna encendido/apagado y devuelve un mensaje descriptivo */
+        presionarBotonEncendido(){
+            let estado; // Declara e inicializa variable local
+            if (this.encendido === false) { // Evalúa condición lógica
+                estado = "Celular Encendido";
+                this.encendido = true;
+            } else {
+                estado = "Celular Apagado";
+                this.encendido = false;
+            }
+            return estado; // Retorna el resultado de la función</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 <!-- Cierre del documento HTML -->
 </html>

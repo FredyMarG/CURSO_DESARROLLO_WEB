@@ -21,16 +21,18 @@
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo, competencias y enunciado</h2>
+                <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M44 · Historial: pushState, replaceState, popstate y URLSearchParams.</p>
                 <p><strong>Prerrequisitos:</strong> M25 · Location, M44 · Historial.</p>
                 <p><strong>Enunciado:</strong> Cambia entre vistas simuladas actualizando el query param ?vista=... mediante history.pushState() y restaura el estado al escuchar el evento popstate.</p>
                 <p><strong>Datos de ejemplo:</strong> Vista "resumen" -> URL conserva ruta base + ?vista=resumen y estado sincronizado.</p>
                 <h3>Criterios de aceptación</h3>
                 <ul><li>Conserva ruta base y actualiza query param</li><li>Sincroniza el estado en popstate</li><li>Funciona sin conexión ni recargas.</li></ul>
+                            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Práctica ejecutable en vivo</h2>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
                 
                 <div class="academy-js-simulator">
                     <div class="controls">
@@ -42,15 +44,39 @@
                 </div>
             </article>
         </section>
-        <section class="academy-card-panel">
-            <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="academy-hints-list">
-                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Evita cambiar el directorio de la ruta con <code>pushState</code> si usas enlaces o scripts relativos; actualiza <code>searchParams</code>.</p></details>
-                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Combina <code>new URL(window.location.href)</code>, <code>history.pushState()</code> y el evento <code>window.onpopstate</code>.</p></details>
-                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Construye la URL con <code>?vista=nombre</code>. 2) Guarda <code>{ vista }</code> en <code>pushState</code>. 3) Escucha <code>popstate</code> para restaurar al ir atrás.</p></details>
-                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p><code>pushState</code> añade una entrada al historial sin recargar el documento; <code>popstate</code> dispara cuando el usuario navega atrás/adelante.</p></details>
-            </div>
-        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 31B. Historial SPA">
+            <h2>Ayudas progresivas (31B. Historial SPA)</h2>
+                <details><summary>Pista 1 · Orientación conceptual</summary><p>Evita cambiar el directorio de la ruta con <code>pushState</code> si usas enlaces o scripts relativos; actualiza <code>searchParams</code>.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Combina <code>new URL(window.location.href)</code>, <code>history.pushState()</code> y el evento <code>window.onpopstate</code>.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Construye la URL con <code>?vista=nombre</code>. 2) Guarda <code>{ vista }</code> en <code>pushState</code>. 3) Escucha <code>popstate</code> para restaurar al ir atrás.</p></details>
+                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                <p><code>pushState</code> añade una entrada al historial sin recargar el documento; <code>popstate</code> dispara cuando el usuario navega atrás/adelante.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>(function () {
+    const salida = document.getElementById("ex31b-out");
+    const botones = [...document.querySelectorAll("[data-ex31b-view]")];
+    if (!salida || !botones.length) return;
+    function mostrarVista(vista) {
+        salida.textContent = `Vista activa: ${vista} | Query actual: ${window.location.search || "(ninguno)"}`;
+    }
+    botones.forEach((btn) =&gt; {
+        btn.addEventListener("click", () =&gt; {
+            const vista = btn.dataset.ex31bView;
+            const url = new URL(window.location.href);
+            url.searchParams.set("vista", vista);
+            // Usa ?vista= para no romper rutas relativas ni recargar en file:///HTTP.
+            window.history.pushState({ vista }, "", url.pathname + url.search);
+            mostrarVista(vista);
+        });
+    });
+    window.addEventListener("popstate", (ev) =&gt; {
+        const params = new URLSearchParams(window.location.search);
+        const vista = ev.state?.vista || params.get("vista") || "inicial";
+        mostrarVista(vista);
+    });
+})();</code></pre>
+            </details>
+            </section>
     </main>
 </body>
 </html>

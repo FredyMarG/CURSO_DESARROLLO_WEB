@@ -18,9 +18,30 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 24 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Galeria Dinamica · <strong>Prerrequisitos:</strong> 47. File Reader</p>
+            <h1>24. 🖼️ Galería Dinámica con FileReader API</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Galeria Dinamica. <strong>Prerrequisitos:</strong> js-doc-47.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
+                Selecciona o arrastra imágenes locales para procesarlas asíncronamente en el cliente mediante 
+                <code>FileReader.readAsDataURL()</code> y renderizarlas en una cuadrícula mosaico interactiva (Bento Grid).
+            </p>
+            <ol type="A">
+                <li>Leer múltiples imágenes seleccionadas mediante <code>FileReader.readAsDataURL()</code>.</li>
+                <li>Construir tarjetas dinámicas en la galería permitiendo eliminar elementos individuales.</li>
+                <li>Evitar duplicados o archivos que no sean imágenes válidas.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Filtra archivos no imagen informando al usuario.</li><li>Renderiza miniaturas con botón de eliminación accesible.</li><li>Permite limpiar la galería completa con reinicio limpio.</li></ul>
+            <p><strong>Resultado esperado:</strong> las imágenes cargadas aparecen en la galería y pueden eliminarse individual o globalmente.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="gallery">
     <!-- Efectos visuales de iluminación de fondo -->
     <div class="bg-glow glow-1"></div>
@@ -31,7 +52,7 @@
         <!-- Encabezado de la galería -->
         <header class="header-galeria">
             <span class="badge-modulo">JavaScript (Avanzado)</span>
-            <h1 class="titulo-galeria">24. 🖼️ Galería Dinámica con FileReader API</h1>
+            
             <p class="subtitulo-galeria">
                 Selecciona o arrastra imágenes locales para procesarlas asíncronamente en el cliente mediante 
                 <code>FileReader.readAsDataURL()</code> y renderizarlas en una cuadrícula mosaico interactiva (Bento Grid).
@@ -97,7 +118,13 @@
 
     <!-- Script principal de la galería -->
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 24. Galeria Dinamica">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 24. Galeria Dinamica">
         <h2>Ayudas progresivas (24. Galeria Dinamica)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -114,10 +141,35 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba cargar 2 o más imágenes juntas y un archivo de texto (debe ignorarse o advertirse); verifica en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>// Activamos el modo estricto de ECMAScript para evitar errores silenciosos y variables no declaradas
+"use strict";
+// ==============================================================================
+// 1. COMPATIBILIDAD UNIVERSAL (NAVEGADOR DOM &amp; ENTORNO NODE.JS)
+// ==============================================================================
+// Evaluamos si el script se está ejecutando dentro de un navegador con acceso al DOM
+if (typeof document !== "undefined") {
+    // ==============================================================================
+    // 2. SELECCIÓN Y CACHÉ DE ELEMENTOS DEL DOM
+    // ==============================================================================
+    // Seleccionamos el input nativo de tipo file con el identificador original "archivo"
+    const archivo = document.getElementById("archivo");
+    // Seleccionamos el contenedor principal donde se inyectan dinámicamente las fotos
+    const resultado = document.querySelector(".resultado");
+    // Seleccionamos la zona interactiva de arrastre y soltado (Drag &amp; Drop)
+    const zonaDrop = document.getElementById("zonaDrop");
+    // Seleccionamos el botón para abrir el explorador de archivos local
+    const btnSeleccionar = document.getElementById("btnSeleccionar");
+    // Seleccionamos el botón para cargar imágenes de demostración vectoriales
+    const btnCargarDemo = document.getElementById("btnCargarDemo");
+    // Seleccionamos el botón para vaciar la galería por completo
+    const btnLimpiar = document.getElementById("btnLimpiar");
+    // Seleccionamos el elemento de texto que muestra el número total de fotos cargadas
+    const contadorFotos = document.getElementById("contadorFotos");
+    // Seleccionamos el elemento de texto que muestra el peso total acumulado en KB o MB
+    const tamanoTotal = document.getElementById("tamanoTotal");</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

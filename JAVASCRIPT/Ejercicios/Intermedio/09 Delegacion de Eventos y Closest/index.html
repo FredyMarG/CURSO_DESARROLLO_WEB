@@ -139,7 +139,9 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>El padre recibe el evento propagado, localiza el botón con <code>closest()</code> y recupera la fila con <code>closest("li")</code>. La clase <code>is-done</code> representa el estado y <code>aria-pressed</code> lo comunica al lector de pantalla. Se utiliza <code>textContent</code> porque las entradas son texto, no HTML. Prueba agregar una tarea, alternarla dos veces, eliminarla y escribir etiquetas como texto. El código completo está en el script de este archivo.</p>
+            <p>El padre recibe el evento propagado, localiza el botón con <code>closest()</code> y recupera la fila con <code>closest("li")</code>. La clase <code>is-done</code> representa el estado y <code>aria-pressed</code> lo comunica al lector de pantalla. Se utiliza <code>textContent</code> porque las entradas son texto, no HTML. Prueba agregar una tarea, alternarla dos veces, eliminarla y escribir etiquetas como texto. </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>// Implementa la solución modular separando lectura, validación y actualización del DOM.</code></pre>
         </details>
     </section>
     </main>

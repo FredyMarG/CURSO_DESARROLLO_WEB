@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CONSOLIDACIÓN DEFINITIVA DE EJERCICIOS Y LABORATORIOS DE TODA LA ACADEMIA (2026-12-11)
+
+- [x] **Referencia `132eb41f` y `37/37` ejercicios JS:** Separar `Enunciado` y `Práctica interactiva` en `.academy-horizontal-grid` en los `37/37` ejercicios, incluir `Criterios de aceptación`, `Pista 4` con `<pre><code>` + casos normal/límite/inválido + alternativa válida, mover pistas fuera de `<head>` en `Uso de Cookies` y retirar el `style=` residual en `06 Metodos de Arrays`.
+- [x] **Responsive y 12/12 laboratorios JS:** Corregir desbordamiento de `.bg-glow` en `.academy-js-demo` (`academy.css`), actualizar rutas `01`–`03` en `scripts/js-browser-cases.cjs`, y verificar `182/182` en `browser-smoke.cjs --js` más CDP (`8` anchos, zoom `200 %`, teclado, offline, `IndexedDB` + `Cache API` + `SW`).
+- [x] **Preparación de plantilla transversal:** Alinear `RESOURCES COURSE/templates/practice.html` con la referencia y registrar el estado de `Git`, `HTML`, `CSS` y `NODE` antes de propagar tras aceptación humana.
+- [ ] **Pendiente externo/humano:** Publicación en `origin/main` (bloqueo TLS local `SEC_E_UNTRUSTED_ROOT`), confirmación CI/Pages y aceptación humana de la interfaz de referencia en [ACTA_VALIDACION_HUMANA_JS.md](ACTA_VALIDACION_HUMANA_JS.md) previa a la propagación definitiva a Git, HTML, CSS y Node.js.
+
 ## HOMOLOGACIÓN DEFINITIVA DE LOS EJERCICIOS DE JAVASCRIPT (2026-12-11)
 
 - [x] **CI #1078 (`git-pilot-audit.cjs`):** Conciliar rutas en `INVENTARIO_GIT.md` (`156` archivos validados).

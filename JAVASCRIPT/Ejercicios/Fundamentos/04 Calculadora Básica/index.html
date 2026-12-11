@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-calculator">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -22,17 +22,34 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/04 Calculadora Básica/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">04. 🧮 Calculadora Básica — Funciones</h1>
-        <p>Cofla feliz por haber empezado las clases volvió a su casa y ya tiene tarea básica de cálculo; tiene que hacer un par de ejercicios de matemática que incluyen suma, resta, división y multiplicación, realizar esto con una calculadora puede ser
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/04 Calculadora Básica/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 04 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>04. 🧮 Calculadora Básica — Funciones</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Calculadora Básica. <strong>Prerrequisitos:</strong> js-doc-12.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Cofla feliz por haber empezado las clases volvió a su casa y ya tiene tarea básica de cálculo; tiene que hacer un par de ejercicios de matemática que incluyen suma, resta, división y multiplicación, realizar esto con una calculadora puede ser
         mucho mas efectivo.</p>
         <ol type="A">
             <li>Crear calculadora que nos simplifique el trabajo</li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Ejecuta suma, resta, multiplicación y división según la operación elegida.</li><li>Valida entradas no numéricas antes de operar.</li><li>Evita la división entre cero mostrando un mensaje de error claro.</li></ul>
+            <p><strong>Resultado esperado:</strong> la calculadora entrega el resultado aritmético o un aviso controlado ante división por cero.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
     <div class="ask">
         <span>Solución</span>
         <ol type="1">
@@ -51,8 +68,10 @@
             
         </p>
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 04. Calculadora Básica">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 04. Calculadora Básica">
         <h2>Ayudas progresivas (04. Calculadora Básica)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -69,9 +88,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba <code>sumar(12, 8) = 20</code> y <code>dividir(10, 0)</code> (rechazo controlado); compara con las funciones de <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>// Referencia el nodo "respuesta" en respuesta para leer entradas o reflejar cambios en pantalla.
+const respuesta = document.getElementById("respuesta");
+// Referencia el nodo "main-sol" en sol para leer entradas o reflejar cambios en pantalla.
+const sol = document.getElementById("main-sol");
+/** Suma dos valores numéricos */
+const sumar = (num1, num2) =&gt; Number(num1) + Number(num2);
+/** Resta dos valores numéricos */
+const restar = (num1, num2) =&gt; Number(num1) - Number(num2);
+/** Multiplica dos valores numéricos */
+const multiplicar = (num1, num2) =&gt; Number(num1) * Number(num2);
+/** Divide dos valores numéricos (el divisor cero se valida en calculo) */
+const dividir = (num1, num2) =&gt; Number(num1) / Number(num2);
+/** Pide un número válido por prompt y retorna null si se cancela o no es numérico */
+function pedirNumero(mensaje) {
+    // Prepara entrada con el valor derivado de prompt(mensaje).
+    const entrada = prompt(mensaje);
+    // Compara valor y tipo sin coerción implícita (entrada === null || entrada.trim() === "" ||).
+    if (entrada === null || entrada.trim() === "" || Number.isNaN(Number(entrada))) {
+        // Entrega null al invocador.
+        return null;
+    }
+    // Entrega Number(entrada) al invocador.
+    return Number(entrada);
+}
+/** Muestra un mensaje de éxito (verde neón) o error (rojo neón) */
+function mostrarResultado(texto, esError = false) {</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 <!-- Cierre del documento HTML -->
 </html>

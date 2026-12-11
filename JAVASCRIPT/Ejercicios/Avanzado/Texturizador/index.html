@@ -17,9 +17,29 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 29 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Texturizador · <strong>Prerrequisitos:</strong> 46. Drag & Drop</p>
+            <h1>29. Texturizador Interactivo</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Texturizador. <strong>Prerrequisitos:</strong> js-doc-46.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
+            Arrastra cualquiera de las miniaturas de <code>.texturas</code> y suéltala sobre la <code>.zona</code> inferior para aplicar su imagen de fondo mediante la API nativa de <strong>Drag &amp; Drop</strong>.
+        </p>
+            <ol type="A">
+                <li>Configurar datos de textura en <code>event.dataTransfer.setData()</code> al iniciar el arrastre.</li>
+                <li>Habilitar el lienzo destino cancelando <code>dragover</code>.</li>
+                <li>Aplicar la textura seleccionada al soltarla en la zona objetivo.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Permite arrastrar cualquiera de las texturas disponibles hacia la zona de prueba.</li><li>Actualiza el fondo del lienzo destino inmediatamente al soltar.</li><li>Ofrece respaldo por teclado o clic para accesibilidad.</li></ul>
+            <p><strong>Resultado esperado:</strong> al arrastrar o seleccionar una textura, la zona destino adopta su patrón visual.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="texture">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
@@ -33,7 +53,7 @@
             e.dataTransfer.getData("textura") ➔ esperando arrastre...
         </span>
 
-        <h1>29. Texturizador Interactivo</h1>
+        
         <p class="descripcion">
             Arrastra cualquiera de las miniaturas de <code>.texturas</code> y suéltala sobre la <code>.zona</code> inferior para aplicar su imagen de fondo mediante la API nativa de <strong>Drag &amp; Drop</strong>.
         </p>
@@ -62,7 +82,13 @@
     </div>
 
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 29. Texturizador">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 29. Texturizador">
         <h2>Ayudas progresivas (29. Texturizador)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -79,10 +105,35 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Arrastra cada textura hacia la zona de destino y verifica el cambio visual inmediato en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>// ==============================================================================
+// 1. DIRECTIVA DE MODO ESTRICTO Y SELECCIÓN DE ELEMENTOS DEL DOM
+// ==============================================================================
+// Activamos el modo estricto para garantizar código seguro y prevenir variables no declaradas
+"use strict";
+// Seleccionamos la zona receptora ('.zona') donde se soltarán y aplicarán las texturas
+const zona = document.querySelector(".zona");
+// Seleccionamos el contenedor padre ('.texturas') que agrupa todas las miniaturas arrastrables
+const hijos = document.querySelector(".texturas");
+// Seleccionamos los elementos auxiliares de la interfaz (píldora de estado y botón de reinicio)
+const estadoTransfer = document.getElementById("estadoTransfer");
+// Referencia el nodo "btnResetZona" en btnResetZona para leer entradas o reflejar cambios en pantalla.
+const btnResetZona = document.getElementById("btnResetZona");
+// ==============================================================================
+// 2. FUNCIÓN PARA CARGAR EL DATO EN dataTransfer (cambiarTextura)
+// ==============================================================================
+// Declaramos 'cambiarTextura' antes del bucle 'for' por buena práctica de orden de declaración.
+// Esta función recibe el número de textura 'n' (1, 2 o 3) y el objeto del evento 'e':
+const cambiarTextura = (n, e) =&gt; {
+    // Almacenamos el índice 'n' bajo la clave "textura" dentro del contenedor temporal e.dataTransfer
+    e.dataTransfer.setData("textura", n);
+    // Añadimos la clase visual '.arrastrando' a la miniatura que el usuario acaba de sujetar
+    e.currentTarget.classList.add("arrastrando");
+    // Actualizamos la píldora superior para mostrar en vivo qué valor viaja dentro de dataTransfer
+    if (estadoTransfer) {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

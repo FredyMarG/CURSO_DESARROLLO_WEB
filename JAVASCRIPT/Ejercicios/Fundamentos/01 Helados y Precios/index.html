@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -22,12 +22,18 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/01 Helados y Precios/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">01. 🍦 Helados y Precios — Condicionales</h1>
-        <p >3 chicos de 23 años perfectamente normales entran a una heladeria a comprar un helado pero hay un problema: los precios no
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/01 Helados y Precios/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>01. 🍦 Helados y Precios — Condicionales</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Helados y Precios. <strong>Prerrequisitos:</strong> js-doc-06.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p >3 chicos de 23 años perfectamente normales entran a una heladeria a comprar un helado pero hay un problema: los precios no
         estan al lado de cada estante con su respectivo helado.
         Ellos quieren comprar el helado mas caro que puedan con la plata que tienen, así que... veamos como podemos ayudarlos.</p>
         <p>Los precios de helados son los siguientes:</p>
@@ -46,8 +52,18 @@
             <li>Si hay 2 o mas con el mismo precio, mostrar ámbos.</li>
             <li>Cofla quiere saber cuanto es el vuelto</li>
         </ol>
-        <button type="button" class="btn" onclick="solucion()" aria-controls="main-sol">Solución</button>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Solicita o lee el presupuesto de Roberto, Pedro y Cofla como número decimal válido.</li><li>Selecciona el helado más caro costeable; si hay empate (2.9 USD), muestra ambas opciones.</li><li>Calcula e informa el vuelto exacto de Cofla y controla presupuestos insuficientes (< 0.6 USD).</li></ul>
+            <p><strong>Resultado esperado:</strong> cada participante recibe la recomendación exacta según su saldo y Cofla conoce su vuelto.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14"><button type="button" class="btn" onclick="solucion()" aria-controls="main-sol">Solución</button></div>
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
     
     
     <div class="sol" id="main-sol" aria-live="polite">
@@ -63,8 +79,10 @@
             <p id="cofla_helado">Comprate el x helado</p>
         </div>
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 01. Helados y Precios">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 01. Helados y Precios">
         <h2>Ayudas progresivas (01. Helados y Precios)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -80,10 +98,37 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con <code>1.8 USD</code> (dos opciones equivalentes) y con <code>0.5 USD</code> (sin saldo suficiente); contrasta tu lógica con <code>main.js</code>.</p>
+            <p>Prueba con <code>1.8 USD</code> (dos opciones equivalentes) y con <code>0.5 USD</code> (sin saldo suficiente); </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>"use strict";
+// La función recibe el nombre y presupuesto de una persona, sin depender del DOM.
+function recomendarHelado(nombre, dinero) {
+    if (!Number.isFinite(dinero) || dinero &lt; 0) return "Ingresa un presupuesto válido."; // Rechaza valores inválidos.
+    let precio; // Guarda el precio seleccionado.
+    let helado; // Guarda el nombre del producto seleccionado.
+    // Se comparan los precios de mayor a menor: basta con la primera condición verdadera.
+    if (dinero &gt;= 2.9) { precio = 2.9; helado = "el helado con confites o el pote de 1/4 de kg"; }
+    else if (dinero &gt;= 1.8) { precio = 1.8; helado = "el helado de helardo"; }
+    else if (dinero &gt;= 1.7) { precio = 1.7; helado = "el helado de heladovich"; }
+    else if (dinero &gt;= 1.6) { precio = 1.6; helado = "el helado de heladix"; }
+    else if (dinero &gt;= 1) { precio = 1; helado = "el helado de crema"; }
+    else if (dinero &gt;= 0.6) { precio = 0.6; helado = "el helado de agua"; }
+    else return nombre + ", no tienes para ningún helado."; // No alcanza para el más barato.
+    const vuelto = Number((dinero - precio).toFixed(3)); // Limita el error de representación decimal.
+    return nombre + ", cómprate " + helado + " y te sobran " + vuelto + " USD."; // Devuelve texto, no HTML.
+}
+// Aplica exactamente la misma función a las tres personas del enunciado.
+function consultarPresupuesto(nombre, id) {
+    const entrada = prompt("¿Cuánto dinero tiene " + nombre + "?"); // Solicita un monto.
+    const dinero = entrada === null || entrada.trim() === "" ? NaN : Number(entrada); // No convierte una cancelación en cero.
+    document.getElementById(id).textContent = Number.isFinite(dinero) &amp;&amp; dinero &gt;= 0 ? nombre + " tiene " + dinero + " USD" : nombre + ": presupuesto inválido."; // Inserta texto seguro.
+    document.getElementById(id + "_helado").textContent = recomendarHelado(nombre, dinero); // Reutiliza la misma lógica.
+}
+// Función solucion (sin parámetros): encapsula esta lógica de 1 Helados y Precios.
+function solucion() {</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 <!-- Cierre del documento HTML -->
 </html>

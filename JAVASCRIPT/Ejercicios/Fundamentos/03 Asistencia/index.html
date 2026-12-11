@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -22,12 +22,18 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/03 Asistencia/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">03. 📋 Control de Asistencia — Bucles y Arreglos</h1>
-        <p>Cofla vuelve de la comisaría exausto y por lo cansado que estaba se fue a dormir...Al otro día comienzan las clases del ciclo básico de la universidad (porque cofla quiere ser programador y se incribió en la facultad de ingeniería para estudiar desarrollo de software).
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/03 Asistencia/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 03 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>03. 📋 Control de Asistencia — Bucles y Arreglos</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Asistencia. <strong>Prerrequisitos:</strong> js-doc-09.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Cofla vuelve de la comisaría exausto y por lo cansado que estaba se fue a dormir...Al otro día comienzan las clases del ciclo básico de la universidad (porque cofla quiere ser programador y se incribió en la facultad de ingeniería para estudiar desarrollo de software).
         Se rompió el sistema de registro de asistencias y durante los próximos 30 días no se podrán hacer registros de datos de
         ningun tipo, por ende las clases no podrán comenzar hasta que esto este solucionado.</p>
         <ol type="A">
@@ -35,9 +41,18 @@
             <li>Pasados los 30 días mostrar la situación final de todos los alumnos (Nro total de presentes y ausentes).</li>
             <li>Se puede tener un maximo de 10% de ausencias por semestre, si se tienen mas aclarar que está reprobado.</li>
         </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Registra asistencias (P) y ausencias (A) durante 30 días para cada estudiante.</li><li>Calcula el porcentaje real de ausencias sobre 30 jornadas (máximo 10 % = 3 faltas).</li><li>Muestra el resumen de presentes, ausentes y condición de aprobación o reprobación.</li></ul>
+            <p><strong>Resultado esperado:</strong> el sistema lista el estado académico de cada alumno aplicando el umbral del 10 %.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14"><button type="button" class="btn" id="sol" onclick="result()">Solución</button></div>
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
 
-        <button type="button" class="btn" id="sol" onclick="result()">Solución</button>
-    </div>
+    
 
     <div class="sol" id="main_sol">
         <h2>Resultados</h2>
@@ -60,8 +75,10 @@
             </tbody>
         </table>
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 03. Asistencia">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 03. Asistencia">
         <h2>Ayudas progresivas (03. Asistencia)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -78,9 +95,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Casos límite sobre 30 días: <code>30</code> presentes (0 faltas, aprueba), <code>27</code> presentes (3 faltas = 10 % exacto, aprueba) y <code>26</code> presentes (4 faltas &gt; 10 %, REPROBADO); verifica <code>evaluarAsistencia()</code> en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>const TOTAL_DIAS = 30;
+const MAX_AUSENCIAS_PERMITIDAS = TOTAL_DIAS * 0.1; // 10 % de 30 jornadas = 3 ausencias máximas.
+/**
+ * Evalúa si un alumno aprueba o reprueba según sus asistencias en un periodo de 30 jornadas.
+ * @param {number} asistencias - Total de días presentes registrados.
+ * @param {number} [totalDias=30] - Total de jornadas del periodo.
+ * @returns {{ asistencias: number, ausencias: number, reprobado: boolean, estado: string }}
+ */
+function evaluarAsistencia(asistencias, totalDias = TOTAL_DIAS) {
+    const presentes = Math.max(0, Math.min(totalDias, Number(asistencias) || 0));
+    const ausencias = totalDias - presentes;
+    const limiteAusencias = totalDias * 0.1;
+    const reprobado = ausencias &gt; limiteAusencias;
+    return {
+        asistencias: presentes,
+        ausencias,
+        reprobado,
+        estado: reprobado ? `${ausencias} REPROBADO` : String(ausencias)
+    };
+}
+let sol = typeof document !== "undefined" ? document.getElementById("sol") : null,
+    main_sol = typeof document !== "undefined" ? document.getElementById("main_sol") : null;
+/**
+ * Pide cantidad de alumnos, simula 30 días de asistencia y renderiza aprobados/reprobados en la tabla.
+ */
+function result() {</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 <!-- Cierre del documento HTML -->
 </html>

@@ -7,7 +7,7 @@
     - Selección de elementos por ID.
     - Tablas complejas (rowspan).
 -->
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8"> <!-- Soporte de tildes y caracteres especiales -->
@@ -20,12 +20,18 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/08 Materias y Profesores/index.html" data-level="fundamentos">
-<!-- El body contiene la estructura semántica que será poblada por el script -->
-
-    <div class="enunciado">
-        <h1 class="title">08. 📚 Materias y Profesores — Búsqueda y Filtrado</h1>
-        <p>La facultad de Cofla requiere organizar la información de las 12 materias inscritas con sus respectivos profesores y alumnos.</p>
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/08 Materias y Profesores/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 08 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>08. 📚 Materias y Profesores — Búsqueda y Filtrado</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Materias y Profesores. <strong>Prerrequisitos:</strong> js-doc-16.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>La facultad de Cofla requiere organizar la información de las 12 materias inscritas con sus respectivos profesores y alumnos.</p>
         <ol type="A">
             <li>Crear una funcion que al pasarle como parametro la materia nos devuelva:
                 <ul>
@@ -36,7 +42,18 @@
             <li>Crear función que nos diga en cuantas clases está cada alumno.</li>
             <li>Nombrar las clases en las que está cada alumno y los profesores de cada una</li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Consulta profesor y listado de alumnos inscritos por materia.</li><li>Calcula en cuántas materias aparece un estudiante dado (ej. Cofla).</li><li>Controla consultas de materias o alumnos inexistentes.</li></ul>
+            <p><strong>Resultado esperado:</strong> muestra el docente asignado, los compañeros y el total de inscripciones del alumno.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- El body contiene la estructura semántica que será poblada por el script -->
+
+    
 
     <div class="ask">
         <!-- Disparador de la función principal encapsulada en la IIFE de main.js -->
@@ -95,8 +112,10 @@
     </div>
 
     <!-- Lógica principal que gestiona el renderizado y los datos de las materias -->
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 08. Materias y Profesores">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 08. Materias y Profesores">
         <h2>Ayudas progresivas (08. Materias y Profesores)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -112,9 +131,36 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba consultar <code>"fisica"</code> (datos completos) y <code>"astronomia"</code> (materia inexistente); revisa <code>main.js</code>.</p>
+            <p>Prueba consultar <code>"fisica"</code> (datos completos) y <code>"astronomia"</code> (materia inexistente); </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>let info = document.getElementById("tabla-contenido"),
+    infoalumno = document.getElementById("info-alumno"),
+    complete = document.getElementById("info-complete"),
+    sol = document.getElementById("main-sol")
+/**
+ * Función principal invocada al pulsar el botón "Solución" (onclick="solucion()").
+ * Renderiza las 3 tablas de materias, conteo por alumno y detalle con rowspan.
+ */
+function solucion() {
+    /** @type {Object.&lt;string, string[]&gt;} Base de datos simulada. Estructura: materia: [Profesor, ...Alumnos] */
+    const materias = {
+        matematicas: ['Carlos', 'Juan', 'Pedro', 'Maria', 'Luisa', 'Andres', 'Sofia', 'Diego', 'Camila'],
+        fisica: ['Laura', 'Pedro', 'Andres', 'Juan', 'Valentina', 'Sofia', 'Mateo', 'Camila', 'Daniel'],
+        quimica: ['Andres', 'Maria', 'Juan', 'Santiago', 'Camila', 'Valentina', 'Diego', 'Luisa', 'Mateo'],
+        programacion: ['Diego', 'Carlos', 'Juan', 'Sofia', 'Mateo', 'Andres', 'Camila', 'Pedro', 'Valentina'],
+        bases_datos: ['Sofia', 'Maria', 'Pedro', 'Juan', 'Luisa', 'Daniel', 'Andres', 'Mateo', 'Camila'],
+        logica: ['Mateo', 'Juan', 'Pedro', 'Sofia', 'Camila', 'Andres', 'Valentina', 'Maria', 'Daniel'],
+        estadistica: ['Valentina', 'Santiago', 'Juan', 'Pedro', 'Camila', 'Sofia', 'Mateo', 'Luisa', 'Andres'],
+        algebra: ['Daniel', 'Juan', 'Maria', 'Pedro', 'Sofia', 'Camila', 'Andres', 'Mateo', 'Luisa'],
+        calculo: ['Santiago', 'Pedro', 'Juan', 'Valentina', 'Camila', 'Sofia', 'Mateo', 'Andres', 'Maria'],
+        inteligencia_artificial: ['Camila', 'Juan', 'Pedro', 'Sofia', 'Mateo', 'Andres', 'Valentina', 'Maria', 'Diego'],
+        redes: ['Juan', 'Pedro', 'Andres', 'Sofia', 'Camila', 'Mateo', 'Valentina', 'Daniel', 'Luisa'],
+        sistemas_operativos: ['Pedro', 'Juan', 'Maria', 'Sofia', 'Camila', 'Mateo', 'Andres', 'Valentina', 'Diego']
+    }
+/**
+ * Helper: Busca una materia por nombre.</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 </html>

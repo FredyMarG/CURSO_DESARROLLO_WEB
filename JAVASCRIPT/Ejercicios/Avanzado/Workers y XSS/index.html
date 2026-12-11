@@ -21,16 +21,18 @@
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo, competencias y enunciado</h2>
+                <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M55 · Web Workers (aislamiento y respaldo) y seguridad frontend XSS (textContent).</p>
                 <p><strong>Prerrequisitos:</strong> M18 · DOM, M22 · Try/catch, M55 · Web Workers.</p>
                 <p><strong>Enunciado:</strong> Calcula la suma de primos hasta N usando un Blob Worker cuando el entorno lo permite (o respaldo síncrono controlado), y renderiza texto con posible carga XSS usando textContent.</p>
                 <p><strong>Datos de ejemplo:</strong> N = 50 + texto &quot;&lt;img src=&quot;https://ejemplo.invalid/x&quot; onerror=alert(1)&gt;&quot; -&gt; suma = 328 y texto literal sin ejecutar script.</p>
                 <h3>Criterios de aceptación</h3>
                 <ul><li>Valida el rango de N</li><li>Neutraliza marcado HTML con textContent</li><li>Funciona offline sin errores de consola.</li></ul>
+                            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Práctica ejecutable en vivo</h2>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
                 
                 <div class="academy-js-simulator">
                     <div class="controls">
@@ -48,15 +50,42 @@
                 </div>
             </article>
         </section>
-        <section class="academy-card-panel">
-            <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="academy-hints-list">
-                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un Worker no tiene acceso directo al DOM; toda comunicación ocurre por mensajes (<code>postMessage</code>) serializados.</p></details>
-                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Nunca insertes entradas del usuario con <code>innerHTML</code>; usa <code>textContent</code> para neutralizar scripts.</p></details>
-                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Valida el rango de <code>N</code> antes de procesar. 2) Calcula la suma en función pura o Worker. 3) Escribe el resultado y la etiqueta con <code>textContent</code>.</p></details>
-                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p>Para <code>N = 50</code>, la suma de primos es <code>328</code> y <code>&lt;img src=x onerror=alert(1)&gt;</code> aparece como texto plano inofensivo.</p></details>
-            </div>
-        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 31C. Workers y XSS">
+            <h2>Ayudas progresivas (31C. Workers y XSS)</h2>
+                <details><summary>Pista 1 · Orientación conceptual</summary><p>Un Worker no tiene acceso directo al DOM; toda comunicación ocurre por mensajes (<code>postMessage</code>) serializados.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Nunca insertes entradas del usuario con <code>innerHTML</code>; usa <code>textContent</code> para neutralizar scripts.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Valida el rango de <code>N</code> antes de procesar. 2) Calcula la suma en función pura o Worker. 3) Escribe el resultado y la etiqueta con <code>textContent</code>.</p></details>
+                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                <p>Para <code>N = 50</code>, la suma de primos es <code>328</code> y <code>&lt;img src=x onerror=alert(1)&gt;</code> aparece como texto plano inofensivo.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>(function () {
+    const inputN = document.getElementById("ex31c-n");
+    const inputTag = document.getElementById("ex31c-tag");
+    const btn = document.getElementById("ex31c-run");
+    const salida = document.getElementById("ex31c-out");
+    if (!btn || !salida) return;
+    if (inputTag) inputTag.value = "&lt;img src=x onerror=alert(1)&gt;";
+    function sumarPrimos(limite) {
+        let suma = 0;
+        for (let n = 2; n &lt;= limite; n++) {
+            let esPrimo = true;
+            for (let d = 2; d * d &lt;= n; d++) {
+                if (n % d === 0) { esPrimo = false; break; }
+            }
+            if (esPrimo) suma += n;
+        }
+        return suma;
+    }
+    btn.addEventListener("click", () =&gt; {
+        const limite = Number(inputN.value);
+        if (!Number.isInteger(limite) || limite &lt; 10 || limite &gt; 5000) {
+            salida.textContent = "Error: N debe ser un entero entre 10 y 5000.";
+            return;
+        }
+        const etiqueta = String(inputTag.value || "").trim() || "Sin etiqueta";
+        // textContent garantiza que cualquier etiqueta HTML se muestre literal sin ejecutarse.</code></pre>
+            </details>
+            </section>
     </main>
 </body>
 </html>

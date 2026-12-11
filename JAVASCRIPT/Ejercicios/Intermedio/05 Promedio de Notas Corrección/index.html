@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="ejercicio-template"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -25,11 +25,19 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html" data-level="intermedio">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado"> <!-- Contenedor principal para el enunciado del ejercicio. -->
-        <h1 class="title">17. 🎓 Promedio de Notas — Try/Catch y Validación</h1> <!-- Título principal del ejercicio, con una clase para estilos. -->
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 17 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>17. 🎓 Promedio de Notas — Try/Catch y Validación</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Promedio de Notas Corrección. <strong>Prerrequisitos:</strong> js-doc-09.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <!-- Contenedor principal para el enunciado del ejercicio. -->
+         <!-- Título principal del ejercicio, con una clase para estilos. -->
         <p> <!-- Párrafo que describe la situación del ejercicio. -->
             Las mesas de examen ya finalizaron y el profesor le tomó un último examen espacial a cofla, ya cofla hizo 2 pruebas mas, pero lamentablemente se rompió el sistema de inscripción de notas, por ende habrá que crear una solución a este problema, desarrollando una web que sea capás de simular su funcionamiento
         </p>
@@ -47,7 +55,18 @@
                 Si el promedio es mayor o igual a 7/10-> Aprobó la materia
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Valida que las tres notas ingresadas estén entre 0 y 10.</li><li>Calcula el promedio exacto y determina si aprueba (>= 7).</li><li>Muestra un mensaje distinto según aprobación, reprobación o dato inválido.</li></ul>
+            <p><strong>Resultado esperado:</strong> calcula el promedio de 3 calificaciones y muestra el veredicto en un modal accesible.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
         <p>Realizaremos un formulario donde ingresaremos la nota del alumno y donde se mostrará el resultado</p>
@@ -75,7 +94,12 @@
     </dialog>
 
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 17. Promedio de Notas Corrección">
+    
+     <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 17. Promedio de Notas Corrección">
         <h2>Ayudas progresivas (17. Promedio de Notas Corrección)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -91,11 +115,37 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Con <code>nota1 = 8</code>, <code>nota2 = 9</code> y tercera nota <code>7</code> el promedio es <code>8.00</code> (aprueba); con tercera nota <code>4</code> y previas bajas (&lt; 7) reprueba; con <code>""</code> o <code>12</code> el <code>catch</code> muestra el error sin romper la interfaz; revisa <code>main.js</code>.</p>
+            <p>Con <code>nota1 = 8</code>, <code>nota2 = 9</code> y tercera nota <code>7</code> el promedio es <code>8.00</code> (aprueba); con tercera nota <code>4</code> y previas bajas (&lt; 7) reprueba; con <code>""</code> o <code>12</code> el <code>catch</code> muestra el error sin romper la interfaz; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>// --- Referencias a elementos del DOM ---
+const sendButton = document.getElementById("guardar");
+// Referencia el nodo ".modal-bg" en modal para leer entradas o reflejar cambios en pantalla.
+const modal = document.querySelector(".modal-bg");
+// Referencia el nodo "aceptar" en btnAceptar para leer entradas o reflejar cambios en pantalla.
+const btnAceptar = document.getElementById("aceptar");
+// Referencia el nodo "solucion" en solucionSection para leer entradas o reflejar cambios en pantalla.
+const solucionSection = document.getElementById("solucion");
+// --- Variables de estado global (Simulación de datos de servidor) ---
+// Generamos dos notas aleatorias entre 1 y 10 para simular historial previo
+const nota1 = Math.floor(Math.random() * 10) + 1;
+// Calcula nota2 aplicando operaciones numéricas nativas de Math.
+const nota2 = Math.floor(Math.random() * 10) + 1;
+/**
+ * Evento para confirmar la lectura del resultado.
+ * Muestra la sección de "solución" final en el documento.
+ */
+btnAceptar.addEventListener("click", () =&gt; {
+    solucionSection.hidden = false;
+});
+/**
+ * Evento principal de ejecución.
+ * Se dispara al intentar guardar la tercera nota. 
+ * Implementa un bloque try-catch para gestionar errores de validación.
+ */
+const notaForm = document.querySelector(".nota-form");</code></pre>
         </details>
     </section>
-    <script src="main.js"></script> <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

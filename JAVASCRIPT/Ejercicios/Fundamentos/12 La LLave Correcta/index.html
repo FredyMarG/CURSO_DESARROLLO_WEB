@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -24,12 +24,18 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/12 La LLave Correcta/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">12. 🔑 La Llave Correcta — DOM Dinámico</h1>
-        <p>
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/12 La LLave Correcta/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 12 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>12. 🔑 La Llave Correcta — DOM Dinámico</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> La Llave Correcta. <strong>Prerrequisitos:</strong> js-doc-18.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
             cofla se quedó encerrado en su casa porque se le rompió la llave, pero necesita ir urgente a la facultad
             porque no puede faltar ni una sola vez si quiere aprobar las materias que le faltan, ya que está al limite de asistencias, entonces tiene que llamar un cerrajero y pedirle que traiga la llave indicada, no hay tiempo suficiente como para que el cerrajero vea cual es la llave
             indicada, solo puede traer una y probar, entonces cofla se da cuenta que es una llave antigua, por ende no hace falta afilarla, solo necesita decirle el modelo de llave para que el cerrajero venga, pero cofla tiene tanta mala suerte que nisiquiera tiene internet para poder buscar, lo que si tiene es a un programador que le hará un sistema para mostrarle las llaves
@@ -39,7 +45,18 @@
         <ol type="A">
             <li>Crear sistema que le muestre a cofla las llaves posibles, con sus imagenes y cofla debe seleccionar cual llave elegir, una vez que cofla seleccionó la llave, envia los datos al servidor, otro programador se encargará de el resto.</li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Genera dinámicamente las 20 tarjetas de llaves con DocumentFragment.</li><li>Asigna un modelo único y precio aleatorio a cada llave.</li><li>Permite seleccionar exactamente una llave y reflejar su modelo oculto en el formulario.</li></ul>
+            <p><strong>Resultado esperado:</strong> el catálogo renderiza 20 llaves y el botón Comprar envía el modelo seleccionado.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask">
         <h2>La LLave Correcta</h2>
@@ -49,9 +66,10 @@
 
         <a class="btn" href="solucion.html">Solución</a>
     </div>
-
-
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 12. La Llave Correcta">
+            </article>
+        </section>
+        
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 12. La Llave Correcta">
         <h2>Ayudas progresivas (12. La Llave Correcta)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -67,9 +85,37 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Comprueba que las 20 llaves se rendericen con foco accesible y que el valor seleccionado quede listo antes de enviar; revisa <code>main.js</code>.</p>
+            <p>Comprueba que las 20 llaves se rendericen con foco accesible y que el valor seleccionado quede listo antes de enviar; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>// Referencia el nodo ".flex-container" en contenedor para leer entradas o reflejar cambios en pantalla.
+const contenedor = document.querySelector(".flex-container");
+// Referencia el nodo ".send-button" en boton para leer entradas o reflejar cambios en pantalla.
+const boton = document.querySelector(".send-button");
+// Referencia el nodo "keyForm" en form para leer entradas o reflejar cambios en pantalla.
+const form = document.getElementById("keyForm");
+// Referencia el nodo ".key-data" en keyDataInput para leer entradas o reflejar cambios en pantalla.
+const keyDataInput = document.querySelector(".key-data");
+// Referencia el nodo "selectedStatus" en statusPill para leer entradas o reflejar cambios en pantalla.
+const statusPill = document.getElementById("selectedStatus");
+// Referencia el nodo "resultBox" en resultBox para leer entradas o reflejar cambios en pantalla.
+const resultBox = document.getElementById("resultBox");
+boton.value = boton.value.toUpperCase();
+/**
+ * Paleta para generar respaldos SVG únicos mientras cargan las fotos o si no hay internet.
+ */
+const COLORES_RESPALDO = [
+    "#fbbf24", "#00f0ff", "#a855f7", "#00ff88", "#f43f5e",
+    "#38bdf8", "#fb923c", "#e879f9", "#4ade80", "#facc15",
+    "#60a5fa", "#fb7185", "#2dd4bf", "#c084fc", "#f87171",
+    "#22d3ee", "#fcd34d", "#34d399", "#818cf8", "#f472b6"
+];
+/**
+ * Genera una imagen SVG de respaldo mientras carga la foto real o sin internet.
+ */
+function respaldoOfflineSVG(indice) {</code></pre>
         </details>
     </section>
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

@@ -18,9 +18,29 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 26 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Intersection Objects Lazyload · <strong>Prerrequisitos:</strong> 52. Intersection Observer</p>
+            <h1>26. 👁️ Publicaciones con Lazy Load</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Intersection Objects Lazyload. <strong>Prerrequisitos:</strong> js-doc-52.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
+                Carga diferida progresiva y animación al entrar en pantalla utilizando <code>IntersectionObserver</code> y lectura asíncrona con <code>fetch()</code>.
+            </p>
+            <ol type="A">
+                <li>Observar tarjetas centinela mediante <code>IntersectionObserver</code> con <code>threshold</code>.</li>
+                <li>Cargar lotes progresivos de publicaciones únicamente cuando entran en el viewport.</li>
+                <li>Desconectar el observador al alcanzar el final del catálogo.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>No carga todas las publicaciones al inicio.</li><li>Actualiza el indicador HUD usando la clase global .academy-lazy-hud.</li><li>Muestra aviso final cuando no quedan más publicaciones por cargar.</li></ul>
+            <p><strong>Resultado esperado:</strong> al desplazarse hasta el final de las tarjetas visibles, se inyecta automáticamente el siguiente lote.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="lazyload">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
@@ -31,7 +51,7 @@
         <!-- Encabezado editorial del módulo -->
         <header class="encabezado">
             <span class="badge-modulo">JavaScript (Avanzado)</span>
-            <h1 class="titulo-principal">26. 👁️ Publicaciones con Lazy Load</h1>
+            
             <p class="subtitulo">
                 Carga diferida progresiva y animación al entrar en pantalla utilizando <code>IntersectionObserver</code> y lectura asíncrona con <code>fetch()</code>.
             </p>
@@ -42,7 +62,13 @@
     </div>
 
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 26. Intersection Objects Lazyload">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 26. Intersection Objects Lazyload">
         <h2>Ayudas progresivas (26. Intersection Objects Lazyload)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -58,11 +84,36 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Desplázate hacia abajo y comprueba en el indicador/consola que las entradas se cargan bajo demanda sin repetirse; revisa <code>main.js</code>.</p>
+            <p>Desplázate hacia abajo y comprueba en el indicador/consola que las entradas se cargan bajo demanda sin repetirse; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>"use strict";
+// Seleccionamos el contenedor principal del HTML donde se insertarán las publicaciones
+const publicaciones = document.querySelector(".publicaciones");
+// Contador global que lleva el índice de la siguiente publicación a mostrar
+let contador = 0;
+// Valor numérico inicial lotesCargados (0) usado como punto de partida o límite.
+let lotesCargados = 0;
+// Panel compacto de métricas de intersección
+const lazyHud = document.createElement("div");
+// Usa clase CSS global en lugar de cssText en línea.
+lazyHud.className = "academy-lazy-hud";
+// Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+lazyHud.textContent = "👀 IntersectionObserver activo · Lotes: 0";
+// Bifurca la lógica cuando se cumple (publicaciones &amp;&amp; publicaciones.parentNode).
+if (publicaciones &amp;&amp; publicaciones.parentNode) {
+    publicaciones.parentNode.insertBefore(lazyHud, publicaciones);
+}
+// Variable caché para guardar los datos del archivo JSON y no descargarlo en cada scroll
+let datosPublicaciones = null;
+// Función flecha encargada de construir el bloque HTML de una publicación individual
+const createPublicationCode = (name, content) =&gt; {
+    // Creamos el contenedor principal de la tarjeta
+    const container = document.createElement("DIV");
+    // Creamos el contenedor para la barra de comentarios
+    const comentarios = document.createElement("DIV");
+    // Creamos el encabezado para el nombre del autor</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

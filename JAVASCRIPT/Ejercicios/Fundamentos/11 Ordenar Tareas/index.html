@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
@@ -24,12 +24,18 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/11 Ordenar Tareas/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">11. ✅ Ordenar Tareas — Planificación Diaria</h1>
-        <p>
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/11 Ordenar Tareas/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 11 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>11. ✅ Ordenar Tareas — Planificación Diaria</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Ordenar Tareas. <strong>Prerrequisitos:</strong> js-doc-11.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
             cofla está sufriendo un poco... ya que, a pesar de que cree contar con el 90% de asistencias y tener un promedio mayor a 7 / 10, no cree entregar el 75% de trabajos practicos entregados ya que necesita dividir las tareas que hará semanalmente, cofla debe, trabar 8 horas por día
             durante 2 semanas entre las cuales tiene que: 24 horas estudiar, 24 horas hacer trabajos practicos, 56 horas de trabajar 8 horas de hacer las cosas de la casa
         </p>
@@ -44,7 +50,18 @@
                 El tiempo por tarea no debe superar las 4 horas
             </li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Organiza bloques horarios diarios durante 14 días sin exceder las 8 horas laborales.</li><li>Agrupa actividades en sesiones legibles por día y tarea.</li><li>Presenta la planificación completa en el panel de resultados.</li></ul>
+            <p><strong>Resultado esperado:</strong> se genera el cronograma de 14 días con distribución equilibrada de estudio y descanso.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask">
         <h2>Organizador de tareas</h2>
@@ -58,8 +75,10 @@
         <h2>Tareas</h2>
         <div id="container-work"></div>
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 11. Ordenar Tareas">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 11. Ordenar Tareas">
         <h2>Ayudas progresivas (11. Ordenar Tareas)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -76,10 +95,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Comprueba que aparezcan exactamente 2 semanas (14 días) con distribución completa en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>function crearPlan() {
+    const plan = []; // Guarda los catorce días.
+    for (let i = 0; i &lt; 14; i++) { // Recorre ambas semanas.
+        const estudio = i &lt; 6 || i &gt;= 10 ? 2 : 1; // Distribuye 24 horas de estudio.
+        const practicos = i &lt; 10 ? 2 : 1; // Distribuye 24 horas de práctica.
+        const casa = i &lt; 6 ? 0 : 1; // Distribuye 8 horas de tareas domésticas.
+        plan.push({ estudio, practicos, trabajo: 4, casa }); // Cuatro horas de trabajo cada día.
+    }
+    return plan; // Entrega una planificación verificable.
+}
+const tareas = document.getElementById("container-work"); // Localiza el contenedor.
+const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]; // Nombres de los días.
+const plan = crearPlan(); // Construye el horario.
+let semana; // Referencia al contenedor de la semana actual.
+plan.forEach((dia, i) =&gt; { // Recorre las actividades por día.
+    if (i % 7 === 0) { // Abre una semana cada siete días.
+        const detalle = document.createElement("details"); // Crea un bloque expandible.
+        detalle.className = "week"; // Aplica el componente común.
+        const titulo = document.createElement("summary"); // Crea su encabezado accesible.
+        titulo.textContent = "Semana " + (Math.floor(i / 7) + 1); // Numera la semana.
+        semana = document.createElement("div"); // Crea la lista de días.
+        semana.className = "dias"; // Declara el contenedor.
+        detalle.append(titulo, semana); // Agrupa los elementos.
+        tareas.appendChild(detalle); // Añade la semana al documento.
+    }
+    const tarjeta = document.createElement("div"); // Crea una tarjeta diaria.</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-
+    </main>
 </body>
 
 <!-- Cierre del documento HTML -->

@@ -21,16 +21,18 @@
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
             <article class="academy-card-panel">
-                <h2>Objetivo, competencias y enunciado</h2>
+                <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M31 · Temporizadores: setTimeout, setInterval y cancelación determinista.</p>
                 <p><strong>Prerrequisitos:</strong> M12 · Funciones, M24 · Window, M31 · Temporizadores.</p>
                 <p><strong>Enunciado:</strong> Implementa una cuenta regresiva desde N segundos que evite crear intervalos duplicados si el usuario pulsa Iniciar varias veces y permita cancelar manualmente.</p>
                 <p><strong>Datos de ejemplo:</strong> Entrada: 5 segundos -> decrementa cada 1 s y se detiene al llegar a 0 o al pulsar Cancelar.</p>
                 <h3>Criterios de aceptación</h3>
                 <ul><li>Valida rango numérico</li><li>Evita intervalos duplicados</li><li>Detiene automáticamente al llegar a 0 y manualmente al cancelar.</li></ul>
+                            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
-                <h2>Práctica ejecutable en vivo</h2>
+                <h2>Práctica interactiva</h2>
+                <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
                 
                 <div class="academy-js-simulator">
                     <div class="controls">
@@ -45,15 +47,42 @@
                 </div>
             </article>
         </section>
-        <section class="academy-card-panel">
-            <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="academy-hints-list">
-                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Guarda siempre el identificador devuelto por <code>setInterval()</code> en una variable compartida.</p></details>
-                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Llama a <code>clearInterval(timerId)</code> tanto al llegar a <code>0</code> como antes de crear un nuevo intervalo.</p></details>
-                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Valida que la entrada sea un entero positivo. 2) Limpia cualquier <code>timerId</code> activo. 3) Decrementa en cada tick y detén en <code><= 0</code>.</p></details>
-                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p>Limpiar antes de iniciar evita el bug clásico en el que dos clics seguidos hacen avanzar el reloj al doble de velocidad.</p></details>
-            </div>
-        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 22B. Temporizadores Seguros">
+            <h2>Ayudas progresivas (22B. Temporizadores Seguros)</h2>
+                <details><summary>Pista 1 · Orientación conceptual</summary><p>Guarda siempre el identificador devuelto por <code>setInterval()</code> en una variable compartida.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Llama a <code>clearInterval(timerId)</code> tanto al llegar a <code>0</code> como antes de crear un nuevo intervalo.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Valida que la entrada sea un entero positivo. 2) Limpia cualquier <code>timerId</code> activo. 3) Decrementa en cada tick y detén en <code><= 0</code>.</p></details>
+                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
+                <p>Limpiar antes de iniciar evita el bug clásico en el que dos clics seguidos hacen avanzar el reloj al doble de velocidad.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>     * Temporizador con limpieza previa obligatoria para evitar fugas e intervalos duplicados.
+     */
+(function () {
+    const inputSec = document.getElementById("ex22b-sec");
+    const btnStart = document.getElementById("ex22b-start");
+    const btnStop = document.getElementById("ex22b-stop");
+    const salida = document.getElementById("ex22b-out");
+    if (!btnStart || !btnStop || !salida) return;
+    let timerId = null;
+    function limpiar() {
+        if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }
+    btnStart.addEventListener("click", () =&gt; {
+        const valor = Number(inputSec.value);
+        if (!Number.isInteger(valor) || valor &lt; 1 || valor &gt; 30) {
+            salida.textContent = "Error: indica un entero entre 1 y 30 segundos.";
+            return;
+        }
+        // Cancela cualquier temporizador previo antes de iniciar otro nuevo.
+        limpiar();
+        let restante = valor;
+        salida.textContent = `Restante: ${restante}s`;
+        timerId = setInterval(() =&gt; {</code></pre>
+            </details>
+            </section>
     </main>
 </body>
 </html>

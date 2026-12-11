@@ -24,24 +24,35 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 18 · INTERMEDIO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Metodos de Arrays e Inmutabilidad · <strong>Prerrequisitos:</strong> 09. Arrays</p>
+            <h1>18. 🧩 Métodos de Arrays e Inmutabilidad</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Metodos de Arrays e Inmutabilidad. <strong>Prerrequisitos:</strong> js-doc-09.</p>
         </header>
-    <!-- Contenedor principal estilizado por ejercicios-neon.css -->
-    <div class="enunciado">
-        <h1 class="title">18. 🧩 Métodos de Arrays e Inmutabilidad</h1>
-        <p>Transforma, filtra y totaliza un catálogo de productos aplicando <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code> y desestructuración sin alterar el arreglo original.</p>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Transforma, filtra y totaliza un catálogo de productos aplicando <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code> y desestructuración sin alterar el arreglo original.</p>
         <!-- Botones para probar cada operación funcional sobre el catálogo -->
-        <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
+        
+        <!-- Consola visual donde se imprime el resultado de cada método -->
+        <div class="academy-practice-output academy-p-14 academy-font-monospace academy-leading-160" id="arrayOutput"></div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Preserva intacto el arreglo original CATALOGO tras ejecutar map y filter.</li><li>Redondea precios con descuento a dos decimales.</li><li>Actualiza el DOM mediante nodos seguros (createElement y textContent).</li></ul>
+            <p><strong>Resultado esperado:</strong> cada botón muestra la transformación funcional correspondiente manteniendo inmutable el catálogo base.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14"><div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
             <button type="button" id="btnAll">Ver todos</button>
             <button type="button" id="btnStock">filter(stock &gt; 0)</button>
             <button type="button" id="btnPromo">map(-15% descuento)</button>
             <button type="button" id="btnTotal">reduce(total en USD)</button>
-        </div>
-        <!-- Consola visual donde se imprime el resultado de cada método -->
-        <div class="academy-practice-output academy-p-14 academy-font-monospace academy-leading-160" id="arrayOutput"></div>
-    </div>
-
-    <script>
+        </div></div>
+        <!-- Contenedor principal estilizado por ejercicios-neon.css -->
+            </article>
+        </section>
+        <script>
         /* Laboratorio interactivo de métodos funcionales de arreglos sin mutación */
         (() => {
             // Catálogo base inmutable con productos, precios y existencias
@@ -56,8 +67,16 @@
 
             // Formatea y renderiza un listado usando desestructuración de objetos
             const renderList = (items, note) => {
-                const lines = items.map(({ nombre, precio, stock }) => `• ${nombre} — $${precio} (stock: ${stock})`); // Genera filas legibles
-                out.innerHTML = `<strong style="color:#facc15;">${note}</strong><br>${lines.join('<br>')}`; // Muestra encabezado + líneas
+                const lines = items.map(({ nombre, precio, stock }) => `• ${nombre} — ${precio} (stock: ${stock})`); // Genera filas legibles
+                out.textContent = '';
+                const headerEl = document.createElement('strong');
+                headerEl.className = 'academy-status-accent';
+                headerEl.textContent = note;
+                out.appendChild(headerEl);
+                lines.forEach(line => {
+                    out.appendChild(document.createElement('br'));
+                    out.appendChild(document.createTextNode(line));
+                });
             };
 
             // Muestra el arreglo original sin transformaciones
@@ -94,8 +113,7 @@
             renderList(CATALOGO, 'Arreglo original intacto:'); // Render inicial al cargar
         })();
     </script>
-
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 18. Metodos de Arrays e Inmutabilidad">
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 18. Metodos de Arrays e Inmutabilidad">
         <h2>Ayudas progresivas (18. Metodos de Arrays e Inmutabilidad)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -112,6 +130,8 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Comprueba que tras filtrar o transformar, <code>original.length</code> permanece idéntico; el código integrado está en el <code>&lt;script&gt;</code> de este mismo archivo HTML.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
+            <pre><code>// Implementa la solución modular separando lectura, validación y actualización del DOM.</code></pre>
         </details>
     </section>
     </main>

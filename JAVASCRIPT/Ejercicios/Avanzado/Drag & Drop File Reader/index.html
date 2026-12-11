@@ -18,9 +18,27 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 23 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Drag & Drop File Reader · <strong>Prerrequisitos:</strong> 47. File Reader</p>
+            <h1>23. 📁 Drag &amp; Drop File Reader</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Drag & Drop File Reader. <strong>Prerrequisitos:</strong> js-doc-47.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Arrastra y suelta imágenes, videos o documentos de texto para procesarlos con barra de carga en tiempo real</p>
+            <ol type="A">
+                <li>Gestionar los eventos <code>dragover</code>, <code>dragleave</code> y <code>drop</code> cancelando el comportamiento por defecto.</li>
+                <li>Leer archivos locales (texto, imagen o video) con <code>FileReader</code> o <code>URL.createObjectURL()</code>.</li>
+                <li>Mostrar progreso de lectura y validar tipos o archivos vacíos con mensajes claros.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Resalta visualmente la zona de arrastre durante dragover y la restaura en dragleave/drop.</li><li>Previsualiza texto, imagen o video según el tipo MIME del archivo.</li><li>Informa errores de formato o lectura sin bloquear la interfaz.</li></ul>
+            <p><strong>Resultado esperado:</strong> al soltar o elegir un archivo compatible, se actualiza la barra de carga y se muestra su vista previa.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="drag-file">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
     <div class="bg-glow glow-1"></div>
@@ -31,7 +49,7 @@
         <!-- Encabezado con título principal y descripción -->
         <header class="encabezado">
             <span class="badge-modulo">JavaScript (Avanzado)</span>
-            <h1 class="titulo-principal">23. 📁 Drag &amp; Drop File Reader</h1>
+            
             <p class="subtitulo">Arrastra y suelta imágenes, videos o documentos de texto para procesarlos con barra de carga en tiempo real</p>
         </header>
 
@@ -53,7 +71,13 @@
 
     <!-- Script de lógica de la aplicación -->
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 23. Drag & Drop File Reader">
+    
+    
+    </div>
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 23. Drag & Drop File Reader">
         <h2>Ayudas progresivas (23. Drag & Drop File Reader)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -70,10 +94,35 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba soltar un archivo <code>.txt</code>, una imagen <code>.png/.jpg</code> y un formato no soportado para verificar la validación en <code>main.js</code>.</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>"use strict";
+// Verificamos si nos encontramos en el entorno del navegador con acceso al DOM
+if (typeof document !== "undefined") {
+    // Seleccionamos la zona interactiva de arrastre del DOM usando su clase CSS '.zona-arrastre'
+    const zona = document.querySelector(".zona-arrastre");
+    // Seleccionamos el contenedor donde se inyectará el resultado final usando su clase '.resultado'
+    const result = document.querySelector(".resultado");
+    // Seleccionamos el elemento de la barra de carga usando su clase CSS '.barra-de-carga'
+    const barraDeCarga = document.querySelector(".barra-de-carga");
+    // Seleccionamos el contenedor pista de la barra de carga usando la clase '.contenedor-barra'
+    const contenedorBarra = document.querySelector(".contenedor-barra");
+    // Seleccionamos la etiqueta de texto del porcentaje usando la clase '.porcentaje-carga'
+    const porcentajeCarga = document.querySelector(".porcentaje-carga");
+    // Variable global que almacena el porcentaje numérico actual procesado (0 a 100)
+    let porcentajeActual = 0;
+    // Variable que almacena el identificador de requestAnimationFrame para gestionar la animación
+    let animacionFrameId = null;
+    // Definimos función de animación para solicitar frames de forma segura y compatible
+    const pedirFrame = typeof requestAnimationFrame !== "undefined"
+        ? requestAnimationFrame
+        : (callback) =&gt; setTimeout(callback, 16);
+    // Definimos función para cancelar frames de forma segura
+    const cancelarFrame = typeof cancelAnimationFrame !== "undefined"
+        ? cancelAnimationFrame
+        : (id) =&gt; clearTimeout(id);
+    // Escuchamos el evento 'dragover' que se dispara continuamente mientras el archivo se mueve sobre la zona</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
-    </div>
     </main>
 </body>
 </html>

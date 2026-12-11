@@ -13,25 +13,7 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 30. Uso de Cookies">
-        <h2>Ayudas progresivas (30. Uso de Cookies)</h2>
-        <details>
-            <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Lee, crea y actualiza cookies del navegador respetando pares <code>clave=valor</code>, fecha de expiración y aviso de consentimiento.</p>
-        </details>
-        <details>
-            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Utiliza <code>document.cookie</code>, funciones auxiliares para codificar/decodificar valores con <code>encodeURIComponent()</code> y atributos <code>max-age</code> / <code>SameSite=Lax</code>.</p>
-        </details>
-        <details>
-            <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Implementa <code>obtenerCookie(nombre)</code> dividiendo por <code>"; "</code>. 2) Implementa <code>crearCookie(nombre, valor, dias)</code>. 3) Muestra el banner solo si la cookie de aceptación aún no existe.</p>
-        </details>
-        <details>
-            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Acepta o rechaza el aviso, recarga y comprueba si la cookie persiste (en <code>http://localhost</code> o servidor HTTP); revisa <code>main.js</code>.</p>
-        </details>
-    </section>
+    
     <script src="main.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
@@ -40,9 +22,25 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 30 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Uso de Cookies · <strong>Prerrequisitos:</strong> 50. Cookies</p>
+            <h1>30. 🍪 Uso de Cookies</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Uso de Cookies. <strong>Prerrequisitos:</strong> js-doc-50.</p>
         </header>
-    <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>
+                Este ejercicio demuestra cómo mostrar un banner modal de consentimiento cuando el usuario aún no ha aceptado las cookies (<code>acceptedCookies</code>), guardando su elección persistente por <strong>30 días</strong> mediante <code>document.cookie</code>.
+            </p>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Codifica valores de cookie de forma segura.</li><li>Muestra el valor actual de document.cookie en la tarjeta de estado.</li><li>Funciona en servidor HTTP local y documenta la limitación de cookies en file://.</li></ul>
+            <p><strong>Resultado esperado:</strong> el estado muestra la decisión guardada y el banner no vuelve a aparecer hasta borrar la cookie.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="cookies">
     <!-- Modal de consentimiento de cookies -->
     <div class="bg-modal" id="cookieModalBg" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
@@ -66,12 +64,7 @@
 
     <!-- Contenido principal de la página -->
     <div class="cookie-page">
-        <section class="enunciado">
-            <h1 class="title">30. 🍪 Uso de Cookies</h1>
-            <p>
-                Este ejercicio demuestra cómo mostrar un banner modal de consentimiento cuando el usuario aún no ha aceptado las cookies (<code>acceptedCookies</code>), guardando su elección persistente por <strong>30 días</strong> mediante <code>document.cookie</code>.
-            </p>
-        </section>
+        
 
         <section class="solucion cookie-status-card">
             <h2>Estado actual de la cookie</h2>
@@ -86,6 +79,55 @@
         </section>
     </div>
     </div>
+            </article>
+        </section>
+        
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 30. Uso de Cookies">
+        <h2>Ayudas progresivas (30. Uso de Cookies)</h2>
+        <details>
+            <summary>Pista 1 · Orientación conceptual</summary>
+            <p>Lee, crea y actualiza cookies del navegador respetando pares <code>clave=valor</code>, fecha de expiración y aviso de consentimiento.</p>
+        </details>
+        <details>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Utiliza <code>document.cookie</code>, funciones auxiliares para codificar/decodificar valores con <code>encodeURIComponent()</code> y atributos <code>max-age</code> / <code>SameSite=Lax</code>.</p>
+        </details>
+        <details>
+            <summary>Pista 3 · Procedimiento paso a paso</summary>
+            <p>1) Implementa <code>obtenerCookie(nombre)</code> dividiendo por <code>"; "</code>. 2) Implementa <code>crearCookie(nombre, valor, dias)</code>. 3) Muestra el banner solo si la cookie de aceptación aún no existe.</p>
+        </details>
+        <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Acepta o rechaza el aviso, recarga y comprueba si la cookie persiste (en <code>http://localhost</code> o servidor HTTP); </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
+            <pre><code>// Activamos el modo estricto para evitar variables globales accidentales y errores silenciosos
+"use strict";
+/**
+ * Calcula una fecha de expiración futura en formato UTC sumando 'dias' a la fecha actual.
+ * @param {number} dias - Cantidad de días de vigencia de la cookie.
+ * @returns {string} Fecha formateada en estándar UTC (ej. "Mon, 21 Dec 2026 19:00:00 GMT").
+ */
+const newFechaUTC = (dias) =&gt; {
+    // Obtenemos la fecha y hora exacta del sistema en este instante
+    const fecha = new Date();
+    // Sumamos los milisegundos equivalentes a la cantidad de días solicitada
+    fecha.setTime(fecha.getTime() + dias * 1000 * 60 * 60 * 24);
+    // Convertimos el objeto Date a una cadena UTC válida para el atributo expires
+    return fecha.toUTCString();
+};
+/**
+ * Crea o actualiza una cookie con fecha de expiración en días y atributos seguros.
+ * Incluye respaldo en localStorage por si el navegador bloquea document.cookie en protocolo file://.
+ * @param {string} name - Par clave=valor de la cookie (ej. "acceptedCookies=si").
+ * @param {number} dias - Días de duración (0 o negativo la elimina).
+ */
+const crearCookie = (name, dias) =&gt; {
+    // Calculamos la fecha UTC de caducidad según los días recibidos
+    const expires = newFechaUTC(dias);
+    // Asignamos la cookie con ruta global (path=/) y política SameSite=Lax
+    document.cookie = `${name}; expires=${expires}; path=/; SameSite=Lax`;</code></pre>
+        </details>
+    </section>
     </main>
 </body>
 </html>

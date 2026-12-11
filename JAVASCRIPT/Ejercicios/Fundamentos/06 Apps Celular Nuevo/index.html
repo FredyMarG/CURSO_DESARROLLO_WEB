@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -22,12 +22,18 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/06 Apps Celular Nuevo/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">06. 📲 Apps Celular Nuevo — Métodos y Herencia</h1>
-        <p>Cofla ya tiene su nuevo celular y ahora está mirando las aplicaciones del Play Store ya que quiere jugar juegos que sean
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/06 Apps Celular Nuevo/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 06 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>06. 📲 Apps Celular Nuevo — Métodos y Herencia</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Apps Celular Nuevo. <strong>Prerrequisitos:</strong> js-doc-16.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Cofla ya tiene su nuevo celular y ahora está mirando las aplicaciones del Play Store ya que quiere jugar juegos que sean
         muy populares, que tengan buena puntuación y que pesen poco, pero las 7 apps que llamaron su atención son un tanto similares
         y sabe que si se descarga todas, probablemente juegue con todas, pero él se va a descargar solo 2 para tener perdidas
         innecesarias de tiempo jugando juegos con su celular, pero el problema viene cuando no puede decidirse cual de todas estas
@@ -37,7 +43,18 @@
             <li>La información de los instaladores debe contener la cantidad de descargas, la puntuación y el peso</li>
             <li>Las apps se deben poder instalar, abrir, cerrar y desinstalar</li>
         </ol>
-    </div>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Define una clase App con descargas, puntuación y peso.</li><li>Controla estados de instalación y apertura sin duplicar acciones inválidas.</li><li>Muestra la ficha técnica formateada de cada aplicación.</li></ul>
+            <p><strong>Resultado esperado:</strong> las aplicaciones se instalan, abren, cierran y desinstalan respetando su ciclo de vida.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    
 
     <div class="ask">
         <button class="btn" onclick="mostrar()">Solución</button>
@@ -64,8 +81,10 @@
 
         
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 06. Apps Celular Nuevo">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 06. Apps Celular Nuevo">
         <h2>Ayudas progresivas (06. Apps Celular Nuevo)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -81,10 +100,37 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba abrir una app no instalada (bloqueo esperado) e instalar, abrir, cerrar y desinstalar en secuencia; revisa <code>main.js</code>.</p>
+            <p>Prueba abrir una app no instalada (bloqueo esperado) e instalar, abrir, cerrar y desinstalar en secuencia; </p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>// Referencia el nodo "mobile" en mobile para leer entradas o reflejar cambios en pantalla.
+let mobile = document.getElementById("mobile"),
+    sol = document.getElementById("main-sol")
+/** Representa una aplicación móvil con estado de instalación y ejecución */
+class App { // Define clase
+    constructor(descargas, puntuacion, peso) {
+        /** Número de descargas, estrellas y peso; banderas de estado de la app */
+        this.descargas = descargas;
+        this.puntuacion = puntuacion;
+        this.peso = peso;
+        this.iniciada = false;
+        this.instalada = false;
+    }
+    /** Marca la app como instalada si aún no lo estaba */
+    instalar(){
+        if (this.instalada === false) { // Evalúa condición lógica
+            this.instalada = true;
+            return "App Instalada Correctamente"; // Retorna el resultado de la función
+        }
+    }
+    /** Quita la instalación si la app estaba instalada */
+    desinstalar(){
+        if (this.instalada === true) { // Evalúa condición lógica
+            this.instalada = false;
+            return "App Desinstalada Correctamente"; // Retorna el resultado de la función
+        }</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 <!-- Cierre del documento HTML -->
 </html>

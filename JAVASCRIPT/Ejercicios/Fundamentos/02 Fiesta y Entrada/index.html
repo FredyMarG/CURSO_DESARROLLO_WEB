@@ -8,7 +8,7 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
@@ -22,20 +22,35 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/02 Fiesta y Entrada/index.html" data-level="fundamentos">
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <div class="enunciado">
-        <h1 class="title">02. 🎉 Fiesta y Entrada — Control de Acceso</h1>
-        <p>Un joven muy afortunado logró ganar el primer premio de la lotería... exacto, estamos hablando del pobre al que cofla le
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Fundamentos/02 Fiesta y Entrada/index.html" data-level="fundamentos">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 02 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>02. 🎉 Fiesta y Entrada — Control de Acceso</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> Fiesta y Entrada. <strong>Prerrequisitos:</strong> js-doc-06.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Enunciado</h2>
+            <p>Un joven muy afortunado logró ganar el primer premio de la lotería... exacto, estamos hablando del pobre al que cofla le
         dió una mano, este pobre decide hacer una fiesta para festejar que salió de la pobreza, este milllonario compró una máquina que deja pasar solamente a los mayores de edad, entre otras cosas...</p>
         <ol type="A">
             <li>Dejar pasar solo a los mayores de edad</li>
             <li>La primer persona que entre despues de las 2 AM, no paga.</li>
         </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Rechaza el acceso a menores de 18 años en cualquier horario.</li><li>Permite el ingreso gratuito únicamente a la primera persona mayor de edad que entra desde las 2:00 AM.</li><li>Cobra entrada normal a quienes ingresan antes de las 2:00 AM o después de otorgado el pase gratis.</li></ul>
+            <p><strong>Resultado esperado:</strong> el control de puerta registra correctamente acceso, gratuidad única y rechazos.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica interactiva</h2>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14"><button type="button" class="btn" id="sol" onclick="validarCliente()">Solución</button></div>
+        <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
 
-        <button type="button" class="btn" id="sol" onclick="validarCliente()">Solución</button>
-    </div>
+    
 
     
     <div class="sol" id="main-sol">
@@ -48,8 +63,10 @@
             <p id="msg">Presiona Solución para validar el ingreso.</p>
         </div>
     </div>
-    
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 02. Fiesta y Entrada">
+            </article>
+        </section>
+        <script src="main.js"></script>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 02. Fiesta y Entrada">
         <h2>Ayudas progresivas (02. Fiesta y Entrada)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -66,9 +83,36 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Prueba todas las ramas en <code>main.js</code>: edad 17 (rechazo por menor), edad 20 a las 0.2 (muy temprano), 1.5 (paga entrada), 2.5 con <code>free === false</code> (primer pase gratis y cambia <code>free</code> a <code>true</code>), 3.0 con <code>free === true</code> (paga entrada porque el pase ya fue usado) y 8.0 (fuera de horario).</p>
+            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
+            <pre><code>/**
+ * Evalúa todas las ramas de acceso a la fiesta (edad, horario y disponibilidad del primer pase gratis).
+ * @param {number} edad - Edad declarada del visitante.
+ * @param {number} time - Hora en formato decimal de madrugada (0 a 24).
+ * @param {boolean} freeYaUsado - Indica si el único pase gratuito posterior a las 02:00 ya fue otorgado.
+ * @returns {{ permitido: boolean, gratis: boolean, nuevoFree: boolean, mensaje: string, horaTexto: string }}
+ */
+function evaluarEntradaFiesta(edad, time, freeYaUsado) {
+    if (!Number.isFinite(edad) || edad &lt; 0) {
+        return { permitido: false, gratis: false, nuevoFree: freeYaUsado, mensaje: "Ingresa una edad numérica válida.", horaTexto: "" };
+    }
+    if (edad &lt; 18) {
+        return { permitido: false, gratis: false, nuevoFree: freeYaUsado, mensaje: "Eres menor de edad, no puedes pasar.", horaTexto: "" };
+    }
+    if (!Number.isFinite(time) || time &lt; 0 || time &gt;= 24) {
+        return { permitido: false, gratis: false, nuevoFree: freeYaUsado, mensaje: "Ingresa una hora válida entre 0 y 23.99.", horaTexto: "" };
+    }
+    const horaTexto = `Son las ${time}:00 AM`;
+    if (time &lt; 0.5) {
+        return { permitido: false, gratis: false, nuevoFree: freeYaUsado, mensaje: "Es muy temprano, debes esperar a la hora de entrada (00:30 AM).", horaTexto };
+    }
+    if (time &lt; 2) {
+        return { permitido: true, gratis: false, nuevoFree: freeYaUsado, mensaje: "Puedes entrar, pero debes pagar la entrada.", horaTexto };
+    }
+    if (time &gt;= 2 &amp;&amp; time &lt; 7) {
+        if (!freeYaUsado) {</code></pre>
         </details>
     </section>
-    <script src="main.js"></script>
+    </main>
 </body>
 <!-- Cierre del documento HTML -->
 </html>
