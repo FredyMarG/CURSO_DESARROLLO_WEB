@@ -28,7 +28,7 @@ function validarCampos() {
 form.addEventListener("submit", evento => {
     evento.preventDefault(); // Evita recargar o enviar datos a un servidor.
     const error = validarCampos(); // Evalúa los campos.
-    respuesta.className = "resultado-msg academy-feedback-result " + (error ? "academy-feedback-error" : "academy-feedback-success"); // Estado de respuesta.
+    respuesta.className = "resultado-msg academy-feedback-result " + (error ? "error academy-feedback-error" : "success academy-feedback-success"); // Estado de respuesta.
     respuesta.textContent = error || "Solicitud simulada correctamente para " + nombre.value.trim() + "."; // Inserta texto sin interpretar HTML.
     solucion.hidden = false; // Muestra la respuesta.
 });

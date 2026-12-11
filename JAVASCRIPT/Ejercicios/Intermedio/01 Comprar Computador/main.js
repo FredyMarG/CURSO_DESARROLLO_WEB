@@ -17,7 +17,7 @@ function actualizarResolucion() {
 // Función mostrarResultado (recibiendo (texto, correcto)): encapsula esta lógica de 1 Comprar Computador.
 function mostrarResultado(texto, correcto) {
     mensaje.textContent = texto; // Inserta la respuesta como texto.
-    mensaje.className = "resultado-msg academy-feedback-result " + (correcto ? "academy-feedback-success" : "academy-feedback-warning"); // Estado semántico.
+    mensaje.className = "resultado-msg academy-feedback-result " + (correcto ? "success academy-feedback-success" : "error academy-feedback-warning"); // Estado semántico.
     solucion.hidden = false; // Presenta el resultado.
     // La respuesta permanece visible hasta la siguiente decisión, para facilitar su lectura.
 }

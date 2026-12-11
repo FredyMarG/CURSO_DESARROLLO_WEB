@@ -31218,19 +31218,30 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     gap: 12px; /* Mantiene separación uniforme tanto horizontal como vertical al envolver. */
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container {
-    display: grid; /* Organiza nombre, correo, materia y selector de semana en cuadrícula uniforme. */
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Distribuye columnas equilibradas y apila en móvil sin desbordar. */
-    align-items: center; /* Alinea verticalmente texto y selectores en cada fila. */
+    display: grid; /* Organiza nombre, correo, materia y selector de semana en cuatro columnas tipo tabla. */
+    grid-template-columns: minmax(130px, 1.1fr) minmax(190px, 1.6fr) minmax(115px, 1fr) minmax(155px, 1.2fr); /* Mantiene cada alumno en una fila alineada de cuatro celdas en escritorio. */
+    align-items: stretch; /* Iguala la altura de las cuatro celdas en cada fila de estudiante. */
     gap: 10px; /* Separa celdas con aire uniforme sin colisionar bordes. */
     margin-block: 14px; /* Separa la tabla de registros respecto al botón inferior. */
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > div {
+    display: flex; /* Centra verticalmente el texto o control dentro de la celda de tabla. */
+    align-items: center; /* Alinea verticalmente el contenido de cada columna. */
     padding: 10px 12px; /* Reserva espacio interior alrededor de cada celda de estudiante. */
     border: 1px solid var(--tech-accent-border); /* Enmarca cada celda con borde sutil de 1 px. */
     border-radius: 10px; /* Homologa las esquinas con los selectores y botones del formulario. */
     background: rgba(11, 17, 32, 0.72); /* Superficie oscura legible para cada dato. */
     min-width: 0; /* Permite encoger columnas en pantallas estrechas sin desbordamiento. */
-    overflow-wrap: anywhere; /* Parte correos electrónicos largos si el ancho es reducido. */
+    overflow-wrap: anywhere; /* Evita desbordamientos en pantallas muy estrechas sin partir correos en escritorio. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > .semana:has(> select) {
+    padding: 0; /* Evita doble relleno alrededor del selector nativo. */
+    border: 0; /* Evita doble borde exterior cuando el select ya tiene su propio marco. */
+    background: transparent; /* Deja visible el estilo propio del selector dentro de la celda. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > .semana > select {
+    width: 100%; /* Ocupa todo el ancho de la cuarta columna de la tabla. */
+    min-height: 44px; /* Iguala la altura mínima de las celdas vecinas de la fila. */
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > .nombre {
     font-weight: 700; /* Destaca el nombre del estudiante al inicio de la fila. */
@@ -31305,6 +31316,57 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .fila {
         grid-template-columns: 1fr; /* Apila los campos en una sola columna sin desbordar. */
     }
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container {
+        grid-template-columns: 1fr; /* Apila cada celda de alumno en una sola columna en pantallas estrechas. */
+    }
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > .semana {
+        margin-bottom: 10px; /* Separa visualmente un estudiante del siguiente al apilarse. */
+    }
+}
+/* Modal de resultado sobresaliente con estado verde (aprobado) o rojo (desaprobado/error) y texto de alto contraste. */
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg {
+    margin: auto; /* Centra el cuadro modal tanto vertical como horizontalmente en la pantalla. */
+    width: min(92vw, 36rem); /* Ocupa un ancho legible y proporcionado en cualquier viewport. */
+    max-height: 90vh; /* Permite desplazamiento interno si el contenido supera la altura visible. */
+    padding: 28px; /* Reserva espacio interior cómodo alrededor de los datos y botones. */
+    border: 2px solid var(--tech-accent-border); /* Enmarca claramente el modal sobre el fondo atenuado. */
+    border-radius: 18px; /* Suaviza las esquinas del cuadro modal. */
+    background: #0f172a; /* Superficie sólida oscura de alto contraste para destacar los datos. */
+    color: #f8fafc; /* Garantiza lectura clara de todos los textos y calificaciones. */
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); /* Eleva visualmente el modal respecto al resto de la página. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg::backdrop {
+    background: rgba(2, 6, 23, 0.86); /* Oscurece el fondo para que el modal sobresalga con claridad. */
+    backdrop-filter: blur(4px); /* Desenfoca ligeramente el contenido posterior para enfocar el modal. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg:has(.success-res) {
+    border-color: #22c55e; /* Resalta en verde el borde cuando el estudiante aprueba. */
+    background: linear-gradient(165deg, #0b2418 0%, #0f172a 100%); /* Tinte verde oscuro legible para aprobado. */
+    box-shadow: 0 24px 64px rgba(34, 197, 94, 0.28); /* Halo verde que refuerza el estado positivo. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg:has(.error-res) {
+    border-color: #ef4444; /* Resalta en rojo el borde cuando el resultado es desaprobado o error. */
+    background: linear-gradient(165deg, #2a1016 0%, #0f172a 100%); /* Tinte rojo oscuro legible para desaprobado o error. */
+    box-shadow: 0 24px 64px rgba(239, 68, 68, 0.28); /* Halo rojo que comunica alerta o reprobación. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg :is(.primera, .segunda, .tercera, .promedio) {
+    color: #f8fafc; /* Mantiene las notas y el promedio en blanco de alto contraste. */
+    font-size: 1rem; /* Asegura tamaño cómodo de lectura para cada calificación. */
+    line-height: 1.5; /* Da aire vertical entre las líneas de notas. */
+    margin: 6px 0; /* Separa uniformemente los datos numéricos dentro del modal. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .resultado {
+    font-size: 1.55rem; /* Destaca el veredicto principal (Aprobado / Desaprobado / Error). */
+    font-weight: 800; /* Refuerza la jerarquía visual del resultado. */
+    margin: 12px 0 6px; /* Separa el título de estado respecto a las notas y el mensaje. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .resultado.success-res,
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .mensaje.success-res {
+    color: #4ade80; /* Verde luminoso de alto contraste sobre fondo oscuro para aprobado. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .resultado.error-res,
+html:root:root[data-academy-view~="ejercicio-template"] .modal-bg .mensaje.error-res {
+    color: #fca5a5; /* Rojo claro legible sobre fondo oscuro para desaprobado o error. */
 }
 /* Barra compartida de filtro por nivel y tema en índices de Ejercicios, Laboratorios y Proyectos. */
 .academy-filter-bar {
