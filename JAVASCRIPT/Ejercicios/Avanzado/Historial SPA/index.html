@@ -19,7 +19,7 @@
             <h1>31B. Historial SPA</h1>
             <p class="academy-practice-description">Actualiza el parámetro ?vista= con history.pushState sin recargar ni romper las rutas relativas.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M44 · Historial: pushState, replaceState, popstate y URLSearchParams.</p>
@@ -66,6 +66,7 @@
 
     function mostrarVista(vista) {
         if (!botones.some(btn =&gt; btn.dataset.ex31bView === vista)) vista = "inicial"; // Valida vistas conocidas.
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = `Vista activa: ${vista} | Query actual: ${window.location.search || "(ninguno)"}`;
     }
 
