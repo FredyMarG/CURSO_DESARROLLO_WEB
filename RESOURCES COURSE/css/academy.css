@@ -32003,3 +32003,52 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview
 .academy-project-sequence a { white-space: normal; overflow-wrap: anywhere; text-align: center; } /* Permite títulos extensos. */
 .academy-project-sequence [hidden] { display: none !important; } /* Oculta límites de la secuencia. */
 @media (max-width: 700px) { .academy-project-sequence { grid-template-columns: minmax(0,1fr); } .academy-project-sequence > * { grid-column: 1 !important; justify-self: stretch !important; } } /* Apila en pantallas estrechas. */
+
+
+/* Campos multilínea de la academia: notas, evidencias y editores educativos.
+   Se excluyen los formularios internos de las demostraciones para conservar sus diseños. */
+html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-panel,.academy-project-workspace,.git-practice,.academy-hints-panel) textarea:not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *)) {
+    display: block; /* Separa la caja de su etiqueta. */
+    box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
+    width: 100%; /* Aprovecha el ancho del panel. */
+    min-width: 0; /* Permite reducir la columna en móvil. */
+    max-width: 100%; /* Impide el desbordamiento horizontal del campo. */
+    min-height: 112px; /* Ofrece espacio suficiente para notas breves. */
+    margin-block: 8px 16px; /* Separa el control de etiquetas y acciones. */
+    padding: 14px 16px; /* Crea un área cómoda para escribir. */
+    border: 1px solid var(--tech-accent-border, #475569); /* Reutiliza el borde del curso. */
+    border-radius: 12px; /* Homologa el radio con los paneles. */
+    background: #0b1120; /* Mantiene una superficie oscura uniforme. */
+    color: #f1f5f9; /* Proporciona texto claro de alto contraste. */
+    font: inherit; /* Conserva la tipografía del curso en notas de texto. */
+    line-height: 1.6; /* Facilita la lectura de párrafos. */
+    caret-color: var(--tech-accent-2, #e2e8f0); /* Identifica el cursor con el tema activo. */
+    resize: vertical; /* Permite ampliar el campo sin romper el layout. */
+    overflow: auto; /* Conserva desplazamiento interno cuando es necesario. */
+    scrollbar-color: #64748b #0b1120; /* Mantiene visible el control de desplazamiento. */
+}
+html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-panel,.academy-project-workspace,.git-practice,.academy-hints-panel) textarea:not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *))::placeholder {
+    color: #a0aec0; /* Mantiene legibles las indicaciones. */
+    opacity: 1; /* Evita que el navegador reduzca su contraste. */
+}
+html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-panel,.academy-project-workspace,.git-practice,.academy-hints-panel) textarea:not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *)):focus-visible {
+    border-color: var(--tech-accent-2, #cbd5e1); /* Señala el campo activo. */
+    outline: 2px solid var(--tech-accent-2, #cbd5e1); /* Asegura foco perceptible por teclado. */
+    outline-offset: 3px; /* Separa el indicador del borde. */
+}
+html:root:root body:is(.academy-practice-ui,.git-exercise-ui) textarea:is([data-html-editor],[data-css-editor],#cssInput,#fileEditor,#liveCodeEditor,.academy-code-editor):not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *)) {
+    font-family: var(--font-mono, ui-monospace), monospace; /* Diferencia código de texto normal. */
+    min-height: 190px; /* Ofrece un área de edición útil. */
+    tab-size: 4; /* Representa sangrías de forma consistente. */
+    line-height: 1.55; /* Facilita la lectura de código. */
+}
+html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-panel,.academy-project-workspace,.git-practice,.academy-hints-panel) textarea:not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *)):disabled {
+    opacity: .75; /* Distingue campos temporalmente desactivados. */
+    cursor: not-allowed; /* Comunica que el control no admite edición. */
+}
+@media (max-width: 600px) {
+    html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-panel,.academy-project-workspace,.git-practice,.academy-hints-panel) textarea:not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *)) {
+        padding: 12px; /* Ajusta el espacio interior al ancho disponible. */
+        font-size: max(1rem, 16px); /* Conserva legibilidad móvil. */
+    }
+}
