@@ -21,7 +21,7 @@
             <h1>25. 🗄️ Gestor de Nombres</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> IndexedDB. <strong>Prerrequisitos:</strong> js-doc-51.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="stack">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>Almacenamiento persistente con IndexedDB</p>
@@ -55,13 +55,13 @@
 
         <!-- Sección para agregar nuevos nombres -->
         <div class="add-nombres">
-            <input type="text" id="name" placeholder="Introduce un nombre..." autocomplete="off">
+            <input aria-label="Nombre del nuevo registro" type="text" id="name" placeholder="Introduce un nombre..." autocomplete="off">
             <button id="add">Añadir</button>
         </div>
 
         <!-- Barra de búsqueda en vivo, contador y acción de limpiar todo -->
         <div class="barra-idb">
-            <input type="search" id="buscarNombre" placeholder="🔍 Filtrar nombres..." autocomplete="off">
+            <input aria-label="Filtrar registros por nombre" type="search" id="buscarNombre" placeholder="🔍 Filtrar nombres..." autocomplete="off">
             <span class="contador-idb" id="contadorNombres">0 registros</span>
             <button type="button" class="btn-limpiar-idb" id="btnLimpiarIdb" title="Vaciar base de datos">🗑️ Vaciar</button>
         </div>
