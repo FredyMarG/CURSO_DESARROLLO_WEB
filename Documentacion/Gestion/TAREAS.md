@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS-UI-RECUPERACION-20261211 — 2026-12-11
+
+Rol: ejecución técnica y experiencia de usuario. Base del cierre visual: `0f78b6fd2a5a75af3a8a0125392ffbf07dea6af9`. Consolidación publicada: `9dd7f89d3805d4b41298df0c70df4c70d40583b6`.
+
+- [x] Recorrido de 37 ejercicios del catálogo JS, con distribuciones declarativas y estados visuales reutilizables; soluciones actualizadas en los archivos intervenidos.
+- [x] Centralizar colores y bordes de Drag & Drop, salida de tarjetas de Galería y rechazo de edición de IndexedDB en academy.css; usar hidden en filtrado y estado vacío. Mantener valores calculados de progreso y textura.
+- [ ] Revisar restantes estilos estáticos de modales Local Storage y Cookies; comprobar comentarios y posibles regresiones de las reglas compartidas.
+- [ ] Ejecutar y registrar pruebas de los 37 ejercicios, navegación, responsive, teclado, movimiento reducido y regresiones de otros cursos. CI y Pages de la base visual estaban en cola/pendientes al consultar; no son evidencia del SHA final.
+- [ ] Validación humana y pull seguro solo tras comprobar el SHA definitivo. Sin cierre pedagógico ni ampliación del estándar V1.0.
+
 ## JS-SOLUCIONARIOS-CONSOLIDACION — 2026-12-11
 
 - 37/37 solucionarios revisados y publicados en los bloques 759dedac, 7b8d9a2d, 00f68e26, 339ada88, 0ef9391d, 961e4e21, ebe54791 y 8ee005cb.
