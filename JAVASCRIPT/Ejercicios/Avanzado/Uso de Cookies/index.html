@@ -43,7 +43,7 @@
         <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="cookies">
     <!-- Modal de consentimiento de cookies -->
-    <div class="bg-modal" id="cookieModalBg" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+    <div class="bg-modal" id="cookieModalBg" data-modal-state="closed" inert role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
         <div class="modal">
             <span class="modal-badge">🍪 COOKIES &amp; PRIVACIDAD</span>
             <h2 id="cookieModalTitle">¿Aceptas usar cookies?</h2>
@@ -194,25 +194,23 @@ const btnReopenModal = document.getElementById("btnReopenModal");
 // Botón para borrar la cookie usando max-age=0
 const btnClearCookie = document.getElementById("btnClearCookie");
 
-/**
- * Muestra el modal de consentimiento con transición suave de opacidad.
- */
+// Conserva el cierre pendiente para evitar carreras al reabrir el consentimiento.
+let cierreModal = null;
+
+/** Muestra el consentimiento mediante el estado declarativo de la plantilla. */
 function abrirModal() {
-    // Colocamos el modal por encima del contenido
-    modalBg.style.zIndex = "9999";
-    // Activamos la opacidad al 100% para disparar la transición CSS
-    modalBg.style.opacity = "1";
+    clearTimeout(cierreModal); // Cancela la ocultación anterior.
+    modalBg.dataset.modalState = "open"; // Activa la transición compartida.
+    modalBg.removeAttribute("inert"); // Habilita los controles del diálogo.
 }
 
-/**
- * Oculta el modal suavemente y devuelve su z-index detrás del contenido tras finalizar.
- */
+/** Oculta el consentimiento respetando la transición de salida existente. */
 function cerrarModal() {
-    // Desvanecemos la opacidad a 0
-    modalBg.style.opacity = "0";
-    // Esperamos 450 ms (duración de la transición) antes de enviarlo atrás
-    setTimeout(() =&gt; {
-        modalBg.style.zIndex = "-1";
+    clearTimeout(cierreModal); // Evita cierres simultáneos.
+    modalBg.dataset.modalState = "closing"; // Inicia el desvanecimiento.
+    modalBg.setAttribute("inert", ""); // Impide navegar a controles en salida.
+    cierreModal = setTimeout(() =&gt; { // Conserva la duración original.
+        modalBg.dataset.modalState = "closed"; // Retira visualmente el diálogo.
     }, 450);
 }
 
