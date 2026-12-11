@@ -31036,7 +31036,7 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .ask {
     display: flex; /* Organiza etiqueta, lista, campo y botón en columna con ritmo constante. */
     flex-direction: column; /* Apila los controles verticalmente dentro del bloque interactivo. */
-    align-items: flex-start; /* Evita estirar botones independientes innecesariamente fuera de formularios. */
+    align-items: stretch; /* Extiende campos y botones de lado a lado dentro de la tarjeta. */
     gap: 12px; /* Separa de forma uniforme instrucciones, entradas y botones. */
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.sol, .solucion, #solucion, .aviso-servidor) {
@@ -31057,11 +31057,13 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .ask > label {
     margin: 0; /* Delega el espaciado en el gap del contenedor .ask. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip),
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar),
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .btn {
     display: inline-flex; /* Alinea icono y etiqueta del botón en una sola línea centrada. */
     align-items: center; /* Centra verticalmente el contenido del botón. */
-    justify-content: center; /* Centra horizontalmente el texto cuando ocupa ancho completo. */
+    justify-content: center; /* Centra horizontalmente el texto de lado a lado. */
+    text-align: center; /* Centra también textos multilínea en botones estrechos. */
+    width: 100%; /* Extiende todos los botones principales de lado a lado dentro de su bloque. */
     gap: 8px; /* Separa iconos y texto dentro del botón. */
     padding: 10px 18px; /* Reserva área táctil cómoda y uniforme. */
     border: 1px solid var(--tech-accent); /* Traza el borde con el color tecnológico activo. */
@@ -31073,8 +31075,9 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     cursor: pointer; /* Indica interactividad al pasar el puntero. */
     text-decoration: none; /* Evita subrayados cuando .btn se aplica a enlaces. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.ask > button, form > button[type="submit"], #solucion > button) {
-    min-width: 160px; /* Garantiza presencia visual equilibrada para botones principales aislados. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.git-flex-row, .academy-display-flex, .controls, .add-nombres, .barra-idb, .acciones-pagina, .modal-actions, .grupo-botones, .barra-acciones, .paint-toolbar, .lab-actions-bar) > :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar), .btn) {
+    flex: 1 1 160px; /* Reparte equitativamente los botones de una fila de lado a lado con texto centrado. */
+    width: auto; /* Permite compartir fila en escritorio y apilar a todo lo ancho en móvil. */
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip), .btn):hover {
     filter: brightness(1.06); /* Realza suavemente el botón al pasar el cursor. */
