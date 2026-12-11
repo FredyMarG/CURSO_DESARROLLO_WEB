@@ -9092,7 +9092,7 @@
 }
 
 /* exercise-ui */
-:where([data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"]) {
+:where([data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="ejercicio-template"]) {
     /* Interfaz visual compartida de ejercicios HTML, CSS y JavaScript.
        Solo se activa en body.exercise-ui; no modifica el contenido de las demostraciones.
        Los colores tecnológicos proceden del sistema central de temas. */
@@ -31025,4 +31025,138 @@ html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson])
 }
 html:root body .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) button:disabled {
     cursor: not-allowed; /* Mantiene el estado deshabilitado incluso en las opciones numeradas. */
+}
+
+/* Conserva los estilos de botones, formularios, tablas y paneles de respuesta dentro de la plantilla unificada de ejercicios. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.ask, .sol, .solucion, #solucion, .aviso-servidor) {
+    box-sizing: border-box; /* Incluye relleno y borde dentro del 100 % disponible en la columna. */
+    width: 100%; /* Ajusta los contenedores históricos al ancho exacto de la tarjeta padre. */
+    margin: 14px 0; /* Mantiene separación vertical uniforme sin márgenes laterales heredados. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .ask {
+    display: flex; /* Organiza etiqueta, lista, campo y botón en columna con ritmo constante. */
+    flex-direction: column; /* Apila los controles verticalmente dentro del bloque interactivo. */
+    align-items: flex-start; /* Evita estirar botones independientes innecesariamente fuera de formularios. */
+    gap: 12px; /* Separa de forma uniforme instrucciones, entradas y botones. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.sol, .solucion, #solucion, .aviso-servidor) {
+    padding: 16px; /* Reserva espacio interior alrededor de resultados, listas y avisos. */
+    border: 1px solid var(--tech-accent-border); /* Enmarca el panel de respuesta con el acento sutil del curso. */
+    border-radius: 12px; /* Homologa las esquinas con las tarjetas principales. */
+    background: rgba(11, 17, 32, 0.72); /* Diferencia suavemente la zona de respuesta sobre la tarjeta base. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.sol, .solucion, #solucion) > :first-child {
+    margin-top: 0; /* Elimina margen superior sobrante en el primer encabezado o botón del panel. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel label {
+    display: block; /* Sitúa cada etiqueta sobre su campo correspondiente. */
+    margin-top: 8px; /* Separa la etiqueta del control precedente cuando no hay flex gap. */
+    margin-bottom: 4px; /* Mantiene aire visual entre la etiqueta y su input o select. */
+    font-weight: 600; /* Mejora la jerarquía visual de los campos de formulario. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .ask > label {
+    margin: 0; /* Delega el espaciado en el gap del contenedor .ask. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip),
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .btn {
+    display: inline-flex; /* Alinea icono y etiqueta del botón en una sola línea centrada. */
+    align-items: center; /* Centra verticalmente el contenido del botón. */
+    justify-content: center; /* Centra horizontalmente el texto cuando ocupa ancho completo. */
+    gap: 8px; /* Separa iconos y texto dentro del botón. */
+    padding: 10px 18px; /* Reserva área táctil cómoda y uniforme. */
+    border: 1px solid var(--tech-accent); /* Traza el borde con el color tecnológico activo. */
+    border-radius: 10px; /* Unifica el radio de esquinas con el sistema global. */
+    background: var(--tech-accent); /* Resalta la acción principal con el acento del curso. */
+    color: var(--tech-on-accent); /* Mantiene contraste legible sobre el fondo de acento. */
+    font: inherit; /* Hereda la tipografía Outfit del diseño global. */
+    font-weight: 700; /* Destaca la acción interactiva frente al texto descriptivo. */
+    cursor: pointer; /* Indica interactividad al pasar el puntero. */
+    text-decoration: none; /* Evita subrayados cuando .btn se aplica a enlaces. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.ask > button, form > button[type="submit"], #solucion > button) {
+    min-width: 160px; /* Garantiza presencia visual equilibrada para botones principales aislados. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip), .btn):hover {
+    filter: brightness(1.06); /* Realza suavemente el botón al pasar el cursor. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(button, .btn, input, select, textarea):focus-visible {
+    outline: 3px solid var(--tech-accent-2); /* Muestra foco visible accesible para navegación por teclado. */
+    outline-offset: 2px; /* Separa el indicador de foco respecto al borde del control. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel form {
+    display: grid; /* Organiza etiquetas, campos y botón de envío en flujo vertical uniforme. */
+    gap: 12px; /* Separa los controles del formulario sin márgenes ad hoc. */
+    margin-block: 12px; /* Aísla el formulario respecto al texto adyacente. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) {
+    box-sizing: border-box; /* Evita desbordamientos al sumar padding y borde. */
+    width: 100%; /* Adapta el control al ancho de la columna disponible. */
+    padding: 10px 12px; /* Reserva espacio interior legible para el texto escrito. */
+    border: 1px solid var(--tech-accent-border); /* Delimita el campo con el borde tecnológico sutil. */
+    border-radius: 10px; /* Homologa las esquinas con botones y tarjetas. */
+    background: #0b1120; /* Superficie oscura de alto contraste para entradas de datos. */
+    color: #f8fafc; /* Color claro legible para valores ingresados. */
+    font: inherit; /* Conserva la fuente global del curso. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel table {
+    width: 100%; /* Extiende las tablas educativas a todo el ancho de la tarjeta. */
+    border-collapse: collapse; /* Une bordes contiguos para evitar líneas dobles. */
+    margin-block: 14px; /* Separa la tabla de párrafos y botones. */
+    color: #f8fafc; /* Asegura contraste del contenido tabular. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(th, td) {
+    padding: 0.65rem 0.75rem; /* Reserva espacio interior en celdas de encabezado y datos. */
+    border: 1px solid var(--tech-accent-border); /* Dibuja cuadrícula limpia con el borde del curso. */
+    text-align: left; /* Alinea el contenido textual al inicio de la celda. */
+    overflow-wrap: anywhere; /* Evita desbordamiento horizontal por cadenas o URLs largas. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel th {
+    background: var(--tech-accent-soft); /* Distingue visualmente la fila de encabezados. */
+    color: var(--tech-accent-2); /* Aplica el tono luminoso del curso en los encabezados. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.04); /* Alterna ligeramente las filas pares para facilitar la lectura. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.resultado, .aprobados, .desaprobados, .error-msg) {
+    padding: 12px 14px; /* Reserva espacio interior alrededor de mensajes y contadores de respuesta. */
+    margin-top: 10px; /* Separa cada bloque de resultado del control superior. */
+    border: 1px solid var(--tech-accent-border); /* Enmarca el resultado dentro de la tarjeta interactiva. */
+    border-radius: 10px; /* Suaviza el contorno del bloque de respuesta. */
+    line-height: 1.55; /* Mejora la legibilidad de respuestas multilínea. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .result {
+    margin: 10px 0 0; /* Separa cada línea de resultado respecto al título o botón anterior. */
+    line-height: 1.55; /* Conserva ritmo de lectura cómodo en resultados textuales. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.result, .resultado):empty {
+    display: none; /* Evita mostrar recuadros o espacios vacíos antes de ejecutar el ejercicio. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel #solucion .resultado:has(.aprobados) {
+    display: grid; /* Distribuye contadores de aprobados y desaprobados en rejilla adaptable. */
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Coloca ambos contadores lado a lado cuando hay ancho suficiente. */
+    gap: 12px; /* Separa visualmente ambas tarjetas de resultado. */
+    padding: 0; /* Evita doble relleno sobre la rejilla contenedora. */
+    border: none; /* Delega el borde en cada tarjeta hija (.aprobados y .desaprobados). */
+    background: transparent; /* Mantiene limpia la superficie detrás de ambas tarjetas. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel #solucion .resultado:has(.aprobados) > :is(.aprobados, .desaprobados) {
+    margin-top: 0; /* Alinea verticalmente ambos contadores dentro de la rejilla. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.aprobados, .resultado.success) {
+    color: #86efac; /* Tono verde legible para resultados aprobados o exitosos. */
+    background: rgba(52, 211, 153, 0.12); /* Fondo sutil verde para distinguir respuestas positivas. */
+    border-left: 4px solid #34d399; /* Indicador lateral de estado positivo. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.desaprobados, .resultado.error) {
+    color: #fda4af; /* Tono rojo legible para resultados desaprobados o con error. */
+    background: rgba(251, 113, 133, 0.12); /* Fondo sutil rojo para destacar errores o desaprobados. */
+    border-left: 4px solid #fb7185; /* Indicador lateral de estado negativo. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .resultado.warning {
+    color: #fde68a; /* Tono ámbar legible para advertencias de validación. */
+    background: rgba(251, 191, 36, 0.12); /* Fondo sutil ámbar para estados de advertencia. */
+    border-left: 4px solid #fbbf24; /* Indicador lateral de advertencia. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.aprobados, .desaprobados, .error-msg):empty {
+    display: none; /* Oculta contenedores de respuesta vacíos antes de ejecutar la práctica. */
 }
