@@ -72,6 +72,11 @@ if (typeof document !== "undefined") {
 
     // Arreglo en memoria para llevar el registro de las fotos activas en la galería
     const coleccionFotos = [];
+    const pendientes = new Set(); // Reserva archivos mientras FileReader trabaja.
+    let generacion = 0; // Invalida lecturas antiguas al limpiar la galería.
+    const aviso = document.getElementById("avisoGaleria"); // Estado accesible para errores y duplicados.
+    const avisar = texto => { if (aviso) aviso.textContent = texto; };
+    const claveArchivo = file => JSON.stringify([file.name, file.size, file.type, file.lastModified]); // Identidad por metadatos; no es un hash de contenido.
 
 
     // ==============================================================================
@@ -192,7 +197,7 @@ if (typeof document !== "undefined") {
         // Asignamos la clase de estilo para el botón de eliminar
         btnEliminar.className = "btn-eliminar-foto";
         // Asignamos el símbolo visual ✕
-        btnEliminar.innerHTML = "✕";
+        btnEliminar.textContent = "✕";
         // Asignamos un título accesible
         btnEliminar.title = "Eliminar esta imagen de la galería";
 
@@ -253,7 +258,8 @@ if (typeof document !== "undefined") {
             const file = archivosArray[i];
 
             // Validamos que el archivo sea efectivamente una imagen comprobando su tipo MIME
-            if (!file.type.startsWith("image/")) {
+            if (!file.type.startsWith("image/") || file.size === 0) {
+                avisar("Archivo vacío o no compatible: " + file.name);
                 // Registramos una advertencia en la consola indicando que se omitió el archivo no válido
                 console.warn(`[Galería] Se omitió '${file.name}' porque no es una imagen válida (${file.type || "desconocido"}).`);
                 // Continuamos con el siguiente archivo del bucle
@@ -262,13 +268,26 @@ if (typeof document !== "undefined") {
 
             // REGLA FUNDAMENTAL DE FILEREADER:
             // Instanciamos un objeto FileReader ÚNICO e INDEPENDIENTE para cada archivo individual
+            const clave = claveArchivo(file);
+            if (pendientes.has(clave) || coleccionFotos.some(f => f.clave === clave)) {
+                avisar("Imagen duplicada omitida: " + file.name);
+                continue;
+            }
+            pendientes.add(clave); // Reserva antes de iniciar la lectura asíncrona.
+            const turno = generacion;
             const reader = new FileReader();
 
             // BUENA PRÁCTICA ESENCIAL:
             // Suscribimos el evento 'load' ANTES de iniciar la lectura para evitar condiciones de carrera
             reader.addEventListener("load", (e) => {
                 // Obtenemos la cadena codificada en Base64 desde el resultado del lector
+                if (turno !== generacion) return; // Una limpieza posterior invalida la lectura.
+                pendientes.delete(clave);
                 const dataUrl = e.currentTarget.result;
+                if (coleccionFotos.some(f => f.dataUrl === dataUrl)) {
+                    avisar("Imagen duplicada omitida: " + file.name);
+                    return;
+                }
 
                 // Creamos un objeto que encapsula los metadatos de la imagen procesada
                 const nuevaFoto = {
@@ -276,6 +295,7 @@ if (typeof document !== "undefined") {
                     id: `foto_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
                     // Nombre original del archivo proporcionado por el sistema operativo
                     nombre: file.name,
+                    clave, // Permite detectar otra selección del mismo archivo.
                     // Tamaño en bytes del archivo
                     tamano: file.size,
                     // Tipo MIME de la imagen (ej: 'image/jpeg', 'image/png')
@@ -297,11 +317,15 @@ if (typeof document !== "undefined") {
             // Suscribimos un escuchador para capturar errores de lectura (ej. permisos de archivo)
             reader.addEventListener("error", () => {
                 // Informamos del fallo en la consola
+                if (turno !== generacion) return;
+                pendientes.delete(clave);
+                avisar("No se pudo leer: " + file.name);
                 console.error(`[Galería] Error al leer el archivo '${file.name}'.`);
             });
 
             // Iniciamos la lectura asíncrona transformando los bytes binarios a Data URL (Base64)
-            reader.readAsDataURL(file);
+            try { reader.readAsDataURL(file); }
+            catch (_) { pendientes.delete(clave); avisar("No se pudo leer: " + file.name); }
         }
     };
 
@@ -384,7 +408,9 @@ if (typeof document !== "undefined") {
         // Escucha el evento "click" en btnLimpiar para actualizar el estado y la vista ante la interacción.
         btnLimpiar.addEventListener("click", () => {
             // Si la galería ya estaba vacía, no hacemos nada
-            if (coleccionFotos.length === 0) return;
+            generacion++; // Descarta cualquier lectura todavía pendiente.
+            pendientes.clear();
+            avisar("Galería limpia.");
 
             // Vaciamos el contenedor del DOM
             resultado.innerHTML = "";
@@ -455,6 +481,7 @@ if (typeof document !== "undefined") {
 
             // Iteramos sobre las fotos de demostración
             demos.forEach(demo => {
+                if (coleccionFotos.some(f => f.clave === "demo:" + demo.nombre)) return; // Evita duplicar las demos.
                 // Generamos un archivo SVG en formato Data URI codificado
                 const svgDataUrl = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="${encodeURIComponent(demo.colorFondo)}"/><circle cx="300" cy="180" r="90" fill="${encodeURIComponent(demo.colorDetalle)}" opacity="0.4"/><text x="300" y="210" text-anchor="middle" font-size="70">${demo.icono}</text><text x="300" y="320" text-anchor="middle" fill="%23f8fafc" font-family="sans-serif" font-size="22" font-weight="bold">${encodeURIComponent(demo.titulo)}</text></svg>`;
 
@@ -462,6 +489,7 @@ if (typeof document !== "undefined") {
                 const fotoDemo = {
                     id: `demo_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
                     nombre: demo.nombre,
+                    clave: "demo:" + demo.nombre,
                     tamano: demo.tamano,
                     tipo: "image/svg+xml",
                     dataUrl: svgDataUrl

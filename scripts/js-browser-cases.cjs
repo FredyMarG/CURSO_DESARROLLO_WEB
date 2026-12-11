@@ -490,7 +490,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     { path: 'JAVASCRIPT/Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html', act: d => { const i = d.querySelector('#newTaskInput'); const b = d.querySelector('#btnAddTask'); const raw = '<b>XSS literal</b>'; i.value = raw; b.click(); const row = [...d.querySelectorAll('#taskBoard li')].pop(); const literalOk = row && row.classList.contains('academy-task-item') && row.querySelector('.task-text')?.textContent === raw && row.querySelector('.task-text b') === null; row.querySelector('[data-action="toggle"]').click(); const toggledOk = row.classList.contains('is-done'); row.querySelector('[data-action="delete"]').click(); const deletedOk = !row.isConnected; return Boolean(literalOk && toggledOk && deletedOk); } },
     { path: 'JAVASCRIPT/Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /200|Cargar/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/index.html', act: d => { const z = d.querySelector('.zona-arrastre'); if (z) z.dispatchEvent(new d.defaultView.Event('dragover', { bubbles: true, cancelable: true })); return Boolean(z && d.querySelector('.resultado')); } },
-    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Demo/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/index.html', act: d => { const b = d.getElementById('btnCargarDemo'); b.click(); b.click(); const unique = d.querySelectorAll('.tarjeta-foto').length === 6 && d.getElementById('contadorFotos').textContent === '6'; d.getElementById('btnLimpiar').click(); return unique && d.querySelectorAll('.tarjeta-foto').length === 0 && d.getElementById('contadorFotos').textContent === '0'; } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html', act: d => Boolean(d.querySelector('input') && d.querySelector('button')) },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html', act: d => Boolean(d.querySelector('.publicaciones, .contenedor-app, main')) },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Local Storage/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /idioma|Inglés/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
@@ -502,7 +502,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     { path: 'JAVASCRIPT/Ejercicios/Intermedio/12 Temporizadores Seguros/index.html', act: d => { d.querySelector('#ex22b-start').click(); const s = d.querySelector('#ex22b-out').textContent.includes('Restante:'); d.querySelector('#ex22b-stop').click(); return s && d.querySelector('#ex22b-out').textContent.includes('cancelado'); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Medios y Visibilidad/index.html', act: d => { d.querySelector('#ex31a-check').click(); return d.querySelector('#ex31a-out').textContent.includes('Visibilidad:'); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Historial SPA/index.html', act: d => { d.querySelector('[data-ex31b-view="detalle"]').click(); return d.querySelector('#ex31b-out').textContent.includes('vista=detalle'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Workers y XSS/index.html', act: d => { d.querySelector('#ex31c-run').click(); const out = d.querySelector('#ex31c-out'); return out.textContent.includes('suma = 328') && out.querySelector('img') === null; } }
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Workers y XSS/index.html', act: async d => { d.querySelector('#ex31c-run').click(); await waitFor('Worker: cálculo terminado', () => !d.querySelector('#ex31c-run').disabled); const out = d.querySelector('#ex31c-out'); return out.textContent.includes('suma = 328') && out.querySelector('img') === null; } }
   ];
   for (const item of offlineExercises) {
     await go(item.path);
@@ -510,6 +510,6 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     w.prompt = () => '20';
     w.alert = () => {};
     w.confirm = () => true;
-    check('JS offline operación principal · ' + item.path.replace('JAVASCRIPT/Ejercicios/', ''), item.act(page()));
+    check('JS offline operación principal · ' + item.path.replace('JAVASCRIPT/Ejercicios/', ''), await item.act(page()));
   }
 };

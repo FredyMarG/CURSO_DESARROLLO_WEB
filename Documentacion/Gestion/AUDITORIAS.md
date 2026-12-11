@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-SOLUCIONARIOS-CONSOLIDACION — 2026-12-11
+
+- 37/37 solucionarios revisados y publicados en los bloques 759dedac, 7b8d9a2d, 00f68e26, 339ada88, 0ef9391d, 961e4e21, ebe54791 y 8ee005cb.
+- Galería Dinámica: deduplicación de archivos pendientes y cargados, demos sin duplicados, aviso accesible, invalidación de lecturas al limpiar. Solucionario sincronizado.
+- Prueba Chrome de galería ampliada a doble carga de demos y limpieza con contadores. Prueba de Worker adaptada al resultado asíncrono sin suprimir comprobaciones.
+- Sintaxis comprobada para los scripts modificados en cada bloque. Las pruebas aisladas de asistencia, estados de objetos, calculadora, planificador y configuración segura constan en los resultados de revisión.
+- Pendiente: CI y Pages del SHA definitivo, ejecución integral en navegador y aceptación humana. No se certifican aún todas las interacciones ni la revisión pedagógica de otros cursos.
+
 ## JS-SOLUCIONARIOS-03-21 — 2026-12-11
 
 Base: `8933a6fd2c6bb7b6f257dc25b714d22a04cda0aa`. Hallazgo: Pista 4 truncada en Asistencia y comentario de sustitución en Delegación; casos genéricos. Corrección: código completo tomado de main.js y script de la demostración, casos específicos y alternativas coherentes con comportamiento real. Sin cambios en lógica, CSS, rutas o progreso. Pruebas: compilación sintáctica de ambos scripts mediante Function y 7 casos de evaluarAsistencia aprobados en ejecución aislada; pendiente navegador, CI/Pages y aceptación humana. No se certifican los otros 35 solucionarios.
