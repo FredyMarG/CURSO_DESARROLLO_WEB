@@ -237,17 +237,38 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
     link.prepend(image, ' '); // Coloca la marca antes del nombre.
 }
 
-// Utiliza una sola silueta SVG como máscara para heredar el acento de cualquier curso.
-function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios', iconFile = 'ui-lab.svg') { // Recibe el enlace, la raíz, el texto accesible y el icono SVG.
-    link.textContent = label; // Sustituye el emoji sin perder el nombre del destino.
-    const mark = document.createElement('span'); // Crea el elemento decorativo de la marca.
-    mark.className = 'academy-lab-mark'; // Comparte tamaño, contraste y color desde CSS.
-    mark.setAttribute('aria-hidden', 'true'); // Evita repetir el nombre al lector de pantalla.
-    mark.style.setProperty('--academy-lab-mask', 'url("' + new URL('RESOURCES%20COURSE/assets/icons/' + iconFile, root).href + '")'); // Resuelve el recurso local desde cualquier profundidad.
-    link.prepend(mark, ' '); // Sitúa la marca antes de la etiqueta.
+// Construye un icono SVG en línea con trazo currentColor para funcionar sin bloqueos CORS incluso bajo file://.
+function createAcademyInlineSvgIcon(iconFile, extraClass = 'academy-card-icon') {
+    const shapes = {
+        'ui-home.svg': '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+        'ui-book.svg': '<path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/><path d="M8 7h8M8 11h6"/>',
+        'ui-clipboard.svg': '<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m9 14 2 2 4-4"/>',
+        'ui-lab.svg': '<path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3"/><path d="M8 15h8" stroke-width="1.5"/><circle cx="10" cy="18" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="17" r=".8" fill="currentColor" stroke="none"/>',
+        'ui-folder.svg': '<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11H3z"/>'
+    };
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', extraClass);
+    svg.innerHTML = shapes[iconFile] || '';
+    return svg;
 }
 
-// Traduce los pictogramas decorativos a una etiqueta estable y un icono de la plantilla.
+// Utiliza una sola silueta SVG en línea que hereda el acento de cualquier curso incluso en file://.
+function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios', iconFile = 'ui-lab.svg') { // Recibe el enlace, la raíz, el texto accesible y el icono SVG.
+    link.textContent = label; // Sustituye el emoji sin perder el nombre del destino.
+    link.prepend(createAcademyInlineSvgIcon(iconFile), ' '); // Sitúa el icono SVG antes de la etiqueta.
+}
+
+// Traduce los pictogramas decorativos a una etiqueta estable y un icono SVG en línea de la plantilla.
 function setAcademyNavigationSymbol(link, root, technology) {
     const label = link.textContent.trim().replace(/^(?:🏠|📚|📘|🧩|🧪|✅|🚀|📋|🎨|⬅️?)\s*/u, '').replace(/\s*➡️?$/u, ''); // Retira únicamente los pictogramas del menú.
     const icons = {
@@ -271,18 +292,14 @@ function setAcademyNavigationSymbol(link, root, technology) {
         return; // Evita duplicar la marca.
     }
     if (label === 'Laboratorios') { // Mantiene el matraz y el contraste temático.
-        if (!link.querySelector('.academy-lab-mark')) setAcademyLaboratoryIcon(link, root); // Conserva el contrato del centro.
+        if (!link.querySelector('svg, .academy-lab-mark')) setAcademyLaboratoryIcon(link, root); // Conserva el contrato del centro.
         return; // Evita duplicar el matraz.
     }
     if (!icons[label] && !paths[label]) return; // No altera títulos de actividades ni enlaces ajenos.
     if (link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')) return; // Respeta los iconos existentes.
     link.textContent = label; // Conserva un nombre accesible sin emojis.
-    if (icons[label]) { // Los recursos compartidos heredan el color del enlace.
-        const mark = document.createElement('span'); // Crea una marca decorativa.
-        mark.className = 'academy-nav-symbol'; // Aplica tamaño y máscara de la hoja global.
-        mark.setAttribute('aria-hidden', 'true'); // Evita anunciar dos veces el destino.
-        mark.style.setProperty('--academy-nav-mask', 'url("' + new URL('RESOURCES%20COURSE/assets/icons/' + icons[label], root).href + '")'); // Resuelve rutas locales y publicadas.
-        link.prepend(mark, ' '); // Coloca la silueta antes de la etiqueta.
+    if (icons[label]) { // Los recursos compartidos heredan el color del enlace en HTTP y file://.
+        link.prepend(createAcademyInlineSvgIcon(icons[label]), ' '); // Coloca el SVG en línea antes de la etiqueta.
     } else { // Los tres símbolos simples no requieren dependencias externas.
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); // Crea un SVG decorativo.
         svg.setAttribute('viewBox', '0 0 24 24'); // Conserva la proporción.

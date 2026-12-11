@@ -380,31 +380,69 @@ function mostrarCatalogoLocal(key) {
 // Función asíncrona buscarPeliculas (recibiendo (consulta)): encapsula esta lógica de Buscador de Peliculas.
 async function buscarPeliculas(consulta) {
   // Prepara key con el valor derivado de consulta.toLowerCase().
-  const key = consulta.toLowerCase();
+  const key = consulta.trim().toLowerCase();
   // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
   activeController?.abort();
-  // Corta la ejecución temprana si falta apiKey para evitar referencias nulas.
-  if (!apiKey) {
-    mostrarCatalogoLocal(key);
-    // Sale de la función sin ejecutar acciones adicionales.
-    return;
-  }
-  // Bifurca la lógica cuando se cumple (searchCache.has(key).
-  if (searchCache.has(key)) {
-    currentResults = searchCache.get(key);
+
+  // Bifurca la lógica cuando se cumple (searchCache.has(key) con la misma fuente).
+  const cacheKey = (apiKey ? "omdb:" : "online:") + key;
+  if (searchCache.has(cacheKey)) {
+    currentResults = searchCache.get(cacheKey);
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoBusqueda.textContent = `⚡ Resultados cargados desde caché (${currentResults.length}).`;
     renderActiveView();
-    // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
 
   activeController = new AbortController();
-
   renderSkeletons(4);
-  // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-  estadoBusqueda.textContent = `Buscando "${consulta}"...`;
+  estadoBusqueda.textContent = `Buscando "${consulta}" en línea...`;
+
+  // Si no hay clave OMDb, consulta en vivo la API pública TVmaze (sin clave y con CORS *) combinada con coincidencias locales.
+  if (!apiKey) {
+    try {
+      const locales = DEMO_CATALOG.filter((item) =>
+        [item.Title, item.Genre, item.Director, item.Year]
+          .some((field) => String(field || "").toLowerCase().includes(key))
+      );
+      const respuesta = await fetch(
+        `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(consulta)}`,
+        { signal: activeController.signal }
+      );
+      if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+      const shows = await respuesta.json();
+      const remotos = (Array.isArray(shows) ? shows : []).map(({ show }) => ({
+        imdbID: `tvmaze-${show.id}`,
+        Title: show.name || "Sin título",
+        Year: (show.premiered || "").slice(0, 4) || "N/A",
+        Type: "series",
+        Poster: show.image?.medium || show.image?.original || "N/A",
+        Genre: Array.isArray(show.genres) && show.genres.length ? show.genres.join(", ") : "Serie",
+        Director: show.network?.name || show.webChannel?.name || "TVmaze",
+        Plot: (show.summary || "").replace(/<[^>]+>/g, "").trim() || "Sin sinopsis disponible.",
+        imdbRating: show.rating?.average ? String(show.rating.average) : "N/A"
+      }));
+      const combinados = [...locales];
+      const vistos = new Set(locales.map((m) => m.Title.toLowerCase()));
+      for (const item of remotos) {
+        if (!vistos.has(item.Title.toLowerCase())) {
+          combinados.push(item);
+          vistos.add(item.Title.toLowerCase());
+        }
+      }
+      searchCache.set(cacheKey, combinados);
+      currentResults = combinados;
+      estadoBusqueda.textContent = combinados.length
+        ? `🌐 ${combinados.length} resultado(s) encontrados en línea para "${consulta}".`
+        : `Sin coincidencias en línea para "${consulta}".`;
+      renderActiveView();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      mostrarCatalogoLocal(key);
+    }
+    return;
+  }
 
   // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
   try {
@@ -418,7 +456,7 @@ async function buscarPeliculas(consulta) {
 
     // Compara valor y tipo sin coerción implícita (respuesta.ok && datos.Response === "True" &&).
     if (respuesta.ok && datos.Response === "True" && Array.isArray(datos.Search)) {
-      searchCache.set(key, datos.Search);
+      searchCache.set(cacheKey, datos.Search);
       currentResults = datos.Search;
       // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
       estadoBusqueda.textContent = `✅ ${datos.Search.length} resultados en vivo desde OMDb.`;
@@ -437,7 +475,12 @@ async function buscarPeliculas(consulta) {
 // 5. DETALLES EN <dialog> CON CACHÉ Y RESPALDO LOCAL
 async function verDetalles(imdbID) {
   // Prepara pelicula con el valor derivado de detailCache.get(imdbID) || DEMO_CATALOG.find….
-  let pelicula = detailCache.get(imdbID) || DEMO_CATALOG.find((m) => m.imdbID === imdbID);
+  let pelicula =
+    detailCache.get(imdbID) ||
+    currentResults.find((m) => m.imdbID === imdbID) ||
+    readList(LS_FAV).find((m) => m.imdbID === imdbID) ||
+    readList(LS_WATCH).find((m) => m.imdbID === imdbID) ||
+    DEMO_CATALOG.find((m) => m.imdbID === imdbID);
   // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
 
