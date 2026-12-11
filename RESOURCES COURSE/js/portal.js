@@ -148,6 +148,7 @@ const urlFilter = new URLSearchParams(window.location.search).get("filter");
 // Filtro activo inicial: valida contra las categorías admitidas o usa "all" por defecto
 let activeFilter = urlFilter && ["all", ...window.ACADEMY_PORTAL_REGISTRY.navigation.map(item => item.id)].includes(urlFilter) ? urlFilter : "all";
 let projectSubFilter = "all"; // La sección Proyectos empieza mostrando todos los cursos.
+let exerciseSubFilter = "all"; // La sección Ejercicios y evaluaciones empieza mostrando todos los cursos.
 
 /**
  * Filtra y renderiza dinámicamente las secciones y tarjetas del catálogo en #portalContent.
@@ -185,7 +186,8 @@ function render() {
         !registry.isLaboratoryChild(m) && // Las prácticas individuales solo aparecen dentro de su centro.
         (m.cat === cat || (sectionCourse && m.courseId === sectionCourse.id && m.kind === "exhibition")) && // Muestra el acceso al exhibidor también al final de su tecnología.
         (!selectedCourse || m.courseId === selectedCourse.id) &&
-        (cat !== "proyectos" || activeFilter !== "proyectos" || projectSubFilter === "all" || m.courseId === projectSubFilter) &&
+        (cat !== "proyectos" || projectSubFilter === "all" || m.courseId === projectSubFilter) &&
+        (cat !== "ejercicios" || exerciseSubFilter === "all" || m.courseId === exerciseSubFilter) &&
         (matchesSearch(m) || (registry.isLaboratoryCenter(m) && modules.some(child => child.courseId === m.courseId && registry.isLaboratoryChild(child) && matchesSearch(child)))), // Buscar una práctica ofrece su centro, no una tarjeta duplicada.
     );
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
@@ -213,24 +215,26 @@ function render() {
       : selectedCourse ? (cat === "proyectos" ? "Proyectos" : titles[cat]) + " de " + selectedCourse.title : titles[cat]; // Muestra el ámbito de las actividades.
     sec.innerHTML = `<h3 class="course-title">${sectionTitle} <span class="tag">${items.length}</span>${catDoneTag}</h3>`; // Título de sección con conteo total y completados
 
-    // Barra de subfiltros exclusiva para la sección de Proyectos (Todos, HTML y CSS, JavaScript, Node.js)
-    if (cat === "proyectos" && !selectedCourse) {
+    // Barra de subfiltros compartida para Ejercicios y Proyectos (Todos, Git y GitHub, HTML5, CSS3, JavaScript, Node.js)
+    if ((cat === "proyectos" || cat === "ejercicios") && !selectedCourse) {
+      const activeSubFilter = cat === "proyectos" ? projectSubFilter : exerciseSubFilter; // Lee el subfiltro de la sección actual.
       const subBar = document.createElement("div"); // Agrupa píldoras de subfiltro por tecnología
-      subBar.className = "filters proj-subfilters";
+      subBar.className = "filters proj-subfilters" + (cat === "ejercicios" ? " exercise-subfilters" : "");
       subBar.style.marginBottom = "16px";
       const subOpts = [{ id: "all", title: "Todos" }, ...courses]; // Ofrece los cursos del registro como subfiltros.
       subOpts.forEach((opt) => {
-        const btn = document.createElement("button"); // Botón de subfiltro dentro de Proyectos
+        const btn = document.createElement("button"); // Botón de subfiltro dentro de Ejercicios o Proyectos
         btn.type = "button";
-        btn.className = "filter-btn" + (projectSubFilter === opt.id ? " active" : "");
+        btn.className = "filter-btn" + (activeSubFilter === opt.id ? " active" : "");
         btn.dataset.accent = opt.id; // Conserva el identificador del subfiltro.
         if (opt.group === "courses") btn.dataset.tech = opt.theme || opt.id; // Hereda la paleta registrada para el curso.
         btn.innerHTML = (opt.icons || []).map(techBtnIcon).join(""); // Usa las marcas locales declaradas para el curso.
         const label = document.createElement("span"); // Texto visible del botón
         label.textContent = opt.title; // Presenta el título como texto plano.
         btn.appendChild(label); // Coloca el texto después del icono
-        btn.addEventListener("click", () => { // Actualiza el subfiltro de Proyectos y vuelve a filtrar
-          projectSubFilter = opt.id;
+        btn.addEventListener("click", () => { // Actualiza el subfiltro correspondiente y vuelve a filtrar
+          if (cat === "proyectos") projectSubFilter = opt.id;
+          else exerciseSubFilter = opt.id;
           render();
         });
         subBar.appendChild(btn);
@@ -355,6 +359,7 @@ function render() {
     searchInput.value = "";
     activeFilter = "all";
     projectSubFilter = "all";
+    exerciseSubFilter = "all";
     filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
     render();
   });
