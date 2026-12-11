@@ -124,15 +124,15 @@ function actualizarEstadoUI() {
     if (estado === "si") {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "✅ Cookies aceptadas (acceptedCookies = si)";
-        cookieStatus.className = "cookie-status success";
+        cookieStatus.className = "cookie-status success academy-feedback-result academy-feedback-success"; // Reutiliza el estado positivo compartido.
     } else if (estado === "no") {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "❌ Cookies rechazadas (acceptedCookies = no)";
-        cookieStatus.className = "cookie-status error";
+        cookieStatus.className = "cookie-status error academy-feedback-result academy-feedback-warning"; // Rechazar es una decisión válida, no un fallo técnico.
     } else {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "⏳ Aún no has elegido una preferencia de cookies.";
-        cookieStatus.className = "cookie-status warning";
+        cookieStatus.className = "cookie-status warning academy-feedback-result academy-feedback-warning"; // Indica una decisión pendiente.
     }
 }
 
