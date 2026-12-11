@@ -33,7 +33,7 @@
             <h1>15. 📚 Materia Pendiente — Validación de Formularios</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Materia Pendiente. <strong>Prerrequisitos:</strong> js-doc-22.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <!-- Contenedor principal para el enunciado del ejercicio. -->
@@ -69,9 +69,15 @@
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
         <form autocomplete="off" novalidate>
             <h2>INSCRIPCIÓN DE MATERIAS ADEUDADAS</h2><!-- Subtítulo de la sección. -->
-            <input type="text" id="nombre" aria-label="Nombre completo" placeholder="Nombre Completo" required/>
-            <input type="email" id="mail" aria-label="Correo electrónico" placeholder="Email" required/>
-            <input type="text" id="materia" aria-label="Materia adeudada" placeholder="Materia Adeudada" required/>
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" aria-describedby="nombre-error" aria-label="Nombre completo" placeholder="Nombre Completo" required/>
+            <p id="nombre-error" class="academy-field-message"></p>
+            <label for="mail">Correo electrónico</label>
+            <input type="email" id="mail" aria-describedby="mail-error" aria-label="Correo electrónico" placeholder="Email" required/>
+            <p id="mail-error" class="academy-field-message"></p>
+            <label for="materia">Materia adeudada</label>
+            <input type="text" id="materia" aria-describedby="materia-error" aria-label="Materia adeudada" placeholder="Materia Adeudada" required/>
+            <p id="materia-error" class="academy-field-message"></p>
             <input type="submit" value="📄 Solicitar Mesa" id="enviar" />
         </form>
 
@@ -118,17 +124,27 @@ const respuesta = document.getElementById("respuesta"); // Mensaje accesible.
 
 // Función validarCampos (sin parámetros): encapsula esta lógica de 3 Materia Pendiente.
 function validarCampos() {
-    const valor = nombre.value.trim(); // Elimina espacios exteriores.
-    if (valor.length &lt; 5 || valor.length &gt; 40 || !/^\p{L}[\p{L}\p{M} .'’-]*$/u.test(valor)) return "Escribe un nombre válido de 5 a 40 caracteres."; // Valida formato, no identidad.
-    if (!mail.value.trim() || !mail.validity.valid) return "Escribe un correo electrónico válido."; // Usa la validación nativa de email.
-    if (materia.value.trim().length &lt; 4 || materia.value.trim().length &gt; 40) return "La materia debe tener entre 4 y 40 caracteres."; // Valida la materia.
-    return ""; // Sin errores.
+    const valor = nombre.value.trim();
+    const reglas = [
+        [nombre, valor.length &gt;= 5 &amp;&amp; valor.length &lt;= 40 &amp;&amp; /^\p{L}[\p{L}\p{M} .'’-]*$/u.test(valor), "Escribe un nombre válido de 5 a 40 caracteres."],
+        [mail, !!mail.value.trim() &amp;&amp; mail.validity.valid, "Escribe un correo electrónico válido."],
+        [materia, materia.value.trim().length &gt;= 4 &amp;&amp; materia.value.trim().length &lt;= 40, "La materia debe tener entre 4 y 40 caracteres."]
+    ];
+    for (const [campo, valido, mensaje] of reglas) {
+        campo.setAttribute("aria-invalid", String(!valido));
+        campo.classList.toggle("academy-field-pass", valido);
+        campo.classList.toggle("academy-field-fail", !valido);
+        document.getElementById(campo.id + "-error").textContent = valido ? "" : mensaje;
+    }
+    const fallo = reglas.find(regla =&gt; !regla[1]);
+    if (fallo) fallo[0].focus(); // Dirige al primer campo que debe corregirse.
+    return fallo ? fallo[2] : "";
 }
 // Escucha el evento "submit" en form para actualizar el estado y la vista ante la interacción.
 form.addEventListener("submit", evento =&gt; {
     evento.preventDefault(); // Evita recargar o enviar datos a un servidor.
     const error = validarCampos(); // Evalúa los campos.
-    respuesta.className = "resultado-msg " + (error ? "error" : "success"); // Estado de respuesta.
+    respuesta.className = "resultado-msg academy-feedback-result " + (error ? "academy-feedback-error" : "academy-feedback-success"); // Estado de respuesta.
     respuesta.textContent = error || "Solicitud simulada correctamente para " + nombre.value.trim() + "."; // Inserta texto sin interpretar HTML.
     solucion.hidden = false; // Muestra la respuesta.
 });</code></pre>

@@ -31586,3 +31586,51 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-plan-total {
         animation: academy-practice-reveal .42s ease both;
     }
 }
+
+/* Catálogo seleccionable y respuestas de inspección: componentes reutilizables. */
+html:root:root[data-academy-view~="js-key-catalog"] .academy-key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 16px;
+}
+html:root:root[data-academy-view~="js-key-catalog"] .academy-key-grid .flex-item {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    box-sizing: border-box;
+}
+html:root:root[data-academy-view~="js-key-catalog"] .academy-key-grid .flex-item.selected {
+    border: 2px solid #34d399;
+    background: rgba(52, 211, 153, .12);
+    box-shadow: 0 0 14px rgba(52, 211, 153, .2);
+}
+html:root:root[data-academy-view~="js-key-catalog"] .academy-key-grid .flex-item:focus-visible {
+    outline: 2px solid var(--tech-accent, #facc15);
+    outline-offset: 3px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] :is(.academy-config-comparison, .academy-url-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] :is(.academy-config-comparison > span, .academy-url-grid > p) {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--tech-accent-border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-url-grid #href {
+    grid-column: 1 / -1; /* La URL completa necesita todo el ancho disponible. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-field-message {
+    color: #fda4af;
+    font-size: .88rem;
+    margin-block: 0 8px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-field-message:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    html:root:root[data-academy-view~="js-key-catalog"] .academy-key-grid .flex-item.selected {
+        animation: academy-practice-reveal .3s ease both;
+    }
+}

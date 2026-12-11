@@ -74,7 +74,7 @@ function seleccionarLlave(card, nombre, modelo, precio) {
         el.classList.remove("selected");
         el.setAttribute("aria-pressed", "false");
     });
-    // Ejecuta esta operación dentro del flujo interactivo (card.classList.add("selected");).
+    // Ejecuta esta operación dentro del flujo interactivo (card.classList.add("selected"); // Conserva el indicador visual de selección.).
     card.classList.add("selected");
     card.setAttribute("aria-pressed", "true");
     keyDataInput.value = modelo;
