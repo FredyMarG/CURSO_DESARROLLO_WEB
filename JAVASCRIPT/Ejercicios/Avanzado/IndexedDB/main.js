@@ -151,7 +151,7 @@ if (typeof document !== "undefined") {
                         contenedorNombres.querySelectorAll(".nombre").forEach((fila) => {
                             // Prepara txt con el valor derivado de (fila.querySelector("h2")?.textContent || ""….
                             const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
-                            fila.style.display = txt.includes(q) ? "" : "none";
+                            fila.hidden = !txt.includes(q); // Oculta semánticamente las filas sin coincidencia.
                         });
                     }
                 // Si la base de datos se encuentra vacía
@@ -286,8 +286,8 @@ if (typeof document !== "undefined") {
                     console.warn("El nombre no puede quedar vacío.");
                     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
                     h2.textContent = name.nombre;
-                    h2.style.outline = "2px solid #ef4444";
-                    setTimeout(() => { h2.style.outline = ""; }, 1200);
+                    h2.classList.add("academy-field-fail"); // Aplica el indicador común de edición inválida.
+                    setTimeout(() => { h2.classList.remove("academy-field-fail"); }, 1200); // Retira el indicador temporal.
                     // Desactivamos el botón
                     saveButton.classList.replace("posible", "imposible");
                 }
@@ -318,7 +318,7 @@ if (typeof document !== "undefined") {
         document.querySelectorAll(".nombres .nombre").forEach((fila) => {
             // Prepara txt con el valor derivado de (fila.querySelector("h2")?.textContent || ""….
             const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
-            fila.style.display = txt.includes(q) ? "" : "none";
+            fila.hidden = !txt.includes(q); // Oculta semánticamente las filas sin coincidencia.
         });
     });
 
