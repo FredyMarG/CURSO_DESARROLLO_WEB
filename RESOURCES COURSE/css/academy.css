@@ -31393,3 +31393,79 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     content-visibility: auto; /* Omite layout y pintado de tarjetas fuera del viewport visible. */
     contain-intrinsic-size: auto 220px; /* Reserva altura estimada para evitar saltos de barra de desplazamiento. */
 }
+
+
+/* Distribuciones de práctica compartidas: JavaScript es la primera adopción.
+   Las rutas conservan la identidad de cada actividad; no se duplican hojas de estilo. */
+html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"][data-course-route^="Ejercicios/"] {
+    --academy-content-width: 1600px; /* Amplía únicamente el espacio de trabajo de ejercicios JS. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice > .academy-horizontal-grid {
+    grid-template-columns: minmax(0, 1fr); /* Base segura en pantallas estrechas y con zoom. */
+    align-items: start; /* No estira un panel corto hasta la altura de otro. */
+}
+@media (min-width: 1050px) {
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice > .academy-horizontal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Distribución equilibrada para prácticas compactas. */
+    }
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"]:is(
+    [data-course-route="Ejercicios/Fundamentos/01 Helados y Precios/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/02 Fiesta y Entrada/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/07 Calculadora Avanzada/index.html"],
+    [data-course-route="Ejercicios/Intermedio/01 Comprar Computador/index.html"],
+    [data-course-route="Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html"],
+    [data-course-route="Ejercicios/Intermedio/06 Metodos de Arrays e Inmutabilidad/index.html"],
+    [data-course-route="Ejercicios/Intermedio/07 Notas de Cofla/index.html"],
+    [data-course-route="Ejercicios/Intermedio/08 Compañeros de Cofla Htdocs/index.html"],
+    [data-course-route="Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html"],
+    [data-course-route="Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Workers y XSS/index.html"]
+    ) .academy-practice > .academy-horizontal-grid {
+        grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); /* Prioriza la superficie interactiva. */
+    }
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"]:is(
+    [data-course-route="Ejercicios/Fundamentos/03 Asistencia/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/05 Celular Nuevo/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/06 Apps Celular Nuevo/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/08 Materias y Profesores/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/09 Inscripción de Materias/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/10 Nota Final Consola/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/11 Ordenar Tareas/index.html"],
+    [data-course-route="Ejercicios/Fundamentos/12 La LLave Correcta/index.html"],
+    [data-course-route="Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Drag & Drop File Reader/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Galeria Dinamica/index.html"],
+    [data-course-route="Ejercicios/Avanzado/IndexedDB/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Intersection Objects Lazyload/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Local Storage/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Reloj/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Texturizador/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Uso de Cookies/index.html"],
+    [data-course-route="Ejercicios/Avanzado/Web Paint/index.html"]
+    ) .academy-practice > .academy-horizontal-grid {
+        grid-template-columns: minmax(0, 1fr); /* Enunciado y aplicación compleja ocupan todo el ancho. */
+    }
+}
+/* Permite reutilizar cualquiera de las tres distribuciones mediante un atributo declarativo. */
+html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice > .academy-horizontal-grid[data-practice-layout="stack"] {
+    grid-template-columns: minmax(0, 1fr); /* Dos paneles consecutivos a ancho completo. */
+}
+@media (min-width: 1050px) {
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice > .academy-horizontal-grid[data-practice-layout="balanced"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Dos paneles de ancho equivalente. */
+    }
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice > .academy-horizontal-grid[data-practice-layout="workspace"] {
+        grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); /* Espacio adicional para la práctica. */
+    }
+}
+/* Aparición de soluciones y ayudas sin alterar el estado hidden ni los controles nativos. */
+@keyframes academy-practice-reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice :is(#main-sol, #solucion, .solucion, .sol):not([hidden]),
+    html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-hints-panel details[open] > :not(summary) {
+        animation: academy-practice-reveal .42s cubic-bezier(.16, 1, .3, 1) both; /* Se activa al entrar en el flujo visible. */
+    }
+}
