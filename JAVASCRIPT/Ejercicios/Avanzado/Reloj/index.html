@@ -21,7 +21,7 @@
             <h1>28. 🕰️ Reloj Digital en Tiempo Real</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Reloj. <strong>Prerrequisitos:</strong> js-doc-21.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>
@@ -259,12 +259,14 @@ if (btnCronoToggle) {
             clearInterval(cronoTimer);
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             btnCronoToggle.textContent = "▶ Reanudar";
+            btnCronoToggle.classList.remove("academy-feedback-success"); // Retira el indicador de actividad al pausar.
         } else {
             cronoStart = performance.now();
             cronoRunning = true;
             cronoTimer = setInterval(renderCrono, 100);
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             btnCronoToggle.textContent = "⏸ Pausar";
+            btnCronoToggle.classList.add("academy-feedback-success"); // Identifica el cronómetro activo.
         }
         renderCrono();
     });
@@ -278,7 +280,10 @@ if (btnCronoReset) {
         cronoElapsed = 0;
         clearInterval(cronoTimer);
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        if (btnCronoToggle) btnCronoToggle.textContent = "▶ Iniciar cronómetro";
+        if (btnCronoToggle) { // Restablece el control después del reinicio.
+            btnCronoToggle.textContent = "▶ Iniciar cronómetro";
+            btnCronoToggle.classList.remove("academy-feedback-success"); // El cronómetro ya no está activo.
+        }
         renderCrono();
     });
 }</code></pre>
