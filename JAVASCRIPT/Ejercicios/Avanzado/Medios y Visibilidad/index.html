@@ -47,15 +47,24 @@
                 <details><summary>Pista 1 · Orientación conceptual</summary><p><code>window.matchMedia(consulta)</code> devuelve un objeto <code>MediaQueryList</code> cuya propiedad <code>.matches</code> es booleana.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Escucha el evento <code>change</code> sobre <code>MediaQueryList</code> y <code>visibilitychange</code> sobre <code>document</code>.</p></details>
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Crea las consultas de medios. 2) Lee <code>.matches</code> y <code>document.visibilityState</code>. 3) Reacciona solo cuando cambie el estado.</p></details>
-                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                <p>Con <code>prefers-reduced-motion: reduce</code> debes desactivar animaciones intensas; con <code>visibilityState === "hidden"</code> debes pausar sondeos o animaciones.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
-            <pre><code>(function () {
+                <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>matchMedia permite consultar condiciones CSS desde JavaScript. Los eventos change y visibilitychange actualizan el resultado sin sondeo periódico.</p>
+            <h3>Casos de prueba</h3><p>Ancho 768 px: móvil true; 769 px: false; activar movimiento reducido: true; ocultar pestaña: hidden; volver: visible; pulsar consulta manual: muestra estado actual.</p>
+            <p><strong>Alternativa válida:</strong> Unificar las tres fuentes de eventos en una función que lea y represente las condiciones vigentes.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * Inspecciona MediaQueryList y Page Visibility API de forma reactiva.
+ */
+(function () {
     const btn = document.getElementById("ex31a-check");
     const salida = document.getElementById("ex31a-out");
     if (!btn || !salida) return;
+
     const mqMobile = window.matchMedia("(max-width: 768px)");
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     function actualizarEstado(origen) {
         const estado = [
             `Origen: ${origen}`,
@@ -65,11 +74,14 @@
         ].join(" | ");
         salida.textContent = estado;
     }
+
     btn.addEventListener("click", () =&gt; actualizarEstado("consulta manual"));
     mqMobile.addEventListener("change", () =&gt; actualizarEstado("cambio de viewport"));
+    mqReduced.addEventListener("change", () =&gt; actualizarEstado("cambio de movimiento reducido"));
+    actualizarEstado("inicio");
     document.addEventListener("visibilitychange", () =&gt; actualizarEstado("visibilitychange"));
 })();</code></pre>
-            </details>
+        </details>
             </section>
     </main>
 </body>

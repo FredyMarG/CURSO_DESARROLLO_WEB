@@ -98,10 +98,23 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Acepta o rechaza el aviso, recarga y comprueba si la cookie persiste (en <code>http://localhost</code> o servidor HTTP); </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
-            <pre><code>// Activamos el modo estricto para evitar variables globales accidentales y errores silenciosos
+            <p>La decisión se guarda en una cookie con vencimiento de 30 días; el respaldo local se utiliza únicamente si el protocolo file: impide utilizar cookies. Aceptar y rechazar son decisiones persistentes.</p>
+            <h3>Casos de prueba</h3><p>En HTTP: aceptar guarda si; rechazar guarda no y no vuelve a mostrar el banner al recargar; borrar elimina las tres claves propias; tras vencer la cookie se solicita de nuevo la decisión. En file: se usa el respaldo con fecha de expiración.</p>
+            <p><strong>Alternativa válida:</strong> Separar nombre y valor de cookie y encapsular la lectura y escritura en funciones independientes.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * ============================================================================
+ * JAVASCRIPT (AVANZADO) - EJERCICIO: USO DE COOKIES (CONSENTIMIENTO)
+ * ARCHIVO: main.js
+ * Gestiona creación, lectura, expiración UTC y UI del modal de cookies.
+ * Documentación pedagógica LÍNEA POR LÍNEA en español.
+ * ============================================================================
+ */
+
+// Activamos el modo estricto para evitar variables globales accidentales y errores silenciosos
 "use strict";
+
 /**
  * Calcula una fecha de expiración futura en formato UTC sumando 'dias' a la fecha actual.
  * @param {number} dias - Cantidad de días de vigencia de la cookie.
@@ -115,6 +128,7 @@ const newFechaUTC = (dias) =&gt; {
     // Convertimos el objeto Date a una cadena UTC válida para el atributo expires
     return fecha.toUTCString();
 };
+
 /**
  * Crea o actualiza una cookie con fecha de expiración en días y atributos seguros.
  * Incluye respaldo en localStorage por si el navegador bloquea document.cookie en protocolo file://.
@@ -122,10 +136,153 @@ const newFechaUTC = (dias) =&gt; {
  * @param {number} dias - Días de duración (0 o negativo la elimina).
  */
 const crearCookie = (name, dias) =&gt; {
-    // Calculamos la fecha UTC de caducidad según los días recibidos
-    const expires = newFechaUTC(dias);
-    // Asignamos la cookie con ruta global (path=/) y política SameSite=Lax
-    document.cookie = `${name}; expires=${expires}; path=/; SameSite=Lax`;</code></pre>
+    const separador = name.indexOf("="); // Separa la clave del valor.
+    const clave = name.slice(0, separador);
+    const valor = name.slice(separador + 1);
+    document.cookie = `${clave}=${encodeURIComponent(valor)}; expires=${newFechaUTC(dias)}; path=/; SameSite=Lax`;
+    try {
+        const respaldo = "cookie_demo_" + clave;
+        if (dias &lt;= 0 || location.protocol !== "file:") localStorage.removeItem(respaldo);
+        else localStorage.setItem(respaldo, JSON.stringify({ valor, vence: Date.now() + dias * 86400000 }));
+    } catch (_) { /* El almacenamiento puede estar bloqueado. */ }
+};
+
+/**
+ * Busca y devuelve el valor de una cookie específica por su nombre.
+ * @param {string} cookieName - Nombre de la cookie a consultar.
+ * @returns {string|null} El valor guardado, o null si no existe.
+ */
+const obtenerCookie = (cookieName) =&gt; {
+    // Leemos la cadena completa de cookies accesibles en el documento
+    const cookies = document.cookie ? document.cookie.split(";") : [];
+    // Recorremos cada par clave=valor separado por punto y coma
+    for (let i = 0; i &lt; cookies.length; i++) {
+        // Eliminamos espacios en blanco sobrantes alrededor del par
+        const cookie = cookies[i].trim();
+        // Comprobamos si empieza exactamente con "nombre="
+        if (cookie.startsWith(`${cookieName}=`)) {
+            // Devolvemos la porción posterior al signo '='
+            return decodeURIComponent(cookie.slice(cookieName.length + 1));
+        }
+    }
+
+    // Respaldo para entornos file:// donde algunos navegadores no persisten document.cookie
+    try {
+        // Lee el estado guardado previamente en localStorage si existe una sesión anterior.
+        if (location.protocol !== "file:") return null;
+        const respaldo = JSON.parse(localStorage.getItem(`cookie_demo_${cookieName}`) || "null");
+        return respaldo &amp;&amp; respaldo.vence &gt; Date.now() ? respaldo.valor : null;
+    } catch (_) {
+        // Entrega null al invocador.
+        return null;
+    }
+};
+
+// --- Referencias a los elementos de la interfaz ---
+// Fondo y contenedor del modal de consentimiento
+const modalBg = document.getElementById("cookieModalBg");
+// Botón de aceptación de cookies
+const btnAccept = document.getElementById("accept");
+// Botón de rechazo de cookies
+const btnDeny = document.getElementById("deny");
+// Caja visual que muestra el estado actual (verde neón o rojo neón)
+const cookieStatus = document.getElementById("cookieStatus");
+// Elemento &lt;code&gt; que imprime el valor actual de document.cookie
+const cookieRaw = document.getElementById("cookieRaw");
+// Botón para reabrir manualmente el modal y cambiar la preferencia
+const btnReopenModal = document.getElementById("btnReopenModal");
+// Botón para borrar la cookie usando max-age=0
+const btnClearCookie = document.getElementById("btnClearCookie");
+
+/**
+ * Muestra el modal de consentimiento con transición suave de opacidad.
+ */
+function abrirModal() {
+    // Colocamos el modal por encima del contenido
+    modalBg.style.zIndex = "9999";
+    // Activamos la opacidad al 100% para disparar la transición CSS
+    modalBg.style.opacity = "1";
+}
+
+/**
+ * Oculta el modal suavemente y devuelve su z-index detrás del contenido tras finalizar.
+ */
+function cerrarModal() {
+    // Desvanecemos la opacidad a 0
+    modalBg.style.opacity = "0";
+    // Esperamos 450 ms (duración de la transición) antes de enviarlo atrás
+    setTimeout(() =&gt; {
+        modalBg.style.zIndex = "-1";
+    }, 450);
+}
+
+/**
+ * Actualiza el panel visual con el estado actual de la cookie acceptedCookies.
+ */
+function actualizarEstadoUI() {
+    // Consultamos el valor actual de la cookie
+    const estado = obtenerCookie("acceptedCookies");
+    // Mostramos el contenido real de document.cookie (o aviso si está vacío en file://)
+    cookieRaw.textContent = document.cookie || (estado ? `acceptedCookies=${estado} (respaldo local)` : "(vacío)");
+
+    // Aplicamos verde neón si aceptó, rojo neón si rechazó o estilo neutro si está pendiente
+    if (estado === "si") {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        cookieStatus.textContent = "✅ Cookies aceptadas (acceptedCookies = si)";
+        cookieStatus.className = "cookie-status success";
+    } else if (estado === "no") {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        cookieStatus.textContent = "❌ Cookies rechazadas (acceptedCookies = no)";
+        cookieStatus.className = "cookie-status error";
+    } else {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        cookieStatus.textContent = "⏳ Aún no has elegido una preferencia de cookies.";
+        cookieStatus.className = "cookie-status warning";
+    }
+}
+
+// Referencia el nodo "chkAnalytics" en chkAnalytics para leer entradas o reflejar cambios en pantalla.
+const chkAnalytics = document.getElementById("chkAnalytics");
+// Referencia el nodo "chkPrefs" en chkPrefs para leer entradas o reflejar cambios en pantalla.
+const chkPrefs = document.getElementById("chkPrefs");
+
+// Al pulsar "Sí, aceptar", guardamos las cookies (consentimiento + categorías) por 30 días
+btnAccept.addEventListener("click", () =&gt; {
+    crearCookie("acceptedCookies=si", 30);
+    crearCookie(`cookieAnalytics=${chkAnalytics &amp;&amp; chkAnalytics.checked ? "1" : "0"}`, 30);
+    crearCookie(`cookiePrefs=${chkPrefs &amp;&amp; chkPrefs.checked ? "1" : "0"}`, 30);
+    cerrarModal();
+    actualizarEstadoUI();
+});
+
+// Al pulsar "No, rechazar", guardamos "no" y desactivamos categorías opcionales
+btnDeny.addEventListener("click", () =&gt; {
+    crearCookie("acceptedCookies=no", 30);
+    crearCookie("cookieAnalytics=0", 30);
+    crearCookie("cookiePrefs=0", 30);
+    cerrarModal();
+    actualizarEstadoUI();
+});
+
+// Permite al usuario volver a abrir el modal manualmente cuando lo desee
+btnReopenModal.addEventListener("click", () =&gt; {
+    abrirModal();
+});
+
+// Elimina la cookie asignando expiración en el pasado/0 y vuelve a abrir el modal
+btnClearCookie.addEventListener("click", () =&gt; {
+    for (const clave of ["acceptedCookies", "cookieAnalytics", "cookiePrefs"]) crearCookie(clave + "=", -1);
+    actualizarEstadoUI();
+    abrirModal();
+});
+
+// Inicializamos la vista al cargar el documento
+actualizarEstadoUI();
+
+// Si el usuario aún no ha aceptado las cookies, mostramos el modal automáticamente tras 200 ms
+if (!["si", "no"].includes(obtenerCookie("acceptedCookies"))) {
+    setTimeout(abrirModal, 200);
+}</code></pre>
         </details>
     </section>
     </main>

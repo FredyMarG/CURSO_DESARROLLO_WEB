@@ -40,7 +40,7 @@ const redoStack = []; // Pila de capturas para rehacer cambios (Redo)
 
 // Guarda una captura del estado actual del lienzo en la pila de historial
 const guardarEstado = () => { // Declara función de guardado en historial
-    history.push(ctx.getImageData(0, 0, canvas.width, canvas.height)); // Almacena píxeles actuales
+    history.push({ pixeles: ctx.getImageData(0, 0, canvas.width, canvas.height), fondo: canvasBg }); // Almacena píxeles actuales
     if (history.length > 25) history.shift(); // Limita la pila a 25 estados para cuidar memoria
     redoStack.length = 0; // Limpia la pila de rehacer al realizar un nuevo trazo
 };
@@ -48,7 +48,10 @@ const guardarEstado = () => { // Declara función de guardado en historial
 // Define el helper inicializarLienzo manteniendo el léxico del ámbito contenedor.
 const inicializarLienzo = () => { // Declara función de inicialización
     ctx.fillStyle = canvasBg; // Selecciona color de fondo oscuro
-    ctx.fillRect(0, 0, canvas.width, canvas.height); // Rellena todo el rectángulo del lienzo
+    ctx.save(); // El relleno debe ser opaco, independientemente del pincel.
+    ctx.globalAlpha = 1;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore(); // Rellena todo el rectángulo del lienzo
     guardarEstado(); // Registra el lienzo vacío como primer estado en historial
 };
 
@@ -127,7 +130,9 @@ btnEraser.addEventListener("click", () => { // Escucha clic en botón Borrador
 const deshacer = () => { // Declara función Undo
     if (history.length <= 1) return; // Mantiene al menos el estado inicial vacío
     redoStack.push(history.pop()); // Mueve la captura actual a la pila Redo
-    ctx.putImageData(history[history.length - 1], 0, 0); // Restaura la captura anterior en el lienzo
+    const anterior = history[history.length - 1];
+    canvasBg = anterior.fondo; // Restaura también el fondo utilizado por el borrador.
+    ctx.putImageData(anterior.pixeles, 0, 0); // Restaura la captura anterior en el lienzo
 };
 
 // Función para rehacer el último trazo deshecho
@@ -135,7 +140,8 @@ const rehacer = () => { // Declara función Redo
     if (redoStack.length === 0) return; // No hace nada si no hay pasos para rehacer
     const siguiente = redoStack.pop(); // Recupera la captura siguiente
     history.push(siguiente); // La devuelve al historial activo
-    ctx.putImageData(siguiente, 0, 0); // Pinta el estado recuperado en el lienzo
+    canvasBg = siguiente.fondo;
+    ctx.putImageData(siguiente.pixeles, 0, 0); // Pinta el estado recuperado en el lienzo
 };
 
 // Vincula botones Deshacer/Rehacer y atajos Ctrl+Z / Ctrl+Y
@@ -170,7 +176,10 @@ swatchesEl?.addEventListener("click", (e) => {
 btnFill?.addEventListener("click", () => {
     canvasBg = colorInput.value; // Actualiza el color de fondo vigente para el borrador
     ctx.fillStyle = canvasBg; // Selecciona el nuevo color de fondo
-    ctx.fillRect(0, 0, canvas.width, canvas.height); // Rellena todo el lienzo
+    ctx.save(); // El relleno debe ser opaco, independientemente del pincel.
+    ctx.globalAlpha = 1;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore(); // Rellena todo el lienzo
     guardarEstado(); // Guarda estado en el historial
 });
 
@@ -178,7 +187,10 @@ btnFill?.addEventListener("click", () => {
 btnClear.addEventListener("click", () => { // Escucha clic en botón Limpiar
     canvasBg = "#0b0904"; // Restaura color base oscuro
     ctx.fillStyle = canvasBg; // Color base oscuro
-    ctx.fillRect(0, 0, canvas.width, canvas.height); // Limpia toda el área
+    ctx.save(); // El relleno debe ser opaco, independientemente del pincel.
+    ctx.globalAlpha = 1;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore(); // Limpia toda el área
     guardarEstado(); // Guarda el estado limpio en el historial
 });
 

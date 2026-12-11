@@ -55,16 +55,24 @@
                 <details><summary>Pista 1 · Orientación conceptual</summary><p>Un Worker no tiene acceso directo al DOM; toda comunicación ocurre por mensajes (<code>postMessage</code>) serializados.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Nunca insertes entradas del usuario con <code>innerHTML</code>; usa <code>textContent</code> para neutralizar scripts.</p></details>
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Valida el rango de <code>N</code> antes de procesar. 2) Calcula la suma en función pura o Worker. 3) Escribe el resultado y la etiqueta con <code>textContent</code>.</p></details>
-                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                <p>Para <code>N = 50</code>, la suma de primos es <code>328</code> y <code>&lt;img src=x onerror=alert(1)&gt;</code> aparece como texto plano inofensivo.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
-            <pre><code>(function () {
+                <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Un Worker creado desde un Blob calcula la suma fuera del hilo principal; si no está disponible o falla, se utiliza el cálculo síncrono acotado. textContent muestra cualquier etiqueta como texto.</p>
+            <h3>Casos de prueba</h3><p>N=10: suma 17; N=50: 328; N=100: 1060; N=9, 5001 o decimal: error; introducir una etiqueta HTML: texto literal; bloquear Worker: mismo resultado por respaldo.</p>
+            <p><strong>Alternativa válida:</strong> Extraer el algoritmo a un archivo worker.js separado cuando se ejecuta desde un servidor HTTP.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * Ejecuta cálculo numérico con respaldo seguro y renderiza texto sin riesgo XSS.
+ */
+(function () {
     const inputN = document.getElementById("ex31c-n");
     const inputTag = document.getElementById("ex31c-tag");
     const btn = document.getElementById("ex31c-run");
     const salida = document.getElementById("ex31c-out");
     if (!btn || !salida) return;
     if (inputTag) inputTag.value = "&lt;img src=x onerror=alert(1)&gt;";
+
     function sumarPrimos(limite) {
         let suma = 0;
         for (let n = 2; n &lt;= limite; n++) {
@@ -76,15 +84,39 @@
         }
         return suma;
     }
-    btn.addEventListener("click", () =&gt; {
+
+    btn.addEventListener("click", async () =&gt; {
         const limite = Number(inputN.value);
         if (!Number.isInteger(limite) || limite &lt; 10 || limite &gt; 5000) {
             salida.textContent = "Error: N debe ser un entero entre 10 y 5000.";
             return;
         }
         const etiqueta = String(inputTag.value || "").trim() || "Sin etiqueta";
-        // textContent garantiza que cualquier etiqueta HTML se muestre literal sin ejecutarse.</code></pre>
-            </details>
+        // textContent garantiza que cualquier etiqueta HTML se muestre literal sin ejecutarse.
+        btn.disabled = true; // Impide cálculos simultáneos.
+        let total;
+        let worker;
+        let url;
+        try {
+            const fuente = sumarPrimos.toString() + "\nself.onmessage = e =&gt; self.postMessage(sumarPrimos(e.data));";
+            url = URL.createObjectURL(new Blob([fuente], { type: "text/javascript" }));
+            worker = new Worker(url);
+            total = await new Promise((resolve, reject) =&gt; {
+                worker.onmessage = e =&gt; resolve(e.data);
+                worker.onerror = e =&gt; { e.preventDefault(); reject(new Error("Worker no disponible")); };
+                worker.postMessage(limite);
+            });
+        } catch (_) {
+            total = sumarPrimos(limite); // Respaldo acotado al rango validado.
+        } finally {
+            if (worker) worker.terminate();
+            if (url) URL.revokeObjectURL(url);
+            btn.disabled = false;
+        }
+        salida.textContent = `Primos &lt;= ${limite}: suma = ${total} | Etiqueta segura: ${etiqueta}`;
+    });
+})();</code></pre>
+        </details>
             </section>
     </main>
 </body>

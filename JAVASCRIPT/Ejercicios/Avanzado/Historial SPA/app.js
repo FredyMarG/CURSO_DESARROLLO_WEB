@@ -7,6 +7,7 @@
     if (!salida || !botones.length) return;
 
     function mostrarVista(vista) {
+        if (!botones.some(btn => btn.dataset.ex31bView === vista)) vista = "inicial"; // Valida vistas conocidas.
         salida.textContent = `Vista activa: ${vista} | Query actual: ${window.location.search || "(ninguno)"}`;
     }
 
@@ -16,11 +17,12 @@
             const url = new URL(window.location.href);
             url.searchParams.set("vista", vista);
             // Usa ?vista= para no romper rutas relativas ni recargar en file:///HTTP.
-            window.history.pushState({ vista }, "", url.pathname + url.search);
+            window.history.pushState({ vista }, "", url.pathname + url.search + url.hash);
             mostrarVista(vista);
         });
     });
 
+    mostrarVista(new URLSearchParams(window.location.search).get("vista") || "inicial");
     window.addEventListener("popstate", (ev) => {
         const params = new URLSearchParams(window.location.search);
         const vista = ev.state?.vista || params.get("vista") || "inicial";

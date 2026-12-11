@@ -49,33 +49,45 @@
                 <details><summary>Pista 1 · Orientación conceptual</summary><p>Evita cambiar el directorio de la ruta con <code>pushState</code> si usas enlaces o scripts relativos; actualiza <code>searchParams</code>.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Combina <code>new URL(window.location.href)</code>, <code>history.pushState()</code> y el evento <code>window.onpopstate</code>.</p></details>
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Construye la URL con <code>?vista=nombre</code>. 2) Guarda <code>{ vista }</code> en <code>pushState</code>. 3) Escucha <code>popstate</code> para restaurar al ir atrás.</p></details>
-                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                <p><code>pushState</code> añade una entrada al historial sin recargar el documento; <code>popstate</code> dispara cuando el usuario navega atrás/adelante.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes encapsular la lógica en módulos o clases con manejo explícito de errores y limpieza de recursos.</p>
-            <pre><code>(function () {
+                <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>pushState añade una entrada sin recarga; popstate restaura la vista desde el historial o la URL. La carga inicial también interpreta el parámetro de consulta.</p>
+            <h3>Casos de prueba</h3><p>Elegir resumen: vista activa resumen y ?vista=resumen; seleccionar otra vista y volver atrás: restaura resumen; recargar: conserva la vista; URL con vista inexistente: muestra inicial.</p>
+            <p><strong>Alternativa válida:</strong> Usar replaceState para cambios que no deban añadir una entrada al historial, como normalizar el estado inicial.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * Simula navegación SPA conservando la ruta del archivo y actualizando ?vista=.
+ */
+(function () {
     const salida = document.getElementById("ex31b-out");
     const botones = [...document.querySelectorAll("[data-ex31b-view]")];
     if (!salida || !botones.length) return;
+
     function mostrarVista(vista) {
+        if (!botones.some(btn =&gt; btn.dataset.ex31bView === vista)) vista = "inicial"; // Valida vistas conocidas.
         salida.textContent = `Vista activa: ${vista} | Query actual: ${window.location.search || "(ninguno)"}`;
     }
+
     botones.forEach((btn) =&gt; {
         btn.addEventListener("click", () =&gt; {
             const vista = btn.dataset.ex31bView;
             const url = new URL(window.location.href);
             url.searchParams.set("vista", vista);
             // Usa ?vista= para no romper rutas relativas ni recargar en file:///HTTP.
-            window.history.pushState({ vista }, "", url.pathname + url.search);
+            window.history.pushState({ vista }, "", url.pathname + url.search + url.hash);
             mostrarVista(vista);
         });
     });
+
+    mostrarVista(new URLSearchParams(window.location.search).get("vista") || "inicial");
     window.addEventListener("popstate", (ev) =&gt; {
         const params = new URLSearchParams(window.location.search);
         const vista = ev.state?.vista || params.get("vista") || "inicial";
         mostrarVista(vista);
     });
 })();</code></pre>
-            </details>
+        </details>
             </section>
     </main>
 </body>
