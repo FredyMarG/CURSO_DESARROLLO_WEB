@@ -256,6 +256,7 @@ function setAcademyNavigationSymbol(link, root, technology) {
         'Apuntes': 'ui-book.svg',
         'Ejercicios': 'ui-clipboard.svg',
         'Proyectos': 'ui-folder.svg',
+        'Todos los proyectos': 'ui-folder.svg',
         'Abrir práctica': 'ui-folder.svg',
         'Abrir proyecto': 'ui-folder.svg',
         'HTML puro': 'ui-folder.svg',
@@ -1871,7 +1872,15 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const home = registry.resources.find(item => item.courseId === id && item.tag === 'Índice'); // Localiza el portal real.
         const header = node('header', 'course-surface'); // Crea la portada común.
         const bar = node('div', 'academy-topbar'); // Agrupa distintivo y navegación.
-        bar.appendChild(node('span', 'academy-badge', exhibition.exhibition.badge)); // Presenta el distintivo del curso.
+        const topBadge = node('span', 'academy-badge', exhibition.exhibition.badge); // Presenta el distintivo del curso.
+        if (iconName) { // Conserva el icono tecnológico en la insignia superior del portafolio.
+            const badgeIcon = node('img', 'academy-card-icon');
+            badgeIcon.src = new URL('RESOURCES%20COURSE/assets/icons/' + iconName, base).href;
+            badgeIcon.alt = '';
+            badgeIcon.width = badgeIcon.height = 16;
+            topBadge.prepend(badgeIcon, ' ');
+        }
+        bar.appendChild(topBadge);
         const nav = node('nav', 'academy-pill-nav'); // Crea una región de navegación.
         nav.setAttribute('aria-label', 'Recursos del curso'); // Proporciona un nombre accesible.
         nav.appendChild(link('index.html', '🏠 Portal principal')); // Regresa al portal general.
@@ -1903,9 +1912,20 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         title.append(node('span', 'count', String(projects.length)), ')'); // Calcula el total real.
         const related = node('nav', 'academy-pill-nav'); // Agrupa exhibidores.
         related.setAttribute('aria-label', 'Exhibidores relacionados'); // Identifica la navegación.
-        related.appendChild(link('index.html?filter=proyectos', 'Todos los proyectos')); // Abre el portafolio general.
+        const allProjectsLink = link('index.html?filter=proyectos', 'Todos los proyectos');
+        setAcademyNavigationSymbol(allProjectsLink, base, id); // Añade icono de carpeta al portafolio general.
+        related.appendChild(allProjectsLink);
         for (const other of registry.resources.filter(item => item.kind === 'exhibition' && item.courseId !== id)) { // Incluye los demás cursos activos.
-            related.appendChild(link(other.href, other.title)); // Conserva la ruta compatible.
+            const otherLink = link(other.href, other.title);
+            const otherIcon = academyCourseIconFiles[other.courseId];
+            if (otherIcon) { // Muestra el icono de cada tecnología en los accesos entre exhibiciones.
+                const img = node('img', 'academy-card-icon');
+                img.src = new URL('RESOURCES%20COURSE/assets/icons/' + otherIcon, base).href;
+                img.alt = '';
+                img.width = img.height = 16;
+                otherLink.prepend(img, ' ');
+            }
+            related.appendChild(otherLink); // Conserva la ruta compatible.
         }
         top.append(title, related); // Completa el encabezado.
         const list = node('ol', 'course-module-grid'); // Reutiliza la cuadrícula aprobada.

@@ -17345,6 +17345,9 @@ html:root:root body [data-project-demo="appointment-scheduler"] .err {
     margin-top: 8px; /* Aplica separación exterior (margin-top: 8px) en el cuerpo base de la vista (html:root:root body [data-project-demo="appointment-scheduler"] .err) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
 } /* Comportamiento visual propio de Appointment Scheduler. */
 html:root:root body [data-project-demo="calculator-pro"] .display {
+    box-sizing: border-box; /* Incluye relleno y borde dentro del 100 % para evitar que sobresalga de la tarjeta. */
+    max-width: 100%; /* Limita la pantalla al ancho disponible del panel. */
+    overflow-x: auto; /* Permite desplazar cifras largas sin desbordar el borde derecho. */
     width: 100%; /* Asigna width: 100% en el cuerpo base de la vista (html:root:root body [data-project-demo="calculator-pro"] .display) como porcentaje relativo al ancho de su bloque contenedor. */
     padding:14px;
     border-radius: 10px; /* Suaviza las cuatro esquinas de la caja con radio 10px en píxeles CSS fijos según la escala visual del sistema de diseño. */
