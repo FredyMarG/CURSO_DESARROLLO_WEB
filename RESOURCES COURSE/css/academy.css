@@ -31700,3 +31700,39 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-js-demo [hidden
         transform: none; /* Conserva la geometría hasta retirar el nodo. */
     }
 }
+
+
+/* Estados declarativos de los modales educativos de almacenamiento. */
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="local-storage"] .modal-overlay[data-modal-state="open"] {
+    animation: academy-js-local-storage-aparecer .4s ease forwards; /* Recupera la entrada suave al reabrir. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="local-storage"] .modal-overlay[data-modal-state="closing"] {
+    animation: academy-js-local-storage-desaparecer .5s ease forwards; /* Conserva la salida original. */
+    pointer-events: none; /* Evita nuevas acciones mientras se cierra. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"] .bg-modal[data-modal-state="open"] {
+    z-index: 9999; /* Sitúa el consentimiento por encima del escenario. */
+    opacity: 1; /* Activa la transición de entrada existente. */
+    visibility: visible; /* Expone el diálogo cuando está abierto. */
+    pointer-events: auto; /* Permite operar sus controles. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"] .bg-modal[data-modal-state="closing"] {
+    z-index: 9999; /* Mantiene la capa durante el desvanecimiento. */
+    opacity: 0; /* Activa la transición de salida existente. */
+    pointer-events: none; /* Impide clics durante la salida. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"] .bg-modal[data-modal-state="closed"] {
+    z-index: -1; /* Devuelve el diálogo detrás del contenido. */
+    opacity: 0; /* Mantiene oculto el consentimiento. */
+    visibility: hidden; /* Retira los controles ocultos de la navegación. */
+    pointer-events: none; /* No intercepta interacciones con la página. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="local-storage"] .modal-overlay {
+        animation: none !important; /* Respeta la preferencia de movimiento reducido. */
+        opacity: 1; /* La entrada no depende de una animación desactivada. */
+    }
+    html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"] .bg-modal {
+        transition: none; /* El cambio de opacidad es inmediato. */
+    }
+}
