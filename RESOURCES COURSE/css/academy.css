@@ -31239,6 +31239,73 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container + button {
     margin-top: 8px; /* Separa el botón Confirmar respecto a la última fila de selección. */
 }
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol :is(.label, .fila) {
+    display: grid; /* Alinea materia, asistencias, promedio, trabajos y estado en columnas uniformes. */
+    grid-template-columns: minmax(80px, 1.1fr) repeat(3, minmax(56px, 0.85fr)) minmax(100px, 1.2fr); /* Reparte las 5 columnas dentro de la tarjeta sin desbordar. */
+    gap: 10px; /* Separa celdas e inputs con aire uniforme. */
+    align-items: center; /* Centra verticalmente nombres, inputs numéricos y estado. */
+    padding: 12px; /* Reserva espacio interior alrededor de cada fila de materia. */
+    margin-block: 8px; /* Separa cada fila respecto a las adyacentes. */
+    border: 1px solid var(--tech-accent-border); /* Enmarca cada fila con borde fino de 1 px. */
+    border-radius: 10px; /* Homologa las esquinas con los inputs y tarjetas. */
+    background: rgba(11, 17, 32, 0.72); /* Superficie oscura uniforme para la fila. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .label {
+    background: var(--tech-accent-soft); /* Destaca el encabezado de columnas con el acento suave del curso. */
+    color: var(--tech-accent-2); /* Tono luminoso legible para los nombres de columna. */
+    font-weight: 700; /* Refuerza la jerarquía visual del encabezado. */
+    font-size: 0.85rem; /* Permite alojar etiquetas de columna sin saltos excesivos. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .fila.aprobado {
+    border-left: 4px solid #34d399; /* Indicador lateral verde para materias aprobadas. */
+    color: #86efac; /* Texto verde legible para el estado aprobado. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .fila.reprobado {
+    border-left: 4px solid #fb7185; /* Indicador lateral rojo para materias reprobadas. */
+    color: #fda4af; /* Texto rojo legible para el estado reprobado. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol :is(.week, .dia) {
+    padding: 14px 16px; /* Reserva espacio interior uniforme en semanas y bloques de tareas. */
+    margin-block: 10px; /* Separa bloques diarios y semanales verticalmente. */
+    border: 1px solid var(--tech-accent-border); /* Traza borde uniforme de 1 px. */
+    border-radius: 12px; /* Suaviza las esquinas de cada tarjeta diaria. */
+    background: rgba(11, 17, 32, 0.72); /* Fondo oscuro de alto contraste. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .dia.green {
+    border-left: 4px solid #34d399; /* Marca visual para bloques completados o dentro de meta. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .dia.orange {
+    border-left: 4px solid #fb923c; /* Marca visual para bloques intermedios o advertencia. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .dia.red {
+    border-left: 4px solid #fb7185; /* Marca visual para bloques críticos o fuera de rango. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .flex-container {
+    display: grid; /* Distribuye tarjetas de selección como llaves en cuadrícula adaptable. */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Ajusta columnas automáticamente según ancho disponible. */
+    gap: 12px; /* Separa cada tarjeta uniformemente sin solapamientos. */
+    margin-block: 14px; /* Separa la cuadrícula del resto del contenido. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .flex-item {
+    padding: 12px; /* Reserva margen interior alrededor de imagen y ficha de llave. */
+    border: 1px solid var(--tech-accent-border); /* Borde uniforme de 1 px en cada tarjeta de opción. */
+    border-radius: 12px; /* Esquinas redondeadas consistentes con el sistema global. */
+    background: rgba(11, 17, 32, 0.72); /* Fondo oscuro para resaltar la ilustración SVG. */
+    text-align: center; /* Centra etiqueta, precio e imagen dentro de la tarjeta. */
+    cursor: pointer; /* Indica selección interactiva. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .flex-item[aria-pressed="true"] {
+    border-color: var(--tech-accent); /* Resalta la llave seleccionada con el color del curso. */
+    box-shadow: 0 0 0 2px var(--tech-accent); /* Añade anillo exterior visible para la opción elegida. */
+}
+@media (max-width: 900px) {
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .label {
+        display: none; /* Oculta encabezados de columna al apilar en pantallas estrechas. */
+    }
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .sol .fila {
+        grid-template-columns: 1fr; /* Apila los campos en una sola columna sin desbordar. */
+    }
+}
 /* Barra compartida de filtro por nivel y tema en índices de Ejercicios, Laboratorios y Proyectos. */
 .academy-filter-bar {
     display: flex; /* Organiza buscador, botones de nivel y contador en flujo adaptable. */
