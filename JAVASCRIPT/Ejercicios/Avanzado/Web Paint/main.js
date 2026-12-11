@@ -115,6 +115,7 @@ btnBrush.addEventListener("click", () => { // Escucha clic en botón Pincel
     eraserMode = false; // Desactiva borrador
     btnBrush.classList.add("active"); // Marca Pincel como activo
     btnEraser.classList.remove("active"); // Quita estado activo a Borrador
+    if (modeLabel) modeLabel.classList.remove("academy-feedback-success", "academy-feedback-error"); // Retira el resultado anterior al cambiar herramienta.
     if (modeLabel) modeLabel.textContent = "Modo: Pincel · Ctrl+Z para deshacer"; // Actualiza etiqueta
 });
 
@@ -123,6 +124,7 @@ btnEraser.addEventListener("click", () => { // Escucha clic en botón Borrador
     eraserMode = true; // Activa borrador
     btnEraser.classList.add("active"); // Marca Borrador como activo
     btnBrush.classList.remove("active"); // Quita estado activo a Pincel
+    if (modeLabel) modeLabel.classList.remove("academy-feedback-success", "academy-feedback-error"); // Retira el resultado anterior al cambiar herramienta.
     if (modeLabel) modeLabel.textContent = "Modo: Borrador · Ctrl+Z para deshacer"; // Actualiza etiqueta
 });
 
@@ -235,10 +237,18 @@ if (btnSaveDraft) {
             // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(DRAFT_KEY, canvas.toDataURL("image/png"));
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            if (modeLabel) modeLabel.textContent = "✅ Borrador guardado en localStorage";
+            if (modeLabel) { // Comunica la persistencia efectiva del dibujo.
+                modeLabel.textContent = "✅ Borrador guardado en localStorage";
+                modeLabel.classList.remove("academy-feedback-error"); // Retira el error anterior.
+                modeLabel.classList.add("academy-feedback-success"); // Resalta la confirmación.
+            }
         } catch {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            if (modeLabel) modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
+            if (modeLabel) { // Comunica el fallo de almacenamiento.
+                modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
+                modeLabel.classList.remove("academy-feedback-success"); // Retira el éxito anterior.
+                modeLabel.classList.add("academy-feedback-error"); // Distingue el error.
+            }
         }
     });
 }
