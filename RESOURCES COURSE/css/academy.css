@@ -32199,3 +32199,190 @@ html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-grid { di
 html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-link { color:var(--portfolio-accent); /* Enlace contrastado. */ font-weight:700; /* Destaca acción. */ }
 html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-footer { background:#fff; /* Superficie de cierre. */ border-top:1px solid #cbd5e1; /* Separa pie de página. */ }
 html:root:root body[data-tech="css"] .academy-css-portfolio :focus-visible { outline:3px solid var(--portfolio-accent); /* Foco perceptible. */ outline-offset:3px; /* Separa contorno. */ }
+
+/* Cabecera compacta universal: recursos separados de la progresión, sin estilos locales. */
+html:root:root body .academy-practice-compact-header {
+    display: grid; /* Ordena navegación, contexto, título y descripción. */
+    grid-template-columns: minmax(0, 1fr) auto; /* El título dispone del espacio restante sin empujar las flechas. */
+    align-items: center; /* Alinea las flechas con el encabezado. */
+    gap: .65rem 1rem; /* Reduce la separación vertical sin comprimir los controles. */
+    overflow: visible; /* Evita recortar el desplegable y los contornos de foco. */
+    min-width: 0; /* Permite el reflujo con títulos largos. */
+}
+html:root:root body .academy-practice-compact-header:has(.academy-practice-resources[open]) {
+    position: relative; /* Crea un contexto de apilamiento para los recursos abiertos. */
+    z-index: 8; /* Mantiene el desplegable sobre el contenido de la actividad. */
+}
+html:root:root body nav.academy-practice-compact {
+    display: flex; /* Mantiene visibles únicamente los accesos principales. */
+    flex-wrap: wrap; /* Permite reflujo sin desplazamiento horizontal. */
+    align-items: center; /* Alinea controles con distinta longitud. */
+    justify-content: flex-start; /* Ancla los portales al comienzo. */
+    gap: .5rem; /* Separa zonas táctiles. */
+    grid-column: 1 / -1; /* Ocupa el ancho completo de la cabecera. */
+    grid-row: 1; /* Coloca los recursos antes del título. */
+    justify-self: stretch; /* Evita una barra encogida. */
+    min-width: 0; /* Permite que los elementos se adapten al ancho. */
+    margin: 0; /* Elimina separaciones duplicadas. */
+    padding: 0 0 .65rem; /* Separa navegación y contenido. */
+    border: 0; /* Evita bordes heredados de barras anteriores. */
+    border-bottom: 1px solid var(--academy-edge, #475569); /* Delimita la navegación general discretamente. */
+}
+html:root:root body nav.academy-practice-compact .academy-practice-home {
+    width: 44px; /* Mantiene una zona táctil suficiente para el icono. */
+    padding-inline: 0; /* Centra el pictograma sin relleno innecesario. */
+}
+html:root:root body .academy-practice-home .academy-practice-nav-label,
+html:root:root body .academy-practice-pager .academy-practice-nav-label {
+    position: absolute; /* Conserva el texto accesible sin ocupar espacio visual. */
+    width: 1px; /* Reduce el cuadro visual al mínimo. */
+    height: 1px; /* Reduce el cuadro visual al mínimo. */
+    overflow: hidden; /* Oculta el excedente del texto. */
+    clip-path: inset(50%); /* Oculta la etiqueta visual, no su nombre accesible. */
+    white-space: nowrap; /* Evita líneas innecesarias en el texto oculto. */
+}
+html:root:root body .academy-practice-resources {
+    position: relative; /* Ancla la lista al control de recursos. */
+    margin: 0 0 0 auto; /* Sitúa el desplegable al extremo derecho. */
+    padding: 0; /* Evita el relleno de tarjetas details heredadas. */
+    border: 0; /* Deja la delimitación al control de apertura. */
+    background: transparent; /* Conserva la superficie de la cabecera. */
+    min-width: 0; /* Admite anchos reducidos. */
+}
+html:root:root body .academy-practice-resources-toggle {
+    display: flex; /* Alinea nombre y estado del desplegable. */
+    align-items: center; /* Centra verticalmente el contenido. */
+    gap: .5rem; /* Separa texto y marcador. */
+    min-height: 44px; /* Mantiene una zona de activación táctil. */
+    padding: .45rem .75rem; /* Equilibra el espacio interior. */
+    box-sizing: border-box; /* Incluye bordes en la medida. */
+    border: 1px solid var(--academy-edge, #475569); /* Respeta el borde compartido. */
+    border-radius: 12px; /* Homologa la forma del control. */
+    color: inherit; /* Conserva el contraste del tema activo. */
+    background: transparent; /* Reduce el peso visual de la barra. */
+    cursor: pointer; /* Comunica que el control es interactivo. */
+    list-style: none; /* Sustituye el marcador nativo por uno coherente. */
+}
+html:root:root body .academy-practice-resources-toggle::-webkit-details-marker {
+    display: none; /* Evita duplicar el indicador en navegadores WebKit. */
+}
+html:root:root body .academy-practice-resources-toggle::after {
+    content: ''; /* Crea un indicador decorativo sin texto redundante. */
+    width: .45rem; /* Define el ancho del chevrón. */
+    height: .45rem; /* Define la altura del chevrón. */
+    border-right: 2px solid currentColor; /* Dibuja un lado del indicador. */
+    border-bottom: 2px solid currentColor; /* Dibuja el segundo lado. */
+    transform: rotate(45deg); /* Indica que el menú se despliega hacia abajo. */
+}
+html:root:root body .academy-practice-resources[open] .academy-practice-resources-toggle::after {
+    transform: rotate(225deg); /* Indica que el menú puede cerrarse. */
+}
+html:root:root body .academy-practice-resources-toggle:focus-visible {
+    outline: 2px solid var(--academy-light, #fdba74); /* Conserva el foco perceptible. */
+    outline-offset: 3px; /* Separa el indicador del borde. */
+}
+html:root:root body .academy-practice-resource-list {
+    position: absolute; /* Despliega los recursos sin mover el contenido. */
+    inset-block-start: calc(100% + .5rem); /* Separa el panel del botón. */
+    inset-inline-end: 0; /* Alinea el panel al extremo derecho. */
+    z-index: 20; /* Mantiene la lista encima del título. */
+    width: min(17rem, calc(100vw - 3rem)); /* Evita desbordar en teléfonos y zoom. */
+    box-sizing: border-box; /* Cuenta borde y relleno dentro del ancho. */
+    display: grid; /* Distribuye cada recurso en su propia fila. */
+    gap: .35rem; /* Mantiene separación entre destinos. */
+    padding: .5rem; /* Añade margen interior al panel. */
+    background: #18202d; /* Superficie opaca de alto contraste con los enlaces comunes. */
+    border: 1px solid var(--academy-edge, #475569); /* Delimita el desplegable. */
+    border-radius: 12px; /* Conserva la geometría de la academia. */
+    box-shadow: 0 8px 24px #0006; /* Separa visualmente la lista del contenido. */
+}
+html:root:root body .academy-practice-resources:not([open]) .academy-practice-resource-list {
+    display: none; /* Excluye los destinos cerrados del orden de foco. */
+}
+html:root:root body .academy-practice-resource-list a {
+    justify-content: flex-start; /* Alinea los iconos y los nombres de los recursos. */
+    min-width: 0; /* Permite partir nombres largos sin desbordamiento. */
+    white-space: normal; /* Admite texto ampliado y zoom. */
+}
+html:root:root body .academy-practice-compact-header > :is(.academy-exercise-badge,.git-exercise-badge,.hc-exercise-badge) {
+    grid-column: 1 / -1; /* Reserva una línea completa para el contexto. */
+    grid-row: 2; /* Sitúa el nivel después de los recursos. */
+    justify-self: start; /* Mantiene la etiqueta junto al inicio del título. */
+    max-width: 100%; /* Evita exceder el ancho del encabezado. */
+    white-space: normal; /* Permite reflujo cuando se amplía el texto. */
+    margin: 0; /* Elimina separación redundante. */
+}
+html:root:root body .academy-practice-compact-header > h1 {
+    grid-column: 1; /* Comparte la fila con la navegación progresiva. */
+    grid-row: 3; /* Sitúa el título después del contexto. */
+    min-width: 0; /* Permite títulos largos. */
+    overflow-wrap: anywhere; /* Evita desbordamiento de términos sin espacios. */
+    margin: 0; /* Alinea el título con los controles. */
+}
+html:root:root body .academy-practice-pager {
+    display: flex; /* Agrupa anterior y siguiente sin invadir el título. */
+    align-items: center; /* Centra ambos botones. */
+    justify-content: flex-end; /* Alinea los destinos al extremo derecho. */
+    gap: .5rem; /* Mantiene separación entre flechas. */
+    grid-column: 2; /* Reserva la segunda columna para las acciones. */
+    grid-row: 3; /* Comparte fila con el título en escritorio. */
+    margin: 0; /* Evita espacios de navegación heredados. */
+    padding: 0; /* Elimina relleno de barras anteriores. */
+    border: 0; /* No crea otra tarjeta. */
+}
+html:root:root body .academy-practice-compact a,
+html:root:root body .academy-practice-pager a {
+    min-height: 44px; /* Amplía la superficie de interacción. */
+    box-sizing: border-box; /* Mantiene las dimensiones reales del botón. */
+}
+html:root:root body .academy-practice-pager a {
+    width: 44px; /* Define botones de flecha compactos en escritorio. */
+    padding-inline: 0; /* Centra los pictogramas. */
+}
+html:root:root body .academy-practice-compact-header > p {
+    grid-column: 1 / -1; /* La descripción aprovecha todo el ancho. */
+    min-width: 0; /* Permite reflujo sin desbordar. */
+    margin: 0; /* Mantiene una cabecera compacta. */
+}
+html:root:root body .academy-practice-compact-header > .academy-project-actions {
+    grid-column: 1 / -1; /* Preserva las acciones particulares de los proyectos. */
+}
+html:root:root body .academy-practice-pager-fallback {
+    margin-block: .65rem; /* Separa la progresión en interfaces históricas. */
+}
+@media (max-width: 760px) {
+    html:root:root body .academy-practice-compact-header {
+        grid-template-columns: minmax(0, 1fr); /* Apila la cabecera en anchos reducidos. */
+    }
+    html:root:root body .academy-practice-compact-header > h1 {
+        grid-column: 1 / -1; /* Devuelve todo el ancho al título. */
+    }
+    html:root:root body .academy-practice-compact-header > .academy-practice-pager {
+        grid-column: 1 / -1; /* Permite distribuir las dos acciones en una fila. */
+        grid-row: auto; /* El flujo coloca las flechas después del título. */
+    }
+    html:root:root body .academy-practice-pager {
+        justify-content: space-between; /* Separa anterior y siguiente. */
+        flex-wrap: wrap; /* Permite que el texto ampliado se adapte. */
+    }
+    html:root:root body .academy-practice-pager a {
+        width: auto; /* Recupera la etiqueta textual en pantallas pequeñas. */
+        padding-inline: .65rem; /* Reserva espacio para icono y nombre. */
+    }
+    html:root:root body .academy-practice-pager .academy-practice-nav-label {
+        position: static; /* Devuelve la etiqueta al flujo del botón. */
+        width: auto; /* Ajusta el ancho al texto. */
+        height: auto; /* Ajusta la altura al texto. */
+        overflow: visible; /* Muestra el nombre completo. */
+        clip-path: none; /* Elimina el recorte visual de escritorio. */
+        white-space: normal; /* Admite texto ampliado. */
+    }
+}
+
+/* Pictograma del título y adaptación de las descripciones en la cabecera compacta. */
+html:root:root body .academy-practice-compact-header > h1 > svg.academy-card-icon {
+    width: .85em; /* Escala el pictograma junto al texto del título. */
+    height: .85em; /* Conserva la relación de aspecto cuadrada. */
+    vertical-align: -.08em; /* Alinea el icono con la línea tipográfica. */
+    color: var(--academy-accent, #f97316); /* Conserva la identidad cromática del curso. */
+}

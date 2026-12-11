@@ -627,6 +627,20 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           const hud = doc.querySelector('.academy-hud');
           const menu = doc.querySelector('[data-academy-practice-nav]');
           const upperLinks = [...menu.querySelectorAll('a')];
+          const resources = menu.querySelector('.academy-practice-resources');
+          check('CSS: recursos compactos cerrados ' + item.label,
+            !!resources && !resources.open && resources.querySelectorAll('a').length === 5 &&
+            !!menu.querySelector('.academy-practice-home[aria-label="Portal principal"]'));
+          const pager = doc.querySelector('.academy-practice-pager');
+          check('CSS: progresión superior separada ' + item.label,
+            !!pager && [...pager.querySelectorAll('a')].every(link => hasNavIcon(link) && !!link.getAttribute('aria-label')));
+          if (index === 0) {
+            const summary = resources.querySelector('summary');
+            summary.click(); // Abre el control nativo.
+            check('CSS: desplegable de recursos operativo ' + section, resources.open);
+            summary.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', {key:'Escape',bubbles:true}));
+            check('CSS: Escape cierra recursos y recupera foco ' + section, !resources.open && doc.activeElement === summary);
+          }
           const lowerLinks = [...hud.querySelectorAll('a')];
           const previous = sequence[index - 1];
           const following = sequence[index + 1] || registry.stageRoute('css', stage);

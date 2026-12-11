@@ -1337,3 +1337,8 @@ Registrar fecha, SHA probado, navegador/versión, resultado (Correcto / Fallo / 
 ## NODE-PROYECTOS-PROGRESIVOS-20261211
 
 IA ejecutora y pedagógica. Base `b6413920`: la exhibición Node.js contenía un único proyecto avanzado. Se incorporan Informe de inventario (Fundamentos, después de JSON) y API de catálogo (Intermedio, después de HTTP y APIs), con código local, guías, modalidades, cuatro pistas y rúbricas. Gestor de tareas pasa a 03 sin cambiar ruta. Registro, secuencia e índice sincronizados. Catálogo incluye los tres proyectos; el validador general todavía excluye NODE por diseño histórico, por lo que no acredita sus entradas. Pendientes ejecución local de las soluciones, pruebas de regresión, navegación, CI, Pages y aceptación humana. No se declara cierre ni pull seguro.
+
+
+## CABECERA-COMPACTA-ACTIVIDADES-20261211
+
+IA ejecutora y de experiencia de usuario. Base `99c134f6`. Se modifica el constructor compartido de navegación de actividades: acceso compacto al portal, portal del curso, cinco recursos en details nativo y región independiente para anterior/siguiente. Los títulos directos de cabeceras comunes comparten fila con las flechas y se simplifica el número repetido si coincide con la etiqueta. Las interfaces históricas sin título directo conservan su DOM y usan una barra de progresión separada. Se añade CSS centralizado y cobertura de apertura, Escape, foco y nombres accesibles. Pendientes pruebas reales en navegador, zoom, lector de pantalla, CI y Pages; no se declara pull seguro.
