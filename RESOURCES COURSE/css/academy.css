@@ -31160,3 +31160,125 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.aprobados, .desaprobados, .error-msg):empty {
     display: none; /* Oculta contenedores de respuesta vacíos antes de ejecutar la práctica. */
 }
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .academy-task-actions button[data-action] {
+    display: inline-flex; /* Centra el símbolo de acción dentro de cada botón compacto de tarea. */
+    align-items: center; /* Alinea verticalmente el icono ✓ o ✕. */
+    justify-content: center; /* Alinea horizontalmente el símbolo en el botón cuadrado. */
+    min-width: 34px; /* Mantiene área táctil cómoda sin deformar la fila de tarea. */
+    height: 34px; /* Fija altura uniforme entre botones de completar y eliminar. */
+    padding: 4px 10px; /* Reserva margen interior limpio alrededor del símbolo. */
+    border: 1px solid var(--tech-accent-border); /* Delimita el botón con el borde del tema oscuro. */
+    border-radius: 8px; /* Suaviza las esquinas del control de acción. */
+    background: rgba(255, 255, 255, 0.06); /* Superficie oscura sutil coherente con la tarjeta. */
+    color: #f8fafc; /* Contraste alto para los símbolos ✓ y ✕. */
+    font: inherit; /* Hereda la tipografía global. */
+    font-weight: 700; /* Refuerza la legibilidad del símbolo. */
+    cursor: pointer; /* Indica interactividad al pasar el cursor. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .academy-task-actions button[data-action="toggle"][aria-pressed="true"] {
+    background: rgba(52, 211, 153, 0.2); /* Destaca tareas completadas con fondo verde traslúcido. */
+    border-color: #34d399; /* Refuerza el estado completado en el borde. */
+    color: #86efac; /* Tono verde legible sobre fondo oscuro. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .academy-task-actions button[data-action="delete"]:hover {
+    background: rgba(251, 113, 133, 0.2); /* Anticipa la acción de eliminación con tono rojo sutil. */
+    border-color: #fb7185; /* Borde rojo al pasar el cursor sobre eliminar. */
+    color: #fda4af; /* Color rojo claro accesible para el símbolo ✕. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(iframe[data-html-frame], iframe[data-css-frame]) {
+    width: 100%; /* Extiende la vista previa aislada al ancho completo de la columna. */
+    min-height: 220px; /* Garantiza altura útil para inspeccionar el resultado HTML/CSS. */
+    margin-top: 12px; /* Separa la vista previa respecto al panel de retroalimentación. */
+    border: 1px solid var(--tech-accent-border); /* Enmarca el lienzo blanco de vista previa. */
+    border-radius: 10px; /* Homologa las esquinas con los editores y tarjetas. */
+    background: #ffffff; /* Lienzo estándar claro para renderizar ejemplos HTML y CSS. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .academy-feedback {
+    margin-top: 12px; /* Separa el estado del corrector respecto a la barra de botones. */
+    padding: 12px 14px; /* Reserva espacio interior legible para mensajes de validación. */
+    border: 1px solid var(--tech-accent-border); /* Traza borde fino uniforme de 1 px. */
+    border-radius: 10px; /* Suaviza el contorno del mensaje de estado. */
+    background: rgba(11, 17, 32, 0.72); /* Mantiene alto contraste bajo texto claro y estados. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .academy-js-simulator {
+    display: flex; /* Organiza los controles y la caja de salida con separación vertical constante. */
+    flex-direction: column; /* Apila la barra de controles encima del panel de salida. */
+    gap: 14px; /* Evita que el botón quede pegado al campo superior o a la salida inferior. */
+    margin-top: 12px; /* Separa el simulador del texto introductorio. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .academy-js-simulator .controls {
+    display: flex; /* Distribuye campos y botones en fila adaptable. */
+    flex-wrap: wrap; /* Permite que el botón baje limpiamente cuando falta ancho. */
+    align-items: flex-end; /* Alinea la base del botón con los campos de entrada. */
+    gap: 12px; /* Mantiene separación uniforme tanto horizontal como vertical al envolver. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container {
+    display: grid; /* Organiza nombre, correo, materia y selector de semana en cuadrícula uniforme. */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Distribuye columnas equilibradas y apila en móvil sin desbordar. */
+    align-items: center; /* Alinea verticalmente texto y selectores en cada fila. */
+    gap: 10px; /* Separa celdas con aire uniforme sin colisionar bordes. */
+    margin-block: 14px; /* Separa la tabla de registros respecto al botón inferior. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > div {
+    padding: 10px 12px; /* Reserva espacio interior alrededor de cada celda de estudiante. */
+    border: 1px solid var(--tech-accent-border); /* Enmarca cada celda con borde sutil de 1 px. */
+    border-radius: 10px; /* Homologa las esquinas con los selectores y botones del formulario. */
+    background: rgba(11, 17, 32, 0.72); /* Superficie oscura legible para cada dato. */
+    min-width: 0; /* Permite encoger columnas en pantallas estrechas sin desbordamiento. */
+    overflow-wrap: anywhere; /* Parte correos electrónicos largos si el ancho es reducido. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container > .nombre {
+    font-weight: 700; /* Destaca el nombre del estudiante al inicio de la fila. */
+    color: var(--tech-accent-2); /* Resalta el identificador principal con el acento luminoso del curso. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .grid-container + button {
+    margin-top: 8px; /* Separa el botón Confirmar respecto a la última fila de selección. */
+}
+/* Barra compartida de filtro por nivel y tema en índices de Ejercicios, Laboratorios y Proyectos. */
+.academy-filter-bar {
+    display: flex; /* Organiza buscador, botones de nivel y contador en flujo adaptable. */
+    flex-wrap: wrap; /* Permite que los controles bajen limpiamente en pantallas estrechas. */
+    align-items: center; /* Alinea verticalmente el campo de búsqueda y las píldoras de nivel. */
+    gap: 10px; /* Mantiene separación uniforme entre controles de filtrado. */
+    margin: 14px 0 18px; /* Separa la barra de filtros respecto al título y la cuadrícula. */
+    padding: 12px 14px; /* Reserva espacio interior alrededor de los controles de filtro. */
+    border: 1px solid var(--tech-accent-border); /* Integra la barra con la identidad cromática del curso. */
+    border-radius: 12px; /* Homologa las esquinas con el resto de paneles del índice. */
+    background: rgba(11, 17, 32, 0.65); /* Superficie oscura uniforme sobre el fondo del curso. */
+}
+.academy-filter-input {
+    flex: 1 1 240px; /* Da prioridad al buscador por tema y permite encoger en móvil. */
+    min-width: 0; /* Evita desbordamientos horizontales en anchos de 320 px. */
+    padding: 9px 12px; /* Reserva espacio interior cómodo para escribir palabras clave. */
+    border: 1px solid var(--tech-accent-border); /* Delimita el campo con el borde tecnológico activo. */
+    border-radius: 10px; /* Mantiene radio consistente con botones y tarjetas. */
+    background: #0b1120; /* Fondo oscuro de alto contraste para texto ingresado. */
+    color: #f8fafc; /* Texto claro legible en el campo de búsqueda. */
+    font: inherit; /* Hereda la tipografía global Outfit. */
+}
+.academy-filter-pills {
+    display: flex; /* Agrupa las píldoras de nivel y temas rápidos en fila. */
+    flex-wrap: wrap; /* Envuelve píldoras sin provocar desplazamiento horizontal. */
+    gap: 8px; /* Separa cada botón de filtro. */
+}
+.academy-filter-btn {
+    padding: 7px 12px; /* Tamaño compacto cómodo para barra de filtros. */
+    border: 1px solid var(--tech-accent-border); /* Borde sutil en reposo. */
+    border-radius: 999px; /* Forma de cápsula coherente con .academy-pill-btn. */
+    background: rgba(255, 255, 255, 0.04); /* Fondo discreto para filtros inactivos. */
+    color: #f8fafc; /* Texto claro legible en estado inactivo. */
+    font: inherit; /* Hereda la tipografía del curso. */
+    font-size: 0.88rem; /* Jerarquía ligeramente menor frente al título del índice. */
+    font-weight: 600; /* Destaca la etiqueta del filtro. */
+    cursor: pointer; /* Indica interactividad al usuario. */
+}
+.academy-filter-btn[aria-pressed="true"] {
+    background: var(--tech-accent); /* Resalta el filtro activo con el color del curso. */
+    border-color: var(--tech-accent); /* Unifica el borde del filtro seleccionado. */
+    color: var(--tech-on-accent); /* Contraste accesible sobre el acento del curso. */
+}
+.academy-filter-count {
+    font-size: 0.88rem; /* Tamaño discreto para el indicador de coincidencias. */
+    color: #cbd5e1; /* Tono secundario legible junto a los filtros. */
+    margin-inline-start: auto; /* Empuja el contador al extremo en pantallas amplias. */
+}

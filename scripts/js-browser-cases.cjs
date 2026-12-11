@@ -197,7 +197,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     return page().getElementById('resultado');
   };
   check('Fundamentos: inscripción rechaza campos incompletos', enroll('','').classList.contains('error'));
-  check('Fundamentos: inscripción rechaza duplicado sin distinguir mayúsculas', enroll('carlos','matematicas').classList.contains('warning'));
+  check('Fundamentos: inscripción rechaza duplicado sin distinguir mayúsculas', enroll('juan','matematicas').classList.contains('warning'));
   const name='<b>Prueba</b>';
   check('Fundamentos: inscripción segura y válida', enroll(name,'matematicas').classList.contains('success') && page().getElementById('after').textContent.includes(name) && !page().querySelector('#after b'));
   // Las cuatro fichas y la solución deben utilizar solo academy.css.

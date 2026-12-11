@@ -3250,3 +3250,171 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountProjectEvidence, {once:true}); // Espera el HTML.
     else mountProjectEvidence(); // Admite carga inmediata.
 })();
+
+/* Filtro compartido de temas y niveles para índices de Ejercicios, Laboratorios y Proyectos. */
+(() => {
+    'use strict'; // Impide fugas de variables globales accidentales.
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return; // Omite entornos Node sin DOM.
+
+    // Normaliza texto eliminando diacríticos y pasando a minúsculas para búsquedas flexibles.
+    function normalizeFilterText(value) {
+        return String(value || '')
+            .normalize('NFD') // Separa tildes para permitir búsquedas sin acentos.
+            .replace(/[\u0300-\u036f]/g, '') // Elimina marcas diacríticas combinadas.
+            .toLowerCase(); // Unifica mayúsculas y minúsculas.
+    }
+
+    // Determina el nivel curricular de una tarjeta leyendo atributos o texto visible cercano.
+    function detectCardLevel(item) {
+        const directLevel = item.querySelector('[data-level]')?.dataset.level; // Prioriza atributo explícito en la tarjeta.
+        if (directLevel) return directLevel.toLowerCase(); // Devuelve el slug directo si existe.
+        const section = item.closest('[data-lab-level], section[aria-labelledby], section'); // Busca el grupo contenedor de nivel.
+        const labLevel = section?.dataset?.labLevel; // Lee el nivel declarado en Laboratorios.
+        if (labLevel) return labLevel.toLowerCase(); // Usa el nivel del bloque de laboratorio.
+        const text = normalizeFilterText(section?.getAttribute('aria-labelledby') || section?.querySelector('h2, h3')?.textContent || item.textContent); // Analiza encabezados cercanos.
+        if (text.includes('fundamentos') || text.includes('basico')) return 'fundamentos'; // Identifica actividades de Fundamentos.
+        if (text.includes('intermedio')) return 'intermedio'; // Identifica actividades de Intermedio.
+        if (text.includes('avanzado')) return 'avanzado'; // Identifica actividades de Avanzado.
+        return ''; // Devuelve vacío si la colección no separa niveles.
+    }
+
+    // Extrae temas rápidos relevantes presentes en los títulos de las tarjetas visibles.
+    function collectTopicChips(entries) {
+        const candidates = [
+            ['DOM', /\bdom\b|eventos|closest|nodos/],
+            ['Fetch / APIs', /\bfetch\b|\bapi\b|\bjson\b|http|ajax|axios/],
+            ['Storage / DB', /storage|cookie|indexeddb|cache|worker|offline/],
+            ['Flex / Grid', /flex|grid|responsive|media|container/],
+            ['Selectores / CSS', /selector|cascada|box|position|variable|animacion/],
+            ['Formularios', /form|validacion|tabla|multimedia|accesibilidad/],
+            ['Ramas / Merge', /rama|branch|merge|rebase|conflicto|stash/],
+            ['Commits / Remotos', /commit|staging|push|pull|reset|reflog|bisect/]
+        ];
+        const found = []; // Almacena únicamente temas con coincidencias reales en la página actual.
+        for (const [label, regex] of candidates) {
+            if (entries.some(entry => regex.test(entry.text))) { // Verifica que el tema exista en la colección actual.
+                found.push({ label, regex }); // Registra el tema disponible para el filtro rápido.
+            }
+            if (found.length >= 4) break; // Limita los chips rápidos para mantener la barra limpia.
+        }
+        return found; // Retorna los chips contextuales de la vista.
+    }
+
+    function mountCollectionFilter() {
+        const isExerciseIndex = document.documentElement?.dataset?.academyView === 'exercise-index'; // Detecta índice de Ejercicios.
+        const labRoot = document.querySelector('[data-academy-lab-index]'); // Detecta índice de Laboratorios.
+        const projectRoot = document.querySelector('[data-academy-project-exhibition], [data-exhibition-root]'); // Detecta exhibición de Proyectos.
+        if (!isExerciseIndex && !labRoot && !projectRoot) return; // No interviene en otras vistas de la academia.
+        if (document.querySelector('[data-academy-collection-filter]')) return; // Evita duplicar la barra si ya fue montada.
+
+        const host = isExerciseIndex
+            ? (document.querySelector('main > .course-surface:has(.course-module-grid)') || document.querySelector('main > .course-surface:not(:first-child)'))
+            : (labRoot || projectRoot); // Selecciona el contenedor principal de tarjetas.
+        if (!host) return; // Sale sin error si la página carece de contenedor destino.
+
+        const cards = [...host.querySelectorAll('.course-module-grid > li, [data-lab-level] ol > li, [data-academy-project-exhibition] ol > li')]
+            .filter(li => li.querySelector('a')); // Recopila únicamente tarjetas reales con enlace.
+        if (cards.length < 3) return; // Omite el filtro en colecciones mínimas de 1 o 2 elementos.
+
+        const entries = cards.map(li => ({
+            li, // Referencia al elemento <li> de la tarjeta.
+            level: detectCardLevel(li), // Nivel curricular calculado.
+            text: normalizeFilterText(li.textContent + ' ' + (li.querySelector('a')?.getAttribute('href') || '')) // Texto buscable sin tildes.
+        }));
+
+        const levelsPresent = ['fundamentos', 'intermedio', 'avanzado'].filter(lvl => entries.some(e => e.level === lvl)); // Niveles existentes en la página.
+        const topicChips = collectTopicChips(entries); // Chips temáticos contextuales del curso actual.
+
+        const bar = document.createElement('div'); // Contenedor principal de la barra de filtro.
+        bar.className = 'academy-filter-bar'; // Aplica estilos globales definidos en academy.css.
+        bar.dataset.academyCollectionFilter = 'true'; // Marca la barra para evitar montajes duplicados.
+        bar.setAttribute('role', 'region'); // Expone la barra como región identificable.
+        bar.setAttribute('aria-label', 'Filtrar actividades por nivel o tema'); // Etiqueta accesible descriptiva.
+
+        const search = document.createElement('input'); // Campo de búsqueda textual por tema.
+        search.type = 'search'; // Habilita borrado rápido nativo en navegadores modernos.
+        search.className = 'academy-filter-input'; // Aplica dimensiones y contraste oscuro global.
+        search.placeholder = 'Filtrar por tema o palabra clave...'; // Orienta al estudiante sobre el uso del filtro.
+        search.setAttribute('aria-label', 'Filtrar por tema o palabra clave'); // Nombre accesible del campo.
+
+        const pills = document.createElement('div'); // Grupo de píldoras de nivel y temas rápidos.
+        pills.className = 'academy-filter-pills'; // Aplica disposición flexible con salto limpio.
+        pills.setAttribute('role', 'group'); // Agrupa los botones de filtro semánticamente.
+        pills.setAttribute('aria-label', 'Filtros rápidos por nivel y tema'); // Describe el propósito del grupo.
+
+        const count = document.createElement('span'); // Indicador textual del total visible.
+        count.className = 'academy-filter-count'; // Alinea el contador dentro de la barra.
+        count.setAttribute('role', 'status'); // Anuncia cambios de conteo a lectores de pantalla.
+        count.setAttribute('aria-live', 'polite'); // Evita interrupciones bruscas al teclear.
+
+        let activeLevel = 'todos'; // Nivel seleccionado inicialmente.
+        let activeTopic = null; // Expresión regular del chip temático activo, si hay uno.
+
+        const levelButtons = []; // Conserva botones de nivel para sincronizar aria-pressed.
+        const topicButtons = []; // Conserva botones de tema para sincronizar aria-pressed.
+
+        function applyFilters() {
+            const query = normalizeFilterText(search.value.trim()); // Lee la consulta actual sin tildes.
+            let visibleCount = 0; // Cuenta cuántas tarjetas cumplen los criterios activos.
+            for (const entry of entries) {
+                const matchLevel = activeLevel === 'todos' || entry.level === activeLevel; // Comprueba filtro de nivel.
+                const matchTopic = !activeTopic || activeTopic.test(entry.text); // Comprueba chip temático activo.
+                const matchQuery = !query || entry.text.includes(query); // Comprueba texto libre ingresado.
+                const show = matchLevel && matchTopic && matchQuery; // Combina todos los filtros activos.
+                entry.li.hidden = !show; // Oculta o muestra sin destruir el DOM original.
+                if (show) visibleCount++; // Incrementa contador visible.
+            }
+            // Oculta secciones de nivel vacías mientras haya un filtro aplicado.
+            for (const section of host.querySelectorAll('section, [data-lab-level]')) {
+                const sectionItems = [...section.querySelectorAll('ol > li, .course-module-grid > li')]; // Tarjetas dentro de esa sección.
+                if (sectionItems.length === 0) continue; // Ignora secciones sin tarjetas de lista.
+                section.hidden = sectionItems.every(li => li.hidden); // Oculta la sección si ninguna tarjeta coincide.
+            }
+            count.textContent = `Mostrando ${visibleCount} de ${entries.length}`; // Actualiza el estado visible.
+        }
+
+        // Botón "Todos" + botones por cada nivel disponible.
+        for (const [slug, label] of [['todos', 'Todos'], ...levelsPresent.map(l => [l, l.charAt(0).toUpperCase() + l.slice(1)])]) {
+            const btn = document.createElement('button'); // Crea píldora de filtro de nivel.
+            btn.type = 'button'; // Evita envíos de formulario accidentales.
+            btn.className = 'academy-filter-btn'; // Aplica estilo de cápsula compartida.
+            btn.textContent = label; // Asigna nombre visible del nivel.
+            btn.setAttribute('aria-pressed', slug === 'todos' ? 'true' : 'false'); // Marca "Todos" activo al inicio.
+            btn.addEventListener('click', () => {
+                activeLevel = slug; // Actualiza el nivel activo.
+                levelButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')); // Sincroniza estado visual y accesible.
+                applyFilters(); // Recalcula tarjetas visibles.
+            });
+            levelButtons.push(btn); // Registra el botón en la lista de niveles.
+            pills.appendChild(btn); // Inserta el botón en la barra de píldoras.
+        }
+
+        // Chips rápidos de temas detectados en la colección actual.
+        for (const chip of topicChips) {
+            const btn = document.createElement('button'); // Crea píldora de filtro temático.
+            btn.type = 'button'; // Botón estándar sin efecto de formulario.
+            btn.className = 'academy-filter-btn'; // Reutiliza el mismo diseño de píldora.
+            btn.textContent = chip.label; // Muestra el tema resumido.
+            btn.setAttribute('aria-pressed', 'false'); // Comienza desactivado.
+            btn.addEventListener('click', () => {
+                const nextActive = activeTopic !== chip.regex; // Permite activar o desactivar el mismo tema al volver a pulsar.
+                activeTopic = nextActive ? chip.regex : null; // Guarda o limpia la expresión del tema.
+                topicButtons.forEach(b => b.setAttribute('aria-pressed', nextActive && b === btn ? 'true' : 'false')); // Actualiza estado visual.
+                applyFilters(); // Aplica el filtro combinado.
+            });
+            topicButtons.push(btn); // Registra el chip temático.
+            pills.appendChild(btn); // Añade el chip a la barra de píldoras.
+        }
+
+        search.addEventListener('input', applyFilters); // Filtra en tiempo real mientras escribe el estudiante.
+        bar.append(search, pills, count); // Ensambla buscador, píldoras y contador.
+
+        const topbar = host.querySelector(':scope > .academy-topbar'); // Busca la cabecera interna de la colección si existe.
+        if (topbar) topbar.after(bar); // Coloca la barra justo debajo del encabezado de sección.
+        else host.prepend(bar); // Inserta la barra al inicio del contenedor cuando no hay .academy-topbar.
+        applyFilters(); // Muestra el conteo inicial completo.
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCollectionFilter, { once: true }); // Espera al montaje de centros dinámicos.
+    else mountCollectionFilter(); // Ejecuta de inmediato si el DOM ya está listo.
+})();
