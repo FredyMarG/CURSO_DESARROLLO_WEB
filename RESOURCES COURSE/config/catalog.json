@@ -4641,7 +4641,7 @@
     "title": "01. Helados y Precios",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/index.html",
     "topics": [
       "javascript",
       "Helados y Precios"
@@ -4659,7 +4659,7 @@
     "title": "02. Fiesta y Entrada",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/02 Fiesta y Entrada/index.html",
     "topics": [
       "javascript",
       "Fiesta y Entrada"
@@ -4677,7 +4677,7 @@
     "title": "03. Asistencia",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/03 Asistencia/index.html",
     "topics": [
       "javascript",
       "Asistencia"
@@ -4695,7 +4695,7 @@
     "title": "04. Calculadora Básica",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/4 Calculadora Básica/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/04 Calculadora Básica/index.html",
     "topics": [
       "javascript",
       "Calculadora Básica"
@@ -4713,7 +4713,7 @@
     "title": "05. Celular Nuevo",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/5 Celular Nuevo/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/05 Celular Nuevo/index.html",
     "topics": [
       "javascript",
       "Celular Nuevo"
@@ -4731,7 +4731,7 @@
     "title": "06. Apps Celular Nuevo",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/6 Apps Celular Nuevo/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/06 Apps Celular Nuevo/index.html",
     "topics": [
       "javascript",
       "Apps Celular Nuevo"
@@ -4749,7 +4749,7 @@
     "title": "07. Calculadora Avanzada",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/7 Calculadora Avanzada/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/07 Calculadora Avanzada/index.html",
     "topics": [
       "javascript",
       "Calculadora Avanzada"
@@ -4767,7 +4767,7 @@
     "title": "08. Materias y Profesores",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/8 Materias y Profesores/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/08 Materias y Profesores/index.html",
     "topics": [
       "javascript",
       "Materias y Profesores"
@@ -4785,7 +4785,7 @@
     "title": "09. Inscripción de Materias",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/9 Inscripción de Materias/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/09 Inscripción de Materias/index.html",
     "topics": [
       "javascript",
       "Inscripción de Materias"
@@ -4857,7 +4857,7 @@
     "title": "13. Comprar Computador",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/1 Comprar Computador/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/01 Comprar Computador/index.html",
     "topics": [
       "javascript",
       "Comprar Computador"
@@ -4875,7 +4875,7 @@
     "title": "14. Mostrar Datos Web",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/2 Mostrar Datos Web/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/02 Mostrar Datos Web/index.html",
     "topics": [
       "javascript",
       "Mostrar Datos Web"
@@ -4893,7 +4893,7 @@
     "title": "15. Materia Pendiente",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/3 Materia Pendiente/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/03 Materia Pendiente/index.html",
     "topics": [
       "javascript",
       "Materia Pendiente"
@@ -4911,7 +4911,7 @@
     "title": "16. Recuperacion de Materia por Docente",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/4 Recuperacion de Materia por Docente/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/index.html",
     "topics": [
       "javascript",
       "Recuperacion de Materia por Docente"
@@ -4929,7 +4929,7 @@
     "title": "17. Promedio de Notas Corrección",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/5 Promedio de Notas Corrección/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html",
     "topics": [
       "javascript",
       "Promedio de Notas Corrección"
@@ -4947,7 +4947,7 @@
     "title": "18. Metodos de Arrays e Inmutabilidad",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/6 Metodos de Arrays e Inmutabilidad/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/06 Metodos de Arrays e Inmutabilidad/index.html",
     "topics": [
       "javascript",
       "Metodos de Arrays e Inmutabilidad"
@@ -4965,7 +4965,7 @@
     "title": "19. Notas de Cofla",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/7 Notas de Cofla/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/index.html",
     "topics": [
       "javascript",
       "Notas de Cofla"
@@ -4983,7 +4983,7 @@
     "title": "20. Compañeros de Cofla Htdocs",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/8 Compañeros de Cofla Htdocs/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/08 Compañeros de Cofla Htdocs/index.html",
     "topics": [
       "javascript",
       "Compañeros de Cofla Htdocs"
@@ -5001,7 +5001,7 @@
     "title": "21. Delegacion de Eventos y Closest",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/9 Delegacion de Eventos y Closest/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html",
     "topics": [
       "javascript",
       "Delegacion de Eventos y Closest"
@@ -5876,6 +5876,118 @@
     "difficulty": "Avanzado",
     "duration": "50 min",
     "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s01",
+    "title": "Apunte complementario: Animaciones CSS",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/ANIMACIONES.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s02",
+    "title": "Apunte complementario: Fundamentos CSS",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/CSS.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s03",
+    "title": "Apunte complementario: Flexbox",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/FLEXBOX.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s04",
+    "title": "Apunte complementario: Funciones avanzadas CSS",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/FUNCIONES_AVANZADAS.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s05",
+    "title": "Apunte complementario: Grid CSS",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/GRID.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s06",
+    "title": "Apunte complementario: Hosting y publicación",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/HOSTING.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-s07",
+    "title": "Apunte complementario: Diseño responsivo",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/RESPONSIVE.md",
+    "topics": [
+      "css",
+      "apuntes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
     "version": "1.0.0"
   }
 ]

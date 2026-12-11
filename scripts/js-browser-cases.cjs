@@ -163,7 +163,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));
 
   // Comprueba un cálculo real sin abrir diálogos interactivos durante la prueba.
-  await go('JAVASCRIPT/Ejercicios/Fundamentos/4 Calculadora Básica/index.html');
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/04 Calculadora Básica/index.html');
   const answers = ['2','3'];
   browser().prompt = () => answers.shift() ?? null;
   page().getElementById('operacion').value = '1';
@@ -189,7 +189,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
 
   // Inscripción: valida campos, duplicados y renderizado seguro de entradas.
-  await go('JAVASCRIPT/Ejercicios/Fundamentos/9 Inscripción de Materias/index.html');
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/09 Inscripción de Materias/index.html');
   const enroll = (name,subject) => {
     page().getElementById('nombre').value=name;
     page().getElementById('materia').value=subject;
@@ -476,18 +476,18 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
 
   // 7. Operaciones principales de las actividades clasificadas offline: true con red externa bloqueada.
   const offlineExercises = [
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/5 Celular Nuevo/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/6 Apps Celular Nuevo/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/7 Calculadora Avanzada/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Calcular/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
-    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/8 Materias y Profesores/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Intermedio/4 Recuperacion de Materia por Docente/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Confirmar|Solución/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
-    { path: 'JAVASCRIPT/Ejercicios/Intermedio/5 Promedio de Notas Corrección/index.html', act: d => { const i = d.querySelector('input'); const b = [...d.querySelectorAll('button')].find(x => /Guardar/i.test(x.textContent)); if (i && b) { i.value = '4.5'; b.click(); } return Boolean(i && b); } },
-    { path: 'JAVASCRIPT/Ejercicios/Intermedio/6 Metodos de Arrays e Inmutabilidad/index.html', act: d => { const btns = [...d.querySelectorAll('button')].filter(x => /filter|map|reduce/i.test(x.textContent)); btns.forEach(b => b.click()); return btns.length >= 3; } },
-    { path: 'JAVASCRIPT/Ejercicios/Intermedio/7 Notas de Cofla/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main'); } },
-    { path: 'JAVASCRIPT/Ejercicios/Intermedio/9 Delegacion de Eventos y Closest/index.html', act: d => { const i = d.querySelector('input'); const b = [...d.querySelectorAll('button')].find(x => /Agregar/i.test(x.textContent)); if (i && b) { i.value = 'Prueba offline'; b.click(); } return d.body.textContent.includes('Prueba offline'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/02 Fiesta y Entrada/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/03 Asistencia/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/05 Celular Nuevo/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/06 Apps Celular Nuevo/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/07 Calculadora Avanzada/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Calcular/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/08 Materias y Profesores/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main, #resultado, pre'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Confirmar|Solución/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html', act: d => { const i = d.querySelector('input'); const b = [...d.querySelectorAll('button')].find(x => /Guardar/i.test(x.textContent)); if (i && b) { i.value = '4.5'; b.click(); } return Boolean(i && b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/06 Metodos de Arrays e Inmutabilidad/index.html', act: d => { const btns = [...d.querySelectorAll('button')].filter(x => /filter|map|reduce/i.test(x.textContent)); btns.forEach(b => b.click()); return btns.length >= 3; } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/index.html', act: d => { const b = d.querySelector('button'); if (b) b.click(); return !!d.querySelector('main'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html', act: d => { const i = d.querySelector('input'); const b = [...d.querySelectorAll('button')].find(x => /Agregar/i.test(x.textContent)); if (i && b) { i.value = 'Prueba offline'; b.click(); } return d.body.textContent.includes('Prueba offline'); } },
     { path: 'JAVASCRIPT/Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /200|Cargar/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/index.html', act: d => { const z = d.querySelector('.zona-arrastre'); if (z) z.dispatchEvent(new d.defaultView.Event('dragover', { bubbles: true, cancelable: true })); return Boolean(z && d.querySelector('.resultado')); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Demo/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },

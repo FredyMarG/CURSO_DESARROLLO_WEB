@@ -568,7 +568,7 @@ test('CSS Laboratorios: especificidad y modelo de caja cubren los 11 casos y bor
 
 // Verifica las correcciones funcionales de los ejercicios 02 (Fiesta) y 03 (Asistencia 10 %).
 test('JavaScript Ejercicios 02 y 03: todas las ramas de acceso y límite real del 10 % en 30 días', () => {
-    const { evaluarAsistencia } = require(path.join(root, 'JAVASCRIPT/Ejercicios/Fundamentos/3 Asistencia/main.js'));
+    const { evaluarAsistencia } = require(path.join(root, 'JAVASCRIPT/Ejercicios/Fundamentos/03 Asistencia/main.js'));
     assert.equal(evaluarAsistencia(30).reprobado, false);
     assert.equal(evaluarAsistencia(27).reprobado, false); // 3 faltas = 10 % exacto en 30 días.
     assert.equal(evaluarAsistencia(27).ausencias, 3);
@@ -576,7 +576,7 @@ test('JavaScript Ejercicios 02 y 03: todas las ramas de acceso y límite real de
     assert.match(evaluarAsistencia(26).estado, /REPROBADO/);
     assert.equal(evaluarAsistencia(12).reprobado, true);
 
-    const { evaluarEntradaFiesta } = require(path.join(root, 'JAVASCRIPT/Ejercicios/Fundamentos/2 Fiesta y Entrada/main.js'));
+    const { evaluarEntradaFiesta } = require(path.join(root, 'JAVASCRIPT/Ejercicios/Fundamentos/02 Fiesta y Entrada/main.js'));
     assert.equal(evaluarEntradaFiesta(17, 2.5, false).permitido, false);
     assert.equal(evaluarEntradaFiesta(20, 0.2, false).permitido, false);
     assert.equal(evaluarEntradaFiesta(20, 1.5, false).gratis, false);

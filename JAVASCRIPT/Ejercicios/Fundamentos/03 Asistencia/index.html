@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: JavaScript (Fundamentos)/EJERCICIOS/3 Asistencia/index.html
+     Título: Ejercicio 3
+     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
+     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+-->
+<!-- CURSO_WEB_HTML_STRUCT v1 -->
+
+
+<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<head>
+<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
+
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03. Control de Asistencia | JS Junior</title>
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+</head>
+<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/03 Asistencia/index.html" data-level="fundamentos">
+<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    <div class="enunciado">
+        <h1 class="title">03. 📋 Control de Asistencia — Bucles y Arreglos</h1>
+        <p>Cofla vuelve de la comisaría exausto y por lo cansado que estaba se fue a dormir...Al otro día comienzan las clases del ciclo básico de la universidad (porque cofla quiere ser programador y se incribió en la facultad de ingeniería para estudiar desarrollo de software).
+        Se rompió el sistema de registro de asistencias y durante los próximos 30 días no se podrán hacer registros de datos de
+        ningun tipo, por ende las clases no podrán comenzar hasta que esto este solucionado.</p>
+        <ol type="A">
+            <li>Crear mini-sistema que nos permita registrar los alumnos que estan presentes (P) y ausentes (A) en clase.</li>
+            <li>Pasados los 30 días mostrar la situación final de todos los alumnos (Nro total de presentes y ausentes).</li>
+            <li>Se puede tener un maximo de 10% de ausencias por semestre, si se tienen mas aclarar que está reprobado.</li>
+        </ol>
+
+        <button type="button" class="btn" id="sol" onclick="result()">Solución</button>
+    </div>
+
+    <div class="sol" id="main_sol">
+        <h2>Resultados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="4" id="cantidad" class="titlet">
+                        El total de alumnos es 3
+                    </th>
+                </tr>
+                <tr>
+                    <th>#</th>
+                    <th>Alumno</th>
+                    <th>Presente</th>
+                    <th>Ausencia</th>
+                </tr>
+            </thead>
+            <tbody id="data">
+                
+            </tbody>
+        </table>
+    </div>
+    
+    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 03. Asistencia">
+        <h2>Ayudas progresivas (03. Asistencia)</h2>
+        <details>
+            <summary>Pista 1 · Orientación conceptual</summary>
+            <p>Modela una lista de alumnos con su contador de asistencias durante 30 días para calcular inasistencias acumuladas y detectar reprobación cuando superen el 10 % de 30 jornadas (más de 3 faltas).</p>
+        </details>
+        <details>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Utiliza arreglos bidimensionales <code>[nombre, asistencias]</code>, bucles anidados <code>for</code> y el cálculo exacto del umbral: <code>ausencias = 30 - asistencias</code> y <code>ausencias &gt; 3</code> (10 % de 30 días).</p>
+        </details>
+        <details>
+            <summary>Pista 3 · Procedimiento paso a paso</summary>
+            <p>1) Registra la cantidad de alumnos y sus nombres. 2) Itera 30 jornadas incrementando asistencias cuando recibas <code>"P"</code> o <code>"p"</code>. 3) Calcula faltas totales y marca REPROBADO si <code>ausencias &gt; 3</code>.</p>
+        </details>
+        <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Casos límite sobre 30 días: <code>30</code> presentes (0 faltas, aprueba), <code>27</code> presentes (3 faltas = 10 % exacto, aprueba) y <code>26</code> presentes (4 faltas &gt; 10 %, REPROBADO); verifica <code>evaluarAsistencia()</code> en <code>main.js</code>.</p>
+        </details>
+    </section>
+    <script src="main.js"></script>
+</body>
+<!-- Cierre del documento HTML -->
+</html>

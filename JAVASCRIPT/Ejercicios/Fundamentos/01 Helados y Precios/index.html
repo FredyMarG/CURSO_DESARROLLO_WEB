@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: JavaScript (Fundamentos)/EJERCICIOS/1 Helados y Precios/index.html
+     Título: Ejercicio 1
+     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
+     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+-->
+<!-- CURSO_WEB_HTML_STRUCT v1 -->
+
+
+<html lang="es" data-academy-view="exercise-ui js-basic-practice">
+<head>
+<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
+
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01. Helados y Precios | JS Junior</title>
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+</head>
+<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Fundamentos/01 Helados y Precios/index.html" data-level="fundamentos">
+<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    <div class="enunciado">
+        <h1 class="title">01. 🍦 Helados y Precios — Condicionales</h1>
+        <p >3 chicos de 23 años perfectamente normales entran a una heladeria a comprar un helado pero hay un problema: los precios no
+        estan al lado de cada estante con su respectivo helado.
+        Ellos quieren comprar el helado mas caro que puedan con la plata que tienen, así que... veamos como podemos ayudarlos.</p>
+        <p>Los precios de helados son los siguientes:</p>
+        <ul>
+            <li>Palito de helado de agua: $0.6 USD</li>
+            <li>Palito de helado de crema: $1 USD</li>
+            <li>Bombón helado marca heladix: $1.6 USD</li>
+            <li>Bombón helado marca heladovich: 1.7 USD</li>
+            <li>Bombón helado marca helardo: $1.8 USD</li>
+            <li>Potecito de helado con confites: $2.9 USD</li>
+            <li>Pote de 1/4 KG: $2.9 USD</li>
+        </ul>
+
+        <ol type="A">
+            <li>Pedirles que ingresen el monto que tienen y mostrarles el helado mas caro que pueden comprar.</li>
+            <li>Si hay 2 o mas con el mismo precio, mostrar ámbos.</li>
+            <li>Cofla quiere saber cuanto es el vuelto</li>
+        </ol>
+        <button type="button" class="btn" onclick="solucion()" aria-controls="main-sol">Solución</button>
+    </div>
+    
+    
+    <div class="sol" id="main-sol" aria-live="polite">
+        <h2>Resultados</h2>
+        <ul>
+            <li id="roberto">Roberto tiene 3 USD</li>
+            <li id="pedro">Pedro tiene 3 USD</li>
+            <li id="cofla">Cofla tiene 3 USD</li>
+        </ul>
+        <div class="result">
+            <p id="roberto_helado">Comprate el x helado</p>
+            <p id="pedro_helado">Comprate el x helado</p>
+            <p id="cofla_helado">Comprate el x helado</p>
+        </div>
+    </div>
+    
+    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 01. Helados y Precios">
+        <h2>Ayudas progresivas (01. Helados y Precios)</h2>
+        <details>
+            <summary>Pista 1 · Orientación conceptual</summary>
+            <p>Compara el presupuesto de cada comprador contra la lista ordenada de precios para elegir el helado más caro costeable y calcular el vuelto.</p>
+        </details>
+        <details>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Emplea variables numéricas (<code>parseFloat</code>), condicionales <code>if / else if</code> y <code>toFixed(2)</code> para mostrar montos y empates exactos.</p>
+        </details>
+        <details>
+            <summary>Pista 3 · Procedimiento paso a paso</summary>
+            <p>1) Lee el monto de Roberto, Pedro y Cofla. 2) Evalúa de mayor a menor precio qué helado alcanza. 3) Si dos comparten precio, muestra ambos y resta el costo para obtener el vuelto de Cofla.</p>
+        </details>
+        <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Prueba con <code>1.8 USD</code> (dos opciones equivalentes) y con <code>0.5 USD</code> (sin saldo suficiente); contrasta tu lógica con <code>main.js</code>.</p>
+        </details>
+    </section>
+    <script src="main.js"></script>
+</body>
+<!-- Cierre del documento HTML -->
+</html>

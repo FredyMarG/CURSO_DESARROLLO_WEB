@@ -1124,7 +1124,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         doc.querySelectorAll('nav[aria-label="Elegir nivel"] a').length===3 &&
         levels.slice(0,3).length===3 && levels.slice(0,3).every(node=>node.querySelector('a[href*="Evaluaciones/"]')));
     }
-    await go('JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html',doc=>!!doc.querySelector('main.academy-legacy-practice-main'));
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/index.html',doc=>!!doc.querySelector('main.academy-legacy-practice-main'));
     check('JS práctica histórica: contenedor, cabecera y controles originales',
       page().querySelectorAll('main').length===1 &&
       !!page().querySelector('main > header.academy-practice-header h1') &&
