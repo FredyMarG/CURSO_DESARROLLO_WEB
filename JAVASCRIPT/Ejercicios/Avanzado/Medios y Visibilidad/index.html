@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Ejercicio progresivo con interfaz global compartida y funcionamiento offline. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>31A. Medios y Visibilidad | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Ejercicios/Avanzado/Medios y Visibilidad/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 31A · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>31A. Medios y Visibilidad</h1>
+            <p class="academy-practice-description">Consulta preferencias de movimiento reducido, ancho de viewport y estado de visibilidad del documento.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Objetivo, competencias y enunciado</h2>
+                <p><strong>Competencias:</strong> M42 · matchMedia y M43 · Visibility Change para interfaces adaptables y eficientes.</p>
+                <p><strong>Prerrequisitos:</strong> M19 · Eventos, M24 · Window.</p>
+                <p><strong>Enunciado:</strong> Consulta en tiempo real window.matchMedia("(max-width: 768px)"), prefers-reduced-motion y document.visibilityState, registrando transiciones sin consumir recursos cuando la pestaña está oculta.</p>
+                <p><strong>Datos de ejemplo:</strong> Consulta actual -> Estado de viewport, preferencia de animación y estado visible/hidden.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Consulta matchMedia correctamente</li><li>Escucha visibilitychange en document</li><li>No falla si solo se consulta manualmente.</li></ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica ejecutable en vivo</h2>
+                
+                <div class="academy-js-simulator">
+                    <div class="controls">
+                        <button id="ex31a-check" type="button">Consultar estado actual</button>
+                    </div>
+                    <div id="ex31a-out" class="output" role="status" aria-live="polite">Pulsa el botón para leer matchMedia y visibilityState.</div>
+                </div>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>window.matchMedia(consulta)</code> devuelve un objeto <code>MediaQueryList</code> cuya propiedad <code>.matches</code> es booleana.</p></details>
+                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Escucha el evento <code>change</code> sobre <code>MediaQueryList</code> y <code>visibilitychange</code> sobre <code>document</code>.</p></details>
+                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Crea las consultas de medios. 2) Lee <code>.matches</code> y <code>document.visibilityState</code>. 3) Reacciona solo cuando cambie el estado.</p></details>
+                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p>Con <code>prefers-reduced-motion: reduce</code> debes desactivar animaciones intensas; con <code>visibilityState === "hidden"</code> debes pausar sondeos o animaciones.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -277,11 +277,11 @@ Desde clon-a, antes de fetch, anota el SHA con `git rev-parse HEAD` y la referen
 
 ## 12. Prácticas complementarias
 
-- [05A. Configuración y diagnóstico de remotos](../../Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html)
-- [05B. Clonación y seguimiento](../../Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html)
-- [05C. Inspector de sincronización](../../Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html)
-- [05D. Diagnóstico de publicaciones rechazadas](../../Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html)
-- [05E. Autenticación y publicación segura](../../Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html)
+- [05A. Configuración y diagnóstico de remotos](../../Ejercicios/Fundamentos/05a-configuracion-de-remotos/index.html)
+- [05B. Clonación y seguimiento](../../Ejercicios/Fundamentos/05b-clonacion-y-seguimiento/index.html)
+- [05C. Inspector de sincronización](../../Ejercicios/Fundamentos/05c-inspector-de-sincronizacion/index.html)
+- [05D. Diagnóstico de publicaciones rechazadas](../../Ejercicios/Fundamentos/05d-diagnostico-de-push-rechazado/index.html)
+- [05E. Autenticación y publicación segura](../../Ejercicios/Fundamentos/05e-autenticacion-y-publicacion-segura/index.html)
 
 - [Proyecto 04 · Sincronización entre colaboradores](../../Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html)
 - [Proyecto 05 · Centro de diagnóstico de remotos](../../Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html)

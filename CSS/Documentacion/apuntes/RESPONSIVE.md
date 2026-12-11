@@ -683,4 +683,4 @@ Dominar estos conceptos convierte el responsive en una **base obligatoria** para
 | `img { max-width: 100%; height: auto; }` | Evita que las imágenes desborden contenedores pequeños |
 
 ## Práctica interactiva recomendada
-- Simula viewports y `clamp()` en **Ejercicio 12 — Responsive Media y Clamp** (`HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html`).
+- Simula viewports y `clamp()` en **Ejercicio 12 — Responsive Media y Clamp** (`HTML y CSS/Ejercicios/07-responsive-media-y-clamp/index.html`).

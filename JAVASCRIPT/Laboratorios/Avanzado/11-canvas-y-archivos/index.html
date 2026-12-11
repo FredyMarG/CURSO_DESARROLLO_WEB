@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Laboratorio real con pasos en Git Bash, código comentado y solución reproducible. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 11 · Canvas y archivos | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Avanzado/11-canvas-y-archivos/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 11 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 11 · Canvas y archivos</h1>
+            <p class="academy-practice-description">Prerrequisitos: M47 · FileReader, M48 · Canvas. Dibuja figuras verificables en Canvas 2D y valida tipo MIME y tamaño antes de leer archivos locales.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación en Git Bash y código real</h2>
+                <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
+                <pre class="code-block"><code>mkdir lab-06b-canvas-files && cd lab-06b-canvas-files
+touch index.html app.js</code></pre>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Canvas y archivos seguros&lt;/title&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;canvas id="lienzo" width="240" height="120"&gt;&lt;/canvas&gt;
+  &lt;p id="estado" role="status"&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>app.js</h3>
+                <pre class="code-block"><code>// Valida tamaño y tipo MIME antes de aceptar un archivo local.
+function validarArchivo(archivo, maxBytes = 1048576) {
+    if (!archivo) return { ok: false, motivo: "Sin archivo" };
+    const permitidos = ["image/png", "image/jpeg", "text/plain"];
+    if (!permitidos.includes(archivo.type)) return { ok: false, motivo: "Tipo no permitido" };
+    if (archivo.size &gt; maxBytes) return { ok: false, motivo: "Supera 1 MB" };
+    return { ok: true, motivo: "Archivo válido" };
+}
+// Dibuja en Canvas 2D y actualiza estado accesible.
+const canvas = document.querySelector("#lienzo");
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#facc15";
+ctx.fillRect(20, 20, 120, 60);
+document.querySelector("#estado").textContent = validarArchivo({ type: "image/png", size: 2048 }).motivo;</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, errores frecuentes y reto</h2>
+                <p><strong>Resultado esperado:</strong> Rectángulo amarillo dibujado en (20, 20, 120, 60) y estado "Archivo válido". Un .exe devuelve "Tipo no permitido".</p>
+                <p><strong>Errores frecuentes:</strong> Leer archivos arbitrarios sin limitar size ni type o no comprobar getContext("2d").</p>
+                <h3>Reto autónomo</h3>
+                <p>Agrega un input type="file" que muestre la vista previa segura en el canvas si es PNG/JPEG.</p>
+                <div class="academy-hints-list">
+                    <details><summary>Nivel 1 · Orientación</summary><p>Siempre valida <code>file.type</code> y <code>file.size</code> antes de invocar <code>FileReader</code>.</p></details>
+                    <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>canvas.getContext("2d")</code>, <code>fillRect()</code> y una lista blanca de tipos MIME.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Comprueba existencia, tipo y tamaño. 2) Obtén contexto 2D. 3) Dibuja coordenadas verificables.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p>Rechazar <code>application/x-msdownload</code> o archivos > 1 MB protege la memoria del navegador.</p></details>
+                </div>
+                <h3>Rúbrica de evaluación</h3>
+                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
+            </article>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
+    </main>
+</body>
+</html>

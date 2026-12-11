@@ -128,7 +128,7 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 
 ## Práctica independiente y evidencia de dominio
 
-- [Ejercicio asociado](../../Ejercicios/Fundamentos/06-tipografia/index.html)
+- [Ejercicio asociado](../../Ejercicios/Fundamentos/04a-tipografia/index.html)
 - [Lab 06 · Jerarquía tipográfica y legibilidad](../../Laboratorios/Fundamentos/06-lab-tipografia/index.html)
 
 Entrega los archivos, tabla de tamaños y pesos, capturas de lectura normal y ampliada, y nombre de la fuente realmente utilizada.

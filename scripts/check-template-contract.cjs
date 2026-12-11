@@ -27,7 +27,54 @@ const MIGRATED_JS_ROUTES = new Map([
     ['JAVASCRIPT/Avanzado/07. Objeto Screen/index.html', 'JAVASCRIPT/Intermedio/07. Objeto Screen/index.html'],
     ['JAVASCRIPT/Avanzado/08. Navigator/index.html', 'JAVASCRIPT/Intermedio/08. Navigator/index.html']
 ]);
-const MIGRATED_JS_REVERSE = new Map([...MIGRATED_JS_ROUTES.entries()].map(([oldPath, newPath]) => [newPath, oldPath]));
+const RENAMED_JS_EXERCISES = new Map([
+    ['GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/04a-seleccion-de-fragmentos/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/04b-interpretacion-de-estados/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/04c-commits-atomicos/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/04d-inspeccion-de-instantaneas/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/04e-repositorio-desordenado/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/04f-auditoria-de-rastreo/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/05a-configuracion-de-remotos/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/05b-clonacion-y-seguimiento/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/05c-inspector-de-sincronizacion/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/05d-diagnostico-de-push-rechazado/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/05e-autenticacion-y-publicacion-segura/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/33-administracion-de-ramas/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/06a-administracion-de-ramas/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/34-inspector-de-head/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/06b-inspector-de-head/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/06c-prediccion-de-grafos/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/36-integracion-fast-forward/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/06d-integracion-fast-forward/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/37-integracion-divergente/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/06e-integracion-divergente/index.html'],
+    ['GIT y GITHUB/Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html', 'GIT y GITHUB/Ejercicios/Fundamentos/06f-eliminacion-segura-de-ramas/index.html'],
+    ['GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html', 'GIT y GITHUB/Ejercicios/Intermedio/14-revision-de-pull-request/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/15-investigacion-con-blame-y-grep/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/16-cherry-pick-y-git-bisect/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/17-proteccion-de-secretos/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/18-diagnostico-de-github-actions/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/19-objetos-internos-de-git/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/20-diagnostico-de-staging-remoto-y-worktree/index.html'],
+    ['GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', 'GIT y GITHUB/Ejercicios/Avanzado/21-investigacion-de-regresiones-no-clasificables/index.html'],
+    ['CSS/Ejercicios/Fundamentos/04-colores-y-unidades/index.html', 'CSS/Ejercicios/Fundamentos/03a-colores-y-unidades/index.html'],
+    ['CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html', 'CSS/Ejercicios/Fundamentos/04-box-model-y-especificidad/index.html'],
+    ['CSS/Ejercicios/Fundamentos/06-tipografia/index.html', 'CSS/Ejercicios/Fundamentos/04a-tipografia/index.html'],
+    ['CSS/Ejercicios/Fundamentos/07-fondos-bordes-y-sombras/index.html', 'CSS/Ejercicios/Fundamentos/04b-fondos-bordes-y-sombras/index.html'],
+    ['CSS/Ejercicios/Intermedio/05. Position y Z-Index/index.html', 'CSS/Ejercicios/Intermedio/05-position-y-z-index/index.html'],
+    ['CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html', 'CSS/Ejercicios/Intermedio/06-reto-flexbox-y-grid/index.html'],
+    ['CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html', 'CSS/Ejercicios/Intermedio/07-responsive-media-y-clamp/index.html'],
+    ['CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html', 'CSS/Ejercicios/Avanzado/08-variables-css-y-modo-oscuro/index.html'],
+    ['CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html', 'CSS/Ejercicios/Avanzado/09-transiciones-y-keyframes/index.html'],
+    ['CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html', 'CSS/Ejercicios/Avanzado/10-container-queries-y-has/index.html'],
+    ['JAVASCRIPT/Ejercicios/Intermedio/6 Notas de Cofla/index.html', 'JAVASCRIPT/Ejercicios/Intermedio/7 Notas de Cofla/index.html'],
+    ['JAVASCRIPT/Ejercicios/Intermedio/7 Compañeros de Cofla Htdocs/index.html', 'JAVASCRIPT/Ejercicios/Intermedio/8 Compañeros de Cofla Htdocs/index.html'],
+    ['JAVASCRIPT/Ejercicios/Intermedio/7 Delegacion de Eventos y Closest/index.html', 'JAVASCRIPT/Ejercicios/Intermedio/9 Delegacion de Eventos y Closest/index.html'],
+    ['JAVASCRIPT/Ejercicios/Intermedio/8 Fetch y Estados de UI/index.html', 'JAVASCRIPT/Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html'],
+    ['JAVASCRIPT/Laboratorios/Intermedio/04-eventos-y-formularios/index.html', 'JAVASCRIPT/Laboratorios/Intermedio/05-eventos-y-formularios/index.html'],
+    ['JAVASCRIPT/Laboratorios/Intermedio/05-promesas-json-fetch/index.html', 'JAVASCRIPT/Laboratorios/Intermedio/06-promesas-json-fetch/index.html'],
+    ['JAVASCRIPT/Laboratorios/Avanzado/06-persistencia-local/index.html', 'JAVASCRIPT/Laboratorios/Avanzado/09-persistencia-local/index.html']
+]);
+const MIGRATED_JS_REVERSE = new Map([
+    ...[...MIGRATED_JS_ROUTES.entries()].map(([oldPath, newPath]) => [newPath, oldPath]),
+    ...[...RENAMED_JS_EXERCISES.entries()].map(([oldPath, newPath]) => [newPath, oldPath])
+]);
 const git = args => execFileSync('git',args,{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024}); // Respeta rutas con espacios.
 const normalize = value => value.replace(/\r\n/g,'\n').trim(); // Evita diferencias falsas por CRLF.
 function resolveRef(file, raw) {
@@ -125,6 +172,11 @@ function run() {
         if (current.other.length || current.inline.length || current.sheet!==1 || current.motor!==1) debt.push({file,other:current.other,inline:current.inline.length,sheet:current.sheet,motor:current.motor}); // No declara la deuda cerrada.
     }
     for (const file of baseRoutes) {
+        const renamedTarget = RENAMED_JS_EXERCISES.get(file);
+        if (renamedTarget) {
+            if (!currentRoutes.has(renamedTarget)) errors.push(file+': falta ruta renombrada en el registro');
+            continue;
+        }
         const migratedTarget = MIGRATED_JS_ROUTES.get(file);
         if (migratedTarget) {
             if (!currentRoutes.has(migratedTarget) || !tracked.has(file)) {

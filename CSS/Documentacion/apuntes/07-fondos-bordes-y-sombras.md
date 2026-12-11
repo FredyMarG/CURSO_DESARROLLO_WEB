@@ -138,7 +138,7 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 
 ## Práctica independiente y evidencia de dominio
 
-- [Ejercicio asociado](../../Ejercicios/Fundamentos/07-fondos-bordes-y-sombras/index.html)
+- [Ejercicio asociado](../../Ejercicios/Fundamentos/04b-fondos-bordes-y-sombras/index.html)
 - [Lab 07 · Tarjeta con gradiente, borde y sombra](../../Laboratorios/Fundamentos/07-lab-fondos-bordes-y-sombras/index.html)
 
 Entrega HTML y CSS, capturas con y sin gradiente/sombra, medidas de borde y contraste comprobado sobre ambos fondos.

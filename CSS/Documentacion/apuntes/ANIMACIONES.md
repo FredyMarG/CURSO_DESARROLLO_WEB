@@ -398,4 +398,4 @@ Respeta a los usuarios con sensibilidad al movimiento o trastornos vestibulares:
 | `@media (prefers-reduced-motion: reduce)` | Desactiva o suaviza animaciones por accesibilidad |
 
 ## Práctica interactiva recomendada
-- Prueba curvas y `@keyframes` en **Ejercicio 11 — Transiciones y Keyframes** (`HTML y CSS/Ejercicios/07. Transiciones y Keyframes/index.html`).
+- Prueba curvas y `@keyframes` en **Ejercicio 11 — Transiciones y Keyframes** (`HTML y CSS/Ejercicios/09-transiciones-y-keyframes/index.html`).

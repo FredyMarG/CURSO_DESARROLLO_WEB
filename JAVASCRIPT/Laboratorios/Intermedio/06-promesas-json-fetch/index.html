@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Laboratorio real con pasos, evidencia y solución reproducible. -->
+<html lang="es" data-academy-view="ejercicio-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 06 · Promesas, JSON y fetch | JavaScript</title><link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg"><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Intermedio/06-promesas-json-fetch/index.html"><main class="academy-practice"><header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 06 · INTERMEDIO</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav><h1>Lab 06 · Promesas, JSON y fetch</h1><p class="academy-practice-description">Prerrequisitos: Promesas (Intermedio) a Fetch (Intermedio). Consume datos locales mediante HTTP, distingue errores de red y HTTP y presenta resultados.</p></header>
+<section class="academy-horizontal-grid"><article class="academy-card-panel"><h2>Preparación y ejecución</h2><ol><li>Crea una carpeta nueva con index.html y app.js.</li><li>Copia los archivos de solución y ábrelos en el navegador.</li><li>Usa Live Server y DevTools para reproducir la práctica localmente.</li><li>Predice el resultado y prueba las modificaciones indicadas.</li></ol><p>Crea cursos.json con el contenido [{&quot;nombre&quot;:&quot;HTML&quot;},{&quot;nombre&quot;:&quot;CSS&quot;}] y abre la carpeta usando Live Server. No abras el archivo mediante file://.</p><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Promesas, JSON y fetch&lt;/title&gt;
+  &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;button id=&quot;cargar&quot;&gt;Cargar cursos&lt;/button&gt;
+&lt;pre id=&quot;salida&quot; role=&quot;status&quot;&gt;&lt;/pre&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>app.js</h3><pre class="code-block"><code>// Selecciona el botón y la región de salida.
+const boton = document.querySelector(&quot;#cargar&quot;);
+const salida = document.querySelector(&quot;#salida&quot;);
+// Ejecuta una consulta asíncrona al hacer clic.
+boton.addEventListener(&quot;click&quot;, async () =&gt; {
+    salida.textContent = &quot;Cargando...&quot;;
+    try {
+        // Solicita el JSON servido localmente.
+        const respuesta = await fetch(&quot;./cursos.json&quot;);
+        if (!respuesta.ok) throw new Error(&quot;HTTP &quot; + respuesta.status);
+        // Convierte el cuerpo JSON y prepara texto legible.
+        const cursos = await respuesta.json();
+        salida.textContent = cursos.map(curso =&gt; curso.nombre).join(&quot;\n&quot;);
+    } catch (error) {
+        // Informa del fallo sin recargar la página.
+        salida.textContent = error.message;
+    }
+});</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones y evidencias</h2><p>HTML y CSS en líneas separadas. Renombra cursos.json: se muestra un error HTTP. Restaura el archivo.</p><p>Conserva los archivos, captura la salida y registra el comportamiento antes y después de cada cambio. Comprueba la consola y prueba con teclado cuando existan controles.</p><h3>Reto autónomo</h3><p>Prueba un JSON inválido y un array vacío; añade un mensaje específico para ambos casos.</p><details><summary>Pista 1 · Enfoque conceptual</summary><p>Recuerda que <code>fetch()</code> solo rechaza por fallo de red; debes comprobar explícitamente <code>response.ok</code> para detectar errores HTTP (404/500).</p></details><details><summary>Pista 2 · API y herramientas</summary><p>Utiliza <code>async/await</code>, bloques <code>try/catch/finally</code>, <code>response.ok</code> y <code>response.json()</code> con estados visuales de carga y error.</p></details><details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Muestra el indicador de carga. 2) Verifica <code>if (!res.ok) throw new Error(...)</code>. 3) Parsea JSON y renderiza con <code>textContent</code>. 4) Restaura el estado en <code>finally</code>.</p></details><details><summary>Pista 4 · Diagnóstico y solución</summary><p>Comprueba Array.isArray y length después de await respuesta.json().</p></details><h3>Criterio de dominio</h3><ul><li>Explico el propósito de cada instrucción.</li><li>Reproduzco el resultado sin copiar una salida.</li><li>Compruebo un caso límite y corrijo errores.</li></ul></article></section><nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav></main></body></html>

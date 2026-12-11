@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Laboratorio real con pasos en Git Bash, código comentado y solución reproducible. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 07 · Validación RegExp | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Intermedio/07-regex-y-validacion/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 07 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 07 · Validación RegExp</h1>
+            <p class="academy-practice-description">Prerrequisitos: M22 · Try/catch, M23 · Expresiones regulares. Valida códigos de curso y correos con RegExp, capturando excepciones y probando casos positivos y negativos.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación en Git Bash y código real</h2>
+                <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
+                <pre class="code-block"><code>mkdir lab-05a-regex && cd lab-05a-regex
+touch index.html app.js</code></pre>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Validación con RegExp&lt;/title&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;input id="codigo" value="JS-2026"&gt;
+  &lt;button id="validar"&gt;Validar&lt;/button&gt;
+  &lt;p id="salida" role="status"&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>app.js</h3>
+                <pre class="code-block"><code>// Exige exactamente 2-4 letras mayúsculas, guion y 4 dígitos (^ y $ anclan toda la cadena).
+const patronCodigo = /^[A-Z]{2,4}-\d{4}$/;
+const salida = document.querySelector("#salida");
+function validarCodigo(valor) {
+    const limpio = String(valor || "").trim();
+    if (!limpio) throw new Error("El código es obligatorio");
+    return patronCodigo.test(limpio);
+}
+document.querySelector("#validar").addEventListener("click", () =&gt; {
+    try {
+        const ok = validarCodigo(document.querySelector("#codigo").value);
+        salida.textContent = ok ? "Código válido" : "Formato inválido (ej. JS-2026)";
+    } catch (err) {
+        salida.textContent = err.message;
+    }
+});</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, errores frecuentes y reto</h2>
+                <p><strong>Resultado esperado:</strong> "JS-2026" muestra "Código válido"; "js-26" muestra "Formato inválido"; "" muestra "El código es obligatorio".</p>
+                <p><strong>Errores frecuentes:</strong> Olvidar anclas ^ y $ (acepta "XXX-JS-2026-ZZZ") o usar bandera /g con .test() en llamadas repetidas.</p>
+                <h3>Reto autónomo</h3>
+                <p>Agrega validación de correo simple y muestra un mensaje específico por cada campo inválido.</p>
+                <div class="academy-hints-list">
+                    <details><summary>Nivel 1 · Orientación</summary><p>Sin <code>^</code> y <code>$</code>, una expresión regular busca coincidencias parciales dentro del texto.</p></details>
+                    <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>RegExp.prototype.test()</code> sin bandera <code>g</code> para evitar avance de <code>lastIndex</code>.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Recorta espacios con <code>trim()</code>. 2) Lanza error si está vacío. 3) Evalúa <code>patronCodigo.test(limpio)</code>.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>/^[A-Z]{2,4}-\d{4}$/.test("JS-2026") === true</code>; para <code>"js-2026"</code> retorna <code>false</code>.</p></details>
+                </div>
+                <h3>Rúbrica de evaluación</h3>
+                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
+            </article>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
+    </main>
+</body>
+</html>

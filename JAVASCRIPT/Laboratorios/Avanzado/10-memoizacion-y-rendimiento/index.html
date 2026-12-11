@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Laboratorio real con pasos en Git Bash, código comentado y solución reproducible. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 10 · Memoización y rendimiento | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Avanzado/10-memoizacion-y-rendimiento/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 10 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 10 · Memoización y rendimiento</h1>
+            <p class="academy-practice-description">Prerrequisitos: M41 · Memoización. Implementa una caché Map con límite LRU, mide tiempos con performance.now() y evita fugas de memoria.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación en Git Bash y código real</h2>
+                <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
+                <pre class="code-block"><code>mkdir lab-06a-memo && cd lab-06a-memo
+touch index.html app.js</code></pre>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Memoización y Map LRU&lt;/title&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;pre id="salida" role="status"&gt;&lt;/pre&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>app.js</h3>
+                <pre class="code-block"><code>// Crea una función memoizada con límite máximo de entradas en Map.
+function memoizar(fn, maxSize = 50) {
+    const cache = new Map();
+    return function (...args) {
+        // JSON.stringify evita colisiones como [1, "2,3"] frente a [1, 2, 3].
+        const clave = JSON.stringify(args);
+        if (cache.has(clave)) return { valor: cache.get(clave), hit: true };
+        const resultado = fn(...args);
+        if (cache.size &gt;= maxSize) {
+            cache.delete(cache.keys().next().value); // Expulsa la clave más antigua.
+        }
+        cache.set(clave, resultado);
+        return { valor: resultado, hit: false };
+    };
+}
+const cuadradoCostoso = memoizar(n =&gt; n * n, 2);
+console.log(cuadradoCostoso(9)); // { valor: 81, hit: false }
+console.log(cuadradoCostoso(9)); // { valor: 81, hit: true }</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, errores frecuentes y reto</h2>
+                <p><strong>Resultado esperado:</strong> Primera llamada: hit: false (calcula 81); segunda llamada con 9: hit: true; al insertar 3 claves con maxSize=2 se expulsa la primera.</p>
+                <p><strong>Errores frecuentes:</strong> Memoizar funciones impuras o usar args.join(",") produciendo colisiones de clave.</p>
+                <h3>Reto autónomo</h3>
+                <p>Mide con performance.now() un cálculo recursivo de Fibonacci(35) con y sin memoización.</p>
+                <div class="academy-hints-list">
+                    <details><summary>Nivel 1 · Orientación</summary><p>La caché solo es segura cuando el mismo argumento produce siempre exactamente el mismo resultado.</p></details>
+                    <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>Map</code> (mantiene orden de inserción) y <code>cache.keys().next().value</code> para expulsar la entrada más antigua.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Serializa argumentos. 2) Verifica <code>cache.has(clave)</code>. 3) Calcula, controla <code>maxSize</code> y guarda.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p>La primera ejecución devuelve <code>hit: false</code> y la segunda con idéntico argumento devuelve <code>hit: true</code>.</p></details>
+                </div>
+                <h3>Rúbrica de evaluación</h3>
+                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
+            </article>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
+    </main>
+</body>
+</html>

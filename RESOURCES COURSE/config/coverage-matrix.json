@@ -23,7 +23,7 @@
           "id": "git-internals-ci",
           "tema": "Objetos internos, seguridad y GitHub Actions",
           "doc": "GIT y GITHUB/Documentacion/apuntes/FUNCIONAMIENTO INTERNO.md",
-          "ejercicio": "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
+          "ejercicio": "GIT y GITHUB/Ejercicios/Avanzado/20-diagnostico-de-staging-remoto-y-worktree/index.html",
           "estado": "verificado"
         }
       ]

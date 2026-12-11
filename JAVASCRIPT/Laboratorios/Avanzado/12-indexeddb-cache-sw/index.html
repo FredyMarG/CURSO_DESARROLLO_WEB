@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Laboratorio real con pasos en Git Bash, código comentado y solución reproducible. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 12 · Caché y Service Worker | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 12 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 12 · Caché y Service Worker</h1>
+            <p class="academy-practice-description">Prerrequisitos: M51 · IndexedDB, M56 · Cache, M57 · Service Workers. Gestiona versionado de caché estática (caches.open / caches.delete) y registro seguro con scope.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación en Git Bash y código real</h2>
+                <p><strong>Requisitos de conexión:</strong> Requiere servidor HTTP local (localhost) o HTTPS para Service Workers y Cache API.</p>
+                <pre class="code-block"><code>mkdir lab-06c-pwa-offline && cd lab-06c-pwa-offline
+touch index.html app.js</code></pre>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Versionado de Cache y SW&lt;/title&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;pre id="salida" role="status"&gt;&lt;/pre&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>app.js</h3>
+                <pre class="code-block"><code>// Determina qué cachés antiguas deben eliminarse durante activate del Service Worker.
+function cachésObsoletas(nombresExistentes, versionActual) {
+    if (!Array.isArray(nombresExistentes) || !versionActual) return [];
+    return nombresExistentes.filter(nombre =&gt; nombre !== versionActual);
+}
+// Verifica disponibilidad de APIs antes de registrar Service Worker con scope local.
+const soporte = {
+    indexedDB: "indexedDB" in window,
+    caches: "caches" in window,
+    sw: "serviceWorker" in navigator
+};
+const obsoletas = cachésObsoletas(["app-v1", "app-v2"], "app-v2");
+document.querySelector("#salida").textContent = JSON.stringify({ soporte, obsoletas });</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, errores frecuentes y reto</h2>
+                <p><strong>Resultado esperado:</strong> obsoletas devuelve ["app-v1"] conservando "app-v2", y soporte muestra capacidades del navegador.</p>
+                <p><strong>Errores frecuentes:</strong> Olvidar eliminar cachés anteriores en el evento activate o registrar el SW sin comprobar "serviceWorker" in navigator.</p>
+                <h3>Reto autónomo</h3>
+                <p>Crea sw.js en la misma carpeta aplicando estrategia Cache-First para index.html y app.js.</p>
+                <div class="academy-hints-list">
+                    <details><summary>Nivel 1 · Orientación</summary><p>Cada versión nueva de la app debe cambiar el nombre de la caché (ej. <code>app-v2</code>) y limpiar versiones viejas en <code>activate</code>.</p></details>
+                    <details><summary>Nivel 2 · API y herramientas</summary><p>Comprueba <code>"caches" in window</code> y <code>"serviceWorker" in navigator</code> antes de invocarlas.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Filtra las claves distintas a la versión actual. 2) Elimínalas con <code>caches.delete(clave)</code>.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>cachésObsoletas(["app-v1", "app-v2"], "app-v2")</code> devuelve <code>["app-v1"]</code>.</p></details>
+                </div>
+                <h3>Rúbrica de evaluación</h3>
+                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
+            </article>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
+    </main>
+</body>
+</html>

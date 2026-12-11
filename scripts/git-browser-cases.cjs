@@ -552,7 +552,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#checkPr');
     check('Git: cambiar el plan invalida la revisión antes de aprobar el PR', get('#prFb').classList.contains('err'));
 
-    await go(course + 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html');
+    await go(course + 'Ejercicios/Avanzado/16-cherry-pick-y-git-bisect/index.html');
     const skip = [...page().querySelectorAll('#bisectList button')].find(button => button.textContent === 'Omitir' && !button.disabled);
     skip.click();
     check('Git: bisect registra revisiones omitidas e intentos', read('#bisectFeedback').includes('Intentos: 1'));
@@ -564,7 +564,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#pick-continue');
     check('Git: cherry-pick verificado conserva la corrección y el permiso', read('#pick-progress').includes('Corrección recuperada'));
 
-    await go(course + 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html');
+    await go(course + 'Ejercicios/Avanzado/20-diagnostico-de-staging-remoto-y-worktree/index.html');
     value('.scenario input', 'git restore --staged -- src/app.js otro.js');
     click('[data-check]');
     check('Git: diagnóstico rechaza argumentos sobrantes', read('[data-fb]').includes('no resuelve'));

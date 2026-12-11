@@ -119,7 +119,7 @@ Explica por qué rem resulta útil para tamaños de texto, cuándo un porcentaje
 
 ## Práctica independiente y evidencia de dominio
 
-- [Ejercicio de colores y unidades](../../Ejercicios/Fundamentos/04-colores-y-unidades/index.html)
+- [Ejercicio de colores y unidades](../../Ejercicios/Fundamentos/03a-colores-y-unidades/index.html)
 - [Laboratorio 04 — Colores, contraste y unidades](../../Laboratorios/Fundamentos/04-lab-colores-y-unidades/index.html)
 
 Predice y comprueba la fuente, el relleno y el tamaño del título para raíces de 16px y 20px. Entrega HTML, CSS, valores calculados, comprobación de contraste y explicación de la diferencia entre alfa y opacity. Aplica lo aprendido al proyecto de tarjeta de presentación sin exigir contenidos de niveles posteriores.

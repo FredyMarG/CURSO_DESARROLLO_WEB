@@ -419,7 +419,7 @@ test('la migración de Auditoría 08 eliminó rutas duplicadas y separó Proyect
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/rubrica.json')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html')), true);
-    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/cherry-pick.js')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Ejercicios/Avanzado/16-cherry-pick-y-git-bisect/cherry-pick.js')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/estilos.css')), false);
     assert.equal(fs.existsSync(path.join(repoRoot, 'RESOURCES COURSE/css/academy.css')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md')), true);
@@ -556,16 +556,16 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
     const hud = read('RESOURCES COURSE/config/courses.js'); // Secuencia de navegación.
     // Cada ruta identifica una actividad independiente de las ampliaciones recientes.
     const activities = [
-        'Ejercicios/Fundamentos/20-seleccion-de-fragmentos',
-        'Ejercicios/Intermedio/21-revision-de-pull-request',
-        'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables',
+        'Ejercicios/Fundamentos/04a-seleccion-de-fragmentos',
+        'Ejercicios/Intermedio/14-revision-de-pull-request',
+        'Ejercicios/Avanzado/21-investigacion-de-regresiones-no-clasificables',
         'Proyectos/Avanzado/07-auditoria-de-integracion-continua',
         'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones',
-        'Ejercicios/Fundamentos/23-interpretacion-de-estados',
-        'Ejercicios/Fundamentos/24-commits-atomicos',
-        'Ejercicios/Fundamentos/25-inspeccion-de-instantaneas',
-        'Ejercicios/Fundamentos/26-repositorio-desordenado',
-        'Ejercicios/Fundamentos/27-auditoria-de-rastreo',
+        'Ejercicios/Fundamentos/04b-interpretacion-de-estados',
+        'Ejercicios/Fundamentos/04c-commits-atomicos',
+        'Ejercicios/Fundamentos/04d-inspeccion-de-instantaneas',
+        'Ejercicios/Fundamentos/04e-repositorio-desordenado',
+        'Ejercicios/Fundamentos/04f-auditoria-de-rastreo',
         'Proyectos/Fundamentos/09-documentacion-versionada',
         'Proyectos/Fundamentos/10-auditoria-repositorio-local',
     ];

@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Ejercicio progresivo con interfaz global compartida y funcionamiento offline. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>31C. Workers y XSS | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Ejercicios/Avanzado/Workers y XSS/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 31C · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>31C. Workers y XSS</h1>
+            <p class="academy-practice-description">Procesa cómputo fuera del hilo principal (con respaldo seguro) y neutraliza entradas HTML maliciosas.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Objetivo, competencias y enunciado</h2>
+                <p><strong>Competencias:</strong> M55 · Web Workers (aislamiento y respaldo) y seguridad frontend XSS (textContent).</p>
+                <p><strong>Prerrequisitos:</strong> M18 · DOM, M22 · Try/catch, M55 · Web Workers.</p>
+                <p><strong>Enunciado:</strong> Calcula la suma de primos hasta N usando un Blob Worker cuando el entorno lo permite (o respaldo síncrono controlado), y renderiza texto con posible carga XSS usando textContent.</p>
+                <p><strong>Datos de ejemplo:</strong> N = 50 + texto &quot;&lt;img src=&quot;https://ejemplo.invalid/x&quot; onerror=alert(1)&gt;&quot; -&gt; suma = 328 y texto literal sin ejecutar script.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Valida el rango de N</li><li>Neutraliza marcado HTML con textContent</li><li>Funciona offline sin errores de consola.</li></ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica ejecutable en vivo</h2>
+                
+                <div class="academy-js-simulator">
+                    <div class="controls">
+                        <div>
+                            <label for="ex31c-n">Límite N (10–5000):</label>
+                            <input id="ex31c-n" type="number" min="10" max="5000" value="50">
+                        </div>
+                        <div>
+                            <label for="ex31c-tag">Etiqueta de prueba XSS:</label>
+                            <input id="ex31c-tag" type="text" value="Prueba XSS">
+                        </div>
+                        <button id="ex31c-run" type="button">Procesar seguro</button>
+                    </div>
+                    <div id="ex31c-out" class="output" role="status" aria-live="polite">Pulsa "Procesar seguro" para ejecutar.</div>
+                </div>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un Worker no tiene acceso directo al DOM; toda comunicación ocurre por mensajes (<code>postMessage</code>) serializados.</p></details>
+                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Nunca insertes entradas del usuario con <code>innerHTML</code>; usa <code>textContent</code> para neutralizar scripts.</p></details>
+                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Valida el rango de <code>N</code> antes de procesar. 2) Calcula la suma en función pura o Worker. 3) Escribe el resultado y la etiqueta con <code>textContent</code>.</p></details>
+                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p>Para <code>N = 50</code>, la suma de primos es <code>328</code> y <code>&lt;img src=x onerror=alert(1)&gt;</code> aparece como texto plano inofensivo.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

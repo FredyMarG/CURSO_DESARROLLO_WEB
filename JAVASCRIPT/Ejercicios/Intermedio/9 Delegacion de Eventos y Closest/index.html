@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: JAVASCRIPT/JavaScript (Intermedio)/EJERCICIOS/9 Delegacion de Eventos y Closest/index.html
+     Título: Delegación de Eventos y closest()
+     Propósito: controlar múltiples botones dinámicos con un único addEventListener en el contenedor padre.
+-->
+<html lang="es" data-academy-view="exercise-ui">
+<head>
+    <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título de la pestaña del navegador -->
+    <title>21. Delegación de Eventos y closest() | JS Mid</title>
+    <!-- Hoja de estilos y script del tema oscuro amarillo JavaScript -->
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <!-- Favicon oficial de JavaScript desde Flaticon -->
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+</head>
+<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/9 Delegacion de Eventos y Closest/index.html" data-level="intermedio">
+    <!-- Contenedor principal del ejercicio -->
+    <div class="enunciado">
+        <h1 class="title">21. 🎯 Delegación de Eventos y closest() — JS Mid</h1>
+        <p>En lugar de registrar un listener por cada botón, el contenedor padre <code>#taskBoard</code> escucha todos los clics usando <code>e.target.closest('[data-action]')</code>, incluso en elementos agregados dinámicamente.</p>
+        <!-- Barra para añadir nuevas tareas dinámicas al tablero -->
+        <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
+            <input class="academy-control-flex academy-control-min-200" type="text" id="newTaskInput" placeholder="Nueva tarea dinámica..." />
+            <button type="button" id="btnAddTask">➕ Agregar tarea</button>
+        </div>
+        <!-- Lista padre donde se delega el único addEventListener -->
+        <ul class="academy-task-list academy-gap-8 academy-mb-12" id="taskBoard"></ul>
+        <!-- Panel de registro que confirma la delegación activa -->
+        <div class="academy-practice-output academy-output-compact academy-font-monospace" id="eventLog">
+            Haz clic en Completar o Eliminar sobre cualquier fila: solo existe 1 listener activo en <code>#taskBoard</code>.
+        </div>
+    </div>
+
+    <script>
+        /* Demostración de delegación de eventos con e.target.closest() */
+        (() => {
+            const board = document.getElementById('taskBoard'); // Contenedor único con listener
+            const input = document.getElementById('newTaskInput'); // Campo de texto para nueva tarea
+            const log = document.getElementById('eventLog'); // Caja de registro de eventos
+            let seq = 1; // Contador incremental para identificar filas
+
+            // Construye un elemento <li> con botones marcados mediante data-action
+            const createTaskItem = (text) => {
+                const li = document.createElement('li'); // Crea fila de tarea
+                li.dataset.id = String(seq++); // Asigna identificador único
+                li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(250,204,21,.2);';
+                li.innerHTML = `<span class="task-text">${text}</span><div style="display:flex;gap:6px;"><button type="button" data-action="toggle">✓</button><button type="button" data-action="delete">✕</button></div>`;
+                return li; // Retorna el nodo listo
+            };
+
+            // Único listener delegado en el padre: cubre elementos existentes y futuros
+            board.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-action]'); // Busca el botón de acción más cercano
+                if (!btn) return; // Ignora clics en zonas vacías o texto
+                const row = btn.closest('li'); // Sube al <li> contenedor de la tarea
+                const action = btn.dataset.action; // Lee la acción solicitada (toggle o delete)
+
+                if (action === 'toggle') { // Marca o desmarca la tarea como completada
+                    const txt = row.querySelector('.task-text');
+                    txt.style.textDecoration = txt.style.textDecoration === 'line-through' ? 'none' : 'line-through';
+                    log.textContent = `Delegado [toggle] capturado en tarea #${row.dataset.id} (1 listener total).`;
+                } else if (action === 'delete') { // Elimina la fila directamente del DOM
+                    const id = row.dataset.id;
+                    row.remove();
+                    log.textContent = `Delegado [delete] eliminó tarea #${id} sin re-registrar listeners.`;
+                }
+            });
+
+            // Agrega una nueva tarea dinámica sin necesidad de añadir nuevos listeners
+            document.getElementById('btnAddTask').addEventListener('click', () => {
+                const val = input.value.trim() || `Tarea dinámica #${seq}`; // Texto ingresado o por defecto
+                board.appendChild(createTaskItem(val)); // Inserta al final de la lista
+                input.value = ''; // Limpia el campo
+            });
+
+            // Inserta 3 tareas iniciales de demostración
+            ['Configurar listener único', 'Capturar data-action con closest()', 'Probar elementos dinámicos'].forEach(t => board.appendChild(createTaskItem(t)));
+        })();
+    </script>
+
+    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 21. Delegacion de Eventos y Closest">
+        <h2>Ayudas progresivas (21. Delegacion de Eventos y Closest)</h2>
+        <details>
+            <summary>Pista 1 · Orientación conceptual</summary>
+            <p>Centraliza los eventos de clic de múltiples tarjetas o botones dinámicos en un único listener sobre el contenedor padre.</p>
+        </details>
+        <details>
+            <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
+            <p>Usa <code>container.addEventListener("click", ...)</code>, <code>event.target.closest("[data-action]")</code> y atributos <code>dataset</code> para identificar la acción y fila.</p>
+        </details>
+        <details>
+            <summary>Pista 3 · Procedimiento paso a paso</summary>
+            <p>1) Registra un solo listener en el contenedor lista. 2) Busca con <code>closest()</code> el botón pulsado (ignorando clics fuera de botones). 3) Lee <code>dataset</code> y ejecuta la acción correspondiente.</p>
+        </details>
+        <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Añade un nuevo ítem dinámicamente y comprueba que sus botones funcionan sin registrar listeners adicionales; la lógica está en el <code>&lt;script&gt;</code> de este archivo HTML.</p>
+        </details>
+    </section>
+</body>
+</html>

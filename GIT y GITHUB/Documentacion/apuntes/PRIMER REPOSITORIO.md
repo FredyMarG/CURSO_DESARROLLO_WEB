@@ -345,11 +345,11 @@ Este reto prepara la fase local del [Proyecto 01](../../Proyectos/Fundamentos/01
 
 Realiza estas actividades después de los fundamentos locales, antes de la evaluación de nivel. Las etiquetas visibles 04A–04F mantienen la progresión de las prácticas locales antes de los remotos. Las rutas históricas se conservan.
 
-- [04B. Interpretación de estados](../../Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html): Predice y reproduce estados combinados.
-- [04C. Construcción de commits atómicos](../../Ejercicios/Fundamentos/24-commits-atomicos/index.html): Separa modificaciones según su propósito.
-- [04D. Inspección de instantáneas](../../Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html): Contrasta disco, índice y HEAD.
-- [04E. Diagnóstico de un repositorio desordenado](../../Ejercicios/Fundamentos/26-repositorio-desordenado/index.html): Organiza cambios sin perder información.
-- [04F. Auditoría de archivos rastreados](../../Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html): Corrige exclusiones y comprueba el historial.
+- [04B. Interpretación de estados](../../Ejercicios/Fundamentos/04b-interpretacion-de-estados/index.html): Predice y reproduce estados combinados.
+- [04C. Construcción de commits atómicos](../../Ejercicios/Fundamentos/04c-commits-atomicos/index.html): Separa modificaciones según su propósito.
+- [04D. Inspección de instantáneas](../../Ejercicios/Fundamentos/04d-inspeccion-de-instantaneas/index.html): Contrasta disco, índice y HEAD.
+- [04E. Diagnóstico de un repositorio desordenado](../../Ejercicios/Fundamentos/04e-repositorio-desordenado/index.html): Organiza cambios sin perder información.
+- [04F. Auditoría de archivos rastreados](../../Ejercicios/Fundamentos/04f-auditoria-de-rastreo/index.html): Corrige exclusiones y comprueba el historial.
 
 ### Proyectos de aplicación local
 

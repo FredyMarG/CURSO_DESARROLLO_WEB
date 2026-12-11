@@ -104,9 +104,9 @@ La vinculación es una propuesta de preparación mínima basada en los títulos 
 | Laboratorio | Fundamentos | Lab 01 · Variables y tipos | 01 |
 | Laboratorio | Fundamentos | Lab 02 · Condiciones y colecciones | 12 |
 | Laboratorio | Fundamentos | Lab 03 · DOM y construcción segura | 18 |
-| Laboratorio | Intermedio | Lab 04 · Eventos y entradas | 19 |
-| Laboratorio | Intermedio | Lab 05 · Promesas, JSON y fetch | 37 |
-| Laboratorio | Avanzado | Lab 06 · Persistencia con Local Storage | 49 |
+| Laboratorio | Intermedio | Lab 05 · Eventos y entradas | 19 |
+| Laboratorio | Intermedio | Lab 06 · Promesas, JSON y fetch | 37 |
+| Laboratorio | Avanzado | Lab 09 · Persistencia con Local Storage | 49 |
 | Proyecto | Fundamentos | 01. Calculator Pro | 12 |
 | Proyecto | Fundamentos | 02. Object-Oriented RPG | 16 |
 | Proyecto | Intermedio | 03. Student Manager | 19 |
@@ -132,12 +132,12 @@ La vinculación es una propuesta de preparación mínima basada en los títulos 
 | Ejercicio | Avanzado | 31A. Medios y Visibilidad | 42, 43 |
 | Ejercicio | Avanzado | 31B. Historial SPA | 44 |
 | Ejercicio | Avanzado | 31C. Workers y XSS | 55 |
-| Laboratorio | Fundamentos | Lab 03A · Operadores y coerción | 02, 12 |
-| Laboratorio | Intermedio | Lab 05A · Validación RegExp | 23 |
-| Laboratorio | Intermedio | Lab 05B · Migración XHR a Fetch | 31, 37, 38, 40 |
-| Laboratorio | Avanzado | Lab 06A · Memoización y rendimiento | 41 |
-| Laboratorio | Avanzado | Lab 06B · Canvas y archivos | 47, 48 |
-| Laboratorio | Avanzado | Lab 06C · Caché y Service Worker | 51, 56, 57 |
+| Laboratorio | Fundamentos | Lab 04 · Operadores y coerción | 02, 12 |
+| Laboratorio | Intermedio | Lab 07 · Validación RegExp | 23 |
+| Laboratorio | Intermedio | Lab 08 · Migración XHR a Fetch | 31, 37, 38, 40 |
+| Laboratorio | Avanzado | Lab 10 · Memoización y rendimiento | 41 |
+| Laboratorio | Avanzado | Lab 11 · Canvas y archivos | 47, 48 |
+| Laboratorio | Avanzado | Lab 12 · Caché y Service Worker | 51, 56, 57 |
 
 ## Conciliación de rutas físicas y curriculares
 

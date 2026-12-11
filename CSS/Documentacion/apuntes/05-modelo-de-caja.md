@@ -120,7 +120,7 @@ Conserva HTML, CSS y capturas de los resultados. Comprueba el contenido al ampli
 
 ## Práctica independiente y evidencia de dominio
 
-- [Ejercicio asociado](../../Ejercicios/Fundamentos/04.%20Box%20Model%20y%20Especificidad%20CSS/index.html)
+- [Ejercicio asociado](../../Ejercicios/Fundamentos/04-box-model-y-especificidad/index.html)
 - [Lab 05 · Modelo de caja con DevTools](../../Laboratorios/Fundamentos/05-lab-modelo-de-caja/index.html)
 
 Entrega HTML y CSS, tabla de ancho de contenido y borde para ambos modelos y captura del diagrama. Explica el colapso de márgenes sin confundirlo con padding.

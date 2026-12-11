@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Ejercicio progresivo con interfaz global compartida y funcionamiento offline. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>22A. Herencia por Prototipos | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Ejercicios/Intermedio/11 Herencia por Prototipos/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 22A · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>22A. Herencia por Prototipos</h1>
+            <p class="academy-practice-description">Inspecciona propiedades propias vs heredadas usando Object.create(), Object.hasOwn() y Object.getPrototypeOf().</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Objetivo, competencias y enunciado</h2>
+                <p><strong>Competencias:</strong> M20 · Prototipos: cadena de prototipos, delegación y diferenciación entre propiedad propia y heredada.</p>
+                <p><strong>Prerrequisitos:</strong> M16 · POO, M20 · Prototipos.</p>
+                <p><strong>Enunciado:</strong> Crea un prototipo base de vehículo con un método compartido y una instancia derivada mediante Object.create(). Verifica qué claves son propias del objeto y cuáles se heredan del prototipo.</p>
+                <p><strong>Datos de ejemplo:</strong> Entrada: propiedad "marca" (propia) y "describir" (prototipo) -> Propia: true / false.</p>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Distingue propiedad propia frente a heredada</li><li>Comprueba enlace con Object.create()</li><li>Maneja claves inexistentes sin errores.</li></ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Práctica ejecutable en vivo</h2>
+                
+                <div class="academy-js-simulator">
+                    <div class="controls">
+                        <div>
+                            <label for="ex22a-prop">Propiedad a inspeccionar:</label>
+                            <select id="ex22a-prop">
+                                <option value="marca">marca (propiedad propia)</option>
+                                <option value="describir">describir (heredada del prototipo)</option>
+                                <option value="toString">toString (heredada de Object.prototype)</option>
+                                <option value="inexistente">inexistente (no existe en la cadena)</option>
+                            </select>
+                        </div>
+                        <button id="ex22a-run" type="button">Inspeccionar cadena</button>
+                    </div>
+                    <div id="ex22a-out" class="output" role="status" aria-live="polite">Selecciona una propiedad para inspeccionar su origen.</div>
+                </div>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>in</code> busca en toda la cadena de prototipos; <code>Object.hasOwn(obj, clave)</code> revisa únicamente el objeto directo.</p></details>
+                <details><summary>Nivel 2 · Herramientas y APIs</summary><p>Usa <code>Object.create(prototipo)</code> para establecer el enlace de delegación y <code>Object.getPrototypeOf(instancia)</code> para verificarlo.</p></details>
+                <details><summary>Nivel 3 · Procedimiento paso a paso</summary><p>1) Define el objeto prototipo con el método compartido. 2) Crea la instancia con <code>Object.create()</code>. 3) Evalúa <code>Object.hasOwn</code> frente al operador <code>in</code>.</p></details>
+                <details><summary>Nivel 4 · Solucionario razonado y casos de prueba</summary><p>Para <code>"marca"</code>: <code>Object.hasOwn === true</code>; para <code>"describir"</code>: <code>Object.hasOwn === false</code> y <code>"describir" in bici === true</code>.</p></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -382,4 +382,4 @@ button {
 ```
 
 ## Práctica interactiva recomendada
-- Cambia temas y variables en vivo en **Ejercicio 10 — Variables CSS y Modo Oscuro** (`HTML y CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html`).
+- Cambia temas y variables en vivo en **Ejercicio 10 — Variables CSS y Modo Oscuro** (`HTML y CSS/Ejercicios/08-variables-css-y-modo-oscuro/index.html`).

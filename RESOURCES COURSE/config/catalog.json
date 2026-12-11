@@ -320,7 +320,7 @@
     "title": "16. Cherry-pick y Git bisect",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/16-cherry-pick-y-git-bisect/index.html",
     "topics": [
       "git"
     ],
@@ -429,7 +429,7 @@
     "title": "20. Diagnóstico de staging, remoto y worktree",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/20-diagnostico-de-staging-remoto-y-worktree/index.html",
     "topics": [
       "git"
     ],
@@ -556,7 +556,7 @@
     "title": "15. Investigación con blame y grep",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/15-investigacion-con-blame-y-grep/index.html",
     "topics": [
       "git",
       "localizar una línea y leer su contexto"
@@ -610,7 +610,7 @@
     "title": "17. Protección de secretos",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/17-proteccion-de-secretos/index.html",
     "topics": [
       "git",
       "responder a una exposición ficticia"
@@ -628,7 +628,7 @@
     "title": "18. Diagnóstico de GitHub Actions",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/18-diagnostico-de-github-actions/index.html",
     "topics": [
       "git",
       "distinguir errores del pipeline"
@@ -664,7 +664,7 @@
     "title": "19. Objetos internos de Git",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/19-objetos-internos-de-git/index.html",
     "topics": [
       "git",
       "vincular objetos y nombres"
@@ -781,11 +781,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ej-autonomo-20-seleccion-de-fragmentos",
+    "id": "git-ej-autonomo-04a-seleccion-de-fragmentos",
     "title": "04A. Selección de fragmentos con Git",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/04a-seleccion-de-fragmentos/index.html",
     "topics": [
       "git"
     ],
@@ -798,11 +798,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ej-autonomo-21-revision-de-pull-request",
+    "id": "git-ej-autonomo-14-revision-de-pull-request",
     "title": "14. Revisión de cambios y Pull Request",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Intermedio/14-revision-de-pull-request/index.html",
     "topics": [
       "git"
     ],
@@ -815,11 +815,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ej-autonomo-22-investigacion-de-regresiones-no-clasificables",
+    "id": "git-ej-autonomo-21-investigacion-de-regresiones-no-clasificables",
     "title": "21. Bisect con revisiones no clasificables",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/21-investigacion-de-regresiones-no-clasificables/index.html",
     "topics": [
       "git"
     ],
@@ -1573,11 +1573,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-23-interpretacion-de-estados",
+    "id": "git-ex-04b-interpretacion-de-estados",
     "title": "04B. Interpretación de estados",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/04b-interpretacion-de-estados/index.html",
     "topics": [
       "git",
       "staging",
@@ -1592,11 +1592,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-24-commits-atomicos",
+    "id": "git-ex-04c-commits-atomicos",
     "title": "04C. Construcción de commits atómicos",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/04c-commits-atomicos/index.html",
     "topics": [
       "git",
       "staging",
@@ -1611,11 +1611,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-25-inspeccion-de-instantaneas",
+    "id": "git-ex-04d-inspeccion-de-instantaneas",
     "title": "04D. Inspección de instantáneas",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/04d-inspeccion-de-instantaneas/index.html",
     "topics": [
       "git",
       "staging",
@@ -1630,11 +1630,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-26-repositorio-desordenado",
+    "id": "git-ex-04e-repositorio-desordenado",
     "title": "04E. Diagnóstico de un repositorio desordenado",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/04e-repositorio-desordenado/index.html",
     "topics": [
       "git",
       "staging",
@@ -1649,11 +1649,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-27-auditoria-de-rastreo",
+    "id": "git-ex-04f-auditoria-de-rastreo",
     "title": "04F. Auditoría de archivos rastreados",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/04f-auditoria-de-rastreo/index.html",
     "topics": [
       "git",
       "staging",
@@ -1706,11 +1706,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-28-configuracion-de-remotos",
+    "id": "git-ex-05a-configuracion-de-remotos",
     "title": "05A. Configuración y diagnóstico de remotos",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/05a-configuracion-de-remotos/index.html",
     "topics": [
       "git",
       "remotos"
@@ -1724,11 +1724,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-29-clonacion-y-seguimiento",
+    "id": "git-ex-05b-clonacion-y-seguimiento",
     "title": "05B. Clonación y seguimiento",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/05b-clonacion-y-seguimiento/index.html",
     "topics": [
       "git",
       "remotos"
@@ -1742,11 +1742,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-30-inspector-de-sincronizacion",
+    "id": "git-ex-05c-inspector-de-sincronizacion",
     "title": "05C. Inspector de sincronización",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/05c-inspector-de-sincronizacion/index.html",
     "topics": [
       "git",
       "remotos"
@@ -1760,11 +1760,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-31-diagnostico-de-push-rechazado",
+    "id": "git-ex-05d-diagnostico-de-push-rechazado",
     "title": "05D. Diagnóstico de publicaciones rechazadas",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/05d-diagnostico-de-push-rechazado/index.html",
     "topics": [
       "git",
       "remotos"
@@ -1778,11 +1778,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-32-autenticacion-y-publicacion-segura",
+    "id": "git-ex-05e-autenticacion-y-publicacion-segura",
     "title": "05E. Autenticación y publicación segura",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/05e-autenticacion-y-publicacion-segura/index.html",
     "topics": [
       "git",
       "remotos"
@@ -1832,11 +1832,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-33-administracion-de-ramas",
+    "id": "git-ex-06a-administracion-de-ramas",
     "title": "06A. Creación y administración de ramas",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/33-administracion-de-ramas/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/06a-administracion-de-ramas/index.html",
     "topics": [
       "git",
       "ramas",
@@ -1851,11 +1851,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-34-inspector-de-head",
+    "id": "git-ex-06b-inspector-de-head",
     "title": "06B. Inspector de HEAD",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/34-inspector-de-head/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/06b-inspector-de-head/index.html",
     "topics": [
       "git",
       "ramas",
@@ -1870,11 +1870,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-35-prediccion-de-grafos",
+    "id": "git-ex-06c-prediccion-de-grafos",
     "title": "06C. Predicción de grafos",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/06c-prediccion-de-grafos/index.html",
     "topics": [
       "git",
       "ramas",
@@ -1889,11 +1889,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-36-integracion-fast-forward",
+    "id": "git-ex-06d-integracion-fast-forward",
     "title": "06D. Integración Fast-Forward",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/36-integracion-fast-forward/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/06d-integracion-fast-forward/index.html",
     "topics": [
       "git",
       "ramas",
@@ -1908,11 +1908,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-37-integracion-divergente",
+    "id": "git-ex-06e-integracion-divergente",
     "title": "06E. Integración de ramas divergentes",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/37-integracion-divergente/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/06e-integracion-divergente/index.html",
     "topics": [
       "git",
       "ramas",
@@ -1927,11 +1927,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-ex-38-eliminacion-segura-de-ramas",
+    "id": "git-ex-06f-eliminacion-segura-de-ramas",
     "title": "06F. Eliminación segura de ramas",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/06f-eliminacion-segura-de-ramas/index.html",
     "topics": [
       "git",
       "ramas",
@@ -1985,10 +1985,10 @@
   },
   {
     "id": "css-ex-01",
-    "title": "04. Box Model y Especificidad CSS",
+    "title": "04-box-model-y-especificidad",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html",
+    "path": "CSS/Ejercicios/Fundamentos/04-box-model-y-especificidad/index.html",
     "topics": [
       "css",
       "Box Model y Especificidad CSS"
@@ -2004,10 +2004,10 @@
   },
   {
     "id": "css-ex-02",
-    "title": "05. Position y Z-Index",
+    "title": "05-position-y-z-index",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Intermedio/05. Position y Z-Index/index.html",
+    "path": "CSS/Ejercicios/Intermedio/05-position-y-z-index/index.html",
     "topics": [
       "css",
       "Position y Z-Index"
@@ -2025,7 +2025,7 @@
     "title": "06. Reto Flexbox y Grid",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html",
+    "path": "CSS/Ejercicios/Intermedio/06-reto-flexbox-y-grid/index.html",
     "topics": [
       "css",
       "Reto Flexbox y Grid"
@@ -2044,7 +2044,7 @@
     "title": "07. Responsive Media y Clamp",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html",
+    "path": "CSS/Ejercicios/Intermedio/07-responsive-media-y-clamp/index.html",
     "topics": [
       "css",
       "Responsive Media y Clamp"
@@ -2062,7 +2062,7 @@
     "title": "08. Variables CSS y Modo Oscuro",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html",
+    "path": "CSS/Ejercicios/Avanzado/08-variables-css-y-modo-oscuro/index.html",
     "topics": [
       "css",
       "Variables CSS y Modo Oscuro"
@@ -2080,7 +2080,7 @@
     "title": "09. Transiciones y Keyframes",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html",
+    "path": "CSS/Ejercicios/Avanzado/09-transiciones-y-keyframes/index.html",
     "topics": [
       "css",
       "Transiciones y Keyframes"
@@ -2098,7 +2098,7 @@
     "title": "10. Container Queries y :has()",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html",
+    "path": "CSS/Ejercicios/Avanzado/10-container-queries-y-has/index.html",
     "topics": [
       "css",
       "Container Queries y :has()"
@@ -2908,7 +2908,7 @@
     "title": "03A. Colores y unidades",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Fundamentos/04-colores-y-unidades/index.html",
+    "path": "CSS/Ejercicios/Fundamentos/03a-colores-y-unidades/index.html",
     "topics": [
       "css",
       "colores",
@@ -2925,7 +2925,7 @@
   },
   {
     "id": "css-lab-m04",
-    "title": "Lab 04 · Colores, contraste y unidades",
+    "title": "Lab 05 · Colores, contraste y unidades",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Laboratorios/Fundamentos/04-lab-colores-y-unidades/index.html",
@@ -2945,7 +2945,7 @@
   },
   {
     "id": "css-lab-m05",
-    "title": "Lab 05 · Modelo de caja con DevTools",
+    "title": "Lab 06 · Modelo de caja con DevTools",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Laboratorios/Fundamentos/05-lab-modelo-de-caja/index.html",
@@ -2963,7 +2963,7 @@
   },
   {
     "id": "css-lab-m06",
-    "title": "Lab 06 · Jerarquía tipográfica y legibilidad",
+    "title": "Lab 09 · Jerarquía tipográfica y legibilidad",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Laboratorios/Fundamentos/06-lab-tipografia/index.html",
@@ -2984,7 +2984,7 @@
     "title": "04A. Tipografía",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Fundamentos/06-tipografia/index.html",
+    "path": "CSS/Ejercicios/Fundamentos/04a-tipografia/index.html",
     "topics": [
       "css",
       "tipografia"
@@ -3326,7 +3326,7 @@
     "title": "04B. Fondos, bordes y sombras",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/Fundamentos/07-fondos-bordes-y-sombras/index.html",
+    "path": "CSS/Ejercicios/Fundamentos/04b-fondos-bordes-y-sombras/index.html",
     "topics": [
       "css",
       "fondos bordes y sombras"
@@ -4965,7 +4965,7 @@
     "title": "19. Notas de Cofla",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/6 Notas de Cofla/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/7 Notas de Cofla/index.html",
     "topics": [
       "javascript",
       "Notas de Cofla"
@@ -4983,7 +4983,7 @@
     "title": "20. Compañeros de Cofla Htdocs",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/7 Compañeros de Cofla Htdocs/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/8 Compañeros de Cofla Htdocs/index.html",
     "topics": [
       "javascript",
       "Compañeros de Cofla Htdocs"
@@ -5001,7 +5001,7 @@
     "title": "21. Delegacion de Eventos y Closest",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/7 Delegacion de Eventos y Closest/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/9 Delegacion de Eventos y Closest/index.html",
     "topics": [
       "javascript",
       "Delegacion de Eventos y Closest"
@@ -5019,7 +5019,7 @@
     "title": "22. Fetch y Estados de UI",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/8 Fetch y Estados de UI/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html",
     "topics": [
       "javascript",
       "Fetch y Estados de UI"
@@ -5250,13 +5250,13 @@
   },
   {
     "id": "js-lab-04",
-    "title": "Lab 04 · Eventos y entradas",
+    "title": "Lab 05 · Eventos y entradas",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Intermedio/04-eventos-y-formularios/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/05-eventos-y-formularios/index.html",
     "topics": [
       "javascript",
-      "Lab 04 · Eventos y entradas"
+      "Lab 05 · Eventos y entradas"
     ],
     "prerequisites": [
       "js-doc-19"
@@ -5268,13 +5268,13 @@
   },
   {
     "id": "js-lab-05",
-    "title": "Lab 05 · Promesas, JSON y fetch",
+    "title": "Lab 06 · Promesas, JSON y fetch",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Intermedio/05-promesas-json-fetch/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/06-promesas-json-fetch/index.html",
     "topics": [
       "javascript",
-      "Lab 05 · Promesas, JSON y fetch"
+      "Lab 06 · Promesas, JSON y fetch"
     ],
     "prerequisites": [
       "js-doc-37"
@@ -5286,13 +5286,13 @@
   },
   {
     "id": "js-lab-06",
-    "title": "Lab 06 · Persistencia con Local Storage",
+    "title": "Lab 09 · Persistencia con Local Storage",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Avanzado/06-persistencia-local/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/09-persistencia-local/index.html",
     "topics": [
       "javascript",
-      "Lab 06 · Persistencia con Local Storage"
+      "Lab 09 · Persistencia con Local Storage"
     ],
     "prerequisites": [
       "js-doc-49"
@@ -5649,7 +5649,7 @@
     "title": "12A. Configuración Segura (?? y ?.)",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Fundamentos/12A Nullish y Optional Chaining/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/13 Configuracion Segura/index.html",
     "topics": [
       "javascript",
       "operadores",
@@ -5668,7 +5668,7 @@
     "title": "22A. Herencia por Prototipos",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/22A Prototipos y Herencia/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/11 Herencia por Prototipos/index.html",
     "topics": [
       "javascript",
       "prototipos",
@@ -5687,7 +5687,7 @@
     "title": "22B. Temporizadores Seguros",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Intermedio/22B Temporizadores y Cancelacion/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/12 Temporizadores Seguros/index.html",
     "topics": [
       "javascript",
       "temporizadores",
@@ -5706,7 +5706,7 @@
     "title": "31A. Medios y Visibilidad",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Avanzado/31A MatchMedia y Visibility/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Medios y Visibilidad/index.html",
     "topics": [
       "javascript",
       "matchMedia",
@@ -5726,7 +5726,7 @@
     "title": "31B. Historial SPA",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Avanzado/31B Historial SPA/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Historial SPA/index.html",
     "topics": [
       "javascript",
       "history",
@@ -5745,7 +5745,7 @@
     "title": "31C. Workers y XSS",
     "level": "JavaScript",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/Ejercicios/Avanzado/31C Web Workers y Seguridad/index.html",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/Workers y XSS/index.html",
     "topics": [
       "javascript",
       "workers",
@@ -5761,10 +5761,10 @@
   },
   {
     "id": "js-lab-03a",
-    "title": "Lab 03A · Operadores y coerción",
+    "title": "Lab 04 · Operadores y coerción",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Fundamentos/03a-operadores-coercion-funciones/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Fundamentos/04-operadores-coercion-funciones/index.html",
     "topics": [
       "javascript",
       "laboratorio",
@@ -5781,10 +5781,10 @@
   },
   {
     "id": "js-lab-05a",
-    "title": "Lab 05A · Validación RegExp",
+    "title": "Lab 07 · Validación RegExp",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Intermedio/05a-regex-y-validacion/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/07-regex-y-validacion/index.html",
     "topics": [
       "javascript",
       "laboratorio",
@@ -5800,10 +5800,10 @@
   },
   {
     "id": "js-lab-05b",
-    "title": "Lab 05B · Migración XHR a Fetch",
+    "title": "Lab 08 · Migración XHR a Fetch",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Intermedio/05b-temporizadores-xhr-fetch/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/08-temporizadores-xhr-fetch/index.html",
     "topics": [
       "javascript",
       "laboratorio",
@@ -5820,10 +5820,10 @@
   },
   {
     "id": "js-lab-06a",
-    "title": "Lab 06A · Memoización y rendimiento",
+    "title": "Lab 10 · Memoización y rendimiento",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Avanzado/06a-memoizacion-y-rendimiento/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/10-memoizacion-y-rendimiento/index.html",
     "topics": [
       "javascript",
       "laboratorio",
@@ -5839,10 +5839,10 @@
   },
   {
     "id": "js-lab-06b",
-    "title": "Lab 06B · Canvas y archivos",
+    "title": "Lab 11 · Canvas y archivos",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Avanzado/06b-canvas-y-archivos/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/11-canvas-y-archivos/index.html",
     "topics": [
       "javascript",
       "laboratorio",
@@ -5859,10 +5859,10 @@
   },
   {
     "id": "js-lab-06c",
-    "title": "Lab 06C · Caché y Service Worker",
+    "title": "Lab 12 · Caché y Service Worker",
     "level": "JavaScript",
     "type": "proyecto",
-    "path": "JAVASCRIPT/Laboratorios/Avanzado/06c-indexeddb-cache-sw/index.html",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html",
     "topics": [
       "javascript",
       "laboratorio",

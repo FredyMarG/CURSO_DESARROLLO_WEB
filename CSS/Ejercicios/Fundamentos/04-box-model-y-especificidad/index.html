@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template practice">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>04-box-model-y-especificidad | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    
+</head>
+<body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/04-box-model-y-especificidad/index.html" class="academy-practice-ui">
+    <main class="academy-practice" data-css-exercise="box-model-y-especificidad-css">
+        <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 04 · FUNDAMENTOS · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
+        <h1>04-box-model-y-especificidad</h1>
+        <p class="academy-practice-description">Compara <code>content-box</code> vs <code>border-box</code> en vivo y descubre qué selector CSS gana en la cascada.</p></header>
+
+        <section class="academy-horizontal-grid" aria-label="Simuladores de CSS">
+            <article class="academy-card-panel">
+                <h2>1. Simulador <code>box-sizing</code> (width: 240px, border: 6px)</h2>
+                <label for="bsMode">Modelo de caja</label><select id="bsMode"><option value="border-box">box-sizing: border-box</option><option value="content-box">box-sizing: content-box (Por defecto)</option></select>
+                <label>Padding: <strong id="padVal">20px</strong><input id="padRange" type="range" min="0" max="40" value="20" /></label>
+                <div id="boxResult" class="academy-feedback" role="status"></div>
+                <div class="box-model-demo-scroll"><div id="demoBox" class="demo-box">Caja 240px</div></div>
+            </article>
+
+            <article class="academy-card-panel">
+                <h2>2. ¿Qué selector gana?</h2>
+                <p>Elemento: <code>&lt;p id="aviso" class="texto"&gt;Hola&lt;/p&gt;</code></p>
+                <label for="selA">Selector A</label><select id="selA">
+                    <option value="1,0,0">#aviso (1,0,0)</option>
+                    <option value="0,1,1">p.texto (0,1,1)</option>
+                    <option value="0,0,0">* (0,0,0)</option>
+                </select>
+                <label for="selB">Selector B (regla posterior)</label><select id="selB">
+                    <option value="0,1,0">.texto (0,1,0)</option>
+                    <option value="1,1,0">#aviso.texto (1,1,0)</option>
+                    <option value="0,0,1">p (0,0,1)</option>
+                </select>
+                <div id="specWinner" class="academy-feedback" role="status"></div><p>La comparación presupone reglas del mismo origen, importancia y capa; ambas coinciden con el elemento.</p>
+            </article>
+        </section>
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Revisa los módulos 03 y 05. Predice el ancho exterior con padding de 20 px y 40 px en ambos modelos. Después compara <code>#aviso</code> con <code>.texto</code> y el selector universal <code>*</code> con <code>p</code>. Registra las cuatro medidas y justifica los dos ganadores.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>El ancho declarado no representa necesariamente el ancho de la caja de borde. En especificidad, compara primero ID, luego clase y finalmente tipo.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa box-sizing, el control Padding y Computed de DevTools. En la segunda prueba selecciona los dos selectores indicados.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Selecciona content-box, fija 20 px y luego 40 px; anota el ancho. Repite con border-box. Predice los ganadores antes de cambiar los selectores.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Con content-box y 20 px de relleno, el ancho de borde se calcula como 240 + 2 × 20 + 2 × 6 = 292 px. Con relleno de 40 px, mide 332 px. Con border-box mide 240 px en ambos casos. #aviso gana a .texto por el ID. El selector p gana al universal porque aporta un tipo. Puedes medir el borde en el diagrama de DevTools y comprobar las reglas ganadoras en Styles con dos declaraciones de color.</p></details>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        "use strict"; // Activa el modo estricto de JavaScript
+
+        // Referencia o variable de estado local
+        const mode = document.getElementById("bsMode"), pad = document.getElementById("padRange"), box = document.getElementById("demoBox"), res = document.getElementById("boxResult");
+        // Función auxiliar reutilizable
+        function updBox() {
+            // Referencia o variable de estado local
+            const p = Number(pad.value);
+            document.getElementById("padVal").textContent = p + "px";
+            box.style.boxSizing = mode.value;
+            box.style.width = "240px";
+            box.style.padding = p + "px";
+            // Referencia o variable de estado local
+            const total = mode.value === "border-box" ? 240 : 240 + p * 2 + 12;
+            res.textContent = `Ancho de la caja de borde: ${total}px`;
+        }
+        // Registra manejador de evento interactivo
+        [mode, pad].forEach(el => el.addEventListener("input", updBox));
+        updBox();
+
+        // Referencia o variable de estado local
+        const sA = document.getElementById("selA"), sB = document.getElementById("selB"), win = document.getElementById("specWinner");
+        // Función auxiliar reutilizable
+        function cmpSpec() {
+            // Referencia o variable de estado local
+            const a = sA.value.split(",").map(Number), b = sB.value.split(",").map(Number);
+            // Referencia o variable de estado local
+            let w = "Empate (gana B si se declara después y las demás condiciones de cascada son iguales)";
+            // Compara ID, clases y tipos en orden, según los tres valores de cada selector.
+            for (let i = 0; i < a.length; i++) {
+                if (a[i] !== b[i]) { w = a[i] > b[i] ? `Gana Selector A (${sA.options[sA.selectedIndex].text})` : `Gana Selector B (${sB.options[sB.selectedIndex].text})`; break; }
+            }
+            win.textContent = "🏆 " + w;
+        }
+        // Registra manejador de evento interactivo
+        [sA, sB].forEach(el => el.addEventListener("change", cmpSpec));
+        cmpSpec();
+    </script>
+</body>
+</html>

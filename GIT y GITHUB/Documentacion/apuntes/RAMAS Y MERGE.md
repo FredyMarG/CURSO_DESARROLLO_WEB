@@ -249,12 +249,12 @@ En un repositorio temporal crea una rama sin upstream con un commit propio. Regr
 
 ## 12. Prácticas complementarias del módulo 04
 
-- [06A. Creación y administración de ramas](../../Ejercicios/Fundamentos/33-administracion-de-ramas/index.html)
-- [06B. Inspector de HEAD](../../Ejercicios/Fundamentos/34-inspector-de-head/index.html)
-- [06C. Predicción de grafos](../../Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html)
-- [06D. Integración Fast-Forward](../../Ejercicios/Fundamentos/36-integracion-fast-forward/index.html)
-- [06E. Integración de ramas divergentes](../../Ejercicios/Fundamentos/37-integracion-divergente/index.html)
-- [06F. Eliminación segura de ramas](../../Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html)
+- [06A. Creación y administración de ramas](../../Ejercicios/Fundamentos/06a-administracion-de-ramas/index.html)
+- [06B. Inspector de HEAD](../../Ejercicios/Fundamentos/06b-inspector-de-head/index.html)
+- [06C. Predicción de grafos](../../Ejercicios/Fundamentos/06c-prediccion-de-grafos/index.html)
+- [06D. Integración Fast-Forward](../../Ejercicios/Fundamentos/06d-integracion-fast-forward/index.html)
+- [06E. Integración de ramas divergentes](../../Ejercicios/Fundamentos/06e-integracion-divergente/index.html)
+- [06F. Eliminación segura de ramas](../../Ejercicios/Fundamentos/06f-eliminacion-segura-de-ramas/index.html)
 
 - [Proyecto 06 · Gestor de ramas de desarrollo](../../Proyectos/Fundamentos/13-gestor-de-ramas/index.html)
 - [Proyecto 07 · Laboratorio de integración de versiones](../../Proyectos/Fundamentos/14-integracion-de-versiones/index.html)

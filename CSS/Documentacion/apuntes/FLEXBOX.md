@@ -391,4 +391,4 @@ Cambiar `order` (o usar `row-reverse` / `column-reverse`) **solo altera el orden
 | `align-self` | `flex-end` / `center` | Sobrescribe `align-items` para un único hijo |
 
 ## Práctica interactiva recomendada
-- Pon en práctica Flexbox y Grid en el **Ejercicio 05 — Reto Flexbox y CSS Grid** (`HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html`).
+- Pon en práctica Flexbox y Grid en el **Ejercicio 05 — Reto Flexbox y CSS Grid** (`HTML y CSS/Ejercicios/06-reto-flexbox-y-grid/index.html`).

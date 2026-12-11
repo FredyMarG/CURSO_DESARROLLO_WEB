@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Actividad pedagógica sobre la plantilla común, sin hojas de interfaz locales. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>04B. Fondos, bordes y sombras | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/04b-fondos-bordes-y-sombras/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 04B · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/07-lab-fondos-bordes-y-sombras/index.html">Laboratorio 07</a> <a class="academy-pill-btn" href="../../../Fundamentos/07-fondos-bordes-y-sombras/index.html">Módulo: fondos bordes y sombras</a></div>
+            <h1>04B. Fondos, bordes y sombras</h1><p class="academy-practice-description">Estiliza una tarjeta manteniendo contraste y respaldo.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva"><article class="academy-card-panel"><h2>Contexto e instrucciones</h2><p>El HTML permanece fijo; escribe solo CSS.</p><ol><li>Declara fondo sólido #e0f2fe y gradiente de 135deg de blanco a #e0f2fe.</li><li>Usa texto #0c4a6e, borde sólido de 1px #075985 y radio de 12px.</li><li>Añade padding: 1rem y sombra exterior 0 4px 12px rgba(0, 0, 0, 0.15).</li></ol><h3>HTML de prueba</h3><pre class="code-block"><code>&lt;article class=&quot;tarjeta&quot;&gt;
+  &lt;h1&gt;Tarjeta de presentación&lt;/h1&gt;
+  &lt;p id=&quot;contacto&quot;&gt;Aprendo a diseñar superficies legibles.&lt;/p&gt;
+  &lt;a href=&quot;#contacto&quot;&gt;Contacto&lt;/a&gt;
+&lt;/article&gt;</code></pre><p><strong>Transferencia:</strong> Personaliza la tarjeta de presentación del curso con una combinación legible. Distingue borde, sombra y outline sin retirar el foco.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-fondos-bordes-y-sombras" data-css-expect="[[&quot;Fondo de respaldo&quot;,&quot;.tarjeta&quot;,&quot;backgroundColor&quot;,&quot;rgb(224, 242, 254)&quot;],[&quot;Texto oscuro&quot;,&quot;.tarjeta&quot;,&quot;color&quot;,&quot;rgb(12, 74, 110)&quot;],[&quot;Borde sólido&quot;,&quot;.tarjeta&quot;,&quot;borderTopStyle&quot;,&quot;solid&quot;],[&quot;Borde de 1px&quot;,&quot;.tarjeta&quot;,&quot;borderTopWidth&quot;,&quot;1px&quot;],[&quot;Color del borde&quot;,&quot;.tarjeta&quot;,&quot;borderTopColor&quot;,&quot;rgb(7, 89, 133)&quot;],[&quot;Radio 12px&quot;,&quot;.tarjeta&quot;,&quot;borderTopLeftRadius&quot;,&quot;12px&quot;],[&quot;Relleno 16px&quot;,&quot;.tarjeta&quot;,&quot;paddingTop&quot;,&quot;16px&quot;],[&quot;Gradiente&quot;,&quot;.tarjeta&quot;,&quot;backgroundImage&quot;,&quot;linear-gradient(135deg, rgb(255, 255, 255), rgb(224, 242, 254))&quot;],[&quot;Sombra exterior&quot;,&quot;.tarjeta&quot;,&quot;boxShadow&quot;,&quot;rgba(0, 0, 0, 0.15) 0px 4px 12px 0px&quot;]]"><h2>Editor y comprobación inmediata</h2><template data-css-markup><article class="tarjeta">
+  <h1>Tarjeta de presentación</h1>
+  <p id="contacto">Aprendo a diseñar superficies legibles.</p>
+  <a href="#contacto">Contacto</a>
+</article></template><label for="css-editor-07">Escribe tu código CSS</label><textarea id="css-editor-07" data-css-editor rows="14" spellcheck="false">/* Aplica las reglas solicitadas. */</textarea><div class="git-flex-row"><button type="button" class="nav-btn" data-css-preview>Vista previa</button><button type="button" class="nav-btn" data-css-run>Comprobar solución</button><button type="button" class="nav-btn" data-css-reset>Restaurar código inicial</button></div><div class="academy-feedback" data-css-feedback role="status" aria-live="polite">Completa el código y comprueba los resultados.</div><iframe sandbox="" title="Vista previa aislada del ejercicio" data-css-frame></iframe></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>El fondo sólido sirve de respaldo; el gradiente es una imagen de fondo.</p></details>
+<details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona background-image, border y box-shadow en Computed.</p></details>
+<details><summary>Nivel 3 · Procedimiento</summary><p>Declara primero el respaldo, después el gradiente y la sombra.</p></details>
+<details><summary>Nivel 4 · Solución razonada</summary><p>El borde participa en la caja, mientras la sombra no cambia sus dimensiones. Verifica contraste también sin gradiente.</p><pre class="code-block"><code>.tarjeta {
+    background-color: #e0f2fe; /* Fondo sólido de respaldo. */
+    background-image: linear-gradient(135deg, #fff, #e0f2fe); /* Gradiente decorativo. */
+    color: #0c4a6e; /* Texto oscuro para contraste. */
+    border: 1px solid #075985; /* Delimita la tarjeta. */
+    border-radius: 12px; /* Redondea las esquinas. */
+    padding: 1rem; /* Separa texto del borde. */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Sombra exterior moderada. */
+}</code></pre></details></div></section>
+    </main>
+</body>
+</html>

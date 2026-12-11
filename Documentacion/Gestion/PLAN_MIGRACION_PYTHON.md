@@ -20,7 +20,7 @@
 1. **CI/CD:** `.github/workflows/checks.yml` (líneas `27`–`30` ejecutan los 4 comandos Python en `ubuntu-latest`).
 2. **Normas y guías:** [AGENTS.md](../../AGENTS.md) (líneas `34`, `38`–`41`), [README.md](../../README.md) (líneas `124`–`127`, `133`).
 3. **Pruebas automatizadas:** [scripts/git-labs.test.cjs](../../scripts/git-labs.test.cjs) (línea `274` invoca `check-links.py` para simular un enlace roto y verificar código de salida `1` / `0`).
-4. **Contenido educativo del módulo 12:** [GITHUB ACTIONS Y CI.md](../../GIT%20y%20GITHUB/Documentacion/apuntes/GITHUB%20ACTIONS%20Y%20CI.md), [12-github-actions-y-ci/index.html](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) y [17-diagnostico-de-github-actions/index.html](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html).
+4. **Contenido educativo del módulo 12:** [GITHUB ACTIONS Y CI.md](../../GIT%20y%20GITHUB/Documentacion/apuntes/GITHUB%20ACTIONS%20Y%20CI.md), [12-github-actions-y-ci/index.html](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) y [18-diagnostico-de-github-actions/index.html](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/18-diagnostico-de-github-actions/index.html).
 5. **Documentación de gestión:** [DECISIONES.md](DECISIONES.md), [ESTADO.md](ESTADO.md), [AUDITORIAS.md](AUDITORIAS.md).
 
 ---
