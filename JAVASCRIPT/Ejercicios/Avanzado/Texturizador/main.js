@@ -60,6 +60,9 @@ const cambiarTextura = (n, e) => {
 
 // Aplica una textura sobre .zona (usado tanto en drop como al hacer clic directo en móvil)
 const aplicarTextura = (n) => {
+    const indice = Number(n); // Solo acepta índices de texturas locales existentes.
+    if (!Number.isInteger(indice) || indice < 1 || indice > hijos.children.length) return;
+    n = indice;
     const ext = Number(n) <= 3 ? "jpg" : "svg"; // Texturas 1–3 en JPG y 4–8 en SVG
     const ruta = `img/textura${n}.${ext}`; // Ruta relativa de la textura
 
@@ -92,6 +95,10 @@ for (let i = 1; i <= hijos.children.length; i++) {
 
     // Garantizamos por código que el atributo HTML 'draggable="true"' esté activo en el div
     miniatura.draggable = true;
+    miniatura.tabIndex = 0; // Permite alcanzar la textura mediante Tab.
+    miniatura.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aplicarTextura(i); }
+    });
 
     // 1. Evento 'dragstart': Se dispara en el instante en que el usuario comienza a arrastrar la miniatura
     miniatura.addEventListener("dragstart", (e) => cambiarTextura(i, e));
