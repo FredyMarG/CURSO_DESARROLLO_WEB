@@ -24,6 +24,7 @@
     btn.addEventListener("click", async () => {
         const limite = Number(inputN.value);
         if (!Number.isInteger(limite) || limite < 10 || limite > 5000) {
+            salida.className = "output academy-feedback-result academy-feedback-error"; // Identifica el estado de la práctica con la plantilla global.
             salida.textContent = "Error: N debe ser un entero entre 10 y 5000.";
             return;
         }
@@ -49,6 +50,7 @@
             if (url) URL.revokeObjectURL(url);
             btn.disabled = false;
         }
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = `Primos <= ${limite}: suma = ${total} | Etiqueta segura: ${etiqueta}`;
     });
 })();
