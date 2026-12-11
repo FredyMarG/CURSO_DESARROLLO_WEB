@@ -56,7 +56,7 @@
 
     <div class="sol" id="main_sol">
         <h2>Resultados</h2>
-        <table>
+        <div class="academy-table-scroll" tabindex="0" role="region" aria-label="Tabla de resultados desplazable"><table>
             <thead>
                 <tr>
                     <th colspan="4" id="cantidad" class="titlet">
@@ -73,7 +73,7 @@
             <tbody id="data">
                 
             </tbody>
-        </table>
+        </table></div>
     </div>
             </article>
         </section>
@@ -165,7 +165,7 @@ function result() {
     for (let alumno = 0; alumno &lt; alumnosTotales.length; alumno++) {
         const resumen = evaluarAsistencia(alumnosTotales[alumno][1], TOTAL_DIAS);
         const fila = document.createElement("tr");
-        if (resumen.reprobado) fila.style.color = "red";
+        fila.classList.add(resumen.reprobado ? "academy-feedback-error" : "academy-feedback-success"); // Diferencia el estado sin estilos directos.
 
         const colIdx = document.createElement("td");
         colIdx.textContent = String(alumno + 1);
@@ -174,7 +174,7 @@ function result() {
         const colPres = document.createElement("td");
         colPres.textContent = String(resumen.asistencias);
         const colEstado = document.createElement("td");
-        colEstado.textContent = resumen.estado;
+        colEstado.textContent = resumen.ausencias + (resumen.reprobado ? " · REPROBADO" : " · APROBADO");
 
         fila.append(colIdx, colNombre, colPres, colEstado);
         data.appendChild(fila);

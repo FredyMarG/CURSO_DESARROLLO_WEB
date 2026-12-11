@@ -63,7 +63,7 @@ function result() {
     for (let alumno = 0; alumno < alumnosTotales.length; alumno++) {
         const resumen = evaluarAsistencia(alumnosTotales[alumno][1], TOTAL_DIAS);
         const fila = document.createElement("tr");
-        if (resumen.reprobado) fila.style.color = "red";
+        fila.classList.add(resumen.reprobado ? "academy-feedback-error" : "academy-feedback-success"); // Diferencia el estado sin estilos directos.
 
         const colIdx = document.createElement("td");
         colIdx.textContent = String(alumno + 1);
@@ -72,7 +72,7 @@ function result() {
         const colPres = document.createElement("td");
         colPres.textContent = String(resumen.asistencias);
         const colEstado = document.createElement("td");
-        colEstado.textContent = resumen.estado;
+        colEstado.textContent = resumen.ausencias + (resumen.reprobado ? " · REPROBADO" : " · APROBADO");
 
         fila.append(colIdx, colNombre, colPres, colEstado);
         data.appendChild(fila);

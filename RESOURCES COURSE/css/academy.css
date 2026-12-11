@@ -31510,3 +31510,41 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-feedback-label 
         animation: academy-practice-reveal .42s cubic-bezier(.16, 1, .3, 1) both; /* Aparece al insertar el nuevo nodo, incluso en inscripciones sucesivas. */
     }
 }
+
+/* Estados de respuesta compartidos: independientes del color de la tecnología. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-feedback-result {
+    padding: 12px 16px; /* Reserva espacio para mensajes de resultado. */
+    border: 1px solid currentColor; /* Identifica el estado con un contorno fino. */
+    border-radius: 10px;
+    margin-block: 10px;
+    overflow-wrap: anywhere;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-feedback-success {
+    color: #86efac;
+    background: rgba(52, 211, 153, .12);
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-feedback-error {
+    color: #fda4af;
+    background: rgba(251, 113, 133, .12);
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-feedback-warning {
+    color: #fde68a;
+    background: rgba(251, 191, 36, .10);
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-table-scroll {
+    max-width: 100%; /* Las tablas extensas no ensanchan la página. */
+    overflow-x: auto; /* Conserva acceso a todas las columnas. */
+    margin-block: 14px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-table-scroll:focus-visible {
+    outline: 2px solid var(--tech-accent); /* El área desplazable es accesible por teclado. */
+    outline-offset: 2px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-table-scroll table {
+    min-width: max-content; /* Evita comprimir los encabezados de datos. */
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:root:root[data-academy-view~="ejercicio-template"] .academy-feedback-result {
+        animation: academy-practice-reveal .42s ease both; /* Entrada suave de respuestas. */
+    }
+}

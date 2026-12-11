@@ -52,7 +52,10 @@ const validarCliente = () => {
     const res = evaluarEntradaFiesta(edad, time, free);
     free = res.nuevoFree;
     if (hora) hora.textContent = res.horaTexto;
-    if (msg) msg.textContent = res.mensaje;
+    if (msg) {
+        msg.textContent = res.mensaje;
+        msg.className = "academy-feedback-result " + (res.permitido ? "academy-feedback-success" : "academy-feedback-error");
+    }
 };
 
 if (sol) {

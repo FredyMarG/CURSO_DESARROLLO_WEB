@@ -24,7 +24,7 @@ function pedirNumero(mensaje) {
     // Prepara entrada con el valor derivado de prompt(mensaje).
     const entrada = prompt(mensaje);
     // Compara valor y tipo sin coerción implícita (entrada === null || entrada.trim() === "" ||).
-    if (entrada === null || entrada.trim() === "" || Number.isNaN(Number(entrada))) {
+    if (entrada === null || entrada.trim() === "" || !Number.isFinite(Number(entrada))) {
         // Entrega null al invocador.
         return null;
     }
@@ -34,7 +34,7 @@ function pedirNumero(mensaje) {
 
 /** Muestra un mensaje de éxito (verde neón) o error (rojo neón) */
 function mostrarResultado(texto, esError = false) {
-    respuesta.className = esError ? "result error" : "result success";
+    respuesta.className = "result academy-feedback-result " + (esError ? "academy-feedback-error" : "academy-feedback-success");
     respuesta.textContent = texto; // Actualiza contenido en el DOM
     sol.style.display = "block";
 }
@@ -47,7 +47,7 @@ function calculo() {
     const operacion = document.getElementById("operacion").value;
 
     // Compara valor y tipo sin coerción implícita (operacion < "1" || operacion > "4" || operac).
-    if (operacion < "1" || operacion > "4" || operacion === "") {
+    if (!["1", "2", "3", "4"].includes(operacion)) {
         // Entrega mostrarResultado("El valor ingresado no es c al invocador.
         return mostrarResultado("El valor ingresado no es correcto (elige entre 1 y 4).", true);
     }
