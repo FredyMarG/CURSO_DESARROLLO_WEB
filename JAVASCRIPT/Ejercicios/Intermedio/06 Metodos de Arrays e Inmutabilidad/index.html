@@ -36,185 +36,294 @@
         <!-- Consola visual donde se imprime el resultado de cada método -->
         
             <h3>Criterios de aceptación</h3>
-            <ul><li>Preserva intacto el arreglo original CATALOGO tras ejecutar map y filter.</li><li>Redondea precios con descuento a dos decimales.</li><li>Actualiza el DOM mediante nodos seguros (createElement y textContent).</li></ul>
+            <ul><li>Preserva intacto el arreglo original CATALOGO tras ejecutar map, filter y reduce; comprueba valores, orden y referencias.</li><li>Redondea precios con descuento a dos decimales.</li><li>Actualiza el DOM mediante nodos seguros (createElement y textContent), muestra la operación activa y compara sus resultados.</li></ul>
             <p><strong>Resultado esperado:</strong> cada botón muestra la transformación funcional correspondiente manteniendo inmutable el catálogo base.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
                 <h2>Práctica interactiva</h2>
             <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
-            <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14"><div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
-            <button type="button" id="btnAll">Ver todos</button>
-            <button type="button" id="btnStock">filter(stock &gt; 0)</button>
-            <button type="button" id="btnPromo">map(-15% descuento)</button>
-            <button type="button" id="btnTotal">reduce(total en USD)</button>
-        </div></div>
-        <div class="academy-practice-output" id="arrayOutput" role="status" aria-live="polite"></div>
+            <div class="academy-inventory" data-inventory>
+                <div class="academy-inventory-metrics" id="arrayMetrics" aria-label="Resumen del catálogo original"></div>
+                <div class="academy-inventory-actions" role="group" aria-label="Operaciones sobre el catálogo">
+                    <button type="button" id="btnAll" aria-pressed="true">Original</button>
+                    <button type="button" id="btnStock" aria-pressed="false">filter(stock &gt; 0)</button>
+                    <button type="button" id="btnPromo" aria-pressed="false">map(-15% descuento)</button>
+                    <button type="button" id="btnTotal" aria-pressed="false">reduce(total en USD)</button>
+                </div>
+                <p id="arrayStatus" role="status" aria-live="polite"></p>
+                <div class="academy-practice-output" id="arrayOutput" aria-label="Resultado de la operación"></div>
+                <section class="academy-inventory-code" aria-labelledby="arrayCodeTitle">
+                    <h3 id="arrayCodeTitle">Operación ejecutada</h3>
+                    <pre class="code-block"><code id="arrayCode"></code></pre>
+                    <p id="arrayExplanation"></p>
+                </section>
+                <details class="academy-inventory-code">
+                    <summary>Comparar datos originales y resultado</summary>
+                    <div class="academy-inventory-compare">
+                        <section><h3>Arreglo original</h3><pre class="code-block"><code id="arrayOriginal"></code></pre></section>
+                        <section><h3>Resultado</h3><pre class="code-block"><code id="arrayResult"></code></pre></section>
+                    </div>
+                </details>
+                <p id="arrayIntegrity" class="academy-feedback-result"></p>
+            </div>
             </article>
         </section>
         <script>
-        /* Laboratorio interactivo de métodos funcionales de arreglos sin mutación */
-        (() => {
-            // Catálogo base inmutable con productos, precios y existencias
-            const CATALOGO = [
-                { nombre: 'Teclado Mecánico', precio: 80, stock: 5 },
-                { nombre: 'Mouse Gamer', precio: 45, stock: 0 },
-                { nombre: 'Monitor 27"', precio: 260, stock: 3 },
-                { nombre: 'Audífonos USB-C', precio: 60, stock: 8 }
-            ];
+/* Métodos funcionales de arrays: catálogo, transformación y comprobación. */
+(() => {
+    'use strict'; // Detecta asignaciones accidentales y mutaciones de objetos congelados.
+    // Datos originales del ejercicio: objetos con propiedades primitivas.
+    const CATALOGO = [
+        { nombre: 'Teclado Mecánico', precio: 80, stock: 5 },
+        { nombre: 'Mouse Gamer', precio: 45, stock: 0 },
+        { nombre: 'Monitor 27"', precio: 260, stock: 3 },
+        { nombre: 'Audífonos USB-C', precio: 60, stock: 8 }
+    ];
+    const inicial = JSON.stringify(CATALOGO); // Captura los datos antes de cualquier operación.
+    const referencias = CATALOGO.slice(); // Conserva las referencias originales para detectar reemplazos.
+    const moneda = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }); // Formatea importes sin perder precisión visual.
+    const $ = id => document.getElementById(id); // Localiza los controles por identificador.
+    const out = $('arrayOutput'); // Panel donde se insertan los resultados.
+    const botones = ['btnAll', 'btnStock', 'btnPromo', 'btnTotal']; // Identificadores estables de las cuatro operaciones.
+    const iconos = ['⌨️', '🖱️', '🖥️', '🎧']; // Iconos decorativos en el orden del catálogo.
 
-            const out = document.getElementById('arrayOutput'); // Referencia al panel de salida
+    // Crea nodos con texto seguro; no interpreta datos como HTML.
+    function nodo(tag, texto, clase) {
+        const el = document.createElement(tag); // Construye el elemento solicitado.
+        if (texto !== undefined) el.textContent = texto; // Escribe texto literal.
+        if (clase) el.className = clase; // Aplica componentes de la plantilla global.
+        return el; // Entrega el nodo al renderizador.
+    }
 
-            // Formatea y renderiza un listado usando desestructuración de objetos
-            const renderList = (items, note) => {
-                out.replaceChildren();
-                const headerEl = document.createElement('strong');
-                headerEl.className = 'academy-status-accent';
-                headerEl.textContent = note;
-                const grid = document.createElement('div');
-                grid.className = 'academy-array-grid';
-                items.forEach(({ nombre, precio, stock }) => {
-                    const card = document.createElement('article');
-                    card.className = 'academy-array-card';
-                    const title = document.createElement('h3');
-                    title.textContent = nombre;
-                    const amount = document.createElement('p');
-                    amount.textContent = precio.toFixed(2) + ' USD';
-                    const availability = document.createElement('p');
-                    availability.className = stock > 0 ? 'academy-feedback-success' : 'academy-feedback-warning';
-                    availability.textContent = stock > 0 ? 'Stock: ' + stock : 'Sin existencias (0)';
-                    card.append(title, amount, availability);
-                    grid.appendChild(card);
-                });
-                out.append(headerEl, grid);
-            };
+    // Calcula el valor de inventario, no la suma de los precios unitarios.
+    const valorInventario = items => items.reduce((acc, { precio, stock }) => acc + precio * stock, 0);
 
-            // Muestra el arreglo original sin transformaciones
-            document.getElementById('btnAll').addEventListener('click', () => {
-                renderList(CATALOGO, 'Arreglo original intacto:');
-            });
+    // Muestra métricas del catálogo base, que no cambian al ejecutar los métodos.
+    const metricas = [
+        ['Productos', CATALOGO.length],
+        ['Unidades disponibles', CATALOGO.reduce((acc, p) => acc + p.stock, 0)],
+        ['Inventario original', moneda.format(valorInventario(CATALOGO))]
+    ];
+    metricas.forEach(([etiqueta, valor]) => { // Desestructura cada par de datos.
+        const card = nodo('div', undefined, 'academy-inventory-metric'); // Crea una tarjeta de resumen.
+        card.append(nodo('span', etiqueta), nodo('strong', valor)); // Muestra etiqueta y valor.
+        $('arrayMetrics').append(card); // Agrega la tarjeta al resumen.
+    });
 
-            // Filtra únicamente los productos con existencias mayores a cero
-            document.getElementById('btnStock').addEventListener('click', () => {
-                const disponibles = CATALOGO.filter(p => p.stock > 0); // Crea nuevo arreglo filtrado
-                renderList(disponibles, 'Resultado de .filter(p => p.stock > 0):');
-            });
+    // Dibuja productos y permite comparar el precio original con el transformado.
+    function renderList(items, modo) {
+        const grid = nodo('div', undefined, 'academy-array-grid academy-inventory-products'); // Rejilla adaptable.
+        items.forEach(({ nombre, precio, stock }) => { // Desestructura cada producto resultante.
+            const original = CATALOGO.find(p => p.nombre === nombre); // Localiza el producto original por su nombre único.
+            const card = nodo('article', undefined, 'academy-array-card academy-inventory-product'); // Crea la tarjeta.
+            const icono = nodo('span', iconos[CATALOGO.indexOf(original)], 'academy-inventory-icon'); // Representación decorativa.
+            icono.setAttribute('aria-hidden', 'true'); // Evita anuncios redundantes del icono.
+            card.append(icono, nodo('h3', nombre)); // Presenta el nombre del producto.
+            if (modo === 'map') { // Solo la transformación de precios muestra descuento.
+                card.append(nodo('del', moneda.format(original.precio))); // Conserva el precio previo como referencia.
+                card.append(nodo('strong', moneda.format(precio), 'academy-inventory-price academy-feedback-success')); // Resalta el nuevo precio.
+                card.append(nodo('span', '15 % de descuento', 'academy-feedback-success')); // Explica la transformación.
+            } else {
+                card.append(nodo('strong', moneda.format(precio), 'academy-inventory-price')); // Muestra el precio sin transformar.
+            }
+            const disponible = stock > 0; // Comprueba si existen unidades.
+            card.append(nodo('p', disponible ? 'Stock: ' + stock + ' disponibles' : 'Sin existencias (0)', disponible ? 'academy-feedback-success' : 'academy-feedback-warning')); // Comunica el estado con texto y color.
+            grid.append(card); // Incorpora el producto a la rejilla.
+        });
+        out.append(grid); // Presenta los resultados sin modificar el catálogo.
+    }
 
-            // Aplica 15% de descuento creando copias con spread (...) para no mutar
-            document.getElementById('btnPromo').addEventListener('click', () => {
-                const conDescuento = CATALOGO.map(p => ({ ...p, precio: +(p.precio * 0.85).toFixed(2) })); // Copia inmutable
-                renderList(conDescuento, 'Resultado de .map() con 15% de descuento (sin mutar):');
-            });
+    // Desglosa cada paso de reduce para hacer visible el acumulador.
+    function renderTotal(items, total) {
+        const lista = nodo('ol', undefined, 'academy-inventory-steps'); // Lista ordenada de operaciones.
+        let acumulado = 0; // El acumulador comienza en cero, igual que reduce.
+        items.forEach(({ nombre, precio, stock }) => { // Desestructura cada producto disponible.
+            const anterior = acumulado; // Guarda el acumulado antes de sumar.
+            acumulado += precio * stock; // Añade el subtotal del producto.
+            lista.append(nodo('li', nombre + ': ' + moneda.format(anterior) + ' + (' + stock + ' × ' + moneda.format(precio) + ') = ' + moneda.format(acumulado))); // Expone cada paso.
+        });
+        out.append(nodo('p', 'Valor total del inventario disponible'), nodo('strong', moneda.format(total), 'academy-inventory-total academy-feedback-success'), lista); // Presenta total y desglose.
+    }
 
-            // Acumula el valor total del inventario disponible usando filter + reduce
-            document.getElementById('btnTotal').addEventListener('click', () => {
-                const total = CATALOGO
-                    .filter(p => p.stock > 0) // Toma solo productos disponibles
-                    .reduce((acc, p) => acc + p.precio * p.stock, 0); // Suma precio * stock
-                out.textContent = '';
-                const head = document.createElement('strong');
-                head.className = 'academy-status-accent';
-                head.textContent = 'Resultado de .reduce():';
-                const val = document.createElement('strong');
-                val.className = 'academy-feedback-result academy-feedback-success';
-                val.textContent = `${total} USD`;
-                out.append(head, document.createElement('br'), 'Valor total del inventario disponible: ', val);
-            });
+    // Ejecuta la operación seleccionada siempre sobre la fuente original.
+    function ejecutar(modo) {
+        let resultado = CATALOGO; // La vista original usa la referencia existente.
+        let codigo = 'CATALOGO'; // Expresión inicial.
+        let explicacion = 'Se muestra el arreglo original sin crear otro.'; // Explica el resultado.
+        let mensaje = 'Arreglo original: 4 productos.'; // Aviso breve para lectores de pantalla.
+        out.replaceChildren(); // Limpia el resultado anterior.
+        if (modo === 'filter') {
+            resultado = CATALOGO.filter(p => p.stock > 0); // Nuevo arreglo; conserva referencias de los objetos seleccionados.
+            codigo = 'CATALOGO.filter(p => p.stock > 0)';
+            explicacion = 'filter crea un arreglo nuevo con los productos disponibles, pero sus objetos siguen compartiendo referencias con el original.';
+            mensaje = resultado.length + ' productos disponibles; se excluye Mouse Gamer.';
+        } else if (modo === 'map') {
+            resultado = CATALOGO.map(p => ({ ...p, precio: +(p.precio * 0.85).toFixed(2) })); // Copia cada objeto antes de cambiar su precio.
+            codigo = 'CATALOGO.map(p => ({ ...p, precio: +(p.precio * 0.85).toFixed(2) }))';
+            explicacion = 'map crea un arreglo nuevo; spread crea objetos nuevos de copia superficial. Como sus campos son primitivos, cambiar el precio no altera la fuente.';
+            mensaje = 'Descuento del 15 % aplicado a los cuatro productos.';
+        } else if (modo === 'reduce') {
+            const disponibles = CATALOGO.filter(p => p.stock > 0); // Selecciona las existencias disponibles.
+            resultado = valorInventario(disponibles); // Reduce el arreglo a un número.
+            codigo = 'CATALOGO.filter(p => p.stock > 0).reduce((acc, p) => acc + p.precio * p.stock, 0)';
+            explicacion = 'reduce acumula precio por cantidad desde cero y devuelve un número, no otro arreglo.';
+            mensaje = 'Inventario disponible: ' + moneda.format(resultado) + '.';
+            renderTotal(disponibles, resultado); // Muestra cada subtotal y el acumulador.
+        }
+        if (modo !== 'reduce') renderList(resultado, modo); // Los resultados de arreglo usan tarjetas.
+        botones.forEach((id, i) => $(id).setAttribute('aria-pressed', String(['all', 'filter', 'map', 'reduce'][i] === modo))); // Señala el control activo.
+        $('arrayCode').textContent = codigo; // Muestra la expresión realmente ejecutada.
+        $('arrayExplanation').textContent = explicacion; // Describe el método y su tipo de retorno.
+        $('arrayOriginal').textContent = JSON.stringify(CATALOGO, null, 2); // Datos originales actuales.
+        $('arrayResult').textContent = JSON.stringify(resultado, null, 2); // Resultado para comparar.
+        const intacto = JSON.stringify(CATALOGO) === inicial && referencias.every((p, i) => CATALOGO[i] === p); // Comprueba valores, orden y referencias originales.
+        $('arrayIntegrity').className = 'academy-feedback-result ' + (intacto ? 'academy-feedback-success' : 'academy-feedback-error'); // Distingue resultado real.
+        $('arrayIntegrity').textContent = intacto ? 'Verificación correcta: valores, orden y referencias originales intactos.' : 'Error: se modificó el catálogo original.'; // Informa sin afirmar inmutabilidad absoluta.
+        $('arrayStatus').textContent = mensaje + (intacto ? ' Catálogo original intacto.' : ' Catálogo original modificado.'); // Anuncia un resumen breve.
+    }
 
-            renderList(CATALOGO, 'Arreglo original intacto:'); // Render inicial al cargar
-        })();
+    botones.forEach((id, i) => $(id).addEventListener('click', () => ejecutar(['all', 'filter', 'map', 'reduce'][i]))); // Vincula cada control con su operación.
+    ejecutar('all'); // Presenta el catálogo al cargar.
+})();
     </script>
         <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 18. Metodos de Arrays e Inmutabilidad">
         <h2>Ayudas progresivas (18. Metodos de Arrays e Inmutabilidad)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Transforma, filtra y resume un listado de estudiantes sin mutar el arreglo original mediante métodos funcionales de Array.</p>
+            <p>Transforma, filtra y resume un catálogo de productos sin mutar el arreglo original mediante métodos funcionales de Array.</p>
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Utiliza <code>Array.prototype.filter()</code>, <code>map()</code> y <code>reduce()</code> sobre copias, conservando intacto el arreglo fuente.</p>
+            <p>Utiliza <code>Array.prototype.filter()</code>, <code>map()</code> y <code>reduce()</code> sobre el arreglo fuente sin mutarlo. filter conserva referencias; map con spread crea objetos nuevos.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Filtra los registros según el criterio activo. 2) Proyecta los campos necesarios con <code>map()</code>. 3) Calcula el acumulado o promedio con <code>reduce()</code> verificando que el arreglo original no cambie.</p>
+            <p>1) Filtra los registros según el criterio activo. 2) Proyecta los campos necesarios con <code>map()</code>. 3) Calcula el valor total del inventario con <code>reduce()</code> verificando que el arreglo original no cambie.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>filter selecciona existencias, map crea objetos nuevos con descuento y reduce suma el valor del inventario sin modificar los datos originales.</p>
-            <h3>Casos de prueba</h3><p>Catálogo: 4 productos; filtro: 3, sin Mouse Gamer; descuento: 68, 38.25, 221 y 51; total: 1660 USD; volver al original: precios 80, 45, 260 y 60. No hay entrada libre.</p>
+            <h3>Casos de prueba</h3><p>Catálogo: 4 productos; filtro: 3, sin Mouse Gamer; descuento: 68, 38.25, 221 y 51; total: 1660 USD; volver al original: precios 80, 45, 260 y 60. Comprueba que filter comparte referencias y map crea objetos nuevos; reduce devuelve un número. El arreglo original conserva valores, orden y referencias después de alternar los cuatro botones. No hay entrada libre.</p>
             <p><strong>Alternativa válida:</strong> Usar for...of y objetos nuevos para obtener las mismas transformaciones sin mutar el catálogo.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
-            <pre class="code-block"><code>/* Laboratorio interactivo de métodos funcionales de arreglos sin mutación */
-        (() =&gt; {
-            // Catálogo base inmutable con productos, precios y existencias
-            const CATALOGO = [
-                { nombre: 'Teclado Mecánico', precio: 80, stock: 5 },
-                { nombre: 'Mouse Gamer', precio: 45, stock: 0 },
-                { nombre: 'Monitor 27"', precio: 260, stock: 3 },
-                { nombre: 'Audífonos USB-C', precio: 60, stock: 8 }
-            ];
+            <pre class="code-block"><code>/* Métodos funcionales de arrays: catálogo, transformación y comprobación. */
+(() =&gt; {
+    'use strict'; // Detecta asignaciones accidentales y mutaciones de objetos congelados.
+    // Datos originales del ejercicio: objetos con propiedades primitivas.
+    const CATALOGO = [
+        { nombre: 'Teclado Mecánico', precio: 80, stock: 5 },
+        { nombre: 'Mouse Gamer', precio: 45, stock: 0 },
+        { nombre: 'Monitor 27"', precio: 260, stock: 3 },
+        { nombre: 'Audífonos USB-C', precio: 60, stock: 8 }
+    ];
+    const inicial = JSON.stringify(CATALOGO); // Captura los datos antes de cualquier operación.
+    const referencias = CATALOGO.slice(); // Conserva las referencias originales para detectar reemplazos.
+    const moneda = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }); // Formatea importes sin perder precisión visual.
+    const $ = id =&gt; document.getElementById(id); // Localiza los controles por identificador.
+    const out = $('arrayOutput'); // Panel donde se insertan los resultados.
+    const botones = ['btnAll', 'btnStock', 'btnPromo', 'btnTotal']; // Identificadores estables de las cuatro operaciones.
+    const iconos = ['⌨️', '🖱️', '🖥️', '🎧']; // Iconos decorativos en el orden del catálogo.
 
-            const out = document.getElementById('arrayOutput'); // Referencia al panel de salida
+    // Crea nodos con texto seguro; no interpreta datos como HTML.
+    function nodo(tag, texto, clase) {
+        const el = document.createElement(tag); // Construye el elemento solicitado.
+        if (texto !== undefined) el.textContent = texto; // Escribe texto literal.
+        if (clase) el.className = clase; // Aplica componentes de la plantilla global.
+        return el; // Entrega el nodo al renderizador.
+    }
 
-            // Formatea y renderiza un listado usando desestructuración de objetos
-            const renderList = (items, note) =&gt; {
-                out.replaceChildren();
-                const headerEl = document.createElement('strong');
-                headerEl.className = 'academy-status-accent';
-                headerEl.textContent = note;
-                const grid = document.createElement('div');
-                grid.className = 'academy-array-grid';
-                items.forEach(({ nombre, precio, stock }) =&gt; {
-                    const card = document.createElement('article');
-                    card.className = 'academy-array-card';
-                    const title = document.createElement('h3');
-                    title.textContent = nombre;
-                    const amount = document.createElement('p');
-                    amount.textContent = precio.toFixed(2) + ' USD';
-                    const availability = document.createElement('p');
-                    availability.className = stock &gt; 0 ? 'academy-feedback-success' : 'academy-feedback-warning';
-                    availability.textContent = stock &gt; 0 ? 'Stock: ' + stock : 'Sin existencias (0)';
-                    card.append(title, amount, availability);
-                    grid.appendChild(card);
-                });
-                out.append(headerEl, grid);
-            };
+    // Calcula el valor de inventario, no la suma de los precios unitarios.
+    const valorInventario = items =&gt; items.reduce((acc, { precio, stock }) =&gt; acc + precio * stock, 0);
 
-            // Muestra el arreglo original sin transformaciones
-            document.getElementById('btnAll').addEventListener('click', () =&gt; {
-                renderList(CATALOGO, 'Arreglo original intacto:');
-            });
+    // Muestra métricas del catálogo base, que no cambian al ejecutar los métodos.
+    const metricas = [
+        ['Productos', CATALOGO.length],
+        ['Unidades disponibles', CATALOGO.reduce((acc, p) =&gt; acc + p.stock, 0)],
+        ['Inventario original', moneda.format(valorInventario(CATALOGO))]
+    ];
+    metricas.forEach(([etiqueta, valor]) =&gt; { // Desestructura cada par de datos.
+        const card = nodo('div', undefined, 'academy-inventory-metric'); // Crea una tarjeta de resumen.
+        card.append(nodo('span', etiqueta), nodo('strong', valor)); // Muestra etiqueta y valor.
+        $('arrayMetrics').append(card); // Agrega la tarjeta al resumen.
+    });
 
-            // Filtra únicamente los productos con existencias mayores a cero
-            document.getElementById('btnStock').addEventListener('click', () =&gt; {
-                const disponibles = CATALOGO.filter(p =&gt; p.stock &gt; 0); // Crea nuevo arreglo filtrado
-                renderList(disponibles, 'Resultado de .filter(p =&gt; p.stock &gt; 0):');
-            });
+    // Dibuja productos y permite comparar el precio original con el transformado.
+    function renderList(items, modo) {
+        const grid = nodo('div', undefined, 'academy-array-grid academy-inventory-products'); // Rejilla adaptable.
+        items.forEach(({ nombre, precio, stock }) =&gt; { // Desestructura cada producto resultante.
+            const original = CATALOGO.find(p =&gt; p.nombre === nombre); // Localiza el producto original por su nombre único.
+            const card = nodo('article', undefined, 'academy-array-card academy-inventory-product'); // Crea la tarjeta.
+            const icono = nodo('span', iconos[CATALOGO.indexOf(original)], 'academy-inventory-icon'); // Representación decorativa.
+            icono.setAttribute('aria-hidden', 'true'); // Evita anuncios redundantes del icono.
+            card.append(icono, nodo('h3', nombre)); // Presenta el nombre del producto.
+            if (modo === 'map') { // Solo la transformación de precios muestra descuento.
+                card.append(nodo('del', moneda.format(original.precio))); // Conserva el precio previo como referencia.
+                card.append(nodo('strong', moneda.format(precio), 'academy-inventory-price academy-feedback-success')); // Resalta el nuevo precio.
+                card.append(nodo('span', '15 % de descuento', 'academy-feedback-success')); // Explica la transformación.
+            } else {
+                card.append(nodo('strong', moneda.format(precio), 'academy-inventory-price')); // Muestra el precio sin transformar.
+            }
+            const disponible = stock &gt; 0; // Comprueba si existen unidades.
+            card.append(nodo('p', disponible ? 'Stock: ' + stock + ' disponibles' : 'Sin existencias (0)', disponible ? 'academy-feedback-success' : 'academy-feedback-warning')); // Comunica el estado con texto y color.
+            grid.append(card); // Incorpora el producto a la rejilla.
+        });
+        out.append(grid); // Presenta los resultados sin modificar el catálogo.
+    }
 
-            // Aplica 15% de descuento creando copias con spread (...) para no mutar
-            document.getElementById('btnPromo').addEventListener('click', () =&gt; {
-                const conDescuento = CATALOGO.map(p =&gt; ({ ...p, precio: +(p.precio * 0.85).toFixed(2) })); // Copia inmutable
-                renderList(conDescuento, 'Resultado de .map() con 15% de descuento (sin mutar):');
-            });
+    // Desglosa cada paso de reduce para hacer visible el acumulador.
+    function renderTotal(items, total) {
+        const lista = nodo('ol', undefined, 'academy-inventory-steps'); // Lista ordenada de operaciones.
+        let acumulado = 0; // El acumulador comienza en cero, igual que reduce.
+        items.forEach(({ nombre, precio, stock }) =&gt; { // Desestructura cada producto disponible.
+            const anterior = acumulado; // Guarda el acumulado antes de sumar.
+            acumulado += precio * stock; // Añade el subtotal del producto.
+            lista.append(nodo('li', nombre + ': ' + moneda.format(anterior) + ' + (' + stock + ' × ' + moneda.format(precio) + ') = ' + moneda.format(acumulado))); // Expone cada paso.
+        });
+        out.append(nodo('p', 'Valor total del inventario disponible'), nodo('strong', moneda.format(total), 'academy-inventory-total academy-feedback-success'), lista); // Presenta total y desglose.
+    }
 
-            // Acumula el valor total del inventario disponible usando filter + reduce
-            document.getElementById('btnTotal').addEventListener('click', () =&gt; {
-                const total = CATALOGO
-                    .filter(p =&gt; p.stock &gt; 0) // Toma solo productos disponibles
-                    .reduce((acc, p) =&gt; acc + p.precio * p.stock, 0); // Suma precio * stock
-                out.textContent = '';
-                const head = document.createElement('strong');
-                head.className = 'academy-status-accent';
-                head.textContent = 'Resultado de .reduce():';
-                const val = document.createElement('strong');
-                val.className = 'academy-feedback-result academy-feedback-success';
-                val.textContent = `${total} USD`;
-                out.append(head, document.createElement('br'), 'Valor total del inventario disponible: ', val);
-            });
+    // Ejecuta la operación seleccionada siempre sobre la fuente original.
+    function ejecutar(modo) {
+        let resultado = CATALOGO; // La vista original usa la referencia existente.
+        let codigo = 'CATALOGO'; // Expresión inicial.
+        let explicacion = 'Se muestra el arreglo original sin crear otro.'; // Explica el resultado.
+        let mensaje = 'Arreglo original: 4 productos.'; // Aviso breve para lectores de pantalla.
+        out.replaceChildren(); // Limpia el resultado anterior.
+        if (modo === 'filter') {
+            resultado = CATALOGO.filter(p =&gt; p.stock &gt; 0); // Nuevo arreglo; conserva referencias de los objetos seleccionados.
+            codigo = 'CATALOGO.filter(p =&gt; p.stock &gt; 0)';
+            explicacion = 'filter crea un arreglo nuevo con los productos disponibles, pero sus objetos siguen compartiendo referencias con el original.';
+            mensaje = resultado.length + ' productos disponibles; se excluye Mouse Gamer.';
+        } else if (modo === 'map') {
+            resultado = CATALOGO.map(p =&gt; ({ ...p, precio: +(p.precio * 0.85).toFixed(2) })); // Copia cada objeto antes de cambiar su precio.
+            codigo = 'CATALOGO.map(p =&gt; ({ ...p, precio: +(p.precio * 0.85).toFixed(2) }))';
+            explicacion = 'map crea un arreglo nuevo; spread crea objetos nuevos de copia superficial. Como sus campos son primitivos, cambiar el precio no altera la fuente.';
+            mensaje = 'Descuento del 15 % aplicado a los cuatro productos.';
+        } else if (modo === 'reduce') {
+            const disponibles = CATALOGO.filter(p =&gt; p.stock &gt; 0); // Selecciona las existencias disponibles.
+            resultado = valorInventario(disponibles); // Reduce el arreglo a un número.
+            codigo = 'CATALOGO.filter(p =&gt; p.stock &gt; 0).reduce((acc, p) =&gt; acc + p.precio * p.stock, 0)';
+            explicacion = 'reduce acumula precio por cantidad desde cero y devuelve un número, no otro arreglo.';
+            mensaje = 'Inventario disponible: ' + moneda.format(resultado) + '.';
+            renderTotal(disponibles, resultado); // Muestra cada subtotal y el acumulador.
+        }
+        if (modo !== 'reduce') renderList(resultado, modo); // Los resultados de arreglo usan tarjetas.
+        botones.forEach((id, i) =&gt; $(id).setAttribute('aria-pressed', String(['all', 'filter', 'map', 'reduce'][i] === modo))); // Señala el control activo.
+        $('arrayCode').textContent = codigo; // Muestra la expresión realmente ejecutada.
+        $('arrayExplanation').textContent = explicacion; // Describe el método y su tipo de retorno.
+        $('arrayOriginal').textContent = JSON.stringify(CATALOGO, null, 2); // Datos originales actuales.
+        $('arrayResult').textContent = JSON.stringify(resultado, null, 2); // Resultado para comparar.
+        const intacto = JSON.stringify(CATALOGO) === inicial &amp;&amp; referencias.every((p, i) =&gt; CATALOGO[i] === p); // Comprueba valores, orden y referencias originales.
+        $('arrayIntegrity').className = 'academy-feedback-result ' + (intacto ? 'academy-feedback-success' : 'academy-feedback-error'); // Distingue resultado real.
+        $('arrayIntegrity').textContent = intacto ? 'Verificación correcta: valores, orden y referencias originales intactos.' : 'Error: se modificó el catálogo original.'; // Informa sin afirmar inmutabilidad absoluta.
+        $('arrayStatus').textContent = mensaje + (intacto ? ' Catálogo original intacto.' : ' Catálogo original modificado.'); // Anuncia un resumen breve.
+    }
 
-            renderList(CATALOGO, 'Arreglo original intacto:'); // Render inicial al cargar
-        })();</code></pre>
+    botones.forEach((id, i) =&gt; $(id).addEventListener('click', () =&gt; ejecutar(['all', 'filter', 'map', 'reduce'][i]))); // Vincula cada control con su operación.
+    ejecutar('all'); // Presenta el catálogo al cargar.
+})();</code></pre>
         </details>
     </section>
     </main>
