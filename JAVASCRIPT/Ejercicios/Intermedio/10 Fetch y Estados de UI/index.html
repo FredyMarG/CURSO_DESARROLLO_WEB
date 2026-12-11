@@ -81,6 +81,9 @@
             // Ejecuta la consulta asíncrona administrando cada estado en try/catch/finally
             const setStatus = (cls, label, bodyText, lines) => {
                 box.textContent = '';
+                const feedback = {'academy-status-ok': 'academy-feedback-success', 'academy-status-error': 'academy-feedback-error', 'academy-status-warn': 'academy-feedback-warning'}; // Traduce estados a componentes compartidos.
+                box.className = 'academy-practice-output academy-feedback-result ' + (feedback[cls] || 'academy-status-accent'); // Distingue cada respuesta.
+                box.setAttribute('aria-busy', String(cls === 'academy-status-accent')); // Informa si la petición sigue pendiente.
                 const strong = document.createElement('strong');
                 strong.className = cls;
                 strong.textContent = label;
@@ -175,6 +178,9 @@
             // Ejecuta la consulta asíncrona administrando cada estado en try/catch/finally
             const setStatus = (cls, label, bodyText, lines) =&gt; {
                 box.textContent = '';
+                const feedback = {'academy-status-ok': 'academy-feedback-success', 'academy-status-error': 'academy-feedback-error', 'academy-status-warn': 'academy-feedback-warning'}; // Traduce estados a componentes compartidos.
+                box.className = 'academy-practice-output academy-feedback-result ' + (feedback[cls] || 'academy-status-accent'); // Distingue cada respuesta.
+                box.setAttribute('aria-busy', String(cls === 'academy-status-accent')); // Informa si la petición sigue pendiente.
                 const strong = document.createElement('strong');
                 strong.className = cls;
                 strong.textContent = label;
