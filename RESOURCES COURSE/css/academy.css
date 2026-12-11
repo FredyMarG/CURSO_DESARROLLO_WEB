@@ -31990,3 +31990,7 @@ html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"]
 .academy-project-preview-caption > span:first-child { font-weight: 750; color: var(--tech-accent, #f97316); }
 .academy-project-preview-shell .academy-solution-frame { display: block; width: 100%; border-radius: 0 0 12px 12px; }
 .academy-project-preview-shell .academy-solution-frame[hidden] { display: none !important; }
+
+/* El resultado HTML utiliza fondo claro incluso durante la carga o sin CSS. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame,
+html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame.is-styled { background: #fff; color-scheme: light; min-height: 540px; }

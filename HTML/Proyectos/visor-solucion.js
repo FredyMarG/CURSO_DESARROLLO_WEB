@@ -69,8 +69,6 @@
         }
     };
 
-    // La presentación de los resultados reside en una hoja global, separada del HTML educativo.
-    const previewCssUrl = new URL("../../RESOURCES%20COURSE/css/project-preview.css", document.baseURI).href;
 
     // Referencias a los elementos de la interfaz del visor.
     const badgeEl = document.getElementById("solutionBadge");
@@ -152,6 +150,7 @@
         frameEl.hidden = showSource;
         sourceWrapEl.hidden = !showSource;
         frameEl.classList.toggle("is-styled", activeMode === "styled");
+        openRawLinkEl.href = activeMode === "source" ? getSolutionUrl(activeFile) : getPreviewUrl(activeFile); // Abre la versión visible.
     }
 
     // Dibuja las pestañas de páginas disponibles dentro de la solución del proyecto.
@@ -174,48 +173,27 @@
         });
     }
 
-    // Inyecta o retira el CSS de presentación dentro del iframe según el modo elegido.
-    function applyIframePresentation() {
-        setNotice("");
-        try {
-            const doc = frameEl.contentDocument;
-            if (!doc || !doc.head) {
-                if (activeMode === "styled") setNotice("Usa Live Server o GitHub Pages para visualizar la presentación.");
-                return;
-            }
-            const existing = doc.getElementById("academy-solution-preview-css"); // Busca la presentación externa.
-            if (activeMode === "styled") {
-                doc.documentElement.dataset.projectPreview = projectKey.split("/").pop(); // Selecciona la identidad de cada proyecto.
-                if (!existing) {
-                    const sheet = doc.createElement("link"); // Carga CSS sin editar el archivo de solución.
-                    sheet.id = "academy-solution-preview-css"; // Permite retirarlo al volver a HTML puro.
-                    sheet.rel = "stylesheet"; // Declara una hoja de estilos.
-                    sheet.href = previewCssUrl; // Resuelve la ruta desde el visor.
-                    sheet.addEventListener("load", () => { if (activeMode === "styled") applyIframePresentation(); }, { once: true }); // Recalcula la altura después de cargar.
-                    doc.head.appendChild(sheet); // Activa la presentación.
-                }
-            } else {
-                if (existing) existing.remove(); // Retira el CSS de presentación.
-                delete doc.documentElement.dataset.projectPreview; // Recupera el documento sin atributos de estilo.
-            }
+    // Selecciona documentos independientes; no necesita acceder al DOM del iframe.
+    function getPreviewUrl(fileName) {
+        const folder = activeMode === "styled" ? "resultado" : "solucion"; // El modo determina la carpeta.
+        return `${projectKey}/${folder}/${fileName}`; // Conserva la navegación relativa.
+    }
 
-            // Ajusta la altura del iframe al contenido renderizado para evitar doble scroll incómodo.
-            const contentHeight = Math.max(
-                540,
-                doc.documentElement ? doc.documentElement.scrollHeight + 24 : 540
-            );
-            frameEl.style.height = `${Math.min(contentHeight, 1200)}px`;
-        } catch (err) {
-            if (activeMode === "styled") {
-                setNotice("En apertura local file:// el navegador bloquea inyectar estilos dentro del iframe; usa Live Server o GitHub Pages para la vista estilizada.");
-            }
-        }
+    // Ajuste opcional de altura cuando el navegador permite acceso al documento.
+    function applyIframePresentation() {
+        try {
+            const doc = frameEl.contentDocument; // Puede ser null en file://.
+            if (!doc || !doc.body) return; // El resultado sigue siendo visible sin acceso al DOM.
+            const height = Math.max(540, doc.body.scrollHeight + 24); // Mide el contenido real.
+            frameEl.style.height = `${Math.min(height, 1600)}px`; // Limita el desplazamiento exterior.
+        } catch (_) { /* La presentación directa funciona incluso sin acceso al iframe. */ }
     }
 
     // Carga el código fuente del archivo HTML activo en el bloque de código.
     async function loadSourceCode() {
-        const url = getSolutionUrl(activeFile);
-        sourceLabelEl.textContent = activeFile;
+        const file = activeFile; // Captura el archivo para evitar respuestas obsoletas.
+        const url = getSolutionUrl(file);
+        sourceLabelEl.textContent = file;
         sourceLabelEl.setAttribute("data-level", project.level);
         try {
             const response = await fetch(url);
@@ -223,6 +201,7 @@
                 throw new Error(`HTTP ${response.status}`);
             }
             const htmlText = await response.text();
+            if (activeFile !== file || activeMode !== "source") return; // Descarta resultados anteriores.
             sourceCodeEl.textContent = htmlText;
             setNotice("");
         } catch (err) {
@@ -233,8 +212,8 @@
     // Carga un archivo de la solución en el iframe y actualiza el estado del visor.
     function loadFile(fileName) {
         activeFile = fileName;
-        const url = getSolutionUrl(fileName);
-        openRawLinkEl.href = url;
+        const url = getPreviewUrl(fileName);
+        openRawLinkEl.href = activeMode === "source" ? getSolutionUrl(fileName) : url;
         renderFileTabs();
         if (frameEl.getAttribute("src") !== url) {
             frameEl.setAttribute("src", url);
@@ -253,7 +232,7 @@
             const fileName = currentPath.split("/").pop();
             if (fileName && project.files.some((item) => item.file === fileName) && fileName !== activeFile) {
                 activeFile = fileName;
-                openRawLinkEl.href = getSolutionUrl(fileName);
+                openRawLinkEl.href = getPreviewUrl(fileName);
                 renderFileTabs();
             }
         } catch (err) {
@@ -266,13 +245,13 @@
     modeStyledBtn.addEventListener("click", () => {
         activeMode = "styled";
         updateModeButtons();
-        applyIframePresentation();
+        loadFile(activeFile);
     });
 
     modeRawBtn.addEventListener("click", () => {
         activeMode = "raw";
         updateModeButtons();
-        applyIframePresentation();
+        loadFile(activeFile);
     });
 
     modeSourceBtn.addEventListener("click", () => {
