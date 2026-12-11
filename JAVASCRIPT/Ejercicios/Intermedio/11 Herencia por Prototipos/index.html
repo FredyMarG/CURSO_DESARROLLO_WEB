@@ -56,14 +56,22 @@
                 <details><summary>Pista 1 · Orientación conceptual</summary><p><code>in</code> busca en toda la cadena de prototipos; <code>Object.hasOwn(obj, clave)</code> revisa únicamente el objeto directo.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Usa <code>Object.create(prototipo)</code> para establecer el enlace de delegación y <code>Object.getPrototypeOf(instancia)</code> para verificarlo.</p></details>
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Define el objeto prototipo con el método compartido. 2) Crea la instancia con <code>Object.create()</code>. 3) Evalúa <code>Object.hasOwn</code> frente al operador <code>in</code>.</p></details>
-                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                <p>Para <code>"marca"</code>: <code>Object.hasOwn === true</code>; para <code>"describir"</code>: <code>Object.hasOwn === false</code> y <code>"describir" in bici === true</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>(function () {
+                <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Object.create enlaza la instancia con el prototipo. Object.hasOwn comprueba propiedades propias; in recorre la cadena.</p>
+            <h3>Casos de prueba</h3><p>marca: propia true, in true; describir: propia false, in true; tipo: heredada; una clave inexistente: ambas false; toString: heredada de Object.prototype, si se consulta desde el código.</p>
+            <p><strong>Alternativa válida:</strong> Usar Object.getPrototypeOf para inspeccionar cada eslabón de la cadena.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * Demuestra la cadena de prototipos con Object.create y Object.hasOwn.
+ */
+(function () {
     const select = document.getElementById("ex22a-prop");
     const btn = document.getElementById("ex22a-run");
     const salida = document.getElementById("ex22a-out");
     if (!btn || !salida) return;
+
     // Prototipo base compartido sin duplicar métodos en cada instancia.
     const vehiculoProto = {
         tipo: "Transporte",
@@ -71,9 +79,11 @@
             return `${this.marca} (${this.tipo})`;
         }
     };
+
     // Crea la instancia enlazada al prototipo vehiculoProto.
     const bici = Object.create(vehiculoProto);
     bici.marca = "Orbea";
+
     btn.addEventListener("click", () =&gt; {
         const clave = select.value;
         const esPropia = Object.hasOwn(bici, clave);
@@ -84,8 +94,9 @@
                 ? (Object.hasOwn(vehiculoProto, clave) ? "Heredada de vehiculoProto" : "Heredada de Object.prototype")
                 : "No encontrada en la cadena de prototipos";
         salida.textContent = `Clave "${clave}": Object.hasOwn = ${esPropia} | en cadena (in) = ${enCadena} | Origen: ${origen}`;
-    });</code></pre>
-            </details>
+    });
+})();</code></pre>
+        </details>
             </section>
     </main>
 </body>
