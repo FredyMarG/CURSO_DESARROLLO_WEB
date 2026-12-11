@@ -464,12 +464,13 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                     const number = badge.textContent.match(/\b(EJERCICIO|PROYECTO|LABORATORIO|EVALUACI[ÓO]N)\s+(\d+[A-Z]?)/i); // Conserva los identificadores alfanuméricos.
                     const level = badge.textContent.match(/\b(FUNDAMENTOS|INTERMEDIO|AVANZADO)\b/i); // Detecta el nivel pedagógico declarado.
                     if (number && level) { // No altera etiquetas de contexto especiales o no numeradas.
-                        badge.textContent = number[0].toUpperCase() + ' · ' + level[0].toUpperCase(); // El portal del curso ya comunica la tecnología.
+                        for (const child of [...badge.childNodes]) if (child.nodeType === 3) child.remove(); // Conserva el icono tecnológico y otros nodos semánticos.
+                        badge.append(document.createTextNode(number[0].toUpperCase() + ' · ' + level[0].toUpperCase())); // El portal del curso ya comunica la tecnología.
                         const first = [...heading.childNodes].find(node => node.nodeType === 3 && node.nodeValue.trim()); // Preserva elementos e identificadores existentes.
                         if (first) { // Retira el número solo si coincide con la etiqueta.
                             const prefix = first.nodeValue.match(/^\s*(?:\p{Extended_Pictographic}\uFE0F?\s*)?(\d+[A-Z]?)\.\s+/u); // Reconoce el formato histórico de títulos.
                             if (prefix && prefix[1].toUpperCase() === number[2].toUpperCase()) { // No elimina números propios del título.
-                                first.nodeValue = first.nodeValue.slice(prefix[0].length); // Conserva el nombre de la actividad.
+                                first.nodeValue = first.nodeValue.slice(prefix[0].length).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''); // Conserva el nombre de la actividad.
                                 if (!heading.querySelector('img,svg')) { // Reutiliza iconos existentes en títulos que ya los tienen.
                                     const type = number[1].toUpperCase(); // Identifica el tipo pedagógico de la actividad.
                                     const icon = type === 'PROYECTO' ? 'ui-folder.svg' : type === 'LABORATORIO' ? 'ui-lab.svg' : 'ui-clipboard.svg'; // Selecciona un recurso compartido.

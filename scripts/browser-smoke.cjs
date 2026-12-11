@@ -545,7 +545,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       const modules = registry.resources.filter(item => item.courseId === 'css' && item.kind === 'module');
       const projectSequence = registry.activitySequences.css.projects;
       const projects = Array.isArray(projectSequence) ? projectSequence : projectSequence.items;
-      check('CSS: inventario de 24 módulos y 14 proyectos', modules.length === 24 && projects.length === 14);
+      check('CSS: inventario de 24 módulos y 20 proyectos', modules.length === 24 && projects.length === 20);
       for (const item of modules) {
         await go(item.href);
         check('CSS: portada, guía y controles ' + item.title,
@@ -677,9 +677,9 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       }
       frame.style.width = '1366px';
       // Los botones del exhibidor deben ofrecer las tres acciones reales con icono.
-      await go('CSS/Proyectos/index.html', doc => doc.querySelectorAll('.academy-project-actions').length === 14);
+      await go('CSS/Proyectos/index.html', doc => doc.querySelectorAll('.academy-project-actions').length === 20);
       const actionGroups = [...page().querySelectorAll('.academy-project-actions')];
-      check('CSS: 14 proyectos con 42 acciones e iconos', actionGroups.length === 14 && actionGroups.every(group => {
+      check('CSS: 20 proyectos con 60 acciones e iconos', actionGroups.length === 20 && actionGroups.every(group => {
         const links = [...group.querySelectorAll('a')];
         return links.length === 3 && links.every((link, i) => link.textContent.trim() === ['Abrir práctica','Rúbrica','Guía'][i] && hasNavIcon(link));
       }));

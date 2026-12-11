@@ -1342,3 +1342,8 @@ IA ejecutora y pedagógica. Base `b6413920`: la exhibición Node.js contenía un
 ## CABECERA-COMPACTA-ACTIVIDADES-20261211
 
 IA ejecutora y de experiencia de usuario. Base `99c134f6`. Se modifica el constructor compartido de navegación de actividades: acceso compacto al portal, portal del curso, cinco recursos en details nativo y región independiente para anterior/siguiente. Los títulos directos de cabeceras comunes comparten fila con las flechas y se simplifica el número repetido si coincide con la etiqueta. Las interfaces históricas sin título directo conservan su DOM y usan una barra de progresión separada. Se añade CSS centralizado y cobertura de apertura, Escape, foco y nombres accesibles. Pendientes pruebas reales en navegador, zoom, lector de pantalla, CI y Pages; no se declara pull seguro.
+
+
+## CABECERA-COMPACTA-REGRESION-20261211
+
+CI de `fb8278a`: Pages e inventario aprobados; enlaces, catálogo y sintaxis aprobados; Chrome Git 1545/1546, JS 59/60; Windows/Ubuntu detectan ámbito de vista previa y numeración histórica. Se conserva el icono de marca en las etiquetas simplificadas, se comprueba el número del proyecto en título de pestaña y cabecera o etiqueta visible, se valida explícitamente el contrato de vistas previas HTML aisladas y se sincroniza el inventario CSS de veinte proyectos. Pendiente nueva CI y revisión visual humana; no se declara cierre.
