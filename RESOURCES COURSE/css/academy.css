@@ -13203,6 +13203,18 @@ html:root:root body.jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
     gap: 1.125rem; /* Separa uniformemente las tarjetas en filas y columnas. */
     margin-top: 1.25rem; /* Separa la cuadrícula respecto al panel superior del laboratorio. */
 }
+/* Distribución equilibrada: las filas incompletas aprovechan todo el ancho disponible. */
+.academy-js-simulator .grid:has(> .card):not(:has(> :not(.card))) {
+    display: flex; /* Permite repartir el espacio sobrante entre las tarjetas de cada fila. */
+    flex-wrap: wrap; /* Conserva el orden de lectura y adapta las filas al ancho real del contenedor. */
+}
+.academy-js-simulator .grid:has(> .card):not(:has(> :not(.card))) > .card {
+    flex: 1 1 320px; /* Distribuye equitativamente el ancho libre de cada fila. */
+    min-width: min(100%, 320px); /* Permite una sola columna en contenedores estrechos. */
+}
+.academy-js-simulator .grid:has(> .card:nth-child(4):last-child):not(:has(> :not(.card))) > .card {
+    flex-basis: calc((100% - 1.125rem) / 2); /* Cuatro tarjetas forman dos filas de dos cuando hay espacio. */
+}
 .academy-js-simulator .grid > .card {
     display: flex; /* Organiza el contenido interno de cada tarjeta en columna flexible. */
     flex-direction: column; /* Apila título, descripción, controles, código y salida verticalmente. */
