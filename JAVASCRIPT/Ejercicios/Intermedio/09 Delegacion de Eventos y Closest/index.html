@@ -27,7 +27,7 @@
             <h1>21. Delegación de eventos y closest()</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> propagación, delegación y creación segura de nodos. <strong>Prerrequisitos:</strong> 18. DOM y 19. Eventos.</p>
         </header>
-    <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+    <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
         <article class="academy-card-panel">
             <h2>Enunciado</h2>
             <p>Un equipo necesita un tablero de tareas que permita añadir, completar y eliminar registros dinámicos sin registrar un nuevo listener por cada botón. Construye la solución utilizando delegación de eventos.</p>
@@ -102,11 +102,15 @@
 
                 if (action === 'toggle') { // Marca o desmarca la tarea como completada
                     const done = row.classList.toggle('is-done'); // Alterna el estado visual.
+                    row.classList.remove('academy-feedback-added'); // Retira el resaltado de creación al cambiar el estado.
+                    row.classList.toggle('academy-feedback-added', done); // Resalta la tarea completada.
+                    log.className = 'academy-practice-output academy-feedback-result ' + (done ? 'academy-feedback-success' : 'academy-feedback-warning'); // Comunica el nuevo estado.
                     btn.setAttribute('aria-pressed', String(done)); // Sincroniza el estado accesible.
                     log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
                 } else if (action === 'delete') { // Elimina la fila directamente del DOM
                     const id = row.dataset.id;
                     row.remove();
+                    log.className = 'academy-practice-output academy-feedback-result academy-feedback-success'; // Confirma la eliminación.
                     log.textContent = `Delegado [delete] eliminó tarea #${id} sin re-registrar listeners.`;
                 }
             });
@@ -114,7 +118,11 @@
             // Agrega una nueva tarea dinámica sin necesidad de añadir nuevos listeners
             document.getElementById('btnAddTask').addEventListener('click', () => {
                 const val = input.value.trim() || `Tarea dinámica #${seq}`; // Texto ingresado o por defecto
-                board.appendChild(createTaskItem(val)); // Inserta al final de la lista
+                const item = createTaskItem(val); // Construye la nueva fila.
+                item.classList.add('academy-feedback-added'); // Destaca el registro recién agregado.
+                board.appendChild(item);
+                log.className = 'academy-practice-output academy-feedback-result academy-feedback-success'; // Usa el estado positivo compartido.
+                log.textContent = `Tarea #${item.dataset.id} agregada; pendiente de completar.`; // Confirma la acción sin confundirla con completar. // Inserta al final de la lista
                 input.value = ''; // Limpia el campo
             });
 
@@ -187,11 +195,15 @@
 
                 if (action === 'toggle') { // Marca o desmarca la tarea como completada
                     const done = row.classList.toggle('is-done'); // Alterna el estado visual.
+                    row.classList.remove('academy-feedback-added'); // Retira el resaltado de creación al cambiar el estado.
+                    row.classList.toggle('academy-feedback-added', done); // Resalta la tarea completada.
+                    log.className = 'academy-practice-output academy-feedback-result ' + (done ? 'academy-feedback-success' : 'academy-feedback-warning'); // Comunica el nuevo estado.
                     btn.setAttribute('aria-pressed', String(done)); // Sincroniza el estado accesible.
                     log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
                 } else if (action === 'delete') { // Elimina la fila directamente del DOM
                     const id = row.dataset.id;
                     row.remove();
+                    log.className = 'academy-practice-output academy-feedback-result academy-feedback-success'; // Confirma la eliminación.
                     log.textContent = `Delegado [delete] eliminó tarea #${id} sin re-registrar listeners.`;
                 }
             });
@@ -199,7 +211,11 @@
             // Agrega una nueva tarea dinámica sin necesidad de añadir nuevos listeners
             document.getElementById('btnAddTask').addEventListener('click', () =&gt; {
                 const val = input.value.trim() || `Tarea dinámica #${seq}`; // Texto ingresado o por defecto
-                board.appendChild(createTaskItem(val)); // Inserta al final de la lista
+                const item = createTaskItem(val); // Construye la nueva fila.
+                item.classList.add('academy-feedback-added'); // Destaca el registro recién agregado.
+                board.appendChild(item);
+                log.className = 'academy-practice-output academy-feedback-result academy-feedback-success'; // Usa el estado positivo compartido.
+                log.textContent = `Tarea #${item.dataset.id} agregada; pendiente de completar.`; // Confirma la acción sin confundirla con completar. // Inserta al final de la lista
                 input.value = ''; // Limpia el campo
             });
 

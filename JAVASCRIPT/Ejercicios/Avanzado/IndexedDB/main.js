@@ -41,9 +41,12 @@ if (typeof document !== "undefined") {
     const estadoEl = document.getElementById("estadoIdb");
 
     // Muestra un aviso breve no bloqueante dentro del panel
-    const mostrarEstado = (texto) => {
+    const mostrarEstado = (texto, estado = "warning") => { // Recibe un estado semántico de la operación.
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        if (estadoEl) estadoEl.textContent = texto;
+        if (estadoEl) { // Comprueba que exista el panel de estado.
+            estadoEl.textContent = texto; // Inserta únicamente texto.
+            estadoEl.className = "estado-idb academy-feedback-result academy-feedback-" + estado; // Reutiliza la plantilla global.
+        }
     };
 
     // Función auxiliar que maneja la acción de añadir un nuevo nombre a la base de datos
@@ -85,18 +88,19 @@ if (typeof document !== "undefined") {
         // Obtenemos el almacén de objetos "nombres" a través de la transacción iniciada
         const objectStore = transaction.objectStore("nombres");
         // Insertamos el objeto recibido dentro del almacén
-        objectStore.add(objeto);
+        const solicitud = objectStore.add(objeto); // Conserva la clave asignada al nuevo registro.
         // Escuchamos el evento 'complete' de la transacción para saber cuándo los datos se guardaron efectivamente
         transaction.addEventListener("complete", () => {
             // Imprimimos en consola el mensaje de confirmación de inserción
             console.log("Objeto agregado correctamente");
+            mostrarEstado("Registro guardado en IndexedDB.", "success"); // Confirma solo tras completar la transacción.
             // Refrescamos la lista en pantalla para reflejar inmediatamente el nuevo registro
-            leerObjetos();
+            leerObjetos(solicitud.result);
         });
     };
 
     // Función para leer todos los registros almacenados utilizando un cursor iterativo
-    const leerObjetos = () => {
+    const leerObjetos = (claveNueva = null) => { // Recibe opcionalmente la clave confirmada.
         // Obtenemos la referencia activa de la base de datos abierta
         const db = IDBRequest.result;
         // Iniciamos una transacción sobre el almacén "nombres" en modo de solo lectura ("readonly")
@@ -124,6 +128,7 @@ if (typeof document !== "undefined") {
                 console.log(cursor.result.value);
                 // Construimos el nodo visual HTML correspondiente pasando la clave (key) y el valor (value)
                 let elemento = nombresHTMl(cursor.result.key, cursor.result.value);
+                if (cursor.result.key === claveNueva) elemento.classList.add("academy-feedback-added"); // Destaca únicamente el nuevo registro.
                 // Insertamos el elemento en el fragmento en memoria
                 fragment.appendChild(elemento);
                 // Avanzamos el cursor hacia el siguiente registro del almacén
@@ -172,6 +177,7 @@ if (typeof document !== "undefined") {
         transaction.addEventListener("complete", () => {
             // Imprimimos el mensaje de confirmación de modificación
             console.log("Objeto modificado correctamente");
+            mostrarEstado("Cambios guardados en IndexedDB.", "success"); // Confirma la edición persistida.
         });
     };
 
@@ -325,7 +331,7 @@ if (typeof document !== "undefined") {
         tx.objectStore("nombres").clear();
         // Escucha el evento "complete" en tx para actualizar el estado y la vista ante la interacción.
         tx.addEventListener("complete", () => {
-            mostrarEstado("🧹 Base de datos IndexedDB vaciada.");
+            mostrarEstado("🧹 Base de datos IndexedDB vaciada.", "success"); // Confirma el vaciado tras la transacción.
             leerObjetos();
         });
     });

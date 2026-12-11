@@ -23,7 +23,9 @@ function consultarPresupuesto(nombre, id) {
     const entrada = prompt("¿Cuánto dinero tiene " + nombre + "?"); // Solicita un monto.
     const dinero = entrada === null || entrada.trim() === "" ? NaN : Number(entrada); // No convierte una cancelación en cero.
     document.getElementById(id).textContent = Number.isFinite(dinero) && dinero >= 0 ? nombre + " tiene " + dinero + " USD" : nombre + ": presupuesto inválido."; // Inserta texto seguro.
-    document.getElementById(id + "_helado").textContent = recomendarHelado(nombre, dinero); // Reutiliza la misma lógica.
+    const salida = document.getElementById(id + "_helado");
+    salida.textContent = recomendarHelado(nombre, dinero);
+    salida.className = "academy-feedback-result " + (!Number.isFinite(dinero) || dinero < 0 ? "academy-feedback-error" : dinero < .6 ? "academy-feedback-warning" : "academy-feedback-success"); // Reutiliza la misma lógica.
 }
 
 // Función solucion (sin parámetros): encapsula esta lógica de 1 Helados y Precios.

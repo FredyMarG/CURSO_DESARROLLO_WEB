@@ -118,11 +118,16 @@ Object.entries(materias).forEach(([nombre, data]) => {
         data.promedio = promedio;
         data.trabajos = trabajos;
 
+        // Distingue los campos que cumplen cada requisito.
+        [asistencias >= 90, promedio >= 7, trabajos >= 3].forEach((cumple, i) => {
+            inputs[i].classList.toggle("academy-field-pass", cumple);
+            inputs[i].classList.toggle("academy-field-fail", !cumple);
+        });
         // Evaluación de reglas de negocio para aprobación
         if (asistencias >= 90 && promedio >= 7 && trabajos >= 3) {
             estado.textContent = "✅ Aprobado"; // Actualiza contenido en el DOM
             estado.className = "estado aprobado";
-            fila.className = "fila aprobado";
+            fila.className = "fila aprobado academy-feedback-success";
         } else {
             const motivos = []; // Identifica cada requisito incumplido.
             if (asistencias < 90) motivos.push("asistencia");
@@ -130,7 +135,7 @@ Object.entries(materias).forEach(([nombre, data]) => {
             if (trabajos < 3) motivos.push("trabajos");
             estado.textContent = "❌ Reprobado: " + motivos.join(", "); // Comunica los motivos sin depender del color.
             estado.className = "estado reprobado";
-            fila.className = "fila reprobado";
+            fila.className = "fila reprobado academy-feedback-error";
         }
 
         renderConsola();

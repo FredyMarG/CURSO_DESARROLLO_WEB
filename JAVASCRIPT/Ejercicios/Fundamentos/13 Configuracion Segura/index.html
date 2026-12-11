@@ -19,7 +19,7 @@
             <h1>12A. Configuración Segura (?? y ?.)</h1>
             <p class="academy-practice-description">Resuelve configuraciones opcionales con ?. y ?? sin caer en la trampa de || con 0, "" o false.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M02 · Operadores (??, ?., ===) y validación segura de valores falsy válidos.</p>
@@ -46,6 +46,7 @@
                         </div>
                         <button id="ex12a-run" type="button">Evaluar configuración</button>
                     </div>
+                    <div class="academy-config-comparison" aria-label="Comparación de operadores"><span><code>??</code> Conserva el cero</span><span><code>||</code> Sustituye valores falsy</span></div>
                     <div id="ex12a-out" class="output" role="status" aria-live="polite">Pulsa "Evaluar configuración" para comparar ?? frente a ||.</div>
                 </div>
             </article>
@@ -103,8 +104,10 @@
     btnRun.addEventListener("click", () =&gt; {
         try {
             const res = resolverConfig(inputIntentos.value, inputCiudad.value);
+            salida.className = "output academy-feedback-result academy-feedback-success";
             salida.textContent = `Con ??: ${res.intentosNullish} | Con || (error en 0): ${res.intentosOr} | Ciudad: ${res.ciudad}`;
         } catch (err) {
+            salida.className = "output academy-feedback-result academy-feedback-error";
             salida.textContent = "Error: " + err.message;
         }
     });

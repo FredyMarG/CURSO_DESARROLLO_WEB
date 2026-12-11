@@ -43,7 +43,7 @@ function pedirNumero(mensaje) { // Define función reutilizable
 
 /** Muestra el resultado en verde neón (acierto) o rojo neón (error) */
 function mostrarResultado(texto, esError = false) { // Define función reutilizable
-    respuesta.className = esError ? "result error" : "result success";
+    respuesta.className = "result academy-feedback-result " + (esError ? "academy-feedback-error" : "academy-feedback-success");
     respuesta.textContent = texto; // Actualiza contenido en el DOM
     sol.style.display = "block";
 }

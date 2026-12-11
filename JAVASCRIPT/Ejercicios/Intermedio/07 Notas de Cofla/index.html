@@ -31,7 +31,7 @@
             <h1>19. ⏳ Notas de Cofla — Promesas y Asincronía</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Notas de Cofla. <strong>Prerrequisitos:</strong> js-doc-33.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <!-- Contenedor principal del enunciado con diseño tipo tarjeta. -->
@@ -203,7 +203,7 @@ const devolverMaterias = async () =&gt; {
 
         // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
         const row = document.createElement("div");
-        row.className = "materia";
+        row.className = "materia academy-progress-row";
 
         // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
         const nombreEl = document.createElement("div");
@@ -225,8 +225,8 @@ const devolverMaterias = async () =&gt; {
     const promedio = (sumaNotas / materias.length).toFixed(2);
     // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
     const resumen = document.createElement("div");
-    resumen.className = "materia";
-    resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
+    resumen.className = "materia academy-feedback-result academy-feedback-success";
+    // El resumen hereda el componente compartido de resultado.
     resumen.innerHTML = `&lt;div class="nombre"&gt;&lt;strong&gt;Promedio General&lt;/strong&gt;&lt;/div&gt;&lt;div class="nota"&gt;&lt;strong&gt;${promedio}&lt;/strong&gt;&lt;/div&gt;`;
     materiasHTML.appendChild(resumen);
     // Prepara heading con el valor derivado de materiasHTML.querySelector("h2").
@@ -244,6 +244,8 @@ button.addEventListener("click", async () =&gt; {
     if (cargandoMaterias) return;
     cargandoMaterias = true;
     button.disabled = true;
+    button.textContent = "Consultando notas…";
+    materiasHTML.setAttribute("aria-busy", "true");
 
     solucion.hidden = false; // Muestra el panel común.
 
@@ -257,6 +259,8 @@ button.addEventListener("click", async () =&gt; {
     } finally {
         cargandoMaterias = false;
         button.disabled = false;
+        button.textContent = "👀 Solución";
+        materiasHTML.setAttribute("aria-busy", "false");
     }
 });</code></pre>
         </details>

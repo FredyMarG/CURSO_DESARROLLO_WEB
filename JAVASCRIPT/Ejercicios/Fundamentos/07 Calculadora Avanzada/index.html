@@ -30,7 +30,7 @@
             <h1>07. 🧮 Calculadora Avanzada — Objeto Math</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Calculadora Avanzada. <strong>Prerrequisitos:</strong> js-doc-12.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>Cofla ya está terminando el primer semestre del primer ciclo, la tarea que debe realizar es mucho mas avanzada de la que tenía antes, además de suma, resta, multiplicación y división
@@ -69,7 +69,7 @@
 
     <div class="sol" id="main-sol">
         <h2>Resultado</h2>
-        <p class="result" id="respuesta">
+        <p class="result" id="respuesta" role="status">
             
         </p>
     </div>
@@ -143,7 +143,7 @@ function pedirNumero(mensaje) { // Define función reutilizable
 
 /** Muestra el resultado en verde neón (acierto) o rojo neón (error) */
 function mostrarResultado(texto, esError = false) { // Define función reutilizable
-    respuesta.className = esError ? "result error" : "result success";
+    respuesta.className = "result academy-feedback-result " + (esError ? "academy-feedback-error" : "academy-feedback-success");
     respuesta.textContent = texto; // Actualiza contenido en el DOM
     sol.style.display = "block";
 }

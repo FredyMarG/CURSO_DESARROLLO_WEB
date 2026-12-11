@@ -42,7 +42,14 @@ function mostrarLista(panel, titulo, alumnos, destacado = "") {
     alumnos.forEach(alumno => { // Recorre la colección de estudiantes.
         const item = document.createElement("li"); // Crea un elemento por estudiante.
         item.textContent = alumno; // Inserta el nombre como texto seguro.
-        if (alumno === destacado) item.classList.add("alumno-destacado"); // Identifica al estudiante actual.
+        if (alumno === destacado) {
+            const nuevo = panel === after; // Distingue una inscripción nueva de un duplicado.
+            item.classList.add("alumno-destacado", nuevo ? "academy-feedback-added" : "academy-feedback-existing");
+            const etiqueta = document.createElement("span"); // El estado también se comunica sin depender del color.
+            etiqueta.className = "academy-feedback-label";
+            etiqueta.textContent = nuevo ? "Nuevo inscrito" : "Ya inscrito";
+            item.appendChild(etiqueta);
+        }
         lista.appendChild(item); // Añade la fila a la lista.
     });
     panel.replaceChildren(encabezado, lista); // Sustituye el estado anterior sin concatenar HTML.

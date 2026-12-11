@@ -27,7 +27,7 @@
             <h1>22. 🌐 Fetch API y Estados de UI</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Fetch y Estados de UI. <strong>Prerrequisitos:</strong> js-doc-37.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>Simula peticiones asíncronas con <code>async/await</code>, <code>try/catch/finally</code> y <code>AbortController</code> para controlar los 4 estados esenciales de cualquier interfaz profesional.</p>
@@ -81,6 +81,9 @@
             // Ejecuta la consulta asíncrona administrando cada estado en try/catch/finally
             const setStatus = (cls, label, bodyText, lines) => {
                 box.textContent = '';
+                const feedback = {'academy-status-ok': 'academy-feedback-success', 'academy-status-error': 'academy-feedback-error', 'academy-status-warn': 'academy-feedback-warning'}; // Traduce estados a componentes compartidos.
+                box.className = 'academy-practice-output academy-feedback-result ' + (feedback[cls] || 'academy-status-accent'); // Distingue cada respuesta.
+                box.setAttribute('aria-busy', String(cls === 'academy-status-accent')); // Informa si la petición sigue pendiente.
                 const strong = document.createElement('strong');
                 strong.className = cls;
                 strong.textContent = label;
@@ -175,6 +178,9 @@
             // Ejecuta la consulta asíncrona administrando cada estado en try/catch/finally
             const setStatus = (cls, label, bodyText, lines) =&gt; {
                 box.textContent = '';
+                const feedback = {'academy-status-ok': 'academy-feedback-success', 'academy-status-error': 'academy-feedback-error', 'academy-status-warn': 'academy-feedback-warning'}; // Traduce estados a componentes compartidos.
+                box.className = 'academy-practice-output academy-feedback-result ' + (feedback[cls] || 'academy-status-accent'); // Distingue cada respuesta.
+                box.setAttribute('aria-busy', String(cls === 'academy-status-accent')); // Informa si la petición sigue pendiente.
                 const strong = document.createElement('strong');
                 strong.className = cls;
                 strong.textContent = label;

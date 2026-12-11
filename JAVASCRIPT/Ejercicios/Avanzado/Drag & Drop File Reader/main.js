@@ -64,11 +64,23 @@ if (typeof document !== "undefined") {
         result.textContent = "";
 
         // Obtenemos el archivo soltado accediendo a la primera posición de files en dataTransfer
-        const ar = e.dataTransfer.files[0];
+        procesarArchivo(e.dataTransfer.files[0]); // Comparte la lectura con el selector accesible.
+    });
+
+    const selector = document.getElementById("archivoLocal"); // Control nativo accesible por teclado.
+    selector.addEventListener("change", () => { // Permite seleccionar sin arrastrar.
+        procesarArchivo(selector.files[0]); // Reutiliza la misma clasificación.
+        selector.value = ""; // Permite volver a seleccionar el mismo archivo.
+    });
+
+    const procesarArchivo = (ar) => { // Recibe un archivo de cualquiera de las dos entradas.
+        if (!ar) return; // Conserva la vista si se cancela la selección.
+        result.classList.remove("animar-aparicion", "academy-feedback-error", "academy-feedback-success"); // Retira el estado anterior.
+        result.textContent = ""; // Prepara la vista para la nueva lectura.
 
         // Validamos que exista un archivo válido antes de continuar
         if (!ar) return;
-        if (ar.size === 0) { result.textContent = 'El archivo está vacío.'; return; }
+        if (ar.size === 0) { result.textContent = 'El archivo está vacío.'; result.classList.add('academy-feedback-error'); return; } // Avisa sin simular una carga.
 
         // Comprobamos si el archivo soltado es una imagen por su tipo MIME o extensión
         if (ar.type.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|svg|bmp)$/i.test(ar.name)) {
@@ -84,8 +96,9 @@ if (typeof document !== "undefined") {
             cargarArchivo(ar);
         } else {
             result.textContent = 'Tipo de archivo no admitido.';
+            result.classList.add('academy-feedback-error'); // Señala un formato no admitido.
         }
-    });
+    };
 
     // Función que altera dinámicamente el color del texto y del borde de 4px de la zona de arrastre
     const changeStyle = (obj, col) => {
@@ -212,7 +225,7 @@ if (typeof document !== "undefined") {
         });
 
         // Escuchamos el evento 'loadend' que se dispara cuando la lectura concluye definitivamente
-        reader.addEventListener("error", () => { result.textContent = "No se pudo leer el archivo."; });
+        reader.addEventListener("error", () => { result.textContent = "No se pudo leer el archivo."; result.classList.add("academy-feedback-error"); }); // Comunica el fallo real.
         reader.addEventListener("load", () => {
             // Animamos de forma fluida hasta el 100% garantizando que la transición sea visible
             animarPorcentaje(100, () => {
@@ -279,6 +292,7 @@ if (typeof document !== "undefined") {
             imagenCreada = document.createElement("IMG");
             // Asignamos la URL generada al atributo src de la imagen
             imagenCreada.setAttribute("src", url);
+            imagenCreada.alt = ar.name; // Identifica la imagen local.
         });
 
         // Conectamos la barra de carga y le pasamos el callback para mostrar la imagen al llegar al 100%

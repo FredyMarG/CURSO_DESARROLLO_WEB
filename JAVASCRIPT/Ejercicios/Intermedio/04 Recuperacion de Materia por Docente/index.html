@@ -33,7 +33,7 @@
             <h1>16. 👩‍🏫 Recuperación por Docente — Eventos y Estado</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Recuperacion de Materia por Docente. <strong>Prerrequisitos:</strong> js-doc-22.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="stack">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <!-- Contenedor principal para el enunciado del ejercicio. -->
@@ -75,7 +75,7 @@
 
     <div id="solucion" class="solucion" hidden>
         <h2 id="sol-res">Materias a Recuperar y Tiempo de Recuperación</h2>
-        <div class="grid-container">
+        <div class="grid-container academy-recovery-grid">
         
         </div>
         <div class="" hidden id="resultado" role="status"></div>
@@ -153,18 +153,22 @@ confirmar.addEventListener("click",()=&gt; {
     const selects = [...grid.querySelectorAll("select")]; // Recupera los controles.
     resultado.hidden = false; // Muestra la respuesta.
     if (selects.length !== alumnos.length || selects.some(s=&gt;!s.value)) { // Verifica todas las selecciones.
-        resultado.className = "resultado-msg error"; // Estado de error.
-        resultado.textContent = "Selecciona una semana para cada alumno."; // Indica la corrección necesaria.
+        resultado.className = "resultado-msg academy-feedback-result academy-feedback-error"; // Estado de error.
+        resultado.textContent = "Selecciona una semana para cada alumno.";
+        selects.forEach(s =&gt; { s.classList.toggle("academy-field-fail", !s.value); s.setAttribute("aria-invalid", String(!s.value)); });
+        selects.find(s =&gt; !s.value)?.focus(); // Indica la corrección necesaria.
         // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     for (const [i,select] of selects.entries()) { // Guarda los datos validados.
         alumnos[i].semana = select.value; // Actualiza el estado en memoria.
-        select.parentElement.textContent = select.value; // Reemplaza el control por la semana.
+        const celda = select.parentElement;
+        celda.classList.add("academy-feedback-added");
+        celda.textContent = select.value + " · Confirmada"; // Reemplaza el control por la semana.
     }
     confirmado = true; // Marca el estado final.
     confirmar.hidden = true; // Impide cambios accidentales.
-    resultado.className = "resultado-msg success"; // Estado positivo.
+    resultado.className = "resultado-msg academy-feedback-result academy-feedback-success"; // Estado positivo.
     resultado.textContent = "Semanas asignadas en esta sesión."; // No afirma persistencia en un servidor.
 });</code></pre>
         </details>

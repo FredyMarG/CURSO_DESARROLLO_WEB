@@ -39,8 +39,10 @@
     btnRun.addEventListener("click", () => {
         try {
             const res = resolverConfig(inputIntentos.value, inputCiudad.value);
+            salida.className = "output academy-feedback-result academy-feedback-success";
             salida.textContent = `Con ??: ${res.intentosNullish} | Con || (error en 0): ${res.intentosOr} | Ciudad: ${res.ciudad}`;
         } catch (err) {
+            salida.className = "output academy-feedback-result academy-feedback-error";
             salida.textContent = "Error: " + err.message;
         }
     });

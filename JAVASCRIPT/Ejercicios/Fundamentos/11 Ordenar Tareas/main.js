@@ -18,16 +18,17 @@ let semana; // Referencia al contenedor de la semana actual.
 plan.forEach((dia, i) => { // Recorre las actividades por día.
     if (i % 7 === 0) { // Abre una semana cada siete días.
         const detalle = document.createElement("details"); // Crea un bloque expandible.
-        detalle.className = "week"; // Aplica el componente común.
+        detalle.className = "week academy-plan-week";
+        detalle.open = i === 0; // Muestra la primera semana desde el inicio. // Aplica el componente común.
         const titulo = document.createElement("summary"); // Crea su encabezado accesible.
         titulo.textContent = "Semana " + (Math.floor(i / 7) + 1); // Numera la semana.
         semana = document.createElement("div"); // Crea la lista de días.
-        semana.className = "dias"; // Declara el contenedor.
+        semana.className = "dias academy-plan-grid"; // Declara el contenedor.
         detalle.append(titulo, semana); // Agrupa los elementos.
         tareas.appendChild(detalle); // Añade la semana al documento.
     }
     const tarjeta = document.createElement("div"); // Crea una tarjeta diaria.
-    tarjeta.className = "dia green"; // Usa el estado semántico de planificación.
+    tarjeta.className = "dia academy-plan-day"; // Usa el estado semántico de planificación.
     const titulo = document.createElement("h4"); // Encabezado del día.
     titulo.textContent = diasSemana[i % 7] + " (día " + (i + 1) + ")"; // Identifica el día.
     tarjeta.appendChild(titulo); // Inserta el encabezado.
@@ -36,10 +37,16 @@ plan.forEach((dia, i) => { // Recorre las actividades por día.
         if (!horas) continue; // Omite actividades sin horas asignadas.
         const texto = actividad + ": " + horas + " h"; // Formatea la asignación.
         const linea = document.createElement("p"); // Crea una línea de texto.
-        linea.textContent = texto; // Renderiza sin HTML dinámico.
+        linea.textContent = texto;
+        linea.className = "academy-plan-activity";
+        linea.dataset.activity = actividad; // Renderiza sin HTML dinámico.
         tarjeta.appendChild(linea); // Inserta la actividad.
         console.log(texto); // Muestra la misma información en consola.
     }
+    const total = document.createElement("p");
+    total.className = "academy-plan-total";
+    total.textContent = "Total: " + Object.values(dia).reduce((suma, horas) => suma + horas, 0) + " h";
+    tarjeta.appendChild(total);
     console.groupEnd(); // Cierra el grupo diario.
     semana.appendChild(tarjeta); // Añade el día a su semana.
 });

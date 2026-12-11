@@ -153,6 +153,9 @@ const abrirModal = (res, msg, prevRes, promedio) => {
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     resElement.textContent = res;
+    document.getElementById("nota").setAttribute("aria-invalid", String(res === "Error"));
+    document.getElementById("nota").classList.toggle("academy-field-fail", res === "Error");
+    document.getElementById("nota").classList.toggle("academy-field-pass", res !== "Error");
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     msgElement.textContent = msg;
 

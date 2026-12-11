@@ -27,14 +27,14 @@
             <h1>18. 🧩 Métodos de Arrays e Inmutabilidad</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Metodos de Arrays e Inmutabilidad. <strong>Prerrequisitos:</strong> js-doc-09.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="stack">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>Transforma, filtra y totaliza un catálogo de productos aplicando <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code> y desestructuración sin alterar el arreglo original.</p>
         <!-- Botones para probar cada operación funcional sobre el catálogo -->
         
         <!-- Consola visual donde se imprime el resultado de cada método -->
-        <div class="academy-practice-output academy-p-14 academy-font-monospace academy-leading-160" id="arrayOutput"></div>
+        
             <h3>Criterios de aceptación</h3>
             <ul><li>Preserva intacto el arreglo original CATALOGO tras ejecutar map y filter.</li><li>Redondea precios con descuento a dos decimales.</li><li>Actualiza el DOM mediante nodos seguros (createElement y textContent).</li></ul>
             <p><strong>Resultado esperado:</strong> cada botón muestra la transformación funcional correspondiente manteniendo inmutable el catálogo base.</p>
@@ -49,7 +49,7 @@
             <button type="button" id="btnPromo">map(-15% descuento)</button>
             <button type="button" id="btnTotal">reduce(total en USD)</button>
         </div></div>
-        <!-- Contenedor principal estilizado por ejercicios-neon.css -->
+        <div class="academy-practice-output" id="arrayOutput" role="status" aria-live="polite"></div>
             </article>
         </section>
         <script>
@@ -67,16 +67,26 @@
 
             // Formatea y renderiza un listado usando desestructuración de objetos
             const renderList = (items, note) => {
-                const lines = items.map(({ nombre, precio, stock }) => `• ${nombre} — ${precio} (stock: ${stock})`); // Genera filas legibles
-                out.textContent = '';
+                out.replaceChildren();
                 const headerEl = document.createElement('strong');
                 headerEl.className = 'academy-status-accent';
                 headerEl.textContent = note;
-                out.appendChild(headerEl);
-                lines.forEach(line => {
-                    out.appendChild(document.createElement('br'));
-                    out.appendChild(document.createTextNode(line));
+                const grid = document.createElement('div');
+                grid.className = 'academy-array-grid';
+                items.forEach(({ nombre, precio, stock }) => {
+                    const card = document.createElement('article');
+                    card.className = 'academy-array-card';
+                    const title = document.createElement('h3');
+                    title.textContent = nombre;
+                    const amount = document.createElement('p');
+                    amount.textContent = precio.toFixed(2) + ' USD';
+                    const availability = document.createElement('p');
+                    availability.className = stock > 0 ? 'academy-feedback-success' : 'academy-feedback-warning';
+                    availability.textContent = stock > 0 ? 'Stock: ' + stock : 'Sin existencias (0)';
+                    card.append(title, amount, availability);
+                    grid.appendChild(card);
                 });
+                out.append(headerEl, grid);
             };
 
             // Muestra el arreglo original sin transformaciones
@@ -106,6 +116,7 @@
                 head.className = 'academy-status-accent';
                 head.textContent = 'Resultado de .reduce():';
                 const val = document.createElement('strong');
+                val.className = 'academy-feedback-result academy-feedback-success';
                 val.textContent = `${total} USD`;
                 out.append(head, document.createElement('br'), 'Valor total del inventario disponible: ', val);
             });
@@ -148,16 +159,26 @@
 
             // Formatea y renderiza un listado usando desestructuración de objetos
             const renderList = (items, note) =&gt; {
-                const lines = items.map(({ nombre, precio, stock }) =&gt; `• ${nombre} — ${precio} (stock: ${stock})`); // Genera filas legibles
-                out.textContent = '';
+                out.replaceChildren();
                 const headerEl = document.createElement('strong');
                 headerEl.className = 'academy-status-accent';
                 headerEl.textContent = note;
-                out.appendChild(headerEl);
-                lines.forEach(line =&gt; {
-                    out.appendChild(document.createElement('br'));
-                    out.appendChild(document.createTextNode(line));
+                const grid = document.createElement('div');
+                grid.className = 'academy-array-grid';
+                items.forEach(({ nombre, precio, stock }) =&gt; {
+                    const card = document.createElement('article');
+                    card.className = 'academy-array-card';
+                    const title = document.createElement('h3');
+                    title.textContent = nombre;
+                    const amount = document.createElement('p');
+                    amount.textContent = precio.toFixed(2) + ' USD';
+                    const availability = document.createElement('p');
+                    availability.className = stock &gt; 0 ? 'academy-feedback-success' : 'academy-feedback-warning';
+                    availability.textContent = stock &gt; 0 ? 'Stock: ' + stock : 'Sin existencias (0)';
+                    card.append(title, amount, availability);
+                    grid.appendChild(card);
                 });
+                out.append(headerEl, grid);
             };
 
             // Muestra el arreglo original sin transformaciones
@@ -187,6 +208,7 @@
                 head.className = 'academy-status-accent';
                 head.textContent = 'Resultado de .reduce():';
                 const val = document.createElement('strong');
+                val.className = 'academy-feedback-result academy-feedback-success';
                 val.textContent = `${total} USD`;
                 out.append(head, document.createElement('br'), 'Valor total del inventario disponible: ', val);
             });

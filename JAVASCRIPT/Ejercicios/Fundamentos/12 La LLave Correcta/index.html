@@ -32,7 +32,7 @@
             <h1>12. 🔑 La Llave Correcta — DOM Dinámico</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> La Llave Correcta. <strong>Prerrequisitos:</strong> js-doc-18.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="balanced">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>
@@ -166,7 +166,7 @@ function seleccionarLlave(card, nombre, modelo, precio) {
         el.classList.remove("selected");
         el.setAttribute("aria-pressed", "false");
     });
-    // Ejecuta esta operación dentro del flujo interactivo (card.classList.add("selected");).
+    // Ejecuta esta operación dentro del flujo interactivo (card.classList.add("selected"); // Conserva el indicador visual de selección.).
     card.classList.add("selected");
     card.setAttribute("aria-pressed", "true");
     keyDataInput.value = modelo;
