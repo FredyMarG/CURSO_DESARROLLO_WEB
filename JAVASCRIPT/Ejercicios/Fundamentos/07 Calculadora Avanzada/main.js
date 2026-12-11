@@ -35,7 +35,7 @@ const calculadora = new Calculadora(); // Declara e inicializa variable local
 /** Pide un número válido por prompt y retorna null si se cancela o es inválido */
 function pedirNumero(mensaje) { // Define función reutilizable
     const entrada = prompt(mensaje); // Declara e inicializa variable local
-    if (entrada === null || entrada.trim() === "" || Number.isNaN(Number(entrada))) { // Evalúa condición lógica
+    if (entrada === null || entrada.trim() === "" || !Number.isFinite(Number(entrada))) { // Evalúa condición lógica
         return null; // Retorna el resultado de la función
     }
     return Number(entrada); // Retorna el resultado de la función
@@ -54,7 +54,7 @@ function mostrarResultado(texto, esError = false) { // Define función reutiliza
 function calculo() { // Define función reutilizable
     const operacion = document.getElementById("operacion").value; // Declara e inicializa variable local
 
-    if (operacion === "" || Number(operacion) < 1 || Number(operacion) > 7) { // Evalúa condición lógica
+    if (operacion === "" || !Number.isInteger(Number(operacion)) || Number(operacion) < 1 || Number(operacion) > 7) { // Evalúa condición lógica
         return mostrarResultado("El valor ingresado no es correcto (elige entre 1 y 7).", true); // Retorna el resultado de la función
     }
 

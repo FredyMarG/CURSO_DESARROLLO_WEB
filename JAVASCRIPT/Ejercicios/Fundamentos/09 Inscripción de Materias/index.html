@@ -121,9 +121,19 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba inscribir en una materia con 20 alumnos (cupo lleno) y en una con 5 alumnos (inscripción exitosa); verifica en <code>main.js</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>// 1. REFERENCIAS AL DOM
+            <p>El arreglo incluye al profesor en la primera posición. El cupo debe contar solo estudiantes, y la lista de inscritos debe excluir al docente.</p>
+            <h3>Casos de prueba</h3>
+            <p>Física inicialmente: 8 inscritos; Ana: inscripción y 9 inscritos; ana repetida: aviso sin cambios; nombre vacío: error; 19 inscritos: admite uno; 20 inscritos: rechaza al siguiente.</p>
+            <p><strong>Alternativa válida:</strong> Representar cada materia con un objeto que separe profesor y estudiantes.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * SISTEMA DE INSCRIPCIÓN DE MATERIAS
+ * Este script gestiona la lógica de negocio para inscribir alumnos en diferentes materias,
+ * controlando el cupo máximo, evitando duplicados y actualizando el DOM en tiempo real.
+ */
+
+// 1. REFERENCIAS AL DOM
 // Capturamos los elementos necesarios para interactuar con la interfaz de usuario.
 let nombre = document.getElementById("nombre"),         // Campo de texto para el nombre del alumno.
     mat = document.getElementById("materia"),           // Menú desplegable para seleccionar la materia.
@@ -132,6 +142,8 @@ let nombre = document.getElementById("nombre"),         // Campo de texto para e
     form = document.getElementById("inscripcion-form"), // El formulario que dispara el evento de envío.
     before = document.getElementById("before"),         // Área para mostrar el estado de la materia ANTES de la acción.
     after = document.getElementById("after");           // Área para mostrar el estado de la materia DESPUÉS de la acción.
+
+
 // 2. BASE DE DATOS (ESTADO)
 // Objeto que almacena las materias y sus listas de alumnos inscritos.
 // Está fuera de la función para que los cambios persistan entre envíos del formulario.
@@ -148,7 +160,68 @@ const materias = {
     inteligencia_artificial: ['Camila', 'Juan', 'Pedro', 'Sofia', 'Mateo', 'Andres', 'Valentina', 'Maria', 'Diego'],
     redes: ['Juan', 'Pedro', 'Andres', 'Sofia', 'Camila', 'Mateo', 'Valentina', 'Daniel', 'Luisa'],
     sistemas_operativos: ['Pedro', 'Juan', 'Maria', 'Sofia', 'Camila', 'Mateo', 'Andres', 'Valentina', 'Diego']
-}</code></pre>
+}
+
+
+// Representa una lista con nodos de texto; los nombres nunca se interpretan como HTML.
+function mostrarLista(panel, titulo, alumnos, destacado = "") {
+    const encabezado = document.createElement("p"); // Crea el título del estado.
+    encabezado.textContent = titulo + " (" + alumnos.length + " alumnos):"; // Muestra el número de inscritos.
+    const lista = document.createElement("ul"); // Crea una lista semántica.
+    alumnos.forEach(alumno =&gt; { // Recorre la colección de estudiantes.
+        const item = document.createElement("li"); // Crea un elemento por estudiante.
+        item.textContent = alumno; // Inserta el nombre como texto seguro.
+        if (alumno === destacado) item.classList.add("alumno-destacado"); // Identifica al estudiante actual.
+        lista.appendChild(item); // Añade la fila a la lista.
+    });
+    panel.replaceChildren(encabezado, lista); // Sustituye el estado anterior sin concatenar HTML.
+    panel.style.display = "block"; // Hace visible el panel actualizado.
+}
+
+// Función avisar (recibiendo (estado, mensaje)): encapsula esta lógica de 9 Inscripción de Materias.
+function avisar(estado, mensaje) {
+    resultado.className = "resultado " + estado; // Aplica un estado visual semántico.
+    resultado.textContent = mensaje; // Muestra el mensaje de forma segura.
+}
+
+// Función solucion (recibiendo (e)): encapsula esta lógica de 9 Inscripción de Materias.
+function solucion(e) {
+    e.preventDefault(); // Evita la recarga del formulario.
+    sol.style.display = "block"; // Presenta la respuesta.
+    const alumno = nombre.value.trim(); // Lee el nombre sin espacios exteriores.
+    const materia = mat.value; // Lee la clave seleccionada.
+    before.replaceChildren(); // Limpia el panel inicial.
+    after.replaceChildren(); // Limpia el resultado anterior.
+    before.style.display = after.style.display = "none"; // Oculta ambos hasta tener datos.
+    if (!alumno || !Object.hasOwn(materias, materia)) { // Valida que los campos y la materia sean válidos.
+        avisar("error", "Completa todos los campos."); // Informa el problema.
+        // Sale de la función sin ejecutar acciones adicionales.
+        return;
+    }
+    const registro = materias[materia]; // El índice 0 contiene al profesor.
+    const alumnos = registro.slice(1); // El cupo cuenta únicamente estudiantes.
+    const etiqueta = mat.options[mat.selectedIndex].textContent.trim(); // Usa el nombre legible de la materia.
+    const normalizar = valor =&gt; valor.trim().normalize("NFC").toLocaleLowerCase("es"); // Compara sin distinguir mayúsculas.
+    const existente = alumnos.find(a =&gt; normalizar(a) === normalizar(alumno)); // Busca duplicados.
+    mostrarLista(before, "Antes", alumnos, existente); // Conserva el estado previo.
+    if (existente) { // Impide la segunda inscripción del mismo estudiante.
+        avisar("warning", alumno + " ya está inscrito en " + etiqueta + ".");
+        // Sale de la función sin ejecutar acciones adicionales.
+        return;
+    }
+    if (alumnos.length &gt;= 20) { // Comprueba el límite definido en el enunciado.
+        avisar("error", "Cupo lleno en " + etiqueta + ".");
+        // Sale de la función sin ejecutar acciones adicionales.
+        return;
+    }
+    registro.push(alumno); // Conserva la inscripción en el registro original.
+    alumnos.push(alumno); // Refleja el nuevo estudiante en la lista visible.
+    mostrarLista(after, "Después", alumnos, alumno); // Presenta el estado posterior.
+    avisar("success", alumno + " fue inscrito en " + etiqueta + "."); // Confirma la inscripción.
+    form.reset(); // Deja listo el formulario para otro estudiante.
+}
+
+form.addEventListener("submit", solucion); // Conecta la interacción del usuario.</code></pre>
         </details>
     </section>
     </main>

@@ -131,12 +131,18 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba consultar <code>"fisica"</code> (datos completos) y <code>"astronomia"</code> (materia inexistente); </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>let info = document.getElementById("tabla-contenido"),
+            <p>El primer elemento de cada arreglo es el docente; slice(1) extrae exclusivamente los estudiantes. Set elimina duplicados y clasesAlumno obtiene las inscripciones.</p>
+            <h3>Casos de prueba</h3>
+            <p>Física: Laura y 8 estudiantes; astronomía: false en obtenerInformacion; alumno inexistente: arreglo vacío en clasesAlumno; al pulsar Solución se muestran 12 materias. Las consultas se realizan dentro de las funciones del script, no mediante un campo libre de la interfaz.</p>
+            <p><strong>Alternativa válida:</strong> Usar objetos {profesor, alumnos} facilita distinguir roles sin depender de índices.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/** Referencias a los elementos del DOM donde se inyectará la información generada */
+let info = document.getElementById("tabla-contenido"),
     infoalumno = document.getElementById("info-alumno"),
     complete = document.getElementById("info-complete"),
     sol = document.getElementById("main-sol")
+
 /**
  * Función principal invocada al pulsar el botón "Solución" (onclick="solucion()").
  * Renderiza las 3 tablas de materias, conteo por alumno y detalle con rowspan.
@@ -157,8 +163,164 @@ function solucion() {
         redes: ['Juan', 'Pedro', 'Andres', 'Sofia', 'Camila', 'Mateo', 'Valentina', 'Daniel', 'Luisa'],
         sistemas_operativos: ['Pedro', 'Juan', 'Maria', 'Sofia', 'Camila', 'Mateo', 'Andres', 'Valentina', 'Diego']
     }
+
 /**
- * Helper: Busca una materia por nombre.</code></pre>
+ * Helper: Busca una materia por nombre.
+ * @param {string} materia - Identificador (clave) de la materia.
+ * @returns {[string[], string]|boolean} Array de datos o false si falla.
+ */
+const obtenerInformacion = (materia) =&gt; {
+    // Acceso seguro mediante corchetes para claves dinámicas
+    return materias[materia] !== undefined ? [materias[materia], materia] : false;
+}
+
+/** @type {string[]} Lista de nombres de las materias extraídas del objeto de datos */
+const mat = Object.keys(materias);
+
+/**
+ * Muestra la información detallada de cada materia (profesor y alumnos) en una tabla HTML.
+ * OPTIMIZACIÓN DE RENDIMIENTO:
+ * Acumular strings en un 'buffer' antes de tocar el DOM es una técnica clave 
+ * para evitar que el navegador recalcule el diseño (Reflow) innecesariamente.
+ */
+const mostrarInformacion = () =&gt; {
+        // Prepara htmlBuffer con el valor derivado de "".
+        let htmlBuffer = "";
+        // Itera paso a paso sobre la colección o rango hasta agotar la condición.
+        for (let i = 0; i &lt; mat.length; i++) {
+            // Prepara informacion con el valor derivado de obtenerInformacion(mat[i]).
+            let informacion = obtenerInformacion(mat[i]);
+            // Compara valor y tipo sin coerción implícita (informacion !== false).
+            if (informacion !== false) {
+                // Destructuring: Forma moderna y legible de extraer datos de un array.
+                const [profesor, ...alumnos] = informacion[0];
+                htmlBuffer += `&lt;tr&gt;
+                                    &lt;td&gt;&lt;b&gt;${mat[i]}&lt;/b&gt;&lt;/td&gt;
+                                    &lt;td&gt;${profesor}&lt;/td&gt;
+                                    &lt;td&gt;${alumnos.join(', ')}&lt;/td&gt;
+                                &lt;/tr&gt;`;
+        }
+    }
+    // Una sola inserción al DOM es mucho más eficiente que múltiples +=
+    info.innerHTML = htmlBuffer;
+}
+mostrarInformacion()
+
+/**
+ * Obtiene las clases a las que asiste un alumno específico, incluyendo la materia y el profesor.
+ * @param {string} alumno - El nombre del alumno a buscar.
+ * @description Filtra la base de datos de materias para encontrar coincidencias. 
+ *              Utiliza slice(1) para separar la lista de alumnos del nombre del profesor.
+ * @returns {Array&lt;Object&gt;} Un array de objetos, donde cada objeto representa una clase con el alumno, materia y profesor.
+ */
+const clasesAlumno = (alumno) =&gt; {
+    // Variable clases: inicializa el arreglo de elementos ([]).
+    let clases = [];
+    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
+    for (let i = 0; i &lt; mat.length; i++) {
+        // Prepara informacion con el valor derivado de obtenerInformacion(mat[i]).
+        let informacion = obtenerInformacion(mat[i]);
+        // Compara valor y tipo sin coerción implícita (informacion !== false).
+        if (informacion !== false) {
+            // Prepara profesor con el valor derivado de informacion[0][0].
+            let profesor = informacion[0][0];
+            // Prepara alumnos con el valor derivado de informacion[0].slice(1).
+            let alumnos = informacion[0].slice(1);
+
+            // Si el alumno está en la lista de alumnos de la materia, se agrega a la lista de clases del alumno.
+            if (alumnos.includes(alumno)) {
+                clases.push({
+                    // Se incluye el nombre del alumno, la materia y el profesor de esa clase.
+                    alumno: alumno,
+                    materia: informacion[1],
+                    profesor: profesor
+                });
+            }
+        }
+    }
+
+    // Entrega clases al invocador.
+    return clases;
+}
+
+/**
+ * Obtiene una lista de todos los alumnos únicos que están registrados en alguna materia.
+ * @returns {Array&lt;string&gt;} 
+ * LÓGICA:
+ * 1. Object.values(materias): Extrae todos los arreglos de participantes.
+ * 2. flatMap(...): Transforma la matriz de matrices en una lista plana, 
+ *    saltando el primer elemento de cada arreglo (el profesor) con slice(1).
+ * 3. new Set(...): Estructura de datos que garantiza unicidad de valores.
+ * 4. Spread operator [...]: Convierte el Set de vuelta a un Array.
+ */
+const obtenerTodosLosAlumnos = () =&gt; {
+    // Prepara listaAplanada con el valor derivado de Object.values(materias).flatMap(data =&gt; data….
+    const listaAplanada = Object.values(materias).flatMap(data =&gt; data.slice(1));
+    // Set es ideal aquí: O(n) de complejidad y garantiza que no haya nombres repetidos
+    return [...new Set(listaAplanada)];
+}
+
+/**
+ * Muestra una tabla con todos los alumnos únicos y la cantidad de clases a las que asisten.
+ */
+const mostrarTodosLosAlumnos = () =&gt; {
+    // Obtiene un array con todos los alumnos únicos.
+    const alumnos = obtenerTodosLosAlumnos();
+    // Prepara html con el valor derivado de "".
+    let html = "";
+    alumnos.forEach(alumno =&gt; {
+        // Prepara clases con el valor derivado de clasesAlumno(alumno).
+        let clases = clasesAlumno(alumno);
+        html += `
+            &lt;tr&gt;
+                &lt;td&gt;&lt;b&gt;${alumno}&lt;/b&gt;&lt;/td&gt;
+                &lt;td&gt;${clases.length}&lt;/td&gt;
+            &lt;/tr&gt;
+        `;
+    });
+    infoalumno.innerHTML = html;
+}
+mostrarTodosLosAlumnos()
+
+/**
+ * Muestra una tabla completa con cada alumno, las materias a las que asiste y el profesor de cada materia.
+ * 
+ * ESTRATEGIA DE RENDERIZADO (Rowspan):
+ * Para agrupar visualmente, detectamos si es la primera materia del alumno (i === 0).
+ * Si lo es, insertamos la celda del nombre con el atributo 'rowspan' igual al total de sus clases.
+ */
+const mostrarTabla = () =&gt; {
+    // Prepara html con el valor derivado de "".
+    let html = "";
+    // Prepara alumnos con el valor derivado de obtenerTodosLosAlumnos().
+    const alumnos = obtenerTodosLosAlumnos();
+    alumnos.forEach(alumno =&gt; {
+        // Prepara clases con el valor derivado de clasesAlumno(alumno).
+        const clases = clasesAlumno(alumno);
+        // Compara valor y tipo sin coerción implícita (clases.length === 0).
+        if (clases.length === 0) return;
+        clases.forEach((c, i) =&gt; {
+            html += `
+                &lt;tr&gt;
+                    ${
+                        i === 0 ? `&lt;td rowspan="${clases.length}"&gt;&lt;b&gt;${alumno}&lt;/b&gt;&lt;/td&gt;`: ""
+                    }
+                    &lt;td&gt;${c.materia}&lt;/td&gt;
+                    &lt;td&gt;${c.profesor}&lt;/td&gt;
+                &lt;/tr&gt;
+            `;
+        });
+    });
+
+    complete.innerHTML = html;
+};
+
+mostrarTabla();
+
+/* Visualización final del contenedor de resultados */
+sol.style.display = "block";
+sol.scrollIntoView({ behavior: "smooth", block: "start" });
+} // Fin de solucion()</code></pre>
         </details>
     </section>
     </main>
