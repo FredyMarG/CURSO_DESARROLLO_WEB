@@ -104,9 +104,13 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Comprueba que al elegir una semana para un alumno no se alteren las selecciones de los demás; </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>const panel = document.getElementById("solucion"); // Panel de solución.
+            <p>Cada alumno tiene un selector independiente. Solo se confirma cuando todos han elegido semana; se guarda en memoria y se sustituye cada selector por su valor.</p>
+            <h3>Casos de prueba</h3><p>Abrir: tres alumnos; confirmar sin elegir: aviso y selectores intactos; asignar Juan semana 1, Ana semana 2 y Facundo semana 1: confirmación y tres valores visibles; volver a abrir: no duplica registros.</p>
+            <p><strong>Alternativa válida:</strong> Mantener las selecciones en un arreglo de objetos y renderizar nuevamente al confirmar.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/** Asigna semanas de recuperación a estudiantes de ejemplo. */
+const panel = document.getElementById("solucion"); // Panel de solución.
 const grid = document.querySelector(".grid-container"); // Lista de estudiantes.
 const confirmar = document.getElementById("confirmar"); // Acción de confirmación.
 const resultado = document.getElementById("resultado"); // Mensaje accesible.
@@ -131,7 +135,38 @@ function renderizar() {
         celda.className = "semana"; // Identifica la cuarta columna.
         const select = document.createElement("select"); // Control nativo.
         select.className = "semana-elegida"; // Permite recuperar las selecciones.
-        select.setAttribute("aria-label","Semana para "+alumno.nombre); // Nombre accesible.</code></pre>
+        select.setAttribute("aria-label","Semana para "+alumno.nombre); // Nombre accesible.
+        for (const [value,label] of [["","Selecciona la semana"],["Semana 1","Semana 1"],["Semana 2","Semana 2"]]) { // Opciones permitidas.
+            select.add(new Option(label,value)); // Añade cada opción.
+        }
+        celda.append(select); // Agrega el control a la celda.
+        grid.append(celda); // Completa el registro.
+    }
+}
+document.getElementById("aceptar").addEventListener("click",()=&gt; {
+    renderizar(); // Crea los registros una sola vez.
+    panel.hidden = false; // Muestra la solución.
+});
+// Escucha el evento "click" en confirmar para actualizar el estado y la vista ante la interacción.
+confirmar.addEventListener("click",()=&gt; {
+    if (confirmado) return; // Evita una segunda confirmación.
+    const selects = [...grid.querySelectorAll("select")]; // Recupera los controles.
+    resultado.hidden = false; // Muestra la respuesta.
+    if (selects.length !== alumnos.length || selects.some(s=&gt;!s.value)) { // Verifica todas las selecciones.
+        resultado.className = "resultado-msg error"; // Estado de error.
+        resultado.textContent = "Selecciona una semana para cada alumno."; // Indica la corrección necesaria.
+        // Sale de la función sin ejecutar acciones adicionales.
+        return;
+    }
+    for (const [i,select] of selects.entries()) { // Guarda los datos validados.
+        alumnos[i].semana = select.value; // Actualiza el estado en memoria.
+        select.parentElement.textContent = select.value; // Reemplaza el control por la semana.
+    }
+    confirmado = true; // Marca el estado final.
+    confirmar.hidden = true; // Impide cambios accidentales.
+    resultado.className = "resultado-msg success"; // Estado positivo.
+    resultado.textContent = "Semanas asignadas en esta sesión."; // No afirma persistencia en un servidor.
+});</code></pre>
         </details>
     </section>
     </main>

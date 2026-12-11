@@ -91,20 +91,38 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba consultar una materia válida y una inexistente (rechazo de promesa capturado) en <code>main.js</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>// ==========================================================================
+            <p>Las promesas simulan latencia, await conserva el orden del arreglo y finally reactiva el botón tras éxito o error.</p>
+            <h3>Casos de prueba</h3><p>Consultar: cinco materias en orden, notas 7, 8, 9, 7 y 8; promedio 7.80; clic repetido durante carga: no inicia otra consulta; obtenerMateria(99): promesa rechazada con La materia no existe. La última prueba requiere llamar a la función desde el código.</p>
+            <p><strong>Alternativa válida:</strong> Usar Promise.all para obtener las cinco materias en paralelo, conservando el orden al renderizar.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * @file main.js
+ * @description Lógica del Ejercicio 6: Notas de Cofla (JAVASCRIPT (INTERMEDIO)).
+ * Simula la consulta asíncrona de materias y calificaciones almacenadas
+ * en un servidor remoto mediante el uso de Promesas (Promise) y Async/Await,
+ * renderizando progresivamente los resultados en el DOM.
+ * @author Curso de Desarrollo Web
+ */
+
+// ==========================================================================
 // 1. REFERENCIAS A ELEMENTOS DEL DOM
 // ==========================================================================
+
 // Contenedor principal donde se inyectará dinámicamente el HTML de cada materia
 const materiasHTML = document.querySelector(".materias");
+
 // Botón de interacción que inicia la visualización y consulta de notas
 const button = document.querySelector("#aceptar");
+
 // Contenedor de la sección de solución (oculto inicialmente mediante CSS)
 const solucion = document.querySelector("#solucion");
+
+
 // ==========================================================================
 // 2. FUENTE DE DATOS (Simulación de Base de Datos en Servidor Remoto)
 // ==========================================================================
+
 /**
  * Arreglo de objetos que simula el registro académico del estudiante en la base de datos.
  * Cada objeto contiene el nombre de la asignatura y su respectiva calificación final.
@@ -118,7 +136,129 @@ const materias = [
         nombre: "Calculo 4",
         nota: 8
     },
-    {</code></pre>
+    {
+        nombre: "Base de Datos 4",
+        nota: 9
+    },
+    {
+        nombre: "Matemáticas Discretas 3",
+        nota: 7
+    },
+    {
+        nombre: "Programación 4",
+        nota: 8
+    }
+];
+
+
+// ==========================================================================
+// 3. PETICIÓN ASÍNCRONA SIMULADA (PROMESAS)
+// ==========================================================================
+
+/**
+ * Simula una petición HTTP a un servidor externo para obtener la materia por su índice.
+ * Utiliza setTimeout con un retardo aleatorio para emular la latencia real de red.
+ * 
+ * @param {number} id - Posición o índice de la materia en el arreglo.
+ * @returns {Promise&lt;Object&gt;} Promesa que resuelve con el objeto de la materia si existe,
+ *                            o rechaza con un mensaje de error si no se encuentra.
+ */
+const obtenerMateria = (id) =&gt; {
+    // Entrega new Promise((resolve, reject) =&gt; { al invocador.
+    return new Promise((resolve, reject) =&gt; {
+        // Accedemos a la materia en el arreglo según el índice recibido
+        const materia = materias[id];
+
+        // Verificamos si la materia no existe (índice fuera de rango)
+        if (materia == undefined) {
+            reject(new Error("La materia no existe"));
+        } else {
+            // Emulamos tiempo de respuesta del servidor (entre 0 y 1400 milisegundos)
+            setTimeout(() =&gt; {
+                resolve(materia);
+            }, Math.random() * 1400);
+        }
+    });
+};
+
+
+// ==========================================================================
+// 4. CONSUMO ASÍNCRONO Y RENDERIZADO EN EL DOM (ASYNC / AWAIT)
+// ==========================================================================
+
+/**
+ * Función asíncrona que itera sobre la colección de materias, espera la resolución
+ * de cada petición de forma secuencial y construye la interfaz visual dinámicamente.
+ */
+const devolverMaterias = async () =&gt; {
+    materiasHTML.innerHTML = "&lt;h2&gt;Notas Cofla — Consultando...&lt;/h2&gt;";
+    // Valor numérico inicial sumaNotas (0) usado como punto de partida o límite.
+    let sumaNotas = 0;
+
+    // Recorremos secuencialmente todas las materias disponibles
+    for (let i = 0; i &lt; materias.length; i++) {
+        // Prepara item con el valor derivado de await obtenerMateria(i).
+        const item = await obtenerMateria(i);
+        sumaNotas += item.nota;
+
+        // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
+        const row = document.createElement("div");
+        row.className = "materia";
+
+        // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
+        const nombreEl = document.createElement("div");
+        nombreEl.className = "nombre";
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        nombreEl.textContent = item.nombre;
+
+        // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
+        const notaEl = document.createElement("div");
+        notaEl.className = "nota";
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        notaEl.textContent = `${item.nota} / 10`;
+
+        row.append(nombreEl, notaEl);
+        materiasHTML.appendChild(row);
+    }
+
+    // Prepara promedio con el valor derivado de (sumaNotas / materias.length).toFixed(2).
+    const promedio = (sumaNotas / materias.length).toFixed(2);
+    // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
+    const resumen = document.createElement("div");
+    resumen.className = "materia";
+    resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
+    resumen.innerHTML = `&lt;div class="nombre"&gt;&lt;strong&gt;Promedio General&lt;/strong&gt;&lt;/div&gt;&lt;div class="nota"&gt;&lt;strong&gt;${promedio}&lt;/strong&gt;&lt;/div&gt;`;
+    materiasHTML.appendChild(resumen);
+    // Prepara heading con el valor derivado de materiasHTML.querySelector("h2").
+    const heading = materiasHTML.querySelector("h2");
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+    if (heading) heading.textContent = "Notas Cofla (Completado)";
+};
+
+// Bandera booleana cargandoMaterias (false) que controla el estado activo de esta operación.
+let cargandoMaterias = false;
+
+// Escucha el evento "click" en button para actualizar el estado y la vista ante la interacción.
+button.addEventListener("click", async () =&gt; {
+    // Bifurca la lógica cuando se cumple (cargandoMaterias).
+    if (cargandoMaterias) return;
+    cargandoMaterias = true;
+    button.disabled = true;
+
+    solucion.hidden = false; // Muestra el panel común.
+
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 6 Notas de Cofla.
+    try {
+        // Aguarda la resolución de la promesa (devolverMaterias()) antes de procesar el resultado.
+        await devolverMaterias();
+    } catch (error) {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        materiasHTML.textContent = "No se pudieron consultar las notas: " + error.message;
+    } finally {
+        cargandoMaterias = false;
+        button.disabled = false;
+    }
+});</code></pre>
         </details>
     </section>
     </main>
