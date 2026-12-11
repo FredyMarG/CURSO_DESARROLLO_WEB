@@ -21,7 +21,7 @@
         return suma;
     }
 
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
         const limite = Number(inputN.value);
         if (!Number.isInteger(limite) || limite < 10 || limite > 5000) {
             salida.textContent = "Error: N debe ser un entero entre 10 y 5000.";
@@ -29,7 +29,26 @@
         }
         const etiqueta = String(inputTag.value || "").trim() || "Sin etiqueta";
         // textContent garantiza que cualquier etiqueta HTML se muestre literal sin ejecutarse.
-        const total = sumarPrimos(limite);
+        btn.disabled = true; // Impide cálculos simultáneos.
+        let total;
+        let worker;
+        let url;
+        try {
+            const fuente = sumarPrimos.toString() + "\nself.onmessage = e => self.postMessage(sumarPrimos(e.data));";
+            url = URL.createObjectURL(new Blob([fuente], { type: "text/javascript" }));
+            worker = new Worker(url);
+            total = await new Promise((resolve, reject) => {
+                worker.onmessage = e => resolve(e.data);
+                worker.onerror = e => { e.preventDefault(); reject(new Error("Worker no disponible")); };
+                worker.postMessage(limite);
+            });
+        } catch (_) {
+            total = sumarPrimos(limite); // Respaldo acotado al rango validado.
+        } finally {
+            if (worker) worker.terminate();
+            if (url) URL.revokeObjectURL(url);
+            btn.disabled = false;
+        }
         salida.textContent = `Primos <= ${limite}: suma = ${total} | Etiqueta segura: ${etiqueta}`;
     });
 })();

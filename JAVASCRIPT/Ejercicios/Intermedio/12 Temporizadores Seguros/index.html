@@ -52,10 +52,15 @@
                 <details><summary>Pista 1 · Orientación conceptual</summary><p>Guarda siempre el identificador devuelto por <code>setInterval()</code> en una variable compartida.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Llama a <code>clearInterval(timerId)</code> tanto al llegar a <code>0</code> como antes de crear un nuevo intervalo.</p></details>
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Valida que la entrada sea un entero positivo. 2) Limpia cualquier <code>timerId</code> activo. 3) Decrementa en cada tick y detén en <code><= 0</code>.</p></details>
-                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                <p>Limpiar antes de iniciar evita el bug clásico en el que dos clics seguidos hacen avanzar el reloj al doble de velocidad.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>     * Temporizador con limpieza previa obligatoria para evitar fugas e intervalos duplicados.
+                <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>Antes de iniciar un intervalo válido se cancela el anterior. Al llegar a cero o cancelar se libera el identificador.</p>
+            <h3>Casos de prueba</h3><p>1 segundo: completado tras un tick; 5 segundos: cuenta descendente; iniciar 5 y después 3: queda un intervalo; cancelar: no hay más ticks; 0, 31, 2.5 o vacío: error.</p>
+            <p><strong>Alternativa válida:</strong> Programar un setTimeout recursivo cancelable o calcular el tiempo restante con una fecha límite.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+     * Temporizador con limpieza previa obligatoria para evitar fugas e intervalos duplicados.
      */
 (function () {
     const inputSec = document.getElementById("ex22b-sec");
@@ -63,13 +68,16 @@
     const btnStop = document.getElementById("ex22b-stop");
     const salida = document.getElementById("ex22b-out");
     if (!btnStart || !btnStop || !salida) return;
+
     let timerId = null;
+
     function limpiar() {
         if (timerId !== null) {
             clearInterval(timerId);
             timerId = null;
         }
     }
+
     btnStart.addEventListener("click", () =&gt; {
         const valor = Number(inputSec.value);
         if (!Number.isInteger(valor) || valor &lt; 1 || valor &gt; 30) {
@@ -80,8 +88,23 @@
         limpiar();
         let restante = valor;
         salida.textContent = `Restante: ${restante}s`;
-        timerId = setInterval(() =&gt; {</code></pre>
-            </details>
+        timerId = setInterval(() =&gt; {
+            restante -= 1;
+            if (restante &lt;= 0) {
+                limpiar();
+                salida.textContent = "Completado (0s).";
+                return;
+            }
+            salida.textContent = `Restante: ${restante}s`;
+        }, 1000);
+    });
+
+    btnStop.addEventListener("click", () =&gt; {
+        limpiar();
+        salida.textContent = "Temporizador cancelado.";
+    });
+})();</code></pre>
+        </details>
             </section>
     </main>
 </body>

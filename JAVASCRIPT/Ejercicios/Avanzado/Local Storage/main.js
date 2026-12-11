@@ -216,7 +216,7 @@ definirIdioma();
 const idioma = localStorage.getItem("idioma");
 
 // Evaluamos si el usuario entra por primera vez (getItem devuelve estrictamente 'null' si no existe):
-if (idioma === null) {
+if (idioma !== "es" && idioma !== "en") {
     // Si no hay idioma guardado, dejamos el modal visible en pantalla esperando su elección
     console.log("Primera visita detectada (idioma === null). Mostrando modal de selección...");
 } else {

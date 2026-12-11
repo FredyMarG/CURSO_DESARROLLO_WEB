@@ -47,8 +47,8 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Lee las propiedades reales de window.screen y window.location.</li><li>Comprueba resolución mínima suficiente para el escenario.</li><li>Muestra confirmación de compra únicamente cuando el usuario acepta.</li></ul>
-            <p><strong>Resultado esperado:</strong> presenta los datos reales de pantalla/URL y procesa la confirmación del usuario.</p>
+            <ul><li>Lee las propiedades reales de window.screen y las dimensiones de la ventana.</li><li>Comprueba resolución mínima suficiente para el escenario.</li><li>Muestra confirmación de compra únicamente cuando el usuario acepta.</li></ul>
+            <p><strong>Resultado esperado:</strong> presenta los datos reales de pantalla y ventana y procesa la confirmación del usuario.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -91,16 +91,22 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba en escritorio y móvil verificando cómo cambian las dimensiones reportadas en <code>main.js</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>const solucion = document.getElementById("solucion"); // Contenedor del resultado.
+            <p>Se comparan las dimensiones de screen en píxeles CSS con el mínimo Full HD reportado. No equivalen necesariamente a la resolución física. Los botones aceptan o cancelan una compra simulada.</p>
+            <h3>Casos de prueba</h3><p>1920 × 1080: cumple; 2560 × 1440: cumple; 1366 × 768: no cumple; 1920 × 1079: no cumple; cancelar: Compra cancelada; redimensionar ventana: actualiza información sin cambiar necesariamente screen.</p>
+            <p><strong>Alternativa válida:</strong> Extraer una función pura que reciba ancho y alto y utilizarla desde el controlador.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles del HTML de la actividad.</p>
+            <pre class="code-block"><code>/** Comprueba la resolución disponible y simula la decisión de compra. */
+const solucion = document.getElementById("solucion"); // Contenedor del resultado.
 const mensaje = document.getElementById("msg-respuesta"); // Mensaje visible.
 const validacion = document.querySelector(".validacion"); // Información de la pantalla.
 let temporizador; // Guarda un solo temporizador para evitar carreras entre clics.
+
 // Función cumpleResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
 function cumpleResolucion() {
     return screen.width &gt;= 1920 &amp;&amp; screen.height &gt;= 1080; // Full HD mínimo en dimensiones reportadas por el navegador.
 }
+
 // Función actualizarResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
 function actualizarResolucion() {
     validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple la resolución mínima reportada." : "No cumple la resolución mínima reportada."); // Distingue pantalla de ventana.
@@ -118,7 +124,8 @@ document.querySelector(".aceptar").addEventListener("click", () =&gt; {
     mostrarResultado(valido ? "Compra simulada confirmada." : "La resolución reportada es inferior a Full HD.", valido); // No simula éxito si no cumple.
 });
 document.querySelector(".cancelar").addEventListener("click", () =&gt; mostrarResultado("Compra cancelada.", false)); // Cancela la decisión.
-window.addEventListener("resize", actualizarResolucion); // Refresca las dimensiones.</code></pre>
+window.addEventListener("resize", actualizarResolucion); // Refresca las dimensiones.
+actualizarResolucion(); // Informa al cargar.</code></pre>
         </details>
     </section>
     </main>

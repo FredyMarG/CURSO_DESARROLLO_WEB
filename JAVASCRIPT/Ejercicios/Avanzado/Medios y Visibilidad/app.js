@@ -21,5 +21,7 @@
 
     btn.addEventListener("click", () => actualizarEstado("consulta manual"));
     mqMobile.addEventListener("change", () => actualizarEstado("cambio de viewport"));
+    mqReduced.addEventListener("change", () => actualizarEstado("cambio de movimiento reducido"));
+    actualizarEstado("inicio");
     document.addEventListener("visibilitychange", () => actualizarEstado("visibilitychange"));
 })();

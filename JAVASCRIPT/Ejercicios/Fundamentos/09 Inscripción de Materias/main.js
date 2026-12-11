@@ -69,7 +69,8 @@ function solucion(e) {
         // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
-    const alumnos = materias[materia]; // Obtiene la lista de la materia.
+    const registro = materias[materia]; // El índice 0 contiene al profesor.
+    const alumnos = registro.slice(1); // El cupo cuenta únicamente estudiantes.
     const etiqueta = mat.options[mat.selectedIndex].textContent.trim(); // Usa el nombre legible de la materia.
     const normalizar = valor => valor.trim().normalize("NFC").toLocaleLowerCase("es"); // Compara sin distinguir mayúsculas.
     const existente = alumnos.find(a => normalizar(a) === normalizar(alumno)); // Busca duplicados.
@@ -84,7 +85,8 @@ function solucion(e) {
         // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
-    alumnos.push(alumno); // Registra el estudiante solo si cumple las reglas.
+    registro.push(alumno); // Conserva la inscripción en el registro original.
+    alumnos.push(alumno); // Refleja el nuevo estudiante en la lista visible.
     mostrarLista(after, "Después", alumnos, alumno); // Presenta el estado posterior.
     avisar("success", alumno + " fue inscrito en " + etiqueta + "."); // Confirma la inscripción.
     form.reset(); // Deja listo el formulario para otro estudiante.

@@ -125,7 +125,9 @@ const cargarPublicaciones = async (num) => {
             // Solicitamos el archivo local con los datos en formato JSON
             const request = await fetch("informacion.txt");
             // Convertimos la respuesta a un objeto JavaScript
+            if (!request.ok) throw new Error("HTTP " + request.status); // Comprueba la respuesta antes de leer JSON.
             const content = await request.json();
+            if (!Array.isArray(content.content)) throw new Error("Catálogo inválido");
             // Guardamos el arreglo de publicaciones en nuestra variable caché
             datosPublicaciones = content.content;
         }
@@ -171,6 +173,7 @@ const cargarPublicaciones = async (num) => {
     } catch (error) {
         // Mostramos en consola si ocurrió algún problema al obtener o procesar los datos
         console.error("Error al cargar las publicaciones:", error);
+        lazyHud.textContent = "No se pudieron cargar las publicaciones: " + error.message; // Informa el fallo en pantalla.
     }
 };
 

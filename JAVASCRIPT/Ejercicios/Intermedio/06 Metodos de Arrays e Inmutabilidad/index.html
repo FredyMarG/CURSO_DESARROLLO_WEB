@@ -129,9 +129,70 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Comprueba que tras filtrar o transformar, <code>original.length</code> permanece idéntico; el código integrado está en el <code>&lt;script&gt;</code> de este mismo archivo HTML.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>// Implementa la solución modular separando lectura, validación y actualización del DOM.</code></pre>
+            <p>filter selecciona existencias, map crea objetos nuevos con descuento y reduce suma el valor del inventario sin modificar los datos originales.</p>
+            <h3>Casos de prueba</h3><p>Catálogo: 4 productos; filtro: 3, sin Mouse Gamer; descuento: 68, 38.25, 221 y 51; total: 1660 USD; volver al original: precios 80, 45, 260 y 60. No hay entrada libre.</p>
+            <p><strong>Alternativa válida:</strong> Usar for...of y objetos nuevos para obtener las mismas transformaciones sin mutar el catálogo.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/* Laboratorio interactivo de métodos funcionales de arreglos sin mutación */
+        (() =&gt; {
+            // Catálogo base inmutable con productos, precios y existencias
+            const CATALOGO = [
+                { nombre: 'Teclado Mecánico', precio: 80, stock: 5 },
+                { nombre: 'Mouse Gamer', precio: 45, stock: 0 },
+                { nombre: 'Monitor 27"', precio: 260, stock: 3 },
+                { nombre: 'Audífonos USB-C', precio: 60, stock: 8 }
+            ];
+
+            const out = document.getElementById('arrayOutput'); // Referencia al panel de salida
+
+            // Formatea y renderiza un listado usando desestructuración de objetos
+            const renderList = (items, note) =&gt; {
+                const lines = items.map(({ nombre, precio, stock }) =&gt; `• ${nombre} — ${precio} (stock: ${stock})`); // Genera filas legibles
+                out.textContent = '';
+                const headerEl = document.createElement('strong');
+                headerEl.className = 'academy-status-accent';
+                headerEl.textContent = note;
+                out.appendChild(headerEl);
+                lines.forEach(line =&gt; {
+                    out.appendChild(document.createElement('br'));
+                    out.appendChild(document.createTextNode(line));
+                });
+            };
+
+            // Muestra el arreglo original sin transformaciones
+            document.getElementById('btnAll').addEventListener('click', () =&gt; {
+                renderList(CATALOGO, 'Arreglo original intacto:');
+            });
+
+            // Filtra únicamente los productos con existencias mayores a cero
+            document.getElementById('btnStock').addEventListener('click', () =&gt; {
+                const disponibles = CATALOGO.filter(p =&gt; p.stock &gt; 0); // Crea nuevo arreglo filtrado
+                renderList(disponibles, 'Resultado de .filter(p =&gt; p.stock &gt; 0):');
+            });
+
+            // Aplica 15% de descuento creando copias con spread (...) para no mutar
+            document.getElementById('btnPromo').addEventListener('click', () =&gt; {
+                const conDescuento = CATALOGO.map(p =&gt; ({ ...p, precio: +(p.precio * 0.85).toFixed(2) })); // Copia inmutable
+                renderList(conDescuento, 'Resultado de .map() con 15% de descuento (sin mutar):');
+            });
+
+            // Acumula el valor total del inventario disponible usando filter + reduce
+            document.getElementById('btnTotal').addEventListener('click', () =&gt; {
+                const total = CATALOGO
+                    .filter(p =&gt; p.stock &gt; 0) // Toma solo productos disponibles
+                    .reduce((acc, p) =&gt; acc + p.precio * p.stock, 0); // Suma precio * stock
+                out.textContent = '';
+                const head = document.createElement('strong');
+                head.className = 'academy-status-accent';
+                head.textContent = 'Resultado de .reduce():';
+                const val = document.createElement('strong');
+                val.textContent = `${total} USD`;
+                out.append(head, document.createElement('br'), 'Valor total del inventario disponible: ', val);
+            });
+
+            renderList(CATALOGO, 'Arreglo original intacto:'); // Render inicial al cargar
+        })();</code></pre>
         </details>
     </section>
     </main>

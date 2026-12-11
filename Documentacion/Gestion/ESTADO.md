@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS-SOLUCIONARIOS-CONSOLIDACION — 2026-12-11
+
+- 37/37 solucionarios revisados y publicados en los bloques 759dedac, 7b8d9a2d, 00f68e26, 339ada88, 0ef9391d, 961e4e21, ebe54791 y 8ee005cb.
+- Galería Dinámica: deduplicación de archivos pendientes y cargados, demos sin duplicados, aviso accesible, invalidación de lecturas al limpiar. Solucionario sincronizado.
+- Prueba Chrome de galería ampliada a doble carga de demos y limpieza con contadores. Prueba de Worker adaptada al resultado asíncrono sin suprimir comprobaciones.
+- Sintaxis comprobada para los scripts modificados en cada bloque. Las pruebas aisladas de asistencia, estados de objetos, calculadora, planificador y configuración segura constan en los resultados de revisión.
+- Pendiente: CI y Pages del SHA definitivo, ejecución integral en navegador y aceptación humana. No se certifican aún todas las interacciones ni la revisión pedagógica de otros cursos.
+
 ## 2026-12-11 · ACADEMIA-HOMOLOGACION-UNIVERSAL-EJERCICIOS — Homologación de ejercicios en Git (38), HTML (15), CSS (13), JS (37) y Node.js (1)
 
 Sobre `54c71797258c9179772379c24b7f1798727a542d`:

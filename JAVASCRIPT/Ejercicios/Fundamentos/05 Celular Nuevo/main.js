@@ -33,9 +33,9 @@ let mobiles = document.getElementById("mobile"),
             return estado; // Retorna el resultado de la función
         }
 
-        /** Solicita reinicio si el equipo está encendido (ojo: usa asignación = en la condición) */
+        /** Solicita reinicio si el equipo está encendido */
         reiniciar(){
-            if (this.encendido = true) { // Evalúa condición lógica
+            if (this.encendido === true) { // Evalúa condición lógica
                 // Entrega "Reiniciando el Celular" al invocador.
                 return "Reiniciando el Celular"
             }else{
@@ -45,11 +45,13 @@ let mobiles = document.getElementById("mobile"),
         
         /** Mensaje simulado de captura de foto con la resolución configurada */
         tomarFoto(){
+            if (!this.encendido) return "El celular está apagado"; // Impide usar la cámara apagada.
             return `Foto tomada en una resolución de ${this.resolucionDeCamara}`; // Retorna el resultado de la función
         }
 
         /** Mensaje simulado de grabación de video */
         grabarVideo(){
+            if (!this.encendido) return "El celular está apagado"; // Impide grabar con el equipo apagado.
             return `Grabando video en ${this.resolucionDeCamara}`; // Retorna el resultado de la función
         }
         /** Resumen HTML con color, peso, tamaño, cámara y RAM */
@@ -84,22 +86,25 @@ let mobiles = document.getElementById("mobile"),
         }
     }
 
-celular = [
+const celular = [
     new Celular("rojo","150g","5'", "HD","1GB"),
     new Celular("negro","155g","5.4'", "Full HD","2GB"),
     new Celular("blanco","146g","5.9'", "Full HD","2GB")
 ]
 
-celag = [
-    new CelularAltaGama("Rojo", "130g", "5.2'","3GB","4K","Full HD"),
-    new CelularAltaGama("Negro", "140g", "6'","4GB","4K"," HD"),
-    new CelularAltaGama("Azul", "136g", "5.5'", "16G", "8K","Full HD")
+const celag = [
+    new CelularAltaGama("Rojo", "130g", "5.2'","4K","3GB","Full HD"),
+    new CelularAltaGama("Negro", "140g", "6'","4K","4GB"," HD"),
+    new CelularAltaGama("Azul", "136g", "5.5'", "8K", "16GB","Full HD")
 ]
 
 /**
  * Rellena las tablas del DOM con datos de celulares básicos y de gama alta.
  */
 function mostrar(){ // Define función reutilizable
+    mobiles.textContent = ''; // Evita duplicar filas al repetir la demostración.
+    func.textContent = '';
+    altag.textContent = '';
     for (let i = 0; i < celular.length; i++) { // Itera sobre elementos o rango
         mobiles.innerHTML += `<tr>
                         <td>${i+1}</td>

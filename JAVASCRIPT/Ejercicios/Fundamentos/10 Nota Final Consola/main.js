@@ -124,7 +124,11 @@ Object.entries(materias).forEach(([nombre, data]) => {
             estado.className = "estado aprobado";
             fila.className = "fila aprobado";
         } else {
-            estado.textContent = "❌ Reprobado"; // Actualiza contenido en el DOM
+            const motivos = []; // Identifica cada requisito incumplido.
+            if (asistencias < 90) motivos.push("asistencia");
+            if (promedio < 7) motivos.push("promedio");
+            if (trabajos < 3) motivos.push("trabajos");
+            estado.textContent = "❌ Reprobado: " + motivos.join(", "); // Comunica los motivos sin depender del color.
             estado.className = "estado reprobado";
             fila.className = "fila reprobado";
         }

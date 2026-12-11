@@ -111,9 +111,13 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba en servidor local HTTP (respuesta 200 JSON) y verifica el mensaje de respaldo si falla la red en <code>main.js</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>const aprobados = document.querySelector(".aprobados");
+            <p>Axios o Fetch solicita informacion.txt, valida los contadores enteros no negativos y usa un respaldo explícito si la consulta falla.</p>
+            <h3>Casos de prueba</h3><p>HTTP exitoso con 1456 aprobados y 34 desaprobados: muestra ambos; HTTP 404, JSON inválido o contador negativo: respaldo 1456/34 y aviso offline; doble clic durante carga: una sola solicitud.</p>
+            <p><strong>Alternativa válida:</strong> Usar únicamente Fetch con comprobación de response.ok y validación del JSON.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>// Busca el contenedor donde se mostrará la cantidad de personas aprobadas.
+const aprobados = document.querySelector(".aprobados");
 // Busca el contenedor donde se mostrará la cantidad de personas desaprobadas.
 const desaprobados = document.querySelector(".desaprobados");
 // Busca el panel que se muestra cuando el usuario elige ver la solución.
@@ -124,13 +128,16 @@ const aceptar = document.querySelector("#aceptar");
 const botonInfo = document.querySelector("#getInfo");
 // Busca el espacio reservado para mostrar errores de carga.
 const errorMsg = document.querySelector(".error-msg");
+
 // Al hacer clic en "Solución", añade la clase que hace visible el panel.
 aceptar.addEventListener("click", () =&gt; {
     // La clase .mostrar activa la animación CSS y revela el panel.
     solucion.hidden = false;
 });
+
 // Respaldo local equivalente a informacion.txt para funcionar sin servidor HTTP o sin conexión
 const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
+
 // Al hacer clic en "Obtener Info", solicita los datos y actualiza la página.
 botonInfo.addEventListener("click", async () =&gt; {
     if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
@@ -138,7 +145,59 @@ botonInfo.addEventListener("click", async () =&gt; {
     // Prepara data con el valor derivado de null.
     let data = null;
     // Prepara origen con el valor derivado de "servidor".
-    let origen = "servidor";</code></pre>
+    let origen = "servidor";
+
+    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 7 Compañeros de Cofla Htdocs.
+    try {
+        // Compara valor y tipo sin coerción implícita (typeof axios !== "undefined").
+        if (typeof axios !== "undefined") {
+            // Prepara resultado con el valor derivado de await axios.get("informacion.txt").
+            const resultado = await axios.get("informacion.txt");
+            data = typeof resultado.data === "string" ? JSON.parse(resultado.data) : resultado.data;
+        } else {
+            // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
+            const res = await fetch("informacion.txt");
+            // Corta la ejecución temprana si falta res.ok) throw new Error("HTTP " + res.s para evitar referencias nulas.
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            data = await res.json();
+        }
+        // Corta la ejecución temprana si falta [data?.aprobados,data?.desaprobados].ev para evitar referencias nulas.
+        if (![data?.aprobados,data?.desaprobados].every(n =&gt; Number.isInteger(n) &amp;&amp; n &gt;= 0)) throw new Error("Datos inválidos");
+    } catch (error) {
+        // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
+        console.warn("Usando respaldo offline porque informacion.txt no es accesible vía HTTP:", error);
+        data = RESPALDO_OFFLINE;
+        origen = "offline";
+    }
+
+    botonInfo.disabled = false;
+    aprobados.replaceChildren("Aprobados: ");
+    // Prepara totalAprobados con el valor derivado de document.createElement("b").
+    const totalAprobados = document.createElement("b");
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+    totalAprobados.textContent = data.aprobados;
+    aprobados.append(totalAprobados);
+
+    desaprobados.replaceChildren("Desaprobados: ");
+    // Prepara totalDesaprobados con el valor derivado de document.createElement("b").
+    const totalDesaprobados = document.createElement("b");
+    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+    totalDesaprobados.textContent = data.desaprobados;
+    desaprobados.append(totalDesaprobados);
+
+    // Compara valor y tipo sin coerción implícita (origen === "offline").
+    if (origen === "offline") {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
+        // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
+        errorMsg.classList.remove("error");
+    } else {
+        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        errorMsg.textContent = "";
+        // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
+        errorMsg.classList.remove("error");
+    }
+});</code></pre>
         </details>
     </section>
     </main>

@@ -90,9 +90,13 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Al abrir por servidor local (<code>http://localhost</code>) verás <code>protocol: "http:"</code> y <code>hostname: "localhost"</code>; al abrir por <code>file://</code> verás <code>protocol: "file:"</code> y <code>hostname: ""</code>. Contrasta con <code>main.js</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>const solucion = document.getElementById("solucion"); // Contenedor de resultados.
+            <p>location expone las propiedades de la URL actual; Object.entries relaciona cada propiedad con el identificador de su salida.</p>
+            <h3>Casos de prueba</h3><p>http://localhost:8000/demo.html: protocolo http:, host localhost, ruta /demo.html y href completo; GitHub Pages: https: y host fredymarg.github.io; archivo local: file: y host vacío. No hay entrada libre que validar.</p>
+            <p><strong>Alternativa válida:</strong> Construir un objeto URL a partir de location.href y leer sus propiedades.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles del HTML de la actividad.</p>
+            <pre class="code-block"><code>/** Consulta información de navegación mediante window.location. */
+const solucion = document.getElementById("solucion"); // Contenedor de resultados.
 document.getElementById("aceptar").addEventListener("click", () =&gt; {
     const datos = {protocol: "Protocolo: " + location.protocol, host: "Host: " + location.hostname, path: "Ruta: " + location.pathname, href: "URL completa: " + location.href}; // Lee los campos disponibles.
     for (const [id, texto] of Object.entries(datos)) { // Recorre cada campo de navegación.

@@ -55,16 +55,25 @@
                 <details><summary>Pista 1 · Orientación conceptual</summary><p>Recuerda que <code>0</code>, <code>""</code> y <code>false</code> son valores válidos aunque sean <em>falsy</em> para el operador <code>||</code>.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Combina el encadenamiento opcional <code>usuario.direccion?.ciudad</code> con el operador nullish <code>?? "Sin registrar"</code>.</p></details>
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Convierte la entrada vacía a <code>null</code> y valida <code>Number.isNaN</code>. 2) Lee <code>usuario.config?.intentos ?? 3</code>. 3) Compara el resultado cuando <code>intentos</code> vale <code>0</code>.</p></details>
-                <details><summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                <p><code>const intentos = usuario.config?.intentos ?? 3;</code> devuelve <code>0</code> si existe y <code>3</code> solo si es <code>null</code> o <code>undefined</code>. Casos: normal (<code>2</code> -> <code>2</code>), límite (<code>0</code> -> <code>0</code>), error (<code>"abc"</code> -> error controlado).</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>(function () {
+                <details>
+            <summary>Pista 4 · Solución razonada y casos de prueba</summary>
+            <p>El operador ?? conserva cero y solo sustituye null o undefined; ?. permite acceder a una dirección ausente sin excepción.</p>
+            <h3>Casos de prueba</h3><p>Intentos 2, ciudad Bogotá: 2 con ambos operadores; intentos 0, ciudad vacía: 0 con ?? y 3 con ||, Sin registrar; intentos vacío: 3 con ambos; abc o Infinity: error.</p>
+            <p><strong>Alternativa válida:</strong> Comprobar explícitamente numero === null o numero === undefined antes de aplicar el valor por defecto.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * Resuelve configuración de usuario usando Optional Chaining (?.) y Nullish Coalescing (??).
+ * Propósito: demostrar por qué ?? respeta 0 y false mientras || los sobrescribe.
+ */
+(function () {
     // Selecciona los controles de entrada y salida del ejercicio.
     const inputIntentos = document.getElementById("ex12a-intentos");
     const inputCiudad = document.getElementById("ex12a-ciudad");
     const btnRun = document.getElementById("ex12a-run");
     const salida = document.getElementById("ex12a-out");
     if (!btnRun || !salida) return;
+
     /**
      * Calcula los valores efectivos con ?? y ?. a partir de entradas crudas.
      * @param {string} rawIntentos - Texto recibido del campo intentos.
@@ -74,7 +83,7 @@
     function resolverConfig(rawIntentos, rawCiudad) {
         const texto = String(rawIntentos ?? "").trim();
         const numero = texto === "" ? null : Number(texto);
-        if (numero !== null &amp;&amp; Number.isNaN(numero)) {
+        if (numero !== null &amp;&amp; !Number.isFinite(numero)) {
             throw new Error("El límite de intentos debe ser un número válido o vacío.");
         }
         // Construye un objeto simulando ausencia de dirección cuando el campo está vacío.
@@ -83,8 +92,24 @@
             direccion: String(rawCiudad ?? "").trim() ? { ciudad: rawCiudad.trim() } : null
         };
         // ?? solo aplica el respaldo cuando el valor es null o undefined (respeta 0).
-        const intentosNullish = usuario.config?.intentos ?? 3;</code></pre>
-            </details>
+        const intentosNullish = usuario.config?.intentos ?? 3;
+        // || reemplaza erróneamente 0 por 3 al considerarlo falsy.
+        const intentosOr = usuario.config?.intentos || 3;
+        // ?. evita TypeError cuando direccion es null.
+        const ciudad = usuario.direccion?.ciudad ?? "Sin registrar";
+        return { intentosNullish, intentosOr, ciudad };
+    }
+
+    btnRun.addEventListener("click", () =&gt; {
+        try {
+            const res = resolverConfig(inputIntentos.value, inputCiudad.value);
+            salida.textContent = `Con ??: ${res.intentosNullish} | Con || (error en 0): ${res.intentosOr} | Ciudad: ${res.ciudad}`;
+        } catch (err) {
+            salida.textContent = "Error: " + err.message;
+        }
+    });
+})();</code></pre>
+        </details>
             </section>
     </main>
 </body>

@@ -98,9 +98,14 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con <code>1.8 USD</code> (dos opciones equivalentes) y con <code>0.5 USD</code> (sin saldo suficiente); </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>"use strict";
+            <p>Compara precios de mayor a menor. El empate ocurre en 2.9 USD, no en 1.8 USD.</p>
+            <h3>Casos de prueba</h3><p>2.9 USD: confites y pote de 1/4 kg, vuelto 0; 3 USD: mismas opciones, vuelto 0.1; 1.8 USD: Helardo; 0.6 USD: helado de agua; 0.5 USD: insuficiente; vacío o -1: presupuesto inválido.</p>
+            <p><strong>Alternativa válida:</strong> Una tabla de precios ordenada permite buscar el máximo costeable y reunir los empates.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/** Ejercicio de condicionales: compara presupuestos sin repetir la misma lógica. */
+"use strict";
+
 // La función recibe el nombre y presupuesto de una persona, sin depender del DOM.
 function recomendarHelado(nombre, dinero) {
     if (!Number.isFinite(dinero) || dinero &lt; 0) return "Ingresa un presupuesto válido."; // Rechaza valores inválidos.
@@ -117,6 +122,7 @@ function recomendarHelado(nombre, dinero) {
     const vuelto = Number((dinero - precio).toFixed(3)); // Limita el error de representación decimal.
     return nombre + ", cómprate " + helado + " y te sobran " + vuelto + " USD."; // Devuelve texto, no HTML.
 }
+
 // Aplica exactamente la misma función a las tres personas del enunciado.
 function consultarPresupuesto(nombre, id) {
     const entrada = prompt("¿Cuánto dinero tiene " + nombre + "?"); // Solicita un monto.
@@ -124,8 +130,14 @@ function consultarPresupuesto(nombre, id) {
     document.getElementById(id).textContent = Number.isFinite(dinero) &amp;&amp; dinero &gt;= 0 ? nombre + " tiene " + dinero + " USD" : nombre + ": presupuesto inválido."; // Inserta texto seguro.
     document.getElementById(id + "_helado").textContent = recomendarHelado(nombre, dinero); // Reutiliza la misma lógica.
 }
+
 // Función solucion (sin parámetros): encapsula esta lógica de 1 Helados y Precios.
-function solucion() {</code></pre>
+function solucion() {
+    consultarPresupuesto("Roberto", "roberto"); // Evalúa el primer presupuesto.
+    consultarPresupuesto("Pedro", "pedro"); // Evalúa el segundo presupuesto.
+    consultarPresupuesto("Cofla", "cofla"); // Evalúa el tercer presupuesto.
+    document.getElementById("main-sol").style.display = "block"; // Muestra los resultados sin depender de un checkbox oculto.
+}</code></pre>
         </details>
     </section>
     </main>

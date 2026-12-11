@@ -68,6 +68,7 @@ if (typeof document !== "undefined") {
 
         // Validamos que exista un archivo válido antes de continuar
         if (!ar) return;
+        if (ar.size === 0) { result.textContent = 'El archivo está vacío.'; return; }
 
         // Comprobamos si el archivo soltado es una imagen por su tipo MIME o extensión
         if (ar.type.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|svg|bmp)$/i.test(ar.name)) {
@@ -78,9 +79,11 @@ if (typeof document !== "undefined") {
             // Si es video, llamamos a cargarVideo para reproducir el contenido multimedia
             cargarVideo(ar);
         // Si no corresponde a imagen ni video, asumimos que es un documento de texto
-        } else {
+        } else if (ar.type.startsWith('text/') || /\.(txt|json|csv|md|log|xml)$/i.test(ar.name)) {
             // Llamamos a cargarArchivo para leer e imprimir el contenido textual plano
             cargarArchivo(ar);
+        } else {
+            result.textContent = 'Tipo de archivo no admitido.';
         }
     });
 
@@ -209,7 +212,8 @@ if (typeof document !== "undefined") {
         });
 
         // Escuchamos el evento 'loadend' que se dispara cuando la lectura concluye definitivamente
-        reader.addEventListener("loadend", () => {
+        reader.addEventListener("error", () => { result.textContent = "No se pudo leer el archivo."; });
+        reader.addEventListener("load", () => {
             // Animamos de forma fluida hasta el 100% garantizando que la transición sea visible
             animarPorcentaje(100, () => {
                 // Al llegar al 100%, mostramos con orgullo el porcentaje y mensaje de completado
@@ -318,7 +322,7 @@ if (typeof document !== "undefined") {
                 // Mostramos el video detonando la animación de aparición
                 mostrarResultadoConAnimacion(videoCreado, "video");
                 // Iniciamos la reproducción automática del video una vez insertado en pantalla
-                videoCreado.play();
+                videoCreado.play().catch(() => {}); // Los controles permiten iniciar manualmente.
             }
         });
 

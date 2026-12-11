@@ -271,6 +271,7 @@ if (typeof document !== "undefined") {
                 if (nuevoNombre.length > 0) {
                     // Actualizamos el registro en IndexedDB
                     modObjeto(id, { nombre: nuevoNombre });
+                    name.nombre = nuevoNombre; // Conserva el último nombre guardado al rechazar una edición vacía.
                     // Volvemos a colocar el botón en estado inactivo 'imposible'
                     saveButton.classList.replace("posible", "imposible");
                 // Si el usuario intentó dejarlo en blanco

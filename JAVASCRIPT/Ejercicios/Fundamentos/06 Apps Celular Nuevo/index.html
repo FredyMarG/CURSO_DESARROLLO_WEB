@@ -100,9 +100,17 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba abrir una app no instalada (bloqueo esperado) e instalar, abrir, cerrar y desinstalar en secuencia; </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>// Referencia el nodo "mobile" en mobile para leer entradas o reflejar cambios en pantalla.
+            <p>Dos indicadores representan instalación y ejecución. Desinstalar también cierra la aplicación.</p>
+            <h3>Casos de prueba</h3><p>Abrir sin instalar: no inicia; instalar y abrir: ambos estados true; cerrar: iniciada false; desinstalar abierta: ambos false; reinstalar y abrir: vuelve a iniciar.</p>
+            <p><strong>Alternativa válida:</strong> Un estado enumerado no instalada, instalada o abierta evita combinaciones incoherentes.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * EJERCICIO: simulación de una "tienda de apps" con clase App.
+ * Cada app puede instalarse, abrirse, cerrarse y desinstalarse; se listan en una tabla.
+ */
+
+// Referencia el nodo "mobile" en mobile para leer entradas o reflejar cambios en pantalla.
 let mobile = document.getElementById("mobile"),
     sol = document.getElementById("main-sol")
 /** Representa una aplicación móvil con estado de instalación y ejecución */
@@ -126,8 +134,64 @@ class App { // Define clase
     desinstalar(){
         if (this.instalada === true) { // Evalúa condición lógica
             this.instalada = false;
+            this.iniciada = false; // Desinstalar también detiene la ejecución.
             return "App Desinstalada Correctamente"; // Retorna el resultado de la función
-        }</code></pre>
+        }
+    }
+    /** Inicia la app solo si está instalada y no estaba en ejecución */
+    abrir(){
+        if (this.iniciada === false &amp;&amp; this.instalada === true) { // Evalúa condición lógica
+            this.iniciada = true;
+            return "App Iniciada"; // Retorna el resultado de la función
+        }   
+    }
+    /** Cierra la app si estaba abierta e instalada */
+    cerrar(){
+        if (this.iniciada === true &amp;&amp; this.instalada === true) { // Evalúa condición lógica
+            this.iniciada = false;
+            return "App Cerrada"; // Retorna el resultado de la función
+        }
+    }
+    /** Devuelve un resumen HTML con descargas, puntuación y peso */
+    appInfo(){
+        // Entrega ` al invocador.
+        return `
+        Descargas: &lt;b&gt;${this.descargas}&lt;/b&gt;&lt;br&gt;
+        Puntuación: &lt;b&gt;${this.puntuacion}&lt;/b&gt;&lt;br&gt;
+        Peso: &lt;b&gt;${this.peso}&lt;/b&gt;&lt;br&gt;
+        `;
+    }
+}
+
+/**
+ * Crea varias instancias de App, las recorre y escribe filas en la tabla del DOM.
+ */
+function mostrar(){ // Define función reutilizable
+    mobile.textContent = ''; // Evita duplicar filas al repetir la demostración.
+    // Variable app: inicializa el arreglo de elementos ([).
+    let app = [
+        new App("1.000", "5 estrellas", "900mb"),
+        new App("5.000", "4 estrellas", "400mb"),
+        new App("10000", "3 estrellas", "100mb"),
+        new App("23.000", "4.5 estrellas", "1GB"),
+        new App("900", "2.9 estrella", "250mb"),
+        new App("17", "4.8 estrellas", "522mb"),
+        new App("42.856", "3.7 estrellas", "723mb")]
+
+        for (let i = 0; i &lt; app.length; i++) { // Itera sobre elementos o rango
+            mobile.innerHTML += `&lt;tr&gt;
+                            &lt;td&gt;${app[i].descargas}&lt;/td&gt;
+                            &lt;td&gt;${app[i].puntuacion}&lt;/td&gt;
+                            &lt;td&gt;${app[i].peso}&lt;/td&gt;
+                            &lt;td&gt;${app[i].instalar()}&lt;/td&gt;
+                            &lt;td&gt;${app[i].abrir()}&lt;/td&gt;
+                            &lt;td&gt;${app[i].cerrar()}&lt;/td&gt;
+                            &lt;td&gt;${app[i].desinstalar()}&lt;/td&gt;
+                        &lt;/tr&gt;`;
+        }
+
+    sol.style.display = "block";
+}</code></pre>
         </details>
     </section>
     </main>

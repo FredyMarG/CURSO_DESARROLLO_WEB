@@ -27,6 +27,7 @@ class App { // Define clase
     desinstalar(){
         if (this.instalada === true) { // Evalúa condición lógica
             this.instalada = false;
+            this.iniciada = false; // Desinstalar también detiene la ejecución.
             return "App Desinstalada Correctamente"; // Retorna el resultado de la función
         }
     }
@@ -59,6 +60,7 @@ class App { // Define clase
  * Crea varias instancias de App, las recorre y escribe filas en la tabla del DOM.
  */
 function mostrar(){ // Define función reutilizable
+    mobile.textContent = ''; // Evita duplicar filas al repetir la demostración.
     // Variable app: inicializa el arreglo de elementos ([).
     let app = [
         new App("1.000", "5 estrellas", "900mb"),

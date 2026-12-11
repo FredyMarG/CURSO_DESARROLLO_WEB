@@ -94,23 +94,26 @@
             };
             const runRequest = async (mode) => {
                 if (activeController) activeController.abort();
-                activeController = new AbortController();
+                const controller = new AbortController(); // Identidad exclusiva de esta consulta.
+                activeController = controller;
                 setStatus('academy-status-accent', '⏳ Cargando...', 'Esperando respuesta del servidor (850 ms).');
                 try {
-                    const data = await mockFetch(mode, activeController.signal);
+                    const data = await mockFetch(mode, controller.signal);
+                    if (activeController !== controller) return; // Ignora resultados obsoletos.
                     if (data.length === 0) {
                         setStatus('academy-status-warn', '📭 Estado vacío:', 'No hay registros para mostrar en este momento.');
                     } else {
                         setStatus('academy-status-ok', `✅ Éxito (${data.length} registros):`, '', data.map(d => `• ${d.endpoint} → ${d.status}`));
                     }
                 } catch (err) {
+                    if (activeController !== controller) return; // No sobrescribe una consulta nueva.
                     if (err.name === 'AbortError') {
                         setStatus('academy-status-warn', '🛑 Cancelada (AbortError):', 'La petición fue abortada limpiamente.');
                     } else {
                         setStatus('academy-status-error', '❌ Error capturado:', err.message);
                     }
                 } finally {
-                    activeController = null;
+                    if (activeController === controller) activeController = null;
                 }
             };
 
@@ -141,9 +144,83 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba una URL válida (lista renderizada) y una ruta inexistente 404 (estado de error con reintento); revisa el <code>&lt;script&gt;</code> integrado en este HTML.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>// Implementa la solución modular separando lectura, validación y actualización del DOM.</code></pre>
+            <p>Cada consulta posee su propio AbortController. Solo la consulta vigente puede actualizar la interfaz o liberar el controlador; así se evita que una cancelación antigua afecte a otra consulta.</p>
+            <h3>Casos de prueba</h3><p>Éxito: 2 registros; vacío: aviso sin registros; error: HTTP 500 simulado; cancelar antes de 850 ms: AbortError; iniciar éxito y enseguida vacío: prevalece vacío; iniciar otra consulta y cancelarla: se cancela la vigente.</p>
+            <p><strong>Alternativa válida:</strong> Usar un identificador incremental de petición junto con AbortController.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/* Simulador de Fetch con manejo de estados Loading / Success / Empty / Error y AbortController */
+        (() =&gt; {
+            const box = document.getElementById('uiStateBox'); // Panel de estado visible
+            let activeController = null; // Controlador vigente para cancelar peticiones anteriores
+
+            // Simula una consulta HTTP cancelable mediante AbortSignal
+            const mockFetch = (mode, signal) =&gt; new Promise((resolve, reject) =&gt; {
+                const timer = setTimeout(() =&gt; { // Simula latencia de red de 850 ms
+                    if (mode === 'error') reject(new Error('HTTP 500: Tiempo de espera agotado en el servidor.'));
+                    else if (mode === 'empty') resolve([]); // Respuesta válida sin elementos
+                    else resolve([
+                        { id: 1, endpoint: '/api/users', status: '200 OK' },
+                        { id: 2, endpoint: '/api/orders', status: '200 OK' }
+                    ]);
+                }, 850);
+
+                // Si se invoca abort(), detiene el temporizador y rechaza con AbortError
+                signal.addEventListener('abort', () =&gt; {
+                    clearTimeout(timer); // Limpia el temporizador pendiente
+                    reject(new DOMException('Petición cancelada por el usuario', 'AbortError'));
+                }, { once: true });
+            });
+
+            // Ejecuta la consulta asíncrona administrando cada estado en try/catch/finally
+            const setStatus = (cls, label, bodyText, lines) =&gt; {
+                box.textContent = '';
+                const strong = document.createElement('strong');
+                strong.className = cls;
+                strong.textContent = label;
+                box.append(strong, bodyText ? ' ' + bodyText : '');
+                if (Array.isArray(lines)) {
+                    lines.forEach(line =&gt; {
+                        box.appendChild(document.createElement('br'));
+                        box.appendChild(document.createTextNode(line));
+                    });
+                }
+            };
+            const runRequest = async (mode) =&gt; {
+                if (activeController) activeController.abort();
+                const controller = new AbortController(); // Identidad exclusiva de esta consulta.
+                activeController = controller;
+                setStatus('academy-status-accent', '⏳ Cargando...', 'Esperando respuesta del servidor (850 ms).');
+                try {
+                    const data = await mockFetch(mode, controller.signal);
+                    if (activeController !== controller) return; // Ignora resultados obsoletos.
+                    if (data.length === 0) {
+                        setStatus('academy-status-warn', '📭 Estado vacío:', 'No hay registros para mostrar en este momento.');
+                    } else {
+                        setStatus('academy-status-ok', `✅ Éxito (${data.length} registros):`, '', data.map(d =&gt; `• ${d.endpoint} → ${d.status}`));
+                    }
+                } catch (err) {
+                    if (activeController !== controller) return; // No sobrescribe una consulta nueva.
+                    if (err.name === 'AbortError') {
+                        setStatus('academy-status-warn', '🛑 Cancelada (AbortError):', 'La petición fue abortada limpiamente.');
+                    } else {
+                        setStatus('academy-status-error', '❌ Error capturado:', err.message);
+                    }
+                } finally {
+                    if (activeController === controller) activeController = null;
+                }
+            };
+
+            // Conecta los botones de modo (ok, empty, error)
+            document.querySelectorAll('[data-mode]').forEach(btn =&gt; {
+                btn.addEventListener('click', () =&gt; runRequest(btn.dataset.mode));
+            });
+
+            // Conecta el botón manual de cancelación AbortController
+            document.getElementById('btnAbort').addEventListener('click', () =&gt; {
+                if (activeController) activeController.abort(); // Dispara AbortError en la petición activa
+            });
+        })();</code></pre>
         </details>
     </section>
     </main>

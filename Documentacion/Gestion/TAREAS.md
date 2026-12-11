@@ -1,5 +1,19 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS-SOLUCIONARIOS-CONSOLIDACION — 2026-12-11
+
+- 37/37 solucionarios revisados y publicados en los bloques 759dedac, 7b8d9a2d, 00f68e26, 339ada88, 0ef9391d, 961e4e21, ebe54791 y 8ee005cb.
+- Galería Dinámica: deduplicación de archivos pendientes y cargados, demos sin duplicados, aviso accesible, invalidación de lecturas al limpiar. Solucionario sincronizado.
+- Prueba Chrome de galería ampliada a doble carga de demos y limpieza con contadores. Prueba de Worker adaptada al resultado asíncrono sin suprimir comprobaciones.
+- Sintaxis comprobada para los scripts modificados en cada bloque. Las pruebas aisladas de asistencia, estados de objetos, calculadora, planificador y configuración segura constan en los resultados de revisión.
+- Pendiente: CI y Pages del SHA definitivo, ejecución integral en navegador y aceptación humana. No se certifican aún todas las interacciones ni la revisión pedagógica de otros cursos.
+
+## JS-SOLUCIONARIOS-03-21 (2026-12-11)
+
+- [x] Completar Pista 4 de Asistencia y Delegación con código íntegro de la implementación y casos específicos.
+- [x] Comprobar sintaxis de ambos códigos y siete casos de evaluarAsistencia en ejecución JavaScript aislada.
+- [ ] Confirmar CI, pruebas de navegador y aceptación humana; auditar los otros 35 solucionarios sin ampliar el estándar.
+
 ## HOMOLOGACIÓN UNIVERSAL DE EJERCICIOS DE TODA LA ACADEMIA (2026-12-11)
 
 - [x] **CSS (`13/13`) y HTML (`15/15`):** Homologar encabezados (`Enunciado`, `Práctica interactiva`, `Ayudas progresivas`), `Criterios de aceptación`, rejilla `.academy-horizontal-grid` (`07`–`10` en CSS) y `Pista 4` con código y casos de prueba.

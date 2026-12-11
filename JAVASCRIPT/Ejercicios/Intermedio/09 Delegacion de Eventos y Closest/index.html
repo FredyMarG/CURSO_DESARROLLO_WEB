@@ -139,9 +139,73 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>El padre recibe el evento propagado, localiza el botón con <code>closest()</code> y recupera la fila con <code>closest("li")</code>. La clase <code>is-done</code> representa el estado y <code>aria-pressed</code> lo comunica al lector de pantalla. Se utiliza <code>textContent</code> porque las entradas son texto, no HTML. Prueba agregar una tarea, alternarla dos veces, eliminarla y escribir etiquetas como texto. </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes emplear funciones puras con <code>try/catch</code> o métodos de array declarativos manteniendo la misma salida accesible.</p>
-            <pre><code>// Implementa la solución modular separando lectura, validación y actualización del DOM.</code></pre>
+            <p>El único listener de clic del tablero recibe eventos propagados desde sus descendientes. closest identifica el botón y la fila, dataset indica la acción, classList.toggle alterna el estado y aria-pressed informa a lectores de pantalla. textContent conserva las entradas como texto literal.</p>
+            <h3>Casos de prueba</h3>
+            <ul><li>Agregar «Estudiar DOM»: de 3 a 4 filas con la nueva tarea pendiente.</li><li>Pulsar Completar dos veces: aria-pressed cambia de false a true y vuelve a false.</li><li>Eliminar la nueva tarea: quedan las 3 originales.</li><li>Agregar &lt;b&gt;Prueba&lt;/b&gt;: se muestran las etiquetas literalmente, sin crear un nodo b.</li><li>Agregar una entrada vacía: se crea una tarea con nombre automático «Tarea dinámica #N».</li><li>Pulsar sobre el texto de una fila: no cambia el estado ni elimina la fila.</li></ul>
+            <p><strong>Alternativa válida:</strong> crear los botones mediante una función auxiliar que reciba acción, etiqueta y texto, conservando el listener delegado y textContent.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Reutiliza los controles e identificadores del HTML de esta actividad. El código siguiente corresponde a la implementación actual, no a un fragmento aislado.</p>
+            <pre class="code-block"><code>/* Demostración de delegación de eventos con e.target.closest() */
+        (() =&gt; {
+            const board = document.getElementById('taskBoard'); // Contenedor único con listener
+            const input = document.getElementById('newTaskInput'); // Campo de texto para nueva tarea
+            const log = document.getElementById('eventLog'); // Caja de registro de eventos
+            let seq = 1; // Contador incremental para identificar filas
+
+            // Construye un elemento &lt;li&gt; con botones marcados mediante data-action
+            const createTaskItem = (text) =&gt; {
+                const li = document.createElement('li'); // Crea fila de tarea.
+                li.dataset.id = String(seq++); // Asigna identificador único.
+                li.className = 'academy-task-item'; // Usa clase global en lugar de cssText.
+                const span = document.createElement('span'); // Contenedor seguro para texto.
+                span.className = 'task-text';
+                span.textContent = text; // Muestra HTML literalmente sin riesgo XSS.
+                const actions = document.createElement('div');
+                actions.className = 'academy-task-actions';
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.dataset.action = 'toggle';
+                toggleBtn.setAttribute('aria-label', 'Completar o desmarcar tarea');
+                toggleBtn.setAttribute('aria-pressed', 'false'); // Expone el estado inicial a tecnologías de asistencia.
+                toggleBtn.textContent = '✓';
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = 'button';
+                deleteBtn.dataset.action = 'delete';
+                deleteBtn.setAttribute('aria-label', 'Eliminar tarea');
+                deleteBtn.textContent = '✕';
+                actions.append(toggleBtn, deleteBtn);
+                li.append(span, actions);
+                return li;
+            };
+
+            // Único listener delegado en el padre: cubre elementos existentes y futuros
+            board.addEventListener('click', (e) =&gt; {
+                const btn = e.target.closest('[data-action]'); // Busca el botón de acción más cercano
+                if (!btn) return; // Ignora clics en zonas vacías o texto
+                const row = btn.closest('li'); // Sube al &lt;li&gt; contenedor de la tarea
+                const action = btn.dataset.action; // Lee la acción solicitada (toggle o delete)
+
+                if (action === 'toggle') { // Marca o desmarca la tarea como completada
+                    const done = row.classList.toggle('is-done'); // Alterna el estado visual.
+                    btn.setAttribute('aria-pressed', String(done)); // Sincroniza el estado accesible.
+                    log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
+                } else if (action === 'delete') { // Elimina la fila directamente del DOM
+                    const id = row.dataset.id;
+                    row.remove();
+                    log.textContent = `Delegado [delete] eliminó tarea #${id} sin re-registrar listeners.`;
+                }
+            });
+
+            // Agrega una nueva tarea dinámica sin necesidad de añadir nuevos listeners
+            document.getElementById('btnAddTask').addEventListener('click', () =&gt; {
+                const val = input.value.trim() || `Tarea dinámica #${seq}`; // Texto ingresado o por defecto
+                board.appendChild(createTaskItem(val)); // Inserta al final de la lista
+                input.value = ''; // Limpia el campo
+            });
+
+            // Inserta 3 tareas iniciales de demostración
+            ['Configurar listener único', 'Capturar data-action con closest()', 'Probar elementos dinámicos'].forEach(t =&gt; board.appendChild(createTaskItem(t)));
+        })();</code></pre>
         </details>
     </section>
     </main>

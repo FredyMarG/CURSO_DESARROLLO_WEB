@@ -101,10 +101,20 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba con 92 % asistencia, promedio 8 y 3 trabajos (aprobado) frente a promedio 9 con 80 % asistencia (reprobado por asistencia); </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>/** Contenedor principal donde se inyectarán las filas de materias */
+            <p>La aprobación requiere cumplir simultáneamente las tres condiciones. El controlador limita las entradas a las escalas y muestra el resultado tanto en pantalla como en consola.</p>
+            <h3>Casos de prueba</h3>
+            <p>92 %, 8, 3: aprobado; 90 %, 7, 3: aprobado; 89.99 %, 10, 4: reprobado; 100 %, 6.99, 4: reprobado; 100 %, 10, 2: reprobado; 120 % se limita a 100; trabajos 3.8 se reducen a 3.</p>
+            <p><strong>Alternativa válida:</strong> Una función pura puede devolver la decisión y los motivos de incumplimiento para reutilizarlos en ambas salidas.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * SISTEMA DINÁMICO DE CALIFICACIONES
+ * Calcula el estado de aprobación de materias basándose en asistencia, promedio y trabajos entregados.
+ */
+
+/** Contenedor principal donde se inyectarán las filas de materias */
 const result = document.getElementById("resultado");
+
 /** @type {Object.&lt;string, {asistencias: number, promedio: number, trabajos: number}&gt;} Estado global de calificaciones */
 const materias = {
     fisica: {asistencias: 0, promedio: 0, trabajos: 0},
@@ -117,18 +127,134 @@ const materias = {
     bd: {asistencias: 0, promedio: 0, trabajos: 0},
     algebra: {asistencias: 0, promedio: 0, trabajos: 0}
 };
+
 /**
  * Renderiza el estado actual de las materias en la consola del desarrollador.
  * Utiliza grupos y estilos CSS para facilitar la lectura.
  */
 function renderConsola() {
     console.clear(); // Imprime salida en consola
+
     Object.entries(materias).forEach(([nombre, data]) =&gt; {
+
         console.group(`📘 ${nombre}`); // Imprime salida en consola
+
         // Evaluación de Asistencia
         console.log(
             data.asistencias &gt;= 90 ? "%c✅ Asistencia OK" : "%c❌ Asistencia baja",
-            `color:${data.asistencias &gt;= 90 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`</code></pre>
+            `color:${data.asistencias &gt;= 90 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`
+        );
+
+        // Evaluación de Promedio
+        console.log(
+            data.promedio &gt;= 7 ? "%c✅ Promedio OK" : "%c❌ Promedio bajo",
+            `color:${data.promedio &gt;= 7 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`
+        );
+
+        // Evaluación de Trabajos
+        console.log(
+            data.trabajos &gt;= 3 ? "%c✅ Trabajos OK" : "%c❌ Trabajos incompletos",
+            `color:${data.trabajos &gt;= 3 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`
+        );
+
+        console.groupEnd(); // Imprime salida en consola
+    });
+
+    // Resumen tabular en consola
+    console.table(materias); // Imprime salida en consola
+}
+
+/**
+ * Inicialización de la interfaz dinámica.
+ * Crea elementos de entrada para cada materia definida en el objeto global.
+ */
+Object.entries(materias).forEach(([nombre, data]) =&gt; {
+
+    // Se crea un elemento div para representar la fila de cada materia, y se le asigna la clase "fila" para aplicar estilos específicos a esta sección de la interfaz.
+    const fila = document.createElement("div");
+    // Ejecuta esta operación dentro del flujo interactivo (fila.classList.add("fila");).
+    fila.classList.add("fila");
+
+    fila.innerHTML = `
+        &lt;span class="main-span"&gt;📘&lt;span class="nombre"&gt;${nombre}&lt;/span&gt;&lt;/span&gt;
+        &lt;input type="number" step="0.01" min="0" max="100" aria-label="Asistencia de ${nombre} (0 a 100)" placeholder="0–100"&gt;
+        &lt;input type="number" step="0.01" min="0" max="10" aria-label="Promedio de ${nombre} (0 a 10)" placeholder="0–10"&gt;
+        &lt;input type="number" step="1" min="0" max="4" aria-label="Trabajos de ${nombre} (0 a 4)" placeholder="0–4"&gt;
+        &lt;span class="estado"&gt;&lt;/span&gt;
+    `;
+
+    // Prepara inputs con el valor derivado de fila.querySelectorAll("input").
+    const inputs = fila.querySelectorAll("input");
+    // Prepara estado con el valor derivado de fila.querySelector(".estado").
+    const estado = fila.querySelector(".estado");
+
+    /**
+     * Limita la cantidad de decimales de un valor
+     * @param {string|number} valor 
+     * @param {number} maxDecimales 
+     * @returns {number}
+     */
+    function limitarDecimales(valor, maxDecimales = 2) {
+        // Entrega Number(parseFloat(valor || 0).toFixed(maxDec al invocador.
+        return Number(parseFloat(valor || 0).toFixed(maxDecimales));
+    }
+
+    /**
+     * Convierte un valor a entero (suelo)
+     * @param {string|number} valor 
+     * @returns {number}
+     */
+    function soloEnteros(valor) {
+        // Entrega Math.floor(Number(valor || 0)) al invocador.
+        return Math.floor(Number(valor || 0));
+    }
+
+    /**
+     * Lee los inputs, valida datos y actualiza el estado global y la UI
+     */
+    function actualizar() {
+        let asistencias = Math.max(0, Math.min(100, limitarDecimales(inputs[0].value, 2))); // Limita el porcentaje.
+        let promedio = Math.max(0, Math.min(10, limitarDecimales(inputs[1].value, 2))); // Respeta la escala.
+        let trabajos = Math.max(0, Math.min(4, soloEnteros(inputs[2].value))); // Respeta el número de trabajos.
+
+        // Reflejar cambios de validación en la UI
+        inputs[0].value = asistencias;
+        inputs[1].value = promedio;
+        inputs[2].value = trabajos;
+
+        // Actualizar base de datos local
+        data.asistencias = asistencias;
+        data.promedio = promedio;
+        data.trabajos = trabajos;
+
+        // Evaluación de reglas de negocio para aprobación
+        if (asistencias &gt;= 90 &amp;&amp; promedio &gt;= 7 &amp;&amp; trabajos &gt;= 3) {
+            estado.textContent = "✅ Aprobado"; // Actualiza contenido en el DOM
+            estado.className = "estado aprobado";
+            fila.className = "fila aprobado";
+        } else {
+            const motivos = []; // Identifica cada requisito incumplido.
+            if (asistencias &lt; 90) motivos.push("asistencia");
+            if (promedio &lt; 7) motivos.push("promedio");
+            if (trabajos &lt; 3) motivos.push("trabajos");
+            estado.textContent = "❌ Reprobado: " + motivos.join(", "); // Comunica los motivos sin depender del color.
+            estado.className = "estado reprobado";
+            fila.className = "fila reprobado";
+        }
+
+        renderConsola();
+    }
+
+    inputs.forEach(inp =&gt; {
+        // Escucha el evento "input" en inp para actualizar el estado y la vista ante la interacción.
+        inp.addEventListener("input", actualizar);
+    });
+
+    // Sincronización inicial
+    actualizar();
+
+    result.appendChild(fila);
+});</code></pre>
         </details>
     </section>
     </main>

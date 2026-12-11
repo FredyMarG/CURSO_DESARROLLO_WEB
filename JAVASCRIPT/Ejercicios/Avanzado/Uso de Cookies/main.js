@@ -31,21 +31,15 @@ const newFechaUTC = (dias) => {
  * @param {number} dias - Días de duración (0 o negativo la elimina).
  */
 const crearCookie = (name, dias) => {
-    // Calculamos la fecha UTC de caducidad según los días recibidos
-    const expires = newFechaUTC(dias);
-    // Asignamos la cookie con ruta global (path=/) y política SameSite=Lax
-    document.cookie = `${name}; expires=${expires}; path=/; SameSite=Lax`;
-
-    // Guardamos copia espejo en localStorage por si se ejecuta desde archivo local (file://)
+    const separador = name.indexOf("="); // Separa la clave del valor.
+    const clave = name.slice(0, separador);
+    const valor = name.slice(separador + 1);
+    document.cookie = `${clave}=${encodeURIComponent(valor)}; expires=${newFechaUTC(dias)}; path=/; SameSite=Lax`;
     try {
-        // Prepara [clave, valor] con el valor derivado de name.split("=").
-        const [clave, valor] = name.split("=");
-        // Bifurca la lógica cuando se cumple (dias <= 0) localStorage.removeItem(`cookie_d).
-        if (dias <= 0) localStorage.removeItem(`cookie_demo_${clave}`);
-        else localStorage.setItem(`cookie_demo_${clave}`, valor);
-    } catch (_) {
-        // Ignoramos si el navegador restringe localStorage
-    }
+        const respaldo = "cookie_demo_" + clave;
+        if (dias <= 0 || location.protocol !== "file:") localStorage.removeItem(respaldo);
+        else localStorage.setItem(respaldo, JSON.stringify({ valor, vence: Date.now() + dias * 86400000 }));
+    } catch (_) { /* El almacenamiento puede estar bloqueado. */ }
 };
 
 /**
@@ -63,14 +57,16 @@ const obtenerCookie = (cookieName) => {
         // Comprobamos si empieza exactamente con "nombre="
         if (cookie.startsWith(`${cookieName}=`)) {
             // Devolvemos la porción posterior al signo '='
-            return cookie.split("=")[1];
+            return decodeURIComponent(cookie.slice(cookieName.length + 1));
         }
     }
 
     // Respaldo para entornos file:// donde algunos navegadores no persisten document.cookie
     try {
         // Lee el estado guardado previamente en localStorage si existe una sesión anterior.
-        return localStorage.getItem(`cookie_demo_${cookieName}`);
+        if (location.protocol !== "file:") return null;
+        const respaldo = JSON.parse(localStorage.getItem(`cookie_demo_${cookieName}`) || "null");
+        return respaldo && respaldo.vence > Date.now() ? respaldo.valor : null;
     } catch (_) {
         // Entrega null al invocador.
         return null;
@@ -170,9 +166,7 @@ btnReopenModal.addEventListener("click", () => {
 
 // Elimina la cookie asignando expiración en el pasado/0 y vuelve a abrir el modal
 btnClearCookie.addEventListener("click", () => {
-    document.cookie = "acceptedCookies=; max-age=0; path=/; SameSite=Lax";
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Uso de Cookies.
-    try { localStorage.removeItem("cookie_demo_acceptedCookies"); } catch (_) {}
+    for (const clave of ["acceptedCookies", "cookieAnalytics", "cookiePrefs"]) crearCookie(clave + "=", -1);
     actualizarEstadoUI();
     abrirModal();
 });
@@ -181,6 +175,6 @@ btnClearCookie.addEventListener("click", () => {
 actualizarEstadoUI();
 
 // Si el usuario aún no ha aceptado las cookies, mostramos el modal automáticamente tras 200 ms
-if (obtenerCookie("acceptedCookies") !== "si") {
+if (!["si", "no"].includes(obtenerCookie("acceptedCookies"))) {
     setTimeout(abrirModal, 200);
 }
