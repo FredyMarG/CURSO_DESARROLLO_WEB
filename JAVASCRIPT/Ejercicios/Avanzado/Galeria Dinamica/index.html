@@ -223,7 +223,11 @@ if (typeof document !== "undefined") {
     const pendientes = new Set(); // Reserva archivos mientras FileReader trabaja.
     let generacion = 0; // Invalida lecturas antiguas al limpiar la galería.
     const aviso = document.getElementById("avisoGaleria"); // Estado accesible para errores y duplicados.
-    const avisar = texto =&gt; { if (aviso) aviso.textContent = texto; };
+    const avisar = texto =&gt; { // Muestra el resultado con estilos compartidos.
+        if (!aviso) return; // Evita operar si el panel no existe.
+        aviso.textContent = texto; // Conserva los nombres como texto seguro.
+        aviso.className = "academy-feedback-result " + (texto === "Galería limpia." ? "academy-feedback-success" : texto.startsWith("No se pudo") ? "academy-feedback-error" : "academy-feedback-warning"); // Distingue limpieza, error y advertencia.
+    };
     const claveArchivo = file =&gt; JSON.stringify([file.name, file.size, file.type, file.lastModified]); // Identidad por metadatos; no es un hash de contenido.
 
 
@@ -297,7 +301,7 @@ if (typeof document !== "undefined") {
         // Creamos un contenedor semántico &lt;figure&gt; para la tarjeta de la foto
         const tarjeta = document.createElement("figure");
         // Asignamos la clase CSS principal de la tarjeta para aplicar el Grid y bordes
-        tarjeta.className = "tarjeta-foto";
+        tarjeta.className = "tarjeta-foto academy-feedback-added"; // Resalta la imagen recién incorporada con el componente global.
         // Asignamos un atributo de datos con el identificador único de la foto
         tarjeta.dataset.id = fotoObjeto.id;
 
