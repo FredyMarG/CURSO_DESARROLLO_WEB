@@ -24,12 +24,26 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 21 · INTERMEDIO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Delegacion de Eventos y Closest · <strong>Prerrequisitos:</strong> 19. Eventos</p>
+            <h1>21. Delegación de eventos y closest()</h1>
+            <p class="academy-practice-description"><strong>Competencias:</strong> propagación, delegación y creación segura de nodos. <strong>Prerrequisitos:</strong> 18. DOM y 19. Eventos.</p>
         </header>
-    <!-- Contenedor principal del ejercicio -->
-    <div class="enunciado">
-        <h1 class="title">21. 🎯 Delegación de Eventos y closest()</h1>
-        <p>En lugar de registrar un listener por cada botón, el contenedor padre <code>#taskBoard</code> escucha todos los clics usando <code>e.target.closest('[data-action]')</code>, incluso en elementos agregados dinámicamente.</p>
+    <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <article class="academy-card-panel">
+            <h2>Enunciado</h2>
+            <p>Un equipo necesita un tablero de tareas que permita añadir, completar y eliminar registros dinámicos sin registrar un nuevo listener por cada botón. Construye la solución utilizando delegación de eventos.</p>
+            <ol type="A">
+                <li>Crear tareas con un identificador único y texto seguro.</li>
+                <li>Delegar las acciones de completar y eliminar en el contenedor padre mediante <code>closest()</code> y <code>dataset</code>.</li>
+                <li>Mostrar el resultado de cada acción y permitir desmarcar una tarea completada.</li>
+            </ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Una tarea nueva funciona sin añadir listeners a sus botones.</li><li>Completar dos veces devuelve la tarea a pendiente.</li><li>Eliminar retira únicamente la fila seleccionada.</li><li>La entrada <code>&lt;b&gt;Prueba&lt;/b&gt;</code> aparece como texto literal.</li></ul>
+            <p><strong>Resultado esperado:</strong> al agregar «Estudiar DOM», aparece una fila nueva que se puede completar, desmarcar y eliminar.</p>
+            <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+        </article>
+        <article class="academy-card-panel">
+        <h2>Práctica interactiva</h2>
+        <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
         <!-- Barra para añadir nuevas tareas dinámicas al tablero -->
         <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
             <label class="academy-sr-only" for="newTaskInput">Nueva tarea dinámica</label>
@@ -42,7 +56,8 @@
         <div class="academy-practice-output academy-output-compact academy-font-monospace" id="eventLog" role="status" aria-live="polite">
             Haz clic en Completar o Eliminar sobre cualquier fila: solo existe 1 listener activo en <code>#taskBoard</code>.
         </div>
-    </div>
+        </article>
+    </section>
 
     <script>
         /* Demostración de delegación de eventos con e.target.closest() */
@@ -65,7 +80,8 @@
                 const toggleBtn = document.createElement('button');
                 toggleBtn.type = 'button';
                 toggleBtn.dataset.action = 'toggle';
-                toggleBtn.setAttribute('aria-label', 'Completar tarea');
+                toggleBtn.setAttribute('aria-label', 'Completar o desmarcar tarea');
+                toggleBtn.setAttribute('aria-pressed', 'false'); // Expone el estado inicial a tecnologías de asistencia.
                 toggleBtn.textContent = '✓';
                 const deleteBtn = document.createElement('button');
                 deleteBtn.type = 'button';
@@ -85,7 +101,8 @@
                 const action = btn.dataset.action; // Lee la acción solicitada (toggle o delete)
 
                 if (action === 'toggle') { // Marca o desmarca la tarea como completada
-                    const done = row.classList.toggle('is-done');
+                    const done = row.classList.toggle('is-done'); // Alterna el estado visual.
+                    btn.setAttribute('aria-pressed', String(done)); // Sincroniza el estado accesible.
                     log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
                 } else if (action === 'delete') { // Elimina la fila directamente del DOM
                     const id = row.dataset.id;
@@ -106,7 +123,7 @@
         })();
     </script>
 
-    <section class="ask academy-hints-panel" aria-label="Ayudas progresivas de 21. Delegacion de Eventos y Closest">
+    <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 21. Delegacion de Eventos y Closest">
         <h2>Ayudas progresivas (21. Delegacion de Eventos y Closest)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
@@ -122,7 +139,7 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Añade un nuevo ítem dinámicamente y comprueba que sus botones funcionan sin registrar listeners adicionales; la lógica está en el <code>&lt;script&gt;</code> de este archivo HTML.</p>
+            <p>El padre recibe el evento propagado, localiza el botón con <code>closest()</code> y recupera la fila con <code>closest("li")</code>. La clase <code>is-done</code> representa el estado y <code>aria-pressed</code> lo comunica al lector de pantalla. Se utiliza <code>textContent</code> porque las entradas son texto, no HTML. Prueba agregar una tarea, alternarla dos veces, eliminarla y escribir etiquetas como texto. El código completo está en el script de este archivo.</p>
         </details>
     </section>
     </main>
