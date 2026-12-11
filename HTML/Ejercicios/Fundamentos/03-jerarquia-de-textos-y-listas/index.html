@@ -26,6 +26,7 @@
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Un <code>&lt;h1&gt;</code> y al menos un <code>&lt;h2&gt;</code> sin saltar niveles.</li>
                     <li>Una fecha con <code>&lt;time datetime="..."&gt;</code> y una abreviatura con <code>&lt;abbr title="..."&gt;</code>.</li>
@@ -34,9 +35,10 @@
                 </ul>
                 <p><strong>Errores frecuentes:</strong> usar <code>&lt;br&gt;&lt;br&gt;</code> para separar secciones o poner sublistas fuera de un <code>&lt;li&gt;</code>.</p>
                 <p><strong>Variante adicional:</strong> incluye un bloque <code>&lt;blockquote&gt;</code> con una cita sobre estándares abiertos.</p>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;time datetime="..."&gt;</code>, <code>&lt;abbr title="..."&gt;</code>, <code>&lt;ol&gt;</code> con <code>&lt;li&gt;</code> y lista de definiciones (<code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>).</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Mantiene una jerarquía continua de encabezados (<code>&lt;h1&gt;</code> seguido de <code>&lt;h2&gt;</code>) sin saltar niveles.</li><li>Usa listas ordenadas y de definiciones junto con fechas legibles por máquina (<code>datetime</code>) y abreviaturas explicadas (<code>title</code>).</li></ul>
+                <p><strong>Resultado esperado:</strong> el documento estructura correctamente títulos, pasos ordenados, glosario de términos y metadatos semánticos.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 

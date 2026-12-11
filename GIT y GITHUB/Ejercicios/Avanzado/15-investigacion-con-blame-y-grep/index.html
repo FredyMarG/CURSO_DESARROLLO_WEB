@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Localizar una línea y leer su contexto.</p>
         <p>Quieres averiguar en qué archivos rastreados aparece TIMEOUT y luego revisar las líneas 10 a 12 de app.js.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Localiza con número de línea en qué archivos rastreados aparece la cadena <code>TIMEOUT</code>.</li><li>Inspecciona el autor y último commit que modificó específicamente las líneas 10 a 12 de <code>app.js</code>.</li><li>Interpreta qué demuestra <code>git blame</code> y qué evidencia adicional se requiere para confirmar un defecto.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git grep -n TIMEOUT</code>, <code>git blame -L 10,12 -- app.js</code> y <code>git show &lt;hash&gt;</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Combina búsqueda textual en el árbol rastreado con inspección de rango específico de líneas.</li><li>Distingue localizar la revisión que tocó una línea de demostrar la causa raíz con una prueba reproducible.</li></ul>
+        <p><strong>Resultado esperado:</strong> los comandos devuelven las coincidencias con línea y la revisión asociada al rango 10–12.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

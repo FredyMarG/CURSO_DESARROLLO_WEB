@@ -35,9 +35,12 @@
         <p><strong>Avanzado. Estudia antes:</strong> 10.</p>
         <p><strong>Criterio de aprobación:</strong> Conserva el cambio que se aplica y clasifica las revisiones según la evidencia.</p>
         <p class="sub">Rescata un commit específico de otra rama con <code>git cherry-pick</code> y encuentra el commit exacto que rompió producción usando búsqueda binaria con <code>git bisect</code>.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Aplica selectivamente el commit específico de la rama de pagos sobre <code>main</code> sin traer el resto de la rama.</li><li>Ejecuta una búsqueda binaria indicando el commit bueno y el commit malo para aislar el cambio que introdujo el fallo.</li><li>Finaliza la sesión regresando el puntero a su estado normal.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git cherry-pick &lt;hash&gt;</code>, <code>git bisect start</code>, <code>git bisect bad</code>, <code>git bisect good &lt;hash&gt;</code> y <code>git bisect reset</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Transfiere un único commit puntual mediante <code>cherry-pick</code> sin fusionar ramas completas.</li><li>Aísla el primer commit defectuoso con búsqueda binaria y cierra la sesión con <code>git bisect reset</code>.</li></ul>
+        <p><strong>Resultado esperado:</strong> el commit rescatado se aplica en <code>main</code> y <code>git bisect</code> señala el commit exacto de la regresión.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
 

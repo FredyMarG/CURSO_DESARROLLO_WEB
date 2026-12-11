@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Responder a una exposición ficticia.</p>
         <p>Una credencial de prueba ya quedó confirmada y publicada. Existe una copia del historial en manos de un colaborador.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Determina cuál es la primera acción obligatoria ante la exposición real de una credencial (rotar/revocar antes de limpiar historial).</li><li>Identifica los comandos para auditar si un archivo sensible (<code>.env</code>) quedó en el historial.</li><li>Delimita qué resuelve <code>.gitignore</code> frente a secretos que ya fueron confirmados anteriormente.</li></ul>
+        <p><strong>Qué debes emplear:</strong> Rotación inmediata del secreto, <code>git log -p -- .env</code>, <code>.gitignore</code> y saneamiento de historial en coordinación con el equipo.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Prioriza revocar y rotar la credencial expuesta antes de reescribir commits.</li><li>Comprueba que <code>.gitignore</code> no borra secretos ya presentes en el historial de Git.</li></ul>
+        <p><strong>Resultado esperado:</strong> el protocolo de respuesta sigue el orden seguro de contención, auditoría y prevención.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

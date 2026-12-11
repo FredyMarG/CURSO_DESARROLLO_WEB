@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Predecir la topología de la integración.</p>
         <p>main=A y feature=A→B→C. Integra el mismo cambio en tres ramas de práctica independientes.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Compara el efecto sobre la punta y los commits padres al integrar con <code>--ff-only</code>, <code>--no-ff</code> y <code>--squash</code>.</li><li>Determina en cada estrategia si se crea un commit de mezcla con dos padres o un commit único.</li><li>Elige la estrategia adecuada según si se busca linealidad, trazabilidad de rama o compresión.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git merge --ff-only</code>, <code>git merge --no-ff</code>, <code>git merge --squash</code> y <code>git show -s --format=%P HEAD</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Predice con exactitud el número de padres de <code>HEAD</code> tras cada tipo de integración.</li><li>Justifica cuándo conservar la trazabilidad de la rama frente a compactar cambios.</li></ul>
+        <p><strong>Resultado esperado:</strong> cada estrategia queda asociada a su grafo resultante y conteo de padres.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

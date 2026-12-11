@@ -23,14 +23,16 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Un <code>&lt;form method="post"&gt;</code> con una ruta de destino en <code>action</code>. Usa datos ficticios. El servidor estático puede mostrar un error al enviar porque la actividad no incluye un receptor POST.</li>
                     <li>Campo de texto con <code>required</code>, <code>minlength</code> y <code>pattern</code>.</li>
                     <li>Campo numérico con <code>min</code>, <code>max</code> y <code>step</code>.</li>
                 </ul>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;form method="post"&gt;</code>, <code>required</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>type="email"</code> y <code>type="number"</code> en controles habilitados.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Configura el envío mediante <code>method="post"</code> con campos habilitados y restricciones nativas declarativas.</li><li>Define un patrón válido (<code>pattern</code>) y un rango numérico coherente (<code>min</code> y <code>max</code>).</li></ul>
+                <p><strong>Resultado esperado:</strong> el navegador valida formato, obligatoriedad e intervalos antes del envío sin depender de JavaScript.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-10"

@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Distinguir errores del pipeline.</p>
         <p>Un PR externo dispara CI. Checkout termina bien y el validador de sintaxis devuelve salida 1 con una ruta y número de línea.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Identifica qué sección del log de ejecución en GitHub Actions debes revisar primero ante un fallo de CI.</li><li>Localiza el archivo de flujo de trabajo en el repositorio y elige el comando local equivalente para reproducir la validación.</li><li>Selecciona el permiso mínimo necesario (principio de mínimo privilegio) para un checkout de solo lectura.</li></ul>
+        <p><strong>Qué debes emplear:</strong> Inspección de logs del paso fallido en GitHub Actions, <code>git show HEAD:.github/workflows/checks.yml</code> y configuración mínima de <code>permissions: contents: read</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Diagnostica fallos de CI leyendo primero la salida del paso concreto que falló.</li><li>Aplica el principio de mínimo privilegio en los permisos del workflow.</li></ul>
+        <p><strong>Resultado esperado:</strong> el diagnóstico identifica el paso fallido, el comando local equivalente y el permiso mínimo seguro.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

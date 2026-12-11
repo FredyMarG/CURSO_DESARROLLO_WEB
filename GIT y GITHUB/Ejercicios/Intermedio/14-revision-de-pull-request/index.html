@@ -32,9 +32,12 @@
         <h2>Enunciado</h2>
         <p><strong>Nivel:</strong> Intermedio. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Producir una revisión accionable y verificar que la corrección corresponde a la revisión actual.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Revisa el alcance real de los cambios propuestos en la rama del Pull Request respecto a la rama base.</li><li>Identifica qué comentarios son accionables y verifica que las correcciones posteriores correspondan a la revisión actual.</li><li>Comprueba evidencias de pruebas y ausencia de archivos sensibles antes de aprobar.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git diff origin/main...origin/docs/manual</code>, lista de verificación de PR y comprobación de SHA/revisión evaluada.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Inspecciona únicamente el diff introducido por la rama mediante tres puntos (<code>...</code>).</li><li>Emite observaciones concretas, verificables y vinculadas al estado actual del PR.</li></ul>
+        <p><strong>Resultado esperado:</strong> la revisión distingue hallazgos bloqueantes, sugerencias y evidencias verificadas.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->

@@ -36,6 +36,13 @@
         <p><strong>Intermedio. Estudia antes:</strong> 07–08.</p>
         <p><strong>Criterio de aprobación:</strong> Verifica por separado el orden de los cambios y el borrador del PR.</p>
         <p class="git-lead-muted">Aplica <code>squash</code> para compactar commits ruidosos antes de abrir un Pull Request profesional.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Organiza el plan de <code>git rebase -i main</code> conservando el commit base con <code>pick</code>, compactando los ajustes con <code>squash</code> y descartando el registro temporal con <code>drop</code>.</li><li>Redacta la palabra clave de cierre de issue en el Pull Request (<code>Closes #35</code>).</li><li>Confirma todas las verificaciones de seguridad y actualización de rama antes de validar el PR.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git rebase -i main</code> (<code>pick</code>, <code>squash</code>, <code>drop</code>) y la referencia de cierre automático en GitHub (<code>Closes #35</code>).</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Compacta el historial privado en un único commit limpio sin archivos temporales ni secretos.</li><li>Vincula el cierre del issue y valida que la rama esté actualizada con <code>main</code>.</li></ul>
+        <p><strong>Resultado esperado:</strong> el rebase interactivo consolida los cambios válidos y el Pull Request supera las comprobaciones previas.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
 
         <div class="grid">
@@ -51,10 +58,7 @@
                 <pre id="rebase-graph" role="group" aria-label="Historial simulado" class="git-pre-plain">base → main: cambios publicados
 base → a101 → b202 → c303 → d404 (rama privada)</pre>
                 <div class="fb" id="rbFb" role="status"></div>
-            <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
-        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+            
         </section>
 
             <section class="card">

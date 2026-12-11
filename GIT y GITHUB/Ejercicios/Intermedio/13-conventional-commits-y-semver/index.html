@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Calcular una versión según el contrato.</p>
         <p>Versión estable actual 2.4.7. Cada escenario empieza desde esa misma versión.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Clasifica cada cambio de código según su tipo en Conventional Commits (<code>fix</code>, <code>feat</code> o cambio incompatible).</li><li>Determina qué componente de la versión SemVer (PATCH, MINOR o MAJOR) debe incrementarse.</li><li>Identifica la sintaxis explícita para marcar un cambio que rompe compatibilidad (<code>BREAKING CHANGE</code> / <code>!</code>).</li></ul>
+        <p><strong>Qué debes emplear:</strong> Conventional Commits (<code>fix:</code>, <code>feat:</code>, <code>!:</code>, <code>BREAKING CHANGE:</code>), Semantic Versioning (<code>MAJOR.MINOR.PATCH</code>) y <code>git tag -a</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Asocia correctamente correcciones compatibles, nuevas capacidades y cambios incompatibles con SemVer.</li><li>Incluye la marca explícita de ruptura cuando se elimina una interfaz pública.</li></ul>
+        <p><strong>Resultado esperado:</strong> cada escenario queda clasificado con su prefijo de commit y salto de versión SemVer exacto.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

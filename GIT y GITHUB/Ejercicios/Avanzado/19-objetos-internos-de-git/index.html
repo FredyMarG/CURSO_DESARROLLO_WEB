@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Vincular objetos y nombres.</p>
         <p>HEAD es simbólica. main apunta a C; C guarda tree=T. T lista a.txt y b.txt con el identificador B.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Identifica los tres tipos principales de objetos internos en la base de objetos de Git: commit (<code>C</code>), árbol (<code>T</code>) y blob (<code>B</code>).</li><li>Relaciona cada objeto con la información que almacena (metadatos/padres, estructura de directorio o contenido de archivo).</li><li>Elige los comandos de bajo nivel adecuados para inspeccionar el contenido del blob y los registros del índice.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git cat-file -t</code>, <code>git cat-file -p</code> y <code>git ls-files --stage</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Distingue con precisión la función de commit, tree y blob en el modelo de objetos de Git.</li><li>Utiliza comandos de inspección interna para consultar tipo y contenido real de un objeto.</li></ul>
+        <p><strong>Resultado esperado:</strong> los objetos <code>C</code>, <code>T</code> y <code>B</code> y el comando de lectura del blob quedan correctamente identificados.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

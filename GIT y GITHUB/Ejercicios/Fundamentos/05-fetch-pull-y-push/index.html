@@ -39,9 +39,12 @@
         <p><strong>Competencia</strong> Distinguir referencias locales y remotas.</p>
         <p>main apunta a A. El remoto real apunta a B, hijo de A. origin/main aún señala A.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Descarga las referencias remotas sin alterar tu rama de trabajo actual.</li><li>Integra los cambios remotos mediante avance rápido (sin crear commit de mezcla).</li><li>Publica posteriormente un commit local nuevo hacia el remoto configurado.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git fetch origin</code>, <code>git pull --ff-only</code> (o <code>git merge --ff-only origin/main</code>), <code>git push</code> y <code>git branch -vv</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Distingue descargar referencias (<code>fetch</code>) de integrarlas en la rama local (<code>pull</code>).</li><li>Evita commits de mezcla innecesarios usando <code>--ff-only</code> cuando el historial es lineal.</li></ul>
+        <p><strong>Resultado esperado:</strong> <code>origin/main</code>, <code>main</code> y el remoto quedan sincronizados en el orden correcto.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

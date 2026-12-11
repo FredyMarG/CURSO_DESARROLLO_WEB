@@ -23,15 +23,17 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Un bloque <code>&lt;figure&gt;</code> con <code>&lt;img src="..." alt="..." width="..." height="..."&gt;</code> y <code>&lt;figcaption&gt;</code>.</li>
                     <li>Usa enteros positivos sin unidades. Para el diagrama local declara 640 × 360 y comprueba en la vista previa que cargue.</li>
                     <li>Una segunda imagen decorativa con <code>alt=""</code>.</li>
                 </ul>
                 <p><strong>Variante adicional:</strong> agrega una segunda figura comparando SVG frente a mapa de bits.</p>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code> e <code>&lt;img&gt;</code> con <code>src</code>, <code>alt</code> descriptivo y dimensiones enteras (<code>width</code>, <code>height</code>), más una imagen decorativa con <code>alt=""</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Asocia cada imagen informativa a su pie mediante <code>&lt;figure&gt;</code> y <code>&lt;figcaption&gt;</code>, especificando dimensiones intrínsecas.</li><li>Marca la imagen puramente decorativa con <code>alt=""</code> para evitar ruido en lectores de pantalla.</li></ul>
+                <p><strong>Resultado esperado:</strong> la galería muestra correctamente las imágenes con sus pies y atributos de accesibilidad diferenciados.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-06"

@@ -23,14 +23,16 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li><code>&lt;table&gt;</code> con <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> y <code>&lt;tfoot&gt;</code>.</li>
                     <li>Encabezados de columna <code>scope="col"</code> y de fila <code>scope="row"</code>.</li>
                     <li>Una celda resumen en <code>&lt;tfoot&gt;</code> usando <code>colspan="2"</code>.</li>
                 </ul>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;th scope="col"&gt;</code>, <code>&lt;th scope="row"&gt;</code> y <code>colspan="2"</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Estructura la tabla por secciones semánticas (<code>thead</code>, <code>tbody</code>, <code>tfoot</code>) e incluye un <code>&lt;caption&gt;</code> descriptivo.</li><li>Vincula encabezados de columna y fila mediante el atributo <code>scope</code> y agrupa el resumen con <code>colspan="2"</code>.</li></ul>
+                <p><strong>Resultado esperado:</strong> la tabla comunica claramente encabezados, datos y totales tanto visualmente como en tecnologías de asistencia.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-08"

@@ -26,9 +26,12 @@
         <p>Abre Git Bash y prepara una carpeta nueva según el <a href="../../../Laboratorios/index.html#preparacion">centro de laboratorios</a>. Usa identidad local ficticia. Ejecuta cada orden por separado y detente si falla. No trabajes sobre el repositorio del curso.</p>
         <p><strong>Escenario:</strong> Confirma legacy.log con texto ficticio. Crea .gitignore con *.log y añade nuevo.log. Comprueba el seguimiento de legacy.log, retíralo del índice sin borrar su copia, prepara .gitignore y confirma. Demuestra que el historial anterior conserva el archivo.</p>
         <p>Predice los resultados antes de ejecutar los comandos. La práctica se evalúa con evidencias de Git real, no por visitar la página.</p>
-    <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+    <h3>Qué debes hacer</h3>
+        <ul><li>Comprueba qué archivos ya estaban rastreados en el índice frente a nuevas reglas en <code>.gitignore</code>.</li><li>Retira <code>legacy.log</code> del seguimiento de Git conservándolo en tu disco local.</li><li>Verifica que <code>nuevo.log</code> sí quede ignorado automáticamente.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git ls-files -- legacy.log</code>, <code>git check-ignore -v -- nuevo.log</code> y <code>git rm --cached -- legacy.log</code>.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Elimina el rastreo en Git usando <code>--cached</code> sin borrar el archivo del sistema de archivos.</li><li>Confirma la regla de exclusión con <code>git check-ignore -v</code>.</li></ul>
+        <p><strong>Resultado esperado:</strong> <code>legacy.log</code> pasa a ignorado tras salir del índice mientras permanece en disco.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     <section aria-labelledby="reto-autonomo">

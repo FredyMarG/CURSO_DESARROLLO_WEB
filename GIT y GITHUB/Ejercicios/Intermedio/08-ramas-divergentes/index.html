@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Interpretar ahead y behind.</p>
         <p>git rev-list --left-right --count HEAD...origin/main devuelve 2 y 1 después de fetch.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Cuenta los commits exclusivos de tu rama local y los exclusivos de <code>origin/main</code> sin mezclarlos aún.</li><li>Identifica qué estrategia de integración conserva ambos linajes intactos sin reescribir historia publicada.</li><li>Verifica las diferencias respecto a la base común.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git rev-list --left-right --count HEAD...origin/main</code> y <code>git merge</code> (conservando ambos linajes).</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Cuantifica correctamente commits por delante y por detrás frente al remoto.</li><li>Selecciona la integración que preserva la historia compartida sin reescrituras riesgosas.</li></ul>
+        <p><strong>Resultado esperado:</strong> el análisis refleja ambos linajes y la estrategia segura para integrarlos.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

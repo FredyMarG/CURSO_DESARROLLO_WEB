@@ -33,9 +33,12 @@
         <h2>Enunciado</h2>
         <p><strong>Nivel:</strong> Fundamentos. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Aprender a separar modificaciones independientes de un mismo archivo antes de confirmar.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Inspecciona los bloques (hunks) modificados dentro de un mismo archivo antes de confirmar.</li><li>Selecciona interactivamente solo el bloque correspondiente al cambio deseado y deja el resto en el árbol de trabajo.</li><li>Comprueba por separado lo preparado y lo pendiente antes de crear el commit.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git add -p -- &lt;archivo&gt;</code> (respuestas interactivas <code>y</code>, <code>n</code>, <code>s</code>, <code>?</code>), <code>git diff --staged</code> y <code>git diff</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Separa dos cambios independientes del mismo archivo en el área de preparación.</li><li>Verifica con <code>git diff --staged</code> que el commit contendrá solo el fragmento elegido.</li></ul>
+        <p><strong>Resultado esperado:</strong> el índice contiene únicamente el fragmento aprobado mientras el segundo cambio permanece en el directorio de trabajo.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->

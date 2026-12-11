@@ -26,15 +26,17 @@
         <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Sustituye las cajas genéricas por <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code>.</li>
                     <li>Incluye <code>&lt;address&gt;</code> para la información de contacto en el pie.</li>
                     <li>Conserva un único <code>&lt;main&gt;</code> visible.</li>
                 </ul>
                 <p><strong>Variante adicional:</strong> divide el <code>&lt;article&gt;</code> en dos <code>&lt;section&gt;</code> con sus propios <code>&lt;h3&gt;</code>.</p>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code> con <code>&lt;address&gt;</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Distribuye las regiones principales (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) sin sustituirlas por contenedores genéricos <code>&lt;div&gt;</code>.</li><li>Separa el contenido principal (<code>&lt;article&gt;</code>) del contenido complementario (<code>&lt;aside&gt;</code>) e incluye datos de contacto en <code>&lt;address&gt;</code>.</li></ul>
+                <p><strong>Resultado esperado:</strong> los lectores de pantalla y el corrector identifican todas las regiones semánticas de la página sin ambigüedades.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 

@@ -23,13 +23,15 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li><code>&lt;video controls preload="metadata"&gt;</code> con al menos un <code>&lt;source&gt;</code> y un <code>&lt;track kind="subtitles" srclang="es"&gt;</code>.</li>
                     <li>Un <code>&lt;iframe&gt;</code> con atributos <code>title="..."</code> y <code>sandbox</code>.</li>
                 </ul>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;video controls&gt;</code>, <code>&lt;source&gt;</code> local, <code>&lt;track kind="subtitles" srclang="es" default&gt;</code> y un <code>&lt;iframe&gt;</code> local con <code>title</code> y <code>sandbox=""</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Configura el reproductor de vídeo con controles nativos, fuente local y pista de subtítulos WebVTT en español.</li><li>Aísla el contenido embebido en un <code>&lt;iframe&gt;</code> con título accesible y atributo <code>sandbox</code> restrictivo.</li></ul>
+                <p><strong>Resultado esperado:</strong> el reproductor y el marco embebido cumplen las comprobaciones de accesibilidad, idioma y aislamiento.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-07"

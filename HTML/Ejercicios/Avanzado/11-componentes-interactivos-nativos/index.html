@@ -22,13 +22,15 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Un bloque <code>&lt;details&gt;</code> con <code>&lt;summary&gt;</code>.</li>
                     <li>Un <code>&lt;button type="button" popovertarget="ayuda"&gt;</code> y un <code>&lt;div id="ayuda" popover&gt;</code>.</li>
                 </ul>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;dialog id="ayuda"&gt;</code> y <code>&lt;button&gt;</code> con atributo <code>command="show-modal"</code> / <code>commandfor="ayuda"</code> (o activación declarativa nativa).</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Crea un acordeón desplegable nativo mediante <code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code> sin scripts.</li><li>Vincula el botón accesible con el cuadro de diálogo de ayuda mediante atributos declarativos válidos.</li></ul>
+                <p><strong>Resultado esperado:</strong> los componentes nativos permiten desplegar información y abrir el panel de ayuda de forma accesible por teclado.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-11"

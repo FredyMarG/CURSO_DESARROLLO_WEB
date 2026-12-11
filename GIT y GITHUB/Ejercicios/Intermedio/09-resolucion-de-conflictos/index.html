@@ -37,9 +37,12 @@
         <p><strong>Intermedio. Estudia antes:</strong> 05.</p>
         <p><strong>Criterio de aprobación:</strong> Resuelve los conflictos y prepara el contenido o la eliminación correspondiente.</p>
         <p class="git-lead-muted">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Inspecciona los bloques en conflicto delimitados por los marcadores de Git.</li><li>Edita el contenido para conservar la solución correcta y elimina todos los marcadores de conflicto (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>).</li><li>Marca los archivos resueltos en el índice para habilitar la finalización del merge.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git status</code>, <code>git ls-files -u</code>, edición manual sin marcadores residuales, <code>git add -- &lt;ruta&gt;</code> y <code>git rm -- &lt;ruta&gt;</code> (si aplica).</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Elimina todos los marcadores de conflicto antes de dar por resuelto el archivo.</li><li>Registra la resolución en el área de preparación con <code>git add</code>.</li></ul>
+        <p><strong>Resultado esperado:</strong> no quedan entradas sin resolver en <code>git ls-files -u</code> ni marcadores en el archivo final.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
 

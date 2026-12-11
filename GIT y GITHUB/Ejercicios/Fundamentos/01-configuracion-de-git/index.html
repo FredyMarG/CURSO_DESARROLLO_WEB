@@ -48,9 +48,12 @@
         <p><strong>Pasos sugeridos:</strong> 1) Analiza la prioridad entre <code>--local</code>, <code>--global</code> y <code>--system</code>. 2) Responde cada decisión del simulador. 3) Contrasta en una carpeta temporal real con <code>git config --show-scope --show-origin --list</code> en Git Bash.</p>
         <p>El listado puede mostrar valores de varios ámbitos. Para comprobar el valor efectivo y su procedencia en la práctica real, consulta la clave concreta con <code>git config --show-scope --show-origin --get user.name</code>.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Identifica qué valor efectivo toma <code>user.name</code> en <code>repo-a</code> frente a la configuración global.</li><li>Determina los comandos exactos para inspeccionar origen, alcance, ruta en <code>PATH</code> y ajustes temporales.</li><li>Diferencia el historial local en Git del alojamiento remoto en GitHub y verifica prácticas seguras con llaves SSH.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git config --show-scope --show-origin --get user.name</code>, <code>git -c user.name=...</code>, <code>git config --global init.defaultBranch main</code>, <code>command -v git</code> y revisión de <code>~/.ssh</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Distingue la prioridad entre <code>--local</code>, <code>--global</code> y <code>--system</code>.</li><li>Aplica ajustes puntuales con <code>-c</code> sin alterar archivos de configuración persistentes.</li></ul>
+        <p><strong>Resultado esperado:</strong> el simulador valida el valor efectivo, su ámbito de origen y los comandos de diagnóstico en Git Bash.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

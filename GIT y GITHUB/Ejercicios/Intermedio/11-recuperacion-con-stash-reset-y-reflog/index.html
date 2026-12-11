@@ -36,9 +36,12 @@
         <p><strong>Intermedio. Estudia antes:</strong> 06.</p>
         <p><strong>Criterio de aprobación:</strong> Verifica el resultado de cada intento de recuperación sin borrar trabajo ajeno al caso.</p>
         <p class="git-lead-muted">Elige el comando exacto para resolver cada situación sin perder código ni romper el historial compartido.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Analiza cada incidente (trabajo sin confirmar antes de cambiar de rama, deshacer un commit público o rescatar un commit perdido).</li><li>Selecciona el comando exacto entre <code>stash</code>, <code>restore</code>, <code>reset</code>, <code>revert</code> y <code>reflog</code> según si la historia es local o compartida.</li><li>Verifica que no se pierda trabajo útil ni se reescriba historia publicada.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git stash</code>, <code>git restore</code>, <code>git reset</code> (solo local), <code>git revert</code> (historia compartida) y <code>git reflog</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Distingue cuándo usar <code>revert</code> frente a <code>reset</code> según si el commit ya fue publicado.</li><li>Utiliza <code>git reflog</code> para localizar referencias perdidas tras movimientos de <code>HEAD</code>.</li></ul>
+        <p><strong>Resultado esperado:</strong> cada incidente se resuelve con la herramienta exacta sin pérdida de código ni ruptura de historial.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
 

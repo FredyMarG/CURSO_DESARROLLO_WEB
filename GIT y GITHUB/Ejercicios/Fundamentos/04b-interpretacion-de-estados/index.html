@@ -26,9 +26,12 @@
         <p>Abre Git Bash y prepara una carpeta nueva según el <a href="../../../Laboratorios/index.html#preparacion">centro de laboratorios</a>. Usa identidad local ficticia. Ejecuta cada orden por separado y detente si falla. No trabajes sobre el repositorio del curso.</p>
         <p><strong>Escenario:</strong> En un repositorio nuevo, crea base.txt y eliminado.txt; confirma ambos. Prepara una edición de base.txt y vuelve a editarla. Elimina eliminado.txt del disco, crea nuevo.txt, prepáralo y edítalo nuevamente. Crea borrador.log y una regla *.log. Predice todos los estados antes de consultar Git.</p>
         <p>Predice los resultados antes de ejecutar los comandos. La práctica se evalúa con evidencias de Git real, no por visitar la página.</p>
-    <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+    <h3>Qué debes hacer</h3>
+        <ul><li>Ejecuta en orden las acciones sobre <code>base.txt</code>, <code>eliminado.txt</code> y un archivo ignorado.</li><li>Lee e interpreta los códigos de dos columnas de <code>git status --short --ignored</code>.</li><li>Contrasta las diferencias entre el directorio de trabajo y el índice.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git status --short --ignored</code>, <code>git diff</code> y <code>git diff --staged</code>.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Traduce correctamente las columnas de estado (índice y árbol de trabajo) para archivos modificados, borrados e ignorados.</li><li>Distingue qué cambios están preparados frente a los que siguen solo en disco.</li></ul>
+        <p><strong>Resultado esperado:</strong> cada archivo queda clasificado según su columna real en <code>git status --short</code>.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     <section aria-labelledby="reto-autonomo">

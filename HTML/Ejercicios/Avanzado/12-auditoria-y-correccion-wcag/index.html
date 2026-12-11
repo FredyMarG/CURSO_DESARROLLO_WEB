@@ -22,14 +22,16 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Reemplaza el falso botón <code>div</code> por un <code>&lt;button type="button" aria-label="..."&gt;</code> real.</li>
                     <li>Asocia un <code>&lt;label for="buscar"&gt;</code> al campo de búsqueda.</li>
                     <li>Agrega una región de estado con <code>role="status"</code>.</li>
                 </ul>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;label for="..."&gt;</code> asociado al campo de búsqueda, <code>&lt;button type="submit"&gt;</code> habilitado con texto accesible y región viva <code>role="status" aria-live="polite"</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Corrige la falta de etiqueta asociada y garantiza que el botón tenga nombre accesible y permanezca habilitado.</li><li>Declara una región de estado con <code>aria-live</code> para anunciar actualizaciones dinámicas.</li></ul>
+                <p><strong>Resultado esperado:</strong> la interfaz supera la auditoría WCAG básica con controles etiquetados, operables por teclado y anuncios accesibles.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-12"

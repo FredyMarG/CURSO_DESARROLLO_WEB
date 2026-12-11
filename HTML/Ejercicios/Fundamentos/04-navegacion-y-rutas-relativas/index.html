@@ -27,6 +27,7 @@
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p>Imagina que estás editando el archivo <code>cursos/html/guia.html</code> y debes enlazar al <code>index.html</code> de la raíz.</p>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li>Un enlace relativo que suba dos niveles: <code>href="../../index.html"</code>.</li>
                     <li>Un enlace de fragmento <code>href="#resumen"</code> y su destino <code>id="resumen"</code>.</li>
@@ -34,9 +35,10 @@
                     <li>Un enlace de correo con <code>mailto:</code> y texto descriptivo (nunca «haz clic aquí»).</li>
                 </ul>
                 <p><strong>Variante adicional:</strong> añade un enlace con el atributo <code>download</code>.</p>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;nav&gt;</code>, <code>&lt;a href="../../index.html"&gt;</code>, ancla interna (<code>href="#resumen"</code> hacia <code>id="resumen"</code>), enlace externo seguro (<code>target="_blank" rel="noopener noreferrer"</code>) y enlace <code>mailto:</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Construye rutas relativas, anclas internas por <code>id</code> y enlaces de correo sin rutas rotas.</li><li>Protege todo enlace externo con <code>target="_blank"</code> usando <code>rel="noopener noreferrer"</code>.</li></ul>
+                <p><strong>Resultado esperado:</strong> todos los enlaces navegan al destino previsto manteniendo seguridad y semántica dentro de <code>&lt;nav&gt;</code>.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
 

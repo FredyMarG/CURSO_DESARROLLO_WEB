@@ -39,9 +39,12 @@
         <p><strong>Competencia</strong> Elegir los extremos de una comparación.</p>
         <p>Has preparado una primera edición y después modificaste otra vez el mismo archivo.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Identifica el comando para comparar el directorio de trabajo frente al índice.</li><li>Elige el comando para comparar lo preparado en el índice frente al último commit (<code>HEAD</code>).</li><li>Selecciona la sintaxis con tres puntos para comparar los cambios propios de <code>HEAD</code> desde su base común con <code>origin/main</code>.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git diff</code>, <code>git diff --staged</code> y <code>git diff origin/main...HEAD</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Aplica cada variante de <code>git diff</code> según el par de estados a comparar.</li><li>Comprende la diferencia entre el rango de dos puntos y el de tres puntos (<code>...</code>).</li></ul>
+        <p><strong>Resultado esperado:</strong> cada consulta compara exactamente el árbol de trabajo, el índice o la base común solicitada.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

@@ -32,9 +32,12 @@
         <h2>Enunciado</h2>
         <p><strong>Nivel:</strong> Avanzado. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Distinguir regresión confirmada de incertidumbre cuando una revisión no puede probarse.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Detecta durante un <code>git bisect</code> cuándo una revisión intermedia no puede compilarse o probarse.</li><li>Omita esa revisión sin clasificarla erróneamente como buena o mala para no sesgar la búsqueda binaria.</li><li>Diferencia una regresión confirmada de un rango de incertidumbre tras concluir la bisección.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git bisect start</code>, <code>git bisect skip</code>, <code>git bisect good/bad</code> y <code>git bisect reset</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Aplica <code>git bisect skip</code> ante revisiones imposibles de evaluar.</li><li>Informa con honestidad técnica cuando varias revisiones quedan como candidatas sin prueba concluyente.</li></ul>
+        <p><strong>Resultado esperado:</strong> la búsqueda binaria aísla el rango exacto sin falsos positivos ni clasificaciones inventadas.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->

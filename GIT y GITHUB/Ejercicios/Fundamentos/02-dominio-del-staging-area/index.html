@@ -47,9 +47,12 @@
         <p><code>app.js</code> añade una validación; <code>docs.md</code> contiene una reescritura que el equipo aún no aprueba. Los dos archivos están rastreados y modificados, inicialmente sin preparar. Para las preguntas posteriores, imagina que preparas solo app.js y lo editas otra vez antes de confirmar.</p>
         <p><strong>Pasos sugeridos:</strong> 1) Identifica qué archivo debe pasar al índice con <code>git add</code>. 2) Verifica con <code>git diff --staged</code> frente a <code>git diff</code>. 3) Contrasta el flujo en una carpeta temporal real usando Git Bash.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Selecciona únicamente <code>app.js</code> para dejarlo preparado en el área de preparación (staging) sin incluir <code>docs.md</code>.</li><li>Interpreta el estado corto (<code>git status -s</code>) del archivo no preparado.</li><li>Elige el comando que muestra exactamente los cambios preparados listos para el próximo commit.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git add app.js</code>, <code>git status -s</code>, <code>git diff</code> (directorio de trabajo frente a índice) y <code>git diff --staged</code> (índice frente a <code>HEAD</code>).</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Prepara únicamente los archivos solicitados para mantener commits atómicos.</li><li>Distingue las diferencias del árbol de trabajo frente a las del área de preparación.</li></ul>
+        <p><strong>Resultado esperado:</strong> <code>app.js</code> queda preparado en el índice y <code>git diff --staged</code> confirma su contenido antes de confirmar.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

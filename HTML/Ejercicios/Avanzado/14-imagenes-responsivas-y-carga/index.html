@@ -22,13 +22,15 @@
         <div class="academy-horizontal-grid">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2><p>Usa los diagramas SVG locales como alternativas de composición. Para cambiar resolución de una fotografía rasterizada, ofrece archivos con el mismo contenido y anchos reales distintos. Comprueba el recurso seleccionado en Network; sizes no define el ancho CSS.</p>
+                <h3>Qué debes hacer y qué emplear</h3>
                 <ul>
                     <li><code>&lt;picture&gt;</code> con <code>&lt;source srcset="..." sizes="..." media="(max-width: 600px)" type="image/svg+xml"&gt;</code> y respaldo <code>&lt;img fetchpriority="high"&gt;</code>.</li>
                     <li>Una imagen secundaria con <code>loading="lazy"</code> y <code>decoding="async"</code>.</li>
                 </ul>
+                <p><strong>Qué debes emplear:</strong> <code>&lt;picture&gt;</code>, <code>&lt;source media="..." srcset="...svg"&gt;</code>, <code>&lt;img fetchpriority="high"&gt;</code> como respaldo y segunda <code>&lt;img loading="lazy" decoding="async"&gt;</code>.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Cumple cada etiqueta y atributo exigido por el corrector automático.</li><li>Mantiene la semántica, el idioma y la accesibilidad del documento.</li></ul>
-                <p><strong>Resultado esperado:</strong> el corrector confirma todas las comprobaciones y la vista previa muestra la estructura esperada.</p>
+                <ul><li>Combina <code>&lt;picture&gt;</code> con fuente móvil SVG y respaldo prioritario usando <code>fetchpriority="high"</code>.</li><li>Configura la imagen secundaria bajo el pliegue con carga diferida (<code>loading="lazy"</code>) y decodificación asíncrona (<code>decoding="async"</code>).</li></ul>
+                <p><strong>Resultado esperado:</strong> las imágenes aplican selección adaptable por viewport y estrategias diferenciadas de prioridad y carga.</p>
                 <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-14"

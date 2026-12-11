@@ -39,9 +39,12 @@
         <p><strong>Competencia</strong> Interpretar exclusión y rastreo.</p>
         <p>.gitignore contiene *.log; se genera new.log y old.log lleva dos commits rastreado. También aparece README.md nuevo. Las preguntas sobre logs/ son un escenario independiente; cuando retires old.log del índice, confirma después la retirada sin borrar su copia física.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Configura reglas en <code>.gitignore</code> para ignorar archivos temporales de registros excepto <code>logs/conservar.log</code>.</li><li>Identifica el estado corto de un archivo ya rastreado (<code>old.log</code>) frente a reglas nuevas en <code>.gitignore</code>.</li><li>Selecciona el comando para auditar qué regla exacta de <code>.gitignore</code> afecta a una ruta.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>.gitignore</code> con patrón de negación (<code>!</code>), <code>git status -s --ignored</code> y <code>git check-ignore -v -- &lt;ruta&gt;</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Comprende que <code>.gitignore</code> solo omite archivos no rastreados previamente.</li><li>Localiza la regla exacta que ignora o conserva cada ruta mediante <code>git check-ignore -v</code>.</li></ul>
+        <p><strong>Resultado esperado:</strong> los archivos temporales quedan ignorados salvo la excepción configurada y el diagnóstico identifica la regla activa.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

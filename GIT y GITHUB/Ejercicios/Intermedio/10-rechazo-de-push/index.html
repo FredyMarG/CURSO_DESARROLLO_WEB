@@ -38,9 +38,12 @@
         <p><strong>Competencia</strong> Proteger cambios ajenos durante la integración.</p>
         <p>Tu push fue rechazado por non-fast-forward. Un compañero publicó un commit y tu rama local contiene otro.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        <h3>Qué debes hacer</h3>
+        <ul><li>Ordena la secuencia segura de recuperación cuando un <code>git push</code> es rechazado por historia divergente.</li><li>Evita sobrescribir el historial remoto con <code>push --force</code> sobre ramas compartidas.</li><li>Verifica la integración local antes de volver a publicar.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git fetch origin</code>, inspección de diferencias/estado, integración (<code>git merge</code> o <code>git pull --rebase</code> en rama privada) y <code>git push</code>.</p>
         <h3>Criterios de aceptación</h3>
-        <ul><li>Completa todas las decisiones del escenario con respuestas verificables.</li><li>Comprueba el estado final del repositorio temporal en Git Bash antes de confirmar.</li></ul>
-        <p><strong>Resultado esperado:</strong> la práctica valida el flujo Git propuesto y las salidas coinciden con el estado esperado.</p>
+        <ul><li>Ejecuta la secuencia <code>fetch</code> → inspección → integración → validación → <code>push</code>.</li><li>Preserva el trabajo remoto ajeno sin forzar la publicación.</li></ul>
+        <p><strong>Resultado esperado:</strong> la publicación se completa limpiamente tras integrar los cambios remotos.</p>
         <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
         </section>
     

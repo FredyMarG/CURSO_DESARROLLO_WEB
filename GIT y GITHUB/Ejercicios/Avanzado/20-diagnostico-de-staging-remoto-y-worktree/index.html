@@ -40,10 +40,13 @@
         <p><strong>Avanzado. Estudia antes:</strong> 06, 10 y 13.</p>
         <p><strong>Criterio de aprobación:</strong> Resuelve cinco incidentes y conserva las rutas y referencias solicitadas.</p>
       <p class="git-txt-muted">Resuelve cinco incidentes simulados escribiendo los comandos de Git del escenario. La ficha compara variantes previstas sin ejecutar Git. Las pistas y soluciones permanecen ocultas hasta que las solicites.</p>
-      <h3>Criterios de aceptación</h3>
-      <ul><li>Resuelve los cinco incidentes simulados con comandos Git exactos.</li><li>Compara en Git Bash dos árboles de trabajo reales con <code>git worktree</code>.</li></ul>
-      <p><strong>Resultado esperado:</strong> los 5 incidentes quedan validados y el diagnóstico identifica rama, índice y estado real.</p>
-      <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+      <h3>Qué debes hacer</h3>
+        <ul><li>Analiza cada uno de los cinco incidentes de staging, remotos y árboles de trabajo múltiples.</li><li>Escribe el comando exacto de Git que diagnostica o resuelve cada caso sin destruir trabajo pendiente.</li><li>Contrasta en Git Bash cómo cada <code>worktree</code> mantiene su propio <code>HEAD</code> e índice compartiendo el almacén de objetos.</li></ul>
+        <p><strong>Qué debes emplear:</strong> <code>git worktree list</code>, <code>git worktree add</code>, <code>git worktree remove</code>, <code>git status</code> y comandos de diagnóstico de índice y remotos.</p>
+        <h3>Criterios de aceptación</h3>
+        <ul><li>Resuelve los cinco incidentes simulados con comandos Git exactos y seguros.</li><li>Verifica en Git Bash la independencia del índice y <code>HEAD</code> entre dos árboles de trabajo.</li></ul>
+        <p><strong>Resultado esperado:</strong> los 5 incidentes quedan validados y el diagnóstico identifica rama, índice y estado real de cada árbol.</p>
+        <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
       <p id="scoreLine" class="git-ok-msg">Progreso: 0 / 5 incidentes resueltos</p>
     </section>
 
