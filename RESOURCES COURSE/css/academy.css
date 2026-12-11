@@ -13288,6 +13288,52 @@ html:root:root body.jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
     margin: 0; /* Elimina el margen inferior nativo del encabezado para centrarlo en la fila. */
     font-size: 1.05rem; /* Mantiene jerarquía equilibrada dentro del panel de consola. */
 }
+/* Elementos de lista interactiva, estados semánticos y HUD compartido de ejercicios sin estilos en línea. */
+.academy-task-item {
+    display: flex; /* Alinea el texto de la tarea y sus botones de acción en fila. */
+    justify-content: space-between; /* Separa el contenido principal hacia la izquierda y acciones a la derecha. */
+    align-items: center; /* Centra verticalmente texto y botones en la fila. */
+    gap: 0.625rem; /* Reserva separación mínima entre texto y botones de acción. */
+    padding: 0.625rem 0.75rem; /* Añade aire interior uniforme dentro del borde de la fila. */
+    border-radius: 0.625rem; /* Redondea las esquinas siguiendo la escala global de paneles. */
+    background: rgba(255, 255, 255, 0.05); /* Aporta superficie translúcida sutil sobre el fondo oscuro. */
+    border: 1px solid var(--tech-accent-border, rgba(250, 204, 21, 0.25)); /* Delimita cada tarea con el borde del tema activo. */
+}
+.academy-task-item.is-done .task-text {
+    text-decoration: line-through; /* Tacha visualmente la tarea completada sin alterar el texto real. */
+    opacity: 0.7; /* Atenúa el contraste de tareas finalizadas manteniendo lectura suficiente. */
+}
+.academy-task-actions {
+    display: flex; /* Agrupa los botones completar y eliminar en línea. */
+    gap: 0.375rem; /* Separa ambos botones táctiles sin pegarlos entre sí. */
+    flex-shrink: 0; /* Impide que los botones se compriman cuando el texto de la tarea es largo. */
+}
+.academy-lazy-hud {
+    position: sticky; /* Mantiene visible el contador de elementos cargados al hacer scroll. */
+    top: 0.75rem; /* Separa el indicador respecto al borde superior del viewport. */
+    z-index: 20; /* Ubica el aviso por encima de las tarjetas mientras se desplaza. */
+    max-width: 640px; /* Limita el ancho máximo de la píldora para conservar legibilidad. */
+    margin: 0 auto 0.875rem; /* Centra el indicador horizontalmente y lo separa del listado inferior. */
+    padding: 0.5rem 0.875rem; /* Reserva relleno cómodo alrededor del estado de carga. */
+    border-radius: 999px; /* Forma de cápsula uniforme para avisos flotantes de estado. */
+    background: rgba(15, 23, 42, 0.92); /* Asegura contraste alto sobre el contenido subyacente. */
+    border: 1px solid var(--tech-accent-border, rgba(250, 204, 21, 0.35)); /* Armoniza el contorno con el tema activo. */
+    color: var(--tech-accent, #facc15); /* Usa el color de acento tecnológico para destacar la métrica. */
+    font-size: 0.84rem; /* Escala tipográfica compacta para barras de estado. */
+    text-align: center; /* Centra el resumen de elementos observados. */
+}
+.academy-status-accent {
+    color: var(--tech-accent, #facc15); /* Destaca títulos de resultados con el acento activo del curso. */
+}
+.academy-status-ok {
+    color: #4ade80; /* Identifica estados exitosos con contraste verde legible en fondo oscuro. */
+}
+.academy-status-warn {
+    color: #fde047; /* Advierte estados vacíos o cancelados con tono amarillo de alta visibilidad. */
+}
+.academy-status-error {
+    color: #f87171; /* Señala errores capturados en rojo claro legible sobre superficie oscura. */
+}
 
 /* Notas y aclaraciones de prácticas: componente compartido, no un tema local. */
 html:root:root body .academy-practice .academy-card-panel details {

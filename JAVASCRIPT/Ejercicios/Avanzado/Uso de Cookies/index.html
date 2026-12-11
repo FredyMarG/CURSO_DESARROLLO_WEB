@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8">
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>30. Uso de Cookies — Consentimiento | Master Level</title>
+    <title>30. Uso de Cookies — Consentimiento | JavaScript</title>
     <!-- Google Fonts: Outfit para textos y Fira Code para etiquetas técnicas -->
     <!-- Hoja de estilos unificada neón y estilos propios del ejercicio -->
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
@@ -35,7 +35,13 @@
     <script src="main.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Avanzado/Uso de Cookies/index.html" data-level="avanzado">
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Avanzado/Uso de Cookies/index.html" data-level="avanzado">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 30 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Uso de Cookies · <strong>Prerrequisitos:</strong> 50. Cookies</p>
+        </header>
     <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="cookies">
     <!-- Modal de consentimiento de cookies -->
@@ -59,7 +65,7 @@
     </div>
 
     <!-- Contenido principal de la página -->
-    <main class="cookie-page">
+    <div class="cookie-page">
         <section class="enunciado">
             <h1 class="title">30. 🍪 Uso de Cookies</h1>
             <p>
@@ -78,7 +84,8 @@
                 <button type="button" id="btnClearCookie" class="btn-peligro">🗑️ Borrar cookie (max-age=0)</button>
             </div>
         </section>
-    </main>
     </div>
+    </div>
+    </main>
 </body>
 </html>

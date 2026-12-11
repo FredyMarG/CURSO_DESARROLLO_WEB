@@ -4,14 +4,14 @@
      Título: Delegación de Eventos y closest()
      Propósito: controlar múltiples botones dinámicos con un único addEventListener en el contenedor padre.
 -->
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Título de la pestaña del navegador -->
-    <title>21. Delegación de Eventos y closest() | JS Mid</title>
+    <title>21. Delegación de Eventos y closest() | JavaScript</title>
     <!-- Hoja de estilos y script del tema oscuro amarillo JavaScript -->
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
@@ -19,20 +19,27 @@
     <!-- Favicon oficial de JavaScript desde Flaticon -->
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html" data-level="intermedio">
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 21 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Delegacion de Eventos y Closest · <strong>Prerrequisitos:</strong> 19. Eventos</p>
+        </header>
     <!-- Contenedor principal del ejercicio -->
     <div class="enunciado">
-        <h1 class="title">21. 🎯 Delegación de Eventos y closest() — JS Mid</h1>
+        <h1 class="title">21. 🎯 Delegación de Eventos y closest()</h1>
         <p>En lugar de registrar un listener por cada botón, el contenedor padre <code>#taskBoard</code> escucha todos los clics usando <code>e.target.closest('[data-action]')</code>, incluso en elementos agregados dinámicamente.</p>
         <!-- Barra para añadir nuevas tareas dinámicas al tablero -->
         <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
-            <input class="academy-control-flex academy-control-min-200" type="text" id="newTaskInput" placeholder="Nueva tarea dinámica..." />
+            <label class="academy-sr-only" for="newTaskInput">Nueva tarea dinámica</label>
+            <input class="academy-control-flex academy-control-min-200" type="text" id="newTaskInput" aria-label="Nueva tarea dinámica" placeholder="Nueva tarea dinámica..." />
             <button type="button" id="btnAddTask">➕ Agregar tarea</button>
         </div>
         <!-- Lista padre donde se delega el único addEventListener -->
         <ul class="academy-task-list academy-gap-8 academy-mb-12" id="taskBoard"></ul>
         <!-- Panel de registro que confirma la delegación activa -->
-        <div class="academy-practice-output academy-output-compact academy-font-monospace" id="eventLog">
+        <div class="academy-practice-output academy-output-compact academy-font-monospace" id="eventLog" role="status" aria-live="polite">
             Haz clic en Completar o Eliminar sobre cualquier fila: solo existe 1 listener activo en <code>#taskBoard</code>.
         </div>
     </div>
@@ -47,11 +54,27 @@
 
             // Construye un elemento <li> con botones marcados mediante data-action
             const createTaskItem = (text) => {
-                const li = document.createElement('li'); // Crea fila de tarea
-                li.dataset.id = String(seq++); // Asigna identificador único
-                li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(250,204,21,.2);';
-                li.innerHTML = `<span class="task-text">${text}</span><div style="display:flex;gap:6px;"><button type="button" data-action="toggle">✓</button><button type="button" data-action="delete">✕</button></div>`;
-                return li; // Retorna el nodo listo
+                const li = document.createElement('li'); // Crea fila de tarea.
+                li.dataset.id = String(seq++); // Asigna identificador único.
+                li.className = 'academy-task-item'; // Usa clase global en lugar de cssText.
+                const span = document.createElement('span'); // Contenedor seguro para texto.
+                span.className = 'task-text';
+                span.textContent = text; // Muestra HTML literalmente sin riesgo XSS.
+                const actions = document.createElement('div');
+                actions.className = 'academy-task-actions';
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.dataset.action = 'toggle';
+                toggleBtn.setAttribute('aria-label', 'Completar tarea');
+                toggleBtn.textContent = '✓';
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = 'button';
+                deleteBtn.dataset.action = 'delete';
+                deleteBtn.setAttribute('aria-label', 'Eliminar tarea');
+                deleteBtn.textContent = '✕';
+                actions.append(toggleBtn, deleteBtn);
+                li.append(span, actions);
+                return li;
             };
 
             // Único listener delegado en el padre: cubre elementos existentes y futuros
@@ -62,9 +85,8 @@
                 const action = btn.dataset.action; // Lee la acción solicitada (toggle o delete)
 
                 if (action === 'toggle') { // Marca o desmarca la tarea como completada
-                    const txt = row.querySelector('.task-text');
-                    txt.style.textDecoration = txt.style.textDecoration === 'line-through' ? 'none' : 'line-through';
-                    log.textContent = `Delegado [toggle] capturado en tarea #${row.dataset.id} (1 listener total).`;
+                    const done = row.classList.toggle('is-done');
+                    log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
                 } else if (action === 'delete') { // Elimina la fila directamente del DOM
                     const id = row.dataset.id;
                     row.remove();
@@ -103,5 +125,6 @@
             <p>Añade un nuevo ítem dinámicamente y comprueba que sus botones funcionan sin registrar listeners adicionales; la lógica está en el <code>&lt;script&gt;</code> de este archivo HTML.</p>
         </details>
     </section>
+    </main>
 </body>
 </html>

@@ -4,14 +4,14 @@
      Título: Fetch API y Estados de UI
      Propósito: practicar estados asíncronos (loading, éxito, vacío, error) y cancelación con AbortController.
 -->
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Título de la pestaña del navegador -->
-    <title>22. Fetch API y Estados de UI | JS Mid</title>
+    <title>22. Fetch API y Estados de UI | JavaScript</title>
     <!-- Hoja de estilos y script del tema oscuro amarillo JavaScript -->
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
@@ -19,10 +19,16 @@
     <!-- Favicon oficial de JavaScript desde Flaticon -->
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html" data-level="intermedio">
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/10 Fetch y Estados de UI/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 22 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Fetch y Estados de UI · <strong>Prerrequisitos:</strong> 37. Fetch</p>
+        </header>
     <!-- Contenedor principal del ejercicio -->
     <div class="enunciado">
-        <h1 class="title">22. 🌐 Fetch API y Estados de UI — JS Mid</h1>
+        <h1 class="title">22. 🌐 Fetch API y Estados de UI</h1>
         <p>Simula peticiones asíncronas con <code>async/await</code>, <code>try/catch/finally</code> y <code>AbortController</code> para controlar los 4 estados esenciales de cualquier interfaz profesional.</p>
         <!-- Botones para disparar cada escenario asíncrono o abortar la solicitud en curso -->
         <div class="academy-display-flex academy-flex-wrap academy-gap-8 academy-my-14">
@@ -62,26 +68,38 @@
             });
 
             // Ejecuta la consulta asíncrona administrando cada estado en try/catch/finally
+            const setStatus = (cls, label, bodyText, lines) => {
+                box.textContent = '';
+                const strong = document.createElement('strong');
+                strong.className = cls;
+                strong.textContent = label;
+                box.append(strong, bodyText ? ' ' + bodyText : '');
+                if (Array.isArray(lines)) {
+                    lines.forEach(line => {
+                        box.appendChild(document.createElement('br'));
+                        box.appendChild(document.createTextNode(line));
+                    });
+                }
+            };
             const runRequest = async (mode) => {
-                if (activeController) activeController.abort(); // Aborta consulta previa si sigue activa
-                activeController = new AbortController(); // Instancia un nuevo controlador
-                box.innerHTML = '<strong style="color:#facc15;">⏳ Cargando...</strong> Esperando respuesta del servidor (850 ms).';
-
+                if (activeController) activeController.abort();
+                activeController = new AbortController();
+                setStatus('academy-status-accent', '⏳ Cargando...', 'Esperando respuesta del servidor (850 ms).');
                 try {
-                    const data = await mockFetch(mode, activeController.signal); // Espera respuesta o cancelación
-                    if (data.length === 0) { // Caso 1: arreglo vacío
-                        box.innerHTML = '<strong style="color:#fde047;">📭 Estado vacío:</strong> No hay registros para mostrar en este momento.';
-                    } else { // Caso 2: datos disponibles
-                        box.innerHTML = `<strong style="color:#4ade80;">✅ Éxito (${data.length} registros):</strong><br>${data.map(d => `• ${d.endpoint} → ${d.status}`).join('<br>')}`;
+                    const data = await mockFetch(mode, activeController.signal);
+                    if (data.length === 0) {
+                        setStatus('academy-status-warn', '📭 Estado vacío:', 'No hay registros para mostrar en este momento.');
+                    } else {
+                        setStatus('academy-status-ok', `✅ Éxito (${data.length} registros):`, '', data.map(d => `• ${d.endpoint} → ${d.status}`));
                     }
                 } catch (err) {
-                    if (err.name === 'AbortError') { // Caso 3: cancelación voluntaria
-                        box.innerHTML = '<strong style="color:#fb923c;">🛑 Cancelada (AbortError):</strong> La petición fue abortada limpiamente.';
-                    } else { // Caso 4: fallo de red o servidor
-                        box.innerHTML = `<strong style="color:#f87171;">❌ Error capturado:</strong> ${err.message}`;
+                    if (err.name === 'AbortError') {
+                        setStatus('academy-status-warn', '🛑 Cancelada (AbortError):', 'La petición fue abortada limpiamente.');
+                    } else {
+                        setStatus('academy-status-error', '❌ Error capturado:', err.message);
                     }
                 } finally {
-                    activeController = null; // Libera la referencia del controlador al terminar
+                    activeController = null;
                 }
             };
 
@@ -116,5 +134,6 @@
             <p>Prueba una URL válida (lista renderizada) y una ruta inexistente 404 (estado de error con reintento); revisa el <code>&lt;script&gt;</code> integrado en este HTML.</p>
         </details>
     </section>
+    </main>
 </body>
 </html>

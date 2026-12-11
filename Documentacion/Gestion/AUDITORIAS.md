@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-EJERCICIOS-HOMOLOGACION-20261211
+
+**Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.
+**Base:** `6b06c067781a4fc593e75587acd9624fee8fb526`.
+
+- **CI #1078 (`node scripts/git-pilot-audit.cjs`):** Actualizadas las rutas de ejercicios en `Documentacion/Gestion/INVENTARIO_GIT.md` (`156` archivos validados sin fallos).
+- **Homologación `37/37`:** Unificados los `31` ejercicios históricos con los `6` nuevos bajo `data-academy-view="ejercicio-template"`, `<main class="academy-practice">`, `.academy-practice-header` con icono/nivel/competencias/prerrequisitos, navegación global y `4` niveles de pistas; eliminadas referencias `Junior`/`Mid`/`Master`.
+- **Seguridad y CSS global:** Retirados `innerHTML` inseguro, `cssText` y `style=` en `09 Delegacion de Eventos y Closest`, `06 Metodos de Arrays`, `10 Fetch y Estados de UI` e `Intersection Objects Lazyload`, moviendo sus estilos a `RESOURCES COURSE/css/academy.css` y conservando `10b8456e` (`2×2` en simuladores).
+- **Validación:** `git-pilot-audit.cjs` (`0`), `check-links.cjs` (`932` archivos, `6027` comprobaciones, `0` errores), `validate-catalog.cjs` (`0` errores, `0` advertencias), `check-frontend-syntax.cjs` (`0` errores), `check-template-contract.cjs` (`377` rutas, `0` regresiones), `88/88` unitarias y `browser-smoke.cjs` (`--js`, `--compatibility`).
+
 ## JS-AMPLIACION-PERFECCIONAMIENTO-20261211
 
 **Roles:** `IA pedagógica`, `IA técnica`, `IA ejecutora`, `IA auditora`.

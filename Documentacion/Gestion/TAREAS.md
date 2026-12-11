@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## HOMOLOGACIÓN DEFINITIVA DE LOS EJERCICIOS DE JAVASCRIPT (2026-12-11)
+
+- [x] **CI #1078 (`git-pilot-audit.cjs`):** Conciliar rutas en `INVENTARIO_GIT.md` (`156` archivos validados).
+- [x] **Homologación (`37/37`):** Unificar plantilla (`ejercicio-template`, `<main class="academy-practice">`, cabecera con icono, nivel, competencias, prerrequisitos, navegación global) y retirar referencias `Junior`/`Mid`/`Master`.
+- [x] **Seguridad y CSS:** Sustituir `innerHTML` / `cssText` / `style=` en `09 Delegacion de Eventos y Closest`, `06 Metodos de Arrays`, `10 Fetch y Estados de UI` e `Intersection Objects Lazyload` usando `createElement`/`textContent` y clases globales en `academy.css`.
+- [x] **Validación:** `git-pilot-audit`, `check-links`, `validate-catalog`, `check-frontend-syntax`, `check-template-contract`, `88/88` unitarias y `browser-smoke.cjs` (`--js`, `--compatibility`).
+- [ ] **Pendiente externo/humano:** Publicación en `origin/main`, CI/Pages del SHA final y acta de validación humana.
+
 ## AUDITORÍA PEDAGÓGICA, AMPLIACIÓN Y PERFECCIONAMIENTO DE JAVASCRIPT (2026-12-11)
 
 - [x] **Fase 1:** Ampliar las `6` guías breves, completar `Referencias oficiales` en `51` guías (`70/70`), regenerar `docs-data.js` y reforzar módulos `36`, `37`, `38`, `39` y `41`.

@@ -1,5 +1,12 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-11 · JS-EJERCICIOS-HOMOLOGACION-DEFINITIVA — Corrección CI #1078, 37/37 ejercicios homologados y eliminación de XSS/style/Junior-Mid-Master
+
+Sobre `6b06c067781a4fc593e75587acd9624fee8fb526`:
+- **CI #1078 (`scripts/git-pilot-audit.cjs`):** Conciliadas las `25` rutas de ejercicios renombradas en [INVENTARIO_GIT.md](INVENTARIO_GIT.md) (`156` archivos y `156` hashes validados, `0` errores).
+- **Homologación de los `37/37` ejercicios JS:** Migrados los `31` ejercicios históricos de `exercise-ui` a la plantilla compartida (`data-academy-view="ejercicio-template"`, `<main class="academy-practice">`, `.academy-practice-header` con icono, nivel, competencias, prerrequisitos y navegación global), retirando referencias visuales `Junior`, `Mid` y `Master`.
+- **Seguridad y estilos globales:** Corregidos [09 Delegacion de Eventos y Closest](../../JAVASCRIPT/Ejercicios/Intermedio/09%20Delegacion%20de%20Eventos%20y%20Closest/index.html) (`createElement` + `textContent` sin `innerHTML` ni `cssText`, botones con `aria-label`, `role="status"`, prueba real en Chrome de agregar/completar/eliminar con HTML literal), [06 Metodos de Arrays e Inmutabilidad](../../JAVASCRIPT/Ejercicios/Intermedio/06%20Metodos%20de%20Arrays%20e%20Inmutabilidad/index.html), [10 Fetch y Estados de UI](../../JAVASCRIPT/Ejercicios/Intermedio/10%20Fetch%20y%20Estados%20de%20UI/index.html) e [Intersection Objects Lazyload](../../JAVASCRIPT/Ejercicios/Avanzado/Intersection%20Objects%20Lazyload/main.js), centralizando `.academy-task-item`, `.academy-task-actions`, `.academy-lazy-hud` y `.academy-status-*` en [academy.css](../../RESOURCES%20COURSE/css/academy.css). [Evidencia](AUDITORIAS.md#js-ejercicios-homologacion-20261211).
+
 ## 2026-12-11 · JS-AMPLIACION-PERFECCIONAMIENTO-V10 — 37 ejercicios, 12 laboratorios, 70 guías con referencias, 16 proyectos con 3 modalidades y 66 preguntas de evaluación
 
 Sobre `10b8456e84864dbd2235e04bab3492cca2f4aff3` (`Despliegue en GitHub Pages` `success`):

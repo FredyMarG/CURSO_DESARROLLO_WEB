@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8">
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Fonts: Outfit para diseño editorial y Fira Code para etiquetas técnicas -->
-    <title>27. Cambiando Idioma con LocalStorage | Master Level</title>
+    <title>27. Cambiando Idioma con LocalStorage | JavaScript</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Avanzado/Local Storage/index.html" data-level="avanzado">
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Avanzado/Local Storage/index.html" data-level="avanzado">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 27 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Local Storage · <strong>Prerrequisitos:</strong> 49. Local Storage</p>
+        </header>
     <!-- Escenario educativo aislado; la navegación se monta fuera de este contenedor. -->
     <div class="academy-js-demo" data-js-demo="local-storage">
     <!-- Luces ambientales de fondo estilo Glassmorphism -->
@@ -20,7 +26,7 @@
     <div class="bg-glow glow-2"></div>
 
     <!-- Panel principal de la página que refleja en vivo el idioma guardado en LocalStorage -->
-    <main class="contenido-pagina">
+    <div class="contenido-pagina">
         <span class="badge-modulo">JavaScript (Avanzado)</span>
         <span class="badge-storage" id="estadoStorage">localStorage.getItem("idioma") ➔ pendiente</span>
         <h1 id="tituloPagina">27. Bienvenido a tu Aplicación Web</h1>
@@ -40,7 +46,7 @@
             </button>
         </div>
         <p id="storageStats" class="academy-mt-12 academy-text-085"></p>
-    </main>
+    </div>
 
     <!-- Modal de selección inicial de idioma (estructura original del ejercicio) -->
     <div class="modal-overlay">
@@ -75,5 +81,6 @@
     </section>
     <script src="main.js"></script>
     </div>
+    </main>
 </body>
 </html>

@@ -4,14 +4,14 @@
      Título: Métodos de Arrays e Inmutabilidad
      Propósito: practicar map, filter, reduce y desestructuración sin mutar el arreglo original.
 -->
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="ejercicio-template">
 <head>
     <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Título de la pestaña del navegador -->
-    <title>18. Métodos de Arrays e Inmutabilidad | JS Mid</title>
+    <title>18. Métodos de Arrays e Inmutabilidad | JavaScript</title>
     <!-- Hoja de estilos y script del tema oscuro amarillo JavaScript -->
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
@@ -19,10 +19,16 @@
     <!-- Favicon oficial de JavaScript desde Flaticon -->
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Ejercicios/Intermedio/06 Metodos de Arrays e Inmutabilidad/index.html" data-level="intermedio">
+<body data-tech="js" data-course-id="js" class="academy-practice-ui exercise-ui" data-course-route="Ejercicios/Intermedio/06 Metodos de Arrays e Inmutabilidad/index.html" data-level="intermedio">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 18 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <p class="academy-practice-description"><strong>Competencias:</strong> javascript, Metodos de Arrays e Inmutabilidad · <strong>Prerrequisitos:</strong> 09. Arrays</p>
+        </header>
     <!-- Contenedor principal estilizado por ejercicios-neon.css -->
     <div class="enunciado">
-        <h1 class="title">18. 🧩 Métodos de Arrays e Inmutabilidad — JS Mid</h1>
+        <h1 class="title">18. 🧩 Métodos de Arrays e Inmutabilidad</h1>
         <p>Transforma, filtra y totaliza un catálogo de productos aplicando <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code> y desestructuración sin alterar el arreglo original.</p>
         <!-- Botones para probar cada operación funcional sobre el catálogo -->
         <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
@@ -76,7 +82,13 @@
                 const total = CATALOGO
                     .filter(p => p.stock > 0) // Toma solo productos disponibles
                     .reduce((acc, p) => acc + p.precio * p.stock, 0); // Suma precio * stock
-                out.innerHTML = `<strong style="color:#facc15;">Resultado de .reduce():</strong><br>Valor total del inventario disponible: <strong>$${total} USD</strong>`;
+                out.textContent = '';
+                const head = document.createElement('strong');
+                head.className = 'academy-status-accent';
+                head.textContent = 'Resultado de .reduce():';
+                const val = document.createElement('strong');
+                val.textContent = `${total} USD`;
+                out.append(head, document.createElement('br'), 'Valor total del inventario disponible: ', val);
             });
 
             renderList(CATALOGO, 'Arreglo original intacto:'); // Render inicial al cargar
@@ -102,5 +114,6 @@
             <p>Comprueba que tras filtrar o transformar, <code>original.length</code> permanece idéntico; el código integrado está en el <code>&lt;script&gt;</code> de este mismo archivo HTML.</p>
         </details>
     </section>
+    </main>
 </body>
 </html>
