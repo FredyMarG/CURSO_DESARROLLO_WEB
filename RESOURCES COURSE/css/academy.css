@@ -31057,7 +31057,7 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .ask > label {
     margin: 0; /* Delega el espaciado en el gap del contenedor .ask. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar),
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar):not(.paint-btn),
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .btn {
     box-sizing: border-box; /* Incluye relleno y borde dentro del 100 % para no sobresalir de la tarjeta. */
     max-width: 100%; /* Impide cualquier desbordamiento lateral respecto al contenedor padre. */
@@ -31077,9 +31077,37 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     cursor: pointer; /* Indica interactividad al pasar el puntero. */
     text-decoration: none; /* Evita subrayados cuando .btn se aplica a enlaces. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.git-flex-row, .academy-display-flex, .controls, .add-nombres, .barra-idb, .acciones-pagina, .modal-actions, .grupo-botones, .barra-acciones, .paint-toolbar, .lab-actions-bar) > :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar), .btn) {
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(.git-flex-row, .academy-display-flex, .controls, .add-nombres, .barra-idb, .acciones-pagina, .modal-actions, .grupo-botones, .barra-acciones, .paint-toolbar, .lab-actions-bar) > :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip):not(.btn-eliminar):not(.btn-editar):not(.paint-btn), .btn) {
     flex: 1 1 160px; /* Reparte equitativamente los botones de una fila de lado a lado con texto centrado. */
     width: auto; /* Permite compartir fila en escritorio y apilar a todo lo ancho en móvil. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .paint-toolbar .toolbar-actions {
+    display: flex; /* Agrupa las herramientas de dibujo en una barra compacta y adaptable. */
+    flex-wrap: wrap; /* Permite que los botones salten de línea limpiamente en pantallas estrechas. */
+    gap: 8px; /* Separa los botones de herramienta con aire uniforme. */
+    width: 100%; /* Aprovecha el ancho de la barra de herramientas sin desbordar. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .paint-toolbar .paint-btn {
+    display: inline-flex; /* Alinea icono y texto de cada herramienta en una línea compacta. */
+    align-items: center; /* Centra verticalmente el icono y la etiqueta. */
+    justify-content: center; /* Centra el contenido del botón. */
+    gap: 6px; /* Separa icono y texto sin exceso. */
+    width: auto; /* Evita que cada herramienta de dibujo se estire al 100 % de la tarjeta. */
+    flex: 0 1 auto; /* Mantiene cada botón en su tamaño natural y compacto. */
+    padding: 7px 12px; /* Ajusta una altura y relleno propios de barra de herramientas. */
+    border: 1px solid var(--tech-accent-border); /* Mantiene borde uniforme de 1 px acorde al curso. */
+    border-radius: 10px; /* Unifica el radio de esquinas con el sistema global. */
+    background: rgba(15, 23, 42, 0.9); /* Diferencia las herramientas inactivas con superficie oscura legible. */
+    color: #f8fafc; /* Asegura contraste claro sobre el fondo oscuro de herramienta. */
+    font: inherit; /* Hereda la tipografía global del curso. */
+    font-size: 0.88rem; /* Equilibra la etiqueta junto a los selectores de color y grosor. */
+    font-weight: 600; /* Mantiene jerarquía limpia sin sobrecargar la barra. */
+    cursor: pointer; /* Indica interactividad al pasar el puntero. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel .paint-toolbar .paint-btn:is(.active, .primary) {
+    background: var(--tech-accent); /* Destaca la herramienta activa y la acción principal de descarga. */
+    color: var(--tech-on-accent); /* Conserva contraste oscuro sobre el acento amarillo. */
+    border-color: var(--tech-accent); /* Unifica el borde con el estado activo o primario. */
 }
 html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .academy-card-panel :is(button:not(.academy-pill-btn):not(.swatch):not([data-action]):not(.chip), .btn):hover {
     filter: brightness(1.06); /* Realza suavemente el botón al pasar el cursor. */
