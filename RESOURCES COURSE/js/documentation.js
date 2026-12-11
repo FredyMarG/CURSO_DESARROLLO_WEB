@@ -226,9 +226,14 @@
         rp.id = 'readProgress';
         rp.setAttribute('aria-hidden', 'true'); // La barra visual complementa la navegación por encabezados.
         document.body.prepend(rp);
-        window.addEventListener('scroll', () => { // Registra escuchador de evento en el DOM
-            const max = document.documentElement.scrollHeight - window.innerHeight; // Declara e inicializa variable local
-            rp.style.width = max > 0 ? `${Math.min(100, Math.round((window.scrollY / max) * 100))}%` : '0%';
+        let scrollRaf = 0; // Evita recalcular scrollHeight varias veces dentro del mismo fotograma.
+        window.addEventListener('scroll', () => { // Registra escuchador pasivo en el DOM.
+            if (scrollRaf) return; // Descarta lecturas repetidas hasta el siguiente repintado.
+            scrollRaf = requestAnimationFrame(() => {
+                scrollRaf = 0; // Libera el turno para el próximo desplazamiento.
+                const max = document.documentElement.scrollHeight - window.innerHeight; // Calcula el recorrido desplazable.
+                rp.style.width = max > 0 ? `${Math.min(100, Math.round((window.scrollY / max) * 100))}%` : '0%';
+            });
         }, { passive: true });
     }
 

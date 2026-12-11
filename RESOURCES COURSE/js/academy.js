@@ -3348,8 +3348,12 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 switcher.appendChild(a); // Añade la píldora a la barra.
             }
             const topbar = host.querySelector(':scope > .academy-topbar'); // Busca la cabecera de sección.
-            if (topbar) topbar.after(switcher); // Coloca la barra de cursos debajo del título de sección.
-            else host.prepend(switcher); // Inserta al inicio si no hay cabecera interna.
+            if (isExerciseIndex) {
+                if (topbar) topbar.after(switcher); // Coloca la barra de cursos debajo del título de sección en Ejercicios.
+                else host.prepend(switcher); // Inserta al inicio si no hay cabecera interna.
+            } else {
+                host.before(switcher); // Sitúa la barra fuera de #indice-practicas para no alterar selectores de tarjetas.
+            }
         }
 
         const cards = [...host.querySelectorAll('.course-module-grid > li, [data-lab-level] ol > li, [data-academy-project-exhibition] ol > li')]
@@ -3449,11 +3453,12 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         search.addEventListener('input', applyFilters); // Filtra en tiempo real mientras escribe el estudiante.
         bar.append(search, pills, count); // Ensambla buscador, píldoras y contador.
 
-        const switcherEl = host.querySelector(':scope > [data-academy-course-switcher]'); // Busca la barra de cursos si se montó arriba.
+        const switcherEl = document.querySelector('[data-academy-course-switcher]'); // Busca la barra de cursos si se montó arriba.
         const topbar = host.querySelector(':scope > .academy-topbar'); // Busca la cabecera interna de la colección si existe.
         if (switcherEl) switcherEl.after(bar); // Coloca la barra de búsqueda justo debajo del selector de cursos.
-        else if (topbar) topbar.after(bar); // Coloca la barra justo debajo del encabezado de sección.
-        else host.prepend(bar); // Inserta la barra al inicio del contenedor cuando no hay .academy-topbar.
+        else if (isExerciseIndex && topbar) topbar.after(bar); // Coloca la barra justo debajo del encabezado de sección.
+        else if (isExerciseIndex) host.prepend(bar); // Inserta la barra al inicio del contenedor cuando no hay .academy-topbar.
+        else host.before(bar); // Sitúa el filtro fuera de #indice-practicas para conservar intactos sus enlaces directos.
         applyFilters(); // Muestra el conteo inicial completo.
     }
 

@@ -31321,3 +31321,8 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     height: 18px; /* Conserva proporción cuadrada 1:1. */
     flex-shrink: 0; /* Impide deformar el icono en anchos reducidos. */
 }
+/* Optimiza renderizado y cálculo de layout diferido en rejillas extensas de tarjetas de toda la academia. */
+:is(.course-module-grid > li, .portal-main-area .card) {
+    content-visibility: auto; /* Omite layout y pintado de tarjetas fuera del viewport visible. */
+    contain-intrinsic-size: auto 220px; /* Reserva altura estimada para evitar saltos de barra de desplazamiento. */
+}

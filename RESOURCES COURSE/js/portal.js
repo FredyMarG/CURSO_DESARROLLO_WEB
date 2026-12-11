@@ -150,6 +150,18 @@ let activeFilter = urlFilter && ["all", ...window.ACADEMY_PORTAL_REGISTRY.naviga
 let projectSubFilter = "all"; // La sección Proyectos empieza mostrando todos los cursos.
 let exerciseSubFilter = "all"; // La sección Ejercicios y evaluaciones empieza mostrando todos los cursos.
 
+// Precalcula texto buscable e índice de laboratorios hijos una sola vez para acelerar filtrados repetidos.
+const registry = window.ACADEMY_PORTAL_REGISTRY; // Usa la clasificación compartida de laboratorios.
+const labChildTextsByCourse = new Map(); // Agrupa textos buscables de laboratorios hijos por curso.
+modules.forEach((item) => {
+  item._search = [item.title, item.desc, item.tag, item.href].filter(Boolean).join(" ").toLowerCase(); // Cadena normalizada única por tarjeta.
+  if (registry.isLaboratoryChild(item)) {
+    const list = labChildTextsByCourse.get(item.courseId) || []; // Lista acumulada del curso.
+    list.push(item._search); // Añade el texto buscable del laboratorio hijo.
+    labChildTextsByCourse.set(item.courseId, list); // Guarda la referencia indexada.
+  }
+});
+
 /**
  * Filtra y renderiza dinámicamente las secciones y tarjetas del catálogo en #portalContent.
  * Lee el texto de búsqueda, el filtro activo y el progreso persistido en localStorage.
@@ -179,8 +191,7 @@ function render() {
     const sectionCourse = courses.find(course => course.id === cat); // Obtiene el encabezado configurable del curso.
     const isPractice = cat === "ejercicios" || cat === "proyectos"; // Las secciones de práctica pueden agrupar varios cursos.
     if (activeFilter !== "all" && activeFilter !== cat && !(selectedCourse && isPractice)) return;
-    const registry = window.ACADEMY_PORTAL_REGISTRY; // Usa la clasificación compartida de laboratorios.
-    const matchesSearch = item => [item.title,item.desc,item.tag,item.href].some(value => (value || "").toLowerCase().includes(q)); // Busca en los datos del catálogo.
+    const matchesSearch = item => !q || item._search.includes(q); // Compara directamente contra la cadena precalculada.
     const items = modules.filter(
       (m) =>
         !registry.isLaboratoryChild(m) && // Las prácticas individuales solo aparecen dentro de su centro.
@@ -188,7 +199,7 @@ function render() {
         (!selectedCourse || m.courseId === selectedCourse.id) &&
         (cat !== "proyectos" || projectSubFilter === "all" || m.courseId === projectSubFilter) &&
         (cat !== "ejercicios" || exerciseSubFilter === "all" || m.courseId === exerciseSubFilter) &&
-        (matchesSearch(m) || (registry.isLaboratoryCenter(m) && modules.some(child => child.courseId === m.courseId && registry.isLaboratoryChild(child) && matchesSearch(child)))), // Buscar una práctica ofrece su centro, no una tarjeta duplicada.
+        (matchesSearch(m) || (registry.isLaboratoryCenter(m) && (labChildTextsByCourse.get(m.courseId) || []).some(txt => txt.includes(q)))), // Usa el índice por curso en lugar de recorrer todo el arreglo.
     );
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
     if (items.length === 0) return;
