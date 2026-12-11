@@ -31994,3 +31994,12 @@ html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"]
 /* El resultado HTML utiliza fondo claro incluso durante la carga o sin CSS. */
 html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame,
 html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame.is-styled { background: #fff; color-scheme: light; min-height: 540px; }
+
+/* Navegación secuencial compartida de resultados de proyectos. */
+.academy-project-sequence { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; margin-block: 16px; } /* Distribuye anterior, posición y siguiente. */
+.academy-project-sequence [data-project-prev] { grid-column: 1; justify-self: start; } /* Conserva la posición izquierda. */
+.academy-project-sequence [data-project-position] { grid-column: 2; text-align: center; } /* Centra el indicador. */
+.academy-project-sequence [data-project-next] { grid-column: 3; justify-self: end; } /* Conserva la posición derecha. */
+.academy-project-sequence a { white-space: normal; overflow-wrap: anywhere; text-align: center; } /* Permite títulos extensos. */
+.academy-project-sequence [hidden] { display: none !important; } /* Oculta límites de la secuencia. */
+@media (max-width: 700px) { .academy-project-sequence { grid-template-columns: minmax(0,1fr); } .academy-project-sequence > * { grid-column: 1 !important; justify-self: stretch !important; } } /* Apila en pantallas estrechas. */

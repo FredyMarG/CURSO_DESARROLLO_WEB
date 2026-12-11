@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
     <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <script src="visor-solucion.js?v=2" defer></script>
+    <script src="visor-solucion.js?v=3" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="html" data-course-route="Proyectos/index.html">
     <main class="academy-practice">
@@ -26,6 +26,11 @@
             <p id="solutionDescription" class="academy-practice-description">Explora la solución en HTML puro dentro de un contenedor visual de la academia, compara con HTML sin CSS o inspecciona el código fuente exacto.</p>
         </header>
 
+        <nav class="academy-project-sequence" aria-label="Proyectos superior">
+                <a class="academy-btn" data-project-prev hidden>← Proyecto anterior</a>
+                <span data-project-position aria-live="polite"></span>
+                <a class="academy-btn academy-btn-primary" data-project-next>Siguiente proyecto →</a>
+            </nav>
         <section class="academy-card-panel academy-project-preview-shell" aria-label="Controles y vista de la solución">
             <div class="academy-solution-toolbar">
                 <div id="solutionFileTabs" class="academy-solution-tabs" role="group" aria-label="Páginas de la solución"></div>
@@ -48,6 +53,11 @@
                 <pre id="solutionSource" class="code-block academy-solution-source"><code id="solutionSourceCode"></code></pre>
             </div>
         </section>
+        <nav class="academy-project-sequence" aria-label="Proyectos inferior">
+                <a class="academy-btn" data-project-prev hidden>← Proyecto anterior</a>
+                <span data-project-position aria-live="polite"></span>
+                <a class="academy-btn academy-btn-primary" data-project-next>Siguiente proyecto →</a>
+            </nav>
     </main>
 </body>
 </html>

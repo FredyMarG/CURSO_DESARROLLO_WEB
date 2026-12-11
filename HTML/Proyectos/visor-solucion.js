@@ -2,7 +2,7 @@
  * Propósito: Visor externo estilizado para las soluciones en HTML puro de los 4 proyectos del curso HTML5.
  * Responsabilidades:
  *   - Cargar dinámicamente la página seleccionada de cada proyecto sin alterar los archivos HTML puros en disco.
- *   - Inyectar una hoja de estilo de presentación dentro del iframe en modo estilizado y permitir alternar a HTML puro o código fuente.
+ *   - Cargar resultados autónomos con CSS y alternar a HTML puro o código fuente.
  *   - Sincronizar pestañas activas cuando el estudiante navega entre páginas dentro del propio iframe.
  * Dependencias: HTML/Proyectos/visor-solucion.html y RESOURCES COURSE/css/academy.css.
  */
@@ -105,7 +105,7 @@
     let activeFile = project.files.some((item) => item.file === requestedFile)
         ? requestedFile
         : project.files[0].file;
-    let activeMode = "styled";
+    let activeMode = ["styled", "raw", "source"].includes(params.get("modo")) ? params.get("modo") : "styled"; // Conserva el modo al avanzar.
 
     // Actualiza la cabecera y los enlaces contextuales del proyecto seleccionado.
     document.title = `${project.title} | Visor de solución`;
@@ -116,6 +116,28 @@
     backLinkEl.href = project.projectHref;
     evalLinkEl.href = project.evalHref;
     evalLinkEl.textContent = project.evalLabel;
+
+    // La secuencia sigue el catálogo del visor, no las páginas internas del resultado.
+    function actualizarSecuencia() {
+        const claves = Object.keys(PROJECTS); // Orden pedagógico de los proyectos.
+        const posicion = claves.indexOf(projectKey); // Índice del proyecto activo.
+        const destino = clave => "visor-solucion.html?" + new URLSearchParams({ proyecto: clave, modo: activeMode }).toString(); // Abre el siguiente visor en el mismo modo.
+        document.querySelectorAll("[data-project-position]").forEach(el => {
+            el.textContent = "Proyecto " + (posicion + 1) + " de " + claves.length; // Indica el avance.
+        });
+        document.querySelectorAll("[data-project-prev]").forEach(el => {
+            el.hidden = posicion === 0; // El primero no tiene proyecto anterior.
+            if (posicion > 0) {
+                el.href = destino(claves[posicion - 1]); // Navegación real mediante enlace.
+                el.textContent = "← " + PROJECTS[claves[posicion - 1]].title.replace("Solución ", "Proyecto ");
+            }
+        });
+        document.querySelectorAll("[data-project-next]").forEach(el => {
+            const siguiente = claves[posicion + 1]; // Recupera el proyecto siguiente si existe.
+            el.href = siguiente ? destino(siguiente) : "index.html"; // Al finalizar vuelve a la exhibición.
+            el.textContent = siguiente ? PROJECTS[siguiente].title.replace("Solución ", "Proyecto ") + " →" : "Volver a la exhibición de proyectos →";
+        });
+    }
 
     // Construye la ruta relativa hacia la carpeta solucion/ del proyecto activo.
     function getSolutionUrl(fileName) {
@@ -135,6 +157,7 @@
 
     // Actualiza el estado visual de los botones de modo y alterna entre iframe y código fuente.
     function updateModeButtons() {
+        actualizarSecuencia(); // Actualiza los destinos según el modo de visualización.
         const modes = [
             [modeStyledBtn, "styled"],
             [modeRawBtn, "raw"],
