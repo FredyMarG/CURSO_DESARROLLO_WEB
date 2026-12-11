@@ -3312,9 +3312,49 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             : (labRoot || projectRoot); // Selecciona el contenedor principal de tarjetas.
         if (!host) return; // Sale sin error si la página carece de contenedor destino.
 
+        // Determina la sección actual (Ejercicios, Laboratorios o Proyectos) para el selector de cursos.
+        const sectionFolder = isExerciseIndex ? 'Ejercicios' : (labRoot ? 'Laboratorios' : 'Proyectos'); // Carpeta compartida entre cursos.
+        const activeCourseId = document.body.dataset.courseId || document.body.dataset.tech || ''; // Identifica el curso actual.
+        const baseRoot = new URL('../../', location.href); // Resuelve la raíz del repositorio desde <Curso>/<Seccion>/index.html.
+        const courseDefs = [
+            { id: 'all', label: 'Todos', href: new URL('index.html?filter=' + sectionFolder.toLowerCase(), baseRoot).href, icons: [] },
+            { id: 'git', label: 'Git y GitHub', href: new URL('GIT%20y%20GITHUB/' + sectionFolder + '/index.html', baseRoot).href, icons: ['git.svg', 'github.svg'] },
+            { id: 'html', label: 'HTML5', href: new URL('HTML/' + sectionFolder + '/index.html', baseRoot).href, icons: ['html5.svg'] },
+            { id: 'css', label: 'CSS3', href: new URL('CSS/' + sectionFolder + '/index.html', baseRoot).href, icons: ['css3.svg'] },
+            { id: 'js', label: 'JavaScript', href: new URL('JAVASCRIPT/' + sectionFolder + '/index.html', baseRoot).href, icons: ['js.svg'] },
+            { id: 'node', label: 'Node.js', href: new URL('NODE/' + sectionFolder + '/index.html', baseRoot).href, icons: ['node.svg'] }
+        ];
+        if (!document.querySelector('[data-academy-course-switcher]') && !document.querySelector('[data-exhibition-root]')) {
+            const switcher = document.createElement('nav'); // Barra de salto directo entre cursos para la misma sección.
+            switcher.className = 'academy-course-switcher'; // Aplica diseño de cápsulas igual al portal.
+            switcher.dataset.academyCourseSwitcher = 'true'; // Evita duplicados en montajes posteriores.
+            switcher.setAttribute('aria-label', `Cambiar curso en ${sectionFolder}`); // Nombre accesible descriptivo.
+            for (const item of courseDefs) {
+                const a = document.createElement('a'); // Enlace relativo válido tanto offline como en HTTP.
+                a.className = 'academy-course-pill'; // Aplica estilo de píldora con icono.
+                a.href = item.href; // Destino de la misma categoría en el curso elegido.
+                if (item.id === activeCourseId) a.setAttribute('aria-current', 'page'); // Indica el curso activo.
+                for (const iconName of item.icons) {
+                    const img = document.createElement('img'); // Icono local SVG sin dependencia externa.
+                    img.src = new URL('RESOURCES%20COURSE/assets/icons/' + iconName, baseRoot).href; // Ruta relativa segura.
+                    img.alt = ''; // Decorativo porque el enlace ya incluye el texto del curso.
+                    img.width = 18;
+                    img.height = 18;
+                    a.appendChild(img); // Inserta el icono antes del nombre.
+                }
+                const span = document.createElement('span'); // Etiqueta textual del curso.
+                span.textContent = item.label; // Evita interpretar HTML.
+                a.appendChild(span); // Completa el contenido accesible de la píldora.
+                switcher.appendChild(a); // Añade la píldora a la barra.
+            }
+            const topbar = host.querySelector(':scope > .academy-topbar'); // Busca la cabecera de sección.
+            if (topbar) topbar.after(switcher); // Coloca la barra de cursos debajo del título de sección.
+            else host.prepend(switcher); // Inserta al inicio si no hay cabecera interna.
+        }
+
         const cards = [...host.querySelectorAll('.course-module-grid > li, [data-lab-level] ol > li, [data-academy-project-exhibition] ol > li')]
             .filter(li => li.querySelector('a')); // Recopila únicamente tarjetas reales con enlace.
-        if (cards.length < 3) return; // Omite el filtro en colecciones mínimas de 1 o 2 elementos.
+        if (cards.length < 3) return; // Omite el filtro textual en colecciones mínimas de 1 o 2 elementos.
 
         const entries = cards.map(li => ({
             li, // Referencia al elemento <li> de la tarjeta.
@@ -3409,8 +3449,10 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         search.addEventListener('input', applyFilters); // Filtra en tiempo real mientras escribe el estudiante.
         bar.append(search, pills, count); // Ensambla buscador, píldoras y contador.
 
+        const switcherEl = host.querySelector(':scope > [data-academy-course-switcher]'); // Busca la barra de cursos si se montó arriba.
         const topbar = host.querySelector(':scope > .academy-topbar'); // Busca la cabecera interna de la colección si existe.
-        if (topbar) topbar.after(bar); // Coloca la barra justo debajo del encabezado de sección.
+        if (switcherEl) switcherEl.after(bar); // Coloca la barra de búsqueda justo debajo del selector de cursos.
+        else if (topbar) topbar.after(bar); // Coloca la barra justo debajo del encabezado de sección.
         else host.prepend(bar); // Inserta la barra al inicio del contenedor cuando no hay .academy-topbar.
         applyFilters(); // Muestra el conteo inicial completo.
     }

@@ -31285,3 +31285,37 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-practice .acade
     color: #cbd5e1; /* Tono secundario legible junto a los filtros. */
     margin-inline-start: auto; /* Empuja el contador al extremo en pantallas amplias. */
 }
+.academy-course-switcher {
+    display: flex; /* Organiza las píldoras de cambio entre cursos de la academia. */
+    flex-wrap: wrap; /* Permite envolver en pantallas estrechas sin desbordamiento horizontal. */
+    align-items: center; /* Centra verticalmente iconos y etiquetas de cada curso. */
+    gap: 10px; /* Separa cada píldora de curso uniformemente. */
+    margin: 12px 0 0; /* Separa la barra de cursos respecto al encabezado de la colección. */
+}
+.academy-course-pill {
+    display: inline-flex; /* Alinea iconos SVG y nombre del curso en una sola línea. */
+    align-items: center; /* Centra verticalmente el icono y el texto. */
+    gap: 8px; /* Separa el icono tecnológico respecto al nombre del curso. */
+    padding: 8px 15px; /* Reserva área táctil cómoda y proporción visual de cápsula. */
+    border: 1px solid rgba(255, 255, 255, 0.16); /* Traza borde sutil idéntico al del portal principal. */
+    border-radius: 999px; /* Forma completa de cápsula redondeada. */
+    background: rgba(255, 255, 255, 0.06); /* Fondo traslúcido oscuro sobre el fondo del curso. */
+    color: #f8fafc; /* Texto claro legible en reposo. */
+    font: inherit; /* Hereda la tipografía global Outfit. */
+    font-size: 0.92rem; /* Tamaño equilibrado para barra de navegación entre cursos. */
+    font-weight: 600; /* Destaca el nombre del curso en la píldora. */
+    text-decoration: none; /* Elimina el subrayado predeterminado de enlace. */
+}
+.academy-course-pill:hover {
+    background: rgba(255, 255, 255, 0.12); /* Realza suavemente la cápsula al pasar el cursor. */
+    border-color: var(--tech-accent-border); /* Sugiere interactividad con el tono del curso actual. */
+}
+.academy-course-pill[aria-current="page"] {
+    border-color: var(--tech-accent); /* Resalta el curso activo con su color tecnológico. */
+    background: color-mix(in srgb, var(--tech-accent) 18%, rgba(11, 17, 32, 0.85)); /* Destaca el curso activo manteniendo contraste legible. */
+}
+.academy-course-pill img {
+    width: 18px; /* Mantiene tamaño uniforme para los iconos SVG de cada tecnología. */
+    height: 18px; /* Conserva proporción cuadrada 1:1. */
+    flex-shrink: 0; /* Impide deformar el icono en anchos reducidos. */
+}
