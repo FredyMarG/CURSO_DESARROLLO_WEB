@@ -82,9 +82,16 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba todas las ramas en <code>main.js</code>: edad 17 (rechazo por menor), edad 20 a las 0.2 (muy temprano), 1.5 (paga entrada), 2.5 con <code>free === false</code> (primer pase gratis y cambia <code>free</code> a <code>true</code>), 3.0 con <code>free === true</code> (paga entrada porque el pase ya fue usado) y 8.0 (fuera de horario).</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>/**
+            <p>Evalúa edad y horario antes de consumir el pase gratuito. Conserva el estado free.</p>
+            <h3>Casos de prueba</h3><p>17 años a las 2:30: rechazo; 18 años a las 00:30: paga; 20 años a las 02:00 con pase disponible: gratis; siguiente adulto a las 03:00: paga; 07:00: cerrado; hora 24: inválida.</p>
+            <p><strong>Alternativa válida:</strong> Separar validación y estado del pase en una función pura.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * EJERCICIO: validación de edad, horario y primer pase gratuito para entrar a una fiesta.
+ */
+
+/**
  * Evalúa todas las ramas de acceso a la fiesta (edad, horario y disponibilidad del primer pase gratis).
  * @param {number} edad - Edad declarada del visitante.
  * @param {number} time - Hora en formato decimal de madrugada (0 a 24).
@@ -109,7 +116,43 @@ function evaluarEntradaFiesta(edad, time, freeYaUsado) {
         return { permitido: true, gratis: false, nuevoFree: freeYaUsado, mensaje: "Puedes entrar, pero debes pagar la entrada.", horaTexto };
     }
     if (time &gt;= 2 &amp;&amp; time &lt; 7) {
-        if (!freeYaUsado) {</code></pre>
+        if (!freeYaUsado) {
+            return { permitido: true, gratis: true, nuevoFree: true, mensaje: "Puedes entrar gratis porque eres la primera persona después de las 02:00 AM.", horaTexto };
+        }
+        return { permitido: true, gratis: false, nuevoFree: true, mensaje: "Puedes entrar, pero debes pagar la entrada porque el pase gratuito ya fue otorgado.", horaTexto };
+    }
+    return { permitido: false, gratis: false, nuevoFree: freeYaUsado, mensaje: "La fiesta ya finalizó (horario de ingreso entre 00:30 y 07:00 AM).", horaTexto };
+}
+
+let anos = typeof document !== "undefined" ? document.getElementById("edad") : null,
+    msg = typeof document !== "undefined" ? document.getElementById("msg") : null,
+    hora = typeof document !== "undefined" ? document.getElementById("hora") : null,
+    sol = typeof document !== "undefined" ? document.getElementById("sol") : null,
+    mainSol = typeof document !== "undefined" ? document.getElementById("main-sol") : null,
+    free = false;
+
+/**
+ * Solicita edad y hora al usuario y muestra la decisión correspondiente en el DOM.
+ */
+const validarCliente = () =&gt; {
+    const edad = parseInt(prompt("¿Cuál es tu edad?"), 10);
+    if (anos) anos.textContent = Number.isFinite(edad) ? `Tienes ${edad} años` : "Edad no válida";
+    const time = Number.isFinite(edad) &amp;&amp; edad &gt;= 18 ? parseFloat(prompt("¿Qué hora es? (ej. 2.5 para 02:30 AM)")) : 0;
+    const res = evaluarEntradaFiesta(edad, time, free);
+    free = res.nuevoFree;
+    if (hora) hora.textContent = res.horaTexto;
+    if (msg) msg.textContent = res.mensaje;
+};
+
+if (sol) {
+    sol.addEventListener("click", () =&gt; {
+        if (mainSol) mainSol.style.display = "block";
+    });
+}
+
+if (typeof module !== "undefined" &amp;&amp; module.exports) {
+    module.exports = { evaluarEntradaFiesta };
+}</code></pre>
         </details>
     </section>
     </main>

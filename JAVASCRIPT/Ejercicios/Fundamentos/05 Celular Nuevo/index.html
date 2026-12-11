@@ -144,13 +144,22 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Prueba encender un equipo dos veces seguidas (debe indicar que ya está encendido o apagarlo) y verifica las 3 instancias en <code>main.js</code>.</p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>// Referencia el nodo "mobile" en mobiles para leer entradas o reflejar cambios en pantalla.
+            <p>Cada instancia guarda su propio estado. La subclase hereda funciones básicas y agrega capacidades de gama alta.</p>
+            <h3>Casos de prueba</h3><p>Apagado: reiniciar, fotografiar y grabar devuelven aviso; encender y reiniciar: conserva encendido; apagar: vuelve a false.</p>
+            <p><strong>Alternativa válida:</strong> Separar estado y renderizado mediante métodos y funciones auxiliares.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
+            <pre class="code-block"><code>/**
+ * EJERCICIO: modelado de celulares normales y de gama alta (herencia).
+ * Se listan en tablas HTML y se prueban métodos como encendido, fotos y video.
+ */
+
+// Referencia el nodo "mobile" en mobiles para leer entradas o reflejar cambios en pantalla.
 let mobiles = document.getElementById("mobile"),
     func = document.getElementById("func"),
     altag = document.getElementById("altag"),
     sol = document.getElementById("main-sol")
+    
     class Celular{ // Define clase
         /** Guarda las características físicas y de hardware del teléfono */
         constructor(color,peso, tamaño, rdc,ram){
@@ -161,6 +170,7 @@ let mobiles = document.getElementById("mobile"),
             this.memoriaRam = ram,
             this.encendido = false
         }
+
     /** Alterna encendido/apagado y devuelve un mensaje descriptivo */
         presionarBotonEncendido(){
             let estado; // Declara e inicializa variable local
@@ -171,7 +181,115 @@ let mobiles = document.getElementById("mobile"),
                 estado = "Celular Apagado";
                 this.encendido = false;
             }
-            return estado; // Retorna el resultado de la función</code></pre>
+            return estado; // Retorna el resultado de la función
+        }
+
+        /** Solicita reinicio si el equipo está encendido */
+        reiniciar(){
+            if (this.encendido === true) { // Evalúa condición lógica
+                // Entrega "Reiniciando el Celular" al invocador.
+                return "Reiniciando el Celular"
+            }else{
+                return "El celular esta apagado"; // Retorna el resultado de la función
+            }
+        }
+        
+        /** Mensaje simulado de captura de foto con la resolución configurada */
+        tomarFoto(){
+            if (!this.encendido) return "El celular está apagado"; // Impide usar la cámara apagada.
+            return `Foto tomada en una resolución de ${this.resolucionDeCamara}`; // Retorna el resultado de la función
+        }
+
+        /** Mensaje simulado de grabación de video */
+        grabarVideo(){
+            if (!this.encendido) return "El celular está apagado"; // Impide grabar con el equipo apagado.
+            return `Grabando video en ${this.resolucionDeCamara}`; // Retorna el resultado de la función
+        }
+        /** Resumen HTML con color, peso, tamaño, cámara y RAM */
+        mobileInfo(){
+            // Entrega ` al invocador.
+            return `
+            Color: &lt;b&gt;${this.color}&lt;/b&gt;&lt;br&gt;
+            Peso: &lt;b&gt;${this.peso}&lt;/b&gt;&lt;br&gt;
+            Tamaño: &lt;b&gt;${this.tamaño}&lt;/b&gt;&lt;br&gt;
+            resolución de Video: &lt;b&gt;${this.resolucionDeCamara}&lt;/b&gt;&lt;br&gt;
+            Memoria Ram: &lt;b&gt;${this.memoriaRam}&lt;/b&gt;&lt;br&gt;
+            `;
+        }
+    }
+
+    /** Extiende Celular con cámara extra y funciones premium */
+    class CelularAltaGama extends Celular{ // Define clase
+        constructor(color,peso,tamaño,rdc,ram,rdce){
+            super(color,peso,tamaño,rdc,ram);
+            this.resolucionDeCamaraExtra = rdce;
+        }
+        grabarVideoLento(){
+            return `Tiene Video en Cámara Lenta`; // Retorna el resultado de la función
+        }
+        reconocimientoFacial(){
+            // Entrega "Tiene Reconocimiento Facial" al invocador.
+            return "Tiene Reconocimiento Facial"
+        }
+        infoAltaGama(){
+            // Entrega this.mobileInfo() + `Resolución de cámara ex al invocador.
+            return this.mobileInfo() + `Resolución de cámara extra: &lt;b&gt;${this.resolucionDeCamaraExtra}&lt;/b&gt;`
+        }
+    }
+
+const celular = [
+    new Celular("rojo","150g","5'", "HD","1GB"),
+    new Celular("negro","155g","5.4'", "Full HD","2GB"),
+    new Celular("blanco","146g","5.9'", "Full HD","2GB")
+]
+
+const celag = [
+    new CelularAltaGama("Rojo", "130g", "5.2'","4K","3GB","Full HD"),
+    new CelularAltaGama("Negro", "140g", "6'","4K","4GB"," HD"),
+    new CelularAltaGama("Azul", "136g", "5.5'", "8K", "16GB","Full HD")
+]
+
+/**
+ * Rellena las tablas del DOM con datos de celulares básicos y de gama alta.
+ */
+function mostrar(){ // Define función reutilizable
+    mobiles.textContent = ''; // Evita duplicar filas al repetir la demostración.
+    func.textContent = '';
+    altag.textContent = '';
+    for (let i = 0; i &lt; celular.length; i++) { // Itera sobre elementos o rango
+        mobiles.innerHTML += `&lt;tr&gt;
+                        &lt;td&gt;${i+1}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].color}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].peso}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].tamaño}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].resolucionDeCamara}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].memoriaRam}&lt;/td&gt;
+                    &lt;/tr&gt;`
+        func.innerHTML += `&lt;tr&gt;
+                        &lt;td&gt;${i+1}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].presionarBotonEncendido()}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].reiniciar()}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].presionarBotonEncendido()}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].tomarFoto()}&lt;/td&gt;
+                        &lt;td&gt;${celular[i].grabarVideo()}&lt;/td&gt;
+                    &lt;/tr&gt;`
+    }
+
+    for (let i = 0; i &lt; celag.length; i++) { // Itera sobre elementos o rango
+        altag.innerHTML += ` &lt;tr&gt;
+                            &lt;td&gt;${i+1}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].color}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].peso}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].tamaño}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].resolucionDeCamara}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].memoriaRam}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].reconocimientoFacial()}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].resolucionDeCamaraExtra}&lt;/td&gt;
+                            &lt;td&gt;${celag[i].grabarVideoLento()}&lt;/td&gt;
+                        &lt;/tr&gt;`
+    }
+    sol.style.display = "block"
+}</code></pre>
         </details>
     </section>
     </main>
