@@ -33,7 +33,7 @@
             <h1>17. 🎓 Promedio de Notas — Try/Catch y Validación</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Promedio de Notas Corrección. <strong>Prerrequisitos:</strong> js-doc-09.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <!-- Contenedor principal para el enunciado del ejercicio. -->
@@ -76,6 +76,7 @@
     <div id="solucion" class="solucion" hidden> <!-- Sección del formulario -->
         <form class="nota-form">
             <h2>Introduce la nota del alumno</h2>
+            <label for="nota">Nota del último examen (0–10)</label>
             <input type="number" id="nota" aria-label="Nota del alumno" step="any" placeholder="Nota del alumno" min="0" max="10" required />
             <button type="button" id="guardar" class="guardar">Guardar nota</button>
         </form>
@@ -85,10 +86,12 @@
         <div class="modal">
             <button type="button" class="modal__close-button" aria-label="Cerrar resultado">×</button>
             <h3 class="resultado" id="resultado-nota"></h3>
+            <div class="academy-grade-summary">
             <p class="primera"></p>
             <p class="segunda"></p>
             <p class="tercera"></p>
             <p class="promedio"></p>
+            </div>
             <p class="mensaje"></p>
         </div>
     </dialog>
@@ -275,6 +278,9 @@ const abrirModal = (res, msg, prevRes, promedio) =&gt; {
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     resElement.textContent = res;
+    document.getElementById("nota").setAttribute("aria-invalid", String(res === "Error"));
+    document.getElementById("nota").classList.toggle("academy-field-fail", res === "Error");
+    document.getElementById("nota").classList.toggle("academy-field-pass", res !== "Error");
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     msgElement.textContent = msg;
 

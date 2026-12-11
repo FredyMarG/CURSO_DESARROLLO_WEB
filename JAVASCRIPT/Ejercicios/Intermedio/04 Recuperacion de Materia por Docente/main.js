@@ -42,17 +42,21 @@ confirmar.addEventListener("click",()=> {
     const selects = [...grid.querySelectorAll("select")]; // Recupera los controles.
     resultado.hidden = false; // Muestra la respuesta.
     if (selects.length !== alumnos.length || selects.some(s=>!s.value)) { // Verifica todas las selecciones.
-        resultado.className = "resultado-msg error"; // Estado de error.
-        resultado.textContent = "Selecciona una semana para cada alumno."; // Indica la corrección necesaria.
+        resultado.className = "resultado-msg academy-feedback-result academy-feedback-error"; // Estado de error.
+        resultado.textContent = "Selecciona una semana para cada alumno.";
+        selects.forEach(s => { s.classList.toggle("academy-field-fail", !s.value); s.setAttribute("aria-invalid", String(!s.value)); });
+        selects.find(s => !s.value)?.focus(); // Indica la corrección necesaria.
         // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
     for (const [i,select] of selects.entries()) { // Guarda los datos validados.
         alumnos[i].semana = select.value; // Actualiza el estado en memoria.
-        select.parentElement.textContent = select.value; // Reemplaza el control por la semana.
+        const celda = select.parentElement;
+        celda.classList.add("academy-feedback-added");
+        celda.textContent = select.value + " · Confirmada"; // Reemplaza el control por la semana.
     }
     confirmado = true; // Marca el estado final.
     confirmar.hidden = true; // Impide cambios accidentales.
-    resultado.className = "resultado-msg success"; // Estado positivo.
+    resultado.className = "resultado-msg academy-feedback-result academy-feedback-success"; // Estado positivo.
     resultado.textContent = "Semanas asignadas en esta sesión."; // No afirma persistencia en un servidor.
 });

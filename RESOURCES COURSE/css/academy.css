@@ -31634,3 +31634,37 @@ html:root:root[data-academy-view~="ejercicio-template"] .academy-field-message:e
         animation: academy-practice-reveal .3s ease both;
     }
 }
+
+/* Componentes de resultados de prácticas intermedias. */
+html:root:root[data-academy-view~="ejercicio-template"] .academy-array-grid,
+html:root:root[data-academy-view~="ejercicio-template"] .academy-grade-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+    margin-block: 12px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-array-card,
+html:root:root[data-academy-view~="ejercicio-template"] .academy-grade-summary > p {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--tech-accent-border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-array-card > p:last-child {
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-grade-summary > .promedio {
+    grid-column: 1 / -1;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+html:root:root[data-academy-view~="ejercicio-template"] .academy-recovery-grid {
+    overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:root:root[data-academy-view~="ejercicio-template"] :is(.academy-progress-row, .academy-array-card, .academy-grade-summary > p) {
+        animation: academy-practice-reveal .42s ease both;
+    }
+}

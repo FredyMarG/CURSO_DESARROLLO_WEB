@@ -105,7 +105,7 @@ const devolverMaterias = async () => {
 
         // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const row = document.createElement("div");
-        row.className = "materia";
+        row.className = "materia academy-progress-row";
 
         // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const nombreEl = document.createElement("div");
@@ -127,8 +127,8 @@ const devolverMaterias = async () => {
     const promedio = (sumaNotas / materias.length).toFixed(2);
     // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const resumen = document.createElement("div");
-    resumen.className = "materia";
-    resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
+    resumen.className = "materia academy-feedback-result academy-feedback-success";
+    // El resumen hereda el componente compartido de resultado.
     resumen.innerHTML = `<div class="nombre"><strong>Promedio General</strong></div><div class="nota"><strong>${promedio}</strong></div>`;
     materiasHTML.appendChild(resumen);
     // Prepara heading con el valor derivado de materiasHTML.querySelector("h2").
@@ -146,6 +146,8 @@ button.addEventListener("click", async () => {
     if (cargandoMaterias) return;
     cargandoMaterias = true;
     button.disabled = true;
+    button.textContent = "Consultando notas…";
+    materiasHTML.setAttribute("aria-busy", "true");
 
     solucion.hidden = false; // Muestra el panel común.
 
@@ -159,5 +161,7 @@ button.addEventListener("click", async () => {
     } finally {
         cargandoMaterias = false;
         button.disabled = false;
+        button.textContent = "👀 Solución";
+        materiasHTML.setAttribute("aria-busy", "false");
     }
 });

@@ -24,6 +24,8 @@ const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
 botonInfo.addEventListener("click", async () => {
     if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
     botonInfo.disabled = true;
+    botonInfo.textContent = "Consultando…";
+    errorMsg.textContent = "Consultando datos…";
     // Prepara data con el valor derivado de null.
     let data = null;
     // Prepara origen con el valor derivado de "servidor".
@@ -53,6 +55,7 @@ botonInfo.addEventListener("click", async () => {
     }
 
     botonInfo.disabled = false;
+    botonInfo.textContent = "Obtener Info";
     aprobados.replaceChildren("Aprobados: ");
     // Prepara totalAprobados con el valor derivado de document.createElement("b").
     const totalAprobados = document.createElement("b");
@@ -69,13 +72,15 @@ botonInfo.addEventListener("click", async () => {
 
     // Compara valor y tipo sin coerción implícita (origen === "offline").
     if (origen === "offline") {
+        errorMsg.className = "error-msg academy-feedback-result academy-feedback-warning";
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
         // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
         errorMsg.classList.remove("error");
     } else {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        errorMsg.textContent = "";
+        errorMsg.textContent = "Datos recibidos correctamente.";
+        errorMsg.className = "error-msg academy-feedback-result academy-feedback-success";
         // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
         errorMsg.classList.remove("error");
     }
