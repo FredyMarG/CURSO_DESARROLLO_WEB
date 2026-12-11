@@ -43,11 +43,11 @@
             indicado.
         </p>
         <ol type="A">
-            <li>Crear sistema que le muestre a cofla las llaves posibles, con sus imagenes y cofla debe seleccionar cual llave elegir, una vez que cofla seleccionó la llave, envia los datos al servidor, otro programador se encargará de el resto.</li>
+            <li>Crear sistema que le muestre a cofla las llaves posibles, con sus imagenes y cofla debe seleccionar cual llave elegir, una vez que cofla seleccionó la llave, simula localmente el envío del modelo; no se utiliza un servidor.</li>
         </ol>
             <h3>Criterios de aceptación</h3>
             <ul><li>Genera dinámicamente las 20 tarjetas de llaves con DocumentFragment.</li><li>Asigna un modelo único y precio aleatorio a cada llave.</li><li>Permite seleccionar exactamente una llave y reflejar su modelo oculto en el formulario.</li></ul>
-            <p><strong>Resultado esperado:</strong> el catálogo renderiza 20 llaves y el botón Comprar envía el modelo seleccionado.</p>
+            <p><strong>Resultado esperado:</strong> el catálogo renderiza 20 llaves y el botón Confirmar selección muestra el modelo en una simulación local, sin servidor.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -85,9 +85,18 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Comprueba que las 20 llaves se rendericen con foco accesible y que el valor seleccionado quede listo antes de enviar; </p>
-            <p><strong>Casos de prueba:</strong> Normal: entrada estándar esperada. Límite: valores en frontera (0, mínimo/máximo o lista vacía). Inválido: entrada vacía, nula o fuera de rango rechazada con mensaje claro. <strong>Alternativa válida:</strong> puedes usar operadores ternarios, <code>switch</code> o funciones auxiliares puras para separar validación y cálculo.</p>
-            <pre><code>// Referencia el nodo ".flex-container" en contenedor para leer entradas o reflejar cambios en pantalla.
+            <p>DocumentFragment reúne las 20 tarjetas antes de insertarlas. Cada modelo es único; la selección actualiza el campo oculto y aria-pressed. El envío se simula localmente, no transmite datos.</p>
+            <h3>Casos de prueba</h3><p>Al abrir solucion.html: 20 tarjetas, modelos 1001–1020 y precios entre 30 y 40 USD; confirmar sin seleccionar: aviso; elegir modelo 1001 y luego 1020: solo la última tarjeta seleccionada; confirmar: mensaje con Modelo 1020; Enter o Espacio seleccionan la tarjeta enfocada.</p>
+            <p><strong>Alternativa válida:</strong> Usar botones nativos y crear nodos con createElement en lugar de construir cadenas HTML.</p>
+            <h3>Código completo de la demostración</h3>
+            <p>Este script utiliza los controles del archivo solucion.html.</p>
+            <pre class="code-block"><code>/**
+ * Lógica para la generación dinámica, renderizado optimizado con DocumentFragment
+ * y selección accesible de llaves en el DOM.
+ * Genera 20 ilustraciones SVG locales para practicar el DOM sin conexión.
+ */
+
+// Referencia el nodo ".flex-container" en contenedor para leer entradas o reflejar cambios en pantalla.
 const contenedor = document.querySelector(".flex-container");
 // Referencia el nodo ".send-button" en boton para leer entradas o reflejar cambios en pantalla.
 const boton = document.querySelector(".send-button");
@@ -99,7 +108,9 @@ const keyDataInput = document.querySelector(".key-data");
 const statusPill = document.getElementById("selectedStatus");
 // Referencia el nodo "resultBox" en resultBox para leer entradas o reflejar cambios en pantalla.
 const resultBox = document.getElementById("resultBox");
+
 boton.value = boton.value.toUpperCase();
+
 /**
  * Paleta para generar respaldos SVG únicos mientras cargan las fotos o si no hay internet.
  */
@@ -109,10 +120,126 @@ const COLORES_RESPALDO = [
     "#60a5fa", "#fb7185", "#2dd4bf", "#c084fc", "#f87171",
     "#22d3ee", "#fcd34d", "#34d399", "#818cf8", "#f472b6"
 ];
+
 /**
  * Genera una imagen SVG de respaldo mientras carga la foto real o sin internet.
  */
-function respaldoOfflineSVG(indice) {</code></pre>
+function respaldoOfflineSVG(indice) {
+    const color = COLORES_RESPALDO[(indice - 1) % COLORES_RESPALDO.length]; // Identifica el modelo.
+    const radio = 12 + (indice % 7); // Varía la forma del cabezal.
+    const diente = 7 + (indice % 5) * 3; // Varía la profundidad del diente.
+    // Prepara svg con el valor derivado de `&lt;svg xmlns="http://www.w3.org/2000/svg" vie….
+    const svg = `&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100"&gt;
+        &lt;rect width="160" height="100" rx="12" fill="#090f20"/&gt;
+        &lt;circle cx="42" cy="50" r="${radio}" fill="none" stroke="${color}" stroke-width="4"/&gt;
+        &lt;path d="M${42+radio},50 H134 V${50+diente} H122 V50 H108 V${55+indice%9} H96 V50" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/&gt;
+        &lt;text x="148" y="20" text-anchor="end" font-family="monospace" font-size="11" fill="${color}"&gt;#${String(indice).padStart(2, "0")}&lt;/text&gt;
+    &lt;/svg&gt;`;
+    // Entrega `data:image/svg+xml;utf8,${encodeURIComponen al invocador.
+    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+/**
+ * Genera el contenido HTML de una tarjeta de llave.
+ */
+function crearLLave(nombre, modelo, precio, indice) {
+    // Prepara fallback con el valor derivado de respaldoOfflineSVG(indice).
+    const fallback = respaldoOfflineSVG(indice);
+    // Prepara img con el valor derivado de `&lt;img class="llave-img" data-key-idx="${indi….
+    const img = `&lt;img class="llave-img" data-key-idx="${indice}" src="${fallback}" alt="${nombre} (${modelo})" loading="lazy"&gt;`;
+    // Prepara titulo con el valor derivado de `&lt;h2&gt;${nombre}&lt;/h2&gt;`.
+    const titulo = `&lt;h2&gt;${nombre}&lt;/h2&gt;`;
+    // Prepara sub con el valor derivado de `&lt;h3 id="${modelo}"&gt;${modelo}&lt;/h3&gt;`.
+    const sub = `&lt;h3 id="${modelo}"&gt;${modelo}&lt;/h3&gt;`;
+    // Prepara valor con el valor derivado de `&lt;p&gt;Precio: &lt;b&gt;${precio}&lt;/b&gt;&lt;/p&gt;`.
+    const valor = `&lt;p&gt;Precio: &lt;b&gt;${precio}&lt;/b&gt;&lt;/p&gt;`;
+    // Entrega [img, titulo, sub, valor] al invocador.
+    return [img, titulo, sub, valor];
+}
+
+/**
+ * Actualiza el campo oculto del formulario y el feedback visual.
+ */
+function seleccionarLlave(card, nombre, modelo, precio) {
+    document.querySelectorAll(".flex-item.selected").forEach((el) =&gt; {
+        // Ejecuta esta operación dentro del flujo interactivo (el.classList.remove("selected");).
+        el.classList.remove("selected");
+        el.setAttribute("aria-pressed", "false");
+    });
+    // Ejecuta esta operación dentro del flujo interactivo (card.classList.add("selected");).
+    card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
+    keyDataInput.value = modelo;
+
+    // Bifurca la lógica cuando se cumple (statusPill).
+    if (statusPill) {
+        statusPill.textContent = `🔑 Seleccionaste: ${nombre} — ${modelo} (${precio})`; // Actualiza contenido en el DOM
+        // Ejecuta esta operación dentro del flujo interactivo (statusPill.classList.add("has-selection");).
+        statusPill.classList.add("has-selection");
+    }
+    // Bifurca la lógica cuando se cumple (resultBox).
+    if (resultBox) {
+        resultBox.className = "result-box";
+        resultBox.textContent = ""; // Actualiza contenido en el DOM
+    }
+}
+
+// Prepara fragment con el valor derivado de document.createDocumentFragment().
+const fragment = document.createDocumentFragment();
+
+// Itera paso a paso sobre la colección o rango hasta agotar la condición.
+for (let i = 1; i &lt;= 20; i++) {
+    const modeloRandom = 1000 + i; // Identificador único y reproducible para cada modelo.
+    // Calcula precioRandom aplicando operaciones numéricas nativas de Math.
+    const precioRandom = `$${(Math.random() * 10 + 30).toFixed(2)}`;
+    // Prepara nombre con el valor derivado de `Llave ${i}`.
+    const nombre = `Llave ${i}`;
+    // Prepara modelo con el valor derivado de `Modelo ${modeloRandom}`.
+    const modelo = `Modelo ${modeloRandom}`;
+
+    // Prepara llave con el valor derivado de crearLLave(nombre, modelo, precioRandom, i).
+    const llave = crearLLave(nombre, modelo, precioRandom, i);
+    // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
+    const div = document.createElement("div");
+
+    div.tabIndex = 0;
+    div.setAttribute("role", "button");
+    div.setAttribute("aria-pressed", "false");
+    // Ejecuta esta operación dentro del flujo interactivo (div.classList.add(`item-${i}`, "flex-item");).
+    div.classList.add(`item-${i}`, "flex-item");
+    div.innerHTML = llave.join(""); // Actualiza contenido en el DOM
+
+    // Escucha el evento "click" en div para actualizar el estado y la vista ante la interacción.
+    div.addEventListener("click", () =&gt; seleccionarLlave(div, nombre, modelo, precioRandom));
+    // Escucha el evento "keydown" en div para actualizar el estado y la vista ante la interacción.
+    div.addEventListener("keydown", (e) =&gt; {
+        // Compara valor y tipo sin coerción implícita (e.key === "Enter" || e.key === " ").
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            seleccionarLlave(div, nombre, modelo, precioRandom);
+        }
+    });
+
+    fragment.appendChild(div);
+}
+
+contenedor.appendChild(fragment);
+
+// Las ilustraciones locales permiten completar el ejercicio sin conexión ni servicios externos.
+
+// Escucha el evento "submit" en form para actualizar el estado y la vista ante la interacción.
+form.addEventListener("submit", (e) =&gt; {
+    e.preventDefault();
+    // Corta la ejecución temprana si falta keyDataInput.value para evitar referencias nulas.
+    if (!keyDataInput.value) {
+        resultBox.textContent = "⚠️ Primero selecciona una llave haciendo clic sobre su tarjeta."; // Actualiza contenido en el DOM
+        resultBox.className = "result-box err";
+        // Sale de la función sin ejecutar acciones adicionales.
+        return;
+    }
+    resultBox.textContent = `✅ Simulación local: seleccionaste la llave ${keyDataInput.value}.`; // Actualiza contenido en el DOM
+    resultBox.className = "result-box ok";
+});</code></pre>
         </details>
     </section>
     </main>

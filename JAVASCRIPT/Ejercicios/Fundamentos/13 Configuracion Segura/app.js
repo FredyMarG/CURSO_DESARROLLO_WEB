@@ -19,7 +19,7 @@
     function resolverConfig(rawIntentos, rawCiudad) {
         const texto = String(rawIntentos ?? "").trim();
         const numero = texto === "" ? null : Number(texto);
-        if (numero !== null && Number.isNaN(numero)) {
+        if (numero !== null && !Number.isFinite(numero)) {
             throw new Error("El límite de intentos debe ser un número válido o vacío.");
         }
         // Construye un objeto simulando ausencia de dirección cuando el campo está vacío.
