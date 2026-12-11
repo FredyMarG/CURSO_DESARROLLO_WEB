@@ -19,7 +19,7 @@
             <h1>22A. Herencia por Prototipos</h1>
             <p class="academy-practice-description">Inspecciona propiedades propias vs heredadas usando Object.create(), Object.hasOwn() y Object.getPrototypeOf().</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M20 · Prototipos: cadena de prototipos, delegación y diferenciación entre propiedad propia y heredada.</p>
@@ -93,6 +93,7 @@
             : enCadena
                 ? (Object.hasOwn(vehiculoProto, clave) ? "Heredada de vehiculoProto" : "Heredada de Object.prototype")
                 : "No encontrada en la cadena de prototipos";
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = `Clave "${clave}": Object.hasOwn = ${esPropia} | en cadena (in) = ${enCadena} | Origen: ${origen}`;
     });
 })();</code></pre>

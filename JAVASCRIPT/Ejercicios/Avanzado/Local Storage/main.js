@@ -70,6 +70,7 @@ const aplicarIdiomaUI = (codigoIdioma) => {
     if (estadoStorage) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoStorage.textContent = `localStorage.getItem("idioma") ➔ "${codigoIdioma}"`;
+        estadoStorage.classList.toggle("academy-feedback-success", localStorage.getItem("idioma") === codigoIdioma); // Distingue la preferencia persistida del valor predeterminado.
     }
 
     // Actualizamos el título, la descripción y el texto de los botones en la página principal
@@ -90,25 +91,25 @@ const aplicarIdiomaUI = (codigoIdioma) => {
 // 4. FUNCIONES DE CONTROL DEL MODAL (abrirModal Y cerrarModal)
 // ==============================================================================
 
-// Función flecha encargada de animar la salida del modal y ocultarlo tras completarse la transición
-const cerrarModal = () => {
-    // Aplicamos la animación CSS 'desaparecer' de 0.5 segundos conservando su estado final ('forwards')
-    modal.style.animation = "academy-js-local-storage-desaparecer 0.5s ease forwards";
+// Conserva el temporizador de cierre para cancelar una salida obsoleta al reabrir.
+let cierreModal = null;
 
-    // Esperamos 500 milisegundos (lo que dura la animación) antes de aplicar 'display: none'
-    setTimeout(() => {
-        modal.style.display = "none";
+// Solicita la salida visual y oculta el modal al terminar.
+const cerrarModal = () => {
+    clearTimeout(cierreModal); // Cancela un cierre anterior.
+    modal.dataset.modalState = "closing"; // La plantilla controla la animación.
+    cierreModal = setTimeout(() => { // Espera la salida original.
+        modal.hidden = true; // Retira el diálogo del flujo y de la navegación.
+        modal.dataset.modalState = "closed"; // Registra el estado final.
     }, 500);
 };
 
-// Función flecha encargada de volver a mostrar el modal si el usuario desea cambiar su preferencia
+// Reabre el diálogo sin dejar que un cierre anterior lo oculte.
 const abrirModal = () => {
-    // Devolvemos la visualización flexible para centrar la ventana modal en pantalla
-    modal.style.display = "flex";
-    // Aplicamos la animación de entrada 'aparecer'
-    modal.style.animation = "academy-js-local-storage-aparecer 0.4s ease forwards";
+    clearTimeout(cierreModal); // Cancela la ocultación pendiente.
+    modal.hidden = false; // Restablece la visibilidad.
+    modal.dataset.modalState = "open"; // Activa la animación compartida.
 };
-
 
 // ==============================================================================
 // 5. FUNCIÓN DE REGISTRO DE EVENTOS DE SELECCIÓN (definirIdioma)
@@ -221,7 +222,8 @@ if (idioma !== "es" && idioma !== "en") {
     console.log("Primera visita detectada (idioma === null). Mostrando modal de selección...");
 } else {
     // Si ya existe un idioma guardado ("es" o "en"), ocultamos el modal de inmediato
-    modal.style.display = "none";
+    modal.hidden = true; // Oculta la selección si ya existe una preferencia.
+    modal.dataset.modalState = "closed";
     // Y aplicamos directamente el idioma recuperado de localStorage en la interfaz
     aplicarIdiomaUI(idioma);
 }

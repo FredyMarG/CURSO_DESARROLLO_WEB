@@ -40,7 +40,7 @@ if (typeof document !== "undefined") {
         // Prevenimos el comportamiento por defecto del navegador para permitir el soltado del archivo
         e.preventDefault();
         // Resaltamos el borde y texto en cian neón al arrastrar un archivo encima
-        changeStyle(e.target, "#00f0ff");
+        changeStyle(zona, "drag");
     });
 
     // Escuchamos el evento 'dragleave' que se dispara cuando el archivo arrastrado sale del área de la zona
@@ -48,7 +48,7 @@ if (typeof document !== "undefined") {
         // Prevenimos el comportamiento por defecto del navegador
         e.preventDefault();
         // Restauramos el borde y texto a su tono suave original
-        changeStyle(e.target, "#94a3b8");
+        changeStyle(zona, "idle");
     });
 
     // Escuchamos el evento 'drop' que se dispara en el momento en que el usuario suelta el archivo
@@ -56,7 +56,7 @@ if (typeof document !== "undefined") {
         // Prevenimos que el navegador abra el archivo directamente en una nueva pestaña
         e.preventDefault();
         // Restauramos el estilo visual de la zona de arrastre a su tono suave original
-        changeStyle(e.target, "#94a3b8");
+        changeStyle(zona, "idle");
 
         // Limpiamos el resultado anterior y removemos la clase de animación para preparar la nueva carga
         result.classList.remove("animar-aparicion");
@@ -100,12 +100,12 @@ if (typeof document !== "undefined") {
         }
     };
 
-    // Función que altera dinámicamente el color del texto y del borde de 4px de la zona de arrastre
-    const changeStyle = (obj, col) => {
-        // Asignamos el color recibido a la propiedad color de texto
-        obj.style.color = col;
-        // Asignamos el borde discontinuo (dashed) de 4px con el color indicado
-        obj.style.border = `4px dashed ${col}`;
+    // Función que comunica el estado de la zona a la plantilla global
+    const changeStyle = (obj, estado) => {
+        // Asignamos el estado semántico al atributo data-feedback
+        obj.dataset.feedback = estado; // Delega color y borde al CSS global.
+        // La plantilla determina el borde sin alterar la geometría
+        // El atributo de estado activa los selectores compartidos.
     };
 
     // Función que inyecta el archivo procesado en el contenedor y ejecuta la animación de aparición
@@ -207,7 +207,7 @@ if (typeof document !== "undefined") {
             if (barraDeCarga) {
                 barraDeCarga.style.width = "0%";
                 // Restauramos el gradiente tecnológico predeterminado
-                barraDeCarga.style.background = "";
+                barraDeCarga.classList.remove("academy-load-complete"); // Restablece el estado visual.
             }
             // Mostramos el porcentaje inicial claramente en 0%
             if (porcentajeCarga) {
@@ -236,14 +236,14 @@ if (typeof document !== "undefined") {
                 }
                 // Cambiamos el color de la barra a un gradiente de éxito verde esmeralda
                 if (barraDeCarga) {
-                    barraDeCarga.style.background = "linear-gradient(90deg, #10b981, #06b6d4)";
+                    barraDeCarga.classList.add("academy-load-complete"); // Activa el estilo global de finalización.
                 }
                 // Cambiamos temporalmente el borde de la zona de arrastre a verde para confirmar éxito
-                changeStyle(zona, "#10b981");
+                changeStyle(zona, "success");
                 // Configuramos un temporizador de 1.4 segundos para restaurar el borde de la zona a gris
                 setTimeout(() => {
                     // Restauramos el borde de la zona de arrastre a su color original (#888)
-                    changeStyle(zona, "#888");
+                    changeStyle(zona, "idle");
                 }, 1400);
 
                 // Ejecutamos el callback para mostrar el archivo con la animación justo cuando la barra llega al 100%

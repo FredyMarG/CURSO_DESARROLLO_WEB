@@ -13,6 +13,7 @@ let lotesCargados = 0;
 const lazyHud = document.createElement("div");
 // Usa clase CSS global en lugar de cssText en línea.
 lazyHud.className = "academy-lazy-hud";
+lazyHud.setAttribute("role", "status"); // Anuncia la carga progresiva sin mover el foco.
 // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
 lazyHud.textContent = "👀 IntersectionObserver activo · Lotes: 0";
 // Bifurca la lógica cuando se cumple (publicaciones && publicaciones.parentNode).
@@ -156,7 +157,7 @@ const cargarPublicaciones = async (num) => {
                 // Si ya no hay más datos, creamos el mensaje de finalización
                 const noMore = document.createElement("H3");
                 // Asignamos una clase CSS específica para darle estilo
-                noMore.classList.add("sin-mas");
+                noMore.classList.add("sin-mas", "academy-feedback-result", "academy-feedback-success"); // Destaca el final del catálogo.
                 // Definimos el texto informativo
                 noMore.textContent = "No hay más publicaciones";
                 // Añadimos el mensaje al fragmento
@@ -173,6 +174,7 @@ const cargarPublicaciones = async (num) => {
     } catch (error) {
         // Mostramos en consola si ocurrió algún problema al obtener o procesar los datos
         console.error("Error al cargar las publicaciones:", error);
+        lazyHud.classList.add("academy-feedback-result", "academy-feedback-error"); // Identifica el fallo de carga.
         lazyHud.textContent = "No se pudieron cargar las publicaciones: " + error.message; // Informa el fallo en pantalla.
     }
 };

@@ -89,25 +89,23 @@ const btnReopenModal = document.getElementById("btnReopenModal");
 // Botón para borrar la cookie usando max-age=0
 const btnClearCookie = document.getElementById("btnClearCookie");
 
-/**
- * Muestra el modal de consentimiento con transición suave de opacidad.
- */
+// Conserva el cierre pendiente para evitar carreras al reabrir el consentimiento.
+let cierreModal = null;
+
+/** Muestra el consentimiento mediante el estado declarativo de la plantilla. */
 function abrirModal() {
-    // Colocamos el modal por encima del contenido
-    modalBg.style.zIndex = "9999";
-    // Activamos la opacidad al 100% para disparar la transición CSS
-    modalBg.style.opacity = "1";
+    clearTimeout(cierreModal); // Cancela la ocultación anterior.
+    modalBg.dataset.modalState = "open"; // Activa la transición compartida.
+    modalBg.removeAttribute("inert"); // Habilita los controles del diálogo.
 }
 
-/**
- * Oculta el modal suavemente y devuelve su z-index detrás del contenido tras finalizar.
- */
+/** Oculta el consentimiento respetando la transición de salida existente. */
 function cerrarModal() {
-    // Desvanecemos la opacidad a 0
-    modalBg.style.opacity = "0";
-    // Esperamos 450 ms (duración de la transición) antes de enviarlo atrás
-    setTimeout(() => {
-        modalBg.style.zIndex = "-1";
+    clearTimeout(cierreModal); // Evita cierres simultáneos.
+    modalBg.dataset.modalState = "closing"; // Inicia el desvanecimiento.
+    modalBg.setAttribute("inert", ""); // Impide navegar a controles en salida.
+    cierreModal = setTimeout(() => { // Conserva la duración original.
+        modalBg.dataset.modalState = "closed"; // Retira visualmente el diálogo.
     }, 450);
 }
 
@@ -124,15 +122,15 @@ function actualizarEstadoUI() {
     if (estado === "si") {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "✅ Cookies aceptadas (acceptedCookies = si)";
-        cookieStatus.className = "cookie-status success";
+        cookieStatus.className = "cookie-status success academy-feedback-result academy-feedback-success"; // Reutiliza el estado positivo compartido.
     } else if (estado === "no") {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "❌ Cookies rechazadas (acceptedCookies = no)";
-        cookieStatus.className = "cookie-status error";
+        cookieStatus.className = "cookie-status error academy-feedback-result academy-feedback-warning"; // Rechazar es una decisión válida, no un fallo técnico.
     } else {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         cookieStatus.textContent = "⏳ Aún no has elegido una preferencia de cookies.";
-        cookieStatus.className = "cookie-status warning";
+        cookieStatus.className = "cookie-status warning academy-feedback-result academy-feedback-warning"; // Indica una decisión pendiente.
     }
 }
 

@@ -28,6 +28,7 @@
             : enCadena
                 ? (Object.hasOwn(vehiculoProto, clave) ? "Heredada de vehiculoProto" : "Heredada de Object.prototype")
                 : "No encontrada en la cadena de prototipos";
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = `Clave "${clave}": Object.hasOwn = ${esPropia} | en cadena (in) = ${enCadena} | Origen: ${origen}`;
     });
 })();

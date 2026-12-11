@@ -142,12 +142,14 @@ if (btnCronoToggle) {
             clearInterval(cronoTimer);
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             btnCronoToggle.textContent = "▶ Reanudar";
+            btnCronoToggle.classList.remove("academy-feedback-success"); // Retira el indicador de actividad al pausar.
         } else {
             cronoStart = performance.now();
             cronoRunning = true;
             cronoTimer = setInterval(renderCrono, 100);
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             btnCronoToggle.textContent = "⏸ Pausar";
+            btnCronoToggle.classList.add("academy-feedback-success"); // Identifica el cronómetro activo.
         }
         renderCrono();
     });
@@ -161,7 +163,10 @@ if (btnCronoReset) {
         cronoElapsed = 0;
         clearInterval(cronoTimer);
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        if (btnCronoToggle) btnCronoToggle.textContent = "▶ Iniciar cronómetro";
+        if (btnCronoToggle) { // Restablece el control después del reinicio.
+            btnCronoToggle.textContent = "▶ Iniciar cronómetro";
+            btnCronoToggle.classList.remove("academy-feedback-success"); // El cronómetro ya no está activo.
+        }
         renderCrono();
     });
 }

@@ -78,12 +78,14 @@ const aplicarTextura = (n) => {
     Array.from(hijos.children).forEach((el, idx) => {
         // Ejecuta esta operación dentro del flujo interactivo (el.classList.toggle("textura-activa", idx + ).
         el.classList.toggle("textura-activa", idx + 1 === Number(n));
+        el.setAttribute("aria-pressed", String(idx + 1 === Number(n))); // Expone la textura seleccionada.
     });
 
     // Bifurca la lógica cuando se cumple (estadoTransfer).
     if (estadoTransfer) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
+        estadoTransfer.classList.add("academy-feedback-success"); // Confirma la aplicación de la textura.
     }
     console.log(`[textura] Textura #${n} aplicada con éxito: url("${ruta}")`);
 };
@@ -179,12 +181,16 @@ if (btnResetZona) {
         zona.setAttribute("data-mensaje", "Arrastra y suelta una textura aquí");
 
         // Quitamos el indicador de textura activa de las miniaturas superiores
-        Array.from(hijos.children).forEach((el) => el.classList.remove("textura-activa"));
+        Array.from(hijos.children).forEach((el) => { // Restablece cada opción.
+            el.classList.remove("textura-activa");
+            el.setAttribute("aria-pressed", "false"); // Sincroniza la selección accesible.
+        });
 
         // Restauramos la píldora informativa superior
         if (estadoTransfer) {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             estadoTransfer.textContent = `e.dataTransfer.getData("textura") ➔ esperando arrastre...`;
+            estadoTransfer.classList.remove("academy-feedback-success"); // Retira la confirmación anterior.
         }
 
         console.log("[reset] Lienzo .zona restaurado a su estado inicial.");

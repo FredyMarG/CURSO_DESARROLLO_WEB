@@ -16,6 +16,7 @@
             `Movimiento reducido: ${mqReduced.matches}`,
             `Visibilidad: ${document.visibilityState}`
         ].join(" | ");
+        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = estado;
     }
 
