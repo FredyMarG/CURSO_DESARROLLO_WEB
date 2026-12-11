@@ -69,218 +69,8 @@
         }
     };
 
-    // Construye dinámicamente la hoja de estilo de presentación leyendo los tokens de color de data-tech en academy.css.
-    function buildPreviewCss() {
-        const computed = window.getComputedStyle(document.body);
-        const accent = computed.getPropertyValue("--tech-accent").trim() || "#f97316";
-        const accent2 = computed.getPropertyValue("--tech-accent-2").trim() || accent;
-        const accentSoft = computed.getPropertyValue("--tech-accent-soft").trim() || "rgba(249, 115, 22, 0.14)";
-        const accentBorder = computed.getPropertyValue("--tech-accent-border").trim() || "rgba(249, 115, 22, 0.35)";
-
-        return `
-        :root { color-scheme: dark; }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0 auto;
-            max-width: 960px;
-            padding: 24px 20px 40px;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.65;
-            background: #0b1120;
-            color: #e2e8f0;
-        }
-        body > a[href^="#"] {
-            display: inline-block;
-            margin-bottom: 12px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            border: 1px solid ${accentBorder};
-            background: ${accentSoft};
-            color: ${accent};
-            font-size: 0.86rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-        header, nav, main, article, section, aside, footer {
-            border-radius: 14px;
-        }
-        header {
-            padding: 18px 20px;
-            margin-bottom: 20px;
-            background: rgba(17, 25, 40, 0.88);
-            border: 1px solid ${accentBorder};
-        }
-        header > p {
-            margin: 0 0 10px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: #ffffff;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 0;
-            padding: 0;
-        }
-        nav a {
-            display: inline-block;
-            padding: 7px 13px;
-            border-radius: 9px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.05);
-            color: #f8fafc;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        nav a[aria-current="page"] {
-            background: linear-gradient(135deg, ${accent}, ${accent2});
-            color: #070a13;
-            border-color: transparent;
-        }
-        main {
-            display: grid;
-            gap: 18px;
-        }
-        article, section, aside {
-            padding: 18px 20px;
-            background: rgba(17, 25, 40, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        aside {
-            border-left: 3px solid ${accent};
-        }
-        footer {
-            margin-top: 22px;
-            padding: 14px 18px;
-            background: rgba(17, 25, 40, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-        h1, h2, h3 { color: #ffffff; line-height: 1.25; margin-top: 0; }
-        h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
-        h2 { font-size: 1.25rem; color: ${accent}; }
-        a { color: ${accent}; }
-        code {
-            padding: 2px 6px;
-            border-radius: 6px;
-            background: ${accentSoft};
-            color: #f8fafc;
-            font-family: ui-monospace, monospace;
-            font-size: 0.9em;
-        }
-        img, video, audio, picture, iframe {
-            max-width: 100%;
-            border-radius: 10px;
-        }
-        figure {
-            margin: 12px 0;
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(7, 10, 19, 0.55);
-        }
-        figcaption {
-            margin-top: 8px;
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0;
-            background: rgba(7, 10, 19, 0.6);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        caption {
-            text-align: left;
-            font-weight: 700;
-            color: ${accent};
-            margin-bottom: 8px;
-        }
-        th, td {
-            padding: 10px 12px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            text-align: left;
-        }
-        thead th {
-            background: ${accentSoft};
-            color: #ffffff;
-        }
-        fieldset {
-            margin: 0 0 14px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-        legend {
-            padding: 0 8px;
-            font-weight: 700;
-            color: ${accent};
-        }
-        label {
-            display: block;
-            margin: 10px 0 4px;
-            font-weight: 600;
-            color: #f1f5f9;
-        }
-        input, select, textarea {
-            width: 100%;
-            max-width: 480px;
-            padding: 9px 12px;
-            border-radius: 9px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(7, 10, 19, 0.9);
-            color: #f8fafc;
-            font: inherit;
-        }
-        input[type="checkbox"], input[type="radio"] {
-            width: auto;
-            margin-right: 6px;
-        }
-        button, input[type="submit"] {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 10px;
-            padding: 9px 16px;
-            border-radius: 10px;
-            border: 1px solid transparent;
-            background: linear-gradient(135deg, ${accent}, ${accent2});
-            color: #070a13;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        details {
-            margin: 10px 0;
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(7, 10, 19, 0.55);
-        }
-        summary {
-            cursor: pointer;
-            font-weight: 700;
-            color: ${accent};
-        }
-        dialog {
-            border-radius: 14px;
-            border: 1px solid ${accentBorder};
-            background: #0f172a;
-            color: #f8fafc;
-            padding: 20px;
-            max-width: 460px;
-        }
-        dialog::backdrop {
-            background: rgba(2, 6, 23, 0.72);
-        }
-    `;
-    }
+    // La presentación de los resultados reside en una hoja global, separada del HTML educativo.
+    const previewCssUrl = new URL("../../RESOURCES%20COURSE/css/project-preview.css", document.baseURI).href;
 
     // Referencias a los elementos de la interfaz del visor.
     const badgeEl = document.getElementById("solutionBadge");
@@ -390,18 +180,23 @@
         try {
             const doc = frameEl.contentDocument;
             if (!doc || !doc.head) {
+                if (activeMode === "styled") setNotice("Usa Live Server o GitHub Pages para visualizar la presentación.");
                 return;
             }
-            const existing = doc.getElementById("academy-solution-preview-css");
+            const existing = doc.getElementById("academy-solution-preview-css"); // Busca la presentación externa.
             if (activeMode === "styled") {
+                doc.documentElement.dataset.projectPreview = projectKey.split("/").pop(); // Selecciona la identidad de cada proyecto.
                 if (!existing) {
-                    const styleEl = doc.createElement("style");
-                    styleEl.id = "academy-solution-preview-css";
-                    styleEl.textContent = buildPreviewCss();
-                    doc.head.appendChild(styleEl);
+                    const sheet = doc.createElement("link"); // Carga CSS sin editar el archivo de solución.
+                    sheet.id = "academy-solution-preview-css"; // Permite retirarlo al volver a HTML puro.
+                    sheet.rel = "stylesheet"; // Declara una hoja de estilos.
+                    sheet.href = previewCssUrl; // Resuelve la ruta desde el visor.
+                    sheet.addEventListener("load", () => { if (activeMode === "styled") applyIframePresentation(); }, { once: true }); // Recalcula la altura después de cargar.
+                    doc.head.appendChild(sheet); // Activa la presentación.
                 }
-            } else if (existing) {
-                existing.remove();
+            } else {
+                if (existing) existing.remove(); // Retira el CSS de presentación.
+                delete doc.documentElement.dataset.projectPreview; // Recupera el documento sin atributos de estilo.
             }
 
             // Ajusta la altura del iframe al contenido renderizado para evitar doble scroll incómodo.

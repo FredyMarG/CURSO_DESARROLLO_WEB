@@ -31983,3 +31983,10 @@ html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"]
 .academy-inventory-steps { padding-inline-start: 1.5rem; overflow-wrap: anywhere; } /* Conserva pasos legibles a zoom alto. */
 .academy-inventory-code pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; } /* Evita desplazamiento horizontal del código comparado. */
 .academy-inventory-compare > section { min-width: 0; } /* Permite reducir ambos paneles. */
+
+/* Marco común de presentación de resultados de proyectos. */
+.academy-project-preview-shell { min-width: 0; }
+.academy-project-preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 16px; border: 1px solid var(--tech-accent-border, #475569); border-radius: 12px 12px 0 0; font-size: .85rem; }
+.academy-project-preview-caption > span:first-child { font-weight: 750; color: var(--tech-accent, #f97316); }
+.academy-project-preview-shell .academy-solution-frame { display: block; width: 100%; border-radius: 0 0 12px 12px; }
+.academy-project-preview-shell .academy-solution-frame[hidden] { display: none !important; }

@@ -1,0 +1,86 @@
+/* Presentación de las soluciones HTML: se carga únicamente en el iframe estilizado. */
+/* Variables base y alternativas por identidad; el documento original no depende de esta hoja. */
+:root[data-project-preview] {
+    color-scheme: light;
+    --canvas: #f4f1eb;
+    --paper: #ffffff;
+    --ink: #202b2a;
+    --muted: #4d605c;
+    --accent: #266254;
+    --accent-soft: #e4f0e9;
+    --line: #d7e0d8;
+    --hero: #173e35;
+    --hero-ink: #ffffff;
+}
+:root[data-project-preview="02-portal-academico-multimedia-y-formularios"] {
+    --canvas: #eef3fa; --paper: #fff; --ink: #192b48; --muted: #435675; --accent: #244d9b; --accent-soft: #e4edff; --line: #d3dfef; --hero: #19366d;
+}
+:root[data-project-preview="03-portal-documental-accesible-y-seo"] {
+    --canvas: #f7f5fa; --paper: #fff; --ink: #292138; --muted: #5c506c; --accent: #6144a2; --accent-soft: #ede7fa; --line: #dfd8ec; --hero: #38255e;
+}
+:root[data-project-preview="04-proyecto-integrador-final-html"] {
+    --canvas: #faf5ed; --paper: #fffdf9; --ink: #30271f; --muted: #66584a; --accent: #9a451a; --accent-soft: #fce7d7; --line: #e5d9ca; --hero: #713511;
+}
+/* Reinicio limitado al documento de presentación. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; overflow-wrap: anywhere; }
+body > a[href="#contenido"] { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; z-index: 3; padding: 10px; background: var(--paper); color: var(--accent); transform: translateY(-150%); }
+body > a[href="#contenido"]:focus { transform: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+body > header { background: var(--paper); border-bottom: 1px solid var(--line); padding: clamp(16px,4vw,36px) clamp(18px,5vw,64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+header > p { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; }
+nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { display: block; padding: 9px 14px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 650; }
+nav a:hover, nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+main { max-width: 1200px; margin-inline: auto; padding: clamp(18px,4vw,48px); display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
+main > * { min-width: 0; margin: 0; }
+main > h1 { background: var(--hero); color: var(--hero-ink); padding: clamp(30px,6vw,64px); border-radius: 18px; font-size: clamp(2rem,5vw,3.6rem); letter-spacing: -.045em; line-height: 1.1; box-shadow: 0 14px 36px #00000012; }
+h2 { color: var(--ink); font-size: clamp(1.25rem,3vw,1.7rem); line-height: 1.25; letter-spacing: -.025em; }
+h3 { line-height: 1.3; }
+article, main > section, aside, main > address, main > dl, main > ol, main > ul, main > figure, main > form { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px,3vw,32px); }
+article h2, section h2, aside h2 { margin-top: 0; }
+aside { border-inline-start: 4px solid var(--accent); background: var(--accent-soft); }
+a { color: var(--accent); text-underline-offset: 3px; }
+article a[href], main > p > a { font-weight: 650; }
+article > p:last-child, aside > p:last-child { margin-bottom: 0; }
+main > h2 { margin-top: 12px; }
+main > picture { display: grid; place-items: center; padding: 24px; background: var(--accent-soft); border-radius: 16px; }
+figure { margin: 0; }
+img, video, iframe { max-width: 100%; border-radius: 10px; }
+figure img, picture img { display: block; width: min(100%, 640px); height: auto; margin-inline: auto; }
+video { display: block; width: min(100%, 720px); height: auto; background: #18212b; }
+audio { width: min(100%, 720px); }
+figcaption { margin-top: 12px; color: var(--muted); }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+caption { text-align: left; padding: 12px 0; font-weight: 750; font-size: 1.2rem; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: clamp(8px,2vw,18px); }
+thead, tfoot { background: var(--accent-soft); }
+tbody tr:nth-child(even) { background: var(--canvas); }
+fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: clamp(12px,3vw,24px); margin: 0; }
+legend { font-weight: 750; color: var(--accent); padding-inline: 8px; }
+label { display: block; font-weight: 650; margin-bottom: 6px; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--muted); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; padding: 11px 12px; }
+button, input[type="submit"] { padding: 11px 18px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: white; font: inherit; font-weight: 700; cursor: pointer; justify-self: start; }
+button:hover { filter: brightness(.9); }
+details { padding: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+details[open] summary { margin-bottom: 12px; }
+dialog, [popover] { max-width: min(90vw, 480px); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+dialog::backdrop { background: #17212b99; }
+dt { font-weight: 750; color: var(--accent); }
+dd { margin: 4px 0 18px; }
+footer { border-top: 1px solid var(--line); padding: 24px clamp(18px,5vw,64px); color: var(--muted); background: var(--paper); font-size: .9rem; }
+footer p { margin: 0; }
+/* Portada personal e integradora: contenido principal y nota complementaria comparten fila amplia. */
+@media (min-width: 780px) {
+    :root:is([data-project-preview="01-sitio-informativo-personal"],[data-project-preview="04-proyecto-integrador-final-html"]) main:has(> article):has(> aside) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+    :root:is([data-project-preview="01-sitio-informativo-personal"],[data-project-preview="04-proyecto-integrador-final-html"]) main:has(> article):has(> aside) > h1 { grid-column: 1 / -1; }
+    :root[data-project-preview="01-sitio-informativo-personal"] main:has(> article):has(> aside) > aside { grid-column: 2; grid-row: 2 / span 2; }
+    :root[data-project-preview="03-portal-documental-accesible-y-seo"] main:has(> picture) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    :root[data-project-preview="03-portal-documental-accesible-y-seo"] main:has(> picture) > h1 { grid-column: 1 / -1; }
+}
+/* La animación de lectura no es necesaria cuando se solicita movimiento reducido. */
+@media (prefers-reduced-motion: no-preference) {
+    details[open] > :not(summary) { animation: project-appear .2s ease-out; }
+    @keyframes project-appear { from { opacity: 0; } to { opacity: 1; } }
+}
