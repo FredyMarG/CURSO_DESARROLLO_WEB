@@ -1513,19 +1513,37 @@
     "version": "1.0.0"
   },
   {
-    "id": "html-proy-02",
-    "title": "02. Portal académico multimedia y formularios",
+    "id": "html-proy-05",
+    "title": "02. Restaurante multipágina",
     "level": "HTML",
     "type": "proyecto",
-    "path": "HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
+    "path": "HTML/Proyectos/Fundamentos/05-restaurante/index.html",
     "topics": [
       "html",
       "proyecto",
-      "formularios",
-      "multimedia"
+      "Restaurante multipágina"
     ],
     "prerequisites": [
-      "html-eval-intermedio"
+      "html-doc-05"
+    ],
+    "difficulty": "Básico",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-06",
+    "title": "03. Portafolio fotográfico",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Intermedio/06-portafolio-fotografico/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "Portafolio fotográfico"
+    ],
+    "prerequisites": [
+      "html-doc-06"
     ],
     "difficulty": "Intermedio",
     "duration": "90 min",
@@ -1533,42 +1551,21 @@
     "version": "1.0.0"
   },
   {
-    "id": "html-proy-03",
-    "title": "03. Portal documental accesible y SEO",
+    "id": "html-proy-07",
+    "title": "04. Portal de noticias",
     "level": "HTML",
     "type": "proyecto",
-    "path": "HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html",
+    "path": "HTML/Proyectos/Intermedio/07-portal-noticias/index.html",
     "topics": [
       "html",
       "proyecto",
-      "wcag",
-      "seo"
+      "Portal de noticias"
     ],
     "prerequisites": [
-      "html-ej-14"
+      "html-doc-06"
     ],
-    "difficulty": "Avanzado",
+    "difficulty": "Intermedio",
     "duration": "90 min",
-    "offline": true,
-    "version": "1.0.0"
-  },
-  {
-    "id": "html-proy-04",
-    "title": "04. Proyecto integrador final HTML5",
-    "level": "HTML",
-    "type": "proyecto",
-    "path": "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
-    "topics": [
-      "html",
-      "proyecto final",
-      "publicación"
-    ],
-    "prerequisites": [
-      "html-eval-avanzado",
-      "html-proy-03"
-    ],
-    "difficulty": "Avanzado",
-    "duration": "120 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -5987,6 +5984,104 @@
     "prerequisites": [],
     "difficulty": "Básico",
     "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-02",
+    "title": "05. Portal académico multimedia y formularios",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "formularios",
+      "multimedia"
+    ],
+    "prerequisites": [
+      "html-eval-intermedio"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-08",
+    "title": "06. Portal de eventos y reservas",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Intermedio/08-portal-eventos/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "Portal de eventos y reservas"
+    ],
+    "prerequisites": [
+      "html-doc-10"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-03",
+    "title": "07. Portal documental accesible y SEO",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "wcag",
+      "seo"
+    ],
+    "prerequisites": [
+      "html-ej-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-09",
+    "title": "08. Biblioteca digital accesible",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Avanzado/09-biblioteca-digital/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "Biblioteca digital accesible"
+    ],
+    "prerequisites": [
+      "html-doc-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-04",
+    "title": "09. Proyecto integrador final HTML5",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
+    "topics": [
+      "html",
+      "proyecto final",
+      "publicación"
+    ],
+    "prerequisites": [
+      "html-eval-avanzado",
+      "html-proy-03"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "120 min",
     "offline": true,
     "version": "1.0.0"
   }

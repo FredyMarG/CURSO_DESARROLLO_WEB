@@ -1,5 +1,5 @@
 /**
- * Propósito: Visor externo estilizado para las soluciones en HTML puro de los 4 proyectos del curso HTML5.
+ * Propósito: Visor externo estilizado para las soluciones en HTML puro de los 9 proyectos del curso HTML5.
  * Responsabilidades:
  *   - Cargar dinámicamente la página seleccionada de cada proyecto sin alterar los archivos HTML puros en disco.
  *   - Cargar resultados autónomos con CSS y alternar a HTML puro o código fuente.
@@ -9,7 +9,7 @@
 (function () {
     "use strict";
 
-    // Catálogo oficial de los 4 proyectos HTML5 y sus páginas de solución navegables.
+    // Catálogo oficial de los 9 proyectos HTML5 y sus páginas de solución navegables.
     const PROJECTS = {
         "Fundamentos/01-sitio-informativo-personal": {
             badge: "PROYECTO 01 · FUNDAMENTOS (M01–M05)",
@@ -25,10 +25,71 @@
                 { file: "contacto.html", label: "Contacto (contacto.html)" }
             ]
         },
+        "Fundamentos/05-restaurante": {
+        "badge": "PROYECTO 02 · FUNDAMENTOS",
+        "level": "fundamentos",
+        "title": "Solución 02 · Restaurante multipágina",
+        "description": "Carta, horarios y ubicación mediante listas, enlaces y estructura semántica.",
+        "projectHref": "Fundamentos/05-restaurante/index.html",
+        "evalHref": "../Evaluaciones/fundamentos.html",
+        "evalLabel": "Evaluación Fundamentos",
+        "files": [
+                {
+                        "file": "index.html",
+                        "label": "Inicio"
+                },
+                {
+                        "file": "carta.html",
+                        "label": "Nuestra carta"
+                },
+                {
+                        "file": "contacto.html",
+                        "label": "Visítanos"
+                }
+        ]
+},
+        "Intermedio/06-portafolio-fotografico": {
+        "badge": "PROYECTO 03 · INTERMEDIO",
+        "level": "intermedio",
+        "title": "Solución 03 · Portafolio fotográfico",
+        "description": "Galería accesible con figuras, descripciones alternativas y navegación.",
+        "projectHref": "Intermedio/06-portafolio-fotografico/index.html",
+        "evalHref": "../Evaluaciones/intermedio.html",
+        "evalLabel": "Evaluación Intermedio",
+        "files": [
+                {
+                        "file": "index.html",
+                        "label": "Inicio"
+                },
+                {
+                        "file": "galeria.html",
+                        "label": "Galería de composiciones"
+                }
+        ]
+},
+        "Intermedio/07-portal-noticias": {
+        "badge": "PROYECTO 04 · INTERMEDIO",
+        "level": "intermedio",
+        "title": "Solución 04 · Portal de noticias",
+        "description": "Artículos, titulares, figuras, fechas y navegación editorial.",
+        "projectHref": "Intermedio/07-portal-noticias/index.html",
+        "evalHref": "../Evaluaciones/intermedio.html",
+        "evalLabel": "Evaluación Intermedio",
+        "files": [
+                {
+                        "file": "index.html",
+                        "label": "Inicio"
+                },
+                {
+                        "file": "articulo.html",
+                        "label": "Un parque para aprender al aire libre"
+                }
+        ]
+},
         "Intermedio/02-portal-academico-multimedia-y-formularios": {
-            badge: "PROYECTO 02 · INTERMEDIO (M06–M10)",
+            badge: "PROYECTO 05 · INTERMEDIO (M06–M10)",
             level: "intermedio",
-            title: "Solución 02 · Portal académico multimedia y formularios",
+            title: "Solución 05 · Portal académico multimedia y formularios",
             description: "Galería con figure, reproductores multimedia con WebVTT, tablas con scope y formulario nativo. Explora cada página con o sin estilo.",
             projectHref: "Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
             evalHref: "../Evaluaciones/intermedio.html",
@@ -39,10 +100,29 @@
                 { file: "inscripcion.html", label: "Inscripción (inscripcion.html)" }
             ]
         },
+        "Intermedio/08-portal-eventos": {
+        "badge": "PROYECTO 06 · INTERMEDIO",
+        "level": "intermedio",
+        "title": "Solución 06 · Portal de eventos y reservas",
+        "description": "Agenda de eventos, tabla semántica y solicitud con validación nativa.",
+        "projectHref": "Intermedio/08-portal-eventos/index.html",
+        "evalHref": "../Evaluaciones/intermedio.html",
+        "evalLabel": "Evaluación Intermedio",
+        "files": [
+                {
+                        "file": "index.html",
+                        "label": "Inicio"
+                },
+                {
+                        "file": "reserva.html",
+                        "label": "Solicitar plaza"
+                }
+        ]
+},
         "Avanzado/03-portal-documental-accesible-y-seo": {
-            badge: "PROYECTO 03 · AVANZADO (M11–M14)",
+            badge: "PROYECTO 07 · AVANZADO (M11–M14)",
             level: "avanzado",
-            title: "Solución 03 · Portal documental accesible y SEO",
+            title: "Solución 07 · Portal documental accesible y SEO",
             description: "Portal documental con enlace de salto, acordeón exclusivo details, popover nativo, Open Graph y picture responsivo.",
             projectHref: "Avanzado/03-portal-documental-accesible-y-seo/index.html",
             evalHref: "../Evaluaciones/avanzado.html",
@@ -52,10 +132,33 @@
                 { file: "faq.html", label: "FAQ (faq.html)" }
             ]
         },
+        "Avanzado/09-biblioteca-digital": {
+        "badge": "PROYECTO 08 · AVANZADO",
+        "level": "avanzado",
+        "title": "Solución 08 · Biblioteca digital accesible",
+        "description": "Catálogo documental, navegación por teclado, metadatos y FAQ nativo.",
+        "projectHref": "Avanzado/09-biblioteca-digital/index.html",
+        "evalHref": "../Evaluaciones/avanzado.html",
+        "evalLabel": "Evaluación Avanzado",
+        "files": [
+                {
+                        "file": "index.html",
+                        "label": "Inicio"
+                },
+                {
+                        "file": "ficha.html",
+                        "label": "Guía de estructura web"
+                },
+                {
+                        "file": "faq.html",
+                        "label": "Preguntas frecuentes"
+                }
+        ]
+},
         "Avanzado/04-proyecto-integrador-final-html": {
-            badge: "PROYECTO 04 · INTEGRADOR FINAL (M01–M15)",
+            badge: "PROYECTO 09 · INTEGRADOR FINAL (M01–M15)",
             level: "avanzado",
-            title: "Solución 04 · Proyecto integrador final HTML5",
+            title: "Solución 09 · Proyecto integrador final HTML5",
             description: "Sitio multipágina completo en HTML5 puro con catálogo tabular, multimedia accesible y formulario de inscripción validado sin JS.",
             projectHref: "Avanzado/04-proyecto-integrador-final-html/index.html",
             evalHref: "../Evaluaciones/avanzado.html",

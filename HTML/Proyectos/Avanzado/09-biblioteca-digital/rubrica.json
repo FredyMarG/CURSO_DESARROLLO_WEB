@@ -1,0 +1,26 @@
+{
+  "projectId": "html-proy-09",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Documentos válidos, títulos y landmarks semánticos",
+      "weight": 25
+    },
+    {
+      "id": "c2",
+      "description": "Catálogo documental, navegación por teclado, metadatos y FAQ nativo.",
+      "weight": 35
+    },
+    {
+      "id": "c3",
+      "description": "Navegación relativa y teclado funcionales",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Evidencia de comprobación y explicación de decisiones",
+      "weight": 15
+    }
+  ]
+}

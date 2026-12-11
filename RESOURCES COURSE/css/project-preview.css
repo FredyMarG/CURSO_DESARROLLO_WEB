@@ -84,3 +84,12 @@ footer p { margin: 0; }
     details[open] > :not(summary) { animation: project-appear .2s ease-out; }
     @keyframes project-appear { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Identidades del nuevo portafolio HTML; la solución pura permanece sin CSS. */
+:root[data-project-preview="05-restaurante"] { --canvas:#f7f2e8; --hero:#3d502d; --accent:#435c31; --accent-soft:#e5ebda; }
+:root[data-project-preview="06-portafolio-fotografico"] { --canvas:#f2f1f0; --hero:#33383e; --accent:#455361; --accent-soft:#e4e8eb; }
+:root[data-project-preview="07-portal-noticias"] { --canvas:#f4f3ee; --hero:#242e47; --accent:#344a79; --accent-soft:#e4e9f2; }
+:root[data-project-preview="08-portal-eventos"] { --canvas:#f1f5f9; --hero:#373078; --accent:#5044a0; --accent-soft:#e9e6fb; }
+:root[data-project-preview="09-biblioteca-digital"] { --canvas:#f4efe7; --hero:#59442d; --accent:#77552f; --accent-soft:#eee1cf; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px; } /* Distribuye figuras sin desbordar. */
+.gallery > h2 { grid-column:1/-1; } /* Conserva el encabezado común. */

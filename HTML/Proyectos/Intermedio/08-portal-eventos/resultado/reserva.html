@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es" data-project-preview="08-portal-eventos">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solicitar plaza · Encuentro creativo</title><meta name="description" content="Agenda de eventos, tabla semántica y solicitud con validación nativa."><link rel="stylesheet" href="../../../../../RESOURCES%20COURSE/css/project-preview.css"></head>
+<body>
+<!-- El enlace de salto evita repetir la navegación con teclado. -->
+<a href="#contenido">Saltar al contenido</a>
+<header><p>Encuentro creativo</p><nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="reserva.html" aria-current="page">Solicitar plaza</a></li></ul></nav></header>
+<!-- main identifica el contenido principal; cada página tiene un h1. -->
+<main id="contenido" tabindex="-1"><h1>Solicitar plaza</h1><form method='get' action='reserva.html'><fieldset><legend>Reserva de demostración</legend><p><label for='alias'>Alias ficticio</label><input id='alias' name='alias' minlength='3' required></p><p><label for='sesion'>Sesión</label><select id='sesion' name='sesion' required><option value=''>Selecciona</option><option>Diseño</option><option>Web</option></select></p><p><label for='plazas'>Plazas (1 a 4)</label><input id='plazas' name='plazas' type='number' min='1' max='4' required></p><button>Probar solicitud</button></fieldset></form><p>No se almacenan reservas. GET permite observar los datos ficticios en la URL.</p></main>
+<footer><p>Encuentro creativo · Proyecto educativo con datos ficticios.</p></footer>
+</body></html>

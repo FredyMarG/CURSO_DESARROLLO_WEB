@@ -1,0 +1,26 @@
+{
+  "projectId": "html-proy-05",
+  "level": "Fundamentos",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Documentos válidos, títulos y landmarks semánticos",
+      "weight": 25
+    },
+    {
+      "id": "c2",
+      "description": "Carta, horarios y ubicación mediante listas, enlaces y estructura semántica.",
+      "weight": 35
+    },
+    {
+      "id": "c3",
+      "description": "Navegación relativa y teclado funcionales",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Evidencia de comprobación y explicación de decisiones",
+      "weight": 15
+    }
+  ]
+}
