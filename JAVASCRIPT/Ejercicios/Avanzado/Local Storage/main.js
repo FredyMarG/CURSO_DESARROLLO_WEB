@@ -70,6 +70,7 @@ const aplicarIdiomaUI = (codigoIdioma) => {
     if (estadoStorage) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoStorage.textContent = `localStorage.getItem("idioma") ➔ "${codigoIdioma}"`;
+        estadoStorage.classList.toggle("academy-feedback-success", localStorage.getItem("idioma") === codigoIdioma); // Distingue la preferencia persistida del valor predeterminado.
     }
 
     // Actualizamos el título, la descripción y el texto de los botones en la página principal
