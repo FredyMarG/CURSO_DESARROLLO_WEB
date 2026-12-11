@@ -77,7 +77,7 @@ const resources = [
   {"courseId":"js","icons":["js.svg"],"cat":"proyectos","title":"Exhibición de proyectos JavaScript","tag":"Proyectos JS","desc":"Proyectos integradores por nivel.","href":"JAVASCRIPT/Proyectos/index.html","kind":"exhibition"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Node.js — Índice del curso","tag":"Índice","desc":"Ruta de aprendizaje y recursos por nivel.","href":"NODE/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Centro de Laboratorios Node.js","tag":"Laboratorios","desc":"Práctica guiada de entorno y CLI en terminal y archivos locales.","href":"NODE/Laboratorios/index.html"},
-  {"courseId":"node","icons":["node.svg"],"cat":"proyectos","title":"Exhibición de proyectos Node.js","tag":"Proyectos","desc":"Proyecto integrador publicado.","href":"NODE/Proyectos/index.html","kind":"exhibition"},
+  {"courseId":"node","icons":["node.svg"],"cat":"proyectos","title":"Exhibición de proyectos Node.js","tag":"Proyectos","desc":"Tres proyectos progresivos de Node.js.","href":"NODE/Proyectos/index.html","kind":"exhibition"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"01. Introducción","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/01. Introduccion/index.html","kind":"module","studyOrder":1,"docFile":"INTRODUCCION.md","docTitle":"01. Introducción","progressKey":"NODE/Fundamentos/01. Introduccion/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"02. Fundamentos","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/02. Fundamentos/index.html","kind":"module","studyOrder":2,"docFile":"FUNDAMENTOS.md","docTitle":"02. Fundamentos","progressKey":"NODE/Fundamentos/02. Fundamentos/index.html"},
   {"courseId":"node","icons":["node.svg"],"cat":"node","title":"03. Instalación","tag":"Fundamentos","desc":"Módulo de aprendizaje de Node.js.","href":"NODE/Fundamentos/03. Instalacion/index.html","kind":"module","studyOrder":3,"docFile":"INSTALACION.md","docTitle":"03. Instalación","progressKey":"NODE/Fundamentos/03. Instalacion/index.html"},
@@ -1436,7 +1436,9 @@ resources.push(
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Intermedio","tag":"Evaluación","href":"NODE/Evaluaciones/intermedio.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Avanzado","tag":"Evaluación","href":"NODE/Evaluaciones/avanzado.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
-    {"courseId":"node","icons":["node.svg"],"title":"01. Gestor de tareas","tag":"Avanzado","href":"NODE/Proyectos/Tareas/public/index.html","cat":"proyectos","desc":"Proyecto integrador de HTTP y persistencia."}
+    {"courseId":"node","icons":["node.svg"],"title":"01. Informe de inventario","tag":"Fundamentos","href":"NODE/Proyectos/Fundamentos/informe-inventario/index.html","cat":"proyectos","desc":"Genera un informe de existencias a partir de un archivo JSON de ejemplo, utilizando módulos y npm."},
+    {"courseId":"node","icons":["node.svg"],"title":"02. API de catálogo","tag":"Intermedio","href":"NODE/Proyectos/Intermedio/api-catalogo/index.html","cat":"proyectos","desc":"Publica una API HTTP local de productos con rutas, parámetros, respuestas JSON y códigos de estado."},
+    {"courseId":"node","icons":["node.svg"],"title":"03. Gestor de tareas","tag":"Avanzado","href":"NODE/Proyectos/Tareas/public/index.html","cat":"proyectos","desc":"Proyecto integrador de HTTP y persistencia."}
 );
 activitySequences.node = {
     activities: {indexRoute:'Ejercicios/index.html',indexLabel:'Índice de ejercicios',items:[
@@ -1445,7 +1447,7 @@ activitySequences.node = {
         {route:'Evaluaciones/intermedio.html',label:'Evaluación de Intermedio',icon:'ui-clipboard.svg'},
         {route:'Evaluaciones/avanzado.html',label:'Evaluación de Avanzado',icon:'ui-clipboard.svg'}
     ]},
-    projects: {indexRoute:'Proyectos/index.html',indexLabel:'Índice de proyectos',items:[{route:'Proyectos/Tareas/public/index.html',label:'01. Gestor de tareas · Avanzado',icon:'ui-folder.svg'}]},
+    projects: {indexRoute:'Proyectos/index.html',indexLabel:'Índice de proyectos',items:[{route:'Proyectos/Fundamentos/informe-inventario/index.html',label:'01. Informe de inventario · Fundamentos',icon:'ui-folder.svg'},{route:'Proyectos/Intermedio/api-catalogo/index.html',label:'02. API de catálogo · Intermedio',icon:'ui-folder.svg'},{route:'Proyectos/Tareas/public/index.html',label:'03. Gestor de tareas · Avanzado',icon:'ui-folder.svg'}]},
     laboratories: {indexRoute:'Laboratorios/index.html',indexLabel:'Índice de laboratorios',items:[
         {route:'Laboratorios/Fundamentos/01-entorno-y-cli/index.html',label:'Entorno y terminal · Fundamentos',icon:'ui-lab.svg'}
     ]}

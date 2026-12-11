@@ -1,0 +1,26 @@
+{
+  "projectId": "node-proj-02",
+  "level": "Intermedio",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Crear un servidor HTTP nativo enlazado a la interfaz local.",
+      "weight": 25
+    },
+    {
+      "id": "c2",
+      "description": "Implementar colección y búsqueda por identificador con respuestas JSON.",
+      "weight": 35
+    },
+    {
+      "id": "c3",
+      "description": "Responder correctamente a rutas inexistentes y métodos no admitidos.",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Documentar pruebas HTTP y distinguir datos en memoria de persistencia.",
+      "weight": 15
+    }
+  ]
+}

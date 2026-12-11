@@ -6198,5 +6198,59 @@
     "duration": "120 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "node-proj-01",
+    "title": "01. Informe de inventario",
+    "level": "Node.js",
+    "type": "proyecto",
+    "path": "NODE/Proyectos/Fundamentos/informe-inventario/index.html",
+    "topics": [
+      "node",
+      "proyecto",
+      "08. JSON"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-proj-02",
+    "title": "02. API de catálogo",
+    "level": "Node.js",
+    "type": "proyecto",
+    "path": "NODE/Proyectos/Intermedio/api-catalogo/index.html",
+    "topics": [
+      "node",
+      "proyecto",
+      "14. HTTP y APIs"
+    ],
+    "prerequisites": [],
+    "difficulty": "Intermedio",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-proj-03",
+    "title": "03. Gestor de tareas",
+    "level": "Node.js",
+    "type": "proyecto",
+    "path": "NODE/Proyectos/Tareas/public/index.html",
+    "topics": [
+      "node",
+      "http",
+      "persistencia",
+      "testing"
+    ],
+    "prerequisites": [
+      "node-proj-02"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "120 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

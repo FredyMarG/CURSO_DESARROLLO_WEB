@@ -1,0 +1,26 @@
+{
+  "projectId": "node-proj-01",
+  "level": "Fundamentos",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Importar datos JSON locales y utilizar CommonJS sin dependencias.",
+      "weight": 25
+    },
+    {
+      "id": "c2",
+      "description": "Validar registros y calcular unidades totales y stock bajo.",
+      "weight": 35
+    },
+    {
+      "id": "c3",
+      "description": "Rechazar datos inválidos sin modificar el archivo de entrada.",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Reproducir el informe y explicar los módulos y scripts npm.",
+      "weight": 15
+    }
+  ]
+}

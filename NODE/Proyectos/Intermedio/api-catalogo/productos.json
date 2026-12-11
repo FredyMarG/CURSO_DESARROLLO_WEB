@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cuaderno",
+    "categoria": "Papelería"
+  },
+  {
+    "id": 2,
+    "nombre": "Lámpara",
+    "categoria": "Hogar"
+  }
+]

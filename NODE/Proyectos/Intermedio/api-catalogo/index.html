@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>02. API de catálogo | Node.js</title>
+  <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+  <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+  <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Proyectos/Intermedio/api-catalogo/index.html">
+<main class="academy-practice">
+  <header class="academy-practice-header">
+    <span class="academy-exercise-badge" data-level="intermedio">PROYECTO 02 · Intermedio</span>
+    <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+    <h1>02. API de catálogo</h1>
+    <p>Publica una API HTTP local de productos con rutas, parámetros, respuestas JSON y códigos de estado.</p>
+  </header>
+  <section class="academy-card-panel">
+    <h2>Resultado de referencia</h2>
+    <p>Salida esperada al ejecutar la solución localmente.</p>
+    <pre><code>GET /productos → 200
+GET /productos/1 → 200
+GET /productos/99 → 404
+POST /productos → 405</code></pre>
+    <h3>Ejecución real desde Git Bash</h3>
+    <pre><code>cd NODE/Proyectos/Intermedio/api-catalogo
+npm start</code></pre>
+    <p>En otra terminal Git Bash:</p><pre><code>curl -i http://127.0.0.1:3001/productos
+curl -i http://127.0.0.1:3001/productos/1
+curl -i http://127.0.0.1:3001/productos/99
+curl -i -X POST http://127.0.0.1:3001/productos</code></pre><p>Detén el servidor con Ctrl+C. Este sitio estático no ejecuta Node.js.</p>
+  </section>
+  <section class="academy-card-panel">
+    <h2>Construcción guiada</h2>
+    <p>Prerrequisito: <a href="../../../Intermedio/14.%20HttpApi/index.html">14. HTTP y APIs</a>. No requiere dependencias externas.</p>
+    <ol><li>Define los datos de catálogo en productos.json.</li><li>Crea una función que escribe el código HTTP, Content-Type y cuerpo JSON.</li><li>Implementa las rutas GET /productos y GET /productos/:id, y sus errores.</li><li>Arranca el servidor y comprueba las solicitudes con curl desde otra terminal Git Bash.</li></ol>
+    <div class="academy-project-actions"><a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía completa</a><a class="academy-btn" href="servidor.cjs">servidor.cjs</a><a class="academy-btn" href="productos.json">productos.json</a><a class="academy-btn" href="package.json">package.json</a><a class="academy-btn" href="rubrica.json">Rúbrica</a></div>
+    <h3>Modalidad semiguiada</h3><p>Agrega un filtro por categoría mediante searchParams y conserva las respuestas de error.</p>
+    <h3>Modalidad autónoma</h3><p>Diseña una API de consulta de libros con búsqueda y filtros; documenta sus rutas.</p>
+    <details><summary>Pista 1 · Concepto</summary><p>Divide la entrada, el procesamiento y la salida.</p></details>
+    <details><summary>Pista 2 · Herramienta</summary><p>Usa node:http y new URL(req.url, 'http://localhost') para separar la ruta de sus parámetros.</p></details>
+    <details><summary>Pista 3 · Procedimiento</summary><p>Implementa las rutas GET /productos y GET /productos/:id, y sus errores.</p></details>
+    <details><summary>Pista 4 · Solucionario</summary><p>Consulta los archivos de referencia comentados; reproduce la salida y comprueba un caso alternativo antes de comparar.</p></details>
+  </section>
+  <section class="academy-card-panel"><h2>Criterios de aceptación</h2><ul><li>Crear un servidor HTTP nativo enlazado a la interfaz local.</li><li>Implementar colección y búsqueda por identificador con respuestas JSON.</li><li>Responder correctamente a rutas inexistentes y métodos no admitidos.</li><li>Documentar pruebas HTTP y distinguir datos en memoria de persistencia.</li></ul></section>
+</main>
+</body>
+</html>

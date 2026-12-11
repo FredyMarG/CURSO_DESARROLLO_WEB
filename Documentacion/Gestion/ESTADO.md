@@ -1141,3 +1141,8 @@ Registrar fecha, SHA probado, navegador/versión, resultado (Correcto / Fallo / 
 - [ ] Prácticas aplicables: reproducción de multimedia y subtítulos (07), tablas y formularios (08–10), interacción/accesibilidad (11–12), medición controlada (14) y publicación real de práctica (15); registrar resultados y evidencias propias. Completar restantes prácticas requeridas por las rúbricas.
 - [ ] Confirmar que el progreso personal se conserva y que los estados de lectura no se interpretan como desarrollo pendiente.
 - [ ] Registrar resultado por módulo y certificar solamente los que cumplan todos los requisitos V1.0 aplicables; no activar CSS como siguiente etapa hasta cerrar HTML.
+
+
+## NODE-PROYECTOS-PROGRESIVOS-20261211
+
+IA ejecutora y pedagógica. Base `b6413920`: la exhibición Node.js contenía un único proyecto avanzado. Se incorporan Informe de inventario (Fundamentos, después de JSON) y API de catálogo (Intermedio, después de HTTP y APIs), con código local, guías, modalidades, cuatro pistas y rúbricas. Gestor de tareas pasa a 03 sin cambiar ruta. Registro, secuencia e índice sincronizados. Catálogo incluye los tres proyectos; el validador general todavía excluye NODE por diseño histórico, por lo que no acredita sus entradas. Pendientes ejecución local de las soluciones, pruebas de regresión, navegación, CI, Pages y aceptación humana. No se declara cierre ni pull seguro.

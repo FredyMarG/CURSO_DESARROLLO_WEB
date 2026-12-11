@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>01. Informe de inventario | Node.js</title>
+  <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+  <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+  <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Proyectos/Fundamentos/informe-inventario/index.html">
+<main class="academy-practice">
+  <header class="academy-practice-header">
+    <span class="academy-exercise-badge" data-level="fundamentos">PROYECTO 01 · Fundamentos</span>
+    <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+    <h1>01. Informe de inventario</h1>
+    <p>Genera un informe de existencias a partir de un archivo JSON de ejemplo, utilizando módulos y npm.</p>
+  </header>
+  <section class="academy-card-panel">
+    <h2>Resultado de referencia</h2>
+    <p>Salida esperada al ejecutar la solución localmente.</p>
+    <pre><code>Productos: 3
+Unidades: 18
+Stock bajo: Cuaderno</code></pre>
+    <h3>Ejecución real desde Git Bash</h3>
+    <pre><code>cd NODE/Proyectos/Fundamentos/informe-inventario
+npm start</code></pre>
+    <p>El informe se ejecuta en Node.js, no en el navegador. Edita el archivo JSON local para comprobar otros resultados.</p>
+  </section>
+  <section class="academy-card-panel">
+    <h2>Construcción guiada</h2>
+    <p>Prerrequisito: <a href="../../../Fundamentos/08.%20JSON/index.html">08. JSON</a>. No requiere dependencias externas.</p>
+    <ol><li>Crea package.json y un archivo inventario.json con tres productos.</li><li>Separa la función que valida y resume los datos en informe.cjs.</li><li>Importa el JSON y la función desde cli.cjs; imprime el resumen.</li><li>Ejecuta npm start desde Git Bash y cambia cantidades para comprobar los resultados.</li></ol>
+    <div class="academy-project-actions"><a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía completa</a><a class="academy-btn" href="cli.cjs">cli.cjs</a><a class="academy-btn" href="informe.cjs">informe.cjs</a><a class="academy-btn" href="inventario.json">inventario.json</a><a class="academy-btn" href="package.json">package.json</a><a class="academy-btn" href="rubrica.json">Rúbrica</a></div>
+    <h3>Modalidad semiguiada</h3><p>Añade un campo categoría y genera un resumen por categoría.</p>
+    <h3>Modalidad autónoma</h3><p>Construye un informe de biblioteca con libros disponibles y agotados, conservando la validación.</p>
+    <details><summary>Pista 1 · Concepto</summary><p>Divide la entrada, el procesamiento y la salida.</p></details>
+    <details><summary>Pista 2 · Herramienta</summary><p>Usa require para cargar el JSON y module.exports para compartir la función.</p></details>
+    <details><summary>Pista 3 · Procedimiento</summary><p>Importa el JSON y la función desde cli.cjs; imprime el resumen.</p></details>
+    <details><summary>Pista 4 · Solucionario</summary><p>Consulta los archivos de referencia comentados; reproduce la salida y comprueba un caso alternativo antes de comparar.</p></details>
+  </section>
+  <section class="academy-card-panel"><h2>Criterios de aceptación</h2><ul><li>Importar datos JSON locales y utilizar CommonJS sin dependencias.</li><li>Validar registros y calcular unidades totales y stock bajo.</li><li>Rechazar datos inválidos sin modificar el archivo de entrada.</li><li>Reproducir el informe y explicar los módulos y scripts npm.</li></ul></section>
+</main>
+</body>
+</html>

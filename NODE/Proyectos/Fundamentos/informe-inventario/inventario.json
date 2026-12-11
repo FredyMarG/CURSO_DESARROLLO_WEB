@@ -1,0 +1,14 @@
+[
+  {
+    "nombre": "Cuaderno",
+    "cantidad": 2
+  },
+  {
+    "nombre": "Lápiz",
+    "cantidad": 10
+  },
+  {
+    "nombre": "Carpeta",
+    "cantidad": 6
+  }
+]
