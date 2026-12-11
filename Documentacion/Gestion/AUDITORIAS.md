@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-SOLUCIONARIOS-03-21 — 2026-12-11
+
+Base: `8933a6fd2c6bb7b6f257dc25b714d22a04cda0aa`. Hallazgo: Pista 4 truncada en Asistencia y comentario de sustitución en Delegación; casos genéricos. Corrección: código completo tomado de main.js y script de la demostración, casos específicos y alternativas coherentes con comportamiento real. Sin cambios en lógica, CSS, rutas o progreso. Pruebas: compilación sintáctica de ambos scripts mediante Function y 7 casos de evaluarAsistencia aprobados en ejecución aislada; pendiente navegador, CI/Pages y aceptación humana. No se certifican los otros 35 solucionarios.
+
 ## ACADEMIA-HOMOLOGACION-UNIVERSAL-EJERCICIOS-20261211
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

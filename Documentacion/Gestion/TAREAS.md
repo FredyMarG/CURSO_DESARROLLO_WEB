@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS-SOLUCIONARIOS-03-21 (2026-12-11)
+
+- [x] Completar Pista 4 de Asistencia y Delegación con código íntegro de la implementación y casos específicos.
+- [x] Comprobar sintaxis de ambos códigos y siete casos de evaluarAsistencia en ejecución JavaScript aislada.
+- [ ] Confirmar CI, pruebas de navegador y aceptación humana; auditar los otros 35 solucionarios sin ampliar el estándar.
+
 ## HOMOLOGACIÓN UNIVERSAL DE EJERCICIOS DE TODA LA ACADEMIA (2026-12-11)
 
 - [x] **CSS (`13/13`) y HTML (`15/15`):** Homologar encabezados (`Enunciado`, `Práctica interactiva`, `Ayudas progresivas`), `Criterios de aceptación`, rejilla `.academy-horizontal-grid` (`07`–`10` en CSS) y `Pista 4` con código y casos de prueba.
