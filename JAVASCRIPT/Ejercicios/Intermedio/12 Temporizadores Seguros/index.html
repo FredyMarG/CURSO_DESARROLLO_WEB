@@ -19,7 +19,7 @@
             <h1>22B. Temporizadores Seguros</h1>
             <p class="academy-practice-description">Controla cuentas regresivas con setInterval/clearInterval evitando temporizadores duplicados.</p>
         </header>
-        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva">
+        <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M31 · Temporizadores: setTimeout, setInterval y cancelación determinista.</p>
@@ -81,26 +81,31 @@
     btnStart.addEventListener("click", () =&gt; {
         const valor = Number(inputSec.value);
         if (!Number.isInteger(valor) || valor &lt; 1 || valor &gt; 30) {
+            salida.className = "output academy-feedback-result academy-feedback-error"; // Identifica el estado de la práctica con la plantilla global.
             salida.textContent = "Error: indica un entero entre 1 y 30 segundos.";
             return;
         }
         // Cancela cualquier temporizador previo antes de iniciar otro nuevo.
         limpiar();
         let restante = valor;
+        salida.className = "output academy-feedback-result academy-feedback-warning"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = `Restante: ${restante}s`;
         timerId = setInterval(() =&gt; {
             restante -= 1;
             if (restante &lt;= 0) {
                 limpiar();
+                salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
                 salida.textContent = "Completado (0s).";
                 return;
             }
+            salida.className = "output academy-feedback-result academy-feedback-warning"; // Identifica el estado de la práctica con la plantilla global.
             salida.textContent = `Restante: ${restante}s`;
         }, 1000);
     });
 
     btnStop.addEventListener("click", () =&gt; {
         limpiar();
+        salida.className = "output academy-feedback-result academy-feedback-warning"; // Identifica el estado de la práctica con la plantilla global.
         salida.textContent = "Temporizador cancelado.";
     });
 })();</code></pre>
