@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## AUDITORÍA PEDAGÓGICA, AMPLIACIÓN Y PERFECCIONAMIENTO DE JAVASCRIPT (2026-12-11)
+
+- [x] **Fase 1:** Ampliar las `6` guías breves, completar `Referencias oficiales` en `51` guías (`70/70`), regenerar `docs-data.js` y reforzar módulos `36`, `37`, `38`, `39` y `41`.
+- [x] **Fase 2:** Crear e integrar `6` ejercicios nuevos (`12A`, `22A`, `22B`, `31A`, `31B`, `31C` -> `37` ejercicios totales) con pistas, solucionario, casos límite/error y pruebas en Chrome.
+- [x] **Fase 3:** Crear e integrar `6` laboratorios reales nuevos (`Lab 03A`, `05A`, `05B`, `06A`, `06B`, `06C` -> `12` laboratorios totales) con Git Bash, rúbrica y ejecución real en Chrome.
+- [x] **Fase 4:** Incorporar `Modalidad guiada`, `semiguiada` y `autónoma` en los `16/16` proyectos y ampliar las `3` evaluaciones (`21 + 25 + 20 = 66` preguntas).
+- [x] **Fases 5–7:** Integrar en `courses.js`, `catalog.json`, índices y validar con enlaces, catálogo, sintaxis, contrato de plantilla, `88/88` unitarias y `browser-smoke.cjs` (`--js`, `--compatibility`).
+- [ ] **Pendiente externo/humano:** Confirmar push a `origin/main`, CI/Pages del SHA final y completar [ACTA_VALIDACION_HUMANA_JS.md](ACTA_VALIDACION_HUMANA_JS.md).
+
 ## CIERRE DE PENDIENTES DE VERIFICACIÓN JAVASCRIPT Y UNIFORMIDAD DE LABORATORIO (2026-12-10)
 
 - [x] Verificar las 3 evaluaciones JS (`fundamentos`, `intermedio`, `avanzado`) con respuestas vacías, incorrectas (`0 %`), correctas (`100 %`), recarga, retorno al índice en `js_assessments` y reinicio sin borrar historial.

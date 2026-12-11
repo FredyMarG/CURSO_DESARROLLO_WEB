@@ -34,12 +34,18 @@ export function agregarTarea(lista, nuevaTarea) {
 }
 ```
 
-## 3. Errores frecuentes y autoevaluación
+## 3. Buenas prácticas, errores frecuentes y autoevaluación
 
+- **Buena práctica:** mantén el estado en un único objeto o módulo dedicado y evita que distintos archivos modifiquen el DOM de forma desordenada.
 - **Error frecuente:** abrir archivos HTML con `<script type="module">` directamente mediante `file://` suele fallar por política CORS del navegador; pruébalos sobre un servidor HTTP local.
 - **¿Por qué evitar mutar el estado antes de validar?** Si falla una validación o el guardado en almacenamiento, el estado quedaría corrupto.
 - **¿Qué ventaja tiene aislar funciones puras?** Permiten pruebas automatizadas rápidas (`node --test`) sin depender del navegador.
 
+## 4. Práctica paso a paso
+
+1. Crea `estado.js` exportando `agregarTarea` y `completarTarea(lista, id)` de forma inmutable.
+2. Verifica en consola que `listaOriginal.length` no cambia tras llamar a `agregarTarea`.
+
 ## Referencias oficiales
 
-- MDN Web Docs: JavaScript modules (`import` / `export`).
+- MDN Web Docs: JavaScript modules (`import` / `export`), `Array.prototype.map()`, `Array.prototype.filter()`.

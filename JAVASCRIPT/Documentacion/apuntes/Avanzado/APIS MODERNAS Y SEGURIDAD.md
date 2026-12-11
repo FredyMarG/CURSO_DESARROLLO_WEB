@@ -45,11 +45,12 @@ if (panel && 'ResizeObserver' in window) {
 4. **Web Crypto (`crypto.subtle`)** sirve para hashes e integridad en cliente, pero nunca sustituye la autenticación ni el secreto en servidor.
 5. **Service Workers:** registra con `scope` restringido a su propia carpeta para no interceptar otros módulos.
 
-## 4. Errores frecuentes y buenas prácticas
+## 4. Errores frecuentes, buenas prácticas y autoevaluación
 
 - **Error frecuente:** olvidar `ro.disconnect()` o `mo.disconnect()` al desmontar vistas dinámicas.
 - **Buena práctica:** comprobar soporte (`'ResizeObserver' in window`, `'clipboard' in navigator`) antes de invocar APIs modernas.
+- **Autoevaluación:** ¿Por qué debes usar `textContent` en lugar de `innerHTML` al mostrar datos de usuario? (Porque evita que el navegador interprete cadenas como HTML o scripts ejecutables XSS).
 
 ## Referencias oficiales
 
-- MDN Web Docs: Pointer Events, ResizeObserver, MutationObserver, Web Crypto API.
+- MDN Web Docs: Pointer Events, ResizeObserver, MutationObserver, Web Crypto API, Content Security Policy (CSP).

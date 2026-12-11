@@ -58,7 +58,24 @@ const data = await res.json();</code></pre></div>
         </section>
         <section class="slide" data-slide="7" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-warn"><strong>⚠️ Trampa clásica:</strong> <code>fetch()</code> NO rechaza la promesa en un 404 o 500; siempre debes comprobar <code>if (!res.ok)</code>.</div>
+            <div class="callout callout-warn"><strong>⚠️ Trampa clásica:</strong> <code>fetch()</code> NO rechaza la promesa en un <code>404</code> o <code>500</code>; siempre debes comprobar <code>if (!res.ok)</code> antes de leer el cuerpo.</div>
+            <div class="glass-card">
+                <h3>Patrón seguro con <code>res.ok</code> y <code>AbortSignal.timeout()</code></h3>
+                <pre class="code-block"><code>async function cargarUsuario(id) {
+  try {
+    // Cancela automáticamente si la red tarda más de 4 segundos.
+    const res = await fetch(`/api/usuarios/${encodeURIComponent(id)}`, {
+      signal: AbortSignal.timeout(4000)
+    });
+    // Convierte errores HTTP (404, 500) en excepción capturable por catch.
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json(); // Solo lee el cuerpo si la respuesta fue 2xx.
+  } catch (err) {
+    // Distingue tiempo agotado/cancelación de fallo de red o HTTP.
+    throw new Error(err.name === "TimeoutError" ? "Tiempo de espera agotado" : err.message);
+  }
+}</code></pre>
+            </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de Fetch API">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · FETCH Y RESPONSE.OK</span><h2 class="slide-title">🎛️ Simulador de <code>fetch()</code> y Validación <code>res.ok</code></h2><p class="slide-lead">Prueba qué ocurre con un 404 cuando validas <code>if (!res.ok)</code> frente a cuando no lo validas.</p></div>

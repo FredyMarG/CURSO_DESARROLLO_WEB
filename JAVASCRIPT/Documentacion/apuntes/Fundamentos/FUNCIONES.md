@@ -149,3 +149,8 @@ console.log(contadorA()); // 12
 | **Parámetro Rest** | `function fn(...args) {}` | Recibe N argumentos como Array |
 | **Callback** | `arr.map(item => item * 2)` | Función pasada como argumento |
 | **Closure** | Función interna que recuerda su scope | Permite estado privado sin clases |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para ⚡ Guía Completa de Funciones en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

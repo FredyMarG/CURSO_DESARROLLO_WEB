@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-AMPLIACION-PERFECCIONAMIENTO-20261211
+
+**Roles:** `IA pedagógica`, `IA técnica`, `IA ejecutora`, `IA auditora`.
+**Base:** `10b8456e84864dbd2235e04bab3492cca2f4aff3`.
+
+- **Fase 1:** Enriquecidas `6` guías breves, incorporadas `Referencias oficiales` en `51` guías restantes (`70/70` completas en `docs-data.js`) y reforzados módulos `36`, `37`, `38`, `39` y `41`.
+- **Fases 2–3:** Incorporados e integrados en `courses.js`, `catalog.json` (`319` registros) e índices `6` ejercicios nuevos (`12A`, `22A`, `22B`, `31A`, `31B`, `31C`; total `37`) y `6` laboratorios reales nuevos (`Lab 03A`, `05A`, `05B`, `06A`, `06B`, `06C`; total `12`, balanceados `4` por nivel).
+- **Fase 4:** Documentadas las `3` modalidades (`Guiada`, `Semiguiada`, `Autónoma`) en `16/16` proyectos y ampliadas las `3` evaluaciones (`18->21`, `22->25`, `17->20`; total `66` preguntas).
+- **Fases 7–8:** Validado con `check-links.cjs` (`0` errores), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`0` errores), `check-template-contract.cjs` (`377` rutas, `0` regresiones), `88/88` pruebas unitarias Node, `browser-smoke.cjs --js` y `--compatibility` (`107/107`). Pendiente publicación en `origin/main` (si persiste bloqueo TLS local) y aceptación humana.
+
 ## JS-CIERRE-PENDIENTES-20261210
 
 **Roles:** `IA auditora`, `IA técnica`, `IA ejecutora`.

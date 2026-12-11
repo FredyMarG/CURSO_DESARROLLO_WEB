@@ -161,3 +161,8 @@ const categoria = edad >= 18 ? "Adulto" : "Menor";
 | `?.` | Optional Chaining | `obj?.prop?.sub` | `undefined` si falta algo |
 | `??=` | Asignación Nullish | `a ??= 10` | Asigna `10` si `a` es `null`/`undefined` |
 | `? :` | Ternario | `ok ? "Sí" : "No"` | `"Sí"` o `"No"` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔢 Guía Completa de Operadores en JavaScript (ES2023–ES2025) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

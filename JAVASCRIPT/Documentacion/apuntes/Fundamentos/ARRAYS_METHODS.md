@@ -180,3 +180,8 @@ console.log(resumenTech); // ["Teclado: $80", "Monitor: $300"]
 | Invertir sin mutar (ES2023) | `.toReversed()` | `nums.toReversed()` |
 | Reemplazar índice sin mutar (ES2023) | `.with()` | `arr.with(0, "nuevo")` |
 | Aplanar y mapear | `.flatMap()` | `arr.flatMap(x => [x, x * 2])` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 📘 Guía Definitiva de Métodos de Arrays en JavaScript (ES2023–ES2025) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

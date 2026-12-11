@@ -148,3 +148,8 @@ for (let fila = 0; fila < 3; fila++) {
 | **`do...while`** | Ejecutar al menos 1 vez antes de validar | `do { ... } while (cond);` |
 | **`Object.entries` + `for...of`** | Recorrer clave y valor de objetos de forma segura | `for (const [k, v] of Object.entries(obj))` |
 | **`break` / `continue`** | Terminar el bucle / saltar a la siguiente vuelta | `if (encontrado) break;` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔁 Guía Completa de Bucles en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

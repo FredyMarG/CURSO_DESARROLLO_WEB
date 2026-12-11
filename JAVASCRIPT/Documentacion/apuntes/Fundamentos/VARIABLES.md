@@ -184,3 +184,8 @@ console.log(calcularCuadrado("abc"));  // { ok: false, error: '"abc" no es un n�
 | **Comprobar NaN** | `Number.isNaN(valor)` | Verifica estrictamente si el valor es `NaN` |
 | **Clonado profundo** | `structuredClone(objeto)` | Copia independiente de objetos y arrays anidados |
 | **Conversión numérica** | `Number("42")` / `Number.parseInt("42px", 10)` | Convierte texto a número de forma explícita |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para Guía Maestra de JavaScript: Variables, Tipos y Motor de Ejecución (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

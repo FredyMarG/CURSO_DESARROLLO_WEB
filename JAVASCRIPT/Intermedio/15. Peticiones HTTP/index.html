@@ -60,7 +60,21 @@
         </section>
         <section class="slide" data-slide="7" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Tip:</strong> Las peticiones <code>GET</code> piden datos; <code>POST</code> envía datos nuevos en el <code>body</code>.</div>
+            <div class="callout callout-tip"><strong>✅ Tip:</strong> Las peticiones <code>GET</code> solicitan datos sin cuerpo (<code>body</code>); <code>POST</code>, <code>PUT</code> y <code>PATCH</code> envían carga útil JSON declarando <code>Content-Type: application/json</code>.</div>
+            <div class="glass-card">
+                <h3>Ejemplo real y errores frecuentes</h3>
+                <pre class="code-block"><code>// Cabecera y cuerpo correctos al crear un recurso con POST.
+const solicitud = {
+  method: "POST", // Verbo semántico para creación.
+  headers: { "Content-Type": "application/json" }, // Indica formato JSON al servidor.
+  body: JSON.stringify({ titulo: "Curso JS", nivel: "Intermedio" }) // Serializa objeto a texto.
+};
+// Error común: enviar body en un GET o olvidar JSON.stringify(objeto) (envía "[object Object]").</code></pre>
+                <ul class="styled-list">
+                    <li><strong>Error 400 vs 401 vs 404:</strong> <code>400</code> es sintaxis/validación inválida; <code>401</code> falta autenticación; <code>404</code> la ruta o ID no existe.</li>
+                    <li><strong>CORS en navegador:</strong> probar archivos locales con <code>file://</code> bloquea peticiones HTTP; usa siempre un servidor HTTP local.</li>
+                </ul>
+            </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de Peticiones HTTP">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · VERBOS Y CÓDIGOS DE ESTADO</span><h2 class="slide-title">🎛️ Simulador de Petición y Respuesta HTTP</h2><p class="slide-lead">Combina métodos HTTP y códigos de estado para ver su semántica y categoría.</p></div>

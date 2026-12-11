@@ -338,3 +338,8 @@ Escribe un script de JavaScript que capture el envío de un formulario de regist
 | `xhr.abort()` | Cancela una petición en curso. | `xhr.abort();` |
 | `xhr.status` / `responseText` | Código HTTP y texto devuelto por el servidor. | `if (xhr.status === 200) JSON.parse(xhr.responseText);` |
 | `new FormData(form)` | Serializa campos y archivos de un `<form>`. | `const fd = new FormData(formEl);` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — AJAX y XMLHttpRequest (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

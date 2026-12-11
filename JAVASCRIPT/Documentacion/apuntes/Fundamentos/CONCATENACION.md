@@ -132,3 +132,8 @@ contenedor.append(parrafo);
 | **`Array.join()`** | `["a", "b"].join(", ")` | Unir arrays con separador |
 | **`String.concat()`** | `"a".concat("b", "c")` | Encadenamiento funcional (poco frecuente) |
 | **Inserción segura DOM** | `el.textContent = \`Hola ${user}\`` | Evita ataques XSS al mostrar datos |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔗 Guía Completa de Concatenación y Template Literals (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

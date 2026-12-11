@@ -405,3 +405,8 @@ Toma el ejercicio anterior de registro de usuarios mediante `POST` y realízalo 
 | `new FormData(form)` | Envía formularios y archivos `multipart/form-data`. | `fetch(url, { method: "POST", body: formData })` |
 | `new AbortController()` | Permite cancelar manualmente una o más peticiones. | `fetch(url, { signal: controller.signal })` |
 | `AbortSignal.timeout(ms)` | Cancela automáticamente si supera `ms` milisegundos. | `fetch(url, { signal: AbortSignal.timeout(4000) })` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — API Fetch y Axios (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

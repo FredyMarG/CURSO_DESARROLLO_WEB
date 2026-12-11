@@ -58,7 +58,19 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
         </section>
         <section class="slide" data-slide="7" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Ventaja:</strong> Axios rechaza automáticamente la promesa cuando el servidor responde con 404 o 500.</div>
+            <div class="callout callout-tip"><strong>✅ Ventaja:</strong> Axios rechaza automáticamente la promesa cuando el servidor responde con 404 o 500 y entrega el cuerpo ya analizado en <code>response.data</code>.</div>
+            <div class="glass-card">
+                <h3>Diagnóstico de errores en Axios y dependencia externa</h3>
+                <pre class="code-block"><code>try {
+  const res = await axios.get("/api/cursos", { params: { nivel: "intermedio" } });
+  console.log(res.data); // Ya viene convertido desde JSON.
+} catch (err) {
+  // err.response existe cuando el servidor respondió 4xx/5xx; sin él, hubo fallo de red.
+  const estado = err.response ? `HTTP ${err.response.status}` : "Sin conexión o CORS";
+  console.error(estado);
+}
+// Recuerda: Axios es una dependencia externa; sin CDN/paquete local no funcionará offline.</code></pre>
+            </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de Axios">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · AXIOS VS FETCH</span><h2 class="slide-title">🎛️ Simulador de Petición con <code>axios</code></h2><p class="slide-lead">Observa cómo Axios serializa <code>params</code>, entrega <code>res.data</code> y rechaza automáticamente errores 4xx/5xx.</p></div>

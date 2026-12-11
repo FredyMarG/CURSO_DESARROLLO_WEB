@@ -805,3 +805,8 @@ export default function log(msg) { console.log('[APP]', msg); }
 // archivo: main.js
 import log, { VERSION, saludar } from './utilidades.js';
 ```
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🛡️ GUÍA MAESTRA DINÁMICA: El Modo Estricto (`"use strict"`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

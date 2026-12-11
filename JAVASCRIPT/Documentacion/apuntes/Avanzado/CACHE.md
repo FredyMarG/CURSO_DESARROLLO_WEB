@@ -397,3 +397,8 @@ const limpiarCachesAntiguas = async (cacheActual) => {
 | `caches.match(req)` | Busca en todos los almacenes | `Response \| undefined` |
 | `cache.keys()` / `caches.keys()` | Lista peticiones guardadas o nombres de cachés | `Array` |
 | `cache.delete(req)` / `caches.delete(name)` | Elimina un recurso o un almacén entero | `Boolean` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Cache API (`caches`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

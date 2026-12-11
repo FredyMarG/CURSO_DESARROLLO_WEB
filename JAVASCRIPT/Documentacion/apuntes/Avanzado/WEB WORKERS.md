@@ -405,3 +405,8 @@ const ejecutarEnWorker = (codigoWorker, datos) => new Promise((resolve, reject) 
 | `onmessage` / `addEventListener` | Ambos | Recibe datos en `e.data` |
 | `worker.terminate()` / `self.close()` | Main / Worker | Destruye el hilo y libera memoria |
 | `worker.onerror` | Main Thread | Captura excepciones del hilo secundario |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — API de Web Workers en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

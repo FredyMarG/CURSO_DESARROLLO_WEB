@@ -407,3 +407,8 @@ Desarrolla una función de búsqueda avanzada que reciba dos argumentos de texto
 | `axios.isAxiosError(err)` | Verifica de forma segura si el error proviene de Axios. | `if (axios.isAxiosError(err)) { ... }` |
 | `axios.isCancel(err)` | Comprueba si el error se debe a una cancelación con `AbortController`. | `if (axios.isCancel(err)) return;` |
 | `err.response` / `err.request` | Distingue error HTTP del servidor vs. fallo de red sin respuesta. | `err.response?.status` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Librería Axios (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

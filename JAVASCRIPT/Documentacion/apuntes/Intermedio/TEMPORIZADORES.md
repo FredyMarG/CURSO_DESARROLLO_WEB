@@ -33,7 +33,12 @@ const relojId = setInterval(() => {
 
 - **Error frecuente:** pasar el resultado de una llamada `setTimeout(miFuncion(), 1000)` en vez de la referencia `setTimeout(miFuncion, 1000)`.
 - **Error frecuente:** crear múltiples `setInterval` al pulsar repetidamente un botón de "Iniciar" sin llamar antes a `clearInterval(relojId)`.
-- **Buena práctica:** guarda siempre el identificador devuelto y límpialo al reiniciar o desmontar el componente.
+- **Buena práctica:** guarda siempre el identificador devuelto y límpialo al reiniciar, pausar o desmontar el componente.
+
+## 4. Práctica paso a paso y casos límite
+
+1. Implementa una cuenta regresiva desde `5` hasta `0` con `setInterval` cada `1000 ms`, llamando a `clearInterval` al llegar a `0`.
+2. Verifica el **caso límite** de pulsar dos veces seguidas el botón de inicio: limpia primero el identificador previo para que el reloj no avance al doble de velocidad.
 
 ## Referencias oficiales
 

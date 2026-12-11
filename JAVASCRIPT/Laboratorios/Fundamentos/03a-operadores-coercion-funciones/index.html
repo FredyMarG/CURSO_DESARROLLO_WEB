@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Laboratorio real con pasos en Git Bash, código comentado y solución reproducible. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 03A · Operadores y coerción | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Fundamentos/03a-operadores-coercion-funciones/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 03A · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 03A · Operadores y coerción</h1>
+            <p class="academy-practice-description">Prerrequisitos: M02 · Operadores, M12 · Funciones, M14 · Cadenas. Construye un validador de descuentos con igualdad estricta (===), ?? y funciones puras probables desde consola.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación en Git Bash y código real</h2>
+                <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
+                <pre class="code-block"><code>mkdir lab-03a-operadores && cd lab-03a-operadores
+touch index.html app.js</code></pre>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Operadores y funciones puras&lt;/title&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Abre la consola de DevTools&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>app.js</h3>
+                <pre class="code-block"><code>// Calcula el total final validando entradas numéricas y usando ?? para respetar 0 %.
+function calcularTotal(precioTexto, descuentoOpcional) {
+    const precio = Number(String(precioTexto).trim());
+    if (!Number.isFinite(precio) || precio &lt; 0) {
+        throw new Error("Precio inválido");
+    }
+    // ?? conserva 0 como descuento válido; || lo reemplazaría erróneamente.
+    const descuento = descuentoOpcional ?? 10;
+    if (!Number.isFinite(descuento) || descuento &lt; 0 || descuento &gt; 100) {
+        throw new Error("Descuento fuera de rango");
+    }
+    return Number((precio * (1 - descuento / 100)).toFixed(2));
+}
+console.log(calcularTotal("100", 0)); // Caso límite: 100 (no aplica 10 %)
+console.log(calcularTotal("200", null)); // Usa 10 % -&gt; 180
+console.log(10 === "10"); // false: evita coerción implícita</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, errores frecuentes y reto</h2>
+                <p><strong>Resultado esperado:</strong> 100, 180 y false en ese orden. Si pasas "-5" o "abc", lanza Error("Precio inválido").</p>
+                <p><strong>Errores frecuentes:</strong> Confundir == con === o usar descuentoOpcional || 10 (que ignora el 0 %).</p>
+                <h3>Reto autónomo</h3>
+                <p>Añade un parámetro opcional cupón que reste 5 dólares fijos sin permitir totales menores que 0.</p>
+                <div class="academy-hints-list">
+                    <details><summary>Nivel 1 · Orientación</summary><p>Valida siempre el tipo y rango antes de multiplicar.</p></details>
+                    <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>Number.isFinite()</code>, <code>===</code> y el operador nullish <code>??</code>.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Convierte texto con <code>Number(str.trim())</code>. 2) Verifica <code>descuento ?? 10</code>. 3) Redondea con <code>toFixed(2)</code>.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>calcularTotal("100", 0)</code> retorna <code>100</code> porque <code>0 ?? 10</code> evalúa a <code>0</code>.</p></details>
+                </div>
+                <h3>Rúbrica de evaluación</h3>
+                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
+            </article>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
+    </main>
+</body>
+</html>

@@ -387,3 +387,8 @@ console.log("Nuevo saldo:", c1.depositar(50));
 | `Object.create(proto)` | Crea un objeto nuevo heredando directamente de `proto` |
 | `Constructor.prototype` | Objeto compartido por todas las instancias creadas con `new` |
 | `obj.hasOwnProperty(prop)` | Verifica si la propiedad es propia o heredada de la cadena |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Prototipos y Herencia Prototípica en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

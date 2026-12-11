@@ -310,3 +310,8 @@ zonas.forEach((zona) => {
 | `dragover` | Zona receptora | Continuo encima (`e.preventDefault()` obligatorio) |
 | `drop` | Zona receptora | Al soltar (`e.preventDefault()` + `getData` / `files`) |
 | `dragend` | Elemento arrastrado | Al finalizar o cancelar el arrastre |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — API de Drag & Drop en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

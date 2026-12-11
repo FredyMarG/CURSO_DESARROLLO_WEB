@@ -390,3 +390,8 @@ navigator.serviceWorker.controller?.postMessage({ tipo: "PING" });
 | `activate` + `caches.delete()` | `sw.js` | Limpia cachés viejas y toma el control (`clients.claim()`) |
 | `fetch` + `event.respondWith()` | `sw.js` | Intercepta peticiones de red para servir caché u *offline* |
 | `postMessage()` + `message` | Ambos | Comunicación bidireccional entre página y Service Worker |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Service Workers en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

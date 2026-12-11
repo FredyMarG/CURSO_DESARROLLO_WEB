@@ -205,3 +205,8 @@ console.log("Toolbar sigue siendo:", window.toolbar.visible);
 - `BarProp` forma parte del BOM (`window`) y expone únicamente `.visible`.
 - Por seguridad anti-phishing, los navegadores modernos impiden ocultar barras desde JavaScript.
 - Para interfaces modernas, utiliza `matchMedia()`, `ResizeObserver`, `scrollY`/`scrollTo()` y la Fullscreen API.
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Objetos `BarProp` en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

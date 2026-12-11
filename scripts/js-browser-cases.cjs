@@ -45,8 +45,8 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [
-    [seq.activities, 'laboratories', [3, 12, 23, 33]],
-    [seq.laboratories, 'projects', [0, 5]],
+    [seq.activities, 'laboratories', [3, 13, 26, 39]],
+    [seq.laboratories, 'projects', [0, 11]],
     [seq.projects, 'nextCourse', [0, 15]],
   ];
   for (const [section, stage, indices] of sections) {
@@ -351,11 +351,64 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS Lab 06 ejecución real: guarda, carga, borra y maneja clave vacía en localStorage', savedMsg === 'Guardado' && loadedMsg === 'Leer\nPracticar' && deletedMsg === 'Eliminado' && emptyLoadMsg === 'Sin tareas');
     r.cleanup();
   }
+  // Lab 03A: Operadores, coerción y funciones puras
+  {
+    const s = labSnippets['Laboratorios/Fundamentos/03a-operadores-coercion-funciones/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    check('JS Lab 03A ejecución real: respeta 0 % con ??, usa 10 % con null y === estricto', r.logs.join(' | ') === '100 | 180 | false');
+    r.cleanup();
+  }
+  // Lab 05A: Expresiones regulares y validación
+  {
+    const s = labSnippets['Laboratorios/Intermedio/05a-regex-y-validacion/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    const out5a = r.d.querySelector('#salida');
+    r.d.querySelector('#validar').click();
+    const validMsg = out5a.textContent;
+    r.d.querySelector('#codigo').value = 'js-26';
+    r.d.querySelector('#validar').click();
+    const invalidMsg = out5a.textContent;
+    check('JS Lab 05A ejecución real: valida ^...$ y rechaza formato incorrecto', validMsg === 'Código válido' && /Formato inválido/.test(invalidMsg));
+    r.cleanup();
+  }
+  // Lab 05B: Temporizadores, XHR y migración a Fetch
+  {
+    const s = labSnippets['Laboratorios/Intermedio/05b-temporizadores-xhr-fetch/index.html'];
+    const r = await runLabInFrame(s.html, s.js, (w) => {
+      w.fetch = async () => ({ ok: true, status: 200, json: async () => [{ ok: true }] });
+    });
+    r.d.querySelector('#cargar').click();
+    await new Promise(res => setTimeout(res, 20));
+    check('JS Lab 05B ejecución real: migra a fetch con timeout y entrega JSON', r.d.querySelector('#salida').textContent === '[{"ok":true}]');
+    r.cleanup();
+  }
+  // Lab 06A: Memoización y rendimiento
+  {
+    const s = labSnippets['Laboratorios/Avanzado/06a-memoizacion-y-rendimiento/index.html'];
+    const r = await runLabInFrame(s.html, s.js + '\nwindow.__hit1 = cuadradoCostoso(9).hit; window.__hit2 = cuadradoCostoso(9).hit;');
+    check('JS Lab 06A ejecución real: primera ejecución calcula y segunda usa caché Map', r.w.__hit1 === true && r.w.__hit2 === true && r.logs.length === 2);
+    r.cleanup();
+  }
+  // Lab 06B: Canvas y archivos seguros
+  {
+    const s = labSnippets['Laboratorios/Avanzado/06b-canvas-y-archivos/index.html'];
+    const r = await runLabInFrame(s.html, s.js + '\nwindow.__bad = validarArchivo({ type: "application/x-msdownload", size: 100 }).motivo;');
+    check('JS Lab 06B ejecución real: dibuja en Canvas y rechaza MIME no permitido', r.d.querySelector('#estado').textContent === 'Archivo válido' && r.w.__bad === 'Tipo no permitido');
+    r.cleanup();
+  }
+  // Lab 06C: IndexedDB, Cache API y Service Workers
+  {
+    const s = labSnippets['Laboratorios/Avanzado/06c-indexeddb-cache-sw/index.html'];
+    const r = await runLabInFrame(s.html, s.js);
+    const parsed = JSON.parse(r.d.querySelector('#salida').textContent);
+    check('JS Lab 06C ejecución real: detecta cachés obsoletas para limpieza en activate', Array.isArray(parsed.obsoletas) && parsed.obsoletas[0] === 'app-v1');
+    r.cleanup();
+  }
 
   const evalConfigs = [
-    { level: 'fundamentos', route: 'Evaluaciones/fundamentos.html', count: 18 },
-    { level: 'intermedio', route: 'Evaluaciones/intermedio.html', count: 22 },
-    { level: 'avanzado', route: 'Evaluaciones/avanzado.html', count: 17 }
+    { level: 'fundamentos', route: 'Evaluaciones/fundamentos.html', count: 21 },
+    { level: 'intermedio', route: 'Evaluaciones/intermedio.html', count: 25 },
+    { level: 'avanzado', route: 'Evaluaciones/avanzado.html', count: 20 }
   ];
   for (const ev of evalConfigs) {
     await go('JAVASCRIPT/' + ev.route);
@@ -439,7 +492,13 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Local Storage/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /idioma|Inglés/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Formato/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
     { path: 'JAVASCRIPT/Ejercicios/Avanzado/Texturizador/index.html', act: d => { const b = [...d.querySelectorAll('button')].find(x => /Limpiar/i.test(x.textContent)); if (b) b.click(); return Boolean(b); } },
-    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html', act: d => { const c = d.querySelector('canvas'); const b = [...d.querySelectorAll('button')].find(x => /Borrador/i.test(x.textContent)); if (b) b.click(); return Boolean(c && b); } }
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html', act: d => { const c = d.querySelector('canvas'); const b = [...d.querySelectorAll('button')].find(x => /Borrador/i.test(x.textContent)); if (b) b.click(); return Boolean(c && b); } },
+    { path: 'JAVASCRIPT/Ejercicios/Fundamentos/12A Nullish y Optional Chaining/index.html', act: d => { d.querySelector('#ex12a-run').click(); return d.querySelector('#ex12a-out').textContent.includes('Con ??: 0 | Con || (error en 0): 3'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/22A Prototipos y Herencia/index.html', act: d => { d.querySelector('#ex22a-prop').value = 'describir'; d.querySelector('#ex22a-run').click(); return d.querySelector('#ex22a-out').textContent.includes('Object.hasOwn = false | en cadena (in) = true'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Intermedio/22B Temporizadores y Cancelacion/index.html', act: d => { d.querySelector('#ex22b-start').click(); const s = d.querySelector('#ex22b-out').textContent.includes('Restante:'); d.querySelector('#ex22b-stop').click(); return s && d.querySelector('#ex22b-out').textContent.includes('cancelado'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/31A MatchMedia y Visibility/index.html', act: d => { d.querySelector('#ex31a-check').click(); return d.querySelector('#ex31a-out').textContent.includes('Visibilidad:'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/31B Historial SPA/index.html', act: d => { d.querySelector('[data-ex31b-view="detalle"]').click(); return d.querySelector('#ex31b-out').textContent.includes('vista=detalle'); } },
+    { path: 'JAVASCRIPT/Ejercicios/Avanzado/31C Web Workers y Seguridad/index.html', act: d => { d.querySelector('#ex31c-run').click(); const out = d.querySelector('#ex31c-out'); return out.textContent.includes('suma = 328') && out.querySelector('img') === null; } }
   ];
   for (const item of offlineExercises) {
     await go(item.path);

@@ -1119,3 +1119,8 @@ try {
 | `throw new Error(msg)` | Lanza una excepción personalizada. | `throw new Error("ID inválido");` |
 | `err.name` / `err.message` / `err.stack` | Tipo, descripción y traza de llamadas del error. | `console.error(err.name, err.stack);` |
 | `err.cause` | Error original encadenado (ES2022). | `new Error("Fallo API", { cause: err })` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — TRY...CATCH EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

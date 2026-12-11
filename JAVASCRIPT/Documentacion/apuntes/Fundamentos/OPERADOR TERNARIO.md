@@ -212,3 +212,8 @@ console.log(calificacion);
 | Retorno en función flecha | `const par = n => n % 2 === 0 ? "Par" : "Impar";` | ✅ Excelente |
 | Ternarios anidados profundos | `a ? b ? c : d : e` | ❌ Mejor usar `if/else` o `switch` |
 | Respaldo de `null`/`undefined` | `const nombre = input ?? "Anónimo";` | ✅ Preferir `??` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — El Operador Ternario en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -142,3 +142,8 @@ const censurado = 'Tel: 3001234567'.replace(/\d(?=\d{4})/g, '*'); // Tel: ******
 | `regex.test(str)` | Devuelve `true` o `false` |
 | `str.matchAll(regex)` | Iterador con todas las coincidencias y grupos (`g` requerido) |
 | `str.replaceAll(regex, fn)` | Reemplaza todas las coincidencias |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA DE ESTUDIO — Expresiones Regulares (`RegExp`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

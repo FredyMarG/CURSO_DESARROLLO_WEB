@@ -5643,5 +5643,239 @@
     "duration": "40 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-12a",
+    "title": "12A. Configuración Segura (?? y ?.)",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Fundamentos/12A Nullish y Optional Chaining/index.html",
+    "topics": [
+      "javascript",
+      "operadores",
+      "nullish"
+    ],
+    "prerequisites": [
+      "js-doc-02"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-22a",
+    "title": "22A. Herencia por Prototipos",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/22A Prototipos y Herencia/index.html",
+    "topics": [
+      "javascript",
+      "prototipos",
+      "herencia"
+    ],
+    "prerequisites": [
+      "js-doc-20"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-22b",
+    "title": "22B. Temporizadores Seguros",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Intermedio/22B Temporizadores y Cancelacion/index.html",
+    "topics": [
+      "javascript",
+      "temporizadores",
+      "setInterval"
+    ],
+    "prerequisites": [
+      "js-doc-31"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-31a",
+    "title": "31A. Medios y Visibilidad",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/31A MatchMedia y Visibility/index.html",
+    "topics": [
+      "javascript",
+      "matchMedia",
+      "visibility"
+    ],
+    "prerequisites": [
+      "js-doc-42",
+      "js-doc-43"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-31b",
+    "title": "31B. Historial SPA",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/31B Historial SPA/index.html",
+    "topics": [
+      "javascript",
+      "history",
+      "pushState"
+    ],
+    "prerequisites": [
+      "js-doc-44"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-ex-31c",
+    "title": "31C. Workers y XSS",
+    "level": "JavaScript",
+    "type": "ejercicio",
+    "path": "JAVASCRIPT/Ejercicios/Avanzado/31C Web Workers y Seguridad/index.html",
+    "topics": [
+      "javascript",
+      "workers",
+      "seguridad"
+    ],
+    "prerequisites": [
+      "js-doc-55"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-03a",
+    "title": "Lab 03A · Operadores y coerción",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Fundamentos/03a-operadores-coercion-funciones/index.html",
+    "topics": [
+      "javascript",
+      "laboratorio",
+      "operadores"
+    ],
+    "prerequisites": [
+      "js-doc-02",
+      "js-doc-12"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-05a",
+    "title": "Lab 05A · Validación RegExp",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/05a-regex-y-validacion/index.html",
+    "topics": [
+      "javascript",
+      "laboratorio",
+      "regex"
+    ],
+    "prerequisites": [
+      "js-doc-23"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-05b",
+    "title": "Lab 05B · Migración XHR a Fetch",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Intermedio/05b-temporizadores-xhr-fetch/index.html",
+    "topics": [
+      "javascript",
+      "laboratorio",
+      "fetch"
+    ],
+    "prerequisites": [
+      "js-doc-31",
+      "js-doc-37"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "45 min",
+    "offline": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-06a",
+    "title": "Lab 06A · Memoización y rendimiento",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/06a-memoizacion-y-rendimiento/index.html",
+    "topics": [
+      "javascript",
+      "laboratorio",
+      "memoizacion"
+    ],
+    "prerequisites": [
+      "js-doc-41"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "40 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-06b",
+    "title": "Lab 06B · Canvas y archivos",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/06b-canvas-y-archivos/index.html",
+    "topics": [
+      "javascript",
+      "laboratorio",
+      "canvas"
+    ],
+    "prerequisites": [
+      "js-doc-47",
+      "js-doc-48"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "js-lab-06c",
+    "title": "Lab 06C · Caché y Service Worker",
+    "level": "JavaScript",
+    "type": "proyecto",
+    "path": "JAVASCRIPT/Laboratorios/Avanzado/06c-indexeddb-cache-sw/index.html",
+    "topics": [
+      "javascript",
+      "laboratorio",
+      "pwa"
+    ],
+    "prerequisites": [
+      "js-doc-51",
+      "js-doc-56",
+      "js-doc-57"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "50 min",
+    "offline": false,
+    "version": "1.0.0"
   }
 ]

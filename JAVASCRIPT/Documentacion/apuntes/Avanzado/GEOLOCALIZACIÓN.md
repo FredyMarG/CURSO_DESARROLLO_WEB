@@ -344,3 +344,8 @@ const detenerRastreo = () => {
 | `clearWatch(watchId)` | Método | Detiene el rastreo continuo |
 | `pos.coords.latitude / longitude` | Number | Coordenadas geográficas exactas |
 | `enableHighAccuracy` | Boolean | Activa GPS de alta precisión (consume más batería) |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Geolocation API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

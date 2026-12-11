@@ -350,3 +350,8 @@ store.openCursor().onsuccess = (e) => {
 | `db.transaction([store], modo)` | Inicia transacción `"readonly"` o `"readwrite"` |
 | `store.add()` / `put()` / `get()` / `delete()` | Operaciones CRUD sobre el almacén |
 | `store.getAll()` | Obtiene todos los registros en un arreglo |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Almacenamiento en el Navegador con IndexedDB (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

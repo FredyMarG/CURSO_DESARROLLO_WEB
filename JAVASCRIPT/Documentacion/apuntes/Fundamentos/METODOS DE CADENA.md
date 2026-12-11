@@ -146,3 +146,8 @@ console.log(crearSlug("  Guía de JavaScript: ¡Nivel Pro!  "));
 | `.padStart(n, ch)` | Rellenar al inicio | `"7".padStart(2, "0")` → `"07"` |
 | `.match(regex)` | Extraer coincidencias con RegExp | `"a1b2".match(/\d/g)` → `["1", "2"]` |
 | `.localeCompare(otro, "es")` | Ordenar respetando tildes y ñ | `"árbol".localeCompare("casa", "es")` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 📘 Guía Definitiva de Métodos de Cadena en JavaScript (ES2023–ES2025) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

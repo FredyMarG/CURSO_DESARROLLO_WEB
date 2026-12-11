@@ -843,3 +843,8 @@ const resultados = await Promise.allSettled(
 | `Promise.all([...])` | Ejecuta promesas en paralelo (falla si una falla). | `const [a, b] = await Promise.all([p1, p2]);` |
 | `Promise.allSettled([...])` | Ejecuta en paralelo y reporta éxito/fallo individual. | `const res = await Promise.allSettled([p1, p2]);` |
 | `for await (const x of stream)` | Itera sobre iterables asíncronos (streams, paginación). | `for await (const chunk of body) { ... }` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Async y Await en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

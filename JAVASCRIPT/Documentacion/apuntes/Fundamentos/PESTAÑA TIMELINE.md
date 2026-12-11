@@ -901,3 +901,8 @@ Dominarla significa:
 | **CLS** | Desplazamientos inesperados de diseño durante la carga. | ≤ 0.1. |
 | **Reflow (Layout) vs Repaint** | Recálculo de geometría vs repintado de píxeles. | Animar `transform`/`opacity` en lugar de `top`/`width`. |
 | **Lighthouse** | Auditoría integral de rendimiento, accesibilidad y SEO. | Puntuación ≥ 90 en verde. |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — PESTAÑA TIMELINE / PERFORMANCE EN DEVTOOLS (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -1,5 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## 2026-12-11 · JS-AMPLIACION-PERFECCIONAMIENTO-V10 — 37 ejercicios, 12 laboratorios, 70 guías con referencias, 16 proyectos con 3 modalidades y 66 preguntas de evaluación
+
+Sobre `10b8456e84864dbd2235e04bab3492cca2f4aff3` (`Despliegue en GitHub Pages` `success`):
+- **Fase 1 (57 módulos y 70 guías):** Ampliadas las `6` guías breves (`FOR.md`, `OBJETOS Y DESESTRUCTURACION.md`, `MODULOS ES Y ESTADO.md`, `TEMPORIZADORES.md`, `TESTING Y ARQUITECTURA.md`, `APIS MODERNAS Y SEGURIDAD.md`), añadidas `Referencias oficiales` MDN/ECMAScript en las `51` guías restantes, regenerado `JAVASCRIPT/Documentacion/docs-data.js` (`70` guías), y reforzados con código comentado y errores frecuentes los módulos `36`, `37`, `38`, `39` y `41`.
+- **Fase 2 (Ejercicios `31 -> 37`):** Creados `12A. Configuración Segura (?? y ?.)`, `22A. Herencia por Prototipos`, `22B. Temporizadores Seguros`, `31A. Medios y Visibilidad`, `31B. Historial SPA` y `31C. Workers y XSS`, con plantilla global, `4` pistas, solucionario, casos normales/límite/error y ejecución verificada en Chrome.
+- **Fase 3 (Laboratorios `6 -> 12`):** Creados `Lab 03A · Operadores y coerción`, `Lab 05A · Validación RegExp`, `Lab 05B · Migración XHR a Fetch`, `Lab 06A · Memoización y rendimiento`, `Lab 06B · Canvas y archivos` y `Lab 06C · Caché y Service Worker`, con preparación en Git Bash, código comentado, requisitos de conexión, rúbrica, `4` pistas y ejecución real en Chrome.
+- **Fase 4 (Proyectos y Evaluaciones):** Añadidas las modalidades `Guiada`, `Semiguiada` y `Autónoma` en los `16/16` proyectos (`documentacion/01-guia-construccion.md`) y ampliadas las `3` evaluaciones (`21 + 25 + 20 = 66` preguntas) con lectura de código, predicción y diagnóstico.
+- **Fase 6–7 (Integración y Validación):** Actualizados `courses.js`, `catalog.json` (`319` entradas), `Ejercicios/index.html`, `Laboratorios/index.html`, `MATRIZ_PEDAGOGICA_JS.md`, `ACTA_VALIDACION_HUMANA_JS.md`, `scripts/academy.test.cjs` y `scripts/js-browser-cases.cjs`. [Evidencia](AUDITORIAS.md#js-ampliacion-perfeccionamiento-20261211).
+
 ## 2026-12-10 · JS-CIERRE-PENDIENTES — Evaluaciones completas, ejecución real de 6 labs, offline bloqueado y lab-panel uniforme (57/57)
 
 Sobre `13d18d289ba97ea3d87a6587ef79abc0fbfa0511`:

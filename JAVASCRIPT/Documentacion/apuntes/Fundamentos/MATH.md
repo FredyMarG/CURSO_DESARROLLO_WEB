@@ -123,3 +123,8 @@ Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)
 | **Máximo / Mínimo de array** | `Math.max(...arr)` / `Math.min(...arr)` | Requiere spread `...` |
 | **Validar entero** | `Number.isInteger(n)` | `true` si es entero exacto |
 | **Formatear decimales** | `Number(n.toFixed(2))` | Redondea a 2 decimales numéricos |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 📐 Guía Completa del Objeto `Math` y Precisión Numérica (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

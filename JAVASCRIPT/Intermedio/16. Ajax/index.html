@@ -60,7 +60,21 @@ xhr.send();</code></pre></div>
         </section>
         <section class="slide" data-slide="7" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Nota:</strong> Para probar archivos locales con AJAX/Fetch usa un servidor local como Live Server.</div>
+            <div class="callout callout-tip"><strong>✅ Nota:</strong> Para probar archivos locales con AJAX/Fetch usa un servidor local como Live Server. <code>XMLHttpRequest</code> se conserva sobre todo para mantener código legado o medir progreso de subida (<code>xhr.upload.onprogress</code>).</div>
+            <div class="glass-card">
+                <h3>Ciclo clásico XHR vs errores frecuentes</h3>
+                <pre class="code-block"><code>const xhr = new XMLHttpRequest(); // 1. Instancia el objeto legado.
+xhr.open("GET", "./datos.json"); // 2. Configura método y ruta (true = asíncrono por defecto).
+xhr.addEventListener("load", () => {
+  // Error frecuente: asumir éxito en "load" sin comprobar status 200-299.
+  if (xhr.status >= 200 && xhr.status < 300) {
+    const datos = JSON.parse(xhr.responseText); // Requiere parseo manual.
+    console.log(datos);
+  }
+});
+xhr.addEventListener("error", () => console.error("Fallo de red real"));
+xhr.send(); // 3. Dispara la solicitud.</code></pre>
+            </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de XMLHttpRequest">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · CICLO AJAX</span><h2 class="slide-title">🎛️ Simulador de <code>readyState</code> en <code>XMLHttpRequest</code></h2><p class="slide-lead">Recorre los 5 estados del objeto <code>XMLHttpRequest</code> desde 0 (UNSENT) hasta 4 (DONE).</p></div>

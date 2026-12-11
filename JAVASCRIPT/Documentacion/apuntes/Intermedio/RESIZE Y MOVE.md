@@ -800,3 +800,8 @@ esMovil.addEventListener("change", (e) => {
 | `window.matchMedia(query)` | Evalúa media queries CSS en JS con eventos. | **Estándar moderno recomendado.** |
 | `window.resizeTo(w, h)` / `resizeBy(dw, dh)` | Cambia tamaño de ventana. | Restringido a popups abiertos por script. |
 | `window.moveTo(x, y)` / `moveBy(dx, dy)` | Mueve posición de ventana. | Restringido a popups abiertos por script. |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA RESIZE, MOVE Y SCROLL EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -847,3 +847,8 @@ try {
 | `URIError` | Uso inválido de `decodeURIComponent` / `encodeURI`. | `decodeURIComponent("%")` |
 | `AggregateError` | Múltiples errores agrupados (ej. `Promise.any`). | `err.errors` |
 | `new Error(msg, { cause })` | Preserva la causa raíz al relanzar errores (ES2022). | `throw new Error("Fallo", { cause: e })` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — EXCEPCIONES Y TIPOS DE EXCEPCIONES EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

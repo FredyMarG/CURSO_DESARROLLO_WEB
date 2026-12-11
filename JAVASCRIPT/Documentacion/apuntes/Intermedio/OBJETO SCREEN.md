@@ -170,3 +170,8 @@ console.log(obtenerResumenPantalla());
 | `screen.colorDepth` / `screen.pixelDepth` | Bits por píxel para representar colores (ej. `24`) |
 | `screen.orientation.type` | Orientación actual (`landscape-primary`, `portrait-primary`) |
 | `screen.orientation.angle` | Ángulo de rotación (`0`, `90`, `180`, `270`) |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — El Objeto `screen` (`window.screen`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -751,3 +751,8 @@ document.addEventListener("carrito:actualizado", (e) => {
 | `e.preventDefault()` | Cancela la acción nativa (ej. submit de `<form>`). | `form.addEventListener("submit", e => e.preventDefault())` |
 | `e.stopPropagation()` | Detiene la propagación (bubbling) hacia padres. | `modal.addEventListener("click", e => e.stopPropagation())` |
 | `new CustomEvent(name, { detail })` | Crea un evento personalizado con payload. | `el.dispatchEvent(new CustomEvent("saved", { detail }))` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA — EVENTOS JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

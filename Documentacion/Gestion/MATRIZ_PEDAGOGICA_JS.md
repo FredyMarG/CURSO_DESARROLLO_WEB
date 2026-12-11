@@ -126,6 +126,18 @@ La vinculación es una propuesta de preparación mínima basada en los títulos 
 | Evaluación | Fundamentos | Evaluación de Fundamentos | 18 (acumulativa del nivel) |
 | Evaluación | Intermedio | Evaluación de Intermedio | 40 (acumulativa del nivel) |
 | Evaluación | Avanzado | Evaluación de Avanzado | 57 (acumulativa del nivel) |
+| Ejercicio | Fundamentos | 12A. Configuración Segura (?? y ?.) | 02 |
+| Ejercicio | Intermedio | 22A. Herencia por Prototipos | 20 |
+| Ejercicio | Intermedio | 22B. Temporizadores Seguros | 31 |
+| Ejercicio | Avanzado | 31A. Medios y Visibilidad | 42, 43 |
+| Ejercicio | Avanzado | 31B. Historial SPA | 44 |
+| Ejercicio | Avanzado | 31C. Workers y XSS | 55 |
+| Laboratorio | Fundamentos | Lab 03A · Operadores y coerción | 02, 12 |
+| Laboratorio | Intermedio | Lab 05A · Validación RegExp | 23 |
+| Laboratorio | Intermedio | Lab 05B · Migración XHR a Fetch | 31, 37, 38, 40 |
+| Laboratorio | Avanzado | Lab 06A · Memoización y rendimiento | 41 |
+| Laboratorio | Avanzado | Lab 06B · Canvas y archivos | 47, 48 |
+| Laboratorio | Avanzado | Lab 06C · Caché y Service Worker | 51, 56, 57 |
 
 ## Conciliación de rutas físicas y curriculares
 
@@ -166,7 +178,7 @@ Migración ejecutada en `8841153e` conservando `progressKey` históricos, enlace
 
 ## Estado de hallazgos (Histórico vs Corregido vs Pendiente)
 
-- **Inventario verificado:** `57` módulos (`18` Fundamentos, `22` Intermedio, `17` Avanzado), `70` apuntes asociados en `docs-data.js`, `31` ejercicios (`4` niveles `<details>` individualizados), `6` laboratorios (`4` niveles `<details>`), `16` proyectos (`rubrica.json` + `documentacion/`) y `3` evaluaciones (`18` + `22` + `17` = `57` preguntas).
+- **Inventario verificado:** `57` módulos (`18` Fundamentos, `22` Intermedio, `17` Avanzado), `70` apuntes asociados en `docs-data.js` (todos con referencias oficiales MDN/ECMAScript), `37` ejercicios (`4` niveles `<details>` individualizados), `12` laboratorios (`4` Fundamentos, `4` Intermedio, `4` Avanzado, con pasos en Git Bash y `4` niveles `<details>`), `16` proyectos (`rubrica.json` + `documentacion/` con modalidades `Guiada`, `Semiguiada` y `Autónoma`) y `3` evaluaciones (`21` + `25` + `20` = `66` preguntas incluyendo lectura de código, predicción y diagnóstico).
 - **Corregido:**
   - Reorganización física de los `9` módulos y `16` apuntes manteniendo `progressKey` y rutas `legacy-route.js` (`8841153e`).
   - Retirados los `18` CSS locales sin dependencias activas (`8841153e`).

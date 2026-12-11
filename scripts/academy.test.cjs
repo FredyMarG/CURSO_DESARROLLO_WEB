@@ -440,8 +440,8 @@ test('JavaScript: itinerario de ejercicios, evaluaciones, laboratorios y proyect
     vm.runInNewContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
     const registry=context.window.ACADEMY_PORTAL_REGISTRY;
     const seq=registry.activitySequences.js;
-    assert.equal(seq.activities.items.length,34); // 31 ejercicios y 3 evaluaciones.
-    assert.equal(seq.laboratories.items.length,6);
+    assert.equal(seq.activities.items.length,40); // 37 ejercicios y 3 evaluaciones.
+    assert.equal(seq.laboratories.items.length,12);
     assert.equal(seq.projects.items.length,16);
     const routes=[...seq.activities.items,...seq.laboratories.items,...seq.projects.items].map(item=>item.route);
     assert.equal(new Set(routes).size,routes.length);
@@ -458,7 +458,7 @@ test('JavaScript: identidad de actividades y demostraciones BOM centralizadas', 
     vm.runInNewContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
     const seq=context.window.ACADEMY_PORTAL_REGISTRY.activitySequences.js;
     const fichas=[...seq.activities.items.filter(item=>item.route.startsWith('Ejercicios/')),...seq.projects.items];
-    assert.equal(fichas.length,47);
+    assert.equal(fichas.length,53);
     for(const item of fichas) {
         const html=read(path.join(root,'JAVASCRIPT',item.route));
         assert.ok(html.includes('assets/icons/js.svg'),item.route+' icono local');
@@ -498,7 +498,7 @@ test('Los centros contienen las prácticas sin perder destinos individuales del 
     const registry=context.window.ACADEMY_PORTAL_REGISTRY;
     const centers=registry.resources.filter(registry.isLaboratoryCenter);
     assert.equal(centers.length,5);
-    const counts={git:12,html:15,css:3,js:6,node:1}; // Cobertura mínima histórica, no máximo curricular.
+    const counts={git:12,html:15,css:3,js:12,node:1}; // Cobertura mínima histórica, no máximo curricular.
     for(const center of centers) {
         const html=read(path.join(root,center.href));
         const source=html.match(/<div[^>]*data-academy-lab-index[^>]*>([\s\S]*?)<\/ol>\s*<\/section>\s*<\/div>/)?.[1];

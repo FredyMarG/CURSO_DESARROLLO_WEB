@@ -114,3 +114,8 @@ console.log(normalizarEmail("  Usuario.Dev@Correo.COM  "));
 | **Convertir a Array** | `.split(sep)` | `"a,b,c".split(",")` → `["a", "b", "c"]` |
 | **Reemplazar todo** | `.replaceAll(a, b)` | `"1 2 3".replaceAll(" ", "-")` → `"1-2-3"` |
 | **Rellenar al inicio** | `.padStart(len, char)` | `"5".padStart(3, "0")` → `"005"` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔤 Guía Completa de Cadenas de Texto (Strings) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

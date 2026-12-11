@@ -331,3 +331,8 @@ const notificarSiOculto = (titulo, mensaje) => {
 | `Notification.requestPermission()` | Promise | Pide autorización (solo dentro de un clic) |
 | `new Notification(title, options)` | Constructor | Emite alerta nativa (`body`, `icon`, `tag`, `silent`) |
 | `noti.addEventListener("click", fn)` | Evento | Permite ejecutar `window.focus()` y `noti.close()` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Notifications API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -168,3 +168,8 @@ console.log(Validador.esNombreValido("Ana"));   // false
 | **`super()`** | `super(arg)` / `super.metodo()` | Invoca constructor o método de la clase padre |
 | **Estático** | `static utilidad() {}` | Se llama directo en la clase (`Clase.utilidad()`) |
 | **Verificar tipo** | `obj instanceof Clase` | Devuelve `true` si `obj` deriva de `Clase` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🧠 Guía Completa de Programación Orientada a Objetos (POO) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -732,3 +732,7 @@ Además, al usar `window.open(url, "_blank", "noopener,noreferrer")`, evita que 
 | `window.print()` | Abre el diálogo de impresión del navegador. | `btnPrint.onclick = () => window.print()` |
 | `window.stop()` | Detiene la descarga de recursos de la página. | `window.stop()` |
 
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA OBJETO WINDOW EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

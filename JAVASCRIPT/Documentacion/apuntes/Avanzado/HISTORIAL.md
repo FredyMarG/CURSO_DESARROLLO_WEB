@@ -365,3 +365,8 @@ window.addEventListener("popstate", (e) => {
 | `history.pushState(state, "", url)` | Añade nueva entrada al historial | No |
 | `history.replaceState(state, "", url)` | Reemplaza la entrada actual sin apilar | No |
 | `window.onpopstate` | Detecta navegación por el historial | No |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — History API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

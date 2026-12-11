@@ -499,3 +499,8 @@ Dadas dos promesas, una que tarda 1 segundo y otra que tarda 2 segundos. Utiliza
 | `Promise.race([...])` | Gana la primera en terminar (éxito o error). | Competencia de velocidad o timeouts manuales. |
 | `Promise.any([...])` | Gana la primera en **resolverse** con éxito (ES2021). | Consultar múltiples servidores espejo (fallback). |
 | Microtask Queue | Cola prioritaria de `.then/.catch` en el Event Loop. | Se ejecuta antes que cualquier `setTimeout(..., 0)`. |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Promesas en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

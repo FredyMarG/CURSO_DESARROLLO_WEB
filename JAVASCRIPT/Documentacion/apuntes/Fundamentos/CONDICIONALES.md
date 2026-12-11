@@ -150,3 +150,8 @@ const tarifa = edad >= 18 ? 15 : 8;
 | **Ternario `? :`** | Asignar uno de dos valores en línea | `const estado = ok ? "ON" : "OFF";` |
 | **`switch`** | Múltiples valores exactos con lógica distinta | `switch (codigo) { case 200: ... break; }` |
 | **Objeto / `Map`** | Mapeo directo clave → valor sin lógica extra | `const label = mapa[estado] ?? "Otro";` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🚦 Guía Completa de Estructuras Condicionales (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

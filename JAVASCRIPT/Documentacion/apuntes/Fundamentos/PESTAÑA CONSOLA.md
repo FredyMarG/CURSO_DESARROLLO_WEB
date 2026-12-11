@@ -887,3 +887,8 @@ Chrome DevTools ofrece utilidades exclusivas dentro de la pestaña **Console** (
 | `console.table(arr)` | Muestra arrays u objetos en tabla interactiva. | `console.table(usuarios)` |
 | `console.time(id)` / `timeEnd` | Mide el tiempo exacto de ejecución en ms. | `console.time("api"); ... console.timeEnd("api")` |
 | `console.groupCollapsed()` | Agrupa logs colapsados para mantener orden. | `console.groupCollapsed("Auth")` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — PESTAÑA CONSOLE EN DEVTOOLS (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

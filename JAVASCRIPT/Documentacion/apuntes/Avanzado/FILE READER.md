@@ -133,3 +133,8 @@ const buffer = await file.arrayBuffer();    // Reemplaza readAsArrayBuffer
 - Usa `URL.createObjectURL(file)` para vistas previas multimedia y `await file.text()` para JSON/CSV/TXT.
 - Muestra barras de progreso usando `reader.onprogress` (`e.loaded / e.total`) para archivos pesados.
 - Maneja siempre `reader.onerror` y `reader.onabort` para notificar fallos de permisos o cancelaciones.
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — FileReader API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

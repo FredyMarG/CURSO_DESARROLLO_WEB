@@ -379,3 +379,8 @@ ctx.stroke();
 | `ctx.lineTo(x, y)` | Traza una línea recta desde la posición actual hasta `(x, y)` |
 | `ctx.closePath()` | Cierra la ruta actual uniendo el punto final con el inicial |
 | `ctx.fill()` / `ctx.stroke()` | Renderiza el relleno o el contorno de la ruta construida |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Gráficos 2D en el Desarrollo Web (HTML5 Canvas) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

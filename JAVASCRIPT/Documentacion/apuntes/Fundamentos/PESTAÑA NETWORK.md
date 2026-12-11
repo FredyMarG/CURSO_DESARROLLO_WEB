@@ -1025,3 +1025,8 @@ Dominarla significa:
 | **Preserve log** | Mantiene el historial aunque recargues o navegues. | Depurar redirecciones `301`/`302` y logins. |
 | **Override content** | Sustituye la respuesta de una API por un JSON local. | Simular errores `500` o datos nuevos en UI. |
 | **Throttling (Slow 4G / Offline)** | Limita ancho de banda y latencia simulada. | Verificar UX en conexiones móviles lentas. |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — PESTAÑA NETWORK EN DEVTOOLS (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

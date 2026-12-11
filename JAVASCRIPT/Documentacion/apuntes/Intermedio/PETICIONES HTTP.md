@@ -245,3 +245,8 @@ Diseña conceptualmente las rutas para una API REST de una biblioteca de libros.
 | `500` / `502` / `503` | Error interno del servidor / Bad Gateway / No disponible. | Excepción no controlada en backend |
 | `Content-Type` / `Authorization` | Tipo de formato del body y credenciales Bearer/JWT. | `Content-Type: application/json` |
 | `CORS` + `OPTIONS` | Permiso entre orígenes distintos (preflight automático). | `Access-Control-Allow-Origin: *` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Peticiones HTTP (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -3100,3 +3100,8 @@ caja.append(p);
 ```txt
 “El DOM convierte páginas estáticas en páginas vivas.” 🚀
 ```
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌳 GUÍA DEFINITIVA DEL DOM EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

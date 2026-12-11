@@ -282,3 +282,8 @@ if (typeof Temporal !== "undefined") {
 | `Date.now()` | Número (ms) | Milisegundos desde 1 de enero de 1970 |
 | `Intl.DateTimeFormat` | String formateado | Formateo localizado por idioma y zona horaria |
 | `Temporal` (Estándar moderno) | Objetos inmutables | Sucesor moderno de `Date` para fechas y zonas horarias |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — El Objeto Date en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

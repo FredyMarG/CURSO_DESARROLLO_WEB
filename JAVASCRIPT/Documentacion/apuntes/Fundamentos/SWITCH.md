@@ -1000,3 +1000,8 @@ const resultado = (acciones[rol] ?? (() => "Acceso denegado"))();
 | `default:` | Rama por defecto si ningún `case` coincide. | `default: console.warn("Desconocido");` |
 | `switch (true)` | Permite evaluar rangos y condiciones booleanas. | `case nota >= 90: return "A";` |
 | Object / `Map` Lookup | Alternativa declarativa sin `break`. | `const msg = mapa[codigo] ?? "Otro";` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — SENTENCIA SWITCH EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

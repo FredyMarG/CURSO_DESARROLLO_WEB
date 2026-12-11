@@ -773,3 +773,8 @@ document.querySelectorAll(".animar").forEach((el) => observer.observe(el));
 | `window.scrollBy({ top, behavior })` | Desplaza de forma relativa. | `window.scrollBy({ top: 400, behavior: "smooth" })` |
 | `el.scrollIntoView(opts)` | Lleva un elemento a la vista. | `el.scrollIntoView({ behavior: "smooth" })` |
 | `IntersectionObserver` | Detecta cuando un elemento entra al viewport. | `new IntersectionObserver(cb, { threshold: 0.5 })` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🖥️📜 GUÍA SCREEN, SCROLL, RESIZE Y MOVE EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

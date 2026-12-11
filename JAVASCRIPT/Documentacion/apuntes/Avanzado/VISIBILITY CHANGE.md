@@ -297,3 +297,8 @@ document.addEventListener("visibilitychange", gestionarVisibilidad);
 | `document.visibilityState` | `"visible"` \| `"hidden"` | Estado descriptivo recomendado |
 | `document.hidden` | `true` \| `false` | Booleano rápido de visibilidad |
 | `window.onblur` ❌ | Evitar para visibilidad | Falla con DevTools o pantalla dividida |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Page Visibility API (`visibilitychange`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

@@ -254,7 +254,14 @@
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Reglas de Oro</h3>
                         <p>
-                            Memoiza solo funciones costosas o recursivas. En funciones recursivas, asegúrate de que la llamada interna apunte a la versión memoizada.
+                            Memoiza solo funciones puras y costosas o recursivas. En funciones recursivas, asegúrate de que la llamada interna apunte a la versión memoizada.
+                        </p>
+                    </div>
+                    <div class="analogy-card comp-card card-bad glass-card">
+                        <div class="analogy-avatar">⚠️</div>
+                        <h3>Errores frecuentes y casos límite</h3>
+                        <p>
+                            <strong>1) Memoizar funciones impuras</strong> (con <code>Date.now()</code>, <code>Math.random()</code> o red) devuelve datos obsoletos. <strong>2) Olvidar límite de tamaño:</strong> un <code>Map</code> sin expulsión crece indefinidamente en memoria. <strong>3) Colisión de claves:</strong> usar <code>args.join(",")</code> confunde <code>[1, "2,3"]</code> con <code>[1, 2, 3]</code>.
                         </p>
                     </div>
                 </div>

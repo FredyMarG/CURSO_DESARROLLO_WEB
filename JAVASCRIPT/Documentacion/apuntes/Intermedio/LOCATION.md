@@ -758,3 +758,8 @@ history.replaceState(null, "", `?${params.toString()}`);
 | `location.reload()` | Recarga la página actual. | `location.reload()` |
 | `new URL(str)` | Parsea protocolo, host, pathname y searchParams. | `new URL(location.href).hostname` |
 | `new URLSearchParams(str)` | Lee, agrega, modifica o serializa query params. | `params.get("token")` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA — LOCATION EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

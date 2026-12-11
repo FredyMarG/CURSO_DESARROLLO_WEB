@@ -871,3 +871,8 @@ Aunque la asincronía compleja migró a **Promesas** y **`async/await`**, los ca
 | Error-First Callback | Convención clásica `(err, data)` en Node.js. | `fs.readFile("a.txt", (err, data) => ...)` |
 | Callback Hell | Anidación excesiva difícil de mantener. | Se resuelve con **Promesas** o `async/await`. |
 | Promisificar callback | Envolver un callback antiguo en `new Promise`. | `const wait = ms => new Promise(r => setTimeout(r, ms))` |
+
+## Referencias oficiales
+
+- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Callbacks (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
+- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.

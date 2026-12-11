@@ -33,9 +33,14 @@ console.log(nombre, stock, primero, resto); // 'Teclado', 0, 10, [30, 40]
 ## 3. Errores frecuentes y buenas prácticas
 
 - **Confundir `const` con inmutabilidad:** `const obj = {}` impide reasignar la variable `obj`, pero permite mutar sus propiedades internas (`obj.precio = 80`).
-- **Olvidar que `{ ...obj }` es copia superficial:** si una propiedad contiene otro objeto o arreglo anidado, ambos siguen compartiendo esa referencia interna.
+- **Olvidar que `{ ...obj }` es copia superficial:** si una propiedad contiene otro objeto o arreglo anidado, ambos siguen compartiendo esa referencia interna (`structuredClone(obj)` realiza copia profunda).
 - **Buena práctica:** usa valores por defecto en desestructuración (`{ stock = 0 }`) para evitar `undefined` cuando falten claves opcionales.
+
+## 4. Práctica y comprobación
+
+1. Crea `const producto = { id: 1, nombre: 'Monitor', detalle: { hz: 144 } }`.
+2. Clona con `structuredClone(producto)`, cambia `copia.detalle.hz = 60` y comprueba que `producto.detalle.hz` conserva `144`.
 
 ## Referencias oficiales
 
-- MDN Web Docs: Trabajar con objetos, Destructuring assignment, Spread syntax (`...`).
+- MDN Web Docs: Trabajar con objetos, Destructuring assignment, Spread syntax (`...`), `structuredClone()`.

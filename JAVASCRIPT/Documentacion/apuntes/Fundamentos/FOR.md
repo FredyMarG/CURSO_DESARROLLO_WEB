@@ -44,7 +44,16 @@ console.log('Suma total:', suma); // 12
 
 ## 4. Práctica y comprobación
 
-Predice la salida, ejecuta el ejemplo en consola y modifica la condición para recorrer en orden inverso (`for (let i = notas.length - 1; i >= 0; i--)`). La salida esperada es `Índice 2: 5`, `Índice 1: 4`, `Índice 0: 3`.
+1. Predice la salida y ejecuta el ejemplo en consola.
+2. Modifica la condición para recorrer en orden inverso (`for (let i = notas.length - 1; i >= 0; i--)`). La salida esperada es `Índice 2: 5`, `Índice 1: 4`, `Índice 0: 3`.
+3. **Autoevaluación:** ¿Qué imprime `for (let i = 0; i < [].length; i++)`? No entra al cuerpo porque `0 < 0` es `false`.
+
+## Hoja de referencia rápida
+
+| Estructura | Cuándo usarla | Acceso al índice |
+|---|---|---|
+| `for (let i = 0; i < arr.length; i++)` | Necesitas índice, paso distinto de 1 o recorrido inverso | Sí (`i`) |
+| `for (const item of arr)` | Solo lees valores secuencialmente | No |
 
 ## Referencias oficiales
 
