@@ -1,0 +1,26 @@
+/* Solución CSS de Dashboard financiero; el ámbito evita alterar la academia. */
+[data-css-portfolio="dashboard-financiero"] {
+    --portfolio-accent: #12675b; /* Color de marca ficticia. */
+    --portfolio-bg: #edf5f2; /* Superficie de la demostración. */
+}
+[data-css-portfolio="dashboard-financiero"] .finance-bars {
+    container-type:inline-size; /* Habilita consultas al ancho del contenedor: inline-size. */
+}
+[data-css-portfolio="dashboard-financiero"] .finance-bars meter {
+    display:block; /* Selecciona el modo de distribución de las cajas: block. */
+    width:100%; /* Limita el ancho al espacio disponible: 100%. */
+    height:24px; /* Define altura del elemento: 24px. */
+    accent-color:#12675b; /* Define el color de controles nativos: #12675b. */
+}
+[data-css-portfolio="dashboard-financiero"] .portfolio-card strong {
+    font-size:clamp(1rem,3cqi,1.8rem); /* Define tamaño de letra: clamp(1rem,3cqi,1.8rem). */
+}
+/* Cambia la presentación cuando el componente dispone de espacio suficiente. */
+@container (min-width: 480px) {
+[data-css-portfolio="dashboard-financiero"] .finance-bars p {
+    display: grid; /* Distribuye etiqueta y medidor en dos columnas. */
+    grid-template-columns: 1fr 1fr; /* Reparte el ancho en dos pistas iguales. */
+    gap: 16px; /* Separa texto y medidor. */
+    align-items: center; /* Centra el contenido verticalmente. */
+}
+}

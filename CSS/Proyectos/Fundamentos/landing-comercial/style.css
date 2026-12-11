@@ -1,0 +1,13 @@
+/* Solución CSS de Landing page comercial; el ámbito evita alterar la academia. */
+[data-css-portfolio="landing-comercial"] {
+    --portfolio-accent: #604335; /* Color de marca ficticia. */
+    --portfolio-bg: #f7f0e7; /* Superficie de la demostración. */
+}
+[data-css-portfolio="landing-comercial"] .portfolio-block {
+    max-width:760px; /* Limita anchura máxima: 760px. */
+    margin:24px auto; /* Separa elementos: 24px auto. */
+}
+[data-css-portfolio="landing-comercial"] .portfolio-card {
+    border-left:4px solid #604335; /* Añade un borde lateral: 4px solid #604335. */
+    margin-block:12px; /* Separa verticalmente: 12px. */
+}

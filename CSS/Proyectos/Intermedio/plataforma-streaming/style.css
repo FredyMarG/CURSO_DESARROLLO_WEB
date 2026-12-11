@@ -1,0 +1,22 @@
+/* Solución CSS de Plataforma de streaming; el ámbito evita alterar la academia. */
+[data-css-portfolio="plataforma-streaming"] {
+    --portfolio-accent: #403b79; /* Color de marca ficticia. */
+    --portfolio-bg: #f0eff9; /* Superficie de la demostración. */
+}
+[data-css-portfolio="plataforma-streaming"] .portfolio-art {
+    min-height:160px; /* Reserva altura mínima: 160px. */
+    display:grid; /* Selecciona el modo de distribución de las cajas: grid. */
+    place-items:center; /* Centra elementos dentro de Grid: center. */
+    font-size:2rem; /* Define tamaño de letra: 2rem. */
+    font-weight:800; /* Define grosor tipográfico: 800. */
+    color:#fff; /* Establece el color de texto: #fff. */
+}
+[data-css-portfolio="plataforma-streaming"] .film-one {
+    background:linear-gradient(145deg,#184c46,#56856b); /* Define superficie visual: linear-gradient(145deg,#184c46,#56856b). */
+}
+[data-css-portfolio="plataforma-streaming"] .film-two {
+    background:linear-gradient(145deg,#27214c,#8a4e80); /* Define superficie visual: linear-gradient(145deg,#27214c,#8a4e80). */
+}
+[data-css-portfolio="plataforma-streaming"] .film-three {
+    background:linear-gradient(145deg,#123b68,#277d9b); /* Define superficie visual: linear-gradient(145deg,#123b68,#277d9b). */
+}

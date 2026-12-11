@@ -32052,3 +32052,150 @@ html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-
         font-size: max(1rem, 16px); /* Conserva legibilidad móvil. */
     }
 }
+
+/* Solución CSS de Catálogo de productos; el ámbito evita alterar la academia. */
+[data-css-portfolio="catalogo-productos"] {
+    --portfolio-accent: #275b48; /* Color de marca ficticia. */
+    --portfolio-bg: #f2eee6; /* Superficie de la demostración. */
+}
+[data-css-portfolio="catalogo-productos"] .portfolio-card {
+    display:inline-block; /* Selecciona el modo de distribución de las cajas: inline-block. */
+    vertical-align:top; /* Alinea cajas inline-block en su eje vertical: top. */
+    width:min(100%,240px); /* Limita el ancho al espacio disponible: min(100%,240px). */
+    margin:8px; /* Separa elementos: 8px. */
+}
+[data-css-portfolio="catalogo-productos"] .portfolio-art {
+    height:120px; /* Define altura del elemento: 120px. */
+    text-align:center; /* Alinea texto: center. */
+    font-size:3rem; /* Define tamaño de letra: 3rem. */
+    line-height:120px; /* Establece interlineado: 120px. */
+}
+
+/* Solución CSS de Landing page comercial; el ámbito evita alterar la academia. */
+[data-css-portfolio="landing-comercial"] {
+    --portfolio-accent: #604335; /* Color de marca ficticia. */
+    --portfolio-bg: #f7f0e7; /* Superficie de la demostración. */
+}
+[data-css-portfolio="landing-comercial"] .portfolio-block {
+    max-width:760px; /* Limita anchura máxima: 760px. */
+    margin:24px auto; /* Separa elementos: 24px auto. */
+}
+[data-css-portfolio="landing-comercial"] .portfolio-card {
+    border-left:4px solid #604335; /* Añade un borde lateral: 4px solid #604335. */
+    margin-block:12px; /* Separa verticalmente: 12px. */
+}
+
+/* Solución CSS de Tienda de comercio electrónico; el ámbito evita alterar la academia. */
+[data-css-portfolio="tienda-electronica"] {
+    --portfolio-accent: #2054a5; /* Color de marca ficticia. */
+    --portfolio-bg: #edf3fc; /* Superficie de la demostración. */
+}
+[data-css-portfolio="tienda-electronica"] #shop-work:checked ~ .portfolio-grid .shop-home {
+    display:none; /* Selecciona el modo de distribución de las cajas: none. */
+}
+[data-css-portfolio="tienda-electronica"] #shop-home:checked ~ .portfolio-grid .shop-work {
+    display:none; /* Selecciona el modo de distribución de las cajas: none. */
+}
+[data-css-portfolio="tienda-electronica"] .shop-filter label {
+    display:inline-block; /* Selecciona el modo de distribución de las cajas: inline-block. */
+    padding:8px 12px; /* Añade espacio interior: 8px 12px. */
+    cursor:pointer; /* Indica interacción: pointer. */
+}
+[data-css-portfolio="tienda-electronica"] .shop-filter input:checked + label {
+    background:#dbeafe; /* Define superficie visual: #dbeafe. */
+    font-weight:700; /* Define grosor tipográfico: 700. */
+}
+
+/* Solución CSS de Plataforma de streaming; el ámbito evita alterar la academia. */
+[data-css-portfolio="plataforma-streaming"] {
+    --portfolio-accent: #403b79; /* Color de marca ficticia. */
+    --portfolio-bg: #f0eff9; /* Superficie de la demostración. */
+}
+[data-css-portfolio="plataforma-streaming"] .portfolio-art {
+    min-height:160px; /* Reserva altura mínima: 160px. */
+    display:grid; /* Selecciona el modo de distribución de las cajas: grid. */
+    place-items:center; /* Centra elementos dentro de Grid: center. */
+    font-size:2rem; /* Define tamaño de letra: 2rem. */
+    font-weight:800; /* Define grosor tipográfico: 800. */
+    color:#fff; /* Establece el color de texto: #fff. */
+}
+[data-css-portfolio="plataforma-streaming"] .film-one {
+    background:linear-gradient(145deg,#184c46,#56856b); /* Define superficie visual: linear-gradient(145deg,#184c46,#56856b). */
+}
+[data-css-portfolio="plataforma-streaming"] .film-two {
+    background:linear-gradient(145deg,#27214c,#8a4e80); /* Define superficie visual: linear-gradient(145deg,#27214c,#8a4e80). */
+}
+[data-css-portfolio="plataforma-streaming"] .film-three {
+    background:linear-gradient(145deg,#123b68,#277d9b); /* Define superficie visual: linear-gradient(145deg,#123b68,#277d9b). */
+}
+
+/* Solución CSS de Dashboard financiero; el ámbito evita alterar la academia. */
+[data-css-portfolio="dashboard-financiero"] {
+    --portfolio-accent: #12675b; /* Color de marca ficticia. */
+    --portfolio-bg: #edf5f2; /* Superficie de la demostración. */
+}
+[data-css-portfolio="dashboard-financiero"] .finance-bars {
+    container-type:inline-size; /* Habilita consultas al ancho del contenedor: inline-size. */
+}
+[data-css-portfolio="dashboard-financiero"] .finance-bars meter {
+    display:block; /* Selecciona el modo de distribución de las cajas: block. */
+    width:100%; /* Limita el ancho al espacio disponible: 100%. */
+    height:24px; /* Define altura del elemento: 24px. */
+    accent-color:#12675b; /* Define el color de controles nativos: #12675b. */
+}
+[data-css-portfolio="dashboard-financiero"] .portfolio-card strong {
+    font-size:clamp(1rem,3cqi,1.8rem); /* Define tamaño de letra: clamp(1rem,3cqi,1.8rem). */
+}
+/* Cambia la presentación cuando el componente dispone de espacio suficiente. */
+@container (min-width: 480px) {
+[data-css-portfolio="dashboard-financiero"] .finance-bars p {
+    display: grid; /* Distribuye etiqueta y medidor en dos columnas. */
+    grid-template-columns: 1fr 1fr; /* Reparte el ancho en dos pistas iguales. */
+    gap: 16px; /* Separa texto y medidor. */
+    align-items: center; /* Centra el contenido verticalmente. */
+}
+}
+
+/* Solución CSS de Plataforma de gestión hotelera; el ámbito evita alterar la academia. */
+[data-css-portfolio="gestion-hotelera"] {
+    --portfolio-accent: #754326; /* Color de marca ficticia. */
+    --portfolio-bg: #f8f1e8; /* Superficie de la demostración. */
+}
+[data-css-portfolio="gestion-hotelera"] #hotel-free:checked ~ .portfolio-grid .room-busy {
+    display:none; /* Selecciona el modo de distribución de las cajas: none. */
+}
+[data-css-portfolio="gestion-hotelera"] .room-status {
+    display:inline-block; /* Selecciona el modo de distribución de las cajas: inline-block. */
+    padding:6px 12px; /* Añade espacio interior: 6px 12px. */
+    border-radius:20px; /* Redondea esquinas: 20px. */
+    background:#f4e4cd; /* Define superficie visual: #f4e4cd. */
+    color:#633b20; /* Establece el color de texto: #633b20. */
+}
+[data-css-portfolio="gestion-hotelera"] .room-free .room-status {
+    background:#d9efe0; /* Define superficie visual: #d9efe0. */
+    color:#14532d; /* Establece el color de texto: #14532d. */
+}
+
+/* Superficie compartida de los nuevos resultados CSS; no afecta el portal de academia. */
+html:root:root body[data-tech="css"] .academy-css-portfolio {
+    background: var(--portfolio-bg); /* Fondo de la marca. */
+    color: #18242c; /* Contraste sobre superficie clara. */
+    border-radius: 16px; /* Delimita el resultado. */
+    overflow: hidden; /* Conserva las esquinas. */
+    font-family: system-ui,sans-serif; /* Tipografía local. */
+    min-width: 0; /* Permite reflujo. */
+}
+html:root:root body[data-tech="css"] .academy-css-portfolio :is(.portfolio-brand,.portfolio-content,.portfolio-footer) { padding: clamp(16px,3vw,32px); /* Adapta el espacio al ancho. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-brand { background: #fff; /* Separa marca del contenido. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-brand a { margin-inline-start: 16px; /* Separa marca y enlace. */ color: var(--portfolio-accent); /* Identidad de marca. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-hero { background: var(--portfolio-accent); /* Superficie principal. */ color: #fff; /* Texto legible. */ padding: clamp(28px,6vw,64px); /* Espacio adaptable. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-hero h3 { color: #fff; /* Mantiene contraste. */ font-size: clamp(1.8rem,4vw,3rem); /* Jerarquía fluida. */ line-height: 1.15; /* Titular compacto. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio :is(h4,.portfolio-content h3) { color: #18242c; /* Evita herencia del tema oscuro. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-content :is(p,label,summary,strong) { color: inherit; /* Conserva contraste local. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-block { margin-block: 16px; /* Separa secciones. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-card { background:#fff; /* Superficie de tarjeta. */ border:1px solid #cbd5e1; /* Delimitación visible. */ border-radius:12px; /* Esquinas de componente. */ padding:18px; /* Espacio interno. */ box-sizing:border-box; /* Incluye borde y relleno. */ min-width:0; /* Evita desbordamiento. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-art { background-color:var(--portfolio-bg); /* Respaldo visual. */ border-radius:8px; /* Suaviza la superficie. */ margin-bottom:12px; /* Separa arte y texto. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-grid { display:grid; /* Distribuye tarjetas. */ grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); /* Ajusta pistas al contenido. */ gap:16px; /* Separa tarjetas. */ margin-top:16px; /* Separa filtros y resultados. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-link { color:var(--portfolio-accent); /* Enlace contrastado. */ font-weight:700; /* Destaca acción. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio .portfolio-footer { background:#fff; /* Superficie de cierre. */ border-top:1px solid #cbd5e1; /* Separa pie de página. */ }
+html:root:root body[data-tech="css"] .academy-css-portfolio :focus-visible { outline:3px solid var(--portfolio-accent); /* Foco perceptible. */ outline-offset:3px; /* Separa contorno. */ }

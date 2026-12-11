@@ -2558,8 +2558,46 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-proj-15",
+    "title": "02. Catálogo de productos",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/Fundamentos/catalogo-productos/index.html",
+    "topics": [
+      "css",
+      "proyecto",
+      "Catálogo de productos"
+    ],
+    "prerequisites": [
+      "css-doc-07"
+    ],
+    "difficulty": "Básico",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-16",
+    "title": "03. Landing page comercial",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/Fundamentos/landing-comercial/index.html",
+    "topics": [
+      "css",
+      "proyecto",
+      "Landing page comercial"
+    ],
+    "prerequisites": [
+      "css-doc-07"
+    ],
+    "difficulty": "Básico",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-proj-02",
-    "title": "02. Acordeón semántico nativo",
+    "title": "04. Acordeón semántico nativo",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html",
@@ -2577,7 +2615,7 @@
   },
   {
     "id": "css-proj-03",
-    "title": "03. Chatbox con Flexbox",
+    "title": "05. Chatbox con Flexbox",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Proyectos/CHATBOX/index.html",
@@ -2595,7 +2633,7 @@
   },
   {
     "id": "css-proj-04",
-    "title": "04. Holy Grail: Grid y Flexbox",
+    "title": "06. Holy Grail: Grid y Flexbox",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Intermedio/10. Responsive Design/09. Holi Grail/holigrail.html",
@@ -2612,26 +2650,46 @@
     "version": "1.0.0"
   },
   {
-    "id": "css-proj-05",
-    "title": "05. Acordeón con estados CSS",
+    "id": "css-proj-17",
+    "title": "07. Tienda de comercio electrónico",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/Proyectos/ACCORDION MENU/DIVS/index.html",
+    "path": "CSS/Proyectos/Intermedio/tienda-electronica/index.html",
     "topics": [
       "css",
-      "Practica :checked, :has(), Grid, transiciones y limitaciones de accesibilidad."
+      "proyecto",
+      "Tienda de comercio electrónico"
     ],
     "prerequisites": [
-      "css-doc-17"
+      "css-doc-14"
     ],
-    "difficulty": "Avanzado",
-    "duration": "60 min",
+    "difficulty": "Intermedio",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-18",
+    "title": "08. Plataforma de streaming",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/Intermedio/plataforma-streaming/index.html",
+    "topics": [
+      "css",
+      "proyecto",
+      "Plataforma de streaming"
+    ],
+    "prerequisites": [
+      "css-doc-14"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "90 min",
     "offline": true,
     "version": "1.0.0"
   },
   {
     "id": "css-proj-06",
-    "title": "06. Tarjetas de precios",
+    "title": "09. Tarjetas de precios",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Proyectos/PRICING CARDS/index.html",
@@ -2641,60 +2699,6 @@
     ],
     "prerequisites": [
       "css-doc-15"
-    ],
-    "difficulty": "Avanzado",
-    "duration": "60 min",
-    "offline": true,
-    "version": "1.0.0"
-  },
-  {
-    "id": "css-proj-07",
-    "title": "07. Menú lateral adaptable",
-    "level": "CSS",
-    "type": "proyecto",
-    "path": "CSS/Proyectos/SIDEBAR MENU/index.html",
-    "topics": [
-      "css",
-      "Menú expandible con estados CSS, enlaces reales, Flexbox y foco visible."
-    ],
-    "prerequisites": [
-      "css-doc-17"
-    ],
-    "difficulty": "Avanzado",
-    "duration": "60 min",
-    "offline": true,
-    "version": "1.0.0"
-  },
-  {
-    "id": "css-proj-08",
-    "title": "08. Tarjeta reversible 3D",
-    "level": "CSS",
-    "type": "proyecto",
-    "path": "CSS/Proyectos/FLIPPER CARD/index.html",
-    "topics": [
-      "css",
-      "Perspectiva, transformaciones 3D, estados y movimiento reducido."
-    ],
-    "prerequisites": [
-      "css-doc-17"
-    ],
-    "difficulty": "Avanzado",
-    "duration": "60 min",
-    "offline": true,
-    "version": "1.0.0"
-  },
-  {
-    "id": "css-proj-09",
-    "title": "09. Portada animada con scroll",
-    "level": "CSS",
-    "type": "proyecto",
-    "path": "CSS/Proyectos/ONE VIEW PAGE/index.html",
-    "topics": [
-      "css",
-      "Animación vinculada al desplazamiento mediante scroll(), con respaldo estático."
-    ],
-    "prerequisites": [
-      "css-doc-20"
     ],
     "difficulty": "Avanzado",
     "duration": "60 min",
@@ -2756,8 +2760,62 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-proj-05",
+    "title": "13. Acordeón con estados CSS",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/ACCORDION MENU/DIVS/index.html",
+    "topics": [
+      "css",
+      "Practica :checked, :has(), Grid, transiciones y limitaciones de accesibilidad."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-07",
+    "title": "14. Menú lateral adaptable",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/SIDEBAR MENU/index.html",
+    "topics": [
+      "css",
+      "Menú expandible con estados CSS, enlaces reales, Flexbox y foco visible."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-08",
+    "title": "15. Tarjeta reversible 3D",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/FLIPPER CARD/index.html",
+    "topics": [
+      "css",
+      "Perspectiva, transformaciones 3D, estados y movimiento reducido."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-proj-13",
-    "title": "13. Portafolio animado",
+    "title": "16. Portafolio animado",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Proyectos/WEB PAGE ANIMATIONS/index.html",
@@ -2774,8 +2832,64 @@
     "version": "1.0.0"
   },
   {
+    "id": "css-proj-19",
+    "title": "17. Dashboard financiero",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/Avanzado/dashboard-financiero/index.html",
+    "topics": [
+      "css",
+      "proyecto",
+      "Dashboard financiero"
+    ],
+    "prerequisites": [
+      "css-doc-19"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-09",
+    "title": "18. Portada animada con scroll",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/ONE VIEW PAGE/index.html",
+    "topics": [
+      "css",
+      "Animación vinculada al desplazamiento mediante scroll(), con respaldo estático."
+    ],
+    "prerequisites": [
+      "css-doc-20"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-20",
+    "title": "19. Plataforma de gestión hotelera",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/Avanzado/gestion-hotelera/index.html",
+    "topics": [
+      "css",
+      "proyecto",
+      "Plataforma de gestión hotelera"
+    ],
+    "prerequisites": [
+      "css-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
     "id": "css-proj-14",
-    "title": "14. Sistema de diseño",
+    "title": "20. Sistema de diseño",
     "level": "CSS",
     "type": "proyecto",
     "path": "CSS/Proyectos/DESIGN SYSTEM STUDIO/index.html",

@@ -1,0 +1,26 @@
+{
+  "projectId": "css-proj-19",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Marcado semántico y resultado fiel al enunciado",
+      "weight": 20
+    },
+    {
+      "id": "c2",
+      "description": "Utiliza tokens y consultas de contenedor; conserva valores textuales junto a los medidores.",
+      "weight": 40
+    },
+    {
+      "id": "c3",
+      "description": "Contraste, teclado y adaptación a 320px y 200% de zoom",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Código comentado y evidencia reproducible",
+      "weight": 15
+    }
+  ]
+}

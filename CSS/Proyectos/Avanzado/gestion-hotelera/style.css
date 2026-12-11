@@ -1,0 +1,19 @@
+/* Solución CSS de Plataforma de gestión hotelera; el ámbito evita alterar la academia. */
+[data-css-portfolio="gestion-hotelera"] {
+    --portfolio-accent: #754326; /* Color de marca ficticia. */
+    --portfolio-bg: #f8f1e8; /* Superficie de la demostración. */
+}
+[data-css-portfolio="gestion-hotelera"] #hotel-free:checked ~ .portfolio-grid .room-busy {
+    display:none; /* Selecciona el modo de distribución de las cajas: none. */
+}
+[data-css-portfolio="gestion-hotelera"] .room-status {
+    display:inline-block; /* Selecciona el modo de distribución de las cajas: inline-block. */
+    padding:6px 12px; /* Añade espacio interior: 6px 12px. */
+    border-radius:20px; /* Redondea esquinas: 20px. */
+    background:#f4e4cd; /* Define superficie visual: #f4e4cd. */
+    color:#633b20; /* Establece el color de texto: #633b20. */
+}
+[data-css-portfolio="gestion-hotelera"] .room-free .room-status {
+    background:#d9efe0; /* Define superficie visual: #d9efe0. */
+    color:#14532d; /* Establece el color de texto: #14532d. */
+}

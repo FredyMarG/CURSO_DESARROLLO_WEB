@@ -1,0 +1,26 @@
+{
+  "projectId": "css-proj-20",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Marcado semántico y resultado fiel al enunciado",
+      "weight": 20
+    },
+    {
+      "id": "c2",
+      "description": "Diseña variantes reutilizables y estados textuales; comprueba el filtro y el contraste.",
+      "weight": 40
+    },
+    {
+      "id": "c3",
+      "description": "Contraste, teclado y adaptación a 320px y 200% de zoom",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Código comentado y evidencia reproducible",
+      "weight": 15
+    }
+  ]
+}

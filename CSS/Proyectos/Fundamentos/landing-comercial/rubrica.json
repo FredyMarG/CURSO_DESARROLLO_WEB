@@ -1,0 +1,26 @@
+{
+  "projectId": "css-proj-16",
+  "level": "Fundamentos",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Marcado semántico y resultado fiel al enunciado",
+      "weight": 20
+    },
+    {
+      "id": "c2",
+      "description": "Construye secciones en flujo normal y practica márgenes, fondos, bordes y tipografía.",
+      "weight": 40
+    },
+    {
+      "id": "c3",
+      "description": "Contraste, teclado y adaptación a 320px y 200% de zoom",
+      "weight": 25
+    },
+    {
+      "id": "c4",
+      "description": "Código comentado y evidencia reproducible",
+      "weight": 15
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+/* Solución CSS de Tienda de comercio electrónico; el ámbito evita alterar la academia. */
+[data-css-portfolio="tienda-electronica"] {
+    --portfolio-accent: #2054a5; /* Color de marca ficticia. */
+    --portfolio-bg: #edf3fc; /* Superficie de la demostración. */
+}
+[data-css-portfolio="tienda-electronica"] #shop-work:checked ~ .portfolio-grid .shop-home {
+    display:none; /* Selecciona el modo de distribución de las cajas: none. */
+}
+[data-css-portfolio="tienda-electronica"] #shop-home:checked ~ .portfolio-grid .shop-work {
+    display:none; /* Selecciona el modo de distribución de las cajas: none. */
+}
+[data-css-portfolio="tienda-electronica"] .shop-filter label {
+    display:inline-block; /* Selecciona el modo de distribución de las cajas: inline-block. */
+    padding:8px 12px; /* Añade espacio interior: 8px 12px. */
+    cursor:pointer; /* Indica interacción: pointer. */
+}
+[data-css-portfolio="tienda-electronica"] .shop-filter input:checked + label {
+    background:#dbeafe; /* Define superficie visual: #dbeafe. */
+    font-weight:700; /* Define grosor tipográfico: 700. */
+}

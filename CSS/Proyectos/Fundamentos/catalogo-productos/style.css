@@ -1,0 +1,17 @@
+/* Solución CSS de Catálogo de productos; el ámbito evita alterar la academia. */
+[data-css-portfolio="catalogo-productos"] {
+    --portfolio-accent: #275b48; /* Color de marca ficticia. */
+    --portfolio-bg: #f2eee6; /* Superficie de la demostración. */
+}
+[data-css-portfolio="catalogo-productos"] .portfolio-card {
+    display:inline-block; /* Selecciona el modo de distribución de las cajas: inline-block. */
+    vertical-align:top; /* Alinea cajas inline-block en su eje vertical: top. */
+    width:min(100%,240px); /* Limita el ancho al espacio disponible: min(100%,240px). */
+    margin:8px; /* Separa elementos: 8px. */
+}
+[data-css-portfolio="catalogo-productos"] .portfolio-art {
+    height:120px; /* Define altura del elemento: 120px. */
+    text-align:center; /* Alinea texto: center. */
+    font-size:3rem; /* Define tamaño de letra: 3rem. */
+    line-height:120px; /* Establece interlineado: 120px. */
+}
