@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>02. Resultados asíncronos | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Ejercicios/Intermedio/02-resultados-asincronos/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 02 · INTERMEDIO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+        <h1>02. Resultados asíncronos</h1>
+        <p class="academy-practice-description">Competencia: coordinar promesas independientes y conservar resultados parciales. Prerrequisitos: módulos, promesas y async/await.</p>
+        <a class="academy-pill-btn" href="../../../Intermedio/09.%20Asincronia/index.html">Asincronía</a>
+    </header>
+    <section class="academy-horizontal-grid" aria-label="Enunciado y práctica" data-practice-layout="workspace">
+        <article class="academy-card-panel">
+            <h2>Enunciado</h2>
+            <p>Dos consultas independientes pueden terminar correctamente o fallar. Construye una función que devuelva el resultado de cada consulta sin perder los éxitos cuando otra falla.</p>
+            <ol><li>Crea <code>resumen.cjs</code> en una carpeta propia con Git Bash y VS Code.</li><li>Recibe un arreglo de funciones que devuelven promesas.</li><li>Devuelve un arreglo con estado y valor o mensaje de error, en el orden original.</li><li>Ejecuta <code>node resumen.cjs</code> con casos de éxito, error y lista vacía.</li></ol>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Un rechazo no elimina los resultados exitosos.</li><li>El orden de salida coincide con el de entrada.</li><li>La lista vacía produce un arreglo vacío; un error síncrono también queda registrado.</li></ul>
+            <p><strong>Resultado esperado:</strong> un registro de éxito y otro de error, sin rechazo sin manejar.</p>
+        </article>
+        <article class="academy-card-panel">
+            <h2>Práctica interactiva</h2>
+            <p>Esta demostración ejecuta promesas JavaScript en el navegador; no ejecuta Node.js. Reproduce el ejercicio real en Git Bash.</p>
+            <label for="modo">Resultado de la segunda consulta</label>
+            <select id="modo"><option value="error">Error</option><option value="ok">Éxito</option><option value="vacio">Lista vacía</option></select>
+            <button type="button" id="ejecutar">Ejecutar consultas</button>
+            <pre class="academy-practice-output" id="resultado" role="status" aria-live="polite">Selecciona un caso y ejecuta.</pre>
+        </article>
+    </section>
+    <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
+        <h2>Ayudas progresivas</h2>
+        <div class="academy-hints-list">
+            <details><summary>Pista 1 · Concepto</summary><p>Promise.all rechaza al fallar una promesa; Promise.allSettled espera todos los resultados sin descartar los éxitos.</p></details>
+            <details><summary>Pista 2 · API</summary><p>Usa Promise.allSettled y examina status, value y reason. Encadena Promise.resolve().then(tarea) para capturar también excepciones síncronas.</p></details>
+            <details><summary>Pista 3 · Procedimiento</summary><ol><li>Convierte cada función en una promesa.</li><li>Espera el conjunto con await.</li><li>Transforma cada resultado según su estado.</li><li>Ejecuta los casos en terminal y compara el orden.</li></ol></details>
+            <details><summary>Pista 4 · Solución comentada</summary><pre class="code-block"><code>'use strict'; // Evita variables globales accidentales.
+async function resumir(tareas) {
+    // Cada tarea devuelve una promesa; Promise.resolve().then captura también errores síncronos.
+    const resultados = await Promise.allSettled(tareas.map(tarea =&gt; Promise.resolve().then(tarea)));
+    // Conserva el orden de entrada, incluso si las tareas terminan en otro orden.
+    return resultados.map(resultado =&gt; resultado.status === 'fulfilled'
+        ? { estado: 'ok', valor: resultado.value }
+        : { estado: 'error', mensaje: String(resultado.reason?.message ?? resultado.reason) });
+}
+module.exports = { resumir }; // Permite reutilizar la función desde otro archivo.
+if (require.main === module) { // Solo ejecuta la demostración al invocar este archivo.
+    resumir([() =&gt; Promise.resolve('inventario'), () =&gt; Promise.reject(new Error('sin conexión'))])
+        .then(console.log); // Muestra ambos resultados sin descartar el éxito.
+}
+</code></pre>
+                <p>Normal: éxito y rechazo producen dos registros. Límite: arreglo vacío produce []. Inválido: una tarea que lanza Error produce un registro de error. Alternativa: capturar cada rechazo individualmente antes de usar Promise.all.</p>
+                <p><a href="solucion.cjs" download>Solución ejecutable</a> · <a href="solucion.test.cjs" download>Pruebas preparadas (herramienta auxiliar del módulo Testing)</a>. Guarda ambos archivos juntos y ejecuta <code>node solucion.cjs</code>; opcionalmente <code>node --test solucion.test.cjs</code>.</p>
+            </details>
+        </div>
+    </section>
+    <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Guía de ejercicios</a><a class="academy-pill-btn" href="../../../Evaluaciones/intermedio.html">Evaluación de Intermedio</a></nav>
+</main>
+<script>
+    document.getElementById('ejecutar').addEventListener('click', async () => {
+        const modo = document.getElementById('modo').value; // Lee el caso seleccionado.
+        const tareas = modo === 'vacio' ? [] : [Promise.resolve('inventario'), modo === 'ok' ? Promise.resolve('precios') : Promise.reject(new Error('sin conexión'))]; // Prepara consultas independientes.
+        const resultados = await Promise.allSettled(tareas); // Espera todos los resultados.
+        document.getElementById('resultado').textContent = JSON.stringify(resultados.map(r => r.status === 'fulfilled' ? {estado:'ok',valor:r.value} : {estado:'error',mensaje:r.reason.message}), null, 2); // Presenta datos como texto seguro.
+    });
+</script>
+</body>
+</html>

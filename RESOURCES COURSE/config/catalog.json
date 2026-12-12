@@ -6253,4 +6253,40 @@
     "offline": true,
     "version": "1.0.0"
   }
+,
+  {
+    "id": "node-ex-01",
+    "title": "01. Primer programa",
+    "level": "Node.js",
+    "type": "ejercicio",
+    "path": "NODE/Ejercicios/Fundamentos/01-primer-programa/index.html",
+    "topics": [
+      "node",
+      "terminal"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-ex-02",
+    "title": "02. Resultados asíncronos",
+    "level": "Node.js",
+    "type": "ejercicio",
+    "path": "NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html",
+    "topics": [
+      "node",
+      "promesas",
+      "asincronía"
+    ],
+    "prerequisites": [
+      "node-ex-01"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  }
 ]

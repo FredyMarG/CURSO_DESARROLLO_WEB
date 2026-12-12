@@ -52,6 +52,7 @@ jobs:
           bash "$script"
       # Prueba el servidor backend real y su integración con la plantilla, usando datos temporales.
       - run: node --test "NODE/Proyectos/Tareas/tests/tareas.test.js"
+      - run: node --test "NODE/Ejercicios/Intermedio/02-resultados-asincronos/solucion.test.cjs"
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 

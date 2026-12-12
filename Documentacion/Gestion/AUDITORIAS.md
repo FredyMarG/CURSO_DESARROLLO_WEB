@@ -2807,3 +2807,8 @@ Rol: IA técnica y auditora. Base 77fef668f52d4b3271ca298b65b1151afd6e8bd5: CI 4
 ## ACADEMIA-LISTA-DEDUP-20261212
 
 Rol: IA técnica y auditora. Base c524847258760d996c9a2ef7ac3cbf2557220679: CI 48956233148 y Pages 48956233233 aprobadas. Commit b7857771bd43b30f0067719ffc7aa77e90d186cf: retirada de 25 líneas consecutivas literalmente idénticas de .delete:hover y .mensaje-vacio en academy.css; se conserva la segunda copia, comentarios y orden de cascada. Verificación remota: contenido completo idéntico a la base salvo el tramo eliminado. No se fusionan selectores iguales bajo ámbitos distintos de ejercicios Git 09 y 11. Pendientes CI/Pages del SHA final y comprobaciones visuales y humanas; no se acredita cierre integral.
+
+
+## NODE-PEDAGOGIA-ASINCRONIA-20261212
+
+Roles: IA pedagógica, técnica y ejecutora. Base e5f6d18255c1b742e377c7d5ed6962d5f75726c8. Inventario real: 17 módulos, un ejercicio y un laboratorio independientes, tres proyectos registrados. Se incorpora ejercicio 02 de Intermedio (Promise.allSettled), con práctica web explícitamente diferenciada de Node, solución CJS, cuatro ayudas, tres pruebas nativas y registro en índice, catálogo y secuencia común. Se registra también el ejercicio 01 en catálogo y se retira la exclusión NODE del validador de catálogo, manteniendo los demás validadores sin cambios. CI ejecutará las pruebas nuevas en Windows y Linux. Pendiente: resultado CI/Pages del SHA publicado, comprobación de navegador y cobertura restante de los 17 módulos; no se declara cierre ni pull seguro.

@@ -1434,6 +1434,7 @@ activitySequences.js = {
 resources.push(
     {"courseId":"node","icons":["node.svg"],"title":"01. Primer programa","tag":"Fundamentos","href":"NODE/Ejercicios/Fundamentos/01-primer-programa/index.html","cat":"ejercicios","desc":"Ejecuta un programa real en la terminal."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
+    {"courseId":"node","icons":["node.svg"],"title":"02. Resultados asíncronos","tag":"Intermedio","href":"NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html","cat":"ejercicios","desc":"Conserva resultados parciales con Promise.allSettled."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Intermedio","tag":"Evaluación","href":"NODE/Evaluaciones/intermedio.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Avanzado","tag":"Evaluación","href":"NODE/Evaluaciones/avanzado.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"01. Informe de inventario","tag":"Fundamentos","href":"NODE/Proyectos/Fundamentos/informe-inventario/index.html","cat":"proyectos","desc":"Genera un informe de existencias a partir de un archivo JSON de ejemplo, utilizando módulos y npm."},
@@ -1444,6 +1445,7 @@ activitySequences.node = {
     activities: {indexRoute:'Ejercicios/index.html',indexLabel:'Índice de ejercicios',items:[
         {route:'Ejercicios/Fundamentos/01-primer-programa/index.html',label:'01. Primer programa · Fundamentos',icon:'node.svg'},
         {route:'Evaluaciones/fundamentos.html',label:'Evaluación de Fundamentos',icon:'ui-clipboard.svg'},
+        {route:'Ejercicios/Intermedio/02-resultados-asincronos/index.html',label:'02. Resultados asíncronos · Intermedio',icon:'node.svg'},
         {route:'Evaluaciones/intermedio.html',label:'Evaluación de Intermedio',icon:'ui-clipboard.svg'},
         {route:'Evaluaciones/avanzado.html',label:'Evaluación de Avanzado',icon:'ui-clipboard.svg'}
     ]},

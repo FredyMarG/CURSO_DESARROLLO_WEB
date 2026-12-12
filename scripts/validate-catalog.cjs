@@ -24,7 +24,8 @@ const LEVELS = {
     'HTML': 'HTML/',
     'CSS': 'CSS/',
     'JavaScript': 'JAVASCRIPT/', // Estructura canónica por niveles.
-    'JavaScript Proyectos': 'JAVASCRIPT/Proyectos/'
+    'JavaScript Proyectos': 'JAVASCRIPT/Proyectos/',
+    'Node.js': 'NODE/'
 };
 
 // Extensiones esperadas según el tipo de recurso del catálogo.
@@ -112,8 +113,6 @@ function validate(catalogPath, root) {
         if (ids.has(item)) errors.push(`${label}: identificador duplicado.`);
         ids.add(item);
 
-        // Los registros pertenecientes a `NODE/` se omiten de las validaciones activas por regla del curso.
-        if (target.startsWith('NODE/')) continue;
 
         // Suma al contador de su tipo (`documentación`, `ejercicio`, `proyecto`).
         counts[kind] = (counts[kind] || 0) + 1;
