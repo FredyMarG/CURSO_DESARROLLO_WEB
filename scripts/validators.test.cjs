@@ -360,3 +360,17 @@ test('H-061 / H-065: decodeHtmlEntities() y Page toleran entidades inválidas, X
     // El enlace válido en `index.html` se comprueba y el enlace mal formado de `roto.html` reporta ancla inexistente sin abortar.
     assert.equal(errors.some(e => e.includes('roto.html:1:')), true);
 });
+
+
+test('CatalogTests: incluye NODE y rechaza rutas Node inexistentes', t => {
+    const { root, write } = createFixture(t);
+    const target = 'NODE/Ejercicios/Intermedio/asincronia/index.html';
+    write(target, '<h1>Asincronía</h1>');
+    const row = makeCatalogRow(write, 'node-ex', { level: 'Node.js', type: 'ejercicio', path: target });
+    const catPath = write('catalog.json', JSON.stringify([row]));
+    assert.equal(links.inventory(root).has(target), false); // Conserva alcance de enlaces histórico.
+    assert.equal(links.inventory(root, { includeNode: true }).has(target), true);
+    assert.deepEqual(catalog.validate(catPath, root).errors, []);
+    fs.unlinkSync(path.join(root, target));
+    assert.ok(catalog.validate(catPath, root).errors.some(error => error.includes('ruta inexistente')));
+});
