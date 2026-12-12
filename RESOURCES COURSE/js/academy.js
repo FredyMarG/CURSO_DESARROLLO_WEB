@@ -3533,6 +3533,31 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const assessmentKey = course ? `${course}_assessments` : isCss ? CSS_ASSESSMENT_KEY : ASSESSMENT_KEY; // Aísla los resultados por curso.
         const summary = form.querySelector("[data-html-quiz-summary], [data-css-quiz-summary], [data-academy-quiz-summary]"); // Comparte la región de resultados.
         const initialMessage = summary?.textContent;
+        const questionItems = [...form.querySelectorAll("[data-question]")]; // Cuenta solo preguntas de esta evaluación.
+        if (questionItems.length) {
+            const tracker = document.createElement("div"); // Agrupa posición y estado antes de las preguntas.
+            tracker.className = "academy-assessment-tracker";
+            const label = document.createElement("p"); // Muestra respuestas introducidas, no aciertos.
+            label.setAttribute("role", "status"); // Anuncia el estado de cumplimentación.
+            const bar = document.createElement("progress"); // Usa un indicador nativo accesible.
+            bar.max = questionItems.length;
+            bar.setAttribute("aria-label", "Preguntas respondidas");
+            const refresh = () => { // Lee los controles sin calificar ni persistir resultados.
+                const answered = questionItems.filter(item => {
+                    const radio = item.querySelector("input[type='radio']:checked");
+                    const field = item.querySelector("textarea, input[type='text']");
+                    return Boolean(radio || field?.value.trim());
+                }).length;
+                bar.value = answered;
+                label.textContent = answered + " de " + questionItems.length + " preguntas respondidas";
+            };
+            tracker.append(label, bar); // Mantiene ambos indicadores juntos.
+            form.prepend(tracker); // Coloca la orientación antes de la primera pregunta.
+            form.addEventListener("input", refresh); // Sincroniza respuestas escritas y opciones.
+            form.addEventListener("change", refresh); // Admite controles que emiten change.
+            form.addEventListener("reset", () => setTimeout(refresh, 0)); // Espera el reinicio nativo de los controles.
+            refresh(); // Refleja valores restaurados por el navegador.
+        }
         form.addEventListener("reset", () => {
             form.querySelectorAll("[data-question-feedback]").forEach((note) => { note.textContent = ""; });
             if (summary) summary.textContent = initialMessage;
