@@ -17,6 +17,26 @@
     <h1>02. API de catálogo</h1>
     <p>Publica una API HTTP local de productos con rutas, parámetros, respuestas JSON y códigos de estado.</p>
   </header>
+  <section class="academy-card-panel" aria-labelledby="apiCatalogDemo">
+    <h2 id="apiCatalogDemo">Explorador del contrato HTTP</h2>
+    <p>Simulación de las respuestas del servidor de referencia. No envía solicitudes de red ni ejecuta Node.js: compara después con el servidor local mediante los comandos de la siguiente sección.</p>
+    <div class="academy-horizontal-grid" data-practice-layout="workspace">
+      <article class="academy-card-panel">
+        <h3>Solicitud</h3>
+        <label for="apiCatalogMethod">Método HTTP</label>
+        <select id="apiCatalogMethod"><option value="GET">GET</option><option value="POST">POST</option></select>
+        <label for="apiCatalogRoute">Ruta</label>
+        <select id="apiCatalogRoute"><option value="/productos">/productos</option><option value="/productos/1">/productos/1</option><option value="/productos/2">/productos/2</option><option value="/productos/99">/productos/99</option><option value="/no-existe">/no-existe</option></select>
+        <p>Predice el código de estado, las cabeceras y el cuerpo antes de comprobar.</p>
+        <button type="button" class="academy-btn" id="apiCatalogSend">Simular solicitud</button>
+      </article>
+      <article class="academy-card-panel">
+        <h3>Respuesta simulada</h3>
+        <p id="apiCatalogStatus" role="status">Selecciona una solicitud para comenzar.</p>
+        <pre class="academy-practice-output" id="apiCatalogOutput">Sin solicitud.</pre>
+      </article>
+    </div>
+  </section>
   <section class="academy-card-panel">
     <h2>Resultado de referencia</h2>
     <p>Salida esperada al ejecutar la solución localmente.</p>
@@ -46,5 +66,33 @@ curl -i -X POST http://127.0.0.1:3001/productos</code></pre><p>Detén el servido
   </section>
   <section class="academy-card-panel"><h2>Criterios de aceptación</h2><ul><li>Crear un servidor HTTP nativo enlazado a la interfaz local.</li><li>Implementar colección y búsqueda por identificador con respuestas JSON.</li><li>Responder correctamente a rutas inexistentes y métodos no admitidos.</li><li>Documentar pruebas HTTP y distinguir datos en memoria de persistencia.</li></ul></section>
 </main>
+<script>
+    (() => {
+        // Propósito: representar el contrato de la API sin red; los datos son la referencia de productos.json.
+        const productos = [{ id: 1, nombre: 'Cuaderno', categoria: 'Papelería' }, { id: 2, nombre: 'Lámpara', categoria: 'Hogar' }];
+        const method = document.getElementById('apiCatalogMethod'); // Método seleccionado.
+        const route = document.getElementById('apiCatalogRoute'); // Ruta de ejemplo.
+        const status = document.getElementById('apiCatalogStatus'); // Aviso accesible del resultado.
+        const output = document.getElementById('apiCatalogOutput'); // Respuesta textual segura.
+        document.getElementById('apiCatalogSend').addEventListener('click', () => {
+            let code = 404; // Estado por defecto para recursos ausentes.
+            let data = { error: 'Recurso no encontrado' }; // Cuerpo de referencia del error.
+            const headers = ['Content-Type: application/json; charset=utf-8']; // Cabecera común del servidor.
+            if (method.value !== 'GET') {
+                code = 405; // El servidor de referencia no admite escrituras.
+                data = { error: 'Método no permitido' };
+                headers.unshift('Allow: GET'); // Informa al cliente del método admitido.
+            } else if (route.value === '/productos') {
+                code = 200; // Devuelve la colección.
+                data = productos;
+            } else {
+                const producto = productos.find(item => '/productos/' + item.id === route.value); // Busca el identificador exacto.
+                if (producto) { code = 200; data = producto; } // Devuelve solo un registro existente.
+            }
+            status.textContent = 'Estado HTTP simulado: ' + code; // Comunica el resultado sin confundirlo con una petición real.
+            output.textContent = 'HTTP ' + code + '\n' + headers.join('\n') + '\n\n' + JSON.stringify(data, null, 2); // Conserva código y datos como texto.
+        });
+    })();
+</script>
 </body>
 </html>
