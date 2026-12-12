@@ -1840,6 +1840,14 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             slidesBody.appendChild(pane);
         });
 
+        // Añade un indicador de posición de lectura sin alterar el registro de progreso.
+        const readingPosition = document.createElement('progress'); // Usa semántica nativa de progreso.
+        readingPosition.className = 'academy-slide-position'; // Comparte el acento tecnológico.
+        readingPosition.max = theorySlides.length; // Representa las láminas reales.
+        readingPosition.value = 1; // Comienza en la primera lámina.
+        readingPosition.setAttribute('aria-label', 'Posición en las diapositivas'); // No confunde posición con evaluación.
+        slidesBody.before(readingPosition); // Sitúa la referencia encima de la teoría.
+
         const panes = Array.from(slidesBody.querySelectorAll('.jr-doc-slide')); // Declara e inicializa variable local
         const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
         const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
@@ -1894,6 +1902,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         function showSlide(idx) { // Define función reutilizable
             cur = Math.max(0, Math.min(panes.length - 1, idx));
             panes.forEach((p, i) => p.classList.toggle('active', i === cur));
+            readingPosition.value = cur + 1; // Sincroniza la posición con el carrusel existente.
             ind.textContent = `Diapositiva ${cur + 1} / ${panes.length}`; // Actualiza contenido en el DOM
             prevBtn.disabled = cur === 0;
             nextBtn.disabled = cur === panes.length - 1;
@@ -2023,6 +2032,26 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (practice) mainGrid.appendChild(practice); // Conserva la posición de la práctica entre laboratorio y evaluación.
 
     quizSlides.forEach(slide => appendModuleCard(slide, 'jr-card full-span')); // Todas las tecnologías ocupan la fila completa después de la práctica.
+
+    // Navegación interna: enlaza las regiones existentes sin ocultar ni reconstruir las prácticas.
+    const studyNav = document.createElement('nav'); // Crea un mapa accesible de la lección.
+    studyNav.className = 'academy-study-map'; // Aplica la distribución común.
+    studyNav.setAttribute('aria-label','Contenido del módulo'); // Distingue la navegación interna.
+    const studySections = []; // Conserva el orden real de las regiones.
+    const theory = shell.querySelector('.jr-doc-slides'); // Localiza la teoría si existe.
+    if (theory) studySections.push([theory,'Teoría interactiva','academy-study-theory']); // Enlaza las láminas originales.
+    const cards = [...mainGrid.children]; // Recupera las prácticas y evaluaciones ya montadas.
+    for (const [index,card] of cards.entries()) { // Mantiene el orden y no deduplica actividades.
+        const kind = index < labSlides.length ? 'Laboratorio' : card === practice ? 'Práctica guiada' : 'Autoevaluación'; // Clasifica según el montaje real.
+        const heading = card.querySelector('h2,h3'); // Usa el título original cuando existe.
+        studySections.push([card,heading?.textContent.trim() || kind,'academy-study-part-' + (index + 1)]); // Conserva la descripción real.
+    }
+    for (const [section,label,id] of studySections) { // Construye un acceso por región.
+        if (!section.id) section.id = id; // Respeta cualquier identificador previo.
+        const link = createAcademyNavigationLink('#' + section.id,label,'academy-study-link'); // Enlaza el mismo nodo, sin duplicar información.
+        studyNav.appendChild(link); // Conserva el recorrido pedagógico.
+    }
+    if (studySections.length > 1) hero.after(studyNav); // Evita una barra redundante en módulos simples.
 
     shell.appendChild(mainGrid);
 

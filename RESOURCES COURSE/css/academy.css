@@ -32963,3 +32963,40 @@ html:root:root[data-academy-view="course-index"] body .academy-portal-main > sec
         justify-self:start; /* Conserva la alineación de la portada. */
     }
 }
+
+/* Espacio de estudio: orientación interna y posición real del carrusel. */
+html:root:root body.jr-unified .academy-study-map {
+    display:flex; /* Agrupa accesos a teoría y práctica. */
+    flex-wrap:wrap; /* Permite reflujo en pantallas estrechas. */
+    gap:8px; /* Separa controles sin saturar la cabecera. */
+    padding:12px; /* Reserva espacio alrededor de los enlaces. */
+    border:1px solid var(--academy-edge); /* Delimita el mapa del módulo. */
+    border-radius:14px; /* Comparte la geometría de la academia. */
+    background:#131b27; /* Distingue herramientas y contenido. */
+}
+html:root:root body.jr-unified .academy-study-link {
+    display:inline-flex; /* Centra el texto del acceso. */
+    align-items:center; /* Mantiene una altura táctil uniforme. */
+    min-height:44px; /* Facilita la activación con teclado y puntero. */
+    min-width:0; /* Admite títulos largos. */
+    padding:8px 12px; /* Reserva espacio interior. */
+    border:1px solid var(--academy-edge); /* Delimita cada destino. */
+    border-radius:9px; /* Comparte la forma de los controles. */
+    color:var(--academy-light); /* Identifica la tecnología activa. */
+    text-decoration:none; /* Presenta el enlace como control. */
+    overflow-wrap:anywhere; /* Evita desbordamientos al ampliar texto. */
+}
+html:root:root body.jr-unified .academy-study-link:is(:hover,:focus-visible) {
+    outline:2px solid var(--academy-light); /* Refuerza el estado de interacción. */
+    outline-offset:2px; /* Separa el foco del borde. */
+}
+html:root:root body.jr-unified .academy-slide-position {
+    display:block; /* Sitúa el indicador en una fila propia. */
+    width:100%; /* Representa la longitud completa del carrusel. */
+    height:6px; /* Mantiene una presencia discreta. */
+    margin:12px 0; /* Separa controles y teoría. */
+    accent-color:var(--academy-accent); /* Reutiliza el color tecnológico. */
+}
+html:root:root body.jr-unified :is(.jr-doc-slides,.jr-main-grid > *) {
+    scroll-margin-top:24px; /* Deja espacio alrededor del destino interno. */
+}

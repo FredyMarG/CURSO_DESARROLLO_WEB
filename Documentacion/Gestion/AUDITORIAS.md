@@ -2775,3 +2775,8 @@ Base 923bc0215a7dd1c021be2acf8663891fe0bbe8e9. Se incorpora acceso directo a por
 ## ACADEMIA-REDISENO-GLOBAL-20261212 — Portadas de los cinco cursos
 
 Base f623e221fbb1bbc5a75917460a8c5e09787a94f8. Se añade marca tecnológica decorativa y navegación interna basada en encabezados originales, sin retirar secciones, alterar rutas, progreso ni materiales. Se corrigen aserciones de inventario HTML (excluye el índice de exhibición, mantiene nueve fichas) y navegación superior Git (distingue selector tecnológico de enlaces del módulo). Pendiente CI, Pages y validación visual. No se declara cierre.
+
+
+## ACADEMIA-REDISENO-GLOBAL-20261212 — Experiencia de estudio
+
+Base 338f843e742150a5bb96b618848beea36907e3cf. Se incorpora mapa interno de regiones reales de teoría, laboratorio, práctica y autoevaluación, e indicador nativo de posición en el carrusel. Se conservan nodos, orden, controles, persistencia, ayudas y materiales originales; no se modifica ningún archivo curricular. Pendiente CI, Pages, pruebas visuales, teclado y lector de pantalla. No se acredita cierre.
