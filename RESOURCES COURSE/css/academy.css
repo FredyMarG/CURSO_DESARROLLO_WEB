@@ -32640,11 +32640,13 @@ html:root:root body .academy-course-switch-title {
 }
 html:root:root body .academy-course-switch-grid {
     display:grid; /* Presenta las tecnologías en una columna legible. */
-    gap:.2rem; /* Evita saturar el panel. */
+    gap:.35rem; /* Separa visualmente los destinos tecnológicos. */
 }
 html:root:root body nav.academy-activity-rail .academy-course-switch-card {
     color:color-mix(in srgb,var(--tech-accent) 68%,#ffffff) !important; /* Usa la identidad de cada destino, no la del curso abierto. */
     min-width:0; /* Admite nombres largos con zoom. */
+    box-sizing:border-box; /* Incluye el relleno en el ancho disponible. */
+    white-space:normal; /* Permite que los nombres tecnológicos se adapten. */
 }
 html:root:root body nav.academy-activity-rail .academy-course-switch-card:is(:hover,:focus-visible,[aria-current="true"]) {
     border-color:color-mix(in srgb,var(--tech-accent) 55%,transparent) !important; /* Identifica el destino mediante su propio color. */
@@ -32735,4 +32737,21 @@ html:root:root body .academy-pager-destination {
     html:root:root body .academy-activity-selector-bar .academy-activity-selector {
         flex-basis:100%; /* Reserva una fila completa para la lista. */
     }
+}
+
+/* Orientación de destinos y reflujo del selector tecnológico. */
+html:root:root body .academy-activity-selector-bar > a.academy-pager-named[data-direction="siguiente"] {
+    grid-template-columns:minmax(0,1fr) auto; /* Reserva el extremo derecho para la flecha de avance. */
+    text-align:end; /* Alinea el título con la dirección del recorrido. */
+}
+html:root:root body .academy-pager-named[data-direction="siguiente"] > :is(img,svg,.academy-nav-symbol) {
+    grid-column:2; /* Coloca el icono al final sin modificar el orden del teclado. */
+}
+html:root:root body .academy-activity-selector-bar .academy-pager-named[data-direction="siguiente"] > :is(.academy-practice-nav-label,.academy-pager-destination) {
+    grid-column:1; /* Conserva las dos líneas antes de la flecha. */
+}
+html:root:root body nav.academy-activity-rail.is-expanded .academy-activity-course-switch {
+    border-top:1px solid var(--academy-edge,#475569); /* Distingue los cursos de los recursos internos. */
+    padding-top:.65rem; /* Reserva separación para el encabezado del grupo. */
+    min-width:0; /* Permite encoger el grupo con zoom. */
 }

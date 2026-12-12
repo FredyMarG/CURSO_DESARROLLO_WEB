@@ -1357,3 +1357,13 @@ IA ejecutora y de experiencia de usuario. Base `7b3d363`: autorización del prop
 ## NAVEGACION-REFINAMIENTO-20261212
 
 Base `cc4b1c3`. A petición del propietario y tras captura del menú expandido: reemplazo de selector y botón de cambio de curso por cinco enlaces con icono, nombre, tokens cromáticos propios y estado actual; enlaces laterales ligeros alineados a la izquierda, controles de itinerario con altura compartida, reserva de ancho para el panel expandido en escritorio. Se conserva el selector de actividades, destinos, tarjetas finales y plantilla única. Añadidas comprobaciones de marcas, destino activo y no solapamiento. Sintaxis del motor compilada; pendiente ejecución de CI, Pages y revisión visual. Sin cambios de contenido curricular. Las presentaciones, portadas, índices y portal se mantienen pendientes de sus mejoras específicas.
+
+
+## NAVEGACION-DESTINOS-20261212
+
+Rol: IA ejecutora y experiencia de usuario. Base `3b894799258c081a72442cf81dc9e0efaa4bdc42`. Se incorporan nombres reales de destinos en el paginador superior, orientación de la flecha siguiente a la derecha, reflujo de tarjetas y separación del selector tecnológico existente. Se preservan rutas, catálogo, colores, iconos locales y estándar V1.0. Evidencia previa: Pages de 3b89479 aprobado (48947434460); CI 48947434522 en ejecución al consultar. No equivale a aprobación de esta revisión.
+
+- [x] Implementar nombres de destinos y estilos compartidos.
+- [x] Refinar separación y ajuste de nombres tecnológicos.
+- [x] Registrar intervención y pendientes en auditoría y tareas.
+- [ ] Verificar CI y Pages del nuevo SHA, reflujo a 320–1920 px, zoom 200 %, teclado y lector de pantalla. Sin ejecución local de navegador ni aceptación humana acreditada.

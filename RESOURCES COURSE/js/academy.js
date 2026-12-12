@@ -525,7 +525,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 destination.className = 'academy-pager-destination'; // Permite adaptar el título mediante la plantilla.
                 destination.textContent = name; // Inserta texto sin interpretar HTML.
                 link.append(destination); // Añade el nombre a la acción existente.
-                link.classList.add('academy-pager-named'); // Identifica los enlaces con destino confirmado.
+                link.classList.add('academy-pager-named');
+                link.dataset.direction = direction.toLowerCase(); // Identifica el sentido para ordenar el icono. // Identifica los enlaces con destino confirmado.
                 link.setAttribute('aria-label', direction + ': ' + name); // Comunica la dirección y el destino al lector.
                 link.title = direction + ': ' + name; // Conserva el título completo como ayuda adicional.
                 return link; // Devuelve el enlace nativo.
