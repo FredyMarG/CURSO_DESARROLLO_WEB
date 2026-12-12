@@ -32848,3 +32848,35 @@ html:root:root[data-academy-view="portal"] body .academy-overview-card {
         transition:none; /* Desactiva la interpolación de esta tarjeta cuando se solicita movimiento reducido. */
     }
 }
+
+
+/* Portal: accesos rápidos nativos de la portada. */
+html:root:root[data-academy-view="portal"] body .academy-portal-hero-actions {
+    display:flex; /* Organiza los enlaces como elementos flexibles. */
+    flex-wrap:wrap; /* Permite crear nuevas filas cuando falta espacio. */
+    gap:12px; /* Separa los enlaces en ambos ejes. */
+    margin-block-start:24px; /* Separa los accesos del texto anterior en el eje de bloque. */
+}
+html:root:root[data-academy-view="portal"] body .academy-portal-hero-actions a {
+    display:inline-flex; /* Crea una caja flexible en línea para cada enlace. */
+    align-items:center; /* Centra el texto en el eje transversal. */
+    justify-content:center; /* Centra el texto en el eje principal. */
+    min-block-size:44px; /* Establece una altura lógica mínima para el área interactiva. */
+    padding:10px 18px; /* Añade relleno vertical y horizontal alrededor del texto. */
+    border:1px solid #6479ad; /* Dibuja un borde continuo de un píxel. */
+    border-radius:12px; /* Redondea las esquinas del enlace. */
+    color:#f8fafc; /* Define el color del texto. */
+    background:#202e49; /* Define una superficie oscura para el enlace secundario. */
+    text-decoration:none; /* Suprime la decoración del texto sin alterar la semántica del enlace. */
+    font-weight:600; /* Solicita un peso tipográfico seminegrita. */
+}
+html:root:root[data-academy-view="portal"] body .academy-portal-hero-actions a:first-child {
+    background:#4358bc; /* Distingue el acceso principal con un fondo azul. */
+}
+html:root:root[data-academy-view="portal"] body .academy-portal-hero-actions a:hover {
+    background:#344a80; /* Cambia la superficie al situar el puntero sobre el enlace. */
+}
+html:root:root[data-academy-view="portal"] body .academy-portal-hero-actions a:focus-visible {
+    outline:2px solid #dbeafe; /* Dibuja un contorno cuando el navegador determina que debe mostrar el foco. */
+    outline-offset:3px; /* Separa el contorno tres píxeles del borde. */
+}
