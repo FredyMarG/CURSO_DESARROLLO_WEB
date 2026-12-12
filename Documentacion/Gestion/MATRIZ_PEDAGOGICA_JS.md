@@ -207,3 +207,18 @@ Las tres competencias tienen presencia documental comprobada; no se certifica su
 ## Ampliación de evaluación de competencias — 2026-12-12
 
 Base `25c5ce69920341e589c351666c4f98eaa836db96`. Se incorporan cuatro preguntas acumulativas con retroalimentación: Fundamentos 22 (closures), 23 (copia superficial); Intermedio 26 (importación nombrada), 27 (actualización inmutable). Se preservan las 66 preguntas históricas; nuevo total 70 (23/27/20). Validación estructural local: numeración consecutiva y grupos de respuesta independientes; pendiente CI, navegador y evidencia humana. No cambia el recuento de módulos ni el estándar V1.0.
+
+## Conciliación con temario frontend del propietario — 2026-12-12
+
+Base `16d5d994f6406cefafa609f8f7bff6d5dbbeacb8`. Bloques 11–16 contrastados con el inventario de 57 módulos. No se elimina contenido ni se cierra artificialmente el objetivo histórico de 60.
+
+| Bloque | Cobertura curricular | Contraste práctico pendiente |
+|---|---|---|
+| JS básico | 01–04, 02 operadores y coerción | Hola mundo, comentarios, casting explícito, suma, cociente/residuo, precio de venta; comprobar Calculator Pro y ejercicios existentes antes de duplicar |
+| Control y arrays | 06–11 | Condiciones anidadas, else-if, switch, ternario, while, break/continue; descuento de restaurante por tramos y recorrido de arrays |
+| Funciones | 12–14 | Parámetros/rest/default, retorno, recursión con caso base, palíndromo y primalidad; comprobar ejemplos existentes |
+| DOM | 18–19; guía Módulos ES y Estado | Área de cuadrado, separación lógica/vista, patrón módulo y exports, click, minificación como herramienta avanzada |
+| POO | 16, 20 | Objetos literales, constructores, clases, herencia, encapsulamiento y estáticos; comparar RPG existente |
+| Webpack y Babel | Candidato a ampliación posterior a módulos ES y fundamentos npm | Entradas/salidas, HTML, servidor dev, CSS global, imágenes, modo producción, Babel y objetivos de navegador; laboratorio aislado de la infraestructura de academia |
+
+Webpack/Babel se plantean como herramientas del estudiante, no como dependencias obligatorias de la plataforma. Mantener JavaScript Vanilla; contrastar Vite como alternativa sin sustituir Webpack solicitado. Verificar documentación oficial vigente durante implementación, versiones reproducibles y build real. Mantener todos los temas avanzados existentes y las 70 preguntas actuales. Pendiente identificar si las ampliaciones requieren módulos propios y actualizar registros, catálogo, rutas, evaluaciones y CI. No se certifica el curso por este contraste.

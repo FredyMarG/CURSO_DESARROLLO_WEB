@@ -158,3 +158,15 @@ Para completar la certificación humana de accesibilidad auditiva en Windows (`W
 4. **Ejercicios y Laboratorios:** Probar la apertura secuencial de los 4 niveles de ayuda (`<details>`), el foco visible en el editor (`#labEditor`), los botones «Ejecutar» / «Restaurar» y el anuncio de resultado.
 5. **Proyectos y Evaluaciones:** Verificar lectura de la rúbrica, envío de formulario de evidencias, cálculo de puntaje y reinicio de las 3 evaluaciones acumulativas.
 
+## Conciliación con temario frontend del propietario — 2026-12-12
+
+Base `16d5d994f6406cefafa609f8f7bff6d5dbbeacb8`. Bloques 4–10: introducción y estilos (01–10), posicionamiento y float/overflow (08–09), Flexbox (11), Grid (12), responsive (14), variables (15), flujo de escritura y propiedades lógicas (20), animaciones (17), optimización de imágenes (23 y HTML 14). Verificar operadores de rango de media queries, breakpoints por contenido (no tamaños universales), herramientas DevTools, recursos y prácticas.
+
+| Proyecto solicitado | Ubicación propuesta por prerrequisitos | Alcance y decisión |
+|---|---|---|
+| Clon educativo Google | Tras posicionamiento (09), con mejora responsive tras 14 | Buscador visual, header/main/footer; sin envío de datos ni suplantación; variables avanzadas como ampliación tras 15 |
+| Clon educativo Yahoo | Tras Flexbox (11) | Noticias, navegación, tendencias y footer; recursos originales/locales |
+| Portafolio personal | Tras Flexbox y responsive (11–14), animaciones tras 17 | Contrastar y ampliar Portafolio editorial y Portafolio animado existentes antes de crear otro; incluir home, acerca de, habilidades, servicios, trabajos y contacto |
+| Cafetería | Tras Grid (12), formularios y responsive (13–14) | Productos vendidos/nuevos, menú, galería, ubicación, grid areas y footer |
+
+Conservar los proyectos existentes. Cada ampliación requiere resultado visual, guía, código comentado, rúbrica, rutas y pruebas; las propuestas no son implementaciones. No ampliar V1.0.
