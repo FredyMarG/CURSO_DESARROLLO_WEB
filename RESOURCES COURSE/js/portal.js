@@ -153,8 +153,12 @@ let exerciseSubFilter = "all"; // La sección Ejercicios y evaluaciones empieza 
 // Precalcula texto buscable e índice de laboratorios hijos una sola vez para acelerar filtrados repetidos.
 const registry = window.ACADEMY_PORTAL_REGISTRY; // Usa la clasificación compartida de laboratorios.
 const labChildTextsByCourse = new Map(); // Agrupa textos buscables de laboratorios hijos por curso.
+// Normaliza las tildes y mayúsculas tanto en el índice como en las consultas.
+const normalizePortalSearch = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const searchCoursesById = new Map(registry.navigation.map(course => [course.id, course])); // Indexa metadatos curriculares por identificador.
 modules.forEach((item) => {
-  item._search = [item.title, item.desc, item.tag, item.href].filter(Boolean).join(" ").toLowerCase(); // Cadena normalizada única por tarjeta.
+  const course = searchCoursesById.get(item.courseId); // Recupera nombre y área sin recorrer el catálogo.
+  item._search = normalizePortalSearch([item.title, item.desc, item.tag, item.href, item.kind, item.courseId, course?.title, course?.area].filter(Boolean).join(" ")); // Indexa campos existentes y contexto curricular.
   if (registry.isLaboratoryChild(item)) {
     const list = labChildTextsByCourse.get(item.courseId) || []; // Lista acumulada del curso.
     list.push(item._search); // Añade el texto buscable del laboratorio hijo.
@@ -168,7 +172,9 @@ modules.forEach((item) => {
  */
 function render() {
   // Obtenemos el texto buscado sin espacios sobrantes y en minúsculas para comparación insensible a mayúsculas
-  const q = searchInput.value.trim().toLowerCase();
+  const q = normalizePortalSearch(searchInput.value).trim(); // Normaliza la consulta con las mismas reglas del índice.
+  const searchTerms = q.split(/\s+/).filter(Boolean); // Permite buscar varias palabras en cualquier orden.
+  const matchesTerms = text => searchTerms.every(term => text.includes(term)); // Exige coincidencia de todos los términos.
   // Limpiamos el contenido previo del portal antes de volver a dibujar
   portal.innerHTML = ""; // Vacía el contenedor antes de insertar el nuevo fragmento
 
@@ -228,7 +234,7 @@ function render() {
     const sectionCourse = courses.find(course => course.id === cat); // Obtiene el encabezado configurable del curso.
     const isPractice = cat === "ejercicios" || cat === "proyectos"; // Las secciones de práctica pueden agrupar varios cursos.
     if (activeFilter !== "all" && activeFilter !== cat && !(selectedCourse && isPractice)) return;
-    const matchesSearch = item => !q || item._search.includes(q); // Compara directamente contra la cadena precalculada.
+    const matchesSearch = item => matchesTerms(item._search); // Compara directamente contra la cadena precalculada.
     const items = modules.filter(
       (m) =>
         !registry.isLaboratoryChild(m) && // Las prácticas individuales solo aparecen dentro de su centro.
@@ -236,7 +242,7 @@ function render() {
         (!selectedCourse || m.courseId === selectedCourse.id) &&
         (cat !== "proyectos" || projectSubFilter === "all" || m.courseId === projectSubFilter) &&
         (cat !== "ejercicios" || exerciseSubFilter === "all" || m.courseId === exerciseSubFilter) &&
-        (matchesSearch(m) || (registry.isLaboratoryCenter(m) && (labChildTextsByCourse.get(m.courseId) || []).some(txt => txt.includes(q)))), // Usa el índice por curso en lugar de recorrer todo el arreglo.
+        (matchesSearch(m) || (registry.isLaboratoryCenter(m) && (labChildTextsByCourse.get(m.courseId) || []).some(txt => matchesTerms(txt)))), // Usa el índice por curso en lugar de recorrer todo el arreglo.
     );
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
     if (items.length === 0) return;
