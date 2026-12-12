@@ -1449,3 +1449,14 @@ Rol: IA pedagógica, técnica y auditora. Base revisada: `67f35e11acf8c373107a4b
 - [ ] Verificar CI, Pages y visualización del SHA definitivo; no se ejecutaron navegador ni Narrador en esta intervención. No certifica el curso.
 - [ ] Conciliar cobertura pedagógica y catálogo: a la base revisada, Node registra 2 ejercicios y 3 proyectos, sin entradas de documentación; su portada enumera 17 módulos. Revisar índice y archivos reales antes de añadir entradas o declarar ausencias. Revisar también la sección PATH y PowerShell del módulo de instalación frente a la norma Git Bash.
 - [ ] Conciliar el objetivo histórico de 60 módulos JS frente a los 57 registrados en auditorías; no crear módulos arbitrarios sin matriz de competencias.
+
+
+## NODE-PRACTICA-CATALOGO-20261212 — 2026-12-12
+
+Roles: IA técnica, pedagógica y auditora. Base `3bfec4f22fc1ebc7f6d3eecff4f61940392fdae0`.
+
+- [x] Adaptar presentación, simulador, quiz, laboratorio de entorno y guía de instalación a Git Bash; sincronizar lector offline (`b9b54d5`, `649d548`, `eaa05c3`, `97beffc`). Sin modificación de políticas de ejecución de Windows.
+- [x] Registrar 17 guías físicas y laboratorio existente de Node en catálogo (`76a3697`); conservar todas las entradas previas, con prerrequisitos curriculares y duraciones estimadas.
+- [x] Crear ejercicio avanzado de pruebas de validación con cuatro pistas, solución y test descargables, simulación accesible y navegación curricular antes de evaluación (`d852000`, `9b2f92a`). Compilación de JS de práctica y registro; cuatro grupos de pruebas comprobados con aserciones equivalentes en ejecución JS aislada. No equivale a ejecución nativa node:test ni navegador.
+- [x] Actualizar matrices Node/JS: 57 módulos JS publicados frente a objetivo histórico de 60; no se han identificado tres módulos concretos ausentes. Pendiente inventario original y análisis de competencias.
+- [ ] Completar cobertura independiente de Node, incluidos laboratorios intermedios/avanzados; siete guías adicionales contienen menciones o bloques PowerShell que requieren revisión contextual. Confirmar CI, Pages, pruebas nativas, validación visual y humana del SHA final. Sin certificación V1.0 ni pull definitivo.
