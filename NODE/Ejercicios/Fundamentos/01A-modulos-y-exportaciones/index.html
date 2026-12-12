@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Práctica de importación y exportación en archivos reales, con diagnóstico simulado. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>01A. Módulos y exportaciones | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Ejercicios/Fundamentos/01A-modulos-y-exportaciones/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/node.svg" alt="" width="16" height="16">EJERCICIO 01A · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>01A. Módulos y exportaciones</h1>
+            <p class="academy-practice-description"><strong>Competencia:</strong> separar responsabilidades e identificar errores de exportación y resolución de archivos. <strong>Prerrequisitos:</strong> JavaScript moderno y Módulos.</p>
+            <a class="academy-pill-btn" href="../../../Fundamentos/06.%20Modulos/index.html">Módulos (Fundamentos)</a>
+        </header>
+        <section class="academy-horizontal-grid" data-practice-layout="workspace" aria-label="Enunciado y diagnóstico">
+            <article class="academy-card-panel">
+                <h2>Construye un módulo de precios</h2>
+                <p>Una tienda necesita calcular el precio total de varios productos. En Git Bash crea un espacio aislado con <code>mkdir -p modulos-precios &amp;&amp; cd modulos-precios</code>. No necesitas npm ni conexión.</p>
+                <ol>
+                    <li>Crea <code>precios.cjs</code> con una función <code>total(precio, cantidad)</code> que multiplique los dos números y expórtala por nombre.</li>
+                    <li>Desde <code>app.cjs</code> importa la función y muestra el total para 1200 y 3. Ejecuta <code>node app.cjs</code>.</li>
+                    <li>Repite el ejercicio con <code>precios.mjs</code> y <code>app.mjs</code>, usando exportación nombrada e importación estática.</li>
+                    <li>Provoca y recupera los dos errores del diagnóstico: reasignar <code>exports</code> y omitir la extensión del import ESM. Conserva la versión correcta.</li>
+                </ol>
+                <h3>Criterios de aceptación</h3>
+                <ul><li>Ambas aplicaciones imprimen 3600.</li><li>La función reside en su propio módulo y el consumidor no la duplica.</li><li>Explicas la diferencia entre reasignar <code>exports</code> y modificar <code>module.exports</code>.</li><li>Identificas el motivo de cada fallo y demuestras la recuperación.</li></ul>
+                <p><strong>Reto autónomo:</strong> añade una segunda exportación llamada <code>subtotal</code> que sume dos totales; importa ambas y comprueba el resultado con cantidades cero. Este ejercicio trabaja con entradas numéricas válidas, no validación de datos externos.</p>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Predice antes de ejecutar</h2>
+                <p>Selecciona un caso y predice su resultado. Esta interfaz es una simulación de diagnóstico; las pruebas reales se hacen con Node.js en Git Bash.</p>
+                <form id="modulePrediction">
+                    <label for="moduleScenario">Caso</label>
+                    <select id="moduleScenario" class="academy-control-flex">
+                        <option value="cjs">CJS: module.exports = { total }</option>
+                        <option value="alias">CJS: exports = { total }</option>
+                        <option value="esm">ESM: import { total } from './precios.mjs'</option>
+                        <option value="extension">ESM: import { total } from './precios'</option>
+                    </select>
+                    <fieldset>
+                        <legend>¿Qué ocurre al llamar a total(1200, 3)?</legend>
+                        <label><input type="radio" name="prediction" value="ok" required> Imprime 3600</label>
+                        <label><input type="radio" name="prediction" value="type"> TypeError: total no es una función</label>
+                        <label><input type="radio" name="prediction" value="missing"> ERR_MODULE_NOT_FOUND</label>
+                    </fieldset>
+                    <button type="submit">Comprobar predicción</button>
+                    <button type="reset">Reiniciar</button>
+                </form>
+                <p id="moduleResult" class="academy-practice-output" role="status" aria-live="polite">Predice el resultado y compruébalo.</p>
+            </article>
+        </section>
+        <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
+            <h2>Ayudas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Pista 1 · Orientación conceptual</summary><p>Un módulo contiene una responsabilidad. La aplicación consumidora importa únicamente la API que el módulo expone.</p></details>
+                <details><summary>Pista 2 · Herramientas y APIs</summary><p>CommonJS: <code>module.exports</code> y <code>require()</code>. ESM: <code>export</code> e <code>import</code>. Usa extensiones <code>.cjs</code> y <code>.mjs</code> para evitar ambigüedad.</p></details>
+                <details><summary>Pista 3 · Procedimiento</summary><p>Escribe primero la función y su exportación. En el consumidor utiliza una ruta relativa al archivo, no al directorio desde el cual ejecutas Node. Comprueba el caso correcto antes de introducir un único error cada vez.</p></details>
+                <details><summary>Pista 4 · Solución razonada y verificación</summary>
+                    <h3>precios.cjs</h3>
+                    <pre class="code-block"><code>// La función calcula el total sin depender del consumidor.
+function total(precio, cantidad) {
+    return precio * cantidad; // Multiplica precio unitario y cantidad.
+}
+module.exports = { total }; // Expone la función por nombre al consumidor.</code></pre>
+                    <h3>app.cjs</h3>
+                    <pre class="code-block"><code>const { total } = require('./precios.cjs'); // Lee la API exportada por el archivo vecino.
+console.log(total(1200, 3)); // Debe imprimir 3600.</code></pre>
+                    <h3>precios.mjs</h3>
+                    <pre class="code-block"><code>// Una exportación nombrada permite importar solo lo necesario.
+export function total(precio, cantidad) {
+    return precio * cantidad; // Mantiene el mismo contrato que la versión CJS.
+}</code></pre>
+                    <h3>app.mjs</h3>
+                    <pre class="code-block"><code>import { total } from './precios.mjs'; // ESM resuelve esta ruta con extensión explícita.
+console.log(total(1200, 3)); // Debe imprimir el mismo resultado.</code></pre>
+                    <p>En Git Bash ejecuta <code>node app.cjs</code> y <code>node app.mjs</code>. Cambia la cantidad a 0 y espera 0. Reemplaza temporalmente la exportación CJS por <code>exports = { total }</code>: el consumidor recibe un objeto sin la propiedad y falla al llamarla. En ESM elimina la extensión de la ruta: no se encuentra el módulo local. Restaura las líneas correctas y repite las dos ejecuciones.</p>
+                    <p>Alternativa válida para CJS: <code>exports.total = total</code>. Una exportación por defecto en ESM también funciona si adaptas el importador; no es equivalente a una exportación nombrada sin cambiarlo.</p>
+                </details>
+            </div>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Guía de ejercicios</a><a class="academy-pill-btn" href="../../../Evaluaciones/fundamentos.html">Evaluación de Fundamentos</a></nav>
+    </main>
+    <script>
+        (() => {
+            const form = document.getElementById('modulePrediction'); // Agrupa controles de predicción.
+            const scenario = document.getElementById('moduleScenario'); // Identifica el caso que se evalúa.
+            const result = document.getElementById('moduleResult'); // Región de estado accesible.
+            const cases = { // Resultados esperados para las cuatro variantes de archivos reales.
+                cjs: ['ok', 'module.exports expone total al consumidor.'],
+                alias: ['type', 'Reasignar exports no modifica module.exports; total es undefined.'],
+                esm: ['ok', 'La exportación nombrada coincide con el import.'],
+                extension: ['missing', 'La ruta ESM local necesita la extensión del archivo.']
+            };
+            form.addEventListener('submit', event => { // Evalúa la predicción sin navegar a otra página.
+                event.preventDefault(); // Conserva el estado de la actividad.
+                const selected = form.querySelector('input[name="prediction"]:checked'); // Obtiene la respuesta seleccionada.
+                if (!selected) return; // Evita acceder a una respuesta inexistente.
+                const [expected, reason] = cases[scenario.value]; // Recupera respuesta y explicación del caso.
+                result.textContent = (selected.value === expected ? 'Correcto. ' : 'Revisa tu predicción. ') + reason; // Comunica el resultado con texto.
+            });
+            function clearPrediction() { // Evita reutilizar una respuesta de otro caso.
+                form.querySelectorAll('input[name="prediction"]').forEach(input => { input.checked = false; }); // Limpia la elección.
+                result.textContent = 'Predice el resultado y compruébalo.'; // Restablece el mensaje.
+            }
+            scenario.addEventListener('change', clearPrediction); // Solicita una nueva predicción.
+            form.addEventListener('reset', clearPrediction); // Limpia el resultado al reiniciar.
+        })();
+    </script>
+</body>
+</html>
