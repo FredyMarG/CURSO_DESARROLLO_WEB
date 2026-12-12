@@ -2,7 +2,7 @@
 
 > **Nivel:** Principiante → Intermedio  
 > **Módulo:** 03 — Instalación y Entorno de Desarrollo  
-> **Objetivo:** Instalar Node.js correctamente en Windows, comprender la diferencia entre versiones **LTS** y **Current**, administrar múltiples versiones con `nvm-windows`, resolver errores comunes de `PATH` y PowerShell, y configurar Visual Studio Code para trabajar en `la plataforma`.
+> **Objetivo:** Instalar Node.js correctamente en Windows, comprender la diferencia entre versiones **LTS** y **Current**, administrar múltiples versiones con `nvm-windows`, resolver errores comunes de `PATH` en Git Bash, y configurar Visual Studio Code para trabajar en `la plataforma`.
 
 ---
 
@@ -28,17 +28,17 @@ Antes de descargar Node.js, verás dos botones principales en el sitio oficial (
 3. Asegúrate de mantener marcada la opción **Add to PATH** (viene marcada por defecto).
 4. Finaliza la instalación y **cierra y vuelve a abrir** tu terminal o VS Code.
 
-### Opción B: Con `winget` desde PowerShell
+### Opción B: Con `winget.exe` desde Git Bash
 Si tienes el gestor de paquetes de Windows (`winget`), puedes instalar Node.js LTS con un solo comando:
 
-```powershell
-winget install OpenJS.NodeJS.LTS
+```bash
+winget.exe install OpenJS.NodeJS.LTS
 ```
 
 ### Opción C: Con `nvm-windows` (recomendado si necesitas varias versiones)
 **nvm-windows** (*Node Version Manager*) te permite tener varias versiones de Node.js instaladas y cambiar entre ellas sin conflictos:
 
-```powershell
+```bash
 # Ver versiones disponibles para instalar
 nvm list available
 
@@ -56,18 +56,18 @@ nvm list
 
 ## 3. Verificar la instalación y el `PATH`
 
-Abre una nueva terminal en PowerShell o en VS Code y ejecuta:
+Abre Git Bash, directamente o como perfil de terminal de VS Code y ejecuta:
 
-```powershell
+```bash
 node -v
 npm -v
-where.exe node
+command -v node
 ```
 
 **Resultados esperados:**
 - `node -v` → muestra algo como `v22.x.x` (o superior).
 - `npm -v` → muestra la versión de `npm` (ej. `10.x.x`).
-- `where.exe node` → muestra la ruta del ejecutable (ej. `C:\Program Files\nodejs\node.exe`).
+- `command -v node` → muestra la ruta del comando localizado por Bash (ej. `/c/Program Files/nodejs/node`).
 
 ---
 
@@ -76,17 +76,21 @@ where.exe node
 ### Error 1: `'node' no se reconoce como un comando interno o externo`
 **Causa:** La terminal se abrió antes de instalar Node.js o el directorio de instalación no está en la variable de entorno `PATH`.  
 **Solución:**
-1. Cierra completamente VS Code / PowerShell y vuelve a abrirlo.
+1. Cierra completamente VS Code / Git Bash y vuelve a abrirlo.
 2. Si persiste, verifica en Windows: **Editar las variables de entorno del sistema → Variables de entorno → Path**, y confirma que exista `C:\Program Files\nodejs\`.
 
-### Error 2: `No se puede cargar el archivo ... porque la ejecución de scripts está deshabilitada`
-**Causa:** La política de seguridad de PowerShell (`ExecutionPolicy`) bloquea scripts `.ps1` como `npm.ps1`.  
-**Solución:** Ejecuta en PowerShell (solo afecta a tu usuario actual):
+### Error 2: `npm: command not found`
+**Causa:** Git Bash no encuentra npm en el PATH o conserva una ruta anterior.  
+**Solución:** Selecciona Git Bash como perfil de terminal en VS Code y ejecuta:
 
-```powershell
-Get-ExecutionPolicy -Scope CurrentUser
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```bash
+command -v node
+command -v npm
+hash -r
+npm -v
 ```
+
+Si todavía no encuentra npm, revisa la instalación y vuelve a abrir Git Bash. No es necesario cambiar las políticas de ejecución de Windows.
 
 ### Error 3: Conflictos entre instalaciones previas
 Si instalaste Node.js con `.msi` y luego quieres usar `nvm-windows`, desinstala primero Node.js desde **Configuración → Aplicaciones** para evitar que el sistema apunte a un binario antiguo.
@@ -96,10 +100,10 @@ Si instalaste Node.js con `.msi` y luego quieres usar `nvm-windows`, desinstala 
 ## 5. Configurar el entorno en Visual Studio Code
 
 1. Abre la carpeta de tu proyecto en VS Code (`Archivo → Abrir carpeta...`).
-2. Abre la terminal integrada con **Ctrl + Ñ** (o `Terminal → Nuevo terminal`).
+2. Selecciona Git Bash como perfil predeterminado y abre la terminal integrada con **Ctrl + Ñ** (o `Terminal → Nuevo terminal`).
 3. Inicializa un proyecto nuevo con:
 
-```powershell
+```bash
 mkdir mi-primer-proyecto
 cd mi-primer-proyecto
 npm init -y
@@ -142,8 +146,8 @@ node_modules/
 ## 7. Ejercicios por niveles y solucionario
 
 ### Nivel 1 — Verificación
-1. Ejecuta `node -v`, `npm -v` y `where.exe node` en PowerShell.
-2. Comprueba cuál es tu política de ejecución con `Get-ExecutionPolicy -Scope CurrentUser`.
+1. Ejecuta `node -v`, `npm -v` y `command -v node` en Git Bash.
+2. Comprueba la ruta de npm con `command -v npm` y explica por qué importa el PATH.
 
 ### Nivel 2 — Proyecto inicial
 1. Crea una carpeta `entorno-node`, inicializa `package.json` con `npm init -y` y agrega el script `"dev": "node --watch app.js"`.
@@ -161,7 +165,7 @@ console.log("Plataforma:", process.platform);
 
 Ejecuta con:
 
-```powershell
+```bash
 npm run dev
 ```
 
@@ -173,9 +177,9 @@ npm run dev
 | :--- | :--- |
 | `node -v` | Muestra la versión activa de Node.js |
 | `npm -v` | Muestra la versión activa de npm |
-| `where.exe node` | Muestra la ruta exacta del ejecutable `node.exe` |
-| `winget install OpenJS.NodeJS.LTS` | Instala Node.js LTS desde PowerShell |
+| `command -v node` | Muestra la ruta del comando localizado por Bash |
+| `winget.exe install OpenJS.NodeJS.LTS` | Instala Node.js LTS desde Git Bash |
 | `nvm install lts` / `nvm use <ver>` | Instala y cambia versiones con `nvm-windows` |
 | `npm init -y` | Crea `package.json` con valores por defecto |
 | `node --watch index.js` | Ejecuta y reinicia al guardar cambios |
-| `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` | Permite ejecutar scripts locales/npm en PowerShell |
+| `hash -r` | Limpia la caché de rutas de comandos de Bash |
