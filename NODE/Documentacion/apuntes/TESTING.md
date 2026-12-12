@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Módulo 15: Testing Nativo (`node:test` y `node:assert`)
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** Intermedio  
+**Nivel:** Avanzado  
 **Requisitos:** Node.js 20+ LTS, conocimientos de ESM y `async/await`  
 **Objetivo:** Dominar el corredor nativo de pruebas de Node.js (**`node:test`**) y las aserciones estrictas (**`node:assert/strict`**) para probar funciones síncronas, asíncronas, errores, archivos temporales aislados y *mocks* sin instalar dependencias externas.
 
@@ -25,7 +25,7 @@ node --test --watch
 
 | Método | Qué comprueba | Ejemplo |
 |---|---|---|
-| `assert.equal(a, b)` | Igualdad estricta (`Object.is` / `===`) para primitivos | `assert.equal(sumar(2, 3), 5)` |
+| `assert.equal(a, b)` | Igualdad mediante `Object.is` | `assert.equal(sumar(2, 3), 5)` |
 | `assert.deepEqual(a, b)` | Igualdad profunda de objetos y arreglos | `assert.deepEqual(res, { ok: true })` |
 | `assert.ok(valor)` | Que el valor sea *truthy* | `assert.ok(usuario.id)` |
 | `assert.throws(fn, err)` | Que una función **síncrona** lance un error | `assert.throws(() => dividir(1, 0), /cero/)` |
@@ -85,10 +85,6 @@ Cuando una función depende de la hora del sistema, de un envío de correo o de 
 ```js
 import test from 'node:test';
 import assert from 'node:assert/strict';
-
-test('notifica una sola vez al crear usuario', () => {
-  const enviarCorreo = test.mock ? undefined : null; // en test usa t.mock
-});
 
 test('espía llamadas con t.mock.fn()', (t) => {
   const notificar = t.mock.fn((email) => `Enviado a ${email}`);

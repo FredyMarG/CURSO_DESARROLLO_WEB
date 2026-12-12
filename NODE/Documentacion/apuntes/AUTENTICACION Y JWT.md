@@ -1,6 +1,6 @@
 # GUÍA DE ESTUDIO — Módulo 16: Autenticación, Sesiones y JWT en Node.js
 
-> **Nivel:** Backend Seguridad | **Modalidad:** Teoría + Flujo Auth | **Requisitos:** Módulos 13, 14 y 16
+> **Nivel:** Backend Seguridad | **Modalidad:** Teoría + Flujo Auth | **Requisitos:** Módulos 13, 14 y 15
 
 ## 1. Autenticación vs Autorización
 
@@ -24,7 +24,11 @@ export async function hashPassword(password) {
 }
 
 export async function verifyPassword(password, storedHash) {
-  const [salt, keyHex] = storedHash.split(':');
+  if (typeof storedHash !== 'string') return false;
+  const parts = storedHash.split(':');
+  if (parts.length !== 2) return false;
+  const [salt, keyHex] = parts;
+  if (!/^[a-f0-9]{32}$/i.test(salt) || !/^[a-f0-9]{128}$/i.test(keyHex)) return false;
   const keyBuf = Buffer.from(keyHex, 'hex');
   const derived = await scryptAsync(password, salt, 64);
   return timingSafeEqual(keyBuf, derived);
@@ -40,7 +44,7 @@ export async function verifyPassword(password, storedHash) {
 
 ## 4. Anatomía de un JWT y Verificación
 
-Un JWT tiene 3 partes separadas por puntos (`header.payload.signature`) codificadas en Base64URL:
+El siguiente ejemplo de JWT firmado con HMAC (JWS compacto) tiene 3 partes separadas por puntos (`header.payload.signature`) codificadas en Base64URL:
 - **Header:** algoritmo (`HS256`) y tipo (`JWT`).
 - **Payload:** *claims* como `sub` (ID usuario), `rol`, `iat` (emitido) y `exp` (expiración). **El payload NO está cifrado, solo codificado** — cualquiera puede leerlo.
 - **Signature:** firma HMAC con `process.env.JWT_SECRET` para garantizar que nadie alteró el token.
@@ -59,6 +63,8 @@ export function firmarJWT(payload, secret, ttlSeg = 3600) {
   return `${header}.${body}.${firma}`;
 }
 ```
+
+**Límite del ejemplo:** firmar no equivale a verificar. En producción utiliza una biblioteca mantenida que valide la firma, algoritmos permitidos, expiración, emisor y audiencia según el contrato de la aplicación. Un token válido no sustituye la autorización sobre cada recurso. No despliegues este ejemplo como sistema de autenticación completo.
 
 ## 5. Flujo de Protección de Rutas (Middleware)
 

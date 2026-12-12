@@ -2,7 +2,7 @@
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  
-**Requisitos:** Node.js 20+ LTS, módulos `Asincronia`, `EventosStreams`, `JSON` y `Process`  
+**Requisitos:** Una versión LTS de Node.js compatible con los ejemplos, módulos `Asincronia`, `EventosStreams`, `JSON` y `Process`  
 **Objetivo:** Construir una API REST profesional usando únicamente el módulo nativo **`node:http`**: enrutamiento por método y URL, lectura de *query strings* con `URLSearchParams`, lectura segura del *body* por *chunks*, cabeceras CORS, códigos HTTP semánticos, estáticos seguros y consumo con `fetch()`.
 
 ---
@@ -45,20 +45,26 @@ const categoria = url.searchParams.get('cat'); // ej. "/api/cursos?cat=node" -> 
 ```js
 function leerBodyJson(req, maxBytes = 1e6) {
   return new Promise((resolve, reject) => {
-    let raw = '';
+    const chunks = [];
+    let bytes = 0;
     let excedido = false;
     req.on('data', (chunk) => {
       if (excedido) return;
-      raw += chunk;
-      if (raw.length > maxBytes) {
+      bytes += chunk.length;
+      if (bytes > maxBytes) {
         excedido = true;
         req.destroy();
         reject(new Error('Payload demasiado grande'));
+        return;
       }
+      chunks.push(chunk);
     });
     req.on('end', () => {
       if (excedido) return;
-      try { resolve(raw ? JSON.parse(raw) : {}); }
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8');
+        resolve(raw ? JSON.parse(raw) : {});
+      }
       catch { reject(new Error('JSON inválido en el body')); }
     });
     req.on('error', reject);
@@ -67,6 +73,8 @@ function leerBodyJson(req, maxBytes = 1e6) {
 ```
 
 ---
+
+El ejemplo anterior cuenta bytes de Buffer y decodifica UTF-8 al final para no romper caracteres multibyte entre fragmentos. Al destruir la petición por exceso de tamaño puede cerrarse la conexión sin respuesta HTTP; si se exige devolver 413, debe diseñarse el manejo del flujo y del cierre de conexión expresamente. No confundas este ejemplo didáctico con una política completa de protección de producción.
 
 ## 4. Diseño REST: métodos y códigos de estado HTTP
 
@@ -82,7 +90,7 @@ function leerBodyJson(req, maxBytes = 1e6) {
 
 ## 5. CORS (*Cross-Origin Resource Sharing*) y `OPTIONS`
 
-Si tu frontend corre en otro puerto o dominio (ej. Live Server `:5500` llamando a Node `:3000`), el navegador envía primero una petición *preflight* `OPTIONS` y exige cabeceras `Access-Control-Allow-*`:
+Si tu frontend corre en otro origen (ej. Live Server `:5500` llamando a Node `:3000`), el navegador aplica CORS. Para peticiones que requieren comprobación previa (por ejemplo, POST con Content-Type application/json), envía un preflight OPTIONS. Una petición simple no siempre requiere preflight. Las respuestas reales también necesitan las cabeceras CORS pertinentes:
 
 ```js
 const CORS = {
