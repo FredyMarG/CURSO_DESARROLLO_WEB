@@ -7,7 +7,7 @@
 
 ## 1. Valores primitivos vs Referencias
 
-En JavaScript, los primitivos (`number`, `string`, `boolean`, `null`, `undefined`, `symbol`, `bigint`) se copian por **valor**, mientras que los **objetos y arreglos** se asignan por **referencia**:
+En JavaScript, los primitivos (`number`, `string`, `boolean`, `null`, `undefined`, `symbol`, `bigint`) se copian por **valor**, mientras que los **objetos y arreglos** se asignan copiando el **valor de referencia** al mismo objeto:
 
 ```javascript
 const original = { nombre: 'Teclado', precio: 50 };
@@ -33,13 +33,32 @@ console.log(nombre, stock, primero, resto); // 'Teclado', 0, 10, [30, 40]
 ## 3. Errores frecuentes y buenas prácticas
 
 - **Confundir `const` con inmutabilidad:** `const obj = {}` impide reasignar la variable `obj`, pero permite mutar sus propiedades internas (`obj.precio = 80`).
-- **Olvidar que `{ ...obj }` es copia superficial:** si una propiedad contiene otro objeto o arreglo anidado, ambos siguen compartiendo esa referencia interna (`structuredClone(obj)` realiza copia profunda).
+- **Olvidar que `{ ...obj }` es copia superficial:** si una propiedad contiene otro objeto o arreglo anidado, ambos siguen compartiendo esa referencia interna (`structuredClone(obj)` realiza una copia profunda de valores compatibles; no admite funciones, entre otros valores).
 - **Buena práctica:** usa valores por defecto en desestructuración (`{ stock = 0 }`) para evitar `undefined` cuando falten claves opcionales.
 
 ## 4. Práctica y comprobación
 
 1. Crea `const producto = { id: 1, nombre: 'Monitor', detalle: { hz: 144 } }`.
 2. Clona con `structuredClone(producto)`, cambia `copia.detalle.hz = 60` y comprueba que `producto.detalle.hz` conserva `144`.
+
+## 5. Reto progresivo con solución
+
+Predice las salidas antes de ejecutar. Compara una copia superficial con una actualización de la propiedad anidada.
+
+```javascript
+const pedido = { detalle: { cantidad: 2 }, precio: 50 };
+const superficial = { ...pedido }; // Comparte el objeto detalle.
+superficial.detalle.cantidad = 3;
+console.log(pedido.detalle.cantidad); // 3
+
+const independiente = { ...pedido, detalle: { ...pedido.detalle, cantidad: 4 } };
+console.log(pedido.detalle.cantidad, independiente.detalle.cantidad); // 3, 4
+
+const { precio, descuento = 0, ...otros } = pedido;
+console.log(precio, descuento, otros.detalle.cantidad); // 50, 0, 3
+```
+
+**Comprobación:** explica por qué el primer cambio afecta a pedido y el segundo no. Cambia descuento a null en el objeto original: el valor por defecto solo se aplica si la propiedad es undefined, no si es null.
 
 ## Referencias oficiales
 

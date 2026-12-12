@@ -7,7 +7,7 @@
 
 ## 1. Problema que resuelven los Módulos ES
 
-Sin módulos, los scripts tradicionales comparten el ámbito global `window`, generando colisiones de nombres y acoplamiento. Con `<script type="module" src="app.js"></script>`, cada archivo mantiene su propio ámbito aislado, se ejecuta en modo estricto por defecto y declara explícitamente sus dependencias:
+Sin módulos, los scripts clásicos pueden compartir el ámbito global (no todas las declaraciones globales son propiedades de `window`), generando colisiones de nombres y acoplamiento. Con `<script type="module" src="app.js"></script>`, cada módulo mantiene su propio ámbito, se ejecuta en modo estricto por defecto y declara explícitamente sus dependencias:
 
 ```javascript
 // math-utils.js — módulo puro sin dependencias del DOM.
@@ -23,7 +23,7 @@ export function calcularSubtotal(items) {
 ## 2. Separación de responsabilidades e inmutabilidad
 
 - **Modelo / Lógica pura:** recibe datos, valida y retorna nuevos arreglos u objetos (`...spread`, `.map()`, `.filter()`), sin tocar el DOM.
-- **Estado:** única fuente de verdad sincronizada con `localStorage` o `IndexedDB`.
+- **Estado:** única fuente de verdad en memoria; la persistencia es opcional y se estudiará con localStorage o IndexedDB.
 - **UI:** lee el estado, construye nodos seguros con `textContent` y delega eventos.
 
 ```javascript
@@ -45,6 +45,41 @@ export function agregarTarea(lista, nuevaTarea) {
 
 1. Crea `estado.js` exportando `agregarTarea` y `completarTarea(lista, id)` de forma inmutable.
 2. Verifica en consola que `listaOriginal.length` no cambia tras llamar a `agregarTarea`.
+
+## 5. Laboratorio breve: importar y exportar de verdad
+
+Crea estos tres archivos en la misma carpeta y abre index.html mediante el servidor local de la academia (HTTP).
+
+**estado.js**
+```javascript
+export function completarTarea(lista, id) {
+  // Crea un arreglo nuevo y copia solo el registro modificado.
+  return lista.map(tarea => tarea.id === id ? { ...tarea, hecha: true } : tarea);
+}
+```
+
+**app.js**
+```javascript
+import { completarTarea } from './estado.js';
+
+const original = [{ id: 1, hecha: false }];
+const resultado = completarTarea(original, 1);
+console.log(original[0].hecha, resultado[0].hecha); // false, true
+console.assert(original !== resultado, 'Debe crear otro arreglo');
+console.assert(original[0] !== resultado[0], 'Debe copiar la tarea modificada');
+```
+
+**index.html**
+```html
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Prueba de módulos</title></head>
+<body><h1>Abre la consola para comprobar el resultado</h1>
+<script type="module" src="./app.js"></script></body>
+</html>
+```
+
+**Diagnóstico:** cambia temporalmente la ruta de importación a './inexistente.js' y observa el error en Red/Consola. Restaura la ruta y comprueba las dos aserciones. Después prueba con un identificador que no exista: ningún registro debe cambiar. No se necesita una API externa.
 
 ## Referencias oficiales
 
