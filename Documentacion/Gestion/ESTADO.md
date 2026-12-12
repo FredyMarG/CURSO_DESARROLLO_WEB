@@ -1163,3 +1163,8 @@ Cambios revisados: 881b3d7 (prueba de visor autónomo; recorrido HTML aprobado e
 ## ACADEMIA-CONSOLIDACION-RESIDUAL-20261212
 
 Roles: IA técnica, ejecutora y auditora. Base 8e20aefbf16ec7d0e1db1e7a81abd18f1cf665e7. CSS: 690bc09 elimina la primera de dos secuencias consecutivas literalmente idénticas de siete reglas del modal de consentimiento (81 líneas, 2187 caracteres), conservando la última y sus comentarios y orden de cascada. JS: 0da2eb1 extrae constructor local de botones de nivel y tema, preservando etiquetas, tipo, clase, aria-pressed inicial y manejadores; las dos funciones render revisadas pertenecen a responsabilidades distintas y se conservan. Sin eliminación de contenido pedagógico ni cambios al estándar V1.0. Pendientes: confirmar CI y Pages del SHA final, examinar restantes candidatos de cascada/dependencias y realizar validación humana visual, teclado, zoom y lector de pantalla. No se certifica cierre ni pull seguro.
+
+
+## ACADEMIA-TEXTURIZADOR-CASCADA-20261212
+
+Rol: IA técnica y auditora. Base 77fef668f52d4b3271ca298b65b1151afd6e8bd5: CI 48955153689 y Pages 48955153735 aprobadas. Commit 387b3d3a907fd54f394dcd3ae1a470ee72270764: retirada de 121 líneas (4536 caracteres) de la primera de dos secuencias consecutivas literalmente iguales del texturizador, incluida la media query de 480 px; se conserva la segunda secuencia íntegra, comentarios, estados y orden de cascada. Verificación remota posterior: 1 aparición del encabezado del bloque. No se alteran rutas ni contenido educativo. CI y Pages del nuevo SHA y revisión visual/manual pendientes; no se declara cierre integral.
