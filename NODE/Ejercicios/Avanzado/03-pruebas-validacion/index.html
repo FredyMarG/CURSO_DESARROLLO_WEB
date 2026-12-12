@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>03. Pruebas de validación | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Ejercicios/Avanzado/03-pruebas-validacion/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 03 · AVANZADO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+        <h1>03. Pruebas de validación</h1>
+        <p class="academy-practice-description">Competencia: verificar contratos y errores con pruebas nativas. Prerrequisitos: módulos, validación y Testing.</p>
+        <a class="academy-pill-btn" href="../../../Avanzado/15.%20Testing/index.html">Módulo Testing</a>
+    </header>
+    <section class="academy-horizontal-grid" aria-label="Enunciado y práctica" data-practice-layout="workspace">
+        <article class="academy-card-panel">
+            <h2>Enunciado</h2>
+            <p>Un inventario admite cantidades enteras seguras no negativas. Escribe una función que conserve valores válidos y distinga errores de tipo y rango.</p>
+            <ol><li>Abre Git Bash y crea una carpeta temporal con <code>lab=$(mktemp -d)</code> y <code>cd "$lab"</code>.</li><li>Crea <code>solucion.cjs</code> y exporta la función.</li><li>Crea <code>solucion.test.cjs</code> con casos normales, límite e inválidos.</li><li>Ejecuta <code>node --test solucion.test.cjs</code>.</li><li>En tu copia, desactiva temporalmente la regla de negativos, comprueba el fallo y restaura la regla.</li></ol>
+            <h3>Criterios de aceptación</h3><ul><li>12 y 0 se conservan.</li><li>-1 genera RangeError.</li><li>Texto, decimales y números no seguros generan TypeError.</li><li>Las pruebas detectan una regresión sin dependencias externas.</li></ul>
+            <p><strong>Resultado esperado:</strong> cuatro pruebas aprobadas con la solución correcta.</p>
+        </article>
+        <article class="academy-card-panel">
+            <h2>Práctica interactiva</h2>
+            <p>Predice cada resultado. Esta demostración usa JavaScript en el navegador; ejecuta las pruebas nativas en Git Bash.</p>
+            <label for="entrada">Caso de prueba</label><select id="entrada"><option value="normal">12</option><option value="cero">0</option><option value="negativo">-1</option><option value="texto">"12"</option><option value="decimal">1.5</option><option value="maximo">Máximo entero seguro</option><option value="inseguro">Entero no seguro</option></select>
+            <button type="button" id="comprobar">Comprobar contrato</button>
+            <pre class="academy-practice-output" id="resultado" role="status" aria-live="polite">Elige un caso y predice el resultado.</pre>
+        </article>
+    </section>
+    <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
+        <h2>Ayudas progresivas</h2><div class="academy-hints-list">
+            <details><summary>Pista 1 · Concepto</summary><p>Valida primero la representación numérica y después la regla del dominio.</p></details>
+            <details><summary>Pista 2 · Herramientas</summary><p>Usa Number.isSafeInteger, node:test, assert.equal y assert.throws.</p></details>
+            <details><summary>Pista 3 · Procedimiento</summary><p>Exporta la función, importa el módulo en el archivo de pruebas, prepara cada entrada, ejecuta y compara el valor o el tipo de excepción. Comprueba primero que las pruebas fallen con una implementación incorrecta.</p></details>
+            <details><summary>Pista 4 · Solución comentada</summary><h3>solucion.cjs</h3><pre class="code-block"><code>'use strict'; // Evita asignaciones globales accidentales.
+// Propósito: validar cantidades de inventario; no requiere dependencias.
+function validarCantidad(cantidad) {
+    // Los enteros seguros excluyen texto, decimales, NaN e Infinity.
+    if (!Number.isSafeInteger(cantidad)) throw new TypeError('Se requiere un entero seguro');
+    // Cero representa inventario agotado; los negativos son inválidos.
+    if (cantidad &lt; 0) throw new RangeError('Cantidad negativa');
+    return cantidad; // Conserva el valor validado.
+}
+module.exports = { validarCantidad }; // Permite importar la función desde las pruebas.
+</code></pre><h3>solucion.test.cjs</h3><pre class="code-block"><code>'use strict'; // Comprueba el contrato sin coerción.
+// Propósito: verificar cantidades normales, límites y errores.
+const test = require('node:test'); // Registra pruebas nativas.
+const assert = require('node:assert/strict'); // Proporciona aserciones estrictas.
+const { validarCantidad } = require('./solucion.cjs'); // Importa la función.
+test('cantidad normal', () =&gt; {
+    assert.equal(validarCantidad(12), 12); // Conserva la cantidad.
+});
+test('límites válidos', () =&gt; {
+    assert.equal(validarCantidad(0), 0); // Acepta inventario agotado.
+    assert.equal(validarCantidad(Number.MAX_SAFE_INTEGER), Number.MAX_SAFE_INTEGER); // Límite seguro.
+});
+test('cantidad negativa', () =&gt; {
+    assert.throws(() =&gt; validarCantidad(-1), RangeError); // Distingue el error de rango.
+});
+test('representaciones inválidas', () =&gt; {
+    for (const valor of ['12', 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) { // Casos de tipo y precisión.
+        assert.throws(() =&gt; validarCantidad(valor), TypeError); // No convierte ni redondea.
+    }
+});
+</code></pre><p>Alternativa: usa Number.isInteger y comprueba además el intervalo de enteros seguros. No conviertas texto a número, porque cambiarías el contrato.</p><p><a href="solucion.cjs" download>Solución ejecutable</a> · <a href="solucion.test.cjs" download>Pruebas nativas</a>. Descarga ambos archivos juntos y ejecuta <code>node --test solucion.test.cjs</code>.</p></details>
+        </div>
+    </section>
+    <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Guía de ejercicios</a><a class="academy-pill-btn" href="../../../Evaluaciones/avanzado.html">Evaluación de Avanzado</a></nav>
+</main>
+<script>
+    // Selecciona los casos sin convertir las entradas textuales.
+    const casos = { normal: 12, cero: 0, negativo: -1, texto: '12', decimal: 1.5, maximo: Number.MAX_SAFE_INTEGER, inseguro: Number.MAX_SAFE_INTEGER + 1 };
+    const entrada = document.getElementById('entrada'); // Control de selección.
+    const resultado = document.getElementById('resultado'); // Región accesible de resultados.
+    document.getElementById('comprobar').addEventListener('click', () => {
+        const cantidad = casos[entrada.value]; // Obtiene el valor real.
+        try {
+            if (!Number.isSafeInteger(cantidad)) throw new TypeError('Se requiere un entero seguro'); // Aplica el contrato.
+            if (cantidad < 0) throw new RangeError('Cantidad negativa'); // Aplica la regla del dominio.
+            resultado.textContent = 'Aceptada: ' + cantidad; // Presenta el éxito como texto.
+        } catch (error) {
+            resultado.textContent = error.name + ': ' + error.message; // Presenta la excepción sin insertar HTML.
+        }
+    });
+</script>
+</body>
+</html>
