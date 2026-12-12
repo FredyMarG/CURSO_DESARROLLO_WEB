@@ -420,14 +420,27 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await checkWidths('HTML Evaluación ' + level);
     }
 
-    // 6. Comprueba que las cuatro fichas enlacen soluciones con navegación propia.
+    // 6. Comprueba que las nueve fichas enlacen soluciones con navegación propia.
     const solutionRoot = 'HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/';
     await go('HTML/Proyectos/index.html');
     check('HTML: Portal del curso en exhibición usa su marca tecnológica', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => link.textContent.trim() === 'Portal del curso' && link.querySelector('img.course-tech-mark')?.src.endsWith('/assets/icons/html5.svg')));
     check('HTML: exhibición inicia proyectos y continúa al módulo 01 de CSS', Boolean(page().querySelector('[data-exhibition-continuation]')) && [...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Comenzar proyectos')) && [...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Siguiente curso:') && decodeURIComponent(new URL(a.href).pathname).endsWith('/CSS/Fundamentos/01. Inicio/index.html')));
     const projects = [...page().querySelectorAll('.course-module-grid li > a')]
         .map((link) => new URL(link.href).pathname.slice('/curso/'.length));
-    check('HTML: el centro enlaza los cuatro proyectos', projects.length === 4);
+    // Orden curricular explícito: los identificadores históricos de carpeta no son números de estudio.
+    const expectedProjects = [
+        'Fundamentos/01-sitio-informativo-personal',
+        'Fundamentos/05-restaurante',
+        'Intermedio/06-portafolio-fotografico',
+        'Intermedio/07-portal-noticias',
+        'Intermedio/02-portal-academico-multimedia-y-formularios',
+        'Intermedio/08-portal-eventos',
+        'Avanzado/03-portal-documental-accesible-y-seo',
+        'Avanzado/09-biblioteca-digital',
+        'Avanzado/04-proyecto-integrador-final-html'
+    ].map(route => 'HTML/Proyectos/' + route + '/index.html'); // Conserva rutas y orden aprobados.
+    check('HTML: el centro enlaza los nueve proyectos en orden curricular',
+        projects.length === expectedProjects.length && projects.every((route,index) => decodeURIComponent(route) === expectedProjects[index]));
     for (const route of projects) {
         await go(route);
         await checkWidths(page().title);
@@ -495,7 +508,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const solutionRoutes = [...page().querySelectorAll('nav a')].map((link) => link.getAttribute('href'));
     check('HTML: la solución del integrador enlaza sus cuatro páginas', new Set(solutionRoutes).size === 4);
 
-    // 7. Comprueba el orden en el portal para filtros HTML (evaluaciones al cierre de cada nivel y proyectos 01-04).
+    // 7. Comprueba el orden en el portal para filtros HTML (evaluaciones al cierre de cada nivel y proyectos 01-09).
     await go('index.html?filter=ejercicios');
     await waitFor('Portal ejercicios no cargó tarjetas HTML', () => page().querySelectorAll('#portalContent a.card').length > 0);
     const htmlExerciseCards = [...page().querySelectorAll('#portalContent a.card')]
@@ -512,16 +525,16 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const htmlProjectCards = [...page().querySelectorAll('#portalContent a.card')]
         .filter((a) => decodeURIComponent(a.getAttribute('href') || '').startsWith('HTML/Proyectos/'))
         .map((a) => decodeURIComponent(a.getAttribute('href') || ''));
-    // El exhibidor es un acceso independiente, obligatorio antes de los cuatro proyectos numerados.
+    // El exhibidor es un acceso independiente, obligatorio antes de los nueve proyectos numerados.
     check('Portal filtro proyectos: exhibidor HTML único y primero',
-        htmlProjectCards.length === 5 &&
+        htmlProjectCards.length === expectedProjects.length + 1 &&
         htmlProjectCards[0] === 'HTML/Proyectos/index.html' &&
         htmlProjectCards.filter(href => href === 'HTML/Proyectos/index.html').length === 1);
-    // Se mantiene la comprobación estricta de cantidad y orden de los cuatro proyectos reales.
+    // Se mantiene la comprobación estricta de cantidad y orden de los nueve proyectos reales.
     const numberedHtmlProjects = htmlProjectCards.filter(href => href !== 'HTML/Proyectos/index.html');
-    check('Portal filtro proyectos: proyectos HTML ordenados 01 a 04',
-        numberedHtmlProjects.length === 4 &&
-        numberedHtmlProjects.every((href, index) => new RegExp('^HTML/Proyectos/(Fundamentos|Intermedio|Avanzado)/0' + (index + 1) + '-').test(href)));
+    check('Portal filtro proyectos: proyectos HTML ordenados 01 a 09',
+        numberedHtmlProjects.length === expectedProjects.length &&
+        numberedHtmlProjects.every((href, index) => href === expectedProjects[index]));
 
     // El índice debe recuperar una evaluación guardada, no mostrar siempre el texto inicial.
     await go('HTML/Evaluaciones/index.html');
