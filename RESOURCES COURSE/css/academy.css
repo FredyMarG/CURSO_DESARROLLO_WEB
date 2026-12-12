@@ -13361,6 +13361,8 @@ html:root:root body :is(.glass-card, .jr-card, .academy-card-panel, .git-practic
     display: list-item; /* Conserva el marcador nativo de apertura y cierre en todos los navegadores. */
     list-style-position: inside; /* Mantiene el triángulo ▸ dentro de la caja de contenido para evitar recortes en el borde izquierdo. */
     padding-inline-start: 0.25rem; /* Añade respiro izquierdo adicional para que la flecha ▸ se vea completa. */
+    padding-block: 0.375rem; /* Amplía la zona de activación sin alterar el marcador nativo. */
+    overflow-wrap: anywhere; /* Admite títulos largos sin desbordar la tarjeta. */
     line-height: 1.5; /* Evita recortes verticales del marcador o de letras con ascendentes/descendentes. */
     font-weight: 600; /* Destaca el título interactivo del bloque desplegable. */
     cursor: pointer; /* Indica visualmente que el encabezado es clicable. */
@@ -31680,9 +31682,6 @@ html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui
     gap: clamp(12px, 1.5vw, 24px); /* Adapta la separación entre paneles al espacio de pantalla. */
     align-items: start; /* Conserva la altura natural de cada panel. */
 }
-html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-practice > .academy-horizontal-grid[data-practice-layout] > * {
-    min-width: 0; /* Permite reducir las columnas sin que su contenido fuerce el ancho. */
-}
 @media (max-width: 1049px) {
     html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-practice > .academy-horizontal-grid[data-practice-layout] {
         grid-template-columns: minmax(0, 1fr); /* Prioriza el ancho completo en pantallas estrechas y con zoom. */
@@ -31706,7 +31705,8 @@ html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui
 }
 @media (prefers-reduced-motion: no-preference) {
     html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"] .academy-practice :is(#main-sol, #solucion, .solucion, .sol):not([hidden]),
-    html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-hints-panel details[open] > :not(summary) {
+    html:root:root body :is(.academy-hints-panel,.academy-hints-list,.hc-hints-list) details[open] > :not(summary),
+    html:root:root body details.lab-solution[open] > :not(summary) {
         animation: academy-practice-reveal .42s cubic-bezier(.16, 1, .3, 1) both; /* Se activa al entrar en el flujo visible. */
     }
 }
