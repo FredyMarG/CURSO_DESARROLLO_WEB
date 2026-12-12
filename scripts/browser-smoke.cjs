@@ -270,6 +270,48 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
   }
 
   try {
+    // Prueba transversal del explorador curricular; no altera el almacenamiento de progreso.
+    if (!compareCss && !visitJs) {
+      const previousWidth = frame.style.width; // Conserva el ancho inicial para las pruebas posteriores.
+      for (const [route,counts] of [
+        ['GIT y GITHUB/index.html',[4,5,4]], ['HTML/index.html',[5,5,5]],
+        ['CSS/index.html',[7,7,10]], ['JAVASCRIPT/index.html',[18,22,17]],
+        ['NODE/index.html',[8,6,3]]
+      ]) {
+        frame.style.width = '1366px'; // Comprueba los controles en escritorio.
+        await go(route);
+        await waitFor('Explorador curricular de ' + route, () => Boolean(page().querySelector('.academy-module-explorer')));
+        const doc = page(); // Mantiene el documento actual de la portada.
+        const explorer = doc.querySelector('.academy-module-explorer'); // Localiza herramientas compartidas.
+        const search = explorer.querySelector('input'); // Campo de búsqueda.
+        const filter = explorer.querySelector('select'); // Nivel curricular.
+        const cards = [...doc.querySelectorAll('.course-module-grid > li')].filter(card => card.querySelector('[data-course-progress]')); // Solo módulos.
+        const visible = () => cards.filter(card => !card.hidden && browser().getComputedStyle(card).display !== 'none' && !card.parentElement.hidden); // Descarta resultados ocultos.
+        check('Inventario y acceso de inicio: ' + route, cards.length === counts.reduce((a,b) => a+b,0) &&
+          doc.querySelector('.academy-course-start')?.href === cards[0].querySelector('a').href);
+        for (const [index,value] of ['fundamentos','intermedio','avanzado'].entries()) {
+          filter.value = value; // Simula selección del nivel.
+          filter.dispatchEvent(new (browser().Event)('change',{bubbles:true})); // Ejecuta el filtro real.
+          check('Filtro ' + value + ': ' + route, visible().length === counts[index] && visible().every(card => card.querySelector('[data-level]').dataset.level === value));
+        }
+        explorer.querySelector('button').click(); // Restaura ambas dimensiones.
+        check('Restauración de módulos: ' + route, visible().length === cards.length && doc.activeElement === search);
+        const title = cards[0].querySelector('.academy-card-title').textContent.replace(/^\s*\d+\.\s*/,''); // Toma el nombre real del primer módulo.
+        search.value = title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(); // Prueba insensibilidad a tildes y mayúsculas.
+        search.dispatchEvent(new (browser().Event)('input',{bubbles:true})); // Ejecuta la búsqueda.
+        check('Búsqueda por título: ' + route, visible().includes(cards[0]));
+        search.value = 'zzzzsincoincidenciazzzz'; // Caso vacío deliberado.
+        search.dispatchEvent(new (browser().Event)('input',{bubbles:true}));
+        check('Estado vacío: ' + route, visible().length === 0 && explorer.querySelector('[role="status"]').textContent.includes('No hay módulos'));
+        explorer.querySelector('button').click(); // Restablece antes de comprobar tamaños.
+        for (const width of [320,768,1366]) {
+          frame.style.width = width + 'px'; // Cambia el viewport del iframe.
+          await pending(50); // Permite que el layout se actualice.
+          check('Portada sin desbordamiento: ' + route + ' ' + width + ' px', doc.documentElement.scrollWidth <= width + 1);
+        }
+      }
+      frame.style.width = previousWidth; // Devuelve el entorno al estado anterior.
+    }
     if (visitJs) {
       await visitJs({ go, page, browser, frame, check, waitFor });
     } else {
