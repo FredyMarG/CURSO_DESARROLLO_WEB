@@ -6623,5 +6623,24 @@
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "node-ex-03",
+    "title": "03. Pruebas de validación",
+    "level": "Node.js",
+    "type": "ejercicio",
+    "path": "NODE/Ejercicios/Avanzado/03-pruebas-validacion/index.html",
+    "topics": [
+      "node",
+      "testing",
+      "validación"
+    ],
+    "prerequisites": [
+      "node-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]
