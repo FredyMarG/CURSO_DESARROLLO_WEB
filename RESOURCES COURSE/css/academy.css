@@ -32930,3 +32930,85 @@ html:root:root[data-academy-view="portal"] body .academy-overview-area-grid {
     grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); /* Crea tantas columnas como permita el ancho sin desbordar pantallas estrechas. */
     gap:16px; /* Separa tarjetas en ambos ejes. */
 }
+
+/* Guía curricular: exploración de módulos por competencia y nivel. */
+html:root:root[data-academy-view="course-index"] body .academy-portal-main {
+    width:min(calc(100% - 2rem),1480px); /* Aprovecha el escritorio amplio sin eliminar márgenes laterales. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-hero .academy-course-actions {
+    display:flex; /* Agrupa inicio y reanudación en una misma fila. */
+    flex-wrap:wrap; /* Permite que los controles pasen a la siguiente línea con zoom. */
+    align-items:center; /* Alinea los botones de diferente altura. */
+    gap:12px; /* Separa destinos sin depender de márgenes individuales. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-course-start {
+    min-block-size:44px; /* Ofrece un objetivo de interacción cómodo. */
+    border-color:var(--academy-accent); /* Identifica la acción principal con el color del curso. */
+    background:color-mix(in srgb,var(--academy-accent) 18%,#111827); /* Destaca el inicio sin sacrificar contraste. */
+    color:#fff; /* Mantiene legible el texto en todas las tecnologías. */
+    font-weight:700; /* Diferencia la acción principal de los accesos auxiliares. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-module-explorer {
+    display:grid; /* Distribuye búsqueda, filtro y recuento en un área propia. */
+    grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto; /* Da más espacio a la búsqueda y mantiene el botón compacto. */
+    gap:12px; /* Separa campos y filas de resultados. */
+    align-items:end; /* Alinea los controles por su borde inferior. */
+    padding:16px; /* Reserva espacio para etiquetas y foco. */
+    border:1px solid var(--academy-edge); /* Delimita las herramientas respecto a los módulos. */
+    border-radius:12px; /* Usa la geometría compartida de las tarjetas. */
+    background:#101722; /* Separa las herramientas del contenido de estudio. */
+    margin-block:16px 24px; /* Mantiene ritmo visual antes de los niveles. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-module-explorer label {
+    display:grid; /* Sitúa el texto sobre su control asociado. */
+    gap:6px; /* Mantiene legible la relación entre etiqueta y campo. */
+    min-width:0; /* Permite que el campo se reduzca dentro de la cuadrícula. */
+    color:#e2e8f0; /* Conserva contraste sobre el panel oscuro. */
+    font-weight:600; /* Distingue etiquetas de valores introducidos. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-module-explorer :is(input,select,button) {
+    box-sizing:border-box; /* Incluye borde y relleno en el tamaño reservado. */
+    min-block-size:44px; /* Evita controles demasiado pequeños al usar teclado o puntero. */
+    min-width:0; /* Evita que el contenido imponga un ancho mayor al disponible. */
+    max-width:100%; /* Contiene controles largos en su columna. */
+    font:inherit; /* Reutiliza la tipografía y escala de lectura del curso. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-module-explorer :is(input,select) {
+    width:100%; /* Aprovecha el ancho de la columna asignada. */
+    padding:10px 12px; /* Separa el valor del borde del campo. */
+    border:1px solid #64748b; /* Hace visible el límite del control. */
+    border-radius:8px; /* Mantiene la geometría de los formularios. */
+    background:#182233; /* Proporciona fondo oscuro uniforme al campo. */
+    color:#f1f5f9; /* Mantiene el valor legible. */
+    color-scheme:dark; /* Solicita controles nativos coherentes con el fondo. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-module-explorer :is(input,select,button):focus-visible {
+    outline:2px solid var(--academy-accent); /* Marca el foco de teclado con el color tecnológico. */
+    outline-offset:3px; /* Separa el indicador del borde del control. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-module-explorer [role="status"] {
+    grid-column:1 / -1; /* Sitúa el recuento debajo de todos los controles. */
+    margin:0; /* Evita márgenes adicionales del párrafo. */
+    color:#cbd5e1; /* Mantiene contraste del estado secundario. */
+}
+html:root:root[data-academy-view="course-index"] body .course-module-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); /* Distribuye tarjetas amplias sin imponer un mínimo superior al viewport. */
+    gap:14px; /* Compacta la lista extensa sin unir tarjetas. */
+}
+html:root:root[data-academy-view="course-index"] body .git-level-heading {
+    padding-block:14px 10px; /* Distingue el comienzo del nivel con aire vertical. */
+    border-block-end:1px solid var(--academy-edge); /* Separa encabezado y tarjetas sin añadir un panel pesado. */
+}
+html:root:root[data-academy-view="course-index"] body .course-module-grid > li > a {
+    border-inline-start:3px solid var(--academy-accent); /* Identifica cada módulo con el color de su curso. */
+    min-width:0; /* Permite el reflujo del contenido largo. */
+    overflow-wrap:anywhere; /* Evita recortes de términos técnicos extensos. */
+}
+html:root:root[data-academy-view="course-index"] body :is(.course-module-grid,.course-module-grid > li,.git-level-heading)[hidden] {
+    display:none !important; /* Retira de la vista y del teclado los resultados filtrados. */
+}
+@media (max-width:680px) {
+    html:root:root[data-academy-view="course-index"] body .academy-module-explorer {
+        grid-template-columns:minmax(0,1fr); /* Apila los campos al reducirse el ancho disponible. */
+    }
+}
