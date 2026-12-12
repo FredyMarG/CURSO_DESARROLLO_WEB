@@ -33012,3 +33012,74 @@ html:root:root[data-academy-view="course-index"] body :is(.course-module-grid,.c
         grid-template-columns:minmax(0,1fr); /* Apila los campos al reducirse el ancho disponible. */
     }
 }
+
+/* Espacio de estudio: refinamiento de lectura y controles accesibles. */
+html:root:root body.jr-unified .jr-app-shell {
+    max-width: min(1480px, 100%); /* Aprovecha el escritorio sin exceder el ancho interior. */
+}
+html:root:root body.jr-unified .jr-top-nav .jr-nav-badge {
+    flex: 1 1 220px; /* Permite compartir fila con acciones cuando hay espacio. */
+    overflow-wrap: anywhere; /* Mantiene visibles nombres de módulos largos. */
+}
+html:root:root body.jr-unified .jr-top-nav .jr-nav-link {
+    min-height: 44px; /* Reserva una superficie de interacción cómoda. */
+    white-space: normal; /* Permite envolver el nombre del destino. */
+}
+html:root:root body.jr-unified .jr-doc-slides .jr-slides-bar {
+    flex-wrap: wrap; /* Deja que los controles pasen de fila sin comprimir la teoría. */
+    gap: 12px; /* Separa título, posición y acciones. */
+}
+html:root:root body.jr-unified .jr-slides-btns {
+    flex-wrap: wrap; /* Conserva todos los botones al aumentar el zoom. */
+    gap: 8px; /* Evita controles contiguos difíciles de seleccionar. */
+    min-width: 0; /* Permite el reflujo en un espacio estrecho. */
+}
+html:root:root body.jr-unified :is(.jr-slide-btn,.jr-md-toc button) {
+    min-block-size: 44px; /* Mantiene accesibles los controles del lector. */
+    white-space: normal; /* Admite el texto completo del índice. */
+    overflow-wrap: anywhere; /* Impide que términos largos desborden el panel. */
+}
+html:root:root body.jr-unified .jr-slide-index button[aria-current="step"] {
+    border-color: var(--academy-accent); /* Identifica la posición de lectura actual. */
+    background: color-mix(in srgb,var(--academy-accent) 18%,#182233); /* Distingue la lámina activa sin cambiar su contenido. */
+}
+html:root:root body.jr-unified .jr-doc-slide {
+    min-width: 0; /* Permite que la lámina se adapte al ancho de su contenedor. */
+}
+html:root:root body.jr-unified :is(.jr-md-body,.jr-doc-slide) pre,
+html:root:root[data-academy-view~="documentation"] body .md-body pre {
+    max-inline-size: 100%; /* Contiene ejemplos extensos dentro del panel. */
+    overflow-x: auto; /* Permite recorrer código sin truncarlo. */
+    line-height: 1.6; /* Separa las líneas para facilitar la lectura. */
+}
+html:root:root body.jr-unified .jr-md-body :is(h2,h3),
+html:root:root[data-academy-view~="documentation"] body .md-body :is(h2,h3) {
+    scroll-margin-block-start: 96px; /* Separa el destino de las cabeceras del lector. */
+    overflow-wrap: anywhere; /* Conserva títulos extensos con zoom. */
+}
+html:root:root body.jr-unified textarea#labEditor {
+    min-block-size: clamp(220px,34vh,380px); /* Ofrece altura útil para editar programas. */
+    line-height: 1.6; /* Distingue cada línea del código. */
+    tab-size: 4; /* Mantiene una sangría coherente en el editor. */
+    resize: vertical; /* Permite ampliar el espacio sin romper la distribución. */
+}
+html:root:root body :is(.academy-hints-list,.hc-hints-list) details > summary {
+    min-block-size: 44px; /* Facilita activar las ayudas progresivas. */
+    box-sizing: border-box; /* Incluye el relleno dentro de la altura mínima. */
+    overflow-wrap: anywhere; /* Conserva el texto íntegro de la pista. */
+}
+html:root:root body :is(.academy-hints-list,.hc-hints-list) details[open] {
+    border-inline-start: 3px solid var(--academy-accent); /* Señala la ayuda abierta con el tema del curso. */
+}
+html:root:root body :is(.jr-top-nav,.academy-module-dock,.academy-practice-menu,.academy-hints-list,.hc-hints-list) :is(a,button,summary):focus-visible {
+    outline: 2px solid var(--academy-light,#93c5fd); /* Proporciona una señal visible independiente del fondo. */
+    outline-offset: 3px; /* Separa la señal del límite del control. */
+}
+@media (max-width: 680px) {
+    html:root:root body.jr-unified .jr-top-nav .jr-nav-badge {
+        flex-basis: 100%; /* Reserva una fila completa para la identificación en móvil. */
+    }
+    html:root:root body.jr-unified .jr-slides-btns {
+        width: 100%; /* Aprovecha el ancho de la barra en pantallas estrechas. */
+    }
+}
