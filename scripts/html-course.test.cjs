@@ -49,7 +49,7 @@ test('HTML: estructura completa de 15 módulos, 15 guías, 15 ejercicios, 15 lab
         // Una ficha de proyecto está directamente bajo el nivel y el directorio del proyecto.
         .filter((f) => f.endsWith('index.html') && f.split(path.sep).length === 3);
     assert.equal(projects.length, 9, 'Deben existir los nueve proyectos del inventario vigente');
-    const registeredProjects = htmlResources.filter(r => r.exhibition).map(r => r.href.replace(/^HTML\/Proyectos\//, '')).sort(); // Contrasta fichas físicas con catálogo.
+    const registeredProjects = htmlResources.filter(r => r.exhibition && /^HTML\/Proyectos\/[^/]+\/[^/]+\/index\.html$/.test(r.href)).map(r => r.href.replace(/^HTML\/Proyectos\//, '')).sort(); // Contrasta fichas físicas con catálogo.
     assert.deepEqual(projects.map(p => p.split(path.sep).join('/')).sort(), Array.from(registeredProjects));
 
     for (const proj of projects) {

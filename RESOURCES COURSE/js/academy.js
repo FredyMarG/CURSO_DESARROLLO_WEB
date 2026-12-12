@@ -398,6 +398,31 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     }));
     menu.setAttribute('aria-label', 'Recursos del curso'); // Nombre accesible uniforme.
     menu.dataset.academyIndexNav = 'true'; // Marca verificable por las pruebas de navegador.
+    if (view === 'course-index') { // Enriquece las cinco portadas sin sustituir contenido.
+        const main = menu.closest('main'); // Localiza el contenedor de la portada.
+        const hero = main?.querySelector(':scope > header .academy-hero'); // Conserva título y descripción existentes.
+        const sections = [...(main?.querySelectorAll(':scope > section') || [])]; // Recorre únicamente secciones originales.
+        if (hero) { // Añade una identidad visual sin alterar el texto.
+            const brand = document.createElement('img'); // Crea la marca tecnológica decorativa.
+            const marks = {git:'git.svg',html:'html5.svg',css:'css3.svg',js:'js.svg',node:'node.svg'}; // Reutiliza los logotipos oficiales locales.
+            brand.src = new URL('RESOURCES%20COURSE/assets/icons/' + marks[technology], root).href; // Funciona también sin conexión.
+            brand.alt = ''; // El encabezado existente identifica el curso.
+            brand.width = brand.height = 96; // Reserva espacio antes de cargar.
+            brand.className = 'academy-course-hero-mark'; // Aplica la geometría compartida.
+            hero.appendChild(brand); // Conserva intactos los nodos de información.
+        }
+        const contents = document.createElement('nav'); // Crea accesos internos a las secciones reales.
+        contents.className = 'academy-course-contents'; // Reutiliza una estructura compacta adaptable.
+        contents.setAttribute('aria-label','Secciones de la guía del curso'); // Diferencia accesos internos de recursos.
+        for (const [index,section] of sections.entries()) { // Respeta el orden original de lectura.
+            const heading = section.querySelector('h2'); // Obtiene el nombre existente de la sección.
+            if (!heading) continue; // No inventa secciones sin encabezado.
+            if (!heading.id) heading.id = 'academy-course-section-' + (index + 1); // Conserva los identificadores históricos.
+            const link = createAcademyNavigationLink('#' + heading.id, heading.textContent.trim(), 'academy-pill-btn'); // Enlaza el encabezado real.
+            contents.appendChild(link); // Añade acceso directo sin ocultar la sección.
+        }
+        if (contents.childElementCount) main.querySelector(':scope > header').after(contents); // Coloca la orientación antes de la guía.
+    }
     if (view === 'assessment-compact' || view === 'course-index') { // Completa las portadas que carecen de selector cruzado.
         const switcher = document.createElement('nav'); // Crea una región independiente de los recursos internos.
         switcher.className = 'academy-course-switcher'; // Reutiliza el componente existente.

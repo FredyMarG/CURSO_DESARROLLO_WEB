@@ -2770,3 +2770,8 @@ Rol: IA ejecutora y UX. Base 6f32d46ce6b8b3ba0e65a00cc5313876dcf7f435. Se amplí
 ## ACADEMIA-REDISENO-GLOBAL-20261212 — Portal y ruta visual
 
 Base 923bc0215a7dd1c021be2acf8663891fe0bbe8e9. Se incorpora acceso directo a portadas a partir del catálogo existente y ruta visual de cinco etapas. Se conservan menú lateral, búsqueda, filtros, progreso y catálogo completo. No se alteran archivos curriculares ni ayudas. Pendiente ejecución CI, Pages y revisión visual del nuevo SHA; continúan pendientes los fallos previos de HTML y navegación Git.
+
+
+## ACADEMIA-REDISENO-GLOBAL-20261212 — Portadas de los cinco cursos
+
+Base f623e221fbb1bbc5a75917460a8c5e09787a94f8. Se añade marca tecnológica decorativa y navegación interna basada en encabezados originales, sin retirar secciones, alterar rutas, progreso ni materiales. Se corrigen aserciones de inventario HTML (excluye el índice de exhibición, mantiene nueve fichas) y navegación superior Git (distingue selector tecnológico de enlaces del módulo). Pendiente CI, Pages y validación visual. No se declara cierre.

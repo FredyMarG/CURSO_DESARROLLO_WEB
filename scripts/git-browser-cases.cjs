@@ -329,7 +329,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const moduleNav = get('nav[aria-label="Navegación entre módulos"]'); // Comprueba las transiciones declaradas en el registro.
         const topModuleNav = get('nav[aria-label="Navegación superior del módulo"]');
         const moduleLinks = [...moduleNav.querySelectorAll('a')];
-        const topModuleLinks = [...topModuleNav.querySelectorAll('a')];
+        const topModuleLinks = [...topModuleNav.querySelectorAll('.jr-nav-right a')]; // Separa la navegación del módulo del selector tecnológico.
         const expectedLabels = [
             ...(index > 0 ? ['Anterior'] : []),
             'Portal principal',

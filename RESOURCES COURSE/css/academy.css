@@ -32921,3 +32921,45 @@ html:root:root[data-academy-view="portal"] body .academy-portal-roadmap li span 
     font-size:.85rem; /* Identifica los recursos de la etapa. */
     color:#cbd5e1; /* Conserva el tono secundario. */
 }
+
+/* Portadas de cursos: identidad visual y navegación interna sin duplicar contenido. */
+html:root:root[data-academy-view="course-index"] body .academy-hero {
+    position:relative; /* Reserva una referencia para la marca tecnológica. */
+    display:grid; /* Organiza texto y marca en columnas adaptables. */
+    grid-template-columns:minmax(0,1fr) auto; /* Prioriza el espacio del título y la descripción. */
+    column-gap:clamp(16px,4vw,48px); /* Separa la marca del contenido. */
+    align-items:center; /* Centra ambos elementos de la portada. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-hero > :not(.academy-course-hero-mark) {
+    grid-column:1; /* Conserva el orden original de los textos. */
+    min-width:0; /* Permite reflujo al ampliar el texto. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-course-hero-mark {
+    grid-column:2; /* Sitúa la identidad a la derecha. */
+    grid-row:1 / span 3; /* Alinea el logotipo con la presentación. */
+    width:clamp(64px,10vw,112px); /* Ajusta la marca al ancho disponible. */
+    height:auto; /* Conserva la proporción del recurso. */
+    filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--academy-accent) 30%,transparent)); /* Refuerza la identidad sin animar el texto. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-course-contents {
+    display:flex; /* Agrupa accesos internos en una barra ligera. */
+    flex-wrap:wrap; /* Permite reflujo en móviles. */
+    gap:8px; /* Separa los controles. */
+    padding:12px; /* Reserva espacio alrededor de los enlaces. */
+    border:1px solid var(--academy-edge); /* Delimita la navegación. */
+    border-radius:14px; /* Comparte la geometría académica. */
+    background:var(--academy-surface); /* Mantiene contraste sobre el fondo. */
+}
+html:root:root[data-academy-view="course-index"] body .academy-portal-main > section h2 {
+    scroll-margin-top:24px; /* Evita que el destino quede pegado al borde superior. */
+}
+@media (max-width:600px) {
+    html:root:root[data-academy-view="course-index"] body .academy-hero {
+        grid-template-columns:minmax(0,1fr); /* Prioriza la lectura en pantallas estrechas. */
+    }
+    html:root:root[data-academy-view="course-index"] body .academy-course-hero-mark {
+        grid-column:1; /* Integra la marca en la columna única. */
+        grid-row:auto; /* Evita superponer texto y marca. */
+        justify-self:start; /* Conserva la alineación de la portada. */
+    }
+}
