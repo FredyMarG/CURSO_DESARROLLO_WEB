@@ -76,7 +76,7 @@ function validate(catalogPath, root) {
     }
 
     // Inventario físico actual del repositorio para comprobar que cada ruta exista.
-    const files = links.inventory(resolvedRoot);
+    const files = links.inventory(resolvedRoot, { includeNode: true }); // Incluye rutas Node registradas sin relajar controles de seguridad.
     const errors = [...(files.accessErrors || [])];
     const warnings = [];
     const counts = {};
