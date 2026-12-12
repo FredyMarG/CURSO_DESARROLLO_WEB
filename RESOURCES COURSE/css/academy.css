@@ -32569,7 +32569,7 @@ html:root:root body .academy-activity-end-nav.academy-hud {
     transform:none; /* Evita desplazar la navegación. */
     display:grid; /* Distribuye las tarjetas en dos columnas. */
     grid-template-columns:repeat(2,minmax(0,1fr)); /* Da igual espacio a anterior y siguiente. */
-    width:min(100%,75rem); /* Alinea la navegación con el contenido. */
+    width:min(100%,var(--academy-content-width,75rem)); /* Alinea la navegación con la anchura compartida de la actividad. */
     max-width:calc(100% - 24px); /* Reserva margen lateral. */
     margin:1.5rem auto; /* Separa las tarjetas del contenido anterior. */
     padding:.75rem; /* Reserva espacio para foco y bordes. */
@@ -32588,6 +32588,8 @@ html:root:root body .academy-activity-end-nav > a[data-direction] {
     grid-template-columns:auto minmax(0,1fr); /* Reserva espacio para el pictograma. */
     justify-content:start; /* Alinea el texto al inicio de la tarjeta. */
     min-height:78px; /* Da presencia a las acciones principales. */
+    align-content:center; /* Centra verticalmente el título y el contexto de navegación. */
+    gap:4px 12px; /* Separa el icono del texto y mantiene juntas las dos líneas. */
     min-width:0; /* Admite títulos de varias líneas. */
     white-space:normal; /* Permite partir el nombre del destino. */
     overflow-wrap:anywhere; /* Evita desbordamiento de nombres largos. */
@@ -33006,6 +33008,7 @@ html:root:root body.jr-unified .academy-study-map {
     display:flex; /* Agrupa accesos a teoría y práctica. */
     flex-wrap:wrap; /* Permite reflujo en pantallas estrechas. */
     gap:8px; /* Separa controles sin saturar la cabecera. */
+    align-items:center; /* Evita estirar controles con títulos de distinta longitud. */
     padding:12px; /* Reserva espacio alrededor de los enlaces. */
     border:1px solid var(--academy-edge); /* Delimita el mapa del módulo. */
     border-radius:14px; /* Comparte la geometría de la academia. */
@@ -33022,6 +33025,7 @@ html:root:root body.jr-unified .academy-study-link {
     color:var(--academy-light); /* Identifica la tecnología activa. */
     text-decoration:none; /* Presenta el enlace como control. */
     overflow-wrap:anywhere; /* Evita desbordamientos al ampliar texto. */
+    justify-content:center; /* Centra el acceso dentro de su superficie interactiva. */
 }
 html:root:root body.jr-unified .academy-study-link:is(:hover,:focus-visible) {
     outline:2px solid var(--academy-light); /* Refuerza el estado de interacción. */
@@ -33030,7 +33034,7 @@ html:root:root body.jr-unified .academy-study-link:is(:hover,:focus-visible) {
 html:root:root body.jr-unified .academy-slide-position {
     display:block; /* Sitúa el indicador en una fila propia. */
     width:100%; /* Representa la longitud completa del carrusel. */
-    height:6px; /* Mantiene una presencia discreta. */
+    height:8px; /* Facilita la lectura del avance sin competir con la teoría. */
     margin:12px 0; /* Separa controles y teoría. */
     accent-color:var(--academy-accent); /* Reutiliza el color tecnológico. */
 }
