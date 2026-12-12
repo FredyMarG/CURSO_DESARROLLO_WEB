@@ -31676,6 +31676,18 @@ html:root:root[data-academy-view~="ejercicio-template"] body[data-course-id="js"
     }
 }
 /* Permite reutilizar cualquiera de las tres distribuciones mediante un atributo declarativo. */
+html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-practice > .academy-horizontal-grid[data-practice-layout] {
+    gap: clamp(12px, 1.5vw, 24px); /* Adapta la separación entre paneles al espacio de pantalla. */
+    align-items: start; /* Conserva la altura natural de cada panel. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-practice > .academy-horizontal-grid[data-practice-layout] > * {
+    min-width: 0; /* Permite reducir las columnas sin que su contenido fuerce el ancho. */
+}
+@media (max-width: 1049px) {
+    html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-practice > .academy-horizontal-grid[data-practice-layout] {
+        grid-template-columns: minmax(0, 1fr); /* Prioriza el ancho completo en pantallas estrechas y con zoom. */
+    }
+}
 html:root:root[data-academy-view~="ejercicio-template"] body.academy-practice-ui .academy-practice > .academy-horizontal-grid[data-practice-layout="stack"] {
     grid-template-columns: minmax(0, 1fr); /* Dos paneles consecutivos a ancho completo. */
 }
