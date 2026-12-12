@@ -32807,3 +32807,44 @@ html:root:root body.jr-unified .academy-slide-position {
 html:root:root body.jr-unified :is(.jr-doc-slides,.jr-main-grid > *) {
     scroll-margin-top:24px; /* Deja espacio alrededor del destino interno. */
 }
+
+
+/* Portal: acabado visual de portada y tarjetas — fase UX. */
+html:root:root[data-academy-view="portal"] body .portal-main-area > .container > header {
+    background:radial-gradient(ellipse at 85% 15%,rgba(74,103,221,.23),transparent 58%),linear-gradient(135deg,#17243d,#101827 75%); /* Superpone un halo azul localizado sobre una superficie oscura. */
+    border:1px solid #354562; /* Delimita la portada con un borde de un píxel. */
+    border-radius:22px; /* Redondea las cuatro esquinas del marco. */
+    padding:clamp(20px,4vw,48px); /* Ajusta el relleno interior entre 20 y 48 píxeles según el viewport. */
+    text-align:start; /* Alinea el texto al inicio del eje en línea. */
+}
+html:root:root[data-academy-view="portal"] body .portal-main-area > .container > header h1 {
+    font-size:clamp(1.8rem,4vw,3.1rem); /* Escala el título con límites relativos al tamaño raíz. */
+    line-height:1.15; /* Establece una altura de línea proporcional al tamaño del título. */
+    max-inline-size:22ch; /* Limita la medida del título aproximadamente a 22 anchos del carácter cero. */
+    color:#f8fafc; /* Define un color claro para el título sobre la portada oscura. */
+}
+html:root:root[data-academy-view="portal"] body .portal-main-area > .container > header .subtitle {
+    max-inline-size:65ch; /* Limita la longitud de lectura del párrafo. */
+    line-height:1.65; /* Separa las líneas en proporción al tamaño del texto. */
+    color:#cbd5e1; /* Aplica un tono claro secundario al texto descriptivo. */
+}
+html:root:root[data-academy-view="portal"] body #academyCourseOverview {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); /* Crea columnas flexibles sin exigir un mínimo superior al ancho disponible. */
+    gap:16px; /* Separa las filas y columnas de tarjetas por 16 píxeles. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-card {
+    min-block-size:138px; /* Establece una dimensión mínima en el eje de bloque. */
+    align-content:start; /* Agrupa las líneas flexibles al inicio del eje transversal cuando hay espacio libre. */
+    border-radius:18px; /* Redondea las esquinas de cada tarjeta tecnológica. */
+    transition:transform .18s ease,border-color .18s ease; /* Interpola desplazamiento y color del borde durante 180 milisegundos. */
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    html:root:root[data-academy-view="portal"] body .academy-overview-card:hover {
+        transform:translateY(-3px); /* Desplaza visualmente la tarjeta tres píxeles hacia arriba sin alterar el flujo. */
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    html:root:root[data-academy-view="portal"] body .academy-overview-card {
+        transition:none; /* Desactiva la interpolación de esta tarjeta cuando se solicita movimiento reducido. */
+    }
+}
