@@ -3763,13 +3763,19 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             count.textContent = `Mostrando ${visibleCount} de ${entries.length}`; // Actualiza el estado visible.
         }
 
+        /** Construye una píldora de filtro con su estado accesible inicial. */
+        function createFilterButton(label, pressed) {
+            const button = document.createElement('button'); // Crea el control nativo de teclado.
+            button.type = 'button'; // Evita envíos accidentales de formularios.
+            button.className = 'academy-filter-btn'; // Reutiliza el estilo compartido.
+            button.textContent = label; // Asigna el nombre visible y accesible.
+            button.setAttribute('aria-pressed', pressed ? 'true' : 'false'); // Expone el estado inicial.
+            return button; // Permite que cada filtro defina su comportamiento particular.
+        }
+
         // Botón "Todos" + botones por cada nivel disponible.
         for (const [slug, label] of [['todos', 'Todos'], ...levelsPresent.map(l => [l, l.charAt(0).toUpperCase() + l.slice(1)])]) {
-            const btn = document.createElement('button'); // Crea píldora de filtro de nivel.
-            btn.type = 'button'; // Evita envíos de formulario accidentales.
-            btn.className = 'academy-filter-btn'; // Aplica estilo de cápsula compartida.
-            btn.textContent = label; // Asigna nombre visible del nivel.
-            btn.setAttribute('aria-pressed', slug === 'todos' ? 'true' : 'false'); // Marca "Todos" activo al inicio.
+            const btn = createFilterButton(label, slug === 'todos'); // Marca Todos activo al inicio.
             btn.addEventListener('click', () => {
                 activeLevel = slug; // Actualiza el nivel activo.
                 levelButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')); // Sincroniza estado visual y accesible.
@@ -3781,11 +3787,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
         // Chips rápidos de temas detectados en la colección actual.
         for (const chip of topicChips) {
-            const btn = document.createElement('button'); // Crea píldora de filtro temático.
-            btn.type = 'button'; // Botón estándar sin efecto de formulario.
-            btn.className = 'academy-filter-btn'; // Reutiliza el mismo diseño de píldora.
-            btn.textContent = chip.label; // Muestra el tema resumido.
-            btn.setAttribute('aria-pressed', 'false'); // Comienza desactivado.
+            const btn = createFilterButton(chip.label, false); // El tema comienza desactivado.
             btn.addEventListener('click', () => {
                 const nextActive = activeTopic !== chip.regex; // Permite activar o desactivar el mismo tema al volver a pulsar.
                 activeTopic = nextActive ? chip.regex : null; // Guarda o limpia la expresión del tema.
