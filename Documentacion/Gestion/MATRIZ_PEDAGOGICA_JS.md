@@ -203,3 +203,7 @@ Rol: IA pedagógica y auditora. Base `094423350b5469b7726cc59b2567c3db8322abea`.
 | Closures y alcance léxico | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES.md`, sección 5 | Profundizar tras funciones; contrastar alcance y contexto sin confundir closure con this | Crear dos contadores independientes y explicar persistencia del entorno léxico |
 
 Las tres competencias tienen presencia documental comprobada; no se certifica su dominio ni se identifican como los tres módulos históricos ausentes. Pendiente contrastar inventario histórico, presentaciones, prácticas, evaluaciones y navegación. Mantener 57 como recuento registrado hasta verificar el catálogo vigente y resolver la discrepancia. La validación visual y Narrador de Windows requieren evidencia humana; CI y Pages deben corresponder al SHA definitivo. No se autoriza cierre ni pull definitivo con este registro.
+
+## Ampliación de evaluación de competencias — 2026-12-12
+
+Base `25c5ce69920341e589c351666c4f98eaa836db96`. Se incorporan cuatro preguntas acumulativas con retroalimentación: Fundamentos 22 (closures), 23 (copia superficial); Intermedio 26 (importación nombrada), 27 (actualización inmutable). Se preservan las 66 preguntas históricas; nuevo total 70 (23/27/20). Validación estructural local: numeración consecutiva y grupos de respuesta independientes; pendiente CI, navegador y evidencia humana. No cambia el recuento de módulos ni el estándar V1.0.
