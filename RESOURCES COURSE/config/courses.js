@@ -1436,6 +1436,7 @@ resources.push(
     {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 02 · Lectura y validación JSON","tag":"Intermedio","href":"NODE/Laboratorios/Intermedio/02-lectura-validacion-json/index.html","cat":"node","desc":"Lee archivos y distingue errores de acceso, sintaxis y estructura.","studyOrder":2},
     {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 03 · Salud y disponibilidad","tag":"Avanzado","href":"NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html","cat":"node","desc":"Comprueba salud y disponibilidad con HTTP real local.","studyOrder":3},
     {"courseId":"node","icons":["node.svg"],"title":"01. Primer programa","tag":"Fundamentos","href":"NODE/Ejercicios/Fundamentos/01-primer-programa/index.html","cat":"ejercicios","desc":"Ejecuta un programa real en la terminal."},
+    {"courseId":"node","icons":["node.svg"],"title":"01A. Módulos y exportaciones","tag":"Fundamentos","href":"NODE/Ejercicios/Fundamentos/01A-modulos-y-exportaciones/index.html","cat":"ejercicios","desc":"Contrasta CommonJS y ESM, predice fallos de exportación y recupera ambos programas."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"02. Resultados asíncronos","tag":"Intermedio","href":"NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html","cat":"ejercicios","desc":"Conserva resultados parciales con Promise.allSettled."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Intermedio","tag":"Evaluación","href":"NODE/Evaluaciones/intermedio.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
@@ -1448,6 +1449,7 @@ resources.push(
 activitySequences.node = {
     activities: {indexRoute:'Ejercicios/index.html',indexLabel:'Índice de ejercicios',items:[
         {route:'Ejercicios/Fundamentos/01-primer-programa/index.html',label:'01. Primer programa · Fundamentos',icon:'node.svg'},
+        {route:'Ejercicios/Fundamentos/01A-modulos-y-exportaciones/index.html',label:'01A. Módulos y exportaciones · Fundamentos',icon:'node.svg'},
         {route:'Evaluaciones/fundamentos.html',label:'Evaluación de Fundamentos',icon:'ui-clipboard.svg'},
         {route:'Ejercicios/Intermedio/02-resultados-asincronos/index.html',label:'02. Resultados asíncronos · Intermedio',icon:'node.svg'},
         {route:'Evaluaciones/intermedio.html',label:'Evaluación de Intermedio',icon:'ui-clipboard.svg'},
