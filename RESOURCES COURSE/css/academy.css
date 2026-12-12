@@ -32880,3 +32880,34 @@ html:root:root[data-academy-view="portal"] body .academy-portal-hero-actions a:f
     outline:2px solid #dbeafe; /* Dibuja un contorno cuando el navegador determina que debe mostrar el foco. */
     outline-offset:3px; /* Separa el contorno tres píxeles del borde. */
 }
+
+
+/* Portal: grupos curriculares desplegables. */
+html:root:root[data-academy-view="portal"] body .academy-sidebar-area {
+    min-inline-size:0; /* Permite reducir el ancho lógico del grupo. */
+    margin-block-end:10px; /* Separa grupos consecutivos en el eje de bloque. */
+}
+html:root:root[data-academy-view="portal"] body .academy-sidebar-area > summary {
+    cursor:pointer; /* Indica visualmente que el resumen es interactivo. */
+    padding:10px 8px; /* Añade espacio interior vertical y horizontal. */
+    overflow-wrap:anywhere; /* Permite dividir palabras largas cuando falta espacio. */
+    border-radius:8px; /* Redondea el marco del control. */
+    min-block-size:44px; /* Reserva una dimensión mínima en el eje de bloque. */
+    box-sizing:border-box; /* Incluye borde y relleno en las dimensiones declaradas. */
+}
+html:root:root[data-academy-view="portal"] body .academy-sidebar-area > summary:focus-visible {
+    outline:2px solid #93c5fd; /* Dibuja un contorno visible para el foco indicado por el navegador. */
+    outline-offset:-2px; /* Sitúa el contorno dentro del borde del control. */
+}
+html:root:root[data-academy-view="portal"] body .academy-sidebar-area > .path-step {
+    margin-block-start:6px; /* Separa cada curso del elemento precedente. */
+}
+@media (min-width:769px) {
+    html:root:root[data-academy-view="portal"][data-sidebar-collapsed="true"] body .academy-sidebar-area > summary {
+        font-size:0; /* Reduce a cero el tamaño visual del texto sin eliminar su nombre accesible. */
+        padding:8px; /* Reduce el relleno del control en la barra estrecha. */
+    }
+    html:root:root[data-academy-view="portal"][data-sidebar-collapsed="true"] body .academy-sidebar-area > summary::marker {
+        font-size:14px; /* Mantiene visible el marcador nativo de expansión. */
+    }
+}
