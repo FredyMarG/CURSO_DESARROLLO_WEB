@@ -210,7 +210,15 @@
         const isCurrent = center === activeCenter; // Solo el centro abierto recibe el estado activo.
         a.className = 'docs-switch-pill' + (isCurrent ? ' active' : '');
         a.href = encodeURI(center.href);
-        a.textContent = center.label; // Actualiza texto plano en el DOM
+        a.dataset.tech = ['junior', 'mid', 'master'].includes(center.theme) ? 'js' : center.theme; // Identifica la tecnología de destino.
+        if (center.icon) { // Usa exclusivamente la marca local registrada.
+            const image = document.createElement('img'); // Crea un icono decorativo.
+            image.src = center.icon; // Conserva la ruta resuelta desde el catálogo.
+            image.alt = ''; // El nombre adyacente identifica el enlace.
+            image.width = image.height = 18; // Reserva espacio uniforme.
+            a.appendChild(image); // Sitúa el icono antes del nombre.
+        }
+        a.appendChild(document.createTextNode(center.label)); // Conserva la etiqueta original sin interpretar HTML.
         if (isCurrent) a.setAttribute('aria-current', 'page'); // Evalúa condición lógica
         nav.appendChild(a);
     });

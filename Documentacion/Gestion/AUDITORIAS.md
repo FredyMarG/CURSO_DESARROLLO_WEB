@@ -2755,3 +2755,8 @@ Rol: IA ejecutora y auditora. CI 48947434522 de 3b89479: enlaces, catálogo y si
 ## ACADEMIA-REDISENO-GLOBAL-20261212 — Primera fase
 
 Rol: IA ejecutora y experiencia de usuario. Autorización: modificar vistas y estructura sin reducir ni alterar información, ayudas, soluciones o cantidades. Se establece diferenciación visual explorar/estudiar/practicar en academy.css: portada general, cabeceras de curso, índices, módulos, lector y práctica. No se modifica ningún archivo de contenido ni datos curriculares. CI 48947717340: JS sin fallos; HTML conserva aserción de máscara obsoleta y DOM simulado Git carece de querySelector. Se actualizan ambas pruebas manteniendo verificación de SVG y acento. Pendiente CI, Pages, validación visual y revisión de estructura de navegación de vistas restantes. No se acredita cierre global.
+
+
+## ACADEMIA-REDISENO-GLOBAL-20261212 — Navegación cruzada
+
+Rol: IA ejecutora y UX. Se añaden marcas locales y acentos de destino a selectores existentes de documentación e índices, y acceso plegable a portadas desde módulos registrados. Se conservan enlaces anteriores, controles, información y ayudas; no se modifica el catálogo ni archivos de contenido. Pendientes comprobaciones de los cinco cursos, reflujo, CI y Pages del nuevo SHA. No se declara cierre global.

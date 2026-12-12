@@ -1686,6 +1686,32 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     navLinks.className = 'jr-nav-right'; // Conserva el comportamiento responsive existente.
     fillModuleNavigation(navLinks); // Monta la secuencia central.
     topNav.append(navBadge, navLinks); // Compone la barra superior.
+    if (courseRoot && window.ACADEMY_PORTAL_REGISTRY?.navigation) { // Limita el cambio de curso a módulos registrados.
+        const switcher = document.createElement('details'); // Usa apertura nativa mediante teclado y puntero.
+        switcher.className = 'academy-module-course-switch'; // Comparte los estilos del selector tecnológico.
+        const summary = document.createElement('summary'); // Mantiene la cabecera compacta.
+        summary.textContent = 'Cambiar de curso'; // Identifica la función del desplegable.
+        const list = document.createElement('nav'); // Agrupa los destinos relacionados.
+        list.className = 'academy-course-switcher'; // Reutiliza las píldoras existentes.
+        list.setAttribute('aria-label', 'Cambiar de curso'); // Distingue la navegación cruzada.
+        const folders = {git:'GIT y GITHUB',html:'HTML',css:'CSS',js:'JAVASCRIPT',node:'NODE'}; // Rutas públicas de las tecnologías.
+        for (const item of window.ACADEMY_PORTAL_REGISTRY.navigation) { // Recorre el orden oficial.
+            if (!folders[item.id]) continue; // Excluye filtros generales.
+            const link = createAcademyNavigationLink(new URL(folders[item.id] + '/index.html', academyRoot).href, item.title, 'academy-course-pill'); // Abre la portada real.
+            link.dataset.tech = item.id; // Hereda el acento del curso de destino.
+            if (item.id === tech) link.setAttribute('aria-current','true'); // Identifica el curso abierto.
+            if (item.icons?.[0]) { // Reutiliza marcas locales del registro.
+                const img = document.createElement('img'); // Crea la imagen decorativa.
+                img.src = new URL('RESOURCES%20COURSE/assets/icons/' + item.icons[0], academyRoot).href; // Resuelve el recurso sin CDN.
+                img.alt = ''; // El texto ya proporciona nombre accesible.
+                img.width = img.height = 18; // Mantiene proporción uniforme.
+                link.prepend(img); // Sitúa marca y nombre juntos.
+            }
+            list.appendChild(link); // Respeta el orden del catálogo.
+        }
+        switcher.append(summary,list); // Agrupa los controles sin ocultar contenido pedagógico.
+        topNav.appendChild(switcher); // Añade el acceso a la barra existente.
+    }
     shell.appendChild(topNav); // Inserta la cabecera antes del contenido.
 
     // 2. Cabecera .jr-hero (usa textContent para no interpretar etiquetas literales como <iframe> o <form>)
@@ -3577,6 +3603,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             for (const item of courseDefs) {
                 const a = document.createElement('a'); // Enlace relativo válido tanto offline como en HTTP.
                 a.className = 'academy-course-pill'; // Aplica estilo de píldora con icono.
+                if (item.id !== 'all') a.dataset.tech = item.id; // Aplica el color del destino, no el de la sección abierta.
                 a.href = item.href; // Destino de la misma categoría en el curso elegido.
                 if (item.id === activeCourseId) a.setAttribute('aria-current', 'page'); // Indica el curso activo.
                 for (const iconName of item.icons) {

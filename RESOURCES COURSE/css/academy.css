@@ -32819,3 +32819,35 @@ html:root:root body .academy-activity-selector-bar > a.academy-pager-named {
         gap:.65rem; /* Separa controles cuando se distribuyen en varias filas. */
     }
 }
+
+/* Identidad de destino común en selectores de índices, módulos y documentación. */
+html:root:root body :is(.academy-course-pill,.docs-switch-pill)[data-tech] {
+    color:color-mix(in srgb,var(--tech-accent) 65%,white); /* Distingue el color de cada destino con texto legible. */
+    border-radius:10px; /* Comparte la geometría del menú lateral. */
+    min-height:44px; /* Conserva una superficie táctil accesible. */
+    box-sizing:border-box; /* Incluye relleno y borde en el tamaño. */
+    display:inline-flex; /* Alinea marca y nombre. */
+    align-items:center; /* Centra elementos de distinta altura. */
+    gap:8px; /* Separa la marca de su etiqueta. */
+    white-space:normal; /* Admite nombres largos con zoom. */
+}
+html:root:root body :is(.academy-course-pill,.docs-switch-pill)[data-tech]:is(:hover,:focus-visible,[aria-current]) {
+    border-color:var(--tech-accent); /* Identifica el destino activo o enfocado. */
+    background:color-mix(in srgb,var(--tech-accent) 14%,#141922); /* Refuerza el color sin saturar. */
+}
+html:root:root body .docs-switch-pill img {
+    flex:0 0 18px; /* Evita deformar la marca tecnológica. */
+    object-fit:contain; /* Conserva la proporción original. */
+}
+html:root:root body .academy-module-course-switch {
+    flex:1 0 100%; /* Reserva una fila independiente para el selector desplegable. */
+    min-width:0; /* Admite reflujo de controles. */
+}
+html:root:root body .academy-module-course-switch > summary {
+    cursor:pointer; /* Identifica el control nativo de apertura. */
+    color:var(--academy-light); /* Conserva el tema del módulo. */
+    padding:.5rem 0; /* Reserva espacio de interacción. */
+}
+html:root:root body .academy-module-course-switch > nav {
+    margin-block-start:.25rem; /* Evita espacio innecesario al expandir. */
+}
