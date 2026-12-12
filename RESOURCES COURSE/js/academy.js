@@ -461,24 +461,34 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             }
             const switcher = document.createElement('div'); // Separa el cambio de tecnología de los recursos del curso.
             switcher.className = 'academy-activity-course-switch'; // Reutiliza el espacio lateral expandido.
-            const switchLabel = document.createElement('label'); // Identifica el selector de tecnología.
-            switchLabel.htmlFor = 'academy-activity-course-select'; // Asocia el nombre al control nativo.
-            switchLabel.textContent = 'Cambiar de curso'; // Explica el propósito de la selección.
-            const courseSelect = document.createElement('select'); // Admite navegación por teclado.
-            courseSelect.id = switchLabel.htmlFor; // Vincula la etiqueta con el control.
-            for (const item of registry?.navigation || []) { // Excluye los filtros que no representan cursos.
-                if (!folders[item.id]) continue; // Solo permite destinos registrados.
-                const option = document.createElement('option'); // Crea una opción de tecnología.
-                option.value = new URL(folders[item.id] + '/index.html',root).href; // Resuelve el portal local.
-                option.textContent = item.title; // Usa el nombre oficial.
-                option.selected = item.id === technology; // Refleja el curso actual.
-                courseSelect.append(option); // Conserva el orden del itinerario.
+            const switchTitle = document.createElement('p'); // Identifica el grupo de tecnologías.
+            switchTitle.className = 'academy-course-switch-title'; // Aplica una jerarquía discreta.
+            switchTitle.textContent = 'Cambiar de curso'; // Comunica el propósito del grupo.
+            const courseList = document.createElement('div'); // Agrupa los accesos visuales.
+            courseList.className = 'academy-course-switch-grid'; // Distribuye enlaces con marca propia.
+            courseList.setAttribute('role','group'); // Identifica el conjunto de destinos relacionados.
+            courseList.setAttribute('aria-label','Cambiar de curso'); // Proporciona un nombre accesible.
+            for (const item of registry?.navigation || []) { // Reutiliza los cursos registrados.
+                if (!folders[item.id]) continue; // Excluye filtros y destinos no correspondientes a cursos.
+                const link = document.createElement('a'); // Mantiene navegación nativa por enlaces.
+                link.href = new URL(folders[item.id] + '/index.html',root).href; // Resuelve el portal incluso sin conexión.
+                link.className = 'academy-course-switch-card'; // Evita los estilos de botón de la barra histórica.
+                link.dataset.tech = item.id; // Hereda los tokens de color oficiales de cada tecnología.
+                link.setAttribute('aria-label',item.title); // Conserva el nombre en el modo de iconos.
+                link.title = item.title; // Ofrece información al situar el puntero.
+                if (item.id === technology) link.setAttribute('aria-current','true'); // Identifica el curso actual.
+                const icon = document.createElement('img'); // Reutiliza el logotipo oficial local.
+                icon.src = new URL('RESOURCES%20COURSE/assets/icons/' + item.icons[0],root).href; // Evita recursos externos.
+                icon.alt = ''; // El texto adyacente ya comunica la identidad.
+                icon.width = icon.height = 20; // Mantiene una geometría uniforme.
+                icon.className = 'academy-course-switch-icon'; // Conserva la alineación del logotipo.
+                const label = document.createElement('span'); // Mantiene el nombre visible en el menú expandido.
+                label.className = 'academy-course-switch-text'; // Aplica el estilo de cada tecnología.
+                label.textContent = item.title; // Utiliza el nombre registrado sin interpretar HTML.
+                link.append(icon,label); // Agrupa marca y nombre en un solo enlace.
+                courseList.append(link); // Respeta el orden formativo.
             }
-            const courseGo = document.createElement('button'); // Separa seleccionar de navegar para evitar cambios inesperados.
-            courseGo.type = 'button'; // No envía formularios.
-            courseGo.textContent = 'Ir al curso'; // Describe el destino de la acción.
-            courseGo.addEventListener('click', () => { if (courseSelect.value) location.assign(courseSelect.value); }); // Navega al curso elegido.
-            switcher.append(switchLabel,courseSelect,courseGo); // Completa el selector de tecnología.
+            switcher.append(switchTitle,courseList); // Sustituye el formulario por destinos directos.
             links.append(switcher); // Solo se muestra completo al expandir.
             const setExpanded = expanded => { // Sincroniza el estado visual y accesible.
                 menu.classList.toggle('is-expanded',expanded); // Cambia el ancho sin duplicar los enlaces.
