@@ -422,6 +422,82 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             contents.appendChild(link); // Añade acceso directo sin ocultar la sección.
         }
         if (contents.childElementCount) main.querySelector(':scope > header').after(contents); // Coloca la orientación antes de la guía.
+        // El explorador trabaja sobre las tarjetas existentes: no duplica datos ni modifica el progreso.
+        const moduleSection = sections.find(section => section.querySelector('.course-module-grid [data-course-progress]')); // Identifica el índice curricular real.
+        const groups = [...(moduleSection?.querySelectorAll('.course-module-grid') || [])].map(grid => { // Conserva la agrupación original.
+            const cards = [...grid.children].filter(card => card.querySelector('[data-course-progress]')); // Excluye recursos que no representan módulos.
+            const heading = grid.previousElementSibling?.matches('.git-level-heading') ? grid.previousElementSibling : null; // Asocia el encabezado inmediatamente anterior.
+            return { grid, cards, heading }; // Retiene referencias a nodos sin reconstruirlos.
+        }).filter(group => group.cards.length); // Omite listas que no pertenecen al itinerario.
+        if (groups.length) {
+            const first = groups[0].cards[0].querySelector('a[href]'); // Obtiene el primer módulo publicado, no una ruta inventada.
+            const resume = hero?.querySelector('#courseResumeLink, #hcResumeLink, [data-git-resume]'); // Respeta los tres contratos históricos.
+            const actionRow = resume?.parentElement; // Mantiene intacto el enlace que administra la reanudación.
+            if (first && actionRow) {
+                actionRow.classList.add('academy-course-actions'); // Aplica la distribución común de acciones.
+                const start = createAcademyNavigationLink(first.href, 'Empezar desde Fundamentos', 'academy-pill-btn academy-course-start'); // Añade una acción incluso sin historial.
+                actionRow.prepend(start); // Sitúa inicio antes de continuar.
+            }
+            const explorer = document.createElement('div'); // Crea una región de herramientas sin un formulario que recargue.
+            explorer.className = 'academy-module-explorer'; // Activa únicamente el diseño de portadas.
+            explorer.setAttribute('role', 'search'); // Identifica la herramienta de búsqueda.
+            explorer.setAttribute('aria-label', 'Explorar módulos del curso'); // Diferencia la búsqueda del resto de la página.
+            const searchLabel = document.createElement('label'); // Asocia la descripción al campo que contiene.
+            searchLabel.textContent = 'Buscar por tema o competencia'; // Explica qué contenido se consulta.
+            const search = document.createElement('input'); // Usa un control nativo de teclado y móvil.
+            search.type = 'search'; // Ofrece semántica y borrado nativos.
+            search.placeholder = 'Ej. funciones, formularios…'; // Sugiere palabras sin sustituir la etiqueta.
+            searchLabel.append(search); // Asocia etiqueta y control.
+            const levelLabel = document.createElement('label'); // Agrupa la segunda dimensión de búsqueda.
+            levelLabel.textContent = 'Nivel de aprendizaje'; // Identifica el filtro.
+            const level = document.createElement('select'); // Conserva navegación nativa con teclado.
+            for (const [value,label] of [['','Todos los niveles'],['fundamentos','Fundamentos'],['intermedio','Intermedio'],['avanzado','Avanzado']]) {
+                const option = document.createElement('option'); // Representa cada opción válida.
+                option.value = value; // Mantiene un identificador estable para comparar.
+                option.textContent = label; // Muestra el nombre legible.
+                level.append(option); // Agrega la opción al control.
+            }
+            levelLabel.append(level); // Asocia la etiqueta con el selector.
+            const clear = document.createElement('button'); // Crea una acción accesible para restablecer.
+            clear.type = 'button'; // Impide enviar formularios ajenos.
+            clear.className = 'academy-pill-btn'; // Reutiliza la apariencia de controles.
+            clear.textContent = 'Limpiar filtros'; // Explica el efecto.
+            const status = document.createElement('p'); // Reserva una región para el recuento y el estado vacío.
+            status.setAttribute('role','status'); // Anuncia cambios sin mover el foco.
+            const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); // Ignora mayúsculas y tildes en las búsquedas.
+            const total = groups.reduce((count,group) => count + group.cards.length,0); // Cuenta módulos reales sin confundirlos con dominio.
+            const apply = () => {
+                const words = normalize(search.value).split(/\s+/).filter(Boolean); // Permite buscar varios términos en cualquier orden.
+                let visible = 0; // Acumula únicamente coincidencias.
+                for (const {grid,cards,heading} of groups) {
+                    let count = 0; // Cuenta coincidencias del nivel.
+                    for (const card of cards) {
+                        const tag = card.querySelector('[data-level]')?.dataset.level || ''; // Lee el nivel pedagógico declarado.
+                        const haystack = normalize([card.querySelector('.academy-card-title')?.textContent,card.querySelector('.academy-card-description')?.textContent].filter(Boolean).join(' ')); // Busca título y competencia sin depender del progreso.
+                        const match = (!level.value || level.value === tag) && words.every(word => haystack.includes(word)); // Combina filtros de forma acumulativa.
+                        card.hidden = !match; // Retira resultados no coincidentes sin eliminar información.
+                        if (match) count++; // Conserva el número de tarjetas visibles.
+                    }
+                    grid.hidden = count === 0; // Evita cuadrículas vacías.
+                    if (heading) heading.hidden = count === 0; // Oculta temporalmente el encabezado de un nivel sin coincidencias.
+                    visible += count; // Actualiza el total de resultados.
+                }
+                status.textContent = visible ? visible + ' de ' + total + ' módulos publicados' : 'No hay módulos que coincidan. Cambia la búsqueda o limpia los filtros.'; // Informa sin confundir búsqueda con aprobación.
+            };
+            const reset = () => { search.value = ''; level.value = ''; apply(); }; // Restaura todas las tarjetas sin tocar almacenamiento.
+            search.addEventListener('input',apply); // Actualiza coincidencias al escribir.
+            level.addEventListener('change',apply); // Actualiza al elegir nivel.
+            clear.addEventListener('click',() => { reset(); search.focus(); }); // Devuelve el foco al campo tras limpiar.
+            for (const link of moduleSection.querySelectorAll('nav a[href^="#"]')) {
+                link.addEventListener('click',reset); // Restablece filtros para que los saltos a niveles siempre tengan destino visible.
+            }
+            explorer.append(searchLabel,levelLabel,clear,status); // Mantiene orden de tabulación lógico.
+            const moduleHeading = moduleSection.querySelector(':scope > .academy-topbar'); // Localiza la cabecera original del índice.
+            if (moduleHeading) moduleHeading.after(explorer); // Sitúa las herramientas antes de las tarjetas.
+            else moduleSection.prepend(explorer); // Mantiene acceso aun sin cabecera convencional.
+            apply(); // Presenta el inventario inicial completo.
+        }
+
     }
     if (view === 'assessment-compact' || view === 'course-index') { // Completa las portadas que carecen de selector cruzado.
         const switcher = document.createElement('nav'); // Crea una región independiente de los recursos internos.
