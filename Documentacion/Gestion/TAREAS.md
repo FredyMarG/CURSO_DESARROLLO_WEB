@@ -1387,3 +1387,8 @@ Rol: IA ejecutora y UX. Se añaden marcas locales y acentos de destino a selecto
 ## ACADEMIA-REDISENO-GLOBAL-20261212 — Centros y regresiones HTML
 
 Rol: IA ejecutora y UX. Base 6f32d46ce6b8b3ba0e65a00cc5313876dcf7f435. Se amplía el selector tecnológico a portadas y centros de evaluación que consumen el constructor común, y se homologa visualmente el centro de laboratorios. CI 48948177986 detectó inventario HTML obsoleto (4 frente a 9), vistas resultado aisladas y prueba de barra histórica Lab 06. Se conservan nueve proyectos y se contrasta el catálogo, se verifica aislamiento del resultado y se comprueban recursos y progresión en regiones actuales. Sin modificar archivos pedagógicos. Pendiente CI, Pages y verificación de destinos en los cinco cursos.
+
+
+## ACADEMIA-REDISENO-GLOBAL-20261212 — Portal y ruta visual
+
+Base 923bc0215a7dd1c021be2acf8663891fe0bbe8e9. Se incorpora acceso directo a portadas a partir del catálogo existente y ruta visual de cinco etapas. Se conservan menú lateral, búsqueda, filtros, progreso y catálogo completo. No se alteran archivos curriculares ni ayudas. Pendiente ejecución CI, Pages y revisión visual del nuevo SHA; continúan pendientes los fallos previos de HTML y navegación Git.

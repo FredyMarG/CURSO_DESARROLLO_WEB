@@ -179,6 +179,30 @@ function render() {
     if (stored && typeof stored === "object" && !Array.isArray(stored)) progressMap = stored;
   } catch (_) {}
   renderGlobalProgress(progressMap);
+  const overview = document.getElementById('academyCourseOverview'); // Localiza la nueva zona de acceso directo.
+  if (overview && !overview.childElementCount) { // Monta una sola vez sin alterar filtros ni progreso.
+    for (const course of courses) { // Reutiliza el registro de tecnologías en su orden oficial.
+      const entry = modules.find(item => item.courseId === course.id && item.tag === 'Índice'); // Localiza la portada real registrada.
+      if (!entry) continue; // Evita enlaces inventados.
+      const link = document.createElement('a'); // Mantiene navegación nativa.
+      link.className = 'academy-overview-card'; // Usa la plantilla visual compartida.
+      link.dataset.tech = course.theme || course.id; // Activa el acento de destino.
+      link.href = encodeURI(entry.href); // Conserva la ruta original de la portada.
+      const name = document.createElement('strong'); // Identifica el curso.
+      name.textContent = course.title; // Conserva la denominación oficial.
+      for (const icon of course.icons || []) { // Reutiliza las marcas existentes.
+        const mark = document.createElement('img'); // Crea un recurso local decorativo.
+        mark.src = 'RESOURCES%20COURSE/assets/icons/' + icon; // Resuelve la marca desde el portal.
+        mark.alt = ''; // El nombre visible aporta la etiqueta accesible.
+        mark.width = mark.height = 32; // Mantiene una geometría uniforme.
+        link.appendChild(mark); // Sitúa la marca antes del título.
+      }
+      const description = document.createElement('span'); // Aporta el contexto de la portada.
+      description.textContent = entry.desc; // Reutiliza la descripción registrada sin modificarla.
+      link.append(name, description); // Agrupa la información ya existente.
+      overview.appendChild(link); // Añade un acceso directo sin eliminar tarjetas del catálogo.
+    }
+  }
   // Fragmento principal para insertar todas las secciones en una sola operación DOM
   const portalFrag = document.createDocumentFragment(); // Crea DocumentFragment para minimizar reflows
   const selectedCourse = courses.find(course => course.id === activeFilter); // Identifica el ámbito del filtro.

@@ -32862,3 +32862,62 @@ html:root:root body .academy-course-switcher {
     max-width:100%; /* Impide que los accesos excedan el ancho de la portada. */
     margin-block-end:12px; /* Separa los destinos del contenido siguiente. */
 }
+
+/* Portal: acceso directo a las cinco tecnologías y ruta visual de aprendizaje. */
+html:root:root[data-academy-view="portal"] body :is(.academy-portal-courses,.academy-portal-roadmap) {
+    margin-block:20px; /* Separa las zonas de exploración. */
+    min-width:0; /* Permite reflujo con el menú expandido. */
+}
+html:root:root[data-academy-view="portal"] body :is(.academy-portal-courses,.academy-portal-roadmap) h2 {
+    font-size:clamp(1.2rem,2vw,1.65rem); /* Distingue títulos de sección. */
+    margin-block-end:12px; /* Separa el título de sus elementos. */
+}
+html:root:root[data-academy-view="portal"] body #academyCourseOverview,
+html:root:root[data-academy-view="portal"] body .academy-portal-roadmap ol {
+    display:grid; /* Distribuye destinos y etapas en tarjetas. */
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); /* Adapta columnas sin romper el viewport. */
+    gap:12px; /* Mantiene separaciones uniformes. */
+    padding:0; /* Elimina el margen de listas históricas. */
+    list-style:none; /* Las etapas muestran su orden por el DOM. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-card {
+    display:flex; /* Alinea marcas, título y descripción. */
+    flex-wrap:wrap; /* Permite múltiples marcas sin desbordamiento. */
+    align-items:center; /* Centra iconos y nombres. */
+    gap:10px; /* Separa elementos de la tarjeta. */
+    min-width:0; /* Admite reducción del espacio. */
+    padding:18px; /* Reserva espacio interior legible. */
+    border:1px solid color-mix(in srgb,var(--tech-accent) 55%,#273242); /* Identifica el destino tecnológico. */
+    border-radius:14px; /* Comparte geometría con el catálogo. */
+    background:linear-gradient(145deg,color-mix(in srgb,var(--tech-accent) 17%,#141b27),#101722); /* Aporta profundidad con el color registrado. */
+    text-decoration:none; /* La tarjeta completa actúa como enlace. */
+    color:#f8fafc; /* Mantiene contraste sobre la superficie. */
+    overflow-wrap:anywhere; /* Permite títulos extensos y zoom. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-card strong {
+    flex:1 1 90px; /* Permite ajustar el nombre junto a las marcas. */
+    font-size:1.1rem; /* Destaca el nombre del curso. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-card span {
+    flex:1 0 100%; /* Sitúa la descripción en una fila propia. */
+    color:#cbd5e1; /* Mantiene legibilidad de texto secundario. */
+    font-size:.9rem; /* Prioriza el título. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-card:is(:hover,:focus-visible) {
+    border-color:var(--tech-accent); /* Refuerza la identidad al interactuar. */
+    outline:2px solid var(--tech-accent); /* Ofrece un indicador de foco visible. */
+    outline-offset:3px; /* Separa el foco del borde. */
+}
+html:root:root[data-academy-view="portal"] body .academy-portal-roadmap li {
+    display:grid; /* Separa nombre y descripción de la etapa. */
+    gap:6px; /* Define una jerarquía compacta. */
+    padding:14px; /* Reserva espacio interior. */
+    border:1px solid #354153; /* Delimita cada etapa. */
+    border-radius:12px; /* Homologa la geometría. */
+    background:#141c2a; /* Evita competir con las tecnologías. */
+    color:#e2e8f0; /* Mantiene contraste de lectura. */
+}
+html:root:root[data-academy-view="portal"] body .academy-portal-roadmap li span {
+    font-size:.85rem; /* Identifica los recursos de la etapa. */
+    color:#cbd5e1; /* Conserva el tono secundario. */
+}
