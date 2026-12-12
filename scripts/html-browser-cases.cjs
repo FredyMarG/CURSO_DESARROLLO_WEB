@@ -482,14 +482,24 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     await checkWidths('Visor de solución HTML');
     const viewerTabs = [...page().querySelectorAll('#solutionFileTabs button')];
     check('HTML visor solución: carga las 4 páginas del proyecto integrador', viewerTabs.length === 4);
-    await waitFor('Visor de solución no inyectó CSS de presentación', () => {
-        const frame = page().getElementById('solutionFrame');
-        return Boolean(frame && frame.contentDocument && frame.contentDocument.getElementById('academy-solution-preview-css'));
+    // Los resultados autónomos cargan la hoja compartida directamente, sin inyección en el iframe.
+    await waitFor('Visor de solución no cargó el resultado con CSS compartido', () => {
+        const doc = page().getElementById('solutionFrame')?.contentDocument; // Espera al documento real.
+        return Boolean(doc && doc.readyState === 'complete' &&
+            doc.location.pathname.endsWith('/04-proyecto-integrador-final-html/resultado/index.html') &&
+            doc.documentElement.hasAttribute('data-project-preview') &&
+            [...doc.styleSheets].some(sheet => sheet.href?.endsWith('/css/project-preview.css')));
     });
-    check('HTML visor solución: inyecta estilo de academia sin alterar el archivo puro', true);
-    page().getElementById('modeRawBtn').click();
-    check('HTML visor solución: permite alternar a HTML puro sin CSS',
-        !page().getElementById('solutionFrame').contentDocument.getElementById('academy-solution-preview-css'));
+    check('HTML visor solución: resultado independiente con estilo compartido', true);
+    page().getElementById('modeRawBtn').click(); // Cambia de documento de forma asíncrona.
+    await waitFor('Visor de solución no cargó el HTML puro', () => {
+        const doc = page().getElementById('solutionFrame')?.contentDocument;
+        return Boolean(doc && doc.readyState === 'complete' &&
+            doc.location.pathname.endsWith('/04-proyecto-integrador-final-html/solucion/index.html') &&
+            doc.querySelector('main h1') && !doc.documentElement.hasAttribute('data-project-preview') &&
+            doc.styleSheets.length === 0 && !doc.querySelector('style,link[rel="stylesheet"]'));
+    });
+    check('HTML visor solución: permite alternar a HTML puro sin CSS', true);
     page().getElementById('modeSourceBtn').click();
     await waitFor('Visor de solución no mostró el código fuente', () =>
         (page().getElementById('solutionSourceCode').textContent || '').includes('<!doctype html>'));
