@@ -1051,6 +1051,15 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     check('Plantilla Markdown: estilos del lector y del selector',
       browser().getComputedStyle(page().querySelector('.layout')).display === 'grid' &&
       browser().getComputedStyle(page().querySelector('.docs-switcher')).display === 'flex');
+    const docsSearch = page().getElementById('docSearch');
+    const docsCount = page().querySelectorAll('#docList button').length;
+    docsSearch.value = 'ZZZZSINCOINCIDENCIAZZZZ';
+    docsSearch.dispatchEvent(new (browser().Event)('input',{bubbles:true}));
+    check('Documentación: estado vacío accesible', page().querySelectorAll('#docList button').length === 0 &&
+      page().querySelector('.academy-doc-search-status').textContent.includes('No hay apuntes'));
+    docsSearch.value = '';
+    docsSearch.dispatchEvent(new (browser().Event)('input',{bubbles:true}));
+    check('Documentación: restauración de apuntes', page().querySelectorAll('#docList button').length === docsCount);
     await go('RESOURCES COURSE/templates/course.html');
     await checkTemplateWidths('Plantilla índice');
     check('Plantilla de índice: el enlace de reanudación empieza oculto',
@@ -1065,7 +1074,9 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     await waitFor('La plantilla de módulo no abrió su guía local',
       () => page().getElementById('jrMdBody').textContent.includes('Lectura local'));
     checks.push('Plantilla de módulo: guía local por configuración');
+    check('Guía integrada: estado accesible abierto', page().getElementById('jrMdToggleBtn').getAttribute('aria-expanded') === 'true');
     page().getElementById('jrMdToggleBtn').click();
+    check('Guía integrada: estado accesible cerrado', page().getElementById('jrMdToggleBtn').getAttribute('aria-expanded') === 'false');
     const nextSlide = page().getElementById('jrNextBtn');
     for (const slide of page().querySelectorAll('.slide')) {
       if (!nextSlide.disabled) nextSlide.click();
@@ -1164,6 +1175,10 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         const dialog=page().querySelector('dialog.jr-slide-index');
         check('Índice de diapositivas compartido: '+item.href,
           !!indexButton && !!dialog && dialog.querySelectorAll('ol > li > button').length===slides.length);
+        check('Lámina actual accesible: '+item.href,
+          dialog.querySelectorAll('[aria-current="step"]').length===1 &&
+          [...slides].filter(slide=>!slide.inert && slide.getAttribute('aria-hidden')==='false').length===1 &&
+          [...slides].filter(slide=>slide.inert && slide.getAttribute('aria-hidden')==='true').length===slides.length-1);
       }
       const grid=page().querySelector('.jr-main-grid');
       const quizCards=[...grid?.querySelectorAll(':scope > .jr-card') || []].filter(card=>card.querySelector('.quiz-container,.quiz-box'));
