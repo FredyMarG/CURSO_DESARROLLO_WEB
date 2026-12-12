@@ -191,3 +191,15 @@ Migración ejecutada en `8841153e` conservando `progressKey` históricos, enlace
 ## Conciliación del objetivo histórico de 60 módulos — 2026-12-12
 
 En `3bfec4f22fc1ebc7f6d3eecff4f61940392fdae0`, `JAVASCRIPT/index.html` contiene 57 tarjetas con claves de progreso (18 Fundamentos, 22 Intermedio, 17 Avanzado), coincidentes con el inventario de esta matriz. El objetivo histórico de 60 no equivale a tres módulos identificados como ausentes: queda pendiente contrastar el inventario original, las rutas de compatibilidad y las competencias no cubiertas. No se inventan módulos para alcanzar una cifra. No se declara cerrado el hallazgo.
+
+## Contraste de competencias candidatas — 2026-12-12
+
+Rol: IA pedagógica y auditora. Base `094423350b5469b7726cc59b2567c3db8322abea`. Se conserva V1.0 y el objetivo histórico de 60 módulos, sin equiparar apuntes a módulos publicados.
+
+| Competencia | Evidencia documental existente | Decisión provisional | Evidencia práctica requerida |
+|---|---|---|---|
+| Módulos ES | `JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS ES Y ESTADO.md` | Reutilizar contenido, determinar ubicación tras funciones y objetos | Importar/exportar funciones desde archivos distintos; comprobar errores de ruta y separación de estado y vista |
+| Desestructuración, spread y rest | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/OBJETOS Y DESESTRUCTURACION.md` y `FUNCIONES.md` | Reutilizar contenido tras arrays y objetos | Predecir mutación de referencias anidadas, distinguir copia superficial y parámetros rest |
+| Closures y alcance léxico | `JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES.md`, sección 5 | Profundizar tras funciones; contrastar alcance y contexto sin confundir closure con this | Crear dos contadores independientes y explicar persistencia del entorno léxico |
+
+Las tres competencias tienen presencia documental comprobada; no se certifica su dominio ni se identifican como los tres módulos históricos ausentes. Pendiente contrastar inventario histórico, presentaciones, prácticas, evaluaciones y navegación. Mantener 57 como recuento registrado hasta verificar el catálogo vigente y resolver la discrepancia. La validación visual y Narrador de Windows requieren evidencia humana; CI y Pages deben corresponder al SHA definitivo. No se autoriza cierre ni pull definitivo con este registro.
