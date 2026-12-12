@@ -32695,3 +32695,44 @@ html:root:root body .academy-activity-selector-bar .academy-activity-selector bu
 @media (forced-colors:active) {
     html:root:root body nav.academy-activity-rail a:is([aria-current="true"],[aria-current="location"]) { outline:2px solid Highlight; /* Preserva el estado actual en alto contraste. */ }
 }
+
+/* Destinos explícitos de la navegación superior universal. */
+html:root:root body .academy-activity-selector-bar > a.academy-pager-named {
+    display:grid; /* Separa pictograma y textos en columnas. */
+    grid-template-columns:auto minmax(0,1fr); /* Permite reducir el título sin desbordar. */
+    width:auto; /* Sustituye el ancho fijo de la flecha. */
+    flex:1 1 10rem; /* Distribuye el espacio restante y admite reflujo. */
+    max-width:16rem; /* Limita la tarjeta en escritorios amplios. */
+    min-width:0; /* Permite encoger nombres largos. */
+    height:auto; /* Admite títulos de varias líneas. */
+    padding:.4rem .65rem; /* Conserva un área táctil cómoda. */
+    text-align:start; /* Alinea el destino con su dirección. */
+    white-space:normal; /* Evita truncar los nombres. */
+}
+html:root:root body .academy-pager-named > :is(img,svg,.academy-nav-symbol) {
+    grid-row:1 / 3; /* Centra el icono junto a ambas líneas. */
+}
+html:root:root body .academy-activity-selector-bar .academy-pager-named > .academy-practice-nav-label {
+    position:static; /* Recupera la etiqueta visual de dirección. */
+    width:auto; /* Elimina el ancho de ocultación. */
+    height:auto; /* Permite la altura natural del texto. */
+    clip-path:none; /* Hace visible la etiqueta. */
+    overflow:visible; /* Evita ocultar letras. */
+    grid-column:2; /* Alinea dirección y destino. */
+    font-size:.75rem; /* Diferencia la etiqueta secundaria. */
+}
+html:root:root body .academy-pager-destination {
+    grid-column:2; /* Mantiene la alineación con la dirección. */
+    color:var(--tech-accent-2,#fdba74); /* Conserva el color tecnológico. */
+    font-size:.85rem; /* Prioriza la lectura del nombre. */
+    overflow-wrap:anywhere; /* Evita desbordamientos con palabras largas. */
+}
+@media (max-width:600px) {
+    html:root:root body .academy-activity-selector-bar > a.academy-pager-named {
+        flex-basis:100%; /* Apila destinos en pantallas estrechas. */
+        max-width:100%; /* Aprovecha el ancho disponible. */
+    }
+    html:root:root body .academy-activity-selector-bar .academy-activity-selector {
+        flex-basis:100%; /* Reserva una fila completa para la lista. */
+    }
+}

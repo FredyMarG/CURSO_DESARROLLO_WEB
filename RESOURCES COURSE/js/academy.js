@@ -405,7 +405,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     'use strict'; // Evita asignaciones globales accidentales.
     if (typeof window === 'undefined' || typeof document === 'undefined') return; // Compatible con las pruebas Node.
     window.AcademyPracticeNavigation = Object.freeze({ // Expone un contrato único para los controladores de curso.
-        mount({ coursePrefix, repoPrefix, previous, following, documentation = 'Documentacion/index.html', sequence = [], index = -1, hud = null, category = 'Actividades' }) { // Recibe los destinos ya resueltos por el catálogo.
+        mount({ coursePrefix, repoPrefix, previous, following, documentation = 'Documentacion/index.html', sequence = [], index = -1, hud = null, category = 'Actividades', previousItem = null, followingItem = null }) { // Recibe los destinos ya resueltos por el catálogo.
             if (typeof document.querySelector !== 'function') return; // Omite entornos sin DOM completo.
             let menu = document.querySelector('[data-academy-practice-nav]'); // Localiza la barra histórica.
             if (!menu && hud && sequence[index]) { // Migra actividades registradas sin cabecera declarativa.
@@ -517,7 +517,20 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             breadcrumb.className = 'academy-activity-breadcrumb'; // Aplica una jerarquía discreta.
             breadcrumb.textContent = courseName + ' / ' + category; // Identifica curso y tipo de actividad.
             pager.append(breadcrumb); // Sitúa el contexto antes de los controles.
-            if (previous) pager.append(makeLink(coursePrefix + previous,'Anterior',true)); // Respeta el comienzo del itinerario.
+            const makePagerLink = (route, direction, item) => { // Construye el enlace superior sin cambiar la ruta curricular.
+                const link = makeLink(coursePrefix + route, direction, true); // Reutiliza el icono y la semántica de navegación.
+                const name = item?.label ? labelFor(item) : ''; // Recupera el título oficial cuando está disponible.
+                if (!name) return link; // Conserva la flecha si no existe un título verificado.
+                const destination = document.createElement('span'); // Separa el destino de la dirección.
+                destination.className = 'academy-pager-destination'; // Permite adaptar el título mediante la plantilla.
+                destination.textContent = name; // Inserta texto sin interpretar HTML.
+                link.append(destination); // Añade el nombre a la acción existente.
+                link.classList.add('academy-pager-named'); // Identifica los enlaces con destino confirmado.
+                link.setAttribute('aria-label', direction + ': ' + name); // Comunica la dirección y el destino al lector.
+                link.title = direction + ': ' + name; // Conserva el título completo como ayuda adicional.
+                return link; // Devuelve el enlace nativo.
+            };
+            if (previous) pager.append(makePagerLink(previous,'Anterior',sequence.find(item => routeFor(item) === previous) || previousItem)); // Conserva el destino previo real. // Respeta el comienzo del itinerario.
             const selector = document.createElement('div'); // Agrupa el selector y su acción explícita.
             selector.className = 'academy-activity-selector'; // Adapta su ancho al espacio disponible.
             const selectLabel = document.createElement('label'); // Identifica la posición, no el progreso conseguido.
@@ -552,7 +565,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             go.setAttribute('aria-label','Ir a la actividad seleccionada'); // Describe el destino para lectores de pantalla.
             go.addEventListener('click', () => { if (select.value) location.assign(select.value); }); // Abre únicamente la opción seleccionada.
             if (sequence.length) { selector.append(selectLabel,select,go); pager.append(selector); } // No muestra listas ficticias.
-            if (following) pager.append(makeLink(coursePrefix + following,'Siguiente',true)); // Incluye la transición al siguiente nivel o curso.
+            if (following) pager.append(makePagerLink(following,'Siguiente',sequence.find(item => routeFor(item) === following) || followingItem)); // Conserva las transiciones entre cursos. // Incluye la transición al siguiente nivel o curso.
             const header = menu.closest('.academy-practice-header, .git-exercise-header, .hc-practice-header') || menu.parentElement?.querySelector(':scope > .academy-practice-header, :scope > .git-exercise-header, :scope > .hc-practice-header'); // Reconoce cabeceras declaradas e históricas contiguas.
             const heading = header?.querySelector(':scope > h1'); // Solo reorganiza títulos que pertenecen a esa cabecera.
             if (heading) { // Evita trasladar títulos que formen parte de un simulador independiente.
@@ -815,7 +828,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     // La barra superior consume el constructor universal y la secuencia del curso.
     window.AcademyPracticeNavigation.mount({ // Entrega rutas calculadas sin duplicar el catálogo.
-        coursePrefix, repoPrefix, previous: prev?.route, following: next?.route,
+        coursePrefix, repoPrefix, previous: prev?.route, following: next?.route, previousItem: prev, followingItem: next,
         sequence, index: idx, hud: nav, category: htmlSection === HTML_HUD_SEQUENCES['Proyectos/'] ? 'Proyectos' : currentRoute.startsWith('Laboratorios/') ? 'Laboratorios' : currentRoute.startsWith('Evaluaciones/') ? 'Evaluaciones' : 'Ejercicios'
     }); // Monta únicamente las vistas declaradas.
 
