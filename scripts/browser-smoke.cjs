@@ -467,15 +467,30 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'false' &&
         sidebarArrowDirection('right'));
     frame.style.width = '375px';
-    await waitFor('No se inicializó el cajón móvil con la preferencia persistida',
-      () => browser().innerWidth === 375 &&
-        page().documentElement.dataset.sidebarCollapsed === 'true' &&
-        page().getElementById('sidebarToggleBtn').getAttribute('aria-label') === 'Cerrar menú de cursos' &&
-        sidebarArrowDirection('left'));
+    try {
+      await waitFor('No se inicializó el cajón móvil con la preferencia persistida',
+        () => browser().innerWidth === 375 &&
+          browser().matchMedia('(max-width: 768px)').matches &&
+          page().documentElement.dataset.sidebarCollapsed === 'true' &&
+          page().getElementById('sidebarToggleBtn').getAttribute('aria-label') === 'Cerrar menú de cursos' &&
+          sidebarArrowDirection('left') && page().getElementById('portalSidebar').inert);
+    } catch (error) {
+      // Conserva el criterio de aprobación y expone qué condición falló si el problema reaparece.
+      const icon = page().querySelector('#sidebarToggleBtn .sidebar-toggle-icon svg');
+      throw new Error(error.message + ': ' + JSON.stringify({
+        width: browser().innerWidth, mobileMedia: browser().matchMedia('(max-width: 768px)').matches,
+        preference: page().documentElement.dataset.sidebarCollapsed,
+        label: page().getElementById('sidebarToggleBtn').getAttribute('aria-label'),
+        transform: icon && browser().getComputedStyle(icon).transform,
+        inert: page().getElementById('portalSidebar').inert
+      }));
+    }
+    checks.push('Menú móvil cerrado: preferencia, chevron y navegación por teclado sincronizados');
     page().getElementById('mobileMenuBtn').click();
     await pending(350);
     check('Menú móvil: abre el cajón lateral con fondo discreto',
       page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
+      !page().getElementById('portalSidebar').inert &&
       page().getElementById('sidebarBackdrop').hidden === false);
     await waitFor('Menú móvil: la flecha debe apuntar a la izquierda pese a la preferencia contraída',
       () => page().documentElement.dataset.sidebarCollapsed === 'true' && sidebarArrowDirection('left') &&
@@ -486,6 +501,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     page().getElementById('sidebarToggleBtn').click();
     await waitFor('El botón interior no cerró el cajón móvil',
       () => !page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
+        page().getElementById('portalSidebar').inert &&
         page().activeElement === page().getElementById('mobileMenuBtn'));
     checks.push('Menú móvil: cierre mediante botón interior y restauración de foco');
     page().getElementById('mobileMenuBtn').click();
