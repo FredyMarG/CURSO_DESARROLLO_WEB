@@ -32911,3 +32911,22 @@ html:root:root[data-academy-view="portal"] body .academy-sidebar-area > .path-st
         font-size:14px; /* Mantiene visible el marcador nativo de expansión. */
     }
 }
+
+
+/* Portal: catálogo organizado por áreas curriculares. */
+html:root:root[data-academy-view="portal"] body #academyCourseOverview {
+    grid-template-columns:minmax(0,1fr); /* Reserva una fila de ancho disponible para cada área. */
+    gap:24px; /* Separa las áreas del catálogo. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-area {
+    min-inline-size:0; /* Permite reducir el ancho del grupo dentro de la cuadrícula. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-area > h3 {
+    font-size:1.1rem; /* Establece el tamaño del encabezado relativo a la raíz. */
+    margin-block:0 12px; /* Separa el encabezado de las tarjetas siguientes. */
+}
+html:root:root[data-academy-view="portal"] body .academy-overview-area-grid {
+    display:grid; /* Organiza los cursos en una cuadrícula. */
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); /* Crea tantas columnas como permita el ancho sin desbordar pantallas estrechas. */
+    gap:16px; /* Separa tarjetas en ambos ejes. */
+}
