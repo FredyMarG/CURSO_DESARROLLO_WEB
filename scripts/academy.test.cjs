@@ -515,7 +515,14 @@ test('Los centros contienen las prácticas sin perder destinos individuales del 
         if (center.courseId === 'css') { // CSS tiene un registro individual completo y ampliable.
             assert.ok(links.length>=7,center.href+' pierde cobertura de Fundamentos');
             assert.equal(links.length,children.length,center.href+' debe coincidir con el registro CSS');
-        } else { // Conserva el contrato histórico de los demás centros; Node registra parte de sus rutas en la secuencia.
+        } else if (center.courseId === 'node') { // Node ahora registra todos sus laboratorios independientes.
+            assert.ok(links.length >= counts.node,center.href+' pierde la cobertura histórica');
+            assert.equal(links.length,children.length,center.href+' debe coincidir con el registro Node');
+            for (const level of ['Fundamentos','Intermedio','Avanzado']) { // Conserva la nueva cobertura de los tres niveles.
+                assert.ok(links.some(link=>decodeURIComponent(link).startsWith(level+'/')),center.href+' falta '+level);
+            }
+            assert.ok(links.includes('Fundamentos/01-entorno-y-cli/index.html'),'Se perdió el laboratorio histórico de entorno');
+        } else { // Mantiene los contratos históricos de los otros cursos.
             assert.equal(links.length,counts[center.courseId],center.href);
         }
         for(const link of links) assert.ok(fs.existsSync(path.resolve(root,path.dirname(center.href),decodeURIComponent(link))),link);
