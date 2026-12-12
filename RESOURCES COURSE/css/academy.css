@@ -4232,7 +4232,7 @@
         border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
         border: 1px solid rgba(255, 255, 255, 0.14); /* Traza el borde en todo el perímetro (1px solid rgba(255, 255, 255, 0.14)), delimitando la caja entre el relleno interior y el margen exterior. */
         background: rgba(255, 255, 255, 0.05); /* Aplica un fondo semitransparente (rgba(255, 255, 255, 0.05)) en la regla de vista (.jr-nav-link) para superponerlo suavemente sobre las capas inferiores. */
-        transition: all 0.2s ease; /* Transición suave de propiedades */
+        transition: all 0.2s ease; /* Configura la transición de propiedades animables mediante all 0.2s ease; se aplica cuando cambia su valor. */
     }
 
     .jr-nav-link:hover:where(&, & *) { /* Regla de estilo para .jr-nav-link:hover */
@@ -4265,7 +4265,7 @@
         border: 2px solid rgba(255, 255, 255, 0.35); /* Traza el borde en todo el perímetro (2px solid rgba(255, 255, 255, 0.35)), delimitando la caja entre el relleno interior y el margen exterior. */
         cursor: pointer; /* Estilo del puntero al pasar encima */
         padding: 0; /* Elimina el relleno en padding dentro de la tabla de datos para que su contenido quede al ras o anule espaciados predeterminados del navegador. */
-        transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transición suave de propiedades */
+        transition: transform 0.2s ease, box-shadow 0.2s ease; /* Configura la transición de propiedades animables mediante transform 0.2s ease, box-shadow 0.2s ease; se aplica cuando cambia su valor. */
     }
 
     .theme-dot:hover:where(&, & *),
@@ -4379,7 +4379,7 @@
         font-weight: 600; /* Asigna el peso tipográfico 600 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
         font-size: 0.84rem; /* Fija el tamaño tipográfico en 0.84rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
         cursor: pointer; /* Estilo del puntero al pasar encima */
-        transition: all 0.2s; /* Transición suave de propiedades */
+        transition: all 0.2s; /* Configura la transición de propiedades animables mediante all 0.2s; se aplica cuando cambia su valor. */
     }
 
     .jr-slide-btn:hover:not(:disabled):where(&, & *) { /* Regla de estilo para .jr-slide-btn:hover:not(:disabled) */
@@ -4415,7 +4415,7 @@
     /* Rejilla de tarjetas interactivas (Lab + Reto + Quiz) */
     .jr-main-grid:where(&, & *) { /* Regla de estilo para .jr-main-grid */
         display: grid; /* Activa CSS Grid (grid) para organizar los hijos directos en filas y columnas bidimensionales. */
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Definición de columnas de la grilla */
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
         gap: 1.25rem; /* Separación entre filas y columnas */
     }
 
@@ -4504,7 +4504,7 @@
         font-weight: 600; /* Asigna el peso tipográfico 600 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
         font-size: 0.85rem; /* Fija el tamaño tipográfico en 0.85rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
         cursor: pointer; /* Estilo del puntero al pasar encima */
-        transition: all 0.2s; /* Transición suave de propiedades */
+        transition: all 0.2s; /* Configura la transición de propiedades animables mediante all 0.2s; se aplica cuando cambia su valor. */
     }
 
     .challenge-btn.primary:where(&, & *) { /* Regla de estilo para .challenge-btn.primary */
@@ -9441,7 +9441,7 @@
         box-shadow: 0 0 24px rgba(250, 204, 21, 0.1), 0 12px 32px rgba(0, 0, 0, 0.5) !important; /* Proyecta una sombra o anillo visual (0 0 24px rgba(250, 204, 21, 0.1), 0 12px 3…) que aporta profundidad o refuerza el estado de foco. */
         backdrop-filter: blur(12px); /* Filtro aplicado al fondo detrás del elemento */
         animation: neonFadeUp 0.35s ease both; /* Ejecuta la animación por fotogramas (neonFadeUp 0.35s ease both) respetando la preferencia reduced-motion cuando corresponda. */
-        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; /* Transición suave de propiedades */
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; /* Configura la transición de propiedades animables mediante border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; se aplica cuando cambia su valor. */
     }
 
     .enunciado:hover:where(&, & *),
@@ -9563,7 +9563,7 @@
         box-shadow: none !important; /* Proyecta una sombra o anillo visual (none !important) que aporta profundidad o refuerza el estado de foco. */
         backdrop-filter: none !important; /* Filtro aplicado al fondo detrás del elemento */
         display: grid !important; /* Define display: grid !important en la tarjeta de contenido para ajustar su modelo de caja y relación con el flujo circundante. */
-        grid-template-columns: 1.1fr 1.4fr 1fr 1.2fr; /* Definición de columnas de la grilla */
+        grid-template-columns: 1.1fr 1.4fr 1fr 1.2fr; /* Define las pistas de columna de Grid mediante 1.1fr 1.4fr 1fr 1.2fr; las unidades fr reparten el espacio libre. */
         gap: 10px; /* Separación entre filas y columnas */
         align-items: center; /* Centra los elementos en el eje transversal. */
         margin: 20px 0 !important; /* Separa externamente (margin: 20px 0 !important) a la tarjeta de contenido respecto a los bloques vecinos sin alterar su tamaño interior. */
@@ -9603,7 +9603,7 @@
 
     @media (max-width: 760px) { /* Regla responsiva según tamaño de pantalla */
         #solucion .grid-container:where(&, & *) { /* Regla de estilo para #solucion .grid-container */
-            grid-template-columns: 1fr; /* Definición de columnas de la grilla */
+            grid-template-columns: 1fr; /* Define las pistas de columna de Grid mediante 1fr; las unidades fr reparten el espacio libre. */
         }
     }
 
@@ -9644,7 +9644,7 @@
         box-shadow: none !important; /* Proyecta una sombra o anillo visual (none !important) que aporta profundidad o refuerza el estado de foco. */
         padding: 0 !important; /* Anula el relleno en padding (0) con prioridad !important para prevalecer sobre estilos base dentro de el panel de solución del ejercicio (#solucion .resultado:has(.aprobados)) para alinear el contenido al borde o limpiar estilos predeterminados del navegador. */
         display: grid !important; /* Activa CSS Grid (grid) con prioridad !important para prevalecer sobre estilos base en el panel de solución del ejercicio (#solucion .resultado:has(.aprobados)) para estructurar sus hijos en filas y columnas coordinadas. */
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Definición de columnas de la grilla */
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
         gap: 14px; /* Separación entre filas y columnas */
     }
 
@@ -9765,13 +9765,13 @@
         border: 2px dashed rgba(250, 204, 21, 0.45) !important; /* Traza el borde en todo el perímetro (2px dashed rgba(250, 204, 21, 0.45) !important), delimitando la caja entre el relleno interior y el margen exterior. */
         background: rgba(250, 204, 21, 0.05) !important; /* Aplica un fondo semitransparente (rgba(250, 204, 21, 0.05)) con prioridad !important para prevalecer sobre estilos base en la regla de vista (.zona-arrastre, .zona-drop) para superponerlo suavemente sobre las capas inferiores. */
         color: #e2e8f0 !important; /* Establece el color de primer plano (#e2e8f0) con prioridad !important para prevalecer sobre estilos base para textos e iconos dentro de la regla de vista (.zona-arrastre, .zona-drop). */
-        transition: all 0.25s ease; /* Transición suave de propiedades */
+        transition: all 0.25s ease; /* Configura la transición de propiedades animables mediante all 0.25s ease; se aplica cuando cambia su valor. */
     }
 
     .zona:where(&, & *) { /* Regla de estilo para .zona */
         border: 2px dashed rgba(250, 204, 21, 0.45); /* Traza el borde en todo el perímetro (2px dashed rgba(250, 204, 21, 0.45)), delimitando la caja entre el relleno interior y el margen exterior. */
         color: #e2e8f0; /* Establece el color de primer plano (#e2e8f0) para textos e iconos dentro de la regla de vista (.zona). */
-        transition: all 0.25s ease; /* Transición suave de propiedades */
+        transition: all 0.25s ease; /* Configura la transición de propiedades animables mediante all 0.25s ease; se aplica cuando cambia su valor. */
     }
 
     .zona-arrastre:hover:where(&, & *),
@@ -9822,7 +9822,7 @@
         border-radius: 10px !important; /* Suaviza las cuatro esquinas de la caja con radio 10px !important según la escala visual del sistema de diseño. */
         padding: 10px 12px !important; /* Añade relleno interior (padding: 10px 12px !important) en el botón de acción para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
         outline: none; /* Retira el contorno predeterminado en el botón de acción (none); requiere un indicador alternativo visible en :focus-visible para accesibilidad. */
-        transition: border-color 0.2s, box-shadow 0.2s; /* Transición suave de propiedades */
+        transition: border-color 0.2s, box-shadow 0.2s; /* Configura la transición de propiedades animables mediante border-color 0.2s, box-shadow 0.2s; se aplica cuando cambia su valor. */
     }
 
     input:focus:where(&, & *),
@@ -9848,7 +9848,7 @@
         box-shadow: 0 0 16px rgba(250, 204, 21, 0.18) !important; /* Proyecta una sombra o anillo visual (0 0 16px rgba(250, 204, 21, 0.18) !importa…) que aporta profundidad o refuerza el estado de foco. */
         font-weight: 700 !important; /* Asigna el peso tipográfico 700 !important para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
         cursor: pointer; /* Estilo del puntero al pasar encima */
-        transition: transform 0.2s, box-shadow 0.2s, background 0.2s !important; /* Transición suave de propiedades */
+        transition: transform 0.2s, box-shadow 0.2s, background 0.2s !important; /* Configura la transición de propiedades animables mediante transform 0.2s, box-shadow 0.2s, background 0.2s; se aplica cuando cambia su valor. */
     }
 
     button:not(.swatch):not([data-color]):hover:where(&, & *),
@@ -10015,7 +10015,7 @@
         font-size: 0.76rem; /* Fija el tamaño tipográfico en 0.76rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
         font-weight: 600; /* Asigna el peso tipográfico 600 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
         text-decoration: none !important; /* Controla las líneas decorativas del texto (none !important), como subrayados en enlaces o su eliminación en botones tipo enlace. */
-        transition: all 0.2s ease; /* Transición suave de propiedades */
+        transition: all 0.2s ease; /* Configura la transición de propiedades animables mediante all 0.2s ease; se aplica cuando cambia su valor. */
     }
 
     .neon-portal-pill:hover:where(&, & *) { /* Regla de estilo para .neon-portal-pill:hover */
@@ -20819,7 +20819,7 @@ main[data-css-project="web-page-animations"] {
     transform-origin: left; /* Punto pivote de la transformación */
     transform: scaleX(0); /* Transformación geométrica acelerada por GPU */
     z-index: 1000; /* Orden de apilamiento en el eje Z */
-    animation: css-demo-web-page-animations-growScrollBar linear both; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-growScrollBar linear both; /* Configura la animación mediante css-demo-web-page-animations-growScrollBar linear both; los fotogramas se definen en la regla @keyframes correspondiente. */
     animation-timeline: scroll(root block); /* Vincula el progreso de la animación al scroll o vista */
 }
 
@@ -20832,7 +20832,7 @@ main[data-css-project="web-page-animations"] {
     opacity: 0.28; /* Nivel de transparencia (0 a 1) */
     pointer-events: none; /* Controla si el elemento intercepta eventos del puntero */
     z-index: 0; /* Orden de apilamiento en el eje Z */
-    animation: css-demo-web-page-animations-floatOrb 11s ease-in-out infinite alternate; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-floatOrb 11s ease-in-out infinite alternate; /* Configura la animación mediante css-demo-web-page-animations-floatOrb 11s ease-in-out infinite alternate; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -20893,7 +20893,7 @@ main[data-css-project="web-page-animations"] {
     height: 38px; /* Asigna height: 38px en la vista previa del proyecto CSS (.header__logo) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     border-radius: 10px; /* Suaviza las cuatro esquinas de la caja con radio 10px en píxeles CSS fijos según la escala visual del sistema de diseño. */
     object-fit: cover; /* Ajuste de imagen o video dentro de su caja */
-    transition: transform 0.4s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.4s ease; /* Configura la transición de propiedades animables mediante transform 0.4s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -20934,7 +20934,7 @@ main[data-css-project="web-page-animations"] {
     font-weight: 600; /* Asigna el peso tipográfico 600 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
     position: relative; /* Posiciona la vista previa del proyecto CSS (.header__nav-item a) en flujo normal (relative), creando el bloque contenedor de referencia para hijos o pseudoelementos absolutos. */
     padding: 6px 2px; /* Añade relleno interior (padding: 6px 2px) en la barra superior fija para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
-    transition: color 0.25s ease; /* Interpolación suave al cambiar propiedades */
+    transition: color 0.25s ease; /* Configura la transición de propiedades animables mediante color 0.25s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -20948,7 +20948,7 @@ main[data-css-project="web-page-animations"] {
     background: linear-gradient(90deg, var(--cyan), var(--violet)); /* Fondo (color, degradado o imagen) */
     transform: scaleX(0); /* Transformación geométrica acelerada por GPU */
     transform-origin: right; /* Punto pivote de la transformación */
-    transition: transform 0.3s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.3s ease; /* Configura la transición de propiedades animables mediante transform 0.3s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -20975,13 +20975,13 @@ main[data-css-project="web-page-animations"] {
     border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
     border-radius: 24px; /* Suaviza las cuatro esquinas de la caja con radio 24px en píxeles CSS fijos según la escala visual del sistema de diseño. */
     backdrop-filter: blur(16px); /* Efecto visual (desenfoque) sobre el fondo trasero */
-    animation: css-demo-web-page-animations-heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; /* Configura la animación mediante css-demo-web-page-animations-heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
 .hero__grid { /* Regla para .hero__grid */
     display: grid; /* Activa CSS Grid (grid) en el encabezado principal del módulo o portada (.hero__grid) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: 240px 1fr; /* Definición de columnas en CSS Grid */
+    grid-template-columns: 240px 1fr; /* Define las pistas de columna de Grid mediante 240px 1fr; las unidades fr reparten el espacio libre. */
     gap: 36px; /* Separación uniforme entre filas y columnas */
     align-items: center; /* Alinea los elementos dentro de su celda en el eje de bloque (center) dentro de la cuadrícula CSS Grid. */
 }
@@ -21002,7 +21002,7 @@ main[data-css-project="web-page-animations"] {
     inset: 0; /* Atajo para los cuatro lados de posicionamiento */
     border-radius: 50%; /* Redondea las esquinas al máximo (50%) para formar un círculo o cápsula tipo píldora. */
     background: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--emerald), var(--cyan)); /* Fondo (color, degradado o imagen) */
-    animation: css-demo-web-page-animations-spinOrbit 6s linear infinite; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-spinOrbit 6s linear infinite; /* Configura la animación mediante css-demo-web-page-animations-spinOrbit 6s linear infinite; los fotogramas se definen en la regla @keyframes correspondiente. */
     padding: 4px; /* Añade relleno interior (padding: 4px) en la cabecera principal (hero) para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
 }
 
@@ -21014,7 +21014,7 @@ main[data-css-project="web-page-animations"] {
     border-radius: 50%; /* Redondea las esquinas al máximo (50%) para formar un círculo o cápsula tipo píldora. */
     object-fit: cover; /* Ajuste de imagen o video dentro de su caja */
     border: 4px solid var(--bg); /* Borde completo (grosor, estilo y color) */
-    transition: transform 0.4s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.4s ease; /* Configura la transición de propiedades animables mediante transform 0.4s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -21043,7 +21043,7 @@ main[data-css-project="web-page-animations"] {
     height: 9px; /* Asigna height: 9px en la vista previa del proyecto CSS (.status-pill__dot) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     border-radius: 50%; /* Redondea las esquinas al máximo (50%) para formar un círculo o cápsula tipo píldora. */
     background: var(--emerald); /* Fondo (color, degradado o imagen) */
-    animation: css-demo-web-page-animations-pulseDot 1.6s ease-in-out infinite; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-pulseDot 1.6s ease-in-out infinite; /* Configura la animación mediante css-demo-web-page-animations-pulseDot 1.6s ease-in-out infinite; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -21060,7 +21060,7 @@ main[data-css-project="web-page-animations"] {
     -webkit-background-clip: text; /* Prefijo WebKit para recorte de fondo sobre texto */
     background-clip: text; /* Recorte del fondo (ej. sobre texto) */
     color: transparent; /* Establece el color de primer plano (transparent) para textos e iconos dentro de la vista previa del proyecto CSS (.kinetic-text). */
-    animation: css-demo-web-page-animations-shimmerText 4s linear infinite; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-shimmerText 4s linear infinite; /* Configura la animación mediante css-demo-web-page-animations-shimmerText 4s linear infinite; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -21090,7 +21090,7 @@ main[data-css-project="web-page-animations"] {
     text-decoration: none; /* Decoración del texto (subrayado o ninguna) */
     cursor: pointer; /* Forma del cursor al pasar por encima */
     border: 0; /* Suprime el contorno nativo en border (0) en el botón de acción para evitar bordes dobles o líneas por defecto del navegador. */
-    transition: transform 0.25s ease, box-shadow 0.25s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.25s ease, box-shadow 0.25s ease; /* Configura la transición de propiedades animables mediante transform 0.25s ease, box-shadow 0.25s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -21137,7 +21137,7 @@ main[data-css-project="web-page-animations"] {
     display: flex; /* Activa Flexbox (flex) en la vista previa del proyecto CSS (.marquee__track) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     gap: 44px; /* Separación uniforme entre filas y columnas */
     width: max-content; /* Fija width: max-content en la vista previa del proyecto CSS (.marquee__track), determinando su dimensión horizontal dentro del diseño del componente. */
-    animation: css-demo-web-page-animations-marqueeLoop 22s linear infinite; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-marqueeLoop 22s linear infinite; /* Configura la animación mediante css-demo-web-page-animations-marqueeLoop 22s linear infinite; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -21187,7 +21187,7 @@ main[data-css-project="web-page-animations"] {
 /* Barras de habilidades animadas */
 .skills__grid { /* Regla para .skills__grid */
     display: grid; /* Activa CSS Grid (grid) en la vista previa del proyecto CSS (.skills__grid) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
     gap: 16px; /* Separación uniforme entre filas y columnas */
 }
 
@@ -21197,7 +21197,7 @@ main[data-css-project="web-page-animations"] {
     border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
     border-radius: 16px; /* Suaviza las cuatro esquinas de la caja con radio 16px en píxeles CSS fijos según la escala visual del sistema de diseño. */
     padding: 18px; /* Reserva relleno interior (padding: 18px) dentro de la vista previa del proyecto CSS (.skill-card), separando su contenido del borde y ampliando el área visual o táctil. */
-    transition: transform 0.25s ease, border-color 0.25s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.25s ease, border-color 0.25s ease; /* Configura la transición de propiedades animables mediante transform 0.25s ease, border-color 0.25s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -21229,7 +21229,7 @@ main[data-css-project="web-page-animations"] {
     border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
     background: linear-gradient(90deg, var(--cyan), var(--violet)); /* Fondo (color, degradado o imagen) */
     transform-origin: left; /* Punto pivote de la transformación */
-    animation: css-demo-web-page-animations-fillSkill 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-fillSkill 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; /* Configura la animación mediante css-demo-web-page-animations-fillSkill 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -21257,7 +21257,7 @@ main[data-css-project="web-page-animations"] {
 /* Galería de 6 tarjetas con animaciones distintas */
 .portfolio__grid { /* Regla para .portfolio__grid */
     display: grid; /* Activa CSS Grid (grid) en la vista previa del proyecto CSS (.portfolio__grid) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
     gap: 20px; /* Separación uniforme entre filas y columnas */
 }
 
@@ -21269,7 +21269,7 @@ main[data-css-project="web-page-animations"] {
     border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
     border-radius: 18px; /* Suaviza las cuatro esquinas de la caja con radio 18px en píxeles CSS fijos según la escala visual del sistema de diseño. */
     padding: 24px; /* Reserva relleno interior (padding: 24px) dentro de la vista previa del proyecto CSS (.p-card), separando su contenido del borde y ampliando el área visual o táctil. */
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; /* Configura la transición de propiedades animables mediante transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -21304,7 +21304,7 @@ main[data-css-project="web-page-animations"] {
     inset: 0; /* Atajo para los cuatro lados de posicionamiento */
     background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%); /* Fondo (color, degradado o imagen) */
     transform: translateX(-120%); /* Transformación geométrica acelerada por GPU */
-    transition: transform 0.7s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.7s ease; /* Configura la transición de propiedades animables mediante transform 0.7s ease; se aplica cuando cambia su valor. */
 }
 
 .p-card--shine:hover::after {
@@ -21339,7 +21339,7 @@ main[data-css-project="web-page-animations"] {
 
 /* 5. Border Morph */
 .p-card--morph { /* Regla para .p-card--morph */
-    animation: css-demo-web-page-animations-morphRadius 6s ease-in-out infinite alternate; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-morphRadius 6s ease-in-out infinite alternate; /* Configura la animación mediante css-demo-web-page-animations-morphRadius 6s ease-in-out infinite alternate; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -21349,7 +21349,7 @@ main[data-css-project="web-page-animations"] {
                 linear-gradient(120deg, var(--cyan), var(--violet), var(--emerald), var(--cyan)) border-box;
     border: 2px solid transparent; /* Borde completo (grosor, estilo y color) */
     background-size: 100% 100%, 250% 250%; /* Configura la propiedad background-size con el valor 100% 100%, 250% 250% para ajustar el comportamiento o acabado de este componente. */
-    animation: css-demo-web-page-animations-borderFlow 4s linear infinite; /* Animación CSS declarada mediante @keyframes */
+    animation: css-demo-web-page-animations-borderFlow 4s linear infinite; /* Configura la animación mediante css-demo-web-page-animations-borderFlow 4s linear infinite; los fotogramas se definen en la regla @keyframes correspondiente. */
 }
 
 
@@ -21364,7 +21364,7 @@ main[data-css-project="web-page-animations"] {
 
 .contact__form { /* Regla para .contact__form */
     display: grid; /* Activa CSS Grid (grid) en la vista previa del proyecto CSS (.contact__form) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(2, 1fr); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* Define las pistas de columna de Grid mediante repeat(2, 1fr); las unidades fr reparten el espacio libre. */
     gap: 16px; /* Separación uniforme entre filas y columnas */
 }
 
@@ -21389,7 +21389,7 @@ main[data-css-project="web-page-animations"] {
     background: rgba(5, 8, 22, 0.75); /* Fondo (color, degradado o imagen) */
     color: var(--text); /* Establece el color de primer plano (var(--text)) para textos e iconos dentro de el control de formulario (.field input, .field textarea). */
     font: inherit; /* Atajo tipográfico heredado */
-    transition: border-color 0.25s ease, box-shadow 0.25s ease; /* Interpolación suave al cambiar propiedades */
+    transition: border-color 0.25s ease, box-shadow 0.25s ease; /* Configura la transición de propiedades animables mediante border-color 0.25s ease, box-shadow 0.25s ease; se aplica cuando cambia su valor. */
 }
 
 
@@ -27424,7 +27424,7 @@ html:root:root body [data-node-demo="tasks"] {
   padding: 7px 14px; /* Añade relleno interior (padding: 7px 14px) en el botón de acción para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
   border-radius: 10px; /* Suaviza las cuatro esquinas de la caja con radio 10px en píxeles CSS fijos según la escala visual del sistema de diseño. */
   font-size: 0.88rem; /* Fija el tamaño tipográfico en 0.88rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
-  transition: 0.2s; /* Interpolación suave al cambiar propiedades */
+  transition: 0.2s; /* Configura la transición de propiedades animables mediante 0.2s; se aplica cuando cambia su valor. */
 }
 
 /* Efecto hover estándar en botones de navegación */
@@ -27450,14 +27450,14 @@ html:root:root body [data-node-demo="tasks"] {
 /* Rejilla principal de 2 columnas (57% tareas / 43% visores JSON) */
 .grid { /* Regla para .grid */
   display: grid; /* Activa CSS Grid (grid) en el selector .grid para estructurar sus hijos en filas y columnas coordinadas. */
-  grid-template-columns: 1.15fr 0.85fr; /* Definición de columnas en CSS Grid */
+  grid-template-columns: 1.15fr 0.85fr; /* Define las pistas de columna de Grid mediante 1.15fr 0.85fr; las unidades fr reparten el espacio libre. */
   gap: 20px; /* Separación uniforme entre filas y columnas */
 }
 
 /* En pantallas pequeñas (< 820px) apila las columnas verticalmente */
 @media (max-width: 820px) {
   .grid { /* Regla para .grid */
-    grid-template-columns: 1fr; /* Definición de columnas en CSS Grid */
+    grid-template-columns: 1fr; /* Define las pistas de columna de Grid mediante 1fr; las unidades fr reparten el espacio libre. */
   }
 }
 
@@ -27508,7 +27508,7 @@ html:root:root body [data-node-demo="tasks"] {
   cursor: pointer; /* Forma del cursor al pasar por encima */
   font-family: var(--font); /* Familia tipográfica aplicada al texto */
   font-weight: 600; /* Asigna el peso tipográfico 600 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
-  transition: 0.2s; /* Interpolación suave al cambiar propiedades */
+  transition: 0.2s; /* Configura la transición de propiedades animables mediante 0.2s; se aplica cuando cambia su valor. */
 }
 
 /* Botón principal de creación (+ Agregar) */
@@ -28559,7 +28559,7 @@ code { /* Regla para code */
     border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
     border: 1px solid rgba(255, 255, 255, 0.14); /* Borde completo (grosor, estilo y color) */
     background: rgba(255, 255, 255, 0.05); /* Fondo (color, degradado o imagen) */
-    transition: all 0.2s ease; /* Interpolación suave al cambiar propiedades */
+    transition: all 0.2s ease; /* Configura la transición de propiedades animables mediante all 0.2s ease; se aplica cuando cambia su valor. */
 }
 
 [data-js-http-demo="ajax-htdocs"] .nav-pill:hover {
@@ -28630,7 +28630,7 @@ code { /* Regla para code */
 /* Espacio de trabajo de 2 columnas */
 [data-js-http-demo="ajax-htdocs"] .workspace { /* Regla para .workspace */
     display: grid; /* Activa CSS Grid (grid) en la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .workspace) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
     gap: 1.5rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -28719,7 +28719,7 @@ code { /* Regla para code */
     align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Centra el conjunto de elementos en el eje de distribución. */
     gap: 8px; /* Separación uniforme entre filas y columnas */
-    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Configura la transición de propiedades animables mediante transform 0.2s ease, box-shadow 0.2s ease; se aplica cuando cambia su valor. */
 }
 
 [data-js-http-demo="ajax-htdocs"] #submit-button:hover { /* Regla para #submit-button:hover */
@@ -28818,7 +28818,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="ajax-htdocs"] .steps { /* Regla para .steps */
     display: grid; /* Activa CSS Grid (grid) en la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .steps) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
     gap: 1rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -30137,7 +30137,7 @@ code { /* Regla para code */
     border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
     border: 1px solid rgba(255, 255, 255, 0.14); /* Borde completo (grosor, estilo y color) */
     background: rgba(255, 255, 255, 0.05); /* Fondo (color, degradado o imagen) */
-    transition: all 0.2s ease; /* Interpolación suave al cambiar propiedades */
+    transition: all 0.2s ease; /* Configura la transición de propiedades animables mediante all 0.2s ease; se aplica cuando cambia su valor. */
 }
 
 [data-js-http-demo="axios-fetch"] .nav-pill:hover {
@@ -30224,7 +30224,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .workspace { /* Regla para .workspace */
     display: grid; /* Activa CSS Grid (grid) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .workspace) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
     gap: 1.5rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -30272,7 +30272,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .client-picker { /* Regla para .client-picker */
     display: grid; /* Activa CSS Grid (grid) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .client-picker) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: 1fr 1fr; /* Definición de columnas en CSS Grid */
+    grid-template-columns: 1fr 1fr; /* Define las pistas de columna de Grid mediante 1fr 1fr; las unidades fr reparten el espacio libre. */
     gap: 8px; /* Separación uniforme entre filas y columnas */
     background: #070b15; /* Fondo (color, degradado o imagen) */
     padding: 5px; /* Reserva relleno interior (padding: 5px) dentro de la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .client-picker), separando su contenido del borde y ampliando el área visual o táctil. */
@@ -30290,7 +30290,7 @@ code { /* Regla para code */
     font-weight: 700; /* Asigna el peso tipográfico 700 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
     font-size: 0.92rem; /* Fija el tamaño tipográfico en 0.92rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
     cursor: pointer; /* Forma del cursor al pasar por encima */
-    transition: all 0.2s ease; /* Interpolación suave al cambiar propiedades */
+    transition: all 0.2s ease; /* Configura la transición de propiedades animables mediante all 0.2s ease; se aplica cuando cambia su valor. */
 }
 
 [data-js-http-demo="axios-fetch"] .client-option:hover {
@@ -30357,7 +30357,7 @@ code { /* Regla para code */
     align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Centra el conjunto de elementos en el eje de distribución. */
     gap: 8px; /* Separación uniforme entre filas y columnas */
-    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Interpolación suave al cambiar propiedades */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Configura la transición de propiedades animables mediante transform 0.2s ease, box-shadow 0.2s ease; se aplica cuando cambia su valor. */
 }
 
 [data-js-http-demo="axios-fetch"] #submit-button:hover { /* Regla para #submit-button:hover */
@@ -30459,7 +30459,7 @@ code { /* Regla para code */
 [data-js-http-demo="axios-fetch"] .steps,
 [data-js-http-demo="axios-fetch"] .comparison-grid { /* Regla para .steps, .comparison-grid */
     display: grid; /* Activa CSS Grid (grid) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .steps, [data-js-http-demo="axios-fetch"] .comparison-grid) para estructurar sus hijos en filas y columnas coordinadas. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); /* Genera columnas según el espacio disponible y colapsa las pistas vacías; minmax establece sus límites. */
     gap: 1rem; /* Separación uniforme entre filas y columnas */
 }
 
