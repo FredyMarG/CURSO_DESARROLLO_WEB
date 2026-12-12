@@ -33083,3 +33083,29 @@ html:root:root body :is(.jr-top-nav,.academy-module-dock,.academy-practice-menu,
         width: 100%; /* Aprovecha el ancho de la barra en pantallas estrechas. */
     }
 }
+
+/* Indicadores de orientación en documentación y evaluaciones. */
+html:root:root[data-academy-view~="documentation"] body .academy-doc-search-status {
+    font-size: .85rem; /* Diferencia el recuento de los títulos del temario. */
+    line-height: 1.5; /* Mantiene legibles avisos de varias líneas. */
+    color: #cbd5e1; /* Contrasta con la superficie del lector. */
+    margin-block: 8px 12px; /* Separa búsqueda y resultados. */
+}
+html:root:root body .academy-assessment-tracker {
+    display: grid; /* Coloca la etiqueta y el avance en filas. */
+    gap: 8px; /* Separa el estado del indicador. */
+    margin-block: 0 20px; /* Distingue la orientación de las preguntas. */
+    padding: 14px 16px; /* Protege el contenido del borde. */
+    border: 1px solid var(--academy-edge); /* Mantiene el contorno de la academia. */
+    border-radius: 12px; /* Comparte la geometría de los paneles. */
+    background: #111827; /* Distingue el avance de la zona de evaluación. */
+}
+html:root:root body .academy-assessment-tracker p {
+    color: #e2e8f0; /* Mantiene visible el recuento en todos los temas. */
+    margin: 0; /* Delega la separación en la cuadrícula. */
+}
+html:root:root body .academy-assessment-tracker progress {
+    width: 100%; /* Representa todas las preguntas del formulario. */
+    height: 10px; /* Permite leer el avance sin competir con las preguntas. */
+    accent-color: var(--academy-accent); /* Usa la identidad del curso, no un color de aprobación. */
+}
