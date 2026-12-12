@@ -16,6 +16,56 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const original = p => execFileSync('git', ['show', BASE + ':' + p], {cwd: ROOT, encoding: 'utf8'});
 const blocks = source => [...source.matchAll(/<(p|li|pre|h[1-6]|textarea)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).filter(text => text.length > 30);
 const scripts = source => [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
+// Excepciones explícitas, limitadas a la migración autorizada a Git Bash del módulo Instalación.
+// Cada bloque histórico reemplazado exige su equivalente concreto; los demás conservan igualdad literal.
+const installationBlocks = new Map([
+    [
+        "Prepara tu entorno profesional en Windows: elige la versión LTS correcta, instala con el instalador oficial o nvm-windows, resuelve errores de PATH y PowerShell, y configura VS Code.",
+        "Prepara tu entorno profesional en Windows: elige la versión LTS correcta, instala con el instalador oficial o nvm-windows, resuelve errores de PATH en Git Bash, y configura VS Code."
+    ],
+    [
+        "Opción 2 (PowerShell con winget): instala Node.js LTS con un solo comando:",
+        "Opción 2 (Git Bash con winget.exe): instala Node.js LTS con un solo comando:"
+    ],
+    [
+        "# Instalar Node.js LTS usando winget winget install OpenJS.NodeJS.LTS",
+        "# Instalar Node.js LTS usando winget winget.exe install OpenJS.NodeJS.LTS"
+    ],
+    [
+        "# Comprobar versiones instaladas y ruta exacta del binario node -v npm -v where.exe node",
+        "# Comprobar versiones instaladas y ruta exacta del binario node -v npm -v command -v node"
+    ],
+    [
+        "Si aparece \"'node' no se reconoce como un comando...\", cierra y vuelve a abrir VS Code o PowerShell.",
+        "Si aparece \"'node' no se reconoce como un comando...\", cierra y vuelve a abrir VS Code o Git Bash."
+    ],
+    [
+        "Solucionar Bloqueo de Scripts en PowerShell",
+        "Diagnosticar el entorno de Git Bash"
+    ],
+    [
+        "Si PowerShell muestra \"la ejecución de scripts está deshabilitada en este sistema\" al ejecutar npm, habilita scripts firmados localmente para tu usuario actual:",
+        "Selecciona Git Bash como perfil de terminal en VS Code. Si npm o node no se encuentran, comprueba qué ejecutables reconoce Bash y vuelve a abrir la terminal después de modificar el PATH de Windows. No necesitas cambiar políticas de ejecución del sistema."
+    ],
+    [
+        "# Consultar la política actual Get-ExecutionPolicy -Scope CurrentUser # Permitir scripts locales y paquetes npm de forma segura Set-ExecutionPolicy -Scope CurrentUser RemoteSigned",
+        "# Identifica los ejecutables que Bash puede localizar. command -v node command -v npm # Descarta rutas de comandos almacenadas en caché y verifica npm. hash -r npm -v"
+    ],
+    [
+        "La mayoría de bloqueos al empezar en Windows no son fallos de tu código JavaScript, sino de PATH o políticas de PowerShell. Identifícalos en segundos:",
+        "La mayoría de bloqueos al empezar en Windows no son fallos de tu código JavaScript, sino de PATH o configuración del perfil de terminal. Identifícalos en segundos:"
+    ]
+]);
+const installationScriptReplacements = [
+    [
+        "                    where: `PS C:\\\\Proyecto> where.exe node\\nC:\\\\Program Files\\\\nodejs\\\\node.exe`,",
+        "                    where: `$ command -v node\\n/c/Program Files/nodejs/node`,"
+    ],
+    [
+        "                    nvm: `PS C:\\\\> nvm list\\n  * 22.14.0 (Currently using 64-bit executable)\\n    20.18.1`",
+        "                    nvm: `$ nvm list\\n  * 22.14.0 (Currently using 64-bit executable)\\n    20.18.1`"
+    ]
+];
 for (const [i, name] of NAMES.entries()) {
     test('Ruta histórica Node: ' + name, () => {
         const oldPath = 'NODE/' + name + '/index.html';
@@ -30,7 +80,23 @@ for (const [i, name] of NAMES.entries()) {
         assert.doesNotMatch(alias, /plantilla\/|fonts\.googleapis/);
         assert.match(canonical, /data-course-progress-key=/);
         const available = new Set(blocks(canonical));
-        for (const text of blocks(old)) assert.ok(available.has(text), 'Bloque educativo ausente: ' + text.slice(0, 100));
-        for (const script of scripts(old)) assert.ok(scripts(canonical).includes(script), 'Simulador histórico no conservado íntegramente');
+        const installation = name === '03. Instalacion'; // Solo esta ruta admite cambios de consola autorizados.
+        for (const text of blocks(old)) {
+            const expected = installation ? installationBlocks.get(text) || text : text;
+            assert.ok(available.has(expected), 'Bloque educativo ausente: ' + expected.slice(0, 100));
+        }
+        for (const script of scripts(old)) {
+            const expected = installation ? installationScriptReplacements.reduce((source, [from,to]) => source.replace(from,to), script) : script;
+            assert.ok(scripts(canonical).includes(expected), 'Simulador histórico no conservado íntegramente');
+        }
+        if (installation) {
+            for (const [from,to] of installationBlocks) {
+                assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente');
+                assert.ok(available.has(to), 'Falta equivalente Git Bash');
+            }
+            assert.doesNotMatch(canonical, /PowerShell|Get-ExecutionPolicy|Set-ExecutionPolicy|where\.exe/i);
+            assert.match(canonical, /command -v npm/);
+            assert.match(canonical, /hash -r/);
+        }
     });
 }
