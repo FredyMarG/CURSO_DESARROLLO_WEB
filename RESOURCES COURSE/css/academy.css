@@ -14173,17 +14173,10 @@ body[data-tech="js"] .academy-js-simulator .io-control-label {
     color: var(--tech-accent);
 }
 body[data-tech="js"] .academy-js-simulator .io-split-view {
-    /* Rejilla CSS de dos columnas responsivas */
-    display: grid;
-    /* Dos columnas proporcionales */
-    grid-template-columns: 1.1fr 0.9fr;
-    /* Espacio entre columnas */
-    gap: 1rem;
+    display: grid; /* Organiza el contenido del simulador. */
+    grid-template-columns: 1fr; /* Conserva la columna de ancho completo que prevalecía en la cascada. */
+    gap: 1rem; /* Separa los bloques del simulador. */
 }
-body[data-tech="js"] .academy-js-simulator .io-split-view {
-        /* Una columna de ancho completo */
-        grid-template-columns: 1fr;
-    }
 body[data-tech="js"] .academy-js-simulator .io-scroll-viewport {
     /* Altura fija de 260px para forzar desplazamiento interno */
     height: 260px;
