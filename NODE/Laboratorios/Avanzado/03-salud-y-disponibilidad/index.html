@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 03 · Salud y disponibilidad | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 03 · AVANZADO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
+        <h1>Lab 03 · Salud y disponibilidad</h1>
+        <p class="academy-practice-description">Distingue si un proceso sigue vivo de si está disponible para recibir trabajo. Prerrequisitos: HTTP y APIs, Testing y Despliegue.</p>
+        <a class="academy-pill-btn" href="../../../Avanzado/17.%20DespliegueProduccion/index.html">Repasar despliegue</a>
+    </header>
+    <section class="academy-horizontal-grid" data-practice-layout="balanced" aria-label="Práctica y comprobaciones">
+        <article class="academy-card-panel">
+            <h2>Construcción y ejecución real</h2>
+            <p>Usa Git Bash y Node.js. Trabaja en una carpeta temporal; no publiques el servidor en Internet.</p>
+            <pre class="code-block"><code>lab=$(mktemp -d)
+cd "$lab"
+pwd</code></pre>
+            <ol><li>Crea una fábrica de servidores HTTP que exponga <code>/health</code> y <code>/ready</code>.</li><li>Devuelve JSON y diferencia 200, 404, 405 y 503.</li><li>Implementa <code>prepararCierre()</code> para marcar el servicio como no disponible, sin detenerlo todavía.</li><li>Escribe pruebas nativas con un puerto efímero y libera el servidor al finalizar.</li></ol>
+            <p>Guarda ambos archivos descargables en la carpeta temporal cuando quieras contrastar tu solución.</p>
+            <pre class="code-block"><code>node --test solucion.test.cjs</code></pre>
+        </article>
+        <article class="academy-card-panel">
+            <h2>Evidencias y criterios</h2>
+            <ul><li>Antes del drenaje: /health y /ready devuelven 200.</li><li>Después de marcar indisponibilidad: /ready devuelve 503 y /health sigue respondiendo 200.</li><li>Las rutas desconocidas devuelven 404 y POST devuelve 405 con Allow: GET.</li><li>Las pruebas usan HTTP real local y cierran el puerto sin depender de servicios externos.</li></ul>
+            <p>Este ejercicio modela la señal de indisponibilidad; no implementa por sí solo un balanceador, el rechazo de solicitudes de negocio ni un cierre completo por SIGTERM.</p>
+            <h3>Reto autónomo</h3><p>Agrega una ruta de trabajo que devuelva 503 mientras el servicio no está listo. Prueba ambos estados y explica cómo se relaciona la señal de disponibilidad con un balanceador real.</p>
+        </article>
+    </section>
+    <section class="academy-card-panel academy-hints-panel"><h2>Ayudas progresivas</h2><div class="academy-hints-list">
+        <details><summary>Pista 1 · Concepto</summary><p>Un proceso vivo puede dejar de estar disponible para nuevas solicitudes durante el drenaje.</p></details>
+        <details><summary>Pista 2 · Herramienta</summary><p>Usa node:http, node:test, node:assert/strict y un puerto 0 para que el sistema asigne uno libre.</p></details>
+        <details><summary>Pista 3 · Procedimiento</summary><p>Guarda la disponibilidad en una variable del servicio, devuelve el estado según la ruta y cambia la variable antes de probar /ready otra vez.</p></details>
+        <details><summary>Pista 4 · Solución comentada</summary><pre class="code-block"><code>'use strict'; // Mantiene las declaraciones en modo estricto.
+// Propósito: distinguir salud del proceso y disponibilidad para recibir trabajo.
+const http = require('node:http'); // Usa HTTP nativo sin dependencias.
+function crearServicio() {
+    let listo = true; // El ejemplo no requiere conexiones externas para iniciar.
+    const servidor = http.createServer((req, res) =&gt; {
+        const ruta = new URL(req.url, 'http://localhost').pathname; // Separa ruta y consulta.
+        let estado = 404; // Una ruta no reconocida devuelve 404.
+        let datos = { error: 'Ruta no encontrada' };
+        if (req.method !== 'GET') {
+            estado = 405; // Las rutas del laboratorio son de solo lectura.
+            datos = { error: 'Método no permitido' };
+            res.setHeader('Allow', 'GET'); // Informa qué método está disponible.
+        } else if (ruta === '/health') {
+            estado = 200; // El proceso sigue respondiendo durante el drenaje.
+            datos = { estado: 'vivo' };
+        } else if (ruta === '/ready') {
+            estado = listo ? 200 : 503; // No acepta trabajo nuevo durante el drenaje.
+            datos = { listo };
+        }
+        res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' }); // Declara estado y formato.
+        res.end(JSON.stringify(datos)); // Termina cada respuesta con JSON.
+    });
+    return { servidor, prepararCierre() { listo = false; } }; // Separa la señal de disponibilidad del cierre del socket.
+}
+module.exports = { crearServicio }; // Permite probar una instancia aislada.
+</code></pre><p><a href="solucion.cjs" download>Descargar solución</a> · <a href="solucion.test.cjs" download>Descargar pruebas nativas</a>. Ejecuta las pruebas y conserva la salida.</p><p>Alternativa: encapsula la disponibilidad en un objeto de estado. El reto puede usar una condición antes de atender la ruta de trabajo, sin cambiar las respuestas de salud.</p></details>
+    </div></section>
+    <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
+</main></body></html>
