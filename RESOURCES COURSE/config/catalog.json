@@ -6642,5 +6642,28 @@
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "node-lab-02",
+    "title": "Lab 02 · Lectura y validación JSON",
+    "level": "Node.js",
+    "type": "proyecto",
+    "path": "NODE/Laboratorios/Intermedio/02-lectura-validacion-json/index.html",
+    "topics": [
+      "node",
+      "archivos",
+      "json",
+      "validación"
+    ],
+    "prerequisites": [
+      "node-doc-08",
+      "node-doc-09",
+      "node-doc-10",
+      "node-doc-11"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]
