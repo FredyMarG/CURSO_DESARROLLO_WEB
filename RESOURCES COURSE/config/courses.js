@@ -1436,6 +1436,7 @@ resources.push(
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"02. Resultados asíncronos","tag":"Intermedio","href":"NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html","cat":"ejercicios","desc":"Conserva resultados parciales con Promise.allSettled."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Intermedio","tag":"Evaluación","href":"NODE/Evaluaciones/intermedio.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
+    {"courseId":"node","icons":["node.svg"],"title":"03. Pruebas de validación","tag":"Avanzado","href":"NODE/Ejercicios/Avanzado/03-pruebas-validacion/index.html","cat":"ejercicios","desc":"Comprueba contratos y errores con node:test."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Avanzado","tag":"Evaluación","href":"NODE/Evaluaciones/avanzado.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"01. Informe de inventario","tag":"Fundamentos","href":"NODE/Proyectos/Fundamentos/informe-inventario/index.html","cat":"proyectos","desc":"Genera un informe de existencias a partir de un archivo JSON de ejemplo, utilizando módulos y npm."},
     {"courseId":"node","icons":["node.svg"],"title":"02. API de catálogo","tag":"Intermedio","href":"NODE/Proyectos/Intermedio/api-catalogo/index.html","cat":"proyectos","desc":"Publica una API HTTP local de productos con rutas, parámetros, respuestas JSON y códigos de estado."},
@@ -1447,6 +1448,7 @@ activitySequences.node = {
         {route:'Evaluaciones/fundamentos.html',label:'Evaluación de Fundamentos',icon:'ui-clipboard.svg'},
         {route:'Ejercicios/Intermedio/02-resultados-asincronos/index.html',label:'02. Resultados asíncronos · Intermedio',icon:'node.svg'},
         {route:'Evaluaciones/intermedio.html',label:'Evaluación de Intermedio',icon:'ui-clipboard.svg'},
+        {route:'Ejercicios/Avanzado/03-pruebas-validacion/index.html',label:'03. Pruebas de validación · Avanzado',icon:'node.svg'},
         {route:'Evaluaciones/avanzado.html',label:'Evaluación de Avanzado',icon:'ui-clipboard.svg'}
     ]},
     projects: {indexRoute:'Proyectos/index.html',indexLabel:'Índice de proyectos',items:[{route:'Proyectos/Fundamentos/informe-inventario/index.html',label:'01. Informe de inventario · Fundamentos',icon:'ui-folder.svg'},{route:'Proyectos/Intermedio/api-catalogo/index.html',label:'02. API de catálogo · Intermedio',icon:'ui-folder.svg'},{route:'Proyectos/Tareas/public/index.html',label:'03. Gestor de tareas · Avanzado',icon:'ui-folder.svg'}]},
