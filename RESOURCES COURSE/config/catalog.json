@@ -6288,5 +6288,340 @@
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-01",
+    "title": "01. Introducción",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/INTRODUCCION.md",
+    "topics": [
+      "node",
+      "Introducción"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-02",
+    "title": "02. Fundamentos",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/FUNDAMENTOS.md",
+    "topics": [
+      "node",
+      "Fundamentos"
+    ],
+    "prerequisites": [
+      "node-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-03",
+    "title": "03. Instalación",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/INSTALACION.md",
+    "topics": [
+      "node",
+      "Instalación"
+    ],
+    "prerequisites": [
+      "node-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-04",
+    "title": "04. REPL",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/REPL.md",
+    "topics": [
+      "node",
+      "REPL"
+    ],
+    "prerequisites": [
+      "node-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-05",
+    "title": "05. JavaScript moderno",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/JAVASCRIPT MODERNO.md",
+    "topics": [
+      "node",
+      "JavaScript moderno"
+    ],
+    "prerequisites": [
+      "node-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-06",
+    "title": "06. Módulos",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/MODULOS.md",
+    "topics": [
+      "node",
+      "Módulos"
+    ],
+    "prerequisites": [
+      "node-doc-05"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-07",
+    "title": "07. npm",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/NPM.md",
+    "topics": [
+      "node",
+      "npm"
+    ],
+    "prerequisites": [
+      "node-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-08",
+    "title": "08. JSON",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/JSON.md",
+    "topics": [
+      "node",
+      "JSON"
+    ],
+    "prerequisites": [
+      "node-doc-05",
+      "node-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-09",
+    "title": "09. Asincronía",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/ARQUITECTURA INTERNA ASINCRONIA.md",
+    "topics": [
+      "node",
+      "Asincronía"
+    ],
+    "prerequisites": [
+      "node-doc-05",
+      "node-doc-06"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-10",
+    "title": "10. Archivos nativos",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/ARCHIVOS NATIVOS.md",
+    "topics": [
+      "node",
+      "Archivos nativos"
+    ],
+    "prerequisites": [
+      "node-doc-08",
+      "node-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-11",
+    "title": "11. Process",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/PROCESS.md",
+    "topics": [
+      "node",
+      "Process"
+    ],
+    "prerequisites": [
+      "node-doc-03",
+      "node-doc-06"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-12",
+    "title": "12. Eventos y Streams",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/EVENTOS Y STREAMS.md",
+    "topics": [
+      "node",
+      "Eventos y Streams"
+    ],
+    "prerequisites": [
+      "node-doc-09",
+      "node-doc-10"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-13",
+    "title": "13. Criptografía y seguridad",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/CRYPTO Y SEGURIDAD.md",
+    "topics": [
+      "node",
+      "Criptografía y seguridad"
+    ],
+    "prerequisites": [
+      "node-doc-06",
+      "node-doc-08"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-14",
+    "title": "14. HTTP y APIs",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/HTTP Y APIS.md",
+    "topics": [
+      "node",
+      "HTTP y APIs"
+    ],
+    "prerequisites": [
+      "node-doc-09",
+      "node-doc-11",
+      "node-doc-12"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-15",
+    "title": "15. Testing",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/TESTING.md",
+    "topics": [
+      "node",
+      "Testing"
+    ],
+    "prerequisites": [
+      "node-doc-09",
+      "node-doc-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-16",
+    "title": "16. Autenticación y JWT",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/AUTENTICACION Y JWT.md",
+    "topics": [
+      "node",
+      "Autenticación y JWT"
+    ],
+    "prerequisites": [
+      "node-doc-13",
+      "node-doc-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-doc-17",
+    "title": "17. Despliegue y producción",
+    "level": "Node.js",
+    "type": "documentación",
+    "path": "NODE/Documentacion/apuntes/DESPLIEGUE Y PRODUCCION.md",
+    "topics": [
+      "node",
+      "Despliegue y producción"
+    ],
+    "prerequisites": [
+      "node-doc-11",
+      "node-doc-14",
+      "node-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-lab-01",
+    "title": "Lab 01 · Entorno y CLI",
+    "level": "Node.js",
+    "type": "proyecto",
+    "path": "NODE/Laboratorios/Fundamentos/01-entorno-y-cli/index.html",
+    "topics": [
+      "node",
+      "terminal",
+      "entorno"
+    ],
+    "prerequisites": [
+      "node-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]
