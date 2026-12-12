@@ -255,7 +255,7 @@
         border: 1px solid rgba(56, 189, 248, 0.3);
         /* Relleno interno */
         padding: 4px 10px;
-        /* Bordes completamente redondeados */
+        /* Establece el relleno interior de la caja con 4px 10px. */
         border-radius: 999px;
         /* Evita saltos de línea dentro de la insignia */
         white-space: nowrap;
@@ -357,7 +357,7 @@
         z-index: 1; /* Establece el nivel de apilamiento en el contexto actual (1). */
         /* Ancho máximo legible */
         max-width: 1100px;
-        /* Centrado horizontal */
+        /* Limita el ancho máximo de la caja a 1100px. */
         margin: 0 auto;
         /* Margen superior/inferior para liberar barras fijas */
         padding: 88px 24px 96px;
@@ -1374,7 +1374,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height:100vh; /* Reserva como mínimo la altura del viewport; permite crecer si el contenido necesita más espacio. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Orbes de iluminación ambiental */
@@ -1404,7 +1404,7 @@
             .wrap:where(&, & *) {
                 max-width: 1080px; /* Limita el ancho máximo de el contenedor principal centrado a 1080px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Barra superior de navegación */
@@ -1736,7 +1736,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height: 100vh; /* Garantiza una altura mínima de 100vh en el cuerpo base de la vista (body) respecto a la ventana visible para cubrir toda la pantalla. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Estilos para .glow */
@@ -1766,7 +1766,7 @@
             .wrap:where(&, & *) {
                 max-width: 980px; /* Limita el ancho máximo de el contenedor principal centrado a 980px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Los márgenes horizontales automáticos centran la caja cuando sobra espacio en su contenedor. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Estilos para .top */
@@ -1928,7 +1928,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height: 100vh; /* Garantiza una altura mínima de 100vh en el cuerpo base de la vista (body) respecto a la ventana visible para cubrir toda la pantalla. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Estilos para .glow */
@@ -1958,7 +1958,7 @@
             .wrap:where(&, & *) {
                 max-width: 980px; /* Limita el ancho máximo de el contenedor principal centrado a 980px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Los márgenes horizontales automáticos centran la caja cuando sobra espacio en su contenedor. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Estilos para .top */
@@ -2101,7 +2101,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height: 100vh; /* Garantiza una altura mínima de 100vh en el cuerpo base de la vista (body) respecto a la ventana visible para cubrir toda la pantalla. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Estilos para .glow */
@@ -2131,7 +2131,7 @@
             .wrap:where(&, & *) {
                 max-width: 1020px; /* Limita el ancho máximo de el contenedor principal centrado a 1020px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Los márgenes horizontales automáticos centran la caja cuando sobra espacio en su contenedor. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Estilos para .top */
@@ -2397,7 +2397,7 @@
         border: 1px solid rgba(56, 189, 248, 0.3);
         /* Relleno interno tipo píldora */
         padding: 6px 16px;
-        /* Bordes completamente redondeados */
+        /* Establece el relleno interior de la caja con 6px 16px. */
         border-radius: 999px;
         /* Separación inferior respecto al título */
         margin-bottom: 14px;
@@ -2425,7 +2425,7 @@
         color: var(--text-muted);
         /* Ancho máximo para facilitar la lectura */
         max-width: 720px;
-        /* Centrado horizontal y margen inferior */
+        /* Limita el ancho máximo de la caja a 720px. */
         margin: 0 auto 24px;
         /* Altura de línea cómoda */
         line-height: 1.6;
@@ -2575,7 +2575,7 @@
         color: var(--text-main);
         /* Relleno interno: algo menos a la izquierda porque el icono ya aporta peso visual */
         padding: 8px 16px 8px 12px;
-        /* Bordes completamente redondeados (cápsula) */
+        /* Establece el relleno interior de la caja con 8px 16px 8px 12px. */
         border-radius: 999px;
         /* Cursor de manito indicando interactividad */
         cursor: pointer;
@@ -2896,7 +2896,7 @@
         font-size: 0.7rem;
         /* Relleno interno */
         padding: 3px 8px;
-        /* Bordes completamente redondeados */
+        /* Establece el relleno interior de la caja con 3px 8px. */
         border-radius: 999px;
         /* Fondo verde esmeralda translúcido */
         background: rgba(16, 185, 129, 0.15);
@@ -3670,7 +3670,7 @@
         gap: 8px;
         /* Relleno táctil cómodo */
         padding: 9px 14px;
-        /* Esquinas redondeadas */
+        /* Establece el relleno interior de la caja con 9px 14px. */
         border-radius: 12px;
         /* Fondo oscuro translúcido coherente con el portal */
         background: rgba(16, 24, 42, 0.88);
@@ -4402,7 +4402,7 @@
 
     .jr-doc-slide:where(&, & *) { /* Regla de estilo para .jr-doc-slide */
         display: none; /* Oculta el elemento del renderizado y lo retira del flujo del documento sin ocupar espacio. */
-        padding: 20px; /* Separa el encabezado y el contenido de las esquinas redondeadas del panel */
+        padding: 20px; /* Establece el relleno interior de la caja con 20px. */
         animation: jrFade 0.25s ease; /* Ejecuta la animación por fotogramas (jrFade 0.25s ease) respetando la preferencia reduced-motion cuando corresponda. */
     }
 
@@ -5087,7 +5087,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height: 100vh; /* Garantiza una altura mínima de 100vh en el cuerpo base de la vista (body) respecto a la ventana visible para cubrir toda la pantalla. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Estilos para .glow */
@@ -5117,7 +5117,7 @@
             .wrap:where(&, & *) {
                 max-width: 1100px; /* Limita el ancho máximo de el contenedor principal centrado a 1100px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Centra horizontalmente la caja con márgenes automáticos cuando hay espacio libre. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Estilos para .top */
@@ -6302,7 +6302,7 @@
 
             /* Contenedor de bloque de código con botón de copia */
             .code-wrap:where(&, & *) {
-                position: relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position: relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 margin: 14px 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             }
 
@@ -6638,7 +6638,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height: 100vh; /* Garantiza una altura mínima de 100vh en el cuerpo base de la vista (body) respecto a la ventana visible para cubrir toda la pantalla. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Estilos para .glow */
@@ -6668,7 +6668,7 @@
             .wrap:where(&, & *) {
                 max-width: 1140px; /* Limita el ancho máximo de el contenedor principal centrado a 1140px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Centra horizontalmente la caja con márgenes automáticos cuando hay espacio libre. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Estilos para .top */
@@ -7204,7 +7204,7 @@
 
             /* Contenedor de bloque de código con botón de copia */
             .code-wrap:where(&, & *) {
-                position: relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position: relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 margin: 14px 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             }
 
@@ -7368,7 +7368,7 @@
                 font-family:"Outfit",system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
                 min-height: 100vh; /* Garantiza una altura mínima de 100vh en el cuerpo base de la vista (body) respecto a la ventana visible para cubrir toda la pantalla. */
                 padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
             }
             /* Estilos para .glow */
@@ -7398,7 +7398,7 @@
             .wrap:where(&, & *) {
                 max-width: 1100px; /* Limita el ancho máximo de el contenedor principal centrado a 1100px para conservar proporciones legibles en pantallas grandes sin perder fluidez en móviles. */
                 margin:0 auto; /* Centra horizontalmente la caja con márgenes automáticos cuando hay espacio libre. */
-                position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+                position:relative; /* Mantiene la caja en el flujo normal y permite desplazarla respecto de su posición original. */
                 z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
             }
             /* Estilos para .top */
@@ -8628,7 +8628,7 @@
         border: 1px solid rgba(240, 80, 50, 0.38);
         /* Relleno cómodo para forma de cápsula. */
         padding: 5px 12px;
-        /* Bordes completamente redondeados. */
+        /* Establece el relleno interior de la caja con 5px 12px. */
         border-radius: 999px;
     }
 
@@ -12355,7 +12355,7 @@ html:root:root body .jr-top-nav {
     align-items: center; /* Centra verticalmente título y botones cuando caben en una línea. */
     justify-content: space-between; /* Separa título a la izquierda y acciones a la derecha. */
     gap: 10px 16px; /* Da aire horizontal y vertical al envolver en dos filas. */
-    padding: 12px 18px; /* Mantiene margen interior equilibrado alrededor de las esquinas redondeadas. */
+    padding: 12px 18px; /* Establece el relleno interior de la caja con 12px 18px. */
 }
 
 html:root:root body .jr-nav-badge {
@@ -13422,7 +13422,7 @@ body[data-tech="js"] .academy-js-simulator .mm-status-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.85rem 1.1rem. */
     display: flex;
     /* Distribución justificada */
     justify-content: space-between;
@@ -13464,7 +13464,7 @@ body[data-tech="js"] .academy-js-simulator .mm-metric-card {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.8rem 0.95rem;
-    /* Disposición en columna */
+    /* Establece el relleno interior de la caja con 0.8rem 0.95rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -13563,9 +13563,9 @@ body[data-tech="js"] .academy-js-simulator .nv-dashboard-mockup {
     border-radius: var(--radius-md);
     /* Relleno interno */
     padding: 1.25rem;
-    /* Margen superior de separación */
+    /* Establece el relleno interior de la caja con 1.25rem. */
     margin-top: 1rem;
-    /* Disposición flexible en columna */
+    /* Establece el margen exterior superior en 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -13583,7 +13583,7 @@ body[data-tech="js"] .academy-js-simulator .nv-status-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.85rem 1.1rem. */
     display: flex;
     /* Distribución justificada */
     justify-content: space-between;
@@ -13625,7 +13625,7 @@ body[data-tech="js"] .academy-js-simulator .nv-info-card {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.8rem 0.95rem;
-    /* Disposición en columna */
+    /* Establece el relleno interior de la caja con 0.8rem 0.95rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -13669,11 +13669,11 @@ body[data-tech="js"] .academy-js-simulator .nv-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 120px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 120px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -13685,7 +13685,7 @@ body[data-tech="js"] .academy-js-simulator .nv-log-terminal {
 body[data-tech="js"] .academy-js-simulator .nv-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .nv-log-time {
@@ -13705,7 +13705,7 @@ body[data-tech="js"] .academy-js-simulator .mq-dashboard-mockup {
     border-radius: var(--radius-md);
     /* Relleno interno de 1.25rem */
     padding: 1.25rem;
-    /* Margen superior de separación */
+    /* Establece el relleno interior de la caja con 1.25rem. */
     margin-top: 1rem;
     /* Modelo de caja flexible en columna */
     display: flex;
@@ -13849,7 +13849,7 @@ body[data-tech="js"] .academy-js-simulator .mq-card-code {
     background: rgba(0, 0, 0, 0.35);
     /* Relleno de pastilla */
     padding: 0.2rem 0.5rem;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 0.2rem 0.5rem. */
     border-radius: var(--radius-sm);
     /* Permite partir palabras largas */
     word-break: break-all;
@@ -13927,11 +13927,11 @@ body[data-tech="js"] .academy-js-simulator .mq-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 140px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 140px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño de texto de terminal */
     font-size: 0.78rem;
@@ -13943,7 +13943,7 @@ body[data-tech="js"] .academy-js-simulator .mq-log-terminal {
 body[data-tech="js"] .academy-js-simulator .mq-log-line {
     /* Margen inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .mq-log-time {
@@ -13963,9 +13963,9 @@ body[data-tech="js"] .academy-js-simulator .vc-dashboard-mockup {
     border-radius: var(--radius-md);
     /* Relleno interno */
     padding: 1.25rem;
-    /* Margen superior de separación */
+    /* Establece el relleno interior de la caja con 1.25rem. */
     margin-top: 1rem;
-    /* Disposición flexible en columna */
+    /* Establece el margen exterior superior en 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -13983,7 +13983,7 @@ body[data-tech="js"] .academy-js-simulator .vc-status-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.9rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.9rem 1.1rem. */
     display: flex;
     /* Distribución justificada entre texto e insignia */
     justify-content: space-between;
@@ -14025,7 +14025,7 @@ body[data-tech="js"] .academy-js-simulator .vc-metric-card {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1rem;
-    /* Disposición en columna */
+    /* Establece el relleno interior de la caja con 0.85rem 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14057,7 +14057,7 @@ body[data-tech="js"] .academy-js-simulator .vc-player-mockup {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.9rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.9rem 1.1rem. */
     display: flex;
     /* Distribución justificada */
     justify-content: space-between;
@@ -14085,11 +14085,11 @@ body[data-tech="js"] .academy-js-simulator .vc-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 130px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 130px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -14101,7 +14101,7 @@ body[data-tech="js"] .academy-js-simulator .vc-log-terminal {
 body[data-tech="js"] .academy-js-simulator .vc-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .vc-log-time {
@@ -14121,9 +14121,9 @@ body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup {
     border-radius: var(--radius-md);
     /* Relleno interno */
     padding: 1.25rem;
-    /* Margen superior de separación */
+    /* Establece el relleno interior de la caja con 1.25rem. */
     margin-top: 1rem;
-    /* Disposición flexible en columna */
+    /* Establece el margen exterior superior en 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14141,7 +14141,7 @@ body[data-tech="js"] .academy-js-simulator .io-controls-panel {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.75rem 1rem. */
     display: flex;
     /* Permite ajuste de línea en pantallas pequeñas */
     flex-wrap: wrap;
@@ -14262,7 +14262,7 @@ body[data-tech="js"] .academy-js-simulator .io-status-card {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.9rem;
-    /* Disposición en columna */
+    /* Establece el relleno interior de la caja con 0.75rem 0.9rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14338,11 +14338,11 @@ body[data-tech="js"] .academy-js-simulator .io-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.7rem 0.9rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.7rem 0.9rem. */
     max-height: 115px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 115px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -14394,7 +14394,7 @@ body[data-tech="js"] .academy-js-simulator .ca-status-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.85rem 1.1rem. */
     display: flex;
     /* Distribución justificada */
     justify-content: space-between;
@@ -14430,7 +14430,7 @@ body[data-tech="js"] .academy-js-simulator .ca-metric-card {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.8rem 0.95rem;
-    /* Disposición en columna */
+    /* Establece el relleno interior de la caja con 0.8rem 0.95rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14486,7 +14486,7 @@ body[data-tech="js"] .academy-js-simulator .ca-entry-chip {
     border: 1px solid rgba(16, 185, 129, 0.35);
     /* Relleno de cápsula */
     padding: 0.22rem 0.6rem;
-    /* Bordes completamente redondeados */
+    /* Establece el relleno interior de la caja con 0.22rem 0.6rem. */
     border-radius: var(--radius-pill);
 }
 body[data-tech="js"] .academy-js-simulator .ca-controls-bar {
@@ -14508,11 +14508,11 @@ body[data-tech="js"] .academy-js-simulator .ca-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 120px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 120px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -14524,7 +14524,7 @@ body[data-tech="js"] .academy-js-simulator .ca-log-terminal {
 body[data-tech="js"] .academy-js-simulator .ca-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .ca-log-time {
@@ -14544,9 +14544,9 @@ body[data-tech="js"] .academy-js-simulator .nt-dashboard-mockup {
     border-radius: var(--radius-md);
     /* Relleno interno */
     padding: 1.25rem;
-    /* Margen superior de separación */
+    /* Establece el relleno interior de la caja con 1.25rem. */
     margin-top: 1rem;
-    /* Disposición flexible en columna */
+    /* Establece el margen exterior superior en 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14564,7 +14564,7 @@ body[data-tech="js"] .academy-js-simulator .nt-permission-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.85rem 1.1rem. */
     display: flex;
     /* Distribución justificada entre texto y badge */
     justify-content: space-between;
@@ -14656,11 +14656,11 @@ body[data-tech="js"] .academy-js-simulator .nt-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 130px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 130px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -14672,7 +14672,7 @@ body[data-tech="js"] .academy-js-simulator .nt-log-terminal {
 body[data-tech="js"] .academy-js-simulator .nt-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .nt-log-time {
@@ -14692,9 +14692,9 @@ body[data-tech="js"] .academy-js-simulator .ww-dashboard-mockup {
     border-radius: var(--radius-md);
     /* Relleno interno */
     padding: 1.25rem;
-    /* Margen superior de separación */
+    /* Establece el relleno interior de la caja con 1.25rem. */
     margin-top: 1rem;
-    /* Disposición flexible en columna */
+    /* Establece el margen exterior superior en 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14712,7 +14712,7 @@ body[data-tech="js"] .academy-js-simulator .ww-status-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.85rem 1.1rem. */
     display: flex;
     /* Distribución justificada entre estado e insignia */
     justify-content: space-between;
@@ -14754,7 +14754,7 @@ body[data-tech="js"] .academy-js-simulator .ww-metric-card {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1rem;
-    /* Disposición en columna */
+    /* Establece el relleno interior de la caja con 0.85rem 1rem. */
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
@@ -14798,11 +14798,11 @@ body[data-tech="js"] .academy-js-simulator .ww-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 130px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 130px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -14814,7 +14814,7 @@ body[data-tech="js"] .academy-js-simulator .ww-log-terminal {
 body[data-tech="js"] .academy-js-simulator .ww-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .ww-log-time {
@@ -14854,7 +14854,7 @@ body[data-tech="js"] .academy-js-simulator .sw-status-banner {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.85rem 1.1rem;
-    /* Disposición flexible horizontal */
+    /* Establece el relleno interior de la caja con 0.85rem 1.1rem. */
     display: flex;
     /* Distribución justificada */
     justify-content: space-between;
@@ -14902,7 +14902,7 @@ body[data-tech="js"] .academy-js-simulator .sw-step-pill {
     border: 1px solid var(--tech-accent-soft);
     /* Relleno tipo píldora */
     padding: 0.3rem 0.75rem;
-    /* Bordes completamente redondeados */
+    /* Establece el relleno interior de la caja con 0.3rem 0.75rem. */
     border-radius: var(--radius-pill);
     /* Transición suave */
     transition: all var(--transition-fast);
@@ -14934,11 +14934,11 @@ body[data-tech="js"] .academy-js-simulator .sw-log-terminal {
     border-radius: var(--radius-sm);
     /* Relleno interno */
     padding: 0.75rem 0.95rem;
-    /* Altura máxima con scroll */
+    /* Establece el relleno interior de la caja con 0.75rem 0.95rem. */
     max-height: 135px;
-    /* Scroll vertical automático */
+    /* Limita la altura máxima de la caja a 135px; no activa por sí sola el desplazamiento. */
     overflow-y: auto;
-    /* Tipografía monoespaciada */
+    /* Controla el desbordamiento vertical mediante auto. */
     font-family: var(--font-mono);
     /* Tamaño compacto */
     font-size: 0.76rem;
@@ -14950,7 +14950,7 @@ body[data-tech="js"] .academy-js-simulator .sw-log-terminal {
 body[data-tech="js"] .academy-js-simulator .sw-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
-    /* Quiebre de palabras */
+    /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
 body[data-tech="js"] .academy-js-simulator .sw-log-time {
@@ -22790,7 +22790,7 @@ html:root:root body .academy-demo-map-link {
     font-size:.88rem; /* Propiedad compartida del componente. */
 }
 html:root:root body .academy-p-12rem {
-    padding:1.2rem; /* Propiedad compartida del componente. */
+    padding:1.2rem; /* Establece el relleno interior de la caja con 1.2rem. */
 }
 html:root:root body .academy-my-06rem {
     margin:.6rem 0; /* Propiedad compartida del componente. */
@@ -22822,7 +22822,7 @@ html:root:root body .academy-action-outline-danger {
 html:root:root body .academy-empty-state {
     text-align:center; /* Propiedad compartida del componente. */
     color:var(--text-dim); /* Propiedad compartida del componente. */
-    padding:1.2rem; /* Propiedad compartida del componente. */
+    padding:1.2rem; /* Establece el relleno interior de la caja con 1.2rem. */
     font-size:.85rem; /* Propiedad compartida del componente. */
 }
 html:root:root body .academy-action-abort {
@@ -22846,7 +22846,7 @@ html:root:root body .academy-display-grid {
 }
 html:root:root body .academy-simulator-field {
     width:100%; /* Propiedad compartida del componente. */
-    padding:8px; /* Propiedad compartida del componente. */
+    padding:8px; /* Establece el relleno interior de la caja con 8px. */
     border-radius:8px; /* Propiedad compartida del componente. */
     border:1px solid rgba(255,255,255,.2); /* Propiedad compartida del componente. */
     background:#070b17; /* Propiedad compartida del componente. */
@@ -22892,7 +22892,7 @@ html:root:root body .academy-practice-output {
     overflow-wrap:anywhere; /* Propiedad compartida del componente. */
 }
 html:root:root body .academy-output-compact {
-    padding:12px; /* Propiedad compartida del componente. */
+    padding:12px; /* Establece el relleno interior de la caja con 12px. */
     border-radius:10px; /* Propiedad compartida del componente. */
     font-size:.86rem; /* Propiedad compartida del componente. */
 }
@@ -22901,11 +22901,11 @@ html:root:root body .academy-control-min-200 {
 }
 html:root:root body .academy-task-list {
     list-style:none; /* Propiedad compartida del componente. */
-    padding:0; /* Propiedad compartida del componente. */
+    padding:0; /* Establece el relleno interior de la caja con 0. */
     display:grid; /* Propiedad compartida del componente. */
 }
 html:root:root body .academy-p-16 {
-    padding:16px; /* Propiedad compartida del componente. */
+    padding:16px; /* Establece el relleno interior de la caja con 16px. */
 }
 
 /* Contenedor de demostraciones JS: conserva el ancho disponible y la navegación exterior. */
@@ -23067,7 +23067,7 @@ html:root:root body [data-js-demo="drag-file"] {
     line-height: 1.55;
     /* Ancho máximo para evitar líneas excesivamente largas */
     max-width: 480px;
-    /* Centrado horizontal automático */
+    /* Limita el ancho máximo de la caja a 480px. */
     margin: 0 auto;
 }
 
@@ -23638,7 +23638,7 @@ html:root:root body [data-js-demo="gallery"] {
 .contenedor-app {
     /* Anchura máxima de contenido para pantallas grandes */
     max-width: 1200px;
-    /* Centrado horizontal automático */
+    /* Limita el ancho máximo de la caja a 1200px. */
     margin: 0 auto;
     /* Relleno interno en los bordes */
     padding: 2.5rem 1.5rem 4rem;
@@ -23706,7 +23706,7 @@ html:root:root body [data-js-demo="gallery"] {
     color: var(--texto-secundario);
     /* Anchura máxima para lectura cómoda */
     max-width: 680px;
-    /* Centrado horizontal automático */
+    /* Limita el ancho máximo de la caja a 680px. */
     margin: 0 auto;
     /* Altura de línea relajada */
     line-height: 1.6;
@@ -23892,7 +23892,7 @@ html:root:root body [data-js-demo="gallery"] {
     justify-content: center;
     /* Relleno interno */
     padding: 0.65rem 1.15rem;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 0.65rem 1.15rem. */
     border-radius: var(--radio-sm);
     /* Tipografía del sistema */
     font-family: var(--fuente-sans);
@@ -23996,7 +23996,7 @@ html:root:root body [data-js-demo="gallery"] {
     background: rgba(0, 0, 0, 0.35);
     /* Relleno interno */
     padding: 0.45rem 0.85rem;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 0.45rem 0.85rem. */
     border-radius: var(--radio-sm);
     /* Borde fino */
     border: 1px solid var(--borde-sutil);
@@ -24592,7 +24592,7 @@ html:root:root body [data-js-demo="indexed-db"] {
     width: 100%;
     /* Límite de ancho para no verse estirado */
     max-width: 560px;
-    /* Centrado horizontal */
+    /* Limita el ancho máximo de la caja a 560px. */
     margin: 0 auto;
     /* Fondo de cristal tipo tarjeta */
     background: var(--color-tarjeta);
@@ -24824,7 +24824,7 @@ html:root:root body [data-js-demo="indexed-db"] {
     color: var(--color-texto);
     /* Relleno interno suave */
     padding: 6px 8px;
-    /* Esquinas redondeadas del área editable */
+    /* Establece el relleno interior de la caja con 6px 8px. */
     border-radius: 6px;
     /* Permite seleccionar el texto */
     user-select: text;
@@ -24862,7 +24862,7 @@ html:root:root body [data-js-demo="indexed-db"] {
     border: none;
     /* Relleno cómodo de pastilla */
     padding: 6px 12px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 6px 12px. */
     border-radius: 6px;
     /* Tamaño de fuente compacto */
     font-size: 0.82rem;
@@ -25101,7 +25101,7 @@ html:root:root body [data-js-demo="lazyload"] {
 .contenedor-app {
     /* Ancho máximo ideal para lectura cómoda */
     max-width: 780px;
-    /* Centrado horizontal automático */
+    /* Limita el ancho máximo de la caja a 780px. */
     margin: 0 auto;
     /* Espaciado interno general */
     padding: 40px 20px 60px;
@@ -25139,7 +25139,7 @@ html:root:root body [data-js-demo="lazyload"] {
     border: 1px solid rgba(250, 204, 21, 0.3);
     /* Relleno tipo píldora */
     padding: 5px 14px;
-    /* Bordes completamente redondeados */
+    /* Establece el relleno interior de la caja con 5px 14px. */
     border-radius: 999px;
     /* Margen inferior */
     margin-bottom: 14px;
@@ -25171,7 +25171,7 @@ html:root:root body [data-js-demo="lazyload"] {
     line-height: 1.55;
     /* Ancho máximo centrado */
     max-width: 620px;
-    /* Centrado horizontal */
+    /* Limita el ancho máximo de la caja a 620px. */
     margin: 0 auto;
 }
 
@@ -25185,7 +25185,7 @@ html:root:root body [data-js-demo="lazyload"] {
     background: rgba(250, 204, 21, 0.12);
     /* Relleno compacto */
     padding: 2px 6px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 2px 6px. */
     border-radius: 4px;
     /* Tamaño ligeramente menor */
     font-size: 0.88em;
@@ -25533,7 +25533,7 @@ html:root:root body [data-js-demo="local-storage"] {
     background: rgba(250, 204, 21, 0.1);
     /* Relleno pequeño */
     padding: 2px 6px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 2px 6px. */
     border-radius: 5px;
 }
 
@@ -26222,7 +26222,7 @@ html:root:root body [data-js-demo="clock"] {
     line-height: 1.55;
     /* Ancho máximo */
     max-width: 580px;
-    /* Centrado horizontal */
+    /* Limita el ancho máximo de la caja a 580px. */
     margin: 0 auto;
 }
 
@@ -26236,7 +26236,7 @@ html:root:root body [data-js-demo="clock"] {
     background: rgba(250, 204, 21, 0.12);
     /* Relleno compacto */
     padding: 2px 6px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 2px 6px. */
     border-radius: 4px;
     /* Tamaño proporcional */
     font-size: 0.88em;
@@ -26465,7 +26465,7 @@ html:root:root body [data-js-demo="texture"] {
     background: rgba(34, 211, 238, 0.1);
     /* Relleno pequeño */
     padding: 2px 6px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 2px 6px. */
     border-radius: 5px;
 }
 
@@ -26905,7 +26905,7 @@ h2, h3, p {
     max-width: 560px;
     /* Espaciado interno cómodo */
     padding: 14px 18px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 14px 18px. */
     border-radius: 12px;
     /* Fuente en negrita */
     font-weight: 700;
@@ -26997,7 +26997,7 @@ h2, h3, p {
     border: 1px solid rgba(0, 240, 255, 0.4);
     /* Relleno tipo píldora */
     padding: 4px 12px;
-    /* Bordes completamente redondeados */
+    /* Establece el relleno interior de la caja con 4px 12px. */
     border-radius: 999px;
     /* Espacio inferior */
     margin-bottom: 12px;
@@ -27031,7 +27031,7 @@ h2, h3, p {
 button {
     /* Relleno cómodo */
     padding: 10px 22px;
-    /* Esquinas redondeadas */
+    /* Establece el relleno interior de la caja con 10px 22px. */
     border-radius: 10px;
     /* Peso seminegrita */
     font-weight: 700;
