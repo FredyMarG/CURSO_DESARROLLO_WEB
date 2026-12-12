@@ -1977,9 +1977,17 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
         function showSlide(idx) { // Define función reutilizable
             cur = Math.max(0, Math.min(panes.length - 1, idx));
-            panes.forEach((p, i) => p.classList.toggle('active', i === cur));
+            panes.forEach((p, i) => { // Mantiene sincronizados los estados de la lámina.
+                p.classList.toggle('active', i === cur); // Conserva el contrato visual existente.
+                p.inert = i !== cur; // Evita que el teclado entre en láminas inactivas.
+                p.setAttribute('aria-hidden', String(i !== cur)); // Oculta la teoría inactiva a tecnologías asistivas.
+            });
             readingPosition.value = cur + 1; // Sincroniza la posición con el carrusel existente.
-            ind.textContent = `Diapositiva ${cur + 1} / ${panes.length}`; // Actualiza contenido en el DOM
+            ind.textContent = `Diapositiva ${cur + 1} / ${panes.length}`; // Actualiza contenido en el DOM.
+            docBox.querySelectorAll('.jr-slide-index li button').forEach((choice, i) => { // Identifica la lámina actual al abrir el índice.
+                if (i === cur) choice.setAttribute('aria-current','step'); // Comunica la posición sin confundirla con dominio.
+                else choice.removeAttribute('aria-current'); // Evita múltiples posiciones activas.
+            });
             prevBtn.disabled = cur === 0;
             nextBtn.disabled = cur === panes.length - 1;
             if (gitFinish) gitFinish.hidden = cur !== panes.length - 1;
@@ -1998,7 +2006,9 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const mdPanel = docBox.querySelector('#jrMdPanel');         // Panel colapsable del lector
         const mdToc = docBox.querySelector('#jrMdToc');             // Barra superior de saltos a secciones ##
         const mdBody = docBox.querySelector('#jrMdBody');           // Contenedor HTML renderizado del .md
-        let mdLoaded = false;                                       // Evita recargar docs-data.js si ya se abrió antes
+        let mdLoaded = false; // Evita recargar docs-data.js si ya se abrió antes.
+        mdToggleBtn.setAttribute('aria-controls', mdPanel.id); // Vincula el botón al panel de lectura.
+        mdToggleBtn.setAttribute('aria-expanded', 'false'); // Comunica el estado inicial cerrado.
 
         // Normaliza textos (sin tildes, minúsculas, sin extensión .md) para emparejar carpeta -> archivo .md
         const normText = (s) => String(s || '')
@@ -2011,20 +2021,13 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         function resolveDocKey(docsMap) { // Define función reutilizable
             const keys = Object.keys(docsMap || {}); // Declara e inicializa variable local
             if (keys.length === 0) return null; // Evalúa condición lógica
-            if (docFile && docsMap[docFile]) return docFile; // Prioriza el identificador de Markdown declarado.
+            if (docFile) return Object.hasOwn(docsMap, docFile) ? docFile : null; // Una asociación explícita ausente nunca se sustituye por una guía ajena.
             const targets = [normText(topicFolder), normText(rawFolder), normText(fileBase)].filter(Boolean); // Declara e inicializa variable local
             for (const target of targets) { // Itera sobre elementos o rango
-                const exact = keys.find(k => normText(k) === target); // Declara e inicializa variable local
-                if (exact) return exact; // Evalúa condición lógica
+                const exact = keys.filter(k => normText(k) === target); // Evita elegir arbitrariamente entre nombres equivalentes.
+                if (exact.length === 1) return exact[0]; // Solo acepta una coincidencia inequívoca.
             }
-            for (const target of targets) { // Itera sobre elementos o rango
-                const partial = keys.find(k => {
-                    const nk = normText(k); // Declara e inicializa variable local
-                    return nk.includes(target) || target.includes(nk); // Retorna el resultado de la función
-                });
-                if (partial) return partial; // Evalúa condición lógica
-            }
-            return keys[0]; // Retorna el resultado de la función
+            return null; // Sin correspondencia inequívoca se ofrece el índice, no un apunte de otro módulo.
         }
 
         function loadDocsScript(src) { // Define función reutilizable
@@ -2042,6 +2045,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const willOpen = !mdPanel.classList.contains('open'); // Declara e inicializa variable local
             mdPanel.classList.toggle('open', willOpen);
             mdToggleBtn.classList.toggle('active', willOpen);
+            mdToggleBtn.setAttribute('aria-expanded', String(willOpen)); // Sincroniza el estado accesible con la visibilidad.
             if (!willOpen || mdLoaded) return; // Evalúa condición lógica
 
             const docsDataSrc = body.dataset.courseDocsData
@@ -2051,7 +2055,9 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 const docsMap = await loadDocsScript(docsDataSrc); // Declara e inicializa variable local
                 const key = resolveDocKey(docsMap); // Declara e inicializa variable local
                 if (!key || !docsMap[key]) { // Evalúa condición lógica
-                    mdBody.innerHTML = `<p>No se encontró una guía .md asociada. Puedes abrir <a href="${meta.docsHref}" style="color:#38bdf8;">Apuntes ↗</a>.</p>`; // Actualiza estructura HTML interna
+                    const message = document.createElement('p'); // Construye el aviso sin interpolar HTML.
+                    message.append('No se encontró la guía asociada a este módulo. Consulta ', createAcademyNavigationLink(meta.docsHref, 'el índice de apuntes', ''), '.'); // Ofrece una salida real sin mostrar una guía incorrecta.
+                    mdBody.replaceChildren(message); // Sustituye el estado de carga.
                     return; // Retorna el resultado de la función
                 }
                 mdBody.innerHTML = renderAcademyMarkdown(docsMap[key]).html; // Actualiza estructura HTML interna
@@ -2060,8 +2066,12 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 h2s.forEach(h2 => {
                     const btn = document.createElement('button'); // Declara e inicializa variable local
                     btn.type = 'button';
-                    btn.textContent = h2.textContent.slice(0, 34); // Actualiza texto plano en el DOM
-                    btn.addEventListener('click', () => h2.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                    btn.textContent = h2.textContent; // Conserva el encabezado completo, incluso cuando es largo.
+                    btn.addEventListener('click', () => {
+                        h2.tabIndex = -1; // Permite enfocar el destino sin añadirlo a la secuencia de tabulación.
+                        h2.focus({ preventScroll: true }); // Traslada la lectura de teclado al encabezado elegido.
+                        h2.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); // Respeta la preferencia de movimiento.
+                    });
                     mdToc.appendChild(btn);
                 });
                 mdLoaded = true;
