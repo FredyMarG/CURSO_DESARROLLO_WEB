@@ -32682,7 +32682,7 @@ html:root:root[data-academy-view="portal"] body .academy-portal-roadmap ol {
     display:grid; /* Distribuye destinos y etapas en tarjetas. */
     grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); /* Adapta columnas sin romper el viewport. */
     gap:12px; /* Mantiene separaciones uniformes. */
-    padding:0; /* Elimina el margen de listas históricas. */
+    padding:0; /* Elimina el relleno interior de la caja, incluido el sangrado aplicado mediante padding a la lista. */
     list-style:none; /* Las etapas muestran su orden por el DOM. */
 }
 html:root:root[data-academy-view="portal"] body .academy-overview-card {
@@ -32695,7 +32695,7 @@ html:root:root[data-academy-view="portal"] body .academy-overview-card {
     border:1px solid color-mix(in srgb,var(--tech-accent) 55%,#273242); /* Identifica el destino tecnológico. */
     border-radius:14px; /* Comparte geometría con el catálogo. */
     background:linear-gradient(145deg,color-mix(in srgb,var(--tech-accent) 17%,#141b27),#101722); /* Aporta profundidad con el color registrado. */
-    text-decoration:none; /* La tarjeta completa actúa como enlace. */
+    text-decoration:none; /* Elimina la decoración del texto; la semántica de enlace procede del elemento HTML. */
     color:#f8fafc; /* Mantiene contraste sobre la superficie. */
     overflow-wrap:anywhere; /* Permite títulos extensos y zoom. */
 }
@@ -32782,8 +32782,8 @@ html:root:root body.jr-unified .academy-study-map {
 }
 html:root:root body.jr-unified .academy-study-link {
     display:inline-flex; /* Centra el texto del acceso. */
-    align-items:center; /* Mantiene una altura táctil uniforme. */
-    min-height:44px; /* Facilita la activación con teclado y puntero. */
+    align-items:center; /* Centra los elementos flexibles en el eje transversal sin imponerles una altura uniforme. */
+    min-height:44px; /* Establece una altura mínima de 44 píxeles; la activación por teclado depende del elemento y su comportamiento. */
     min-width:0; /* Admite títulos largos. */
     padding:8px 12px; /* Reserva espacio interior. */
     border:1px solid var(--academy-edge); /* Delimita cada destino. */
