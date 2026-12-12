@@ -628,22 +628,26 @@ function renderSidebarNavigation() {
   if (!sidebarCoursesList || !sidebarGeneralList) return; // Verifica contenedores
   sidebarCoursesList.textContent = ""; // Limpia antes de poblar
   sidebarGeneralList.textContent = ""; // Limpia antes de poblar
-  let previousCourseArea = null; // Recuerda el área curricular durante este renderizado.
+  const areas = new Map(); // Agrupa por área incluso cuando el registro no contiene cursos consecutivos.
   PORTAL_NAV_ITEMS.forEach((item) => {
-    const card = createSidebarCard(item); // Construye tarjeta desde la configuración escalable
-    if (item.group === "general") sidebarGeneralList.appendChild(card); // Ubica en Accesos generales
-    else {
-      // Agrupa los cursos publicados por área curricular sin alterar su orden ni sus filtros.
-      const area = item.area || "Herramientas y fundamentos"; // Usa la clasificación del registro central.
-      if (area !== previousCourseArea) { // Solo crea un encabezado al cambiar de área.
-        const heading = document.createElement("p"); // Etiqueta textual del grupo de cursos.
-        heading.className = "sidebar-group-title"; // Reutiliza el estilo de los encabezados existentes.
-        heading.textContent = area; // Evita insertar HTML y conserva un texto accesible.
-        sidebarCoursesList.appendChild(heading); // Coloca la etiqueta antes de la primera tarjeta del área.
-        previousCourseArea = area; // Recuerda el grupo para no repetirlo entre cursos.
-      }
-      sidebarCoursesList.appendChild(card); // Mantiene las tarjetas y sus controles originales.
+    const card = createSidebarCard(item); // Conserva los controles y filtros existentes.
+    if (item.group === "general") {
+      sidebarGeneralList.appendChild(card); // Mantiene los accesos transversales separados.
+      return;
     }
+    const area = item.area || "Herramientas y fundamentos"; // Lee la clasificación curricular central.
+    if (!areas.has(area)) {
+      const group = document.createElement("details"); // Proporciona expansión nativa con teclado.
+      group.className = "academy-sidebar-area"; // Identifica el grupo para la plantilla global.
+      group.open = true; // Conserva inicialmente visibles todos los cursos existentes.
+      const heading = document.createElement("summary"); // Control nativo de apertura del grupo.
+      heading.className = "sidebar-group-title"; // Reutiliza la identidad visual existente.
+      heading.textContent = area; // Inserta la etiqueta como texto seguro.
+      group.appendChild(heading); // Sitúa el control antes de los cursos.
+      sidebarCoursesList.appendChild(group); // Respeta el orden de primera aparición del área.
+      areas.set(area, group); // Permite reutilizar el grupo para futuros cursos.
+    }
+    areas.get(area).appendChild(card); // Añade cada curso al grupo correspondiente.
   });
 }
 
@@ -653,6 +657,10 @@ function syncPortalNavigationState() {
   document.querySelectorAll(".portal-sidebar .path-step").forEach((stepBtn) => {
     const isActive = stepBtn.dataset.jump === activeFilter; // Coincide con el filtro activo
     stepBtn.classList.toggle("is-active", isActive); // Resalta tarjeta lateral activa
+    if (isActive) { // Mantiene visible el curso seleccionado desde cualquier filtro.
+      const area = stepBtn.closest("details.academy-sidebar-area"); // Localiza su grupo curricular.
+      if (area) area.open = true; // Expande el grupo que contiene el destino activo.
+    }
     stepBtn.setAttribute("aria-pressed", String(isActive)); // Comunica estado activo a lectores de pantalla
   });
 }
