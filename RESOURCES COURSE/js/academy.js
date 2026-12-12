@@ -222,10 +222,11 @@
  * ==========================================================================
  */
 
+const ACADEMY_TECH_ICON_FILES = Object.freeze({ git: 'git.svg', html: 'html5.svg', css: 'css3.svg', js: 'js.svg', node: 'node.svg' }); // Fuente única de las marcas locales del motor.
+
 // Comparte la marca local del curso en todas las barras, sin depender de servicios externos.
 function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlace y la raíz del repositorio.
-    const icons = { git: 'git.svg', html: 'html5.svg', css: 'css3.svg', js: 'js.svg', node: 'node.svg' }; // Marcas disponibles localmente.
-    const icon = icons[technology]; // Selecciona la tecnología activa.
+    const icon = ACADEMY_TECH_ICON_FILES[technology]; // Selecciona la tecnología activa.
     link.textContent = 'Portal del curso'; // Conserva el nombre accesible sin emojis genéricos.
     if (!icon) return; // Evita asignar una marca incorrecta a tecnologías no registradas.
     const image = document.createElement('img'); // Crea un icono decorativo nativo.
@@ -404,8 +405,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const sections = [...(main?.querySelectorAll(':scope > section') || [])]; // Recorre únicamente secciones originales.
         if (hero) { // Añade una identidad visual sin alterar el texto.
             const brand = document.createElement('img'); // Crea la marca tecnológica decorativa.
-            const marks = {git:'git.svg',html:'html5.svg',css:'css3.svg',js:'js.svg',node:'node.svg'}; // Reutiliza los logotipos oficiales locales.
-            brand.src = new URL('RESOURCES%20COURSE/assets/icons/' + marks[technology], root).href; // Funciona también sin conexión.
+            brand.src = new URL('RESOURCES%20COURSE/assets/icons/' + ACADEMY_TECH_ICON_FILES[technology], root).href; // Funciona también sin conexión.
             brand.alt = ''; // El encabezado existente identifica el curso.
             brand.width = brand.height = 96; // Reserva espacio antes de cargar.
             brand.className = 'academy-course-hero-mark'; // Aplica la geometría compartida.
