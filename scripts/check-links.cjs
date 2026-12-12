@@ -159,9 +159,10 @@ function decodeHtmlEntities(value) {
  * evita que alias de directorios oculten rutas legítimas, diferencia raíz vacía de inexistente/inaccesible
  * y registra errores de acceso en `files.accessErrors` sin abortar el proceso.
  * @param {string} root Ruta absoluta de la raíz a inventariar.
+ * @param {{includeNode?: boolean}} options Permite incluir NODE sin cambiar el alcance histórico de enlaces.
  * @returns {Map<string, string>} Mapa `{ rutaPosixRelativa: rutaAbsolutaSistema }` con propiedades `accessErrors` y `rootAccessible`.
  */
-function inventory(root) {
+function inventory(root, { includeNode = false } = {}) {
     // Resuelve la raíz absoluta solicitada.
     const resolvedRoot = path.resolve(root);
     // Mapa ordenado que almacenará cada archivo físico elegible.
@@ -237,7 +238,7 @@ function inventory(root) {
             // Si el destino es un directorio, aplica controles de exclusión, frontera del repo y ciclos antes de descender.
             if (stat.isDirectory()) {
                 // Omite directorios ocultos (`.git`, `.github`, etc.) y carpetas excluidas (`NODE`, `node_modules`).
-                if (entry.name.startsWith('.') || EXCLUDED.has(entry.name)) {
+                if (entry.name.startsWith('.') || (EXCLUDED.has(entry.name) && !(includeNode && entry.name === 'NODE'))) {
                     continue;
                 }
                 // Resuelve la ruta canónica real del directorio (sigue symlinks y junctions de Windows).
