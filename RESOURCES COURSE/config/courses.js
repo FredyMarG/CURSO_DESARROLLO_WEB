@@ -1434,6 +1434,7 @@ activitySequences.js = {
 resources.push(
     {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 01 · Entorno y terminal","tag":"Fundamentos","href":"NODE/Laboratorios/Fundamentos/01-entorno-y-cli/index.html","cat":"node","desc":"Comprueba instalación y directorio de trabajo.","studyOrder":1},
     {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 02 · Lectura y validación JSON","tag":"Intermedio","href":"NODE/Laboratorios/Intermedio/02-lectura-validacion-json/index.html","cat":"node","desc":"Lee archivos y distingue errores de acceso, sintaxis y estructura.","studyOrder":2},
+    {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 03 · Salud y disponibilidad","tag":"Avanzado","href":"NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html","cat":"node","desc":"Comprueba salud y disponibilidad con HTTP real local.","studyOrder":3},
     {"courseId":"node","icons":["node.svg"],"title":"01. Primer programa","tag":"Fundamentos","href":"NODE/Ejercicios/Fundamentos/01-primer-programa/index.html","cat":"ejercicios","desc":"Ejecuta un programa real en la terminal."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"02. Resultados asíncronos","tag":"Intermedio","href":"NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html","cat":"ejercicios","desc":"Conserva resultados parciales con Promise.allSettled."},
@@ -1456,7 +1457,8 @@ activitySequences.node = {
     projects: {indexRoute:'Proyectos/index.html',indexLabel:'Índice de proyectos',items:[{route:'Proyectos/Fundamentos/informe-inventario/index.html',label:'01. Informe de inventario · Fundamentos',icon:'ui-folder.svg'},{route:'Proyectos/Intermedio/api-catalogo/index.html',label:'02. API de catálogo · Intermedio',icon:'ui-folder.svg'},{route:'Proyectos/Tareas/public/index.html',label:'03. Gestor de tareas · Avanzado',icon:'ui-folder.svg'}]},
     laboratories: {indexRoute:'Laboratorios/index.html',indexLabel:'Índice de laboratorios',items:[
         {route:'Laboratorios/Fundamentos/01-entorno-y-cli/index.html',label:'Entorno y terminal · Fundamentos',icon:'ui-lab.svg'},
-        {route:'Laboratorios/Intermedio/02-lectura-validacion-json/index.html',label:'Lab 02 · Lectura y validación JSON · Intermedio',icon:'ui-lab.svg'}
+        {route:'Laboratorios/Intermedio/02-lectura-validacion-json/index.html',label:'Lab 02 · Lectura y validación JSON · Intermedio',icon:'ui-lab.svg'},
+        {route:'Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html',label:'Lab 03 · Salud y disponibilidad · Avanzado',icon:'ui-lab.svg'}
     ]}
 };
 // Equivalencias históricas para restaurar avances sin perder datos.
