@@ -35,7 +35,7 @@ for(const file of htmls){
     }
 }
 const sheets=report.classifications.filter(item=>item.file.endsWith('.css')).map(item=>({file:item.file,activeConsumers:activeSheets.get(item.file)||[],staticReferences:item.references,decision:item.file==='RESOURCES COURSE/css/academy.css'?'keep-global':activeSheets.has(item.file)?'migrate-active-consumer':item.references.length?'retain-linked-study-source':'retain-until-source-and-dynamic-review'}));
-const pending=report.dependencies.filter(dep=>dep.status==='review-unresolved').map(dep=>({...dep,classification:dep.source==='NODE/Documentacion/docs-data.js'?'generated-documentation-example':dep.source==='scripts/validators.test.cjs'&&dep.raw==='./dependencia.mjs'?'intentional-negative-fixture':'review'}));
+const pending=report.dependencies.filter(dep=>dep.status==='review-unresolved').map(dep=>({...dep,classification:(dep.source==='NODE/Documentacion/docs-data.js'||(dep.source==='JAVASCRIPT/Documentacion/docs-data.js'&&dep.raw==='./math-utils.js'))?'generated-documentation-example':dep.source==='scripts/validators.test.cjs'&&dep.raw==='./dependencia.mjs'?'intentional-negative-fixture':'review'}));
 for(const file of ["JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/index.html","JAVASCRIPT/Intermedio/16. Ajax/Ajax Htdocs/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios-Fetch-Htdocs/index.html"]){
     const sig=signature(file,read(file));
     assert.equal(sig.sheet,1,file);assert.equal(sig.motor,1,file);assert.equal(sig.other.length,0,file);assert.equal(sig.inline.length,0,file);
