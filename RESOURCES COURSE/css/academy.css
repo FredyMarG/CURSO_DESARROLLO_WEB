@@ -32760,3 +32760,62 @@ html:root:root body nav.academy-activity-rail.is-expanded .academy-activity-cour
 html:root body [data-academy-lab-nav] a > svg.academy-card-icon {
     color:var(--tech-accent,#f97316); /* Conserva el trazo currentColor del icono SVG local. */
 }
+
+/* Sistema visual de academia: explorar, estudiar y practicar. No modifica contenidos ni demostraciones. */
+html:root:root[data-academy-view~="portal"] body .portal-main-area > .container > header {
+    text-align:start; /* Crea una portada editorial alineada con el catálogo. */
+    padding:clamp(20px,4vw,48px); /* Da presencia a la bienvenida sin sacrificar el espacio móvil. */
+    border:1px solid #384152; /* Delimita la portada sobre los halos existentes. */
+    border-radius:20px; /* Comparte la geometría de las tarjetas académicas. */
+    background:linear-gradient(135deg,#192232,#0c111b); /* Separa la bienvenida del catálogo multicolor. */
+    margin-block-end:24px; /* Distingue portada y herramientas de exploración. */
+}
+html:root:root[data-academy-view~="portal"] body .portal-main-area > .container > header h1 {
+    font-size:clamp(1.8rem,4vw,3rem); /* Establece una jerarquía editorial adaptable. */
+    line-height:1.12; /* Compacta las líneas del título sin recortarlas. */
+    overflow-wrap:anywhere; /* Permite leer el título con zoom. */
+}
+html:root:root[data-academy-view~="portal"] body .portal-main-area > .container > header .subtitle {
+    margin-inline:0; /* Alinea la descripción con el título. */
+    max-width:70ch; /* Mantiene una longitud de lectura cómoda. */
+}
+html:root:root body.course-page > :is(.academy-portal-main,.git-portal-main,.hc-portal-main) > header.course-surface {
+    border-radius:20px; /* Unifica la portada de los cursos. */
+    background:linear-gradient(135deg,color-mix(in srgb,var(--academy-accent) 13%,#101722),#101722) !important; /* Diferencia cada curso mediante su acento. */
+}
+html:root:root body.course-page > :is(.academy-portal-main,.git-portal-main,.hc-portal-main) > header .academy-topbar {
+    padding-block-end:14px; /* Separa navegación y presentación. */
+    border-bottom:1px solid var(--academy-edge); /* Define una jerarquía de cabecera. */
+}
+html:root:root body.course-page :is(.academy-portal-main,.git-portal-main,.hc-portal-main) .course-module-grid > li > a {
+    border-radius:14px; /* Homologa las tarjetas de índices sin alterar enlaces. */
+    box-shadow:none; /* Reduce el ruido visual en listas extensas. */
+}
+html:root:root body.jr-unified .jr-top-nav {
+    background:#131b27 !important; /* Separa las herramientas del contenido de estudio. */
+    box-shadow:none; /* Reduce el peso de la barra superior. */
+}
+html:root:root body.jr-unified .jr-hero {
+    border-inline-start:3px solid var(--academy-accent) !important; /* Identifica el curso sin saturar la lectura. */
+}
+html:root:root body.jr-unified .jr-doc-slides {
+    box-shadow:none; /* Prioriza el contenido de teoría sobre la decoración. */
+}
+html:root:root[data-academy-view~="documentation"] body .topbar {
+    border-bottom:1px solid var(--academy-edge); /* Distingue el lector de sus herramientas. */
+}
+html:root:root body.academy-activity-layout .academy-practice-header {
+    border-radius:16px; /* Comparte la geometría del espacio de práctica. */
+    box-shadow:none; /* Destaca los simuladores y ejercicios, no el marco. */
+}
+html:root:root body .academy-activity-selector-bar > a.academy-pager-named {
+    min-height:52px; /* Permite distinguir dirección y destino en dos líneas. */
+}
+@media (max-width:600px) {
+    html:root:root[data-academy-view~="portal"] body .portal-main-area > .container > header {
+        padding:18px; /* Mantiene espacio útil para el catálogo móvil. */
+    }
+    html:root:root body.course-page > :is(.academy-portal-main,.git-portal-main,.hc-portal-main) > header .academy-topbar {
+        gap:.65rem; /* Separa controles cuando se distribuyen en varias filas. */
+    }
+}

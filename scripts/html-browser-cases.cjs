@@ -338,8 +338,8 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     // La marca del curso debe ser un recurso SVG local, no un emoji de libros.
     const coursePortalMark = labNav.find(link => link.textContent.trim() === 'Portal del curso')?.querySelector('img');
     // Comprueba que el matraz compartido use una máscara local y el color del curso.
-    const laboratoryMark = labNav.find(link => link.textContent.trim() === 'Laboratorios')?.querySelector('.academy-lab-mark');
-    check('HTML: el icono de laboratorio utiliza el acento tecnológico', Boolean(laboratoryMark && browser().getComputedStyle(laboratoryMark).maskImage.includes('ui-lab.svg') && browser().getComputedStyle(laboratoryMark).backgroundColor === "rgb(249, 115, 22)"));
+    const laboratoryMark = labNav.find(link => link.textContent.trim() === 'Laboratorios')?.querySelector('svg.academy-card-icon');
+    check('HTML: el icono de laboratorio utiliza el acento tecnológico', Boolean(laboratoryMark && laboratoryMark.getAttribute('stroke') === 'currentColor' && laboratoryMark.querySelector('path') && browser().getComputedStyle(laboratoryMark).color === "rgb(249, 115, 22)"));
     check('HTML: Portal del curso utiliza la marca tecnológica local', Boolean(coursePortalMark && coursePortalMark.src.endsWith('/assets/icons/html5.svg') && coursePortalMark.complete && coursePortalMark.naturalWidth > 0));
     check('HTML: cabecera y navegación universales del centro',
         labNav.map(link => link.textContent.trim()).join('|') === 'Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos' &&

@@ -627,6 +627,7 @@ test('navegación de Git: 38 ejercicios, tres evaluaciones y transición a Labor
             const events = new EventTarget();
             return {
                 children,
+                querySelector(selector) { return children.find(node => node && typeof node === 'object' && selector.split(',').some(part => part.trim() === node.tagName)) || null; }, // Detecta los iconos nativos montados por el constructor.
                 appendChild(node) { children.push(node); return node; },
                 append(...nodes) { children.push(...nodes); },
                 prepend(...nodes) { children.unshift(...nodes); },
@@ -647,6 +648,7 @@ test('navegación de Git: 38 ejercicios, tres evaluaciones y transición a Labor
             createElementNS(namespace, tag) { assert.equal(namespace, 'http://www.w3.org/2000/svg'); return this.createElement(tag); }, // Simula la API SVG que usa el constructor real.
             createTextNode: textContent => ({textContent}), createElement(tag) {
             const node = makeNode();
+            node.tagName = tag; // Conserva el tipo de elemento para las consultas del DOM simulado.
             if (tag === 'a') links.push(node);
             return node;
         }};
