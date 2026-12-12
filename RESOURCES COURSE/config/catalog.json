@@ -6252,8 +6252,7 @@
     "duration": "120 min",
     "offline": true,
     "version": "1.0.0"
-  }
-,
+  },
   {
     "id": "node-ex-01",
     "title": "01. Primer programa",
@@ -6267,6 +6266,28 @@
     "prerequisites": [],
     "difficulty": "Básico",
     "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "node-ex-01a",
+    "title": "01A. Módulos y exportaciones",
+    "level": "Node.js",
+    "type": "ejercicio",
+    "path": "NODE/Ejercicios/Fundamentos/01A-modulos-y-exportaciones/index.html",
+    "topics": [
+      "node",
+      "commonjs",
+      "esm",
+      "módulos",
+      "diagnóstico"
+    ],
+    "prerequisites": [
+      "node-doc-06",
+      "node-ex-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
