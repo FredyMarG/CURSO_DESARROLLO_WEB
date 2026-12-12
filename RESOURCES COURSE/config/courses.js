@@ -1432,7 +1432,8 @@ activitySequences.js = {
 };
 // Los recursos reales de Node.js participan en la navegación común.
 resources.push(
-    {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 02 · Lectura y validación JSON","tag":"Intermedio","href":"NODE/Laboratorios/Intermedio/02-lectura-validacion-json/index.html","cat":"laboratorios","desc":"Lee archivos y distingue errores de acceso, sintaxis y estructura."},
+    {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 01 · Entorno y terminal","tag":"Fundamentos","href":"NODE/Laboratorios/Fundamentos/01-entorno-y-cli/index.html","cat":"node","desc":"Comprueba instalación y directorio de trabajo.","studyOrder":1},
+    {"courseId":"node","icons":["ui-lab.svg"],"title":"Lab 02 · Lectura y validación JSON","tag":"Intermedio","href":"NODE/Laboratorios/Intermedio/02-lectura-validacion-json/index.html","cat":"node","desc":"Lee archivos y distingue errores de acceso, sintaxis y estructura.","studyOrder":2},
     {"courseId":"node","icons":["node.svg"],"title":"01. Primer programa","tag":"Fundamentos","href":"NODE/Ejercicios/Fundamentos/01-primer-programa/index.html","cat":"ejercicios","desc":"Ejecuta un programa real en la terminal."},
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"02. Resultados asíncronos","tag":"Intermedio","href":"NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html","cat":"ejercicios","desc":"Conserva resultados parciales con Promise.allSettled."},
