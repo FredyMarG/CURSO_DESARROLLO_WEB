@@ -11,3 +11,7 @@ Base e5f6d18255c1b742e377c7d5ed6962d5f75726c8. Esta matriz registra cobertura ob
 | 15–17 Testing, autenticación, producción | Proyecto gestor de tareas | Ejercicios y laboratorios independientes, seguridad y despliegue |
 
 No se amplía V1.0. Revisar guías, presentaciones y evaluaciones antes de añadir recursos para evitar duplicaciones.
+
+## Revisión 2026-12-12 — catálogo y práctica avanzada
+
+Base `3bfec4f22fc1ebc7f6d3eecff4f61940392fdae0`; implementación hasta `9b2f92a3ae099d33b544d2697a2b8a2ebf453234`. Verificados 17 archivos Markdown y correspondencia con el registro de módulos. Incorporados 17 apuntes y el laboratorio Entorno y CLI al catálogo; duración estimada, no medida. Añadido ejercicio 03 Pruebas de validación tras Testing, con solución y pruebas descargables, cuatro pistas y navegación antes de la evaluación avanzada. Los cuatro grupos de pruebas se ejecutaron con aserciones equivalentes en JavaScript aislado y se compiló el script de la práctica; falta ejecución nativa de node:test, navegador, CI y Pages del SHA final. Quedan por cubrir laboratorios independientes intermedios y avanzados, otros ejercicios por competencia, y migrar las restantes guías con instrucciones PowerShell. No se certifica Node.js.
