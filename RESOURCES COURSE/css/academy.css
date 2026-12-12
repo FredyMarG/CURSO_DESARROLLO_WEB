@@ -3757,7 +3757,7 @@
     /* Botón/enlace principal "Continuar" de la barra de progreso */
     .continue-btn:where(&, & *) {
         display: inline-flex; /* Alinea icono y texto en línea */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 8px; /* Separación entre icono y texto */
         padding: 10px 18px 10px 14px; /* Relleno tipo botón; menos a la izquierda por el icono */
         border-radius: 999px; /* Forma de píldora coherente con los filtros */
@@ -3791,7 +3791,7 @@
     /* Contenedor de botones de acción (Continuar / Reiniciar) en la barra de progreso */
     .progress-actions:where(&, & *) {
         display: flex; /* Alinea los botones en fila */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 8px; /* Separa los hijos directos con un canal de 8px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         flex-wrap: wrap; /* Permite salto de línea en pantallas pequeñas */
     }
@@ -3799,7 +3799,7 @@
     /* Botón discreto para reiniciar el progreso almacenado en localStorage */
     .reset-progress-btn:where(&, & *) {
         display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 6px; /* Separación entre icono y texto */
         padding: 9px 14px 9px 12px; /* Reserva relleno interior (padding: 9px 14px 9px 12px) dentro de la regla de vista (.reset-progress-btn), separando su contenido del borde y ampliando el área visual o táctil. */
         border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
@@ -3828,7 +3828,7 @@
     /* Flecha conectora entre pasos (chevron SVG) */
     .path-arrow:where(&, & *) {
         display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         color: rgba(148, 163, 184, 0.55); /* Gris atenuado para no competir con los pasos */
         user-select: none; /* Evita seleccionarla al arrastrar */
     }
@@ -3863,7 +3863,7 @@
     /* Contenedor común de iconos en botones y enlaces (SVG en línea o imagen local) */
     .btn-icon:where(&, & *) {
         display: inline-flex; /* Permite centrar el icono dentro de su caja */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         justify-content: center; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (center). */
         flex-shrink: 0; /* El icono no se encoge si el texto es largo */
         width: 18px; /* Ancho fijo para alinear todos los botones */
@@ -4198,7 +4198,7 @@
     .jr-top-nav:where(&, & *) { /* Regla de estilo para .jr-top-nav */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
         justify-content: space-between; /* Alineación en el eje principal */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         flex-wrap: wrap; /* Salto de línea en contenedor flex */
         gap: 10px; /* Separación entre filas y columnas */
         padding: 10px 16px; /* Reserva relleno interior (padding: 10px 16px) dentro de la regla de vista (.jr-top-nav), separando su contenido del borde y ampliando el área visual o táctil. */
@@ -4219,7 +4219,7 @@
     .jr-nav-right:where(&, & *) { /* Regla de estilo para .jr-nav-right */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
         gap: 8px; /* Separación entre filas y columnas */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         flex-wrap: wrap; /* Salto de línea en contenedor flex */
     }
 
@@ -4250,7 +4250,7 @@
     /* Selector de 5 colores dinámicos */
     .theme-dots:where(&, & *) { /* Regla de estilo para .theme-dots */
         display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 6px; /* Separación entre filas y columnas */
         padding: 4px 8px; /* Añade relleno interior (padding: 4px 8px) en la tabla de datos para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
         border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
@@ -4342,7 +4342,7 @@
     .jr-slides-bar:where(&, & *) { /* Regla de estilo para .jr-slides-bar */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
         justify-content: space-between; /* Alineación en el eje principal */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         flex-wrap: wrap; /* Salto de línea en contenedor flex */
         gap: 10px; /* Separación entre filas y columnas */
         margin-bottom: 14px; /* Aplica separación exterior (margin-bottom: 14px) en la regla de vista (.jr-slides-bar) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
@@ -4366,7 +4366,7 @@
     .jr-slides-btns:where(&, & *) { /* Regla de estilo para .jr-slides-btns */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
         gap: 8px; /* Separación entre filas y columnas */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         flex-wrap: wrap; /* Salto de línea en contenedor flex */
     }
 
@@ -6056,7 +6056,7 @@
                 border-bottom: 1px solid var(--border); /* Traza el borde en el lado bottom (1px solid var(--border)), delimitando la caja entre el relleno interior y el margen exterior. */
                 padding: 12px 24px; /* Añade relleno interior (padding: 12px 24px) en la barra superior fija para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
                 display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-                align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+                align-items: center; /* Centra los elementos en el eje transversal. */
                 justify-content: space-between; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (space-between). */
                 gap: 14px; /* Separa los hijos directos con un canal de 14px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
                 flex-wrap: wrap; /* Permite envolver en móviles */
@@ -6240,7 +6240,7 @@
             .reader-head:where(&, & *) {
                 display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
                 justify-content: space-between; /* Separa título y enlace original */
-                align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+                align-items: center; /* Centra los elementos en el eje transversal. */
                 flex-wrap: wrap; /* Permite salto en pantallas pequeñas */
                 gap: 12px; /* Separa los hijos directos con un canal de 12px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
                 padding-bottom: 16px; /* Reserva relleno interior (padding-bottom: 16px) dentro de la regla de vista (.reader-head), separando su contenido del borde y ampliando el área visual o táctil. */
@@ -6957,7 +6957,7 @@
                 border-bottom: 1px solid var(--border); /* Traza el borde en el lado bottom (1px solid var(--border)), delimitando la caja entre el relleno interior y el margen exterior. */
                 padding: 12px 24px; /* Añade relleno interior (padding: 12px 24px) en la barra superior fija para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
                 display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-                align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+                align-items: center; /* Centra los elementos en el eje transversal. */
                 justify-content: space-between; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (space-between). */
                 gap: 14px; /* Separa los hijos directos con un canal de 14px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
                 flex-wrap: wrap; /* Permite envolver en móviles */
@@ -7141,7 +7141,7 @@
             .reader-head:where(&, & *) {
                 display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
                 justify-content: space-between; /* Separa título y enlace original */
-                align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+                align-items: center; /* Centra los elementos en el eje transversal. */
                 flex-wrap: wrap; /* Permite salto en pantallas pequeñas */
                 gap: 12px; /* Separa los hijos directos con un canal de 12px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
                 padding-bottom: 16px; /* Reserva relleno interior (padding-bottom: 16px) dentro de la regla de vista (.reader-head), separando su contenido del borde y ampliando el área visual o táctil. */
@@ -7847,7 +7847,7 @@
 
     .academy-practice-menu a:where(&, & *) {
         display: inline-flex; /* Alinea icono y texto en fila. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 6px; /* Separa los hijos directos con un canal de 6px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         padding: 8px 14px; /* Mismo relleno que :is(.hc-pill-btn, .academy-pill-btn) y .git-pill-btn. */
         border-radius: 10px; /* Esquinas redondeadas a 10 px. */
@@ -7943,7 +7943,7 @@
     /* Botones de acción interactivos dentro de laboratorios y ejercicios. */
     :is(.hc-btn, .academy-btn, .nav-btn):where(&, & *) {
         display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 6px; /* Separa los hijos directos con un canal de 6px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         padding: 9px 15px; /* Reserva relleno interior (padding: 9px 15px) dentro de la regla de vista (:is(.hc-btn, .academy-btn, .nav-btn)), separando su contenido del borde y ampliando el área visual o táctil. */
         border-radius: 10px; /* Suaviza las cuatro esquinas de la caja con radio 10px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -8139,7 +8139,7 @@
         z-index: 50; /* Por encima de las tarjetas. */
         display: flex; /* Alinea título y botones en fila. */
         flex-wrap: wrap; /* Envuelve si la pantalla es intermedia. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 8px; /* Separa los hijos directos con un canal de 8px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         max-width: calc(100% - 2rem); /* Nunca supera el ancho visible. */
         padding: 8px 12px; /* Añade relleno interior (padding: 8px 12px) en la barra inferior de navegación (HUD) para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
@@ -8151,7 +8151,7 @@
 
     :is(.hc-hud-title, .academy-hud-title):where(&, & *) {
         display: inline-flex; /* Alinea icono tecnológico y nombre. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 6px; /* Separa los hijos directos con un canal de 6px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         font-size: 0.85rem; /* Fija el tamaño tipográfico en 0.85rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
         font-weight: 700; /* Asigna el peso tipográfico 700 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
@@ -8161,7 +8161,7 @@
 
     :is(.hc-hud-btn, .academy-hud-btn):where(&, & *) {
         display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 5px; /* Separa los hijos directos con un canal de 5px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         padding: 6px 11px; /* Tamaño compacto en barra inferior. */
         border-radius: 9px; /* Suaviza las cuatro esquinas de la caja con radio 9px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -8309,7 +8309,7 @@
     /* Botón tipo píldora homologado con .git-pill-btn. */
     :is(.hc-portal-main, .academy-portal-main) :is(.hc-pill-btn, .academy-pill-btn):where(&, & *) {
         display: inline-flex; /* Alinea icono y texto en la misma línea. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 6px; /* Espacio entre icono y etiqueta. */
         background: rgba(255, 255, 255, 0.06); /* Fondo translúcido en reposo. */
         color: var(--academy-text); /* Establece el color de primer plano (var(--academy-text)) para textos e iconos dentro de el botón interactivo (:is(.hc-portal-main, .academy-portal-main) :is(.hc-pill-btn, .academy-pill-btn)). */
@@ -8365,7 +8365,7 @@
         display: flex; /* Alinea el título de etapa y su botón de evaluación. */
         flex-wrap: wrap; /* Envuelve en pantallas estrechas. */
         justify-content: space-between; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (space-between). */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
         margin: 18px 0 12px; /* Ritmo vertical uniforme entre bloques de nivel. */
     }
@@ -9565,7 +9565,7 @@
         display: grid !important; /* Define display: grid !important en la tarjeta de contenido para ajustar su modelo de caja y relación con el flujo circundante. */
         grid-template-columns: 1.1fr 1.4fr 1fr 1.2fr; /* Definición de columnas de la grilla */
         gap: 10px; /* Separación entre filas y columnas */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         margin: 20px 0 !important; /* Separa externamente (margin: 20px 0 !important) a la tarjeta de contenido respecto a los bloques vecinos sin alterar su tamaño interior. */
     }
 
@@ -9576,7 +9576,7 @@
         padding: 10px 14px; /* Añade relleno interior (padding: 10px 14px) en la tarjeta de contenido para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
         min-height: 46px; /* Asigna min-height: 46px en el panel de solución del ejercicio (#solucion .grid-container > div) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         justify-content: center; /* Alineación en el eje principal */
         text-align: center; /* Alineación horizontal del texto */
     }
@@ -9679,7 +9679,7 @@
 
     .solucion .materia:where(&, & *) { /* Regla de estilo para .solucion .materia */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         justify-content: space-between; /* Alineación en el eje principal */
         background: rgba(255, 255, 255, 0.03) !important; /* Aplica un fondo semitransparente (rgba(255, 255, 255, 0.03)) con prioridad !important para prevalecer sobre estilos base en la regla de vista (.solucion .materia) para superponerlo suavemente sobre las capas inferiores. */
         border: 1px solid rgba(250, 204, 21, 0.22) !important; /* Traza el borde en todo el perímetro (1px solid rgba(250, 204, 21, 0.22) !important), delimitando la caja entre el relleno interior y el margen exterior. */
@@ -9987,7 +9987,7 @@
         right: 16px; /* Desplaza o ancla el borde right a 16px en píxeles CSS fijos respecto a su bloque contenedor posicionado. */
         z-index: 9999; /* Sitúa el elemento en el nivel de apilamiento 9999 dentro de su contexto de apilamiento para controlar superposiciones. */
         display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         flex-wrap: wrap; /* Envuelve en pantallas estrechas */
         gap: 8px; /* Separación entre elementos */
         background: rgba(5, 7, 17, 0.92); /* Aplica un fondo semitransparente (rgba(5, 7, 17, 0.92)) en la regla de vista (.neon-nav-group) para superponerlo suavemente sobre las capas inferiores. */
@@ -12543,7 +12543,7 @@ html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academ
 /* La misma superficie, tamaño y estado de interacción se aplican a cualquier enlace del dock. */
 html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link) {
     display: inline-flex; /* Comparte la disposición de los botones HTML. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (center). */
     gap: 8px; /* Separa los iconos de la etiqueta. */
     min-height: 38px; /* Iguala la altura mínima de los botones. */
@@ -16394,7 +16394,7 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .browser-demo-nav:where(&, & *) { padding-top: 12px; /* Separa la navegación de la descripción. */ }
         .btn:where(&, & *) {
         display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: .5rem; /* Separa los hijos directos con un canal de .5rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) sin añadir márgenes externos que rompan los bordes. */
         align-self: flex-start; /* Evita estiramiento innecesario. */
         padding: .55rem .9rem; /* Añade relleno interior (padding: .55rem .9rem) en el botón de acción para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
@@ -16575,7 +16575,7 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .grid-layout :is(.controls,.inline-check,.btn-row,.terminal-header):where(&, & *) {
         display: flex; /* Alinea los elementos del simulador. */
         flex-wrap: wrap; /* Permite envolver en móvil. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         gap: .5rem; /* Separa los hijos directos con un canal de .5rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) sin añadir márgenes externos que rompan los bordes. */
     }
         .grid-layout .controls:where(&, & *) {
@@ -17164,7 +17164,7 @@ html:root:root body .academy-project-workspace textarea {
 }
 html:root:root body .academy-project-workspace :is(.btn,.btn-sm) {
     display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (center). */
     min-height: 40px; /* Asigna min-height: 40px en el botón interactivo (html:root:root body .academy-project-workspace :is(.btn,.btn-sm)) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     padding: 8px 13px; /* Añade relleno interior (padding: 8px 13px) en el botón de acción para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
@@ -17228,7 +17228,7 @@ html:root:root body .academy-project-workspace .demo-margin-top-10px-font-size-8
 html:root:root body .academy-project-workspace .demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px-margin-bottom-12px {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content:space-between;
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap:wrap;
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     margin-bottom:12px;
@@ -17287,7 +17287,7 @@ html:root:root body .academy-project-workspace .demo-min-width-220px { min-width
 html:root:root body .academy-project-workspace .demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content:space-between;
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap:wrap;
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
 } /* Disposición o estado visual de la demostración. */
@@ -17320,7 +17320,7 @@ html:root:root body [data-project-demo="algorithm-visualizer"] .bar {
     background:#38bdf8;
     border-radius: 6px 6px 0 0; /* Suaviza las cuatro esquinas de la caja con radio 6px 6px 0 0 según la escala visual del sistema de diseño. */
     display:flex;
-    align-items: flex-end; /* Alinea los hijos en el eje transversal (flex-end), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: flex-end; /* Alinea los elementos al final del eje transversal del contenedor flexible. */
     justify-content:center;
     padding-bottom: 6px; /* Añade relleno interior (padding-bottom: 6px) en la tabla de datos para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
     font-size:.8rem;
@@ -17337,7 +17337,7 @@ html:root:root body [data-project-demo="algorithm-visualizer"] .bar.found {
 html:root:root body [data-project-demo="appointment-scheduler"] .cita-row {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content:space-between;
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap:wrap;
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     padding:12px;
@@ -17453,7 +17453,7 @@ html:root:root body [data-project-demo="inventory-manager"] .btn-sm {
 html:root:root body [data-project-demo="inventory-manager"] .inv-row {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content:space-between;
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap:wrap;
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     padding:12px;
@@ -17527,7 +17527,7 @@ html:root:root body [data-project-demo="object-oriented-rpg"] .log {
 html:root:root body [data-project-demo="offline-productivity-pwa"] .task-row {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content:space-between;
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     padding:10px;
     border-radius: 8px; /* Suaviza las cuatro esquinas de la caja con radio 8px en píxeles CSS fijos según la escala visual del sistema de diseño. */
     background:rgba(2,6,23,.6);
@@ -17573,7 +17573,7 @@ html:root:root body [data-project-demo="student-manager"] .student-list {
 html:root:root body [data-project-demo="student-manager"] .student-row {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content:space-between;
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap:wrap;
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     padding:12px 14px;
@@ -17999,7 +17999,7 @@ html:root:root body [data-project-demo="finanzas-app"] .grafico-card {
   padding: 18px; /* Reserva relleno interior (padding: 18px) dentro de el cuerpo base de la vista (html:root:root body [data-project-demo="finanzas-app"] .grafico-card), separando su contenido del borde y ampliando el área visual o táctil. */
   margin-bottom: 20px; /* Aplica separación exterior (margin-bottom: 20px) en el cuerpo base de la vista (html:root:root body [data-project-demo="finanzas-app"] .grafico-card) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
   display: flex; /* Canvas y leyenda lado a lado */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   justify-content: center; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (center). */
   flex-wrap: wrap; /* Permite (wrap) o impide que los elementos flexibles salten a la siguiente línea cuando falta espacio horizontal. */
   gap: 26px; /* Espacio entre donut y leyenda */
@@ -18024,7 +18024,7 @@ html:root:root body [data-project-demo="finanzas-app"] .leyenda-grafico {
 
 html:root:root body [data-project-demo="finanzas-app"] .leyenda-item {
   display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   gap: 8px; /* Separa los hijos directos con un canal de 8px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
 }
 
@@ -18104,7 +18104,7 @@ html:root:root body [data-project-demo="finanzas-app"] .toolbar-movs {
   display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
   flex-wrap: wrap; /* Permite (wrap) o impide que los elementos flexibles salten a la siguiente línea cuando falta espacio horizontal. */
   gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   margin-bottom: 12px; /* Aplica separación exterior (margin-bottom: 12px) en el cuerpo base de la vista (html:root:root body [data-project-demo="finanzas-app"] .toolbar-movs) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
 }
 
@@ -18168,7 +18168,7 @@ html:root:root body [data-project-demo="finanzas-app"] #lista {
 html:root:root body [data-project-demo="finanzas-app"] #lista li {
   display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
   justify-content: space-between; /* Separa datos y botón eliminar */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
   padding: 10px 12px; /* Reserva relleno interior (padding: 10px 12px) dentro de el cuerpo base de la vista (html:root:root body [data-project-demo="finanzas-app"] #lista li), separando su contenido del borde y ampliando el área visual o táctil. */
   border-radius: 12px; /* Suaviza las cuatro esquinas de la caja con radio 12px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -18259,7 +18259,7 @@ html:root:root body [data-project-demo="mini-ecommerce"] .shop-controls {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     flex-wrap: wrap; /* Permite (wrap) o impide que los elementos flexibles salten a la siguiente línea cuando falta espacio horizontal. */
     justify-content: space-between; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (space-between). */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 12px; /* Separa los hijos directos con un canal de 12px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     margin-bottom: 20px; /* Espacio antes del catálogo */
     padding: 14px 16px; /* Reserva relleno interior (padding: 14px 16px) dentro de el cuerpo base de la vista (html:root:root body [data-project-demo="mini-ecommerce"] .shop-controls), separando su contenido del borde y ampliando el área visual o táctil. */
@@ -18476,7 +18476,7 @@ html:root:root body [data-project-demo="mini-ecommerce"] .cart-panel {
 html:root:root body [data-project-demo="mini-ecommerce"] .cart-head {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content: space-between; /* Separa título y botón Vaciar */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     margin-bottom: 14px; /* Aplica separación exterior (margin-bottom: 14px) en el cuerpo base de la vista (html:root:root body [data-project-demo="mini-ecommerce"] .cart-head) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
 }
 
@@ -18516,7 +18516,7 @@ html:root:root body [data-project-demo="mini-ecommerce"] .cart-items {
 html:root:root body [data-project-demo="mini-ecommerce"] .cart-row {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content: space-between; /* Separa nombre/precio y controles */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     padding: 10px; /* Reserva relleno interior (padding: 10px) dentro de el cuerpo base de la vista (html:root:root body [data-project-demo="mini-ecommerce"] .cart-row), separando su contenido del borde y ampliando el área visual o táctil. */
     border-radius: 12px; /* Suaviza las cuatro esquinas de la caja con radio 12px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -18527,7 +18527,7 @@ html:root:root body [data-project-demo="mini-ecommerce"] .cart-row {
 /* Agrupa miniatura y nombre del producto en el carrito */
 html:root:root body [data-project-demo="mini-ecommerce"] .cart-item-info {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separación entre foto y texto */
 }
 
@@ -18544,7 +18544,7 @@ html:root:root body [data-project-demo="mini-ecommerce"] .cart-thumb {
 /* Controles de cantidad (+/- y eliminar) */
 html:root:root body [data-project-demo="mini-ecommerce"] .qty-box {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 6px; /* Separa los hijos directos con un canal de 6px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
 }
 
@@ -19185,7 +19185,7 @@ main[data-css-project="accordion-menu-divs"] {
 }
 .accordion-demo .faq-ask {
     display: flex; /* Alinea número, pregunta e indicador. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: .75rem; /* Separa los hijos directos con un canal de .75rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) sin añadir márgenes externos que rompan los bordes. */
     padding: 1rem; /* Amplía el área pulsable del label. */
     cursor: pointer; /* Identifica la interacción. */
@@ -19329,7 +19329,7 @@ main[data-css-project="chatbox"] {
 .chat-shell {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     gap: 18px; /* Separa los hijos directos con un canal de 18px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
-    align-items: stretch; /* Alinea los hijos en el eje transversal (stretch), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: stretch; /* Estira los elementos en el eje transversal cuando su tamaño y restricciones lo permiten. */
 }
 
 .chat-contacts {
@@ -19358,7 +19358,7 @@ main[data-css-project="chatbox"] {
 
 .contact-item {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     padding: 9px 10px; /* Reserva relleno interior (padding: 9px 10px) dentro de la vista previa del proyecto CSS (.contact-item), separando su contenido del borde y ampliando el área visual o táctil. */
     border-radius: 14px; /* Suaviza las cuatro esquinas de la caja con radio 14px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -19421,7 +19421,7 @@ main[data-css-project="chatbox"] {
 /* Cabecera del contacto */
 .chat-user {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 12px; /* Separación entre avatar y texto */
     padding: 14px 18px; /* Reserva relleno interior (padding: 14px 18px) dentro de la vista previa del proyecto CSS (.chat-user), separando su contenido del borde y ampliando el área visual o táctil. */
     background: rgba(255, 255, 255, 0.03); /* Fondo ligeramente más claro */
@@ -19662,7 +19662,7 @@ main[data-css-project="pricing-cards"] {
 /* Barra centrada para el interruptor de facturación */
 .billing-bar {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (center). */
     flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
     gap: 12px; /* Separación entre elementos */
@@ -19679,7 +19679,7 @@ main[data-css-project="pricing-cards"] {
 /* Contenedor clicable del switch Mensual / Anual */
 .billing-switch {
     display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     padding: 8px 16px; /* Reserva relleno interior (padding: 8px 16px) dentro de la vista previa del proyecto CSS (.billing-switch), separando su contenido del borde y ampliando el área visual o táctil. */
     border-radius: 999px; /* Bordes completamente redondos */
@@ -19706,7 +19706,7 @@ main[data-css-project="pricing-cards"] {
     background: rgba(255, 255, 255, 0.14); /* Aplica un fondo semitransparente (rgba(255, 255, 255, 0.14)) en la vista previa del proyecto CSS (.switch-track) para superponerlo suavemente sobre las capas inferiores. */
     padding: 3px; /* Margen interior para la bolita */
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     transition: background 0.25s ease; /* Anima suavemente los cambios de estado (background 0.25s ease) evitando saltos bruscos y manteniendo respuesta inmediata al usuario. */
 }
 
@@ -19937,7 +19937,7 @@ main[data-css-project="sidebar-menu"] {
 }
 .sidebar-demo .sidebar-toggle {
     display: inline-flex; /* Alinea la casilla con el texto. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: .5rem; /* Separa el texto del control. */
     margin-block-end: 1rem; /* Separa selector y demostración. */
 }
@@ -20871,7 +20871,7 @@ main[data-css-project="web-page-animations"] {
     z-index: 40; /* Orden de apilamiento en el eje Z */
     display: flex; /* Activa Flexbox (flex) en la barra de navegación superior (.header) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     justify-content: space-between; /* Alineación en el eje principal */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     padding: 14px 28px; /* Añade relleno interior (padding: 14px 28px) en la barra superior fija para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
     margin-top: 52px; /* Separa externamente (margin-top: 52px) a la barra superior fija respecto a los bloques vecinos sin alterar su tamaño interior. */
     background: rgba(5, 8, 22, 0.78); /* Fondo (color, degradado o imagen) */
@@ -20883,7 +20883,7 @@ main[data-css-project="web-page-animations"] {
 
 .header__logo-container { /* Regla para .header__logo-container */
     display: flex; /* Activa Flexbox (flex) en la vista previa del proyecto CSS (.header__logo-container) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separación uniforme entre filas y columnas */
 }
 
@@ -21025,7 +21025,7 @@ main[data-css-project="web-page-animations"] {
 
 .status-pill { /* Regla para .status-pill */
     display: inline-flex; /* Activa Flexbox (inline-flex) en la vista previa del proyecto CSS (.status-pill) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 8px; /* Separación uniforme entre filas y columnas */
     padding: 6px 14px; /* Reserva relleno interior (padding: 6px 14px) dentro de la vista previa del proyecto CSS (.status-pill), separando su contenido del borde y ampliando el área visual o táctil. */
     border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
@@ -21081,7 +21081,7 @@ main[data-css-project="web-page-animations"] {
 
 .btn-neon { /* Regla para .btn-neon */
     display: inline-flex; /* Activa Flexbox (inline-flex) en el botón interactivo (.btn-neon) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Alineación en el eje principal */
     padding: 12px 24px; /* Añade relleno interior (padding: 12px 24px) en el botón de acción para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
     border-radius: 999px; /* Redondea las esquinas al máximo (999px) para formar un círculo o cápsula tipo píldora. */
@@ -21538,7 +21538,7 @@ main[data-css-project="web-page"] {
 .header-inner {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
     justify-content: space-between; /* Marca a la izquierda, menú a la derecha */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     height: 68px; /* Asigna height: 68px en la barra de navegación superior (.header-inner) para fijar su dimensión vertical respecto a los controles o elementos vecinos. */
     position: relative; /* Referencia para menú móvil */
 }
@@ -21547,7 +21547,7 @@ main[data-css-project="web-page"] {
 /* Marca y logotipo */
 .brand {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separa los hijos directos con un canal de 10px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
     text-decoration: none; /* Controla las líneas decorativas del texto (none), como subrayados en enlaces o su eliminación en botones tipo enlace. */
     color: var(--ink); /* Establece el color de primer plano (var(--ink)) para textos e iconos dentro de la vista previa del proyecto CSS (.brand). */
@@ -21584,7 +21584,7 @@ main[data-css-project="web-page"] {
 .nav-list {
     list-style: none; /* Configura los marcadores de lista en none cuando la semántica de lista se presenta con tarjetas o menús propios. */
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 24px; /* Separa los hijos directos con un canal de 24px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
 }
 
@@ -22563,7 +22563,7 @@ main[data-css-exercise="container-queries-y-selector-has"] {
         @container cardbox (min-width: 480px) {
             .product-card {
                 grid-template-columns: 140px 1fr; /* Miniatura izquierda + contenido derecho */
-                align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+                align-items: center; /* Centra los elementos en el eje transversal. */
             }
         }
 
@@ -27197,7 +27197,7 @@ html:root:root body [data-js-demo="paint"] {
 
 .color-swatches { /* Fila de muestras rápidas de color */
     display: inline-flex; /* Convierte la caja en un contenedor Flexbox (inline-flex) para distribuir y alinear sus hijos directos en un eje principal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 6px; /* Separa los hijos directos con un canal de 6px en píxeles CSS fijos sin añadir márgenes externos que rompan los bordes. */
 }
 
@@ -27379,7 +27379,7 @@ html:root:root body [data-node-demo="tasks"] {
   display: flex; /* Activa Flexbox (flex) en la barra de navegación superior (.topbar) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
   flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
   gap: 12px; /* Separación uniforme entre filas y columnas */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   justify-content: space-between; /* Alineación en el eje principal */
   background: var(--card); /* Fondo (color, degradado o imagen) */
   border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
@@ -27403,7 +27403,7 @@ html:root:root body [data-node-demo="tasks"] {
 .actions { /* Regla para .actions */
   display: flex; /* Activa Flexbox (flex) en el selector .actions para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
   gap: 10px; /* Separación uniforme entre filas y columnas */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
 }
 
@@ -27534,7 +27534,7 @@ html:root:root body [data-node-demo="tasks"] {
   display: flex; /* Activa Flexbox (flex) en el selector .task-item para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
   flex-wrap: wrap; /* Evita desbordamiento en 320px */
   justify-content: space-between; /* Alineación en el eje principal */
-  align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+  align-items: center; /* Centra los elementos en el eje transversal. */
   gap: 10px; /* Separación uniforme entre filas y columnas */
   background: rgba(2, 6, 23, 0.65); /* Fondo (color, degradado o imagen) */
   border: 1px solid rgba(148, 163, 184, 0.16); /* Borde completo (grosor, estilo y color) */
@@ -28504,7 +28504,7 @@ code { /* Regla para code */
 /* Barra superior unificada */
 [data-js-http-demo="ajax-htdocs"] .topbar { /* Regla para .topbar */
     display: flex; /* Activa Flexbox (flex) en la barra de navegación superior ([data-js-http-demo="ajax-htdocs"] .topbar) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: space-between; /* Alineación en el eje principal */
     flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
     gap: 12px; /* Separación uniforme entre filas y columnas */
@@ -28517,7 +28517,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="ajax-htdocs"] .brand { /* Regla para .brand */
     display: inline-flex; /* Activa Flexbox (inline-flex) en la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .brand) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separación uniforme entre filas y columnas */
     color: var(--blue); /* Establece el color de primer plano (var(--blue)) para textos e iconos dentro de la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .brand). */
     font-size: 0.84rem; /* Fija el tamaño tipográfico en 0.84rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
@@ -28546,7 +28546,7 @@ code { /* Regla para code */
 [data-js-http-demo="ajax-htdocs"] .topbar-nav { /* Regla para .topbar-nav */
     display: flex; /* Activa Flexbox (flex) en la barra de navegación superior ([data-js-http-demo="ajax-htdocs"] .topbar-nav) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     gap: 8px; /* Separación uniforme entre filas y columnas */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
 }
 
@@ -28649,7 +28649,7 @@ code { /* Regla para code */
 [data-js-http-demo="ajax-htdocs"] .panel-heading { /* Regla para .panel-heading */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .panel-heading) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     justify-content: space-between; /* Alineación en el eje principal */
-    align-items: flex-start; /* Alinea los hijos en el eje transversal (flex-start), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: flex-start; /* Alinea los elementos al inicio del eje transversal del contenedor flexible. */
     gap: 12px; /* Separación uniforme entre filas y columnas */
 }
 
@@ -28716,7 +28716,7 @@ code { /* Regla para code */
     font-weight: 700; /* Asigna el peso tipográfico 700 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
     cursor: pointer; /* Forma del cursor al pasar por encima */
     display: inline-flex; /* Activa Flexbox (inline-flex) en el botón interactivo ([data-js-http-demo="ajax-htdocs"] #submit-button) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Alineación en el eje principal */
     gap: 8px; /* Separación uniforme entre filas y columnas */
     transition: transform 0.2s ease, box-shadow 0.2s ease; /* Interpolación suave al cambiar propiedades */
@@ -28729,7 +28729,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="ajax-htdocs"] .status { /* Regla para .status */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .status) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separación uniforme entre filas y columnas */
     padding: 0.8rem 1rem; /* Añade relleno interior (padding: 0.8rem 1rem) en la tabla de datos para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
     border-radius: 12px; /* Suaviza las cuatro esquinas de la caja con radio 12px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -28829,7 +28829,7 @@ code { /* Regla para code */
     padding: 1.15rem; /* Añade relleno interior (padding: 1.15rem) en la tabla de datos para separar el contenido de sus bordes y ampliar su zona respirable o táctil. */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="ajax-htdocs"] .step) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     gap: 12px; /* Separación uniforme entre filas y columnas */
-    align-items: flex-start; /* Alinea los hijos en el eje transversal (flex-start), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: flex-start; /* Alinea los elementos al inicio del eje transversal del contenedor flexible. */
 }
 
 [data-js-http-demo="ajax-htdocs"] .step-number { /* Regla para .step-number */
@@ -29423,7 +29423,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-editor"] .promise-status-row {
     display: flex; /* Alinea el circulo indicador con el texto de estado en fila */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 0.85rem; /* Espaciado horizontal de 0.85rem */
     margin-bottom: 0.85rem; /* Separacion con respecto a la barra de progreso */
 }
@@ -29649,7 +29649,7 @@ code { /* Regla para code */
     background: #0e0a1f; /* Fondo oscuro diferenciado para la barra de cabecera */
     padding: 0.7rem 1.2rem; /* Relleno superior/inferior y lateral */
     display: flex; /* Dispone los botones y el titulo en fila */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: space-between; /* Distribuye controles en extremos opuestos */
     border-bottom: 1px solid rgba(139, 92, 246, 0.15); /* Linea divisoria con el cuerpo */
 }
@@ -29944,7 +29944,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-editor"] .xampp-label {
     display: flex; /* Dispone el icono y el texto en fila con flexbox */
-    align-items: flex-start; /* Alinea los hijos en el eje transversal (flex-start), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: flex-start; /* Alinea los elementos al inicio del eje transversal del contenedor flexible. */
     gap: 0.9rem; /* Separa los hijos directos con un canal de 0.9rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario) sin añadir márgenes externos que rompan los bordes. */
     background: rgba(245, 158, 11, 0.08); /* Aplica un fondo semitransparente (rgba(245, 158, 11, 0.08)) en el control de formulario ([data-js-http-demo="axios-editor"] .xampp-label) para superponerlo suavemente sobre las capas inferiores. */
     border: 1px solid rgba(245, 158, 11, 0.28); /* Traza el borde en todo el perímetro (1px solid rgba(245, 158, 11, 0.28)), delimitando la caja entre el relleno interior y el margen exterior. */
@@ -30082,7 +30082,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .topbar { /* Regla para .topbar */
     display: flex; /* Activa Flexbox (flex) en la barra de navegación superior ([data-js-http-demo="axios-fetch"] .topbar) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: space-between; /* Alineación en el eje principal */
     flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
     gap: 12px; /* Separación uniforme entre filas y columnas */
@@ -30095,7 +30095,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .brand { /* Regla para .brand */
     display: inline-flex; /* Activa Flexbox (inline-flex) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .brand) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separación uniforme entre filas y columnas */
     color: #c084fc; /* Establece el color de primer plano (#c084fc) para textos e iconos dentro de la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .brand). */
     font-size: 0.84rem; /* Fija el tamaño tipográfico en 0.84rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
@@ -30124,7 +30124,7 @@ code { /* Regla para code */
 [data-js-http-demo="axios-fetch"] .topbar-nav { /* Regla para .topbar-nav */
     display: flex; /* Activa Flexbox (flex) en la barra de navegación superior ([data-js-http-demo="axios-fetch"] .topbar-nav) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     gap: 8px; /* Separación uniforme entre filas y columnas */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
 }
 
@@ -30154,7 +30154,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .hosting-notice { /* Regla para .hosting-notice */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .hosting-notice) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 12px; /* Separación uniforme entre filas y columnas */
     background: rgba(99, 102, 241, 0.1); /* Fondo (color, degradado o imagen) */
     border: 1px solid rgba(129, 140, 248, 0.3); /* Borde completo (grosor, estilo y color) */
@@ -30243,7 +30243,7 @@ code { /* Regla para code */
 [data-js-http-demo="axios-fetch"] .panel-heading { /* Regla para .panel-heading */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .panel-heading) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     justify-content: space-between; /* Alineación en el eje principal */
-    align-items: flex-start; /* Alinea los hijos en el eje transversal (flex-start), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: flex-start; /* Alinea los elementos al inicio del eje transversal del contenedor flexible. */
     gap: 12px; /* Separación uniforme entre filas y columnas */
 }
 
@@ -30354,7 +30354,7 @@ code { /* Regla para code */
     font-weight: 700; /* Asigna el peso tipográfico 700 para diferenciar énfasis o encabezados dentro de la jerarquía de lectura. */
     cursor: pointer; /* Forma del cursor al pasar por encima */
     display: inline-flex; /* Activa Flexbox (inline-flex) en el botón interactivo ([data-js-http-demo="axios-fetch"] #submit-button) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     justify-content: center; /* Alineación en el eje principal */
     gap: 8px; /* Separación uniforme entre filas y columnas */
     transition: transform 0.2s ease, box-shadow 0.2s ease; /* Interpolación suave al cambiar propiedades */
@@ -30367,7 +30367,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .status { /* Regla para .status */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .status) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
-    align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: center; /* Centra los elementos en el eje transversal. */
     gap: 10px; /* Separación uniforme entre filas y columnas */
     padding: 0.8rem 1rem; /* Reserva relleno interior (padding: 0.8rem 1rem) dentro de la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .status), separando su contenido del borde y ampliando el área visual o táctil. */
     border-radius: 12px; /* Suaviza las cuatro esquinas de la caja con radio 12px en píxeles CSS fijos según la escala visual del sistema de diseño. */
@@ -30471,7 +30471,7 @@ code { /* Regla para code */
     padding: 1.15rem; /* Reserva relleno interior (padding: 1.15rem) dentro de la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .step, [data-js-http-demo="axios-fetch"] .comparison-card), separando su contenido del borde y ampliando el área visual o táctil. */
     display: flex; /* Activa Flexbox (flex) en la demostración de peticiones HTTP ([data-js-http-demo="axios-fetch"] .step, [data-js-http-demo="axios-fetch"] .comparison-card) para alinear y distribuir sus elementos internos en un eje principal y otro transversal. */
     gap: 12px; /* Separación uniforme entre filas y columnas */
-    align-items: flex-start; /* Alinea los hijos en el eje transversal (flex-start), centrándolos o ajustándolos perpendicularmente al eje principal. */
+    align-items: flex-start; /* Alinea los elementos al inicio del eje transversal del contenedor flexible. */
 }
 
 [data-js-http-demo="axios-fetch"] .comparison-card {
@@ -30650,7 +30650,7 @@ code { /* Regla para code */
     .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) > a,
     .git-practice:is([data-git-lesson], [data-academy-guided-lesson]) .git-lesson-related {
         display: inline-flex; /* Presenta el enlace como un control compacto. */
-        align-items: center; /* Alinea los hijos en el eje transversal (center), centrándolos o ajustándolos perpendicularmente al eje principal. */
+        align-items: center; /* Centra los elementos en el eje transversal. */
         justify-content: space-between; /* Distribuye los elementos y el espacio libre a lo largo del eje principal (space-between). */
         gap: 12px; /* Evita que se junten los elementos. */
         justify-self: start; /* Evita estirar el acceso innecesariamente. */
