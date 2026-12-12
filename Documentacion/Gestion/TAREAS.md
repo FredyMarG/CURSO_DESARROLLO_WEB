@@ -1439,3 +1439,13 @@ Roles: IA pedagógica, técnica y ejecutora. Base e5f6d18255c1b742e377c7d5ed6962
 ## ACADEMIA-CI-INVENTARIO-NODE-20261212
 
 Rol: IA técnica y auditora. Base 4ae2d82: Pages 48962884518, navegador e inventario aprobados; CI 48962884514 falla en Windows y Ubuntu por cinco rutas NODE ausentes del inventario compartido (no del catálogo). Se incorpora opción includeNode al inventario seguro (885f887), se activa únicamente en catálogo (a55961d) y se añade prueba positiva y negativa de existencia física y conservación del alcance histórico (a9323ef). No se omiten errores ni se modifica contenido educativo. Pendiente ejecución de pruebas del nuevo SHA y auditoría de advertencias de recursos Node; la validación de enlaces y sintaxis Node sigue siendo un alcance separado. Sin cierre integral ni pull seguro.
+
+
+## NODE-PORTADA-COMPETENCIAS-20261212 — 2026-12-12
+
+Rol: IA pedagógica, técnica y auditora. Base revisada: `67f35e11acf8c373107a4b9b2a98a60c30afb58a`. Cambio publicado: `139eb869b9953db0cd5093e75fc1a687843442b8`.
+
+- [x] Contrastar los encabezados de las 17 presentaciones Node.js y sustituir los 17 textos genéricos de las tarjetas de `NODE/index.html` por competencias específicas. Verificación estática: 17 sustituciones y secuencia íntegra de atributos href, src y data-course-progress idéntica a la anterior; sin cambio de estilos, rutas, contenidos de módulos ni claves de progreso.
+- [ ] Verificar CI, Pages y visualización del SHA definitivo; no se ejecutaron navegador ni Narrador en esta intervención. No certifica el curso.
+- [ ] Conciliar cobertura pedagógica y catálogo: a la base revisada, Node registra 2 ejercicios y 3 proyectos, sin entradas de documentación; su portada enumera 17 módulos. Revisar índice y archivos reales antes de añadir entradas o declarar ausencias. Revisar también la sección PATH y PowerShell del módulo de instalación frente a la norma Git Bash.
+- [ ] Conciliar el objetivo histórico de 60 módulos JS frente a los 57 registrados en auditorías; no crear módulos arbitrarios sin matriz de competencias.
