@@ -1168,3 +1168,8 @@ Roles: IA técnica, ejecutora y auditora. Base 8e20aefbf16ec7d0e1db1e7a81abd18f1
 ## ACADEMIA-TEXTURIZADOR-CASCADA-20261212
 
 Rol: IA técnica y auditora. Base 77fef668f52d4b3271ca298b65b1151afd6e8bd5: CI 48955153689 y Pages 48955153735 aprobadas. Commit 387b3d3a907fd54f394dcd3ae1a470ee72270764: retirada de 121 líneas (4536 caracteres) de la primera de dos secuencias consecutivas literalmente iguales del texturizador, incluida la media query de 480 px; se conserva la segunda secuencia íntegra, comentarios, estados y orden de cascada. Verificación remota posterior: 1 aparición del encabezado del bloque. No se alteran rutas ni contenido educativo. CI y Pages del nuevo SHA y revisión visual/manual pendientes; no se declara cierre integral.
+
+
+## ACADEMIA-LISTA-DEDUP-20261212
+
+Rol: IA técnica y auditora. Base c524847258760d996c9a2ef7ac3cbf2557220679: CI 48956233148 y Pages 48956233233 aprobadas. Commit b7857771bd43b30f0067719ffc7aa77e90d186cf: retirada de 25 líneas consecutivas literalmente idénticas de .delete:hover y .mensaje-vacio en academy.css; se conserva la segunda copia, comentarios y orden de cascada. Verificación remota: contenido completo idéntico a la base salvo el tramo eliminado. No se fusionan selectores iguales bajo ámbitos distintos de ejercicios Git 09 y 11. Pendientes CI/Pages del SHA final y comprobaciones visuales y humanas; no se acredita cierre integral.
