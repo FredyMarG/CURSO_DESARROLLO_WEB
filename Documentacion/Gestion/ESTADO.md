@@ -1178,3 +1178,8 @@ Rol: IA técnica y auditora. Base c524847258760d996c9a2ef7ac3cbf2557220679: CI 4
 ## NODE-PEDAGOGIA-ASINCRONIA-20261212
 
 Roles: IA pedagógica, técnica y ejecutora. Base e5f6d18255c1b742e377c7d5ed6962d5f75726c8. Inventario real: 17 módulos, un ejercicio y un laboratorio independientes, tres proyectos registrados. Se incorpora ejercicio 02 de Intermedio (Promise.allSettled), con práctica web explícitamente diferenciada de Node, solución CJS, cuatro ayudas, tres pruebas nativas y registro en índice, catálogo y secuencia común. Se registra también el ejercicio 01 en catálogo y se retira la exclusión NODE del validador de catálogo, manteniendo los demás validadores sin cambios. CI ejecutará las pruebas nuevas en Windows y Linux. Pendiente: resultado CI/Pages del SHA publicado, comprobación de navegador y cobertura restante de los 17 módulos; no se declara cierre ni pull seguro.
+
+
+## ACADEMIA-CI-INVENTARIO-NODE-20261212
+
+Rol: IA técnica y auditora. Base 4ae2d82: Pages 48962884518, navegador e inventario aprobados; CI 48962884514 falla en Windows y Ubuntu por cinco rutas NODE ausentes del inventario compartido (no del catálogo). Se incorpora opción includeNode al inventario seguro (885f887), se activa únicamente en catálogo (a55961d) y se añade prueba positiva y negativa de existencia física y conservación del alcance histórico (a9323ef). No se omiten errores ni se modifica contenido educativo. Pendiente ejecución de pruebas del nuevo SHA y auditoría de advertencias de recursos Node; la validación de enlaces y sintaxis Node sigue siendo un alcance separado. Sin cierre integral ni pull seguro.
