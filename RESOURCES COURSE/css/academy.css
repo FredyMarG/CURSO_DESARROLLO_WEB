@@ -694,7 +694,8 @@
         outline-offset: -2px; /* Mantiene el foco dentro del encabezado, separado del contenido desplegado. */
     }
     .lab-solution > p:where(&, & *) {
-        margin: .5rem .75rem .75rem 2.75rem; /* Alinea el texto con el título y lo separa de su contorno. */
+        margin: .5rem .75rem .75rem clamp(.75rem, 4vw, 2.75rem); /* Reduce la sangría en pantallas estrechas sin perder la separación. */
+        overflow-wrap: anywhere; /* Permite leer rutas y comandos largos sin desbordamiento. */
     }
     @media (forced-colors: active) {
         .lab-solution-icon:where(&, & *) {
@@ -1217,7 +1218,7 @@
     /* Cuadrícula responsiva para las opciones de respuesta */
     .quiz-options:where(&, & *) {
         display: grid; /* Activa la cuadrícula para los hijos directos. */
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Define las pistas de columnas de la cuadrícula. */
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); /* Permite una columna incluso en contenedores menores de 220 px. */
         gap: 10px; /* Separa los elementos del contenedor. */
     }
     /* Botón de cada opción de respuesta */
@@ -1231,7 +1232,14 @@
         font-size: 0.88rem; /* Establece el tamaño tipográfico (0.88rem). */
         text-align: left;
         cursor: pointer; /* Indica el puntero del ratón al pasar sobre el elemento (pointer). */
-        transition: all 0.2s;
+        transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s; /* Anima solo los estados visuales, no la geometría. */
+        overflow-wrap: anywhere; /* Ajusta respuestas extensas al ancho disponible. */
+        min-width: 0; /* Permite reducir la opción dentro de su columna. */
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .quiz-option:where(&, & *) {
+            transition: none; /* Respeta la preferencia de movimiento reducido. */
+        }
     }
     /* Hover sobre opciones aún disponibles */
     .quiz-option:hover:not(:disabled):where(&, & *) {
