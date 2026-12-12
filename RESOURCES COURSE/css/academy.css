@@ -24944,31 +24944,6 @@ html:root:root body [data-js-demo="indexed-db"] {
 }
 
 
-/* Hover sobre el botón de eliminar */
-.delete:hover {
-    /* Cambia al color carmesí */
-    color: var(--color-peligro);
-    /* Fondo carmesí translúcido */
-    background: rgba(239, 68, 68, 0.12);
-}
-
-/* Mensaje visual cuando la base de datos no tiene registros todavía */
-.mensaje-vacio {
-    /* Centrado de texto */
-    text-align: center;
-    /* Relleno vertical generoso */
-    padding: 24px 12px;
-    /* Color de texto atenuado */
-    color: var(--color-texto-mutado);
-    /* Tamaño de fuente */
-    font-size: 0.9rem;
-    /* Borde punteado sutil */
-    border: 1px dashed var(--borde-suave);
-    /* Esquinas redondeadas */
-    border-radius: 10px;
-}
-
-
 /* ==========================================================================
    ESTILOS DE PRESENTACIÓN MASTER LEVEL (LUCES AMBIENTALES Y BADGE)
    ========================================================================== */
