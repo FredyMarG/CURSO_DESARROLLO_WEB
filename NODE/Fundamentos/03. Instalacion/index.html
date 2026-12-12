@@ -6,7 +6,7 @@
     <!-- Ajuste responsivo al ancho real de la pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Descripción SEO del contenido para buscadores y accesibilidad -->
-    <meta name="description" content="Módulo 02: Instalación y Entorno de Node.js — LTS vs Current, winget, nvm-windows, PATH, PowerShell y VS Code." />
+    <meta name="description" content="Módulo 02: Instalación y Entorno de Node.js — LTS vs Current, winget, nvm-windows, PATH, Git Bash y VS Code." />
     <title>Instalación y Entorno de Node.js — Presentación Completa | Curso Desarrollo Web</title>
     
     
@@ -46,11 +46,11 @@
                 <div class="hero-badges">
                     <span class="badge badge-emerald">LTS vs Current</span>
                     <span class="badge badge-cyan">winget · nvm-windows</span>
-                    <span class="badge badge-purple">PATH · PowerShell · VS Code</span>
+                    <span class="badge badge-purple">PATH · Git Bash · VS Code</span>
                 </div>
                 <h1 class="hero-title">Node.js:<br /><span class="gradient-text">Instalación y Entorno</span></h1>
                 <p class="hero-subtitle">
-                    Prepara tu entorno profesional en Windows: elige la versión LTS correcta, instala con el instalador oficial o <code>nvm-windows</code>, resuelve errores de <code>PATH</code> y PowerShell, y configura VS Code.
+                    Prepara tu entorno profesional en Windows: elige la versión LTS correcta, instala con el instalador oficial o <code>nvm-windows</code>, resuelve errores de <code>PATH</code> en Git Bash, y configura VS Code.
                 </p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
@@ -65,7 +65,7 @@
                     </div>
                     <div class="hero-card" data-jump="5">
                         <div class="hero-card-icon">🛠️</div>
-                        <h3>3. PATH y PowerShell</h3>
+                        <h3>3. PATH y Git Bash</h3>
                         <p>Cómo verificar <code>node -v</code> y solucionar permisos.</p>
                     </div>
                     <div class="hero-card" data-jump="12">
@@ -109,10 +109,10 @@
             <div class="glass-card">
                 <ul class="styled-list">
                     <li><strong>Opción 1 (Instalador oficial):</strong> descarga el <code>.msi</code> LTS desde <code>nodejs.org</code>, deja marcada la casilla <strong>Add to PATH</strong> y reinicia tu terminal.</li>
-                    <li><strong>Opción 2 (PowerShell con winget):</strong> instala Node.js LTS con un solo comando:</li>
+                    <li><strong>Opción 2 (Git Bash con winget.exe):</strong> instala Node.js LTS con un solo comando:</li>
                 </ul>
                 <pre class="code-block academy-mt-12"><code># Instalar Node.js LTS usando winget
-winget install OpenJS.NodeJS.LTS</code></pre>
+winget.exe install OpenJS.NodeJS.LTS</code></pre>
             </div>
         </section>
 
@@ -150,29 +150,31 @@ nvm list</code></pre>
                 <pre class="code-block"><code># Comprobar versiones instaladas y ruta exacta del binario
 node -v
 npm -v
-where.exe node</code></pre>
+command -v node</code></pre>
                 <ul class="styled-list academy-mt-12">
-                    <li>Si aparece <em>"'node' no se reconoce como un comando..."</em>, cierra y vuelve a abrir VS Code o PowerShell.</li>
+                    <li>Si aparece <em>"'node' no se reconoce como un comando..."</em>, cierra y vuelve a abrir VS Code o Git Bash.</li>
                     <li>Si persiste, revisa en Windows que <code>C:\Program Files\nodejs\</code> esté en las <strong>Variables de entorno → Path</strong>.</li>
                 </ul>
             </div>
         </section>
 
-        <!-- SLIDE 6: POWERSHELL EXECUTION POLICY -->
-        <section class="slide" data-slide="6" data-title="Permisos en PowerShell (ExecutionPolicy)">
+        <!-- SLIDE 6: DIAGNÓSTICO DE GIT BASH -->
+        <section class="slide" data-slide="6" data-title="Diagnóstico de comandos en Git Bash">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 6 · ERROR TÍPICO EN WINDOWS</span>
-                <h2 class="slide-title">Solucionar Bloqueo de Scripts en PowerShell</h2>
+                <h2 class="slide-title">Diagnosticar el entorno de Git Bash</h2>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-160 academy-mb-10">
-                    Si PowerShell muestra <em>"la ejecución de scripts está deshabilitada en este sistema"</em> al ejecutar <code>npm</code>, habilita scripts firmados localmente para tu usuario actual:
+                    Selecciona Git Bash como perfil de terminal en VS Code. Si <code>npm</code> o <code>node</code> no se encuentran, comprueba qué ejecutables reconoce Bash y vuelve a abrir la terminal después de modificar el PATH de Windows. No necesitas cambiar políticas de ejecución del sistema.
                 </p>
-                <pre class="code-block"><code># Consultar la política actual
-Get-ExecutionPolicy -Scope CurrentUser
+                <pre class="code-block"><code># Identifica los ejecutables que Bash puede localizar.
+command -v node
+command -v npm
 
-# Permitir scripts locales y paquetes npm de forma segura
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
+# Descarta rutas de comandos almacenadas en caché y verifica npm.
+hash -r
+npm -v</code></pre>
             </div>
         </section>
 
@@ -213,8 +215,8 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
                     </thead>
                     <tbody>
                         <tr><td><code>node -v</code> / <code>npm -v</code></td><td>Verifica versiones instaladas</td></tr>
-                        <tr><td><code>where.exe node</code></td><td>Muestra la ruta del ejecutable en Windows</td></tr>
-                        <tr><td><code>winget install OpenJS.NodeJS.LTS</code></td><td>Instala Node.js LTS desde terminal</td></tr>
+                        <tr><td><code>command -v node</code></td><td>Muestra la ruta del comando localizado por Git Bash</td></tr>
+                        <tr><td><code>winget.exe install OpenJS.NodeJS.LTS</code></td><td>Instala Node.js LTS desde terminal</td></tr>
                         <tr><td><code>nvm install lts</code> / <code>nvm use</code></td><td>Gestiona múltiples versiones con <code>nvm-windows</code></td></tr>
                         <tr><td><code>npm init -y</code></td><td>Crea <code>package.json</code> inicial</td></tr>
                         <tr><td><code>node --watch app.js</code></td><td>Ejecuta con reinicio automático al guardar</td></tr>
@@ -236,7 +238,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
                         <label>Comando en Terminal</label>
                         <select id="nodeInstCmd">
                             <option value="version">node -v &amp;&amp; npm -v</option>
-                            <option value="where">where.exe node</option>
+                            <option value="where">command -v node</option>
                             <option value="watch">node --watch index.js</option>
                             <option value="nvm">nvm list</option>
                         </select>
@@ -294,13 +296,13 @@ node --check src/index.js</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    La mayoría de bloqueos al empezar en Windows no son fallos de tu código JavaScript, sino de PATH o políticas de PowerShell. Identifícalos en segundos:
+                    La mayoría de bloqueos al empezar en Windows no son fallos de tu código JavaScript, sino de PATH o configuración del perfil de terminal. Identifícalos en segundos:
                 </p>
                 <table class="compare-table">
                     <thead><tr><th>Error en consola</th><th>Causa y solución rápida</th></tr></thead>
                     <tbody>
                         <tr><td><code>node no se reconoce como comando</code></td><td>Cierra y reabre la terminal tras instalar o revisa el <code>PATH</code></td></tr>
-                        <tr><td><code>No se puede cargar npm.ps1</code></td><td>Ejecuta <code>npm.cmd</code> o cambia el perfil de terminal a Git Bash</td></tr>
+                        <tr><td><code>npm: command not found</code></td><td>Comprueba <code>command -v npm</code>, reabre Git Bash y revisa la instalación</td></tr>
                         <tr><td>Versiones distintas entre proyectos</td><td>Cambia de versión al instante con <code>nvm use 20</code></td></tr>
                     </tbody>
                 </table>
@@ -326,11 +328,11 @@ node --check src/index.js</code></pre>
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Exacto: where.exe node muestra la ruta exacta del ejecutable en Windows." data-err="where.exe node ubica el ejecutable activo en el PATH de Windows.">
-                    <div class="quiz-q-title">2. ¿Qué comando en PowerShell muestra la ruta del ejecutable <code>node.exe</code> activo?</div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: command -v node muestra la ruta del comando encontrado por Bash." data-err="command -v node localiza el comando activo según el PATH de Bash.">
+                    <div class="quiz-q-title">2. ¿Qué comando en Git Bash muestra la ruta del ejecutable <code>node.exe</code> activo?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">npm init -y</button>
-                        <button class="quiz-option" data-opt="b">where.exe node</button>
+                        <button class="quiz-option" data-opt="b">command -v node</button>
                         <button class="quiz-option" data-opt="c">node --watch</button>
                     </div>
                     <div class="quiz-feedback"></div>
@@ -418,9 +420,9 @@ node --check src/index.js</code></pre>
                 portVal.textContent = port.value;
                 const outputs = {
                     version: `$ node -v\nv22.14.0\n$ npm -v\n10.9.2`,
-                    where: `PS C:\\Proyecto> where.exe node\nC:\\Program Files\\nodejs\\node.exe`,
+                    where: `$ command -v node\n/c/Program Files/nodejs/node`,
                     watch: `$ node --watch index.js\nServidor escuchando en http://localhost:${port.value}\n[Watcher] Esperando cambios para reiniciar...`,
-                    nvm: `PS C:\\> nvm list\n  * 22.14.0 (Currently using 64-bit executable)\n    20.18.1`
+                    nvm: `$ nvm list\n  * 22.14.0 (Currently using 64-bit executable)\n    20.18.1`
                 };
                 stage.innerHTML = `<pre style="margin:0;color:#00ff88;white-space:pre-wrap;">${outputs[cmd.value]}</pre>`;
                 const pkg = {
