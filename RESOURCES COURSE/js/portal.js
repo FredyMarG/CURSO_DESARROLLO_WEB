@@ -508,9 +508,10 @@ sidebarTooltip.setAttribute("role", "tooltip"); // Rol semántico para tecnolog�
 sidebarTooltip.setAttribute("aria-hidden", "true"); // Oculto por defecto hasta que reciba hover o foco
 document.body.appendChild(sidebarTooltip); // Se monta en body para no recortarse con el scroll interno
 
-// Determina si la ventana actual corresponde al diseño de cajón móvil
+// Usa la misma consulta de medios que la plantilla para evitar divergencias al cambiar el viewport.
+const mobileDrawerMedia = window.matchMedia("(max-width: 768px)"); // Comparte el punto de quiebre del CSS.
 function isMobileDrawerViewport() {
-  return window.innerWidth <= 768; // Coincide exactamente con el punto de quiebre móvil en style.css
+  return mobileDrawerMedia.matches; // Lee el estado real de la consulta de medios.
 }
 
 // Oculta el tooltip flotante del menú lateral
@@ -543,8 +544,11 @@ function showSidebarTooltip(cardBtn) {
 // Sincroniza el estado visual y accesible del botón de alternancia (expandido vs contraído)
 function syncSidebarToggleUI() {
   if (!sidebarToggleBtn) return; // Evita errores si no existe el control
-  if (isMobileDrawerViewport()) {
-    const open = Boolean(portalSidebar?.classList.contains("is-mobile-open")); // Estado del cajón móvil
+  const mobile = isMobileDrawerViewport(); // Evalúa la misma condición que los estilos.
+  const open = mobile && Boolean(portalSidebar?.classList.contains("is-mobile-open")); // No conserva estado de cajón en escritorio.
+  if (portalSidebar) portalSidebar.inert = mobile && !open; // Excluye los controles del cajón cerrado de la navegación por teclado.
+  if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", String(open)); // Restablece el disparador también al volver a escritorio.
+  if (mobile) {
     sidebarToggleBtn.setAttribute("aria-expanded", String(open)); // Refleja estado del cajón
     sidebarToggleBtn.setAttribute("aria-label", "Cerrar menú de cursos"); // Acción clara en móvil
     sidebarToggleBtn.title = "Cerrar menú de cursos"; // Ayuda contextual al pasar el cursor
@@ -727,7 +731,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Ajusta el estado en tablet/escritorio al redimensionar la ventana sin pisar preferencia manual
-window.addEventListener("resize", () => {
+function syncSidebarViewport() { // Comparte el ajuste de tamaño y el cambio de consulta de medios.
   hideSidebarTooltip(); // Evita tooltips desalineados al cambiar tamaño
   if (!isMobileDrawerViewport() && portalSidebar?.classList.contains("is-mobile-open")) { // Detecta el cambio de móvil a una vista con menú fijo.
     portalSidebar.classList.remove("is-mobile-open"); // Limpia estado de cajón al pasar a tablet/escritorio
@@ -741,8 +745,10 @@ window.addEventListener("resize", () => {
       else delete document.documentElement.dataset.sidebarCollapsed; // Recupera el menú expandido fuera del rango de tablet.
     }
   } catch (_) {} // Continúa sin persistencia si el almacenamiento no está disponible.
-  syncSidebarToggleUI(); // Actualiza atributos accesibles del botón
-});
+  syncSidebarToggleUI(); // Actualiza atributos accesibles y disponibilidad de los controles.
+}
+window.addEventListener("resize", syncSidebarViewport); // Mantiene el ajuste responsive entre tamaños.
+mobileDrawerMedia.addEventListener("change", syncSidebarViewport); // Sincroniza el cajón al cruzar exactamente el breakpoint CSS.
 
 // Registramos el evento clic en cada botón de filtro para cambiar la categoría activa
 filterBtns.forEach((btn) => { // Recorre los controles de filtro existentes.
