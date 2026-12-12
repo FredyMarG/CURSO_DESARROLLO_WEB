@@ -181,6 +181,7 @@ function render() {
   renderGlobalProgress(progressMap);
   const overview = document.getElementById('academyCourseOverview'); // Localiza la nueva zona de acceso directo.
   if (overview && !overview.childElementCount) { // Monta una sola vez sin alterar filtros ni progreso.
+    const overviewAreas = new Map(); // Reutiliza cada área curricular sin duplicar encabezados.
     for (const course of courses) { // Reutiliza el registro de tecnologías en su orden oficial.
       const entry = modules.find(item => item.courseId === course.id && item.tag === 'Índice'); // Localiza la portada real registrada.
       if (!entry) continue; // Evita enlaces inventados.
@@ -200,7 +201,19 @@ function render() {
       const description = document.createElement('span'); // Aporta el contexto de la portada.
       description.textContent = entry.desc; // Reutiliza la descripción registrada sin modificarla.
       link.append(name, description); // Agrupa la información ya existente.
-      overview.appendChild(link); // Añade un acceso directo sin eliminar tarjetas del catálogo.
+      const area = course.area || window.ACADEMY_PORTAL_REGISTRY.navigation.find(item => item.id === course.id)?.area || "Herramientas y fundamentos"; // Obtiene la clasificación central.
+      if (!overviewAreas.has(area)) {
+        const group = document.createElement("section"); // Agrupa semánticamente los cursos del área.
+        group.className = "academy-overview-area"; // Identifica el grupo para la plantilla compartida.
+        const heading = document.createElement("h3"); // Mantiene la jerarquía bajo el título del catálogo.
+        heading.textContent = area; // Usa la denominación curricular existente.
+        const grid = document.createElement("div"); // Contiene las tarjetas de esta área.
+        grid.className = "academy-overview-area-grid"; // Permite distribuir las tarjetas de forma adaptable.
+        group.append(heading, grid); // Sitúa el encabezado antes de los destinos.
+        overview.appendChild(group); // Conserva el orden de primera aparición.
+        overviewAreas.set(area, grid); // Registra el contenedor para los siguientes cursos.
+      }
+      overviewAreas.get(area).appendChild(link); // Conserva el acceso directo dentro de su área.
     }
   }
   // Fragmento principal para insertar todas las secciones en una sola operación DOM
