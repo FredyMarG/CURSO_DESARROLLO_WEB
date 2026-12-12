@@ -31985,15 +31985,32 @@ html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="cookies"]
 .academy-inventory-compare > section { min-width: 0; } /* Permite reducir ambos paneles. */
 
 /* Marco común de presentación de resultados de proyectos. */
-.academy-project-preview-shell { min-width: 0; }
-.academy-project-preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 16px; border: 1px solid var(--tech-accent-border, #475569); border-radius: 12px 12px 0 0; font-size: .85rem; }
+.academy-project-preview-shell {
+    min-width: 0; /* Permite reducir el marco dentro de la cuadrícula. */
+    max-width: 100%; /* Mantiene el resultado dentro del espacio disponible. */
+    margin-block: 16px; /* Separa la vista previa de instrucciones y acciones. */
+}
+.academy-project-preview-caption {
+    display: flex; /* Distribuye el título y los controles existentes. */
+    flex-wrap: wrap; /* Permite varias filas cuando falta espacio. */
+    justify-content: space-between; /* Separa título y acciones. */
+    align-items: center; /* Alinea los elementos de distinta altura. */
+    gap: 12px; /* Evita controles demasiado juntos. */
+    padding: 14px 18px; /* Reserva espacio interior para leer y operar. */
+    border: 1px solid var(--tech-accent-border, #475569); /* Conserva el borde temático. */
+    border-radius: 12px 12px 0 0; /* Une visualmente cabecera y resultado. */
+    background: #141c2a; /* Distingue el marco del documento mostrado. */
+    color: #e2e8f0; /* Mantiene contraste del texto sobre el marco. */
+    font-size: .875rem; /* Preserva una jerarquía secundaria legible. */
+    overflow-wrap: anywhere; /* Admite etiquetas extensas con zoom. */
+}
 .academy-project-preview-caption > span:first-child { font-weight: 750; color: var(--tech-accent, #f97316); }
 .academy-project-preview-shell .academy-solution-frame { display: block; width: 100%; border-radius: 0 0 12px 12px; }
 .academy-project-preview-shell .academy-solution-frame[hidden] { display: none !important; }
 
 /* El resultado HTML utiliza fondo claro incluso durante la carga o sin CSS. */
 html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame,
-html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame.is-styled { background: #fff; color-scheme: light; min-height: 540px; }
+html:root:root[data-academy-view~="ejercicio-template"] .academy-project-preview-shell iframe.academy-solution-frame.is-styled { background: #fff; color-scheme: light; min-height: clamp(440px, 70vh, 760px); } /* Ajusta la vista previa al espacio vertical sin cambiar su documento interno. */
 
 /* Navegación secuencial compartida de resultados de proyectos. */
 .academy-project-sequence { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; margin-block: 16px; } /* Distribuye anterior, posición y siguiente. */
@@ -32038,7 +32055,7 @@ html:root:root body:is(.academy-practice-ui,.git-exercise-ui) :is(.academy-card-
 }
 html:root:root body:is(.academy-practice-ui,.git-exercise-ui) textarea:is([data-html-editor],[data-css-editor],#cssInput,#fileEditor,#liveCodeEditor,.academy-code-editor):not(:is(.css-project-demo *,[data-js-demo] *,.academy-js-demo *)) {
     font-family: var(--font-mono, ui-monospace), monospace; /* Diferencia código de texto normal. */
-    min-height: 190px; /* Ofrece un área de edición útil. */
+    min-height: clamp(220px, 38vh, 420px); /* Amplía el editor según la altura visible sin imponer una altura excesiva. */
     tab-size: 4; /* Representa sangrías de forma consistente. */
     line-height: 1.55; /* Facilita la lectura de código. */
 }
