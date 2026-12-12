@@ -545,7 +545,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       const modules = registry.resources.filter(item => item.courseId === 'css' && item.kind === 'module');
       const projectSequence = registry.activitySequences.css.projects;
       const projects = Array.isArray(projectSequence) ? projectSequence : projectSequence.items;
-      check('CSS: inventario de 24 módulos y 14 proyectos', modules.length === 24 && projects.length === 14);
+      check('CSS: inventario de 24 módulos y 20 proyectos', modules.length === 24 && projects.length === 20);
       for (const item of modules) {
         await go(item.href);
         check('CSS: portada, guía y controles ' + item.title,
@@ -627,19 +627,20 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           const hud = doc.querySelector('.academy-hud');
           const menu = doc.querySelector('[data-academy-practice-nav]');
           const upperLinks = [...menu.querySelectorAll('a')];
-          const resources = menu.querySelector('.academy-practice-resources');
-          check('CSS: recursos compactos cerrados ' + item.label,
-            !!resources && !resources.open && resources.querySelectorAll('a').length === 5 &&
-            !!menu.querySelector('.academy-practice-home[aria-label="Portal principal"]'));
-          const pager = doc.querySelector('.academy-practice-pager');
-          check('CSS: progresión superior separada ' + item.label,
-            !!pager && [...pager.querySelectorAll('a')].every(link => hasNavIcon(link) && !!link.getAttribute('aria-label')));
+          const toggle = menu.querySelector('.academy-activity-rail-toggle'); // Comprueba el nuevo panel de recursos.
+          check('CSS: menú lateral compacto ' + item.label, !!toggle && toggle.getAttribute('aria-expanded') === 'false' && menu.classList.contains('academy-activity-rail'));
+          const pager = doc.querySelector('.academy-activity-selector-bar');
+          const selector = pager?.querySelector('#academy-activity-select');
+          check('CSS: selector usa el itinerario real ' + item.label,
+            !!selector && selector.options.length === sequence.length && selector.selectedIndex === index &&
+            [...pager.querySelectorAll('a')].every(link => hasNavIcon(link) && !!link.getAttribute('aria-label')));
+          check('CSS: tarjetas al final ' + item.label, hud.classList.contains('academy-activity-end-nav') && browser().getComputedStyle(hud).position === 'static');
+          check('CSS: nombres visibles en tarjetas finales ' + item.label, [...hud.querySelectorAll('a[data-direction]')].length === Number(index > 0) + Number(Boolean(sequence[index + 1] || registry.stageRoute('css',stage))) && [...hud.querySelectorAll('a[data-direction]')].every(link => !!link.querySelector('.academy-activity-end-title')?.textContent.trim()));
           if (index === 0) {
-            const summary = resources.querySelector('summary');
-            summary.click(); // Abre el control nativo.
-            check('CSS: desplegable de recursos operativo ' + section, resources.open);
-            summary.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', {key:'Escape',bubbles:true}));
-            check('CSS: Escape cierra recursos y recupera foco ' + section, !resources.open && doc.activeElement === summary);
+            toggle.click(); // Expande el panel.
+            check('CSS: menú lateral desplegable ' + section, toggle.getAttribute('aria-expanded') === 'true');
+            toggle.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', {key:'Escape',bubbles:true}));
+            check('CSS: Escape contrae menú y recupera foco ' + section, toggle.getAttribute('aria-expanded') === 'false' && doc.activeElement === toggle);
           }
           const lowerLinks = [...hud.querySelectorAll('a')];
           const previous = sequence[index - 1];
@@ -677,9 +678,9 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       }
       frame.style.width = '1366px';
       // Los botones del exhibidor deben ofrecer las tres acciones reales con icono.
-      await go('CSS/Proyectos/index.html', doc => doc.querySelectorAll('.academy-project-actions').length === 14);
+      await go('CSS/Proyectos/index.html', doc => doc.querySelectorAll('.academy-project-actions').length === 20);
       const actionGroups = [...page().querySelectorAll('.academy-project-actions')];
-      check('CSS: 14 proyectos con 42 acciones e iconos', actionGroups.length === 14 && actionGroups.every(group => {
+      check('CSS: 20 proyectos con 60 acciones e iconos', actionGroups.length === 20 && actionGroups.every(group => {
         const links = [...group.querySelectorAll('a')];
         return links.length === 3 && links.every((link, i) => link.textContent.trim() === ['Abrir práctica','Rúbrica','Guía'][i] && hasNavIcon(link));
       }));

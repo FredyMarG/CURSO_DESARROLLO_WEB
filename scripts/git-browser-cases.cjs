@@ -730,7 +730,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const number = projectNumbers[index];
         checkNeighbors(projectPaths, index, 'proyecto ' + number);
         check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
-            page().title.includes(number) && read('main h1').includes(number) &&
+            page().title.includes(number) && (read('main h1').includes(number) || [...page().querySelectorAll('main .academy-exercise-badge, main .git-exercise-badge')].some(badge => new RegExp('PROYECTO\\s+' + number + '(?:\\s|$)', 'i').test(badge.textContent))) &&
             Boolean(get('main a[href="rubrica.json"]')));
         if (['02','03','04','05','06','07'].includes(number)) {
             const evidence = get('[data-project-evidence]'); // Comprueba el componente real de registro.

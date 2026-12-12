@@ -405,10 +405,15 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     'use strict'; // Evita asignaciones globales accidentales.
     if (typeof window === 'undefined' || typeof document === 'undefined') return; // Compatible con las pruebas Node.
     window.AcademyPracticeNavigation = Object.freeze({ // Expone un contrato único para los controladores de curso.
-        mount({ coursePrefix, repoPrefix, previous, following, documentation = 'Documentacion/index.html' }) { // Recibe los destinos ya resueltos por el catálogo.
+        mount({ coursePrefix, repoPrefix, previous, following, documentation = 'Documentacion/index.html', sequence = [], index = -1, hud = null, category = 'Actividades' }) { // Recibe los destinos ya resueltos por el catálogo.
             if (typeof document.querySelector !== 'function') return; // Omite entornos sin DOM completo.
-            const menu = document.querySelector('[data-academy-practice-nav]'); // Localiza el punto de montaje.
-            if (!menu || menu.dataset.mounted) return; // Evita duplicados o cambios en vistas no migradas.
+            let menu = document.querySelector('[data-academy-practice-nav]'); // Localiza la barra histórica.
+            if (!menu && hud && sequence[index]) { // Migra actividades registradas sin cabecera declarativa.
+                menu = document.createElement('nav'); // Crea una región semántica, sin tocar el simulador.
+                menu.dataset.academyPracticeNav = ''; // Usa el mismo contrato que las demás actividades.
+                document.body.prepend(menu); // Deja disponible la navegación desde el inicio.
+            }
+            if (!menu || menu.dataset.mounted) return; // Impide montajes duplicados.
             const root = new URL(repoPrefix || './', location.href); // Resuelve los activos locales una sola vez.
             const technology = document.body.dataset.tech || (decodeURIComponent(location.pathname).includes('/GIT y GITHUB/') ? 'git' : ''); // Mantiene el tema del curso.
             const makeLink = (href, label, compact = false) => { // Comparte enlaces e iconos de la academia.
@@ -424,52 +429,137 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 }
                 return link; // Devuelve el enlace nativo con su destino intacto.
             };
-            const home = makeLink(repoPrefix + 'index.html', 'Portal principal', true); // Acceso compacto al portal global.
-            home.classList.add('academy-practice-home'); // El icono de inicio no necesita una etiqueta visible.
-            const course = makeLink(coursePrefix + 'index.html', 'Portal del curso'); // Conserva el acceso a la tecnología.
-            const resources = document.createElement('details'); // Usa un desplegable nativo operable con teclado.
-            resources.className = 'academy-practice-resources'; // Identifica el componente compartido.
-            const summary = document.createElement('summary'); // Activa o cierra el desplegable sin JavaScript adicional.
-            summary.className = 'academy-practice-resources-toggle'; // Reutiliza la geometría compacta del menú.
-            summary.textContent = 'Recursos'; // Nombre accesible del control nativo.
-            const links = document.createElement('div'); // Agrupa las cinco rutas secundarias.
-            links.className = 'academy-practice-resource-list'; // Permite distribuir los destinos sin saturar la cabecera.
-            const routes = [[documentation, 'Documentación'], ['Ejercicios/index.html', 'Ejercicios'], ['Evaluaciones/index.html', 'Evaluaciones'], ['Laboratorios/index.html', 'Laboratorios'], ['Proyectos/index.html', 'Proyectos']]; // Conserva el orden y los destinos históricos.
-            for (const [href, label] of routes) links.append(makeLink(coursePrefix + href, label)); // Mantiene todos los recursos.
-            resources.append(summary, links); // El contenido solo queda disponible al desplegarlo.
-            resources.addEventListener('keydown', event => { // Permite salir desde cualquier enlace del desplegable.
-                if (event.key !== 'Escape' || !resources.open) return; // No interfiere con otros controles.
-                event.preventDefault(); // Evita un cierre adicional del navegador.
-                resources.open = false; // Cierra el desplegable.
-                summary.focus(); // Devuelve el foco al control de apertura.
+            const registry = window.ACADEMY_PORTAL_REGISTRY; // Reutiliza los nombres y niveles oficiales.
+            const folders = {git:'GIT y GITHUB',html:'HTML',css:'CSS',js:'JAVASCRIPT',node:'NODE'}; // Rutas canónicas de los cinco cursos.
+            const courseName = registry?.navigation.find(item => item.id === technology)?.title || 'Curso'; // Identidad de la tecnología activa.
+            const courseRoot = new URL(coursePrefix || './', location.href); // Resuelve las rutas de las actividades.
+            const routeFor = item => item?.route || item?.path; // Admite ambos formatos históricos.
+            const labelFor = item => { // Prefiere nombres completos a etiquetas genéricas como Lab 01.
+                const path = routeFor(item); // Lee la ruta registrada.
+                const resource = registry?.resources.find(entry => entry.courseId === technology && entry.href === folders[technology] + '/' + path); // Busca la ficha oficial.
+                return resource?.title || item.label; // Conserva el nombre declarado si no hay ficha adicional.
+            };
+            const toggle = document.createElement('button'); // Control accesible de expansión lateral.
+            toggle.type = 'button'; // No envía formularios de las prácticas.
+            toggle.className = 'academy-activity-rail-toggle'; // Activa el estilo de la barra lateral.
+            toggle.setAttribute('aria-controls', 'academy-activity-rail-links'); // Relaciona botón y menú.
+            const toggleLabel = document.createElement('span'); // Mantiene un nombre visible al expandir.
+            toggleLabel.className = 'academy-activity-rail-label'; // Permite ocultar el texto sin perder accesibilidad.
+            toggleLabel.textContent = 'Menú del curso'; // Nombra la función del control.
+            const toggleIcon = document.createElement('span'); // Dibuja el símbolo de panel lateral sin depender de recursos nuevos.
+            toggleIcon.className = 'academy-activity-rail-symbol'; // CSS representa el panel plegable.
+            toggleIcon.setAttribute('aria-hidden', 'true'); // El texto del botón comunica su propósito.
+            toggle.append(toggleIcon, toggleLabel); // Agrupa el icono y el nombre.
+            const links = document.createElement('div'); // Aloja todos los accesos generales.
+            links.id = 'academy-activity-rail-links'; // Identificador estable para aria-controls.
+            links.className = 'academy-activity-rail-links'; // Aplica la disposición vertical compartida.
+            const routes = [[repoPrefix + 'index.html', 'Portal principal'], [coursePrefix + 'index.html', 'Portal del curso'], ...[[documentation,'Documentación'],['Ejercicios/index.html','Ejercicios'],['Evaluaciones/index.html','Evaluaciones'],['Laboratorios/index.html','Laboratorios'],['Proyectos/index.html','Proyectos']].map(([route,label]) => [coursePrefix + route,label])]; // Conserva todos los destinos originales.
+            for (const [href,label] of routes) { // Construye enlaces reales con los iconos oficiales.
+                const link = makeLink(href,label,true); // Mantiene etiquetas accesibles en modo reducido.
+                if (label === category || (category === 'Actividades' && label === 'Ejercicios')) link.setAttribute('aria-current','location'); // Marca la sección activa, no una página inexistente.
+                links.append(link); // Respeta el orden de navegación.
+            }
+            const switcher = document.createElement('div'); // Separa el cambio de tecnología de los recursos del curso.
+            switcher.className = 'academy-activity-course-switch'; // Reutiliza el espacio lateral expandido.
+            const switchLabel = document.createElement('label'); // Identifica el selector de tecnología.
+            switchLabel.htmlFor = 'academy-activity-course-select'; // Asocia el nombre al control nativo.
+            switchLabel.textContent = 'Cambiar de curso'; // Explica el propósito de la selección.
+            const courseSelect = document.createElement('select'); // Admite navegación por teclado.
+            courseSelect.id = switchLabel.htmlFor; // Vincula la etiqueta con el control.
+            for (const item of registry?.navigation || []) { // Excluye los filtros que no representan cursos.
+                if (!folders[item.id]) continue; // Solo permite destinos registrados.
+                const option = document.createElement('option'); // Crea una opción de tecnología.
+                option.value = new URL(folders[item.id] + '/index.html',root).href; // Resuelve el portal local.
+                option.textContent = item.title; // Usa el nombre oficial.
+                option.selected = item.id === technology; // Refleja el curso actual.
+                courseSelect.append(option); // Conserva el orden del itinerario.
+            }
+            const courseGo = document.createElement('button'); // Separa seleccionar de navegar para evitar cambios inesperados.
+            courseGo.type = 'button'; // No envía formularios.
+            courseGo.textContent = 'Ir al curso'; // Describe el destino de la acción.
+            courseGo.addEventListener('click', () => { if (courseSelect.value) location.assign(courseSelect.value); }); // Navega al curso elegido.
+            switcher.append(switchLabel,courseSelect,courseGo); // Completa el selector de tecnología.
+            links.append(switcher); // Solo se muestra completo al expandir.
+            const setExpanded = expanded => { // Sincroniza el estado visual y accesible.
+                menu.classList.toggle('is-expanded',expanded); // Cambia el ancho sin duplicar los enlaces.
+                toggle.setAttribute('aria-expanded',String(expanded)); // Comunica el estado del menú.
+                toggle.setAttribute('aria-label',expanded ? 'Contraer menú del curso' : 'Expandir menú del curso'); // Describe la siguiente acción.
+            };
+            toggle.addEventListener('click', () => setExpanded(!menu.classList.contains('is-expanded'))); // Alterna el panel.
+            menu.addEventListener('keydown', event => { // Permite cerrar desde el propio menú.
+                if (event.key !== 'Escape' || !menu.classList.contains('is-expanded')) return; // Respeta las demás teclas.
+                event.preventDefault(); // Evita acciones simultáneas.
+                setExpanded(false); // Contrae la barra.
+                toggle.focus(); // Devuelve el foco al activador.
             });
-            document.addEventListener('click', event => { // Cierra el desplegable al interactuar fuera de él.
-                if (resources.open && !resources.contains(event.target)) resources.open = false; // No interrumpe los clics en sus enlaces.
+            document.addEventListener('click', event => { // Cierra el panel al pulsar fuera.
+                if (menu.classList.contains('is-expanded') && !menu.contains(event.target)) setExpanded(false); // No interfiere con los enlaces internos.
             });
-            menu.classList.add('academy-practice-menu', 'academy-practice-compact'); // Activa la variante universal.
-            menu.setAttribute('aria-label', 'Recursos del curso'); // Diferencia navegación general de progresión.
-            menu.append(home, course, resources); // Conserva los nodos ajenos que ya estén en la barra.
-            const pager = document.createElement('nav'); // Separa la progresión curricular de los recursos.
-            pager.className = 'academy-practice-pager'; // Permite situar las flechas junto al título.
-            pager.setAttribute('aria-label', 'Navegación entre actividades'); // Identifica la segunda región de navegación.
-            if (previous) pager.append(makeLink(coursePrefix + previous, 'Anterior', true)); // Respeta el comienzo de la secuencia.
-            if (following) pager.append(makeLink(coursePrefix + following, 'Siguiente', true)); // Respeta el cierre de la secuencia.
+            menu.classList.remove('academy-practice-compact'); // Retira la distribución horizontal anterior.
+            menu.classList.add('academy-practice-menu','academy-activity-rail'); // Activa el menú lateral universal.
+            menu.setAttribute('aria-label','Recursos del curso'); // Mantiene la región accesible.
+            menu.prepend(toggle,links); // Conserva cualquier recurso específico que existiera.
+            setExpanded(false); // Inicia en formato compacto.
+            const pager = document.createElement('nav'); // Separa la progresión del menú de recursos.
+            pager.className = 'academy-practice-pager academy-activity-selector-bar'; // Activa la distribución centrada.
+            pager.setAttribute('aria-label','Navegación entre actividades'); // Identifica el selector superior.
+            const breadcrumb = document.createElement('p'); // Muestra la ubicación sin duplicar botones.
+            breadcrumb.className = 'academy-activity-breadcrumb'; // Aplica una jerarquía discreta.
+            breadcrumb.textContent = courseName + ' / ' + category; // Identifica curso y tipo de actividad.
+            pager.append(breadcrumb); // Sitúa el contexto antes de los controles.
+            if (previous) pager.append(makeLink(coursePrefix + previous,'Anterior',true)); // Respeta el comienzo del itinerario.
+            const selector = document.createElement('div'); // Agrupa el selector y su acción explícita.
+            selector.className = 'academy-activity-selector'; // Adapta su ancho al espacio disponible.
+            const selectLabel = document.createElement('label'); // Identifica la posición, no el progreso conseguido.
+            selectLabel.htmlFor = 'academy-activity-select'; // Asocia el nombre a la lista.
+            const categoryName = category === 'Proyectos' ? 'Proyecto' : category === 'Laboratorios' ? 'Laboratorio' : 'Actividad'; // Las evaluaciones y ejercicios comparten secuencia.
+            selectLabel.textContent = index >= 0 ? categoryName + ' ' + (index + 1) + ' de ' + sequence.length : 'Elegir actividad'; // Calcula la posición real.
+            const select = document.createElement('select'); // Usa un control nativo accesible.
+            select.id = selectLabel.htmlFor; // Vincula la etiqueta.
+            let previousLevel = ''; // Conserva el orden original aunque cambien los niveles.
+            let group = null; // Aloja las opciones del nivel actual.
+            for (const [position,item] of sequence.entries()) { // Recorre el itinerario sin reordenarlo.
+                const route = routeFor(item); // Obtiene la ruta del paso.
+                if (!route) continue; // No crea destinos inexistentes.
+                const resource = registry?.resources.find(entry => entry.courseId === technology && entry.href === folders[technology] + '/' + route); // Recupera metadatos pedagógicos.
+                const level = route.match(/(?:Fundamentos|Intermedio|Avanzado)/i)?.[0] || resource?.exhibition?.level || resource?.tag || item.label.match(/(?:Fundamentos|Intermedio|Avanzado)/i)?.[0] || 'Otras actividades'; // Usa el nivel declarado.
+                const normalized = /^(fundamentos|intermedio|avanzado)$/i.test(level) ? level[0].toUpperCase()+level.slice(1).toLowerCase() : 'Otras actividades'; // Evita encabezados de grupo no pedagógicos.
+                if (normalized !== previousLevel) { // Inicia grupo cuando cambia el nivel, sin alterar el recorrido.
+                    group = document.createElement('optgroup'); // Agrupa semánticamente las opciones.
+                    group.label = normalized; // Nombra el nivel.
+                    select.append(group); // Inserta el grupo en orden.
+                    previousLevel = normalized; // Registra el último nivel.
+                }
+                const option = document.createElement('option'); // Crea un destino real.
+                option.value = new URL(route,courseRoot).href; // Conserva ruta y parámetros.
+                option.textContent = labelFor(item); // Muestra el título oficial.
+                option.selected = position === index; // Identifica la actividad actual.
+                group.append(option); // Agrega al nivel correspondiente.
+            }
+            const go = document.createElement('button'); // Solicita activación explícita para cambiar de página.
+            go.type = 'button'; // No envía formularios.
+            go.textContent = 'Ir'; // Mantiene la acción compacta.
+            go.setAttribute('aria-label','Ir a la actividad seleccionada'); // Describe el destino para lectores de pantalla.
+            go.addEventListener('click', () => { if (select.value) location.assign(select.value); }); // Abre únicamente la opción seleccionada.
+            if (sequence.length) { selector.append(selectLabel,select,go); pager.append(selector); } // No muestra listas ficticias.
+            if (following) pager.append(makeLink(coursePrefix + following,'Siguiente',true)); // Incluye la transición al siguiente nivel o curso.
             const header = menu.closest('.academy-practice-header, .git-exercise-header, .hc-practice-header') || menu.parentElement?.querySelector(':scope > .academy-practice-header, :scope > .git-exercise-header, :scope > .hc-practice-header'); // Reconoce cabeceras declaradas e históricas contiguas.
             const heading = header?.querySelector(':scope > h1'); // Solo reorganiza títulos que pertenecen a esa cabecera.
             if (heading) { // Evita trasladar títulos que formen parte de un simulador independiente.
                 header.classList.add('academy-practice-compact-header'); // Activa la cuadrícula común.
-                header.prepend(menu); // Coloca la navegación general antes del contexto en el orden del DOM.
+                header.prepend(pager); // Sitúa el selector antes del contexto y el título.
                 const badge = header.querySelector(':scope > .academy-exercise-badge, :scope > .git-exercise-badge, :scope > .hc-exercise-badge'); // Lee el contexto original.
                 if (badge) { // Simplifica únicamente etiquetas con un número y nivel reconocibles.
                     const number = badge.textContent.match(/\b(EJERCICIO|PROYECTO|LABORATORIO|EVALUACI[ÓO]N)\s+(\d+[A-Z]?)/i); // Conserva los identificadores alfanuméricos.
                     const level = badge.textContent.match(/\b(FUNDAMENTOS|INTERMEDIO|AVANZADO)\b/i); // Detecta el nivel pedagógico declarado.
                     if (number && level) { // No altera etiquetas de contexto especiales o no numeradas.
-                        badge.textContent = number[0].toUpperCase() + ' · ' + level[0].toUpperCase(); // El portal del curso ya comunica la tecnología.
+                        for (const child of [...badge.childNodes]) if (child.nodeType === 3) child.remove(); // Conserva el icono tecnológico y otros nodos semánticos.
+                        badge.append(document.createTextNode(number[0].toUpperCase() + ' · ' + level[0].toUpperCase())); // El portal del curso ya comunica la tecnología.
                         const first = [...heading.childNodes].find(node => node.nodeType === 3 && node.nodeValue.trim()); // Preserva elementos e identificadores existentes.
                         if (first) { // Retira el número solo si coincide con la etiqueta.
                             const prefix = first.nodeValue.match(/^\s*(?:\p{Extended_Pictographic}\uFE0F?\s*)?(\d+[A-Z]?)\.\s+/u); // Reconoce el formato histórico de títulos.
                             if (prefix && prefix[1].toUpperCase() === number[2].toUpperCase()) { // No elimina números propios del título.
-                                first.nodeValue = first.nodeValue.slice(prefix[0].length); // Conserva el nombre de la actividad.
+                                first.nodeValue = first.nodeValue.slice(prefix[0].length).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''); // Conserva el nombre de la actividad.
                                 if (!heading.querySelector('img,svg')) { // Reutiliza iconos existentes en títulos que ya los tienen.
                                     const type = number[1].toUpperCase(); // Identifica el tipo pedagógico de la actividad.
                                     const icon = type === 'PROYECTO' ? 'ui-folder.svg' : type === 'LABORATORIO' ? 'ui-lab.svg' : 'ui-clipboard.svg'; // Selecciona un recurso compartido.
@@ -479,10 +569,30 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                         }
                     }
                 }
-                if (pager.childElementCount) heading.after(pager); // Sitúa los controles después del título en el orden accesible.
-            } else if (pager.childElementCount) { // Las interfaces históricas mantienen su título y DOM original.
-                pager.classList.add('academy-practice-pager-fallback'); // Separa las flechas incluso sin cabecera común.
-                menu.after(pager); // Conserva la región de navegación independiente.
+            } else { // Las interfaces históricas conservan su título y DOM original.
+                pager.classList.add('academy-practice-pager-fallback'); // Identifica la cabecera sin título directo.
+                menu.after(pager); // Mantiene el selector junto a la actividad.
+            }
+            document.body.prepend(menu); // Evita que un ancestro con transform recorte el panel lateral fijo.
+            document.body.classList.add('academy-activity-layout'); // Reserva espacio solo en las actividades migradas.
+            if (hud) { // Reutiliza la barra inferior existente sin generar destinos duplicados.
+                hud.classList.add('academy-activity-end-nav'); // Convierte la cápsula flotante en tarjetas al final.
+                for (const link of hud.querySelectorAll('a')) { // Clasifica sus enlaces actuales.
+                    const match = link.textContent.trim().match(/^(?:←\s*)?(Anterior|Siguiente):\s*(.*?)(?:\s*→)?$/i); // Reconoce los destinos curriculares.
+                    if (!match) continue; // Conserva los accesos a índices y recursos.
+                    link.dataset.direction = match[1].toLowerCase(); // Identifica la posición de cada tarjeta.
+                    const direction = document.createElement('span'); // Separa la acción de su título.
+                    direction.className = 'academy-activity-end-caption'; // Aplica la tipografía secundaria.
+                    direction.textContent = match[1] + ': '; // Mantiene el texto de navegación original.
+                    const title = document.createElement('span'); // Aloja el nombre del destino.
+                    title.className = 'academy-activity-end-title'; // Admite títulos largos.
+                    title.textContent = match[2]; // Conserva el nombre del itinerario.
+                    for (const child of [...link.childNodes]) if (child.nodeType === 3) child.remove(); // Mantiene el icono y el href intactos.
+                    link.append(direction,title); // Construye la tarjeta sin duplicar enlaces.
+                }
+                const cards = [...hud.querySelectorAll('a[data-direction]')]; // Recupera las dos tarjetas del itinerario.
+                const context = hud.querySelector('.academy-hud-title'); // Mantiene el título de navegación.
+                if (context && cards.length) context.after(...cards); // Coloca ambas tarjetas antes de los accesos auxiliares también en orden de teclado.
             }
             menu.dataset.mounted = 'true'; // Registra el montaje único.
         }
@@ -695,7 +805,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     // La barra superior consume el constructor universal y la secuencia del curso.
     window.AcademyPracticeNavigation.mount({ // Entrega rutas calculadas sin duplicar el catálogo.
-        coursePrefix, repoPrefix, previous: prev?.route, following: next?.route
+        coursePrefix, repoPrefix, previous: prev?.route, following: next?.route,
+        sequence, index: idx, hud: nav, category: htmlSection === HTML_HUD_SEQUENCES['Proyectos/'] ? 'Proyectos' : currentRoute.startsWith('Laboratorios/') ? 'Laboratorios' : currentRoute.startsWith('Evaluaciones/') ? 'Evaluaciones' : 'Ejercicios'
     }); // Monta únicamente las vistas declaradas.
 
 })();
@@ -2251,7 +2362,9 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         repoPrefix: toPortalRoot, // Prefijo relativo del portal.
         previous: prevItem?.path, // Incluye las evaluaciones intercaladas del catálogo.
         following: nextItem?.path, // Respeta el siguiente paso pedagógico existente.
-        documentation: 'Documentacion/index.html' + docQuery // Conserva la guía específica de la actividad.
+        documentation: 'Documentacion/index.html' + docQuery, // Conserva la guía específica de la actividad.
+        sequence: list, index: curIdx, hud, category: isAssessment ? 'Evaluaciones' : isExercise ? 'Ejercicios' : 'Proyectos' // Reutiliza el itinerario Git.
+
     }); // Monta solo los consumidores que declaran la barra universal.
 
     // En consumidores antiguos sin menú superior, conserva los accesos imprescindibles.
