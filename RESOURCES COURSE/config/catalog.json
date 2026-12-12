@@ -6665,5 +6665,27 @@
     "duration": "45 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "node-lab-03",
+    "title": "Lab 03 · Salud y disponibilidad",
+    "level": "Node.js",
+    "type": "proyecto",
+    "path": "NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html",
+    "topics": [
+      "node",
+      "http",
+      "testing",
+      "despliegue"
+    ],
+    "prerequisites": [
+      "node-doc-14",
+      "node-doc-15",
+      "node-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]
