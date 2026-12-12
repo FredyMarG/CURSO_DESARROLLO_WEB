@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Laboratorio independiente de lectura real de archivos en Node.js. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 02 · Lectura y validación JSON | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Laboratorios/Intermedio/02-lectura-validacion-json/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 02 · INTERMEDIO</span>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+        <h1>Lab 02 · Lectura y validación JSON</h1>
+        <p class="academy-practice-description">Competencia: leer archivos asíncronamente y distinguir errores de acceso, sintaxis y estructura. Prerrequisitos: JSON, módulos, asincronía, archivos nativos y Process.</p>
+        <a class="academy-pill-btn" href="../../../Intermedio/11.%20Process/index.html">Después de Process</a>
+        <a class="academy-pill-btn" href="../../../Intermedio/10.%20ArchivosNativos/index.html">Repasar archivos nativos</a>
+    </header>
+    <section class="academy-horizontal-grid" aria-label="Preparación y evidencias">
+        <article class="academy-card-panel">
+            <h2>Preparación e instrucciones paso a paso</h2>
+            <p>Necesitas Node.js, Git Bash y un editor. Trabaja sin conexión en una carpeta temporal; no uses archivos personales. Este laboratorio ejecuta Node.js real en tu terminal.</p>
+            <pre class="code-block"><code>lab=$(mktemp -d) # Crea un espacio aislado.
+cd "$lab" # Entra en el espacio de trabajo.
+pwd # Localiza la carpeta para guardar los archivos.
+printf '%s\n' '[{"nombre":"Lápiz","cantidad":3}]' &gt; inventario.json
+printf '%s\n' '[]' &gt; vacio.json
+printf '%s\n' '{' &gt; incorrecto.json
+printf '%s\n' '[{"nombre":"A","cantidad":-1}]' &gt; negativo.json</code></pre>
+            <ol><li>Crea <code>solucion.cjs</code> con una función asíncrona que reciba una ruta.</li><li>Lee el archivo con <code>readFile</code> y codificación UTF-8.</li><li>Analiza el texto con <code>JSON.parse</code>; verifica que sea una lista de registros con nombre no vacío y cantidad entera segura no negativa.</li><li>Exporta la función y ejecuta la CLI con la ruta indicada por <code>process.argv[2]</code>.</li><li>Registra la salida y el código de salida de cada caso.</li></ol>
+            <pre class="code-block"><code>node solucion.cjs inventario.json
+echo $?
+node solucion.cjs vacio.json
+echo $?
+node solucion.cjs ausente.json
+echo $?
+node solucion.cjs incorrecto.json
+echo $?
+node solucion.cjs negativo.json
+echo $?</code></pre>
+        </article>
+        <article class="academy-card-panel">
+            <h2>Resultados, evidencias y transferencia</h2>
+            <p>Conserva el código y las cinco ejecuciones. Comprueba la diferencia entre abrir un archivo y validar su contenido.</p>
+            <table><thead><tr><th>Caso</th><th>Resultado</th><th>Salida</th></tr></thead><tbody><tr><td>Válido</td><td>Lista original</td><td>0</td></tr><tr><td>Vacío</td><td>[]</td><td>0</td></tr><tr><td>Ausente</td><td>ENOENT</td><td>1</td></tr><tr><td>JSON incorrecto</td><td>SyntaxError</td><td>1</td></tr><tr><td>Cantidad negativa</td><td>TypeError</td><td>1</td></tr></tbody></table>
+            <h3>Criterios de aceptación</h3>
+            <ul><li>Lee de forma asíncrona y conserva Unicode.</li><li>Rechaza datos inválidos sin inventar un inventario vacío.</li><li>Distingue errores y devuelve código de salida distinto de cero cuando falla.</li><li>Utiliza únicamente archivos temporales de práctica.</li></ul>
+            <h3>Reto autónomo</h3><p>Agrega un campo opcional de categoría. Si está presente, debe ser texto no vacío. Prueba un registro sin categoría, uno válido y uno inválido.</p>
+        </article>
+    </section>
+    <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas">
+        <h2>Ayudas progresivas</h2><div class="academy-hints-list">
+            <details><summary>Pista 1 · Concepto</summary><p>Un archivo legible no garantiza que su contenido tenga sintaxis JSON válida ni que cumpla el contrato de tu aplicación.</p></details>
+            <details><summary>Pista 2 · Herramientas</summary><p>Usa node:fs/promises, await, JSON.parse, Array.isArray, Number.isSafeInteger y process.exitCode.</p></details>
+            <details><summary>Pista 3 · Procedimiento</summary><p>Separa lectura, interpretación y validación. Deja que las excepciones lleguen al punto de entrada, donde se muestra el error y se establece el código de salida.</p></details>
+            <details><summary>Pista 4 · Solución razonada</summary><pre class="code-block"><code>'use strict'; // Evita asignaciones globales accidentales.
+// Propósito: leer un inventario JSON y validar su contrato antes de usarlo.
+const { readFile } = require('node:fs/promises'); // Lee archivos sin bloquear la espera de E/S.
+async function leerInventario(ruta) {
+    const texto = await readFile(ruta, 'utf8'); // Decodifica el archivo como texto.
+    const datos = JSON.parse(texto); // Interpreta JSON; un documento inválido lanza SyntaxError.
+    if (!Array.isArray(datos)) throw new TypeError('Se requiere una lista'); // Comprueba la estructura raíz.
+    for (const item of datos) { // Revisa cada registro antes de devolverlo.
+        if (!item || typeof item.nombre !== 'string' || !item.nombre.trim() ||
+            !Number.isSafeInteger(item.cantidad) || item.cantidad &lt; 0) {
+            throw new TypeError('Registro inválido'); // Rechaza cantidades y nombres fuera del contrato.
+        }
+    }
+    return datos; // Devuelve solo datos ya comprobados.
+}
+module.exports = { leerInventario }; // Permite reutilizar la función desde las pruebas.
+if (require.main === module) { // Ejecuta la CLI únicamente al invocar este archivo.
+    leerInventario(process.argv[2] || 'inventario.json') // Admite una ruta explícita.
+        .then(datos =&gt; console.log(JSON.stringify(datos, null, 2))) // Imprime el inventario validado.
+        .catch(error =&gt; { console.error(error.code || error.name, error.message); process.exitCode = 1; }); // Informa y señala el fallo al sistema.
+}
+</code></pre><p>Alternativa: usa una función de validación separada y reutilízala antes de persistir registros. No conviertas datos inválidos en listas vacías: ocultaría errores.</p><p><a href="solucion.cjs" download>Solución ejecutable</a> · <a href="solucion.test.cjs" download>Pruebas preparadas</a>. Guarda ambos archivos juntos. Tras estudiar Testing, puedes ejecutar <code>node --test solucion.test.cjs</code> como ampliación; no necesitas conocer ese módulo para completar el laboratorio actual.</p><p>Solución del reto: valida la categoría solamente cuando la propiedad exista, con <code>Object.hasOwn(item, 'categoria')</code>, y exige una cadena con contenido después de trim.</p></details>
+        </div>
+    </section>
+    <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Intermedio/12.%20EventosStreams/index.html">Siguiente módulo · Eventos y Streams</a></nav>
+</main>
+</body>
+</html>
