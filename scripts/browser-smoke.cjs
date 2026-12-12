@@ -639,6 +639,17 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           if (index === 0) {
             toggle.click(); // Expande el panel.
             check('CSS: menú lateral desplegable ' + section, toggle.getAttribute('aria-expanded') === 'true');
+            const courseCards = [...menu.querySelectorAll('.academy-course-switch-card')];
+            check('CSS: cinco accesos tecnológicos directos ' + section,
+              courseCards.length === 5 && courseCards.every(link => !!link.querySelector('img') && !!link.querySelector('.academy-course-switch-text')?.textContent.trim()) &&
+              courseCards.filter(link => link.getAttribute('aria-current') === 'true' && link.dataset.tech === 'css').length === 1 &&
+              !menu.querySelector('.academy-activity-course-switch select'));
+            if (browser().innerWidth >= 1000) {
+              const panel = menu.getBoundingClientRect();
+              const main = doc.querySelector('main')?.getBoundingClientRect();
+              check('CSS: menú expandido sin solapar contenido ' + section, !main || main.left >= panel.right - 1);
+            }
+
             toggle.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', {key:'Escape',bubbles:true}));
             check('CSS: Escape contrae menú y recupera foco ' + section, toggle.getAttribute('aria-expanded') === 'false' && doc.activeElement === toggle);
           }
