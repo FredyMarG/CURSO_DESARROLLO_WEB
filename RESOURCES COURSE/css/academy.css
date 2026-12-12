@@ -32755,3 +32755,8 @@ html:root:root body nav.academy-activity-rail.is-expanded .academy-activity-cour
     padding-top:.65rem; /* Reserva separación para el encabezado del grupo. */
     min-width:0; /* Permite encoger el grupo con zoom. */
 }
+
+/* El matraz del centro hereda explícitamente el acento de la tecnología. */
+html:root body [data-academy-lab-nav] a > svg.academy-card-icon {
+    color:var(--tech-accent,#f97316); /* Conserva el trazo currentColor del icono SVG local. */
+}

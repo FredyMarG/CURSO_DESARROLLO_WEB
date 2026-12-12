@@ -91,7 +91,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       const ok=(condition,message)=>{if(!condition)throw new Error(message);};
       ok(doc.querySelectorAll('main').length===1 && header?.querySelector('h1') && work && actions,'Estructura común incompleta');
       ok(doc.querySelectorAll('link[rel="stylesheet"]').length===1 && doc.querySelector('link[rel="stylesheet"]').href.endsWith('/academy.css'),'Hoja independiente');
-      ok(header.querySelector('.academy-exercise-badge img') && header.querySelectorAll('nav a').length>=7,'Icono o destinos ausentes');
+      ok(header.querySelector('.academy-exercise-badge img') && doc.querySelectorAll('[data-academy-practice-nav] .academy-activity-rail-links > a').length===7,'Icono o destinos ausentes');
       ok(doc.querySelectorAll('.academy-hud').length===1,'HUD duplicado o ausente');
       for(const label of ['Guía','Rúbrica']){
         const link=[...actions.querySelectorAll('a')].find(a=>a.textContent.trim()===label);

@@ -841,9 +841,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
     // La marca del curso debe ser un recurso SVG local, no un emoji de libros.
     const coursePortalMark = labNav.find(link => link.textContent.trim() === 'Portal del curso')?.querySelector('img');
-    // Comprueba que el matraz compartido use una máscara local y el color del curso.
-    const laboratoryMark = labNav.find(link => link.textContent.trim() === 'Laboratorios')?.querySelector('.academy-lab-mark');
-    check('Git: el icono de laboratorio utiliza el acento tecnológico', Boolean(laboratoryMark && browser().getComputedStyle(laboratoryMark).maskImage.includes('ui-lab.svg') && browser().getComputedStyle(laboratoryMark).backgroundColor === "rgb(240, 80, 50)"));
+    // Comprueba que el matraz SVG en línea conserve su geometría y el color del curso.
+    const laboratoryMark = labNav.find(link => link.textContent.trim() === 'Laboratorios')?.querySelector('svg.academy-card-icon');
+    check('Git: el icono de laboratorio utiliza el acento tecnológico', Boolean(laboratoryMark && laboratoryMark.getAttribute('stroke') === 'currentColor' && laboratoryMark.querySelector('path') && browser().getComputedStyle(laboratoryMark).color === "rgb(240, 80, 50)"));
     check('Git: Portal del curso utiliza la marca tecnológica local', Boolean(coursePortalMark && coursePortalMark.src.endsWith('/assets/icons/git.svg') && coursePortalMark.complete && coursePortalMark.naturalWidth > 0));
     check('Git: el centro usa la cabecera y navegación universales',
         labNav.map(link => link.textContent.trim()).join('|') === 'Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos' &&

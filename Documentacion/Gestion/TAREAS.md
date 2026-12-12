@@ -1367,3 +1367,8 @@ Rol: IA ejecutora y experiencia de usuario. Base `3b894799258c081a72442cf81dc9e0
 - [x] Refinar separación y ajuste de nombres tecnológicos.
 - [x] Registrar intervención y pendientes en auditoría y tareas.
 - [ ] Verificar CI y Pages del nuevo SHA, reflujo a 320–1920 px, zoom 200 %, teclado y lector de pantalla. Sin ejecución local de navegador ni aceptación humana acreditada.
+
+
+## NAVEGACION-REGRESIONES-20261212
+
+Rol: IA ejecutora y auditora. CI 48947434522 de 3b89479: enlaces, catálogo y sintaxis sin errores; Windows y Ubuntu fallan por dependencia SVG omitida en DOM simulado; Chrome Git 1670/1671 (prueba de máscara histórica), JS 67/68 (prueba exige navegación dentro de cabecera aunque el menú se traslada al body). Se incorpora constructor SVG y createElementNS al entorno de prueba, se comprueba trazo y color real del matraz SVG, se exige exactamente siete accesos directos en el menú lateral de proyectos y se explicita el acento del centro. No se omiten las restantes comprobaciones. Pendiente CI, Pages y validación visual del nuevo SHA; no se declara pull seguro.

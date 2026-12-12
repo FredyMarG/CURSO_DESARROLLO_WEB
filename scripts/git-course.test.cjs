@@ -605,7 +605,7 @@ test('navegación de Git: 38 ejercicios, tres evaluaciones y transición a Labor
     const linkStart = academySource.indexOf('// Constructor común de enlaces:');
     const linkEnd = academySource.indexOf('/* Navegación superior universal', linkStart);
     assert.ok(linkStart >= 0 && linkEnd > linkStart, 'Falta el constructor común de enlaces');
-    const iconStart = academySource.indexOf('function setAcademyLaboratoryIcon(');
+    const iconStart = academySource.indexOf('function createAcademyInlineSvgIcon(');
     const source = registrySource + '\n' + academySource.slice(iconStart, linkEnd) + '\n' + academySource.slice(academySource.indexOf(marker));
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
@@ -644,6 +644,7 @@ test('navegación de Git: 38 ejercicios, tres evaluaciones y transición a Labor
         body.hasAttribute = name => name === 'data-global-activity-nav'; // Simula el consumidor migrado.
         const head = makeNode();
         const document = {body, head, title: page, querySelector: () => null,
+            createElementNS(namespace, tag) { assert.equal(namespace, 'http://www.w3.org/2000/svg'); return this.createElement(tag); }, // Simula la API SVG que usa el constructor real.
             createTextNode: textContent => ({textContent}), createElement(tag) {
             const node = makeNode();
             if (tag === 'a') links.push(node);
