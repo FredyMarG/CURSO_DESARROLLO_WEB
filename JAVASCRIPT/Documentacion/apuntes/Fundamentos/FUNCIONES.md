@@ -117,9 +117,20 @@ function crearContador(inicial = 0) {
 const contadorA = crearContador(10);
 console.log(contadorA()); // 11
 console.log(contadorA()); // 12
+
+const contadorB = crearContador(100);
+console.log(contadorB()); // 101
+console.log(contadorA()); // 13
+console.log(contadorB()); // 102
 ```
 
 ---
+
+### Práctica: estado independiente
+
+Cada llamada a crearContador crea un entorno léxico independiente. La función devuelta conserva acceso a la variable cuenta de esa llamada, no una copia congelada de su valor. Esto es distinto del valor de this.
+
+Predice las cinco salidas del ejemplo antes de ejecutarlo: 11, 12, 101, 13, 102. Explica por qué crear otro contador no reinicia el primero. Como reto adicional, devuelve también una función de consulta que lea cuenta sin incrementarla. Ambas funciones de una misma llamada compartirán esa variable.
 
 ## ⚠️ Errores Comunes
 

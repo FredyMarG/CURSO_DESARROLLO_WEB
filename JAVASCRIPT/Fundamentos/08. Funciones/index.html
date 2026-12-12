@@ -65,7 +65,12 @@ const resultado = procesarOperacion(5, 3, (x, y) =&gt; x * y); // 15</code></pre
 
 const contadorA = crearContador(10);
 console.log(contadorA()); // 11
-console.log(contadorA()); // 12</code></pre></div></div></section>
+console.log(contadorA()); // 12
+
+const contadorB = crearContador(100);
+console.log(contadorB()); // 101
+console.log(contadorA()); // 13
+console.log(contadorB()); // 102</code></pre><p>Cada llamada a crearContador crea un entorno léxico independiente. La función devuelta conserva acceso a la variable cuenta de esa llamada, no una copia congelada de su valor. Esto es distinto del valor de this.</p><details><summary>Comprueba tu predicción</summary><p>Las salidas son 11, 12, 101, 13 y 102. Cada contador conserva su propio estado.</p></details></div></div></section>
 <section class="slide" data-slide="7" data-title="⚠️ Errores Comunes" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 12</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card"><div><ul>
 <li><strong>Confundir referencia con invocación:</strong> Pasar <code>miFuncion()</code> en lugar de <code>miFuncion</code> a un <code>addEventListener</code> la ejecuta inmediatamente en lugar de esperar al clic.</li>
 <li><strong>Olvidar paréntesis al retornar un objeto en Arrow Function:</strong> <code>x =&gt; { id: x }</code> interpreta <code>{}</code> como bloque de función y devuelve <code>undefined</code>. Usa <code>x =&gt; ({ id: x })</code>.</li>
