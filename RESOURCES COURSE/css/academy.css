@@ -32851,3 +32851,14 @@ html:root:root body .academy-module-course-switch > summary {
 html:root:root body .academy-module-course-switch > nav {
     margin-block-start:.25rem; /* Evita espacio innecesario al expandir. */
 }
+
+/* Acabado compartido de los centros de laboratorios y evaluaciones. */
+html:root:root body [data-academy-lab-header],
+html:root:root[data-academy-view~="assessment-compact"] body main > header.course-surface {
+    border-radius:20px; /* Homologa el marco de la portada con los cursos. */
+    background:linear-gradient(135deg,color-mix(in srgb,var(--academy-accent) 13%,#101722),#101722) !important; /* Conserva la identidad tecnológica. */
+}
+html:root:root body .academy-course-switcher {
+    max-width:100%; /* Impide que los accesos excedan el ancho de la portada. */
+    margin-block-end:12px; /* Separa los destinos del contenido siguiente. */
+}

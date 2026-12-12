@@ -18,7 +18,7 @@ const ROOT = path.resolve(__dirname, '..');
 const HTML_DIR = path.join(ROOT, 'HTML');
 const read = (filePath) => fs.readFileSync(filePath, 'utf8');
 
-test('HTML: estructura completa de 15 módulos, 15 guías, 15 ejercicios, 15 labs, 4 proyectos y 3 evaluaciones', () => {
+test('HTML: estructura completa de 15 módulos, 15 guías, 15 ejercicios, 15 labs, 9 proyectos y 3 evaluaciones', () => {
     const context = vm.createContext({ window: {} });
     vm.runInContext(read(path.join(ROOT, 'RESOURCES COURSE', 'config', 'courses.js')), context);
     vm.runInContext(read(path.join(HTML_DIR, 'Documentacion', 'docs-data.js')), context);
@@ -48,7 +48,9 @@ test('HTML: estructura completa de 15 módulos, 15 guías, 15 ejercicios, 15 lab
     const projects = fs.readdirSync(path.join(HTML_DIR, 'Proyectos'), { recursive: true })
         // Una ficha de proyecto está directamente bajo el nivel y el directorio del proyecto.
         .filter((f) => f.endsWith('index.html') && f.split(path.sep).length === 3);
-    assert.equal(projects.length, 4, 'Deben existir 4 proyectos (3 de nivel + 1 integrador final)');
+    assert.equal(projects.length, 9, 'Deben existir los nueve proyectos del inventario vigente');
+    const registeredProjects = htmlResources.filter(r => r.exhibition).map(r => r.href.replace(/^HTML\/Proyectos\//, '')).sort(); // Contrasta fichas físicas con catálogo.
+    assert.deepEqual(projects.map(p => p.split(path.sep).join('/')).sort(), Array.from(registeredProjects));
 
     for (const proj of projects) {
         const projDir = path.join(HTML_DIR, 'Proyectos', path.dirname(proj));
@@ -98,6 +100,10 @@ test('HTML: las vistas usan lang, viewport y main, y los ejemplos autónomos pre
                 return '';
             });
             assert.doesNotMatch(markup, /<script\b|<style\b|rel="stylesheet"|\bstyle=/i, `Dependencia CSS o JS en ${rel}`);
+        } else if (rel.split(path.sep).includes('resultado')) {
+            assert.match(content, /<html[^>]*data-project-preview=/i, `Vista previa sin aislamiento: ${rel}`); // Verifica el contrato de la demostración independiente.
+            assert.match(content, /href="[^"]*project-preview\.css"/i, `Falta plantilla de vista previa: ${rel}`); // Conserva su estilo compartido.
+            assert.doesNotMatch(content, /academy\.js|academy\.css/i, `La vista previa carga la academia: ${rel}`);
         } else {
             assert.match(content, /<body[^>]*data-tech="html"/i, `Falta data-tech="html" en ${rel}`);
         }

@@ -1382,3 +1382,8 @@ Rol: IA ejecutora y experiencia de usuario. Autorización: modificar vistas y es
 ## ACADEMIA-REDISENO-GLOBAL-20261212 — Navegación cruzada
 
 Rol: IA ejecutora y UX. Se añaden marcas locales y acentos de destino a selectores existentes de documentación e índices, y acceso plegable a portadas desde módulos registrados. Se conservan enlaces anteriores, controles, información y ayudas; no se modifica el catálogo ni archivos de contenido. Pendientes comprobaciones de los cinco cursos, reflujo, CI y Pages del nuevo SHA. No se declara cierre global.
+
+
+## ACADEMIA-REDISENO-GLOBAL-20261212 — Centros y regresiones HTML
+
+Rol: IA ejecutora y UX. Base 6f32d46ce6b8b3ba0e65a00cc5313876dcf7f435. Se amplía el selector tecnológico a portadas y centros de evaluación que consumen el constructor común, y se homologa visualmente el centro de laboratorios. CI 48948177986 detectó inventario HTML obsoleto (4 frente a 9), vistas resultado aisladas y prueba de barra histórica Lab 06. Se conservan nueve proyectos y se contrasta el catálogo, se verifica aislamiento del resultado y se comprueban recursos y progresión en regiones actuales. Sin modificar archivos pedagógicos. Pendiente CI, Pages y verificación de destinos en los cinco cursos.

@@ -398,6 +398,26 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     }));
     menu.setAttribute('aria-label', 'Recursos del curso'); // Nombre accesible uniforme.
     menu.dataset.academyIndexNav = 'true'; // Marca verificable por las pruebas de navegador.
+    if (view === 'assessment-compact' || view === 'course-index') { // Completa las portadas que carecen de selector cruzado.
+        const switcher = document.createElement('nav'); // Crea una región independiente de los recursos internos.
+        switcher.className = 'academy-course-switcher'; // Reutiliza el componente existente.
+        switcher.setAttribute('aria-label', 'Cambiar de curso'); // Identifica el propósito del grupo.
+        const names = {git:['Git y GitHub','git.svg'],html:['HTML5','html5.svg'],css:['CSS3','css3.svg'],js:['JavaScript','js.svg'],node:['Node.js','node.svg']}; // Marcas locales de los cinco cursos.
+        for (const [id,folder] of Object.entries(folders)) { // Conserva el orden de aprendizaje.
+            const [name,icon] = names[id]; // Recupera nombre y marca de destino.
+            const destination = new URL(folder + (view === 'assessment-compact' ? '/Evaluaciones/index.html' : '/index.html'),root); // Mantiene la sección actual.
+            const link = createAcademyNavigationLink(destination.href,name,'academy-course-pill'); // Usa el constructor común.
+            link.dataset.tech = id; // Aplica el color del destino.
+            if (id === technology) link.setAttribute('aria-current','page'); // Identifica el curso actual.
+            const img = document.createElement('img'); // Crea la marca decorativa.
+            img.src = new URL('RESOURCES%20COURSE/assets/icons/' + icon,root).href; // Resuelve la imagen local.
+            img.alt = ''; // Evita repetir el nombre accesible.
+            img.width = img.height = 18; // Mantiene una geometría uniforme.
+            link.prepend(img); // Alinea marca y nombre.
+            switcher.appendChild(link); // Añade el destino sin modificar los recursos existentes.
+        }
+        menu.parentElement.after(switcher); // Sitúa el selector entre recursos y portada.
+    }
 })();
  
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */

@@ -357,10 +357,11 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await go(route);
         check(`${route}: abre el laboratorio identificado`, Boolean(page().querySelector('main h1')));
         if (route.includes('06-lab-optimizacion-y-formatos-de-imagen')) {
-            const topLabels = [...page().querySelectorAll('.academy-practice-menu a')].map((a) => a.textContent.trim());
+            const topLabels = [...page().querySelectorAll('[data-academy-practice-nav] .academy-activity-rail-links > a')].map(a => a.textContent.trim()); // Verifica los recursos en el menú lateral actual.
+            const pager = page().querySelector('.academy-activity-selector-bar'); // La progresión es independiente del menú.
             const hudLabels = [...page().querySelectorAll('.academy-hud a')].map((a) => a.textContent.trim());
             check('HTML Lab 06: botonera superior respeta el contrato universal',
-                topLabels.join('|') === 'Anterior|Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos|Siguiente');
+                topLabels.join('|') === 'Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos' && Boolean(pager?.querySelector('a[aria-label^="Anterior"]') && pager.querySelector('a[aria-label^="Siguiente"]') && pager.querySelector('select')));
             check('HTML Lab 06: HUD inferior permite navegar Anterior / Índice / Siguiente',
                 hudLabels.some(t => /^(?:←\s*)?Anterior: Lab 05$/.test(t)) && hudLabels.includes('Índice de laboratorios') && hudLabels.some(t => /^Siguiente: Lab 07(?:\s*→)?$/.test(t)));
         }
