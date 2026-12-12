@@ -187,3 +187,7 @@ Migración ejecutada en `8841153e` conservando `progressKey` históricos, enlace
   - Corregida la lógica y pistas de los ejercicios `02 Fiesta y Entrada`, `03 Asistencia` (`10 %` = `3` faltas máx. en `30` días), `14 Mostrar Datos Web` (vinculado a M25 `Location`) y `17 Promedio de Notas` (`3` notas), con pruebas de regresión en `scripts/academy.test.cjs` (`788ac962`).
   - Enriquecidas las `5` guías breves y regenerado `docs-data.js` (`40c972df`).
 - **Pendiente exclusivamente humano:** Aceptación visual final, verificación con Narrador de Windows y confirmación manual por el propietario en GitHub Pages.
+
+## Conciliación del objetivo histórico de 60 módulos — 2026-12-12
+
+En `3bfec4f22fc1ebc7f6d3eecff4f61940392fdae0`, `JAVASCRIPT/index.html` contiene 57 tarjetas con claves de progreso (18 Fundamentos, 22 Intermedio, 17 Avanzado), coincidentes con el inventario de esta matriz. El objetivo histórico de 60 no equivale a tres módulos identificados como ausentes: queda pendiente contrastar el inventario original, las rutas de compatibilidad y las competencias no cubiertas. No se inventan módulos para alcanzar una cifra. No se declara cerrado el hallazgo.
