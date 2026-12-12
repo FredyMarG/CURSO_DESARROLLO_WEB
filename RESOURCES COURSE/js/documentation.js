@@ -124,16 +124,21 @@
             );
         }
 
-        // Dibuja la lista de apuntes en la barra lateral aplicando el filtro de búsqueda
+        // Dibuja la lista de apuntes con búsqueda tolerante a acentos y estado accesible.
+        const searchStatus = document.createElement("p"); // Mantiene un único contador, fuera de la lista de botones.
+        searchStatus.className = "academy-doc-search-status"; // Comparte el estilo del lector.
+        searchStatus.setAttribute("role", "status"); // Anuncia coincidencias sin desplazar el foco.
+        docList.before(searchStatus); // Sitúa el resultado junto a la búsqueda.
+        const normalizeSearch = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); // Iguala acentos y mayúsculas.
         function renderSidebar(q = "") {
-            const term = q.trim().toLowerCase(); // Término de búsqueda en minúsculas
-            docList.innerHTML = ""; // Limpia la lista previa
-            DOCS.filter(
-                (d) =>
-                    !term ||
-                    d.title.toLowerCase().includes(term) ||
-                    ((window.DOCS_CONTENT && window.DOCS_CONTENT[d.file]) || "").toLowerCase().includes(term)
-            ).forEach((doc) => {
+            const terms = normalizeSearch(q).split(/\s+/).filter(Boolean); // Permite combinar palabras en cualquier orden.
+            docList.replaceChildren(); // Conserva el contenedor y su semántica.
+            const matches = DOCS.filter(doc => { // Busca en el título y el contenido local real.
+                const text = normalizeSearch(doc.title + " " + ((window.DOCS_CONTENT && window.DOCS_CONTENT[doc.file]) || ""));
+                return terms.every(term => text.includes(term)); // Exige todas las palabras de búsqueda.
+            });
+            searchStatus.textContent = matches.length ? matches.length + " de " + DOCS.length + " apuntes" : "No hay apuntes que coincidan. Prueba otra búsqueda."; // Informa incluso cuando no hay resultados.
+            matches.forEach((doc) => {
                 // Creamos un botón para cada apunte coincidente
                 const b = document.createElement("button");
                 // Señala el apunte activo también a las tecnologías de asistencia.
@@ -141,7 +146,11 @@
                 // Solo el apunte que está abierto recibe el estado que anuncia el lector de pantalla.
                 if (doc.file === activeFile) b.setAttribute("aria-current", "true");
                 // El título ayuda a reconocer la guía y el nombre de archivo permite localizar su fuente.
-                b.innerHTML = `<strong>${doc.title}</strong><span>${doc.file}</span>`;
+                const title = document.createElement("strong"); // Presenta el título como texto, no HTML.
+                title.textContent = doc.title;
+                const filename = document.createElement("span"); // Conserva la referencia al archivo fuente.
+                filename.textContent = doc.file;
+                b.append(title, filename);
                 // El render reemplaza el botón; conserva el punto de navegación en su sustituto.
                 b.addEventListener("click", () => {
                     // Recuerda si la selección partió del botón enfocado antes de que cambie el DOM.
