@@ -1438,7 +1438,7 @@ resources.push(
     {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Avanzado","tag":"Evaluación","href":"NODE/Evaluaciones/avanzado.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
     {"courseId":"node","icons":["node.svg"],"title":"01. Informe de inventario","tag":"Fundamentos","href":"NODE/Proyectos/Fundamentos/informe-inventario/index.html","cat":"proyectos","desc":"Genera un informe de existencias a partir de un archivo JSON de ejemplo, utilizando módulos y npm."},
     {"courseId":"node","icons":["node.svg"],"title":"02. API de catálogo","tag":"Intermedio","href":"NODE/Proyectos/Intermedio/api-catalogo/index.html","cat":"proyectos","desc":"Publica una API HTTP local de productos con rutas, parámetros, respuestas JSON y códigos de estado."},
-    {"courseId":"node","icons":["node.svg"],"title":"03. Gestor de tareas","tag":"Avanzado","href":"NODE/Proyectos/Tareas/public/index.html","cat":"proyectos","desc":"Proyecto integrador de HTTP y persistencia."}
+    {"courseId":"node","icons":["node.svg"],"title":"03. Gestor de tareas","tag":"Avanzado","href":"NODE/Proyectos/Tareas/public/index.html","cat":"proyectos","desc":"Proyecto integrador de HTTP y persistencia.","exhibition":{"level":"avanzado"}}
 );
 activitySequences.node = {
     activities: {indexRoute:'Ejercicios/index.html',indexLabel:'Índice de ejercicios',items:[

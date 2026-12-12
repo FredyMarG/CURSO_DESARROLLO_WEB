@@ -2725,3 +2725,8 @@ IA ejecutora y de experiencia de usuario. Base `99c134f6`. Se modifica el constr
 ## CABECERA-COMPACTA-REGRESION-20261211
 
 CI de `fb8278a`: Pages e inventario aprobados; enlaces, catálogo y sintaxis aprobados; Chrome Git 1545/1546, JS 59/60; Windows/Ubuntu detectan ámbito de vista previa y numeración histórica. Se conserva el icono de marca en las etiquetas simplificadas, se comprueba el número del proyecto en título de pestaña y cabecera o etiqueta visible, se valida explícitamente el contrato de vistas previas HTML aisladas y se sincroniza el inventario CSS de veinte proyectos. Pendiente nueva CI y revisión visual humana; no se declara cierre.
+
+
+## NAVEGACION-LATERAL-SELECTOR-TARJETAS-20261212
+
+IA ejecutora y de experiencia de usuario. Base `7b3d363`: autorización del propietario para combinar menú lateral plegable, selector superior y tarjetas de actividad anterior/siguiente al final. Se conserva el motor de rutas y los siete recursos; selector por secuencia real, agrupación por nivel cuando está declarado y acción explícita de navegación, cambio de curso, Escape y foco. Se reutiliza el HUD como navegación final no flotante. Se corrige clasificación avanzada del proyecto Node Tareas (fallo real de contrato en CI anterior). Alcance: actividades registradas que consumen AcademyPracticeNavigation; presentaciones de módulos conservan su navegación propia. Verificación previa: compilación de academy.js y orden Node 01–03; nuevas pruebas de navegador añadidas, no ejecutadas localmente. Pendientes CI, Pages, inspección visual y contraste del fallo anterior de icono de laboratorio Git. No se declara cierre ni pull seguro.
