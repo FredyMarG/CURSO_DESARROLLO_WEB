@@ -22,8 +22,13 @@
         <section class="academy-horizontal-grid" aria-label="Pasos y evidencias">
             <article class="academy-card-panel">
                 <h2>Preparación e instrucciones paso a paso</h2>
-                <p>Necesitas Node.js y npm instalados, PowerShell y VS Code. Puedes realizar la actividad sin conexión.</p>
-                <ol><li>Ejecuta node --version y npm --version; registra las salidas.</li><li>Crea una carpeta lab-01-node y ábrela en VS Code.</li><li>Crea entorno.js con el código mostrado.</li><li>Ejecuta node entorno.js.</li><li>Desde otro directorio, vuelve a ejecutar el archivo utilizando su ruta completa. Compara las salidas.</li></ol>
+                <p>Necesitas Node.js y npm instalados, Git Bash y VS Code. Puedes realizar la actividad sin conexión.</p>
+                <ol><li>Abre Git Bash y ejecuta <code>node --version</code>, <code>npm --version</code> y <code>command -v node</code>; registra las salidas.</li><li>Crea una carpeta temporal aislada con los comandos de preparación y ábrela en VS Code.</li><li>Crea <code>entorno.js</code> con el código mostrado.</li><li>Ejecuta <code>node entorno.js</code> desde la carpeta del laboratorio.</li><li>Ejecuta el mismo archivo desde la carpeta padre y compara el directorio de trabajo.</li></ol>
+                <h3>Preparación en Git Bash</h3><pre class="code-block"><code>lab=$(mktemp -d) # Crea una carpeta temporal exclusiva.
+cd "$lab" # Entra en la carpeta; las comillas conservan rutas con espacios.
+pwd # Comprueba el directorio actual.
+code . # Abre la carpeta en VS Code si el comando está disponible.</code></pre>
+                <p>Si <code>code</code> no está disponible, abre la carpeta desde Archivo → Abrir carpeta en VS Code. Mantén la misma terminal para conservar la variable <code>lab</code>.</p>
                 <h3>entorno.js</h3><pre class="code-block"><code>console.log("Versión:", process.version); // Lee la versión instalada.
 console.log("Carpeta:", process.cwd()); // Muestra el directorio de trabajo.
 console.log("Plataforma:", process.platform); // Identifica el sistema.
@@ -31,13 +36,16 @@ console.log("DOM:", typeof document); // Comprueba que no existe el DOM.</code><
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, evidencias y transferencia</h2>
+                <h3>Comparación en Git Bash</h3><pre class="code-block"><code>node entorno.js # Ejecuta desde la carpeta del archivo.
+cd .. # Cambia al directorio padre sin mover el archivo.
+node "$lab/entorno.js" # Ejecuta el mismo archivo por su ruta completa.</code></pre>
                 <p><strong>Resultado esperado:</strong> versión real, directorio actual, plataforma (win32 en Windows) y DOM: undefined.</p>
                 <p><strong>Evidencia:</strong> conserva el archivo y ambas ejecuciones. Explica por qué process.cwd() puede cambiar sin mover el archivo.</p>
                 <h3>Reto autónomo</h3><p>Agrega una comprobación de typeof window y compárala con la consola del navegador.</p>
                 <details><summary>Solución y diagnóstico</summary><pre class="code-block"><code>console.log(typeof window); // En Node.js devuelve undefined.</code></pre><p>Si node no se reconoce, comprueba la instalación y el PATH. Si no encuentra el archivo, verifica su nombre y ubicación.</p></details>
             </article>
         </section>
-        <section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Node.js no depende de una página HTML.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Utiliza Get-Location para comprobar la carpeta activa.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Compara process.cwd() antes y después de cambiar de directorio.</p></details><details><summary>Nivel 4 · Solución razonada</summary><p>process describe el proceso de Node.js; document y window pertenecen al entorno del navegador.</p></details></div></section>
+        <section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Node.js no depende de una página HTML.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Utiliza <code>pwd</code> para comprobar la carpeta activa.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Compara process.cwd() antes y después de cambiar de directorio.</p></details><details><summary>Nivel 4 · Solución razonada</summary><p><code>process</code> describe el proceso de Node.js; <code>document</code> y <code>window</code> pertenecen al navegador. El archivo ejecutado es idéntico en ambas pruebas: únicamente cambia <code>process.cwd()</code>. Si la segunda ejecución falla, comprueba <code>ls -l "$lab/entorno.js"</code> y que no hayas abierto una nueva terminal.</p></details></div></section>
         <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Fundamentos/04.%20REPL/index.html">Siguiente módulo · REPL</a></nav>
     </main>
 </body>
