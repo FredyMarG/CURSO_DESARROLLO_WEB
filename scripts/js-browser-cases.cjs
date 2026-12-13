@@ -411,7 +411,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
 
   const evalConfigs = [
     { level: 'fundamentos', route: 'Evaluaciones/fundamentos.html', count: 23 },
-    { level: 'intermedio', route: 'Evaluaciones/intermedio.html', count: 25 },
+    { level: 'intermedio', route: 'Evaluaciones/intermedio.html', count: 27 },
     { level: 'avanzado', route: 'Evaluaciones/avanzado.html', count: 20 }
   ];
   for (const ev of evalConfigs) {
