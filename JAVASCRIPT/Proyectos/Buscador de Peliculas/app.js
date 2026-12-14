@@ -377,13 +377,23 @@ function mostrarCatalogoLocal(key) {
   renderActiveView();
 }
 
+// Invalida la identidad antes de cancelar, incluso si fetch ignora la señal.
+function cancelarBusquedaActiva() {
+  // Conserva la referencia de la solicitud anterior.
+  const anterior = activeController;
+  // Impide que una respuesta anterior publique resultados o modifique la caché.
+  activeController = null;
+  // Libera los recursos de la petición anterior.
+  anterior?.abort();
+}
+
 // Función asíncrona buscarPeliculas (recibiendo (consulta)): encapsula esta lógica de Buscador de Peliculas.
 async function buscarPeliculas(consulta) {
   // Prepara key con el valor derivado de consulta.toLowerCase().
   const key = consulta.trim().toLowerCase();
   // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
-  activeController?.abort();
+  cancelarBusquedaActiva();
 
   // Bifurca la lógica cuando se cumple (searchCache.has(key) con la misma fuente).
   const cacheKey = (apiKey ? "omdb:" : "online:") + key;
@@ -395,7 +405,10 @@ async function buscarPeliculas(consulta) {
     return;
   }
 
-  activeController = new AbortController();
+  // Cada solicitud conserva su propio controlador para comprobar su vigencia.
+  const controller = new AbortController();
+  // Solo esta solicitud puede publicar resultados.
+  activeController = controller;
   renderSkeletons(4);
   estadoBusqueda.textContent = `Buscando "${consulta}" en línea...`;
 
@@ -408,10 +421,12 @@ async function buscarPeliculas(consulta) {
       );
       const respuesta = await fetch(
         `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(consulta)}`,
-        { signal: activeController.signal }
+        { signal: controller.signal }
       );
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
       const shows = await respuesta.json();
+      // La edición puede invalidar la solicitud durante la lectura del JSON.
+      if (activeController !== controller) return;
       const remotos = (Array.isArray(shows) ? shows : []).map(({ show }) => ({
         imdbID: `tvmaze-${show.id}`,
         Title: show.name || "Sin título",
@@ -438,8 +453,12 @@ async function buscarPeliculas(consulta) {
         : `Sin coincidencias en línea para "${consulta}".`;
       renderActiveView();
     } catch (error) {
-      if (error.name === "AbortError") return;
+      // Ignora errores de solicitudes obsoletas.
+      if (activeController !== controller || error.name === "AbortError") return;
       mostrarCatalogoLocal(key);
+    } finally {
+      // Solo limpia su propia referencia.
+      if (activeController === controller) activeController = null;
     }
     return;
   }
@@ -449,10 +468,12 @@ async function buscarPeliculas(consulta) {
     // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en respuesta.
     const respuesta = await fetch(
       omdbUrl({ s: consulta }, apiKey),
-      { signal: activeController.signal }
+      { signal: controller.signal }
     );
     // Prepara datos con el valor derivado de await respuesta.json().
     const datos = await respuesta.json();
+    // Comprueba la identidad antes de publicar o almacenar resultados.
+    if (activeController !== controller) return;
 
     // Compara valor y tipo sin coerción implícita (respuesta.ok && datos.Response === "True" &&).
     if (respuesta.ok && datos.Response === "True" && Array.isArray(datos.Search)) {
@@ -466,9 +487,12 @@ async function buscarPeliculas(consulta) {
       throw new Error(datos.Error || "Sin resultados en API");
     }
   } catch (error) {
-    // Compara valor y tipo sin coerción implícita (error.name === "AbortError").
-    if (error.name === "AbortError") return;
+    // Solo un fallo vigente puede activar el respaldo local.
+    if (activeController !== controller || error.name === "AbortError") return;
     mostrarCatalogoLocal(key);
+  } finally {
+    // Una solicitud obsoleta nunca limpia el controlador de otra.
+    if (activeController === controller) activeController = null;
   }
 }
 
@@ -539,6 +563,8 @@ async function verDetalles(imdbID) {
 // 6. EVENTOS Y ARRANQUE INICIAL
 buscadorInput.addEventListener("input", (evento) => {
   clearTimeout(debounceTimer);
+  // Invalida inmediatamente, antes del debounce y de las salidas tempranas.
+  cancelarBusquedaActiva();
   // Captura el valor actual ingresado en el control para procesarlo en busqueda.
   const busqueda = evento.target.value.trim();
 
@@ -552,6 +578,8 @@ buscadorInput.addEventListener("input", (evento) => {
     return;
   }
   if (apiKey && busqueda.length < 3) {
+    // Retira los esqueletos cancelados sin cambiar la vista actual.
+    renderActiveView();
     estadoBusqueda.textContent = "Escribe al menos 3 letras para consultar OMDb.";
     return;
   }
