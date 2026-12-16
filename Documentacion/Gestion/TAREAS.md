@@ -7,6 +7,7 @@
 - [x] Validadores locales (enlaces, catálogo, sintaxis) y 134/134 pruebas unitarias aprobadas.
 - [x] Corregir centrado residual de iconos Git a 1024px detectado por CI 49697077464; conservar tolerancia y diagnosticar cada destino.
 - [x] Neutralizar borde residual de enlaces inactivos demostrado en CI 49697360503; uniformar dimensiones de botones finales y añadir comprobación de igualdad de medidas.
+- [x] Excluir los enlaces del panel de la regla general de contorno con especificidad de ID, demostrado por la CI 49697710854; mantener prueba de reposo.
 - [ ] Confirmar recorrido Chrome en CI, pruebas históricas Node con historial completo, Pages del nuevo SHA y validación visual humana. No certificar pull definitivo antes de esas comprobaciones. Véase [auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
 
 ## JS-UI-RECUPERACION-20261211 — 2026-12-11

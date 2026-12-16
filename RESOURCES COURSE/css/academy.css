@@ -7737,13 +7737,13 @@
         border-color: var(--academy-edge) !important; /* Sustituye los contornos neutros por el color del tema. */
     }
 
-    /* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
+    /* Selecciona controles y tarjetas interactivas; la barra lateral gestiona su propio borde y queda excluida aquí. */
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):not(:where(.academy-activity-rail a)):where(&, & *) {
         border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
     }
 
     /* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):not(:where(.academy-activity-rail a)):where(&, & *) {
         border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
         background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
         color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
@@ -7765,7 +7765,7 @@
 
 
     @media (prefers-reduced-motion: reduce) {
-        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):not(:where(.academy-activity-rail a)):where(&, & *) {
             animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
         }
     }
@@ -32516,13 +32516,6 @@ html:root:root body.academy-activity-layout > nav.academy-activity-rail:not(.is-
     width:18px; /* Iguala el ancho de las marcas de todas las tecnologías. */
     height:18px; /* Conserva su proporción cuadrada. */
     margin:0; /* Elimina el margen lateral heredado de los iconos junto a texto. */
-}
-/* Los botones inactivos de la barra lateral no heredan el contorno de las píldoras globales. */
-html:root:root:root body.academy-activity-layout > nav.academy-activity-rail.academy-practice-menu .academy-activity-rail-links > a:not([aria-current="location"]):not(:hover):not(:focus-visible):not(:focus-within) {
-    border:1px solid transparent !important; /* Conserva la geometría sin mostrar un borde de reposo, incluso en ámbitos antiguos. */
-    background:transparent !important; /* Mantiene únicamente la superficie común de la barra. */
-    box-shadow:none !important; /* Elimina el relieve de las píldoras heredadas. */
-    animation:none !important; /* Evita cualquier animación decorativa en reposo. */
 }
 html:root:root body .academy-course-switch-title {
     margin:.1rem 0 .25rem; /* Separa el encabezado de los destinos. */
