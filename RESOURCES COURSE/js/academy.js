@@ -279,6 +279,9 @@ function setAcademyNavigationSymbol(link, root, technology) {
         'Ejercicios': 'ui-clipboard.svg',
         'Proyectos': 'ui-folder.svg',
         'Todos los proyectos': 'ui-folder.svg',
+        'Exhibición de proyectos': 'ui-folder.svg', // Conserva la marca de los accesos finales declarados.
+        'Centro de laboratorios': 'ui-lab.svg', // Utiliza el matraz local del centro.
+        'Guía de ejercicios': 'ui-clipboard.svg', // Marca el acceso al índice de prácticas.
         'Abrir práctica': 'ui-folder.svg',
         'Abrir proyecto': 'ui-folder.svg',
         'HTML puro': 'ui-folder.svg',
@@ -735,9 +738,25 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                     for (const child of [...link.childNodes]) if (child.nodeType === 3) child.remove(); // Mantiene el icono y el href intactos.
                     link.append(direction,title); // Construye la tarjeta sin duplicar enlaces.
                 }
-                const cards = [...hud.querySelectorAll('a[data-direction]')]; // Recupera las dos tarjetas del itinerario.
-                const context = hud.querySelector('.academy-hud-title'); // Mantiene el título de navegación.
-                if (context && cards.length) context.after(...cards); // Coloca ambas tarjetas antes de los accesos auxiliares también en orden de teclado.
+                const previousCard = hud.querySelector('a[data-direction="anterior"]'); // Reserva el extremo izquierdo al destino anterior.
+                const nextCard = hud.querySelector('a[data-direction="siguiente"]'); // Reserva el extremo derecho al destino siguiente.
+                const resources = document.createElement('div'); // Agrupa los accesos secundarios en la misma barra final.
+                resources.className = 'academy-activity-end-resources'; // Aplica el diseño adaptable compartido.
+                resources.setAttribute('role', 'group'); // Identifica los accesos relacionados sin introducir otro landmark de navegación.
+                resources.setAttribute('aria-label', 'Recursos e índices'); // Identifica el grupo para lectores de pantalla.
+                const continuation = document.querySelector('main > nav.academy-pill-nav[aria-label="Continuar"]'); // Detecta únicamente la barra final declarada de la actividad.
+                if (continuation && continuation.children.length && [...continuation.children].every(child => child.matches('a[href]'))) { // Solo traslada barras compuestas exclusivamente por enlaces.
+                    for (const link of [...continuation.children]) { // Mueve los enlaces originales, conservando sus eventos, href y nombres.
+                        link.classList.add('academy-hud-btn'); // Comparte el estilo de los índices existentes.
+                        setAcademyNavigationSymbol(link, root, technology); // Conserva o incorpora el pictograma local reconocido.
+                        resources.append(link); // Integra cada acceso sin clonarlo ni suprimir su destino.
+                    }
+                    continuation.remove(); // Retira exclusivamente el contenedor vacío, no los recursos.
+                }
+                resources.append(...hud.querySelectorAll(':scope > a:not([data-direction])')); // Conserva todos los índices del itinerario.
+                if (previousCard) hud.append(previousCard); // Mantiene el orden de lectura y tabulación de izquierda a derecha.
+                if (resources.children.length) hud.append(resources); // Coloca los accesos auxiliares en el centro.
+                if (nextCard) hud.append(nextCard); // Finaliza con la acción de avance en el extremo derecho.
             }
             menu.dataset.mounted = 'true'; // Registra el montaje único.
         }

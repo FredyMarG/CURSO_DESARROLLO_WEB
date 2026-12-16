@@ -32203,9 +32203,11 @@ html:root:root body.academy-activity-layout { box-sizing: border-box; /* Cuenta 
 html:root:root body nav.academy-activity-rail {
     display:flex; /* Mantiene el menú y sus controles en un único componente. */
     flex-direction:column; /* Apila los recursos verticalmente. */
+    flex-wrap:nowrap; /* Impide que la botonera horizontal heredada genere columnas adicionales. */
+    justify-content:flex-start; /* Coloca el activador y los recursos al inicio, incluso con espacio vertical sobrante. */
     align-items:stretch; /* Alinea los controles con la anchura del panel. */
     gap:.5rem; /* Separa el activador de las rutas. */
-    padding:.55rem; /* Reserva espacio para el foco visible. */
+    padding:6px; /* Deja margen para el foco incluso con barra vertical en pantallas bajas. */
     margin:0; /* Evita márgenes de la antigua barra horizontal. */
     box-sizing:border-box; /* Incluye borde y relleno en las medidas. */
     border:1px solid var(--academy-edge,#475569); /* Delimita el menú con la identidad compartida. */
@@ -32217,6 +32219,7 @@ html:root:root body nav.academy-activity-rail {
 html:root:root body .academy-activity-rail-links {
     display:flex; /* Agrupa los enlaces en la misma columna. */
     flex-direction:column; /* Mantiene la jerarquía de recursos. */
+    flex:0 0 auto; /* Mantiene la altura de los accesos y permite desplazarlos verticalmente si no caben. */
     gap:.35rem; /* Separa zonas táctiles. */
     min-width:0; /* Permite reflujo del contenido. */
 }
@@ -32240,6 +32243,9 @@ html:root:root body nav.academy-activity-rail a[aria-current="location"] {
 html:root:root body .academy-activity-rail-toggle {
     display:flex; /* Alinea el símbolo y el texto del activador. */
     align-items:center; /* Centra verticalmente el contenido. */
+    flex:0 0 auto; /* Evita comprimir el activador cuando el menú necesita desplazamiento vertical. */
+    position:relative; /* Ancla la etiqueta accesible oculta dentro de su propio control. */
+    width:100%; /* Iguala la anchura del activador y de los enlaces. */
     gap:.65rem; /* Separa el icono de la etiqueta. */
     padding:.5rem; /* Reserva una superficie táctil. */
     border:0; /* Mantiene la navegación discreta. */
@@ -32333,8 +32339,10 @@ html:root:root body .academy-activity-end-nav.academy-hud {
     position:static; /* Coloca las tarjetas al finalizar el contenido. */
     inset:auto; /* Retira anclajes de la cápsula flotante. */
     transform:none; /* Evita desplazar la navegación. */
-    display:grid; /* Distribuye las tarjetas en dos columnas. */
-    grid-template-columns:repeat(2,minmax(0,1fr)); /* Da igual espacio a anterior y siguiente. */
+    display:grid; /* Organiza toda la navegación en una sola barra con tres zonas. */
+    grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr); /* Reserva extremos iguales y más espacio para los recursos centrales. */
+    gap:.5rem; /* Separa los controles sin crear otro panel. */
+    align-items:stretch; /* Iguala la altura visual de las tres zonas. */
     width:min(100%,var(--academy-content-width,75rem)); /* Alinea la navegación con la anchura compartida de la actividad. */
     max-width:calc(100% - 24px); /* Reserva margen lateral. */
     margin:1.5rem auto; /* Separa las tarjetas del contenido anterior. */
@@ -32344,15 +32352,31 @@ html:root:root body .academy-activity-end-nav.academy-hud {
     border:0; /* Las tarjetas aportan su propia delimitación. */
 }
 html:root:root body .academy-activity-end-nav > .academy-hud-title { grid-column:1 / -1; /* Conserva el contexto de navegación. */ }
-html:root:root body .academy-activity-end-nav > a:not([data-direction]) {
-    grid-row:auto; /* Conserva el orden de los enlaces auxiliares. */
-    justify-self:stretch; /* Mantiene acceso al índice. */
-    min-width:0; /* Evita desbordamiento. */
+html:root:root body .academy-activity-end-nav > .academy-activity-end-resources {
+    grid-column:2; /* Mantiene los accesos restantes entre las dos direcciones. */
+    grid-row:2; /* Comparte la fila de las tarjetas anterior y siguiente. */
+    display:flex; /* Reparte los accesos directos en el espacio central. */
+    flex-wrap:wrap; /* Admite una segunda fila si el texto o el zoom lo requieren. */
+    gap:.4rem; /* Mantiene una separación uniforme. */
+    min-width:0; /* Permite adaptar el centro al espacio disponible. */
+}
+html:root:root body .academy-activity-end-nav .academy-activity-end-resources > a.academy-hud-btn {
+    flex:1 1 5.5rem; /* Equilibra los accesos sin forzar una anchura inferior a la legible. */
+    min-width:0; /* Permite reflujo de etiquetas extensas. */
+    min-height:44px; /* Mantiene los objetivos de teclado y puntero cómodos. */
+    flex-direction:column; /* Sitúa el pictograma sobre el texto para aprovechar el ancho. */
+    justify-content:center; /* Centra el contenido en el control. */
+    gap:.3rem; /* Separa la marca del texto sin añadir altura excesiva. */
+    padding:.45rem; /* Reserva espacio para las etiquetas de varias líneas. */
+    text-align:center; /* Conserva la alineación homogénea de los accesos. */
+    white-space:normal; /* Permite que las etiquetas se dividan en líneas. */
+    overflow-wrap:anywhere; /* Impide que una palabra larga expanda la barra. */
 }
 html:root:root body .academy-activity-end-nav > a[data-direction] {
     display:grid; /* Separa acción y título del destino. */
     grid-template-columns:auto minmax(0,1fr); /* Reserva espacio para el pictograma. */
     justify-content:start; /* Alinea el texto al inicio de la tarjeta. */
+    align-self:stretch; /* Mantiene las acciones laterales a la altura de los accesos centrales. */
     min-height:78px; /* Da presencia a las acciones principales. */
     align-content:center; /* Centra verticalmente el título y el contexto de navegación. */
     gap:4px 12px; /* Separa el icono del texto y mantiene juntas las dos líneas. */
@@ -32368,7 +32392,8 @@ html:root:root body .academy-activity-end-title { color:var(--tech-accent-2,#fdb
 @media (min-width:1000px) {
     html:root:root body.academy-activity-layout {
         --academy-rail-expanded-width:252px; /* Comparte el ancho del panel expandido. */
-        padding-inline-start:76px; /* Reserva espacio para los iconos. */
+        --academy-rail-compact-width:76px; /* Comparte el ancho compacto con la reserva de contenido. */
+        padding-inline-start:calc(var(--academy-rail-compact-width) + 16px); /* Reserva la barra y sus márgenes sin solapar el contenido. */
     }
     html:root:root body.academy-activity-layout:has(> .academy-activity-rail.is-expanded) {
         padding-inline-start:calc(var(--academy-rail-expanded-width) + 24px); /* Refluye el contenido al expandir y evita cubrir texto. */
@@ -32376,7 +32401,8 @@ html:root:root body .academy-activity-end-title { color:var(--tech-accent-2,#fdb
     html:root:root body.academy-activity-layout nav.academy-activity-rail {
         position:fixed; /* Mantiene los recursos disponibles durante la lectura. */
         inset:12px auto 12px 8px; /* Respeta el espacio vertical de la ventana. */
-        width:60px; /* Reduce la barra a una columna de iconos. */
+        width:var(--academy-rail-compact-width); /* Acomoda controles de 44px, foco y scrollbar vertical sin rebasar la columna. */
+        overflow-x:hidden; /* Impide el desplazamiento horizontal dentro de la navegación. */
         overflow-y:auto; /* Permite desplazarse en ventanas de poca altura. */
         z-index:70; /* Mantiene el panel sobre el contenido. */
     }
@@ -32391,32 +32417,41 @@ html:root:root body .academy-activity-end-title { color:var(--tech-accent-2,#fdb
     html:root:root body .academy-activity-selector-bar > a { width:44px; padding-inline:0; /* Conserva flechas compactas a cualquier ancho. */ }
     html:root:root body .academy-activity-selector-bar .academy-practice-nav-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); /* Oculta solo el texto visual de las flechas. */ }
 }
-@media (max-width:480px) {
-    html:root:root body .academy-activity-end-nav.academy-hud { grid-template-columns:minmax(0,1fr); /* Apila las tarjetas con títulos largos. */ }
-}
+
 
 /* Posición de las tarjetas finales: el sentido se identifica por texto, posición e icono. */
-html:root:root body .academy-activity-end-nav > a[data-direction="anterior"] { grid-column:1; /* Sitúa la actividad anterior a la izquierda. */ }
-html:root:root body .academy-activity-end-nav > a[data-direction="siguiente"] { grid-column:2; /* Sitúa la actividad siguiente a la derecha. */ }
+html:root:root body .academy-activity-end-nav > a[data-direction="anterior"] { grid-column:1; grid-row:2; /* Sitúa la actividad anterior en el extremo izquierdo de la barra. */ }
+html:root:root body .academy-activity-end-nav > a[data-direction="siguiente"] { grid-column:3; grid-row:2; /* Sitúa la actividad siguiente en el extremo derecho de la barra. */ }
 html:root:root body .academy-activity-end-nav > a[data-direction="siguiente"] {
     grid-template-columns:minmax(0,1fr) auto; /* Reserva el extremo derecho al icono. */
     text-align:end; /* Alinea el título con el sentido de avance. */
 }
 html:root:root body .academy-activity-end-nav > a[data-direction="siguiente"] > :is(svg,img,.academy-nav-symbol) { grid-column:2; /* Sitúa la flecha a la derecha. */ }
 html:root:root body .academy-activity-end-nav > a[data-direction="siguiente"] > :is(.academy-activity-end-caption,.academy-activity-end-title) { grid-column:1; /* Mantiene el nombre antes de la flecha. */ }
-@media (max-width:480px) {
-    html:root:root body .academy-activity-end-nav > a[data-direction] { grid-column:1; /* Apila ambas tarjetas en el orden del DOM. */ }
+@media (max-width:999px) {
+    html:root:root body .academy-activity-end-nav.academy-hud {
+        grid-template-columns:minmax(0,1fr); /* Apila la barra al disminuir el espacio disponible. */
+    }
+    html:root:root body .academy-activity-end-nav > :is(a[data-direction],.academy-activity-end-resources) {
+        grid-column:1; /* Mantiene todos los controles dentro del ancho de la página. */
+        grid-row:auto; /* Conserva el orden anterior, recursos y siguiente también al tabular. */
+    }
+    html:root:root body .academy-activity-end-nav .academy-activity-end-resources > a.academy-hud-btn {
+        flex-basis:8rem; /* Reduce el número de columnas en móvil sin ocultar etiquetas. */
+    }
 }
 
 /* Refinamiento del menú lateral y los controles de itinerario: componentes de academia, no simuladores. */
-html:root:root body nav.academy-activity-rail .academy-activity-rail-links > a,
-html:root:root body nav.academy-activity-rail .academy-course-switch-card {
+html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy-activity-rail-links > a,
+html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy-course-switch-card {
     display:flex; /* Alinea cada logotipo y su nombre. */
     justify-content:flex-start; /* Evita el centrado de las etiquetas de menú. */
     align-items:center; /* Mantiene una sola línea de lectura. */
     gap:.65rem; /* Separa iconos y texto. */
     min-height:44px; /* Conserva áreas de interacción accesibles. */
     width:100%; /* Aprovecha el espacio interior del panel. */
+    position:relative; /* Ancla las etiquetas visualmente ocultas al enlace y evita que amplíen el área desplazable. */
+    margin:0; /* Neutraliza márgenes históricos de las píldoras de navegación. */
     padding:.45rem .65rem; /* Reduce el peso visual de los antiguos botones. */
     border:1px solid transparent !important; /* Neutraliza el borde de los botones históricos de navegación. */
     border-radius:8px; /* Mantiene esquinas discretas. */
@@ -32427,13 +32462,13 @@ html:root:root body nav.academy-activity-rail .academy-course-switch-card {
     text-align:start; /* Alinea los nombres a la izquierda. */
     text-decoration:none; /* Conserva la apariencia del menú. */
     transform:none; /* Evita desplazamientos de los enlaces. */
-    animation:none; /* No aplica el contorno animado de los botones grandes. */
+    animation:none !important; /* Neutraliza el contorno animado heredado incluso durante el foco o hover. */
 }
-html:root:root body nav.academy-activity-rail .academy-activity-rail-links > a:is(:hover,:focus-visible,[aria-current="location"]) {
+html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy-activity-rail-links > a:is(:hover,:focus-visible,[aria-current="location"]) {
     border-color:color-mix(in srgb,var(--tech-accent) 50%,transparent) !important; /* Destaca la sección sin añadir bordes permanentes. */
     background:color-mix(in srgb,var(--tech-accent) 12%,#141922) !important; /* Usa el color de la tecnología actual. */
 }
-html:root:root body nav.academy-activity-rail:not(.is-expanded) .academy-activity-rail-links > a {
+html:root:root body.academy-activity-layout > nav.academy-activity-rail:not(.is-expanded) .academy-activity-rail-links > a {
     justify-content:center; /* Centra los pictogramas en la columna estrecha. */
     padding-inline:0; /* Mantiene la geometría del icono. */
 }
@@ -32453,7 +32488,7 @@ html:root:root body nav.academy-activity-rail .academy-course-switch-card {
     box-sizing:border-box; /* Incluye el relleno en el ancho disponible. */
     white-space:normal; /* Permite que los nombres tecnológicos se adapten. */
 }
-html:root:root body nav.academy-activity-rail .academy-course-switch-card:is(:hover,:focus-visible,[aria-current="true"]) {
+html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy-course-switch-card:is(:hover,:focus-visible,[aria-current="true"]) {
     border-color:color-mix(in srgb,var(--tech-accent) 55%,transparent) !important; /* Identifica el destino mediante su propio color. */
     background:color-mix(in srgb,var(--tech-accent) 13%,#141922) !important; /* Distingue el curso activo o enfocado. */
 }

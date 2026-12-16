@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
+**Roles:** IA técnica, ejecutora y de experiencia de usuario. Base exacta: `71f7a5cf615972b3225bedb73820510d485dc00b` (CI 49359428645 y Pages 49359428725: éxito).
+
+- Hallazgos del propietario: barra compacta con accesos desplazados hacia abajo, bordes en reposo y scrollbar horizontal; laboratorio JS 04 con tres accesos finales separados de los cuatro del itinerario.
+- Corrección: plantilla global `academy.css` con columna sin envoltura, alineación superior, ancho compacto 76px y reserva de contenido coordinada, controles centrados y bordes transparentes salvo selección/interacción. Se conserva desplazamiento vertical en alturas reducidas, adaptación móvil y acentos tecnológicos.
+- Navegación final: `academy.js` traslada exclusivamente los enlaces originales de `main > nav.academy-pill-nav[aria-label="Continuar"]` cuando contiene solo enlaces. Conservar los siete accesos del laboratorio notificado (incluidos dos pares de destinos coincidentes por petición del propietario), orden anterior–recursos–siguiente, extremos en escritorio y apilado responsive. No se editan fichas, rutas ni contenido educativo.
+- Evidencia local: 6460 referencias verificadas sin errores/advertencias, catálogo sin incidencias, 255 JS y 67 JSON sin errores, 134/134 pruebas unitarias aprobadas. Las 7 pruebas del contrato estructural aprobaron; 30 pruebas históricas Node no pudieron verificar su revisión de referencia en la copia superficial. Chrome local no arrancó (ejecutable ausente, código 127); no se certifica la geometría local.
+- Regresión añadida al recorrido Chrome Git: barra de actividad de Git, HTML, CSS, JS y Node con 7 anchos (320/375/390/768/1024/1366/1920), ventana baja, destinos, foco Escape, expansión, borde y centrado; barra final del laboratorio JS 04 con sus siete enlaces, destinos y posiciones. Pendientes CI/Pages del nuevo SHA y aceptación humana del aspecto.
+
 ## JS-UI-RECUPERACION-20261211 — 2026-12-11
 
 Rol: ejecución técnica y experiencia de usuario. Base del cierre visual: `0f78b6fd2a5a75af3a8a0125392ffbf07dea6af9`. Consolidación publicada: `9dd7f89d3805d4b41298df0c70df4c70d40583b6`.

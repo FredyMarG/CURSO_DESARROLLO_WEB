@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
+- [x] Corregir geometría de la barra compacta desde la plantilla global sin alterar enlaces ni enseñanza.
+- [x] Unificar en una barra final los botones de itinerario y continuación, preservando los siete accesos del laboratorio JS 04 y colocando Anterior/Siguiente en extremos.
+- [x] Añadir regresión transversal Chrome en cinco tecnologías y siete anchos.
+- [x] Validadores locales (enlaces, catálogo, sintaxis) y 134/134 pruebas unitarias aprobadas.
+- [ ] Confirmar recorrido Chrome en CI, pruebas históricas Node con historial completo, Pages del nuevo SHA y validación visual humana. No certificar pull definitivo antes de esas comprobaciones. Véase [auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
+
 ## JS-UI-RECUPERACION-20261211 — 2026-12-11
 
 Rol: ejecución técnica y experiencia de usuario. Base del cierre visual: `0f78b6fd2a5a75af3a8a0125392ffbf07dea6af9`. Consolidación publicada: `9dd7f89d3805d4b41298df0c70df4c70d40583b6`.

@@ -1,5 +1,8 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
+Corrección transversal: barra compacta alineada arriba y navegación final unificada con los enlaces originales y extremos anterior/siguiente. Base `71f7a5cf615972b3225bedb73820510d485dc00b`: CI y Pages aprobados. Validadores locales y 134/134 unitarias aprobados; navegador local no disponible y pruebas históricas Node limitadas por la copia superficial. Nueva CI/Pages y aceptación visual pendientes. [Auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
+
 ## JS-UI-RECUPERACION-20261211 — 2026-12-11
 
 Rol: ejecución técnica y experiencia de usuario. Base del cierre visual: `0f78b6fd2a5a75af3a8a0125392ffbf07dea6af9`. Consolidación publicada: `9dd7f89d3805d4b41298df0c70df4c70d40583b6`.

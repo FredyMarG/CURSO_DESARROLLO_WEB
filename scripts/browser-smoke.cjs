@@ -310,6 +310,80 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           check('Portada sin desbordamiento: ' + route + ' ' + width + ' px', doc.documentElement.scrollWidth <= width + 1);
         }
       }
+      // Comprueba la geometría de la barra real de una actividad de cada tecnología.
+      if (visitGit && !visitHtml) { // Ejecuta la prueba transversal una vez en el flujo Chrome principal.
+        await go('index.html'); // Recupera los itinerarios oficiales sin fijar rutas duplicadas.
+        const sequences = browser().ACADEMY_PORTAL_REGISTRY.activitySequences; // Usa las actividades publicadas.
+        for (const [id, folder] of Object.entries({git:'GIT y GITHUB',html:'HTML',css:'CSS',js:'JAVASCRIPT',node:'NODE'})) {
+          const sequence = sequences[id].activities; // Selecciona la primera práctica del curso.
+          const item = (sequence.items || sequence)[0]; // Admite ambos formatos del registro.
+          frame.style.width = '1366px'; // Inicia contraído en escritorio.
+          await go(folder + '/' + (item.route || item.path), doc => !!doc.querySelector('nav.academy-activity-rail')); // Espera al montaje compartido.
+          const doc = page(); // Conserva el documento durante los cambios de viewport.
+          const rail = doc.querySelector('nav.academy-activity-rail'); // Identifica el componente transversal.
+          const toggle = rail.querySelector('.academy-activity-rail-toggle'); // Control de expansión.
+          const group = rail.querySelector('.academy-activity-rail-links'); // Grupo de destinos.
+          const destinations = [...group.querySelectorAll(':scope > a')]; // Excluye el selector de tecnología.
+          check('Barra lateral: siete destinos accesibles ' + id, destinations.length === 7 &&
+            destinations.every(a => a.href && a.getAttribute('aria-label') && a.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')));
+          const initialHeight = frame.style.height; // Conserva la altura del entorno.
+          for (const width of [320,375,390,768,1024,1366,1920]) {
+            frame.style.width = width + 'px'; // Prueba el contrato responsive.
+            await waitFor('Viewport de barra lateral ' + id + ' ' + width, () => browser().innerWidth === width);
+            const bounds = rail.getBoundingClientRect(); // Mide el panel y no la página completa.
+            const control = toggle.getBoundingClientRect(); // Comprueba la posición del activador.
+            check('Barra lateral: activador superior ' + id + ' ' + width, control.top >= bounds.top && control.top - bounds.top <= 12 && control.height >= 44);
+            check('Barra lateral: sin desbordamiento horizontal ' + id + ' ' + width, rail.scrollWidth <= rail.clientWidth + 1 && bounds.left >= -1 && bounds.right <= width + 1);
+            if (width >= 1000) {
+              check('Barra lateral: ancho compacto uniforme ' + id + ' ' + width, Math.round(bounds.width) === 76 && toggle.getAttribute('aria-expanded') === 'false');
+              check('Barra lateral: iconos centrados ' + id + ' ' + width, destinations.every(a => {
+                const icon = a.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol').getBoundingClientRect(); // Mide el pictograma visible.
+                const rect = a.getBoundingClientRect(); // Mide su control correspondiente.
+                return rect.height >= 44 && Math.abs(rect.left + rect.width / 2 - icon.left - icon.width / 2) <= 2;
+              }));
+              check('Barra lateral: enlaces inactivos sin borde ' + id + ' ' + width, destinations.filter(a => !a.hasAttribute('aria-current') && !a.matches(':hover,:focus-visible')).every(a => browser().getComputedStyle(a).borderTopColor === 'rgba(0, 0, 0, 0)'));
+            } else {
+              check('Barra lateral: menú móvil cerrado ' + id + ' ' + width, browser().getComputedStyle(group).display === 'none');
+            }
+            toggle.click(); // Abre el menú usando su control nativo.
+            check('Barra lateral: expansión y cinco cursos ' + id + ' ' + width, toggle.getAttribute('aria-expanded') === 'true' &&
+              rail.querySelectorAll('.academy-course-switch-card').length === 5 && rail.scrollWidth <= rail.clientWidth + 1);
+            toggle.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', {key:'Escape',bubbles:true})); // Cierra con teclado.
+            check('Barra lateral: Escape y foco ' + id + ' ' + width, toggle.getAttribute('aria-expanded') === 'false' && doc.activeElement === toggle);
+          }
+          frame.style.height = '320px'; // Simula una ventana de escritorio de poca altura.
+          await waitFor('Altura reducida de barra lateral ' + id, () => browser().innerHeight === 320);
+          check('Barra lateral: desplazamiento únicamente vertical ' + id, rail.scrollHeight > rail.clientHeight && rail.scrollWidth <= rail.clientWidth + 1);
+          rail.scrollTop = rail.scrollHeight; // Comprueba que el último destino sigue accesible.
+          const finalRect = destinations.at(-1).getBoundingClientRect(); // Mide el último enlace.
+          check('Barra lateral: último enlace accesible ' + id, finalRect.bottom <= rail.getBoundingClientRect().bottom + 1);
+          frame.style.height = initialHeight; // Restablece el entorno para las pruebas siguientes.
+        }
+        // Reproduce la vista exacta notificada por el propietario y preserva siete enlaces originales.
+        await go('JAVASCRIPT/Laboratorios/Fundamentos/04-operadores-coercion-funciones/index.html', doc => !!doc.querySelector('.academy-activity-end-resources')); // Espera la unificación de las dos barras.
+        const footer = page().querySelector('.academy-activity-end-nav'); // Localiza la barra única al final de la actividad.
+        const previous = footer.querySelector('[data-direction="anterior"]'); // Acción de retroceso.
+        const following = footer.querySelector('[data-direction="siguiente"]'); // Acción de avance.
+        const middle = footer.querySelector('.academy-activity-end-resources'); // Grupo de cinco recursos.
+        check('Barra final JS: siete enlaces presentes en una navegación', footer.querySelectorAll('a').length === 7 && middle.querySelectorAll('a').length === 5 &&
+          !page().querySelector('main > nav[aria-label="Continuar"]') &&
+          ['Centro de laboratorios','Apuntes','Exhibición de proyectos','Índice de laboratorios','Índice de proyectos'].every(label => [...middle.querySelectorAll('a')].some(a => a.textContent.trim() === label)));
+        check('Barra final JS: destinos históricos preservados', [...middle.querySelectorAll('a')].filter(a => a.href.endsWith('/JAVASCRIPT/Laboratorios/index.html')).length === 2 &&
+          [...middle.querySelectorAll('a')].filter(a => a.href.endsWith('/JAVASCRIPT/Proyectos/index.html')).length === 2);
+        for (const width of [320,375,390,768,1024,1366,1920]) {
+          frame.style.width = width + 'px'; // Prueba la misma actividad a siete resoluciones.
+          await waitFor('Viewport de barra final ' + width, () => browser().innerWidth === width);
+          const rect = footer.getBoundingClientRect(); // Mide la zona única de navegación.
+          const left = previous.getBoundingClientRect(); // Mide la acción anterior.
+          const right = following.getBoundingClientRect(); // Mide la acción siguiente.
+          const center = middle.getBoundingClientRect(); // Mide los accesos centrales.
+          check('Barra final JS: sin desbordamiento a ' + width, footer.scrollWidth <= footer.clientWidth + 1 &&
+            [...footer.querySelectorAll('a')].every(a => a.getBoundingClientRect().left >= rect.left - 1 && a.getBoundingClientRect().right <= rect.right + 1));
+          check('Barra final JS: orden de extremos a ' + width, width >= 1000 ?
+            left.right <= center.left + 1 && center.right <= right.left + 1 :
+            left.bottom <= center.top + 1 && center.bottom <= right.top + 1);
+        }
+      } // Fin de la regresión transversal en Chrome.
       frame.style.width = previousWidth; // Devuelve el entorno al estado anterior.
     }
     if (visitJs) {
