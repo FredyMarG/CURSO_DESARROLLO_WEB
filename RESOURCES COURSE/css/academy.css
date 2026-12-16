@@ -32441,6 +32441,42 @@ html:root:root body .academy-activity-end-nav > a[data-direction="siguiente"] > 
     }
 }
 
+/* Acabado uniforme de los botones finales: mismo tamaño táctil, iconografía y escala tipográfica. */
+html:root:root body .academy-activity-end-nav.academy-hud a.academy-hud-btn {
+    display:flex; /* Usa la misma disposición para direcciones e índices. */
+    flex-direction:column; /* Coloca el icono sobre el nombre, también en Anterior y Siguiente. */
+    align-items:center; /* Alinea los pictogramas y textos en el centro. */
+    justify-content:center; /* Equilibra la altura de las etiquetas cortas y largas. */
+    min-height:72px; /* Reserva la misma altura mínima para todos los botones. */
+    padding:.5rem; /* Iguala los márgenes interiores. */
+    gap:.25rem; /* Mantiene un ritmo visual compacto. */
+    border-radius:10px; /* Comparte una sola forma sin alterar el color tecnológico. */
+    font-size:.82rem; /* Usa la misma escala para los nombres. */
+    text-align:center; /* Centra todas las etiquetas sin ocultar títulos. */
+}
+html:root:root body .academy-activity-end-nav.academy-hud a.academy-hud-btn > :is(svg,img,.academy-nav-symbol,.academy-lab-mark) {
+    width:18px; /* Iguala el tamaño visual de los pictogramas. */
+    height:18px; /* Conserva la relación cuadrada. */
+    flex:0 0 18px; /* Evita deformación al envolver las etiquetas. */
+    margin:0; /* Neutraliza márgenes reservados para texto lateral. */
+}
+@media (min-width:1200px) {
+    html:root:root body .academy-activity-end-nav.academy-hud {
+        --academy-end-count:2; /* Define el número habitual de accesos secundarios. */
+        --academy-end-button-width:calc((100% - (var(--academy-end-count) + 1) * .5rem) / (var(--academy-end-count) + 2)); /* Calcula una anchura idéntica descontando todos los huecos de la fila. */
+        grid-template-columns:minmax(0,var(--academy-end-button-width)) minmax(0,1fr) minmax(0,var(--academy-end-button-width)); /* Reserva dos extremos del mismo ancho que cada acceso central. */
+    }
+    html:root:root body .academy-activity-end-nav.academy-hud:has(.academy-activity-end-resources > a:only-child) { --academy-end-count:1; /* Ajusta la fila cuando existe un solo recurso. */ }
+    html:root:root body .academy-activity-end-nav.academy-hud:has(.academy-activity-end-resources > a:nth-child(3):last-child) { --academy-end-count:3; /* Ajusta la fila a tres recursos. */ }
+    html:root:root body .academy-activity-end-nav.academy-hud:has(.academy-activity-end-resources > a:nth-child(4):last-child) { --academy-end-count:4; /* Ajusta la fila a cuatro recursos. */ }
+    html:root:root body .academy-activity-end-nav.academy-hud:has(.academy-activity-end-resources > a:nth-child(5):last-child) { --academy-end-count:5; /* Ajusta los siete botones del laboratorio notificado. */ }
+    html:root:root body .academy-activity-end-nav.academy-hud > .academy-activity-end-resources {
+        display:grid; /* Mantiene los accesos centrales en una sola hilera. */
+        grid-template-columns:repeat(var(--academy-end-count),minmax(0,1fr)); /* Da el mismo ancho a cada columna. */
+        gap:.5rem; /* Comparte el hueco de las tarjetas laterales para igualar sus medidas. */
+    }
+}
+
 /* Refinamiento del menú lateral y los controles de itinerario: componentes de academia, no simuladores. */
 html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy-activity-rail-links > a,
 html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy-course-switch-card {
@@ -32480,6 +32516,13 @@ html:root:root body.academy-activity-layout > nav.academy-activity-rail:not(.is-
     width:18px; /* Iguala el ancho de las marcas de todas las tecnologías. */
     height:18px; /* Conserva su proporción cuadrada. */
     margin:0; /* Elimina el margen lateral heredado de los iconos junto a texto. */
+}
+/* Los botones inactivos de la barra lateral no heredan el contorno de las píldoras globales. */
+html:root:root:root body.academy-activity-layout > nav.academy-activity-rail.academy-practice-menu .academy-activity-rail-links > a:not([aria-current="location"]):not(:hover):not(:focus-visible):not(:focus-within) {
+    border:1px solid transparent !important; /* Conserva la geometría sin mostrar un borde de reposo, incluso en ámbitos antiguos. */
+    background:transparent !important; /* Mantiene únicamente la superficie común de la barra. */
+    box-shadow:none !important; /* Elimina el relieve de las píldoras heredadas. */
+    animation:none !important; /* Evita cualquier animación decorativa en reposo. */
 }
 html:root:root body .academy-course-switch-title {
     margin:.1rem 0 .25rem; /* Separa el encabezado de los destinos. */

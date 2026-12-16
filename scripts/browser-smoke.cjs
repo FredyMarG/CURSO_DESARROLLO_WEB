@@ -342,7 +342,8 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
                 return rect.height < 44 || Math.abs(rect.left + rect.width / 2 - icon.left - icon.width / 2) > 2;
               }); // Conserva las mismas tolerancias y diagnostica el destino concreto.
               check('Barra lateral: iconos centrados ' + id + ' ' + width + (displaced.length ? ' (' + displaced.map(a => a.getAttribute('aria-label')).join(', ') + ')' : ''), displaced.length === 0);
-              check('Barra lateral: enlaces inactivos sin borde ' + id + ' ' + width, destinations.filter(a => !a.hasAttribute('aria-current') && !a.matches(':hover,:focus-visible')).every(a => browser().getComputedStyle(a).borderTopColor === 'rgba(0, 0, 0, 0)'));
+              const outlined = destinations.filter(a => !a.hasAttribute('aria-current') && !a.matches(':hover,:focus-visible,:focus-within') && browser().getComputedStyle(a).borderTopColor !== 'rgba(0, 0, 0, 0)'); // Identifica los bordes en reposo, excluyendo la interacción actual.
+              check('Barra lateral: enlaces inactivos sin borde ' + id + ' ' + width + (outlined.length ? ' (' + outlined.map(a => a.getAttribute('aria-label') + ' ' + browser().getComputedStyle(a).borderTopColor).join(', ') + ')' : ''), outlined.length === 0);
             } else {
               check('Barra lateral: menú móvil cerrado ' + id + ' ' + width, browser().getComputedStyle(group).display === 'none');
             }
@@ -383,6 +384,10 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           check('Barra final JS: orden de extremos a ' + width, width >= 1000 ?
             left.right <= center.left + 1 && center.right <= right.left + 1 :
             left.bottom <= center.top + 1 && center.bottom <= right.top + 1);
+          if (width >= 1200) {
+            const sizes = [...footer.querySelectorAll('a')].map(a => a.getBoundingClientRect()); // Mide los siete botones en la misma fila.
+            check('Barra final JS: siete botones uniformes a ' + width, sizes.every(size => Math.abs(size.width - sizes[0].width) <= 2 && Math.abs(size.height - sizes[0].height) <= 2 && Math.abs(size.top - sizes[0].top) <= 2));
+          }
         }
       } // Fin de la regresión transversal en Chrome.
       frame.style.width = previousWidth; // Devuelve el entorno al estado anterior.
