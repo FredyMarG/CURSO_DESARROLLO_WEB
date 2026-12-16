@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS-GUIA-CARRERAS-20261216 — 2026-12-16
+
+Guía JS de testing y arquitectura y lector offline sincronizados: `1c1c5ce2d6e0dc4c9fd8b48b654e9ca9756ee518`. Se explica y prueba cancelación inmediata e identidad de búsqueda, evitando resultados obsoletos durante debounce y después de borrar. Node v24.24.0: 6/6 casos aislados y 1/1 literal de guía; 70 entradas de lector, otras 69 intactas. Pendiente navegador real, CI/Pages del SHA final, regresión de cajón móvil y cierre V1.0. [Auditoría](AUDITORIAS.md#js-guia-carreras-20261216--2026-12-16).
+
 ## JS-ACTA-RECUENTO-20261216 — 2026-12-16
 
 El acta JS vuelve a coincidir con 70 preguntas (23/27/20) verificadas en browser del SHA `a6925fa394993a4f4355ac38e52657b5dc91c360`; corrección documental `3ae0bb0a3ab9b661d73652ef3e0f30ef02a12528`. No marca ninguna aceptación humana. CI de la base fallida por cajón móvil con preferencia persistida; Pages aprobado. El cierre definitivo solicitado abarca Git, HTML, CSS y JavaScript, sin ampliar V1.0 ni Node. Pendientes: regresión, cobertura pedagógica, pruebas del SHA final y validación humana. Véase [auditoría](AUDITORIAS.md#js-acta-recuento-20261216--2026-12-16).
