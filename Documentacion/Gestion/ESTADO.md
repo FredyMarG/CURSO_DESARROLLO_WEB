@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS-ACTA-RECUENTO-20261216 — 2026-12-16
+
+El acta JS vuelve a coincidir con 70 preguntas (23/27/20) verificadas en browser del SHA `a6925fa394993a4f4355ac38e52657b5dc91c360`; corrección documental `3ae0bb0a3ab9b661d73652ef3e0f30ef02a12528`. No marca ninguna aceptación humana. CI de la base fallida por cajón móvil con preferencia persistida; Pages aprobado. El cierre definitivo solicitado abarca Git, HTML, CSS y JavaScript, sin ampliar V1.0 ni Node. Pendientes: regresión, cobertura pedagógica, pruebas del SHA final y validación humana. Véase [auditoría](AUDITORIAS.md#js-acta-recuento-20261216--2026-12-16).
+
 ## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
 Corrección transversal: barra compacta alineada arriba y navegación final unificada con los enlaces originales y extremos anterior/siguiente. Base `71f7a5cf615972b3225bedb73820510d485dc00b`: CI y Pages aprobados. Validadores locales y 134/134 unitarias aprobados; navegador local no disponible y pruebas históricas Node limitadas por la copia superficial. La CI de `9fac34c3aac73b7f7c9a296615c3511c3e35826b` aprobó Ubuntu, inventario e históricos Node; el recorrido Chrome detectó centrado residual de iconos a 1024px. JS/compatibilidad y Pages aprobaron. Se corrige el margen, se centra mediante cuadrícula y se conserva la prueba. La CI del SHA `e2c3305770f00dcb8910692aedca1fea9fee0600` aprobó centrado Git a 1024px y detectó borde residual en reposo. Se neutraliza con selector explícito y se homologa dimensionalmente la barra final por petición del propietario. El SHA `c915db40dd914c842fbbeb9859ce810b05770ae7` demostró interferencia de un selector :is() con ID; se excluye la barra de la regla general y se conserva su estilo propio. Nueva CI/Pages y aceptación visual pendientes. [Auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
 
