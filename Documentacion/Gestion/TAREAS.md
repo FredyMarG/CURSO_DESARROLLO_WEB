@@ -1,5 +1,10 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS-GUIA-CARRERAS-20261216 — 2026-12-16
+
+- [x] Corregir ejemplo pedagógico de debounce y AbortController: invalidación inmediata al editar/vaciar, identidad de consulta, errores y limpieza del controlador. Sincronizar lector offline (70/70), verificar 6 casos aislados y un test literal. Evidencia en [auditoría](AUDITORIAS.md#js-guia-carreras-20261216--2026-12-16).
+- [ ] Incorporar regresiones de CineSearch al recorrido real de navegador y confirmar CI/Pages y actas para cierre Git→JavaScript.
+
 ## JS-ACTA-RECUENTO-20261216 — 2026-12-16
 
 - [x] Conciliar 66 → 70 preguntas del acta humana JS (23/27/20), según [auditoría](AUDITORIAS.md#js-acta-recuento-20261216--2026-12-16) y prueba del SHA `a6925fa394993a4f4355ac38e52657b5dc91c360`; corregido en `3ae0bb0a3ab9b661d73652ef3e0f30ef02a12528` sin aprobar casillas humanas.
