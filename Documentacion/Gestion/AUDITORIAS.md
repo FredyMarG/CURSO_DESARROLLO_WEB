@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS-ACTA-RECUENTO-20261216 — 2026-12-16
+
+Rol: IA auditora y técnica. Base `a6925fa394993a4f4355ac38e52657b5dc91c360`. Hallazgo: el acta humana JS indicaba 66 preguntas, mientras el [job browser 153087776368](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/49697939220/job/153087776368) del mismo SHA verifica 23 de Fundamentos, 27 de Intermedio y 20 de Avanzado (70), con rechazo de vacías, calificaciones 0/100 %, persistencia y reinicio. Corrección documental `3ae0bb0a3ab9b661d73652ef3e0f30ef02a12528`: sincronizar el recuento del acta sin marcar casillas humanas. El mismo job pasa 182/182 JS, 107/107 compatibilidad, 2878/2878 Git; falla 1/82 en recorrido del cajón móvil (preferencia persistida, 375 px, etiqueta de escritorio e inert false). Frontend Windows/Ubuntu, inventario y Pages 49697939350 aprobados. No se certifica CI completa ni pull: pendiente corregir regresión, validar SHA final, cobertura V1.0 y acta humana. Alcance de cierre solicitado: Git, HTML, CSS y JS; Node fuera de este hito.
+
 ## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
 **Roles:** IA técnica, ejecutora y de experiencia de usuario. Base exacta: `71f7a5cf615972b3225bedb73820510d485dc00b` (CI 49359428645 y Pages 49359428725: éxito).
 
