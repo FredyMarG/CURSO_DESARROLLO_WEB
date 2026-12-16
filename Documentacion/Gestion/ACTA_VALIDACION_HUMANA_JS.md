@@ -1,8 +1,8 @@
 # Acta de Validación Manual Humana — Curso JavaScript (Estándar Maestro V1.0)
 
-**Curso:** JavaScript (`57` módulos, `70` guías, `37` ejercicios, `12` laboratorios, `16` proyectos, `3` evaluaciones con `66` preguntas)  
+**Curso:** JavaScript (`57` módulos, `70` guías, `37` ejercicios, `12` laboratorios, `16` proyectos, `3` evaluaciones con `70` preguntas: `23` Fundamentos, `27` Intermedio y `20` Avanzado)  
 **Sitio desplegado:** <https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/index.html>  
-**Nota:** Ninguna casilla debe marcarse como aprobada sin ejecución física real por el propietario.
+**Nota:** Ninguna casilla debe marcarse como aprobada sin ejecución física real por el propietario. El recuento se contrastó con el [recorrido de navegador del SHA a6925fa](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/49697939220/job/153087776368); la prueba de evaluaciones aprobó, pero el recorrido general conservó un fallo del cajón móvil. No constituye aceptación humana.
 
 ---
 
