@@ -1,5 +1,10 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS-ACTA-RECUENTO-20261216 — 2026-12-16
+
+- [x] Conciliar 66 → 70 preguntas del acta humana JS (23/27/20), según [auditoría](AUDITORIAS.md#js-acta-recuento-20261216--2026-12-16) y prueba del SHA `a6925fa394993a4f4355ac38e52657b5dc91c360`; corregido en `3ae0bb0a3ab9b661d73652ef3e0f30ef02a12528` sin aprobar casillas humanas.
+- [ ] Resolver el fallo de cajón móvil con preferencia persistida en 375 px; conservar las aserciones de browser. Validar cobertura V1.0, CI/Pages del SHA final y actas humanas aplicables para el cierre Git, HTML, CSS y JS. No autorizar pull definitivo todavía.
+
 ## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
 - [x] Corregir geometría de la barra compacta desde la plantilla global sin alterar enlaces ni enseñanza.
 - [x] Unificar en una barra final los botones de itinerario y continuación, preservando los siete accesos del laboratorio JS 04 y colocando Anterior/Siguiente en extremos.
