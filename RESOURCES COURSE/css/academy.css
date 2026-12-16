@@ -32469,8 +32469,17 @@ html:root:root body.academy-activity-layout > nav.academy-activity-rail .academy
     background:color-mix(in srgb,var(--tech-accent) 12%,#141922) !important; /* Usa el color de la tecnología actual. */
 }
 html:root:root body.academy-activity-layout > nav.academy-activity-rail:not(.is-expanded) .academy-activity-rail-links > a {
-    justify-content:center; /* Centra los pictogramas en la columna estrecha. */
+    display:grid; /* Aísla el pictograma de la distribución flex de los botones heredados. */
+    place-content:center; /* Centra la celda del pictograma en ambos ejes. */
+    place-items:center; /* Centra la marca dentro de su celda. */
+    gap:0; /* Retira el espacio reservado antes para una etiqueta visible. */
+    min-height:44px; /* Conserva la superficie de activación uniforme. */
     padding-inline:0; /* Mantiene la geometría del icono. */
+}
+html:root:root body.academy-activity-layout > nav.academy-activity-rail:not(.is-expanded) .academy-activity-rail-links > a > :is(svg,img,.academy-nav-symbol,.academy-lab-mark) {
+    width:18px; /* Iguala el ancho de las marcas de todas las tecnologías. */
+    height:18px; /* Conserva su proporción cuadrada. */
+    margin:0; /* Elimina el margen lateral heredado de los iconos junto a texto. */
 }
 html:root:root body .academy-course-switch-title {
     margin:.1rem 0 .25rem; /* Separa el encabezado de los destinos. */

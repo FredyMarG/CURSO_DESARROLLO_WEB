@@ -336,11 +336,12 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
             check('Barra lateral: sin desbordamiento horizontal ' + id + ' ' + width, rail.scrollWidth <= rail.clientWidth + 1 && bounds.left >= -1 && bounds.right <= width + 1);
             if (width >= 1000) {
               check('Barra lateral: ancho compacto uniforme ' + id + ' ' + width, Math.round(bounds.width) === 76 && toggle.getAttribute('aria-expanded') === 'false');
-              check('Barra lateral: iconos centrados ' + id + ' ' + width, destinations.every(a => {
+              const displaced = destinations.filter(a => {
                 const icon = a.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol').getBoundingClientRect(); // Mide el pictograma visible.
                 const rect = a.getBoundingClientRect(); // Mide su control correspondiente.
-                return rect.height >= 44 && Math.abs(rect.left + rect.width / 2 - icon.left - icon.width / 2) <= 2;
-              }));
+                return rect.height < 44 || Math.abs(rect.left + rect.width / 2 - icon.left - icon.width / 2) > 2;
+              }); // Conserva las mismas tolerancias y diagnostica el destino concreto.
+              check('Barra lateral: iconos centrados ' + id + ' ' + width + (displaced.length ? ' (' + displaced.map(a => a.getAttribute('aria-label')).join(', ') + ')' : ''), displaced.length === 0);
               check('Barra lateral: enlaces inactivos sin borde ' + id + ' ' + width, destinations.filter(a => !a.hasAttribute('aria-current') && !a.matches(':hover,:focus-visible')).every(a => browser().getComputedStyle(a).borderTopColor === 'rgba(0, 0, 0, 0)'));
             } else {
               check('Barra lateral: menú móvil cerrado ' + id + ' ' + width, browser().getComputedStyle(group).display === 'none');

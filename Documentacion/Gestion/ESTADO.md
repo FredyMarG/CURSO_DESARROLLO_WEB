@@ -1,7 +1,7 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
 ## UI-BARRAS-ACTIVIDADES-20261215 — 2026-12-15
-Corrección transversal: barra compacta alineada arriba y navegación final unificada con los enlaces originales y extremos anterior/siguiente. Base `71f7a5cf615972b3225bedb73820510d485dc00b`: CI y Pages aprobados. Validadores locales y 134/134 unitarias aprobados; navegador local no disponible y pruebas históricas Node limitadas por la copia superficial. Nueva CI/Pages y aceptación visual pendientes. [Auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
+Corrección transversal: barra compacta alineada arriba y navegación final unificada con los enlaces originales y extremos anterior/siguiente. Base `71f7a5cf615972b3225bedb73820510d485dc00b`: CI y Pages aprobados. Validadores locales y 134/134 unitarias aprobados; navegador local no disponible y pruebas históricas Node limitadas por la copia superficial. La CI de `9fac34c3aac73b7f7c9a296615c3511c3e35826b` aprobó Ubuntu, inventario e históricos Node; el recorrido Chrome detectó centrado residual de iconos a 1024px. JS/compatibilidad y Pages aprobaron. Se corrige el margen, se centra mediante cuadrícula y se conserva la prueba. Nueva CI/Pages y aceptación visual pendientes. [Auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
 
 ## JS-UI-RECUPERACION-20261211 — 2026-12-11
 

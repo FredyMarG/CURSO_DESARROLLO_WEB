@@ -5,6 +5,7 @@
 - [x] Unificar en una barra final los botones de itinerario y continuación, preservando los siete accesos del laboratorio JS 04 y colocando Anterior/Siguiente en extremos.
 - [x] Añadir regresión transversal Chrome en cinco tecnologías y siete anchos.
 - [x] Validadores locales (enlaces, catálogo, sintaxis) y 134/134 pruebas unitarias aprobadas.
+- [x] Corregir centrado residual de iconos Git a 1024px detectado por CI 49697077464; conservar tolerancia y diagnosticar cada destino.
 - [ ] Confirmar recorrido Chrome en CI, pruebas históricas Node con historial completo, Pages del nuevo SHA y validación visual humana. No certificar pull definitivo antes de esas comprobaciones. Véase [auditoría](AUDITORIAS.md#ui-barras-actividades-20261215--2026-12-15).
 
 ## JS-UI-RECUPERACION-20261211 — 2026-12-11
