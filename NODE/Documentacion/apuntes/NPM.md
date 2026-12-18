@@ -223,3 +223,22 @@ npm run saludar
 | `npm run <script>` | Ejecuta scripts definidos en `"scripts"` |
 | `npm audit` / `npm outdated` | Revisa vulnerabilidades y versiones desactualizadas |
 | `^1.2.3` vs `~1.2.3` | `^` permite minor+patch (`1.x.x`); `~` solo patch (`1.2.x`) |
+
+## Práctica de transferencia · Inspeccionar un manifiesto de npm
+
+**Requisitos previos.** Uso de npm init y nociones de módulos.
+
+¿Declarar un script equivale a instalar una dependencia? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const paquete = { scripts: { inicio: "node app.mjs" } };
+console.log(paquete.scripts.inicio, Boolean(paquete.dependencies));
+```
+
+**Resultado esperado**
+
+```text
+node app.mjs false
+```
+
+**Diagnóstico y variación.** En una carpeta de práctica ejecuta npm init -y y npm pkg set scripts.inicio="node app.mjs". Crea app.mjs con un mensaje y ejecuta npm run inicio. El script usa Node sin instalar librerías.

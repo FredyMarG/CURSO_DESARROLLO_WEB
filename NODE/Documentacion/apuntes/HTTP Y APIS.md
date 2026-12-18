@@ -215,3 +215,22 @@ process.on('SIGTERM', () => {
 | `res.writeHead(200, { 'Content-Type': 'application/json' })` | Envía código HTTP y cabeceras |
 | `res.end(JSON.stringify(data))` | Cierra y envía la respuesta |
 | `fetch(url, { signal: AbortSignal.timeout(5000) })` | Peticiones salientes con timeout nativo |
+
+## Práctica de transferencia · Medir una respuesta HTTP
+
+**Requisitos previos.** JSON y codificación UTF-8.
+
+¿Qué valor necesita Content-Length? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const cuerpo = "café";
+console.log(cuerpo.length, Buffer.byteLength(cuerpo, "utf8"));
+```
+
+**Resultado esperado**
+
+```text
+4 5
+```
+
+**Diagnóstico y variación.** La longitud de la cadena cuenta unidades UTF-16. El encabezado requiere los bytes transmitidos. Sustituye café por cafe y explica por qué desaparece la diferencia.

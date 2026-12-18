@@ -257,3 +257,22 @@ console.log(`Duración: ${ms.toFixed(2)} ms`);
 | `process.exitCode = 1` | Define el código de salida sin cortar tareas pendientes |
 | `process.on('SIGTERM', fn)` | Captura señal de apagado para *graceful shutdown* |
 | `process.memoryUsage()` | Consumo actual de memoria (`rss`, `heapUsed`, `heapTotal`) |
+
+## Práctica de transferencia · Validar argumentos de consola
+
+**Requisitos previos.** Conversiones numéricas y terminal.
+
+¿Cómo distinguir el argumento omitido del cero? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const texto = process.argv[2];
+console.log(texto === undefined ? "falta" : Number(texto));
+```
+
+**Resultado esperado**
+
+```text
+falta
+```
+
+**Diagnóstico y variación.** Ejecuta node prueba.mjs 0 y después node prueba.mjs abc. Obtendrás 0 y NaN. Añade una validación para impedir que una cadena vacía se interprete como cero.

@@ -204,3 +204,25 @@ await pipeline(
 - [ ] Sé diferenciar `.on()`, `.once()` y `.off()` en `EventEmitter`.
 - [ ] Registro siempre un listener `'error'` para evitar caídas del proceso.
 - [ ] Comprendo por qué `createReadStream()` + `pipeline()` evitan saturar la RAM.
+
+## Práctica de transferencia · Consumir eventos una sola vez
+
+**Requisitos previos.** Callbacks y módulos nativos.
+
+¿Cuántas veces se dispara un manejador once? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+import { EventEmitter } from "node:events";
+const bus = new EventEmitter();
+bus.once("dato", valor => console.log(valor));
+bus.emit("dato", 1);
+bus.emit("dato", 2);
+```
+
+**Resultado esperado**
+
+```text
+1
+```
+
+**Diagnóstico y variación.** Cambia once por on y obtendrás dos líneas. En un stream que emite varios fragmentos, escuchar solo el primero dejaría la lectura incompleta.

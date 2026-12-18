@@ -569,3 +569,27 @@ V8 ejecuta el código JavaScript; Node.js añade APIs y mecanismos para interact
 ---
 
 **Fin del Módulo 04 — CURSO_DESARROLLO_WEB.**
+
+## Práctica de transferencia · Predecir microtareas
+
+**Requisitos previos.** Promesas y callbacks.
+
+¿Puede una promesa ya resuelta interrumpir el bloque actual? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+console.log("inicio");
+Promise.resolve().then(() => console.log("promesa"));
+setTimeout(() => console.log("temporizador"), 0);
+console.log("fin");
+```
+
+**Resultado esperado**
+
+```text
+inicio
+fin
+promesa
+temporizador
+```
+
+**Diagnóstico y variación.** El bloque síncrono termina antes de procesar la reacción de la promesa. Invierte el orden en que programas las dos operaciones. Un retraso de cero no garantiza ejecución inmediata.

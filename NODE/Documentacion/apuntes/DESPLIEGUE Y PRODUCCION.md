@@ -74,3 +74,22 @@ CMD ["node", "src/index.js"]
 - [ ] `package.json` define `"scripts": { "start": "node src/index.js" }` y `"engines": { "node": ">=20" }`.
 - [ ] Existe ruta `GET /health` y manejo de `SIGTERM` / `SIGINT`.
 - [ ] `npm audit` revisado sin vulnerabilidades críticas pendientes.
+
+## Práctica de transferencia · Distinguir proceso vivo y servicio disponible
+
+**Requisitos previos.** HTTP, pruebas y cierre del servidor.
+
+¿Debe recibir tráfico nuevo durante el drenaje? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const estado = listo => ({ salud: 200, disponibilidad: listo ? 200 : 503 });
+console.log(estado(true).disponibilidad, estado(false).salud, estado(false).disponibilidad);
+```
+
+**Resultado esperado**
+
+```text
+200 200 503
+```
+
+**Diagnóstico y variación.** Este modelo no abre un servidor. Contrástalo con el laboratorio de salud y disponibilidad. Comprueba que el proceso sigue respondiendo mientras deja de aceptar trabajo nuevo.

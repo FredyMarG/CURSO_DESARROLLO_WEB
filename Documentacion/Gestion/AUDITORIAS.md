@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS60-NODE17-20261217
+
+Base c41b4516c7d28aa39f115b20f1a26562de2798e5. Roles de desarrollo y auditoría técnica. Las 57 carpetas originales coinciden con las claves históricas. Las tres ampliaciones se agregan sin renumerar. Chromium local completó 186 comprobaciones JS, incluidas las 73 preguntas. Playwright verificó las ocho diapositivas de cada ampliación a 320, 375 y 1366 px, salida de los editores, opciones y reinicio con Enter. 62 pruebas de academia, plantilla e históricos correctas. Node ejecutó 17 ejemplos .mjs en directorio temporal y 19 pruebas nativas. Enlaces, catálogo y sintaxis correctos. [Matriz de evidencia](COBERTURA_129.md). La detección de términos orienta la revisión semántica. No acredita dominio humano, Narrador ni CI del nuevo SHA.
+
 ## REVISION-20261217
 
 Base a638ff887158a762eb62b6e3337be1385418dac8. Roles de ejecución y auditoría técnica. Resultados locales durante la revisión, sin atribuirlos a la CI del nuevo commit.

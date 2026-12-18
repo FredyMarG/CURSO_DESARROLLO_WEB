@@ -89,3 +89,23 @@ sequenceDiagram
 - [ ] Tokens con expiración corta (`15m`–`1h`) y `JWT_SECRET` largo en variable de entorno.
 - [ ] Cookies de sesión con `HttpOnly; Secure; SameSite=Lax`.
 - [ ] Devolver siempre `401` si falta autenticación y `403` si falta permiso/rol.
+
+## Práctica de transferencia · Separar identidad y autorización
+
+**Requisitos previos.** Funciones, pruebas y autenticación.
+
+¿Puede una persona autenticada modificar cualquier tarea? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const permite = (usuario, tarea) => Boolean(usuario?.id) && usuario.id === tarea.propietario;
+const tarea = { propietario: "ana" };
+console.log(permite({ id: "ana" }, tarea), permite({ id: "luis" }, tarea), permite(null, tarea));
+```
+
+**Resultado esperado**
+
+```text
+true false false
+```
+
+**Diagnóstico y variación.** La regla presupone una identidad verificada por el servidor. No acepta como prueba de identidad un ID enviado en el cuerpo. Añade un segundo recurso y comprueba que una misma persona obtiene decisiones distintas.

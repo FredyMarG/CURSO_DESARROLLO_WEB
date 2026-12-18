@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS60-NODE17-20261217
+
+- [x] Publicar 60 presentaciones JS y evaluar las tres nuevas competencias. Conservar las claves anteriores.
+- [x] Añadir una práctica ejecutable por cada una de las 17 guías Node y verificar la solución del gestor ante ID ambiguo.
+- [ ] Completar la revisión semántica V1.0 y las actas humanas, incluido Narrador. Revisar la cobertura backend avanzada de la matriz Node.
+
 ## REVISION-20261217
 
 - [x] Probar CineSearch en Chromium con entregas controladas y el menú a 375 px con ambas preferencias.

@@ -281,16 +281,16 @@ test('La plantilla no genera una consola de navegación y CSS ordena simuladores
 });
 
 // Comprueba el itinerario completo sin exigir el traslado prematuro de carpetas históricas.
-test('JavaScript publica los 57 módulos una sola vez y en el orden curricular', () => {
+test('JavaScript publica los 60 módulos una sola vez y en el orden curricular', () => {
     const context = {window:{}}; // El registro no necesita el DOM.
     vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
     const registry = context.window.ACADEMY_PORTAL_REGISTRY;
     const entries = registry.resources.filter(item => item.courseId === 'js' && item.kind === 'module').sort(registry.curricularCompare);
-    assert.equal(entries.length, 57);
-    assert.equal(new Set(entries.map(item => item.href)).size, 57);
+    assert.equal(entries.length, 60);
+    assert.equal(new Set(entries.map(item => item.href)).size, 60);
     const html = read(path.join(root, 'JAVASCRIPT/index.html'));
     const links = [...html.matchAll(/<li data-tech="js"><a href="([^"]+)"/g)].map(match => 'JAVASCRIPT/' + decodeURIComponent(match[1].replaceAll('&amp;', '&')));
-    assert.equal(links.length, 57);
+    assert.equal(links.length, 60);
     entries.forEach((item, index) => {
         assert.equal(item.studyOrder, index + 1); // Numeración continua.
         assert.equal(item.href, links[index]); // Guía y catálogo comparten el orden.
@@ -300,7 +300,7 @@ test('JavaScript publica los 57 módulos una sola vez y en el orden curricular',
     for (const id of ['css','js','node']) assert.equal(registry.resources.find(item => item.courseId === id && item.cat === id).tag, 'Índice'); // La guía siempre precede a la teoría.
 });
 
-test('JavaScript conecta los 57 módulos y todos los apuntes locales al lector', () => {
+test('JavaScript conecta los 60 módulos y todos los apuntes locales al lector', () => {
     const registryContext = {window:{}};
     vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), registryContext);
     const docsContext = {window:{}};
@@ -308,7 +308,7 @@ test('JavaScript conecta los 57 módulos y todos los apuntes locales al lector',
     const docs = docsContext.window.DOCS_CONTENT;
     const modules = registryContext.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'js' && item.kind === 'module');
     const keys = modules.flatMap(item => [item.docFile, ...(item.supplementalDocs || [])]);
-    assert.equal(new Set(modules.map(item => item.docFile)).size, 57);
+    assert.equal(new Set(modules.map(item => item.docFile)).size, 60);
     assert.deepEqual([...new Set(keys)].sort(), Object.keys(docs).sort());
     keys.forEach(key => assert.ok(docs[key]?.trim(), key));
     const reader = read(path.join(root, 'JAVASCRIPT/Documentacion/index.html'));
@@ -360,7 +360,7 @@ test('JavaScript: todos los módulos usan exclusivamente la plantilla central', 
     const context = {window:{}};
     vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
     const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'js' && item.kind === 'module');
-    assert.equal(modules.length,57);
+    assert.equal(modules.length,60);
     for (const item of modules) {
         const html = read(path.join(root,item.href));
         assert.match(html,/data-academy-view="modulo-template"/,item.href);

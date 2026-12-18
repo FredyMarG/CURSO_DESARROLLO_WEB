@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>59. Módulos ES y cierres léxicos | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="59. Módulos ES y cierres léxicos" data-course-path="JAVASCRIPT/Avanzado/59. Modulos y cierres/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/59. Modulos y cierres/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="MODULOS ES Y ESTADO.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 59</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Módulos ES y cierres léxicos</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="Módulos ES y cierres léxicos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 1/8</span><h1 class="slide-title">Módulos ES y cierres léxicos</h1></div><div class="glass-card"><p>Separa la lógica de la interfaz y crea contadores con estado independiente.</p><p>Dos carritos comparten el mismo código. Cada uno debe recordar su propia cantidad. Repasa funciones, alcance y callbacks. Un cierre conserva acceso a las variables de la ejecución en la que se creó.</p></div></section>
+<section class="slide" data-slide="2" data-title="Cómo funciona"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 2/8</span><h2 class="slide-title">Cómo funciona</h2></div><div class="glass-card"><p>Exporta una fábrica desde contador.mjs e importa su nombre entre llaves. Cada llamada crea un entorno distinto. Un contador declarado fuera de la fábrica quedaría compartido por los consumidores de esa instancia del módulo.</p></div></section>
+<section class="slide" data-slide="3" data-title="Predice la salida"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 3/8</span><h2 class="slide-title">Predice la salida</h2></div><div class="glass-card"><pre class="code-block"><code>// El ejemplo empaqueta el archivo para ejecutarlo sin servidor.
+const fuente = `export function crearContador(inicio = 0) {
+  let total = inicio; // Estado privado por llamada.
+  return () =&gt; ++total; // El cierre conserva la referencia.
+}`;
+// Importa código local fijo, nunca texto de un visitante.
+const ruta = &quot;data:text/javascript,&quot; + encodeURIComponent(fuente);
+const { crearContador } = await import(ruta);
+// Ambas funciones usan el mismo módulo y distinto estado.
+const a = crearContador();
+const b = crearContador(10);
+const salida = [a(), a(), b(), a()];</code></pre></div></section>
+<section class="slide" data-slide="4" data-title="Comprueba tu razonamiento"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 4/8</span><h2 class="slide-title">Comprueba tu razonamiento</h2></div><div class="glass-card"><p>Salida esperada</p><pre><code>1 | 2 | 11 | 3</code></pre><p>En dos archivos reales guarda el contenido de fuente en contador.mjs. En app.mjs usa import { crearContador } from &quot;./contador.mjs&quot; y ejecuta las cuatro llamadas con console.log. Carga app.mjs con un script type=&quot;module&quot; desde un servidor HTTP local. Si compartes la variable total fuera de la fábrica, compara las salidas.</p></div></section>
+<section class="slide" data-slide="5" data-title="Laboratorio editable" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 5/8</span><h2 class="slide-title">Laboratorio editable</h2></div><div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;output id=&quot;resultado&quot;&gt;&lt;/output&gt;
+&lt;script type=&quot;module&quot;&gt;
+// El ejemplo empaqueta el archivo para ejecutarlo sin servidor.
+const fuente = `export function crearContador(inicio = 0) {
+  let total = inicio; // Estado privado por llamada.
+  return () =&gt; ++total; // El cierre conserva la referencia.
+}`;
+// Importa código local fijo, nunca texto de un visitante.
+const ruta = &quot;data:text/javascript,&quot; + encodeURIComponent(fuente);
+const { crearContador } = await import(ruta);
+// Ambas funciones usan el mismo módulo y distinto estado.
+const a = crearContador();
+const b = crearContador(10);
+const salida = [a(), a(), b(), a()];
+// Muestra los valores en el orden del experimento.
+document.getElementById(&quot;resultado&quot;).textContent = salida.join(&quot; | &quot;);
+&lt;/script&gt;">Ejemplo inicial</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;output id=&quot;resultado&quot;&gt;&lt;/output&gt;
+&lt;script type=&quot;module&quot;&gt;
+// El ejemplo empaqueta el archivo para ejecutarlo sin servidor.
+const fuente = `export function crearContador(inicio = 0) {
+  let total = inicio; // Estado privado por llamada.
+  return () =&gt; ++total; // El cierre conserva la referencia.
+}`;
+// Importa código local fijo, nunca texto de un visitante.
+const ruta = &quot;data:text/javascript,&quot; + encodeURIComponent(fuente);
+const { crearContador } = await import(ruta);
+// Ambas funciones usan el mismo módulo y distinto estado.
+const a = crearContador();
+const b = crearContador(10);
+const salida = [a(), a(), b(), a()];
+// Muestra los valores en el orden del experimento.
+document.getElementById(&quot;resultado&quot;).textContent = salida.join(&quot; | &quot;);
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Resultado del experimento" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div></section>
+<section class="slide" data-slide="6" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 6/8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score">0 / 1</span><button class="quiz-reset-btn">Reiniciar</button></div><div class="quiz-question" data-answer="a" data-ok="Asignar la función copia su referencia. Solo otra llamada a la fábrica crea un nuevo entorno." data-err="Asignar la función copia su referencia. Solo otra llamada a la fábrica crea un nuevo entorno."><div class="quiz-q-title">Si escribes const b = a después de crear a, ¿qué conservan ambas variables?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">La misma función y el mismo estado</button><button type="button" class="quiz-option" data-opt="b">Dos copias de total</button><button type="button" class="quiz-option" data-opt="c">Solo el valor inicial</button></div><div class="quiz-feedback" aria-live="polite"></div></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Reto de aplicación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 7/8</span><h2 class="slide-title">Reto de aplicación</h2></div><div class="glass-card"><p>Devuelve dos operaciones, incrementar y reiniciar. Reinicia el primer carrito a su valor inicial y verifica que el segundo continúa en 12 tras su siguiente incremento.</p><p>Entrega el código, la salida prevista y la observada. Identifica la línea que explica cualquier diferencia.</p></div></section>
+<section class="slide" data-slide="8" data-title="Continúa tu recorrido"><div class="slide-header"><span class="slide-kicker">AVANZADO · 59 · 8/8</span><h2 class="slide-title">Continúa tu recorrido</h2></div><div class="glass-card"><a class="nav-btn" href="../58.%20Copias%20y%20referencias/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=MODULOS%20ES%20Y%20ESTADO.md">Guía y ejercicios</a> <a class="nav-btn" href="../60.%20Pruebas%20de%20comportamiento/index.html">Módulo siguiente</a></div></section>
+</main><div data-academy-slide-controls="dots"></div></body></html>

@@ -581,3 +581,23 @@ JavaScript moderno permite crear lógica reutilizable y expresiva. `const` y `le
 - [ ] Obtengo al menos 80/100 en la evaluación.
 
 **Siguiente paso sugerido:** profundizar en asincronía (`Promise`, `async/await`) y APIs HTTP con Node.js.
+
+## Práctica de transferencia · Inyectar una regla de precios
+
+**Requisitos previos.** Funciones y parámetros.
+
+¿Qué cambia al pasar una operación como argumento? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const cotizar = regla => valor => regla(valor);
+const mitad = cotizar(x => x / 2);
+console.log(mitad(80), mitad(0));
+```
+
+**Resultado esperado**
+
+```text
+40 0
+```
+
+**Diagnóstico y variación.** La función devuelta recuerda la regla. Crea otra cotización con x => x + 10 y demuestra que la primera sigue dando 40.

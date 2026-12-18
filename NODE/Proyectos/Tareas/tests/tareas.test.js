@@ -16,7 +16,7 @@ import { join } from 'node:path';
 const dataDir = await mkdtemp(join(tmpdir(), 'curso-tareas-'));
 process.env.TAREAS_DATA_DIR = dataDir;
 const { crear, listar, completar, eliminar } = await import('../src/tareas.js');
-const { leerEventos } = await import('../src/storage.js');
+const { leerEventos, guardarTareas } = await import('../src/storage.js');
 const { server } = await import('../src/server.js');
 after(async () => {
   await leerEventos();
@@ -116,6 +116,10 @@ test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) =
   assert.equal(delRes.status, 200);
   assert.equal((await delRes.json()).id, id);
 
+  // La tarea ya eliminada debe responder como recurso ausente.
+  const ausente = await fetch(base + '/api/tareas/' + id, { method: 'DELETE' });
+  assert.equal(ausente.status, 404);
+
   // Verifica rechazo 400 para JSON malformado y 413 para payload > 1 MB
   const badJsonRes = await fetch(base + '/api/tareas', {
     method: 'POST',
@@ -130,4 +134,19 @@ test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) =
     body: JSON.stringify({ descripcion: 'x'.repeat(1_050_000) }),
   });
   assert.equal(hugeRes.status, 413);
+});
+
+// IDs controlados para reproducir la colisión sin depender del azar.
+test('un prefijo ambiguo no completa ni elimina y la cola sigue disponible', async t => {
+  const anteriores = await listar();
+  t.after(() => guardarTareas(anteriores)); // Restaura exclusivamente el almacén temporal.
+  const iniciales = ['abc1', 'abc2'].map(id => ({ id, descripcion: id, completada: false }));
+  await guardarTareas(iniciales);
+  for (const operacion of [completar, eliminar]) {
+    await assert.rejects(operacion('abc'), { code: 'validation', message: /ambiguo/ });
+    assert.deepEqual(await listar(), iniciales); // Ninguna mutación parcial.
+  }
+  assert.equal((await completar('abc2')).id, 'abc2');
+  await eliminar('abc2'); // Ahora queda una sola coincidencia.
+  assert.equal((await eliminar('abc')).id, 'abc1'); // Se prueba el prefijo único después de retirar la segunda.
 });

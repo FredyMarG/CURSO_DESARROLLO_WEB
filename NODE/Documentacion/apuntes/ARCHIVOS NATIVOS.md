@@ -663,3 +663,26 @@ Los módulos nativos de Node.js permiten interactuar con archivos, rutas, inform
 ---
 
 *Material ampliado a partir de la guía suministrada del Módulo 05. Los ejemplos y el proyecto desarrollados aquí son material adicional didáctico. No se requieren dependencias externas.*
+
+## Práctica de transferencia · Clasificar errores de lectura
+
+**Requisitos previos.** Promesas, archivos y JSON.
+
+¿Es lo mismo un archivo ausente que un JSON inválido? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+import { readFile } from "node:fs/promises";
+try {
+  await readFile(new URL("./ausente.json", import.meta.url), "utf8");
+} catch (error) {
+  console.log(error.code);
+}
+```
+
+**Resultado esperado**
+
+```text
+ENOENT
+```
+
+**Diagnóstico y variación.** Ejecuta en una carpeta sin ausente.json. Luego crea el archivo con una llave abierta y analiza su contenido con JSON.parse. La lectura tiene éxito pero el análisis produce SyntaxError.

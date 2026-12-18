@@ -1,0 +1,226 @@
+# Cobertura de los cinco cursos · 17 de diciembre de 2026
+
+Inventario para la revisión V1.0. Cada título enlaza a la presentación y cada guía a su fuente. Las columnas localizan evidencia para la revisión humana. Una coincidencia no certifica el dominio y una ausencia requiere inspección antes de abrir un hallazgo. Se preservan los cierres anteriores.
+
+Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tres acentos graves, diagnóstico de errores, una actividad y una referencia externa en cada guía. La práctica puede estar en otra página. Los nombres de los apartados varían entre cursos.
+
+## GIT y GITHUB
+
+| Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
+|---|---|---|---|---|---|---|
+| [01. Introducción y Configuración Git](../../GIT%20y%20GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/INTRODUCCION%20Y%20CONFIGURACION.md) | Sí | Sí | Sí | Sí | Sí |
+| [02. Primer Repositorio y Commits](../../GIT%20y%20GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/PRIMER%20REPOSITORIO.md) | Sí | Sí | Sí | Sí | Sí |
+| [03. Repositorios Remotos y GitHub](../../GIT%20y%20GITHUB/Fundamentos/03-repositorios-remotos-y-github/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/REMOTOS%20Y%20GITHUB.md) | Sí | Sí | Sí | Sí | Sí |
+| [04. Ramas y Merge](../../GIT%20y%20GITHUB/Fundamentos/04-ramas-y-merge/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/RAMAS%20Y%20MERGE.md) | Sí | Sí | Sí | Sí | Sí |
+| [05. Resolución de Conflictos](../../GIT%20y%20GITHUB/Intermedio/05-resolucion-de-conflictos/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/RESOLUCION%20DE%20CONFLICTOS.md) | Sí | Sí | Sí | Sí | Sí |
+| [06. Deshacer Cambios y Stash](../../GIT%20y%20GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/DESHACER%20Y%20STASH.md) | Sí | Sí | Revisar | Sí | Sí |
+| [07. Rebase e Historial Limpio](../../GIT%20y%20GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/REBASE%20E%20HISTORIAL.md) | Sí | Sí | Sí | Sí | Sí |
+| [08. Pull Requests y Colaboración](../../GIT%20y%20GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/PULL%20REQUESTS.md) | Sí | Sí | Sí | Sí | Sí |
+| [09. Flujos de Trabajo y Versionado](../../GIT%20y%20GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/FLUJOS%20Y%20VERSIONADO.md) | Sí | Sí | Sí | Sí | Sí |
+| [10. Git avanzado](../../GIT%20y%20GITHUB/Avanzado/10-git-avanzado/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/GIT%20AVANZADO.md) | Sí | Sí | Sí | Sí | Sí |
+| [11. Seguridad y buenas prácticas](../../GIT%20y%20GITHUB/Avanzado/11-seguridad-y-buenas-practicas/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md) | Sí | Sí | Sí | Sí | Sí |
+| [12. GitHub Actions y CI/CD](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/GITHUB%20ACTIONS%20Y%20CI.md) | Sí | Sí | Sí | Sí | Sí |
+| [13. Funcionamiento interno de Git](../../GIT%20y%20GITHUB/Avanzado/13-funcionamiento-interno/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/FUNCIONAMIENTO%20INTERNO.md) | Sí | Sí | Sí | Sí | Sí |
+
+## HTML
+
+| Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
+|---|---|---|---|---|---|---|
+| [01. Introducción al desarrollo web](../../HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html) | [Guía](../../HTML/Documentacion/apuntes/01-introduccion-desarrollo-web.md) | Sí | Sí | Sí | Sí | Sí |
+| [02. Sintaxis y estructura HTML](../../HTML/Fundamentos/02-sintaxis-y-estructura-html/index.html) | [Guía](../../HTML/Documentacion/apuntes/02-sintaxis-y-estructura-html.md) | Sí | Sí | Sí | Sí | Sí |
+| [03. Textos y listas](../../HTML/Fundamentos/03-textos-y-listas/index.html) | [Guía](../../HTML/Documentacion/apuntes/03-textos-y-listas.md) | Sí | Sí | Sí | Sí | Sí |
+| [04. Enlaces y rutas](../../HTML/Fundamentos/04-enlaces-y-rutas/index.html) | [Guía](../../HTML/Documentacion/apuntes/04-enlaces-y-rutas.md) | Sí | Sí | Sí | Sí | Sí |
+| [05. HTML semántico](../../HTML/Fundamentos/05-html-semantico/index.html) | [Guía](../../HTML/Documentacion/apuntes/05-html-semantico.md) | Sí | Sí | Sí | Sí | Sí |
+| [06. Imágenes y figuras](../../HTML/Intermedio/06-imagenes-y-figuras/index.html) | [Guía](../../HTML/Documentacion/apuntes/06-imagenes-y-figuras.md) | Sí | Sí | Sí | Sí | Sí |
+| [07. Audio, vídeo e integración](../../HTML/Intermedio/07-audio-video-e-integracion/index.html) | [Guía](../../HTML/Documentacion/apuntes/07-audio-video-e-integracion.md) | Sí | Sí | Sí | Sí | Sí |
+| [08. Tablas de datos](../../HTML/Intermedio/08-tablas-de-datos/index.html) | [Guía](../../HTML/Documentacion/apuntes/08-tablas-de-datos.md) | Sí | Sí | Sí | Sí | Sí |
+| [09. Formularios y controles](../../HTML/Intermedio/09-formularios-y-controles/index.html) | [Guía](../../HTML/Documentacion/apuntes/09-formularios-y-controles.md) | Sí | Sí | Sí | Sí | Sí |
+| [10. Envío y validación nativa](../../HTML/Intermedio/10-envio-y-validacion-nativa/index.html) | [Guía](../../HTML/Documentacion/apuntes/10-envio-y-validacion-nativa.md) | Sí | Sí | Sí | Sí | Sí |
+| [11. Interacción nativa](../../HTML/Avanzado/11-interaccion-nativa/index.html) | [Guía](../../HTML/Documentacion/apuntes/11-interaccion-nativa.md) | Sí | Sí | Sí | Sí | Sí |
+| [12. Accesibilidad integral](../../HTML/Avanzado/12-accesibilidad-integral/index.html) | [Guía](../../HTML/Documentacion/apuntes/12-accesibilidad-integral.md) | Sí | Sí | Sí | Sí | Sí |
+| [13. Metadatos y SEO](../../HTML/Avanzado/13-metadatos-y-seo/index.html) | [Guía](../../HTML/Documentacion/apuntes/13-metadatos-y-seo.md) | Sí | Sí | Sí | Sí | Sí |
+| [14. Rendimiento y buenas prácticas](../../HTML/Avanzado/14-rendimiento-y-buenas-practicas/index.html) | [Guía](../../HTML/Documentacion/apuntes/14-rendimiento-y-buenas-practicas.md) | Sí | Sí | Sí | Sí | Sí |
+| [15. Validación y publicación web](../../HTML/Avanzado/15-validacion-y-publicacion-web/index.html) | [Guía](../../HTML/Documentacion/apuntes/15-validacion-y-publicacion-web.md) | Sí | Revisar | Sí | Sí | Sí |
+
+## CSS
+
+| Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
+|---|---|---|---|---|---|---|
+| [01. Introducción a CSS](../../CSS/Fundamentos/01.%20Inicio/index.html) | [Guía](../../CSS/Documentacion/apuntes/01-introduccion-css.md) | Sí | Sí | Sí | Sí | Sí |
+| [02. Selectores y combinadores](../../CSS/Fundamentos/02-selectores-y-combinadores/index.html) | [Guía](../../CSS/Documentacion/apuntes/02-selectores-y-combinadores.md) | Sí | Sí | Sí | Sí | Sí |
+| [03. Cascada, especificidad y herencia](../../CSS/Fundamentos/03-cascada-especificidad-herencia/index.html) | [Guía](../../CSS/Documentacion/apuntes/03-cascada-especificidad-herencia.md) | Sí | Sí | Sí | Sí | Sí |
+| [04. Colores y unidades](../../CSS/Fundamentos/04-colores-y-unidades/index.html) | [Guía](../../CSS/Documentacion/apuntes/04-colores-y-unidades.md) | Sí | Sí | Sí | Sí | Sí |
+| [05. Modelo de caja](../../CSS/Fundamentos/05-modelo-de-caja/index.html) | [Guía](../../CSS/Documentacion/apuntes/05-modelo-de-caja.md) | Sí | Sí | Sí | Sí | Sí |
+| [06. Tipografía](../../CSS/Fundamentos/06-tipografia/index.html) | [Guía](../../CSS/Documentacion/apuntes/06-tipografia.md) | Sí | Sí | Sí | Sí | Sí |
+| [07. Fondos, bordes y sombras](../../CSS/Fundamentos/07-fondos-bordes-y-sombras/index.html) | [Guía](../../CSS/Documentacion/apuntes/07-fondos-bordes-y-sombras.md) | Sí | Sí | Sí | Sí | Sí |
+| [08. Flujo y Display](../../CSS/Intermedio/08-flujo-y-display/index.html) | [Guía](../../CSS/Documentacion/apuntes/08-flujo-y-display.md) | Sí | Sí | Sí | Sí | Sí |
+| [09. Posicionamiento](../../CSS/Intermedio/09-posicionamiento/index.html) | [Guía](../../CSS/Documentacion/apuntes/09-posicionamiento.md) | Sí | Sí | Sí | Sí | Sí |
+| [10. Pseudoclases y pseudoelementos](../../CSS/Intermedio/10-pseudoclases-y-pseudoelementos/index.html) | [Guía](../../CSS/Documentacion/apuntes/10-pseudoclases-y-pseudoelementos.md) | Sí | Sí | Sí | Sí | Sí |
+| [11. Flexbox](../../CSS/Intermedio/11-flexbox/index.html) | [Guía](../../CSS/Documentacion/apuntes/11-flexbox.md) | Sí | Sí | Sí | Sí | Sí |
+| [12. Grid](../../CSS/Intermedio/12-grid/index.html) | [Guía](../../CSS/Documentacion/apuntes/12-grid.md) | Sí | Sí | Sí | Sí | Sí |
+| [13. Estilos de formularios](../../CSS/Intermedio/13-estilos-de-formularios/index.html) | [Guía](../../CSS/Documentacion/apuntes/13-estilos-de-formularios.md) | Sí | Sí | Sí | Sí | Sí |
+| [14. Responsive Design](../../CSS/Intermedio/14-responsive-design/index.html) | [Guía](../../CSS/Documentacion/apuntes/14-responsive-design.md) | Sí | Sí | Sí | Sí | Sí |
+| [15. Variables y funciones CSS](../../CSS/Avanzado/15-variables-y-funciones-css/index.html) | [Guía](../../CSS/Documentacion/apuntes/15-variables-y-funciones-css.md) | Sí | Sí | Sí | Sí | Sí |
+| [16. Transformaciones](../../CSS/Avanzado/16-transformaciones/index.html) | [Guía](../../CSS/Documentacion/apuntes/16-transformaciones.md) | Sí | Sí | Sí | Sí | Sí |
+| [17. Transiciones y animaciones](../../CSS/Avanzado/17-transiciones-y-animaciones/index.html) | [Guía](../../CSS/Documentacion/apuntes/17-transiciones-y-animaciones.md) | Sí | Sí | Sí | Sí | Sí |
+| [18. Filtros, máscaras y efectos](../../CSS/Avanzado/18-filtros-mascaras-y-efectos/index.html) | [Guía](../../CSS/Documentacion/apuntes/18-filtros-mascaras-y-efectos.md) | Sí | Sí | Sí | Sí | Sí |
+| [19. Container Queries](../../CSS/Avanzado/19-container-queries/index.html) | [Guía](../../CSS/Documentacion/apuntes/19-container-queries.md) | Sí | Sí | Sí | Sí | Sí |
+| [20. CSS moderno](../../CSS/Avanzado/20-css-moderno/index.html) | [Guía](../../CSS/Documentacion/apuntes/20-css-moderno.md) | Sí | Sí | Sí | Sí | Sí |
+| [21. Arquitectura CSS](../../CSS/Avanzado/21-arquitectura-css/index.html) | [Guía](../../CSS/Documentacion/apuntes/21-arquitectura-css.md) | Sí | Sí | Sí | Sí | Sí |
+| [22. Design Systems](../../CSS/Avanzado/22-design-systems/index.html) | [Guía](../../CSS/Documentacion/apuntes/22-design-systems.md) | Sí | Sí | Sí | Sí | Sí |
+| [23. Rendimiento y calidad](../../CSS/Avanzado/23-rendimiento-y-calidad/index.html) | [Guía](../../CSS/Documentacion/apuntes/23-rendimiento-y-calidad.md) | Sí | Sí | Sí | Sí | Sí |
+| [24. Publicación web](../../CSS/Avanzado/24-publicacion-web/index.html) | [Guía](../../CSS/Documentacion/apuntes/24-publicacion-web.md) | Sí | Sí | Sí | Sí | Sí |
+
+## JAVASCRIPT
+
+| Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
+|---|---|---|---|---|---|---|
+| [01. Variables, scope y tipos](../../JAVASCRIPT/Fundamentos/01.%20Variables/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/VARIABLES.md) | Revisar | Sí | Sí | Sí | Sí |
+| [02. Operadores](../../JAVASCRIPT/Fundamentos/02.%20Operadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADORES.md) | Revisar | Sí | Sí | Sí | Sí |
+| [03. Concatenación](../../JAVASCRIPT/Fundamentos/03.%20Concatenacion/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONCATENACION.md) | Revisar | Sí | Sí | Sí | Sí |
+| [04. Consola y depuración](../../JAVASCRIPT/Fundamentos/12.%20Console.log/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONSOLE.LOG.md) | Revisar | Sí | Sí | Sí | Sí |
+| [05. Modo estricto](../../JAVASCRIPT/Fundamentos/01.%20Modo%20Estricto/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/MODO%20ESTRICTO.md) | Sí | Sí | Sí | Sí | Sí |
+| [06. Condicionales](../../JAVASCRIPT/Fundamentos/04.%20Condicionales/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONDICIONALES.md) | Revisar | Sí | Sí | Sí | Sí |
+| [07. Switch](../../JAVASCRIPT/Fundamentos/07.%20Switch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md) | Revisar | Sí | Sí | Sí | Sí |
+| [08. Operador ternario](../../JAVASCRIPT/Fundamentos/02.%20Operador%20Ternario/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADOR%20TERNARIO.md) | Revisar | Sí | Sí | Sí | Sí |
+| [09. Arrays](../../JAVASCRIPT/Fundamentos/05.%20Arrays/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/ARRAYS.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [10. Bucles](../../JAVASCRIPT/Fundamentos/06.%20Bucles/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/BUCLES.md) | Revisar | Sí | Sí | Sí | Sí |
+| [11. For](../../JAVASCRIPT/Fundamentos/07.%20For/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FOR.md) | Sí | Sí | Sí | Sí | Revisar |
+| [12. Funciones](../../JAVASCRIPT/Fundamentos/08.%20Funciones/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES.md) | Revisar | Sí | Sí | Sí | Sí |
+| [13. Funciones flecha](../../JAVASCRIPT/Fundamentos/03.%20Funciones%20Flecha/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES%20FLECHA.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [14. Cadenas y métodos](../../JAVASCRIPT/Fundamentos/10.%20Cadenas%28Metodos%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/METODOS%20DE%20CADENA.md) | Revisar | Sí | Sí | Sí | Sí |
+| [15. Objeto Math](../../JAVASCRIPT/Fundamentos/11.%20Math/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/MATH.md) | Revisar | Sí | Sí | Sí | Sí |
+| [16. Programación orientada a objetos](../../JAVASCRIPT/Fundamentos/09.%20POO/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/POO.md) | Revisar | Sí | Sí | Sí | Sí |
+| [17. Herramientas DevTools](../../JAVASCRIPT/Fundamentos/20.%20Pesta%C3%B1as%20DevTools/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTA%C3%91A%20CONSOLA.md) | Revisar | Sí | Sí | Sí | Sí |
+| [18. DOM](../../JAVASCRIPT/Fundamentos/13.%20Dom/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/DOM.md) | Revisar | Sí | Sí | Sí | Sí |
+| [19. Eventos](../../JAVASCRIPT/Intermedio/06.%20Eventos/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/EVENTOS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [20. Prototipos](../../JAVASCRIPT/Intermedio/04.%20Prototipos/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROTOTIPOS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [21. Objeto Date](../../JAVASCRIPT/Intermedio/06.%20Objeto%20Date/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20DATE.md) | Revisar | Sí | Sí | Sí | Sí |
+| [22. Try/catch y errores](../../JAVASCRIPT/Intermedio/08.%20Try-Catch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TRY-CATCH.md) | Revisar | Sí | Sí | Sí | Sí |
+| [23. Expresiones regulares](../../JAVASCRIPT/Intermedio/14.%20Expresiones%20Regulares/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/EXPRESIONES%20REGULARES.md) | Revisar | Sí | Sí | Sí | Sí |
+| [24. Window](../../JAVASCRIPT/Intermedio/01.%20Window/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/WINDOW.md) | Revisar | Sí | Sí | Sí | Sí |
+| [25. Location](../../JAVASCRIPT/Intermedio/03.%20Location/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/LOCATION.md) | Revisar | Sí | Sí | Sí | Sí |
+| [26. Screen y Scroll](../../JAVASCRIPT/Intermedio/04.%20Screen%20y%20Scroll/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/SCREEN%20Y%20SCROLL.md) | Revisar | Sí | Sí | Sí | Sí |
+| [27. Objeto Screen](../../JAVASCRIPT/Intermedio/07.%20Objeto%20Screen/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20SCREEN.md) | Revisar | Sí | Sí | Sí | Sí |
+| [28. Navigator](../../JAVASCRIPT/Intermedio/08.%20Navigator/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20NAVIGATOR.md) | Revisar | Sí | Sí | Sí | Sí |
+| [29. Objetos Barprop](../../JAVASCRIPT/Intermedio/02.%20Objetos%20Barprop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETOS%20BARPROP.md) | Revisar | Sí | Sí | Sí | Sí |
+| [30. Resize y Move](../../JAVASCRIPT/Intermedio/05.%20Resize%20y%20Move/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/RESIZE%20Y%20MOVE.md) | Revisar | Sí | Sí | Sí | Sí |
+| [31. Temporizadores](../../JAVASCRIPT/Intermedio/09.%20Temporizadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md) | Sí | Sí | Sí | Sí | Revisar |
+| [32. Callbacks](../../JAVASCRIPT/Intermedio/10.%20Callbacks/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CALLBACKS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [33. Promesas](../../JAVASCRIPT/Intermedio/11.%20Promesas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROMESAS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [34. Async y await](../../JAVASCRIPT/Intermedio/12.%20Async%20y%20Await/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/ASYNC%20Y%20AWAIT.md) | Revisar | Sí | Sí | Sí | Sí |
+| [35. Datos estructurados (JSON)](../../JAVASCRIPT/Intermedio/13.%20Datos%20Estructurados%20%28JSON%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/DATOS%20ESTRUCTURADOS%20%28JSON%29.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [36. Peticiones HTTP](../../JAVASCRIPT/Intermedio/15.%20Peticiones%20HTTP/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PETICIONES%20HTTP.md) | Revisar | Sí | Sí | Sí | Sí |
+| [37. Fetch](../../JAVASCRIPT/Intermedio/17.%20Fetch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/FETCH.md) | Revisar | Sí | Sí | Sí | Sí |
+| [38. Ajax (XMLHttpRequest)](../../JAVASCRIPT/Intermedio/16.%20Ajax/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AJAX.md) | Revisar | Sí | Sí | Sí | Sí |
+| [39. Librería Axios](../../JAVASCRIPT/Intermedio/18.%20Libreria%20Axios/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AXIOS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [40. Código obsoleto](../../JAVASCRIPT/Intermedio/19.%20Codigo%20Obsoleto/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CODIGO%20OBSOLETO.md) | Revisar | Sí | Sí | Sí | Sí |
+| [41. Memoización](../../JAVASCRIPT/Avanzado/05.%20Memoization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MEMOIZATION.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [42. matchMedia](../../JAVASCRIPT/Avanzado/09.%20Matchmedia/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MATCHMEDIA.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [43. Visibility Change](../../JAVASCRIPT/Avanzado/10.%20Visibility%20Change/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/VISIBILITY%20CHANGE.md) | Revisar | Sí | Sí | Sí | Sí |
+| [44. Historial](../../JAVASCRIPT/Avanzado/11.%20Historial/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md) | Revisar | Sí | Sí | Sí | Sí |
+| [45. Geolocalización](../../JAVASCRIPT/Avanzado/12.%20Geolocalization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACI%C3%93N.md) | Revisar | Sí | Sí | Sí | Sí |
+| [46. Drag & Drop](../../JAVASCRIPT/Avanzado/13.%20Drag%20%26%20Drop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/DRAG%20%26%20DROP.md) | Revisar | Sí | Sí | Sí | Sí |
+| [47. File Reader](../../JAVASCRIPT/Avanzado/14.%20File%20Reader/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/FILE%20READER.md) | Revisar | Sí | Sí | Sí | Sí |
+| [48. Canvas](../../JAVASCRIPT/Avanzado/15.%20Canvas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/CANVAS.md) | Sí | Sí | Sí | Sí | Sí |
+| [49. Local Storage](../../JAVASCRIPT/Avanzado/16.%20Local%20Storage/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/LOCALSTORAGE.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [50. Cookies](../../JAVASCRIPT/Avanzado/17.%20Cookies/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/COOKIES.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [51. IndexedDB](../../JAVASCRIPT/Avanzado/18.%20IndexedDB/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/INDEXEDDB.md) | Revisar | Sí | Sí | Sí | Sí |
+| [52. Intersection Observer](../../JAVASCRIPT/Avanzado/19.%20Intersection%20Observer/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/INTERSECTION%20OBSERVER.md) | Revisar | Sí | Sí | Sí | Sí |
+| [53. APIs](../../JAVASCRIPT/Avanzado/20.%20Apis/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/APIs.md) | Revisar | Sí | Sí | Sí | Sí |
+| [54. Notifications](../../JAVASCRIPT/Avanzado/22.%20Notifications/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/NOTIFICATIONS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [55. Web Workers](../../JAVASCRIPT/Avanzado/23.%20Web%20Workers/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/WEB%20WORKERS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [56. Cache](../../JAVASCRIPT/Avanzado/21.%20Cache/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/CACHE.md) | Revisar | Sí | Sí | Sí | Sí |
+| [57. Service Workers](../../JAVASCRIPT/Avanzado/24.%20Service%20Workers/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/SERVICE%20WORKERS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [58. Actualización inmutable de objetos](../../JAVASCRIPT/Avanzado/58.%20Copias%20y%20referencias/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OBJETOS%20Y%20DESESTRUCTURACION.md) | Sí | Sí | Sí | Sí | Revisar |
+| [59. Módulos ES y cierres léxicos](../../JAVASCRIPT/Avanzado/59.%20Modulos%20y%20cierres/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS%20ES%20Y%20ESTADO.md) | Sí | Sí | Sí | Sí | Revisar |
+| [60. Pruebas de comportamiento y dependencias](../../JAVASCRIPT/Avanzado/60.%20Pruebas%20de%20comportamiento/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING%20Y%20ARQUITECTURA.md) | Sí | Sí | Sí | Sí | Revisar |
+
+## NODE
+
+| Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
+|---|---|---|---|---|---|---|
+| [01. Introducción](../../NODE/Fundamentos/01.%20Introduccion/index.html) | [Guía](../../NODE/Documentacion/apuntes/INTRODUCCION.md) | Sí | Sí | Sí | Sí | Sí |
+| [02. Fundamentos](../../NODE/Fundamentos/02.%20Fundamentos/index.html) | [Guía](../../NODE/Documentacion/apuntes/FUNDAMENTOS.md) | Sí | Sí | Sí | Sí | Sí |
+| [03. Instalación](../../NODE/Fundamentos/03.%20Instalacion/index.html) | [Guía](../../NODE/Documentacion/apuntes/INSTALACION.md) | Sí | Sí | Sí | Sí | Sí |
+| [04. REPL](../../NODE/Fundamentos/04.%20REPL/index.html) | [Guía](../../NODE/Documentacion/apuntes/REPL.md) | Sí | Sí | Sí | Sí | Revisar |
+| [05. JavaScript moderno](../../NODE/Fundamentos/05.%20JavaScriptModerno/index.html) | [Guía](../../NODE/Documentacion/apuntes/JAVASCRIPT%20MODERNO.md) | Sí | Sí | Sí | Sí | Revisar |
+| [06. Módulos](../../NODE/Fundamentos/06.%20Modulos/index.html) | [Guía](../../NODE/Documentacion/apuntes/MODULOS.md) | Sí | Sí | Sí | Sí | Revisar |
+| [07. npm](../../NODE/Fundamentos/07.%20NPM/index.html) | [Guía](../../NODE/Documentacion/apuntes/NPM.md) | Sí | Sí | Sí | Sí | Revisar |
+| [08. JSON](../../NODE/Fundamentos/08.%20JSON/index.html) | [Guía](../../NODE/Documentacion/apuntes/JSON.md) | Sí | Sí | Sí | Sí | Revisar |
+| [09. Asincronía](../../NODE/Intermedio/09.%20Asincronia/index.html) | [Guía](../../NODE/Documentacion/apuntes/ARQUITECTURA%20INTERNA%20ASINCRONIA.md) | Sí | Sí | Sí | Sí | Sí |
+| [10. Archivos nativos](../../NODE/Intermedio/10.%20ArchivosNativos/index.html) | [Guía](../../NODE/Documentacion/apuntes/ARCHIVOS%20NATIVOS.md) | Sí | Sí | Sí | Sí | Revisar |
+| [11. Process](../../NODE/Intermedio/11.%20Process/index.html) | [Guía](../../NODE/Documentacion/apuntes/PROCESS.md) | Sí | Sí | Sí | Sí | Revisar |
+| [12. Eventos y Streams](../../NODE/Intermedio/12.%20EventosStreams/index.html) | [Guía](../../NODE/Documentacion/apuntes/EVENTOS%20Y%20STREAMS.md) | Sí | Sí | Sí | Sí | Revisar |
+| [13. Criptografía y seguridad](../../NODE/Intermedio/13.%20CryptoSeguridad/index.html) | [Guía](../../NODE/Documentacion/apuntes/CRYPTO%20Y%20SEGURIDAD.md) | Sí | Sí | Sí | Sí | Revisar |
+| [14. HTTP y APIs](../../NODE/Intermedio/14.%20HttpApi/index.html) | [Guía](../../NODE/Documentacion/apuntes/HTTP%20Y%20APIS.md) | Sí | Sí | Sí | Sí | Sí |
+| [15. Testing](../../NODE/Avanzado/15.%20Testing/index.html) | [Guía](../../NODE/Documentacion/apuntes/TESTING.md) | Sí | Sí | Sí | Sí | Revisar |
+| [16. Autenticación y JWT](../../NODE/Avanzado/16.%20AutenticacionJWT/index.html) | [Guía](../../NODE/Documentacion/apuntes/AUTENTICACION%20Y%20JWT.md) | Sí | Sí | Sí | Sí | Revisar |
+| [17. Despliegue y producción](../../NODE/Avanzado/17.%20DespliegueProduccion/index.html) | [Guía](../../NODE/Documentacion/apuntes/DESPLIEGUE%20Y%20PRODUCCION.md) | Sí | Sí | Sí | Sí | Revisar |
+
+## Contraste con el catálogo de JavaScript
+
+La ausencia de un encabezado en la guía no implica falta de ruta. El catálogo conserva los identificadores de los apuntes originales para evitar romper enlaces. La primera guía abre el curso. Las otras 59 tienen dependencias registradas. Los módulos de aplicación 58 a 60 reutilizan tres apuntes de niveles previos. Sus prácticas añaden actualización inmutable, aislamiento de estado y pruebas de límites.
+
+| Presentación | Apuntes previos según el catálogo |
+|---|---|
+| 01. Variables, scope y tipos | Inicio del curso |
+| 02. Operadores | 01. Variables, scope y tipos |
+| 03. Concatenación | 01. Variables, scope y tipos, 02. Operadores |
+| 04. Consola y depuración | 01. Variables, scope y tipos |
+| 05. Modo estricto | 01. Variables, scope y tipos, 04. Consola y depuración |
+| 06. Condicionales | 02. Operadores |
+| 07. Switch | 06. Condicionales |
+| 08. Operador ternario | 06. Condicionales |
+| 09. Arrays | 01. Variables, scope y tipos |
+| 10. Bucles | 06. Condicionales, 09. Arrays |
+| 11. For | 10. Bucles |
+| 12. Funciones | 01. Variables, scope y tipos, 06. Condicionales |
+| 13. Funciones flecha | 12. Funciones |
+| 14. Cadenas y métodos | 03. Concatenación |
+| 15. Objeto Math | 02. Operadores, 12. Funciones |
+| 16. Programación orientada a objetos | 09. Arrays, 12. Funciones |
+| 17. Herramientas DevTools | 04. Consola y depuración |
+| 18. DOM | 03. Concatenación, 12. Funciones, 16. Programación orientada a objetos |
+| 19. Eventos | 18. DOM |
+| 20. Prototipos | 16. Programación orientada a objetos |
+| 21. Objeto Date | 12. Funciones, 16. Programación orientada a objetos |
+| 22. Try/catch y errores | 06. Condicionales, 12. Funciones |
+| 23. Expresiones regulares | 14. Cadenas y métodos |
+| 24. Window | 18. DOM |
+| 25. Location | 24. Window |
+| 26. Screen y Scroll | 24. Window, 18. DOM |
+| 27. Objeto Screen | 26. Screen y Scroll |
+| 28. Navigator | 24. Window |
+| 29. Objetos Barprop | 24. Window |
+| 30. Resize y Move | 24. Window, 27. Objeto Screen |
+| 31. Temporizadores | 12. Funciones, 24. Window |
+| 32. Callbacks | 12. Funciones, 19. Eventos |
+| 33. Promesas | 32. Callbacks, 22. Try/catch y errores |
+| 34. Async y await | 33. Promesas |
+| 35. Datos estructurados (JSON) | 09. Arrays, 16. Programación orientada a objetos |
+| 36. Peticiones HTTP | 25. Location, 35. Datos estructurados (JSON) |
+| 37. Fetch | 33. Promesas, 34. Async y await, 36. Peticiones HTTP |
+| 38. Ajax (XMLHttpRequest) | 36. Peticiones HTTP, 19. Eventos |
+| 39. Librería Axios | 37. Fetch |
+| 40. Código obsoleto | 37. Fetch, 38. Ajax (XMLHttpRequest) |
+| 41. Memoización | 12. Funciones, 16. Programación orientada a objetos |
+| 42. matchMedia | 19. Eventos, 24. Window |
+| 43. Visibility Change | 19. Eventos, 24. Window |
+| 44. Historial | 25. Location, 19. Eventos |
+| 45. Geolocalización | 28. Navigator, 22. Try/catch y errores |
+| 46. Drag & Drop | 19. Eventos, 18. DOM |
+| 47. File Reader | 46. Drag & Drop, 22. Try/catch y errores |
+| 48. Canvas | 18. DOM, 19. Eventos |
+| 49. Local Storage | 35. Datos estructurados (JSON), 22. Try/catch y errores |
+| 50. Cookies | 36. Peticiones HTTP |
+| 51. IndexedDB | 34. Async y await, 35. Datos estructurados (JSON), 49. Local Storage |
+| 52. Intersection Observer | 18. DOM, 19. Eventos, 26. Screen y Scroll |
+| 53. APIs | 37. Fetch, 28. Navigator |
+| 54. Notifications | 53. APIs, 22. Try/catch y errores |
+| 55. Web Workers | 34. Async y await, 22. Try/catch y errores |
+| 56. Cache | 37. Fetch, 35. Datos estructurados (JSON) |
+| 57. Service Workers | 55. Web Workers, 56. Cache |
+| 58. Actualización inmutable de objetos | 16. Programación orientada a objetos |
+| 59. Módulos ES y cierres léxicos | 40. Código obsoleto |
+| 60. Pruebas de comportamiento y dependencias | 40. Código obsoleto |

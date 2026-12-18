@@ -361,3 +361,22 @@ http.createServer((req, res) => {
 | `http.createServer()` | Crear servidor HTTP | `http.createServer((req, res) => {})` |
 | `new URL(req.url, base)` | Extraer `pathname` y query params | `url.searchParams.get('categoria')` |
 | `JSON.stringify()` | Serializar objeto JS a JSON | `JSON.stringify({ ok: true })` |
+
+## Práctica de transferencia · Separar texto y números
+
+**Requisitos previos.** Variables y operadores de JavaScript.
+
+¿Cuándo se concatena en vez de sumar? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const entrada = "12";
+console.log(entrada + 3, Number(entrada) + 3);
+```
+
+**Resultado esperado**
+
+```text
+123 15
+```
+
+**Diagnóstico y variación.** El operador + concatena si uno de los operandos es texto. Prueba con una cadena vacía. Number la convierte a cero, por lo que debes validar el texto antes de convertirlo.

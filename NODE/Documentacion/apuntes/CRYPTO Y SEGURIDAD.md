@@ -196,3 +196,23 @@ console.log('Válida:', timingSafeEqual(hash, intento));
 - [ ] Uso `randomBytes()` en lugar de `Math.random()` para tokens y sales.
 - [ ] Nunca guardo contraseñas con `SHA-256` simple, sino con `scrypt` + sal única.
 - [ ] Comparo secretos y firmas usando `timingSafeEqual()`.
+
+## Práctica de transferencia · Comparar huellas de archivos
+
+**Requisitos previos.** Buffers y módulos nativos.
+
+¿Produce la misma huella un salto de línea adicional? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+import { createHash } from "node:crypto";
+const huella = texto => createHash("sha256").update(texto).digest("hex");
+console.log(huella("dato") === huella("dato\n"), huella("dato").length);
+```
+
+**Resultado esperado**
+
+```text
+false 64
+```
+
+**Diagnóstico y variación.** El salto modifica los bytes. Prueba con dos cadenas idénticas. Esta comparación ilustra integridad frente a una referencia conocida y no acredita quién creó un archivo.

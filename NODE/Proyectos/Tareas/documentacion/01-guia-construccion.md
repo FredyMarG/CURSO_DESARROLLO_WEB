@@ -33,3 +33,21 @@ Proyecto integrador de HTTP y persistencia.
 ## 5. Criterios de verificación (`rubrica.json`)
 - Contrasta tu implementación con los cuatro criterios ponderados definidos en `../rubrica.json`.
 - Confirma `0` errores en consola y `0` peticiones fallidas de recursos locales.
+
+## Reto de integración · Identificar una tarea sin modificar otra
+
+Después de estudiar promesas, archivos, HTTP y pruebas, compara el comportamiento de la terminal y de la API. Trabaja con el almacén temporal de las pruebas. Conserva intactos tus datos personales.
+
+1. Predice qué registro seleccionaría una búsqueda con `findIndex` si recibe `abc` y los identificadores son `abc1` y `abc2`. Invierte el orden del arreglo. Si cambia la respuesta, el orden del archivo está decidiendo por el usuario.
+2. Ejecuta `npm test` en la carpeta del proyecto. Busca el caso de prefijo ambiguo. Comprueba que ambas operaciones rechazan la solicitud antes de guardar y que las dos tareas conservan sus valores.
+3. Completa la segunda mediante su ID exacto. Elimínala y prueba de nuevo el prefijo. Ahora hay una sola coincidencia. Explica por qué una operación fallida no debe bloquear las siguientes escrituras.
+
+| Solicitud | Resultado esperado | Evidencia |
+|---|---|---|
+| Prefijo compartido | 400 | El cliente debe precisar el ID y la lista no cambia |
+| ID ausente | 404 | Repetir el borrado no elimina otro registro |
+| Prefijo único | 200 | El ID devuelto corresponde a la tarea elegida |
+
+**Solución razonada.** Busca primero un ID exacto. Si no existe, cuenta los candidatos antes de escribir. Cero implica ausencia, uno permite continuar y varios requieren aclaración. La búsqueda cuesta tiempo lineal. Para una API con muchos clientes conviene exigir el ID completo, ya que un prefijo único hoy puede ser ambiguo mañana. La cola del ejemplo ordena operaciones dentro de un proceso y no coordina varios servidores.
+
+**Entrega.** Presenta una prueba que invierta el orden de los registros y verifique el contenido completo antes y después del rechazo. Añade una prueba de recuperación tras el error. Justifica por qué comprobar solo el código HTTP dejaría pasar una escritura accidental.

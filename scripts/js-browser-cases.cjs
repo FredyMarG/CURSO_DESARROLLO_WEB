@@ -6,7 +6,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   const registry = browser().ACADEMY_PORTAL_REGISTRY;
   const modules = registry.resources.filter(item => item.courseId === 'js' && item.kind === 'module')
     .sort((a, b) => a.studyOrder - b.studyOrder);
-  check('JavaScript: 57 módulos registrados', modules.length === 57);
+  check('JavaScript: 60 módulos registrados', modules.length === 60);
   const failures = [];
   for (const module of modules) {
     try {
@@ -448,7 +448,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   const evalConfigs = [
     { level: 'fundamentos', route: 'Evaluaciones/fundamentos.html', count: 23 },
     { level: 'intermedio', route: 'Evaluaciones/intermedio.html', count: 27 },
-    { level: 'avanzado', route: 'Evaluaciones/avanzado.html', count: 20 }
+    { level: 'avanzado', route: 'Evaluaciones/avanzado.html', count: 23 }
   ];
   for (const ev of evalConfigs) {
     await go('JAVASCRIPT/' + ev.route);

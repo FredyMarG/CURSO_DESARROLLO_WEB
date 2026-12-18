@@ -650,3 +650,21 @@ Un cálculo síncrono muy costoso ocupa el hilo JavaScript principal e impide qu
 ---
 
 **Siguiente módulo recomendado:** módulos de Node.js, `import`/`export`, módulos nativos y organización del backend.
+
+## Práctica de transferencia · Distinguir entorno y lenguaje
+
+**Requisitos previos.** JavaScript básico. Si aún no instalaste Node, predice el resultado y vuelve después del módulo 3.
+
+¿Qué objeto pertenece a una página web? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+console.log(typeof process, typeof document);
+```
+
+**Resultado esperado**
+
+```text
+object undefined
+```
+
+**Diagnóstico y variación.** En Node sin extensiones existe process. El DOM pertenece al navegador. Cambia document por globalThis y explica por qué ahora aparece object.

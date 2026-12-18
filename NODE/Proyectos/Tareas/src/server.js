@@ -182,6 +182,7 @@ export const server = http.createServer(async (req, res) => {
 
     return enviarJson(req, res, 404, { error: 'Ruta no encontrada' });
   } catch (error) {
+    if (error.code === 'task_not_found') return enviarJson(req, res, 404, { error: error.message });
     const status = error.code === 'payload_too_large'
       ? 413
       : (error.code === 'validation' || error.code === 'invalid_json' || error instanceof URIError ? 400 : 500);

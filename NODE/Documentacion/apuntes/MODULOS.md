@@ -889,3 +889,21 @@ console.log(esPositivo(-3)); // false
 - [ ] Ejecuto las pruebas y apruebo la evaluación.
 
 **Próximo paso sugerido:** profundizar en npm, manejo de errores, eventos, streams y pruebas automatizadas para convertir el gestor en una API HTTP.
+
+## Práctica de transferencia · Reconocer el sistema de módulos
+
+**Requisitos previos.** Archivos .mjs y .cjs.
+
+¿Está disponible require dentro de un módulo ES? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+console.log(typeof require, typeof module);
+```
+
+**Resultado esperado**
+
+```text
+undefined undefined
+```
+
+**Diagnóstico y variación.** Guarda el mismo código como prueba.cjs. En CommonJS verás function object. Una extensión explícita evita depender del package.json de una carpeta superior.

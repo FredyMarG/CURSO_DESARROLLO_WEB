@@ -305,3 +305,23 @@ function parseNdjson(texto) {
 | Leer JSON síncrono/asíncrono | `JSON.parse(await fs.readFile('data.json', 'utf8'))` |
 | Importar JSON en ESM | `import pkg from './package.json' with { type: 'json' };` |
 | Clonar objeto seguro (Node 17+) | `structuredClone(obj)` (mejor que `JSON.parse(JSON.stringify(...))`) |
+
+## Práctica de transferencia · Distinguir valores ausentes
+
+**Requisitos previos.** Objetos y arreglos.
+
+¿Cómo se representa undefined en un objeto y en una lista? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+console.log(JSON.stringify({ a: undefined, b: null }));
+console.log(JSON.stringify([undefined, null]));
+```
+
+**Resultado esperado**
+
+```text
+{"b":null}
+[null,null]
+```
+
+**Diagnóstico y variación.** La propiedad a se omite. La lista mantiene su longitud mediante null. Sustituye undefined por 0 y comprueba que el cero sí se conserva.

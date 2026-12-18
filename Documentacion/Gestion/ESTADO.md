@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS60-NODE17-20261217
+
+129 módulos enlazados a guías. JavaScript 60 presentaciones (18/22/20), 70 guías y 73 preguntas (23/27/23). Node 17 prácticas nuevas dentro de las guías y 19 pruebas nativas aprobadas. [Cobertura](COBERTURA_129.md). Sigue pendiente el cierre humano.
+
 ## REVISION-20261217
 
 Base a638ff887158a762eb62b6e3337be1385418dac8 con CI y Pages aprobados. Chromium confirmó el cajón móvil con teclado y ambas preferencias. JS pasó 183 comprobaciones con la regresión de CineSearch. 126 módulos enlazan guías offline. Tres desbordamientos corregidos en la plantilla. Node tiene 18 pruebas nativas aprobadas. Ver [auditoría](AUDITORIAS.md#revision-20261217). Sin cierre V1.0 ni aceptación humana implícita.

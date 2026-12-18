@@ -1,6 +1,6 @@
 # Acta de Validación Manual Humana — Curso JavaScript (Estándar Maestro V1.0)
 
-**Curso:** JavaScript (`57` módulos, `70` guías, `37` ejercicios, `12` laboratorios, `16` proyectos, `3` evaluaciones con `70` preguntas: `23` Fundamentos, `27` Intermedio y `20` Avanzado)  
+**Curso:** JavaScript (`60` módulos, `70` guías, `37` ejercicios, `12` laboratorios, `16` proyectos, `3` evaluaciones con `73` preguntas: `23` Fundamentos, `27` Intermedio y `23` Avanzado)
 **Sitio desplegado:** <https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/index.html>  
 **Nota:** Ninguna casilla debe marcarse como aprobada sin ejecución física real por el propietario. El recuento se contrastó con el [recorrido de navegador del SHA a6925fa](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/49697939220/job/153087776368); la prueba de evaluaciones aprobó, pero el recorrido general conservó un fallo del cajón móvil. No constituye aceptación humana.
 
@@ -8,7 +8,7 @@
 
 ## 1. Inspección visual, comparación con HTML/CSS y tema amarillo JS
 
-- [ ] **Portada de JavaScript (`JAVASCRIPT/index.html`):** Comprobar tema amarillo JS (`#facc15`), barra superior con enlace a Portal y catálogo, progreso del curso, tarjetas de `57` módulos ordenadas (`18` Fundamentos, `22` Intermedio, `17` Avanzado) y enlaces a centros de práctica.
+- [ ] **Portada de JavaScript (`JAVASCRIPT/index.html`):** Comprobar tema amarillo JS (`#facc15`), barra superior con enlace a Portal y catálogo, progreso del curso, tarjetas de `60` módulos ordenadas (`18` Fundamentos, `22` Intermedio, `20` Avanzado) y enlaces a centros de práctica.
   - Enlace: <https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/index.html>
 - [ ] **Botón superior `Curso` en presentaciones:** Abrir al menos 1 módulo por nivel ([M01 Variables](https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/Fundamentos/01.%20Variables/index.html), [M19 Eventos](https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/Intermedio/06.%20Eventos/index.html), [M57 Service Workers](https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/Avanzado/24.%20Service%20Workers/index.html)) y confirmar que muestran `🏠 Curso` igual que HTML y CSS, sin recortes en móvil.
 - [ ] **Barras inferiores (HUD):** Verificar en presentaciones, documentación, ejercicios, laboratorios, proyectos y evaluaciones que la barra inferior conserva la misma estructura, botones anterior/siguiente e índice que HTML y CSS.

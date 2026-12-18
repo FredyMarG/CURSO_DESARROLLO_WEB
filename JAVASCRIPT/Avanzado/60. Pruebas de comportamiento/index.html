@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>60. Pruebas de comportamiento y dependencias | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="60. Pruebas de comportamiento y dependencias" data-course-path="JAVASCRIPT/Avanzado/60. Pruebas de comportamiento/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/60. Pruebas de comportamiento/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="TESTING Y ARQUITECTURA.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 60</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Pruebas de comportamiento y dependencias</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="Pruebas de comportamiento y dependencias"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 1/8</span><h1 class="slide-title">Pruebas de comportamiento y dependencias</h1></div><div class="glass-card"><p>Comprueba casos normales, límites y fallos sin depender de una API externa.</p><p>Un total de cero puede indicar una promoción válida. Una cantidad negativa es un error. Define qué resultado se espera antes de implementar y repasa funciones, excepciones y módulos.</p></div></section>
+<section class="slide" data-slide="2" data-title="Cómo funciona"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 2/8</span><h2 class="slide-title">Cómo funciona</h2></div><div class="glass-card"><p>Inyecta la función que proporciona el precio. En la prueba devuelve un valor conocido. Prepara entradas, ejecuta el cálculo y compara la salida con una expectativa independiente. Una prueba que nunca puede fallar no detecta regresiones.</p></div></section>
+<section class="slide" data-slide="3" data-title="Predice la salida"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 3/8</span><h2 class="slide-title">Predice la salida</h2></div><div class="glass-card"><pre class="code-block"><code>// Mantén la consulta de precios fuera del cálculo.
+function total(n, precio) {
+  if (!Number.isSafeInteger(n) || n &lt; 0) throw new RangeError(&quot;Cantidad&quot;);
+  return n * precio();
+}
+// El doble devuelve un precio fijo en pesos.
+const fijo = () =&gt; 500;
+// Verifica que el error sea del tipo esperado.
+let rechazo = false;
+try { total(-1, fijo); } catch (error) { rechazo = error instanceof RangeError; }
+// Cada comparación representa un contrato distinto.
+const salida = [total(2, fijo) === 1000, total(0, fijo) === 0, rechazo];</code></pre></div></section>
+<section class="slide" data-slide="4" data-title="Comprueba tu razonamiento"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 4/8</span><h2 class="slide-title">Comprueba tu razonamiento</h2></div><div class="glass-card"><p>Salida esperada</p><pre><code>true | true | true</code></pre><p>Cambia n &lt; 0 por n &lt;= 0. La ejecución se interrumpe al calcular cero. Restaura la condición y cambia la multiplicación por suma. Explica qué comprobaciones detectan el defecto.</p></div></section>
+<section class="slide" data-slide="5" data-title="Laboratorio editable" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 5/8</span><h2 class="slide-title">Laboratorio editable</h2></div><div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;output id=&quot;resultado&quot;&gt;&lt;/output&gt;
+&lt;script type=&quot;module&quot;&gt;
+// Mantén la consulta de precios fuera del cálculo.
+function total(n, precio) {
+  if (!Number.isSafeInteger(n) || n &lt; 0) throw new RangeError(&quot;Cantidad&quot;);
+  return n * precio();
+}
+// El doble devuelve un precio fijo en pesos.
+const fijo = () =&gt; 500;
+// Verifica que el error sea del tipo esperado.
+let rechazo = false;
+try { total(-1, fijo); } catch (error) { rechazo = error instanceof RangeError; }
+// Cada comparación representa un contrato distinto.
+const salida = [total(2, fijo) === 1000, total(0, fijo) === 0, rechazo];
+// Muestra los valores en el orden del experimento.
+document.getElementById(&quot;resultado&quot;).textContent = salida.join(&quot; | &quot;);
+&lt;/script&gt;">Ejemplo inicial</button></div><div class="lab-split"><textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;output id=&quot;resultado&quot;&gt;&lt;/output&gt;
+&lt;script type=&quot;module&quot;&gt;
+// Mantén la consulta de precios fuera del cálculo.
+function total(n, precio) {
+  if (!Number.isSafeInteger(n) || n &lt; 0) throw new RangeError(&quot;Cantidad&quot;);
+  return n * precio();
+}
+// El doble devuelve un precio fijo en pesos.
+const fijo = () =&gt; 500;
+// Verifica que el error sea del tipo esperado.
+let rechazo = false;
+try { total(-1, fijo); } catch (error) { rechazo = error instanceof RangeError; }
+// Cada comparación representa un contrato distinto.
+const salida = [total(2, fijo) === 1000, total(0, fijo) === 0, rechazo];
+// Muestra los valores en el orden del experimento.
+document.getElementById(&quot;resultado&quot;).textContent = salida.join(&quot; | &quot;);
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Resultado del experimento" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div></section>
+<section class="slide" data-slide="6" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 6/8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score">0 / 1</span><button class="quiz-reset-btn">Reiniciar</button></div><div class="quiz-question" data-answer="c" data-ok="Solo el cero cambia de clasificación entre ambas condiciones." data-err="Solo el cero cambia de clasificación entre ambas condiciones."><div class="quiz-q-title">¿Qué caso separa n &lt; 0 de n &lt;= 0?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Dos unidades</button><button type="button" class="quiz-option" data-opt="b">Una unidad negativa</button><button type="button" class="quiz-option" data-opt="c">Cero unidades</button></div><div class="quiz-feedback" aria-live="polite"></div></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Reto de aplicación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 7/8</span><h2 class="slide-title">Reto de aplicación</h2></div><div class="glass-card"><p>Prueba una cantidad fraccionaria y un proveedor que lance Error. Verifica que el segundo fallo se propaga sin confundirse con RangeError. Explica qué falta comprobar con el proveedor real.</p><p>Entrega el código, la salida prevista y la observada. Identifica la línea que explica cualquier diferencia.</p></div></section>
+<section class="slide" data-slide="8" data-title="Continúa tu recorrido"><div class="slide-header"><span class="slide-kicker">AVANZADO · 60 · 8/8</span><h2 class="slide-title">Continúa tu recorrido</h2></div><div class="glass-card"><a class="nav-btn" href="../59.%20Modulos%20y%20cierres/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=TESTING%20Y%20ARQUITECTURA.md">Guía y ejercicios</a> <a class="nav-btn" href="../../Ejercicios/index.html">Continuar a ejercicios</a></div></section>
+</main><div data-academy-slide-controls="dots"></div></body></html>

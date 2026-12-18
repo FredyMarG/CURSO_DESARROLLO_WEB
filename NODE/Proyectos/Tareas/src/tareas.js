@@ -28,9 +28,20 @@ function exigirTexto(valor, mensajeError) { // Define función reutilizable
 async function buscarTareaPorId(id) { // Define función asíncrona
   const buscado = exigirTexto(id, 'Debes indicar el ID de la tarea'); // Declara e inicializa variable local
   const tareas = await leerTareas(); // Declara e inicializa variable local
-  const indice = tareas.findIndex((t) => t.id === buscado || t.id.startsWith(buscado)); // Declara e inicializa variable local
-  if (indice === -1) { // Evalúa condición lógica
-    throw new Error(`No existe ninguna tarea con id "${buscado}"`);
+  // Una coincidencia exacta tiene prioridad sobre los prefijos.
+  let indice = tareas.findIndex(tarea => tarea.id === buscado);
+  if (indice < 0) {
+    // Nunca decidas qué registro modificar según el orden del archivo.
+    const candidatas = tareas.filter(tarea => tarea.id.startsWith(buscado));
+    if (candidatas.length > 1) {
+      throw errorValidacion('Prefijo ambiguo. Escribe más caracteres del ID.');
+    }
+    if (candidatas.length === 0) {
+      const error = new Error(`No existe ninguna tarea con id "${buscado}"`);
+      error.code = 'task_not_found'; // Permite que HTTP distinga ausencia de fallo interno.
+      throw error;
+    }
+    indice = tareas.indexOf(candidatas[0]); // Recupera la posición para eliminar o actualizar.
   }
   return { tareas, indice, tarea: tareas[indice] }; // Retorna el resultado de la función
 }

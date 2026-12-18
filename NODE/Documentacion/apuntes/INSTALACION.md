@@ -183,3 +183,21 @@ npm run dev
 | `npm init -y` | Crea `package.json` con valores por defecto |
 | `node --watch index.js` | Ejecuta y reinicia al guardar cambios |
 | `hash -r` | Limpia la caché de rutas de comandos de Bash |
+
+## Práctica de transferencia · Identificar el ejecutable activo
+
+**Requisitos previos.** Una terminal con Node instalado.
+
+¿La terminal de VS Code usa la misma instalación que Git Bash? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+console.log(process.execPath.length > 0, process.version.startsWith("v"));
+```
+
+**Resultado esperado**
+
+```text
+true true
+```
+
+**Diagnóstico y variación.** Imprime process.execPath y process.version en ambas terminales. Si difieren, compara node -v y la ruta después de abrir una terminal nueva. El resultado booleano por sí solo no demuestra que las versiones coincidan.

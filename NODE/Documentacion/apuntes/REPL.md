@@ -766,3 +766,23 @@ El REPL **no sustituye** la organización en archivos, las pruebas automatizadas
 - [ ] Resolví los nueve ejercicios y revisé la evaluación.
 
 **Siguiente tema sugerido:** ejecución de scripts, argumentos de línea de comandos y depuración de aplicaciones Node.js.
+
+## Práctica de transferencia · Investigar una expresión
+
+**Requisitos previos.** Inicio y salida del REPL con .exit.
+
+¿Por qué aparece undefined después de imprimir un mensaje? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+const retorno = console.log("listo");
+console.log(typeof retorno);
+```
+
+**Resultado esperado**
+
+```text
+listo
+undefined
+```
+
+**Diagnóstico y variación.** El mensaje es un efecto de la llamada. Su retorno es undefined. Ejecuta cada línea en el REPL y distingue el eco de la expresión de la salida explícita.

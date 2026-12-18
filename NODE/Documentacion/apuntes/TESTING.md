@@ -204,3 +204,25 @@ node --test --experimental-test-coverage
 | `assert.deepStrictEqual(a, b)` | Compara objetos y arrays en profundidad |
 | `assert.rejects(fn, /err/)` | Verifica que una función asíncrona rechace |
 | `t.mock.fn(impl)` | Crea un espía/mock nativo con historial de llamadas |
+
+## Práctica de transferencia · Probar los límites de una regla
+
+**Requisitos previos.** Funciones y errores.
+
+¿Qué caso detecta el cambio de >= a >? Anota tu predicción. En una carpeta de práctica guarda el ejemplo como `prueba.mjs` y ejecuta `node prueba.mjs` sin argumentos.
+
+```js
+import assert from "node:assert/strict";
+const admite = n => Number.isInteger(n) && n >= 0;
+assert.equal(admite(0), true);
+assert.equal(admite(-1), false);
+console.log("dos casos aprobados");
+```
+
+**Resultado esperado**
+
+```text
+dos casos aprobados
+```
+
+**Diagnóstico y variación.** El cero distingue las dos reglas. Introduce el cambio, identifica la aserción fallida y restaura la función. Agrega una tercera aserción para 0.5.
