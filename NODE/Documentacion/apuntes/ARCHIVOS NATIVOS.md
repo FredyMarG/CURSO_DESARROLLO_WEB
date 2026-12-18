@@ -13,7 +13,7 @@
 
 Los **módulos nativos** son bibliotecas incluidas en Node.js que permiten acceder a funciones del entorno sin instalar paquetes adicionales. Se recomienda usar el prefijo `node:` para distinguirlos de paquetes de terceros.
 
-```powershell
+```bash
 node -v
 npm -v
 mkdir modulo-05
@@ -410,7 +410,7 @@ try {
 
 Desde la raíz del proyecto:
 
-```powershell
+```bash
 node app.js crear "Node.js" "Módulos nativos" "Aprendí a usar fs, path y events"
 node app.js crear "JavaScript" "Objetos" "Los objetos tienen propiedades"
 node app.js listar
@@ -419,7 +419,7 @@ node app.js sistema
 
 Copia un `id` real de la tabla y ejecuta:
 
-```powershell
+```bash
 node app.js ver "PEGA_AQUI_UN_ID_REAL"
 node app.js eliminar "PEGA_AQUI_UN_ID_REAL"
 node app.js listar
@@ -686,3 +686,52 @@ ENOENT
 ```
 
 **Diagnóstico y variación.** Ejecuta en una carpeta sin ausente.json. Luego crea el archivo con una llave abierta y analiza su contenido con JSON.parse. La lectura tiene éxito pero el análisis produce SyntaxError.
+
+
+## 16. Rutas de archivos: normalización frente a ruta real
+
+**Prerrequisitos:** rutas relativas, path.resolve, archivos asíncronos y excepciones. **Objetivo:** distinguir un archivo admitido, un archivo inexistente y un intento de abandonar el directorio permitido.
+
+`path.resolve` calcula una ruta absoluta y normaliza sus componentes; no consulta si un enlace simbólico redirige al archivo situado en otra carpeta. Comprobar únicamente que el destino empieza por el nombre de una carpeta puede confundir una carpeta pública con una hermana de prefijo parecido. Incluso con el separador correcto, una comprobación léxica no impide que un enlace apunte fuera.
+
+El ejemplo publicado en la presentación introduce el límite léxico. La ampliación de este laboratorio utiliza `path.relative` para comparar componentes, `realpath` para resolver destinos existentes y `stat` para distinguir un archivo regular de un directorio. Valida tanto la ruta normalizada como la ruta real. Utiliza nombres ficticios y carpetas administradas en las pruebas.
+
+```text
+Nombre solicitado → validar formato → resolver ruta → validar componentes
+                                               ↓
+                                   realpath → validar ruta real
+                                               ↓
+                                      archivo regular → lectura
+```
+
+No conviertas todas las excepciones en un resultado vacío. Una ruta rechazada, una ruta ausente y un archivo ilegible son situaciones distintas. Este ejemplo es **didáctico y de lectura en un directorio administrado**: si otra persona puede cambiar enlaces o directorios entre la comprobación y la lectura, existe una carrera (TOCTOU). No se presenta como una frontera de seguridad completa de un servidor público. En producción aísla el almacenamiento, restringe permisos, utiliza identificadores generados por el servidor, limita tamaño y aplica controles específicos del entorno.
+
+### Laboratorio real
+
+Revisa la ampliación del [laboratorio Lectura y validación JSON](../../Laboratorios/Intermedio/02-lectura-validacion-json/index.html). Desde la raíz, en Git Bash:
+
+```bash
+cd NODE/Laboratorios/Intermedio/02-lectura-validacion-json
+node --test lectura-confinada.test.cjs
+```
+
+La suite crea una carpeta pública y una hermana con prefijo parecido, ambas en un directorio temporal. Comprueba un archivo anidado, el rechazo de una ruta exterior, una ruta permitida pero ausente, un enlace hacia el exterior y un enlace hacia otro archivo permitido. En Windows usa una junction de directorio; en Linux y macOS, un enlace simbólico de directorio. No consulta información personal.
+
+## 17. Persistencia local: lectura, modificación y escritura sin perder actualizaciones
+
+Un repositorio JSON necesita preservar el estado entre ejecuciones. Guardar varios registros a la vez no consiste en iniciar un `writeFile` para cada uno. Por ejemplo, dos operaciones leen el mismo arreglo vacío. Las dos agregan un pedido y escriben; la última versión puede ocultar la primera. No basta con esperar únicamente a su propia escritura: hay que serializar la operación completa o usar una base de datos que aplique las garantías necesarias.
+
+| Método | Ventaja | Límite |
+|---|---|---|
+| writeFile directo | Sencillo para un programa sin acceso concurrente | Puede truncar el destino mientras se escribe |
+| Cola de lectura-modificación-escritura | Evita actualizaciones perdidas dentro de una instancia | No coordina otros procesos |
+| Archivo temporal y rename | Permite un reemplazo completo en sistemas locales que lo soportan | No implica durabilidad ante apagones ni transacciones |
+| Base de datos | Índices, unicidad y operaciones concurrentes según su motor | Requiere un servicio o motor y configuración |
+
+En el proyecto de pedidos se implementa un adaptador intercambiable: valida el formato persistido, adquiere su turno en una cola, lee el archivo, comprueba la identidad del pedido, escribe un temporal exclusivo en la misma carpeta, cierra el descriptor y reemplaza el fichero. Si el documento original tiene JSON inválido, se rechaza sin reemplazarlo. Si falta, se comienza con una lista vacía. **No utilices dos instancias o procesos concurrentes que escriban el mismo archivo:** una cola en memoria no los coordina. La durabilidad real exige otras garantías (por ejemplo, sincronización de datos y metadatos y una estrategia de recuperación); para múltiples escritores utiliza una base de datos.
+
+Consulta la extensión del [proyecto Pedidos](../../Proyectos/Tareas/pedidos/index.html). Su dominio conserva las reglas sin importar fs ni los clientes HTTP; el adaptador de archivo se selecciona en el arranque. Esta conexión refuerza los módulos de Promesas, FileSystem, Process y Testing; el uso de arquitectura se completa tras estudiar HTTP y pruebas.
+
+**Transferencia:** explica por qué bloquear solo la escritura no evita que dos operaciones lean el mismo estado, predice qué sucede con dos IDs iguales y comprueba que un fallo anterior no bloquea el turno siguiente. Contrasta con el repositorio en memoria y con una futura base de datos.
+
+**Referencias:** [Sistema de archivos](https://nodejs.org/docs/latest-v22.x/api/fs.html), [Rutas](https://nodejs.org/docs/latest-v22.x/api/path.html).

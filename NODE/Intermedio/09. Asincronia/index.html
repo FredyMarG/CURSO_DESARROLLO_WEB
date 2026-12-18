@@ -37,7 +37,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
+            <div class="progress-label" id="slideIndicator">1 / 16</div>
         </div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
@@ -96,6 +96,7 @@ setTimeout(() => console.log('D: temporizador'), 0);
 Promise.resolve().then(() => console.log('C: promesa'));
 console.log('B: fin síncrono');
 // Salida: A: inicio -> B: fin síncrono -> C: promesa -> D: temporizador</code></pre>
+                <p>Ese orden corresponde a este programa; no lo generalices a las fases del Event Loop, setImmediate, process.nextTick ni a cualquier contexto de módulos.</p>
                 <div class="tip-box warn academy-mt-12">
                     <strong>⚠️ Bloqueo del hilo:</strong> Un bucle pesado como <code>while (Date.now() - inicio &lt; 300) {}</code> congela todo el Event Loop e impide atender otras peticiones.
                 </div>
@@ -434,6 +435,39 @@ console.log('2: Síncrono fin');
                     <!-- title describe el iframe para accesibilidad -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
+            </div>
+        </section>
+
+        <!-- Ampliación: control de carga y diagnóstico sin depender de una red. -->
+        <section class="slide" data-slide="15" data-title="Concurrencia limitada">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 15 · CARGA CONTROLADA</span>
+                <h2 class="slide-title">No iniciar todo al mismo tiempo</h2>
+            </div>
+            <div class="glass-card">
+                <p><code>Promise.all(ids.map(descargar))</code> invoca todas las descargas mediante map. El combinador espera resultados, no controla cuántas operaciones se inician.</p>
+                <p>Con dos trabajadores, cada uno toma la siguiente función cuando acaba la anterior. Si B termina antes que A, puede iniciar C. Reserva el índice antes del await y escribe el resultado en esa posición.</p>
+                <pre class="code-block"><code>Entrada:         A     B     C     D
+Trabajador 1:    A ──────────────────►
+Trabajador 2:    B ──► C ──► D ──►
+Resultado:      [A, B, C, D]</code></pre>
+                <p>El límite afecta a operaciones pendientes; no crea hilos ni es un límite de peticiones por segundo. Las excepciones individuales se registran como errores y no borran los éxitos.</p>
+                <a class="academy-pill-btn" href="../../Ejercicios/Intermedio/02-resultados-asincronos/index.html">Resolver el ejercicio de concurrencia</a>
+            </div>
+        </section>
+        <section class="slide" data-slide="16" data-title="Cancelación y diagnóstico">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 16 · CONTRATOS ASÍNCRONOS</span>
+                <h2 class="slide-title">Rechazar no es cancelar</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="styled-list">
+                    <li>Promise.all puede rechazar antes de que terminen otros trabajos, que siguen ejecutándose.</li>
+                    <li>Promise.race no detiene las demás promesas. La API debe aceptar una señal de cancelación si quieres interrumpir una operación compatible.</li>
+                    <li>Una promesa pendiente indefinidamente puede bloquear un conjunto; establece plazos explícitos para operaciones reales.</li>
+                    <li>Comprueba el límite con promesas controladas y mide cuántas funciones inician antes de liberar una plaza. No bases la prueba en milisegundos de una red.</li>
+                </ul>
+                <a class="academy-pill-btn" href="../../Ejercicios/Intermedio/02-resultados-asincronos/index.html">Prueba determinista y reto de transferencia</a>
             </div>
         </section>
     </main>

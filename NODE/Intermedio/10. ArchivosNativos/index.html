@@ -47,7 +47,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
+            <div class="progress-label" id="slideIndicator">1 / 16</div>
         </div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
@@ -428,6 +428,7 @@ function rutaSegura(archivoUsuario) {
   }
   return destino;
 }</code></pre>
+                <p>Este filtro compara rutas léxicas, no resuelve enlaces simbólicos. La ampliación 15 muestra cómo comprobar el destino real y qué limitaciones conserva.</p>
             </div>
         </section>
 
@@ -702,6 +703,37 @@ for (const e of entradas) {
                     <!-- title describe el iframe para accesibilidad -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
+            </div>
+        </section>
+
+        <!-- La lectura confinada es una práctica de directorios administrados, no un sandbox. -->
+        <section class="slide" data-slide="15" data-title="Ruta léxica y ruta real">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 15 · LECTURA CONFINADA</span>
+                <h2 class="slide-title">Un enlace puede apuntar fuera</h2>
+            </div>
+            <div class="glass-card">
+                <p>Normalizar una ruta no consulta el sistema de archivos. Un enlace interno puede apuntar hacia otra carpeta. Comprueba los componentes con path.relative y vuelve a comprobar después de realpath.</p>
+                <pre class="code-block"><code>nombre solicitado
+  → resolver y comprobar ruta relativa
+  → realpath y comprobar destino real
+  → stat: archivo regular
+  → readFile</code></pre>
+                <p>Distingue un archivo ausente de una ruta rechazada. Esta práctica usa carpetas administradas; si un tercero puede alterar rutas entre comprobación y lectura, hace falta aislamiento adicional. No es un sandbox para archivos arbitrarios.</p>
+                <a class="academy-pill-btn" href="../../Laboratorios/Intermedio/02-lectura-validacion-json/index.html">Laboratorio de rutas y enlaces reales</a>
+            </div>
+        </section>
+        <section class="slide" data-slide="16" data-title="Persistencia sin perder actualizaciones">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 16 · PERSISTENCIA</span>
+                <h2 class="slide-title">Serializar la operación completa</h2>
+            </div>
+            <div class="glass-card">
+                <p>Si dos operaciones leen el mismo estado y escriben después, la última puede perder la modificación anterior. No basta con poner en orden solo las escrituras.</p>
+                <pre class="code-block"><code>Turno 1: leer → validar → modificar → escribir temporal → renombrar
+Turno 2:                                                  leer → …</code></pre>
+                <p>Una cola dentro de la instancia evita solapar operaciones completas. En un sistema de archivos local compatible, reemplazar mediante rename evita exponer un documento parcialmente escrito. No garantiza durabilidad ante apagones ni coordina varios procesos.</p>
+                <a class="academy-pill-btn" href="../../Proyectos/Tareas/pedidos/index.html">Transferencia avanzada · Repositorio de pedidos</a>
             </div>
         </section>
     </main>

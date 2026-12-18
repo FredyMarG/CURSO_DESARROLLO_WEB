@@ -51,3 +51,14 @@ Después de estudiar promesas, archivos, HTTP y pruebas, compara el comportamien
 **Solución razonada.** Busca primero un ID exacto. Si no existe, cuenta los candidatos antes de escribir. Cero implica ausencia, uno permite continuar y varios requieren aclaración. La búsqueda cuesta tiempo lineal. Para una API con muchos clientes conviene exigir el ID completo, ya que un prefijo único hoy puede ser ambiguo mañana. La cola del ejemplo ordena operaciones dentro de un proceso y no coordina varios servidores.
 
 **Entrega.** Presenta una prueba que invierta el orden de los registros y verifique el contenido completo antes y después del rechazo. Añade una prueba de recuperación tras el error. Justifica por qué comprobar solo el código HTTP dejaría pasar una escritura accidental.
+
+
+## Ampliación integradora · Pedidos y arquitectura (después de HTTP y Testing)
+
+La [práctica Pedidos](../pedidos/index.html) reutiliza la API de catálogo y combina entrada CLI (Yargs), logging (Winston), adaptadores HTTP Fetch/Axios, reglas de negocio, repositorio en memoria y nuevo repositorio en archivo. La fábrica `prepararPedido` recibe sus dependencias. La CLI permite escoger el almacenamiento con `--archivo`; sin la opción, usa memoria.
+
+- **Guiada:** usa un directorio temporal y ejecuta dos solicitudes sucesivas con clientes distintos. Comprueba que aparecen dos registros en el JSON.
+- **Semiguiada:** ejecuta las pruebas nativas (incluyen colisión, recuperación, JSON corrupto y lectura en otro proceso); introduce un archivo incorrecto y registra el error sin pérdida del contenido.
+- **Autónoma:** diseña la futura implementación SQL del mismo contrato, explicando clave única y transacciones. No declares implementada una base de datos que solo has diseñado.
+
+Desde la carpeta `NODE/Proyectos/Tareas/pedidos`, `node --test repositorio.test.js` no necesita paquetes externos. El flujo completo de la CLI requiere la instalación reproducible del package-lock existente y el servidor local de catálogo. No uses concurrencia entre procesos sobre el mismo JSON: la cola pertenece a una única instancia. El reemplazo del archivo no garantiza durabilidad ante cortes de energía. Criterios de transferencia: dominio desacoplado, persistencia entre reinicios, rechazo sin corrupción y explicación de limitaciones. Esta ampliación no sustituye ni cambia las ponderaciones de la rúbrica original del gestor.

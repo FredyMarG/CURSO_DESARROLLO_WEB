@@ -12,7 +12,7 @@
 
 Abre VS Code, crea una carpeta `modulo-04` y ejecuta en su terminal:
 
-```powershell
+```bash
 node -v
 npm -v
 mkdir laboratorio
@@ -259,7 +259,7 @@ iniciar().catch(error => console.error(error));
 
 **Paso 2.** Ejecuta:
 
-```powershell
+```bash
 node laboratorio/tareas.js
 ```
 
@@ -395,7 +395,7 @@ test('lote con fallo parcial', async () => {
 
 ### Paso 5. Ejecución y verificación
 
-```powershell
+```bash
 npm start
 npm test
 ```
@@ -593,3 +593,55 @@ temporizador
 ```
 
 **Diagnóstico y variación.** El bloque síncrono termina antes de procesar la reacción de la promesa. Invierte el orden en que programas las dos operaciones. Un retraso de cero no garantiza ejecución inmediata.
+
+
+## 16. Concurrencia limitada: un trabajo por plaza disponible
+
+**Nivel:** Intermedio. **Prerrequisitos:** funciones, promesas, `async/await`, manejo de excepciones y combinadores. **Competencia:** limitar solicitudes simultáneas, conservar resultados parciales y detectar regresiones sin depender de tiempos aleatorios.
+
+Un arreglo de promesas ya iniciadas no equivale a un arreglo de funciones que permiten iniciarlas después. Si haces `Promise.all(ids.map(descargar))`, la ejecución de `map` invoca todas las descargas. `Promise.all` coordina los resultados, no limita su inicio. `Promise.allSettled` también espera operaciones que pueden estar corriendo simultáneamente. Para limitar la carga, entrega funciones aún no ejecutadas a un conjunto de trabajadores.
+
+```text
+Entrada:      [ A, B, C, D ]
+Trabajador 1:   A ──────────────────►
+Trabajador 2:      B ─► C ─► D ─►
+Resultado:    [ A, B, C, D ] (orden original)
+```
+
+Si B termina primero, su trabajador puede tomar C sin esperar A. Cada trabajador reserva un índice antes del siguiente `await`; en el mismo hilo no existe una pausa entre leer e incrementar ese índice. El resultado se escribe en su posición original. El límite controla operaciones pendientes, no crea hilos de JavaScript ni garantiza una tasa de peticiones por segundo.
+
+| Necesidad | Estrategia |
+|---|---|
+| Operaciones dependientes | await secuencial |
+| Todo o un error de un grupo pequeño | Promise.all |
+| Registrar éxito y fallo de todas | Promise.allSettled |
+| Procesar muchas operaciones sin saturar | Trabajadores con límite de concurrencia |
+| Trabajo de CPU costoso | Evaluar worker_threads, no limitar solamente promesas |
+
+### Laboratorio de transferencia
+
+Abre el [ejercicio de resultados asíncronos](../../Ejercicios/Intermedio/02-resultados-asincronos/index.html), que conserva el ejercicio original y añade una solución separada. Desde Git Bash, ejecuta:
+
+```bash
+cd NODE/Ejercicios/Intermedio/02-resultados-asincronos
+node concurrencia.cjs
+node --test concurrencia.test.cjs
+```
+
+La demostración devuelve éxito de inventario, error de conexión ficticio y éxito de precios. Las pruebas crean promesas controladas por el alumno: liberan B antes que A y verifican que nunca hay más de dos activas y que los resultados conservan su orden. No utilizan la latencia de una API como criterio.
+
+### Cancelación, plazos y resultados
+
+Una promesa rechazada no detiene automáticamente a las demás. Un temporizador que gana `Promise.race` tampoco cancela la operación restante. Cuando la API lo soporta, propaga una señal de abortar y distingue un fallo real de una cancelación solicitada. El ejemplo de concurrencia no implementa cancelación: todas las funciones admitidas terminan y cada resultado queda registrado. Si una función nunca se resuelve, el conjunto continúa pendiente. En sistemas reales añade plazos coherentes con la operación y no reintentes automáticamente operaciones con efectos no idempotentes.
+
+El Event Loop tiene fases y colas. El orden A-B-C-D del ejemplo anterior es correcto para ese programa; no generalices a cualquier combinación de microtareas, `process.nextTick`, `setImmediate` y temporizadores. En particular, el contexto de módulos ES y CommonJS puede influir en la ejecución de microtareas. Consulta la [explicación oficial del Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).
+
+### Diagnóstico y criterio de dominio
+
+1. Predice qué ocurre al usar límite 1 y límite mayor que la cantidad de funciones.
+2. Invierte el orden de las respuestas sin modificar el orden esperado del resultado.
+3. Introduce una excepción inmediata y un rechazo asíncrono; confirma que las otras operaciones terminan.
+4. Comprueba que un límite 0 y una lista con un valor no invocable se rechazan antes de iniciar trabajo.
+5. **Reto:** describe (sin implementarlo todavía) cómo agregarías cancelación de tareas pendientes y distinguirías «cancelado» de «error».
+
+**Referencias:** [Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick), [API de temporizadores](https://nodejs.org/api/timers.html) y [AbortController de Node](https://nodejs.org/api/globals.html#class-abortcontroller).

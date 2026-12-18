@@ -59,6 +59,39 @@ NIVEL_LOG=error node cli.js --cantidad 1</code></pre>
     <p>En una terminal JavaScript Debug Terminal ejecuta <code>node cli.js --cliente axios</code>. Pon puntos de interrupción antes de buscar y antes de guardar. Inspecciona productoId y el valor devuelto por el catálogo. Repite con cantidad cero. El segundo punto nunca debe alcanzarse.</p>
     <p>Ejecuta <code>npm run dev</code>, edita el mensaje de validación y guarda. Nodemon vuelve a iniciar la CLI. Sal con Ctrl+C. Reiniciar el proceso elimina el Map y genera otro ID.</p>
   </section>
+
+  <section class="course-surface" aria-labelledby="persistencia-titulo">
+    <h2 id="persistencia-titulo">Segundo adaptador de almacenamiento · Persistencia en JSON</h2>
+    <p>Antes de esta extensión, cada proceso iniciaba un Map vacío. El nuevo <a href="repositorio-archivo.js">repositorio de archivo</a> cumple las mismas operaciones guardar y obtener, sin importar clientes HTTP, Yargs o Winston. La CLI elige la infraestructura mediante <code>--archivo</code>; si no lo especificas, conserva la memoria como antes.</p>
+    <h3>Modalidad guiada · Prueba la persistencia entre ejecuciones</h3>
+    <p>En Git Bash, desde la carpeta pedidos, instala las dependencias una vez con el comando de preparación anterior. Utiliza un directorio temporal nuevo y ejecuta los procesos sucesivamente (no en paralelo):</p>
+    <pre class="code-block"><code>lab=$(mktemp -d)
+npm start -- --cliente fetch --producto 1 --cantidad 2 --archivo "$lab/pedidos.json"
+npm start -- --cliente axios --producto 1 --cantidad 3 --archivo "$lab/pedidos.json"
+cat "$lab/pedidos.json"
+node --test repositorio.test.js</code></pre>
+    <p>El resultado esperado son dos pedidos con identificadores distintos y cantidades 2 y 3. El fichero se almacena fuera del repositorio. La suite de almacenamiento funciona también sin npm ni dependencias externas. Conserva una copia del resultado como evidencia; no escribas en archivos personales.</p>
+    <h3>Cómo evita perder actualizaciones</h3>
+    <ol>
+        <li>La fábrica mantiene una cola por instancia. Cada turno contiene la lectura, validación, modificación y escritura completa.</li>
+        <li>Un archivo ausente empieza vacío; un archivo JSON inválido se rechaza sin sobrescribir el contenido.</li>
+        <li>El adaptador verifica que el ID no exista y crea un archivo temporal exclusivo junto al destino. Cierra el descriptor y reemplaza el fichero.</li>
+        <li>El dominio espera guardar antes de devolver el pedido. El caso de uso sigue sin depender del sistema de archivos.</li>
+    </ol>
+    <p><strong>Límite:</strong> la cola solo protege una instancia. No arranques dos procesos que escriban simultáneamente el mismo archivo. El reemplazo de archivos no ofrece transacciones de base de datos ni garantías de durabilidad ante cortes de energía.</p>
+    <h3>Modalidad semiguiada · Diagnóstico</h3>
+    <p>Escribe JSON inválido en tu propio fichero temporal y repite una orden. Debe fallar sin reemplazarlo. Recupera un JSON válido y comprueba que puedes guardar otra vez. Examina <a href="repositorio.test.js">las pruebas</a>: altas simultáneas en una instancia, IDs repetidos, recuperación después de fallo y lectura desde otro proceso.</p>
+    <h3>Modalidad autónoma · Preparar un repositorio SQL</h3>
+    <p>Diseña el contrato sin instalar todavía un motor. Explica qué columna debe tener unicidad, dónde se gestionaría la transacción y cómo demostrarías que dos escritores no pierden registros. No modifiques la lógica del caso de uso.</p>
+    <div class="academy-hints-list">
+      <details><summary>Pista 1 · Concepto</summary><p>El consumidor depende de un contrato, no de Map, JSON o SQL.</p></details>
+      <details><summary>Pista 2 · Herramientas</summary><p>Usa la cola de promesas, un fichero temporal exclusivo y rename para el ejemplo local.</p></details>
+      <details><summary>Pista 3 · Procedimiento</summary><p>Prueba primero guardar y recuperar. Después introduce concurrencia, IDs repetidos y un archivo dañado.</p></details>
+      <details><summary>Pista 4 · Solución razonada</summary><p>El adaptador comentado serializa la operación completa y devuelve rechazos al dominio, sin falsificar listas vacías. La batería comprueba una nueva instancia y un proceso hijo que recupera el pedido. En SQL define el identificador como clave única y usa operaciones transaccionales del motor; no repliques manualmente la cola de un fichero.</p></details>
+    </div>
+    <h3>Criterios de la ampliación</h3>
+    <ul><li>El dominio se mantiene intacto al cambiar almacenamiento.</li><li>El registro sobrevive a otra ejecución.</li><li>El conflicto no modifica el pedido anterior ni bloquea las operaciones posteriores.</li><li>Justifica los límites del modelo local y exhibe pruebas ejecutadas.</li></ul>
+  </section>
   <section class="course-surface">
     <h2>Reto de transferencia</h2>
     <p>Añade un límite de 50 unidades. Mantén los dos adaptadores HTTP intactos. Prueba 49, 50 y 51, y registra cuántas consultas se hicieron. Añade un repositorio que rechace la escritura y demuestra que la CLI no anuncia éxito.</p>

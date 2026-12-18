@@ -93,6 +93,22 @@ if (require.main === module) { // Ejecuta la CLI únicamente al invocar este arc
 </code></pre><p>Alternativa: usa una función de validación separada y reutilízala antes de persistir registros. No conviertas datos inválidos en listas vacías: ocultaría errores.</p><p><a href="solucion.cjs" download>Solución ejecutable</a> · <a href="solucion.test.cjs" download>Pruebas preparadas</a>. Guarda ambos archivos juntos. Tras estudiar Testing, puedes ejecutar <code>node --test solucion.test.cjs</code> como ampliación; no necesitas conocer ese módulo para completar el laboratorio actual.</p><p>Solución del reto: valida la categoría solamente cuando la propiedad exista, con <code>Object.hasOwn(item, 'categoria')</code>, y exige una cadena con contenido después de trim.</p></details>
         </div>
     </section>
+
+    <section class="academy-card-panel" aria-labelledby="rutas-titulo">
+        <h2 id="rutas-titulo">Ampliación · Diagnosticar rutas y enlaces reales</h2>
+        <p>Un sistema debe distinguir una ruta normalizada fuera del directorio, un enlace que conduce fuera, un archivo ausente y un archivo permitido. No utilices archivos personales ni rutas de tu sistema para comprobarlo.</p>
+        <pre class="code-block"><code>cd NODE/Laboratorios/Intermedio/02-lectura-validacion-json
+node --test lectura-confinada.test.cjs</code></pre>
+        <p>Desde la raíz del repositorio, en Git Bash. La suite crea carpetas y archivos ficticios en un directorio temporal; en Windows prueba una unión de directorio y en Linux/macOS un enlace simbólico.</p>
+        <ol><li>Predice el resultado de un archivo anidado, uno ausente y una carpeta hermana con prefijo parecido.</li><li>Comprueba el caso de un enlace hacia fuera y otro hacia dentro.</li><li>Explica por qué el separador de la ruta y realpath son comprobaciones diferentes.</li><li>Registra las pruebas y reconoce que un tercero capaz de cambiar rutas al mismo tiempo requiere controles adicionales.</li></ol>
+        <div class="academy-hints-list">
+            <details><summary>Pista 1 · Concepto</summary><p>La ruta léxica representa nombres; la ruta real resuelve enlaces existentes.</p></details>
+            <details><summary>Pista 2 · Herramienta</summary><p>Utiliza path.relative, realpath, stat y readFile.</p></details>
+            <details><summary>Pista 3 · Procedimiento</summary><p>Primero valida el formato y la normalización, luego el destino real. Rechaza directorios. Deja que ENOENT indique ausencia, sin confundirla con acceso denegado.</p></details>
+            <details><summary>Pista 4 · Solución razonada</summary><p>La función lee únicamente un archivo regular contenido en la base real. Los enlaces hacia el exterior se rechazan antes de leer. El ejercicio no promete seguridad frente a cambios simultáneos de enlaces y directorios.</p><p><a href="lectura-confinada.cjs" download>Solución comentada</a> · <a href="lectura-confinada.test.cjs" download>Casos reproducibles</a>.</p></details>
+        </div>
+        <p><strong>Reto:</strong> añade una prueba de otro archivo anidado y explica qué pasaría si otro usuario pudiera modificar el directorio durante la lectura.</p>
+    </section>
     <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Intermedio/12.%20EventosStreams/index.html">Siguiente módulo · Eventos y Streams</a></nav>
 </main>
 </body>

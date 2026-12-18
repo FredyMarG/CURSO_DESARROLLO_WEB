@@ -62,6 +62,25 @@ if (require.main === module) { // Solo ejecuta la demostración al invocar este 
             </details>
         </div>
     </section>
+
+    <section class="academy-card-panel" aria-labelledby="concurrencia-titulo">
+        <h2 id="concurrencia-titulo">Ampliación · Concurrencia limitada</h2>
+        <p>Después de resolver el ejercicio anterior, procesa funciones que todavía no han iniciado sus operaciones. El límite es dos tareas activas; las demás esperan. Conserva el orden original y los resultados parciales, aunque una tarea lance una excepción.</p>
+        <h3>Ejecuta Node real</h3>
+        <pre class="code-block"><code>cd NODE/Ejercicios/Intermedio/02-resultados-asincronos
+node concurrencia.cjs
+node --test concurrencia.test.cjs</code></pre>
+        <p>Desde la raíz de una copia del repositorio en Git Bash. No necesita red ni instalar paquetes. El arnés libera promesas en orden controlado; no usa esperas arbitrarias.</p>
+        <ol><li>Implementa una función que reciba una lista de funciones y un entero positivo.</li><li>Inicia solo tantas funciones como plazas disponibles.</li><li>Registra éxito o error y libera una plaza para la siguiente tarea.</li><li>Verifica lista vacía, límite inválido, excepción inmediata, rechazo y orden de entrada.</li></ol>
+        <h3>Reto autónomo</h3>
+        <p>Agrega una prueba con límite 1 y otra con límite 3. Explica por qué un arreglo de promesas ya iniciadas no serviría para controlar su arranque y cómo expresarías un resultado cancelado.</p>
+        <div class="academy-hints-list">
+            <details><summary>Pista 1 · Concepto</summary><p>El combinador espera promesas; para controlar el inicio necesitas funciones pendientes y plazas disponibles.</p></details>
+            <details><summary>Pista 2 · Herramienta</summary><p>Usa un índice compartido, funciones async, try/catch y Promise.all de trabajadores.</p></details>
+            <details><summary>Pista 3 · Procedimiento</summary><p>Reserva el índice antes de await. Conserva el resultado en ese índice. Cuando una función termina o falla, el trabajador puede tomar otra.</p></details>
+            <details><summary>Pista 4 · Solución comentada</summary><p>La función <code>resumirLimitado</code> valida toda la lista, crea como máximo el número necesario de trabajadores y captura los errores individuales. La prueba determinista demuestra que la segunda operación puede terminar antes que la primera sin invertir el resultado.</p><p><a href="concurrencia.cjs" download>Solución completa</a> · <a href="concurrencia.test.cjs" download>Pruebas nativas</a>. No implementa cancelación: cada operación admitida debe finalizar.</p></details>
+        </div>
+    </section>
     <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Guía de ejercicios</a><a class="academy-pill-btn" href="../../../Evaluaciones/intermedio.html">Evaluación de Intermedio</a></nav>
 </main>
 <script>
