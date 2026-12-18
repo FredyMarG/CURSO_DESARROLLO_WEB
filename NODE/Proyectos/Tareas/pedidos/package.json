@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "axios": "1.22.0",
+    "winston": "3.19.0",
+    "yargs": "18.2.1"
+  },
+  "name": "academia-pedidos",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node cli.js",
+    "test": "node --test pruebas.js",
+    "dev": "nodemon --watch . --ext js cli.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "nodemon": "3.1.14"
+  }
+}

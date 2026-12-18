@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## PEDIDOS-NODE-20261217
+
+Node conserva 17 módulos y tres proyectos. El gestor incluye una [extensión de pedidos](../../NODE/Proyectos/Tareas/pedidos/index.html) conectada al catálogo. La instalación con npm es independiente del portal y del gestor original. Evaluación avanzada de 12 preguntas. Véase la matriz Node para límites y evidencia.
+
 ## JS60-NODE17-20261217
 
 129 módulos enlazados a guías. JavaScript 60 presentaciones (18/22/20), 70 guías y 73 preguntas (23/27/23). Node 17 prácticas nuevas dentro de las guías y 19 pruebas nativas aprobadas. [Cobertura](COBERTURA_129.md). Sigue pendiente el cierre humano.

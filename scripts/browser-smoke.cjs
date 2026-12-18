@@ -275,7 +275,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       const previousWidth = frame.style.width; // Conserva el ancho inicial para las pruebas posteriores.
       for (const [route,counts] of [
         ['GIT y GITHUB/index.html',[4,5,4]], ['HTML/index.html',[5,5,5]],
-        ['CSS/index.html',[7,7,10]], ['JAVASCRIPT/index.html',[18,22,17]],
+        ['CSS/index.html',[7,7,10]], ['JAVASCRIPT/index.html',[18,22,20]],
         ['NODE/index.html',[8,6,3]]
       ]) {
         frame.style.width = '1366px'; // Comprueba los controles en escritorio.
@@ -546,9 +546,19 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       () => browser().innerWidth === 1366 && page().documentElement.dataset.sidebarCollapsed === 'true' &&
         page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'false' &&
         sidebarArrowDirection('right'));
+    // En --virtual-time-budget los temporizadores pueden terminar antes del primer
+    // fotograma real. Espera el cambio nativo sin invocar el código del portal.
+    let resized = false;
+    const onResize = () => { if (browser().innerWidth === 375) resized = true; };
+    browser().addEventListener('resize', onResize);
     frame.style.width = '375px';
-    // Espera la entrega de resize y del cambio de media antes de medir el cajón.
-    await Promise.race([new Promise(resolve => browser().requestAnimationFrame(resolve)), pending(500)]);
+    try {
+      for (let turn = 0; turn < 20 && !resized; turn++) {
+        await fetch('/__render_tick__', { cache: 'no-store' });
+      }
+    } finally {
+      browser().removeEventListener('resize', onResize);
+    }
     try {
       await waitFor('No se inicializó el cajón móvil con la preferencia persistida',
         () => browser().innerWidth === 375 &&
@@ -1370,6 +1380,12 @@ function sendMedia(request, response, data, type) {
 async function serve(request, response, failures) {
   try {
     const { pathname, searchParams } = new URL(request.url, 'http://localhost');
+    if (pathname === '/__render_tick__') {
+      // Reloj real del servidor local para dar paso al compositor de Chromium.
+      response.writeHead(204, { 'Cache-Control': 'no-store' });
+      setTimeout(() => response.end(), 50);
+      return;
+    }
     if (pathname === HARNESS) {
       response.setHeader('Content-Type', TYPES['.html']);
       response.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">' +

@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## PEDIDOS-NODE-20261217
+
+- [x] Integrar pedidos con el catálogo, probar Fetch y Axios, incluir Yargs, Winston, Nodemon, UUID, dependencias inyectadas y evaluación avanzada de 12 preguntas.
+- [x] Alinear el inventario del explorador Chrome con 18/22/20 en JavaScript.
+- [ ] Conservar pendientes las actas humanas, Narrador y validación integral de dominio.
+
 ## JS60-NODE17-20261217
 
 - [x] Publicar 60 presentaciones JS y evaluar las tres nuevas competencias. Conservar las claves anteriores.

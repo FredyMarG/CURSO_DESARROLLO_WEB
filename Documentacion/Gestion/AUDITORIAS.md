@@ -1,5 +1,11 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## PEDIDOS-NODE-20261217
+
+Base fca6e32d15471063dc8db936cb360b9de754c969. Pages aprobado y CI fallida por la prueba del explorador que esperaba 17 módulos avanzados JS. Se cambia la expectativa a 20 y se conserva la comprobación de todos los filtros. Reproducción local del desfase de resize bajo el reloj virtual de Chromium. Espera acotada del evento nativo mediante reloj del servidor de pruebas sin invocar el controlador del portal ni retirar condiciones.
+
+Node 24.24.0 en copia temporal. Instalación limpia con npm ci --ignore-scripts. Cinco pruebas de pedidos y cuatro del gestor correctas. Ambos clientes obtuvieron Cuaderno con cantidad 2. Cero devolvió código 1. Chromium comprobó la entrada desde Proyectos, cuatro anchos (320, 375, 768, 1366) y evaluación de 12/12 con la clave publicada. La ejecución automática no equivale a una evaluación de un estudiante.
+
 ## JS60-NODE17-20261217
 
 Base c41b4516c7d28aa39f115b20f1a26562de2798e5. Roles de desarrollo y auditoría técnica. Las 57 carpetas originales coinciden con las claves históricas. Las tres ampliaciones se agregan sin renumerar. Chromium local completó 186 comprobaciones JS, incluidas las 73 preguntas. Playwright verificó las ocho diapositivas de cada ampliación a 320, 375 y 1366 px, salida de los editores, opciones y reinicio con Enter. 62 pruebas de academia, plantilla e históricos correctas. Node ejecutó 17 ejemplos .mjs en directorio temporal y 19 pruebas nativas. Enlaces, catálogo y sintaxis correctos. [Matriz de evidencia](COBERTURA_129.md). La detección de términos orienta la revisión semántica. No acredita dominio humano, Narrador ni CI del nuevo SHA.

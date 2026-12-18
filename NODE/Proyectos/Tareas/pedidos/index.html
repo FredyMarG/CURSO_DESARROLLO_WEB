@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" data-academy-view="project-index">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pedidos y arquitectura backend · Node.js</title>
+  <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+  <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+  <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="course-page" data-tech="node" data-course-id="node">
+<main class="academy-portal-main">
+  <header class="course-surface">
+    <div class="academy-topbar"><span class="academy-badge">NODE.JS · AVANZADO</span>
+      <nav class="academy-pill-nav" aria-label="Recursos del curso">
+        <a class="academy-pill-btn" href="../../../index.html">Guía del curso</a>
+        <a class="academy-pill-btn" href="../../index.html">Proyectos</a>
+        <a class="academy-pill-btn" href="../../Intermedio/api-catalogo/index.html">API de catálogo</a>
+      </nav>
+    </div>
+    <div class="academy-hero"><h1 class="academy-card-title">Un pedido, dos clientes HTTP</h1>
+      <p class="academy-card-description">Registra un pedido desde la terminal. Sustituye Fetch por Axios sin tocar la regla de cantidad ni la forma del pedido guardado.</p>
+    </div>
+  </header>
+  <section class="course-surface">
+    <h2>Prepara la práctica</h2>
+    <p>Antes de empezar repasa módulos ES, promesas, npm, HTTP y pruebas. Usa la copia completa del repositorio y Node.js 22.12 o posterior. Esta extensión del gestor reutiliza el servidor del segundo proyecto. La instalación solo afecta a la carpeta pedidos.</p>
+    <p>Desde la raíz del repositorio, abre Git Bash. La primera instalación requiere conexión. Los dos clientes consultan después el servidor local en un puerto libre.</p>
+    <pre class="code-block"><code>cd NODE/Proyectos/Tareas/pedidos
+node -v
+npm ci --ignore-scripts
+npm test
+npm start -- --cliente fetch --producto 1 --cantidad 2
+npm start -- --cliente axios --producto 1 --cantidad 2</code></pre>
+    <p>En ambos casos debes obtener Cuaderno, producto 1 y cantidad 2. Cada ejecución genera otro UUID. El repositorio en memoria empieza vacío en cada proceso. Axios también registra el estado 200 mediante su interceptor.</p>
+  </section>
+  <section class="course-surface">
+    <h2>Del argumento al pedido</h2>
+    <ol>
+      <li><strong>Entrada.</strong> Yargs interpreta las opciones en <a href="cli.js">cli.js</a>. El arranque conecta los colaboradores. Winston envía los registros a stderr para separar diagnósticos y datos.</li>
+      <li><strong>Dominio.</strong> En <a href="dominio.js">dominio.js</a>, prepararPedido es una función fábrica. Devuelve un caso de uso que recuerda el catálogo, el repositorio y el generador de ID inyectados. La entidad pedido tiene identidad propia. La cantidad debe ser entera y positiva, incluso si la solicitud viene de otra interfaz.</li>
+      <li><strong>Datos.</strong> La API HTTP es la fuente del catálogo. En <a href="adaptadores.js">adaptadores.js</a> ambos clientes cumplen buscar(id). Devuelven un producto, null ante 404 o un error ante otro fallo. El caso de uso depende de ese contrato, sin conocer las respuestas específicas de Axios.</li>
+      <li><strong>Persistencia.</strong> El repositorio de pedidos ofrece guardar y obtener. Un Map permite pruebas aisladas. Para conservar datos entre procesos, cambia el adaptador. Una base de datos puede imponer unicidad de forma atómica cuando llegan dos escrituras simultáneas.</li>
+    </ol>
+    <p>Este ejemplo aplica la separación de dependencias de Clean Architecture y una idea de DDD. La regla pertenece al pedido y usa el vocabulario del negocio. Separar archivos solo resulta útil si puedes cambiar infraestructura sin reescribir la decisión de negocio.</p>
+  </section>
+  <section class="course-surface">
+    <h2>Investiga tres fallos</h2>
+    <pre class="code-block"><code>node cli.js --cantidad 0
+echo $?
+node cli.js --producto 999999 --cliente axios
+echo $?
+NIVEL_LOG=error node cli.js --cantidad 1</code></pre>
+    <details><summary>Contrasta tus observaciones</summary>
+      <p>Las primeras dos órdenes devuelven código 1. La cantidad inválida se rechaza antes de buscar. El producto ausente sí llega al servidor. El tercer comando imprime el pedido sin el registro informativo. Prueba con cantidad 1.5 y explica por qué no se redondea.</p>
+    </details>
+    <h3>Depuración con VS Code y Nodemon</h3>
+    <p>En una terminal JavaScript Debug Terminal ejecuta <code>node cli.js --cliente axios</code>. Pon puntos de interrupción antes de buscar y antes de guardar. Inspecciona productoId y el valor devuelto por el catálogo. Repite con cantidad cero. El segundo punto nunca debe alcanzarse.</p>
+    <p>Ejecuta <code>npm run dev</code>, edita el mensaje de validación y guarda. Nodemon vuelve a iniciar la CLI. Sal con Ctrl+C. Reiniciar el proceso elimina el Map y genera otro ID.</p>
+  </section>
+  <section class="course-surface">
+    <h2>Reto de transferencia</h2>
+    <p>Añade un límite de 50 unidades. Mantén los dos adaptadores HTTP intactos. Prueba 49, 50 y 51, y registra cuántas consultas se hicieron. Añade un repositorio que rechace la escritura y demuestra que la CLI no anuncia éxito.</p>
+    <details><summary>Pista y solución razonada</summary>
+      <p>Tras validar cantidad y antes de llamar a buscar usa <code>if (cantidad &gt; 50) throw new RangeError("Máximo 50");</code>. Crea un catálogo falso que incremente un contador. Para 51 unidades espera un rechazo y cero consultas. Para 49 y 50 usa IDs distintos. Revisa la prueba de persistencia en <a href="pruebas.js">pruebas.js</a> y explica por qué esperar guardar con await evita una confirmación prematura.</p>
+    </details>
+    <p>Entrega las salidas de ambos clientes, las pruebas de frontera y una explicación de cómo conservarías los pedidos tras reiniciar. Comprueba que el dominio no importa ningún paquete de red.</p>
+    <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../public/index.html">Gestor de tareas</a><a class="academy-pill-btn" href="../../../Evaluaciones/avanzado.html">Evaluación avanzada</a></nav>
+  </section>
+</main>
+</body>
+</html>

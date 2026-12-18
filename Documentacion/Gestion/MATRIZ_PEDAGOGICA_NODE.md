@@ -1,5 +1,9 @@
 # Matriz pedagógica Node.js — inventario inicial
 
+## PEDIDOS-NODE-20261217
+
+Aplicación posterior al módulo 17. El ejercicio de pedidos une la API de catálogo y el gestor. Prerrequisitos de módulos, promesas, npm, HTTP y pruebas. El alumnado compara dos adaptadores y debe demostrar que una cantidad inválida no produce consultas, que 404 se distingue de un fallo y que la confirmación espera al repositorio. La evaluación avanzada comprueba esos tres contratos. La demostración usa un Map por proceso. Persistencia entre reinicios se practica en el gestor. El reto de límite 50 exige justificar la ubicación de la regla y contrastar 49/50/51. No se acreditan habilidades de producción por superar la prueba automática.
+
 Base e5f6d18255c1b742e377c7d5ed6962d5f75726c8. Esta matriz registra cobertura observada, no certificación de competencias. Los 17 módulos están registrados en courses.js; el árbol confirma un ejercicio y un laboratorio independientes previos, y el catálogo tres proyectos. No se confunde una práctica embebida en una presentación con un laboratorio independiente.
 
 | Módulos | Cobertura independiente identificada | Pendiente de contraste |
