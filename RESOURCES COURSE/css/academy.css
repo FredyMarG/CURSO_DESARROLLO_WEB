@@ -19399,7 +19399,7 @@ main[data-css-project="chatbox"] {
         flex-direction: column; /* Define la dirección del eje principal. */
     }
     .chat-contacts {
-        width: 100%; /* Hace que la tabla de datos ocupe todo el ancho disponible de su contenedor padre (100 %) evitando espacios vacíos o cortes. */
+        width: auto; /* Flexbox estira los contactos sin sumar el relleno al ancho disponible. */
     }
         .contacts-list {
         flex-direction: row; /* Define la dirección del eje principal. */
@@ -22910,6 +22910,7 @@ html:root:root body .academy-p-16 {
 
 /* Contenedor de demostraciones JS: conserva el ancho disponible y la navegación exterior. */
 .academy-js-demo {
+    box-sizing: border-box; /* Incluye el relleno de la demostración en el ancho del panel. */
     width: 100%; /* Asigna width: 100% en el selector .academy-js-demo como porcentaje relativo al ancho de su bloque contenedor. */
     min-width: 0; /* Permite con min-width: 0 que el selector .academy-js-demo se encoja por debajo de su ancho intrínseco mínimo dentro de Flexbox o Grid sin desbordar. */
     max-width: 1220px; /* Acota la anchura máxima a 1220px en el selector .academy-js-demo para que crezca de forma fluida en pantallas pequeñas sin exceder ese límite en escritorio. */
@@ -25479,6 +25480,9 @@ html:root:root body [data-js-demo="local-storage"] {
 
 /* Píldora superior que muestra en tiempo real el valor leído de localStorage */
 .badge-storage {
+    overflow-wrap: anywhere; /* Permite partir llamadas largas sin perder caracteres. */
+    max-width: 100%; /* Mantiene el estado dentro de su panel. */
+    box-sizing: border-box; /* Incluye bordes y relleno en el ancho disponible. */
     /* Permite definir rellenos y márgenes respetando el flujo en línea */
     display: inline-block;
     /* Relleno interno compacto */
@@ -26411,6 +26415,9 @@ html:root:root body [data-js-demo="texture"] {
 
 /* Píldora superior que muestra en tiempo real la carga de e.dataTransfer */
 .badge-transfer {
+    overflow-wrap: anywhere; /* Permite partir llamadas largas sin perder caracteres. */
+    max-width: 100%; /* Mantiene el estado dentro de su panel. */
+    box-sizing: border-box; /* Incluye bordes y relleno en el ancho disponible. */
     /* Permite definir rellenos y márgenes respetando el flujo en línea */
     display: inline-block;
     /* Relleno interno compacto */

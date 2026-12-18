@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## REVISION-20261217
+
+Base a638ff887158a762eb62b6e3337be1385418dac8. Roles de ejecución y auditoría técnica. Resultados locales durante la revisión, sin atribuirlos a la CI del nuevo commit.
+
+- Chromium con Playwright, portal de 1366 a 375 px y vuelta, preferencias true y false tras recargar. Se verificaron inert, apertura, foco interior, Escape y devolución de foco. Recorrido Git en tiempo real 2878 comprobaciones correctas. En tiempo virtual se reprodujo una lectura prematura del estado de escritorio. Se añade espera acotada de renderizado sin retirar aserciones.
+- JS 183 comprobaciones aprobadas. CineSearch usa input real y fetch controlado que ignora la cancelación. Comprueba aborto inmediato, descarte durante debounce, publicación vigente y restauración al borrar.
+- 231 rutas registradas de ejercicios, proyectos, laboratorios y evaluaciones a 375 y 1366 px, HTTP 200. Desborde a 375 en Chatbox (+2), Local Storage y Texturizador (+7). Tras el ajuste CSS las tres rutas caben a 320 y 375. Medición de geometría, no aprobación estética ni prueba de todas las interacciones.
+- Página y docFile presentes en lector para Git 13, HTML 15, CSS 24, JS 57 y Node 17. No se deducen competencias dominadas ni tres temas ausentes de la diferencia con 60. Continúan revisión semántica y actas.
+- Node 18 pruebas nativas correctas, incluidos contrato, límites, salida de terminal y errores del laboratorio JSON. Validadores de enlaces, catálogo y sintaxis sin errores. La reproducción MP4 de HTML 07 devolvió NotSupportedError en Chromium local. Contrastar con Chrome de CI. Narrador de Windows pendiente.
+
 ## JS-GUIA-CARRERAS-20261216 — 2026-12-16
 
 Rol: IA pedagógica, técnica y auditora. Base `4057269bfbd202fe59121ab3e2f232b19889069c`. Hallazgo: `JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING Y ARQUITECTURA.md` retornaba antes de cancelar al vaciar la consulta y cancelaba solo al arrancar otra petición; una respuesta antigua durante debounce o tras borrar podía publicarse. Se conserva el contenido de teoría, ejemplos, errores, evaluación y referencias, sustituyendo el ejemplo incorrecto por invalidación inmediata mediante contador, cancelación y temporizador; controlador propio y protección de finally, adaptador de fetch y práctica determinista ejecutable. Publicado lector `bff76fad09acac3386a17c5ddd7a1a7050c78d74` y guía `1c1c5ce2d6e0dc4c9fd8b48b654e9ca9756ee518`. Pruebas Node v24.24.0: 6/6 aisladas (respuesta durante debounce, vaciado, temporizador, error antiguo/controlador, error vigente/AbortError, respuesta antigua posterior); prueba literal de la guía 1/1. Verificación remota de blobs: guía idéntica al lector, 70 entradas preservadas, otras 69 guías idénticas. No se afirma ejecución real en navegador ni CI del SHA nuevo, ni cierre humano. Pendientes: regresión conocida del cajón móvil, pruebas del SHA final y cobertura V1.0.

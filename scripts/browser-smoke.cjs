@@ -547,6 +547,8 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'false' &&
         sidebarArrowDirection('right'));
     frame.style.width = '375px';
+    // Espera la entrega de resize y del cambio de media antes de medir el cajón.
+    await Promise.race([new Promise(resolve => browser().requestAnimationFrame(resolve)), pending(500)]);
     try {
       await waitFor('No se inicializó el cajón móvil con la preferencia persistida',
         () => browser().innerWidth === 375 &&

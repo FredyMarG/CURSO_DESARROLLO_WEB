@@ -47,6 +47,18 @@ echo $?</code></pre>
             <h2>Resultados, evidencias y transferencia</h2>
             <p>Conserva el código y las cinco ejecuciones. Comprueba la diferencia entre abrir un archivo y validar su contenido.</p>
             <table><thead><tr><th>Caso</th><th>Resultado</th><th>Salida</th></tr></thead><tbody><tr><td>Válido</td><td>Lista original</td><td>0</td></tr><tr><td>Vacío</td><td>[]</td><td>0</td></tr><tr><td>Ausente</td><td>ENOENT</td><td>1</td></tr><tr><td>JSON incorrecto</td><td>SyntaxError</td><td>1</td></tr><tr><td>Cantidad negativa</td><td>TypeError</td><td>1</td></tr></tbody></table>
+            <h3>¿Una lista vacía significa que falló la lectura?</h3>
+            <p>Predice el resultado antes de ejecutar cada caso. Cambia solo el segundo registro para comprobar si tu programa valida toda la lista.</p>
+            <pre class="code-block"><code>printf '%s\n' '[{"nombre":"A","cantidad":0},{"nombre":"B","cantidad":"3"}]' &gt; mixto.json
+node solucion.cjs mixto.json &gt; datos.txt 2&gt; errores.txt
+estado=$?
+echo "$estado"
+cat datos.txt
+cat errores.txt</code></pre>
+            <details><summary>Contrasta tu predicción</summary>
+                <p>Se espera salida 1, datos.txt vacío y TypeError en errores.txt. El cero es válido. La cadena "3" sigue siendo texto después de analizar el JSON. Corrige el segundo valor a 3 sin comillas y repite. Ahora la salida es 0 y aparecen ambos registros.</p>
+                <p>Prueba también con [] y con {}. Ambos son JSON válido. Solo la lista cumple el contrato. Si devolvieras [] para cualquier error, un informe podría confundir un archivo dañado con un inventario sin existencias.</p>
+            </details>
             <h3>Criterios de aceptación</h3>
             <ul><li>Lee de forma asíncrona y conserva Unicode.</li><li>Rechaza datos inválidos sin inventar un inventario vacío.</li><li>Distingue errores y devuelve código de salida distinto de cero cuando falla.</li><li>Utiliza únicamente archivos temporales de práctica.</li></ul>
             <h3>Reto autónomo</h3><p>Agrega un campo opcional de categoría. Si está presente, debe ser texto no vacío. Prueba un registro sin categoría, uno válido y uno inválido.</p>

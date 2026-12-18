@@ -28,3 +28,34 @@ test('JSON incorrecto', async t => {
 test('contrato inválido', async t => {
     await assert.rejects(leerInventario(await preparar(t, '[{"nombre":"A","cantidad":-1}]')), TypeError); // Rechaza negativos.
 });
+
+test('límites válidos y contratos que parecen correctos', async t => {
+    const extremos = [{ nombre: 'A', cantidad: 0 }, { nombre: 'B', cantidad: Number.MAX_SAFE_INTEGER }];
+    const ruta = await preparar(t, JSON.stringify(extremos)); // Los dos extremos son válidos.
+    assert.deepEqual(await leerInventario(ruta), extremos);
+    for (const registro of [null, { nombre: '   ', cantidad: 1 }, { nombre: 'X', cantidad: '3' },
+        { nombre: 'X', cantidad: 0.5 }, { nombre: 'X', cantidad: Number.MAX_SAFE_INTEGER + 1 }]) {
+        // Un segundo registro inválido debe impedir que se entregue una lista parcial.
+        await writeFile(ruta, JSON.stringify([extremos[0], registro]), 'utf8');
+        await assert.rejects(leerInventario(ruta), TypeError, JSON.stringify(registro));
+    }
+    await writeFile(ruta, '{}', 'utf8'); // Un objeto válido en JSON no es una lista.
+    await assert.rejects(leerInventario(ruta), TypeError);
+});
+
+test('la terminal distingue datos, errores y códigos de salida', async t => {
+    const { spawnSync } = require('node:child_process'); // Ejecuta el mismo Node que corre las pruebas.
+    for (const [texto, error] of [['[]', null], [undefined, 'ENOENT'], ['{', 'SyntaxError'], ['{}', 'TypeError']]) {
+        const ruta = await preparar(t, texto);
+        const proceso = spawnSync(process.execPath, [join(__dirname, 'solucion.cjs'), ruta], { encoding: 'utf8' });
+        assert.ifError(proceso.error);
+        assert.equal(proceso.status, error ? 1 : 0);
+        if (error) {
+            assert.equal(proceso.stdout, ''); // Un consumidor de stdout no recibe resultados ficticios.
+            assert.ok(proceso.stderr.startsWith(error), proceso.stderr);
+        } else {
+            assert.deepEqual(JSON.parse(proceso.stdout), []);
+            assert.equal(proceso.stderr, '');
+        }
+    }
+});

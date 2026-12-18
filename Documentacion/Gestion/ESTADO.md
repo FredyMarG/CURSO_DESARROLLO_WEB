@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## REVISION-20261217
+
+Base a638ff887158a762eb62b6e3337be1385418dac8 con CI y Pages aprobados. Chromium confirmó el cajón móvil con teclado y ambas preferencias. JS pasó 183 comprobaciones con la regresión de CineSearch. 126 módulos enlazan guías offline. Tres desbordamientos corregidos en la plantilla. Node tiene 18 pruebas nativas aprobadas. Ver [auditoría](AUDITORIAS.md#revision-20261217). Sin cierre V1.0 ni aceptación humana implícita.
+
 ## JS-GUIA-CARRERAS-20261216 — 2026-12-16
 
 Guía JS de testing y arquitectura y lector offline sincronizados: `1c1c5ce2d6e0dc4c9fd8b48b654e9ca9756ee518`. Se explica y prueba cancelación inmediata e identidad de búsqueda, evitando resultados obsoletos durante debounce y después de borrar. Node v24.24.0: 6/6 casos aislados y 1/1 literal de guía; 70 entradas de lector, otras 69 intactas. Pendiente navegador real, CI/Pages del SHA final, regresión de cajón móvil y cierre V1.0. [Auditoría](AUDITORIAS.md#js-guia-carreras-20261216--2026-12-16).

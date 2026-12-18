@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## REVISION-20261217
+
+- [x] Probar CineSearch en Chromium con entregas controladas y el menú a 375 px con ambas preferencias.
+- [x] Corregir desbordamientos de Chatbox, Local Storage y Texturizador. Ampliar el laboratorio Node de inventarios.
+- [ ] Verificar CI y Pages de la entrega, incluido vídeo HTML 07. Conciliar 57 módulos JS con el objetivo de 60, contrastar competencias y completar actas humanas y Narrador. Continúa el desarrollo de Node.
+
 ## JS-GUIA-CARRERAS-20261216 — 2026-12-16
 
 - [x] Corregir ejemplo pedagógico de debounce y AbortController: invalidación inmediata al editar/vaciar, identidad de consulta, errores y limpieza del controlador. Sincronizar lector offline (70/70), verificar 6 casos aislados y un test literal. Evidencia en [auditoría](AUDITORIAS.md#js-guia-carreras-20261216--2026-12-16).

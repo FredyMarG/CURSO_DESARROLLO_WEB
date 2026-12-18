@@ -140,6 +140,42 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
         by('stName').value='Prueba CI';by('stSubject').value='HTML';by('stGrades').value='8,9';submit('studentForm');ok(by('stList').textContent.includes('Prueba CI'),'Registro de estudiante');
       }else if(name==='Buscador de Peliculas'){
         ok(by('buscador') && by('grid-peliculas'),'Controles de catálogo de películas ausentes');
+        // Controla el orden de entrega incluso cuando el proveedor ignora AbortSignal.
+        const w = browser(), original = w.fetch, requests = [];
+        const grid = by('grid-peliculas');
+        const edit = value => {
+          by('buscador').value = value;
+          by('buscador').dispatchEvent(new w.Event('input', { bubbles: true }));
+        };
+        w.fetch = (url, { signal }) => new Promise(resolve => {
+          requests.push({ signal, deliver: name => resolve({
+            ok: true, json: async () => [{ show: { id: 987, name } }]
+          }) });
+        });
+        try {
+          by('omdb-key').value = '';
+          edit('primera-ci');
+          await waitFor('CineSearch primera petición', () => requests.length === 1);
+          edit('segunda-ci');
+          ok(requests[0].signal.aborted, 'Falta cancelar al editar');
+          requests[0].deliver('ObsoletaCI');
+          await new Promise(resolve => w.setTimeout(resolve, 0));
+          ok(!grid.textContent.includes('ObsoletaCI'), 'Respuesta obsoleta durante debounce');
+          await waitFor('CineSearch segunda petición', () => requests.length === 2);
+          requests[1].deliver('VigenteCI');
+          await waitFor('CineSearch resultado vigente', () => grid.textContent.includes('VigenteCI'));
+          edit('tercera-ci');
+          await waitFor('CineSearch tercera petición', () => requests.length === 3);
+          edit('');
+          ok(requests[2].signal.aborted, 'Falta cancelar al borrar');
+          const catalog = grid.textContent;
+          requests[2].deliver('TardiaCI');
+          await new Promise(resolve => w.setTimeout(resolve, 0));
+          ok(catalog.trim() && grid.textContent === catalog && !catalog.includes('VigenteCI'), 'Catálogo alterado tras borrar');
+          check('CineSearch cancela al editar y borrar y descarta entregas tardías', true);
+        } finally {
+          w.fetch = original;
+        }
       }else if(name==='Finanzas APP'){
         by('concepto').value='Prueba CI';by('monto').value='25000';submit('form-transaccion');ok(by('lista').textContent.includes('Prueba CI'),'Registro de transacción financiera');
       }else if(name==='Mini Ecommerce'){
