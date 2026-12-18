@@ -34,3 +34,23 @@ Roles: IA pedagógica, técnica y ejecutora. Base `2e627d9fea64a5a2faa07154c25a7
 Base `9118d093af722371ee31e05465679475df469050`. Conservar los 17 módulos y sus rutas. Candidatos de ampliación, no módulos publicados: validación y errores, arquitectura backend, persistencia, autorización por recurso, rendimiento, workers y procesos secundarios, comunicación en tiempo real, observabilidad y proyecto integrador. Contrastar primero los módulos y proyectos existentes; no añadir dependencias ni frameworks a la infraestructura compartida. Ordenar por prerrequisitos y mantener Bash. Evidencias mínimas: programa ejecutable, casos normales/límite/error, pruebas reproducibles y evaluación alineada. Esta propuesta no amplía V1.0 ni acredita un curso de 26 módulos.
 
 Primer lote: precisión de las guías HTTP (bytes, UTF-8, CORS y límite de conexión), Testing (nivel, Object.is, retirar prueba vacía sin aserciones) y Autenticación (prerrequisito circular, formato de hash y límites del ejemplo JWT). Datos offline sincronizados. Pendiente contraste de las presentaciones, ejecución nativa, CI, Pages y validación humana.
+
+
+## NODE-ENTORNO-MULTIPLATAFORMA-20261218
+
+Roles: IA pedagógica, técnica y ejecutora. Base `3abe2492eea7026b1a0b4ef59a436792deb503d2` (CI 50215856820 y Pages 50215856782 aprobadas). El propietario autoriza continuar Node.js el 18 de diciembre; no equivale a certificar el hito frontend ni a modificar V1.0.
+
+- Hallazgo: módulo 03 concentrado en Windows, sin NVM macOS/Linux ni secuencia de breakpoints; el laboratorio 01 carecía de comprobación de configuración. La guía npm usaba `npm pkg set private=true` sin `--json` (el valor se guardaba como cadena), contenía una solución etiquetada PowerShell y no explicitaba los límites de caret en 0.x.
+- Corrección: tres diapositivas complementarias (14–16), guía de Instalación y laboratorio Entorno y CLI ampliados con nvm-sh frente a nvm-windows, selección de LTS mantenida, .nvmrc, entorno, depuración, ejercicio de diagnóstico y cuatro ayudas. Guía npm corregida y datos offline sincronizados exactamente en las dos guías. Se conservan 17 módulos, rutas, progreso y registros; no se crea otro laboratorio ni se añade dependencia estructural.
+- Prueba local reproducible en Bash/Linux, Node 24.24.0: `node --test configuracion.test.cjs` 5/5 pruebas nativas; la secuencia publicada produjo 3000, 4000, 5000 y salida 1 para texto inválido. npm 11.21.3: `private` sin --json era string, con --json boolean, el script saludar imprimió Hola npm. Preservadas 32/32 unidades educativas anteriores de la presentación (según extracción de node-legacy), mismo script embebido, 16 números consecutivos, enlaces HTML locales contrastados contra árbol físico; dos guías coinciden exactamente con docs-data. Se incorpora la suite al flujo Windows/Ubuntu. No equivale a ejecutar todo el validador global, NVM en otros sistemas, navegador real, breakpoints VS Code ni Narrador de Windows.
+- [ ] Confirmar CI y Pages del nuevo SHA, ejecución en Windows y comprobaciones humanas/visuales aplicables. No se certifica el curso ni se autoriza pull definitivo.
+
+### Ruta de ampliación pedagógica (sin imponer nuevo número de módulos)
+
+| Frente | Próxima revisión |
+|---|---|
+| Fundamentos | Contrastar FileSystem, ejecución/event loop, módulos, scripts y paquetes Nodemon/Winston/Yargs con lo ya publicado. |
+| Intermedio | Consolidar promesas, adaptadores Fetch/Axios, UUID, validación, repositorios e inyección, con casos reales y pruebas. |
+| Avanzado | Contrastar TypeScript, pruebas Jest + TS, persistencia PostgreSQL/MongoDB y Prisma/Mongoose, Express, JWT, middlewares, subidas, cron/correo, WebSockets, colas, webhooks, despliegue y runtimes diferenciados. |
+
+Pedidos ya reúne adaptadores, fábrica, Yargs, logging, inyección y repositorio en memoria: conservar y comprobar el proyecto antes de ampliar arquitectura. Clasificar cada competencia como publicada, parcial o ausente con evidencia y registrar sus prerrequisitos. No asumir que mencionar tecnología acredita dominio. Mantener proyectos, catálogo y navegación; distinguir proyecto local, servicio externo y simulación.

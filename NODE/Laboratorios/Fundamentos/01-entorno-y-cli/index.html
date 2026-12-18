@@ -46,6 +46,40 @@ node "$lab/entorno.js" # Ejecuta el mismo archivo por su ruta completa.</code></
             </article>
         </section>
         <section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Node.js no depende de una página HTML.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Utiliza <code>pwd</code> para comprobar la carpeta activa.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Compara process.cwd() antes y después de cambiar de directorio.</p></details><details><summary>Nivel 4 · Solución razonada</summary><p><code>process</code> describe el proceso de Node.js; <code>document</code> y <code>window</code> pertenecen al navegador. El archivo ejecutado es idéntico en ambas pruebas: únicamente cambia <code>process.cwd()</code>. Si la segunda ejecución falla, comprueba <code>ls -l "$lab/entorno.js"</code> y que no hayas abierto una nueva terminal.</p></details></div></section>
+
+        <!-- Extensión práctica local: usa archivos de ejemplo y preserva el laboratorio de directorio anterior. -->
+        <section class="academy-card-panel" aria-labelledby="configuracion-titulo">
+            <h2 id="configuracion-titulo">Ampliación · Configuración y diagnóstico real</h2>
+            <p>Requiere una versión mantenida de Node.js (22 o posterior, compatible con la práctica), Git Bash y VS Code. Sin npm ni conexión después de obtener los archivos. El puerto se valida sin abrir un servidor.</p>
+            <p>Desde la raíz de tu copia del repositorio, crea un directorio temporal nuevo para evitar modificar los archivos originales:</p>
+            <pre class="code-block"><code>origen="$PWD/NODE/Laboratorios/Fundamentos/01-entorno-y-cli"
+practica=$(mktemp -d)
+cp "$origen/configuracion.cjs" "$origen/configuracion.test.cjs" "$practica/"
+cp "$origen/configuracion.env.example" "$practica/.env"
+cd "$practica"
+# Elimina solo la variable ficticia de esta sesión de práctica.
+unset ACADEMIA_PORT
+node configuracion.cjs
+node --env-file=.env configuracion.cjs
+ACADEMIA_PORT=5000 node --env-file=.env configuracion.cjs
+ACADEMIA_PORT=texto node configuracion.cjs
+echo $?
+node --test configuracion.test.cjs</code></pre>
+            <p>Archivos de práctica: <a href="configuracion.cjs">programa comentado</a>, <a href="configuracion.env.example">entorno ficticio</a> y <a href="configuracion.test.cjs">pruebas nativas</a>.</p>
+            <ul>
+                <li>Predice los tres puertos válidos antes de ejecutar las órdenes y registra las salidas.</li>
+                <li>Confirma que el texto inválido provoca código de salida 1 y que los límites están verificados en las pruebas.</li>
+                <li>En VS Code, abre la carpeta temporal y usa la configuración de depuración de la guía de Instalación. Coloca un breakpoint en la conversión del puerto: registra el texto y el número antes y después de F10. Repite con un valor inválido.</li>
+            </ul>
+            <h3>Reto autónomo</h3>
+            <p>Prueba 65536 y un valor vacío. Justifica por qué ambos deben rechazarse. Después restaura el fichero ficticio con 4000.</p>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Concepto</summary><p>Las variables de entorno no son números nativos: llegan como texto.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Utiliza <code>node --env-file=.env configuracion.cjs</code> y observa el valor leído con un breakpoint.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Compara el programa sin variable, con el fichero y con una variable temporal antepuesta a la orden. Comprueba el código de salida justo después del error.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>Los resultados esperados son 3000, 4000 y 5000. Node conserva la variable de entorno ya definida. El programa convierte el texto y comprueba dígitos, integralidad y rango; los valores vacíos o superiores a 65535 no pasan. Las cinco pruebas nativas verifican estos contratos. En el depurador compara el texto con su conversión; la práctica de VS Code exige observarla tú mismo.</p></details>
+            </div>
+        </section>
         <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Fundamentos/04.%20REPL/index.html">Siguiente módulo · REPL</a></nav>
     </main>
 </body>

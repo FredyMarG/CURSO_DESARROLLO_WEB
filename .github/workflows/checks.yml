@@ -53,6 +53,8 @@ jobs:
       # Prueba el servidor backend real y su integración con la plantilla, usando datos temporales.
       - run: node --test "NODE/Proyectos/Tareas/tests/tareas.test.js"
       - run: node --test "NODE/Ejercicios/Intermedio/02-resultados-asincronos/solucion.test.cjs"
+      # Comprueba configuración nativa por fichero, entorno y límites en procesos reales.
+      - run: node --test "NODE/Laboratorios/Fundamentos/01-entorno-y-cli/configuracion.test.cjs"
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 

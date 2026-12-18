@@ -2,7 +2,7 @@
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Fundamentos / Intermedio  
-**Requisitos:** Node.js 20+ LTS, npm, terminal y VS Code  
+**Requisitos:** Node.js LTS con soporte vigente, npm, Bash y VS Code  
 **Objetivo:** Dominar `npm` (Node Package Manager) para administrar dependencias externas, comprender el versionado semántico (SemVer), diferenciar `dependencies` de `devDependencies`, usar `package-lock.json` con `npm ci`, ejecutar herramientas con `npx` y automatizar scripts profesionales.
 
 ---
@@ -53,6 +53,9 @@ Cada paquete publicado en npm sigue el formato **`MAJOR.MINOR.PATCH`** (ejemplo:
 | `~1.4.2` | Permite subir **solo PATCH** (mantiene `MAJOR.MINOR`) | `>=1.4.2 <1.5.0` |
 | `1.4.2` | Versión exacta fija (no actualiza automáticamente) | Solo `1.4.2` |
 
+
+**Atención:** la regla de `^` de la tabla es para versiones con MAJOR mayor que cero. Para `^0.2.3` el límite superior es `0.3.0`; para `^0.0.3`, el límite es `0.0.4`. La biblioteca SemVer de npm también distingue versiones preliminares. Consulta sus [reglas de rangos](https://github.com/npm/node-semver#caret-ranges-123-025-004); no utilices la función simplificada del ejemplo como un resolvedor de dependencias.
+
 ---
 
 ## 3. Cómo instalar dependencias (`dependencies` vs `devDependencies`)
@@ -73,8 +76,9 @@ npm i express@4.21.0 --save-exact   # o -E
 # 3) Dependencia solo de desarrollo (linters, tests, formateadores)
 npm i -D eslint prettier        # -D equivale a --save-dev
 
-# 4) Herramienta global en tu sistema (evítalo si puedes usar npx)
-npm i -g nodemon
+# 4) Herramienta local (preferible a npm i -g nodemon para compartir versiones).
+# Instala nodemon en las dependencias de desarrollo del proyecto.
+npm i -D nodemon
 
 # 5) Reconstruir node_modules/ tras clonar un proyecto de Git
 npm install
@@ -128,7 +132,7 @@ Cada entrada dentro de `"packages"` registra:
 | `npx <paquete>` | Ejecuta una herramienta CLI sin instalarla globalmente (ej. `npx eslint .`) |
 | `npm outdated` | Muestra qué paquetes tienen versiones más recientes disponibles |
 | `npm audit` | Analiza vulnerabilidades conocidas en tus dependencias |
-| `npm audit fix` | Aplica actualizaciones seguras compatibles para corregir vulnerabilidades |
+| `npm audit fix` | Intenta corregir alertas mediante cambios de dependencias; revisa el diff y vuelve a probar |
 | `npm list --depth=0` | Muestra solo las dependencias directas instaladas en tu proyecto |
 | `npm update` | Actualiza paquetes respetando los rangos (`^` / `~`) de `package.json` |
 | `npm uninstall <pkg>` | Desinstala un paquete y lo elimina de `package.json` |
@@ -144,7 +148,7 @@ Cada entrada dentro de `"packages"` registra:
 | Incluir `node_modules/` en `.gitignore` | Subir miles de archivos pesados al repositorio Git |
 | Subir `package.json` y `package-lock.json` | Diferencias de versiones entre tu PC y el servidor |
 | Usar `npm ci` en despliegues y pipelines | Actualizaciones sorpresa en producción |
-| Usar `npm.cmd` si PowerShell bloquea `npm.ps1` | Error de `ExecutionPolicy` sin bajar la seguridad del sistema |
+| Usar Git Bash y comprobar `command -v npm` | Confusión entre ejecutables o rutas del entorno de desarrollo |
 
 ---
 
@@ -171,9 +175,11 @@ flowchart LR
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+// Demostración limitada a versiones estables con MAJOR superior a cero.
 function cumpleCaret(actual, minimo) {
   const [majA, minA, patA] = actual.split('.').map(Number);
   const [majM, minM, patM] = minimo.split('.').map(Number);
+  if (majM === 0) throw new RangeError('El ejemplo solo admite MAJOR > 0');
   if (majA !== majM) return false;
   if (minA !== minM) return minA > minM;
   return patA >= patM;
@@ -194,9 +200,12 @@ test('rango ^1.4.2 acepta 1.9.0 y rechaza 2.0.0', () => {
 - **Avanzado:** escribe un script de validación en `node --test` que compruebe si un `package.json` tiene `"private": true` y script `"test"`.
 
 ### Solucionario rápido
-```powershell
+
+`--json` convierte el texto `true` en booleano JSON (consulta la [opción json de npm](https://docs.npmjs.com/cli/config/#json)). Sin ese flag, `npm pkg set private=true` guarda una cadena. Comprueba con `node -p 'typeof require("./package.json").private'`: debe decir `boolean`.
+
+```bash
 npm init -y
-npm pkg set private=true
+npm pkg set private=true --json
 npm pkg set scripts.saludar="node -e \"console.log('Hola npm')\""
 npm run saludar
 ```

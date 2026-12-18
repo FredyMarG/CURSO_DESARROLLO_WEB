@@ -12,11 +12,11 @@ Antes de descargar Node.js, verás dos botones principales en el sitio oficial (
 
 | Característica | **LTS (Long Term Support)** | **Current (Actual)** |
 | :--- | :--- | :--- |
-| Estabilidad | Muy alta, probada en producción | Incluye las últimas novedades experimentales |
+| Estabilidad | Muy alta, probada en producción | Incluye las novedades recientes, con un ciclo de soporte más corto |
 | Soporte | Largo plazo (aprox. 30 meses) | Corto plazo (se actualiza con frecuencia) |
 | Recomendado para | **Cursos, proyectos reales y producción** | Probar características muy recientes |
 
-> **Regla práctica:** Para aprender y trabajar en proyectos estables, instala siempre la versión **LTS** (números pares, como `20.x`, `22.x` o `24.x`).
+> **Regla práctica:** Para aprender y trabajar en proyectos estables, instala una rama **LTS que aún reciba soporte** y que sea compatible con tu proyecto. La rama 20.x es histórica y no debe elegirse para proyectos nuevos; consulta el [calendario oficial](https://nodejs.org/en/about/previous-releases) para comprobar el estado de cada rama.
 
 ---
 
@@ -45,8 +45,8 @@ nvm list available
 # Instalar la última versión LTS
 nvm install lts
 
-# Activar la versión instalada (ejemplo: 22.14.0)
-nvm use 22.14.0
+# Activar la LTS instalada (nvm-windows)
+nvm use lts
 
 # Ver qué versiones tienes instaladas y cuál está activa (*)
 nvm list
@@ -123,7 +123,7 @@ npm init -y
 }
 ```
 
-> **Tip moderno:** Desde Node.js 18.11+, el flag `--watch` reinicia automáticamente tu archivo cada vez que guardas cambios, sin necesidad de instalar herramientas externas como `nodemon`. Y desde Node.js 20.6+ puedes cargar variables de entorno de forma nativa con `node --env-file=.env index.js` o `process.loadEnvFile()` dentro de tu código (sin instalar `dotenv`).
+> **Tip moderno:** En las versiones LTS compatibles actuales, el flag `--watch` reinicia automáticamente tu archivo cada vez que guardas cambios, sin necesidad de instalar herramientas externas como `nodemon`. Y puedes cargar variables de entorno de forma nativa con `node --env-file=.env index.js` (introducido en 20.6) o `process.loadEnvFile()` (introducido en 20.12/21.7) dentro de tu código (sin instalar `dotenv`).
 
 5. Crea un archivo `.gitignore` para no subir carpetas pesadas ni credenciales a Git:
 
@@ -201,3 +201,96 @@ true true
 ```
 
 **Diagnóstico y variación.** Imprime process.execPath y process.version en ambas terminales. Si difieren, compara node -v y la ruta después de abrir una terminal nueva. El resultado booleano por sí solo no demuestra que las versiones coincidan.
+
+---
+
+## 9. Ampliación: NVM en macOS y Linux
+
+**Prerrequisito:** conocer las versiones LTS y la comprobación de PATH. No confundas los dos gestores: tienen nombres parecidos, pero instalaciones y sintaxis diferentes.
+
+| Sistema | Gestor | Instalar LTS | Activar | Comprobar |
+|---|---|---|---|---|
+| Windows nativo / Git Bash | nvm-windows | `nvm install lts` | `nvm use lts` | `nvm list` |
+| macOS, Linux, WSL con Bash | nvm-sh | `nvm install --lts` | `nvm use --lts` | `nvm ls` |
+
+En Windows descarga el instalador del [proyecto nvm-windows](https://github.com/nvm-windows/nvm). En la familia 1.x, el gestor mantiene versiones en NVM_HOME y cambia un enlace en NVM_SYMLINK; puede necesitar permisos para actualizarlo. Antes de migrar, desinstala la instalación directa anterior y verifica el PATH. No borres directorios del sistema a ciegas. Ejecuta `nvm list` y adopta una versión realmente instalada (no copies un número de ejemplo sin comprobarlo).
+
+En macOS o Linux, abre Bash e instala nvm-sh siguiendo su [README oficial](https://github.com/nvm-sh/nvm#installing-and-updating). Revisa el instalador versionado antes de ejecutarlo y confirma que el script de inicio de Bash carga nvm. Abre otra sesión o carga el perfil correspondiente. No necesitas instalar nvm-windows en WSL; WSL ejecuta el gestor Linux en su propio entorno.
+
+```bash
+command -v nvm       # En nvm-sh debe identificar la función nvm.
+nvm install --lts    # Descarga una LTS y la activa; necesita conexión.
+nvm use --lts        # Selecciona una versión LTS instalada en esta sesión.
+node -v              # Registra la versión real, no un número de ejemplo.
+npm -v               # Comprueba el npm asociado.
+node -p 'process.execPath' # Identifica el ejecutable que realmente arrancó.
+```
+
+En un proyecto de equipo, utiliza una versión exacta de Node probada. Crea `.nvmrc` en una carpeta de práctica con `node -p 'process.versions.node' > .nvmrc`; revisa el contenido y compártelo en Git. nvm-sh lee el archivo al ejecutar `nvm install` y `nvm use` sin argumentos; para no asumir esa automatización en nvm-windows, lee la versión y ejecuta `nvm install "$version"` y `nvm use "$version"` después de asignarla con `version=$(cat .nvmrc)`. Revisa además el campo `engines` del proyecto: expresa compatibilidad, no cambia el ejecutable por sí solo.
+
+**Analogía:** elegir el runtime equivale a elegir el motor que mueve el mismo vehículo. La aplicación permanece, pero sus características compatibles pueden cambiar. Cambiar de versión no actualiza por arte de magia las dependencias; restaura las dependencias con el mecanismo indicado por cada proyecto.
+
+## 10. Configuración mediante variables de entorno
+
+Las variables de entorno separan el programa de datos que cambian según el lugar de ejecución: puerto, modo de operación, URL de una API. Los valores de `process.env` son cadenas; una variable ausente devuelve `undefined`. No imprimas todo el entorno: podría contener credenciales. Un archivo `.env` local no reemplaza un gestor de secretos en producción.
+
+```text
+Proceso padre / archivo de entorno -> process.env -> conversión -> validación -> aplicación
+```
+
+Abre el [laboratorio Entorno y CLI](../../Laboratorios/Fundamentos/01-entorno-y-cli/index.html). Trabaja en una carpeta temporal de Git Bash con Node.js 22 o posterior compatible. El archivo `configuracion.cjs` de ese laboratorio no abre un servidor: comprueba el puerto antes de arrancar uno. Copia el archivo y la plantilla `configuracion.env.example` con los pasos del laboratorio; nunca subas un .env con datos reales.
+
+```bash
+# Desde la carpeta temporal que contiene configuracion.cjs y .env:
+node configuracion.cjs                      # 3000 si no existe ACADEMIA_PORT heredada.
+node --env-file=.env configuracion.cjs       # 4000 desde el ejemplo.
+ACADEMIA_PORT=5000 node --env-file=.env configuracion.cjs # 5000; gana el entorno.
+ACADEMIA_PORT=texto node configuracion.cjs   # Error de validación, sin arrancar servidor.
+echo $?                                     # 1 si el comando anterior falló.
+```
+
+Si el fichero no existe, Node comunica un error antes de ejecutar el programa. Si la variable existe pero está vacía, no se usa el valor por defecto: se rechaza. La expresión `Number('')` devuelve 0, por eso no basta con convertir sin validar. El código diferencia ausencia, texto numérico y límites. El resultado válido indica únicamente que el número tiene forma de puerto, no que el puerto esté libre.
+
+## 11. Depuración con breakpoints en VS Code
+
+Un breakpoint detiene el proceso **antes** de ejecutar una línea. Sirve para inspeccionar el estado y encontrar la primera diferencia entre lo esperado y lo observado; no cambia el código automáticamente.
+
+1. Abre en VS Code la carpeta temporal del laboratorio (no el repositorio completo). Crea el archivo `.vscode/launch.json` con la configuración siguiente. Usa el depurador Node incorporado.
+2. Abre `configuracion.cjs`, coloca un breakpoint con F9 en la línea que contiene `const puerto = Number(puertoTexto)` y elige «Configuración local» en Ejecutar y depurar (F5).
+3. Observa `puertoTexto` en Variables. Presiona F10 para ejecutar la conversión y observa `puerto`; continúa con F5 hasta que termine el programa.
+4. Cambia el valor ficticio de ACADEMIA_PORT en .env a texto y repite. La conversión devuelve NaN; el condicional toma la rama de error. Corrige el fichero y vuelve a ejecutar. No expongas un puerto de depuración a la red ni incluyas secretos en launch.json.
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Configuración local",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/configuracion.cjs",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--env-file=.env"],
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}
+```
+
+`program` apunta al archivo; `cwd` determina la carpeta desde la que se busca .env; `runtimeArgs` pasa el flag al runtime. Si el breakpoint no se activa, revisa que el archivo abierto sea el mismo de program y que Node pueda localizar .env. Si hay una variable heredada con el mismo nombre, puede prevalecer sobre .env; reinicia VS Code desde un entorno que no la tenga o elimina solo esa variable de tu sesión de prueba.
+
+### Transferencia y evaluación
+
+- Explica por qué `nvm install lts` de Windows no es el mismo comando que `nvm install --lts` de nvm-sh.
+- Predice el resultado al definir un puerto de entorno de 5000 frente a un fichero con 4000; verifícalo.
+- Diagnostica un fichero con puerto 65536 sin modificar el programa.
+- Explica qué diferencia hay entre ejecutar con F5 y ejecutar normalmente con Node.
+
+El laboratorio incluye cuatro ayudas progresivas y el archivo de pruebas descargable. La comparación en VS Code y el cambio real de versión con NVM requieren evidencia del equipo del estudiante: las pruebas del programa no bastan para acreditar esos conocimientos.
+
+### Referencias oficiales
+
+- [Ciclo de versiones de Node.js](https://nodejs.org/en/about/previous-releases).
+- [nvm-windows](https://github.com/nvm-windows/nvm) y [nvm-sh](https://github.com/nvm-sh/nvm).
+- [API de línea de comandos de Node.js](https://nodejs.org/api/cli.html#--env-filefile).
+- [Depuración de Node.js en VS Code](https://code.visualstudio.com/docs/nodejs/nodejs-debugging).

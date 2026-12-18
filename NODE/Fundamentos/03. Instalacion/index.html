@@ -6,7 +6,7 @@
     <!-- Ajuste responsivo al ancho real de la pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Descripción SEO del contenido para buscadores y accesibilidad -->
-    <meta name="description" content="Módulo 02: Instalación y Entorno de Node.js — LTS vs Current, winget, nvm-windows, PATH, Git Bash y VS Code." />
+    <meta name="description" content="Módulo 03: Instalación y Entorno de Node.js — LTS vs Current, winget, nvm-windows, PATH, Git Bash y VS Code." />
     <title>Instalación y Entorno de Node.js — Presentación Completa | Curso Desarrollo Web</title>
     
     
@@ -35,7 +35,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 13</div>
+            <div class="progress-label" id="slideIndicator">1 / 16</div>
         </div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
@@ -89,14 +89,14 @@
                         <tr><th>Aspecto</th><th>LTS (Long Term Support)</th><th>Current (Actual)</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Estabilidad</td><td>Alta, pensada para producción</td><td>Experimental, cambia rápido</td></tr>
+                        <tr><td>Estabilidad</td><td>Alta, pensada para producción</td><td>Versión activa reciente, ciclo más corto</td></tr>
                         <tr><td>Soporte</td><td>Largo plazo (~30 meses)</td><td>Corto plazo</td></tr>
                         <tr><td>Uso recomendado</td><td><strong>Cursos, empresas y servidores</strong></td><td>Probar funciones muy nuevas</td></tr>
                     </tbody>
                 </table>
             </div>
             <div class="callout callout-analogy academy-mt-16">
-                <strong>✅ Regla de oro:</strong> Instala siempre la versión <strong>LTS</strong> (números pares como <code>20.x</code>, <code>22.x</code> o <code>24.x</code>) para evitar incompatibilidades.
+                <strong>✅ Regla de oro:</strong> Instala una versión <strong>LTS con soporte vigente</strong> compatible con tu proyecto. La rama <code>20.x</code> es histórica; revisa el calendario oficial de Node.js.
             </div>
         </section>
 
@@ -137,6 +137,7 @@ nvm use 22.14.0
 
 # Ver versiones instaladas y cuál está activa (*)
 nvm list</code></pre>
+                <p>El número 22.14.0 es un ejemplo histórico: usa una versión instalada y mantenida. Con nvm-windows puedes elegir <code>nvm use lts</code> después de instalar la LTS. Consulta la última ampliación para macOS y Linux.</p>
             </div>
         </section>
 
@@ -400,6 +401,63 @@ node --check src/index.js</code></pre>
                     <!-- title mejora accesibilidad indicando el propósito del iframe -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
+            </div>
+        </section>
+
+        <!-- Ampliación del módulo: conserva los números y destinos anteriores. -->
+        <section class="slide" data-slide="14" data-title="NVM en macOS y Linux">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 14 · MULTIPLATAFORMA</span>
+                <h2 class="slide-title">Dos gestores de versiones, dos entornos</h2>
+            </div>
+            <div class="glass-card">
+                <p>Windows nativo utiliza <strong>nvm-windows</strong>. macOS, Linux y WSL con Bash utilizan <strong>nvm-sh</strong>. Instala el gestor correspondiente siguiendo su guía oficial.</p>
+                <table class="compare-table">
+                    <thead><tr><th scope="col">Windows</th><th scope="col">macOS / Linux / WSL</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>nvm install lts</code></td><td><code>nvm install --lts</code></td></tr>
+                        <tr><td><code>nvm use lts</code></td><td><code>nvm use --lts</code></td></tr>
+                        <tr><td><code>nvm list</code></td><td><code>nvm ls</code></td></tr>
+                    </tbody>
+                </table>
+                <p>Comprueba <code>node -v</code>, <code>npm -v</code> y <code>node -p 'process.execPath'</code>. Usa una LTS con soporte vigente y una versión compatible con el proyecto. En Windows el cambio puede requerir permisos para actualizar el enlace; en nvm-sh la selección afecta al entorno de la sesión de Bash.</p>
+                <p><code>.nvmrc</code> registra la versión del proyecto. nvm-sh puede leerla con <code>nvm use</code>; en Windows lee el archivo y selecciona explícitamente la versión.</p>
+            </div>
+        </section>
+
+        <!-- Configuración real: los ejemplos posteriores se ejecutan en la terminal, no en el navegador. -->
+        <section class="slide" data-slide="15" data-title="Variables de entorno">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 15 · CONFIGURACIÓN</span>
+                <h2 class="slide-title">Separar código y configuración</h2>
+            </div>
+            <div class="glass-card">
+                <p>Una variable de entorno contiene texto. Si falta, su lectura en <code>process.env</code> devuelve <code>undefined</code>. Convierte y valida antes de usarla.</p>
+                <pre class="code-block"><code># En Git Bash, dentro de la carpeta temporal del laboratorio.
+node configuracion.cjs
+node --env-file=.env configuracion.cjs
+ACADEMIA_PORT=5000 node --env-file=.env configuracion.cjs</code></pre>
+                <p>Si no hay variable heredada, el ejemplo devuelve 3000 sin fichero y 4000 con el fichero de práctica. La tercera orden devuelve 5000: el entorno prevalece sobre el fichero.</p>
+                <p>Un valor como 65536 no es válido como puerto TCP. Recházalo antes de arrancar el servidor. Nunca muestres el entorno completo ni cargues credenciales reales en el repositorio.</p>
+                <a class="academy-pill-btn" href="../../Laboratorios/Fundamentos/01-entorno-y-cli/index.html">Laboratorio real · Entorno y CLI</a>
+            </div>
+        </section>
+
+        <!-- Depuración manual: distinguir observación humana de las pruebas automáticas. -->
+        <section class="slide" data-slide="16" data-title="Depuración con breakpoints">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 16 · DIAGNÓSTICO</span>
+                <h2 class="slide-title">Depurar antes de adivinar</h2>
+            </div>
+            <div class="glass-card">
+                <ol class="styled-list">
+                    <li>Abre la carpeta temporal del laboratorio en VS Code. Configura el depurador incorporado de Node según la guía.</li>
+                    <li>Marca con F9 la línea que convierte <code>puertoTexto</code> a número. Ejecuta con F5 para pausar antes de esa línea.</li>
+                    <li>Inspecciona el texto en Variables, avanza con F10 y observa el número convertido. F5 reanuda el programa.</li>
+                    <li>Repite con el texto ficticio <code>invalido</code>. Predice <code>NaN</code> y confirma que se elige la rama de error.</li>
+                </ol>
+                <p>El breakpoint permite entender por qué una condición se cumple. Una prueba automatizada confirma que la salida coincide con lo esperado, pero no sustituye esta observación del flujo.</p>
+                <a class="academy-pill-btn" href="../../Laboratorios/Fundamentos/01-entorno-y-cli/index.html">Practicar y comprobar resultados</a>
             </div>
         </section>
     </main>
