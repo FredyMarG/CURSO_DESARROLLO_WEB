@@ -2,7 +2,7 @@
 
 **Curso:** JavaScript (`60` módulos, `70` guías, `37` ejercicios, `12` laboratorios, `16` proyectos, `3` evaluaciones con `73` preguntas: `23` Fundamentos, `27` Intermedio y `23` Avanzado)
 **Sitio desplegado:** <https://fredymarg.github.io/CURSO_DESARROLLO_WEB/JAVASCRIPT/index.html>  
-**Nota:** Ninguna casilla debe marcarse como aprobada sin ejecución física real por el propietario. El recuento se contrastó con el [recorrido de navegador del SHA a6925fa](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/49697939220/job/153087776368); la prueba de evaluaciones aprobó, pero el recorrido general conservó un fallo del cajón móvil. No constituye aceptación humana.
+**Nota:** Ninguna casilla debe marcarse como aprobada sin ejecución física real por el propietario. El recuento de 73 preguntas (23/27/23) corresponde al [recorrido de navegador del SHA 3f33a5d](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/50299414072/job/155149347859), aprobado el 18 de diciembre de 2026. El recorrido anterior del SHA a6925fa verificaba 70 preguntas y conservaba un fallo del cajón móvil; no se atribuye ese resultado al SHA posterior. No constituye aceptación humana.
 
 ---
 
