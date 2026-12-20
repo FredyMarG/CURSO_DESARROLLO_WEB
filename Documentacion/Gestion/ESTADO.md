@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS-TRANSFERENCIA-60 · 2026-12-20
+
+Base `b167a47585e2efdea3661684c383b9ae415c66ba`. Auditoría pedagógica y corrección técnica. [Matriz completa](MATRIZ_PEDAGOGICA_JS.md#transferencia-y-evaluación-de-javascript).
+
+- [x] Inspeccionar páginas de 37 ejercicios, 12 laboratorios y 16 proyectos. Vincular cada uno de los 60 temas con una tarea observable y una pregunta de las tres evaluaciones. Las variantes sirven para verificar aprendizaje y no acreditan ejecución.
+- [x] Laboratorio 10 pedía LRU y ejecutaba FIFO. Se renueva la clave consultada y se prueba la expulsión. Node con salida DOM simulada confirmó la secuencia 9, 2, 9, 3, 9, 2 con capacidad dos, reemplazo con capacidad uno y RangeError con cero.
+- [ ] Registrar muestras resueltas y valoración humana, recorrido con Narrador real y resultado de CI/Pages del nuevo commit. V1.0 abierta.
+
 ## JS-DIAGNOSTICO-60 · 2026-12-20
 
 Base `7769e2b0daadb1f9e7ea182eadab64997aeeb03e`. Desarrollo y auditoría técnica. [Matriz y comprobación manual](MATRIZ_PEDAGOGICA_JS.md#js-diagnostico-60--20-de-diciembre-de-2026).
