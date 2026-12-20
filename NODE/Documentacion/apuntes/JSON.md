@@ -325,3 +325,38 @@ console.log(JSON.stringify([undefined, null]));
 ```
 
 **Diagnóstico y variación.** La propiedad a se omite. La lista mantiene su longitud mediante null. Sustituye undefined por 0 y comprueba que el cero sí se conserva.
+
+
+## Pedido de cuadernos · Paso 8 de 8
+
+Conserva `total.mjs` y sustituye el contenido de `app.mjs` por este adaptador de entrada.
+
+```js
+import { total } from "./total.mjs";
+// Simula el mensaje que más adelante podría llegar por HTTP.
+const mensaje = '{"cantidad":3}';
+try {
+  // Primero verifica la sintaxis y luego las reglas del pedido.
+  const pedido = JSON.parse(mensaje);
+  const pesos = total(pedido?.cantidad);
+  console.log(JSON.stringify({ pesos }));
+} catch (error) {
+  // Distingue errores de formato y de dominio. Propaga fallos imprevistos.
+  if (error instanceof SyntaxError) console.error("JSON inválido");
+  else if (error instanceof RangeError) console.error(error.message);
+  else throw error;
+  process.exitCode = 1;
+}
+```
+
+Repite `npm start` después de cambiar únicamente el texto dentro de las comillas simples. En Git Bash consulta `echo $?` inmediatamente después.
+
+| Mensaje | Salida del programa | Código |
+|---|---|---|
+| `{"cantidad":3}` | `{"pesos":10500}` | 0 |
+| `{"cantidad":0}` | `{"pesos":0}` | 0 |
+| `{"cantidad":"3"}` | Cantidad inválida | 1 |
+| `{"cantidad":-1}` | Cantidad inválida | 1 |
+| `{"cantidad":}` | JSON inválido | 1 |
+
+**Reto.** Añade una segunda referencia de producto con precio diferente. Mantén la lectura de JSON fuera del cálculo. Entrega un pedido normal, uno vacío y uno con referencia desconocida. Explica qué función debe rechazar cada error y por qué.

@@ -109,7 +109,7 @@ El temporizador no interrumpe el código síncrono en ejecución.
 
 **npm** es un gestor de paquetes habitual en Node.js. Un **paquete** agrupa código y metadatos; `package.json` declara nombre, versión, scripts y dependencias.
 
-```powershell
+```bash
 mkdir curso-node
 cd curso-node
 npm init -y
@@ -137,10 +137,10 @@ Ejemplo de `package.json`:
 
 1. Descarga la versión **LTS** desde https://nodejs.org/.
 2. Instala Node.js y asegúrate de que npm esté incluido.
-3. Abre una terminal nueva (PowerShell o terminal integrada de VS Code).
+3. Abre una terminal nueva (Git Bash o Bash integrado en VS Code).
 4. Comprueba:
 
-```powershell
+```bash
 node -v
 npm -v
 ```
@@ -149,7 +149,7 @@ npm -v
 6. Abre la carpeta de trabajo: **Archivo → Abrir carpeta**.
 7. Abre **Terminal → Nuevo terminal**.
 
-**Si `node` no se reconoce:** reinicia la terminal; comprueba la instalación y la variable PATH. **Si PowerShell bloquea `npm.ps1`:** utiliza `npm.cmd` o la terminal CMD, sin modificar innecesariamente la política de ejecución.
+**Si `node` no se reconoce:** reinicia la terminal; comprueba la instalación y la variable PATH. Si npm falla, comprueba su ubicación con `type -a npm` en Git Bash.
 
 ## 9. Primer programa con Node.js
 
@@ -163,7 +163,7 @@ console.log(`Versión: ${process.version}`);
 
 Ejecuta:
 
-```powershell
+```bash
 node hola.js
 ```
 
@@ -246,7 +246,7 @@ flowchart TD
 
 **Paso 1.** Crea carpeta `laboratorio-http` e inicializa:
 
-```powershell
+```bash
 mkdir laboratorio-http
 cd laboratorio-http
 npm init -y
@@ -287,8 +287,8 @@ server.listen(3000, '127.0.0.1', () => {
 
 **Paso 5.** En otra terminal:
 
-```powershell
-curl.exe -i http://127.0.0.1:3000/salud
+```bash
+curl -i http://127.0.0.1:3000/salud
 ```
 
 **Resultado esperado:** HTTP `200` y `{"estado":"ok"}`. La ruta inexistente debe devolver `404`.
@@ -312,7 +312,7 @@ Construir una API HTTP sin dependencias externas que permita consultar la bienve
 ### Estructura
 
 ```text
-CURSO_DESARROLLO_WEB/
+api-bienvenida/
 ├── package.json
 ├── README.md
 └── src/
@@ -325,15 +325,15 @@ CURSO_DESARROLLO_WEB/
 
 ### Paso 1. Crear proyecto
 
-```powershell
-mkdir CURSO_DESARROLLO_WEB
-cd CURSO_DESARROLLO_WEB
+```bash
+mkdir api-bienvenida
+cd api-bienvenida
 npm init -y
 npm pkg set type=module
 npm pkg set scripts.start="node src/server.js"
 mkdir src
-mkdir src\data
-mkdir src\utils
+mkdir src/data
+mkdir src/utils
 ```
 
 ### Paso 2. Crear `src/data/cursos.js`
@@ -417,19 +417,19 @@ servidor.listen(puerto, host, () => {
 
 ### Paso 5. Ejecutar
 
-```powershell
+```bash
 npm start
 ```
 
 ### Paso 6. Probar con navegador y terminal
 
-```powershell
-curl.exe -i http://127.0.0.1:3000/
-curl.exe -i "http://127.0.0.1:3000/api/bienvenida?nombre=Laura"
-curl.exe -i http://127.0.0.1:3000/api/cursos
-curl.exe -i http://127.0.0.1:3000/api/salud
-curl.exe -i http://127.0.0.1:3000/no-existe
-curl.exe -i -X POST http://127.0.0.1:3000/api/cursos
+```bash
+curl -i http://127.0.0.1:3000/
+curl -i "http://127.0.0.1:3000/api/bienvenida?nombre=Laura"
+curl -i http://127.0.0.1:3000/api/cursos
+curl -i http://127.0.0.1:3000/api/salud
+curl -i http://127.0.0.1:3000/no-existe
+curl -i -X POST http://127.0.0.1:3000/api/cursos
 ```
 
 **Resultados esperados:** `200` en las primeras cuatro solicitudes; `404` para ruta desconocida; `405` para POST. La API devuelve JSON en todos los casos.
@@ -517,7 +517,7 @@ Ejecuta en un proyecto ESM y visita `http://127.0.0.1:3001/hola`.
 
 ### I2. Solución
 
-```powershell
+```bash
 npm pkg set scripts.dev="node --watch src/server.js"
 npm run dev
 ```
@@ -537,7 +537,7 @@ if (url.pathname === '/api/acerca-de') {
 }
 ```
 
-Prueba con `curl.exe -i http://127.0.0.1:3000/api/acerca-de`.
+Prueba con `curl -i http://127.0.0.1:3000/api/acerca-de`.
 
 ### A1. Solución
 
@@ -598,7 +598,7 @@ Un cálculo síncrono muy costoso ocupa el hilo JavaScript principal e impide qu
 | Consultar parámetro | `url.searchParams.get('nombre')` |
 | Importar módulo nativo | `import http from 'node:http'` |
 | Detener servidor | `Ctrl+C` |
-| Probar respuesta HTTP | `curl.exe -i URL` |
+| Probar respuesta HTTP | `curl -i URL` |
 
 ## 20. Evaluación y criterios de aprobación
 
@@ -649,7 +649,7 @@ Un cálculo síncrono muy costoso ocupa el hilo JavaScript principal e impide qu
 
 ---
 
-**Siguiente módulo recomendado:** módulos de Node.js, `import`/`export`, módulos nativos y organización del backend.
+**Siguiente módulo recomendado:** Fundamentos y entorno de desarrollo. Después de la instalación podrás ejecutar los ejemplos.
 
 ## Práctica de transferencia · Distinguir entorno y lenguaje
 
@@ -668,3 +668,10 @@ object undefined
 ```
 
 **Diagnóstico y variación.** En Node sin extensiones existe process. El DOM pertenece al navegador. Cambia document por globalThis y explica por qué ahora aparece object.
+
+
+## Pedido de cuadernos · Paso 1 de 8
+
+Una tienda vende cuadernos a 3500 pesos. Tu programa recibirá una cantidad y devolverá el total en pesos enteros. Antes de instalar nada, escribe qué debe pasar con 3, 0 y −1. Aceptaremos cero como pedido vacío y rechazaremos cantidades negativas.
+
+**Comprueba tu predicción.** Los resultados son 10500, 0 y un error de cantidad. Este primer cálculo puede ejecutarse sin navegador, servidor HTTP ni base de datos. Conserva estas entradas para los siguientes módulos. La API de bienvenida de esta guía es una ampliación para retomar después de HTTP.

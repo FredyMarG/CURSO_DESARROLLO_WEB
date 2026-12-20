@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## NODE-PEDIDO-FUNDAMENTOS · 2026-12-20
+
+Base `37c751bfad4d76413852c5e023924f80309e068e`. Revisión pedagógica y ejecución técnica. Las ocho guías de Fundamentos comparten un pedido de cuadernos, desde la predicción hasta la lectura de JSON. Es una práctica integrada sin rutas nuevas. Se conserva la API como ampliación posterior a HTTP.
+
+- [x] Adaptar comandos y rutas a Git Bash, corregir referencias antiguas de asincronía y archivos, eliminar la dependencia circular y el módulo inexistente en despliegue. Sincronizar las 17 guías con el lector offline.
+- [x] Bash Linux, Node 24.24.0 y npm 11.21.3. Función inicial y módulo ES imprimen 10500. Siete casos con npm start --silent verifican texto y código de salida para 3, 0, texto numérico, negativo, JSON incompleto, fracción y exceso de precisión.
+- [ ] Pendientes el recorrido en Windows con depurador, CI y Pages de esta entrega, y la continuidad del ejemplo con asincronía y archivos. No se certifica el curso.
+
 ## JS-NARRADOR-01 · 2026-12-20
 
 - [x] El propietario confirmó con Narrador de Windows la lectura del contenido, la navegación con teclado y el retorno del foco al botón de documentación al cerrar con Escape en «Variables, scope y tipos». Recorrido aprobado sin incidencias comunicadas. No se requirió corrección.

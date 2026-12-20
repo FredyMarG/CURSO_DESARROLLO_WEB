@@ -1,5 +1,13 @@
 # Matriz pedagógica Node.js — inventario inicial
 
+## NODE-PEDIDO-FUNDAMENTOS · 2026-12-20
+
+Base `37c751bfad4d76413852c5e023924f80309e068e`. Revisión pedagógica y ejecución técnica. Las ocho guías de Fundamentos comparten un pedido de cuadernos, desde la predicción hasta la lectura de JSON. Es una práctica integrada sin rutas nuevas. Se conserva la API como ampliación posterior a HTTP.
+
+- [x] Adaptar comandos y rutas a Git Bash, corregir referencias antiguas de asincronía y archivos, eliminar la dependencia circular y el módulo inexistente en despliegue. Sincronizar las 17 guías con el lector offline.
+- [x] Bash Linux, Node 24.24.0 y npm 11.21.3. Función inicial y módulo ES imprimen 10500. Siete casos con npm start --silent verifican texto y código de salida para 3, 0, texto numérico, negativo, JSON incompleto, fracción y exceso de precisión.
+- [ ] Pendientes el recorrido en Windows con depurador, CI y Pages de esta entrega, y la continuidad del ejemplo con asincronía y archivos. No se certifica el curso.
+
 ## PEDIDOS-NODE-20261217
 
 Aplicación posterior al módulo 17. El ejercicio de pedidos une la API de catálogo y el gestor. Prerrequisitos de módulos, promesas, npm, HTTP y pruebas. El alumnado compara dos adaptadores y debe demostrar que una cantidad inválida no produce consultas, que 404 se distingue de un fallo y que la confirmación espera al repositorio. La evaluación avanzada comprueba esos tres contratos. La demostración usa un Map por proceso. Persistencia entre reinicios se practica en el gestor. El reto de límite 50 exige justificar la ubicación de la regla y contrastar 49/50/51. No se acreditan habilidades de producción por superar la prueba automática.

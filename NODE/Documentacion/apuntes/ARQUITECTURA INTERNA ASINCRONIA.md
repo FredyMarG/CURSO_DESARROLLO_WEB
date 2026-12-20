@@ -1,6 +1,6 @@
 # GUÍA DE ESTUDIO — Módulo 09: Arquitectura interna y asincronía
 
-**Nivel:** Fundamentos  
+**Nivel:** Intermedio  
 **Plataforma:** CURSO_DESARROLLO_WEB  
 **Modalidad:** Autodidacta y offline (Node.js instalado)  
 **Objetivo:** Comprender V8, Event Loop, callbacks, promesas y `async/await` y aplicarlos a un simulador de tareas concurrentes.
@@ -568,7 +568,7 @@ V8 ejecuta el código JavaScript; Node.js añade APIs y mecanismos para interact
 
 ---
 
-**Fin del Módulo 04 — CURSO_DESARROLLO_WEB.**
+**Fin del Módulo 09 — CURSO_DESARROLLO_WEB.**
 
 ## Práctica de transferencia · Predecir microtareas
 

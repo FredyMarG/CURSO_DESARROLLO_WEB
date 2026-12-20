@@ -5,9 +5,9 @@
 
 ## 1. Preparación
 
-Requisitos: Node.js LTS y un editor como VS Code. En PowerShell:
+Requisitos: Node.js LTS y un editor como VS Code. En Git Bash:
 
-```powershell
+```bash
 node -v
 npm -v
 mkdir javascript-moderno
@@ -221,9 +221,9 @@ catalogo-modular/
 
 ### 10.2 Crear el proyecto
 
-En PowerShell:
+En Git Bash:
 
-```powershell
+```bash
 mkdir catalogo-modular
 cd catalogo-modular
 mkdir src
@@ -330,7 +330,7 @@ try {
 
 ### 10.7 Ejecutar y comprobar
 
-```powershell
+```bash
 npm start
 ```
 
@@ -601,3 +601,26 @@ console.log(mitad(80), mitad(0));
 ```
 
 **Diagnóstico y variación.** La función devuelta recuerda la regla. Crea otra cotización con x => x + 10 y demuestra que la primera sigue dando 40.
+
+
+## Pedido de cuadernos · Paso 5 de 8
+
+Guarda el siguiente código en `total.mjs` dentro de `pedido-node`.
+
+```js
+// Calcula el total en pesos enteros para un pedido de cuadernos.
+function total(cantidad) {
+  // Rechaza texto, fracciones y cantidades negativas sin convertirlas.
+  if (!Number.isSafeInteger(cantidad) || cantidad < 0) {
+    throw new RangeError("Cantidad inválida");
+  }
+  // Comprueba también la precisión del producto.
+  const pesos = cantidad * 3500;
+  if (!Number.isSafeInteger(pesos)) throw new RangeError("Total fuera de rango");
+  return pesos;
+}
+// Esta llamada es temporal. En el siguiente paso separarás la presentación.
+console.log(total(3));
+```
+
+Ejecuta `node total.mjs`. Debes ver 10500. Coloca un punto de interrupción en la multiplicación y ejecuta el archivo con el depurador de Node en VS Code. Inspecciona cantidad, avanza una línea y observa pesos. Cambia 3 por −1 usando el signo ASCII `-1`. Explica por qué la excepción ocurre antes del punto de interrupción. Restaura el 3.

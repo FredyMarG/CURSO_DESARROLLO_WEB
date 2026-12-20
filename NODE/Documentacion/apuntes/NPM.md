@@ -251,3 +251,16 @@ node app.mjs false
 ```
 
 **Diagnóstico y variación.** En una carpeta de práctica ejecuta npm init -y y npm pkg set scripts.inicio="node app.mjs". Crea app.mjs con un mensaje y ejecuta npm run inicio. El script usa Node sin instalar librerías.
+
+
+## Pedido de cuadernos · Paso 7 de 8
+
+En Git Bash, desde `pedido-node`, configura una orden reproducible para ejecutar la aplicación.
+
+```bash
+npm init -y
+npm pkg set scripts.start="node app.mjs"
+npm start
+```
+
+La salida del programa sigue siendo 10500. Comprueba el script con `npm pkg get scripts.start`. Si npm no encuentra el archivo de proyecto, usa `pwd` y `ls` antes de crear otro. Las extensiones .mjs permiten utilizar módulos ES sin cambiar la interpretación de otros archivos .js.

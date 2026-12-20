@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Módulo 10: Módulos nativos y archivos
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** Fundamentos  
+**Nivel:** Intermedio  
 **Modalidad:** Autodidacta y práctica sin conexión  
 **Requisitos:** Node.js 20+ recomendado, terminal y VS Code  
 **Objetivo:** Comprender y aplicar `node:fs`, `node:path`, `node:os`, `node:events` y `node:crypto` para construir componentes mantenibles de una plataforma de aprendizaje.
@@ -16,8 +16,8 @@ Los **módulos nativos** son bibliotecas incluidas en Node.js que permiten acced
 ```bash
 node -v
 npm -v
-mkdir modulo-05
-cd modulo-05
+mkdir archivos-nativos
+cd archivos-nativos
 code .
 ```
 
@@ -120,8 +120,8 @@ console.log('CPUs lógicas:', os.cpus().length);
 ## 5. `node:events` y `node:crypto` (Módulos dedicados)
 
 Por su importancia en arquitecturas reales y seguridad backend, **`node:events` (junto con `node:stream`)** y **`node:crypto`** cuentan ahora con sus propias guías completas e independientes:
-- **Módulo 07:** [EVENTOS Y STREAMS.md](./EVENTOS%20Y%20STREAMS.md) (`EventEmitter`, manejo de `'error'`, `Readable`/`Writable` y `pipeline()`).
-- **Módulo 08:** [CRYPTO Y SEGURIDAD.md](./CRYPTO%20Y%20SEGURIDAD.md) (`randomUUID`, `randomBytes`, `SHA-256`, `HMAC`, `scrypt` y `timingSafeEqual`).
+- **Módulo 12:** [EVENTOS Y STREAMS.md](./EVENTOS%20Y%20STREAMS.md) (`EventEmitter`, manejo de `'error'`, `Readable`/`Writable` y `pipeline()`).
+- **Módulo 13:** [CRYPTO Y SEGURIDAD.md](./CRYPTO%20Y%20SEGURIDAD.md) (`randomUUID`, `randomBytes`, `SHA-256`, `HMAC`, `scrypt` y `timingSafeEqual`).
 
 ## 6B. `node:process`, `node:console` y `node:timers/promises`
 
@@ -200,7 +200,7 @@ Definir necesidad -> Implementar -> Ejecutar -> Comprobar
 
 **Objetivo:** crear y recuperar un apunte guardado en JSON usando Node.js nativo.
 
-1. En una terminal crea `modulo-05` y abre la carpeta en VS Code.
+1. En una terminal crea `archivos-nativos` y abre la carpeta en VS Code.
 2. Crea `package.json` con `"type": "module"`.
 3. Crea `laboratorio.mjs` con el código siguiente.
 4. Ejecuta `node laboratorio.mjs`.
@@ -239,7 +239,7 @@ Construir una herramienta de terminal para **crear, listar, consultar y eliminar
 ### 10.2 Estructura
 
 ```text
-modulo-05/
+archivos-nativos/
 ├── package.json
 ├── app.js
 ├── src/
@@ -258,7 +258,7 @@ modulo-05/
 
 ```json
 {
-  "name": "modulo-05-apuntes",
+  "name": "archivos-nativos-apuntes",
   "version": "1.0.0",
   "private": true,
   "type": "module",

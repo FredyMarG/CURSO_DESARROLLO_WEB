@@ -22,7 +22,7 @@ console.log('Versión de Node:', process.version);
 
 Para ejecutarlo, abre una terminal en la carpeta del archivo y escribe:
 
-```powershell
+```bash
 node saludo.js
 ```
 
@@ -107,16 +107,16 @@ console.log('Argumentos CLI:', process.argv.slice(2));
 
 ## 6. Terminal, Visual Studio Code y organización del proyecto
 
-### Comandos esenciales en PowerShell
+### Comandos esenciales en Git Bash
 
 | Comando | Resultado |
 | :--- | :--- |
 | `pwd` | Muestra la carpeta actual |
-| `dir` (o `ls`) | Lista archivos y carpetas |
+| `ls` | Lista archivos y carpetas |
 | `cd carpeta` / `cd ..` | Entra a una carpeta o sube un nivel |
 | `mkdir mi-proyecto` | Crea una carpeta |
-| `New-Item archivo.js -ItemType File` | Crea un archivo vacío |
-| `Clear-Host` | Limpia la pantalla de la terminal |
+| `touch archivo.js` | Crea un archivo vacío |
+| `clear` | Limpia la pantalla de la terminal |
 | `node --check archivo.js` | Verifica la sintaxis JS sin ejecutar el archivo |
 | `code .` | Abre la carpeta actual en VS Code (si `code` está en `PATH`) |
 
@@ -297,10 +297,10 @@ const servidor = http.createServer((req, res) => {
 servidor.listen(PUERTO, () => console.log(`API lista en http://localhost:${PUERTO}`));
 ```
 
-Prueba en PowerShell con:
-```powershell
-Invoke-RestMethod http://localhost:3000/api/bienvenida
-Invoke-RestMethod http://localhost:3000/api/cursos
+Prueba en Git Bash con:
+```bash
+curl -i http://localhost:3000/api/bienvenida
+curl -i http://localhost:3000/api/cursos
 ```
 
 ---
@@ -380,3 +380,10 @@ console.log(entrada + 3, Number(entrada) + 3);
 ```
 
 **Diagnóstico y variación.** El operador + concatena si uno de los operandos es texto. Prueba con una cadena vacía. Number la convierte a cero, por lo que debes validar el texto antes de convertirlo.
+
+
+## Pedido de cuadernos · Paso 2 de 8
+
+Separa entrada, operación y salida en papel. La terminal puede entregar el texto `"3"`. Multiplicar por 3500 lo convierte implícitamente, pero sumar 1 produce `"31"`. Predice qué ocurre con `Number("3") + 1`.
+
+**Comprobación.** Obtienes 4. Convertir no basta para validar. Por ejemplo, `Number("")` da cero y el pedido vacío se confundiría con una entrada ausente. En este ejercicio separaremos el formato de entrada de las reglas de la tienda.

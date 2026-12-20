@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Módulo 12: Eventos y Streams en Node.js
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** Fundamentos / Intermedio  
+**Nivel:** Intermedio  
 **Requisitos:** Node.js 20+ LTS, terminal y VS Code  
 **Objetivo:** Dominar `node:events` (`EventEmitter`) y `node:stream` (`createReadStream`, `createWriteStream`, `pipeline`) para construir arquitecturas desacopladas y procesar archivos grandes sin saturar la memoria.
 

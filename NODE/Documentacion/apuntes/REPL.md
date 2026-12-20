@@ -41,7 +41,7 @@ node
 
 La primera orden comprueba la instalación. La segunda inicia REPL; aparecerá un indicador `>`.
 
-Para salir, escribe `.exit` y presiona Enter. También puedes pulsar **Ctrl+D**; **Ctrl+C** dos veces suele terminar la sesión. En Windows usa PowerShell o CMD; en macOS y Linux, Terminal.
+Para salir, escribe `.exit` y presiona Enter. También puedes pulsar **Ctrl+D**; **Ctrl+C** dos veces suele terminar la sesión. En Windows usa Git Bash; en macOS y Linux, Terminal.
 
 Si `node` no se reconoce, instala Node.js y abre una terminal nueva. Comprueba que esté en `PATH`.
 
@@ -786,3 +786,17 @@ undefined
 ```
 
 **Diagnóstico y variación.** El mensaje es un efecto de la llamada. Su retorno es undefined. Ejecuta cada línea en el REPL y distingue el eco de la expresión de la salida explícita.
+
+
+## Pedido de cuadernos · Paso 4 de 8
+
+Desde la carpeta de práctica inicia `node`. Ejecuta cada línea por separado y predice su valor.
+
+```js
+3 * 3500
+Number.isSafeInteger(1.5)
+Number.isSafeInteger(-1)
+Number.isSafeInteger("3")
+```
+
+Esperas 10500, false, true y false. Un entero seguro puede ser negativo. Por eso hace falta una segunda condición. Sal con `.exit` antes de ejecutar comandos de Bash.

@@ -1,6 +1,6 @@
 # GUÍA DE ESTUDIO — Módulo 17: Despliegue, Variables de Entorno y Producción
 
-> **Nivel:** Backend Producción | **Modalidad:** Teoría + Checklist Operativo | **Requisitos:** Módulos 11, 14, 15, 16, 17 y 18
+> **Nivel:** Backend Producción | **Modalidad:** Teoría + Checklist Operativo | **Requisitos:** Módulos 11, 14, 15 y 16
 
 ## 1. Desarrollo vs Producción
 

@@ -907,3 +907,17 @@ undefined undefined
 ```
 
 **Diagnóstico y variación.** Guarda el mismo código como prueba.cjs. En CommonJS verás function object. Una extensión explícita evita depender del package.json de una carpeta superior.
+
+
+## Pedido de cuadernos · Paso 6 de 8
+
+En `total.mjs` cambia la declaración a `export function total(cantidad) {` y elimina la llamada final a console.log junto con su comentario. Crea `app.mjs` en la misma carpeta.
+
+```js
+// Importa la operación sin ejecutar una compra al cargar el módulo.
+import { total } from "./total.mjs";
+// La aplicación decide qué mostrar al usuario.
+console.log(total(3));
+```
+
+Ejecuta `node app.mjs`. Debes ver 10500 una sola vez. Si aparece dos veces, revisa la llamada que quedó en el módulo importado. Si el módulo no se encuentra, compara el nombre del archivo y la extensión con la ruta del import.

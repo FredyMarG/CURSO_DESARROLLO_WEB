@@ -294,3 +294,18 @@ El laboratorio incluye cuatro ayudas progresivas y el archivo de pruebas descarg
 - [nvm-windows](https://github.com/nvm-windows/nvm) y [nvm-sh](https://github.com/nvm-sh/nvm).
 - [API de línea de comandos de Node.js](https://nodejs.org/api/cli.html#--env-filefile).
 - [Depuración de Node.js en VS Code](https://code.visualstudio.com/docs/nodejs/nodejs-debugging).
+
+
+## Pedido de cuadernos · Paso 3 de 8
+
+Abre Git Bash fuera del repositorio. Las siguientes órdenes crean un espacio de práctica nuevo. Si ya existe, entra en él y revisa su contenido antes de editar.
+
+```bash
+node -v
+npm -v
+node -p "process.execPath"
+mkdir pedido-node && cd pedido-node
+pwd
+```
+
+Compara la ruta del ejecutable con la que obtienes desde la terminal de VS Code. Si las versiones difieren, abre una terminal nueva y usa `type -a node` en Bash para identificar instalaciones distintas. No hace falta instalar paquetes para este recorrido.
