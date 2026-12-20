@@ -306,11 +306,15 @@ Cada guía termina con una práctica de predicción, contraste y transferencia. 
 | [59. Módulos ES y cierres léxicos](../../JAVASCRIPT/Avanzado/59.%20Modulos%20y%20cierres/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS%20ES%20Y%20ESTADO.md) | Esperas 1, 2, 1. Un 3 final revela estado compartido fuera de la fábrica. |
 | [60. Pruebas de comportamiento y dependencias](../../JAVASCRIPT/Avanzado/60.%20Pruebas%20de%20comportamiento/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING%20Y%20ARQUITECTURA.md) | Espera 21 y la propagación del error. Comprueba por separado la conexión al proveedor real. |
 
-### Acta pendiente de Narrador de Windows
+### Acta de Narrador de Windows
 
 Registrar SHA, versión de Windows y navegador, fecha, responsable, ruta, acción, anuncio literal, resultado y cualquier incidencia. Iniciar Narrador con Windows + Ctrl + Entrar. Recorrer con teclado desde el portal hasta la presentación, abrir la guía, leer la práctica y volver. Comprobar identificación del módulo, encabezados, nombres y estados de controles, orden del foco, cierre con Escape y retorno al activador. En ejercicios y evaluaciones comprobar anuncios de error, acierto y reinicio. Registrar la transición de nivel y la salida del curso. Adjuntar los resultados a la revisión existente antes de firmar.
 
-Estado actual sin ejecución de Narrador ni firma humana.
+#### JS-NARRADOR-01 · 2026-12-20
+
+- [x] El propietario confirmó con Narrador de Windows la lectura del contenido, la navegación con teclado y el retorno del foco al botón de documentación al cerrar con Escape en «Variables, scope y tipos». Recorrido aprobado sin incidencias comunicadas. No se requirió corrección.
+- Referencia publicada [c123830](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/commit/c123830e1aadedd5ad04effb490b53f1650ca3f2) con [CI aprobada](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/50587290455) y Pages aprobado. El propietario no indicó SHA local, versiones del sistema o navegador ni transcripción literal.
+- [ ] Pendientes los anuncios de ejercicios y evaluaciones, las transiciones entre niveles, la salida del curso y las evidencias de dominio. Certificación V1.0 abierta.
 
 ## Transferencia y evaluación de JavaScript
 
