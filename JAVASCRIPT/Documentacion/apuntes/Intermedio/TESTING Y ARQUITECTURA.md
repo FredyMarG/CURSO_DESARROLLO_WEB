@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Testing de Funciones, Debounce y AbortController
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** JavaScript · Intermedio  
+**Nivel:** JavaScript · Avanzado  
 **Prerrequisitos:** Funciones (M12), Try/catch (M22), Temporizadores (M31), Promesas (M33), Async/Await (M34) y Fetch (M37).  
 **Objetivo:** Evitar condiciones de carrera en búsquedas asíncronas mediante `debounce` y `AbortController`, y verificar la lógica de negocio con pruebas unitarias deterministas y fixtures locales sin depender de red externa.
 
@@ -135,3 +135,13 @@ test('la respuesta anterior no aparece durante el debounce', async () => {
 
 - MDN Web Docs: `AbortController`, `AbortSignal`, `fetch()`, `Window.setTimeout()`.
 - Node.js Documentation: Test runner (`node:test`) y `node:assert/strict`.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones y excepciones.
+
+Prueba total(3, () => 7) y luego un proveedor que lanza Error.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Espera 21 y la propagación del error. Comprueba por separado la conexión al proveedor real.

@@ -138,3 +138,13 @@ const buffer = await file.arrayBuffer();    // Reemplaza readAsArrayBuffer
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — FileReader API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Eventos y archivos.
+
+Lee un texto y compara result antes de la lectura y durante load.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Antes vale null. En load contiene el texto si la lectura tuvo éxito.

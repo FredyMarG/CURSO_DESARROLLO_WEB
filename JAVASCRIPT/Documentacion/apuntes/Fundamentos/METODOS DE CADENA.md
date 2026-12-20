@@ -151,3 +151,13 @@ console.log(crearSlug("  Guía de JavaScript: ¡Nivel Pro!  "));
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 📘 Guía Definitiva de Métodos de Cadena en JavaScript (ES2023–ES2025) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Cadenas.
+
+Aplica trim a " a " y compara el original con el resultado.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El original conserva los espacios. Guarda el valor retornado.

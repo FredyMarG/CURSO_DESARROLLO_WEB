@@ -128,3 +128,13 @@ Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 📐 Guía Completa del Objeto `Math` y Precisión Numérica (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Números.
+
+Compara Math.floor(-1.2) y Math.trunc(-1.2).
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Obtienes -2 y -1. Solo trunc aproxima siempre hacia cero.

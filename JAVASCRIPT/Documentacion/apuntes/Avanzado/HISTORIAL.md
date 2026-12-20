@@ -370,3 +370,13 @@ window.addEventListener("popstate", (e) => {
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — History API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Location y eventos.
+
+Añade un estado con pushState y después usa Atrás.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** La inserción no dispara popstate. La navegación al estado anterior sí puede hacerlo.

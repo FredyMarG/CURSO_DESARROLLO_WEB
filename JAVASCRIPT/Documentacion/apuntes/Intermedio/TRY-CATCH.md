@@ -1124,3 +1124,13 @@ try {
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — TRY...CATCH EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones.
+
+Lanza un Error dentro de try y registra catch y finally.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Se ejecutan ambos en ese orden. Relanza si no puedes recuperar la operación.

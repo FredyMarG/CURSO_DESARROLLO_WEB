@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Objetos Literales, Referencias y Desestructuración
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** JavaScript · Fundamentos  
+**Nivel:** JavaScript · Avanzado  
 **Prerrequisitos:** Variables y tipos (M01), Arrays (M09).  
 **Objetivo:** Comprender cómo se almacenan los objetos por referencia en memoria, cómo realizar copias superficiales sin mutar el original (`spread`) y cómo extraer propiedades o elementos mediante desestructuración y `rest`.
 
@@ -63,3 +63,13 @@ console.log(precio, descuento, otros.detalle.cantidad); // 50, 0, 3
 ## Referencias oficiales
 
 - MDN Web Docs: Trabajar con objetos, Destructuring assignment, Spread syntax (`...`), `structuredClone()`.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Objetos y arrays.
+
+Duplica un pedido con spread y cambia una propiedad de su dirección anidada.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Ambos comparten dirección. Copia también esa rama para conservar el historial.

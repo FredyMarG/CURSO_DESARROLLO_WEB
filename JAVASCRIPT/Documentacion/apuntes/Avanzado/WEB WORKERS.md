@@ -410,3 +410,13 @@ const ejecutarEnWorker = (codigoWorker, datos) => new Promise((resolve, reject) 
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — API de Web Workers en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Eventos y objetos.
+
+Envía un objeto simple a un worker y modifica la copia.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El original conserva su valor. Comunica el resultado con postMessage.

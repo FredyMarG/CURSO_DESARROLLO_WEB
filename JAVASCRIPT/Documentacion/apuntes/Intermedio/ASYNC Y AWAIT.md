@@ -848,3 +848,13 @@ const resultados = await Promise.allSettled(
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Async y Await en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Promesas y errores.
+
+Espera una promesa rechazada dentro de try en una función async.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El rechazo llega a catch. Comprueba qué ocurre si omites await y no retornas la promesa.

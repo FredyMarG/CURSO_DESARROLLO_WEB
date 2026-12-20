@@ -166,3 +166,13 @@ const categoria = edad >= 18 ? "Adulto" : "Menor";
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔢 Guía Completa de Operadores en JavaScript (ES2023–ES2025) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Tipos y valores.
+
+Compara 0 
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** 

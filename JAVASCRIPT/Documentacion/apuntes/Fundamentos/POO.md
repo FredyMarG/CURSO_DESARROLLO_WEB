@@ -173,3 +173,13 @@ console.log(Validador.esNombreValido("Ana"));   // false
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🧠 Guía Completa de Programación Orientada a Objetos (POO) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Objetos y funciones.
+
+Crea dos instancias con saldo propio y modifica una.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** La segunda conserva su saldo. Si cambia, busca estado compartido.

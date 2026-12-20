@@ -39,7 +39,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🧹</div>
                         <h3>Control de RAM</h3>
-                        <p>Evita fugas de memoria con límites máximos (LRU) y el uso de <code>WeakMap</code>.</p>
+                        <p>Compara una caché FIFO de capacidad fija con claves débiles en <code>WeakMap</code>.</p>
                     </div>
                 </div>
             </div>
@@ -195,14 +195,14 @@
             </div>
         </section>
 
-        <!-- SLIDE 7: LÍMITE LRU Y WEAKMAP -->
+        <!-- SLIDE 7: LÍMITE FIFO Y WEAKMAP -->
         <section class="slide" id="slide-7" data-slide="7" data-title="Límite de Caché y WeakMap">
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Gestión de Memoria</span>
-                    <h2 class="slide-title">6. Límite de Caché (LRU) y `WeakMap`</h2>
+                    <h2 class="slide-title">6. Límite de Caché (FIFO) y `WeakMap`</h2>
                     <p class="slide-description academy-card-description">
-                        Protege tu aplicación de fugas de memoria limitando el tamaño del <code>Map</code> o usando referencias débiles.
+                        FIFO elimina la primera clave insertada. En LRU, consultar una clave actualiza su prioridad.
                     </p>
                 </div>
 

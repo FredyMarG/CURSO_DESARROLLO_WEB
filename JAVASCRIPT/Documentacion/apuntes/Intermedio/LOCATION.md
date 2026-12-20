@@ -763,3 +763,13 @@ history.replaceState(null, "", `?${params.toString()}`);
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA — LOCATION EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Window.
+
+Separa ?q=azul#lista en search y hash.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Obtienes ?q=azul y #lista. El fragmento no es parte de la consulta.

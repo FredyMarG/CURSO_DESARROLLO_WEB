@@ -43,3 +43,13 @@ const relojId = setInterval(() => {
 ## Referencias oficiales
 
 - MDN Web Docs: `Window.setTimeout()`, `Window.clearTimeout()`, `Window.setInterval()`, `Window.clearInterval()`.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones.
+
+Programa un temporizador de 0 ms y escribe un mensaje síncrono.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Primero aparece el mensaje. El retraso mínimo no garantiza una hora exacta.

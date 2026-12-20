@@ -330,3 +330,13 @@ document.querySelectorAll(".card-animada").forEach((card) => ioAnimar.observe(ca
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — API de Intersection Observer en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** DOM y eventos.
+
+Observa un elemento fuera del área visible al iniciar.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** La primera notificación puede indicar isIntersecting falso. Compruébalo antes de cargar.

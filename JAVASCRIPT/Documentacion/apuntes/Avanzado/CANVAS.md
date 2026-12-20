@@ -384,3 +384,13 @@ ctx.stroke();
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Gráficos 2D en el Desarrollo Web (HTML5 Canvas) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** DOM y coordenadas.
+
+Dibuja y vuelve a asignar el ancho del lienzo incluso al mismo valor.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El búfer se limpia. Conserva los datos necesarios para redibujar.

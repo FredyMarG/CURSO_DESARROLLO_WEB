@@ -155,3 +155,13 @@ const tarifa = edad >= 18 ? 15 : 8;
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🚦 Guía Completa de Estructuras Condicionales (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Comparaciones.
+
+Prueba edad > 18 para un ingreso permitido desde los 18.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El límite queda fuera. Usa >= y comprueba 17, 18 y 19.

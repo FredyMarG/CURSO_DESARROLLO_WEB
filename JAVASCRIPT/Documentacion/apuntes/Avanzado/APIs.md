@@ -332,3 +332,13 @@ const [usuarios, productos] = await Promise.all([
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Las APIs en el Desarrollo Web (Consumo con Fetch) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Promesas y navegador.
+
+Simula un entorno sin la API de portapapeles.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Ofrece selección y copia manual. Si existe, contempla también un rechazo.

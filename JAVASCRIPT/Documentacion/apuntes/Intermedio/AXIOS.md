@@ -412,3 +412,13 @@ Desarrolla una función de búsqueda avanzada que reciba dos argumentos de texto
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Librería Axios (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** HTTP y promesas.
+
+Compara un 404 y una desconexión con Axios por defecto.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El primero incluye error.response. La desconexión puede dejarlo ausente.

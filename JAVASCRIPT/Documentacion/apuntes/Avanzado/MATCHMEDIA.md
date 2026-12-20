@@ -312,3 +312,13 @@ const modoLigero = window.matchMedia("(max-width: 599px), (prefers-reduced-motio
 | `mql.media` | String | Cadena serializada de la consulta |
 | `mql.addEventListener("change", fn)` | Evento | Se dispara solo al cruzar el punto de quiebre |
 | `mql.addListener()` ❌ | Obsoleto | Deprecado; usar siempre `addEventListener("change")` |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Eventos y CSS.
+
+Carga la vista ya por debajo del umbral de una media query.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Lee matches al iniciar. Esperar solo change deja la vista inicial sin configurar.

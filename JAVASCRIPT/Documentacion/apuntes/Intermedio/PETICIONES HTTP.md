@@ -250,3 +250,13 @@ Diseña conceptualmente las rutas para una API REST de una biblioteca de libros.
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Peticiones HTTP (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Datos JSON.
+
+Compara una respuesta 204 y una 404 en un cliente HTTP.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** 204 indica éxito sin contenido. 404 señala un recurso ausente.

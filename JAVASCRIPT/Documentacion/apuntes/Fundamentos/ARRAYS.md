@@ -132,3 +132,13 @@ Array.isArray(null);      // false
 | **Reemplazar índice** | `arr.with(1, "nuevo")` | Nuevo array con el índice actualizado (ES2023) |
 | **Verificar si es Array** | `Array.isArray(valor)` | `true` o `false` |
 | **Destructuring** | `const [a, b, ...resto] = arr;` | Extrae posiciones en variables |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Índices desde cero.
+
+Lee el último dato de [4, 9] usando el índice length.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Obtienes undefined. El índice correcto es length - 1.

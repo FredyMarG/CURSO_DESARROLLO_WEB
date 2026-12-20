@@ -876,3 +876,13 @@ Aunque la asincronía compleja migró a **Promesas** y **`async/await`**, los ca
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Callbacks (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones y temporizadores.
+
+Pasa guardar y luego guardar() como argumento de un temporizador.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** La segunda forma invoca de inmediato y entrega su retorno.

@@ -165,3 +165,13 @@ Predice las cinco salidas del ejemplo antes de ejecutarlo: 11, 12, 101, 13, 102.
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para ⚡ Guía Completa de Funciones en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Expresiones.
+
+Compara imprimir 4 en una función con devolver 4 al llamador.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Sin return el resultado es undefined y no sirve para sumar.

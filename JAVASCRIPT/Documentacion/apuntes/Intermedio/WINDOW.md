@@ -736,3 +736,13 @@ Además, al usar `window.open(url, "_blank", "noopener,noreferrer")`, evita que 
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA OBJETO WINDOW EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Eventos.
+
+Abre una ventana bloqueada por el navegador y examina el retorno.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Si recibes null, ofrece un enlace y evita acceder a la ventana.

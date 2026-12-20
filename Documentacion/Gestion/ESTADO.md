@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS-DIAGNOSTICO-60 · 2026-12-20
+
+Base `7769e2b0daadb1f9e7ea182eadab64997aeeb03e`. Desarrollo y auditoría técnica. [Matriz y comprobación manual](MATRIZ_PEDAGOGICA_JS.md#js-diagnostico-60--20-de-diciembre-de-2026).
+
+- [x] Contrastar las 60 asociaciones de presentación, guía y lector offline. Añadir prerrequisitos, predicción, resultado y transferencia por tema. Alinear el nivel de las guías 58–60 con Avanzado.
+- [x] Corregir FIFO frente a LRU en la presentación y guía de memoización. Node con capacidad 2 y secuencia ABACA produjo 1 acierto, 4 fallos y tamaño 2. Tras clear los tres contadores quedaron en cero.
+- [ ] Completar contraste de competencias con actividades y evaluaciones, registrar ejecución humana y Narrador real en Windows. Entorno de esta revisión Linux. Certificación V1.0 abierta. Comprobar CI y Pages del cambio.
+
 ## PEDIDOS-NODE-20261217
 
 Node conserva 17 módulos y tres proyectos. El gestor incluye una [extensión de pedidos](../../NODE/Proyectos/Tareas/pedidos/index.html) conectada al catálogo. La instalación con npm es independiente del portal y del gestor original. Evaluación avanzada de 12 preguntas. Véase la matriz Node para límites y evidencia.

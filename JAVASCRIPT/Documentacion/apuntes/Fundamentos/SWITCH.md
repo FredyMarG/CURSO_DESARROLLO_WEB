@@ -1005,3 +1005,13 @@ const resultado = (acciones[rol] ?? (() => "Acceso denegado"))();
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — SENTENCIA SWITCH EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Igualdad estricta.
+
+Usa "2" frente a case 2 con una rama default.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Se ejecuta default. Normaliza el tipo antes del switch.

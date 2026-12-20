@@ -810,3 +810,13 @@ import log, { VERSION, saludar } from './utilidades.js';
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🛡️ GUÍA MAESTRA DINÁMICA: El Modo Estricto (`"use strict"`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Declaraciones.
+
+En un script aislado con "use strict", asigna una variable inexistente.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** ReferenceError indica que falta declararla. Repite con let.

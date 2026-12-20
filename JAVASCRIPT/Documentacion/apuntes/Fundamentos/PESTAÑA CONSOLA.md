@@ -892,3 +892,13 @@ Chrome DevTools ofrece utilidades exclusivas dentro de la pestaña **Console** (
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — PESTAÑA CONSOLE EN DEVTOOLS (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones y consola.
+
+Detén una suma de "3" y 2 antes de ejecutarla.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Inspeccionar los tipos explica "32". Con conversión numérica se obtiene 5.

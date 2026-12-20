@@ -58,3 +58,13 @@ console.log('Suma total:', suma); // 12
 ## Referencias oficiales
 
 - MDN Web Docs: `for`, `for...of`, `break`, `continue`.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Arrays y bucles.
+
+Recorre dos elementos con i desde cero e i <= longitud.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Hay tres iteraciones. Usa < para evitar una lectura extra.

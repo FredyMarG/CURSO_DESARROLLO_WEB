@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Módulos ES, Estado e Inmutabilidad
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** JavaScript · Intermedio  
+**Nivel:** JavaScript · Avanzado  
 **Prerrequisitos:** Funciones (M12), POO (M16), DOM (M18).  
 **Objetivo:** Organizar aplicaciones medianas separando modelo, estado, cliente HTTP y renderizado mediante módulos ES (`export`/`import`) y actualizaciones inmutables.
 
@@ -84,3 +84,13 @@ console.assert(original[0] !== resultado[0], 'Debe copiar la tarea modificada');
 ## Referencias oficiales
 
 - MDN Web Docs: JavaScript modules (`import` / `export`), `Array.prototype.map()`, `Array.prototype.filter()`.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones y ámbito.
+
+Crea dos contadores desde una fábrica que inicia en cero y preincrementa. Llama A, A, B.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Esperas 1, 2, 1. Un 3 final revela estado compartido fuera de la fábrica.

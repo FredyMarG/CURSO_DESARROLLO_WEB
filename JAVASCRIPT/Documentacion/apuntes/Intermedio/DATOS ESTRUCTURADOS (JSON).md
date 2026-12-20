@@ -292,3 +292,13 @@ Simula la recepción de una respuesta de API corrupta usando una cadena de texto
 | `structuredClone(obj)` | Copia profunda moderna (preserva `Date`, `Map`, `Set`). | `const copia = structuredClone(original)` |
 | `[...set]` / `Object.fromEntries(map)` | Prepara `Set` y `Map` antes de serializar a JSON. | `JSON.stringify([...miSet])` |
 | `try { JSON.parse(...) } catch` | Evita que un JSON corrupto detenga la app (`SyntaxError`). | `try { return JSON.parse(raw); } catch { return null; }` |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Objetos.
+
+Serializa {a: undefined, b: null} y recupera el objeto.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Solo queda b con null. Valida los campos antes de guardar.

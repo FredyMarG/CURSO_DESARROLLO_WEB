@@ -189,3 +189,13 @@ if ('cookieStore' in window) {
 | Borrar cookie | `document.cookie = "tema=; max-age=0; path=/"` |
 | Leer cookie por nombre | `document.cookie.split('; ').find(c => c.startsWith('tema='))?.split('=')[1]` |
 | Límite aproximado | ~4 KB por cookie (se envía en cada request HTTP al mismo dominio) |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** HTTP y Document.
+
+Expira una cookie creada en /curso usando primero otra ruta.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Puede persistir la original. Usa el mismo nombre, dominio y ruta.

@@ -153,3 +153,13 @@ for (let fila = 0; fila < 3; fila++) {
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔁 Guía Completa de Bucles en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Condiciones.
+
+Traza un while que empieza en 3, resta uno y exige valor > 0.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Entra con 3, 2 y 1. Sin decremento el ciclo no termina.

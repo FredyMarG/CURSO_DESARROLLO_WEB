@@ -170,7 +170,7 @@ Si tu función recibe objetos grandes del DOM o modelos de datos como único arg
 
 # Proyecto Integrador: `memoize(fn)` Genérica con Métricas
 
-Implementación profesional lista para producción que soporta múltiples argumentos, límite máximo de caché (`maxSize`) y estadísticas de aciertos y fallos:
+Ejemplo para funciones puras con argumentos serializables sin colisiones y capacidad entera positiva que soporta múltiples argumentos, límite máximo de caché (`maxSize`) y estadísticas de aciertos y fallos:
 
 ```javascript
 const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
@@ -292,6 +292,19 @@ console.log("6! =", fact(6), "| Entradas en caché:", fact.cacheSize());
 | **Closure + `Map`** | Base de toda memoización en JS | Mantiene la caché privada y permite claves de cualquier tipo |
 | **Cache Hit / Miss** | Acierto vs Fallo en caché | Convierte recomputaciones $O(2^n)$ en lecturas $O(1)$ |
 | **Función Pura** | Requisito indispensable | Mismas entradas = misma salida sin efectos secundarios |
-| **`JSON.stringify(args)`** | Clave para múltiples argumentos | Distingue tipos y orden de parámetros |
-| **`maxSize` (LRU simple)** | Evita fugas de memoria | Elimina la entrada más antigua con `cache.keys().next().value` |
+| **`JSON.stringify(args)`** | Clave para múltiples argumentos | Puede confundir [undefined] y [null] |
+| **`maxSize` (FIFO)** | Limita el número de entradas | Elimina la entrada más antigua con `cache.keys().next().value` |
 | **`WeakMap`** | Caché con claves tipo Objeto | Permite recolección de basura automática (*Garbage Collection*) |
+
+
+Referencia sobre orden de inserción en [Map](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Map).
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones y Map.
+
+Con capacidad dos consulta A, B, A, C y vuelve a consultar A.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** FIFO recalcula A. LRU habría expulsado B al insertar C.

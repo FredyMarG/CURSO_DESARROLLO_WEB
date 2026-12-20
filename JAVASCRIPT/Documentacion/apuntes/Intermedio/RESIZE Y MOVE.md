@@ -805,3 +805,13 @@ esMovil.addEventListener("change", (e) => {
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🌐 GUÍA RESIZE, MOVE Y SCROLL EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Window y eventos.
+
+Intenta resizeTo en una pestaña ordinaria.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El navegador puede ignorarlo. Adapta el diseño al tamaño observado.

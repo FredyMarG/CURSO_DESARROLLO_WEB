@@ -987,3 +987,13 @@ Y recuerda:
 | `axios.CancelToken` | `AbortController` (`signal`) | Estándar Web API unificado para Fetch y Axios. |
 | `alert()` / `prompt()` | `<dialog>` con `.showModal()` | No bloquea el hilo principal y es estilizable. |
 | `JSON.parse(JSON.stringify(x))` | `structuredClone(x)` | Preserva `Date`, `Map`, `Set` y referencias circulares. |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** DOM y eventos.
+
+Sustituye un manejador en línea por addEventListener y pulsa una vez.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Debe ejecutarse una vez. Si se duplica, revisa si quedó el manejador anterior.

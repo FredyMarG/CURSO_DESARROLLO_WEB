@@ -450,3 +450,13 @@ const dimensionarWorkers = async () => {
 | `navigator.sendBeacon()` | Boolean | Enviar telemetría confiable al cerrar/ocultar página | No |
 | `navigator.storage.estimate()` | Promise | Uso y cuota de almacenamiento | Sí |
 | `navigator.mediaDevices.getUserMedia()` | Promise | Acceso a cámara y micrófono (y `getDisplayMedia()`) | Sí |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Condiciones.
+
+Simula una conexión a una red sin salida a internet.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** onLine puede ser true. Gestiona también el fallo de la petición.

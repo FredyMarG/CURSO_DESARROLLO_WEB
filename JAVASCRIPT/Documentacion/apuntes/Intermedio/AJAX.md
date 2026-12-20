@@ -343,3 +343,13 @@ Escribe un script de JavaScript que capture el envío de un formulario de regist
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — AJAX y XMLHttpRequest (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** HTTP y eventos.
+
+Simula un 500 que llega al evento load de XMLHttpRequest.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** load permite leer la respuesta. Inspecciona status para clasificar el fallo.

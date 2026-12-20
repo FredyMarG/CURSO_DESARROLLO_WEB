@@ -330,3 +330,13 @@ window.addEventListener("storage", (e) => {
 | `localStorage.clear()` | Borra todas las claves del dominio actual |
 | `JSON.stringify` / `JSON.parse` | Necesarios para guardar objetos y arreglos |
 | `window.addEventListener("storage", ...)` | Sincroniza cambios de `localStorage` entre otras pestañas abiertas |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** JSON y Window.
+
+Guarda false en localStorage y evalúa el valor recuperado como condición.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** La cadena "false" es verdadera en contexto booleano. Recupera el booleano con JSON.parse.

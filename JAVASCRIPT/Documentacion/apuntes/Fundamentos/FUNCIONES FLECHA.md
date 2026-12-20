@@ -504,3 +504,13 @@ console.log("5! =", factorial(5)); // 120
 | Uso con `new` | ✅ Sí (constructor) | ❌ No (`TypeError`) |
 | Objeto `arguments` | ✅ Sí | ❌ No (usar `...rest`) |
 | Retorno implícito | ❌ No | ✅ Sí (sin llaves `{}` o con `({})` para objetos) |
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Funciones.
+
+Compara x => { x * 2 } con x => x * 2 para 3.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** La primera devuelve undefined. La segunda devuelve 6.

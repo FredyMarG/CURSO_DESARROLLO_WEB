@@ -355,3 +355,13 @@ store.openCursor().onsuccess = (e) => {
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Almacenamiento en el Navegador con IndexedDB (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Eventos y objetos.
+
+Simula un aborto tras el éxito de una escritura en IndexedDB.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** El éxito de la solicitud no confirma la transacción. Espera complete.

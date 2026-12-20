@@ -778,3 +778,13 @@ document.querySelectorAll(".animar").forEach((el) => observer.observe(el));
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🖥️📜 GUÍA SCREEN, SCROLL, RESIZE Y MOVE EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Window y DOM.
+
+Desplaza una página larga 100 px desde arriba sin animación.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** scrollY cambia y screen.height permanece estable en la misma pantalla.

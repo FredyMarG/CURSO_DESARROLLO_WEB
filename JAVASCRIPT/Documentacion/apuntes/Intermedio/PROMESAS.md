@@ -504,3 +504,13 @@ Dadas dos promesas, una que tarda 1 segundo y otra que tarda 2 segundos. Utiliza
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Promesas en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Práctica de diagnóstico
+
+**Prerrequisitos.** Callbacks.
+
+Devuelve 2 desde un then y observa el siguiente then.
+
+Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+
+**Resultado esperado.** Recibe 2. Al quitar el retorno de un bloque recibe undefined.
