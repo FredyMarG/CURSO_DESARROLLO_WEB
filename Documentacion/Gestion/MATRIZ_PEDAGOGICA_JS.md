@@ -64,6 +64,10 @@ Base de inventario: `1c9716876bf4a53e3ebccdeae56c6f04b222fd6e`. Roles: IA pedag�
 | 56 | Avanzado | Cache | Comprende almacenamiento de respuestas en caché. | 37, 35 | Almacenar y recuperar respuestas con estrategia explícita. |
 | 57 | Avanzado | Service Workers | Gestiona solicitudes y funcionamiento sin conexión. | 55, 56 | Registrar un service worker y verificar actualización y funcionamiento offline. |
 
+| 58 | Avanzado | Actualización inmutable de objetos | Desestructuración, rest, spread e identidad de referencias anidadas. | 01, 09, 12, 16 | Actualizar un pedido sin modificar el historial ni perder propiedades. |
+| 59 | Avanzado | Módulos ES y cierres léxicos | Importación nombrada, fábrica y estado léxico independiente. | 12, 13, 32 | Separar lógica y vista y comprobar dos contadores independientes. |
+| 60 | Avanzado | Pruebas de comportamiento y dependencias | Inyección de funciones y expectativas independientes para casos normales, límites y fallos. | 12, 22, 59 | Probar un cálculo con un proveedor de precio controlado sin red. |
+
 ## Actividades registradas y vinculación inicial
 
 La vinculación es una propuesta de preparación mínima basada en los títulos y competencias registradas. Validar las actividades completas y sus prerrequisitos antes del cierre. Se marca offline=false conservadoramente en actividades hasta probar su ejecución sin red; no implica que todas requieran Internet.
@@ -125,7 +129,7 @@ La vinculación es una propuesta de preparación mínima basada en los títulos 
 | Proyecto | Avanzado | 16. Offline Productivity PWA | 57 |
 | Evaluación | Fundamentos | Evaluación de Fundamentos | 18 (acumulativa del nivel) |
 | Evaluación | Intermedio | Evaluación de Intermedio | 40 (acumulativa del nivel) |
-| Evaluación | Avanzado | Evaluación de Avanzado | 57 (acumulativa del nivel) |
+| Evaluación | Avanzado | Evaluación de Avanzado | 60 (acumulativa del nivel) |
 | Ejercicio | Fundamentos | 12A. Configuración Segura (?? y ?.) | 02 |
 | Ejercicio | Intermedio | 22A. Herencia por Prototipos | 20 |
 | Ejercicio | Intermedio | 22B. Temporizadores Seguros | 31 |
@@ -222,3 +226,15 @@ Base `16d5d994f6406cefafa609f8f7bff6d5dbbeacb8`. Bloques 11–16 contrastados co
 | Webpack y Babel | Candidato a ampliación posterior a módulos ES y fundamentos npm | Entradas/salidas, HTML, servidor dev, CSS global, imágenes, modo producción, Babel y objetivos de navegador; laboratorio aislado de la infraestructura de academia |
 
 Webpack/Babel se plantean como herramientas del estudiante, no como dependencias obligatorias de la plataforma. Mantener JavaScript Vanilla; contrastar Vite como alternativa sin sustituir Webpack solicitado. Verificar documentación oficial vigente durante implementación, versiones reproducibles y build real. Mantener todos los temas avanzados existentes y las 70 preguntas actuales. Pendiente identificar si las ampliaciones requieren módulos propios y actualizar registros, catálogo, rutas, evaluaciones y CI. No se certifica el curso por este contraste.
+
+## Conciliación vigente — 2026-12-19
+
+Base `aa861287ed35cc49d2b3cedbe1b9550792ae3c1d`. Las 57 entradas históricas se conservan; las tres ampliaciones publicadas son nuevas competencias, no módulos históricos recuperados. Inventario vigente: 60 (18/22/20), 70 guías y 73 preguntas (23/27/23). Las cifras anteriores se conservan como evidencia histórica.
+
+| Módulo | Ruta canónica y clave de progreso (idénticas) | Guía asociada |
+|---|---|---|
+| 58 | `JAVASCRIPT/Avanzado/58. Copias y referencias/index.html` | OBJETOS Y DESESTRUCTURACION.md |
+| 59 | `JAVASCRIPT/Avanzado/59. Modulos y cierres/index.html` | MODULOS ES Y ESTADO.md |
+| 60 | `JAVASCRIPT/Avanzado/60. Pruebas de comportamiento/index.html` | TESTING Y ARQUITECTURA.md |
+
+Rutas y claves contrastadas directamente con el índice y los atributos de las tres presentaciones. [CI #1328](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/50511796650) y [Pages #1055](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/50511796641) aprobadas para la base. Las preguntas avanzadas 21–23 amplían la evaluación; queda pendiente contrastar individualmente su correspondencia semántica. No se acredita dominio, Narrador ni aceptación humana. La revisión semántica V1.0 sigue pendiente.
