@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+model Pedido {
+  id String @id @db.VarChar(40)
+  cantidad Int
+  total Int
+
+  @@map("pedidos")
+}

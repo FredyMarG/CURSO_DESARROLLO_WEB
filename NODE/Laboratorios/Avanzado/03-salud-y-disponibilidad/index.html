@@ -68,4 +68,7 @@ module.exports = { crearServicio }; // Permite probar una instancia aislada.
 </code></pre><p><a href="solucion.cjs" download>Descargar solución</a> · <a href="solucion.test.cjs" download>Descargar pruebas nativas</a>. Ejecuta las pruebas y conserva la salida.</p><p>Alternativa: encapsula la disponibilidad en un objeto de estado. El reto puede usar una condición antes de atender la ruta de trabajo, sin cambiar las respuestas de salud.</p></details>
     </div></section>
     <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
-</main></body></html>
+<section class="academy-card-panel"><h2>Laboratorio adicional · Compartir consultas simultáneas</h2>
+<p>Después del reto de nivel Avanzado, abre <code>NODE/Ejercicios/Retos</code> en Git Bash. Ejecuta <code>node --test --test-name-pattern=Avanzado retos.test.mjs</code>.</p>
+<p>Ejecuta las pruebas con dos claves y un fallo temporal. En una copia elimina la limpieza de la promesa. Compara el contador y el siguiente intento.</p><p><strong>Evidencia.</strong> Demuestra dos llamadas para a, a, b simultáneas y tres tras repetir a. Distingue esta optimización de la unicidad persistente en la base.</p><details><summary>Interpretar los resultados</summary><p>Un Map por instancia aísla las claves. La limpieza en finally evita conservar rechazos. Solo se agrupan tareas en curso.</p></details>
+<a class="academy-pill-btn" href="../../../Ejercicios/index.html#nivel-avanzado">Volver al reto de nivel Avanzado</a></section></main></body></html>

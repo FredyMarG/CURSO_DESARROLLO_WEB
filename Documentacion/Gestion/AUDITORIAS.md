@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## Node.js · Persistencia y servicios locales · 2026-12-21
+
+Base 701670a0949e62283d796710ec557ba6426b0f3b. Esta entrada actualiza los pendientes del bloque de niveles.
+
+- [x] Tres retos ejecutables y tres ampliaciones de laboratorios en las rutas existentes. Cinco pruebas nuevas y 30 de compatibilidad correctas. Catálogo, sintaxis y contrato sin errores. Chromium a 375 y 1366 px sin desbordamiento de la página en las vistas comprobadas. 17 guías offline accesibles.
+- [x] Node 24 en Linux. Instalación limpia con npm ci, compilación estricta y diez pruebas Jest. PostgreSQL 19 con Prisma y MongoDB 7 con Mongoose en instancias locales de prueba. Dos altas concurrentes de la misma clave, conflicto y lectura tras reconectar. En ambos motores la API devolvió 401 sin credenciales, 201 al crear y 200 al consultar con el titular.
+- [x] Autorización de un comercio con JWT de práctica, carga limitada de texto, webhook local, deduplicación, reintentos, cola en memoria, cron, correo en transporte JSON y WebSocket. La demostración produjo 202, 200 y cero pendientes. No envía correo externo. El servidor de pedidos y la demostración de eventos son prácticas separadas.
+- [ ] No se acredita despliegue externo del backend ni entrega comercial de mensajes. Pendientes de validación el recorrido en Windows con depurador y Narrador, las evidencias de dominio de Node.js y el cierre V1.0. Las aprobaciones humanas de JavaScript no se trasladan. Comprobar CI y Pages del SHA resultante.
+
 ## Node.js por niveles · 2026-12-21
 
 Base d6a484126360372944cca08b4b9bc631d119b3cc. Se mantiene Fundamentos como clave interna del nivel Principiante para conservar rutas y progreso.

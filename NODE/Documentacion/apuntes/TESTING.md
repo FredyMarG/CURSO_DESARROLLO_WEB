@@ -281,7 +281,7 @@ Envía la cantidad entre comillas. Aunque TypeScript compile, los datos recibido
 
 ### 4. Persistencia relacional y documental
 
-Diseño para practicar en bases desechables independientes. La aplicación suministrada utiliza memoria. Estos fragmentos no instalan motores ni cambian su configuración.
+Diseño para practicar en bases desechables independientes. La configuración inicial utiliza memoria. La guía de Autenticación y JWT incluye los dos adaptadores ejecutables. Estos fragmentos no instalan motores ni cambian su configuración.
 
 En PostgreSQL, modela el identificador como clave primaria. La exclusión la garantiza la base incluso si dos procesos reciben el mismo pedido. Usa parámetros del controlador para los valores.
 
@@ -317,4 +317,4 @@ Un webhook recibe notificaciones HTTP de otro servicio. Valida su origen con el 
 
 ### 6. Entrega y evaluación
 
-Presenta las cuatro respuestas HTTP, una prueba que falle al romper el límite, el resultado tras restaurarlo y un diagrama del almacenamiento elegido. Diferencia resultados ejecutados de diseños pendientes de integración. Antes de desplegar necesitarás identidad verificada, permisos, persistencia, configuración separada y una prueba de recuperación. Esta aplicación local no ofrece esos controles de producción.
+Presenta las cuatro respuestas HTTP, una prueba que falle al romper el límite, el resultado tras restaurarlo y un diagrama del almacenamiento elegido. Diferencia resultados ejecutados de diseños pendientes de integración. Antes de desplegar necesitarás identidad verificada, permisos, persistencia, configuración separada y una prueba de recuperación. La siguiente práctica incorpora permisos y almacenamiento para ensayos locales. No se ha desplegado en producción.

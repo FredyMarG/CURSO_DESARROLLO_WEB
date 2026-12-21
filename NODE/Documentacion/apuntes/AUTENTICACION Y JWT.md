@@ -116,7 +116,7 @@ Autenticar identifica al actor. Autorizar decide si ese actor puede consultar es
 
 ### Ejercicio guiado
 
-Diseña una tabla para una ruta privada con tres situaciones: sesión ausente, sesión de otro propietario y sesión del titular. Usa identidades ficticias. La API local de prácticas todavía no incorpora cuentas.
+Diseña una tabla para una ruta privada con tres situaciones: sesión ausente, sesión de otro propietario y sesión del titular. Usa identidades ficticias. La demostración utiliza identidades temporales de prueba.
 
 ### Solución razonada
 
@@ -125,3 +125,69 @@ En este contrato se esperan 401, 403 y 200. En los dos primeros casos el cuerpo 
 ### Reto autónomo
 
 Añade una sesión vencida y especifica qué dato debe comprobarse antes de consultar el pedido.
+
+
+## Integración avanzada — Del pedido al aviso
+
+Después de las guías de pruebas y autenticación, utiliza una copia local de NODE/Proyectos/Tareas/extension. Abre Git Bash en esa carpeta. Usa Node 24, npm ci y npm test. La primera instalación necesita conexión para descargar dependencias y generar el cliente de Prisma.
+
+### Práctica 1. Cambiar de almacenamiento
+
+El mismo caso de uso se conecta a repositorios diferentes mediante almacenes.ts. En PostgreSQL, Prisma cuenta las filas insertadas. En MongoDB, Mongoose distingue la colisión del identificador de otros errores. En ambos casos registrar vuelve a leer la cantidad para decidir si acepta el reintento.
+
+1. Prepara bases de práctica locales y vacías. Utiliza cuentas de prueba con acceso limitado. Evita bases que contengan información real.
+2. Para PostgreSQL crea la tabla una sola vez ejecutando tabla.sql en tu cliente SQL. Para MongoDB usa una base exclusiva para esta práctica. Los comandos siguientes añaden datos de ejemplo con un identificador nuevo.
+3. Introduce en tu sesión la URL del motor correspondiente. Los ejemplos usan lectura silenciosa de Git Bash. Pulsa Enter al terminar cada URL. No guardes las cadenas de conexión en el repositorio.
+4. Ejecuta solo el bloque del motor que tengas preparado.
+
+```bash
+read -rs -p "URL de PostgreSQL " DATABASE_URL
+export DATABASE_URL
+npm run comprobar -- postgres
+```
+
+```bash
+read -rs -p "URL de MongoDB " MONGO_URL
+export MONGO_URL
+npm run comprobar -- mongo
+```
+
+**Resultado.** Cada comprobación presenta dos altas simultáneas, un intento de cambio y una lectura con otra conexión. Debe haber una creación, una repetición, un conflicto y una fila o documento de 10500 pesos. Revisa comprobar.ts y explica por qué dos lecturas previas no bastan para evitar dos inserciones.
+
+### Práctica 2. Autorizar una operación
+
+La demostración modela un único comercio. Para una aplicación con varias cuentas habría que restringir las consultas por propietario. Con npm test, abre permisos.test.ts y compara cuatro solicitudes. Falta de credencial o credencial vencida da 401, otro sujeto válido da 403, el titular crea con 201 y consulta con 200. La identidad de prueba se emite en el propio proceso y no se imprime.
+
+Para levantar el servidor local conectado a una base ya preparada, usa el motor elegido y una clave efímera. Deja la terminal abierta y detén con Ctrl+C. Desde otra terminal, una consulta sin autorización a /pedidos/demo debe dar 401. El ejemplo de uso sin cuentas corresponde únicamente al modo de memoria sin CLAVE_AULA.
+
+```bash
+export CLAVE_AULA=$(node -p "require('node:crypto').randomBytes(32).toString('base64')")
+export MOTOR=postgres
+npm start
+```
+
+Sustituye postgres por mongo para el otro adaptador. Al terminar usa unset MOTOR CLAVE_AULA DATABASE_URL MONGO_URL en Git Bash. Las pruebas generan credenciales independientes. No compartas claves ni captures valores privados.
+
+### Práctica 3. Cargar y procesar un comprobante
+
+El laboratorio de avisos corre en un puerto temporal separado del servidor de pedidos. En permisos.test.ts, enviar REC-123 en un archivo de texto devuelve 200. Cambia el contenido por otro formato y espera 400. Supera 2048 bytes y espera 413. Multer limita lo recibido y la aplicación comprueba el formato. El archivo no se conserva.
+
+### Práctica 4. Recibir dos veces y procesar una vez
+
+Ejecuta npm run avisos. La simulación usa HTTP y WebSocket locales reales. Nodemailer genera un mensaje JSON sin contactar un proveedor. El webhook usa la autorización del laboratorio y no representa un proveedor externo.
+
+**Secuencia.** HTTP 202 → clave reservada → repetición 200 → cron cada cinco segundos → cola → generación local → WebSocket con cero pendientes.
+
+Un temporizador indica cuándo intentar el trabajo. La cola indica qué trabajo queda. En avisos.ts el trabajador procesa uno por turno, evita solapamientos y aparta el trabajo tras tres fallos. Las claves y la cola solo duran mientras vive el proceso. El límite de cien identificadores es deliberado para este ejemplo.
+
+**Reto.** Predice qué cambia si sustituyes el segundo identificador por otro. Espera dos reservas nuevas y dos turnos del reloj. Adapta también la expectativa del segundo estado y espera dos mensajes en demo.ts. Explica por qué un reinicio puede perder trabajos y por qué necesitarías persistir el evento junto con el pedido.
+
+### Hoja de referencia y entrega
+
+- npm test compila y comprueba dominio, HTTP, autorización, archivos y avisos.
+- npm run comprobar -- mongo y npm run comprobar -- postgres requieren bases separadas preparadas.
+- npm run avisos inicia y cierra por sí mismo la demostración local.
+- npm start deja el servidor activo en el puerto 3030. GET /salud indica vida del proceso.
+- Node ejecuta el JavaScript compilado. TypeScript verifica tipos y Jest ejecuta pruebas. Un navegador no proporciona las conexiones de servidor de este laboratorio.
+
+Entrega una tabla con petición, predicción, resultado, prueba y explicación. Incluye una repetición concurrente, una identidad rechazada y un fallo que se recupere. Marca como pendiente cualquier motor que no hayas ejecutado. Un despliegue público necesita controles y servicios adicionales.
