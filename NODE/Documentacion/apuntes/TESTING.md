@@ -253,7 +253,54 @@ Piensa en el número de un recibo. Si la caja registró una venta y después se 
 
 Cliente → middleware JSON → ruta PUT → registrar → interfaz Repositorio → memoria
 
-En pedidos.ts, Pedido expresa el vocabulario del dominio y registrar coordina el caso de uso. El repositorio ofrece insertar y buscar. El Map actúa como fuente de datos. Esta separación ilustra DDD y la dirección de dependencias de Clean Architecture. El núcleo desconoce Express. Como ejercicio de diseño, reemplaza los códigos HTTP del caso de uso por resultados creado, repetido, conflicto e inválido y tradúcelos en la ruta. Conserva las pruebas HTTP.
+En pedidos.ts, crearPedido valida la cantidad y fija el importe. registrar decide si el pedido se puede guardar. En servidor.ts, la ruta traduce la decisión a HTTP. Ejecuta primero las pruebas de pedidos.test.ts y después busca en qué archivo se toma cada decisión.
+
+#### Diseño guiado por el dominio (DDD)
+
+El catálogo llama producto al artículo disponible. Ventas llama pedido al compromiso de compra. Aunque ambos mencionan un precio, cambiar el catálogo mañana no debería modificar el importe ya acordado. El pedido conserva su identidad por id. Dos pedidos de tres cuadernos pueden tener el mismo importe sin ser el mismo pedido.
+
+**Predicción.** Un recibo anterior contiene tres unidades por 9000. Hoy la unidad cuesta 3500. Llega otra vez la misma petición. Antes de ejecutar la prueba de precio original, elige entre 9000 y 10500 y justifica tu respuesta.
+
+**Solución.** El cálculo actual produce 10500 para un pedido nuevo. Si la clave existe y coincide la cantidad, registrar recupera el documento anterior con 9000. Cambiar la cantidad bajo la misma clave devuelve conflicto. El límite de 50 unidades es una regla de este ejercicio. Una venta real con varios productos tendría que comparar también los artículos y otras condiciones pactadas.
+
+#### Clean Architecture y Repository Pattern
+
+La interfaz Repositorio declara las operaciones requeridas por registrar. memoria.ts aporta una implementación con Map y almacenes.ts contiene los adaptadores de Prisma y Mongoose. La función iniciar de servidor.ts elige el adaptador y lo pasa como argumento. Esa entrega explícita es la inyección de dependencias. Los tipos del dominio se pueden compilar sin importar Express.
+
+| Decisión | Archivo | Evidencia |
+| --- | --- | --- |
+| Aceptar cantidades de 1 a 50 | pedidos.ts | 0, 51 y texto no producen escrituras |
+| Garantizar una sola alta por clave | memoria.ts o almacenes.ts | Dos altas simultáneas producen creado y repetido |
+| Interpretar un reintento | pedidos.ts | Se conserva el importe anterior |
+| Traducir resultados a HTTP | servidor.ts | creado 201, repetido 200, conflicto 409, inválido 400 |
+
+**Ejercicio de transferencia.** Antes de abrir comprobar.ts, diseña un consumidor de consola para registrar. Imprime el total al crear o repetir. Devuelve un código de salida distinto de cero ante conflicto. Si falla insertar, evita imprimir una confirmación.
+
+**Pista.** El consumidor solo necesita observar resultado.tipo. En el caso de un error de conexión se rechaza la promesa antes de obtener un resultado.
+
+**Solución de referencia.** En la carpeta de la extensión, tras npm test, guarda este ejemplo como cliente.cjs y ejecuta node cliente.cjs.
+
+```js
+const { registrar } = require('./dist/pedidos.js');
+const { memoria } = require('./dist/memoria.js');
+async function ejecutar() {
+  const repo = memoria();
+  for (const cantidad of [3, 3, 4]) {
+    const resultado = await registrar(repo, 'recibo', cantidad);
+    if ('pedido' in resultado) console.log(resultado.tipo, resultado.pedido.total);
+    else {
+      console.error(resultado.tipo);
+      process.exitCode = 1;
+    }
+  }
+}
+ejecutar().catch(() => {
+  console.error('No fue posible confirmar el pedido');
+  process.exitCode = 1;
+});
+```
+
+Comprueba creado 10500, repetido 10500 y conflicto. En Git Bash consulta echo $? justo después de ejecutar el programa. Debe ser 1. Explica qué puedes reutilizar al sustituir la consola por HTTP.
 
 ### 2. Ejecutar y observar
 

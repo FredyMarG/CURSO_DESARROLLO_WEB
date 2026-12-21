@@ -9,8 +9,8 @@ async function comprobar(motor: string) {
   const conexion = await conectar(motor);
   try {
     const respuestas = await Promise.all([registrar(conexion,id,3),registrar(conexion,id,3)]);
-    assert.deepEqual(respuestas.map(r=>r.estado).sort(), [200,201]);
-    assert.equal((await registrar(conexion,id,4)).estado,409);
+    assert.deepEqual(respuestas.map(r=>r.tipo).sort(), ['creado','repetido']);
+    assert.equal((await registrar(conexion,id,4)).tipo,'conflicto');
   } finally { await conexion.cerrar(); }
   const otra = await conectar(motor);
   try {

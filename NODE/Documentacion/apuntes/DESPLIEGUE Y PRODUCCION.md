@@ -109,3 +109,28 @@ La salud vuelve a responder y la consulta devuelve 404 porque se creó otro Map.
 ### Reto autónomo
 
 Escribe un plan de reversión con versión anterior, comprobación de lectura y criterio para detener el despliegue.
+
+## Laboratorio de entrega y reversión de la API de pedidos
+
+Trabaja en NODE/Proyectos/Tareas/extension con Node 24. El ensayo se ejecuta en tu PC. No requiere publicar una cuenta ni enviar datos externos.
+
+### Preparar una versión candidata
+
+1. En Git Bash registra git rev-parse HEAD y la versión de Node. Conserva la versión anterior en una carpeta separada. No sobrescribas la instancia que ya funciona.
+2. En la copia candidata ejecuta npm ci y npm test. El proceso genera Prisma Client, compila TypeScript y prueba el JavaScript de dist. Detén la entrega si falla una prueba.
+3. Para el ensayo con memoria abre una sesión sin MOTOR ni CLAVE_AULA. Inicia node dist/servidor.js. En otra terminal ejecuta curl -i http://127.0.0.1:3030/salud y después curl -i http://127.0.0.1:3030/disponible.
+4. Espera dos respuestas 200. Consulta la prueba de recuperación de pedidos.test.ts. Predice ambas respuestas si falla buscar. Ejecuta npm test en una copia sin servidor activo para comprobar tu predicción.
+
+### Interpretar y recuperar
+
+| Situación | Salud | Disponible | Decisión |
+| --- | --- | --- | --- |
+| Lectura correcta, aunque no exista la clave de prueba | 200 | 200 | Comprobar el flujo de compra |
+| Lectura fallida | 200 | 503 | Suspender entradas y revisar la conexión |
+| Proceso detenido | Sin respuesta | Sin respuesta | Revisar arranque y registros |
+
+La ruta disponible hace una lectura de prueba sin devolver datos del pedido. Una lectura correcta no prueba la capacidad de escritura. La comprobación adicional en una base de práctica es crear un pedido, repetirlo y volver a consultarlo tras reconectar. Usa npm run comprobar -- postgres o npm run comprobar -- mongo siguiendo la guía de autenticación.
+
+**Reversión.** Si la candidata falla, detén el proceso con Ctrl+C. Comprueba que el esquema sigue siendo compatible con la versión anterior antes de arrancarla desde su propia carpeta. Repite las dos consultas y verifica un pedido de práctica conocido. No restaures una base de datos sobre escrituras posteriores. Si hay cambios incompatibles, detén el ensayo y plantea una migración compatible.
+
+**Entrega.** Registra versión, motor, estados, pedido consultado y decisión. Explica por qué reiniciar el proceso no repara un almacén caído. El ejemplo escucha en la interfaz local y la cola de avisos se conserva en memoria. No uses este ensayo como prueba de un despliegue externo.

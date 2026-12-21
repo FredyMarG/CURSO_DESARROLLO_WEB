@@ -5,30 +5,25 @@ export interface Repositorio {
   buscar(id: string): Promise<Pedido | undefined>;
 }
 
-export function memoria(): Repositorio {
-  const datos = new Map<string, Pedido>();
-  return {
-    async insertar(pedido) {
-      if (datos.has(pedido.id)) return false;
-      datos.set(pedido.id, pedido);
-      return true;
-    },
-    async buscar(id) { return datos.get(id); }
-  };
+// Entrada desconocida incluso con TypeScript. El cliente no decide el precio.
+export function crearPedido(id: string, cantidad: unknown): Pedido | undefined {
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || typeof cantidad !== 'number' ||
+      !Number.isInteger(cantidad) || cantidad < 1 || cantidad > 50) return undefined;
+  return Object.freeze({ id, cantidad, total: cantidad * 3500 });
 }
 
-// Entrada desconocida incluso con TypeScript. El cliente no decide el precio.
-export async function registrar(repo: Repositorio, id: string, cantidad: unknown) {
-  if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || typeof cantidad !== 'number' ||
-      !Number.isInteger(cantidad) || cantidad < 1 || cantidad > 50) {
-    return { estado: 400, cuerpo: { error: 'Revisa el identificador y la cantidad (1–50)' } };
-  }
-  const pedido = Object.freeze({ id, cantidad, total: cantidad * 3500 });
-  if (await repo.insertar(pedido)) return { estado: 201, cuerpo: pedido };
-  // Un reintento idéntico devuelve el original. Un cambio requiere una clave nueva.
+// Los resultados se expresan en el vocabulario del negocio, sin depender del transporte.
+export type Resultado =
+  | { tipo: 'creado' | 'repetido'; pedido: Pedido }
+  | { tipo: 'invalido' | 'conflicto' };
+
+export async function registrar(repo: Repositorio, id: string, cantidad: unknown): Promise<Resultado> {
+  const pedido = crearPedido(id, cantidad);
+  if (!pedido) return { tipo: 'invalido' };
+  if (await repo.insertar(pedido)) return { tipo: 'creado', pedido };
   const previo = await repo.buscar(id);
   if (!previo) throw new Error('El repositorio perdió la reserva');
   return previo.cantidad === cantidad
-    ? { estado: 200, cuerpo: previo }
-    : { estado: 409, cuerpo: { error: 'La clave ya identifica otro pedido' } };
+    ? { tipo: 'repetido', pedido: previo }
+    : { tipo: 'conflicto' };
 }

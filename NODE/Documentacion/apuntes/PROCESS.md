@@ -292,3 +292,22 @@ El caso válido devuelve 0 y escribe el total. El inválido devuelve 1 y deja va
 ### Reto autónomo
 
 Conserva capturas separadas para el caso válido y el error.
+
+## Laboratorio de procesos y entornos
+
+Un proceso hijo tiene su propio identificador y memoria. Un worker de node:worker_threads trabaja en un hilo del mismo proceso y resulta útil para repartir cálculo intensivo. Una lectura asíncrona normal de archivos ya puede dejar libre el hilo principal sin que programes un worker para cada lectura.
+
+Guarda este ejemplo como procesos.mjs y ejecuta node procesos.mjs.
+
+```js
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+const ejecutar = promisify(execFile);
+// El hijo recibe un programa fijo. No se evalúa texto de un usuario.
+const { stdout } = await ejecutar(process.execPath, ['-p', 'process.pid']);
+console.log('Procesos distintos', Number(stdout) !== process.pid);
+```
+
+Debes obtener Procesos distintos true. El padre recoge el texto de salida cuando termina el hijo. Cambia la expresión fija a process.ppid. Ahora el hijo comunica el identificador de su padre y la comparación devuelve false.
+
+**Comparación de entornos.** Node.js, Deno y Bun son entornos de ejecución diferentes. Una operación de JavaScript puro como calcular un total se puede separar de las API específicas del entorno. En este laboratorio process.execPath, la opción -p y los módulos node: forman parte del contrato que probamos con Node.js. Para migrar, identifica las dependencias del sistema, los permisos y la manera de iniciar el proceso. Prueba primero el cálculo puro y luego cada integración en el entorno elegido. No se ha comprobado el ejemplo en Deno ni Bun.

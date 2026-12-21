@@ -1,6 +1,7 @@
 import { permiso } from './permisos';
 import express, { type ErrorRequestHandler } from 'express';
-import { memoria, registrar, type Repositorio } from './pedidos';
+import { memoria } from './memoria';
+import { registrar, type Repositorio } from './pedidos';
 
 // Express 5 propaga promesas rechazadas al middleware final.
 export function aplicacion(repo: Repositorio, clave?: Buffer) {
@@ -8,10 +9,25 @@ export function aplicacion(repo: Repositorio, clave?: Buffer) {
   if (clave) app.use('/pedidos', permiso(clave));
   app.use(express.json({ limit: '2kb' }));
   app.get('/salud', (_req, res) => { res.json({ vivo: true }); });
+  // Una lectura sin efectos comprueba el mismo adaptador que usa la API.
+  app.get('/disponible', async (_req, res) => {
+    try {
+      await repo.buscar('sonda');
+      return res.sendStatus(200);
+    } catch {
+      return res.sendStatus(503);
+    }
+  });
   app.put('/pedidos/:id', async (req, res) => {
     if (!req.is('application/json')) return res.sendStatus(415);
     const resultado = await registrar(repo, req.params.id, req.body?.cantidad);
-    return res.status(resultado.estado).json(resultado.cuerpo);
+    // Solo este adaptador entiende los códigos de HTTP.
+    switch (resultado.tipo) {
+      case 'invalido': return res.status(400).json({error:'Revisa el identificador y la cantidad (1–50)'});
+      case 'conflicto': return res.status(409).json({error:'La clave ya identifica otro pedido'});
+      case 'creado': return res.status(201).json(resultado.pedido);
+      case 'repetido': return res.status(200).json(resultado.pedido);
+    }
   });
   app.get('/pedidos/:id', async (req, res) => {
     const pedido = await repo.buscar(req.params.id);

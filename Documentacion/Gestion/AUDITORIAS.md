@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## Node.js · Arquitectura, disponibilidad y preparación de la revisión humana · 2026-12-21
+
+Base 8e8bf2b37f6a4caa56cb0e808717629c1b76e410. Se conservan las 17 rutas y los tres niveles. Evaluaciones de 11, 9 y 18 preguntas. Prácticas locales, sin publicación del servidor ni correo externo.
+
+- [x] Dominio independiente del transporte, memoria separada, consola y HTTP sobre el mismo caso de uso. Fallo de escritura, precio original e indisponibilidad con recuperación. 14 pruebas Jest en Node 24 y Linux. Repetición y reconexión verificadas con PostgreSQL y MongoDB, autorización HTTP 401/201/200 en ambos.
+- [x] Ampliación de las guías de JavaScript moderno, Process, Testing y Despliegue. Ejemplos de tarifas y consola ejecutados. Ensayo de reversión documentado. Se mantiene el alcance local de los servicios.
+- [ ] Confirmar CI y Pages del SHA que contiene esta entrada antes de avisar. Pendiente la validación humana específica de Node.js y la aceptación del propietario. No se acredita V1.0 ni el despliegue de un backend en producción.
+
 ## Node.js · Teclado y aislamiento de pruebas · 2026-12-21
 
 Base b9cf35b32f3cd8f076d291a90245cbc26447e5ee. El atajo global de diapositivas consumía Espacio en la portada. Node 24 intentaba ejecutar con node:test las suites Jest de la extensión.

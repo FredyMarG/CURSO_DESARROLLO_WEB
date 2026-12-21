@@ -1,5 +1,31 @@
 # Matriz pedagógica Node.js — inventario inicial
 
+## Node.js · Arquitectura, disponibilidad y preparación de la revisión humana · 2026-12-21
+
+Base 8e8bf2b37f6a4caa56cb0e808717629c1b76e410. Se conservan las 17 rutas y los tres niveles. Evaluaciones de 11, 9 y 18 preguntas. Prácticas locales, sin publicación del servidor ni correo externo.
+
+- [x] Dominio independiente del transporte, memoria separada, consola y HTTP sobre el mismo caso de uso. Fallo de escritura, precio original e indisponibilidad con recuperación. 14 pruebas Jest en Node 24 y Linux. Repetición y reconexión verificadas con PostgreSQL y MongoDB, autorización HTTP 401/201/200 en ambos.
+- [x] Ampliación de las guías de JavaScript moderno, Process, Testing y Despliegue. Ejemplos de tarifas y consola ejecutados. Ensayo de reversión documentado. Se mantiene el alcance local de los servicios.
+- [ ] Confirmar CI y Pages del SHA que contiene esta entrada antes de avisar. Pendiente la validación humana específica de Node.js y la aceptación del propietario. No se acredita V1.0 ni el despliegue de un backend en producción.
+
+### Competencias y evidencias para la revisión
+
+| Nivel | Recorrido | Evidencia observable |
+| --- | --- | --- |
+| Principiante | Instalación, NVM, depurador, REPL, JavaScript moderno, módulos, npm y JSON | Detener el cálculo en VS Code, distinguir 3 de la cadena y obtener 10500. Explicar cómo la fábrica conserva dos tarifas. |
+| Intermedio | Event Loop, promesas, archivos, Process, streams, seguridad y HTTP | Explicar el orden de ejecución, controlar una fila inválida y distinguir ausencia de fallo de red. |
+| Intermedio hacia Avanzado | Gestor de pedidos con Nodemon, Yargs, Winston, UUID y Fetch/Axios | Cambiar el cliente sin tocar el dominio, comparar identificadores y separar salida de diagnóstico. |
+| Avanzado | TypeScript, Express, Jest, DDD, adaptadores, repositorios e inyección | Repetir una compra y provocar conflicto. Explicar qué decisión pertenece a la entidad, al caso de uso y al adaptador. |
+| Avanzado | PostgreSQL/Prisma, MongoDB/Mongoose, JWT y límites de carga | Comprobar persistencia al reconectar, distinguir 401 de 403 y explicar el rechazo de un archivo excesivo. |
+| Avanzado | Webhook, cola, cron, correo local, WebSocket y recuperación | Mostrar un solo aviso para dos entregas. Explicar por qué la cola en memoria no resiste reinicios y cuándo retirar tráfico. |
+
+### Lista única para el propietario
+
+1. En Windows, abre Node.js con Narrador. Recorre los tres niveles con teclado, abre y cierra una práctica, vuelve de la documentación y comprueba la lectura del resultado al calificar.
+2. En VS Code sigue el ejercicio de Instalación. Confirma que puedes detenerte antes de calcular, ver cantidad 3 y obtener 10500 al continuar.
+3. Entrega una muestra de cada nivel. Indica entrada, resultado y explicación breve. Puedes usar la cotización, la lectura de JSON con un error y la repetición de pedido con conflicto.
+4. Señala incidencias con la pantalla y el paso concretos o confirma la aceptación. No incluyas secretos, cadenas de conexión ni datos privados.
+
 ## Node.js · Persistencia y servicios locales · 2026-12-21
 
 Base 701670a0949e62283d796710ec557ba6426b0f3b. Esta entrada actualiza los pendientes del bloque de niveles.

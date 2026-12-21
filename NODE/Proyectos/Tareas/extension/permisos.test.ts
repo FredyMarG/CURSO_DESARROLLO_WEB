@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { WebSocket } from 'ws';
 import jwt from 'jsonwebtoken';
 import { aplicacion } from './servidor';
-import { memoria } from './pedidos';
+import { memoria } from './memoria';
 import { laboratorio } from './avisos';
 
 const clave = randomBytes(32);

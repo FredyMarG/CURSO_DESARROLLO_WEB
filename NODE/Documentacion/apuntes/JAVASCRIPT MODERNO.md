@@ -640,3 +640,23 @@ map invoca la función interna por cada elemento. Recibes [3500,10500]. La fábr
 ### Reto autónomo
 
 Cambia el precio y conserva el arreglo de entrada. ¿Qué variable captura la función interna?
+
+## Factory Functions y callbacks
+
+Una fábrica crea una función u objeto ya configurado. Un callback es la función que entregas a otra para que la invoque. Una función flecha describe una forma de escribir funciones. Una sola función puede combinar estas características.
+
+Predice las dos líneas que imprimirá este programa. Guárdalo como tarifas.mjs y ejecuta node tarifas.mjs.
+
+```js
+// Cada llamada a la fábrica conserva un precio propio.
+const crearCotizador = precio => cantidad => precio * cantidad;
+const minorista = crearCotizador(3500);
+const mayorista = crearCotizador(3000);
+// map recibe un callback. La función devuelta por la fábrica acepta la cantidad.
+console.log([1, 3].map(minorista).join(','));
+console.log(mayorista(3));
+```
+
+La primera línea contiene 3500,10500 y la segunda 9000. El parámetro precio sigue disponible cuando se ejecuta la función interna. Cada cotizador conserva el suyo mediante un cierre léxico. El callback de map aquí es síncrono.
+
+**Reto.** Añade una tercera tarifa sin cambiar las dos anteriores. Después explica por qué llamar crearCotizador dentro de map con cada cantidad configuraría precios en lugar de calcular importes.
