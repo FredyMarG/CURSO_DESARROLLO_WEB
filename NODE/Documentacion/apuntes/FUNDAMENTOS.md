@@ -387,3 +387,19 @@ console.log(entrada + 3, Number(entrada) + 3);
 Separa entrada, operación y salida en papel. La terminal puede entregar el texto `"3"`. Multiplicar por 3500 lo convierte implícitamente, pero sumar 1 produce `"31"`. Predice qué ocurre con `Number("3") + 1`.
 
 **Comprobación.** Obtienes 4. Convertir no basta para validar. Por ejemplo, `Number("")` da cero y el pedido vacío se confundiría con una entrada ausente. En este ejercicio separaremos el formato de entrada de las reglas de la tienda.
+
+## Principiante · Importes en pesos
+
+Mantén precio y cantidad separados hasta calcular el total. Una cadena numérica puede convertirse implícitamente al multiplicar y ocultar entradas inválidas.
+
+### Ejercicio guiado
+
+En el REPL compara Number.isInteger(3) y Number.isInteger('3'). Calcula 3 * 3500.
+
+### Solución razonada
+
+Solo el número pasa la prueba y el total es 10500. Exige además una cantidad positiva.
+
+### Reto autónomo
+
+Prueba 0 y 1.5. Explica por qué necesitas dos condiciones.

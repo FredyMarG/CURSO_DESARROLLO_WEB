@@ -624,3 +624,19 @@ console.log(total(3));
 ```
 
 Ejecuta `node total.mjs`. Debes ver 10500. Coloca un punto de interrupción en la multiplicación y ejecuta el archivo con el depurador de Node en VS Code. Inspecciona cantidad, avanza una línea y observa pesos. Cambia 3 por −1 usando el signo ASCII `-1`. Explica por qué la excepción ocurre antes del punto de interrupción. Restaura el 3.
+
+## Principiante · Reglas reutilizables
+
+Una fábrica captura el precio. Una función de orden superior puede aplicar esa regla a varias cantidades sin mutar el arreglo.
+
+### Ejercicio guiado
+
+Prueba const conPrecio = precio => cantidad => precio * cantidad y después [1,3].map(conPrecio(3500)).
+
+### Solución razonada
+
+map invoca la función interna por cada elemento. Recibes [3500,10500]. La fábrica se ejecuta una sola vez.
+
+### Reto autónomo
+
+Cambia el precio y conserva el arreglo de entrada. ¿Qué variable captura la función interna?

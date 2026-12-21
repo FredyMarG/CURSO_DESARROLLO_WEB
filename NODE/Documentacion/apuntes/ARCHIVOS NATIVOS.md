@@ -735,3 +735,37 @@ Consulta la extensión del [proyecto Pedidos](../../Proyectos/Tareas/pedidos/ind
 **Transferencia:** explica por qué bloquear solo la escritura no evita que dos operaciones lean el mismo estado, predice qué sucede con dos IDs iguales y comprueba que un fallo anterior no bloquea el turno siguiente. Contrasta con el repositorio en memoria y con una futura base de datos.
 
 **Referencias:** [Sistema de archivos](https://nodejs.org/docs/latest-v22.x/api/fs.html), [Rutas](https://nodejs.org/docs/latest-v22.x/api/path.html).
+
+## Intermedio · Del JSON al archivo
+
+Leer, interpretar y validar son operaciones distintas. Conserva la causa del fallo para saber cuál debes reparar.
+
+### Ejercicio guiado
+
+Copia el programa del laboratorio de esta guía junto a pedido.json. Arráncalo desde otra carpeta y prueba un archivo ausente, uno roto y otro con cantidad cero.
+
+### Laboratorio — leer.mjs
+
+```js
+import { readFile } from 'node:fs/promises';
+try {
+  // La ruta depende del archivo del programa y no de la terminal.
+  const texto = await readFile(new URL('./pedido.json', import.meta.url), 'utf8');
+  const cantidad = JSON.parse(texto)?.cantidad;
+  if (!Number.isSafeInteger(cantidad) || cantidad < 1 || !Number.isSafeInteger(cantidad * 3500)) {
+    throw new RangeError('Cantidad inválida');
+  }
+  console.log(cantidad * 3500);
+} catch (error) {
+  console.error(error.code ?? error.name);
+  process.exitCode = 1;
+}
+```
+
+### Solución razonada
+
+La URL relativa al módulo mantiene la ubicación del archivo. La ausencia produce ENOENT, el JSON roto produce SyntaxError y el cero incumple el dominio.
+
+### Reto autónomo
+
+Entrega el código de salida y el canal utilizado en cada caso.

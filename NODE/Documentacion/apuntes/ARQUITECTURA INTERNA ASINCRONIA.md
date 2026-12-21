@@ -645,3 +645,19 @@ El Event Loop tiene fases y colas. El orden A-B-C-D del ejemplo anterior es corr
 5. **Reto:** describe (sin implementarlo todavía) cómo agregarías cancelación de tareas pendientes y distinguirías «cancelado» de «error».
 
 **Referencias:** [Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick), [API de temporizadores](https://nodejs.org/api/timers.html) y [AbortController de Node](https://nodejs.org/api/globals.html#class-abortcontroller).
+
+## Intermedio · Orden de ejecución
+
+El bucle de eventos puede atender otras tareas mientras se completa una lectura. await suspende esa función. Una multiplicación extensa sigue ocupando el hilo.
+
+### Ejercicio guiado
+
+En un archivo ejecuta console.log('A'), luego setTimeout(() => console.log('B'), 0), Promise.resolve().then(() => console.log('C')) y por último console.log('D'), cada expresión en su propia línea.
+
+### Solución razonada
+
+A y D son síncronas. La microtarea C se procesa antes del temporizador B. El retraso cero no da prioridad al temporizador.
+
+### Reto autónomo
+
+Reemplaza la microtarea por una lectura de disco. Explica por qué el orden relativo con el temporizador deja de estar garantizado.

@@ -226,3 +226,19 @@ bus.emit("dato", 2);
 ```
 
 **Diagnóstico y variación.** Cambia once por on y obtendrás dos líneas. En un stream que emite varios fragmentos, escuchar solo el primero dejaría la lectura incompleta.
+
+## Intermedio · Procesar por partes
+
+Un fragmento de stream puede contener media línea o varias. readline reconstruye las líneas sin cargar todo el informe.
+
+### Ejercicio guiado
+
+Crea cantidades.txt con 1 y 3 en líneas distintas. Usa createReadStream de node:fs como input de createInterface de node:readline. Recorre con for await (const linea of lector) y suma Number(linea) * 3500.
+
+### Solución razonada
+
+El acumulado es 14000. Comprueba cada línea antes de sumarla. Una línea vacía convertida con Number puede parecer un cero válido.
+
+### Reto autónomo
+
+Añade una línea con texto e informa la posición sin registrar el archivo completo.

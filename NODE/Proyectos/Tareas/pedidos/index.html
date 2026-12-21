@@ -101,6 +101,6 @@ node --test repositorio.test.js</code></pre>
     <p>Entrega las salidas de ambos clientes, las pruebas de frontera y una explicación de cómo conservarías los pedidos tras reiniciar. Comprueba que el dominio no importa ningún paquete de red.</p>
     <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../public/index.html">Gestor de tareas</a><a class="academy-pill-btn" href="../../../Evaluaciones/avanzado.html">Evaluación avanzada</a></nav>
   </section>
-</main>
+<section class="course-surface"><h2>Ampliación avanzada · API de pedidos</h2><p>Después de probar el gestor, abre NODE/Proyectos/Tareas/extension en tu copia local. Con Node 24 ejecuta <code>npm ci</code>, <code>npm test</code> y <code>npm start</code>. Desde otra terminal envía dos veces el mismo pedido.</p><pre><code>curl -i -X PUT http://127.0.0.1:3030/pedidos/demo -H 'Content-Type: application/json' -d '{"cantidad":3}'</code></pre><p>Comprueba 201 y después 200. Cambia a cuatro unidades y explica el 409. El servidor usa memoria local. Detén con Ctrl+C. Consulta el proyecto completo al final de la guía de Testing en <a href="../../../Documentacion/index.html?doc=TESTING.md">Documentación de Node.js</a>.</p></section></main>
 </body>
 </html>

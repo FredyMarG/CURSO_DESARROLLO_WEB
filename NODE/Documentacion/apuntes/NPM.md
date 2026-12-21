@@ -264,3 +264,19 @@ npm start
 ```
 
 La salida del programa sigue siendo 10500. Comprueba el script con `npm pkg get scripts.start`. Si npm no encuentra el archivo de proyecto, usa `pwd` y `ls` antes de crear otro. Las extensiones .mjs permiten utilizar módulos ES sin cambiar la interpretación de otros archivos .js.
+
+## Principiante · Reinicio y argumentos
+
+npm ejecuta los binarios locales de un script. Nodemon reinicia el proceso cuando cambia un archivo observado. El reinicio elimina los datos que solo viven en memoria.
+
+### Ejercicio guiado
+
+En una carpeta de práctica con npm init -y ejecuta npm install -D nodemon. Crea app.cjs con console.log(process.argv.slice(2)). Configura npm pkg set "scripts.dev=nodemon app.cjs" y ejecuta npm run dev -- --cantidad 3.
+
+### Solución razonada
+
+Verás dos textos. Modifica el mensaje, guarda y comprueba el reinicio. Detén con Ctrl+C. Más adelante Yargs convertirá las opciones y Winston separará los registros de la salida.
+
+### Reto autónomo
+
+Explica qué hace el separador -- y qué dato perderías al reiniciar.

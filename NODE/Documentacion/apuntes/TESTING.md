@@ -226,3 +226,95 @@ dos casos aprobados
 ```
 
 **Diagnóstico y variación.** El cero distingue las dos reglas. Introduce el cambio, identifica la aserción fallida y restaura la función. Agrega una tercera aserción para 0.5.
+
+## Avanzado · Diseño por contratos
+
+Una prueba de comportamiento debe sobrevivir al cambio del repositorio. La interfaz de TypeScript describe la forma del contrato y Jest comprueba el comportamiento observable.
+
+### Ejercicio guiado
+
+En la extensión de pedidos ejecuta npm ci y npm test. Lee pedidos.test.ts. Cambia el límite superior en una copia de pedidos.ts de 50 a 49. Repite y restaura el límite.
+
+### Solución razonada
+
+Falla la prueba de dos entregas de 50. Compilar no detecta ese error de negocio. Con la regla restaurada ambas entregas producen un solo pedido.
+
+### Reto autónomo
+
+Añade un caso en el que insertar rechace la promesa y comprueba que no se devuelva éxito.
+
+## Proyecto de nivel avanzado — Pedidos con TypeScript, Jest y Express
+
+Trabaja con Node 24 en NODE/Proyectos/Tareas/extension desde la raíz del repositorio. El navegador de GitHub Pages muestra el material. El servidor se ejecuta en tu equipo.
+
+### 1. Del dominio al transporte
+
+Piensa en el número de un recibo. Si la caja registró una venta y después se cortó la conexión, repetir el mismo recibo debe recuperar la venta original. Cambiar la cantidad con ese número crea un conflicto. El límite de 50 unidades pertenece a la regla de negocio.
+
+Cliente → middleware JSON → ruta PUT → registrar → interfaz Repositorio → memoria
+
+En pedidos.ts, Pedido expresa el vocabulario del dominio y registrar coordina el caso de uso. El repositorio ofrece insertar y buscar. El Map actúa como fuente de datos. Esta separación ilustra DDD y la dirección de dependencias de Clean Architecture. El núcleo desconoce Express. Como ejercicio de diseño, reemplaza los códigos HTTP del caso de uso por resultados creado, repetido, conflicto e inválido y tradúcelos en la ruta. Conserva las pruebas HTTP.
+
+### 2. Ejecutar y observar
+
+En Git Bash, desde la raíz del repositorio:
+
+```bash
+cd NODE/Proyectos/Tareas/extension
+npm ci
+npm test
+npm start
+```
+
+El compilador verifica tipos y escribe dist. Jest ejecuta el JavaScript compilado. El servidor escucha solo en tu equipo. Abre otra terminal y ejecuta:
+
+```bash
+curl -i -X PUT http://127.0.0.1:3030/pedidos/demo -H 'Content-Type: application/json' -d '{"cantidad":3}'
+curl -i http://127.0.0.1:3030/pedidos/demo
+```
+
+Repite el PUT sin cambios y después con 4. Debes ver 201, 200 en la consulta, 200 en el reintento y 409 al cambiar la cantidad. El importe sigue en 10500. Detén con Ctrl+C.
+
+### 3. Laboratorio de fallos
+
+Envía la cantidad entre comillas. Aunque TypeScript compile, los datos recibidos son desconocidos hasta validarlos. Espera 400. Retira la cabecera JSON y espera 415. Compara una clave inexistente (404) con una operación de almacenamiento rechazada (500). Inyecta un repositorio cuya función insertar lance un error. El middleware final debe ocultar los detalles internos.
+
+### 4. Persistencia relacional y documental
+
+Diseño para practicar en bases desechables independientes. La aplicación suministrada utiliza memoria. Estos fragmentos no instalan motores ni cambian su configuración.
+
+En PostgreSQL, modela el identificador como clave primaria. La exclusión la garantiza la base incluso si dos procesos reciben el mismo pedido. Usa parámetros del controlador para los valores.
+
+```sql
+CREATE TABLE pedidos (
+  id varchar(40) PRIMARY KEY,
+  cantidad integer NOT NULL CHECK (cantidad BETWEEN 1 AND 50),
+  total integer NOT NULL CHECK (total = cantidad * 3500)
+);
+INSERT INTO pedidos (id,cantidad,total) VALUES ('demo',3,10500)
+ON CONFLICT (id) DO NOTHING RETURNING id;
+SELECT cantidad,total FROM pedidos WHERE id = 'demo';
+```
+
+Repite la inserción. La segunda vez no devuelve una fila nueva. Con Prisma mapea id como @id, conserva las restricciones en la migración y distingue el error de clave única de un fallo de conexión. Si además se descuenta inventario, registra ambos cambios en una transacción y comprueba el stock antes de confirmar.
+
+En MongoDB usa una colección de prueba y conserva el identificador como _id. En mongosh:
+
+```js
+db.pedidos.updateOne({_id:'demo'},{$setOnInsert:{cantidad:3,total:10500}},{upsert:true})
+db.pedidos.findOne({_id:'demo'})
+```
+
+La primera operación inserta y la segunda ejecución encuentra un documento existente. Compara la cantidad almacenada antes de aceptar la repetición. Con Mongoose declara _id como String, cantidad con límites y validación de entero, y activa runValidators en actualizaciones. Comprueba el contrato desde dos clientes. Si el proceso se reinicia y conserva el pedido, explica dónde vive el estado.
+
+### 5. Diseño de entrega de eventos
+
+En una copia del proyecto, modela un evento pedido.creado con identificador propio. Guarda pedido y evento en la misma transacción. Un trabajador toma el evento de la cola y envía un correo de prueba. Si falla, registra el intento, limita los reintentos y conserva los fallos agotados. Un cron puede recoger trabajos vencidos. Dos trabajadores no deben reservar el mismo trabajo a la vez.
+
+Un webhook recibe notificaciones HTTP de otro servicio. Valida su origen con el mecanismo oficial del proveedor y deduplica por identificador antes de producir efectos. Un WebSocket puede avisar al navegador conectado. Tras reconectar, recupera el estado por GET. Para adjuntar comprobantes, limita tamaño, valida contenido, asigna nombres internos y verifica el permiso al descargar.
+
+**Reto de diseño.** El proveedor aceptó el correo y el trabajador se detuvo antes de registrar la confirmación. ¿Basta con una cola? No. Si el proveedor admite idempotencia, reutiliza la clave del evento. En caso contrario, concilia el estado antes de repetir el envío. Simula con un registro local de identificadores sin enviar correo real.
+
+### 6. Entrega y evaluación
+
+Presenta las cuatro respuestas HTTP, una prueba que falle al romper el límite, el resultado tras restaurarlo y un diagrama del almacenamiento elegido. Diferencia resultados ejecutados de diseños pendientes de integración. Antes de desplegar necesitarás identidad verificada, permisos, persistencia, configuración separada y una prueba de recuperación. Esta aplicación local no ofrece esos controles de producción.

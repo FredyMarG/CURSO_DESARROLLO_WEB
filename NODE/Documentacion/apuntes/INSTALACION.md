@@ -309,3 +309,19 @@ pwd
 ```
 
 Compara la ruta del ejecutable con la que obtienes desde la terminal de VS Code. Si las versiones difieren, abre una terminal nueva y usa `type -a node` en Bash para identificar instalaciones distintas. No hace falta instalar paquetes para este recorrido.
+
+## Principiante · Versiones y depuración
+
+NVM selecciona el ejecutable de la terminal. VS Code puede seguir usando una sesión anterior. Compara process.execPath antes de depurar.
+
+### Ejercicio guiado
+
+Con una versión 24 instalada, selecciona la versión exacta de nvm list mediante nvm use. En macOS o Linux con nvm-sh puedes usar nvm use 24. Ejecuta node -p "process.execPath". Abre un archivo con const cantidad = 3 y en la siguiente línea console.log(cantidad * 3500). Pon allí un punto de interrupción y pulsa F5 con Node.js.
+
+### Solución razonada
+
+En Variables debe aparecer 3 antes de imprimir 10500. En Windows comprueba where.exe node y en Bash de macOS o Linux command -v node. Si cambió la ruta, reinicia la terminal de VS Code.
+
+### Reto autónomo
+
+Conserva versión, ruta y valor observado al cambiar 3 por 4.

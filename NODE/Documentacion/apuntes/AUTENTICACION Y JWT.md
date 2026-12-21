@@ -109,3 +109,19 @@ true false false
 ```
 
 **Diagnóstico y variación.** La regla presupone una identidad verificada por el servidor. No acepta como prueba de identidad un ID enviado en el cuerpo. Añade un segundo recurso y comprueba que una misma persona obtiene decisiones distintas.
+
+## Avanzado · Identidad frente a permisos
+
+Autenticar identifica al actor. Autorizar decide si ese actor puede consultar ese pedido. El servidor obtiene la identidad de una sesión o credencial verificada.
+
+### Ejercicio guiado
+
+Diseña una tabla para una ruta privada con tres situaciones: sesión ausente, sesión de otro propietario y sesión del titular. Usa identidades ficticias. La API local de prácticas todavía no incorpora cuentas.
+
+### Solución razonada
+
+En este contrato se esperan 401, 403 y 200. En los dos primeros casos el cuerpo no incluye el pedido. El identificador de la URL por sí solo no acredita propiedad.
+
+### Reto autónomo
+
+Añade una sesión vencida y especifica qué dato debe comprobarse antes de consultar el pedido.

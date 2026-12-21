@@ -216,3 +216,19 @@ false 64
 ```
 
 **Diagnóstico y variación.** El salto modifica los bytes. Prueba con dos cadenas idénticas. Esta comparación ilustra integridad frente a una referencia conocida y no acredita quién creó un archivo.
+
+## Intermedio · Identidad y registro
+
+El identificador correlaciona sucesos. Los permisos se comprueban por separado. Un registro de diagnóstico puede exponer campos innecesarios.
+
+### Ejercicio guiado
+
+Genera un identificador con randomUUID de node:crypto. Construye un evento con id, estado y duración a partir de un objeto que también contenga un correo ficticio.
+
+### Solución razonada
+
+Selecciona explícitamente los tres campos permitidos. Comprueba que el evento no incluya el correo ni el cuerpo completo.
+
+### Reto autónomo
+
+Explica qué ocurre si generas un identificador diferente en cada reintento del mismo pedido.

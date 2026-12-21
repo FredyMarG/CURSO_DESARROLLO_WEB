@@ -800,3 +800,19 @@ Number.isSafeInteger("3")
 ```
 
 Esperas 10500, false, true y false. Un entero seguro puede ser negativo. Por eso hace falta una segunda condición. Sal con `.exit` antes de ejecutar comandos de Bash.
+
+## Principiante · Explorar sin perder el resultado
+
+El REPL imprime el valor devuelto por la expresión además de la salida explícita.
+
+### Ejercicio guiado
+
+Abre node. Compara 3500 * 3 con console.log(3500 * 3). Sal con .exit.
+
+### Solución razonada
+
+La segunda instrucción imprime el total y devuelve undefined. No guardes el retorno de console.log como total.
+
+### Reto autónomo
+
+Declara una función que devuelva el resultado sin imprimirlo.

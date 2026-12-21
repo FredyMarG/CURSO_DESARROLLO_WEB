@@ -360,3 +360,19 @@ Repite `npm start` después de cambiar únicamente el texto dentro de las comill
 | `{"cantidad":}` | JSON inválido | 1 |
 
 **Reto.** Añade una segunda referencia de producto con precio diferente. Mantén la lectura de JSON fuera del cálculo. Entrega un pedido normal, uno vacío y uno con referencia desconocida. Explica qué función debe rechazar cada error y por qué.
+
+## Principiante · Leer un pedido
+
+JSON describe datos. La sintaxis correcta no garantiza que la cantidad sea utilizable.
+
+### Ejercicio guiado
+
+En pedido.json guarda {"cantidad":3}. Compara JSON.parse('{"cantidad":3}').cantidad con JSON.parse('{"cantidad":"3"}').cantidad usando typeof.
+
+### Solución razonada
+
+El primer resultado es number y el segundo string. Si falta la llave de cierre, el análisis falla antes de poder revisar el tipo.
+
+### Reto autónomo
+
+Entrega los tres casos y clasifica cada fallo como sintaxis o regla de negocio.

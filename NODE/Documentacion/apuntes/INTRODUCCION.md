@@ -675,3 +675,19 @@ object undefined
 Una tienda vende cuadernos a 3500 pesos. Tu programa recibirá una cantidad y devolverá el total en pesos enteros. Antes de instalar nada, escribe qué debe pasar con 3, 0 y −1. Aceptaremos cero como pedido vacío y rechazaremos cantidades negativas.
 
 **Comprueba tu predicción.** Los resultados son 10500, 0 y un error de cantidad. Este primer cálculo puede ejecutarse sin navegador, servidor HTTP ni base de datos. Conserva estas entradas para los siguientes módulos. La API de bienvenida de esta guía es una ampliación para retomar después de HTTP.
+
+## Principiante · Del navegador a la terminal
+
+El motor interpreta JavaScript. El entorno decide qué recursos puedes usar. Node expone process y el navegador ofrece document.
+
+### Ejercicio guiado
+
+En Git Bash ejecuta node -p "typeof process" y node -p "typeof document". Predice ambos resultados antes de pulsar Enter.
+
+### Solución razonada
+
+Obtienes object y undefined. Si una función usa document, separa el cálculo del código que muestra el resultado.
+
+### Reto autónomo
+
+Explica cómo compartirías el cálculo de un pedido con una página web.

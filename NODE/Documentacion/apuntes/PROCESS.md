@@ -276,3 +276,19 @@ falta
 ```
 
 **Diagnóstico y variación.** Ejecuta node prueba.mjs 0 y después node prueba.mjs abc. Obtendrás 0 y NaN. Añade una validación para impedir que una cadena vacía se interprete como cero.
+
+## Intermedio · Salida para otros programas
+
+stdout permite encadenar resultados y stderr conserva diagnósticos. process.exitCode deja terminar las escrituras pendientes.
+
+### Ejercicio guiado
+
+En Git Bash ejecuta node leer.mjs > resultado.txt 2> errores.txt y en la siguiente línea echo $?. Repite con una cantidad negativa.
+
+### Solución razonada
+
+El caso válido devuelve 0 y escribe el total. El inválido devuelve 1 y deja vacío resultado.txt. Cada redirección reemplaza la captura anterior.
+
+### Reto autónomo
+
+Conserva capturas separadas para el caso válido y el error.

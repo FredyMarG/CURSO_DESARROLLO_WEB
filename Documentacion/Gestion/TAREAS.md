@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Node.js por niveles · 2026-12-21
+
+Base d6a484126360372944cca08b4b9bc631d119b3cc. Se mantiene Fundamentos como clave interna del nivel Principiante para conservar rutas y progreso.
+
+- [x] Principiante (01–08), Intermedio (09–14), Avanzado (15–17). 17 prácticas con solución y reto dentro de las guías, acceso desde la portada y lectura offline. 11, 9 y 15 preguntas respectivamente. Se mantienen los tres proyectos del catálogo.
+- [x] Extensión local en NODE/Proyectos/Tareas/extension. Node 24, TypeScript, Express y Jest. Desde esa carpeta, npm ci y npm test. Ocho pruebas aprobadas en Linux, incluida la API en puerto local. CLI original con Fetch y Axios y almacenamiento JSON, 13 pruebas aprobadas. Cinco casos del laboratorio leer.mjs.
+- [x] Chromium local a 375 y 1366 px en portada, proyecto de pedidos y tres evaluaciones. Calificación con la clave y reinicio. Apertura de las 17 guías offline. Compatibilidad Node 30/30 y contrato de plantilla sin regresiones.
+- [ ] PostgreSQL y MongoDB incluyen ejercicios de diseño y consultas. Quedan la integración ejecutable Prisma/Mongoose, autorización de la API de práctica, servicios de mensajería, archivos, eventos y despliegue real. Ampliar las actividades independientes y verificar las competencias con evidencia humana. Pendientes Windows con depurador, Narrador para Node y certificación V1.0. CI y Pages se comprueban sobre el SHA publicado.
+
 ## JS · Validación del propietario · 2026-12-21
 
 - [x] El propietario confirmó que Narrador de Windows funciona en JavaScript y validó las evidencias de dominio del estudiante. Se dan por atendidos ambos pendientes de validación humana.

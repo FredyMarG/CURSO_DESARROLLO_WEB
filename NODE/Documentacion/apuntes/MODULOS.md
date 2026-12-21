@@ -921,3 +921,19 @@ console.log(total(3));
 ```
 
 Ejecuta `node app.mjs`. Debes ver 10500 una sola vez. Si aparece dos veces, revisa la llamada que quedó en el módulo importado. Si el módulo no se encuentra, compara el nombre del archivo y la extensión con la ruta del import.
+
+## Principiante · Contratos de módulos
+
+Una exportación con nombre obliga a acordar cómo se llama la operación. Un archivo .mjs selecciona módulos ES explícitamente.
+
+### Ejercicio guiado
+
+Guarda export const total = n => n * 3500 en precio.mjs. En app.mjs escribe import { total } from './precio.mjs' y en la línea siguiente console.log(total(3)). Ejecuta node app.mjs.
+
+### Solución razonada
+
+Se imprime 10500. Si renombras solo la exportación, el enlace falla antes de calcular. Puedes importar con un alias usando as.
+
+### Reto autónomo
+
+Exporta también el precio y úsalo para justificar el resultado.

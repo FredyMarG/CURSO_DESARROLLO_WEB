@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "name": "pedidos-local",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
+    "jest": "^30.5.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && jest --runInBand dist",
+    "start": "npm run build && node dist/servidor.js"
+  }
+}

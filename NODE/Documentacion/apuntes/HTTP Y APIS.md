@@ -234,3 +234,19 @@ console.log(cuerpo.length, Buffer.byteLength(cuerpo, "utf8"));
 ```
 
 **Diagnóstico y variación.** La longitud de la cadena cuenta unidades UTF-16. El encabezado requiere los bytes transmitidos. Sustituye café por cafe y explica por qué desaparece la diferencia.
+
+## Intermedio · HTTP y adaptadores
+
+Un 404 del catálogo significa que el producto no existe. Un fallo de transporte impide averiguarlo. Si ambos se convierten en null, el usuario recibe un diagnóstico incorrecto.
+
+### Ejercicio guiado
+
+En NODE/Proyectos/Tareas/pedidos ejecuta npm ci y luego node cli.js --cliente fetch --cantidad 3. Repite con axios. Lee interpretar y el interceptor de respuesta en adaptadores.js.
+
+### Solución razonada
+
+Ambos clientes devuelven Cuaderno y cantidad 3 con identificadores distintos. El interceptor observa el estado. El dominio recibe el mismo contrato. Yargs lee las opciones y Winston registra el resultado.
+
+### Reto autónomo
+
+Prueba --cantidad 0. Comprueba la salida de error y explica por qué no se debe consultar el catálogo.

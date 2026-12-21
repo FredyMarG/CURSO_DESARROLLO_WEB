@@ -93,3 +93,19 @@ console.log(estado(true).disponibilidad, estado(false).salud, estado(false).disp
 ```
 
 **Diagnóstico y variación.** Este modelo no abre un servidor. Contrástalo con el laboratorio de salud y disponibilidad. Comprueba que el proceso sigue respondiendo mientras deja de aceptar trabajo nuevo.
+
+## Avanzado · Disponibilidad y recuperación
+
+Un proceso puede responder aunque su repositorio esté caído. Distingue vida del proceso, disponibilidad para recibir trabajo y conservación de datos.
+
+### Ejercicio guiado
+
+Arranca la extensión local, guarda un pedido y comprueba /salud. Detén con Ctrl+C, arranca otra vez y consulta el pedido anterior.
+
+### Solución razonada
+
+La salud vuelve a responder y la consulta devuelve 404 porque se creó otro Map. Para admitir tráfico que requiera persistencia comprueba el almacén en una ruta de disponibilidad separada.
+
+### Reto autónomo
+
+Escribe un plan de reversión con versión anterior, comprobación de lectura y criterio para detener el despliegue.
