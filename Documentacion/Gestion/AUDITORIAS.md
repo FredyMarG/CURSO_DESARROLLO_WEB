@@ -1,5 +1,12 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## JS · Validación del propietario · 2026-12-21
+
+- [x] El propietario confirmó que Narrador de Windows funciona en JavaScript y validó las evidencias de dominio del estudiante. Se dan por atendidos ambos pendientes de validación humana.
+- [ ] La certificación V1.0 queda sujeta al cierre conjunto previsto en AGENTS.md.
+
+Referencia de la revisión documental: `0956f6628b203c5ce074d8b25f4b875db5d2f838` (CI y Pages aprobados). La confirmación es del propietario. No se atribuye a una nueva ejecución automática ni se desglosa por escenario.
+
 ## NODE-PEDIDO-FUNDAMENTOS · 2026-12-20
 
 Base `37c751bfad4d76413852c5e023924f80309e068e`. Revisión pedagógica y ejecución técnica. Las ocho guías de Fundamentos comparten un pedido de cuadernos, desde la predicción hasta la lectura de JSON. Es una práctica integrada sin rutas nuevas. Se conserva la API como ampliación posterior a HTTP.
