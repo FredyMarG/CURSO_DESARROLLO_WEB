@@ -248,6 +248,9 @@
 
     // --- Atajos de teclado globales ---
     document.addEventListener('keydown', (e) => {
+        // Las portadas sin diapositivas y los controles nativos conservan sus teclas.
+        if (!totalSlides || e.defaultPrevented) return;
+        if (e.key === ' ' && e.target.closest?.('summary,button,a[href],[contenteditable=true]')) return;
         // Evita interceptar teclas mientras el usuario escribe en inputs o editores
         const tag = document.activeElement?.tagName;
         if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;

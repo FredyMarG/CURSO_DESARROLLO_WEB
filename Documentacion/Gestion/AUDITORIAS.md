@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## Node.js · Teclado y aislamiento de pruebas · 2026-12-21
+
+Base b9cf35b32f3cd8f076d291a90245cbc26447e5ee. El atajo global de diapositivas consumía Espacio en la portada. Node 24 intentaba ejecutar con node:test las suites Jest de la extensión.
+
+- [x] Respetar controles nativos y vistas sin diapositivas. Chromium a 320 px, abrir y cerrar los seis desplegables por teclado. Las tres evaluaciones muestran cero al seleccionar todas las respuestas incorrectas y se pueden reiniciar.
+- [x] Separar las doce comprobaciones del gestor y repositorio de las diez pruebas Jest de la extensión. Excluir dist y archivos locales de entorno del proyecto avanzado. 33 pruebas de ejercicios y laboratorios aprobadas. Sin cambios de contenido de los otros cursos.
+- [ ] Permanecen las validaciones de Windows y dominio del alumno de Node.js y la comprobación remota de la entrega.
+
 ## Node.js · Persistencia y servicios locales · 2026-12-21
 
 Base 701670a0949e62283d796710ec557ba6426b0f3b. Esta entrada actualiza los pendientes del bloque de niveles.

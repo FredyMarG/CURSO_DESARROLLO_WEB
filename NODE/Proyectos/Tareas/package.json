@@ -4,7 +4,7 @@
   "description": "",
   "main": "src/index.js",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/tareas.test.js pedidos/repositorio.test.js",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "web": "node src/server.js"
