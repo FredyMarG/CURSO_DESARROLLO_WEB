@@ -6,6 +6,15 @@
 
 ---
 
+## Confirmación del propietario — 21 de diciembre de 2026
+
+- [x] Funcionamiento de Narrador de Windows en JavaScript, confirmado por el propietario.
+- [x] Evidencias de dominio del estudiante, validadas por el propietario.
+
+Fuente: [confirmación del propietario](https://chatgpt.com/c/6b294861-f318-83ea-b8f3-e5810a7ffe40?messageId=14c5dea6-7536-438a-ab01-3d854923c96b), registrada en [ESTADO, TAREAS y AUDITORIAS](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/commit/d6a484126360372944cca08b4b9bc631d119b3cc). Se acredita la confirmación general, no una transcripción de anuncios ni la ejecución individual de cada escenario de esta lista. Las casillas restantes conservan su alcance; no se declara certificación V1.0 ni se traslada esta aprobación a otros cursos.
+
+Conciliación documental (rol: IA auditora y ejecutora): base `d145eaaeac7aaf22824873c79ee2891e7865ea5e`, [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/50859175226) y [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/50859175091) aprobadas para esa base; pendiente verificar el SHA de esta conciliación.
+
 ## 1. Inspección visual, comparación con HTML/CSS y tema amarillo JS
 
 - [ ] **Portada de JavaScript (`JAVASCRIPT/index.html`):** Comprobar tema amarillo JS (`#facc15`), barra superior con enlace a Portal y catálogo, progreso del curso, tarjetas de `60` módulos ordenadas (`18` Fundamentos, `22` Intermedio, `20` Avanzado) y enlaces a centros de práctica.
@@ -22,7 +31,7 @@
 ## 3. Accesibilidad, teclado y Narrador de Windows / NVDA
 
 - [ ] **Navegación por teclado:** Recorrer controles con `Tab` / `Shift+Tab`, verificar indicador de foco visible (`outline: 2px solid`) y apertura/cierre de `<details>` (`Enter` / `Espacio`).
-- [ ] **Narrador de Windows (`Ctrl + Win + Enter`) o NVDA:**
+- [x] **Narrador de Windows (`Ctrl + Win + Enter`) o NVDA:** funcionamiento general confirmado por el propietario (véase confirmación anterior). Escenarios de referencia, sin evidencia individual desglosada:
   - Comprobar lectura de encabezados (`h1`–`h3`), botones (`Anterior`, `Siguiente`, `Mapa`, `Modo guía`, `🏠 Curso`), etiquetas de formularios en ejercicios/evaluaciones y retroalimentación `aria-live`.
 
 ## 4. Ejecución real de prácticas, offline y conservación de progreso
