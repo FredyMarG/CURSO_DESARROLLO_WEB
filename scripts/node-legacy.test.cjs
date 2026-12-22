@@ -11,7 +11,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASE = '609a631690f818c673513ae08b2484189994746b';
 const NAMES = ["01. Introduccion","02. Fundamentos","03. Instalacion","04. REPL","05. JavaScriptModerno","06. Modulos","07. NPM","08. JSON","09. Asincronia","10. ArchivosNativos","11. Process","12. EventosStreams","13. CryptoSeguridad","14. HttpApi","15. Testing","16. AutenticacionJWT","17. DespliegueProduccion"];
-const level = n => n <= 8 ? 'Fundamentos' : n <= 14 ? 'Intermedio' : 'Avanzado';
+const level = n => n <= 8 ? 'Principiante' : n <= 14 ? 'Intermedio' : 'Avanzado';
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const original = p => execFileSync('git', ['show', BASE + ':' + p], {cwd: ROOT, encoding: 'utf8'});
 const blocks = source => [...source.matchAll(/<(p|li|pre|h[1-6]|textarea)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).filter(text => text.length > 30);
@@ -82,7 +82,7 @@ for (const [i, name] of NAMES.entries()) {
         const available = new Set(blocks(canonical));
         const installation = name === '03. Instalacion'; // Solo esta ruta admite cambios de consola autorizados.
         for (const text of blocks(old)) {
-            const expected = installation ? installationBlocks.get(text) || text : text;
+            const expected = (installation ? installationBlocks.get(text) || text : text).replace('NODE/Fundamentos/', 'NODE/Principiante/');
             assert.ok(available.has(expected), 'Bloque educativo ausente: ' + expected.slice(0, 100));
         }
         for (const script of scripts(old)) {
@@ -100,3 +100,31 @@ for (const [i, name] of NAMES.entries()) {
         }
     });
 }
+
+// La distribución canónica y las claves guardadas sobreviven al cambio de nombre del nivel.
+test('Node: niveles 8/6/3, catálogo de navegación y progreso histórico', () => {
+    const vm = require('node:vm'); // Evalúa el registro de datos sin navegador.
+    const context = {window:{}}; // Proporciona únicamente el destino del registro global.
+    vm.runInNewContext(read('RESOURCES COURSE/config/courses.js'), context);
+    const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item=>item.courseId==='node' && item.kind==='module');
+    assert.equal(modules.length,17);
+    assert.deepEqual(['Principiante','Intermedio','Avanzado'].map(dir=>fs.readdirSync(path.join(ROOT,'NODE',dir),{withFileTypes:true}).filter(entry=>entry.isDirectory()).length),[8,6,3]);
+    const portal = read('NODE/index.html');
+    for (const [i,name] of NAMES.entries()) {
+        const canonical = 'NODE/'+level(i+1)+'/'+name+'/index.html';
+        const key = canonical.replace('NODE/Principiante/','NODE/Fundamentos/');
+        const item = modules.find(entry=>entry.href===canonical);
+        assert.ok(item,'Módulo ausente en registro: '+canonical);
+        assert.equal(item.progressKey,key);
+        assert.ok(read(canonical).includes('data-course-progress-key="'+key+'"'));
+        assert.ok(portal.includes('data-course-progress="'+key+'"'));
+        assert.ok(portal.includes('href="'+canonical.slice(5).replaceAll(' ','%20')+'"'));
+        if(i<8) {
+            const alias = read(key);
+            const href = alias.match(/data-legacy-destination href="([^"]+)"/)?.[1];
+            assert.ok(href);
+            assert.equal(path.posix.normalize(path.posix.join(path.posix.dirname(key),decodeURIComponent(href))),canonical);
+            assert.deepEqual(fs.readdirSync(path.join(ROOT,path.posix.dirname(key))),['index.html']);
+        }
+    }
+});

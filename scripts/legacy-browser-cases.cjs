@@ -3,7 +3,7 @@
 module.exports = async function visitCompatibility({go,page,browser,frame,check,waitFor}) {
     const names = ["01. Introduccion","02. Fundamentos","03. Instalacion","04. REPL","05. JavaScriptModerno","06. Modulos","07. NPM","08. JSON","09. Asincronia","10. ArchivosNativos","11. Process","12. EventosStreams","13. CryptoSeguridad","14. HttpApi","15. Testing","16. AutenticacionJWT","17. DespliegueProduccion"];
     for (const [i,name] of names.entries()) {
-        const level = i < 8 ? 'Fundamentos' : i < 14 ? 'Intermedio' : 'Avanzado';
+        const level = i < 8 ? 'Principiante' : i < 14 ? 'Intermedio' : 'Avanzado';
         const old = 'NODE/' + name + '/index.html';
         const canonical = 'NODE/' + level + '/' + name + '/index.html';
         const suffix = '?compat=1#compatibility';
@@ -12,6 +12,15 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
         const expected = new URL(canonical+suffix,location.origin+'/curso/').href;
         await waitFor('Redirección ' + name,()=>page()?.URL===expected && !!browser().AcademySlides);
         check('Node: destino, parámetros y ancla ' + name, page().URL===expected);
+        if (i < 8) {
+            // Prueba también la ruta canónica anterior sin cambiar la clave de progreso.
+            const secondSuffix = '?compat=2#compatibility';
+            const secondExpected = new URL(canonical + secondSuffix, location.origin+'/curso/').href;
+            frame.src = new URL('NODE/Fundamentos/' + name + '/index.html' + secondSuffix, location.origin+'/curso/').href;
+            await waitFor('Redirección Fundamentos ' + name,()=>page()?.URL===secondExpected && !!browser().AcademySlides);
+            check('Node: compatibilidad Fundamentos ' + name, page().URL===secondExpected);
+            check('Node: clave histórica ' + name, page().body.dataset.courseProgressKey === 'NODE/Fundamentos/' + name + '/index.html');
+        }
         check('Node: única hoja y tema ' + name, page().querySelectorAll('link[rel="stylesheet"]').length===1 && browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim()==='#10b981');
         for (const width of [375,1366]) {
             frame.style.width = width+'px';

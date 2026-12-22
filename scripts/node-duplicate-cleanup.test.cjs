@@ -71,6 +71,6 @@ for(const [old,canonical] of pairs) {
         // Compara la revisión de retirada, no impide mejorar el contenido canónico en el futuro.
         const current=execFileSync('git',['show','bfe113df8aa65a12b3f04bbf8047aee6a3a26eb3:'+canonical],{cwd:ROOT});
         assert.deepEqual(current,original,'La copia canónica debe conservar el contenido en Git');
-        assert.ok(fs.existsSync(path.join(ROOT,canonical)),'Falta archivo canónico');
+        assert.ok(fs.existsSync(path.join(ROOT,canonical.replace('NODE/Fundamentos/', 'NODE/Principiante/'))),'Falta archivo canónico');
     });
 }

@@ -1,5 +1,13 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## NODE-RUTAS-8-6-3 · 2026-12-22
+
+Rol IA ejecutora/técnica; base `4c0a613996a2a851249b810f0adc728384cf62e0` (CI 50944030987 y Pages 50944030928 exitosas). Autorización del propietario: carpetas Principiante, Intermedio y Avanzado. Ver [inventario de rutas](INVENTARIO_NODE.md).
+
+- [x] Traslado físico de 8 módulos iniciales, con 8 auxiliares idénticos; 6 intermedios y 3 avanzados ya tenían ubicación canónica. Registro de cursos, portada, enlaces de actividades, lector y matriz actualizados; claves de progreso históricas preservadas. 25 páginas de compatibilidad sin contenido pedagógico duplicado.
+- [x] Validación de enlaces global (7038 comprobaciones, NODE excluido), revisión separada de 59 índices Node (508 referencias locales, cero faltantes), catálogo y sintaxis sin errores, contrato (398 rutas, cero regresiones), 84 pruebas aprobadas. Se añade comprobación de organización y claves históricas, sin retirar pruebas previas.
+- [ ] Chromium local no pudo arrancar: falta binario. Confirmar CI y Pages del SHA publicado, incluidas pruebas de compatibilidad en navegador. No se concede certificación V1.0 ni aceptación humana.
+
 ## Orden de ejecución pedagógica — 2026-12-04
 
 Ratificado por el propietario: 1. Git y GitHub (mantener lo aprobado); 2. CSS (completar documentación y prácticas); 3. HTML (pendientes pedagógicos); 4. JavaScript (módulos y proyectos); 5. Node.js (formación backend). Iniciar CSS después del cierre técnico de la plantilla. No implica cambiar la secuencia didáctica de prerrequisitos del portal. Trabajar únicamente en main y conservar el estándar V1.0.

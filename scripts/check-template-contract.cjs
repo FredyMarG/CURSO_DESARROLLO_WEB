@@ -170,7 +170,7 @@ function run() {
     for (const file of currentRoutes) {
         if (!tracked.has(file)) { errors.push(file+': ruta registrada no versionada'); continue; } // No acepta recursos fantasma.
         const current = signature(file,fs.readFileSync(path.join(ROOT,file),'utf8')); // Lee la página actual.
-        const baselineFile = MIGRATED_JS_REVERSE.get(file) || file;
+        const baselineFile = MIGRATED_JS_REVERSE.get(file) || file.replace(/^NODE\/Principiante\//, 'NODE/Fundamentos/'); // Conserva la deuda histórica del mismo módulo Node.
         const previous = baseFiles.has(baselineFile) ? signature(baselineFile,git(['show',BASE+':'+baselineFile])) : null; // Recupera solo deuda existente.
         for (const problem of violations(current,previous)) errors.push(file+': '+problem);
         if (expectedMotor(file) !== MOTOR && current.motor !== 1) errors.push(file+': falta o se duplica el motor especializado compartido'); // No permite ocultar deuda mediante una excepción.
@@ -192,7 +192,7 @@ function run() {
             if (!currentRoutes.has(renamedTarget)) errors.push(file+': falta ruta renombrada en el registro');
             continue;
         }
-        const migratedTarget = MIGRATED_JS_ROUTES.get(file);
+        const migratedTarget = MIGRATED_JS_ROUTES.get(file) || (file.startsWith('NODE/Fundamentos/') ? file.replace('NODE/Fundamentos/', 'NODE/Principiante/') : null);
         if (migratedTarget) {
             if (!currentRoutes.has(migratedTarget) || !tracked.has(file)) {
                 errors.push(file+': falta ruta migrada o enlace de compatibilidad');
