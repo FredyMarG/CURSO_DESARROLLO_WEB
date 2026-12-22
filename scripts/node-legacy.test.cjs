@@ -72,7 +72,8 @@ for (const [i, name] of NAMES.entries()) {
         const newPath = 'NODE/' + level(i + 1) + '/' + name + '/index.html';
         const old = original(oldPath);
         const canonical = read(newPath);
-        const alias = read(oldPath);
+        assert.ok(!fs.existsSync(path.join(ROOT, path.posix.dirname(oldPath))), 'No conservar carpetas históricas físicas');
+        const alias = require('./node-legacy-routes.cjs').render(oldPath);
         const href = alias.match(/data-legacy-destination href="([^"]+)"/)?.[1];
         assert.ok(href, 'Falta enlace accesible de compatibilidad');
         assert.equal(path.posix.normalize(path.posix.join(path.posix.dirname(oldPath), decodeURIComponent(href))), newPath);
@@ -109,6 +110,7 @@ test('Node: niveles 8/6/3, catálogo de navegación y progreso histórico', () =
     const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item=>item.courseId==='node' && item.kind==='module');
     assert.equal(modules.length,17);
     assert.deepEqual(['Principiante','Intermedio','Avanzado'].map(dir=>fs.readdirSync(path.join(ROOT,'NODE',dir),{withFileTypes:true}).filter(entry=>entry.isDirectory()).length),[8,6,3]);
+    assert.deepEqual(fs.readdirSync(path.join(ROOT,'NODE')).sort(), ['Avanzado','Documentacion','Ejercicios','Evaluaciones','Intermedio','Laboratorios','Principiante','Proyectos','index.html'].sort());
     const portal = read('NODE/index.html');
     for (const [i,name] of NAMES.entries()) {
         const canonical = 'NODE/'+level(i+1)+'/'+name+'/index.html';
@@ -120,11 +122,40 @@ test('Node: niveles 8/6/3, catálogo de navegación y progreso histórico', () =
         assert.ok(portal.includes('data-course-progress="'+key+'"'));
         assert.ok(portal.includes('href="'+canonical.slice(5).replaceAll(' ','%20')+'"'));
         if(i<8) {
-            const alias = read(key);
+            const alias = require('./node-legacy-routes.cjs').render(key);
             const href = alias.match(/data-legacy-destination href="([^"]+)"/)?.[1];
             assert.ok(href);
             assert.equal(path.posix.normalize(path.posix.join(path.posix.dirname(key),decodeURIComponent(href))),canonical);
-            assert.deepEqual(fs.readdirSync(path.join(ROOT,path.posix.dirname(key))),['index.html']);
+            assert.ok(!fs.existsSync(path.join(ROOT,path.posix.dirname(key))), 'No conservar copias locales');
         }
+    }
+});
+
+// Verifica el paquete real que publica Pages y su igualdad con las redirecciones anteriores.
+test('Node: Pages genera exactamente los 25 accesos históricos sin sobrescribir módulos', () => {
+    const generator = require('./node-legacy-routes.cjs');
+    const folder = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'node-pages-'));
+    const previousDelivery = 'e0f953b07bc7e2452d770e6c2a3425c18cb8ff7b';
+    try {
+        const aliases = [];
+        for (const [i, name] of NAMES.entries()) {
+            const canonical = 'NODE/' + level(i+1) + '/' + name + '/index.html';
+            const target = path.join(folder,canonical);
+            fs.mkdirSync(path.dirname(target), {recursive:true});
+            fs.copyFileSync(path.join(ROOT,canonical),target);
+            aliases.push('NODE/'+name+'/index.html');
+            if (i<8) aliases.push('NODE/Fundamentos/'+name+'/index.html');
+        }
+        assert.equal(generator.generate(folder),25);
+        for(const alias of aliases) {
+            const before = execFileSync('git',['show',previousDelivery+':'+alias],{cwd:ROOT});
+            assert.deepEqual(fs.readFileSync(path.join(folder,alias)),before);
+            const canonical = generator.destination(alias);
+            assert.deepEqual(fs.readFileSync(path.join(folder,canonical)),fs.readFileSync(path.join(ROOT,canonical)));
+        }
+        assert.throws(()=>generator.generate(folder),/Ruta histórica ocupada/);
+        assert.equal(generator.render('NODE/desconocido/index.html'),null);
+    } finally {
+        fs.rmSync(folder,{recursive:true,force:true}); // Solo elimina el paquete temporal desechable.
     }
 });

@@ -16,7 +16,7 @@ const textFiles=tracked.filter(file=>/\.(html|js|cjs|mjs|css|json|md|txt|yml|yam
 const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const oldNode=file=>/^NODE\/\d[^/]*\//.test(file);
 const groups=report.duplicateGroups.map(group=>{
-    const old=group.files.filter(oldNode), canonical=group.files.filter(file=>/^NODE\/(Fundamentos|Intermedio|Avanzado)\//.test(file));
+    const old=group.files.filter(oldNode), canonical=group.files.filter(file=>/^NODE\/(Principiante|Intermedio|Avanzado)\//.test(file));
     const kind=old.length&&canonical.length?'node-historical-copy':group.files.some(file=>file.endsWith('.ttf'))?'educational-font':group.files.some(file=>/\.(jpg|png)$/i.test(file))?'educational-image':'independent-demo-data';
     const candidates=old.map(file=>{
         const other=canonical.find(item=>item.slice(item.indexOf('/',5)+1)===file.slice(5));

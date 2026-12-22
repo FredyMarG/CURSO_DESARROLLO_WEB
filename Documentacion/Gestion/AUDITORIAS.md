@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## NODE-RAÍZ-LIMPIA · 2026-12-22
+
+Rol IA ejecutora/técnica. Base `e0f953b07bc7e2452d770e6c2a3425c18cb8ff7b`, CI 51094374228 y Pages 51094374181 aprobadas. El propietario solicitó retirar del árbol las carpetas sueltas y Fundamentos, conservando navegación y progreso.
+
+- [x] Eliminadas 25 páginas de redirección del árbol fuente, sin modificar presentaciones ni actividades. La raíz contiene únicamente los ocho directorios previstos y el índice. El paquete Pages genera las 25 rutas con contenido idéntico y conserva parámetros y fragmento; las antiguas rutas físicas locales ya no existen.
+- [x] Contraste de las 25 redirecciones con la base; 38 HTML Node, 427 referencias locales, cero faltantes; 85 pruebas locales aprobadas; catálogo y contrato de plantilla sin regresiones. La prueba de navegador sirve el mismo generador que Pages.
+- [ ] Confirmar CI y Pages del nuevo SHA. No constituye certificación pedagógica/humana V1.0.
+
 ## NODE-RUTAS-8-6-3 · 2026-12-22
 
 Rol IA ejecutora/técnica; base `4c0a613996a2a851249b810f0adc728384cf62e0` (CI 50944030987 y Pages 50944030928 exitosas). Autorización del propietario: carpetas Principiante, Intermedio y Avanzado. Ver [inventario de rutas](INVENTARIO_NODE.md).

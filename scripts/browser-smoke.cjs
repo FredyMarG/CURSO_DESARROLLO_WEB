@@ -1406,6 +1406,15 @@ async function serve(request, response, failures) {
     if (target.split(/[\\/]/).some(segment => segment.startsWith('.'))) {
       throw new Error('Ruta fuera de los recursos publicados');
     }
+    // Sirve exactamente las páginas que genera Pages, sin recrear carpetas en el repositorio.
+    if (!fromReference && !existsSync(path.join(root, target))) {
+      const alias = require('./node-legacy-routes.cjs').render(target.endsWith('/') ? target + 'index.html' : target);
+      if (alias) {
+        response.setHeader('Content-Type', TYPES['.html']);
+        response.end(alias);
+        return;
+      }
+    }
     let file = await realpath(path.join(root, target));
     if ((await stat(file)).isDirectory()) file = await realpath(path.join(file, 'index.html'));
     const relative = path.relative(root, file);

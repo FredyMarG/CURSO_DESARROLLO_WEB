@@ -194,7 +194,7 @@ function run() {
         }
         const migratedTarget = MIGRATED_JS_ROUTES.get(file) || (file.startsWith('NODE/Fundamentos/') ? file.replace('NODE/Fundamentos/', 'NODE/Principiante/') : null);
         if (migratedTarget) {
-            if (!currentRoutes.has(migratedTarget) || !tracked.has(file)) {
+            if (!currentRoutes.has(migratedTarget) || (!tracked.has(file) && require('./node-legacy-routes.cjs').destination(file) !== migratedTarget)) {
                 errors.push(file+': falta ruta migrada o enlace de compatibilidad');
             }
             continue;

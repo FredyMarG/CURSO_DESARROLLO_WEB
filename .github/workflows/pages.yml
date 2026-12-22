@@ -43,6 +43,7 @@ jobs:
               exit 1
             fi
           done
+          node scripts/node-legacy-routes.cjs _site
           touch _site/.nojekyll
       - name: Subir artefacto de GitHub Pages
         uses: actions/upload-pages-artifact@v3
