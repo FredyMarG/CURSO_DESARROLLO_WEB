@@ -376,3 +376,9 @@ El primer resultado es number y el segundo string. Si falta la llave de cierre, 
 ### Reto autónomo
 
 Entrega los tres casos y clasifica cada fallo como sintaxis o regla de negocio.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Referencia JSON: análisis y serialización](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON)

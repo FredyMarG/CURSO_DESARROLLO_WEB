@@ -280,3 +280,10 @@ Verás dos textos. Modifica el mensaje, guarda y comprueba el reinicio. Detén c
 ### Reto autónomo
 
 Explica qué hace el separador -- y qué dato perderías al reiniciar.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Documentación npm: package.json y lockfile](https://docs.npmjs.com/about-package-json-and-package-lock-json-files/)
+- [Scripts de npm](https://docs.npmjs.com/misc/scripts/)

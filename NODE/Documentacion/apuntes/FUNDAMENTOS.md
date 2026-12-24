@@ -403,3 +403,10 @@ Solo el número pasa la prueba y el total es 10500. Exige además una cantidad p
 ### Reto autónomo
 
 Prueba 0 y 1.5. Explica por qué necesitas dos condiciones.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Guía de inicio de Node.js: entorno de ejecución y primer servidor](https://nodejs.org/learn/getting-started/introduction-to-nodejs)
+- [Opciones de línea de comandos](https://nodejs.org/docs/latest-v24.x/api/cli.html)

@@ -365,3 +365,10 @@ Un webhook recibe notificaciones HTTP de otro servicio. Valida su origen con el 
 ### 6. Entrega y evaluación
 
 Presenta las cuatro respuestas HTTP, una prueba que falle al romper el límite, el resultado tras restaurarlo y un diagrama del almacenamiento elegido. Diferencia resultados ejecutados de diseños pendientes de integración. Antes de desplegar necesitarás identidad verificada, permisos, persistencia, configuración separada y una prueba de recuperación. La siguiente práctica incorpora permisos y almacenamiento para ensayos locales. No se ha desplegado en producción.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Ejecutor nativo de pruebas](https://nodejs.org/docs/latest-v24.x/api/test.html)
+- [Aserciones](https://nodejs.org/docs/latest-v24.x/api/assert.html)

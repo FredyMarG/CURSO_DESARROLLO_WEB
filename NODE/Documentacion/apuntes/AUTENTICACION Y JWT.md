@@ -191,3 +191,10 @@ Un temporizador indica cuándo intentar el trabajo. La cola indica qué trabajo 
 - Node ejecuta el JavaScript compilado. TypeScript verifica tipos y Jest ejecuta pruebas. Un navegador no proporciona las conexiones de servidor de este laboratorio.
 
 Entrega una tabla con petición, predicción, resultado, prueba y explicación. Incluye una repetición concurrente, una identidad rechazada y un fallo que se recupere. Marca como pendiente cualquier motor que no hayas ejecutado. Un despliegue público necesita controles y servicios adicionales.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Especificación JWT (RFC 7519)](https://www.rfc-editor.org/rfc/rfc7519)
+- [API Crypto: operaciones criptográficas](https://nodejs.org/docs/latest-v24.x/api/crypto.html)

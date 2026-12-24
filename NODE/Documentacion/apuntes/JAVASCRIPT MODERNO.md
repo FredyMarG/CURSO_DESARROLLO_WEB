@@ -660,3 +660,10 @@ console.log(mayorista(3));
 La primera línea contiene 3500,10500 y la segunda 9000. El parámetro precio sigue disponible cuando se ejecuta la función interna. Cada cotizador conserva el suyo mediante un cierre léxico. El callback de map aquí es síncrono.
 
 **Reto.** Añade una tercera tarifa sin cambiar las dos anteriores. Después explica por qué llamar crearCotizador dentro de map con cada cantidad configuraría precios en lugar de calcular importes.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Guía JavaScript de MDN: funciones, objetos y asincronía](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [Guía de aprendizaje de Node.js: trabajo asíncrono](https://nodejs.org/learn)

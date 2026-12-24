@@ -250,3 +250,10 @@ Ambos clientes devuelven Cuaderno y cantidad 3 con identificadores distintos. El
 ### Reto autónomo
 
 Prueba --cantidad 0. Comprueba la salida de error y explica por qué no se debe consultar el catálogo.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [API HTTP: peticiones y respuestas](https://nodejs.org/docs/latest-v24.x/api/http.html)
+- [Introducción y ejemplo HTTP de Node.js](https://nodejs.org/learn/getting-started/introduction-to-nodejs)

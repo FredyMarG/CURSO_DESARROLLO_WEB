@@ -1,5 +1,17 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## ACADEMIA-129-COHERENCIA-01 · 2026-12-23
+
+Roles: IA auditora, pedagógica y ejecutora. Autorización del propietario: ejecutar el bloque de revisión de los cinco cursos existentes, sin ampliar V1.0 ni reabrir aprobaciones sin regresiones demostradas. Base exacta `bc9e8facd3ce49c5d2930ac23c497c0d90630caa` ([CI 51097517825](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51097517825), [Pages 51097517716](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51097517716), ambas exitosas). La base valida también NODE-RAÍZ-LIMPIA; sus pendientes de CI y Pages quedan resueltos para ese SHA, no para la presente entrega.
+
+- [x] Inventario verificado: Git 13 módulos/13 guías, HTML 15/15, CSS 24/31, JS 60/70, Node 17/17: 129 módulos, 146 guías. Rutas y referencias a guías presentes, sin claves de progreso de módulo duplicadas dentro de cada curso. Comparación del lector offline con los Markdown normalizando salto de línea y whitespace final: cero diferencias en los cinco cursos.
+- [x] Hallazgo obligatorio de coherencia: README omitía CSS, JS y Node y afirmaba que no existía curso Node. Actualizado según registro curricular: 107 ejercicios, 66 laboratorios, 62 proyectos, 15 evaluaciones independientes; sin contar centros ni prácticas embebidas. Los recuentos históricos se conservan como evidencia de su revisión, no como inventario vigente.
+- [x] Hallazgo de documentación: 13 guías Node ampliadas con referencias oficiales temáticas a Node 24, npm, MDN y RFC 7519; regenerado lector offline para las 17 guías, sin cambiar rutas ni contenido anterior. Consultas externas complementarias, no dependencia offline. No acredita por sí sola la precisión semántica completa de las guías.
+- [x] Pruebas locales posteriores: enlaces globales 7048 comprobaciones, 0 errores (Node excluido del validador global); catálogo sin errores; sintaxis 256 JS/67 JSON sin errores; contrato 398 rutas sin regresiones; suites scripts 173/174, única prueba no ejecutable por fallo de arranque Chrome código 127, también observado en la base. Se requiere CI con navegador real.
+- [ ] Contrastar conceptos, prerrequisitos, ejemplos ejecutables, prácticas, evaluaciones y solucionarios de cada módulo; iniciar por las carencias documentales y pedagógicas demostradas de Node y JS. Actualizar cobertura y matrices con evidencia individual, no solo detección de palabras. Mantener cierres administrativos previos Git, HTML y CSS y la confirmación de Narrador y dominio JS del 21 de diciembre. No transferir esa confirmación a Node.
+- [ ] Conciliar discrepancias vigentes de registros de gestión conforme al SHA correspondiente y actualizar la matriz de competencias. Confirmar CI y Pages de la presente entrega. Validación humana específica Node y certificación conjunta V1.0 pendientes. No añadir requisitos ni confundir inventario con certificación.
+
+
 ## NODE-RAÍZ-LIMPIA · 2026-12-22
 
 Rol IA ejecutora/técnica. Base `e0f953b07bc7e2452d770e6c2a3425c18cb8ff7b`, CI 51094374228 y Pages 51094374181 aprobadas. El propietario solicitó retirar del árbol las carpetas sueltas y Fundamentos, conservando navegación y progreso.

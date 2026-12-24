@@ -816,3 +816,9 @@ La segunda instrucción imprime el total y devuelve undefined. No guardes el ret
 ### Reto autónomo
 
 Declara una función que devuelva el resultado sin imprimirlo.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [API REPL: comandos, opciones y contexto](https://nodejs.org/docs/latest-v24.x/api/repl.html)

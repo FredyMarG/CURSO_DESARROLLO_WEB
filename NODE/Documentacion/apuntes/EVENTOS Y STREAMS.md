@@ -242,3 +242,10 @@ El acumulado es 14000. Comprueba cada línea antes de sumarla. Una línea vacía
 ### Reto autónomo
 
 Añade una línea con texto e informa la posición sin registrar el archivo completo.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [API Events: emisión y escucha de eventos](https://nodejs.org/docs/latest-v24.x/api/events.html)
+- [API Stream: lectura, escritura y contrapresión](https://nodejs.org/docs/latest-v24.x/api/stream.html)

@@ -937,3 +937,11 @@ Se imprime 10500. Si renombras solo la exportación, el enlace falla antes de ca
 ### Reto autónomo
 
 Exporta también el precio y úsalo para justificar el resultado.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [Módulos CommonJS](https://nodejs.org/docs/latest-v24.x/api/modules.html)
+- [Módulos ECMAScript](https://nodejs.org/docs/latest-v24.x/api/esm.html)
+- [Configuración de paquetes](https://nodejs.org/docs/latest-v24.x/api/packages.html)

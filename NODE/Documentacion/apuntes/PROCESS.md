@@ -311,3 +311,10 @@ console.log('Procesos distintos', Number(stdout) !== process.pid);
 Debes obtener Procesos distintos true. El padre recoge el texto de salida cuando termina el hijo. Cambia la expresión fija a process.ppid. Ahora el hijo comunica el identificador de su padre y la comparación devuelve false.
 
 **Comparación de entornos.** Node.js, Deno y Bun son entornos de ejecución diferentes. Una operación de JavaScript puro como calcular un total se puede separar de las API específicas del entorno. En este laboratorio process.execPath, la opción -p y los módulos node: forman parte del contrato que probamos con Node.js. Para migrar, identifica las dependencias del sistema, los permisos y la manera de iniciar el proceso. Prueba primero el cálculo puro y luego cada integración en el entorno elegido. No se ha comprobado el ejemplo en Deno ni Bun.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [API Process: argumentos, entorno y códigos de salida](https://nodejs.org/docs/latest-v24.x/api/process.html)
+- [Variables de entorno](https://nodejs.org/docs/latest-v24.x/api/environment_variables.html)

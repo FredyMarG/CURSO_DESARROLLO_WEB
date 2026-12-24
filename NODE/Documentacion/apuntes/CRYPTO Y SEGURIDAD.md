@@ -232,3 +232,9 @@ Selecciona explícitamente los tres campos permitidos. Comprueba que el evento n
 ### Reto autónomo
 
 Explica qué ocurre si generas un identificador diferente en cada reintento del mismo pedido.
+
+## Referencias oficiales de consulta
+
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+
+- [API Crypto: hashes, HMAC, aleatoriedad y cifrado](https://nodejs.org/docs/latest-v24.x/api/crypto.html)
