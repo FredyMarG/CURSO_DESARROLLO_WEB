@@ -240,6 +240,41 @@ test('Extra: resuelve rutas complejas con retrocesos ../, espacios, Unicode y ex
     assert.equal(counts['omitidas: NODE excluido'], 1);
 });
 
+test('LinkTests: modo ampliado comprueba orígenes y destinos Node sin alterar el modo histórico', t => {
+    // Crea destinos reales con ancla, recurso, guía Markdown y módulo nativo.
+    const { root, write } = createFixture(t);
+    write('index.html', '<a href="NODE/tema/index.html#inicio">Node</a>');
+    write('NODE/tema/index.html', '<h1 id="inicio">Node</h1><a href="../../index.html">Portal</a><link rel="stylesheet" href="estilo.css">');
+    write('NODE/tema/estilo.css', 'div { background: url("icono.svg"); }');
+    write('NODE/tema/icono.svg', '<svg/>');
+    write('NODE/tema/guia.md', '# Guía\n[Ver tema](index.html#inicio)');
+    write('NODE/tema/app.mjs', 'import "./util.mjs";');
+    write('NODE/tema/util.mjs', 'export const dato = 1;');
+
+    // La ejecución histórica omite el curso; la ampliada incluye sus cinco fuentes y seis referencias.
+    const legacy = links.check(root);
+    assert.deepEqual(legacy.errors, []);
+    assert.equal(legacy.counts['omitidas: NODE excluido'], 1);
+    const expanded = links.check(root, '/', { includeNode: true });
+    assert.deepEqual(expanded.errors, []);
+    assert.equal(expanded.counts['archivos NODE'], 5);
+    assert.equal(expanded.counts['comprobadas: origen o destino NODE'], 6);
+
+    // Comprueba fallos reales en entradas al curso, recursos, imports y anclas internas.
+    write('index.html', '<a href="NODE/tema/ausente.html">Roto</a>');
+    write('NODE/tema/index.html', '<a href="Index.html">Mayúsculas</a><a href="index.html#ausente">Ancla</a>');
+    write('NODE/tema/estilo.css', 'div { background: url("ausente.svg"); }');
+    write('NODE/tema/app.mjs', 'import "./ausente.mjs";');
+    const invalid = links.check(root, '/', { includeNode: true });
+    assert.equal(invalid.errors.length, 6);
+    assert.ok(invalid.errors.some(error => error.includes('mayúsculas/minúsculas')));
+    assert.ok(invalid.errors.some(error => error.includes('ancla inexistente')));
+    assert.ok(invalid.errors.some(error => error.includes('ausente.svg')));
+    assert.ok(invalid.errors.some(error => error.includes('ausente.mjs')));
+    assert.ok(invalid.errors.some(error => error.startsWith('index.html:')));
+    assert.deepEqual(links.check(root).errors, []);
+});
+
 test('Extra: detecta archivos .js, .mjs, .cjs y .json inválidos con línea exacta', async t => {
     const { root, write } = createFixture(t);
     write('roto.js', 'const x = 1;\nfunction mal( {');

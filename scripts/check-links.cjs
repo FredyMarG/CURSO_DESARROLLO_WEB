@@ -1,6 +1,6 @@
 /**
  * Propósito: Validador de referencias locales del repositorio (HTML, CSS, Markdown y módulos JS/MJS/CJS) en Node.js nativo.
- * Responsabilidades: Inventariar archivos excluyendo carpetas ocultas y `NODE/` (controlando enlaces simbólicos,
+ * Responsabilidades: Inventariar archivos excluyendo carpetas ocultas y, salvo `--include-node`, `NODE/` (controlando enlaces simbólicos,
  * junctions de Windows, ciclos, rutas externas y errores de acceso), analizar HTML mediante un tokenizador con estado
  * y decodificación segura de entidades, extraer referencias de CSS (`url()`, `@import`), Markdown y ES modules,
  * comprobar existencia física, sensibilidad a mayúsculas/minúsculas y anclas `#id`, y devolver un resumen de enlaces, errores y advertencias.
@@ -707,12 +707,13 @@ function isInsideRoot(absTarget, absRoot) {
  * Ejecuta la validación integral de enlaces y recursos locales sobre el repositorio `root`.
  * @param {string} [root=ROOT] Ruta raíz del repositorio a comprobar.
  * @param {string} [basePath='/'] Prefijo de publicación para rutas absolutas de sitio (ej. `/curso/`).
+ * @param {{includeNode?: boolean}} [options] Incluye orígenes y destinos Node sin modificar el modo histórico.
  * @returns {{counts: Record<string, number>, errors: string[], warnings: string[]}} Métricas, errores y advertencias.
  */
-function check(root = ROOT, basePath = '/') {
+function check(root = ROOT, basePath = '/', { includeNode = false } = {}) {
     // Normaliza la raíz absoluta y obtiene el inventario físico de archivos.
     const resolvedRoot = path.resolve(root);
-    const files = inventory(resolvedRoot);
+    const files = inventory(resolvedRoot, { includeNode });
     // Construye el conjunto de todos los directorios padre existentes en formato POSIX.
     const directories = new Set();
     for (const key of files.keys()) {
@@ -738,6 +739,8 @@ function check(root = ROOT, basePath = '/') {
         const suffix = path.posix.extname(source).toLowerCase();
         if (!['.html', '.css', '.md', '.js', '.mjs', '.cjs'].includes(suffix)) continue;
         inc('archivos');
+        // Distingue los archivos fuente de Node en el informe ampliado.
+        if (includeNode && source.startsWith('NODE/')) inc('archivos NODE');
         // Protege la lectura y el análisis para que un archivo mal formado o sin permisos no detenga todo el validador.
         let content;
         try {
@@ -860,8 +863,8 @@ function check(root = ROOT, basePath = '/') {
         // Elimina barras finales tras `normalize` (Node las conserva, a diferencia de `posixpath.normpath` en Python).
         if (target.length > 1) target = target.replace(/\/+$/, '');
 
-        // Excluye referencias hacia la carpeta `NODE/` protegida.
-        if (target === 'NODE' || target.startsWith('NODE/')) {
+        // En modo histórico conserva la exclusión de destinos Node; el modo ampliado también valida esa ruta.
+        if (!includeNode && (target === 'NODE' || target.startsWith('NODE/'))) {
             inc('omitidas: NODE excluido');
             continue;
         }
@@ -873,6 +876,10 @@ function check(root = ROOT, basePath = '/') {
         }
 
         inc('comprobadas');
+        // Identifica referencias locales de Node y entradas desde otros cursos, incluso si el destino tiene mayúsculas incorrectas.
+        if (includeNode && (source.startsWith('NODE/') || /^node(?:\/|$)/i.test(target))) {
+            inc('comprobadas: origen o destino NODE');
+        }
         // Rechaza rutas que escapen fuera de la raíz del repositorio (`..` o enlaces simbólicos externos).
         if (target === '..' || target.startsWith('../') || (files.has(target) && !isInsideRoot(files.get(target), resolvedRoot))) {
             errors.push(`${label} → ${target} (fuera del repositorio)`);
@@ -912,10 +919,12 @@ function check(root = ROOT, basePath = '/') {
     return { counts, errors, warnings };
 }
 
-/** Interpreta argumentos `--root` y `--base-path` cuando se invoca desde la línea de comandos. */
+/** Interpreta `--root`, `--base-path` y `--include-node` desde la línea de comandos. */
 function parseArgs(argv) {
     let root = ROOT;
     let basePath = '/';
+    // Por defecto se mantiene el alcance histórico del comando.
+    let includeNode = false;
     for (let i = 0; i < argv.length; i += 1) {
         if (argv[i] === '--root' && argv[i + 1]) {
             root = path.resolve(argv[i + 1]);
@@ -923,15 +932,18 @@ function parseArgs(argv) {
         } else if (argv[i] === '--base-path' && argv[i + 1]) {
             basePath = argv[i + 1];
             i += 1;
+        } else if (argv[i] === '--include-node') {
+            // Activa la validación también para los archivos y destinos de Node.
+            includeNode = true;
         }
     }
-    return { root, basePath };
+    return { root, basePath, includeNode };
 }
 
 // Punto de entrada CLI cuando el archivo se ejecuta directamente con `node scripts/check-links.cjs`.
 if (require.main === module) {
-    const { root, basePath } = parseArgs(process.argv.slice(2));
-    const { counts, errors, warnings } = check(root, basePath);
+    const { root, basePath, includeNode } = parseArgs(process.argv.slice(2));
+    const { counts, errors, warnings } = check(root, basePath, { includeNode });
     for (const warning of warnings) console.log('ADVERTENCIA:', warning);
     for (const error of errors) console.log('ERROR:', error);
     for (const [name, total] of Object.entries(counts)) console.log(`${name}: ${total}`);

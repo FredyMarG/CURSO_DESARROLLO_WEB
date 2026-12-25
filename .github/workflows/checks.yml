@@ -24,6 +24,9 @@ jobs:
           node-version: '22'
       # Verifica enlaces locales HTML, CSS, JS y Markdown.
       - run: node scripts/check-links.cjs
+      # Amplía el mismo validador a las referencias locales que salen de Node o apuntan a Node.
+      - name: Enlaces locales de los cinco cursos (incluye Node)
+        run: node scripts/check-links.cjs --include-node
       # Comprueba integridad de RESOURCES COURSE/academy/catalog.json.
       - run: node scripts/validate-catalog.cjs
       # Valida sintaxis de todos los scripts JS y JSON (incluidos inline).
