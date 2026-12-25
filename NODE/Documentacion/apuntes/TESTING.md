@@ -12,7 +12,7 @@
 Desde Node.js 18/20 ya no necesitas instalar Jest, Mocha o Vitest para escribir pruebas profesionales en backend. El corredor nativo **`node:test`**:
 - Ejecuta archivos `*.test.js` / `*.test.mjs` en paralelo automáticamente.
 - Soporta *ES Modules*, `async/await` y `--watch` de fábrica.
-- Se combina con **`node:assert/strict`**, que exige igualdad estricta (`===`) para evitar conversiones engañosas de tipos (`1 == '1'`).
+- Se combina con **`node:assert/strict`**. `assert.equal` usa `Object.is`, sin convertir tipos (`1` y `'1'` son distintos), a diferencia de `==`. Tampoco es idéntico a `===`: `NaN` es igual a sí mismo para `Object.is`, y `0` y `-0` se distinguen.
 
 ```bash
 node --test
@@ -227,7 +227,11 @@ dos casos aprobados
 
 **Diagnóstico y variación.** El cero distingue las dos reglas. Introduce el cambio, identifica la aserción fallida y restaura la función. Agrega una tercera aserción para 0.5.
 
-## Avanzado · Diseño por contratos
+## Ampliación complementaria · Diseño por contratos
+
+El núcleo de este módulo es `node:test` y `node:assert/strict`; no necesitas instalar Jest, Express, TypeScript ni motores de bases de datos para aprenderlo. Antes de la extensión, ejecuta las pruebas nativas del gestor desde la raíz del repositorio: `node --test NODE/Proyectos/Tareas/tests/tareas.test.js NODE/Proyectos/Tareas/pedidos/repositorio.test.js`. El gestor usa JavaScript y los adaptadores locales; explica primero las decisiones del dominio, los límites y la persistencia en memoria o JSON.
+
+La extensión siguiente es práctica avanzada opcional. Reutiliza el contrato ya estudiado, en otra implementación. Si aún no conoces los tipos o HTTP, no necesitas escribir esa extensión para terminar el núcleo de Node.js.
 
 Una prueba de comportamiento debe sobrevivir al cambio del repositorio. La interfaz de TypeScript describe la forma del contrato y Jest comprueba el comportamiento observable.
 
@@ -243,7 +247,22 @@ Falla la prueba de dos entregas de 50. Compilar no detecta ese error de negocio.
 
 Añade un caso en el que insertar rechace la promesa y comprueba que no se devuelva éxito.
 
-## Proyecto de nivel avanzado — Pedidos con TypeScript, Jest y Express
+## Proyecto complementario avanzado — Pedidos con TypeScript, Jest y Express
+
+### Antes de ejecutar: distinguir las herramientas
+
+| Herramienta | Qué aporta | Prerrequisito y comparación |
+|---|---|---|
+| Node.js | Runtime que ejecuta JavaScript y ofrece APIs de servidor | JavaScript, módulos, asincronía y archivos (01–12). |
+| Express | Framework externo sobre HTTP que organiza rutas y middleware | Construir primero una API con `node:http` (14); comparar método, ruta, cuerpo y estado. |
+| TypeScript | Lenguaje que añade comprobaciones de tipos sobre JavaScript | Funciones, objetos, módulos y contratos. `type` describe un dato; `interface` describe operaciones; al compilar, esas declaraciones no verifican por sí solas la entrada recibida. |
+| Jest | Ejecutor externo de pruebas | Dominar primero `node:test` y `node:assert/strict` (15). |
+| PostgreSQL / Prisma | Motor relacional / herramienta de acceso a datos | Entender tabla, fila, clave primaria, `INSERT`, `SELECT`, unicidad y transacciones antes de conectar el adaptador. |
+| MongoDB / Mongoose | Motor documental / biblioteca de modelado y acceso | Entender colección, documento, `_id`, consulta y unicidad antes de conectar el adaptador. |
+
+**Predicción de tipos:** una firma como `cantidad: number` permite comprobar llamadas en código TypeScript, pero el texto JSON de una petición puede contener `"3"` (cadena). El código de esta extensión recibe `cantidad: unknown` y valida el tipo antes de escribir. Predice e intenta `Number.isInteger(3)` y `Number.isInteger('3')` con Node nativo: se obtienen `true` y `false`. La validación del dato en ejecución sigue siendo necesaria.
+
+La ruta básica no cambia: primero reproduce las pruebas nativas, luego compara el mismo concepto en esta extensión; si eliges persistencia externa, estudia los modelos de la sección 4 antes de ejecutar los adaptadores. No se requiere instalar ambos motores ni demostrar dominio de otros cursos.
 
 Trabaja con Node 24 en NODE/Proyectos/Tareas/extension desde la raíz del repositorio. El navegador de GitHub Pages muestra el material. El servidor se ejecuta en tu equipo.
 
@@ -310,10 +329,11 @@ En Git Bash, desde la raíz del repositorio:
 cd NODE/Proyectos/Tareas/extension
 npm ci
 npm test
+unset MOTOR CLAVE_AULA
 npm start
 ```
 
-El compilador verifica tipos y escribe dist. Jest ejecuta el JavaScript compilado. El servidor escucha solo en tu equipo. Abre otra terminal y ejecuta:
+El compilador verifica tipos y escribe dist. Jest ejecuta el JavaScript compilado. `unset MOTOR CLAVE_AULA` selecciona la demostración por defecto en memoria, sin credenciales; no uses esta configuración en un servicio publicado. El servidor escucha solo en tu equipo. Abre otra terminal y ejecuta:
 
 ```bash
 curl -i -X PUT http://127.0.0.1:3030/pedidos/demo -H 'Content-Type: application/json' -d '{"cantidad":3}'
@@ -326,7 +346,9 @@ Repite el PUT sin cambios y después con 4. Debes ver 201, 200 en la consulta, 2
 
 Envía la cantidad entre comillas. Aunque TypeScript compile, los datos recibidos son desconocidos hasta validarlos. Espera 400. Retira la cabecera JSON y espera 415. Compara una clave inexistente (404) con una operación de almacenamiento rechazada (500). Inyecta un repositorio cuya función insertar lance un error. El middleware final debe ocultar los detalles internos.
 
-### 4. Persistencia relacional y documental
+### 4. Persistencia relacional y documental (complementaria)
+
+Una tabla organiza datos por filas y columnas con restricciones; una colección contiene documentos con campos. Ambos ejemplos conservan el mismo contrato del dominio, pero no son el mismo modelo ni usan el mismo lenguaje de consulta. Primero interpreta o ejecuta los siguientes comandos nativos del motor en un entorno de práctica y predice la segunda inserción. Solo después compara las operaciones del adaptador en `almacenes.ts`: no hace falta memorizar Prisma o Mongoose para comprender la regla de unicidad.
 
 Diseño para practicar en bases desechables independientes. La configuración inicial utiliza memoria. La guía de Autenticación y JWT incluye los dos adaptadores ejecutables. Estos fragmentos no instalan motores ni cambian su configuración.
 

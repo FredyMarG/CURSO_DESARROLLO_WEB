@@ -6,7 +6,7 @@
  */
 // Importamos el corredor nativo de pruebas de Node.js (sin dependencias externas)
 import test, { after } from 'node:test';
-// Importamos aserciones estrictas (=== en lugar de ==)
+// Las aserciones estrictas evitan conversiones; assert.equal compara con Object.is.
 import assert from 'node:assert/strict';
 // Importamos las funciones de negocio que vamos a probar desde src/tareas.js
 import { mkdtemp, rm } from 'node:fs/promises';

@@ -1,4 +1,4 @@
-# Guía de construcción — 01. Gestor de tareas
+# Guía de construcción — 03. Gestor de tareas
 
 **Tecnología:** NODE · **Nivel:** Avanzado
 
@@ -21,7 +21,7 @@ Proyecto integrador de HTTP y persistencia.
 
 ## 3. Flujo de construcción paso a paso
 1. Abre el punto de entrada principal (`public/index.html y src/server.js`) e inspecciona la estructura HTML y los selectores o módulos existentes.
-2. Implementa las reglas y comportamientos específicos de **01. Gestor de tareas** (Proyecto integrador de HTTP y persistencia.).
+2. Implementa las reglas y comportamientos específicos de **03. Gestor de tareas** (Proyecto integrador de HTTP y persistencia.).
 3. Verifica la interacción completa, los estados de foco y la ausencia de desbordamientos horizontales entre `320 px` y `1920 px`.
 
 ## 4. Ejecución y pruebas locales
@@ -62,3 +62,7 @@ La [práctica Pedidos](../pedidos/index.html) reutiliza la API de catálogo y co
 - **Autónoma:** diseña la futura implementación SQL del mismo contrato, explicando clave única y transacciones. No declares implementada una base de datos que solo has diseñado.
 
 Desde la carpeta `NODE/Proyectos/Tareas/pedidos`, `node --test repositorio.test.js` no necesita paquetes externos. El flujo completo de la CLI requiere la instalación reproducible del package-lock existente y el servidor local de catálogo. No uses concurrencia entre procesos sobre el mismo JSON: la cola pertenece a una única instancia. El reemplazo del archivo no garantiza durabilidad ante cortes de energía. Criterios de transferencia: dominio desacoplado, persistencia entre reinicios, rechazo sin corrupción y explicación de limitaciones. Esta ampliación no sustituye ni cambia las ponderaciones de la rúbrica original del gestor.
+
+## Extensión complementaria después del núcleo nativo
+
+El proyecto principal funciona con JavaScript, HTTP y almacenamiento local. La carpeta `extension/` es una aplicación de práctica separada. Aprende primero el módulo 14 (`node:http`), el 15 (`node:test`) y el 16 (identidad y permisos). Las guías de Testing y Autenticación explican el puente hacia Express, TypeScript, Jest y almacenamiento externo, con memoria como primera opción. Aprender SQL o el modelo documental precede al uso de Prisma o Mongoose. No se exige instalar herramientas o motores externos para validar el gestor nativo. Conserva las evidencias de las ampliaciones por separado y no las confundas con requisitos de la rúbrica.

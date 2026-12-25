@@ -127,7 +127,9 @@ En este contrato se esperan 401, 403 y 200. En los dos primeros casos el cuerpo 
 Añade una sesión vencida y especifica qué dato debe comprobarse antes de consultar el pedido.
 
 
-## Integración avanzada — Del pedido al aviso
+## Integración avanzada complementaria — Del pedido al aviso
+
+Primero completa las prácticas de identidad y permisos de este módulo con JavaScript y las pruebas nativas del módulo 15. La extensión integra herramientas adicionales, no requisitos para completar Node.js nativo. Si eliges esta práctica, revisa primero las distinciones de Node.js, Express, TypeScript y Jest de la guía de Testing. Para cada motor, estudia y contrasta su modelo y las operaciones de la sección de persistencia de esa guía antes de utilizar Prisma o Mongoose. No es necesario ejecutar ambos motores para practicar el caso de uso en memoria.
 
 Después de las guías de pruebas y autenticación, utiliza una copia local de NODE/Proyectos/Tareas/extension. Abre Git Bash en esa carpeta. Usa Node 24, npm ci y npm test. La primera instalación necesita conexión para descargar dependencias y generar el cliente de Prisma.
 

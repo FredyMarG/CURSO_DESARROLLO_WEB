@@ -1,4 +1,8 @@
-# Matriz pedagógica Node.js — inventario inicial
+# Matriz pedagógica Node.js — inventario y seguimiento
+
+## NODE-ALCANCE-NATIVO-01 · 2026-12-25
+
+La ruta de aprendizaje nativa de Node.js permanece en los 17 módulos (8/6/3). El módulo 14 construye HTTP con `node:http`; el 15 prueba con `node:test`; el 16 enseña identidad y autorización; la persistencia local está presente en Pedidos y el gestor. La extensión de Pedidos con Express, TypeScript, Jest, PostgreSQL/Prisma y MongoDB/Mongoose se identifica explícitamente como complementaria. Se conservan sus prácticas publicadas y sus resultados previos, pero no son prerrequisitos para terminar Node.js nativo. La ruta de transferencia queda explicada en las guías Testing y Autenticación, Pedidos y la guía del gestor: primero ejecutar y justificar el comportamiento nativo; después comparar los contratos con TypeScript y el adaptador HTTP; estudiar SQL o modelo documental antes de conectar el adaptador correspondiente. La opción memoria no exige levantar motores. No se autoriza un nuevo curso ni se amplía V1.0. Pendiente contraste de las competencias individuales restantes y aceptación humana Node.
 
 ## Node.js · Arquitectura, disponibilidad y preparación de la revisión humana · 2026-12-21
 

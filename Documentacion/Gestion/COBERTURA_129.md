@@ -138,25 +138,27 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 
 ## NODE
 
+Contraste de referencias en el SHA `e1a39802e4a7f93bddbb9fcccff616003d314ada` (25 de diciembre de 2026): las 17 guías contienen al menos una URL de documentación oficial. Se actualiza solo esa columna, por presencia comprobada en los Markdown; no se acredita vigencia remota de cada URL, precisión semántica ni dominio. Las 17 fuentes coincidían exactamente con el lector offline.
+
 | Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
 |---|---|---|---|---|---|---|
 | [01. Introducción](../../NODE/Principiante/01.%20Introduccion/index.html) | [Guía](../../NODE/Documentacion/apuntes/INTRODUCCION.md) | Sí | Sí | Sí | Sí | Sí |
 | [02. Fundamentos](../../NODE/Principiante/02.%20Fundamentos/index.html) | [Guía](../../NODE/Documentacion/apuntes/FUNDAMENTOS.md) | Sí | Sí | Sí | Sí | Sí |
 | [03. Instalación](../../NODE/Principiante/03.%20Instalacion/index.html) | [Guía](../../NODE/Documentacion/apuntes/INSTALACION.md) | Sí | Sí | Sí | Sí | Sí |
-| [04. REPL](../../NODE/Principiante/04.%20REPL/index.html) | [Guía](../../NODE/Documentacion/apuntes/REPL.md) | Sí | Sí | Sí | Sí | Revisar |
-| [05. JavaScript moderno](../../NODE/Principiante/05.%20JavaScriptModerno/index.html) | [Guía](../../NODE/Documentacion/apuntes/JAVASCRIPT%20MODERNO.md) | Sí | Sí | Sí | Sí | Revisar |
-| [06. Módulos](../../NODE/Principiante/06.%20Modulos/index.html) | [Guía](../../NODE/Documentacion/apuntes/MODULOS.md) | Sí | Sí | Sí | Sí | Revisar |
-| [07. npm](../../NODE/Principiante/07.%20NPM/index.html) | [Guía](../../NODE/Documentacion/apuntes/NPM.md) | Sí | Sí | Sí | Sí | Revisar |
-| [08. JSON](../../NODE/Principiante/08.%20JSON/index.html) | [Guía](../../NODE/Documentacion/apuntes/JSON.md) | Sí | Sí | Sí | Sí | Revisar |
+| [04. REPL](../../NODE/Principiante/04.%20REPL/index.html) | [Guía](../../NODE/Documentacion/apuntes/REPL.md) | Sí | Sí | Sí | Sí | Sí |
+| [05. JavaScript moderno](../../NODE/Principiante/05.%20JavaScriptModerno/index.html) | [Guía](../../NODE/Documentacion/apuntes/JAVASCRIPT%20MODERNO.md) | Sí | Sí | Sí | Sí | Sí |
+| [06. Módulos](../../NODE/Principiante/06.%20Modulos/index.html) | [Guía](../../NODE/Documentacion/apuntes/MODULOS.md) | Sí | Sí | Sí | Sí | Sí |
+| [07. npm](../../NODE/Principiante/07.%20NPM/index.html) | [Guía](../../NODE/Documentacion/apuntes/NPM.md) | Sí | Sí | Sí | Sí | Sí |
+| [08. JSON](../../NODE/Principiante/08.%20JSON/index.html) | [Guía](../../NODE/Documentacion/apuntes/JSON.md) | Sí | Sí | Sí | Sí | Sí |
 | [09. Asincronía](../../NODE/Intermedio/09.%20Asincronia/index.html) | [Guía](../../NODE/Documentacion/apuntes/ARQUITECTURA%20INTERNA%20ASINCRONIA.md) | Sí | Sí | Sí | Sí | Sí |
-| [10. Archivos nativos](../../NODE/Intermedio/10.%20ArchivosNativos/index.html) | [Guía](../../NODE/Documentacion/apuntes/ARCHIVOS%20NATIVOS.md) | Sí | Sí | Sí | Sí | Revisar |
-| [11. Process](../../NODE/Intermedio/11.%20Process/index.html) | [Guía](../../NODE/Documentacion/apuntes/PROCESS.md) | Sí | Sí | Sí | Sí | Revisar |
-| [12. Eventos y Streams](../../NODE/Intermedio/12.%20EventosStreams/index.html) | [Guía](../../NODE/Documentacion/apuntes/EVENTOS%20Y%20STREAMS.md) | Sí | Sí | Sí | Sí | Revisar |
-| [13. Criptografía y seguridad](../../NODE/Intermedio/13.%20CryptoSeguridad/index.html) | [Guía](../../NODE/Documentacion/apuntes/CRYPTO%20Y%20SEGURIDAD.md) | Sí | Sí | Sí | Sí | Revisar |
+| [10. Archivos nativos](../../NODE/Intermedio/10.%20ArchivosNativos/index.html) | [Guía](../../NODE/Documentacion/apuntes/ARCHIVOS%20NATIVOS.md) | Sí | Sí | Sí | Sí | Sí |
+| [11. Process](../../NODE/Intermedio/11.%20Process/index.html) | [Guía](../../NODE/Documentacion/apuntes/PROCESS.md) | Sí | Sí | Sí | Sí | Sí |
+| [12. Eventos y Streams](../../NODE/Intermedio/12.%20EventosStreams/index.html) | [Guía](../../NODE/Documentacion/apuntes/EVENTOS%20Y%20STREAMS.md) | Sí | Sí | Sí | Sí | Sí |
+| [13. Criptografía y seguridad](../../NODE/Intermedio/13.%20CryptoSeguridad/index.html) | [Guía](../../NODE/Documentacion/apuntes/CRYPTO%20Y%20SEGURIDAD.md) | Sí | Sí | Sí | Sí | Sí |
 | [14. HTTP y APIs](../../NODE/Intermedio/14.%20HttpApi/index.html) | [Guía](../../NODE/Documentacion/apuntes/HTTP%20Y%20APIS.md) | Sí | Sí | Sí | Sí | Sí |
-| [15. Testing](../../NODE/Avanzado/15.%20Testing/index.html) | [Guía](../../NODE/Documentacion/apuntes/TESTING.md) | Sí | Sí | Sí | Sí | Revisar |
-| [16. Autenticación y JWT](../../NODE/Avanzado/16.%20AutenticacionJWT/index.html) | [Guía](../../NODE/Documentacion/apuntes/AUTENTICACION%20Y%20JWT.md) | Sí | Sí | Sí | Sí | Revisar |
-| [17. Despliegue y producción](../../NODE/Avanzado/17.%20DespliegueProduccion/index.html) | [Guía](../../NODE/Documentacion/apuntes/DESPLIEGUE%20Y%20PRODUCCION.md) | Sí | Sí | Sí | Sí | Revisar |
+| [15. Testing](../../NODE/Avanzado/15.%20Testing/index.html) | [Guía](../../NODE/Documentacion/apuntes/TESTING.md) | Sí | Sí | Sí | Sí | Sí |
+| [16. Autenticación y JWT](../../NODE/Avanzado/16.%20AutenticacionJWT/index.html) | [Guía](../../NODE/Documentacion/apuntes/AUTENTICACION%20Y%20JWT.md) | Sí | Sí | Sí | Sí | Sí |
+| [17. Despliegue y producción](../../NODE/Avanzado/17.%20DespliegueProduccion/index.html) | [Guía](../../NODE/Documentacion/apuntes/DESPLIEGUE%20Y%20PRODUCCION.md) | Sí | Sí | Sí | Sí | Sí |
 
 ## Contraste con el catálogo de JavaScript
 
