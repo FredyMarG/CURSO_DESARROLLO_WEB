@@ -15,7 +15,7 @@ function crearServicio() {
             estado = 200; // El proceso sigue respondiendo durante el drenaje.
             datos = { estado: 'vivo' };
         } else if (ruta === '/ready') {
-            estado = listo ? 200 : 503; // No acepta trabajo nuevo durante el drenaje.
+            estado = listo ? 200 : 503; // Señala indisponibilidad; no bloquea por sí mismo otras rutas.
             datos = { listo };
         }
         res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' }); // Declara estado y formato.

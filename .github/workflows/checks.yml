@@ -59,6 +59,11 @@ jobs:
       - run: node --test "NODE/Ejercicios/Intermedio/02-resultados-asincronos/concurrencia.test.cjs"
       - run: node --test "NODE/Laboratorios/Intermedio/02-lectura-validacion-json/lectura-confinada.test.cjs"
       - run: node --test "NODE/Proyectos/Tareas/pedidos/repositorio.test.js"
+      # Incluye todas las suites nativas publicadas en ejercicios y laboratorios Node.
+      - run: node --test "NODE/Ejercicios/Avanzado/03-pruebas-validacion/solucion.test.cjs"
+      - run: node --test "NODE/Ejercicios/Retos/retos.test.mjs"
+      - run: node --test "NODE/Laboratorios/Intermedio/02-lectura-validacion-json/solucion.test.cjs"
+      - run: node --test "NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/solucion.test.cjs"
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 

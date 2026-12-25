@@ -1,54 +1,74 @@
 # GUÍA DE ESTUDIO — Módulo 17: Despliegue, Variables de Entorno y Producción
 
-> **Nivel:** Backend Producción | **Modalidad:** Teoría + Checklist Operativo | **Requisitos:** Módulos 11, 14, 15 y 16
+> **Nivel:** Avanzado | **Modalidad:** Teoría + laboratorio nativo + checklist operativo | **Requisitos:** Módulos 11, 14 y 15. El módulo 16 precede a las ampliaciones con autenticación.
 
 ## 1. Desarrollo vs Producción
 
 El código que funciona en tu portátil (`localhost:3000`) necesita ajustes clave antes de recibir usuarios reales en internet:
 - **Puertos dinámicos:** La plataforma en la nube asigna el puerto mediante `process.env.PORT`.
-- **Host de escucha:** En contenedores/nube escucha en `0.0.0.0` (no solo `127.0.0.1`), para aceptar tráfico externo.
+- **Host de escucha:** Para practicar en tu equipo usa `127.0.0.1`. En un contenedor o entorno autorizado, configura `0.0.0.0` si la plataforma necesita recibir tráfico por interfaces externas. Escuchar en todas las interfaces no publica por sí solo el servicio de forma segura: el firewall, el proxy y la red deciden quién puede llegar.
 - **Secretos fuera del código:** Usa variables de entorno (`--env-file=.env` en local; panel de secretos en la nube). Nunca subas `.env` a Git (`.gitignore`).
 
 ```js
 const PORT = Number(process.env.PORT ?? 3000);
-const HOST = process.env.HOST ?? '0.0.0.0';
+const HOST = process.env.HOST ?? '127.0.0.1';
 const NODE_ENV = process.env.NODE_ENV ?? 'development';
 ```
 
 ## 2. Healthcheck (`/health`) y Graceful Shutdown
 
-Los balanceadores de carga y plataformas (Render, Railway, Fly.io, Kubernetes) verifican si tu app está viva consultando un endpoint `/health` y envían `SIGTERM` cuando van a reiniciar o actualizar el servidor:
+Los balanceadores de carga y plataformas pueden configurarse para verificar la salud del proceso. Un orquestador puede enviar `SIGTERM` al reiniciar o actualizar el servicio. No todos comprueban el mismo endpoint de forma predeterminada. Guarda el siguiente programa autosuficiente como `servidor.mjs` dentro de una carpeta de práctica. No necesita paquetes externos.
 
 ```js
-import http from 'node:http';
+import http from 'node:http'; // Usa HTTP nativo, sin instalar un framework.
+
+const textoPuerto = process.env.PORT ?? '3000'; // Conserva la entrada de entorno para validarla.
+const PORT = Number(textoPuerto); // Node recibe un número, no el texto original.
+const HOST = process.env.HOST ?? '127.0.0.1'; // Limita por defecto el laboratorio al equipo local.
+if (!/^[0-9]+$/.test(textoPuerto) || !Number.isInteger(PORT) || PORT > 65535) {
+  throw new RangeError('PORT debe ser un entero entre 0 y 65535'); // Rechaza errores antes de abrir un puerto.
+}
 
 const server = http.createServer((req, res) => {
-  if (req.url === '/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ ok: true, uptime: process.uptime() }));
+  if (req.url === '/health') { // La ruta comprueba que este proceso responde.
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ ok: true, uptime: process.uptime() })); // No consulta una base de datos.
   }
-  res.writeHead(200);
-  res.end('API activa');
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('API activa'); // Termina la respuesta del ejemplo.
 });
 
-server.listen(PORT, HOST, () => console.log(`Escuchando en ${HOST}:${PORT}`));
+server.listen(PORT, HOST, () => {
+  console.log(`Escuchando en ${HOST}:${server.address().port}`); // Muestra también el puerto asignado si PORT=0.
+});
 
-// Apagado elegante: deja terminar peticiones en curso y cierra la BD
+let cerrando = false; // Evita iniciar un segundo cierre ante otra señal.
 function apagar(signal) {
+  if (cerrando) return; // El primer cierre continúa siendo responsable del resultado.
+  cerrando = true;
   console.log(`Recibida señal ${signal}, cerrando servidor...`);
-  server.close(() => {
+  server.close((error) => { // Deja de aceptar conexiones y espera el cierre de las peticiones en curso.
+    if (error) {
+      console.error(error.message);
+      process.exitCode = 1; // Comunica el fallo sin cortar de inmediato la salida.
+      return;
+    }
     console.log('Servidor HTTP cerrado limpiamente.');
-    process.exit(0);
+    process.exitCode = 0; // Permite que Node termine cuando no queden recursos activos.
   });
 }
 
-process.on('SIGTERM', () => apagar('SIGTERM'));
-process.on('SIGINT', () => apagar('SIGINT'));
+process.on('SIGTERM', () => apagar('SIGTERM')); // Ensaya la señal de terminación.
+process.on('SIGINT', () => apagar('SIGINT')); // Permite Ctrl+C en la terminal.
 ```
 
-## 3. Contenedores con Docker (Dockerfile Mínimo)
+**Ejecución nativa:** en Git Bash ejecuta `node servidor.mjs`. En otra terminal consulta `curl -i http://127.0.0.1:3000/health`: espera 200 y `ok: true`. Detén con Ctrl+C y verifica el mensaje de cierre. Prueba `PORT=abc node servidor.mjs`: debe terminar con error sin abrir un puerto. `PORT=0` permite que el sistema elija un puerto para pruebas; usa el puerto asignado que imprime el programa, no 0 como dirección del cliente. En un despliegue utiliza el puerto que indique la plataforma.
 
-Empaquetar tu app en Docker garantiza que corra exactamente igual en tu PC y en el servidor:
+El ejemplo solo cierra HTTP; no tiene una base de datos ni una cola. Si tu aplicación posee esos recursos, deja de recibir trabajo nuevo, espera el trabajo pendiente con un plazo definido y cierra cada recurso antes de finalizar. Un proceso vivo puede seguir indisponible para recibir trabajo. La señal de `/health` no demuestra disponibilidad ni confirma que el cierre vaya a completarse dentro de un plazo.
+
+## 3. Contenedores con Docker (ampliación complementaria)
+
+Docker puede empaquetar dependencias y fijar un entorno base, mejorando la reproducibilidad. No garantiza un comportamiento idéntico entre máquinas: la arquitectura, los recursos, la red, las configuraciones y los servicios externos pueden variar. Este ejemplo supone Docker instalado, una aplicación en `src/index.js` y un `package-lock.json` compatible. No necesitas Docker para realizar el laboratorio nativo.
 
 ```dockerfile
 FROM node:22-alpine
@@ -57,14 +77,17 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 COPY . .
 ENV NODE_ENV=production
+ENV HOST=0.0.0.0
 EXPOSE 3000
 CMD ["node", "src/index.js"]
 ```
 
+Antes de construir la imagen, excluye en `.dockerignore` al menos `.env`, otros archivos de secretos, `node_modules` y `.git`. `.gitignore` no controla qué copia Docker. Usa un puerto de publicación autorizado y no incluyas credenciales reales en la imagen.
+
 ## 4. Logging, Seguridad HTTP y Monitoreo
 
 - **Logs estructurados (JSON):** En producción evita `console.log('error')` sueltos; registra `{ nivel, mensaje, ruta, duracionMs, timestamp }`.
-- **Cabeceras de seguridad:** Desactiva `X-Powered-By`, configura `CORS` solo para tus dominios permitidos y usa HTTPS siempre (el proxy inverso como Nginx/Cloudflare suele gestionar el certificado TLS).
+- **Cabeceras de seguridad:** Si el framework añade `X-Powered-By`, puedes desactivarla; `node:http` no la añade automáticamente. Limita CORS a los orígenes autorizados según tu API y usa HTTPS en producción. El proxy inverso puede gestionar TLS; el laboratorio local usa HTTP.
 - **No exponer stack traces:** En `NODE_ENV === 'production'`, devuelve `{ error: 'Error interno' }` al cliente y guarda el detalle del `err.stack` solo en los logs del servidor.
 
 ## 5. Checklist Pre-Despliegue
@@ -73,7 +96,7 @@ CMD ["node", "src/index.js"]
 - [ ] `.env` está en `.gitignore` y existe un `.env.example` sin valores reales.
 - [ ] `package.json` define `"scripts": { "start": "node src/index.js" }` y `"engines": { "node": ">=20" }`.
 - [ ] Existe ruta `GET /health` y manejo de `SIGTERM` / `SIGINT`.
-- [ ] `npm audit` revisado sin vulnerabilidades críticas pendientes.
+- [ ] Si el proyecto usa dependencias de npm, revisa `npm audit`, sus hallazgos y las correcciones compatibles. El laboratorio nativo no requiere dependencias externas.
 
 ## Práctica de transferencia · Distinguir proceso vivo y servicio disponible
 
@@ -100,19 +123,27 @@ Un proceso puede responder aunque su repositorio esté caído. Distingue vida de
 
 ### Ejercicio guiado
 
-Arranca la extensión local, guarda un pedido y comprueba /salud. Detén con Ctrl+C, arranca otra vez y consulta el pedido anterior.
+Desde la raíz del repositorio en Git Bash, ejecuta el laboratorio nativo de salud y disponibilidad:
+
+```bash
+node --test NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/solucion.test.cjs
+```
+
+Antes de probar, predice los estados de `/health` y `/ready` antes y después de `prepararCierre()`. Consulta `solucion.cjs` y las cuatro ayudas de ese laboratorio. No requiere iniciar la extensión, instalar npm ni preparar bases externas.
+
+Como transferencia complementaria, si completaste la extensión de Pedidos, arráncala en memoria, guarda un pedido y comprueba `/salud`. Detén con Ctrl+C, arranca otra vez y consulta el pedido anterior.
 
 ### Solución razonada
 
-La salud vuelve a responder y la consulta devuelve 404 porque se creó otro Map. Para admitir tráfico que requiera persistencia comprueba el almacén en una ruta de disponibilidad separada.
+En el laboratorio nativo, `/health` devuelve 200 antes y después de `prepararCierre()`; `/ready` cambia de 200 a 503. Eso anuncia indisponibilidad, pero no rechaza automáticamente una ruta de negocio ni cierra el servidor. Las pruebas verifican también 404 y 405. En la extensión complementaria, la salud vuelve a responder y la consulta devuelve 404 porque se creó otro Map. Para admitir tráfico que requiera persistencia comprueba el almacén en una ruta de disponibilidad separada.
 
 ### Reto autónomo
 
 Escribe un plan de reversión con versión anterior, comprobación de lectura y criterio para detener el despliegue.
 
-## Laboratorio de entrega y reversión de la API de pedidos
+## Laboratorio complementario de entrega y reversión de la API de pedidos
 
-Trabaja en NODE/Proyectos/Tareas/extension con Node 24. El ensayo se ejecuta en tu PC. No requiere publicar una cuenta ni enviar datos externos.
+Después del ensayo nativo, si eliges practicar Express, TypeScript y Jest con las bases ya explicadas en Testing y Autenticación, trabaja en NODE/Proyectos/Tareas/extension con Node 24. El ensayo se ejecuta en tu PC. No requiere publicar una cuenta ni enviar datos externos.
 
 ### Preparar una versión candidata
 

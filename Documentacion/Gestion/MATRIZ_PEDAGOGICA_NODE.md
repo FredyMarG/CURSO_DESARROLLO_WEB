@@ -1,5 +1,11 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## NODE-DESPLIEGUE-NATIVO-CI-01 · 2026-12-25
+
+La competencia de despliegue del módulo 17 se practica sin framework: configuración validada (incluye puerto efímero para pruebas), HTTP local, salud, terminación por señal y disponibilidad durante el drenaje. El laboratorio 03 distingue 200/503 y no promete rechazar por sí solo rutas de negocio. Evidencia técnica: ejecutar el ejemplo con puerto 0, consultar salud, observar SIGTERM y código 0; ejecutar las pruebas del laboratorio desde la raíz. Docker y la reversión de Pedidos con Express, TypeScript y motores externos permanecen como ampliaciones, no exigencias del núcleo Node. La matriz histórica de herramientas avanzadas se interpreta como cobertura complementaria, conforme a NODE-ALCANCE-NATIVO-01.
+
+Las ocho suites nativas localizadas en `NODE/Ejercicios/` y `NODE/Laboratorios/` tienen una invocación explícita en CI Windows/Ubuntu. Linux Node 24: 33/33 pruebas en copia temporal de los archivos del SHA de base y el comentario de solución actualizado. Esto acredita la prueba técnica, no el dominio del estudiante. Pendientes: validación remota del nuevo SHA y contraste individual del resto de actividades/competencias.
+
 ## NODE-ALCANCE-NATIVO-01 · 2026-12-25
 
 La ruta de aprendizaje nativa de Node.js permanece en los 17 módulos (8/6/3). El módulo 14 construye HTTP con `node:http`; el 15 prueba con `node:test`; el 16 enseña identidad y autorización; la persistencia local está presente en Pedidos y el gestor. La extensión de Pedidos con Express, TypeScript, Jest, PostgreSQL/Prisma y MongoDB/Mongoose se identifica explícitamente como complementaria. Se conservan sus prácticas publicadas y sus resultados previos, pero no son prerrequisitos para terminar Node.js nativo. La ruta de transferencia queda explicada en las guías Testing y Autenticación, Pedidos y la guía del gestor: primero ejecutar y justificar el comportamiento nativo; después comparar los contratos con TypeScript y el adaptador HTTP; estudiar SQL o modelo documental antes de conectar el adaptador correspondiente. La opción memoria no exige levantar motores. No se autoriza un nuevo curso ni se amplía V1.0. Pendiente contraste de las competencias individuales restantes y aceptación humana Node.
