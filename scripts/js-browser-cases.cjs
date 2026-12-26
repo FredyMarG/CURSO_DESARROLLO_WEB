@@ -173,6 +173,106 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     } finally { browser().prompt=current; }
   }
 
+
+  // M09–M12: evidencia de simulaciones reales, foco, mensajes y adaptación a las siete resoluciones.
+  for (const [label, route] of [
+    ['M09','05. Arrays'],['M10','06. Bucles'],['M11','07. For'],['M12','08. Funciones']
+  ]) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Fundamentos/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides && !!page().querySelector('[data-lab="true"]'));
+    const doc=page(), by=id=>doc.getElementById(id);
+    const lab=[...doc.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    browser().AcademySlides.goToSlide(lab+1);
+    const inspect=(input,button,output,value,expected)=>{
+      input.value=value; button.focus(); button.click();
+      check('JS '+label+': '+input.id+' '+(value||'vacío'),output.textContent.includes(expected) && input.labels.length===1 && output.getAttribute('aria-live')==='polite' && doc.activeElement===button);
+    };
+    if(label==='M09'){
+      const input=by('input-min-precio'), button=by('btn-pipeline'), output=by('out-pipeline');
+      for(const [v,e] of [['80','$373.50'],['999','$0.00'],['0','$436.50'],['','precio mínimo válido'],['-2','precio mínimo válido']])inspect(input,button,output,v,e);
+      const push=doc.querySelector('[data-arr="push"]');
+      by('input-fruta').value=''; push.click();
+      check('JS M09: fruta por defecto documentada',by('out-arr-mut').textContent.includes('Uva') && by('out-arr-mut').textContent.includes('Longitud: 4'));
+      doc.querySelector('[data-es2023="sort"]').click();
+      const copied=by('out-es2023').textContent;
+      check('JS M09: copia ordenada sin mutar',copied.includes('[30,5,100,20]') && copied.includes('[5,20,30,100]'));
+    }else if(label==='M10'){
+      for(const [v,e] of [['0','0 ejecuciones)'],['3','3 ejecuciones)'],['','límite entero'],['1.5','límite entero'],['11','límite entero']])inspect(by('input-limite-while'),by('btn-while-cmp'),by('out-while-cmp'),v,e);
+      by('input-limite-while').value='0';by('btn-while-cmp').click();
+      check('JS M10: caso cero distingue while y do...while',by('out-while-cmp').textContent.includes('[] (0 ejecuciones)') && by('out-while-cmp').textContent.includes('[0] (1 ejecuciones)'));
+      by('input-stop').value='5';
+      inspect(by('input-skip'),by('btn-flow'),by('out-flow'),'2','1 → 3 → 4 → [BREAK en 5]');
+      by('input-stop').value='2';by('btn-flow').click();
+      check('JS M10: continue prevalece si coincide con stop',!by('out-flow').textContent.includes('BREAK') && by('out-flow').textContent.endsWith('10'));
+      inspect(by('input-skip'),by('btn-flow'),by('out-flow'),'','dos números enteros');
+    }else if(label==='M11'){
+      for(const [v,e] of [['7','7 x 5 = 35'],['20','20 x 5 = 100'],['','número entero'],['2.5','número entero'],['0','número entero']])inspect(by('input-tabla-num'),by('btn-tabla'),by('out-tabla'),v,e);
+      by('btn-for-in').click();
+      check('JS M11: for in incluye propiedad extra',by('out-for-comp').textContent.includes('clave "extra"'));
+      by('btn-for-of').click();
+      check('JS M11: for of visita valores',by('out-for-comp').textContent.includes('[2] => "loro"') && !by('out-for-comp').textContent.includes('extra'));
+      by('input-buscar-label').value='josefa';by('btn-label').click();
+      check('JS M11: etiqueta detiene ambos bucles',by('out-label').textContent.includes('[1][1] josefa') && !by('out-label').textContent.includes('roberta'));
+      by('input-buscar-label').value='ana';by('btn-label').click();
+      check('JS M11: búsqueda negativa termina el recorrido',by('out-label').textContent.includes('No existe') && by('out-label').textContent.includes('lucas'));
+    }else{
+      inspect(by('fn-nombre'),by('btn-saludar'),by('out-saludar'),'','Invitado');
+      const suma=doc.querySelector('[data-cb="sumar"]'),promedio=doc.querySelector('[data-cb="promedio"]');
+      for(const [v,e] of [['10,25,15,50','sumar): 100'],['0,2','sumar): 2'],['','sin campos vacíos'],['2,,3','sin campos vacíos'],['Infinity','números finitos'],['1e308,1e308','rango numérico finito']])inspect(by('fn-nums'),suma,by('out-rest'),v,e);
+      inspect(by('fn-nums'),promedio,by('out-rest'),'0,2','promedio): 1');
+      by('btn-closure-inc').click();by('btn-closure-inc').click();
+      check('JS M12: closure conserva estado',by('out-closure').textContent.endsWith('2'));
+      by('btn-closure-reset').click();
+      check('JS M12: reinicio del contador',by('out-closure').textContent.endsWith('0'));
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';
+      await waitFor(label+' viewport '+width,()=>browser().innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,doc.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+
+  // Usa diálogos reales con respuestas de prueba deterministas; conserva el foco y los datos previos.
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/03 Asistencia/index.html');
+  {
+    const d=page(), w=browser(), original=w.prompt, button=d.getElementById('sol');
+    try{
+      const sample=['1','<b>Ana</b>',...Array(27).fill('p'),...Array(3).fill('A')];
+      w.prompt=()=>sample.shift();button.focus();button.click();
+      const row=d.querySelector('#data tr');
+      check('JS Asistencia: 27 presentes y 3 faltas aprueba; nombre literal',sample.length===0 && row.cells[1].textContent==='<b>Ana</b>' && !row.querySelector('b') && row.cells[2].textContent==='27' && row.cells[3].textContent.includes('APROBADO') && d.activeElement===button);
+      const previous=d.getElementById('data').textContent;
+      for(const [answers,expected] of [[['1','Ana','X'],'Marca inválida'],[['1','Ana',null],'cancelado'],[['2.5'],'cantidad entera']]){
+        const queue=[...answers];w.prompt=()=>queue.shift();button.click();
+        check('JS Asistencia: '+expected,queue.length===0 && d.getElementById('estado-asistencia').textContent.includes(expected) && d.getElementById('data').textContent===previous && d.activeElement===button);
+      }
+      const fail=['1','Luis',...Array(26).fill('P'),...Array(4).fill('a')];
+      w.prompt=()=>fail.shift();button.click();
+      check('JS Asistencia: 26 presentes y 4 faltas reprueba',fail.length===0 && d.querySelector('#data tr').cells[3].textContent.includes('REPROBADO'));
+    }finally{w.prompt=original;}
+  }
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/04 Calculadora Básica/index.html');
+  {
+    const d=page(),w=browser(), original=w.prompt,button=d.getElementById('calcular'),op=d.getElementById('operacion'),out=d.getElementById('respuesta');
+    try{
+      for(const [option,answers,expected,error] of [['1',['0','8'],'suma es 8',false],['4',['10','2'],'división es 5',false],['4',['10','0'],'dividir entre 0',true],['3',['1e308','1e308'],'rango numérico finito',true],['1',[''],'Primer número inválido',true],['2',['4',null],'Segundo número inválido',true],['5',[],'elige entre 1 y 4',true]]){
+        const queue=[...answers];op.value=option;w.prompt=()=>queue.shift();button.focus();button.click();
+        check('JS Calculadora: '+expected,queue.length===0 && out.textContent.includes(expected) && out.classList.contains(error?'academy-feedback-error':'academy-feedback-success') && d.activeElement===button);
+      }
+    }finally{w.prompt=original;}
+  }
+
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/11 Ordenar Tareas/index.html');
+  {
+    const d=page(), days=[...d.querySelectorAll('#container-work .academy-plan-day')];
+    check('JS Ordenar Tareas: 14 días, dos semanas y 8 horas diarias',days.length===14 && d.querySelectorAll('#container-work details').length===2 && days.every(day=>day.querySelector('.academy-plan-total').textContent==='Total: 8 h'));
+    const sums={estudio:0,practicos:0,trabajo:0,casa:0};
+    for(const el of d.querySelectorAll('#container-work [data-activity]'))sums[el.dataset.activity]+=Number(el.textContent.match(/: (\d+) h/)[1]);
+    check('JS Ordenar Tareas: cupos exactos',JSON.stringify(sums)===JSON.stringify({estudio:24,practicos:24,trabajo:56,casa:8}));
+  }
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

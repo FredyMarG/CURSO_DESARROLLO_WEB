@@ -1,6 +1,10 @@
 # 📘 Guía Definitiva de Métodos de Arrays en JavaScript (ES2023–ES2025)
 
-Dominar los métodos funcionales de arrays te permite escribir código declarativo, legible y libre de bucles manuales propensos a errores.
+**Nivel:** JavaScript · Fundamentos, complemento de M09; vuelve después de M12 para practicar callbacks.  
+**Prerrequisitos:** índices, arrays, condiciones y (para los ejemplos con funciones) declaraciones y callbacks.  
+**Objetivos:** seleccionar el método por su retorno, comprobar mutación e identidad, y predecir el caso vacío. Los objetos y funciones flecha pueden leerse como avance, sin ser requisito para completar M09.
+
+Los métodos de arrays permiten expresar transformaciones con claridad. No sustituyen todos los bucles; elige según el problema y comprueba el resultado.
 
 ---
 
@@ -38,7 +42,7 @@ const conIVA = precios.map(precio => Number((precio * 1.16).toFixed(2)));
 ```
 
 ### `.filter(callback)`
-Devuelve un **nuevo array** únicamente con los elementos cuya condición retorne `true`.
+Devuelve un **nuevo array** con los elementos cuyo callback retorne un valor truthy (no necesariamente el booleano true).
 
 ```javascript
 const usuarios = [
@@ -52,7 +56,7 @@ const activos = usuarios.filter(u => u.activo);
 
 ### `.flat(profundidad)` y `.flatMap(callback)`
 * `.flat(nivel)` aplana arrays anidados (por defecto 1 nivel; usa `Infinity` para aplanar todo).
-* `.flatMap()` ejecuta primero `.map()` y luego aplana 1 nivel automáticamente (más rápido que llamarlos por separado).
+* `.flatMap()` combina una transformación con el aplanado de un nivel; el rendimiento depende del caso.
 
 ```javascript
 const anidado = [1, [2, 3], [4, [5]]];
@@ -107,13 +111,13 @@ const total = carrito.reduce((acumulador, item) => {
 console.log(total); // 95
 ```
 
-> **Consejo:** Pasa **siempre** el `valorInicial` (segundo argumento) a `.reduce()` para evitar errores cuando el array esté vacío.
+> **Consejo:** Prefiere pasar el `valorInicial` explícitamente (segundo argumento) a `.reduce()` para evitar errores cuando el array esté vacío.
 
 ---
 
 ## 5. Métodos Inmutables Modernos (ES2023)
 
-Antes de ES2023, `.sort()`, `.reverse()` y `.splice()` mutaban el array original obligando a clonar con `[...arr]`. Hoy tenemos equivalentes seguros:
+Antes de ES2023, `.sort()`, `.reverse()` y `.splice()` mutaban el array original obligando a clonar con `[...arr]`. Hoy tenemos variantes que no mutan el array original (copia superficial):
 
 ```javascript
 const puntajes = [85, 40, 100, 70];
@@ -154,7 +158,7 @@ console.log(resumenTech); // ["Teclado: $80", "Monitor: $300"]
 
 ## ⚠️ Errores Comunes
 
-* **Olvidar el `return` en `.map()` o `.filter()` con llaves `{}`:** `arr.map(x => { x * 2 })` devuelve `[undefined, undefined]`. Si usas llaves, escribe `return`.
+* **Olvidar el `return` en `.map()` o `.filter()` con llaves `{}`:** `[1, 2].map(x => { x * 2 })` devuelve `[undefined, undefined]` (cada callback no retorna); `[1, 2].filter(x => { x > 0 })` devuelve `[]`. Si usas llaves, escribe `return`.
 * **Usar `.forEach()` esperando un nuevo array:** `.forEach()` siempre devuelve `undefined`. Usa `.map()`.
 * **Usar `.sort()` directamente sobre un array de estado:** Muta el array original; prefiere `.toSorted()`.
 * **No pasar valor inicial a `.reduce()`:** En un array vacío `[]`, `[].reduce((a, b) => a + b)` lanza `TypeError`.
@@ -185,3 +189,24 @@ console.log(resumenTech); // ["Teclado: $80", "Monitor: $300"]
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 📘 Guía Definitiva de Métodos de Arrays en JavaScript (ES2023–ES2025) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Laboratorio paso a paso
+
+1. Empieza con [100, 200, 300]; selecciona importes mayores o iguales a 200.
+2. Aplica un descuento del 10 % y suma el total con reduce y valor inicial 0.
+3. Repite con umbral 999. Comprueba que el resultado es 0 sin lanzar una excepción.
+4. Reto: predice some y every sobre una lista vacía, luego explícalo con la idea de existencia y universalidad.
+
+### Solución razonada
+
+```javascript
+const precios = [100, 200, 300];
+const seleccionados = precios.filter(p => p >= 200);
+const rebajados = seleccionados.map(p => p * 0.9);
+console.log(rebajados); // [180, 270]
+console.log(rebajados.reduce((a, b) => a + b, 0)); // 450
+console.log(precios.filter(p => p >= 999).reduce((a, b) => a + b, 0)); // 0
+console.log([].some(n => n > 0), [].every(n => n > 0)); // false, true
+```
+
+El flujo es original → selección → transformación → acumulación: cada etapa puede examinarse por separado. El array original queda intacto a nivel de posiciones cuando solo se leen sus elementos, pero los callbacks pueden producir efectos secundarios y las copias de objetos son superficiales. **Autoevaluación:** every sobre [] vale true porque no existe ningún elemento que contradiga la condición; some vale false porque no existe un elemento que la cumpla.

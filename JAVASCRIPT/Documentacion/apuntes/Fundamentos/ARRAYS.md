@@ -1,6 +1,10 @@
 # 📦 Guía Completa de Arrays en JavaScript (Fundamentos y ES2023+)
 
-Un **Array** es una estructura de datos ordenada que permite almacenar múltiples valores bajo una sola variable. En JavaScript los arrays son dinámicos (su tamaño crece o se encoge automáticamente) y pueden contener cualquier tipo de dato.
+**Nivel:** JavaScript · Fundamentos (M09).  
+**Prerrequisitos:** variables, tipos, operadores y condicionales (M01–M08).  
+**Objetivos:** crear y recorrer una colección por índice; distinguir identidad, mutación y copia superficial; elegir un método por su resultado. Los callbacks y destructuring son avances opcionales que se profundizan después.
+
+Un **Array** es una estructura de datos ordenada que permite almacenar múltiples valores bajo una sola variable. En JavaScript los arrays son redimensionables (puedes agregar o quitar elementos) y pueden contener cualquier tipo de dato.
 
 ---
 
@@ -77,7 +81,7 @@ Desde **ES2023**, JavaScript incluye versiones inmutables de los métodos clási
 | :--- | :--- | :--- |
 | `.toSorted(fn)` | `.sort(fn)` | Devuelve una copia ordenada sin tocar el original |
 | `.toReversed()` | `.reverse()` | Devuelve una copia invertida |
-| `.toSpliced(i, n, ...items)` | `.splice(...)` | Devuelve una copia con elementos eliminados/insertados |
+| `.toSpliced(i, n, ...items)` | `.splice(...)` | Devuelve un nuevo array con el resultado de eliminar/insertar (no la lista de eliminados) |
 | `.with(indice, valor)` | `arr[i] = valor` | Devuelve una copia reemplazando un índice (soporta negativos) |
 | `.slice(inicio, fin)` | — | Extrae una porción en un nuevo array |
 | `.concat(...otros)` | — | Une arrays en uno nuevo |
@@ -96,7 +100,7 @@ const actualizado = originales.with(-1, 99); // [30, 10, 99]
 
 ## 4. Comprobación de Tipos: `Array.isArray()`
 
-Como `typeof []` devuelve `"object"`, la única forma estándar de verificar si un valor es un array es:
+Como `typeof []` devuelve `"object"`, la comprobación directa y estándar para verificar si un valor es un array es:
 
 ```javascript
 Array.isArray([1, 2, 3]); // true
@@ -109,8 +113,8 @@ Array.isArray(null);      // false
 ## ⚠️ Errores Comunes
 
 * **Usar `.sort()` sin función comparadora en números:** `[10, 2, 1].sort()` devuelve `[1, 10, 2]` porque convierte los elementos a texto y ordena alfabéticamente. Usa `(a, b) => a - b`.
-* **Copiar arrays con `=`:** `const copia = original` no copia el array; ambas variables apuntan al mismo espacio en memoria. Usa `[...original]`.
-* **Comparar arrays con `===`:** `[1, 2] === [1, 2]` es `false` porque compara referencias en memoria, no contenido.
+* **Copiar arrays con `=`:** `const copia = original` no copia el array; ambas variables conservan una referencia al mismo array. Usa `[...original]`.
+* **Comparar arrays con `===`:** `[1, 2] === [1, 2]` es `false` porque compara identidad del objeto, no contenido.
 * **Dejar huecos (*sparse arrays*):** Asignar `arr[10] = "x"` en un array de 2 elementos crea 8 espacios vacíos (`empty`).
 
 ## ✅ Buenas Prácticas
@@ -142,3 +146,44 @@ Lee el último dato de [4, 9] usando el índice length.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Obtienes undefined. El índice correcto es length - 1.
+
+## Laboratorio paso a paso: cesta y copia superficial
+
+Piensa en una fila de casilleros: el número del casillero es el índice, no el valor. Sigue el flujo `lista original → selección → transformación → resultado`; el original debe conservarse. En consola prueba cada bloque de forma independiente (puedes recargar la página para evitar redeclarar constantes).
+
+1. Crea una cesta de tres productos y predice su longitud.
+2. Agrega uno, elimina el último y verifica qué retorna cada método.
+3. Crea una copia superficial, cámbiale una posición y compara las dos listas.
+4. Abre el laboratorio del módulo: aplica mínimo 80; predice los precios filtrados y el total tras descontar 10 %. Prueba mínimo 999 (lista vacía y total 0), 0 (todos) y una entrada vacía (error, no cero implícito).
+
+### Ejercicios y reto
+
+- Básico: crea `[4, 9]` y lee el último elemento sin conocer la longitud.
+- Intermedio: ordena `[10, 2, 1]` numéricamente sin modificar el original; puedes usar copia + sort si el entorno no ofrece ES2023.
+- Reto: explica por qué modificar un objeto dentro de una copia superficial afecta al original.
+
+### Solución razonada
+
+```javascript
+const cesta = ["pan", "leche", "arroz"];
+console.log(cesta.push("uva")); // 4, la nueva longitud
+console.log(cesta.pop()); // "uva", el elemento eliminado
+const copia = [...cesta];
+copia[0] = "pera";
+console.log(cesta[0], copia[0]); // pan, pera: posiciones independientes
+const datos = [10, 2, 1];
+const ordenados = [...datos].sort((a, b) => a - b);
+console.log(ordenados, datos); // [1, 2, 10], [10, 2, 1]
+const objetos = [{ nombre: "Ana" }];
+const otraLista = [...objetos];
+otraLista[0].nombre = "Luz";
+console.log(objetos[0].nombre); // Luz: el objeto interior es compartido
+```
+
+En el laboratorio, mínimo 80 produce `[120,85,210]`, después `[108,76.5,189]` y total 373.50. Predice, ejecuta y explica por qué un array vacío no hace fallar reduce cuando recibe 0 como valor inicial. Para el reto, evita compartir el objeto interior creando también una copia del objeto; los objetos se profundizan después.
+
+**Autoevaluación:** ¿const impide push? No: impide reasignar la variable, no modificar el array. ¿sort cambia el original? Sí; toSorted o una copia previa sirven si no deseas mutarlo.
+
+## Referencias
+
+- MDN: [Array](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array), [Array.isArray](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray). Los métodos de copia ES2023 requieren un motor compatible; no son requisito para aprender arrays básicos.

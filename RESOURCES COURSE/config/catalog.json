@@ -4794,7 +4794,9 @@
       "Asistencia"
     ],
     "prerequisites": [
-      "js-doc-09"
+      "js-doc-09",
+      "js-doc-10",
+      "js-doc-11"
     ],
     "difficulty": "Básico",
     "duration": "25 min",

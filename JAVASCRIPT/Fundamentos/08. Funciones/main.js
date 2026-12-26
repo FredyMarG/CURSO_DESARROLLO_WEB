@@ -9,20 +9,21 @@ const button = document.querySelector(".button");
 // Referencia el nodo "out-listener" en outListener para leer entradas o reflejar cambios en pantalla.
 const outListener = document.getElementById("out-listener");
 
-// Función saludarUnaVez (sin parámetros): encapsula esta lógica de 08. Funciones.
+// La misma referencia se entrega al registrar y al retirar el listener de saludo.
 function saludarUnaVez() {
-    // Bifurca la lógica cuando se cumple (outListener).
+    // El nodo de salida puede no existir si el HTML se reutiliza.
     if (outListener) {
         outListener.textContent = "✅ ¡Hola! Este listener se ejecutó 1 vez y ahora se ha auto-eliminado."; // Actualiza contenido en el DOM
     }
-    // Compara valor y tipo sin coerción implícita (typeof window.registrarFuncionLog === "funct).
+    // Registra la salida únicamente si el simulador expuso su función de log.
     if (typeof window.registrarFuncionLog === "function") {
         window.registrarFuncionLog("saludarUnaVez() ejecutado y eliminado con removeEventListener.");
     }
+    // Retira esta función; el segundo listener permanece asociado al botón.
     button.removeEventListener("click", saludarUnaVez);
 }
 
-// Bifurca la lógica cuando se cumple (button).
+// Solo conecta listeners si el botón existe en la vista.
 if (button) {
     // Escucha el evento "click" en button para actualizar el estado y la vista ante la interacción.
     button.addEventListener("click", saludarUnaVez);

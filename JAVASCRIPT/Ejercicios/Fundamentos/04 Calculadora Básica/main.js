@@ -1,80 +1,85 @@
 /**
- * EJERCICIO: calculadora básica con funciones flecha y menú por prompt.
+ * EJERCICIO: calculadora básica con funciones puras y entrada por prompt.
+ * Los controles de la página invocan calculo; calcularOperacion puede probarse sin DOM.
  */
 
-// Referencia el nodo "respuesta" en respuesta para leer entradas o reflejar cambios en pantalla.
-const respuesta = document.getElementById("respuesta");
-// Referencia el nodo "main-sol" en sol para leer entradas o reflejar cambios en pantalla.
-const sol = document.getElementById("main-sol");
+// Cada operación recibe dos números ya validados; la función de coordinación comprueba el resultado.
+const sumar = (a, b) => a + b;
+const restar = (a, b) => a - b;
+const multiplicar = (a, b) => a * b;
+const dividir = (a, b) => a / b; // El divisor cero se rechaza antes de invocar esta función.
 
-/** Suma dos valores numéricos */
-const sumar = (num1, num2) => Number(num1) + Number(num2);
-
-/** Resta dos valores numéricos */
-const restar = (num1, num2) => Number(num1) - Number(num2);
-
-/** Multiplica dos valores numéricos */
-const multiplicar = (num1, num2) => Number(num1) * Number(num2);
-
-/** Divide dos valores numéricos (el divisor cero se valida en calculo) */
-const dividir = (num1, num2) => Number(num1) / Number(num2);
-
-/** Pide un número válido por prompt y retorna null si se cancela o no es numérico */
-function pedirNumero(mensaje) {
-    // Prepara entrada con el valor derivado de prompt(mensaje).
-    const entrada = prompt(mensaje);
-    // Compara valor y tipo sin coerción implícita (entrada === null || entrada.trim() === "" ||).
-    if (entrada === null || entrada.trim() === "" || !Number.isFinite(Number(entrada))) {
-        // Entrega null al invocador.
-        return null;
+/**
+ * Aplica la operación elegida y retorna un resultado o un error comprensible.
+ * @param {string} operacion - Valor del control, del "1" al "4".
+ * @param {number} a - Primer número finito.
+ * @param {number} b - Segundo número finito.
+ * @returns {{texto: string, esError: boolean}}
+ */
+function calcularOperacion(operacion, a, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        return { texto: "¡Error! Introduce dos números finitos.", esError: true };
     }
-    // Entrega Number(entrada) al invocador.
+    let resultado;
+    let nombre;
+    // Las opciones son strings, como el value de un input; evita igualdad con coerción.
+    switch (operacion) {
+        case "1": resultado = sumar(a, b); nombre = "suma"; break;
+        case "2": resultado = restar(a, b); nombre = "resta"; break;
+        case "3": resultado = multiplicar(a, b); nombre = "multiplicación"; break;
+        case "4":
+            if (b === 0) return { texto: "¡Error! No se puede dividir entre 0.", esError: true };
+            resultado = dividir(a, b);
+            nombre = "división";
+            break;
+        default: return { texto: "El valor ingresado no es correcto (elige entre 1 y 4).", esError: true };
+    }
+    // Incluso operandos finitos pueden generar Infinity por desbordamiento.
+    if (!Number.isFinite(resultado)) {
+        return { texto: "¡Error! El resultado excede el rango numérico finito.", esError: true };
+    }
+    return { texto: `El resultado de la ${nombre} es ${resultado}`, esError: false };
+}
+
+/** Distingue cancelar o dejar vacío de escribir un cero válido. */
+function pedirNumero(mensaje) {
+    const entrada = prompt(mensaje); // prompt devuelve string o null.
+    if (entrada === null || entrada.trim() === "" || !Number.isFinite(Number(entrada))) {
+        return null; // Señal de error; no sustituye la entrada por cero.
+    }
     return Number(entrada);
 }
 
-/** Muestra un mensaje de éxito (verde neón) o error (rojo neón) */
+/** Actualiza mensaje y estado visual sin interpretar HTML ni mover el foco. */
 function mostrarResultado(texto, esError = false) {
+    const respuesta = document.getElementById("respuesta");
     respuesta.className = "result academy-feedback-result " + (esError ? "academy-feedback-error" : "academy-feedback-success");
-    respuesta.textContent = texto; // Actualiza contenido en el DOM
-    sol.style.display = "block";
+    respuesta.textContent = texto;
+    document.getElementById("main-sol").style.display = "block";
 }
 
-/**
- * Lee la operación elegida, pide números por prompt y muestra el resultado.
- */
+/** Lee la operación, pide operandos y delega en la función de cálculo. */
 function calculo() {
-    // Referencia el nodo "operacion" en operacion para leer entradas o reflejar cambios en pantalla.
     const operacion = document.getElementById("operacion").value;
-
-    // Compara valor y tipo sin coerción implícita (operacion < "1" || operacion > "4" || operac).
+    // Evita pedir operandos cuando la operación no existe.
     if (!["1", "2", "3", "4"].includes(operacion)) {
-        // Entrega mostrarResultado("El valor ingresado no es c al invocador.
-        return mostrarResultado("El valor ingresado no es correcto (elige entre 1 y 4).", true);
+        mostrarResultado("El valor ingresado no es correcto (elige entre 1 y 4).", true);
+        return;
     }
-
-    // Prepara numero1 con el valor derivado de pedirNumero("Primer número").
     const numero1 = pedirNumero("Primer número");
-    // Compara valor y tipo sin coerción implícita (numero1 === null) return mostrarResultado("¡).
-    if (numero1 === null) return mostrarResultado("¡Error! Primer número inválido o cancelado.", true);
-
-    // Prepara numero2 con el valor derivado de pedirNumero("Segundo número").
-    const numero2 = pedirNumero("Segundo número");
-    // Compara valor y tipo sin coerción implícita (numero2 === null) return mostrarResultado("¡).
-    if (numero2 === null) return mostrarResultado("¡Error! Segundo número inválido o cancelado.", true);
-
-    // Bifurca la lógica cuando se cumple (operacion == 1).
-    if (operacion == 1) {
-        mostrarResultado(`El resultado de la suma es ${sumar(numero1, numero2)}`);
-    } else if (operacion == 2) {
-        mostrarResultado(`El resultado de la resta es ${restar(numero1, numero2)}`);
-    } else if (operacion == 3) {
-        mostrarResultado(`El resultado de la multiplicación es ${multiplicar(numero1, numero2)}`);
-    } else if (operacion == 4) {
-        // Compara valor y tipo sin coerción implícita (numero2 === 0).
-        if (numero2 === 0) {
-            mostrarResultado("¡Error! No se puede dividir entre 0.", true);
-        } else {
-            mostrarResultado(`El resultado de la división es ${dividir(numero1, numero2)}`);
-        }
+    if (numero1 === null) {
+        mostrarResultado("¡Error! Primer número inválido o cancelado.", true);
+        return;
     }
+    const numero2 = pedirNumero("Segundo número");
+    if (numero2 === null) {
+        mostrarResultado("¡Error! Segundo número inválido o cancelado.", true);
+        return;
+    }
+    const resultado = calcularOperacion(operacion, numero1, numero2); // La función pura no conoce la vista.
+    mostrarResultado(resultado.texto, resultado.esError);
+}
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { calcularOperacion };
 }

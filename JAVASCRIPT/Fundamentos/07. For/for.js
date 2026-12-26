@@ -4,21 +4,26 @@
 
 "use strict"; // Activa el modo estricto de JavaScript
 
-const liveConsole = document.getElementById("live-console"); // Declara e inicializa variable local
+const liveConsole = document.getElementById("live-console"); // Región de registro de experimentos.
 
-function registrar(mensaje, tipo = "ok") { // Define función reutilizable
-    const linea = document.createElement("div"); // Declara e inicializa variable local
+function registrar(mensaje, tipo = "ok") { // Añade un mensaje y su estado al registro del laboratorio.
+    const linea = document.createElement("div"); // Crea una línea independiente para el mensaje.
     linea.className = `log-line ${tipo}`;
-    linea.textContent = `> ${mensaje}`; // Actualiza contenido en el DOM
+    linea.textContent = `> ${mensaje}`; // Inserta texto literal, no HTML.
     liveConsole.append(linea);
-    liveConsole.scrollTop = liveConsole.scrollHeight;
+    liveConsole.scrollTop = liveConsole.scrollHeight; // Mantiene visible la última salida.
     console.log(mensaje); // Imprime salida en consola
 }
 
 // 1. for clásico
 document.getElementById("btn-tabla").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const base = Number(document.getElementById("input-tabla-num").value) || 1; // Declara e inicializa variable local
-    const lineas = []; // Declara e inicializa variable local
+    const base = Number(document.getElementById("input-tabla-num").value); // Lee la base; el vacío produce 0, fuera del rango.
+    if (!Number.isInteger(base) || base < 1 || base > 20) {
+        document.getElementById("out-tabla").textContent = "Introduce un número entero entre 1 y 20.";
+        registrar("Base de tabla inválida.", "warn");
+        return; // No presenta una tabla que el estudiante no pidió.
+    }
+    const lineas = []; // Cada vuelta agrega una línea de la tabla.
     for (let i = 1; i <= 5; i++) { // Itera sobre elementos o rango
         lineas.push(`${base} x ${i} = ${base * i}`);
     }
@@ -27,10 +32,10 @@ document.getElementById("btn-tabla").addEventListener("click", () => { // Regist
 });
 
 // 2. for...of vs for...in vs Object.entries
-const animales = ["gato", "perro", "loro"]; // Declara e inicializa variable local
+const animales = ["gato", "perro", "loro"]; // Datos compartidos para los experimentos de enumeración.
 
 document.getElementById("btn-for-of").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const pasos = []; // Declara e inicializa variable local
+    const pasos = []; // Registra los pares que devuelve el recorrido seleccionado.
     for (const [indice, animal] of animales.entries()) { // Itera sobre elementos o rango
         pasos.push(`[${indice}] => "${animal}"`);
     }
@@ -41,9 +46,9 @@ document.getElementById("btn-for-of").addEventListener("click", () => { // Regis
 });
 
 document.getElementById("btn-for-in").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const copia = [...animales]; // Declara e inicializa variable local
+    const copia = [...animales]; // Copia superficial para no añadir propiedades al original.
     copia.extra = "propiedad_ajena"; // Demostración de por qué evitar for...in en arrays
-    const pasos = []; // Declara e inicializa variable local
+    const pasos = []; // Registra los pares que devuelve el recorrido seleccionado.
     for (const clave in copia) { // Itera sobre elementos o rango
         pasos.push(`clave "${clave}" => ${copia[clave]}`);
     }
@@ -54,8 +59,8 @@ document.getElementById("btn-for-in").addEventListener("click", () => { // Regis
 });
 
 document.getElementById("btn-entries").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const perfil = { nombre: "Carlos", nivel: "Junior", activo: true }; // Declara e inicializa variable local
-    const pasos = []; // Declara e inicializa variable local
+    const perfil = { nombre: "Carlos", nivel: "Junior", activo: true }; // Ejemplo de objeto con claves propias enumerables.
+    const pasos = []; // Registra los pares que devuelve el recorrido seleccionado.
     for (const [clave, valor] of Object.entries(perfil)) { // Itera sobre elementos o rango
         pasos.push(`${clave}: ${valor}`);
     }
@@ -73,14 +78,14 @@ const grupos = [
 ];
 
 document.getElementById("btn-label").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const objetivo = document.getElementById("input-buscar-label").value.trim().toLowerCase(); // Declara e inicializa variable local
-    const visitados = []; // Declara e inicializa variable local
-    let encontrado = false; // Declara e inicializa variable local
+    const objetivo = document.getElementById("input-buscar-label").value.trim().toLowerCase(); // Normaliza búsqueda sin distinguir mayúsculas.
+    const visitados = []; // Guarda el recorrido exacto para demostrar dónde termina.
+    let encontrado = false; // Cambia solo cuando se encuentra un nombre igual al objetivo.
 
     bucleExterno:
     for (let i = 0; i < grupos.length; i++) { // Itera sobre elementos o rango
         for (let j = 0; j < grupos[i].length; j++) { // Itera sobre elementos o rango
-            const actual = grupos[i][j]; // Declara e inicializa variable local
+            const actual = grupos[i][j]; // Selecciona el valor de la fila i y posición j.
             visitados.push(`[${i}][${j}] ${actual}`);
             if (actual === objetivo) { // Evalúa condición lógica
                 encontrado = true;

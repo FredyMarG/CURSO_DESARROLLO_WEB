@@ -234,3 +234,110 @@ test('Lab02: solución literal autónoma acepta notas válidas y rechaza conjunt
     assert.deepEqual(JSON.parse(execute(solution,'JSON.stringify(resumirNotas([]))').result),{ok:true,aprobadas:[],promedio:0});
     for(const x of ['[3, "4"]','[6]','[-1]','[NaN]','null']) assert.equal(JSON.parse(execute(solution,'JSON.stringify(resumirNotas('+x+'))').result).ok,false);
 });
+
+test('M09–M12: cinco guías y sus copias del lector offline son iguales, con práctica y solución', () => {
+    const packaged = vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js') + '\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length, 70);
+    for (const name of ['ARRAYS','ARRAYS_METHODS','BUCLES','FOR','FUNCIONES']) {
+        const raw = read(docs + name + '.md');
+        assert.equal(packaged[name + '.md'].replace(/\r\n/g, '\n'), raw);
+        assert.match(raw, /\*\*Objetivos:\*\*/);
+        assert.match(raw, /\*\*Prerrequisitos:\*\*/);
+        assert.match(raw, /## Laboratorio paso a paso/);
+        assert.match(raw, /### Solución razonada/);
+    }
+});
+
+test('M09: las soluciones publicadas distinguen mutación, copia superficial y vacíos', () => {
+    const guide = fences(read(docs+'ARRAYS.md')).find(b => b.includes('const cesta ='));
+    assert.deepEqual(execute(guide).output, [[4],['uva'],['pan','pera'],[[1,2,10],[10,2,1]],['Luz']]);
+    const methods = fences(read(docs+'ARRAYS_METHODS.md')).find(b => b.includes('const seleccionados'));
+    assert.deepEqual(execute(methods).output, [[[180,270]],[450],[0],[false,true]]);
+    const html = read(modulePath+'05. Arrays/index.html');
+    assert.match(html, /no la lista de eliminados/);
+    assert.doesNotMatch(html, /\+10% desc/);
+});
+
+test('M10: ejecuta las tres soluciones con salida exacta y comprueba la distinción del rendimiento', () => {
+    const solution = fences(read(docs+'BUCLES.md')).find(b => b.includes('const numero of [1, 4, 6]'));
+    assert.deepEqual(execute(solution).output, [[3],[2],[1],[2],[4],[6],[1],[4]]);
+    for (const file of ['06. Bucles','07. For']) {
+        assert.doesNotMatch(read(modulePath+file+'/index.html'), /son los más rápidos en motores/);
+    }
+});
+
+test('M11: ambos ejemplos publicados se pueden ejecutar de manera independiente y la presentación explica recorrido inverso', () => {
+    const guide = fences(read(docs+'FOR.md'));
+    assert.deepEqual(execute(guide[0]).output, [['Índice 0: 3'],['Índice 1: 4'],['Índice 2: 5']]);
+    assert.deepEqual(execute(guide[1]).output, [['Suma total:',12]]);
+    const inverse = blocks(read(modulePath+'07. For/index.html')).find(b => b.includes('let i = notas.length - 1'));
+    assert.deepEqual(execute(inverse).output, [[5],[4],[3]]);
+    const solution = guide.find(b => b.includes('let total = 0'));
+    assert.deepEqual(execute(solution).output, [[5],[4],[3],[12]]);
+});
+
+test('M12: división publicada tiene el mismo contrato de finitud en apunte y presentación; closure independiente', () => {
+    const guide = fences(read(docs+'FUNCIONES.md')).find(b => b.includes('function dividir(a, b)'));
+    const slide = blocks(read(modulePath+'08. Funciones/index.html')).find(b => b.includes('function dividir(a, b)'));
+    for (const source of [guide,slide]) {
+        const output = execute(source, 'console.log(dividir(8,2), dividir(0,2), dividir(8,0), dividir(NaN,2), dividir(Infinity,2), dividir(1e308,1e-308));').output;
+        assert.deepEqual(output, [[4,0,null,null,null,null]]);
+        assert.equal(execute(source, 'dividir(1,0)').result, null);
+    }
+    const solution = fences(read(docs+'FUNCIONES.md')).find(b => b.includes('crearContadorConsultable'));
+    assert.deepEqual(execute(solution).output, [[4],[null],[9],[11,11,0]]); // JSON normaliza undefined de consola a null.
+    assert.equal(execute(solution, 'imprime()').result, undefined);
+});
+
+test('Asistencia: solución íntegra coincide con script y la regla rechaza cantidades inválidas sin inventar faltas', () => {
+    const base = 'JAVASCRIPT/Ejercicios/Fundamentos/03 Asistencia/';
+    const source = read(base+'main.js');
+    const solution = blocks(read(base+'index.html')).find(b => b.includes('function evaluarAsistencia'));
+    assert.equal(solution.trim(), source.trim());
+    const { evaluarAsistencia } = require(path.join(root,base,'main.js'));
+    for (const [count, absences, failed] of [[30,0,false],[28,2,false],[27,3,false],[26,4,true],[0,30,true]]) {
+        const r = evaluarAsistencia(count);
+        assert.equal(r.ausencias, absences);
+        assert.equal(r.reprobado, failed);
+    }
+    for (const count of [-1,31,2.5,NaN,Infinity,'27']) assert.throws(()=>evaluarAsistencia(count),RangeError);
+    for (const total of [0,-1,2.5,Infinity]) assert.throws(()=>evaluarAsistencia(0,total),RangeError);
+    assert.equal(evaluarAsistencia(9,10).reprobado,false);
+    assert.equal(evaluarAsistencia(8,10).reprobado,true);
+});
+
+test('Calculadora: código de solución íntegro y cálculo independiente, operación inválida, cero y desbordamiento', () => {
+    const base = 'JAVASCRIPT/Ejercicios/Fundamentos/04 Calculadora Básica/';
+    const source = read(base+'main.js');
+    const solution = blocks(read(base+'index.html')).find(b => b.includes('function calcularOperacion'));
+    assert.equal(solution.trim(), source.trim());
+    const { calcularOperacion } = require(path.join(root,base,'main.js'));
+    for (const [op,a,b,expected] of [['1',12,8,'20'],['2',12,8,'4'],['3',3,4,'12'],['4',10,2,'5'],['1',0,8,'8']]) {
+        const result = calcularOperacion(op,a,b);
+        assert.equal(result.esError,false);
+        assert.ok(result.texto.endsWith(' '+expected));
+    }
+    for (const [op,a,b] of [['4',10,0],['5',2,2],['3',1e308,1e308],['1',Infinity,1],['1','2',3]]) {
+        assert.equal(calcularOperacion(op,a,b).esError,true);
+    }
+});
+
+test('M11 Ordenar Tareas: catorce días, cuatro cupos, límite diario y solucionarios coincidentes', () => {
+    const base='JAVASCRIPT/Ejercicios/Fundamentos/11 Ordenar Tareas/';
+    const source=read(base+'main.js');
+    const html=read(base+'index.html');
+    const solution=blocks(html).find(b=>b.includes('function crearPlan'));
+    assert.equal(solution.trim(),source.trim());
+    const simple=blocks(html).find(b=>b.includes('let totalEstudio'));
+    const expected=execute(simple).output;
+    assert.equal(expected.length,15);
+    assert.deepEqual(expected.at(-1),[24,24,56,8]);
+    const plan=JSON.parse(JSON.stringify(execute(source.split('const tareas =')[0],'crearPlan()').result));
+    assert.equal(plan.length,14);
+    for(const [i,day] of plan.entries()){
+        const hours=Object.values(day);
+        assert.ok(hours.every(h=>h>=0 && h<=4));
+        assert.equal(hours.reduce((a,b)=>a+b,0),8);
+        assert.deepEqual(expected[i],[i+1,...hours]);
+    }
+});

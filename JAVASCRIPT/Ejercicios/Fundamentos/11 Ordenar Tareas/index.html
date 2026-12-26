@@ -36,7 +36,7 @@
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>
-            cofla está sufriendo un poco... ya que, a pesar de que cree contar con el 90% de asistencias y tener un promedio mayor a 7 / 10, no cree entregar el 75% de trabajos practicos entregados ya que necesita dividir las tareas que hará semanalmente, cofla debe, trabar 8 horas por día
+            cofla está sufriendo un poco... ya que, a pesar de que cree contar con el 90% de asistencias y tener un promedio mayor a 7 / 10, no cree entregar el 75% de trabajos practicos entregados ya que necesita dividir las tareas que hará semanalmente, cofla debe, organizar 8 horas por día
             durante 2 semanas entre las cuales tiene que: 24 horas estudiar, 24 horas hacer trabajos practicos, 56 horas de trabajar 8 horas de hacer las cosas de la casa
         </p>
         <ol type="A">
@@ -51,13 +51,13 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Organiza bloques horarios diarios durante 14 días sin exceder las 8 horas laborales.</li><li>Agrupa actividades en sesiones legibles por día y tarea.</li><li>Presenta la planificación completa en el panel de resultados.</li></ul>
-            <p><strong>Resultado esperado:</strong> se genera el cronograma de 14 días con distribución equilibrada de estudio y descanso.</p>
+            <ul><li>Organiza exactamente 8 horas de tareas al día durante 14 días, con bloques de hasta 4 horas.</li><li>Agrupa actividades en sesiones legibles por día y tarea.</li><li>Presenta la planificación en consola y comprueba las 112 horas y las cuatro sumas. El panel suministrado permite comprobarlas.</li></ul>
+            <p><strong>Resultado esperado:</strong> se genera el cronograma de 14 días con las 112 horas exactas de estudio, trabajos prácticos, trabajo y casa.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
                 <h2>Práctica interactiva</h2>
-            <p>Comprueba el comportamiento esperado con esta demostración funcional.</p>
+            <p>Comprueba el comportamiento esperado con esta demostración funcional. Primero reproduce en la consola el reparto con for; la interfaz suministrada usa objetos y DOM como adelanto de módulos posteriores, no como prerrequisito.</p>
             
         <!-- Cuerpo (body): contenido visible en la ventana del navegador -->
 
@@ -82,7 +82,7 @@
         <h2>Ayudas progresivas (11. Ordenar Tareas)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Genera un plan de estudio para 14 días repartiendo tareas diarias (estudio, trabajos prácticos, descanso y organización) en bloques visuales.</p>
+            <p>Genera un plan de estudio para 14 días repartiendo tareas diarias (estudio, trabajos prácticos, trabajo y casa) en bloques visuales.</p>
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
@@ -90,13 +90,28 @@
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Define los tiempos diarios en minutos. 2) Itera del día 1 al 14 insertando encabezados de semana cuando corresponda. 3) Renderiza cada bloque en la interfaz.</p>
+            <p>1) Define los tiempos diarios en horas. 2) Itera del día 1 al 14 insertando encabezados de semana cuando corresponda. 3) Renderiza cada bloque en la interfaz.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>El plan reparte las 112 horas en 14 jornadas de 8 horas con bloques de hasta 4 horas. Cada semana se agrupa en un elemento details.</p>
             <h3>Casos de prueba</h3>
             <p>14 días y 2 semanas; 24 horas de estudio, 24 de prácticos, 56 de trabajo y 8 de casa; cada día suma 8; ninguna actividad supera 4 horas. Es un plan fijo, no recibe entradas del usuario.</p>
+            <h3>Solución de fundamentos (solo bucle y números)</h3>
+            <pre class="code-block"><code>let totalEstudio = 0, totalPracticos = 0, totalTrabajo = 0, totalCasa = 0;
+for (let i = 0; i &lt; 14; i++) {
+    const estudio = i &lt; 6 || i &gt;= 10 ? 2 : 1;
+    const practicos = i &lt; 10 ? 2 : 1;
+    const trabajo = 4;
+    const casa = i &lt; 6 ? 0 : 1;
+    console.log(i + 1, estudio, practicos, trabajo, casa);
+    totalEstudio += estudio;
+    totalPracticos += practicos;
+    totalTrabajo += trabajo;
+    totalCasa += casa;
+}
+console.log(totalEstudio, totalPracticos, totalTrabajo, totalCasa); // 24, 24, 56, 8</code></pre>
+            <p>La presentación utiliza la misma distribución; no necesitas conocer los objetos ni manipular el DOM para resolver este ejercicio.</p>
             <p><strong>Alternativa válida:</strong> Una asignación por cupos restantes permite generalizar el algoritmo a otras cantidades de días y actividades.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
@@ -120,8 +135,8 @@ let semana; // Referencia al contenedor de la semana actual.
 plan.forEach((dia, i) =&gt; { // Recorre las actividades por día.
     if (i % 7 === 0) { // Abre una semana cada siete días.
         const detalle = document.createElement("details"); // Crea un bloque expandible.
-        detalle.className = "week academy-plan-week";
-        detalle.open = i === 0; // Muestra la primera semana desde el inicio. // Aplica el componente común.
+        detalle.className = "week academy-plan-week"; // Aplica el componente común.
+        detalle.open = i === 0; // Muestra la primera semana desde el inicio.
         const titulo = document.createElement("summary"); // Crea su encabezado accesible.
         titulo.textContent = "Semana " + (Math.floor(i / 7) + 1); // Numera la semana.
         semana = document.createElement("div"); // Crea la lista de días.
@@ -139,16 +154,16 @@ plan.forEach((dia, i) =&gt; { // Recorre las actividades por día.
         if (!horas) continue; // Omite actividades sin horas asignadas.
         const texto = actividad + ": " + horas + " h"; // Formatea la asignación.
         const linea = document.createElement("p"); // Crea una línea de texto.
-        linea.textContent = texto;
-        linea.className = "academy-plan-activity";
+        linea.textContent = texto; // Presenta el texto sin interpretar HTML.
+        linea.className = "academy-plan-activity"; // Reutiliza el estilo de cada actividad.
         linea.dataset.activity = actividad; // Renderiza sin HTML dinámico.
         tarjeta.appendChild(linea); // Inserta la actividad.
         console.log(texto); // Muestra la misma información en consola.
     }
-    const total = document.createElement("p");
-    total.className = "academy-plan-total";
+    const total = document.createElement("p"); // Crea el resumen de las cuatro categorías.
+    total.className = "academy-plan-total"; // Aplica la identidad visual del total.
     total.textContent = "Total: " + Object.values(dia).reduce((suma, horas) =&gt; suma + horas, 0) + " h";
-    tarjeta.appendChild(total);
+    tarjeta.appendChild(total); // Añade el total al final de la tarjeta.
     console.groupEnd(); // Cierra el grupo diario.
     semana.appendChild(tarjeta); // Añade el día a su semana.
 });

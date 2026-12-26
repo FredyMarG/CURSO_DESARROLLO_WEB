@@ -3,7 +3,7 @@
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** JavaScript · Fundamentos  
 **Prerrequisitos:** Variables (M01), Condicionales (M06), Arrays (M09) y Bucles (M10).  
-**Objetivo:** Controlar iteraciones mediante inicialización, condición de permanencia y expresión de actualización, eligiendo entre `for` clásico y `for...of` según la necesidad de índice.
+**Objetivos:** Controlar iteraciones mediante inicialización, condición de permanencia y expresión de actualización, eligiendo entre `for` clásico y `for...of` según la necesidad de índice.
 
 ## 1. Anatomía del bucle `for`
 
@@ -25,6 +25,7 @@ for (let i = 0; i < notas.length; i++) {
 ## 2. Alternativas y casos límite
 
 ```javascript
+const notas = [3, 4, 5];
 // Cuando solo necesitas los valores sin usar el índice, prefiere for...of.
 let suma = 0;
 for (const nota of notas) {
@@ -38,7 +39,7 @@ console.log('Suma total:', suma); // 12
 
 ## 3. Errores frecuentes y buenas prácticas
 
-- **Error off-by-one (`<= notas.length`):** el último índice válido es `notas.length - 1`; usar `<=` produce un elemento `undefined` adicional.
+- **Error off-by-one (`<= notas.length`):** el último índice válido es `notas.length - 1`; usar `<=` lee una posición fuera del rango normal.
 - **Declarar con `var` en lugar de `let`:** `let` crea un enlace nuevo por iteración, evitando cierres compartidos inesperados en eventos o temporizadores.
 - **Bucle infinito:** olvidar `i++` o escribir una condición que nunca pasa a `false` bloquea el hilo principal del navegador.
 
@@ -57,7 +58,7 @@ console.log('Suma total:', suma); // 12
 
 ## Referencias oficiales
 
-- MDN Web Docs: `for`, `for...of`, `break`, `continue`.
+- MDN Web Docs: [for](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/for), [for...of](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/for...of).
 
 ## Práctica de diagnóstico
 
@@ -68,3 +69,26 @@ Recorre dos elementos con i desde cero e i <= longitud.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Hay tres iteraciones. Usa < para evitar una lectura extra.
+
+## Laboratorio paso a paso y reto
+
+El índice es un cursor sobre las posiciones válidas: inicio → condición → cuerpo → actualización. Si necesitas solamente los valores, for...of evita calcular el índice; si necesitas claves propias de un objeto, Object.entries es una ampliación para cuando estudies objetos.
+
+1. En la tabla del módulo introduce 7: aparecen 7, 14, 21, 28 y 35. Predice qué ocurre con 20 y con una entrada vacía o decimal.
+2. Compara for...of con for...in: el segundo también enumera la propiedad adicional de la demostración, no solamente los elementos.
+3. Busca josefa en la matriz. La visita termina en su posición [1][1] gracias a break con etiqueta. Busca ana: recorre todos los elementos.
+4. Reto autónomo: recorre las notas en orden inverso y calcula la suma sin índices.
+
+### Solución razonada
+
+```javascript
+const notas = [3, 4, 5];
+for (let i = notas.length - 1; i >= 0; i--) {
+    console.log(notas[i]); // 5, 4, 3
+}
+let total = 0;
+for (const nota of notas) total += nota;
+console.log(total); // 12
+```
+
+En un array vacío el índice inicial del recorrido inverso es -1; la condición es falsa y no hay lecturas. **Autoevaluación:** ¿continue en for omite la actualización? No, ejecuta la expresión de actualización antes de volver a evaluar la condición. ¿for...in recorre los valores? No, recorre claves enumerables, incluso heredadas; por eso no es el método habitual para arrays.

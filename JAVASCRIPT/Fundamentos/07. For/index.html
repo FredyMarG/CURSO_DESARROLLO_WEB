@@ -2,13 +2,17 @@
 <!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
 <html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11. For | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
 <body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="11. For" data-course-path="JAVASCRIPT/Fundamentos/07. For/index.html" data-course-progress-key="JAVASCRIPT/Fundamentos/07. For/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="FOR.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · FUNDAMENTOS · 11</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>For</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
-<section class="slide active" data-slide="1" data-title="Introducción"><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 11 · Fundamentos</span></div><h1 class="hero-title">For</h1><p class="hero-subtitle">Controla iteraciones con for.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia la teoría.</p></div><div class="hero-card" data-jump="12"><h3>Laboratorio</h3><p>Comprueba los resultados.</p></div><div class="hero-card" data-jump="13"><h3>Evaluación</h3><p>Valida tu comprensión.</p></div></div></div></section>
-<section class="slide" data-slide="2" data-title="1. Bucle for Clásico" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">1. Bucle for Clásico</h2></div><div class="glass-card"><div><p>Úsalo cuando conoces el número exacto de iteraciones o necesitas manipular el índice manualmente (por ejemplo, avanzar de 2 en 2 o recorrer hacia atrás).</p>
+<section class="slide active" data-slide="1" data-title="Introducción"><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 11 · Fundamentos</span></div><h1 class="hero-title">For</h1><p class="hero-subtitle">Controla índices, recorre en orden inverso y detén una búsqueda. Prerrequisitos: arrays, condicionales y bucles.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia la teoría.</p></div><div class="hero-card" data-jump="12"><h3>Laboratorio</h3><p>Comprueba los resultados.</p></div><div class="hero-card" data-jump="13"><h3>Evaluación</h3><p>Valida tu comprensión.</p></div></div></div></section>
+<section class="slide" data-slide="2" data-title="1. Bucle for Clásico" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">1. Bucle for Clásico</h2></div><div class="glass-card"><div><p>Úsalo cuando conoces el número de iteraciones o necesitas controlar el índice. Los otros tipos de bucle son un repaso del módulo anterior; en este profundizamos en índices, recorridos inversos y búsquedas.</p>
+<pre class="code-preview"><code>const notas = [3, 4, 5];
+for (let i = notas.length - 1; i &gt;= 0; i--) {
+    console.log(notas[i]); // 5, 4, 3
+}</code></pre><p>Si notas está vacío, i comienza en -1 y el cuerpo no se ejecuta. Si solo necesitas los valores, usa for...of.</p>
 <pre class="code-preview"><code>for (let i = 0; i &lt; 5; i++) {
     console.log(`Iteración #${i}`);
 }</code></pre>
 <ul>
-<li>* <strong>Inicialización (<code>let i = 0</code>):</strong> Se ejecuta una sola vez al inicio. Usa siempre <code>let</code> (nunca <code>var</code>).</li>
+<li>* <strong>Inicialización (<code>let i = 0</code>):</strong> Se ejecuta una sola vez al inicio. Prefiere <code>let</code> para un contador con ámbito de bloque.</li>
 <li>* <strong>Condición (<code>i &lt; 5</code>):</strong> Se evalúa antes de cada vuelta. Si es <code>false</code>, el bucle termina.</li>
 <li>* <strong>Actualización (<code>i++</code>):</strong> Se ejecuta al final de cada vuelta.</li>
 </ul></div></div></section>
@@ -37,7 +41,7 @@ for (const fruta of frutas) {
 for (const [indice, fruta] of frutas.entries()) {
     console.log(`${indice}: ${fruta}`);
 }</code></pre></div></div></section>
-<section class="slide" data-slide="6" data-title="5. Bucle for...in (Claves de Objetos)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">5. Bucle for...in (Claves de Objetos)</h2></div><div class="glass-card"><div><p>Recorre las <strong>propiedades enumerables (claves)</strong> de un objeto plano.</p>
+<section class="slide" data-slide="6" data-title="5. Bucle for...in (Claves de Objetos)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">5. Bucle for...in (Claves de Objetos)</h2></div><div class="glass-card"><div><p>Recorre las <strong>claves enumerables de tipo string</strong>, propias o heredadas; no símbolos.</p>
 <pre class="code-preview"><code>const configuracion = { tema: &quot;oscuro&quot;, idioma: &quot;es&quot;, notificaciones: true };
 
 for (const clave in configuracion) {
@@ -45,12 +49,11 @@ for (const clave in configuracion) {
         console.log(`${clave}: ${configuracion[clave]}`);
     }
 }</code></pre>
-<p>&gt; <strong>Alternativa moderna para objetos:</strong> <code>Object.entries(obj)</code> combinado con <code>for...of</code> evita recorrer propiedades heredadas del prototipo:</p>
-<p>&gt; ```javascript</p>
-<p>&gt; for (const [clave, valor] of Object.entries(configuracion)) {</p>
-<p>&gt;     console.log(<code>${clave} =&gt; ${valor}</code>);</p>
-<p>&gt; }</p>
-<p>&gt; ```</p></div></div></section>
+<p><strong>Alternativa moderna para objetos:</strong> <code>Object.entries(configuracion)</code> combinado con <code>for...of</code> recorre parejas propias enumerables. Este ejemplo se puede ejecutar de forma independiente:</p>
+<pre class="code-preview"><code>const configuracion = { tema: "oscuro", idioma: "es" };
+for (const [clave, valor] of Object.entries(configuracion)) {
+    console.log(`${clave} =&gt; ${valor}`);
+}</code></pre></div></div></section>
 <section class="slide" data-slide="7" data-title="6. Control de Flujo: break, continue y Etiquetas (label)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">6. Control de Flujo: break, continue y Etiquetas (label)</h2></div><div class="glass-card"><div><ul>
 <li><strong><code>break</code>:</strong> Detiene inmediatamente el bucle completo y continúa con el código que sigue después.</li>
 <li><strong><code>continue</code>:</strong> Salta el resto de la iteración actual y pasa directamente a la siguiente vuelta.</li>
@@ -69,18 +72,18 @@ for (let fila = 0; fila &lt; 3; fila++) {
 <li><strong>¿Necesitas transformar o filtrar un array?</strong> → Usa <code>.map()</code> o <code>.filter()</code> (código declarativo).</li>
 <li><strong>¿Necesitas recorrer un array y poder detenerte con <code>break</code> o usar <code>await</code> en secuencia?</strong> → Usa <code>for...of</code>.</li>
 <li><strong>¿Necesitas recorrer propiedades de un objeto?</strong> → Usa <code>for (const [k, v] of Object.entries(obj))</code> o <code>for...in</code>.</li>
-<li><strong>¿El rendimiento importa en millones de elementos?</strong> → El <code>for</code> clásico con índice y <code>for...of</code> son los más rápidos en motores V8 modernos porque no invocan un callback por cada iteración.</li>
+<li><strong>¿El rendimiento importa en millones de elementos?</strong> → No hay un bucle universalmente más rápido: depende de los datos, el motor y el trabajo por vuelta. Mide un caso real antes de optimizar.</li>
 <li><strong>Cuidado con colecciones vivas del DOM (<code>HTMLCollection</code>):</strong> Si agregas elementos al DOM dentro de un bucle sobre <code>document.getElementsByClassName(...)</code>, su <code>.length</code> crece en cada vuelta y puede crear un bucle infinito. Usa <code>document.querySelectorAll()</code> (devuelve <code>NodeList</code> estática).</li>
 </ul></div></div></section>
 <section class="slide" data-slide="9" data-title="⚠️ Errores Comunes" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card"><div><ul>
 <li><strong>Bucles infinitos:</strong> Olvidar actualizar la variable de control en un <code>while</code> o escribir una condición que nunca se vuelve falsa (<code>for (let i = 0; i &gt;= 0; i++)</code>).</li>
 <li><strong>Usar <code>for...in</code> con Arrays:</strong> Recorre los índices como strings (<code>"0"</code>, <code>"1"</code>) y también puede incluir propiedades extra añadidas al array. Usa <code>for...of</code>.</li>
-<li><strong>Error "Off-by-one" (<code>&lt;=</code> vs <code>&lt;</code>):</strong> Escribir <code>for (let i = 0; i &lt;= arr.length; i++)</code> intenta acceder a <code>arr[arr.length]</code>, que siempre es <code>undefined</code>.</li>
+<li><strong>Error "Off-by-one" (<code>&lt;=</code> vs <code>&lt;</code>):</strong> Escribir <code>for (let i = 0; i &lt;= arr.length; i++)</code> intenta acceder a <code>arr[arr.length]</code>, fuera del rango normal de índices.</li>
 <li><strong>Usar <code>var</code> en bucles con callbacks asíncronos:</strong> <code>for (var i = 0; i &lt; 3; i++) { setTimeout(() =&gt; console.log(i), 0); }</code> imprime <code>3, 3, 3</code>. Con <code>let i</code> imprime <code>0, 1, 2</code>.</li>
 </ul></div></div></section>
 <section class="slide" data-slide="10" data-title="✅ Buenas Prácticas" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">✅ Buenas Prácticas</h2></div><div class="glass-card"><div><ul>
 <li>Usa <code>const</code> en <code>for (const item of lista)</code> cuando no vayas a reasignar <code>item</code> dentro del bloque.</li>
-<li>Evita anidar más de 2 niveles de bucles; si ocurre, extrae el bucle interno a una función con nombre descriptivo.</li>
+<li>Si varios niveles de bucles dificultan la lectura, considera extraer una función con nombre descriptivo.</li>
 <li>Prefiere <code>break</code> en búsquedas manuales para no iterar innecesariamente tras encontrar el resultado.</li>
 </ul></div></div></section>
 <section class="slide" data-slide="11" data-title="Hoja de Trucos (Cheatsheet) — Bucles" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Hoja de Trucos (Cheatsheet) — Bucles</h2></div><div class="glass-card"><div><table class="compare-table"><thead><tr><th>Bucle / Sentencia</th><th>Uso Ideal</th><th>Ejemplo</th></tr></thead><tbody>
@@ -153,5 +156,5 @@ for (let fila = 0; fila &lt; 3; fila++) {
             </div>
             <div id="live-console" class="console-log" aria-live="polite"></div>
         </section></div></section>
-<section class="slide" data-slide="13" data-title="Comprueba lo aprendido" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="quiz-container"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Correcto: Valores de un iterable." data-err="Respuesta: Valores de un iterable. Repasa la teoría."><div class="quiz-q-title">¿Qué recorre for...of?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Valores de un iterable</button><button type="button" class="quiz-option" data-opt="b">Claves de cualquier objeto</button><button type="button" class="quiz-option" data-opt="c">Reglas CSS</button></div><div class="quiz-feedback" role="status"></div></div></div></section>
+<section class="slide" data-slide="13" data-title="Comprueba lo aprendido" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="quiz-container"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Correcto: Valores de un iterable." data-err="Respuesta: Valores de un iterable. Repasa la teoría."><div class="quiz-q-title">¿Qué recorre for...of?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Valores de un iterable</button><button type="button" class="quiz-option" data-opt="b">Claves de cualquier objeto</button><button type="button" class="quiz-option" data-opt="c">Reglas CSS</button></div><div class="quiz-feedback" role="status"></div></div><div class="quiz-question" data-answer="a" data-ok="Correcto. continue pasa por la expresión de actualización." data-err="continue pasa por la expresión de actualización."><div class="quiz-q-title">¿Qué hace continue en un for clásico?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Salta el resto del cuerpo y ejecuta la actualización</button><button type="button" class="quiz-option" data-opt="b">Termina todo el bucle</button><button type="button" class="quiz-option" data-opt="c">Repite sin actualizar el índice</button></div><div class="quiz-feedback" role="status"></div></div></div></section>
 <section class="slide" data-slide="14" data-title="Resumen y siguiente paso" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Resumen y siguiente paso</h2></div><div class="glass-card"><p>Repite los experimentos y consulta el apunte completo.</p><a class="nav-btn" href="../06.%20Bucles/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=FOR.md">Apuntes</a> <a class="nav-btn" href="../08.%20Funciones/index.html">Siguiente módulo</a></div></section></main><div data-academy-slide-controls="dots"></div><script src="for.js"></script></body></html>

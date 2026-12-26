@@ -1,6 +1,10 @@
 # ⚡ Guía Completa de Funciones en JavaScript
 
-Las funciones son bloques de código reutilizables que encapsulan lógica. En JavaScript las funciones son **ciudadanos de primera clase**: pueden guardarse en variables, pasarse como argumentos (*callbacks*) y devolverse desde otras funciones (*closures*).
+**Nivel:** JavaScript · Fundamentos (M12).  
+**Prerrequisitos:** variables, operadores, condicionales, arrays y bucles (M01–M11).  
+**Objetivos:** declarar, invocar y retornar resultados; validar parámetros antes de operar; distinguir una referencia de una invocación. Flechas, callbacks y closures son avances que se profundizan después.
+
+Las funciones son bloques de código reutilizables que encapsulan lógica. En JavaScript las funciones son **ciudadanos de primera clase**: pueden guardarse en variables, pasarse como argumentos (*callbacks*) y devolverse desde otras funciones (funciones de orden superior); una clausura conserva acceso al entorno léxico.
 
 ---
 
@@ -72,13 +76,13 @@ console.log(sumarTodos(10, 20, 30, 40)); // 100
 
 ## 3. `return` y Retorno Temprano (*Early Return*)
 
-Toda función sin `return` explícito devuelve `undefined`. Usar `return` al inicio para descartar casos inválidos evita anidar `if/else` innecesarios:
+Una función ordinaria cuyo cuerpo de bloque termina sin `return` devuelve `undefined`; una flecha con cuerpo de expresión retorna implícitamente. Usar `return` al inicio para descartar casos inválidos evita anidar `if/else` innecesarios:
 
 ```javascript
 function dividir(a, b) {
-    if (typeof a !== "number" || typeof b !== "number") return null;
-    if (b === 0) return Infinity;
-    return a / b;
+    if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) return null;
+    const resultado = a / b;
+    return Number.isFinite(resultado) ? resultado : null;
 }
 ```
 
@@ -96,7 +100,7 @@ function procesarOperacion(a, b, operacionCallback) {
 const resultado = procesarOperacion(5, 3, (x, y) => x * y); // 15
 ```
 
-Los callbacks son la base de eventos del DOM (`addEventListener`), temporizadores (`setTimeout`) y métodos de array (`.map()`, `.filter()`).
+Los callbacks pueden ser síncronos o asíncronos. Son la base de eventos del DOM (`addEventListener`), temporizadores (`setTimeout`) y métodos de array (`.map()`, `.filter()`).
 
 ---
 
@@ -137,14 +141,14 @@ Predice las cinco salidas del ejemplo antes de ejecutarlo: 11, 12, 101, 13, 102.
 * **Confundir referencia con invocación:** Pasar `miFuncion()` en lugar de `miFuncion` a un `addEventListener` la ejecuta inmediatamente en lugar de esperar al clic.
 * **Olvidar paréntesis al retornar un objeto en Arrow Function:** `x => { id: x }` interpreta `{}` como bloque de función y devuelve `undefined`. Usa `x => ({ id: x })`.
 * **Mutar parámetros u objetos externos sin intención:** Modificar un objeto recibido por parámetro afecta al objeto original fuera de la función (efectos secundarios).
-* **Olvidar `return`:** Si una función calcula un valor pero no tiene `return`, devolverá `undefined`.
+* **Olvidar `return`:** Si una función ordinaria con cuerpo de bloque calcula un valor pero termina sin `return`, devolverá `undefined`.
 
 ## ✅ Buenas Prácticas
 
 * **Responsabilidad única:** Cada función debe hacer una sola tarea bien definida y tener un nombre verbal claro (`calcularTotal`, `validarEmail`).
 * Usa `const` para declarar expresiones y *arrow functions*.
 * Prefiere funciones puras (mismos argumentos → mismo resultado, sin efectos secundarios) siempre que sea posible.
-* Limita los parámetros a 2 o 3; si necesitas más, pasa un objeto de opciones con destructuring: `function crear({ nombre, edad, rol = "user" }) {}`.
+* Si resulta difícil recordar muchos parámetros posicionales, considera pasar un objeto de opciones con destructuring: `function crear({ nombre, edad, rol = "user" }) {}`.
 
 ---
 
@@ -175,3 +179,44 @@ Compara imprimir 4 en una función con devolver 4 al llamador.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Sin return el resultado es undefined y no sirve para sumar.
+
+## Laboratorio paso a paso: contratos y retorno
+
+Una función es una herramienta con una entrada y una salida: `argumentos → cuerpo → return → llamador`. Imprimir en la consola no entrega un valor al llamador. El ejemplo de división del apartado 3 acepta números finitos y devuelve null si no puede producir un resultado finito.
+
+1. Predice el resultado de las dos funciones siguientes, ejecuta el bloque en consola y explica la diferencia.
+2. Usa el laboratorio con nombre vacío y con "Ana": el primero usa el parámetro por defecto, el segundo usa el argumento.
+3. Prueba la lista `10,25,15,50`: suma 100, promedio 25. Prueba `0,2`: suma 2, promedio 1. Prueba `2,,3`, vacío o `Infinity`: aviso, sin inventar números.
+4. Incrementa el contador dos veces y reinícialo. Compara su estado con el de otro contador creado por separado.
+
+### Ejercicios y reto
+
+- Básico: devuelve el doble de 4 y usa el resultado en una suma.
+- Intermedio: prueba dividir con 8 y 2; con cero, NaN, Infinity y dos valores finitos que desbordan.
+- Reto opcional (closures): amplía crearContador para que tenga incrementar y consultar sin cambiar la cuenta al consultar.
+
+### Solución razonada
+
+```javascript
+function imprime() {
+    console.log(4); // Efecto visible, sin retorno
+}
+function devuelve() {
+    return 4; // Valor disponible para otra operación
+}
+console.log(imprime()); // Primero 4, después undefined
+console.log(devuelve() * 2 + 1); // 9
+
+function crearContadorConsultable(inicial = 0) {
+    let cuenta = inicial; // Cada invocación tiene su propia variable
+    return {
+        incrementar() { cuenta++; return cuenta; },
+        consultar() { return cuenta; }
+    };
+}
+const a = crearContadorConsultable(10);
+const b = crearContadorConsultable(0);
+console.log(a.incrementar(), a.consultar(), b.consultar()); // 11, 11, 0
+```
+
+Para la división espera 4 con (8, 2), y null con (1, 0), (NaN, 2), (Infinity, 2) o (1e308, 1e-308). **Autoevaluación:** ¿el valor por defecto se usa con null? No, solo al omitir el argumento o pasar undefined. ¿Un callback tiene que ser asíncrono? No, el ejemplo de operación lo invoca sincrónicamente.

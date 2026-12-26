@@ -4,22 +4,22 @@
 
 "use strict"; // Activa el modo estricto de JavaScript
 
-const liveConsole = document.getElementById("live-console"); // Declara e inicializa variable local
+const liveConsole = document.getElementById("live-console"); // Región de registro de experimentos.
 
-function registrar(mensaje, tipo = "ok") { // Define función reutilizable
-    const linea = document.createElement("div"); // Declara e inicializa variable local
+function registrar(mensaje, tipo = "ok") { // Añade un mensaje y su estado al registro del laboratorio.
+    const linea = document.createElement("div"); // Crea una línea independiente para el mensaje.
     linea.className = `log-line ${tipo}`;
-    linea.textContent = `> ${mensaje}`; // Actualiza contenido en el DOM
+    linea.textContent = `> ${mensaje}`; // Inserta texto literal, no HTML.
     liveConsole.append(linea);
-    liveConsole.scrollTop = liveConsole.scrollHeight;
+    liveConsole.scrollTop = liveConsole.scrollHeight; // Mantiene visible la última salida.
     console.log(mensaje); // Imprime salida en consola
 }
 
 // 1. Métodos Mutables
-let frutas = ["Manzana", "Pera", "Naranja"]; // Declara e inicializa variable local
-const outMut = document.getElementById("out-arr-mut"); // Declara e inicializa variable local
+let frutas = ["Manzana", "Pera", "Naranja"]; // Estado mutable; reset reasigna una lista nueva.
+const outMut = document.getElementById("out-arr-mut"); // Salida de longitud, contenido y último valor.
 
-function renderFrutas(accion = "Estado inicial") { // Define función reutilizable
+function renderFrutas(accion = "Estado inicial") { // Representa la lista después de cada operación.
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     outMut.textContent =
         `Acción: ${accion}\nArray: ${JSON.stringify(frutas)}\nLongitud: ${frutas.length} | Último (.at(-1)): ${frutas.at(-1) ?? "vacío"}`;
@@ -27,21 +27,21 @@ function renderFrutas(accion = "Estado inicial") { // Define función reutilizab
 
 document.querySelectorAll("[data-arr]").forEach((btn) => {
     btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-        const op = btn.dataset.arr; // Declara e inicializa variable local
-        const nueva = document.getElementById("input-fruta").value.trim() || "Uva"; // Declara e inicializa variable local
+        const op = btn.dataset.arr; // La acción se lee del atributo data-arr del botón pulsado.
+        const nueva = document.getElementById("input-fruta").value.trim() || "Uva"; // El ejemplo usa Uva si se omite el texto.
         let detalle = ""; // Declara e inicializa variable local
 
         if (op === "push") { // Evalúa condición lógica
             frutas.push(nueva);
             detalle = `push("${nueva}")`;
         } else if (op === "pop") {
-            const eliminado = frutas.pop(); // Declara e inicializa variable local
+            const eliminado = frutas.pop(); // pop devuelve el último valor, undefined si está vacío.
             detalle = `pop() -> eliminó ${JSON.stringify(eliminado)}`;
         } else if (op === "unshift") {
             frutas.unshift(nueva);
             detalle = `unshift("${nueva}")`;
         } else if (op === "shift") {
-            const eliminado = frutas.shift(); // Declara e inicializa variable local
+            const eliminado = frutas.shift(); // shift devuelve el primer valor, undefined si está vacío.
             detalle = `shift() -> eliminó ${JSON.stringify(eliminado)}`;
         } else {
             frutas = ["Manzana", "Pera", "Naranja"];
@@ -54,13 +54,19 @@ document.querySelectorAll("[data-arr]").forEach((btn) => {
 });
 
 // 2. Pipeline funcional
-const preciosBase = [40, 120, 85, 210, 30]; // Declara e inicializa variable local
+const preciosBase = [40, 120, 85, 210, 30]; // Datos originales que el pipeline no modifica.
 
 document.getElementById("btn-pipeline").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const min = Number(document.getElementById("input-min-precio").value) || 0; // Declara e inicializa variable local
-    const filtrados = preciosBase.filter((p) => p >= min); // Declara e inicializa variable local
-    const conDescuento = filtrados.map((p) => Number((p * 0.9).toFixed(2))); // Declara e inicializa variable local
-    const total = conDescuento.reduce((acc, n) => acc + n, 0); // Declara e inicializa variable local
+    const entrada = document.getElementById("input-min-precio").value.trim(); // Separa ausencia de un precio cero real.
+    const min = Number(entrada); // Convierte el umbral una sola vez antes de filtrar.
+    if (entrada === "" || !Number.isFinite(min) || min < 0) { // Rechaza valores que no representan un importe válido.
+        document.getElementById("out-pipeline").textContent = "Introduce un precio mínimo válido, finito y no negativo.";
+        registrar("Precio mínimo inválido.", "warn"); // El aviso se anuncia sin ejecutar el pipeline.
+        return;
+    }
+    const filtrados = preciosBase.filter((p) => p >= min); // Conserva los importes que alcanzan el mínimo.
+    const conDescuento = filtrados.map((p) => Number((p * 0.9).toFixed(2))); // Aplica el descuento del 10 % a cada precio.
+    const total = conDescuento.reduce((acc, n) => acc + n, 0); // Suma con 0 inicial, incluso si no hubo coincidencias.
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-pipeline").textContent =
@@ -69,12 +75,12 @@ document.getElementById("btn-pipeline").addEventListener("click", () => { // Reg
 });
 
 // 3. Inmutables ES2023
-const numerosES2023 = [30, 5, 100, 20]; // Declara e inicializa variable local
+const numerosES2023 = [30, 5, 100, 20]; // La demostración compara las copias contra este mismo original.
 
 document.querySelectorAll("[data-es2023]").forEach((btn) => {
     btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-        const tipo = btn.dataset.es2023; // Declara e inicializa variable local
-        let copia; // Declara e inicializa variable local
+        const tipo = btn.dataset.es2023; // Elige el método de copia solicitado.
+        let copia; // Recibe el array nuevo del método seleccionado.
         let etiqueta = ""; // Declara e inicializa variable local
 
         if (tipo === "sort") { // Evalúa condición lógica
