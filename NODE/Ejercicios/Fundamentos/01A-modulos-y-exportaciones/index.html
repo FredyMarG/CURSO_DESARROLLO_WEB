@@ -22,7 +22,7 @@
         <section class="academy-horizontal-grid" data-practice-layout="workspace" aria-label="Enunciado y diagnóstico">
             <article class="academy-card-panel">
                 <h2>Construye un módulo de precios</h2>
-                <p>Una tienda necesita calcular el precio total de varios productos. En Git Bash crea un espacio aislado con <code>mkdir -p modulos-precios &amp;&amp; cd modulos-precios</code>. No necesitas npm ni conexión.</p>
+                <p>Una tienda necesita calcular el precio total de varios productos. En Git Bash crea un espacio aislado con <code>practica=$(mktemp -d) &amp;&amp; cd "$practica"</code>. No necesitas npm ni conexión.</p>
                 <ol>
                     <li>Crea <code>precios.cjs</code> con una función <code>total(precio, cantidad)</code> que multiplique los dos números y expórtala por nombre.</li>
                     <li>Desde <code>app.cjs</code> importa la función y muestra el total para 1200 y 3. Ejecuta <code>node app.cjs</code>.</li>
@@ -64,21 +64,23 @@
                 <details><summary>Pista 3 · Procedimiento</summary><p>Escribe primero la función y su exportación. En el consumidor utiliza una ruta relativa al archivo, no al directorio desde el cual ejecutas Node. Comprueba el caso correcto antes de introducir un único error cada vez.</p></details>
                 <details><summary>Pista 4 · Solución razonada y verificación</summary>
                     <h3>precios.cjs</h3>
-                    <pre class="code-block"><code>// La función calcula el total sin depender del consumidor.
+                    <pre class="code-block"><code>// Propósito: calcular el precio total sin depender del consumidor ni de una biblioteca externa.
 function total(precio, cantidad) {
     return precio * cantidad; // Multiplica precio unitario y cantidad.
 }
 module.exports = { total }; // Expone la función por nombre al consumidor.</code></pre>
                     <h3>app.cjs</h3>
-                    <pre class="code-block"><code>const { total } = require('./precios.cjs'); // Lee la API exportada por el archivo vecino.
+                    <pre class="code-block"><code>// Propósito: consumir el cálculo CommonJS del archivo vecino.
+const { total } = require('./precios.cjs'); // Lee la API exportada por el archivo vecino.
 console.log(total(1200, 3)); // Debe imprimir 3600.</code></pre>
                     <h3>precios.mjs</h3>
-                    <pre class="code-block"><code>// Una exportación nombrada permite importar solo lo necesario.
+                    <pre class="code-block"><code>// Propósito: exponer el mismo cálculo con ESM; una exportación nombrada permite importar solo lo necesario.
 export function total(precio, cantidad) {
     return precio * cantidad; // Mantiene el mismo contrato que la versión CJS.
 }</code></pre>
                     <h3>app.mjs</h3>
-                    <pre class="code-block"><code>import { total } from './precios.mjs'; // ESM resuelve esta ruta con extensión explícita.
+                    <pre class="code-block"><code>// Propósito: consumir el cálculo ESM mediante una ruta explícita.
+import { total } from './precios.mjs'; // ESM resuelve esta ruta con extensión explícita.
 console.log(total(1200, 3)); // Debe imprimir el mismo resultado.</code></pre>
                     <p>En Git Bash ejecuta <code>node app.cjs</code> y <code>node app.mjs</code>. Cambia la cantidad a 0 y espera 0. Reemplaza temporalmente la exportación CJS por <code>exports = { total }</code>: el consumidor recibe un objeto sin la propiedad y falla al llamarla. En ESM elimina la extensión de la ruta: no se encuentra el módulo local. Restaura las líneas correctas y repite las dos ejecuciones.</p>
                     <p>Alternativa válida para CJS: <code>exports.total = total</code>. Una exportación por defecto en ESM también funciona si adaptas el importador; no es equivalente a una exportación nombrada sin cambiarlo.</p>
@@ -89,6 +91,7 @@ console.log(total(1200, 3)); // Debe imprimir el mismo resultado.</code></pre>
     </main>
     <script>
         (() => {
+            // Propósito: comprobar predicciones de cuatro casos; no ejecuta archivos Node.js.
             const form = document.getElementById('modulePrediction'); // Agrupa controles de predicción.
             const scenario = document.getElementById('moduleScenario'); // Identifica el caso que se evalúa.
             const result = document.getElementById('moduleResult'); // Región de estado accesible.

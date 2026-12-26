@@ -24,8 +24,8 @@
                 <h2>Enunciado</h2>
                 <p>Necesitas Node.js instalado, VS Code y Git Bash. Esta práctica funciona sin conexión.</p>
                 <ol type="A">
-                    <li>Crea una carpeta de trabajo y un archivo <code>hola.js</code>.</li>
-                    <li>Declara una constante <code>nombre</code> y valida que no esté vacía.</li>
+                    <li>En Git Bash crea una carpeta temporal con <code>practica=$(mktemp -d) &amp;&amp; cd "$practica"</code> y un archivo <code>hola.js</code>.</li>
+                    <li>Declara una constante <code>nombre</code> de tipo texto; usa <code>trim()</code> para ignorar espacios exteriores y valida que quede contenido.</li>
                     <li>Muestra un saludo con <code>console.log()</code> y ejecuta <code>node hola.js</code> en Git Bash.</li>
                 </ol>
                 <h3>Criterios de aceptación</h3>
@@ -34,11 +34,11 @@
                     <li>Si el nombre está vacío, muestra un aviso controlado sin lanzar excepción.</li>
                 </ul>
                 <p><strong>Resultado esperado:</strong> <code>Hola, estudiante</code> en la salida de terminal.</p>
-                <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
+                <p>Predice primero la salida con un nombre normal, uno con espacios y otro vacío; registra lo que imprime la terminal, no solo el simulador. Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
                 <h2>Práctica interactiva</h2>
-                <p>Comprueba el comportamiento esperado simulando la ejecución de <code>node hola.js</code> y reprodúcelo después en Git Bash.</p>
+                <p>Comprueba el comportamiento esperado simulando la ejecución de <code>node hola.js</code> y reprodúcelo después en Git Bash. La página no ejecuta Node.js. El prefijo «$ node hola.js →» representa el comando y la salida; no lo imprime el programa.</p>
                 <div class="academy-display-flex academy-flex-wrap academy-gap-10 academy-my-14">
                     <label class="academy-sr-only" for="nodeNameInput">Nombre para el saludo</label>
                     <input class="academy-control-flex academy-control-min-200" id="nodeNameInput" type="text" value="estudiante" placeholder="Escribe un nombre...">
@@ -56,12 +56,13 @@
                 <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Abre Git Bash en la carpeta del proyecto (verifica con <code>pwd</code>). 2) Crea <code>hola.js</code>. 3) Ejecuta <code>node hola.js</code> y prueba con otro nombre.</p></details>
                 <details>
                     <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-                    <p><strong>Casos de prueba:</strong> Normal: <code>nombre = "estudiante"</code> → <code>Hola, estudiante</code>. Límite: nombre con espacios recortado con <code>trim()</code>. Inválido: cadena vacía muestra aviso controlado. <strong>Alternativa válida:</strong> usar plantilla literal <code>`Hola, ${nombre}`</code>.</p>
-                    <pre class="code-block"><code>const nombre = "estudiante"; // Guarda el nombre que mostraremos.
-if (!nombre.trim()) {
-    console.log("Ingresa un nombre válido.");
-} else {
-    console.log(`Hola, ${nombre.trim()}`); // Imprime el saludo en Git Bash.
+                    <p><strong>Casos de prueba:</strong> Normal: <code>nombre = "estudiante"</code> → <code>Hola, estudiante</code>. Límite: nombre con espacios recortado con <code>trim()</code>. Inválido: cadena vacía muestra aviso controlado. <strong>Alternativa válida:</strong> concatenar <code>"Hola, " + nombre.trim()</code>. Con ambas alternativas se conserva la misma salida. Una cadena con solo espacios se trata como vacía.</p>
+                    <pre class="code-block"><code>// Propósito: saludar desde la terminal sin depender del navegador.
+const nombre = "estudiante"; // Guarda el texto que se probará; cambia este valor en tu copia.
+if (!nombre.trim()) { // Una cadena vacía tras quitar espacios no representa un nombre.
+    console.log("Ingresa un nombre válido."); // Muestra un aviso controlado sin lanzar excepción.
+} else { // Solo se saluda cuando queda texto utilizable.
+    console.log(`Hola, ${nombre.trim()}`); // Interpola el texto normalizado y escribe en stdout.
 }</code></pre>
                 </details>
             </div>
@@ -70,15 +71,17 @@ if (!nombre.trim()) {
     </main>
     <script>
         (() => {
-            const input = document.getElementById('nodeNameInput');
-            const out = document.getElementById('nodeSimOut');
-            document.getElementById('btnRunNode').addEventListener('click', () => {
-                const name = input.value.trim();
-                out.textContent = name ? `$ node hola.js -> Hola, ${name}` : 'Error controlado: ingresa un nombre válido antes de ejecutar.';
+            // Propósito: representar la salida del script de referencia; usa solo DOM, no la terminal.
+            const input = document.getElementById('nodeNameInput'); // Campo que simula la constante del archivo.
+            const out = document.getElementById('nodeSimOut'); // Región de estado leída por tecnología de asistencia.
+            document.getElementById('btnRunNode').addEventListener('click', () => { // Evalúa la entrada al pulsar.
+                const name = input.value.trim(); // Elimina espacios exteriores igual que el ejemplo.
+                const message = name ? 'Hola, ' + name : 'Ingresa un nombre válido.'; // Reproduce exactamente stdout.
+                out.textContent = '$ node hola.js -> ' + message; // El prefijo identifica la simulación; textContent no interpreta HTML.
             });
-            document.getElementById('btnResetNode').addEventListener('click', () => {
-                input.value = 'estudiante';
-                out.textContent = '$ node hola.js -> Hola, estudiante';
+            document.getElementById('btnResetNode').addEventListener('click', () => { // Recupera el caso inicial.
+                input.value = 'estudiante'; // Restaura el texto original.
+                out.textContent = '$ node hola.js -> Hola, estudiante'; // Restablece el resultado de referencia.
             });
         })();
     </script>

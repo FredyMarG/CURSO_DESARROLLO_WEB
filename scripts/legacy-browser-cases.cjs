@@ -134,6 +134,78 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
     }
 
 
+    // Actividades independientes Node: se comprueban sus siete anchos y el resultado de sus simulaciones.
+    for (const [name, route] of [
+        ['E01', 'NODE/Ejercicios/Fundamentos/01-primer-programa/index.html'],
+        ['E01A', 'NODE/Ejercicios/Fundamentos/01A-modulos-y-exportaciones/index.html'],
+        ['E02', 'NODE/Ejercicios/Intermedio/02-resultados-asincronos/index.html'],
+        ['E03', 'NODE/Ejercicios/Avanzado/03-pruebas-validacion/index.html'],
+        ['L01', 'NODE/Laboratorios/Fundamentos/01-entorno-y-cli/index.html'],
+        ['L02', 'NODE/Laboratorios/Intermedio/02-lectura-validacion-json/index.html'],
+        ['L03', 'NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html']
+    ]) {
+        frame.style.width = '1366px';
+        await go(route, doc => !!doc.querySelector('details > summary') && !!doc.querySelector('[data-academy-practice-nav]'));
+        const doc = page();
+        const hint = doc.querySelector('details > summary');
+        hint.focus();
+        hint.click();
+        check('Node actividad ' + name + ': ayuda, foco y hoja única', doc.querySelectorAll('details').length >= 4 && hint.parentElement.open && doc.activeElement === hint && doc.querySelectorAll('link[rel="stylesheet"]').length === 1);
+        if (name === 'E01') {
+            const input = doc.getElementById('nodeNameInput');
+            const button = doc.getElementById('btnRunNode');
+            const out = doc.getElementById('nodeSimOut');
+            button.focus();
+            for (const [value, expected] of [['  Ana  ','Hola, Ana'],['   ','Ingresa un nombre válido.'],['<b>Literal</b>','Hola, <b>Literal</b>']]) {
+                input.value = value;
+                button.click();
+                check('Node E01: resultado literal ' + expected, out.textContent === '$ node hola.js -> ' + expected && !out.querySelector('b') && doc.activeElement === button);
+            }
+            doc.getElementById('btnResetNode').click();
+            check('Node E01: reinicio y nombre accesible', input.value === 'estudiante' && input.labels.length === 1 && out.getAttribute('role') === 'status');
+        } else if (name === 'E01A') {
+            const scenario = doc.getElementById('moduleScenario');
+            const form = doc.getElementById('modulePrediction');
+            const result = doc.getElementById('moduleResult');
+            for (const [value, expected] of [['cjs','ok'],['alias','type'],['esm','ok'],['extension','missing']]) {
+                scenario.value = value;
+                scenario.dispatchEvent(new (browser().Event)('change', { bubbles: true }));
+                const radios = [...form.querySelectorAll('input[name="prediction"]')];
+                check('Node E01A: cambio limpia ' + value, radios.every(input => !input.checked));
+                radios.find(input => input.value === expected).click();
+                form.querySelector('button[type="submit"]').click();
+                check('Node E01A: diagnóstico ' + value, result.textContent.startsWith('Correcto.'));
+            }
+            form.querySelector('input[value="ok"]').click();
+            form.querySelector('button[type="submit"]').click();
+            check('Node E01A: predicción incorrecta', result.textContent.startsWith('Revisa tu predicción.'));
+            form.querySelector('button[type="reset"]').click();
+            check('Node E01A: reinicio', scenario.value === 'cjs' && !form.querySelector('input:checked'));
+        } else if (name === 'E02') {
+            const mode = doc.getElementById('modo');
+            const result = doc.getElementById('resultado');
+            for (const [value, expected] of [['error',[{estado:'ok',valor:'inventario'},{estado:'error',mensaje:'sin conexión'}]],['ok',[{estado:'ok',valor:'inventario'},{estado:'ok',valor:'precios'}]],['vacio',[]]]) {
+                mode.value = value;
+                doc.getElementById('ejecutar').click();
+                await waitFor('Node E02 ' + value, () => result.textContent.trim() === JSON.stringify(expected,null,2));
+                check('Node E02: resultados parciales ' + value, result.textContent.trim() === JSON.stringify(expected,null,2));
+            }
+        } else if (name === 'E03') {
+            const input = doc.getElementById('entrada');
+            const result = doc.getElementById('resultado');
+            for (const [value, expected] of [['normal','Aceptada: 12'],['cero','Aceptada: 0'],['negativo','RangeError:'],['texto','TypeError:'],['decimal','TypeError:'],['maximo','Aceptada: 9007199254740991'],['inseguro','TypeError:']]) {
+                input.value = value;
+                doc.getElementById('comprobar').click();
+                check('Node E03: contrato ' + value, result.textContent.startsWith(expected));
+            }
+        }
+        for (const width of [320,375,390,768,1024,1366,1920]) {
+            frame.style.width = width + 'px';
+            await waitFor('Node actividad ' + name + ' viewport ' + width, () => browser().innerWidth === width);
+            check('Node actividad ' + name + ': sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+        }
+    }
+
     // Proyectos iniciales: guía, rúbrica, simulador y reflujo en la plantilla común.
     for (const [project, route] of [
         ['Inventario', 'NODE/Proyectos/Fundamentos/informe-inventario/index.html'],
