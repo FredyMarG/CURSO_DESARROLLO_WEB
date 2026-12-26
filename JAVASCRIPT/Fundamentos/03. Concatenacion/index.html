@@ -4,13 +4,14 @@
 <body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="03. Concatenación" data-course-path="JAVASCRIPT/Fundamentos/03. Concatenacion/index.html" data-course-progress-key="JAVASCRIPT/Fundamentos/03. Concatenacion/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="CONCATENACION.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · FUNDAMENTOS · 03</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Concatenación</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper"><section class="slide active" data-slide="1" data-title="Introducción"><p class="academy-note" data-course-prereq-note="true"><strong>Alcance progresivo:</strong> Practica aquí la concatenación y los <em>Template Literals</em>. Las referencias a prevención XSS al insertar texto en el DOM se completan y practican en el módulo 18 (DOM).</p><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 03 · Fundamentos</span></div><h1 class="hero-title">Concatenación</h1><p class="hero-subtitle">Compara el operador <code>+</code>, <code>.concat()</code>, <code>Array.join()</code> y los modernos <strong>Template Literals</strong>, además de cómo prevenir vulnerabilidades XSS al mostrar texto en el DOM.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia los ejemplos originales.</p></div><div class="hero-card" data-jump="12"><h3>Laboratorio</h3><p>Experimenta y comprueba los resultados.</p></div><div class="hero-card" data-jump="13"><h3>Evaluación</h3><p>Comprueba lo aprendido.</p></div></div></div></section>
 <section class="slide" data-slide="2" data-title="1. Métodos para Unir Cadenas"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 03</span><h2 class="slide-title">1. Métodos para Unir Cadenas</h2></div><div class="glass-card">
                 <div><h4>A. Template Literals (Estándar moderno ES6+)</h4>
-<p>Utilizan comillas invertidas o *backticks* (`<code> </code> `<code>) e interpolación </code>${expresión}`. Son la forma recomendada en el 99% de los casos.</p>
+<p>Utilizan comillas invertidas (backticks) e interpolación <code>${expresión}</code>. Son útiles para combinar varias expresiones o crear textos multilínea.</p>
 <pre class="code-preview"><code>const nombre = &quot;Sofía&quot;;
 const precio = 25;
 const cantidad = 3;
 
 // Interpolación de variables y expresiones JavaScript
-const resumen = `Cliente: ${nombre} | Total con IVA: $${(precio * cantidad * 1.16).toFixed(2)}`;
+// Tasa ficticia para ilustrar interpolación.
+const resumen = `Cliente: ${nombre} | Total con impuesto de ejemplo: $${(precio * cantidad * 1.16).toFixed(2)}`;
 console.log(resumen);</code></pre>
 <p><strong>Ventajas clave:</strong></p>
 <ul>
@@ -32,7 +33,7 @@ saludo += &quot;!&quot;; // &quot;Hola, mundo!&quot;</code></pre>
 <p>Une una o más cadenas y devuelve un nuevo string sin modificar el original. Es menos legible que los *Template Literals*.</p>
 <pre class="code-preview"><code>const frase = &quot;Aprender &quot;.concat(&quot;JavaScript &quot;, &quot;moderno&quot;);</code></pre>
 <h4>D. <code>Array.prototype.join()</code> para listas</h4>
-<p>Cuando necesitas unir muchos fragmentos o elementos de una lista con un separador consistente, <code>join()</code> es mucho más limpio y eficiente que un bucle con <code>+=</code>:</p>
+<p>Cuando necesitas unir muchos fragmentos o elementos de una lista con un separador consistente, <code>join()</code> es una forma explícita de expresar un separador, sin prometer rendimiento sin medir:</p>
 <pre class="code-preview"><code>const etiquetas = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;];
 console.log(etiquetas.join(&quot; • &quot;)); // &quot;HTML • CSS • JavaScript&quot;</code></pre></div>
             </div></section>
@@ -57,15 +58,18 @@ console.log(destacar`Dominando ${lenguaje} en su versión ${version}`);
             </div></section>
 <section class="slide" data-slide="5" data-title="4. Seguridad: Prevención de XSS (textContent vs innerHTML)"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 03</span><h2 class="slide-title">4. Seguridad: Prevención de XSS (textContent vs innerHTML)</h2></div><div class="glass-card">
                 <div><p>Un error crítico al concatenar datos ingresados por el usuario e insertarlos en el DOM es usar <code>innerHTML</code>:</p>
-<pre class="code-preview"><code>const inputUsuario = &#x27;&lt;img src=x onerror=&quot;alert(\&#x27;XSS\&#x27;)&quot;&gt;&#x27;;
+<pre class="code-preview"><code>const inputUsuario = &quot;&lt;b&gt;texto de prueba&lt;/b&gt;&quot;; // Simula entrada no confiable sin ejecutar ataques.
+const contenedor = document.createElement(&quot;div&quot;); // Área desechable.
 
-// ❌ PELIGROSO: El navegador interpreta las etiquetas y ejecuta el script malicioso
-contenedor.innerHTML = `&lt;p&gt;Hola ${inputUsuario}&lt;/p&gt;`;
+// ❌ No ejecutar: innerHTML interpretaría la entrada como marcado.
+// contenedor.innerHTML = `&lt;p&gt;Hola ${inputUsuario}&lt;/p&gt;`;
 
-// ✅ SEGURO: textContent trata toda la cadena como texto plano literal
+// ✅ textContent conserva toda la cadena como texto literal.
 const parrafo = document.createElement(&quot;p&quot;);
 parrafo.textContent = `Hola ${inputUsuario}`;
-contenedor.append(parrafo);</code></pre></div>
+contenedor.append(parrafo);
+console.log(contenedor.textContent); // Hola &lt;b&gt;texto de prueba&lt;/b&gt;
+console.log(contenedor.querySelector(&quot;b&quot;) === null); // true: no se creó una etiqueta.</code></pre></div>
             </div></section>
 <section class="slide" data-slide="6" data-title="⚠️ Errores Comunes"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 03</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card">
                 <div><ul>

@@ -49,9 +49,9 @@ let moderna = 20;</code></pre></div>
 <p>4. <strong><code>boolean</code></strong>: Valores lógicos <code>true</code> o <code>false</code>.</p>
 <p>5. <strong><code>undefined</code></strong>: Variable declarada sin valor asignado o parámetro no enviado.</p>
 <p>6. <strong><code>null</code></strong>: Ausencia <strong>intencional</strong> de valor u objeto.</p>
-<p>7. <strong><code>symbol</code></strong>: Identificador único e irrepetible, útil para claves privadas o metadatos en objetos (<code>Symbol(&quot;id&quot;)</code>).</p>
+<p>7. <strong><code>symbol</code></strong>: Identificador único e irrepetible, útil para claves sin colisiones accidentales, sin garantizar privacidad (<code>Symbol(&quot;id&quot;)</code>).</p>
 <h4>B. Tipos de Referencia (Objetos, Arrays, Funciones)</h4>
-<p>Los objetos (<code>{}</code>), arrays (<code>[]</code>), funciones, <code>Map</code>, <code>Set</code>, <code>Date</code>, etc., se almacenan en el *Heap* y la variable guarda una <strong>referencia</strong> (dirección en memoria).</p>
+<p>Los objetos (<code>{}</code>), arrays (<code>[]</code>), funciones, <code>Map</code>, <code>Set</code>, <code>Date</code>, etc., son valores de objeto con identidad. Al asignarlos a otra variable se conserva la identidad, no se clona el objeto. Heap es un modelo de implementación, no una dirección observable.</p>
 <pre class="code-preview"><code>// Primitivos: copia por VALOR (independientes)
 let a = 10;
 let b = a;
@@ -64,7 +64,7 @@ const perfil2 = perfil1;
 perfil2.nombre = &quot;Lucía&quot;;
 console.log(perfil1.nombre); // &quot;Lucía&quot; (¡ambos cambiaron!)
 
-// Copia profunda moderna (ES2022+): structuredClone()
+// structuredClone clona datos compatibles, no funciones.
 const copiaReal = structuredClone(perfil1);
 copiaReal.nombre = &quot;Marta&quot;;
 console.log(perfil1.nombre); // &quot;Lucía&quot; (independiente)</code></pre></div>
@@ -91,28 +91,30 @@ typeof null         // &quot;object&quot;   ⚠️ Error histórico de JS desde 
 </ul></div>
             </div></section>
 <section class="slide" data-slide="6" data-title="5. Ejemplo Práctico: Conversión Segura de Entradas"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 01</span><h2 class="slide-title">5. Ejemplo Práctico: Conversión Segura de Entradas</h2></div><div class="glass-card">
-                <div><p>Cuando recibimos datos de un <code>&lt;input&gt;</code> del DOM (o de un <code>prompt()</code>), siempre llegan como <code>string</code>. Nunca operes matemáticamente sin validar y convertir antes:</p>
+                <div><p>La propiedad value de un input devuelve texto; prompt() devuelve texto o null al cancelar. Valida entrada y resultado: el cuadrado de un número finito puede desbordar.</p>
 <pre class="code-preview"><code>&quot;use strict&quot;;
 
 function calcularCuadrado(entradaTexto) {
-    if (entradaTexto === null || entradaTexto.trim() === &quot;&quot;) {
-        return { ok: false, error: &quot;Entrada vacía o cancelada.&quot; };
+    if (typeof entradaTexto !== &quot;string&quot; || entradaTexto.trim() === &quot;&quot;) {
+        return { ok: false, error: &quot;Entrada vacía, cancelada o no textual.&quot; };
     }
 
-    const numero = Number(entradaTexto);
-
-    if (Number.isNaN(numero) || !Number.isFinite(numero)) {
+    const numero = Number(entradaTexto); // Convierte tras descartar ausencia y texto vacío.
+    if (!Number.isFinite(numero)) {
         return { ok: false, error: `&quot;${entradaTexto}&quot; no es un número válido.` };
     }
-
-    return { ok: true, resultado: numero ** 2 };
+    const resultado = numero ** 2; // La operación también puede desbordar Number.
+    if (!Number.isFinite(resultado)) {
+        return { ok: false, error: &quot;El cuadrado excede el rango numérico.&quot; };
+    }
+    return { ok: true, resultado }; // Solo comunica éxito con una salida finita.
 }
 </code></pre></div>
             </div></section>
 <section class="slide" data-slide="7" data-title="⚠️ Errores Comunes"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 01</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card">
                 <div><ul>
 <li><strong>Usar <code>var</code> por costumbre:</strong> Provoca fugas de variables fuera de bloques <code>if</code>/<code>for</code> y colisiones silenciosas al redeclarar.</li>
-<li><strong>Confiar en <code>typeof x === "object"</code> para detectar objetos planos:</strong> Fallará si <code>x</code> es <code>null</code> o un <code>Array</code> (<code>[]</code>). Combina con <code>x !== null &amp;&amp; !Array.isArray(x)</code>.</li>
+<li><strong>Confiar en <code>typeof x === "object"</code> para detectar objetos planos:</strong> Fallará si <code>x</code> es <code>null</code> o un <code>Array</code> (<code>[]</code>). Excluye null y arrays, pero no descarta instancias como Date; valida el contrato del objeto.</li>
 <li><strong>Clonar objetos con <code>=</code>:</strong> Asignar <code>const b = a</code> no clona el objeto; si modificas <code>b</code>, modificas <code>a</code>. Usa <code>{ ...a }</code> (copia superficial) o <code>structuredClone(a)</code> (copia profunda).</li>
 <li><strong>Usar <code>isNaN("hola")</code> esperando <code>false</code>:</strong> El <code>isNaN()</code> global devuelve <code>true</code> para <code>"hola"</code>. Usa <code>Number.isNaN()</code>.</li>
 </ul></div>
@@ -133,7 +135,7 @@ function calcularCuadrado(entradaTexto) {
 <tr><td><strong>Symbol</strong></td><td><code>const clave = Symbol("meta");</code></td><td>Identificador único para propiedades</td></tr>
 <tr><td><strong>Comprobar Array</strong></td><td><code>Array.isArray(lista)</code></td><td>Devuelve <code>true</code> solo si es un Array</td></tr>
 <tr><td><strong>Comprobar NaN</strong></td><td><code>Number.isNaN(valor)</code></td><td>Verifica estrictamente si el valor es <code>NaN</code></td></tr>
-<tr><td><strong>Clonado profundo</strong></td><td><code>structuredClone(objeto)</code></td><td>Copia independiente de objetos y arrays anidados</td></tr>
+<tr><td><strong>Clonado profundo</strong></td><td><code>structuredClone(objeto)</code></td><td>Copia independiente de datos compatibles</td></tr>
 <tr><td><strong>Conversión numérica</strong></td><td><code>Number("42")</code> / <code>Number.parseInt("42px", 10)</code></td><td>Convierte texto a número de forma explícita</td></tr>
 </tbody></table></div>
             </div></section>
@@ -226,7 +228,7 @@ if (!Number.isNaN(num)) resultado = num ** 2;</pre>
             <!-- Tarjeta 4: Valor vs Referencia -->
             <section class="card glass-card" aria-labelledby="t4">
                 <h2 id="t4">4. Primitivos (Valor) vs Objetos (Referencia)</h2>
-                <p class="note">Copiar un objeto con <code>=</code> comparte la misma dirección en memoria. Usa <code>structuredClone()</code> para una copia independiente.</p>
+                <p class="note">Copiar un objeto con <code>=</code> conserva la identidad del mismo objeto. Usa <code>structuredClone()</code> para una copia independiente.</p>
                 <div class="controls">
                     <div class="row">
                         <button id="btn-ref-compartida" type="button">Mutar Referencia (=)</button>

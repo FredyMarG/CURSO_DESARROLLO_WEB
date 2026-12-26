@@ -42,6 +42,62 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   check('JavaScript: recorrido completo sin fallos: ' + failures.join(' | '), failures.length === 0);
 
+  // M01–M04: verifica contenido y simuladores, además de la navegación del inventario.
+  for (const [label, route] of [
+    ['M01', '01. Variables'],
+    ['M02', '02. Operadores'],
+    ['M03', '03. Concatenacion'],
+    ['M04', '12. Console.log']
+  ]) {
+    frame.style.width = '1366px';
+    await go('JAVASCRIPT/Fundamentos/' + route + '/index.html');
+    await waitFor(label + ' motor y laboratorio', () => !!browser().AcademySlides && !!page().querySelector('[data-lab="true"]'));
+    const doc = page();
+    const slides = [...doc.querySelectorAll('.presentation-wrapper .slide')];
+    const lab = slides.findIndex(slide => slide.dataset.lab === 'true');
+    browser().AcademySlides.goToSlide(lab + 1);
+    const by = id => doc.getElementById(id);
+    if (label === 'M01') {
+      const input = by('input-numero'), button = by('btn-calcular'), output = by('out-calculo');
+      button.focus();
+      input.value = '8'; button.click();
+      check('JS M01: cuadrado finito, nombre y foco', output.textContent.includes('64') && input.labels.length === 1 && doc.activeElement === button);
+      // Captura únicamente el diagnóstico esperado del ejercicio, no errores del navegador.
+      const current = browser().console.error;
+      const errors = [];
+      browser().console.error = (...args) => errors.push(args.join(' '));
+      try {
+        input.value = '1e200'; button.click();
+        check('JS M01: entrada finita con salida desbordada se rechaza', output.textContent.includes('excede el rango') && !output.textContent.includes('Infinity') && errors.some(message => message.includes('no es finito')) && output.getAttribute('aria-live') === 'polite');
+      } finally {
+        browser().console.error = current;
+      }
+    } else if (label === 'M02') {
+      const select = by('nullish-input'), action = by('btn-nullish'), output = by('out-nullish');
+      action.focus();
+      for (const [value, expected] of [['0','0'],['empty','""'],['false','false'],['null','100'],['undefined','100']]) {
+        select.value = value; action.click();
+        check('JS M02: respaldo nullish ' + value, output.textContent.includes('entrada || 100 -> 100') && output.textContent.includes('entrada ?? 100 -> ' + expected) && doc.activeElement === action);
+      }
+      const tables = [...doc.querySelectorAll('.presentation-wrapper table.compare-table')];
+      check('JS M02: tablas de operadores completas', tables.length > 0 && tables.every(table => [...table.tBodies].every(body => [...body.rows].every(row => row.cells.length === table.tHead.rows[0].cells.length))) && tables.some(table => table.textContent.includes('x ||= y')) && tables.some(table => table.textContent.includes('**=')));
+    } else if (label === 'M03') {
+      const input = by('xss-input'), button = by('btn-xss-safe'), output = by('out-xss');
+      input.value = '<b>Literal</b>'; button.focus(); button.click();
+      check('JS M03: texto no interpretado, nombre y foco', output.textContent.includes('<b>Literal</b>') && !output.querySelector('b') && input.labels.length === 1 && doc.activeElement === button);
+    } else {
+      const button = doc.querySelector('[data-con="count"]');
+      button.focus(); button.click(); button.click();
+      check('JS M04: contador de consola reproducible y foco', by('out-con-perf').textContent.includes('2 ejecuciones') && doc.activeElement === button);
+    }
+    for (const width of [320,375,390,768,1024,1366,1920]) {
+      frame.style.width = width + 'px';
+      await waitFor(label + ' viewport ' + width, () => browser().innerWidth === width);
+      check('JS ' + label + ': laboratorio sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+    }
+  }
+  frame.style.width = '1366px';
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

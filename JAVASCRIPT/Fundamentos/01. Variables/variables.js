@@ -90,6 +90,12 @@ document.getElementById("btn-calcular").addEventListener("click", () => {
 
     // Prepara resultado con el valor derivado de numero ** 2.
     const resultado = numero ** 2;
+    // Aunque el operando sea finito, su cuadrado puede desbordar a Infinity.
+    if (!Number.isFinite(resultado)) {
+        out.textContent = "❌ El cuadrado excede el rango numérico."; // Explica el fallo sin publicar éxito.
+        registrar("El resultado no es finito.", "err"); // Registra el diagnóstico para contrastar con DevTools.
+        return; // No anuncia éxito si el cálculo incumple el contrato.
+    }
     out.textContent = `Hola ${nombre} 👋\nEntrada original: "${entrada}" (string)\nConvertido: ${numero} (number)\nResultado (${numero}²): ${resultado}`; // Actualiza contenido en el DOM
     registrar(`Hola ${nombre}: ${numero}² = ${resultado}`, "ok");
 });

@@ -1,5 +1,11 @@
 # Guía Maestra de JavaScript: Variables, Tipos y Motor de Ejecución
 
+**Nivel:** Fundamentos · M01.
+
+**Objetivos:** distinguir declaración, reasignación y alcance; predecir `typeof`; validar texto antes de convertir y explicar cuándo dos variables identifican el mismo objeto.
+
+**Prerrequisitos:** HTML y CSS aprobados; abre DevTools en una página propia. Ejecuta cada ejemplo en una consola limpia. Los bloques de funciones, DOM y copias profundas anticipan M12, M18 y M58 sin exigir su dominio en M01.
+
 Esta guía cubre desde los fundamentos de declaración hasta el comportamiento interno del motor de JavaScript (V8/SpiderMonkey), la gestión de memoria y las prácticas modernas de ECMAScript (ES2023–ES2025).
 
 ---
@@ -77,10 +83,10 @@ JavaScript tiene **7 tipos primitivos** y **1 tipo de objeto** (referencia).
 4. **`boolean`**: Valores lógicos `true` o `false`.
 5. **`undefined`**: Variable declarada sin valor asignado o parámetro no enviado.
 6. **`null`**: Ausencia **intencional** de valor u objeto.
-7. **`symbol`**: Identificador único e irrepetible, útil para claves privadas o metadatos en objetos (`Symbol("id")`).
+7. **`symbol`**: Identificador único e irrepetible, útil para claves sin colisiones accidentales (no garantiza privacidad) (`Symbol("id")`).
 
 ### B. Tipos de Referencia (Objetos, Arrays, Funciones)
-Los objetos (`{}`), arrays (`[]`), funciones, `Map`, `Set`, `Date`, etc., se almacenan en el *Heap* y la variable guarda una **referencia** (dirección en memoria).
+Los objetos (`{}`), arrays (`[]`), funciones, `Map`, `Set`, `Date`, etc., son valores de objeto con identidad. Asignar a otra variable conserva esa identidad; no clona el objeto. El *Heap* es un modelo de implementación, no una dirección observable ni una distribución física exigida por ECMAScript.
 
 ```javascript
 // Primitivos: copia por VALOR (independientes)
@@ -89,13 +95,13 @@ let b = a;
 b = 20;
 console.log(a); // 10
 
-// Referencia: copia de DIRECCIÓN (apuntan al mismo objeto)
+// Objetos: se copia el valor que identifica al mismo objeto.
 const perfil1 = { nombre: "Carlos" };
 const perfil2 = perfil1;
 perfil2.nombre = "Lucía";
 console.log(perfil1.nombre); // "Lucía" (¡ambos cambiaron!)
 
-// Copia profunda moderna (ES2022+): structuredClone()
+// structuredClone es una API del entorno para datos compatibles (no funciones).
 const copiaReal = structuredClone(perfil1);
 copiaReal.nombre = "Marta";
 console.log(perfil1.nombre); // "Lucía" (independiente)
@@ -131,27 +137,30 @@ typeof null         // "object"   ⚠️ Error histórico de JS desde 1995
 
 ## 5. Ejemplo Práctico: Conversión Segura de Entradas
 
-Cuando recibimos datos de un `<input>` del DOM (o de un `prompt()`), siempre llegan como `string`. Nunca operes matemáticamente sin validar y convertir antes:
+La propiedad `value` de un `<input>` devuelve texto; `prompt()` devuelve texto o `null` al cancelar. Valida la entrada y también la salida: un número finito puede desbordar al elevarse al cuadrado.
 
 ```javascript
 "use strict";
 
 function calcularCuadrado(entradaTexto) {
-    if (entradaTexto === null || entradaTexto.trim() === "") {
-        return { ok: false, error: "Entrada vacía o cancelada." };
+    if (typeof entradaTexto !== "string" || entradaTexto.trim() === "") {
+        return { ok: false, error: "Entrada vacía, cancelada o no textual." };
     }
 
-    const numero = Number(entradaTexto);
-
-    if (Number.isNaN(numero) || !Number.isFinite(numero)) {
+    const numero = Number(entradaTexto); // Convierte tras descartar ausencia y texto vacío.
+    if (!Number.isFinite(numero)) {
         return { ok: false, error: `"${entradaTexto}" no es un número válido.` };
     }
-
-    return { ok: true, resultado: numero ** 2 };
+    const resultado = numero ** 2; // La operación también puede desbordar Number.
+    if (!Number.isFinite(resultado)) {
+        return { ok: false, error: "El cuadrado excede el rango numérico." };
+    }
+    return { ok: true, resultado }; // Solo comunica éxito con una salida finita.
 }
 
 console.log(calcularCuadrado("8"));    // { ok: true, resultado: 64 }
 console.log(calcularCuadrado("abc"));  // { ok: false, error: '"abc" no es un número válido.' }
+console.log(calcularCuadrado("1e200")); // { ok: false, error: "El cuadrado excede el rango numérico." }
 ```
 
 ---
@@ -159,8 +168,8 @@ console.log(calcularCuadrado("abc"));  // { ok: false, error: '"abc" no es un n�
 ## ⚠️ Errores Comunes
 
 * **Usar `var` por costumbre:** Provoca fugas de variables fuera de bloques `if`/`for` y colisiones silenciosas al redeclarar.
-* **Confiar en `typeof x === "object"` para detectar objetos planos:** Fallará si `x` es `null` o un `Array` (`[]`). Combina con `x !== null && !Array.isArray(x)`.
-* **Clonar objetos con `=`:** Asignar `const b = a` no clona el objeto; si modificas `b`, modificas `a`. Usa `{ ...a }` (copia superficial) o `structuredClone(a)` (copia profunda).
+* **Confiar en `typeof x === "object"` para detectar objetos planos:** No distingue `null`, arrays ni instancias como `Date`. La comprobación `x !== null && !Array.isArray(x)` solo excluye los dos primeros; validar un objeto plano requiere comprobar su prototipo o los campos del contrato.
+* **Clonar objetos con `=`:** Asignar `const b = a` no clona el objeto; si modificas `b`, modificas `a`. Usa `{ ...a }` (copia superficial) o `structuredClone(a)` (copia profunda de datos compatibles, no funciones ni nodos DOM).
 * **Usar `isNaN("hola")` esperando `false`:** El `isNaN()` global devuelve `true` para `"hola"`. Usa `Number.isNaN()`.
 
 ## ✅ Buenas Prácticas
@@ -182,7 +191,7 @@ console.log(calcularCuadrado("abc"));  // { ok: false, error: '"abc" no es un n�
 | **Symbol** | `const clave = Symbol("meta");` | Identificador único para propiedades |
 | **Comprobar Array** | `Array.isArray(lista)` | Devuelve `true` solo si es un Array |
 | **Comprobar NaN** | `Number.isNaN(valor)` | Verifica estrictamente si el valor es `NaN` |
-| **Clonado profundo** | `structuredClone(objeto)` | Copia independiente de objetos y arrays anidados |
+| **Clonado profundo** | `structuredClone(objeto)` | Copia independiente de datos compatibles con el algoritmo de clonado |
 | **Conversión numérica** | `Number("42")` / `Number.parseInt("42px", 10)` | Convierte texto a número de forma explícita |
 
 ## Referencias oficiales
@@ -194,8 +203,18 @@ console.log(calcularCuadrado("abc"));  // { ok: false, error: '"abc" no es un n�
 
 **Prerrequisitos.** Consola del navegador.
 
-Declara const saldo = 5 e intenta reasignarlo a 6.
+Declara `const saldo = 5` en un script aislado e intenta reasignarlo a 6. Después usa `let`.
+
+Analogía: una etiqueta de inventario fija no congela los datos de la caja que identifica. Flujo: `texto → ausencia/vacío → conversión → rango → cálculo → rango de salida → resultado`.
+
+En el Lab 01 · Variables y tipos (centro de laboratorios), reproduce tipos, alcance y mutación. Predice además `typeof null`, `Array.isArray([])` y el cuadrado de `1e200`. Contrasta las preguntas 1 y 21 de Fundamentos.
 
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** La reasignación lanza TypeError. Usa let si el saldo debe cambiar.
+
+### Solución y transferencia
+
+- TypeError impide reasignar la constante. Con let, el saldo cambia a 6.
+- `typeof null` es "object" por compatibilidad histórica y `Array.isArray([])` devuelve true; no clasifiques tipos solo por typeof.
+- `Number("1e200")` es finito, pero su cuadrado no; la función rechaza esa salida. El número finito no garantiza exactitud decimal. Reto autónomo: añade un límite de negocio (saldo no negativo) y verifica cero, negativo y texto vacío. Guarda la predicción, salida y explicación.

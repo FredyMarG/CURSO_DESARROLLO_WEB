@@ -1,5 +1,12 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## JS-FUNDAMENTOS-CONTENIDO-01 · 2026-12-26
+
+Roles: IA pedagógica, técnica, auditora y ejecutora. Base exacta `cc4e187a0b29c093011490c1d41fd0befb43736b`. Se concilia NODE-PEDIDOS-NUCLEO-01: [CI 51924379156](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379156) y [Pages 51924379134](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379134) exitosas; [Windows](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379156/job/160538869211), [Ubuntu](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379156/job/160538869269), [Chrome](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379156/job/160538869230), [inventario](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379156/job/160538869245) y [complemento Pedidos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51924379156/job/160538869034). Los logs confirmaron 7 nuevas + 8 pruebas previas nativas en ambos sistemas, 13/13 en la ampliación con npm ci, Axios/Fetch y CLI Yargs/Winston, y 11/11 comprobaciones Chrome específicas en siete anchos. Cierre técnico de ese bloque; no equivale a dominio humano de Node.
+
+
+La revisión humana de Node y el resto del alcance V1.0 permanecen abiertos. El resultado técnico de Pedidos no se atribuye al estudiante.
+
 ## NODE-PEDIDOS-NUCLEO-01 · 2026-12-26
 
 Roles: IA pedagógica, auditora, técnica y ejecutora. Base exacta `ec23b44d4cc5e3340c43cb8c9d6a61d47297f356`. [CI 51917843721](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51917843721) y [Pages 51917843745](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51917843745) exitosas. Concilia NODE-EVALUACIONES-NATIVAS-01: [Windows](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51917843721/job/160517821277) y [Ubuntu](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51917843721/job/160517821288) aprobaron las tres nuevas pruebas de solucionarios; [inventario](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51917843721/job/160517821083) y [Chrome](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51917843721/job/160517821303) exitosos, incluidas 48 comprobaciones de evaluaciones (21 anchos, umbrales de las tres pruebas, reinicio y persistencia aislada). Cierre técnico de ese bloque, no aprobación humana.

@@ -1,5 +1,11 @@
 # 🚀 Guía Completa de la Consola en JavaScript (`console`)
 
+**Nivel:** Fundamentos · M04.
+
+**Objetivos:** inspeccionar valores y tipos, distinguir diagnóstico de control de flujo y medir duración observada (no una garantía).
+
+**Prerrequisitos:** M01–M03 y consola de DevTools. Las funciones, bucles y objetos estructurados se profundizan en M09, M11, M12 y M16. Los fragmentos siguientes son demostraciones guiadas; se ejecutan independientemente en el navegador.
+
 La **API `console`** es tu panel de diagnóstico en tiempo real dentro de las DevTools del navegador y Node.js. Dominar sus métodos te permite inspeccionar datos, medir rendimiento y detectar errores mucho más rápido que con simples `console.log()` sueltos.
 
 ---
@@ -11,11 +17,13 @@ La **API `console`** es tu panel de diagnóstico en tiempo real dentro de las De
 | `console.log(...)` | Salida general de depuración | Texto estándar |
 | `console.info(...)` | Mensajes informativos | Icono/estilo informativo |
 | `console.warn(...)` | Advertencias no críticas | Fondo amarillo + triángulo ⚠️ |
-| `console.error(...)` | Errores críticos + *stack trace* | Fondo rojo + icono ❌ |
+| `console.error(...)` | Mensajes de nivel error; la presentación y la pila dependen del entorno | Fondo rojo + icono ❌ |
 | `console.assert(cond, msg)` | Imprime error **solo si `cond` es falsa** | Igual que `error` cuando falla |
 
 ```javascript
+const edad = 17; // Valor de prueba para observar el mensaje.
 console.assert(edad >= 18, "Error: El usuario debe ser mayor de edad", { edad });
+console.log("La ejecución continúa"); // assert registra, no sustituye una validación de negocio.
 ```
 
 ---
@@ -63,7 +71,7 @@ function procesarClick() {
 console.time("bucle-millon");
 let suma = 0;
 for (let i = 0; i < 1_000_000; i++) suma += i;
-console.timeEnd("bucle-millon"); // "bucle-millon: 2.45 ms"
+console.timeEnd("bucle-millon"); // La duración varía según el equipo y la carga.
 ```
 
 ---
@@ -94,7 +102,7 @@ console.log(
 ## ⚠️ Errores Comunes
 
 * **Dejar `console.log()` con datos sensibles en producción:** Expone tokens, correos o lógica interna a cualquier usuario que abra DevTools.
-* **Imprimir objetos mutables y confiar en la vista previa colapsada:** En DevTools, al expandir un objeto con la flecha `▶`, el navegador lee su estado **actual**, no el que tenía en el instante del `console.log`. Usa `console.log(structuredClone(obj))` si necesitas una foto exacta de ese momento.
+* **Imprimir objetos mutables y confiar en la vista previa colapsada:** En DevTools, al expandir un objeto con la flecha `▶`, algunos navegadores muestran propiedades evaluadas al expandirlo, no necesariamente el estado al registrar. Usa `console.log(structuredClone(obj))` para una instantánea de datos compatibles; no funciona para todos los objetos.
 * **Olvidar cerrar `console.group()` con `console.groupEnd()`:** Todos los logs posteriores quedarán anidados dentro del grupo.
 
 ## ✅ Buenas Prácticas
@@ -128,8 +136,17 @@ console.log(
 
 **Prerrequisitos.** Variables.
 
-Imprime 7 y "7" junto con typeof en cada caso.
+Imprime `7` y `"7"` junto con `typeof` en cada caso. Analogía: el registro es un tablero de instrumentos, no el freno del programa. Flujo: `entrada → registro de valor y tipo → operación → salida → comparación`.
+
+Práctica guiada: ejecuta el ejemplo assert y verifica que continúa. Semiguiada: cambia edad a 18, registra ambas salidas y explica por qué no cambia el flujo. Autónoma, tras estudiar condiciones y bucles: añade registros de tipos y motivos a Nota Final en Consola. Contrasta pregunta 4 de Fundamentos; conserva evidencia visible además de la consola.
 
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Los tipos number y string permiten detectar una entrada de texto.
+
+### Solución y pistas
+
+1. Identifica si el dato es texto o número con typeof.
+2. Usa log para inspección, assert para diagnóstico y un condicional si necesitas detener o rechazar una operación.
+3. Ejecuta 17 y 18 y comprueba la presencia/ausencia del mensaje de aserción; en ambos casos hay un mensaje posterior.
+4. Tipos esperados: number y string. `console.assert` con 17 registra el fallo pero no detiene el ejemplo; con 18 no registra ese fallo. Los estilos y tiempos concretos no son resultados portátiles.

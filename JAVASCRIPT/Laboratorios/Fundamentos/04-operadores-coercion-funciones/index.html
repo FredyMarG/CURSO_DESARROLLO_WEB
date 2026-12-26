@@ -16,13 +16,13 @@
             <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 04 · FUNDAMENTOS</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
             <h1>Lab 04 · Operadores y coerción</h1>
-            <p class="academy-practice-description">Prerrequisitos: M02 · Operadores, M12 · Funciones, M14 · Cadenas. Construye un validador de descuentos con igualdad estricta (===), ?? y funciones puras probables desde consola.</p>
+            <p class="academy-practice-description">Prerrequisitos: M02 · Operadores, M12 · Funciones, M14 · Cadenas. Construye un validador de descuentos con igualdad estricta (===), ?? y funciones puras comprobables desde consola.</p>
         </header>
         <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
             <article class="academy-card-panel">
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
-                <pre class="code-block"><code>mkdir lab-03a-operadores && cd lab-03a-operadores
+                <pre class="code-block"><code>mkdir lab-04-operadores && cd lab-04-operadores
 touch index.html app.js</code></pre>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
@@ -39,16 +39,21 @@ touch index.html app.js</code></pre>
                 <h3>app.js</h3>
                 <pre class="code-block"><code>// Calcula el total final validando entradas numéricas y usando ?? para respetar 0 %.
 function calcularTotal(precioTexto, descuentoOpcional) {
-    const precio = Number(String(precioTexto).trim());
-    if (!Number.isFinite(precio) || precio &lt; 0) {
+    // Una entrada ausente, vacía o de otro tipo no representa un precio de cero.
+    if ((typeof precioTexto !== "string" &amp;&amp; typeof precioTexto !== "number") ||
+        String(precioTexto).trim() === "") {
         throw new Error("Precio inválido");
+    }
+    const precio = Number(precioTexto); // Convierte texto y números sin coerción de objetos.
+    if (!Number.isFinite(precio) || precio &lt; 0) {
+        throw new Error("Precio inválido"); // Exige un precio finito no negativo.
     }
     // ?? conserva 0 como descuento válido; || lo reemplazaría erróneamente.
     const descuento = descuentoOpcional ?? 10;
     if (!Number.isFinite(descuento) || descuento &lt; 0 || descuento &gt; 100) {
-        throw new Error("Descuento fuera de rango");
+        throw new Error("Descuento fuera de rango"); // Rechaza texto y porcentajes fuera del intervalo.
     }
-    return Number((precio * (1 - descuento / 100)).toFixed(2));
+    return Number((precio * (1 - descuento / 100)).toFixed(2)); // Redondea el resultado de práctica.
 }
 console.log(calcularTotal("100", 0)); // Caso límite: 100 (no aplica 10 %)
 console.log(calcularTotal("200", null)); // Usa 10 % -&gt; 180
@@ -56,18 +61,27 @@ console.log(10 === "10"); // false: evita coerción implícita</code></pre>
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, errores frecuentes y reto</h2>
-                <p><strong>Resultado esperado:</strong> 100, 180 y false en ese orden. Si pasas "-5" o "abc", lanza Error("Precio inválido").</p>
+                <p><strong>Resultado esperado:</strong> 100, 180 y false en ese orden. Prueba también precio 0 y "0" (válidos, resultado 0), texto vacío, espacios, ausencia, "-5" y "abc" (Error("Precio inválido")). Descuentos 0 y 100 son válidos; -1, 101 y "10" se rechazan. Comprueba cada error por separado.</p>
                 <p><strong>Errores frecuentes:</strong> Confundir == con === o usar descuentoOpcional || 10 (que ignora el 0 %).</p>
                 <h3>Reto autónomo</h3>
-                <p>Añade un parámetro opcional cupón que reste 5 dólares fijos sin permitir totales menores que 0.</p>
+                <p>Añade un parámetro opcional cupón booleano que reste 5 dólares fijos después del descuento, sin permitir totales menores que 0. Si falta, conserva el resultado original.</p>
                 <div class="academy-hints-list">
                     <details><summary>Nivel 1 · Orientación</summary><p>Valida siempre el tipo y rango antes de multiplicar.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>Number.isFinite()</code>, <code>===</code> y el operador nullish <code>??</code>.</p></details>
-                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Convierte texto con <code>Number(str.trim())</code>. 2) Verifica <code>descuento ?? 10</code>. 3) Redondea con <code>toFixed(2)</code>.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>calcularTotal("100", 0)</code> retorna <code>100</code> porque <code>0 ?? 10</code> evalúa a <code>0</code>.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Descarta ausencia, tipos no admitidos y texto vacío. 2) Valida precio y usa <code>descuento ?? 10</code>. 3) Elige el descuento fijo solo si el cupón es true. 4) Limita el total a cero y redondea.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>calcularTotal("100", 0)</code> retorna <code>100</code> porque <code>0 ?? 10</code> evalúa a <code>0</code>. Una variante válida reutiliza la función comprobada y conserva sus rechazos:</p>
+                    <pre class="code-block"><code>function totalConCupon(precio, descuento, cupon = false) {
+    if (typeof cupon !== "boolean") throw new TypeError("Cupón inválido");
+    const subtotal = calcularTotal(precio, descuento); // Conserva validaciones y redondeo.
+    const final = Math.max(0, subtotal - (cupon ? 5 : 0)); // Nunca devuelve deuda por el cupón.
+    return Number(final.toFixed(2)); // Mantiene redondeo de práctica.
+}
+console.log(totalConCupon("100", 0, true)); // 95
+console.log(totalConCupon("3", 0, true)); // 0
+console.log(totalConCupon("100", 0)); // 100</code></pre><p>Math.max se estudia en M15: elige el mayor entre cero y el cálculo. Estos Number redondeados son adecuados para la práctica, no un contrato monetario de producción.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
-                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
+                <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límites y errores previstos; registra las excepciones esperadas sin fallos inesperados.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
             </article>
         </section>
         <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>

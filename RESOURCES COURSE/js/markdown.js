@@ -10,6 +10,59 @@ function escapeAcademyMarkdownText(text) {
         .replace(/>/g, '&gt;'); // Impide cerrar etiquetas desde el apunte.
 }
 
+// Localiza solo pares de delimitadores del mismo tamaño, incluidos los dobles backticks.
+function academyInlineCodeSpans(text) {
+    const spans = []; // Las posiciones permiten proteger código antes de aplicar formato Markdown.
+    for (let i = 0; i < text.length;) {
+        if (text[i] !== '`') { i++; continue; } // El texto normal no abre un tramo.
+        let openEnd = i + 1;
+        while (text[openEnd] === '`') openEnd++; // Cuenta los delimitadores consecutivos.
+        const width = openEnd - i;
+        let closeStart = text.indexOf('`', openEnd); // Busca un cierre del mismo ancho.
+        let closeEnd = -1;
+        while (closeStart !== -1) {
+            closeEnd = closeStart + 1;
+            while (text[closeEnd] === '`') closeEnd++;
+            if (closeEnd - closeStart === width) break; // Otros tamaños son texto dentro del código.
+            closeStart = text.indexOf('`', closeEnd);
+        }
+        if (closeStart === -1) { i = openEnd; continue; } // Un delimitador sin pareja queda literal.
+        let body = text.slice(openEnd, closeStart);
+        if (body.startsWith(' ') && body.endsWith(' ') && body.trim()) body = body.slice(1, -1); // Admite escribir backticks literales.
+        spans.push({ start: i, end: closeEnd, body });
+        i = closeEnd; // No reinterpreta los delimitadores dentro del tramo.
+    }
+    return spans;
+}
+
+// Los operadores que contienen barras verticales son ejemplos, no columnas nuevas.
+function academyMarkdownCells(row) {
+    const text = row.slice(1, -1); // Retira únicamente los delimitadores exteriores.
+    const spans = academyInlineCodeSpans(text);
+    const cells = [];
+    let cell = '';
+    let index = 0;
+    for (let i = 0; i < text.length; i++) {
+        const span = spans[index];
+        if (span?.start === i) {
+            // En una tabla, \| representa una barra en texto o código; conserva otras barras inversas.
+            cell += text.slice(span.start, span.end).replace(/\\\|/g, '|');
+            i = span.end - 1;
+            index++;
+        } else if (text[i] === '\\' && text[i + 1] === '|') {
+            cell += '|'; // No divide una barra explícitamente escapada.
+            i++;
+        } else if (text[i] === '|') {
+            cells.push(cell.trim()); // Solo las barras fuera de código y no escapadas separan celdas.
+            cell = '';
+        } else {
+            cell += text[i];
+        }
+    }
+    cells.push(cell.trim());
+    return cells;
+}
+
 function renderAcademyMarkdown(markdown, readerUrl = null) {
     const reader = readerUrl !== null; // La URL activa la presentación del lector completo.
     const notesBase = reader ? new URL('apuntes/', readerUrl) : null; // Resuelve enlaces desde el apunte original.
@@ -24,12 +77,31 @@ function renderAcademyMarkdown(markdown, readerUrl = null) {
     let subheadingIndex = 0; // Numera por separado los encabezados de nivel 4 a 6.
 
     function format(text) {
-        const styled = escapeAcademyMarkdownText(text) // Escapa antes de convertir el formato en línea.
-            .replace(/`([^`]+)`/g, '<code>$1</code>') // Señala código en línea.
-            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') // Conserva el énfasis fuerte.
-            .replace(/\*([^*]+)\*/g, '<em>$1</em>'); // Conserva la cursiva.
-        if (!reader) return styled; // La guía integrada mantiene sus destinos como texto.
-        return styled.replace(/\[([^\]]+)\]\(((?:https:\/\/|\.{1,2}\/)[^()\s<>"\\]+)\)/g, (match, label, target) => {
+        // Sustituye temporalmente el código por marcas que no aparecen en la entrada.
+        // Así un literal **= no se convierte en negrita, ni un enlace dentro de código se activa.
+        const spans = academyInlineCodeSpans(text);
+        let prefix = '\uE000';
+        while (text.includes(prefix)) prefix += '\uE000';
+        const codes = [];
+        let source = '';
+        let cursor = 0;
+        for (const span of spans) {
+            source += escapeAcademyMarkdownText(text.slice(cursor, span.start));
+            const token = prefix + codes.length + '\uE001';
+            codes.push({ token, html: '<code>' + escapeAcademyMarkdownText(span.body) + '</code>' });
+            source += token;
+            cursor = span.end;
+        }
+        source += escapeAcademyMarkdownText(text.slice(cursor));
+        let styled = source
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') // Conserva énfasis fuera del código.
+            .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        const restoreCode = html => {
+            for (const { token, html: code } of codes) html = html.replaceAll(token, () => code);
+            return html;
+        };
+        if (!reader) return restoreCode(styled); // La guía integrada mantiene sus destinos como texto.
+        styled = styled.replace(/\[([^\]]+)\]\(((?:https:\/\/|\.{1,2}\/)[^()\s<>"\\]+)\)/g, (match, label, target) => {
             try {
                 const url = new URL(target.replace(/&amp;/g, '&'), notesBase); // Recupera la consulta antes de resolver la URL.
                 const inside = url.protocol === courseBase.protocol && url.host === courseBase.host &&
@@ -41,6 +113,7 @@ function renderAcademyMarkdown(markdown, readerUrl = null) {
                 return match; // Una URL mal formada queda visible como texto.
             }
         });
+        return restoreCode(styled); // El contenido escapado de cada literal vuelve al HTML sin reinterpretarse.
     }
 
     function closeList() {
@@ -92,7 +165,7 @@ function renderAcademyMarkdown(markdown, readerUrl = null) {
         }
         if (text.startsWith('|') && text.endsWith('|')) {
             closeList(); // Una tabla termina cualquier lista activa.
-            const cells = text.slice(1, -1).split('|').map(cell => cell.trim()); // Retira barras exteriores y espacios.
+            const cells = academyMarkdownCells(text); // Respeta operadores y separadores escapados.
             if (cells.every(cell => /^:?-{2,}:?$/.test(cell))) continue; // Omite los separadores de cabecera.
             const cellTag = table ? 'td' : 'th'; // La primera fila identifica las columnas.
             const row = cells.map(cell => `<${cellTag}>${format(cell)}</${cellTag}>`).join(''); // Conserva el formato de cada celda.

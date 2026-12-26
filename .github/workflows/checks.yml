@@ -56,6 +56,9 @@ jobs:
           trap 'rm -f -- "$script"' EXIT
           node scripts/git-m03-bash.cjs > "$script"
           bash "$script"
+      # Contrasta el contenido real de los módulos JS iniciales y el lector compartido.
+      - name: JavaScript Fundamentos y lector de operadores
+        run: node --test scripts/js-foundations-content.test.cjs
       # Contrasta las tres evaluaciones y ejecuta sus solucionarios nativos.
       - name: Evaluaciones Node y solucionarios reproducibles
         run: node --test scripts/node-native-evaluations.test.cjs
