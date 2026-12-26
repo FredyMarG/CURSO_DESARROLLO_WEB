@@ -588,11 +588,11 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     open.focus();open.click();
     name.value='   ';submit.click();check('JS M24: espacios no confirman diálogo',dialog.open&&!name.validity.valid&&dialog.getAttribute('aria-labelledby')==='dialogTitle');
     name.value='Camila';name.dispatchEvent(new w.Event('input'));submit.click();
-    await waitFor('M24 dialog confirmado',()=>by('modalResult').textContent.includes('Camila'));
+    check('JS M24: submit válido cierra con valor explícito',!dialog.open&&dialog.returnValue==='confirmado'&&by('modalResult').textContent.includes('Camila'));
     check('JS M24: confirmación y restitución del foco',!dialog.open&&d.activeElement===open);
     open.click();check('JS M24: segundo intento reinicia returnValue',dialog.returnValue===''&&name.value==='');
-    if(typeof dialog.requestClose==='function')dialog.requestClose();else{dialog.dispatchEvent(new w.Event('cancel',{cancelable:true}));dialog.close();}
-    await waitFor('M24 cancelación nueva',()=>by('modalResult').textContent.includes('cancelado'));
+    if(typeof dialog.requestClose==='function')dialog.requestClose();else{dialog.dispatchEvent(new w.Event('cancel',{cancelable:true}));if(dialog.open)dialog.close();}
+    check('JS M24: cancel actualiza estado sin esperar evento close',dialog.returnValue==='cancelado'&&by('modalResult').textContent.includes('cancelado'));
     check('JS M24: camino cancel tras confirmar no reutiliza resultado',!dialog.open&&d.activeElement===open&&!by('modalResult').textContent.includes('Camila'));
   }
   await go('JAVASCRIPT/Intermedio/03. Location/location.html');

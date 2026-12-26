@@ -4,6 +4,7 @@ const winStatus = document.getElementById("winStatus"); // Región de feedback d
 const modernDialog = document.getElementById("modernDialog"); // Diálogo modal nativo.
 const dialogNameInput = document.getElementById("dialogNameInput"); // Dato de prueba del usuario.
 const modalResult = document.getElementById("modalResult"); // Resultado persistente tras cerrar.
+let resultRendered = false; // Evita repetir feedback y foco por el evento close asincrónico.
 const openerButton = document.getElementById("btnShowModal"); // Control que abre el diálogo.
 
 document.getElementById("btnOpenWin").addEventListener("click", () => {
@@ -46,23 +47,37 @@ document.getElementById("btnCloseWin").addEventListener("click", () => {
 openerButton.addEventListener("click", () => {
     dialogNameInput.value = ""; // Comienza otro intento sin reutilizar nombre ni resultado.
     dialogNameInput.setCustomValidity("");
+    resultRendered = false;
     modernDialog.returnValue = ""; // Escape puede cerrar sin asignar un valor nuevo.
     modernDialog.showModal(); // El navegador gestiona foco inicial y contenido inerte.
 });
 dialogNameInput.addEventListener("input", () => dialogNameInput.setCustomValidity("")); // Permite corregir.
-modernDialog.querySelector("form").addEventListener("submit", event => {
-    if (!dialogNameInput.value.trim()) { // required acepta espacios; el dominio exige nombre no vacío.
-        event.preventDefault();
-        dialogNameInput.setCustomValidity("Escribe un nombre, no solo espacios.");
-        dialogNameInput.reportValidity();
-    }
-});
-document.getElementById("btnCancelDialog").addEventListener("click", () => modernDialog.close("cancelado"));
-modernDialog.addEventListener("cancel", () => { modernDialog.returnValue = "cancelado"; }); // Escape.
-modernDialog.addEventListener("close", () => {
-    const confirmed = modernDialog.returnValue === "confirmado"; // Distingue confirmación de cancelación.
+// Un único finalizador sincroniza estado, resultado y foco en todas las rutas de cierre.
+function renderDialogResult() {
+    if (modernDialog.open || resultRendered) return; // No altera diálogo reabierto ni roba foco dos veces.
+    resultRendered = true;
+    const confirmed = modernDialog.returnValue === "confirmado";
     modalResult.className = confirmed ? "output ok" : "output";
     modalResult.textContent = confirmed ? "Modal confirmado por: " + dialogNameInput.value.trim() : "Modal cerrado/cancelado sin bloquear el hilo.";
-    openerButton.focus(); // Restituye el foco incluso al cerrar por Escape.
+    openerButton.focus();
+}
+function finishDialog(value) {
+    modernDialog.close(value); // close actualiza open y returnValue de forma síncrona.
+    renderDialogResult(); // Informa inmediatamente sin depender de la entrega asíncrona de close.
+}
+modernDialog.querySelector("form").addEventListener("submit", event => {
+    event.preventDefault(); // El cierre con valor explícito evita diferencias de envío y conserva validación nativa.
+    if (!dialogNameInput.value.trim()) {
+        dialogNameInput.setCustomValidity("Escribe un nombre, no solo espacios.");
+        dialogNameInput.reportValidity();
+        return;
+    }
+    finishDialog("confirmado");
 });
+document.getElementById("btnCancelDialog").addEventListener("click", () => finishDialog("cancelado"));
+modernDialog.addEventListener("cancel", event => {
+    event.preventDefault(); // Escape solicitado: cerramos explícitamente con resultado de cancelación.
+    finishDialog("cancelado");
+});
+modernDialog.addEventListener("close", renderDialogResult); // Respaldo para cierre por otra API.
 document.getElementById("btnPrint").addEventListener("click", () => window.print()); // Solicita imprimir; no imprime automáticamente.
