@@ -24,5 +24,25 @@
 <fieldset class="academy-card-panel" data-question="11" data-kind="choice" data-answer="c" data-rationale="El depurador se detiene antes de ejecutar la línea marcada."><legend>11. ¿Dónde colocas el punto de interrupción para observar la cantidad ya asignada?</legend><label><input type="radio" required name="q11" value="a"> Antes de declararla</label><br><label><input type="radio" required name="q11" value="b"> Al cerrar la terminal</label><br><label><input type="radio" required name="q11" value="c"> En la siguiente instrucción que calcula el importe</label><p class="academy-feedback" data-question-feedback></p></fieldset>
 <div class="git-flex-row"><button type="submit" class="nav-btn">Calificar evaluación</button><button type="reset" class="nav-btn">Reiniciar respuestas</button></div>
 <div class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</div></form>
-<section class="course-surface"><h2>Evidencia práctica</h2><p>Crea un programa de consola que reciba texto JSON desde una cadena o argumento, conviértelo en un valor con JSON.parse y muestra el resultado. Separa la conversión y la presentación mediante módulos. Documenta la ejecución y prueba una cadena JSON inválida como reto de diagnóstico. No necesitas acceder al sistema de archivos: se estudiará en M10.</p><details><summary>Rúbrica y solución orientativa</summary><p>Comprueba ejecución con Node, manejo de errores de análisis, separación de responsabilidades y resultados reproducibles. La nota teórica no certifica estas evidencias.</p></details><a class="academy-pill-btn" href="../Intermedio/09.%20Asincronia/index.html">Continuar a Intermedio · M09</a></section>
+<section class="course-surface" aria-labelledby="evidencia-node"><h2 id="evidencia-node">Evidencia práctica · Independiente de la nota</h2><p>Crea un programa de consola que reciba texto JSON desde una cadena o argumento, conviértelo en un valor con JSON.parse y muestra el resultado. Separa la conversión y la presentación mediante módulos. Documenta la ejecución y prueba una cadena JSON inválida como reto de diagnóstico. No necesitas acceder al sistema de archivos: se estudiará en M10.</p><h3>Criterios y evidencia que debes entregar</h3>
+<ul><li>Desde Git Bash prepara una carpeta temporal (<code>practica=$(mktemp -d) &amp;&amp; cd "$practica"</code>) y crea dos módulos: uno analiza y el otro presenta. No necesitas npm, archivos de datos ni argumentos de proceso.</li><li>Predice y prueba <code>{"cantidad":3}</code>, <code>{"cantidad":"3"}</code> y una cadena JSON incompleta. Conserva el código y las tres salidas distintas; explica por qué el segundo caso sigue siendo texto y el tercero no es un resultado vacío.</li><li>Explica cómo se expone e importa la función y por qué analizar JSON no equivale a validar un pedido. La nota teórica no certifica estas evidencias.</li></ul>
+<details id="solucion-practica"><summary>Solución orientativa · Consultar después del intento</summary>
+<p>Guarda los dos archivos siguientes en la carpeta temporal. Ejecuta <code>node app.cjs</code>. Cambia únicamente la constante texto para repetir los otros casos.</p>
+<h4>conversion.cjs</h4><pre class="code-block"><code data-solution-file="conversion.cjs">// Propósito: convertir texto JSON sin depender de la terminal.
+function convertir(texto) { // Recibe una cadena de JSON, no un objeto ya analizado.
+    return JSON.parse(texto); // Un JSON inválido produce SyntaxError, no una lista vacía.
+}
+module.exports = { convertir }; // Exporta la función para que la presentación pueda reutilizarla.
+</code></pre>
+<h4>app.cjs</h4><pre class="code-block"><code data-solution-file="app.cjs">// Propósito: presentar el resultado del análisis de JSON en la consola.
+const { convertir } = require('./conversion.cjs'); // Importa la función del archivo vecino.
+const texto = '{"cantidad":3}'; // Cambia solo este valor al reproducir las pruebas.
+try { // Separa un resultado normal de un fallo de sintaxis.
+    const datos = convertir(texto); // Obtiene un valor JavaScript; puede ser número, objeto o arreglo.
+    console.log(JSON.stringify(datos)); // Serializa el valor para ver su tipo representado en terminal.
+} catch (error) { // Recibe una excepción de análisis en lugar de ocultarla.
+    console.error('JSON inválido: ' + error.name); // Comunica un diagnóstico sin inventar un resultado.
+}
+</code></pre>
+<p>La primera ejecución imprime <code>{"cantidad":3}</code>, la segunda <code>{"cantidad":"3"}</code>, y con <code>{</code> aparece <code>JSON inválido: SyntaxError</code>. Aquí se evalúa la distinción de representación y diagnóstico; la señal de salida del proceso se profundiza en M11. Usar ESM con extensiones .mjs es una alternativa válida. Consulta <a href="../Principiante/06.%20Modulos/index.html">M06</a> y <a href="../Principiante/08.%20JSON/index.html">M08</a> si necesitas repasar.</p></details><a class="academy-pill-btn" href="../Intermedio/09.%20Asincronia/index.html">Continuar a Intermedio · M09</a></section>
 </main></body></html>

@@ -134,6 +134,60 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
     }
 
 
+    // Contrasta el umbral y la independencia de las evidencias de los tres niveles, sin alterar progreso real.
+    const previousNode = browser().localStorage.getItem('node_assessments');
+    const previousJs = browser().localStorage.getItem('js_assessments');
+    browser().localStorage.removeItem('node_assessments');
+    const complete = {};
+    try {
+        for (const [level, total, minimum] of [['fundamentos',11,9], ['intermedio',9,8], ['avanzado',18,15]]) {
+            frame.style.width = '1366px';
+            const route = 'NODE/Evaluaciones/' + level + '.html';
+            await go(route, doc => !!doc.querySelector('[data-academy-quiz] progress') && !!doc.getElementById('solucion-practica'));
+            const doc = page();
+            const form = doc.querySelector('[data-academy-quiz]');
+            const questions = [...form.querySelectorAll('[data-question]')];
+            const tracker = form.querySelector('progress');
+            const submit = form.querySelector('button[type="submit"]');
+            const summary = form.querySelector('[data-academy-quiz-summary]');
+            const solution = doc.getElementById('solucion-practica');
+            const summaryButton = solution.querySelector('summary');
+            summaryButton.focus();
+            summaryButton.click();
+            check('Node evaluación ' + level + ': solución separada y foco', solution.open && doc.activeElement === summaryButton && !form.contains(solution) && tracker.max === total && tracker.value === 0 && questions.length === total && !solution.querySelector('[data-question],input'));
+            const before = browser().localStorage.getItem('node_assessments');
+            submit.click();
+            check('Node evaluación ' + level + ': incompleta no persiste', browser().localStorage.getItem('node_assessments') === before);
+            for (const width of [320,375,390,768,1024,1366,1920]) {
+                frame.style.width = width + 'px';
+                await waitFor('Node evaluación ' + level + ' viewport ' + width, () => browser().innerWidth === width);
+                check('Node evaluación ' + level + ': solución abierta sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+            }
+            frame.style.width = '1366px';
+            for (const count of [minimum - 1, minimum, total]) {
+                for (const [index, question] of questions.entries()) {
+                    const options = [...question.querySelectorAll('input[type="radio"]')];
+                    options.find(input => index < count ? input.value === question.dataset.answer : input.value !== question.dataset.answer).click();
+                }
+                submit.click();
+                const state = JSON.parse(browser().localStorage.getItem('node_assessments') || '{}');
+                const record = state[level];
+                const percent = Math.round(count / total * 100);
+                check('Node evaluación ' + level + ': ' + count + '/' + total + ' umbral y feedback', record?.score === count && record.total === total && record.percent === percent && record.passed === (count >= minimum) && summary.textContent.includes(count + '/' + total + ' (' + percent + '%)') && tracker.value === total && questions.every((q, i) => q.querySelector('[data-question-feedback]').textContent.startsWith(i < count ? 'Correcto.' : 'Revisar.')));
+                check('Node evaluación ' + level + ': no sobrescribe otros niveles ni JS', Object.entries(complete).every(([key, value]) => JSON.stringify(state[key]) === value) && browser().localStorage.getItem('js_assessments') === previousJs);
+                if (count === total) complete[level] = JSON.stringify(record);
+            }
+            await go(route, loaded => !!loaded.querySelector('[data-academy-quiz] progress'));
+            const reloaded = page().querySelector('[data-academy-quiz]');
+            reloaded.querySelector('button[type="reset"]').click();
+            await waitFor('Node evaluación ' + level + ': contador reiniciado', () => reloaded.querySelector('progress').value === 0);
+            check('Node evaluación ' + level + ': persistencia tras recarga y reinicio', !reloaded.querySelector('input:checked') && JSON.stringify(JSON.parse(browser().localStorage.getItem('node_assessments'))[level]) === complete[level]);
+        }
+    } finally {
+        if (previousNode === null) browser().localStorage.removeItem('node_assessments');
+        else browser().localStorage.setItem('node_assessments', previousNode);
+    }
+
     // Actividades independientes Node: se comprueban sus siete anchos y el resultado de sus simulaciones.
     for (const [name, route] of [
         ['E01', 'NODE/Ejercicios/Fundamentos/01-primer-programa/index.html'],

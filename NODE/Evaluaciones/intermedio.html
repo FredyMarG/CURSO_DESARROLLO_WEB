@@ -21,5 +21,26 @@
 <fieldset class="academy-card-panel" data-question="9" data-kind="choice" data-answer="c" data-rationale="Solo una respuesta de ausencia confirmada debe interpretarse como producto inexistente."><legend>9. El catálogo no responde. ¿Qué debe conservar el adaptador?</legend><label><input type="radio" required name="q9" value="a"> Una lista vacía</label><br><label><input type="radio" required name="q9" value="b"> Un producto inventado</label><br><label><input type="radio" required name="q9" value="c"> Un error de transporte</label><p class="academy-feedback" data-question-feedback></p></fieldset>
 <div class="git-flex-row"><button type="submit" class="nav-btn">Calificar evaluación</button><button type="reset" class="nav-btn">Reiniciar respuestas</button></div><div class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</div>
 </form>
-<section class="course-surface"><h2>Evidencia práctica</h2><p>Construye una API HTTP local con GET y POST para una colección de tareas. Guarda los datos con node:fs/promises, valida la entrada, responde con 400 ante JSON inválido y registra un evento al crear una tarea. Comprueba las respuestas desde la terminal.</p><details><summary>Rúbrica y comprobación</summary><ul><li>Entrega instrucciones reproducibles y código comentado.</li><li>Demuestra los casos correctos y los casos de error.</li><li>Explica cada decisión técnica y conserva resultados de ejecución.</li></ul></details><a class="academy-pill-btn" href="../Avanzado/15.%20Testing/index.html">Continuar a Avanzado · M15</a></section>
+<section class="course-surface" aria-labelledby="evidencia-node"><h2 id="evidencia-node">Evidencia práctica · Independiente de la nota</h2><p>Construye una API HTTP local con GET y POST para una colección de tareas. Guarda los datos con node:fs/promises, valida la entrada, responde con 400 ante JSON inválido y registra un evento al crear una tarea. Comprueba las respuestas desde la terminal.</p><h3>Criterios y evidencia que debes entregar</h3>
+<ul><li>Arranque reproducible en Git Bash, con escucha en 127.0.0.1, código comentado, y datos temporales ficticios.</li><li>GET devuelve 200 y un arreglo; POST válido devuelve 201 con ID, descripción y estado. Repite GET para comprobar el efecto real, no solo el estado HTTP.</li><li>POST de JSON sintácticamente inválido y descripción vacía devuelve 400 sin crear una tarea. Conserva el JSON antes y después y explica la diferencia entre error de análisis y validación.</li><li>Correlaciona un evento de creación con el mismo ID y comprueba que el archivo conserva la tarea después de reiniciar el proceso. Explica qué hace EventEmitter y qué hace el almacenamiento.</li></ul>
+<details id="solucion-practica"><summary>Solución orientativa · Consultar después del intento</summary>
+<p>Contrasta tu implementación con el núcleo nativo del <a href="../Proyectos/Tareas/documentacion/01-guia-construccion.md">Gestor de tareas</a>. Sus pasos 2–5 y el contrato HTTP cubren esta evaluación: <code>src/storage.js</code> lee y guarda JSON, <code>src/tareas.js</code> aplica el dominio, <code>src/bus.js</code> registra hechos y <code>src/server.js</code> traduce el transporte. El proyecto completo y las pruebas automatizadas se profundizan después, en Avanzado; no son prerrequisitos para tu solución.</p>
+<p>Desde la raíz de la academia, usa una carpeta de datos temporal. Las órdenes siguientes ejecutan la referencia sin sobrescribir datos del repositorio.</p>
+<pre class="code-block"><code>cd NODE/Proyectos/Tareas
+practica=$(mktemp -d)
+if command -v cygpath &gt;/dev/null 2&gt;&amp;1; then
+  export TAREAS_DATA_DIR="$(cygpath -m "$practica")"
+else
+  export TAREAS_DATA_DIR="$practica"
+fi
+PORT=0 npm run web</code></pre>
+<p>En otra terminal asigna BASE al puerto que imprimió Node (3000 es solo un ejemplo).</p>
+<pre class="code-block"><code>BASE="http://127.0.0.1:3000"
+curl -i "$BASE/api/tareas"
+curl -i -H "Content-Type: application/json" -d '{"descripcion":"Evaluación"}' "$BASE/api/tareas"
+curl -i -H "Content-Type: application/json" -d '{' "$BASE/api/tareas"
+curl -i -H "Content-Type: application/json" -d '{"descripcion":" "}' "$BASE/api/tareas"
+curl -i "$BASE/api/tareas"
+curl -i "$BASE/api/eventos"</code></pre>
+<p>Espera 200, 201, 400, 400, 200 y 200. La lista final contiene una sola tarea y el historial registra <code>tarea:creada</code> con su ID. Detén con Ctrl+C, vuelve a ejecutar <code>PORT=0 npm run web</code> en la misma terminal y ajusta BASE al nuevo puerto; GET conserva la tarea. Al terminar, detén el servidor y ejecuta <code>unset TAREAS_DATA_DIR</code>. La bitácora y la lista tienen responsabilidades distintas. Una solución más pequeña que cumpla el contrato es válida; no necesitas Express, TypeScript ni una base de datos.</p></details><a class="academy-pill-btn" href="../Avanzado/15.%20Testing/index.html">Continuar a Avanzado · M15</a></section>
 </main></body></html>

@@ -56,6 +56,9 @@ jobs:
           trap 'rm -f -- "$script"' EXIT
           node scripts/git-m03-bash.cjs > "$script"
           bash "$script"
+      # Contrasta las tres evaluaciones y ejecuta sus solucionarios nativos.
+      - name: Evaluaciones Node y solucionarios reproducibles
+        run: node --test scripts/node-native-evaluations.test.cjs
       # Ejecuta literalmente las soluciones publicadas de los primeros ejercicios Node.
       - name: Ejercicios iniciales Node y paridad de soluciones
         run: node --test scripts/node-native-activities.test.cjs

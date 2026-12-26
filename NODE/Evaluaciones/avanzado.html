@@ -37,5 +37,71 @@
 <details><summary>El recibo original suma 9000 y hoy el precio daría 10500. Al repetir la misma clave y cantidad, ¿qué importe se devuelve?</summary><ol type="a"><li>10500</li><li>9000</li><li>La diferencia de precio</li></ol><details><summary>Consultar solución</summary><p><strong>Respuesta: B.</strong> Una repetición recupera el compromiso original. El precio actual se aplica a nuevas ventas.</p></details></details>
 <details><summary>Salud devuelve 200 y disponible devuelve 503. ¿Qué harías antes de admitir pedidos?</summary><ol type="a"><li>Reiniciar en bucle</li><li>Permitir todas las compras</li><li>Revisar la lectura del repositorio y repetir la comprobación</li></ol><details><summary>Consultar solución</summary><p><strong>Respuesta: C.</strong> El proceso responde pero el almacén no supera la lectura de prueba.</p></details></details>
 </section>
-<section class="course-surface"><h2>Evidencia práctica</h2><p>Usa la API HTTP nativa desarrollada en Intermedio. Añade pruebas de éxito y error con node:test, protege una ruta mediante autenticación verificada (puedes modelar sesiones con tokens opacos e identidades ficticias), configura secretos fuera del repositorio y documenta arranque, comprobación de salud y recuperación. No publiques credenciales ni implementes un JWT de producción desde cero. Puedes demostrar una repetición de ID y la recuperación de un pedido mediante el repositorio JSON nativo, sin instalar bases de datos.</p><details><summary>Rúbrica y comprobación</summary><ul><li>Entrega instrucciones reproducibles y código comentado.</li><li>Demuestra los casos correctos y los casos de error.</li><li>Explica cada decisión técnica y conserva resultados de ejecución.</li></ul></details><a class="academy-pill-btn" href="../Laboratorios/index.html">Continuar a laboratorios</a></section>
+<section class="course-surface" aria-labelledby="evidencia-node"><h2 id="evidencia-node">Evidencia práctica · Independiente de la nota</h2><p>Usa la API HTTP nativa desarrollada en Intermedio. Añade pruebas de éxito y error con node:test, protege una ruta mediante autenticación verificada (puedes modelar sesiones con tokens opacos e identidades ficticias), configura secretos fuera del repositorio y documenta arranque, comprobación de salud y recuperación. No publiques credenciales ni implementes un JWT de producción desde cero. Puedes demostrar una repetición de ID y la recuperación de un pedido mediante el repositorio JSON nativo, sin instalar bases de datos.</p><h3>Criterios y evidencia que debes entregar</h3><ul><li>Reutiliza tu API de Intermedio sin duplicar las reglas de dominio. Ejecuta pruebas reales con <code>node:test</code> de éxito, error y recuperación.</li><li>Protege una ruta: sin credenciales, token desconocido o vencido → 401; identidad vigente sin permiso sobre el recurso → 403; titular vigente → 200. No aceptes una identidad declarada en JSON como una sesión verificada.</li><li>Demuestra salud 200, disponibilidad 503 al preparar el cierre y retorno al estado inicial al reiniciar de forma controlada. Explica por qué el estado de salud no garantiza disponibilidad ni una recuperación de datos.</li><li>Mantén credenciales fuera del código versionado o genera las ficticias durante la prueba; documenta comando de arranque, casos, salidas y decisiones. El resultado teórico no certifica la práctica.</li></ul>
+<details id="solucion-practica"><summary>Solución orientativa · Consultar después del intento</summary>
+<p>Para la parte HTTP/persistencia, contrasta el <a href="../Proyectos/Tareas/documentacion/01-guia-construccion.md">Gestor de tareas nativo</a> y sus pruebas (npm test desde NODE/Proyectos/Tareas, sin paquetes externos). Para salud/recuperación utiliza el <a href="../Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html">laboratorio 03</a>. Después reconstruye la decisión de identidad y permiso del <a href="../Avanzado/16.%20AutenticacionJWT/index.html">módulo 16</a> con tokens opacos ficticios, sin implementar JWT de producción.</p>
+<p>La referencia siguiente ejecuta una ruta HTTP protegida de forma aislada. Prepara una carpeta temporal en Git Bash (<code>practica=$(mktemp -d) &amp;&amp; cd "$practica"</code>); guarda ambos archivos y ejecuta <code>node --test sesion.test.cjs</code>. La prueba preaprovisiona las sesiones después de representar una identidad ya verificada: no implementa un sistema de inicio de sesión ni publica un secreto. Integra después <code>autorizar</code> antes de la llamada al dominio en la ruta elegida de tu propia API.</p>
+<h4>sesion.cjs</h4><pre class="code-block"><code data-solution-file="sesion.cjs">'use strict';
+// Propósito: verificar una sesión opaca emitida por el servidor y autorizar un recurso ficticio.
+// Dependencias: HTTP nativo y un Map de sesiones; no crea cuentas ni JWT.
+const http = require('node:http'); // Servidor sin framework.
+function autorizar(cabecera, sesiones, ahora, propietario) {
+    const coincidencia = /^Bearer ([a-f0-9]{64})$/.exec(cabecera || ''); // Contrato del token opaco de esta práctica.
+    const sesion = coincidencia &amp;&amp; sesiones.get(coincidencia[1]); // La identidad procede del almacén, no del cuerpo HTTP.
+    if (!sesion || sesion.expira &lt;= ahora()) return 401; // Ausente, desconocida o vencida: no hay identidad vigente.
+    if (sesion.usuario !== propietario) return 403; // Identidad válida pero ajena al recurso.
+    return 200; // Solo se admite al titular.
+}
+function crearServicio(sesiones, ahora = Date.now) { // Inyecta el reloj para probar expiración sin esperas.
+    return http.createServer((req, res) =&gt; { // Demostración de una única ruta GET protegida.
+        const conocida = req.url === '/privada'; // El recurso de práctica tiene una ruta exacta.
+        const estado = !conocida ? 404 : req.method !== 'GET' ? 405 : autorizar(req.headers.authorization, sesiones, ahora, 'ana'); // Localiza el recurso, comprueba método e identidad/permiso.
+        if (estado === 401) res.setHeader('WWW-Authenticate', 'Bearer'); // Solicita una credencial válida.
+        if (estado === 405) res.setHeader('Allow', 'GET'); // Indica el método admitido por el recurso.
+        res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' }); // Declara el contrato de respuesta.
+        const datos = estado === 200 ? { tarea: 'práctica de Ana' } : { error: 'Acceso o solicitud no admitidos' }; // Solo expone el recurso con autorización.
+        res.end(JSON.stringify(datos)); // Nunca incluye el token ni los datos privados en un error.
+    });
+}
+module.exports = { autorizar, crearServicio }; // Permite integrar la decisión en la API y comprobar HTTP real.
+</code></pre>
+<h4>sesion.test.cjs</h4><pre class="code-block"><code data-solution-file="sesion.test.cjs">'use strict';
+// Propósito: comprobar identidad, permiso, expiración y revocación en HTTP real local.
+const { test } = require('node:test'); // Registra la prueba nativa.
+const assert = require('node:assert/strict'); // Comprueba el estado y cuerpo exactos.
+const { randomBytes } = require('node:crypto'); // Genera credenciales ficticias, nunca versionadas.
+const { once } = require('node:events'); // Espera la escucha del puerto.
+const { crearServicio } = require('./sesion.cjs'); // Importa el servidor de demostración.
+test('identidad y permiso de una ruta protegida', async t =&gt; {
+    let instante = 100; // Reloj controlable, no una espera real.
+    const ana = randomBytes(32).toString('hex'); // Token de prueba de la titular, no se imprime.
+    const luis = randomBytes(32).toString('hex'); // Token independiente para otro usuario.
+    const sesiones = new Map([[ana, { usuario: 'ana', expira: 101 }], [luis, { usuario: 'luis', expira: 101 }]]); // Representa sesiones ya emitidas tras autenticar.
+    const servidor = crearServicio(sesiones, () =&gt; instante); // Conecta exclusivamente las sesiones ficticias.
+    servidor.listen(0, '127.0.0.1'); // Escucha solo en localhost y el sistema elige un puerto libre.
+    await once(servidor, 'listening'); // Evita enviar solicitudes antes de que el servidor esté listo.
+    t.after(() =&gt; new Promise((resolve, reject) =&gt; servidor.close(error =&gt; error ? reject(error) : resolve()))); // Libera el puerto incluso si falla una aserción.
+    const base = 'http://127.0.0.1:' + servidor.address().port; // Recupera el puerto asignado.
+    async function consultar(token) { // Prepara una petición con o sin Authorization.
+        const headers = token ? { Authorization: 'Bearer ' + token } : {}; // Envía credencial solo cuando el caso la incluye.
+        const r = await fetch(base + '/privada', { headers }); // Petición HTTP real, no una simulación de DOM.
+        return { estado: r.status, datos: await r.json(), reto: r.headers.get('www-authenticate') }; // Captura la evidencia sin imprimir secretos.
+    }
+    const ausente = await consultar(); // No se ha presentado una credencial.
+    assert.equal(ausente.estado, 401); // La falta de identidad no concede acceso.
+    assert.equal(ausente.reto, 'Bearer'); // Indica el esquema requerido.
+    assert.ok(!('tarea' in ausente.datos)); // No revela el recurso.
+    assert.equal((await consultar(randomBytes(32).toString('hex'))).estado, 401); // Token desconocido.
+    assert.equal((await consultar(luis)).estado, 403); // Identidad vigente, pero sin permiso.
+    const titular = await consultar(ana); // Titular autorizada.
+    assert.equal(titular.estado, 200); // Identidad y permiso verificados.
+    assert.deepEqual(titular.datos, { tarea: 'práctica de Ana' }); // Solo el titular recibe el recurso.
+    instante = 101; // Justo en el instante de vencimiento deja de ser válida.
+    assert.equal((await consultar(ana)).estado, 401); // Rechaza una sesión vencida.
+    instante = 100; // Prepara una prueba independiente de revocación.
+    sesiones.delete(ana); // El servidor retira la sesión, no necesita cambiar el token cliente.
+    assert.equal((await consultar(ana)).estado, 401); // Ya no existe una sesión válida.
+});
+</code></pre>
+<p>Espera una prueba integral aprobada: 401 sin token, 401 token desconocido, 403 usuario ajeno, 200 titular, 401 al vencer y 401 tras revocar. Para integrar el caso, ejecuta también las pruebas del Gestor y del laboratorio de disponibilidad; ninguna de esas referencias sustituye tu evidencia sobre la ruta protegida. Con sesiones reales, un inicio de sesión debe comprobar credenciales primero y usar transporte seguro; un JWT requiere verificación de firma y contexto. Los motores externos son ampliación, no requisito de esta evaluación.</p></details><a class="academy-pill-btn" href="../Laboratorios/index.html">Continuar a laboratorios</a></section>
 </main></body></html>
