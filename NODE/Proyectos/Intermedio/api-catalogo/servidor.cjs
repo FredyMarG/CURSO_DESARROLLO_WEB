@@ -1,4 +1,5 @@
 'use strict'; // Activa el modo estricto.
+// Propósito: exponer el catálogo local de solo lectura mediante HTTP nativo y respuestas JSON.
 const http = require('node:http'); // Importa el servidor HTTP nativo, sin frameworks.
 const productos = require('./productos.json'); // Carga el catálogo de solo lectura.
 function responder(res, estado, datos) { // Centraliza la forma de todas las respuestas.
@@ -13,17 +14,17 @@ function crearServidor() { // Permite iniciar la API o comprobarla desde otro ar
         } catch { // Responde en lugar de dejar una excepción sin atender.
             return responder(res, 400, { error: 'Solicitud inválida' }); // Indica entrada incorrecta.
         }
-        if (req.method !== 'GET') { // Este catálogo solo permite lectura.
-            res.setHeader('Allow', 'GET'); // Informa qué método se acepta.
-            return responder(res, 405, { error: 'Método no permitido' }); // Rechaza las escrituras.
+        const coleccion = ruta === '/productos'; // La colección existe incluso cuando no tiene elementos.
+        const coincidencia = /^\/productos\/([1-9]\d*)$/.exec(ruta); // Reconoce identificadores positivos sin convertirlos a Number.
+        const producto = coincidencia ? productos.find(p => String(p.id) === coincidencia[1]) : undefined; // Busca solo si el formato coincide.
+        if (!coleccion && !producto) { // Una ruta o un identificador inexistente no tiene un recurso al cual aplicar el método.
+            return responder(res, 404, { error: 'Recurso no encontrado' }); // Evita anunciar Allow para un recurso ausente.
         }
-        if (ruta === '/productos') return responder(res, 200, productos); // Devuelve toda la colección.
-        const coincidencia = /^\/productos\/([1-9]\d*)$/.exec(ruta); // Reconoce identificadores enteros positivos.
-        if (coincidencia) { // Busca solamente cuando la ruta tiene el formato esperado.
-            const producto = productos.find(p => String(p.id) === coincidencia[1]); // Compara identificadores sin coerción numérica.
-            if (producto) return responder(res, 200, producto); // Devuelve el producto existente.
+        if (req.method !== 'GET') { // Una vez localizado el recurso, su contrato admite solo lectura.
+            res.setHeader('Allow', 'GET'); // Informa el método disponible para ese recurso.
+            return responder(res, 405, { error: 'Método no permitido' }); // Rechaza cualquier otro método.
         }
-        return responder(res, 404, { error: 'Recurso no encontrado' }); // Maneja productos y rutas inexistentes.
+        return responder(res, 200, coleccion ? productos : producto); // Responde con arreglo o registro según la ruta.
     });
 }
 if (require.main === module) { // Inicia el servidor únicamente al ejecutar este archivo.

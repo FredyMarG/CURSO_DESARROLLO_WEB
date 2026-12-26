@@ -1,5 +1,6 @@
 'use strict'; // Evita asignaciones accidentales a variables no declaradas.
-// Recibe una colección JSON y devuelve un resumen sin modificar los registros originales.
+// Propósito: validar y resumir una colección JSON sin dependencias ni escritura en disco.
+// La entrada debe ser un arreglo de registros; el resultado es independiente de la consola.
 function resumir(productos) {
     if (!Array.isArray(productos)) throw new TypeError('Se esperaba un arreglo'); // Valida la estructura principal.
     let unidades = 0; // Acumula las existencias de todos los productos.

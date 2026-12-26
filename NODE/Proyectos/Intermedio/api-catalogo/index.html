@@ -43,19 +43,21 @@
     <pre><code>GET /productos → 200
 GET /productos/1 → 200
 GET /productos/99 → 404
-POST /productos → 405</code></pre>
+POST /productos → 405
+POST /no-existe → 404</code></pre>
     <h3>Ejecución real desde Git Bash</h3>
     <pre><code>cd NODE/Proyectos/Intermedio/api-catalogo
 npm start</code></pre>
     <p>En otra terminal Git Bash:</p><pre><code>curl -i http://127.0.0.1:3001/productos
 curl -i http://127.0.0.1:3001/productos/1
 curl -i http://127.0.0.1:3001/productos/99
-curl -i -X POST http://127.0.0.1:3001/productos</code></pre><p>Detén el servidor con Ctrl+C. Este sitio estático no ejecuta Node.js.</p>
+curl -i -X POST http://127.0.0.1:3001/productos
+curl -i -X POST http://127.0.0.1:3001/no-existe</code></pre><p>Detén el servidor con Ctrl+C. La API resuelve primero el recurso (404 si no existe), después el método (405 con Allow: GET si existe pero no admite ese método). Este sitio estático no ejecuta Node.js.</p>
   </section>
   <section class="academy-card-panel">
     <h2>Construcción guiada</h2>
     <p>Prerrequisito: <a href="../../../Intermedio/14.%20HttpApi/index.html">14. HTTP y APIs</a>. No requiere dependencias externas.</p>
-    <ol><li>Define los datos de catálogo en productos.json.</li><li>Crea una función que escribe el código HTTP, Content-Type y cuerpo JSON.</li><li>Implementa las rutas GET /productos y GET /productos/:id, y sus errores.</li><li>Arranca el servidor y comprueba las solicitudes con curl desde otra terminal Git Bash.</li></ol>
+    <ol><li>Define los datos de catálogo en productos.json.</li><li>Crea una función que escribe el código HTTP, Content-Type y cuerpo JSON.</li><li>Distingue colección y registro, busca primero el recurso y después comprueba GET.</li><li>Arranca el servidor y comprueba las solicitudes con curl desde otra terminal Git Bash.</li></ol>
     <div class="academy-project-actions"><a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía completa</a><a class="academy-btn" href="servidor.cjs">servidor.cjs</a><a class="academy-btn" href="productos.json">productos.json</a><a class="academy-btn" href="package.json">package.json</a><a class="academy-btn" href="rubrica.json">Rúbrica</a></div>
     <h3>Modalidad semiguiada</h3><p>Agrega un filtro por categoría mediante searchParams y conserva las respuestas de error.</p>
     <h3>Modalidad autónoma</h3><p>Diseña una API de consulta de libros con búsqueda y filtros; documenta sus rutas.</p>
@@ -69,25 +71,26 @@ curl -i -X POST http://127.0.0.1:3001/productos</code></pre><p>Detén el servido
 <script>
     (() => {
         // Propósito: representar el contrato de la API sin red; los datos son la referencia de productos.json.
-        const productos = [{ id: 1, nombre: 'Cuaderno', categoria: 'Papelería' }, { id: 2, nombre: 'Lámpara', categoria: 'Hogar' }];
+        const productos = [{ id: 1, nombre: 'Cuaderno', categoria: 'Papelería' }, { id: 2, nombre: 'Lámpara', categoria: 'Hogar' }]; // Instantánea local para practicar también sin conexión.
         const method = document.getElementById('apiCatalogMethod'); // Método seleccionado.
         const route = document.getElementById('apiCatalogRoute'); // Ruta de ejemplo.
         const status = document.getElementById('apiCatalogStatus'); // Aviso accesible del resultado.
         const output = document.getElementById('apiCatalogOutput'); // Respuesta textual segura.
-        document.getElementById('apiCatalogSend').addEventListener('click', () => {
+        document.getElementById('apiCatalogSend').addEventListener('click', () => { // Calcula una respuesta por cada solicitud simulada.
             let code = 404; // Estado por defecto para recursos ausentes.
             let data = { error: 'Recurso no encontrado' }; // Cuerpo de referencia del error.
             const headers = ['Content-Type: application/json; charset=utf-8']; // Cabecera común del servidor.
-            if (method.value !== 'GET') {
-                code = 405; // El servidor de referencia no admite escrituras.
-                data = { error: 'Método no permitido' };
-                headers.unshift('Allow: GET'); // Informa al cliente del método admitido.
-            } else if (route.value === '/productos') {
-                code = 200; // Devuelve la colección.
-                data = productos;
-            } else {
-                const producto = productos.find(item => '/productos/' + item.id === route.value); // Busca el identificador exacto.
-                if (producto) { code = 200; data = producto; } // Devuelve solo un registro existente.
+            const coleccion = route.value === '/productos'; // Distingue la colección de una ruta individual.
+            const producto = productos.find(item => '/productos/' + item.id === route.value); // Busca el identificador exacto.
+            if (coleccion || producto) { // Solo un recurso existente permite evaluar el método.
+                if (method.value !== 'GET') { // Reproduce la API de solo lectura.
+                    code = 405; // El recurso existe pero no admite escrituras.
+                    data = { error: 'Método no permitido' }; // Explica la causa distinta de un 404.
+                    headers.unshift('Allow: GET'); // Anuncia el método admitido.
+                } else { // GET es válido para ambos tipos de recurso.
+                    code = 200; // Señala una consulta satisfactoria.
+                    data = coleccion ? productos : producto; // Mantiene la diferencia entre arreglo y objeto.
+                }
             }
             status.textContent = 'Estado HTTP simulado: ' + code; // Comunica el resultado sin confundirlo con una petición real.
             output.textContent = 'HTTP ' + code + '\n' + headers.join('\n') + '\n\n' + JSON.stringify(data, null, 2); // Conserva código y datos como texto.

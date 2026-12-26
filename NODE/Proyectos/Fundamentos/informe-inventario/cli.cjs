@@ -1,4 +1,5 @@
 'use strict'; // Activa las comprobaciones del modo estricto.
+// Propósito: adaptar el cálculo a la consola; depende del módulo de negocio y del JSON local.
 const { resumir } = require('./informe.cjs'); // Importa la función de negocio del módulo local.
 try { // Captura tanto errores de JSON como errores de validación.
     const productos = require('./inventario.json'); // Carga los datos JSON relativos a este archivo.

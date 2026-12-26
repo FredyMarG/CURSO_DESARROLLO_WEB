@@ -56,6 +56,9 @@ jobs:
           trap 'rm -f -- "$script"' EXIT
           node scripts/git-m03-bash.cjs > "$script"
           bash "$script"
+      # Contrasta las rúbricas nativas de inventario y catálogo con CLI, datos, HTTP y simulador reales.
+      - name: Proyectos nativos Node (inventario y catálogo)
+        run: node --test scripts/node-native-projects.test.cjs
       # Prueba el servidor backend real y su integración con la plantilla, usando datos temporales.
       - run: node --test "NODE/Proyectos/Tareas/tests/tareas.test.js"
       - run: node --test "NODE/Ejercicios/Intermedio/02-resultados-asincronos/solucion.test.cjs"

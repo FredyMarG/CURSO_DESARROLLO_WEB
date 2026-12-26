@@ -133,6 +133,42 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
         else browser().localStorage.setItem('node_assessments', formerResult);
     }
 
+
+    // Proyectos iniciales: guía, rúbrica, simulador y reflujo en la plantilla común.
+    for (const [project, route] of [
+        ['Inventario', 'NODE/Proyectos/Fundamentos/informe-inventario/index.html'],
+        ['Catálogo', 'NODE/Proyectos/Intermedio/api-catalogo/index.html']
+    ]) {
+        frame.style.width = '1366px';
+        await go(route, doc => !!doc.querySelector('[data-academy-practice-nav]') && !!doc.querySelector('a[href="rubrica.json"]'));
+        const doc = page();
+        const firstHint = doc.querySelector('details > summary');
+        firstHint.focus();
+        firstHint.click();
+        check('Node proyecto ' + project + ': pista accesible y foco', firstHint.parentElement.open && doc.activeElement === firstHint);
+        check('Node proyecto ' + project + ': guía, rúbrica y hoja única', !!doc.querySelector('a[href="documentacion/01-guia-construccion.md"]') && !!doc.querySelector('a[href="rubrica.json"]') && doc.querySelectorAll('link[rel="stylesheet"]').length === 1);
+        if (project === 'Catálogo') {
+            const method = doc.getElementById('apiCatalogMethod');
+            const routeControl = doc.getElementById('apiCatalogRoute');
+            const send = doc.getElementById('apiCatalogSend');
+            const status = doc.getElementById('apiCatalogStatus');
+            const output = doc.getElementById('apiCatalogOutput');
+            check('Node catálogo: nombres accesibles y aviso vivo', method.labels.length === 1 && routeControl.labels.length === 1 && status.getAttribute('role') === 'status');
+            send.focus();
+            for (const [verb, target, code, allow] of [['GET','/productos',200,false],['GET','/productos/2',200,false],['GET','/productos/99',404,false],['POST','/productos',405,true],['POST','/no-existe',404,false]]) {
+                method.value = verb;
+                routeControl.value = target;
+                send.click();
+                check('Node catálogo: ' + verb + ' ' + target, status.textContent === 'Estado HTTP simulado: ' + code && output.textContent.includes('Allow: GET') === allow && doc.activeElement === send);
+            }
+        }
+        for (const width of [320,375,390,768,1024,1366,1920]) {
+            frame.style.width = width + 'px';
+            await waitFor('Node proyecto ' + project + ' viewport ' + width, () => browser().innerWidth === width);
+            check('Node proyecto ' + project + ': sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+        }
+    }
+
     // No emula APIs externas: valida presentación y controles de los cuatro simuladores.
     const paths = ["JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/index.html","JAVASCRIPT/Intermedio/16. Ajax/Ajax Htdocs/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios-Fetch-Htdocs/index.html"];
     for (const path of paths) {
