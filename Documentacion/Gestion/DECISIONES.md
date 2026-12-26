@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-INTERMEDIO-CONTENIDO-09 · 2026-12-26
+
+Contenido local, promesas y async/await antes de HTTP real. M35 distingue gramática y contrato de datos; Lab 06 se conserva tras M37. Se corrige la superposición de operaciones por identidad y temporizador cancelable; no se adjudica cancelación genérica a Promise. Se mantienen los auxiliares históricos sin borrar material, y quedan explícitamente fuera de las pruebas de presentación. Se conserva el estándar V1.0 y los cierres y confirmaciones existentes; validación individual y SHA de base en AUDITORIAS/TAREAS.
+
 ## JS-INTERMEDIO-CONTENIDO-08 · 2026-12-26
 
 Navigator y BarProp se enseñan como datos reportados y señales con límites, no hardware físico, autenticación, red garantizada o barras observadas. Resize/move es solicitud, no resultado; el ancho simulado no acredita dispositivo. Temporizadores distinguen conteo de callbacks de tiempo medido y limpian tareas al reiniciar o salir. Callbacks se invocan realmente y manejan error y cancelación; se preservan ejemplos de consultas ficticias y orden con Promesas como adelantos opcionales. Se mantienen rutas, progreso, plantilla única y alcance V1.0. Evidencia en [matriz JS](MATRIZ_PEDAGOGICA_JS.md) y [auditorías](AUDITORIAS.md).

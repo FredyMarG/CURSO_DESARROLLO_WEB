@@ -765,3 +765,95 @@ test('22B: reloj monotónico y cancelación de reinicio inválido, solución lit
     h.get('ex22b-sec').value='1';h.click('ex22b-start');h.time(4100);h.fire([...h.pending.keys()][0]);assert.equal(h.get('ex22b-out').textContent,'Completado (0s).');assert.equal(h.pending.size,0);
 });
 
+
+
+const asyncGuide = name => read('JAVASCRIPT/Documentacion/apuntes/Intermedio/'+name+'.md');
+const lessonInline = route => [...read('JAVASCRIPT/Intermedio/'+route+'/index.html').matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].at(-1)[1];
+const settle = () => new Promise(setImmediate);
+test('M33–M35: guías y lector offline con 70 textos, objetivos, ayudas y soluciones', () => {
+    const packaged = vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for (const name of ['PROMESAS','ASYNC Y AWAIT','DATOS ESTRUCTURADOS (JSON)']) {
+        const source=asyncGuide(name);
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),source);
+        for(const token of ['Prerrequisitos','Objetivos verificables','Laboratorio reproducible','Ayudas progresivas','Soluciones razonadas','Evaluación','Referencias:']) assert.ok(source.includes(token),name+' '+token);
+        assert.ok(render(source).html.length>1000);
+    }
+});
+test('M33: ejecución deliberada, última promesa vigente y rechazo manejado',async ()=>{
+    const h=lessonHarness();h.get('prRes').value='ok';h.get('prMs').value='400';
+    vm.runInNewContext(lessonInline('11. Promesas'),h.context);
+    assert.equal(h.pending.size,0);
+    h.click('prRun');assert.match(h.get('simStage').textContent,/PENDING/);
+    h.get('prRes').value='err';h.get('prRes').events.input();
+    assert.equal(h.pending.size,0);
+    h.click('prRun');h.click('prRun');assert.equal(h.pending.size,1);
+    h.fire([...h.pending.keys()][0]);await settle();
+    assert.match(h.get('simStage').textContent,/REJECTED.*finally/);
+    h.get('prRes').value='ok';h.get('prRes').events.input();h.click('prRun');
+    h.fire([...h.pending.keys()][0]);await settle();
+    assert.match(h.get('simStage').textContent,/FULFILLED.*finally/);
+    h.click('prRun');h.context.document.hidden=true;h.events.visibilitychange();await settle();
+    assert.equal(h.pending.size,0);assert.match(h.get('simStage').textContent,/Pulsa/);
+});
+test('M34: await no sobrescribe la ejecución nueva y finally limpia los dos caminos',async ()=>{
+    const h=lessonHarness();h.get('aaRes').value='ok';
+    vm.runInNewContext(lessonInline('12. Async y Await'),h.context);
+    assert.equal(h.pending.size,0);
+    h.click('aaRun');assert.equal(h.get('simStage').attrs['aria-busy'],'true');
+    h.get('aaRes').value='err';h.get('aaRes').events.input();
+    assert.equal(h.get('simStage').attrs['aria-busy'],'false');
+    h.click('aaRun');h.click('aaRun');assert.equal(h.pending.size,1);
+    h.fire([...h.pending.keys()][0]);await settle();
+    assert.match(h.get('simStage').textContent,/Capturado en catch.*finally/);
+    assert.equal(h.get('simStage').attrs['aria-busy'],'false');
+    h.get('aaRes').value='ok';h.get('aaRes').events.input();h.click('aaRun');
+    h.fire([...h.pending.keys()][0]);await settle();
+    assert.match(h.get('simStage').textContent,/Resuelto.*finally/);
+    assert.equal(h.get('simStage').attrs['aria-busy'],'false');
+});
+test('M35: entrada editable, null válido, contrato, texto literal y recuperación de SyntaxError',()=>{
+    const h=lessonHarness(),op=h.get('jsOp'),input=h.get('jsonText'),status=h.get('jsonStatus'),out=h.get('jsonOutput');
+    op.value='stringify';h.get('jsSp').value='2';
+    vm.runInNewContext(lessonInline('13. Datos Estructurados (JSON)'),h.context);
+    assert.equal(input.disabled,true);assert.equal(JSON.parse(out.textContent).id,1);
+    op.value='parse';op.events.input();assert.equal(input.disabled,false);
+    for(const [sample,expected] of [['null','tipo: null'],['[]','tipo: array'],['{}','no cumple contrato'],['{"id":1,"curso":"JS","activo":true,"temas":[]}','contrato curso válido'],['"<b>literal</b>"','tipo: string']]){
+        input.value=sample;input.events.input();assert.ok(status.textContent.includes(expected));assert.deepEqual(JSON.parse(out.textContent),JSON.parse(sample));
+    }
+    input.value='{"id":';input.events.input();assert.match(status.textContent,/JSON inválido/);assert.equal(out.textContent,'');assert.equal(input.attrs['aria-invalid'],'true');
+    input.value='42';input.events.input();assert.match(status.textContent,/tipo: number/);assert.equal(input.attrs['aria-invalid'],undefined);
+});
+test('M33–M35: ejecuta las soluciones publicadas, incluidos rechazo parcial, compra fallida y sintaxis',async ()=>{
+    const from=(name,token)=>fences(asyncGuide(name)).find(s=>s.includes(token));
+    const out=[],context={console:{log:(...v)=>out.push(v),error:e=>{throw e;}},setTimeout:fn=>setImmediate(fn)};
+    vm.runInNewContext(from('PROMESAS','function descargar(nombre'),context);
+    await settle();await settle();
+    const normalized=JSON.parse(JSON.stringify(out));
+    for(const expected of [['Acceso permitido'],['Acceso denegado'],['Edad inválida'],[['A','B']],[['fulfilled','rejected']]]) assert.ok(normalized.some(v=>JSON.stringify(v)===JSON.stringify(expected)));
+    out.length=0;await vm.runInNewContext(from('ASYNC Y AWAIT','async function comprar(falla'),context);
+    assert.deepEqual(JSON.parse(JSON.stringify(out)),[['Listo'],['Ana'],[3],['Cargando',true],[{total:25,estado:'confirmado'}],['Cargando',false],['Cargando',true],['Pago simulado rechazado'],['Cargando',false]]);
+    const result=execute(from('DATOS ESTRUCTURADOS (JSON)','function leerCurso(texto)'));
+    assert.deepEqual(result.output,[[2,3],['contrato'],['contrato'],['contrato'],['curso'],['sintaxis']]);
+});
+test('M33–M34: Notas de Cofla conserva paridad de solución y permite recuperar un rechazo',async ()=>{
+    const h=lessonHarness(),base='JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/';
+    h.context.document.querySelector=s=>h.get(s);
+    assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
+    h.run(base+'main.js');const selector=h.get('coflaEscenario'),button=h.get('#aceptar'),out=h.get('.materias');
+    selector.value='error';await button.events.click();
+    assert.match(out.textContent,/La materia no existe/);assert.equal(button.disabled,false);assert.equal(selector.disabled,false);
+    selector.value='ok';const promise=button.events.click();
+    for(let i=0;i<5;i++){assert.equal(h.pending.size,1);h.fire([...h.pending.keys()][0]);await settle();}
+    await promise;assert.match(out.textContent,/Promedio General 7.80/);assert.equal(button.disabled,false);
+});
+test('M35–M37: solución literal del laboratorio distingue HTTP, JSON, contrato y vacío',async ()=>{
+    const code=blocks(read('JAVASCRIPT/Laboratorios/Intermedio/06-promesas-json-fetch/index.html'))[1];
+    let response;const nodes={};
+    const document={querySelector(id){return nodes[id]??=( {disabled:false,attrs:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){this.run=fn;}} );}};
+    vm.runInNewContext(code,{document,fetch:async()=>response,SyntaxError});
+    const button=nodes['#cargar'],out=nodes['#salida'];
+    for(const [r,expected] of [[{ok:false,status:404},'HTTP 404'],[{ok:true,json:async()=>{throw new SyntaxError('x');}},'JSON inválido'],[{ok:true,json:async()=>[{}]},'Contrato inválido'],[{ok:true,json:async()=>[]},'Sin cursos'],[{ok:true,json:async()=>[{nombre:'HTML'},{nombre:'CSS'}]},'HTML\nCSS']]){
+        response=r;await button.run();assert.ok(out.textContent.includes(expected));assert.equal(button.disabled,false);assert.equal(out.attrs['aria-busy'],'false');
+    }
+});

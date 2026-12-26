@@ -23,7 +23,7 @@
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Sintaxis async / await</h2></div>
             <div class="glass-card"><pre class="code-block"><code>async function cargarUsuario() {
   try {
-    const res = await fetch("/api/user");
+    const res = await fetch("/api/user"); // Adelanto: requiere servidor propio, tras M36–37.
     return await res.json();
   } catch (e) { console.error(e); }
 }</code></pre></div>
@@ -65,7 +65,7 @@ async function ejemplo(){
 <p>Supongamos</p>
 <pre class="code-block"><code>async function obtenerDatos(){
 
-    const datos = await fetch(url);
+    const datos = await fetch(url); // Conceptual: requiere URL y respuesta del servidor.
 
     console.log(datos);
 
@@ -106,6 +106,7 @@ Continuar ejecutando</code></pre>
                 <h2 class="slide-title">Consumir una API</h2>
             </div>
             <div class="glass-card"><pre class="code-block"><code>const respuesta = await fetch(url);
+if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
 const datos = await respuesta.json();</code></pre></div>
         </section>
         <section class="slide" data-slide="6" data-doc-slide="true" data-title="Leer un archivo (Node.js)">
@@ -127,14 +128,14 @@ const datos = await respuesta.json();</code></pre></div>
             <div class="callout callout-warn"><strong>⚠️ Regla:</strong> <code>await</code> solo puede usarse dentro de una función marcada como <code>async</code> (o en módulos ES).</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Async / Await">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · ASYNC / AWAIT + TRY/CATCH</span><h2 class="slide-title">🎛️ Simulador de Flujo <code>async / await</code></h2><p class="slide-lead">Comprueba cómo <code>await</code> pausa la función asíncrona y cómo <code>try/catch</code> captura rechazos.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · ASYNC / AWAIT + TRY/CATCH</span><h2 class="slide-title">🎛️ Simulador de Flujo <code>async / await</code></h2><p class="slide-lead">Simulación local sin red: await suspende la función asíncrona, catch recibe el rechazo y finally limpia el estado.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Escenario de la Promesa</label><select id="aaRes"><option value="ok">Éxito (resolve)</option><option value="err">Error (reject → catch)</option></select></div>
+      <div class="sim-control"><label for="aaRes">Escenario de la Promesa</label><select id="aaRes"><option value="ok">Éxito (resolve)</option><option value="err">Error (reject → catch)</option></select></div>
       <div class="sim-control"><button type="button" id="aaRun" class="preset-btn active academy-control-full">▶ Ejecutar async()</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -173,27 +174,60 @@ const datos = await respuesta.json();</code></pre></div>
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../11.%20Promesas/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=ASYNC%20Y%20AWAIT.md">Apuntes</a> <a class="nav-btn" href="../13.%20Datos%20Estructurados%20(JSON)/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const res = document.getElementById('aaRes'), btn = document.getElementById('aaRun');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      async function run() {
-        const ok = res.value === 'ok';
-        cd.textContent = `async function cargar() {
-  try {
-    const data = await obtener(${ok});
-    return data;
-  } catch (err) {
-    console.error(err.message);
-  }
-}`;
-        st.innerHTML = '<div style="color:#38bdf8;">1. Entrando a try { ... }</div><div style="color:#fbbf24;">2. Pausado en await...</div>';
-        try {
-          const msg = await new Promise((r, j) => setTimeout(() => ok ? r('Usuario #42 cargado') : j(new Error('HTTP 500')), 350));
-          st.innerHTML += '<div style="color:#00ff88;font-weight:700;">3. Resuelto: ' + msg + '</div>';
-        } catch (e) {
-          st.innerHTML += '<div style="color:#ff3358;font-weight:700;">3. Capturado en catch: ' + e.message + '</div>';
+(function () {
+    "use strict";
+    const get = id => document.getElementById(id); // Controles de esta presentación.
+    const stage = get("simStage"), code = get("simCode");
+    let revision = 0, pending = null; // Identidad y temporizador de la prueba vigente.
+    function discard() {
+        ++revision; // Los manejadores de una prueba anterior ya no pueden pintar.
+        if (pending) {
+            clearTimeout(pending.id);
+            pending.reject(new Error("Simulación sustituida"));
+            pending = null;
         }
-      }
-      btn.addEventListener('click', run); res.addEventListener('input', run); run();
-        })();
-    </script></body></html>
+    }
+    // La operación local es cancelable mediante su temporizador, no por Promise.
+    function obtener(ok, delay) {
+        return new Promise((resolve, reject) => {
+            const id = setTimeout(() => {
+                pending = null;
+                if (ok) resolve("Datos recibidos");
+                else reject(new Error("Fallo simulado"));
+            }, delay);
+            pending = {id, reject};
+        });
+    }
+    const res = get("aaRes"), button = get("aaRun");
+    function configure() {
+        discard();
+        stage.setAttribute("aria-busy", "false");
+        stage.textContent = "Pulsa Ejecutar async() para iniciar la simulación.";
+        code.textContent = "";
+    }
+    async function run() {
+        discard();
+        const current = revision, ok = res.value === "ok";
+        code.textContent = 'async function cargar() {\n  try {\n    const data = await obtener(' + ok +
+            ', 350);\n    console.log(data);\n  } catch (err) {\n    console.error(err.message);\n  } finally {\n    console.log("Fin");\n  }\n}';
+        stage.textContent = "1. Cargando · 2. Función suspendida en await";
+        stage.setAttribute("aria-busy", "true");
+        try {
+            const data = await obtener(ok, 350); // Suspende esta función, no todo el navegador.
+            if (current === revision) stage.textContent += " · 3. Resuelto: " + data;
+        } catch (error) {
+            if (current === revision) stage.textContent += " · 3. Capturado en catch: " + error.message;
+        } finally {
+            if (current === revision) {
+                stage.textContent += " · 4. finally: carga terminada.";
+                stage.setAttribute("aria-busy", "false");
+            }
+        }
+    }
+    button.addEventListener("click", run);
+    res.addEventListener("input", configure);
+    window.addEventListener("pagehide", discard);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) configure(); });
+    configure();
+})();
+</script></body></html>

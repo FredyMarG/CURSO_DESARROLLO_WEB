@@ -1,5 +1,11 @@
 # GUÍA — Promesas en JavaScript
 
+**Nivel:** Intermedio. **Prerrequisitos:** M31 Temporizadores, M32 Callbacks y M22 Try/catch y errores.
+
+## Objetivos verificables
+
+Distinguir los tres estados, predecir el orden de las reacciones, encadenar retornos, recuperar rechazos y comparar agregadores sin confundir concurrencia con cancelación.
+
 ---
 
 # 🌐 ¿QUÉ ES UNA PROMESA?
@@ -195,7 +201,7 @@ promesaFallida.catch((error) => {
 
 # 🔄 EL MÉTODO `.finally()`
 
-El método `.finally()` se ejecuta siempre que la promesa termina, sin importar si fue resuelta o rechazada.
+La reacción de `.finally()` se ejecuta cuando la promesa se liquida (fulfilled o rejected); una promesa que permanece pending no la dispara. Si la función de limpieza lanza o devuelve una promesa rechazada, cambia el resultado de la cadena.
 
 No recibe argumentos de valor. Es muy útil para limpiar variables, cerrar conexiones o desactivar spinners de carga.
 
@@ -278,11 +284,11 @@ obtenerPersona(1)
 
 # 🧰 MÉTODOS ESTÁTICOS ÚTILES
 
-La clase `Promise` tiene métodos estáticos globales para manejar múltiples promesas en paralelo.
+El constructor global `Promise` ofrece métodos para agregar resultados de operaciones. Estas se inician al invocar las funciones que las crean; el agregador no las inicia ni garantiza paralelismo físico.
 
 ## 1. Promise.all()
 
-Recibe un array de promesas. Se resuelve cuando **todas** las promesas del array se han resuelto con éxito. Si una sola falla, toda la operación falla inmediatamente (todo o nada).
+Recibe un array de promesas. Se resuelve cuando **todas** las promesas del array se han resuelto con éxito. Si una entrada rechaza, la promesa agregada rechaza sin esperar a las demás; estas pueden seguir ejecutándose. Los valores conservan el orden de entrada.
 
 ```javascript
 Promise.all([promesa1, promesa2, promesa3])
@@ -298,7 +304,7 @@ Promise.all([promesa1, promesa2, promesa3])
 
 ## 2. Promise.allSettled()
 
-Recibe un array de promesas. Espera a que todas finalicen (sean resueltas o rechazadas). Devuelve un array de objetos con el estado y resultado de cada una de ellas. Nunca se rechaza globalmente.
+Recibe un array de promesas. Espera a que todas finalicen (sean resueltas o rechazadas). Devuelve un array de objetos con el estado y resultado de cada una de ellas. Para un iterable válido de promesas ordinarias, devuelve todos los estados; un iterable inválido puede causar rechazo.
 
 ```javascript
 Promise.allSettled([promesa1, promesa2])
@@ -380,7 +386,7 @@ console.log("2. Síncrono");
 
 ## 1. Olvidar retornar la promesa en una cadena
 
-Si no usas `return` dentro de un `.then()`, la siguiente función en la cadena se ejecutará inmediatamente recibiendo `undefined` como parámetro.
+Si el callback termina sin retornar, la nueva promesa se cumple con `undefined`. La siguiente reacción se agenda como microtarea y no espera una operación no retornada.
 
 ```javascript
 // INCORRECTO
@@ -446,21 +452,7 @@ obtenerPersona(1)
 
 Crear una función `verificarEdad(edad)` que devuelva una promesa. Si la edad es mayor o igual a 18, debe resolverse con `"Acceso permitido"`. Si es menor, debe rechazarse con `"Acceso denegado"`.
 
-```javascript
-const verificarEdad = (edad) => {
-    return new Promise((resolve, reject) => {
-        if (edad >= 18) {
-            resolve("Acceso permitido");
-        } else {
-            reject("Acceso denegado");
-        }
-    });
-};
-
-verificarEdad(20)
-    .then(msg => console.log(msg))
-    .catch(err => console.error(err));
-```
+Consulta la solución razonada después de intentar los casos 18, 17 y edad inválida.
 
 ---
 
@@ -472,7 +464,7 @@ Crear una simulación de descarga de archivo que demore 3 segundos. Debe usar `s
 
 ## Ejercicio 3
 
-Dadas dos promesas, una que tarda 1 segundo y otra que tarda 2 segundos. Utilizar `Promise.all` para ejecutar ambas y mostrar los resultados consolidados de ambas descargas.
+Dadas dos promesas, una que tarda 1 segundo y otra que tarda 2 segundos. Iniciar ambas operaciones y utilizar `Promise.all` para agregar sus resultados y mostrar los resultados consolidados de ambas descargas.
 
 ---
 
@@ -494,11 +486,11 @@ Dadas dos promesas, una que tarda 1 segundo y otra que tarda 2 segundos. Utiliza
 | `Promise.withResolvers()` | Devuelve `{ promise, resolve, reject }` (ES2024). | Resolver promesas desde eventos externos. |
 | `Promise.resolve(val)` / `reject(err)` | Crea una promesa ya resuelta o rechazada. | Tests, valores por defecto o caché inmediata. |
 | `.then(fn)` / `.catch(fn)` / `.finally(fn)` | Maneja éxito, error y limpieza final. | Consumo y encadenamiento de promesas. |
-| `Promise.all([...])` | Espera a todas; falla rápido si **una** rechaza. | Cargar datos dependientes entre sí en paralelo. |
+| `Promise.all([...])` | Espera a todas; falla rápido si **una** rechaza. | Agregar resultados de operaciones independientes. |
 | `Promise.allSettled([...])` | Espera a todas; devuelve estado de cada una. | Múltiples peticiones independientes sin abortar todo. |
 | `Promise.race([...])` | Gana la primera en terminar (éxito o error). | Competencia de velocidad o timeouts manuales. |
 | `Promise.any([...])` | Gana la primera en **resolverse** con éxito (ES2021). | Consultar múltiples servidores espejo (fallback). |
-| Microtask Queue | Cola prioritaria de `.then/.catch` en el Event Loop. | Se ejecuta antes que cualquier `setTimeout(..., 0)`. |
+| Microtask Queue | Cola prioritaria de `.then/.catch` en el Event Loop. | En el mismo turno, las microtareas pendientes se procesan antes de la siguiente tarea de temporizador. |
 
 ## Referencias oficiales
 
@@ -514,3 +506,63 @@ Devuelve 2 desde un then y observa el siguiente then.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Recibe 2. Al quitar el retorno de un bloque recibe undefined.
+
+
+## Laboratorio reproducible sin dependencias externas
+
+En el simulador cambia el resultado y el retardo. Elige Lanzar Promesa y observa pending, fulfilled o rejected y finally. Pulsa dos veces; solo el resultado vigente se anuncia. Modifica los controles durante la espera y verifica cancelación del temporizador de esta simulación, no de una promesa arbitraria. Guarda el código siguiente como promesas.js y ejecútalo en Node o en consola; no requiere red. Los plazos de temporizador son mínimos solicitados, no garantías.
+
+**Ayudas progresivas.** 1. Valida edad antes de cumplir. 2. Retorna la promesa cuyo ejecutor programa el temporizador. 3. Inicia ambas descargas antes de agregarlas. 4. Contrasta también un rechazo parcial y explica por qué no cancela las restantes.
+
+### Soluciones razonadas
+
+```javascript
+function verificarEdad(edad) {
+    // El ejecutor se invoca al crear la promesa.
+    return new Promise((resolve, reject) => {
+        if (!Number.isInteger(edad) || edad < 0) return reject(new Error("Edad inválida"));
+        if (edad < 18) return reject(new Error("Acceso denegado"));
+        resolve("Acceso permitido");
+    });
+}
+function descargar(nombre, ms, falla = false) {
+    // Cada llamada inicia su propio temporizador.
+    return new Promise((resolve, reject) => setTimeout(() => {
+        if (falla) reject(new Error(nombre + ": fallo"));
+        else resolve(nombre);
+    }, ms));
+}
+verificarEdad(18).then(console.log);
+verificarEdad(17).catch(e => console.log(e.message));
+verificarEdad(NaN).catch(e => console.log(e.message));
+descargar("Archivo descargado correctamente", 3000).then(console.log);
+Promise.all([descargar("A", 1000), descargar("B", 2000)]).then(console.log);
+Promise.allSettled([descargar("C", 1), descargar("D", 1, true)])
+    .then(resultados => console.log(resultados.map(r => r.status)));
+```
+
+**Resultado y explicación.** Acceso permitido, acceso denegado, edad inválida, array ['A','B'], estados ['fulfilled','rejected'] y mensaje de archivo. No dependas del orden entre cadenas independientes. resolve(otraPromesa) puede adoptar un estado pendiente; resuelta no siempre significa cumplida. Cada then crea otra promesa. Promise.withResolvers es una ampliación; comprueba su disponibilidad antes de utilizarla.
+
+**Evaluación.** Predice los resultados, explica por qué un rechazo no detiene otras operaciones y demuestra que una reacción no bloquea la siguiente línea síncrona.
+
+**Referencias:** [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), [finally](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally).
+
+### Variante mínima original (sin validación de tipos)
+
+Este ejemplo se conserva para comparar con la solución anterior. Solo presupone una edad numérica entera no negativa; no lo uses para datos sin validar. Ante uno inválido, usa verificarEdad de la solución razonada.
+
+```javascript
+const verificarEdad = (edad) => {
+    return new Promise((resolve, reject) => {
+        if (edad >= 18) {
+            resolve("Acceso permitido");
+        } else {
+            reject("Acceso denegado");
+        }
+    });
+};
+
+verificarEdad(20)
+    .then(msg => console.log(msg))
+    .catch(err => console.error(err));
+```

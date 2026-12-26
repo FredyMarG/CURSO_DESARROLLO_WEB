@@ -1,5 +1,11 @@
 # GUÍA — Async y Await en JavaScript
 
+**Nivel:** Intermedio. **Prerrequisitos:** M33 Promesas y M22 Try/catch; HTTP real viene después (M36–37).
+
+## Objetivos verificables
+
+Identificar qué función se suspende, distinguir dependencias secuenciales de operaciones independientes y practicar carga, éxito, fallo y limpieza sin servidor.
+
 > **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
 > **Objetivo:** Comprender completamente cómo funcionan `async` y `await`, cuándo utilizarlos, cómo evitar errores comunes y cómo escribir código asíncrono profesional.
 
@@ -340,11 +346,7 @@ const b = await tarea2();
 const c = await tarea3();
 ```
 
-Error.
-
-Aquí esperas una por una.
-
-Lo correcto:
+Si son independientes, aquí esperas una por una innecesariamente. Si tienen dependencias, el orden sí es correcto. Para operaciones independientes:
 
 ```javascript
 const [a,b,c]=await Promise.all([
@@ -376,7 +378,7 @@ Todas terminan
 Continúa
 ```
 
-Es mucho más rápido.
+Puede reducir la espera total si el entorno permite solaparlas; no garantiza un tiempo exacto ni paralelismo físico.
 
 ---
 
@@ -414,7 +416,7 @@ Todos comienzan casi simultáneamente.
 
 # Manejo de errores
 
-Siempre usa
+Usa un límite de manejo de errores cuando puedas recuperar, traducir o informar el fallo; si no, deja que el rechazo se propague.
 
 ```javascript
 try{
@@ -432,6 +434,7 @@ async function cargar(){
     try{
 
         const respuesta = await fetch(url);
+        if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
 
         const datos = await respuesta.json();
 
@@ -495,6 +498,7 @@ async function obtenerUsuarios(){
             "https://jsonplaceholder.typicode.com/users"
         );
 
+        if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
         const usuarios = await respuesta.json();
 
         console.log(usuarios);
@@ -678,7 +682,7 @@ La segunda versión suele ser más legible.
 
 # Errores comunes
 
-### ❌ Usar await fuera de async
+### ❌ Usar await fuera de async en un script clásico
 
 ```javascript
 const datos = await fetch(url);
@@ -735,7 +739,7 @@ const datos = await respuesta.json();
 
 ---
 
-## Leer un archivo (Node.js)
+## Leer un archivo (Node.js; ampliación posterior)
 
 ```javascript
 const contenido = await fs.readFile("datos.txt","utf8");
@@ -743,7 +747,7 @@ const contenido = await fs.readFile("datos.txt","utf8");
 
 ---
 
-## Guardar en una base de datos
+## Guardar en una base de datos (conceptual; requiere un cliente posterior)
 
 ```javascript
 await usuario.save();
@@ -769,13 +773,13 @@ Crea una función `esperar()` que devuelva una promesa y espera 2 segundos antes
 
 ## Nivel 2
 
-Consume una API pública con `fetch` y muestra el nombre del primer usuario.
+Consume una API simulada local y muestra el nombre del primer usuario. Como ampliación tras M36–37, usa fetch y comprueba HTTP y datos.
 
 ---
 
 ## Nivel 3
 
-Realiza tres peticiones independientes y ejecútalas con `Promise.all()`.
+Inicia tres consultas simuladas independientes y agrega sus resultados con `Promise.all()`. HTTP real es ampliación después de M37.
 
 ---
 
@@ -798,7 +802,7 @@ Controla los errores con `try/catch`.
 * `async` convierte una función en una función que devuelve una `Promise`.
 * `await` pausa únicamente la ejecución de esa función hasta que la promesa se resuelva o rechace.
 * `try/catch` es la forma recomendada de manejar errores con `async/await`.
-* `Promise.all()` permite ejecutar varias tareas independientes en paralelo y esperar a que todas finalicen.
+* `Promise.all()` agrega resultados de operaciones independientes ya iniciadas y rechaza si una entrada rechaza.
 * `async/await` mejora la legibilidad del código, pero no hace que las operaciones sean más rápidas por sí mismas; la mejora proviene de usar correctamente la concurrencia cuando es posible.
 * Comprender cómo interactúan `Promises`, `async`, `await` y el Event Loop es fundamental para desarrollar aplicaciones JavaScript modernas.
 
@@ -840,8 +844,8 @@ const resultados = await Promise.allSettled(
 | `await promesa` | Pausa la función `async` hasta resolver/rechazar. | `const data = await res.json();` |
 | Top-level `await` | `await` en raíz de un ES Module (ES2022). | `const cfg = await loadConfig();` |
 | `try / catch / finally` | Captura rechazos de `await` y ejecuta limpieza. | `try { await api(); } catch (e) { ... }` |
-| `Promise.all([...])` | Ejecuta promesas en paralelo (falla si una falla). | `const [a, b] = await Promise.all([p1, p2]);` |
-| `Promise.allSettled([...])` | Ejecuta en paralelo y reporta éxito/fallo individual. | `const res = await Promise.allSettled([p1, p2]);` |
+| `Promise.all([...])` | Agrega resultados (rechaza si una entrada rechaza). | `const [a, b] = await Promise.all([p1, p2]);` |
+| `Promise.allSettled([...])` | Agrega estados individuales cuando todas las entradas se liquidan. | `const res = await Promise.allSettled([p1, p2]);` |
 | `for await (const x of stream)` | Itera sobre iterables asíncronos (streams, paginación). | `for await (const chunk of body) { ... }` |
 
 ## Referencias oficiales
@@ -858,3 +862,56 @@ Espera una promesa rechazada dentro de try en una función async.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** El rechazo llega a catch. Comprueba qué ocurre si omites await y no retornas la promesa.
+
+
+## Laboratorio reproducible sin dependencias externas
+
+Selecciona éxito, pulsa Ejecutar async() y observa carga y finally. Repite con fallo y con dos ejecuciones rápidas. Solo la vigente actualiza el estado. Guarda el ejemplo como compras.js, ejecútalo en Node o consola; servicios y pagos ficticios, sin HTTP ni base de datos.
+
+**Ayudas progresivas.** 1. Una función async devuelve una promesa. 2. Retorna la espera y usa await dentro de async. 3. Respeta las dependencias entre consultas; inicia juntas las independientes. 4. finally restablece la carga en éxito y fallo.
+
+### Soluciones razonadas
+
+```javascript
+const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function usuarios() { return [{id: 42, nombre: "Ana"}]; }
+async function carrito(id) {
+    if (id !== 42) throw new Error("Usuario inexistente");
+    return [{precio: 10, cantidad: 2}, {precio: 5, cantidad: 1}];
+}
+async function pagar(total, falla = false) {
+    if (falla) throw new Error("Pago simulado rechazado");
+    return {total, estado: "confirmado"};
+}
+async function comprar(falla = false) {
+    let cargando = true;
+    console.log("Cargando", cargando);
+    try {
+        const [usuario] = await usuarios();
+        const productos = await carrito(usuario.id); // Depende del usuario.
+        const total = productos.reduce((s, p) => s + p.precio * p.cantidad, 0);
+        console.log(await pagar(total, falla));
+    } catch (error) {
+        console.log(error.message);
+    } finally {
+        cargando = false;
+        console.log("Cargando", cargando);
+    }
+}
+async function niveles() {
+    await esperar(2000);
+    console.log("Listo");
+    console.log((await usuarios())[0].nombre);
+    const resultados = await Promise.all([usuarios(), carrito(42), pagar(25)]);
+    console.log(resultados.length);
+    await comprar();
+    await comprar(true);
+}
+niveles().catch(console.error);
+```
+
+**Resultado y explicación.** Listo, Ana, 3; carga true, confirmación con total 25, carga false; carga true, rechazo simulado, carga false. catch captura rechazos que se esperan en try, no rechazos de promesas olvidadas. Un return o throw en finally puede sustituir el resultado anterior; evita hacerlo para limpieza. Las muestras HTTP, archivos y clientes de base de datos previas son ampliaciones, no prerrequisitos.
+
+**Evaluación.** Justifica usuario → carrito → pago, comprueba carga false en los dos caminos y predice qué cambia al olvidar await.
+
+**Referencias:** [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function), [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await), [try...catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch).

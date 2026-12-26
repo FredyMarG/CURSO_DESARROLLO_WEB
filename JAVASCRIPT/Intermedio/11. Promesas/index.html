@@ -33,10 +33,10 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
             </div>
             <div class="glass-card"><p>Es el estado inicial de la promesa al ser creada. La operación asíncrona aún no ha terminado.</p></div>
         </section>
-        <section class="slide" data-slide="5" data-doc-slide="true" data-title="2. Fulfilled (Resuelta / Cumplida)">
+        <section class="slide" data-slide="5" data-doc-slide="true" data-title="2. Fulfilled (Cumplida)">
             <div class="slide-header">
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · PROMESAS.md</span>
-                <h2 class="slide-title">2. Fulfilled (Resuelta / Cumplida)</h2>
+                <h2 class="slide-title">2. Fulfilled (Cumplida)</h2>
             </div>
             <div class="glass-card"><p>Significa que la operación asíncrona se completó con éxito. La promesa ahora tiene un <strong>valor de resolución</strong>.</p></div>
         </section>
@@ -87,7 +87,7 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · PROMESAS.md</span>
                 <h2 class="slide-title">1. Promise.all()</h2>
             </div>
-            <div class="glass-card"><p>Recibe un array de promesas. Se resuelve cuando <strong>todas</strong> las promesas del array se han resuelto con éxito. Si una sola falla, toda la operación falla inmediatamente (todo o nada).</p>
+            <div class="glass-card"><p>Recibe un array de promesas. Se resuelve cuando <strong>todas</strong> las promesas del array se han resuelto con éxito. Si una entrada rechaza, la promesa agregada rechaza sin esperar las restantes, que no se cancelan. Los valores conservan el orden de entrada.</p>
 <pre class="code-block"><code>Promise.all([promesa1, promesa2, promesa3])
     .then(([res1, res2, res3]) =&gt; {
         console.log(&quot;Todas resueltas&quot;);
@@ -98,18 +98,18 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
         </section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Tip:</strong> Usa <code>Promise.all([p1, p2])</code> para ejecutar varias promesas en paralelo.</div>
+            <div class="callout callout-tip"><strong>✅ Tip:</strong> Usa <code>Promise.all([p1, p2])</code> para agregar operaciones independientes ya iniciadas; si una rechaza, no cancela las restantes.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Promesas">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · PROMISE STATES</span><h2 class="slide-title">🎛️ Simulador de Estados de una <code>Promise</code></h2><p class="slide-lead">Simula una promesa que se resuelve o se rechaza y observa qué manejador se activa.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Resultado simulado</label><select id="prRes"><option value="ok">resolve() → Fulfilled</option><option value="err">reject() → Rejected</option></select></div>
-      <div class="sim-control"><label>Latencia (ms) <span id="prMsVal">400ms</span></label><input type="range" id="prMs" min="100" max="1200" step="100" value="400" /></div>
+      <div class="sim-control"><label for="prRes">Resultado simulado</label><select id="prRes"><option value="ok">resolve() → Fulfilled</option><option value="err">reject() → Rejected</option></select></div>
+      <div class="sim-control"><label for="prMs">Retardo solicitado (ms) <span id="prMsVal">400ms</span></label><input type="range" id="prMs" min="100" max="1200" step="100" value="400" /></div>
       <div class="sim-control"><button type="button" id="prRun" class="preset-btn active academy-control-full">▶ Lanzar Promesa</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -137,12 +137,12 @@ console.log('2. Síncrono fin');
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 12 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;Cargando promesa...&lt;/div&gt;
 &lt;script&gt;
-  new Promise(res =&gt; setTimeout(() =&gt; res(&#x27;✅ Promesa resuelta en 600ms&#x27;), 600))
+  new Promise(res =&gt; setTimeout(() =&gt; res(&#x27;✅ Promesa resuelta (retardo solicitado: 600 ms)&#x27;), 600))
     .then(m =&gt; document.getElementById(&#x27;out&#x27;).textContent = m);
 &lt;/script&gt;">Promesa en Vivo</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;Cargando promesa...&lt;/div&gt;
 &lt;script&gt;
-  new Promise(res =&gt; setTimeout(() =&gt; res(&#x27;✅ Promesa resuelta en 600ms&#x27;), 600))
+  new Promise(res =&gt; setTimeout(() =&gt; res(&#x27;✅ Promesa resuelta (retardo solicitado: 600 ms)&#x27;), 600))
     .then(m =&gt; document.getElementById(&#x27;out&#x27;).textContent = m);
 &lt;/script&gt;</textarea><!-- title describe el iframe para accesibilidad -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
@@ -157,21 +157,57 @@ console.log('2. Síncrono fin');
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../10.%20Callbacks/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=PROMESAS.md">Apuntes</a> <a class="nav-btn" href="../12.%20Async%20y%20Await/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const res = document.getElementById('prRes'), ms = document.getElementById('prMs'), msVal = document.getElementById('prMsVal'), btn = document.getElementById('prRun');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function run() {
-        const delay = Number(ms.value), ok = res.value === 'ok';
-        msVal.textContent = delay + 'ms';
-        st.innerHTML = '<div style="color:#fbbf24;">⏳ Estado: PENDING (' + delay + 'ms)...</div>';
-        cd.textContent = `new Promise((resolve, reject) => {
-  setTimeout(() => ${ok ? 'resolve("Datos OK")' : 'reject("Error de red")'}, ${delay});
-}).then(...).catch(...).finally(...);`;
-        new Promise((resolve, reject) => setTimeout(() => ok ? resolve('Datos recibidos ✅') : reject('Fallo en servidor ❌'), delay))
-          .then(v => { st.innerHTML = '<div style="color:#00ff88;font-weight:700;">✅ FULFILLED (.then): ' + v + '</div>'; })
-          .catch(e => { st.innerHTML = '<div style="color:#ff3358;font-weight:700;">❌ REJECTED (.catch): ' + e + '</div>'; })
-          .finally(() => { st.innerHTML += '<div style="color:#94a3b8;">🏁 .finally() ejecutado siempre.</div>'; });
-      }
-      btn.addEventListener('click', run); [res, ms].forEach(e => e.addEventListener('input', run)); run();
-        })();
-    </script></body></html>
+(function () {
+    "use strict";
+    const get = id => document.getElementById(id); // Controles de esta presentación.
+    const stage = get("simStage"), code = get("simCode");
+    let revision = 0, pending = null; // Identidad y temporizador de la prueba vigente.
+    function discard() {
+        ++revision; // Los manejadores de una prueba anterior ya no pueden pintar.
+        if (pending) {
+            clearTimeout(pending.id);
+            pending.reject(new Error("Simulación sustituida"));
+            pending = null;
+        }
+    }
+    // La operación local es cancelable mediante su temporizador, no por Promise.
+    function obtener(ok, delay) {
+        return new Promise((resolve, reject) => {
+            const id = setTimeout(() => {
+                pending = null;
+                if (ok) resolve("Datos recibidos");
+                else reject(new Error("Fallo simulado"));
+            }, delay);
+            pending = {id, reject};
+        });
+    }
+    const res = get("prRes"), ms = get("prMs"), label = get("prMsVal");
+    function configure() {
+        discard();
+        label.textContent = ms.value + " ms";
+        stage.textContent = "Pulsa Lanzar Promesa para probar estos valores.";
+        code.textContent = "";
+    }
+    function run() {
+        discard();
+        const current = revision, delay = Number(ms.value), ok = res.value === "ok";
+        stage.textContent = "PENDING · retardo solicitado: " + delay + " ms";
+        code.textContent = 'const p = new Promise((resolve, reject) => {\n' +
+            '  setTimeout(() => ' + (ok ? 'resolve("Datos recibidos")' : 'reject(new Error("Fallo simulado"))') +
+            ', ' + delay + ');\n});\np.then(console.log).catch(console.error).finally(() => console.log("Fin"));';
+        // then/catch/finally son reacciones asíncronas, no ejecución del temporizador.
+        obtener(ok, delay).then(value => {
+            if (current === revision) stage.textContent = "FULFILLED (.then): " + value;
+        }).catch(error => {
+            if (current === revision) stage.textContent = "REJECTED (.catch): " + error.message;
+        }).finally(() => {
+            if (current === revision) stage.textContent += " · finally: cadena liquidada.";
+        });
+    }
+    get("prRun").addEventListener("click", run);
+    [res, ms].forEach(control => control.addEventListener("input", configure));
+    window.addEventListener("pagehide", discard);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) configure(); });
+    configure();
+})();
+</script></body></html>

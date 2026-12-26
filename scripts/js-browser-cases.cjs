@@ -509,6 +509,57 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
   frame.style.width='1366px';
+
+  // M33–35: controles reales y siete anchos. Se prueba el orden sin depender
+  // de tiempos exactos de ejecución del runner.
+  for (const [label,route] of [['M33','11. Promesas'],['M34','12. Async y Await'],['M35','13. Datos Estructurados (JSON)']]) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Intermedio/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides&&!!page().querySelector('[data-lab="true"]'));
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    if(label==='M33'||label==='M34'){
+      const pr=label==='M33',res=by(pr?'prRes':'aaRes'),button=by(pr?'prRun':'aaRun'),stage=by('simStage');
+      check('JS '+label+': no inicia automáticamente y selector etiquetado',stage.textContent.includes('Pulsa')&&res.labels.length===1);
+      res.focus();input(res,'ok');button.click();input(res,'err');button.click();button.click();
+      await waitFor(label+' rechazo vigente',()=>stage.textContent.includes('finally')&&stage.textContent.includes(pr?'REJECTED':'Capturado en catch'));
+      check('JS '+label+': rechazo vigente y estado accesible',stage.getAttribute('role')==='status'&&(pr||stage.getAttribute('aria-busy')==='false'));
+      input(res,'ok');button.click();
+      await waitFor(label+' cumplimiento vigente',()=>stage.textContent.includes('finally')&&stage.textContent.includes(pr?'FULFILLED':'Resuelto'));
+      check('JS '+label+': recuperación y finally',pr||stage.getAttribute('aria-busy')==='false');
+      button.click();input(res,'err');
+      check('JS '+label+': editar cancela sin iniciar una consulta',stage.textContent.includes('Pulsa'));
+    }else{
+      const op=by('jsOp'),field=by('jsonText'),status=by('jsonStatus'),out=by('jsonOutput');
+      check('JS M35: stringify de muestra, entrada deshabilitada y etiqueta',field.disabled&&JSON.parse(out.textContent).id===1&&field.labels.length===1);
+      input(op,'parse');field.focus();input(field,'null');
+      check('JS M35: null válido, foco y contrato distinto',status.textContent.includes('tipo: null')&&status.textContent.includes('no cumple contrato')&&d.activeElement===field);
+      input(field,'"<b>literal</b>"');
+      check('JS M35: salida literal',out.textContent.includes('<b>literal</b>')&&!out.querySelector('b'));
+      input(field,'{"id":');
+      check('JS M35: error accesible sin resultado anterior',status.textContent.includes('JSON inválido')&&field.getAttribute('aria-invalid')==='true'&&out.textContent==='');
+      input(field,'{"id":1,"curso":"JS","activo":true,"temas":[]}');
+      check('JS M35: recuperación y contrato válido',status.textContent.includes('contrato curso válido')&&!field.hasAttribute('aria-invalid'));
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/index.html');
+  {
+    const d=page(),w=browser(),selector=d.getElementById('coflaEscenario'),button=d.getElementById('aceptar'),out=d.querySelector('.materias');
+    selector.value='error';button.click();
+    await waitFor('Cofla rechazo',()=>out.textContent.includes('La materia no existe')&&!button.disabled);
+    check('JS M33: Cofla permite reintentar tras rechazo',!selector.disabled&&out.getAttribute('aria-busy')==='false');
+    selector.value='ok';button.click();
+    await waitFor('Cofla promedio',()=>out.textContent.includes('7.80')&&!button.disabled);
+    check('JS M34: Cofla cinco materias y promedio sin duplicados',out.querySelectorAll('.academy-progress-row').length===5&&out.getAttribute('aria-busy')==='false');
+  }
+
   // M28–M32: navegador real para interfaz; scheduler/permiso se sustituyen solo
   // en los casos explícitos de cancelación (sin esperar reloj del runner ni tocar dispositivos).
   for(const [label,route] of [

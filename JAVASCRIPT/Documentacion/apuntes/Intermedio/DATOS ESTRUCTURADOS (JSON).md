@@ -1,5 +1,11 @@
 # GUÍA — Datos Estructurados (JSON)
 
+**Nivel:** Intermedio. **Prerrequisitos:** M09 Arrays, M16 Objetos y M22 Try/catch.
+
+## Objetivos verificables
+
+Diferenciar texto JSON, valor JavaScript y contrato; serializar datos compatibles, detectar pérdidas, distinguir sintaxis de forma y renderizar sin interpretar etiquetas.
+
 > **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
 > **Objetivo:** Comprender qué es el formato JSON, sus reglas estrictas de sintaxis, y cómo transformar datos entre texto y objetos utilizando la serialización y deserialización en JavaScript.
 
@@ -19,7 +25,7 @@ Casi cualquier lenguaje de programación moderno (Python, Java, PHP, C#) puede l
 JSON es el estándar de oro en la web para **intercambiar datos**. Se utiliza principalmente para enviar información desde un servidor hacia un navegador web, o entre diferentes aplicaciones a través de APIs HTTP.
 
 ### Reglas Estrictas de Sintaxis
-A diferencia de un objeto literal de JavaScript, JSON tiene reglas muy rígidas. Si rompes una sola de estas reglas, el archivo quedará corrupto:
+A diferencia de un objeto literal de JavaScript, JSON tiene reglas muy rígidas. Si rompes una regla gramatical, el texto no será JSON válido:
 
 1. **Comillas dobles obligatorias:** Todas las propiedades (claves) y los valores de tipo texto *deben* envolverse en comillas dobles (`" propiedad "` / `" valor "`). Las comillas simples (`'`) son ilegales.
 2. **Tipos de datos limitados:** JSON solo acepta los siguientes valores de datos:
@@ -118,7 +124,7 @@ console.log(tarea.completado); // true
 ```
 
 ### Serialización de `Date`, `Map` y `Set` (y uso de `reviver`)
-* **`Date`:** `JSON.stringify()` convierte automáticamente un `Date` a string ISO (`"2026-10-19T12:00:00.000Z"`), pero `JSON.parse()` lo deja como string. Puedes reconstruirlo con el segundo parámetro **`reviver`**:
+* **`Date`:** `JSON.stringify()` convierte un `Date` válido a string ISO (`"2026-10-19T12:00:00.000Z"`), pero `JSON.parse()` lo deja como string. Puedes reconstruirlo con el segundo parámetro **`reviver`**:
 ```javascript
 const texto = '{"evento":"Lanzamiento","fecha":"2026-10-19T12:00:00.000Z"}';
 const obj = JSON.parse(texto, (clave, valor) => {
@@ -263,7 +269,7 @@ JSON.parse('{nombre: "Luis"}');
 Escribe manualmente un archivo de texto plano con extensión `.json` que guarde la información de tu perfil de desarrollador (nombre, tecnologías que dominas como un arreglo, y un sub-objeto con tus redes sociales). Valida que sea un JSON estrictamente válido.
 
 ## Nivel 2
-Crea una función en JavaScript llamada `clonarObjeto(obj)` que reciba un objeto cualquiera y devuelva una copia exacta y profunda de él, utilizando únicamente los métodos de serialización y deserialización que aprendiste en esta guía.
+Crea `clonarObjeto(obj)` para datos compuestos exclusivamente de objetos planos, arrays, strings, números finitos, booleanos y null. Comprueba independencia de los objetos anidados y explica por qué no clona exactamente cualquier objeto JavaScript.
 
 ## Nivel 3
 Simula la recepción de una respuesta de API corrupta usando una cadena de texto mal formateada (por ejemplo, omitiendo una comilla doble). Escribe un bloque `try/catch` capaz de interceptar el `SyntaxError`, mostrando un mensaje amigable en la consola que diga `"Error: Los datos del servidor están dañados"`.
@@ -272,9 +278,9 @@ Simula la recepción de una respuesta de API corrupta usando una cadena de texto
 
 # Resumen
 
-*   **JSON** es un formato de texto plano universal para el intercambio de datos, estrictamente basado en comillas dobles y tipos de datos primitivos.
+*   **JSON** es un formato de texto plano universal para el intercambio de datos, con claves y textos entre comillas dobles y valores de seis tipos; la raíz puede ser cualquiera de ellos.
 *   **`JSON.stringify()`** realiza la **serialización**: transforma estructuras vivas de memoria en strings planos aptos para viajar por la red.
-*   **`JSON.parse()`** realiza la **deserialización**: toma un string con formato JSON válido y lo reconstruye en un objeto de JavaScript utilizable.
+*   **`JSON.parse()`** realiza la **deserialización**: toma un string con formato JSON válido y lo reconstruye en un valor de JavaScript: objeto, array o primitivo incluido null.
 *   Cualquier fallo de formato al usar `.parse()` disparará un **`SyntaxError`** que debe ser controlado.
 *   Históricamente se usaban **JSON Polyfills** para dotar de soporte de parseo nativo a los navegadores que carecían de estas herramientas globales.
 
@@ -287,11 +293,11 @@ Simula la recepción de una respuesta de API corrupta usando una cadena de texto
 | `JSON.stringify(obj)` | Convierte objeto JS a string JSON. | `JSON.stringify({ a: 1 })` → `'{"a":1}'` |
 | `JSON.stringify(obj, null, 2)` | Serializa con indentación legible de 2 espacios. | `JSON.stringify(user, null, 2)` |
 | `JSON.stringify(obj, replacer)` | Filtra o transforma claves al serializar. | `JSON.stringify(obj, ["id", "name"])` |
-| `JSON.parse(str)` | Convierte string JSON válido en objeto JS. | `JSON.parse('{"ok":true}')` |
+| `JSON.parse(str)` | Convierte texto JSON válido en un valor JS. | `JSON.parse('{"ok":true}')` |
 | `JSON.parse(str, reviver)` | Transforma valores al deserializar (ej. `Date`). | `JSON.parse(str, (k, v) => ...)` |
 | `structuredClone(obj)` | Copia profunda moderna (preserva `Date`, `Map`, `Set`). | `const copia = structuredClone(original)` |
 | `[...set]` / `Object.fromEntries(map)` | Prepara `Set` y `Map` antes de serializar a JSON. | `JSON.stringify([...miSet])` |
-| `try { JSON.parse(...) } catch` | Evita que un JSON corrupto detenga la app (`SyntaxError`). | `try { return JSON.parse(raw); } catch { return null; }` |
+| `try { JSON.parse(...) } catch` | Distingue error de sintaxis de null válido. | `try { return {ok:true, value:JSON.parse(raw)}; } catch { return {ok:false}; }` |
 
 ## Práctica de diagnóstico
 
@@ -302,3 +308,47 @@ Serializa {a: undefined, b: null} y recupera el objeto.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Solo queda b con null. Valida los campos antes de guardar.
+
+
+## Laboratorio reproducible sin dependencias externas
+
+En el simulador elige parse. Prueba null, [], {}, {"id":1,"curso":"JS","activo":true,"temas":[]} y una cadena incompleta. Los primeros cuatro son JSON válido; solo el cuarto cumple el contrato. Modificar indentación no cambia el valor. Prueba también una cadena que contenga <b>literal</b> y verifica que no produce una etiqueta. Laboratorio 06 de HTTP: después de M36–37.
+
+**Ayudas progresivas.** 1. Usa comillas dobles. 2. Serializa solo datos compatibles. 3. SyntaxError no equivale a null válido. 4. Después de parse, contrasta tipo, campos y elementos.
+
+### Soluciones razonadas
+
+```javascript
+const perfil = '{"nombre":"Ana","tecnologias":["HTML","JS"],"redes":{"github":"ana-ejemplo"}}';
+function clonarObjeto(obj) {
+    // Solo datos compatibles JSON: no preserva prototipos ni métodos.
+    return JSON.parse(JSON.stringify(obj));
+}
+function leerCurso(texto) {
+    let dato;
+    try { dato = JSON.parse(texto); }
+    catch (error) {
+        if (error instanceof SyntaxError) return {estado:"sintaxis"};
+        throw error;
+    }
+    // El contrato añade condiciones distintas de las reglas de sintaxis.
+    const valido = dato !== null && typeof dato === "object" && !Array.isArray(dato)
+        && Number.isSafeInteger(dato.id) && typeof dato.curso === "string"
+        && typeof dato.activo === "boolean" && Array.isArray(dato.temas)
+        && dato.temas.every(t => typeof t === "string");
+    return {estado: valido ? "curso" : "contrato", dato};
+}
+const original = JSON.parse(perfil);
+const copia = clonarObjeto(original);
+copia.tecnologias.push("CSS");
+console.log(original.tecnologias.length, copia.tecnologias.length);
+for (const texto of ["null", "[]", "{}", '{"id":1,"curso":"JS","activo":true,"temas":[]}', '{"id":']) {
+    console.log(leerCurso(texto).estado);
+}
+```
+
+**Resultado y explicación.** 2 y 3; contrato, contrato, contrato, curso, sintaxis. Ante sintaxis inválida muestra «Error: Los datos del servidor están dañados»; no confundas ese error con un contrato incumplido. En objetos se omiten undefined, funciones y símbolos; en arrays se convierten en null. NaN e Infinity se serializan como null. JSON.stringify(undefined) retorna undefined, no texto; BigInt y ciclos ordinarios provocan TypeError. No uses eval ni fusiones claves no confiables indiscriminadamente. El texto parseado no ejecuta código, pero una fusión posterior puede ser insegura. Usa textContent.
+
+**Evaluación.** Explica por qué null es JSON válido, prueba una copia anidada independiente y distingue gramática de contrato en los cinco casos. No incluyas datos personales reales.
+
+**Referencias:** [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify), [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).

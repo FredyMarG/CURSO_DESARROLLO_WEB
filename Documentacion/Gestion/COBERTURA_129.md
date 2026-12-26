@@ -121,9 +121,9 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [30. Resize y Move](../../JAVASCRIPT/Intermedio/05.%20Resize%20y%20Move/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/RESIZE%20Y%20MOVE.md) | Sí | Sí | Sí | Sí | Sí |
 | [31. Temporizadores](../../JAVASCRIPT/Intermedio/09.%20Temporizadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md) | Sí | Sí | Sí | Sí | Sí |
 | [32. Callbacks](../../JAVASCRIPT/Intermedio/10.%20Callbacks/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CALLBACKS.md) | Sí | Sí | Sí | Sí | Sí |
-| [33. Promesas](../../JAVASCRIPT/Intermedio/11.%20Promesas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROMESAS.md) | Revisar | Sí | Sí | Sí | Sí |
-| [34. Async y await](../../JAVASCRIPT/Intermedio/12.%20Async%20y%20Await/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/ASYNC%20Y%20AWAIT.md) | Revisar | Sí | Sí | Sí | Sí |
-| [35. Datos estructurados (JSON)](../../JAVASCRIPT/Intermedio/13.%20Datos%20Estructurados%20%28JSON%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/DATOS%20ESTRUCTURADOS%20%28JSON%29.md) | Revisar | Sí | Sí | Sí | Revisar |
+| [33. Promesas](../../JAVASCRIPT/Intermedio/11.%20Promesas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROMESAS.md) | Sí | Sí | Sí | Sí | Sí |
+| [34. Async y await](../../JAVASCRIPT/Intermedio/12.%20Async%20y%20Await/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/ASYNC%20Y%20AWAIT.md) | Sí | Sí | Sí | Sí | Sí |
+| [35. Datos estructurados (JSON)](../../JAVASCRIPT/Intermedio/13.%20Datos%20Estructurados%20%28JSON%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/DATOS%20ESTRUCTURADOS%20%28JSON%29.md) | Sí | Sí | Sí | Sí | Sí |
 | [36. Peticiones HTTP](../../JAVASCRIPT/Intermedio/15.%20Peticiones%20HTTP/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PETICIONES%20HTTP.md) | Revisar | Sí | Sí | Sí | Sí |
 | [37. Fetch](../../JAVASCRIPT/Intermedio/17.%20Fetch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/FETCH.md) | Revisar | Sí | Sí | Sí | Sí |
 | [38. Ajax (XMLHttpRequest)](../../JAVASCRIPT/Intermedio/16.%20Ajax/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AJAX.md) | Revisar | Sí | Sí | Sí | Sí |
@@ -212,9 +212,9 @@ La ausencia de un encabezado en la guía no implica falta de ruta. El catálogo 
 | 30. Resize y Move | 19. Eventos, 24. Window, 26. Screen y Scroll, 27. Objeto Screen |
 | 31. Temporizadores | 12. Funciones, 19. Eventos, 24. Window |
 | 32. Callbacks | 12. Funciones, 19. Eventos, 31. Temporizadores |
-| 33. Promesas | 32. Callbacks, 22. Try/catch y errores |
-| 34. Async y await | 33. Promesas |
-| 35. Datos estructurados (JSON) | 09. Arrays, 16. Programación orientada a objetos |
+| 33. Promesas | 31. Temporizadores, 32. Callbacks, 22. Try/catch y errores |
+| 34. Async y await | 33. Promesas, 22. Try/catch y errores (HTTP M36–37 es ampliación) |
+| 35. Datos estructurados (JSON) | 09. Arrays, 16. Programación orientada a objetos, 22. Try/catch y errores |
 | 36. Peticiones HTTP | 25. Location, 35. Datos estructurados (JSON) |
 | 37. Fetch | 33. Promesas, 34. Async y await, 36. Peticiones HTTP |
 | 38. Ajax (XMLHttpRequest) | 36. Peticiones HTTP, 19. Eventos |

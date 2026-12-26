@@ -19,6 +19,8 @@ const button = document.querySelector("#aceptar");
 
 // Contenedor de la sección de solución (oculto inicialmente mediante CSS)
 const solucion = document.querySelector("#solucion");
+// Escenario explícito de prueba sin servidor.
+const escenario = document.getElementById("coflaEscenario");
 
 
 // ==========================================================================
@@ -59,7 +61,7 @@ const materias = [
 
 /**
  * Simula una petición HTTP a un servidor externo para obtener la materia por su índice.
- * Utiliza setTimeout con un retardo aleatorio para emular la latencia real de red.
+ * Utiliza un temporizador fijo para representar una espera de red, sin petición real.
  * 
  * @param {number} id - Posición o índice de la materia en el arreglo.
  * @returns {Promise<Object>} Promesa que resuelve con el objeto de la materia si existe,
@@ -72,13 +74,13 @@ const obtenerMateria = (id) => {
         const materia = materias[id];
 
         // Verificamos si la materia no existe (índice fuera de rango)
-        if (materia == undefined) {
+        if (materia === undefined) {
             reject(new Error("La materia no existe"));
         } else {
-            // Emulamos tiempo de respuesta del servidor (entre 0 y 1400 milisegundos)
+            // Solicita una espera de 150 ms; el entorno puede demorar más.
             setTimeout(() => {
                 resolve(materia);
-            }, Math.random() * 1400);
+            }, 150);
         }
     });
 };
@@ -93,7 +95,10 @@ const obtenerMateria = (id) => {
  * de cada petición de forma secuencial y construye la interfaz visual dinámicamente.
  */
 const devolverMaterias = async () => {
-    materiasHTML.innerHTML = "<h2>Notas Cofla — Consultando...</h2>";
+    // Sustituye la salida anterior por un encabezado de texto.
+    const heading = document.createElement("h2");
+    heading.textContent = "Notas Cofla — Consultando...";
+    materiasHTML.replaceChildren(heading);
     // Valor numérico inicial sumaNotas (0) usado como punto de partida o límite.
     let sumaNotas = 0;
 
@@ -129,12 +134,20 @@ const devolverMaterias = async () => {
     const resumen = document.createElement("div");
     resumen.className = "materia academy-feedback-result academy-feedback-success";
     // El resumen hereda el componente compartido de resultado.
-    resumen.innerHTML = `<div class="nombre"><strong>Promedio General</strong></div><div class="nota"><strong>${promedio}</strong></div>`;
+    const nombreResumen = document.createElement("div");
+    nombreResumen.className = "nombre";
+    const titulo = document.createElement("strong");
+    titulo.textContent = "Promedio General";
+    nombreResumen.append(titulo);
+    const valorResumen = document.createElement("div");
+    valorResumen.className = "nota";
+    const valor = document.createElement("strong");
+    valor.textContent = promedio;
+    valorResumen.append(valor);
+    resumen.append(nombreResumen, valorResumen);
     materiasHTML.appendChild(resumen);
-    // Prepara heading con el valor derivado de materiasHTML.querySelector("h2").
-    const heading = materiasHTML.querySelector("h2");
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    if (heading) heading.textContent = "Notas Cofla (Completado)";
+    // El encabezado original marca la finalización de las cinco consultas.
+    heading.textContent = "Notas Cofla (Completado)";
 };
 
 // Bandera booleana cargandoMaterias (false) que controla el estado activo de esta operación.
@@ -146,6 +159,7 @@ button.addEventListener("click", async () => {
     if (cargandoMaterias) return;
     cargandoMaterias = true;
     button.disabled = true;
+    escenario.disabled = true; // Conserva el escenario durante la consulta.
     button.textContent = "Consultando notas…";
     materiasHTML.setAttribute("aria-busy", "true");
 
@@ -154,6 +168,7 @@ button.addEventListener("click", async () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 6 Notas de Cofla.
     try {
         // Aguarda la resolución de la promesa (devolverMaterias()) antes de procesar el resultado.
+        if (escenario.value === "error") await obtenerMateria(99);
         await devolverMaterias();
     } catch (error) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
@@ -161,6 +176,7 @@ button.addEventListener("click", async () => {
     } finally {
         cargandoMaterias = false;
         button.disabled = false;
+        escenario.disabled = false; // Permite recuperar tras el rechazo.
         button.textContent = "👀 Solución";
         materiasHTML.setAttribute("aria-busy", "false");
     }
