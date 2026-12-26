@@ -1,9 +1,9 @@
 /**
  * SERVIDOR HTTP Y API REST NATIVA (src/server.js)
  * - Usa node:http (sin Express) reutilizando exactamente las mismas funciones de src/tareas.js.
- * - Lee cuerpos POST por chunks con límite estricto de 1 MB (1e6 bytes) devolviendo 413 si excede.
+ * - Lee cuerpos JSON por chunks de bytes con límite de 1 MB (1e6 bytes), valida UTF-8 y devuelve 413 si excede.
  * - Sirve la interfaz y los recursos del curso validando rutas reales con realpath() y relative().
- * - Restringe CORS a orígenes locales (127.0.0.1 / localhost) y solo escucha si se ejecuta directo.
+ * - Restringe CORS y las escrituras con Origin a clientes locales; no implementa autenticación de producción.
  */
 import http from 'node:http'; // Servidor HTTP nativo sin frameworks
 import { readFile, realpath } from 'node:fs/promises'; // Lectura segura y resolución de enlaces simbólicos
@@ -13,24 +13,25 @@ import { crear, listar, completar, eliminar } from './tareas.js'; // Reglas de n
 import { leerEventos } from './storage.js'; // Lectura de bitácora de auditoría NDJSON
 
 // Rutas base del proyecto y límites de seguridad del servidor
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const PUBLIC_DIR = resolve(__dirname, '..', 'public');
-const COURSE_ROOT = resolve(__dirname, '..', '..', '..', '..');
-const PORT = Number(process.env.PORT) || 3000;
+const __dirname = dirname(fileURLToPath(import.meta.url)); // ESM no proporciona __dirname; la ruta se deriva del módulo.
+const PUBLIC_DIR = resolve(__dirname, '..', 'public'); // Interfaz del gestor, separada de sus datos privados.
+const COURSE_ROOT = resolve(__dirname, '..', '..', '..', '..'); // Permite cargar la navegación y recursos del curso.
 const MAX_BODY_BYTES = 1e6; // Límite estricto de 1 MB para evitar saturación de memoria
 
 // Solo permitimos CORS desde orígenes locales conocidos (evita wildcard '*' en APIs con escritura)
 const LOCAL_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+const LOCAL_HOST_RE = /^(localhost|127\.0\.0\.1)(:\d+)?$/i; // El laboratorio no se ofrece bajo dominios externos.
+const WRITE_METHODS = new Set(['POST', 'PATCH', 'DELETE']); // Solo estas operaciones cambian los datos del gestor.
 
 function buildCorsHeaders(req) {
-  const origin = req.headers.origin;
+  const origin = req.headers.origin; // El navegador declara el origen; no identifica ni autentica al usuario.
   const headers = {
-    'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS', // Métodos disponibles en la API local.
+    'Access-Control-Allow-Headers': 'Content-Type', // Permite que el cliente declare que envía JSON.
   };
   if (origin && LOCAL_ORIGIN_RE.test(origin)) {
-    headers['Access-Control-Allow-Origin'] = origin;
-    headers['Vary'] = 'Origin';
+    headers['Access-Control-Allow-Origin'] = origin; // No entrega respuestas legibles a sitios de otros orígenes.
+    headers['Vary'] = 'Origin'; // Separa las respuestas según origen en una caché HTTP.
   }
   return headers;
 }
@@ -56,39 +57,41 @@ const MIME_TYPES = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
-// Lee y parsea el cuerpo JSON por chunks respetando MAX_BODY_BYTES y devolviendo código HTTP exacto
+// Recoge bytes antes de decodificar: un carácter UTF-8 puede ocupar varios chunks.
 function leerBodyJson(req) {
   return new Promise((resolvePromise, reject) => {
-    let raw = ''; // Acumulador de texto recibido
-    let bytes = 0; // Conteo real en bytes UTF-8
-    let excedido = false; // Evita seguir leyendo si ya se superó el límite
+    const chunks = []; // Solo conservamos los fragmentos dentro del límite.
+    let bytes = 0; // Cuenta bytes reales, no caracteres Unicode.
+    let excedido = false; // Tras rechazar, se descarta el contenido posterior sin acumularlo.
 
     req.on('data', (chunk) => {
-      if (excedido) return;
-      bytes += Buffer.isBuffer(chunk) ? chunk.length : Buffer.byteLength(chunk);
+      if (excedido) return; // Evita crecer en memoria cuando ya se decidió responder 413.
+      const fragmento = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk); // Mantiene la representación binaria.
+      bytes += fragmento.length;
       if (bytes > MAX_BODY_BYTES) {
         excedido = true;
-        req.pause(); // Detiene lectura de chunks adicionales sin cortar el socket antes de enviar 413
         const err = new Error('Payload demasiado grande (máximo 1 MB)');
-        err.code = 'payload_too_large';
+        err.code = 'payload_too_large'; // El manejador HTTP convierte este código en 413.
         reject(err);
         return;
       }
-      raw += chunk;
+      chunks.push(fragmento); // No convierte cada fragmento en texto: perdería caracteres partidos.
     });
 
     req.on('end', () => {
-      if (excedido) return;
+      if (excedido) return; // La promesa ya rechazó por tamaño.
       try {
-        resolvePromise(raw ? JSON.parse(raw) : {});
+        const raw = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, bytes)); // Decodifica una vez y rechaza UTF-8 inválido.
+        resolvePromise(raw ? JSON.parse(raw) : {}); // Un objeto vacío se valida después en el dominio.
       } catch {
-        const err = new Error('JSON inválido en el cuerpo de la petición');
-        err.code = 'invalid_json';
+        const err = new Error('JSON inválido o UTF-8 incorrecto en el cuerpo de la petición');
+        err.code = 'invalid_json'; // Respuesta 400 sin exponer el texto recibido.
         reject(err);
       }
     });
 
-    req.on('error', reject);
+    req.on('error', reject); // Propaga el fallo de transporte al manejador.
+    req.on('aborted', () => reject(new Error('Solicitud interrumpida'))); // No deja una promesa pendiente si el cliente corta.
   });
 }
 
@@ -97,7 +100,8 @@ function enviarJson(req, res, status, data) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
-    ...buildCorsHeaders(req),
+    ...buildCorsHeaders(req), // Conserva la política de lectura desde otros orígenes.
+    ...(status === 413 ? { Connection: 'close' } : {}), // No reutiliza una conexión cuyo cuerpo excedió el límite.
   });
   res.end(JSON.stringify(data));
 }
@@ -105,7 +109,7 @@ function enviarJson(req, res, status, data) {
 // Secciones y archivos explícitamente permitidos para lectura estática del curso
 const COURSE_SECTIONS = new Set(['GIT y GITHUB', 'HTML', 'CSS', 'JAVASCRIPT', 'NODE', 'RESOURCES COURSE']);
 const TASKS_PATH = 'NODE/Proyectos/Tareas/';
-const TASKS_GUIDES = new Set(['Guia_Completa_Tareas.pdf', 'Guia_Completa_Tareas_new.pdf']);
+const TASKS_GUIDES = new Set(['Guia_Completa_Tareas.pdf', 'Guia_Completa_Tareas_new.pdf', 'documentacion/01-guia-construccion.md', 'rubrica.json']); // Solo materiales pedagógicos explícitos, no src/data/tests.
 
 // Clasifica la ruta solicitada dentro de un root permitido y bloquea dotfiles o caracteres peligrosos
 function rutaPublica(pathname) {
@@ -129,7 +133,7 @@ async function enviarArchivo({ base, path }, res) {
     const rel = relative(baseReal, archivo).split(sep).join('/');
     // Rechaza cualquier intento de salir del directorio base o seguir symlinks externos
     if (!rel || rel.startsWith('..') || rel !== path) return false;
-    // Bloquea acceso a src/, data/ y tests/ del gestor salvo sus guías PDF
+    // Bloquea acceso a src/, data/ y tests/ del gestor; deja pasar únicamente las guías y rúbrica enumeradas.
     if (base === COURSE_ROOT && rel.toLowerCase().startsWith(TASKS_PATH.toLowerCase())
         && !TASKS_GUIDES.has(rel.slice(TASKS_PATH.length))) return false;
 
@@ -145,6 +149,14 @@ async function enviarArchivo({ base, path }, res) {
 
 // Creamos el servidor HTTP que atiende la interfaz HTML, la API REST /api/* y el portal del curso
 export const server = http.createServer(async (req, res) => {
+  // Limita el host de esta práctica local; protege también las lecturas ante nombres no locales.
+  if (!LOCAL_HOST_RE.test(req.headers.host || '')) {
+    return enviarJson(req, res, 403, { error: 'Host no permitido en este laboratorio local' });
+  }
+  // CORS limita la lectura en navegadores, pero por sí solo no evita que llegue una escritura.
+  if (WRITE_METHODS.has(req.method) && req.headers.origin && !LOCAL_ORIGIN_RE.test(req.headers.origin)) {
+    return enviarJson(req, res, 403, { error: 'Origen no permitido para modificar tareas' });
+  }
   if (req.method === 'OPTIONS') {
     res.writeHead(204, buildCorsHeaders(req));
     return res.end();
@@ -157,6 +169,9 @@ export const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && pathname === '/api/tareas') {
+      // No trata formularios text/plain ni otros formatos como JSON; los clientes deben declarar el contrato.
+      const tipo = (req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+      if (tipo !== 'application/json') return enviarJson(req, res, 415, { error: 'Se requiere Content-Type: application/json' });
       const body = await leerBodyJson(req);
       return enviarJson(req, res, 201, await crear(body?.descripcion));
     }
@@ -186,13 +201,24 @@ export const server = http.createServer(async (req, res) => {
     const status = error.code === 'payload_too_large'
       ? 413
       : (error.code === 'validation' || error.code === 'invalid_json' || error instanceof URIError ? 400 : 500);
+    if (status === 500) {
+      // Los datos o rutas internas no pertenecen a una respuesta pública; diagnostica el tipo en la terminal.
+      console.error('Error interno del gestor:', error.code || error.name);
+      return enviarJson(req, res, 500, { error: 'Error interno del servidor' });
+    }
     return enviarJson(req, res, status, { error: error.message });
   }
 });
 
 // Solo iniciamos la escucha si este archivo se ejecuta directamente (no al importarlo en tests)
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  server.listen(PORT, '127.0.0.1', () => {
-    console.log(`🚀 Interfaz web de Tareas activa en http://127.0.0.1:${PORT}`);
+  const textoPuerto = process.env.PORT ?? '3000'; // Conserva la entrada original para poder validarla.
+  const puerto = Number(textoPuerto); // Node debe recibir un número, no un valor textual ambiguo.
+  if (!/^[0-9]+$/.test(textoPuerto) || !Number.isInteger(puerto) || puerto > 65535) {
+    throw new RangeError('PORT debe ser un entero entre 0 y 65535');
+  }
+  server.listen(puerto, '127.0.0.1', () => { // Escucha únicamente en loopback.
+    // Si PORT=0, el SO elige un puerto libre; mostramos el real, no el cero de configuración.
+    console.log(`🚀 Interfaz web de Tareas activa en http://127.0.0.1:${server.address().port}`);
   });
 }

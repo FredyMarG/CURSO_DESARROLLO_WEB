@@ -106,6 +106,11 @@ jobs:
         run: node scripts/browser-smoke.cjs --js
         env:
           BROWSER_REPORT: ${{ runner.temp }}/js-browser-report.json
+      - name: Gestor nativo Node en Chrome real (HTTP, persistencia y foco)
+        if: always()
+        run: node scripts/node-tasks-browser.cjs
+        env:
+          BROWSER_REPORT: ${{ runner.temp }}/node-tasks-browser-report.json
       - name: Compatibilidad histórica Node y simuladores HTTP complementarios
         if: always()
         run: node scripts/browser-smoke.cjs --compatibility
@@ -123,6 +128,7 @@ jobs:
             ${{ runner.temp }}/homologacion-browser-report.json
             ${{ runner.temp }}/js-browser-report.json
             ${{ runner.temp }}/compatibility-browser-report.json
+            ${{ runner.temp }}/node-tasks-browser-report.json
           if-no-files-found: warn
 
   # Inventario diagnóstico independiente: incluye todo el árbol Git, también NODE.

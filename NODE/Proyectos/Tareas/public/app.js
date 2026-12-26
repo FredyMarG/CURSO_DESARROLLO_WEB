@@ -10,13 +10,15 @@
   const input = document.getElementById('taskInput'); // Campo de descripción
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null; // Botón de envío
   const listEl = document.getElementById('taskList'); // Lista de tareas
-  const errorBox = document.getElementById('errorBox'); // Contenedor de errores
+  const errorBox = document.getElementById('errorBox'); // Alerta accesible de errores.
+  const feedback = document.getElementById('taskFeedback'); // Estado accesible de las operaciones terminadas.
   const jsonPreview = document.getElementById('jsonPreview'); // Visor de tareas.json
   const ndjsonPreview = document.getElementById('ndjsonPreview'); // Visor de eventos.ndjson
   const modeBadge = document.getElementById('modeBadge'); // Insignia de estado del servidor
   const serverHint = document.getElementById('serverHint'); // Instrucciones del entorno activo
 
-  let useNodeApi = false; // Indica si la API real de Node.js está activa
+  let useNodeApi = false; // Indica si la API real de Node.js está activa.
+  let actionInProgress = false; // Evita que respuestas de dos acciones simultáneas reconstruyan la lista fuera de orden.
 
   // Helper único para peticiones fetch JSON con manejo consistente de errores
   async function requestJson(url, options) {
@@ -41,13 +43,22 @@
   }
 
   // Ejecuta una acción asíncrona limpiando errores previos, re-renderizando y capturando fallos
-  async function ejecutarAccion(accion) {
-    errorBox.textContent = '';
+  async function ejecutarAccion(accion, mensaje) {
+    if (actionInProgress) return; // Evita duplicar la petición mientras el usuario espera.
+    actionInProgress = true;
+    if (submitBtn) submitBtn.disabled = true; // No permite otro envío del formulario durante la operación.
+    errorBox.textContent = ''; // Retira el diagnóstico anterior antes de iniciar.
+    feedback.textContent = ''; // Facilita anunciar incluso dos operaciones con el mismo mensaje.
     try {
-      await accion();
-      await render();
+      await accion(); // Espera la respuesta del servidor real.
+      await render(); // Solo tras guardarse, reconstruye la lista y ambos visores.
+      feedback.textContent = mensaje; // Confirma el resultado en una región de estado.
+      if (input && !input.disabled) input.focus(); // Después de retirar o recrear botones, devuelve foco a un control estable.
     } catch (err) {
-      errorBox.textContent = `❌ ${err.message}`;
+      errorBox.textContent = `❌ ${err.message}`; // No declara éxito cuando falla una solicitud.
+    } finally {
+      actionInProgress = false; // Permite recuperar la interacción tras éxito o error.
+      if (submitBtn) submitBtn.disabled = !useNodeApi; // La vista estática continúa sin poder escribir.
     }
   }
 
@@ -109,7 +120,8 @@
       btnDone.type = 'button';
       btnDone.className = 'mini-btn btn-done';
       btnDone.textContent = 'Completar';
-      btnDone.addEventListener('click', () => ejecutarAccion(() => apiCompletar(t.id)));
+      btnDone.setAttribute('aria-label', 'Completar tarea: ' + t.descripcion); // Diferencia botones repetidos de cada tarea.
+      btnDone.addEventListener('click', () => ejecutarAccion(() => apiCompletar(t.id), 'Tarea completada.'));
       btns.appendChild(btnDone);
     }
 
@@ -117,7 +129,8 @@
     btnDel.type = 'button';
     btnDel.className = 'mini-btn btn-del';
     btnDel.textContent = 'Eliminar';
-    btnDel.addEventListener('click', () => ejecutarAccion(() => apiEliminar(t.id)));
+    btnDel.setAttribute('aria-label', 'Eliminar tarea: ' + t.descripcion); // Identifica la tarea afectada mediante su nombre.
+    btnDel.addEventListener('click', () => ejecutarAccion(() => apiEliminar(t.id), 'Tarea eliminada.'));
     btns.appendChild(btnDel);
 
     li.append(info, btns);
@@ -156,8 +169,8 @@
     e.preventDefault();
     await ejecutarAccion(async () => {
       await apiCrear(input.value);
-      input.value = '';
-    });
+      input.value = ''; // Limpia solo cuando la creación fue aceptada.
+    }, 'Tarea creada.');
   });
 
   (async function init() {
@@ -171,6 +184,10 @@
       modeBadge.textContent = 'Servidor Node.js requerido';
       serverHint.innerHTML = 'Esta publicación es estática y no simula persistencia. Ejecuta <code>npm run web</code> dentro de <code>NODE/Proyectos/Tareas</code> y abre <code>http://localhost:3000</code>.';
     }
-    await render();
+    try {
+      await render(); // Puede fallar si el servidor deja de responder tras detectarlo.
+    } catch (err) {
+      errorBox.textContent = `❌ ${err.message}`; // No presenta datos simulados ni una promesa rechazada sin capturar.
+    }
   })();
 })();

@@ -1555,7 +1555,7 @@ async function main() {
 }
 
 // Comparte la detección del navegador sin iniciar el recorrido al importar este archivo.
-module.exports = { findBrowser, sendMedia };
+module.exports = { findBrowser, runBrowser, sendMedia };
 // Solo ejecuta el recorrido cuando Node recibe este archivo como programa principal.
 if (require.main === module) {
   main().catch(error => {

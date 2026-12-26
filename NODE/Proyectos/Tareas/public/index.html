@@ -8,10 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Título mostrado en la pestaña del navegador -->
   <title>03. Gestor de Tareas — Proyecto Node.js</title>
-  <!-- Preconexión a Google Fonts para acelerar la descarga de tipografías -->
-  <!-- Fuentes Fira Code (código/JSON) y Outfit (interfaz) -->
-  <!-- Hoja de estilos externa con el tema oscuro neón y scrollbars personalizados -->
-  <!-- Favicon oficial de Node.js desde Flaticon -->
+  <!-- Tipografía, estilos e icono se cargan de recursos locales compartidos, también en modo offline. -->
   <!-- Infraestructura única del curso: también se sirve desde el servidor local de Node. -->
   <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
   <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" />
@@ -28,6 +25,10 @@
       <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
       <h1>03. Gestor de Tareas (Node.js + JSON + NDJSON)</h1>
       <p class="academy-practice-description">Gestor CRUD full-stack sin dependencias externas: API REST nativa con <code>node:http</code>, persistencia en <code>tareas.json</code>, bitácora de auditoría en <code>eventos.ndjson</code> y eventos con <code>EventEmitter</code>.</p>
+      <div class="academy-project-actions" role="group" aria-label="Guía y criterios del proyecto">
+        <a class="academy-pill-btn" href="../../../../NODE/Proyectos/Tareas/documentacion/01-guia-construccion.md">Guía de construcción</a>
+        <a class="academy-pill-btn" href="../../../../NODE/Proyectos/Tareas/rubrica.json">Rúbrica</a>
+      </div>
     </header>
     <!-- Aplicación real: estilos limitados a este escenario, fuera de la navegación común. -->
     <div data-node-demo="tasks">
@@ -48,7 +49,9 @@
           <button class="btn-add" type="submit">+ Agregar</button>
         </form>
         <!-- Contenedor reservado para mostrar errores de validación o red -->
-        <div class="error-msg" id="errorBox"></div>
+        <div class="error-msg" id="errorBox" role="alert"></div>
+        <!-- Anuncia la operación terminada sin depender del color o de inspeccionar toda la lista. -->
+        <p class="hint" id="taskFeedback" role="status"></p>
         <!-- Lista dinámica donde JS inserta cada tarea como <li> -->
         <ul class="task-list" id="taskList"></ul>
         <!-- Texto informativo que indica dónde se están guardando los datos -->

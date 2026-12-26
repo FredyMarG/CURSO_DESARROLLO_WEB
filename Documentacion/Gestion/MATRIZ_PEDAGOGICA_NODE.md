@@ -1,5 +1,18 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## NODE-GESTOR-NATIVO-ROBUSTEZ-01 · 2026-12-25
+
+Base `ef4e69bf7c0fc7b6efd249145b161839e7a0c453` con CI/Pages exitosas. Gestor de Tareas, proyecto 03, integra M06/08/09/10/11/12/13/14/15 sin dependencias externas. Las cuatro competencias de la rúbrica conservan sus pesos.
+
+| Competencia | Contraste con código y práctica | Resultado local |
+| --- | --- | --- |
+| HTTP nativo, JSON y bytes (M08/M14) | `src/server.js`, contrato de método/ruta, tamaño, UTF-8, origen, errores | Base corrompía emoji y aceptaba escritura ajena; pruebas posteriores 201/400/403/413/415/500 y texto exacto |
+| Archivos, asincronía y errores (M09/M10) | `src/storage.js`, instantánea, cola y temporal | Base 7/11 lecturas parciales; después lectura anterior/nueva, corrupción y duplicados sin pérdida y recuperación |
+| Process, eventos y dominio (M06/M11/M12/M13/M15) | `src/index.js`, `src/bus.js`, `src/tareas.js`, pruebas y variante autónoma | Bash: CRUD con tres hechos del mismo ID; npm test 16/16 incluidas 8 pruebas del repositorio Pedidos |
+| DOM/Fetch, feedback y foco | `public/app.js`, vista estática, guía/rúbrica | API real y recursos 200; Chromium local ausente, pendiente Chrome remoto del nuevo SHA |
+
+Referencias oficiales de la matriz aplicables: [HTTP](https://nodejs.org/docs/latest-v24.x/api/http.html), [Buffer](https://nodejs.org/docs/latest-v24.x/api/buffer.html), [fs](https://nodejs.org/docs/latest-v24.x/api/fs.html), [events](https://nodejs.org/docs/latest-v24.x/api/events.html). La extensión de pedidos y motores siguen siendo complementarias. La aceptación de foco mediante Chrome no sustituye teclado físico, Narrador ni dominio Node. Pendiente CI/Pages del SHA publicado.
+
 ## NODE-GUÍAS-NATIVAS-Y-REGRESIÓN-01 · 2026-12-25
 
 La base `a8d9fa1739c2a1332b5ea4d3776e3c73a25632ce` obtuvo [Chrome](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51880182824/job/160397464022), Windows, Ubuntu y [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51880182783) exitosos; CI global falló por conteos del nuevo test de etiquetas (se omitió M01 del total). Las 17 presentaciones aprobaron el recorrido inicial en siete anchos (119), navegación/estados accesibles, índice, foco y lector; M06 cuatro combinaciones de entrada literal. Se corrige el conteo: 23 controles y 17 editores, donde M01 ya tenía 2 + 1.
@@ -12,7 +25,7 @@ La base `a8d9fa1739c2a1332b5ea4d3776e3c73a25632ce` obtuvo [Chrome](https://githu
 | 16 Autenticación | Hash con sal independiente, vigencia y propiedad; distinguir AuthN/AuthZ, cookies, JWT | Laboratorio 4/4, mutación 3/4, restauración 4/4 |
 | 17 Despliegue | Configuración, salud, disponibilidad, cierre y reversión | Puerto inválido rechazado, HTTP 200, SIGTERM código 0 |
 
-Las cuatro guías afectadas preservan prácticas anteriores, y el lector se comprueba por igualdad exacta de las 17 fuentes Markdown. Referencias oficiales ya presentes: [API OS](https://nodejs.org/docs/latest-v24.x/api/os.html), [API Assert](https://nodejs.org/docs/latest-v24.x/api/assert.html), [API Crypto](https://nodejs.org/docs/latest-v24.x/api/crypto.html), [API Process](https://nodejs.org/docs/latest-v24.x/api/process.html). La evidencia de implementación no sustituye el dominio humano. Pendiente CI y Pages del SHA posterior.
+Las cuatro guías afectadas preservan prácticas anteriores, y el lector se comprueba por igualdad exacta de las 17 fuentes Markdown. Referencias oficiales ya presentes: [API OS](https://nodejs.org/docs/latest-v24.x/api/os.html), [API Assert](https://nodejs.org/docs/latest-v24.x/api/assert.html), [API Crypto](https://nodejs.org/docs/latest-v24.x/api/crypto.html), [API Process](https://nodejs.org/docs/latest-v24.x/api/process.html). La evidencia de implementación no sustituye el dominio humano. CI y Pages confirmadas para `ef4e69bf7c0fc7b6efd249145b161839e7a0c453`: [CI 51880791322](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51880791322) y [Pages 51880791282](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51880791282), inventario 24/24, Windows/Ubuntu/Chrome exitosos.
 
 ## NODE-PORTADA-EVALUACIÓN-NATIVA-01 · 2026-12-25
 

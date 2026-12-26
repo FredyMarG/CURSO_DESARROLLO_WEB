@@ -9,14 +9,15 @@ import test, { after } from 'node:test';
 // Las aserciones estrictas evitan conversiones; assert.equal compara con Object.is.
 import assert from 'node:assert/strict';
 // Importamos las funciones de negocio que vamos a probar desde src/tareas.js
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, readFile, writeFile, readdir } from 'node:fs/promises'; // Pruebas de archivos temporales y recuperación.
+import http from 'node:http'; // Envía fragmentos binarios y cabeceras controladas sin depender de fetch.
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const dataDir = await mkdtemp(join(tmpdir(), 'curso-tareas-'));
 process.env.TAREAS_DATA_DIR = dataDir;
 const { crear, listar, completar, eliminar } = await import('../src/tareas.js');
-const { leerEventos, guardarTareas } = await import('../src/storage.js');
+const { leerEventos, guardarTareas, leerTareas } = await import('../src/storage.js');
 const { server } = await import('../src/server.js');
 after(async () => {
   await leerEventos();
@@ -68,6 +69,8 @@ test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) =
     ['/', 'id="taskForm"'],
     ['/index.html', 'RESOURCES COURSE/js/portal.js'],
     ['/NODE/Proyectos/Tareas/public/index.html', 'id="taskForm"'],
+    ['/NODE/Proyectos/Tareas/documentacion/01-guia-construccion.md', 'Modalidad guiada'],
+    ['/NODE/Proyectos/Tareas/rubrica.json', '03. Gestor de tareas'],
     ['/RESOURCES%20COURSE/config/courses.js', 'Gestor de tareas'],
     ['/RESOURCES%20COURSE/css/academy.css', 'data-node-demo="tasks"'],
     ['/RESOURCES%20COURSE/js/academy.js', 'AcademyPracticeNavigation'],
@@ -81,6 +84,9 @@ test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) =
   // Comprueba recursos locales de la plantilla, sin fuentes remotas ni hojas activas duplicadas.
   const page = await (await fetch(base + '/')).text();
   assert.match(page, /data-academy-practice-nav/);
+  assert.match(page, /id="taskFeedback" role="status"/);
+  assert.match(page, /id="errorBox" role="alert"/);
+  assert.match(page, /documentacion\/01-guia-construccion\.md/);
   assert.doesNotMatch(page, /fonts\.googleapis\.com|href="\.\/styles\.css"/);
   const font = await fetch(base + '/RESOURCES%20COURSE/assets/fonts/outfit-latin.woff2');
   assert.equal(font.status, 200);
@@ -149,4 +155,132 @@ test('un prefijo ambiguo no completa ni elimina y la cola sigue disponible', asy
   assert.equal((await completar('abc2')).id, 'abc2');
   await eliminar('abc2'); // Ahora queda una sola coincidencia.
   assert.equal((await eliminar('abc')).id, 'abc1'); // Se prueba el prefijo único después de retirar la segunda.
+});
+
+/** Abre el servidor local exportado con puerto efímero; no usa el puerto del alumno. */
+async function escuchar(t) {
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  t.after(() => new Promise(resolve => server.close(resolve))); // Cierra aun si una aserción falla.
+  return 'http://127.0.0.1:' + server.address().port;
+}
+
+// Divide deliberadamente el cuerpo: no delegamos el buffering a fetch.
+function enviarFragmentos(base, buffer, corte, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const req = http.request(base + '/api/tareas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Content-Length': buffer.length, Connection: 'close', ...headers },
+    }, res => {
+      const fragmentos = [];
+      res.on('data', chunk => fragmentos.push(chunk));
+      res.on('end', () => {
+        try {
+          resolve({ status: res.statusCode, body: JSON.parse(Buffer.concat(fragmentos).toString('utf8')) });
+        } catch (error) { reject(error); }
+      });
+      res.on('error', reject);
+    });
+    req.on('error', reject);
+    req.write(buffer.subarray(0, corte)); // Primer trozo termina dentro de un carácter multibyte.
+    setTimeout(() => req.end(buffer.subarray(corte)), 60); // Separa las escrituras por tiempo en loopback.
+  });
+}
+
+test('HTTP: UTF-8 partido entre chunks no corrompe el texto y bytes inválidos devuelven 400', async t => {
+  const base = await escuchar(t);
+  const texto = 'Café 😃'; // Incluye caracteres de 2 y 4 bytes.
+  const buffer = Buffer.from(JSON.stringify({ descripcion: texto }));
+  const corte = buffer.indexOf(Buffer.from('😃')) + 1;
+  const creada = await enviarFragmentos(base, buffer, corte);
+  assert.equal(creada.status, 201);
+  assert.equal(creada.body.descripcion, texto);
+  assert.equal((await listar()).find(tarea => tarea.id === creada.body.id).descripcion, texto);
+  await eliminar(creada.body.id);
+  const antes = await listar();
+  const invalido = Buffer.concat([Buffer.from('{"descripcion":"'), Buffer.from([0xc3, 0x28]), Buffer.from('"}')]);
+  const rechazada = await enviarFragmentos(base, invalido, invalido.length - 1);
+  assert.equal(rechazada.status, 400);
+  assert.deepEqual(await listar(), antes); // No se guardó texto con reemplazos U+FFFD.
+});
+
+test('HTTP: origen externo, Host ajeno y formato no JSON no mutan el almacén', async t => {
+  const base = await escuchar(t);
+  const antes = await listar();
+  const body = JSON.stringify({ descripcion: 'Prueba de origen' });
+  const externa = await fetch(base + '/api/tareas', {
+    method: 'POST', headers: { Origin: 'https://example.invalid', 'Content-Type': 'text/plain' }, body,
+  });
+  assert.equal(externa.status, 403); // CORS por sí solo no habría rechazado esta escritura.
+  assert.equal(externa.headers.get('access-control-allow-origin'), null);
+  await externa.text();
+  const sinJson = await fetch(base + '/api/tareas', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
+  assert.equal(sinJson.status, 415);
+  await sinJson.text();
+  const hostAjeno = await enviarFragmentos(base, Buffer.from(body), 5, { Host: 'example.invalid' });
+  assert.equal(hostAjeno.status, 403);
+  assert.deepEqual(await listar(), antes);
+  const local = await fetch(base + '/api/tareas', {
+    method: 'POST', headers: { Origin: 'http://localhost:8080', 'Content-Type': 'application/json; charset=utf-8' }, body,
+  });
+  assert.equal(local.status, 201); // No rompe los clientes locales autorizados en el ejercicio.
+  assert.equal(local.headers.get('access-control-allow-origin'), 'http://localhost:8080');
+  const tarea = await local.json();
+  for (const method of ['PATCH', 'DELETE']) {
+    const rechazada = await fetch(base + '/api/tareas/' + tarea.id, { method, headers: { Origin: 'https://example.invalid' } });
+    assert.equal(rechazada.status, 403);
+    await rechazada.text();
+  }
+  assert.equal((await listar()).find(registro => registro.id === tarea.id).completada, false); // Ni completó ni eliminó.
+  await eliminar(tarea.id);
+});
+
+test('almacenamiento: lecturas simultáneas observan JSON anterior o nuevo completo', async () => {
+  const anteriores = await leerTareas();
+  const estados = ['a', 'b'].map(id => [{ id, descripcion: id.repeat(1_000_000), completada: false }]);
+  let lecturas = 0;
+  try {
+    await guardarTareas(estados[0]);
+    for (let i = 0; i < 4; i++) {
+      let terminado = false;
+      const escritura = guardarTareas(estados[(i + 1) % 2]).finally(() => { terminado = true; });
+      do {
+        const leido = await leerTareas(); // Si se truncara el destino aparecería SyntaxError o una lista incompleta.
+        assert.deepEqual(leido, leido[0]?.id === 'a' ? estados[0] : estados[1]);
+        lecturas++;
+      } while (!terminado);
+      await escritura;
+    }
+    assert.ok(lecturas >= 4);
+    assert.deepEqual(await leerTareas(), estados[0]);
+    assert.equal((await readdir(dataDir)).some(n => n.startsWith('.tareas.')), false); // No quedan temporales de una escritura exitosa.
+  } finally {
+    await guardarTareas(anteriores); // Restaura exclusivamente el almacén temporal.
+  }
+});
+
+test('almacenamiento: JSON inválido o duplicado no se sobrescribe; HTTP 500 no filtra detalles', async t => {
+  const anteriores = await leerTareas();
+  const archivo = join(dataDir, 'tareas.json');
+  const base = await escuchar(t);
+  try {
+    for (const incorrecto of ['malformado-dato-ficticio', '{}', JSON.stringify([
+      { id: 'dup', descripcion: 'a', completada: false },
+      { id: 'dup', descripcion: 'b', completada: false },
+    ])]) {
+      await writeFile(archivo, incorrecto, 'utf8'); // Introduce el fallo solo en el archivo temporal.
+      await assert.rejects(() => crear('No debe reemplazar datos'));
+      assert.equal(await readFile(archivo, 'utf8'), incorrecto); // Preserva exactamente los bytes.
+      const respuesta = await fetch(base + '/api/tareas');
+      assert.equal(respuesta.status, 500);
+      assert.deepEqual(await respuesta.json(), { error: 'Error interno del servidor' });
+    }
+  } finally {
+    await guardarTareas(anteriores); // Recupera la práctica sin tratar corrupción como lista vacía.
+  }
+  const recuperada = await crear('Recuperación');
+  assert.ok((await listar()).some(tarea => tarea.id === recuperada.id));
+  await eliminar(recuperada.id);
 });
