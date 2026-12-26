@@ -79,7 +79,9 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
         select.value = value; action.click();
         check('JS M02: respaldo nullish ' + value, output.textContent.includes('entrada || 100 -> 100') && output.textContent.includes('entrada ?? 100 -> ' + expected) && doc.activeElement === action);
       }
-      const tables = [...doc.querySelectorAll('.presentation-wrapper table.compare-table')];
+      // academy.js traslada la teoría al carrusel reconstruido, no queda en la fuente histórica.
+      await waitFor('JS M02 tablas visibles en carrusel', () => !!doc.querySelector('#jrSlidesBody table.compare-table'));
+      const tables = [...doc.querySelectorAll('#jrSlidesBody table.compare-table')];
       check('JS M02: tablas de operadores completas', tables.length > 0 && tables.every(table => [...table.tBodies].every(body => [...body.rows].every(row => row.cells.length === table.tHead.rows[0].cells.length))) && tables.some(table => table.textContent.includes('x ||= y')) && tables.some(table => table.textContent.includes('**=')));
     } else if (label === 'M03') {
       const input = by('xss-input'), button = by('btn-xss-safe'), output = by('out-xss');

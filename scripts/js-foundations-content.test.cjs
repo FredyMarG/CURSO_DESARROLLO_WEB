@@ -6,7 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
-const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+// Normaliza únicamente finales de línea de checkout (Git en Windows puede convertir LF a CRLF).
+const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const docs = 'JAVASCRIPT/Documentacion/apuntes/Fundamentos/';
 const modulePath = 'JAVASCRIPT/Fundamentos/';
 const decode = source => source.replace(/&quot;|&#x27;|&lt;|&gt;|&amp;/g, entity => ({
