@@ -433,3 +433,18 @@ test('M16 actividades: tres soluciones literales coinciden y estados de teléfon
         }
     }
 });
+
+
+test('M13: el marco serializa programas con delimitadores de marcado y captura salida sin insertarla en HTML', () => {
+    const source=read(modulePath+'03. Funciones Flecha/app.js');
+    const setup=source.slice(source.indexOf('const encodedCode ='),source.indexOf('document.body.append(frame);'));
+    const codeToRun='console.log("</script><b>literal</b>"); throw new Error("prueba")';
+    const frame={};
+    vm.runInNewContext(setup,{codeToRun,frame});
+    assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+    assert.doesNotMatch(frame.srcdoc,/<b>literal<\/b>/);
+    const script=frame.srcdoc.match(/<script>([\s\S]*)<\/script>/)[1];
+    const messages=[];
+    vm.runInNewContext(script,{parent:{postMessage(data){messages.push(data)}},console:{},addEventListener(){}});
+    assert.deepEqual(messages.map(x=>[x.type,x.text]),[['info','</script><b>literal</b>'],['error','Error: prueba'],['done','error']]);
+});

@@ -292,17 +292,28 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     if(label==='M13'){
       const editor=by('liveCodeEditor'), run=by('btnRunEditorCode'), log=by('consoleLogsContainer'), select=by('codePresetSelect');
       select.value='preset-arrow-2';select.dispatchEvent(new (browser().Event)('change'));
+      check('JS M13: selección carga el preset real',editor.value.includes('crearUsuarioCorrecto'));
+      // El reloj virtual de Chrome puede adelantar temporizadores mientras se carga un marco opaco.
+      // Igual que el gestor Node, una petición local pequeña cede el turno a los procesos del navegador.
+      const waitForOutput=async(label,predicate)=>{
+        for(let i=0;i<100;i++){
+          if(predicate())return;
+          await fetch(new URL('../../../RESOURCES%20COURSE/assets/icons/js.svg',browser().location.href),{cache:'no-store'});
+        }
+        throw new Error(label+' · consola: '+log.textContent.slice(0,160));
+      };
       run.focus();run.click();
-      await waitFor('M13 preset de objetos',()=>log.textContent.includes('Fredy'));
+      check('JS M13: crea marco aislado al ejecutar',!!doc.querySelector('iframe[title="Entorno aislado del playground"][sandbox="allow-scripts"]'));
+      await waitForOutput('M13 preset de objetos',()=>log.textContent.includes('Fredy'));
       check('JS M13: objeto literal y bloque sin retorno se ejecutan',log.textContent.includes('undefined') && log.textContent.includes('Fredy') && log.getAttribute('role')==='log' && editor.hasAttribute('aria-label') && doc.activeElement===run);
       const before=browser().console.log;
       editor.value='try{parent.document.body}catch(e){console.log("DOM:"+e.name)};try{localStorage.getItem("js_progress")}catch(e){console.log("PROGRESO:"+e.name)};console.log("<b>literal</b>")';
       run.click();
-      await waitFor('M13 aislamiento del playground',()=>log.textContent.includes('<b>literal</b>'));
+      await waitForOutput('M13 aislamiento del playground',()=>log.textContent.includes('<b>literal</b>'));
       check('JS M13: origen opaco, salida segura y consola anfitriona intacta',log.textContent.includes('DOM:SecurityError') && log.textContent.includes('PROGRESO:SecurityError') && !log.querySelector('b') && browser().console.log===before);
       editor.value='throw new Error("prueba controlada")';
       run.click();
-      await waitFor('M13 error controlado',()=>log.textContent.includes('prueba controlada'));
+      await waitForOutput('M13 error controlado',()=>log.textContent.includes('prueba controlada'));
       check('JS M13: captura de excepción',log.querySelector('.error-line')?.textContent.includes('prueba controlada'));
       by('btnClearConsole').click();
       check('JS M13: limpieza retira la ejecución',!doc.querySelector('iframe[title="Entorno aislado del playground"]') && log.textContent.includes('Consola limpiada'));
