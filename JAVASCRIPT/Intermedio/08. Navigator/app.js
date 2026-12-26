@@ -2,8 +2,8 @@
  * ============================================================================
  * JAVASCRIPT (INTERMEDIO) - MÓDULO: EL OBJETO NAVIGATOR (BOM)
  * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
+ * CONTROLADOR DEL LABORATORIO EN VIVO; navegación compartida en slides.js
+ * Demostración pedagógica; datos reportados o simulados según el entorno.
  * ============================================================================
  */
 
@@ -14,12 +14,7 @@
     /* ==========================================================================
        1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
        ========================================================================== */
-    const AppState = {
-        currentSlide: 1,
-        totalSlides: 12,
-        viewMode: 'slides',
-        overviewOpen: false
-    };
+    // El motor compartido controla el estado de presentación; no se duplica aquí.
 
     /* ==========================================================================
        2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
@@ -67,7 +62,7 @@
             }
             if (this.onlineText) this.onlineText.textContent = String(isOnline); // Evalúa condición lógica
             if (this.onlineBadge) { // Evalúa condición lógica
-                this.onlineBadge.textContent = isOnline ? '🟢 En línea' : '🔴 Sin conexión'; // Actualiza contenido en el DOM
+                this.onlineBadge.textContent = isOnline ? 'En línea según el navegador' : 'Sin conexión según el navegador'; // Actualiza contenido en el DOM
                 this.onlineBadge.className = isOnline ? 'badge badge-emerald' : 'badge badge-purple';
             }
 
@@ -76,13 +71,13 @@
                 this.langEl.textContent = `${navigator.language} (${langs})`; // Actualiza contenido en el DOM
             }
             if (this.cpuEl) { // Evalúa condición lógica
-                this.cpuEl.textContent = `${navigator.hardwareConcurrency || 'N/D'} hilos lógicos`; // Actualiza contenido en el DOM
+                this.cpuEl.textContent = `${navigator.hardwareConcurrency || 'N/D'} procesadores lógicos reportados`; // Actualiza contenido en el DOM
             }
             if (this.cookiesEl) { // Evalúa condición lógica
-                this.cookiesEl.textContent = navigator.cookieEnabled ? 'Habilitadas (true)' : 'Bloqueadas (false)'; // Actualiza contenido en el DOM
+                this.cookiesEl.textContent = typeof navigator.cookieEnabled === 'boolean' ? String(navigator.cookieEnabled) + ' (indicador)' : 'No disponible'; // Actualiza contenido en el DOM
             }
             if (this.pdfEl) { // Evalúa condición lógica
-                this.pdfEl.textContent = navigator.pdfViewerEnabled ? 'Soportado (true)' : 'No soportado (false)'; // Actualiza contenido en el DOM
+                this.pdfEl.textContent = typeof navigator.pdfViewerEnabled === 'boolean' ? String(navigator.pdfViewerEnabled) : 'No disponible'; // Actualiza contenido en el DOM
             }
             if (this.platformEl) { // Evalúa condición lógica
                 this.platformEl.textContent = navigator.platform || 'No reportada'; // Actualiza contenido en el DOM
@@ -93,12 +88,12 @@
         bindNetworkEvents() {
             window.addEventListener('online', () => { // Registra escuchador de evento en el DOM
                 this.refreshDiagnostics();
-                this.log('🟢 [Evento online] Conexión de red restablecida.');
+                this.log('🟢 [Evento online] El navegador reporta estado en línea; comprueba la petición real.');
             });
 
             window.addEventListener('offline', () => { // Registra escuchador de evento en el DOM
                 this.refreshDiagnostics();
-                this.log('🔴 [Evento offline] Se perdió la conexión de red.');
+                this.log('🔴 [Evento offline] El navegador reporta estado sin conexión.');
             });
         },
 
@@ -113,7 +108,7 @@
 
             if (this.btnEstimate) { // Evalúa condición lógica
                 this.btnEstimate.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    if (!('storage' in navigator) || !('estimate' in navigator.storage)) { // Evalúa condición lógica
+                    if (typeof navigator.storage?.estimate !== 'function') { // Evalúa condición lógica
                         if (this.storageEl) this.storageEl.textContent = 'No soportado'; // Evalúa condición lógica
                         this.log('⚠️ navigator.storage.estimate() no está disponible en este contexto.');
                         return; // Retorna el resultado de la función
@@ -121,13 +116,14 @@
 
                     try { // Inicia bloque protegido contra errores
                         const { usage, quota } = await navigator.storage.estimate(); // Declara e inicializa variable local
-                        const usedMB = (usage / (1024 * 1024)).toFixed(2); // Declara e inicializa variable local
-                        const quotaGB = (quota / (1024 * 1024 * 1024)).toFixed(2); // Declara e inicializa variable local
-                        const text = `${usedMB} MB / ${quotaGB} GB`; // Declara e inicializa variable local
+                        const usedMB = Number.isFinite(usage) ? (usage / 1024 ** 2).toFixed(2) + ' MiB' : 'N/D';
+                        const quotaGB = Number.isFinite(quota) ? (quota / 1024 ** 3).toFixed(2) + ' GiB' : 'N/D';
+                        const text = usedMB + ' / ' + quotaGB;
                         if (this.storageEl) this.storageEl.textContent = text; // Evalúa condición lógica
-                        this.log(`💾 [storage.estimate] Uso actual: ${usedMB} MB de ${quotaGB} GB asignados.`);
+                        this.log(`💾 [storage.estimate] Estimación del origen: ${usedMB} / ${quotaGB}.`);
                     } catch (err) {
-                        this.log(`❌ Error al estimar almacenamiento: ${err.message}`);
+                        if (this.storageEl) this.storageEl.textContent = 'No se pudo estimar';
+                        this.log('Error al estimar almacenamiento: ' + err.message);
                     }
                 });
             }
@@ -150,7 +146,7 @@
                             await navigator.clipboard.writeText(report);
                             this.log('📋 Reporte copiado al portapapeles con navigator.clipboard.writeText().');
                         } catch (err) {
-                            this.log(`⚠️ No se pudo copiar al portapapeles: ${err.message}`);
+                            this.log('No se pudo copiar: ' + err.message + '. Reporte para copiar manualmente: ' + report);
                         }
                     } else {
                         this.log(`ℹ️ Reporte generado: ${report}`);
@@ -161,7 +157,7 @@
             if (this.btnClear) { // Evalúa condición lógica
                 this.btnClear.addEventListener('click', () => { // Registra escuchador de evento en el DOM
                     if (this.terminal) { // Evalúa condición lógica
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
+                        this.terminal.replaceChildren(); // Actualiza contenido en el DOM
                         this.log('🧹 Terminal de diagnóstico limpiado.');
                     }
                 });
@@ -212,12 +208,17 @@
 
             const line = document.createElement('div'); // Declara e inicializa variable local
             line.className = 'nv-log-line';
-            line.innerHTML = `
-                <span class="nv-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
+            // No interpretar mensajes, datos del navegador ni errores como marcado.
+            const time = document.createElement('span');
+            time.className = 'nv-log-time';
+            time.textContent = '[' + timeStr + ']';
+            const body = document.createElement('span');
+            body.textContent = message;
+            line.append(time, body);
 
             this.terminal.appendChild(line);
+            // Limita el historial de eventos para no acumular nodos indefinidamente.
+            if (this.terminal.childElementCount > 100) this.terminal.firstElementChild.remove();
             this.terminal.scrollTop = this.terminal.scrollHeight;
         }
     };

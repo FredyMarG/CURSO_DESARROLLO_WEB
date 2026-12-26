@@ -45,7 +45,7 @@
         </ol>
             <h3>Criterios de aceptación</h3>
             <ul><li>Extrae href, hostname, pathname y protocol desde window.location.</li><li>Formatea cada propiedad en tarjetas o filas legibles.</li><li>Funciona en servidor local, GitHub Pages y archivo local; puede no existir host. Separa consulta y fragmento y registra scrollY y las dimensiones CSS.</li></ul>
-            <p><strong>Resultado esperado:</strong> despliega los componentes reales de la URL actual, incluyendo host, consulta y fragmento; distingue viewport, pantalla CSS y desplazamiento.</p>
+            <p><strong>Resultado esperado:</strong> despliega los componentes reales de la URL actual, incluyendo host, consulta y fragmento; distingue viewport, ventana exterior, pantalla CSS y desplazamiento. BarProp no detecta pantalla completa; compara con el inspector y redimensiona para observar las medidas reales.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -76,6 +76,7 @@
             <p id="fragment" class="resultado-msg"></p>
             <p id="viewport" class="resultado-msg"></p>
             <p id="screenSize" class="resultado-msg"></p>
+            <p id="barra" class="resultado-msg"></p><p id="exterior" class="resultado-msg"></p>
             <p id="desplazamiento" class="resultado-msg"></p>
         </div>
     </div>
@@ -116,6 +117,8 @@ document.getElementById("aceptar").addEventListener("click", () =&gt; {
         fragment: "Fragmento: " + (location.hash || "(vacío)"),
         viewport: "Viewport: " + innerWidth + " × " + innerHeight + " px CSS",
         screenSize: "Pantalla reportada: " + screen.width + " × " + screen.height + " px CSS",
+        barra: "locationbar.visible (indicador, no pantalla completa): " + (window.locationbar?.visible ?? "N/D"),
+        exterior: "Ventana exterior: " + outerWidth + " × " + outerHeight + " px CSS",
         desplazamiento: "Desplazamiento de página: " + Math.round(scrollY) + " px CSS"
     };
     for (const [id, texto] of Object.entries(datos)) { // Renderiza cada campo de la lectura actual.

@@ -32,13 +32,13 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">📡</div>
                         <h3>Red &amp; Cookies</h3>
-                        <p>Detecta conectividad con <code>onLine</code> y verifica permisos de cookies con <code>cookieEnabled</code>.</p>
+                        <p>Consulta la señal de conectividad con <code>onLine</code> y verifica permisos de cookies con <code>cookieEnabled</code>.</p>
                     </div>
 
                     <div class="hero-card">
                         <div class="hero-card-icon">⚡</div>
                         <h3>Hardware &amp; Disco</h3>
-                        <p>Consulta núcleos de CPU (<code>hardwareConcurrency</code>) y espacio con <code>navigator.storage</code>.</p>
+                        <p>Consulta concurrencia reportada (<code>hardwareConcurrency</code>) y espacio con <code>navigator.storage</code>.</p>
                     </div>
 
                     <div class="hero-card">
@@ -167,7 +167,7 @@
                 </div>
 
                 <div class="note-box alert-note">
-                    <strong>⚠️ Advertencia técnica:</strong> <code>navigator.onLine === true</code> confirma conexión con un router o red local, pero no garantiza acceso real a internet. Combínalo siempre con <code>try / catch</code> en tus peticiones <code>fetch()</code>.
+                    <strong>⚠️ Advertencia técnica:</strong> <code>navigator.onLine === true</code> es una heurística del navegador; no garantiza conexión con un router ni acceso a internet. Combínalo siempre con <code>try / catch</code> en tus peticiones <code>fetch()</code>.
                 </div>
             </div>
         </section>
@@ -189,7 +189,7 @@
                     <div class="col-card glass-card">
                         <div class="card-icon">⚡</div>
                         <h3>Concurrencia (CPU)</h3>
-                        <p><code>navigator.hardwareConcurrency</code> devuelve el número de procesadores lógicos disponibles.</p>
+                        <p><code>navigator.hardwareConcurrency</code> reporta una estimación de procesadores lógicos disponibles para el agente de usuario.</p>
                         <div class="code-snippet code-block">
                             <code>const nucleos = navigator.hardwareConcurrency || 4;<br>
                             const poolWorkers = Math.max(1, nucleos - 1);</code>
@@ -280,7 +280,7 @@
                 </div>
 
                 <div class="note-box alert-note">
-                    <strong>💡 Limpieza obligatoria:</strong> Al cerrar la vista previa, ejecuta <code>stream.getTracks().forEach(t => t.stop())</code> para apagar la luz física de la cámara.
+                    <strong>💡 Limpieza obligatoria:</strong> Al cerrar la vista previa, ejecuta <code>stream.getTracks().forEach(t => t.stop())</code> para liberar las pistas obtenidas por esta página. Ejecuta la captura solo tras una acción del usuario y en contexto seguro.
                 </div>
             </div>
         </section>
@@ -311,7 +311,7 @@
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Feature Detection vs User-Agent Sniffing</h3>
                         <p>
-                            Nunca escribas <code>if (navigator.userAgent.includes("Chrome"))</code>. Verifica siempre si la característica existe: <code>if ("mediaDevices" in navigator)</code> y asigna valores de respaldo a propiedades opcionales.
+                            Nunca escribas <code>if (navigator.userAgent.includes("Chrome"))</code>. Verifica siempre si la característica existe: <code>if (navigator.mediaDevices?.getUserMedia)</code> y asigna valores de respaldo a propiedades opcionales.
                         </p>
                     </div>
                 </div>
@@ -336,9 +336,9 @@
                     <div class="nv-status-banner is-online" id="nvOnlineBanner">
                         <div>
                             <strong>Estado de Red (`navigator.onLine`): </strong>
-                            <code id="nvOnlineText">true</code>
+                            <code id="nvOnlineText">N/D</code>
                         </div>
-                        <span class="badge badge-emerald" id="nvOnlineBadge">🟢 En línea</span>
+                        <span class="badge badge-emerald" id="nvOnlineBadge">Señal de red</span>
                     </div>
 
                     <!-- Rejilla de tarjetas de propiedades reales -->
@@ -348,7 +348,7 @@
                             <span class="nv-info-value" id="nvLanguage">-</span>
                         </div>
                         <div class="nv-info-card">
-                            <span class="nv-info-label">⚡ Núcleos CPU (`hardwareConcurrency`)</span>
+                            <span class="nv-info-label">⚡ Concurrencia reportada (`hardwareConcurrency`)</span>
                             <span class="nv-info-value" id="nvCpu">-</span>
                         </div>
                         <div class="nv-info-card">
@@ -361,7 +361,7 @@
                         </div>
                         <div class="nv-info-card">
                             <span class="nv-info-label">💾 Almacenamiento (`storage.estimate`)</span>
-                            <span class="nv-info-value" id="nvStorage">Pulsa "Estimar Cuota"</span>
+                            <span class="nv-info-value" id="nvStorage" role="status">Pulsa "Estimar Cuota"</span>
                         </div>
                         <div class="nv-info-card">
                             <span class="nv-info-label">🪪 Plataforma (`platform`)</span>
@@ -378,7 +378,7 @@
                     </div>
 
                     <!-- Terminal de eventos -->
-                    <div class="nv-log-terminal" id="nvLogTerminal">
+                    <div class="nv-log-terminal" id="nvLogTerminal" role="log" aria-label="Eventos de diagnóstico">
                         <div class="nv-log-line">
                             <span class="nv-log-time">[00:00:00]</span>
                             <span>Diagnóstico de window.navigator inicializado. Escuchando eventos 'online' y 'offline'.</span>
@@ -407,9 +407,10 @@
                         <span class="code-file-label">diagnostico.js</span>
                     </div>
                     <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">generarReporteNavigator</span> = <span class="token-keyword">async</span> () =&gt; {
-    <span class="token-keyword">const</span> { usage, quota } = <span class="token-variable">navigator</span>.<span class="token-variable">storage</span>?.<span class="token-variable">estimate</span>
-        ? <span class="token-keyword">await</span> <span class="token-variable">navigator</span>.<span class="token-variable">storage</span>.<span class="token-function">estimate</span>()
-        : { usage: 0, quota: 0 };
+    let usage, quota;
+    try {
+        ({ usage, quota } = await navigator.storage?.estimate?.() ?? {});
+    } catch { /* Deja los valores no disponibles. */ }
 
     <span class="token-keyword">return</span> {
         idioma: <span class="token-variable">navigator</span>.<span class="token-variable">language</span>,
@@ -417,8 +418,8 @@
         nucleosCPU: <span class="token-variable">navigator</span>.<span class="token-variable">hardwareConcurrency</span> || <span class="token-string">"Desconocido"</span>,
         cookies: <span class="token-variable">navigator</span>.<span class="token-variable">cookieEnabled</span>,
         visorPDF: <span class="token-variable">navigator</span>.<span class="token-variable">pdfViewerEnabled</span>,
-        usadoMB: (usage / 1e6).<span class="token-function">toFixed</span>(2),
-        cuotaGB: (quota / 1e9).<span class="token-function">toFixed</span>(2)
+        usadoMB: Number.isFinite(usage) ? (usage / 1e6).toFixed(2) : "N/D",
+        cuotaGB: Number.isFinite(quota) ? (quota / 1e9).toFixed(2) : "N/D"
     };
 };</code></pre>
                 </div>
@@ -448,7 +449,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🌐</div>
                         <h3>Adaptación Inteligente</h3>
-                        <p>Localiza con <code>language</code>, sincroniza con <code>onLine</code> y escala Web Workers con <code>hardwareConcurrency</code>.</p>
+                        <p>Localiza con <code>language</code>, usa <code>onLine</code> solo como pista y contrasta la petición; Web Workers es una aplicación posterior.</p>
                     </div>
 
                     <div class="hero-card">
@@ -503,7 +504,7 @@ navigator.connection?.effectiveType; // '4g'</code></pre>
                         <h3 class="academy-example-title">Client Hints &amp; sendBeacon</h3>
                         <pre class="academy-example-code"><code>navigator.userAgentData?.mobile
 navigator.sendBeacon('/analytics', blob)</code></pre>
-                        <p class="academy-example-note">Reemplaza el antiguo <code>userAgent</code> y envía telemetría confiable al salir de la página.</p>
+                        <p class="academy-example-note">Client Hints es opcional. sendBeacon acepta datos en cola, no garantiza entrega. No se realiza telemetría en el laboratorio.</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
@@ -527,7 +528,7 @@ mediaDevices.getUserMedia() (HTTPS)</code></pre>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
                 <div class="quiz-question" data-answer="a" data-ok="navigator.onLine devuelve true o false según el estado de conexión reportado por el navegador." data-err="Revisa la teoría de Navigator e inténtalo de nuevo.">
-                    <div class="quiz-q-title">1. ¿Qué propiedad de `navigator` indica si el navegador tiene conexión de red?</div>
+                    <div class="quiz-q-title">1. ¿Qué propiedad de `navigator` reporta una pista sobre conectividad?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">navigator.onLine</button>
                         <button class="quiz-option" data-opt="b">navigator.connected</button>

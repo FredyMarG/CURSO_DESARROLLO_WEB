@@ -509,6 +509,110 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
   frame.style.width='1366px';
+  // M28–M32: navegador real para interfaz; scheduler/permiso se sustituyen solo
+  // en los casos explícitos de cancelación (sin esperar reloj del runner ni tocar dispositivos).
+  for(const [label,route] of [
+    ['M28','08. Navigator'],['M29','02. Objetos Barprop'],['M30','05. Resize y Move'],
+    ['M31','09. Temporizadores'],['M32','10. Callbacks']
+  ]){
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Intermedio/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides&&!!page().querySelector('[data-lab="true"]'));
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    if(label==='M28'){
+      by('btnRefreshNav').focus();by('btnRefreshNav').click();
+      check('JS M28: navegador real, idioma y conectividad como señal',by('nvLanguage').textContent.includes(w.navigator.language)&&by('nvOnlineBadge').textContent.includes('según el navegador')&&d.activeElement===by('btnRefreshNav'));
+      const originalStorage=Object.getOwnPropertyDescriptor(w.navigator,'storage');
+      const originalClipboard=Object.getOwnPropertyDescriptor(w.navigator,'clipboard');
+      try {
+        Object.defineProperty(w.navigator,'storage',{configurable:true,value:{estimate:async()=>({usage:1048576})}});
+        by('btnEstimateStorage').click();await waitFor('M28 estimación incompleta',()=>by('nvStorage').textContent==='1.00 MiB / N/D');
+        check('JS M28: cuota desconocida no se convierte en cero',by('nvStorage').getAttribute('role')==='status');
+        Object.defineProperty(w.navigator,'storage',{configurable:true,value:{estimate:()=>Promise.reject(new Error('Prueba'))}});
+        by('btnEstimateStorage').click();await waitFor('M28 rechazo',()=>by('nvStorage').textContent==='No se pudo estimar');
+        check('JS M28: reemplaza estimación vieja al rechazar',by('nvLogTerminal').textContent.includes('Error al estimar'));
+        Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('<b>prueba</b>'))}});
+        by('btnCopyNavReport').click();await waitFor('M28 copia rechazada',()=>by('nvLogTerminal').textContent.includes('manualmente'));
+        check('JS M28: error literal y alternativa de copia',by('nvLogTerminal').textContent.includes('<b>prueba</b>')&&!by('nvLogTerminal').querySelector('b'));
+      }finally{
+        if(originalStorage)Object.defineProperty(w.navigator,'storage',originalStorage);else delete w.navigator.storage;
+        if(originalClipboard)Object.defineProperty(w.navigator,'clipboard',originalClipboard);else delete w.navigator.clipboard;
+      }
+    }else if(label==='M29'){
+      const select=by('bpSel'),stage=by('simStage');
+      select.focus();input(select,'toolbar');
+      const vis=typeof w.toolbar?.visible==='boolean'?String(w.toolbar.visible):'N/D';
+      check('JS M29: valor real, etiqueta y foco sin inferir barra física',stage.textContent.includes('toolbar.visible: '+vis)&&stage.textContent.includes('no medición física')&&select.labels.length===1&&d.activeElement===select);
+      input(select,'scrollbars');check('JS M29: ejemplo protegido ante ausencia',by('simCode').textContent.includes('window.scrollbars?.visible'));
+    }else if(label==='M30'){
+      const size=by('rzW'),stage=by('simStage'),before=w.innerWidth;
+      size.focus();input(size,'320');
+      check('JS M30: ancho estrecho simulado no cambia viewport',stage.textContent.includes('Estrecho')&&w.innerWidth===before&&size.labels.length===1&&d.activeElement===size);
+      input(size,'1024');check('JS M30: ancho amplio simulado no identifica dispositivo',stage.textContent.includes('Amplio')&&!stage.textContent.includes('Desktop'));
+    }else{
+      const original={setTimeout:w.setTimeout,clearTimeout:w.clearTimeout,setInterval:w.setInterval,clearInterval:w.clearInterval};
+      const pending=new Map();let seq=0;
+      const schedule=(fn,repeat)=>{const id=++seq;pending.set(id,{fn,repeat});return id;};
+      const fire=()=>{const [id,task]=[...pending][0];if(!task.repeat)pending.delete(id);task.fn();};
+      try{
+        w.setTimeout=fn=>schedule(fn,false);w.setInterval=fn=>schedule(fn,true);
+        w.clearTimeout=w.clearInterval=id=>pending.delete(id);
+        if(label==='M31'){
+          by('tmStart').focus();by('tmStart').click();by('tmStart').click();
+          check('JS M31: reinicio deja un intervalo y foco',pending.size===1&&by('simStage').textContent.includes('Activo')&&d.activeElement===by('tmStart'));
+          fire();check('JS M31: incremento por callback medido',by('simStage').textContent.includes('Ticks: 1')&&by('simStage').textContent.includes('Tiempo medido'));
+          input(by('tmMs'),'700');check('JS M31: cambio de periodo cancela anterior',pending.size===0&&by('tmStatus').textContent.includes('nuevo periodo')&&by('tmMs').labels.length===1);
+          by('delayInput').value='0';by('btnStartTimeout').click();check('JS M31: cero válido y tarea pendiente',pending.size===1&&!by('btnCancelTimeout').disabled);
+          by('btnCancelTimeout').click();check('JS M31: cancela tarea y actualiza estado',pending.size===0&&by('timeoutOutput').textContent.includes('cancelado'));
+          by('delayInput').value='500';by('btnStartTimeout').click();fire();check('JS M31: ejecución y medida, no promesa de exactitud',by('timeoutOutput').textContent.includes('tiempo medido')&&by('btnCancelTimeout').disabled);
+          by('delayInput').value='';by('btnStartTimeout').click();check('JS M31: vacío inválido no programa tarea',pending.size===0&&by('delayInput').getAttribute('aria-invalid')==='true');
+        }else{
+          const stage=by('simStage'),name=by('cbName'),mode=by('cbMode');
+          name.value='<b>Ana</b>';mode.value='sync';by('cbRun').focus();by('cbRun').click();
+          check('JS M32: callback síncrono antes de fin, literal y foco',stage.children[1].textContent==='Callback: Hola <b>Ana</b>'&&!stage.querySelector('b')&&d.activeElement===by('cbRun')&&name.labels.length===1);
+          input(mode,'async');name.value='Ana';by('cbRun').click();name.value='Carlos';by('cbRun').click();
+          check('JS M32: solo último callback pendiente',pending.size===1&&stage.children[1].textContent==='Fin del código síncrono');
+          fire();check('JS M32: ejecuta callback más tarde con valor vigente',stage.children[2].textContent==='Callback: Hola Carlos');
+          input(by('numerosInput'),'2,,8');d.querySelector('[data-op="doble"]').click();check('JS M32: lista inválida no se filtra en silencio',by('syncOutput').textContent.includes('Error'));
+          input(by('numerosInput'),'2,5,8');d.querySelector('[data-op="doble"]').click();check('JS M32: resultado real función callback',by('syncOutput').textContent==='Resultado: [4, 10, 16]');
+          by('userIdInput').value='99';by('btnFetchUser').click();fire();check('JS M32: error-first ID inexistente',by('asyncOutput').textContent.includes('no encontrado'));
+          by('userIdInput').value='1';by('btnCallbackHell').click();fire();by('btnClearLog').click();check('JS M32: cancela cadena de callbacks intermedia',pending.size===0&&!by('logTerminal').textContent);
+          by('userIdInput').value='2';by('btnFetchUser').click();fire();check('JS M32: ruta de éxito error-first',by('asyncOutput').textContent.includes('Carlos Ruiz'));
+        }
+      }finally{Object.assign(w,original);}
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Intermedio/05. Resize y Move/resize y move.html');
+  {
+    const d=page(),w=browser(),original=w.open;
+    try{
+      w.open=()=>null;d.getElementById('btnTryPopup').click();
+      check('JS M30: popup bloqueado informa sin inventar movimiento',d.getElementById('popupStatus').textContent.includes('bloqueó'));
+    }finally{w.open=original;}
+  }
+  await go('JAVASCRIPT/Ejercicios/Intermedio/01 Comprar Computador/index.html');
+  check('JS M28: variante idioma usa preferencia real',page().getElementById('idioma-reportado').textContent.includes(browser().navigator.language||'sin preferencia reportada'));
+  await go('JAVASCRIPT/Ejercicios/Intermedio/02 Mostrar Datos Web/index.html');
+  page().getElementById('aceptar').click();
+  check('JS M29/M30: variante separa indicador y ventana exterior',page().getElementById('barra').textContent.includes('no pantalla completa')&&page().getElementById('exterior').textContent.includes(browser().outerWidth+' × '+browser().outerHeight));
+  await go('JAVASCRIPT/Ejercicios/Intermedio/12 Temporizadores Seguros/index.html');
+  {
+    const d=page(),w=browser();
+    d.getElementById('ex22b-start').click();d.getElementById('ex22b-sec').value='';d.getElementById('ex22b-start').click();
+    check('JS M31/M32: reinicio inválido cancela anterior y conserva error',d.getElementById('ex22b-out').textContent.includes('Error')&&d.getElementById('ex22b-sec').getAttribute('aria-invalid')==='true');
+    d.getElementById('ex22b-sec').value='3';d.getElementById('ex22b-start').click();d.getElementById('ex22b-stop').click();
+    check('JS M31/M32: nuevo intento válido y cancelación',d.getElementById('ex22b-out').textContent.includes('cancelado')&&!d.getElementById('ex22b-sec').hasAttribute('aria-invalid'));
+  }
+
+
   // M23–M27: casos semánticos de los cinco simuladores y actividades de BOM.
   for(const [label,route] of [
     ['M23','14. Expresiones Regulares'],['M24','01. Window'],['M25','03. Location'],

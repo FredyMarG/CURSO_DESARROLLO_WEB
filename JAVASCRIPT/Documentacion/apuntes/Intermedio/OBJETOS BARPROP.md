@@ -1,5 +1,8 @@
 # GUÍA COMPLETA — Objetos `BarProp` en JavaScript
 
+**Prerrequisitos:** M24 Window, M28 Navigator. Fullscreen, PWA y ResizeObserver son ampliaciones, no requisitos.
+**Objetivos verificables:** leer las seis propiedades, explicar el indicador popup según HTML y elegir la API adecuada para el ancho, scroll o pantalla completa.
+
 > **Nivel:** JavaScript Mid Level (BOM — Browser Object Model)  
 > **Objetivo:** Comprender qué son los objetos `BarProp` del objeto `window`, qué representa cada una de sus seis propiedades (`locationbar`, `menubar`, `personalbar`, `scrollbars`, `statusbar`, `toolbar`), por qué hoy son de solo lectura por seguridad y qué APIs modernas los reemplazan.
 
@@ -7,18 +10,18 @@
 
 ## 1. ¿Qué son los objetos `BarProp`?
 
-La interfaz **`BarProp`** (propiedad de barra) del *Browser Object Model* (BOM) representa la visibilidad de distintos elementos de la interfaz del navegador (*chrome* del navegador) asociados a la ventana actual (`window`).
+La interfaz **`BarProp`** (propiedad de barra) del *Browser Object Model* (BOM) conserva seis nombres históricos de la interfaz del navegador. La especificación HTML define el indicador `visible` a partir del estado popup del contexto; no es una medición de barras reales.
 
 Cada propiedad devuelve una instancia de `BarProp` cuya única propiedad estándar es:
 
-- **`.visible`** (*booleano de solo lectura*): devuelve `true` si el navegador considera visible esa barra, o `false` si está oculta (por ejemplo, en una ventana emergente mínima o modo aplicación).
+- **`.visible`** (*booleano de solo lectura*): en el estándar actual es falso en un contexto marcado como popup y verdadero en otro caso. No concluyas que una barra física está presente, ausente ni que mide cierta altura.
 
 ```javascript
-console.log(window.locationbar);         // BarProp { visible: true }
-console.log(window.locationbar.visible); // true
+console.log(window.locationbar);         // Objeto BarProp, si está disponible
+console.log(window.locationbar?.visible); // indicador reportado, no observación física
 ```
 
-> **Importante:** En navegadores modernos, `BarProp.visible` es **solo lectura**. Intentar asignar `window.toolbar.visible = false` no oculta la barra y se ignora silenciosamente (o falla en modo estricto si se intenta redefinir).
+> **Importante:** En navegadores modernos, `BarProp.visible` es **solo lectura**. Intentar asignar `window.toolbar.visible = false` no oculta la barra y se ignora silenciosamente (o lanza TypeError en modo estricto al asignar esta propiedad de solo lectura).
 
 ---
 
@@ -60,19 +63,17 @@ Esquema visual en una ventana clásica de escritorio:
 ### 🌍 `window.locationbar`
 Representa la **barra de direcciones** donde el usuario escribe o verifica la URL y el candado HTTPS.
 ```javascript
-if (window.locationbar.visible) {
-  console.log("La barra de direcciones está visible.");
-}
+console.log("Indicador:", window.locationbar?.visible ?? "N/D");
 ```
 
 ### 🍔 `window.menubar`
 Representa la **barra de menú superior** (Archivo, Editar, Ver). En muchos navegadores modernos de escritorio y móviles está oculta o unificada en un menú de tres puntos, aunque `visible` suele devolver `true` por compatibilidad.
 
 ### ⭐ `window.personalbar`
-Representa la **barra personal o de marcadores/favoritos**. Su valor depende de la implementación de cada navegador.
+Representa la **barra personal o de marcadores/favoritos**. El nombre es histórico; el valor no acredita que los favoritos estén visibles.
 
 ### 📜 `window.scrollbars`
-Representa si las **barras de desplazamiento** de la ventana están habilitadas para mostrarse.
+Nombre histórico de las **barras de desplazamiento**; el booleano no acredita su presencia.
 > **Aclaración:** `window.scrollbars` **no** mide la posición del scroll ni permite hacer scroll. Para eso existen `window.scrollY` y `window.scrollTo()`.
 
 ### 🔔 `window.statusbar`
@@ -89,12 +90,12 @@ Puedes inspeccionar todas las propiedades `BarProp` de una sola vez usando `cons
 
 ```javascript
 const estadoBarras = {
-  locationbar: window.locationbar.visible,
-  menubar: window.menubar.visible,
-  personalbar: window.personalbar.visible,
-  scrollbars: window.scrollbars.visible,
-  statusbar: window.statusbar.visible,
-  toolbar: window.toolbar.visible
+  locationbar: window.locationbar?.visible ?? null,
+  menubar: window.menubar?.visible ?? null,
+  personalbar: window.personalbar?.visible ?? null,
+  scrollbars: window.scrollbars?.visible ?? null,
+  statusbar: window.statusbar?.visible ?? null,
+  toolbar: window.toolbar?.visible ?? null
 };
 
 console.table(estadoBarras);
@@ -113,7 +114,7 @@ En los inicios de la web, los scripts podían abrir ventanas con `window.open()`
 Por **seguridad y privacidad**, los navegadores modernos:
 1. Impiden ocultar la `locationbar` desde JavaScript estándar.
 2. Hacen `.visible` **de solo lectura** en todas las propiedades `BarProp`.
-3. Devuelven `true` por defecto en la mayoría de pestañas normales (o `false` solo en contextos específicos como `window.open()` con características restringidas o PWAs instaladas).
+3. Mantienen el indicador dependiente del contexto popup según HTML. Modo standalone o pantalla completa se consultan por separado.
 
 ---
 
@@ -131,8 +132,8 @@ En desarrollo web actual, **no dependas de `BarProp`** para tomar decisiones de 
 ### Ejemplo moderno: detectar modo aplicación (PWA)
 
 ```javascript
-const esPWA = window.matchMedia("(display-mode: standalone)").matches;
-console.log("¿Ejecutando como app instalada?:", esPWA);
+const standalone = window.matchMedia("(display-mode: standalone)").matches;
+console.log("¿Modo standalone?:", standalone); // No prueba instalación.
 ```
 
 ---
@@ -141,7 +142,7 @@ console.log("¿Ejecutando como app instalada?:", esPWA);
 
 ### ❌ Errores comunes
 1. **Intentar modificar `.visible`:** `window.statusbar.visible = false` no tiene efecto en navegadores modernos.
-2. **Confundir `window.scrollbars` con el scroll real:** `scrollbars` solo indica visibilidad de la barra; para mover la página usa `window.scrollTo({ top: 0, behavior: "smooth" })`.
+2. **Confundir `window.scrollbars` con el scroll real:** `scrollbars` no indica la posición ni acredita la barra física; para mover la página usa `window.scrollTo({ top: 0, behavior: "smooth" })`.
 3. **Usar `BarProp` para diseño responsivo:** usa Media Queries CSS, Container Queries o `window.matchMedia()`.
 
 ### ✅ Buenas prácticas
@@ -176,15 +177,19 @@ function obtenerResumenInterfaz() {
       ancho: window.innerWidth,
       alto: window.innerHeight
     },
-    esPWA: window.matchMedia("(display-mode: standalone)").matches
+    standalone: window.matchMedia("(display-mode: standalone)").matches
   };
 }
 
 console.table(obtenerResumenInterfaz().barras);
 
 // Nivel 3: Demostración de solo lectura
-window.toolbar.visible = false; // Ignorado en modo no estricto; TypeError en 'use strict'
-console.log("Toolbar sigue siendo:", window.toolbar.visible);
+if (window.toolbar) {
+  const antes = window.toolbar.visible;
+  try { (function () { "use strict"; window.toolbar.visible = false; })(); }
+  catch (error) { console.log(error.name); }
+  console.log(antes, window.toolbar.visible); // No se controla la interfaz física.
+}
 ```
 
 ---
@@ -220,3 +225,28 @@ Inspecciona locationbar.visible en una pestaña normal.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Un booleano no indica cuántos píxeles ocupa la barra. Mide el área visible.
+
+
+
+## Laboratorio paso a paso — comparar indicadores
+1. Selecciona las seis propiedades en el inspector. Anota true, false o N/D sin deducir la interfaz física.
+2. Cambia el ancho de la ventana. Contrasta con `window.innerWidth`, que sí mide el viewport en píxeles CSS.
+3. Abre la práctica auxiliar y compara display-mode; no prueba que una aplicación esté instalada.
+4. Como variante, compara una ventana emergente iniciada por clic (si está permitida), y ciérrala. Fullscreen API, si existe, se consulta mediante `document.fullscreenElement` (no equivale necesariamente a F11).
+
+### Ayudas progresivas
+1. El nombre histórico no define lo medido hoy.
+2. `?.visible` y `?? null` conservan ausencia.
+3. Imprime el indicador y el ancho como datos independientes.
+4. Solución razonada:
+
+```javascript
+function resumenBarra(win) {
+    return { indicador: win.locationbar?.visible ?? null, ancho: win.innerWidth };
+}
+console.log(resumenBarra({locationbar:{visible:false},innerWidth:375}));
+console.log(resumenBarra({innerWidth:800}));
+```
+
+**Evaluación:** ¿false implica barra oculta? No; ¿null equivale a false? No. **Reto:** implementa un diagnóstico que no cambie diseño por BarProp.
+**Referencias:** [HTML Standard — BarProp](https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-barprop-interface), [MDN Window.locationbar](https://developer.mozilla.org/en-US/docs/Web/API/Window/locationbar).

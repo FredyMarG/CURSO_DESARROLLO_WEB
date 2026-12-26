@@ -24,72 +24,16 @@
             <div class="glass-card"><pre class="code-block"><code>const id = setInterval(() => console.log("Tic"), 1000);
 setTimeout(() => clearInterval(id), 5000);</code></pre></div>
         </section>
-        <section class="slide" data-slide="4" data-doc-slide="true" data-title="📚 TEMARIO">
-            <div class="slide-header">
-                <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
-                <h2 class="slide-title">📚 TEMARIO</h2>
-            </div>
-            <div class="glass-card"><p>1. ¿Qué es el objeto <code>window</code>?</p>
-<p>2. Relación entre Browser → Window → DOM</p>
-<p>3. Métodos de apertura y cierre</p>
-<ul class="styled-list">
-<li>* <code>open()</code></li>
-<li>* <code>close()</code></li>
-<li>* <code>closed</code></li>
-<li>* <code>stop()</code></li>
-</ul>
-<p>4. Métodos de interacción con el usuario</p>
-<ul class="styled-list">
-<li>* <code>alert()</code></li>
-<li>* <code>prompt()</code></li>
-<li>* <code>confirm()</code></li>
-<li>* <code>print()</code></li>
-</ul>
-<p>5. Diagramas visuales</p>
-<p>6. Ejemplos reales</p>
-<p>7. Casos prácticos</p>
-<p>8. Errores comunes</p>
-<p>9. Buenas prácticas PRO</p>
-<p>10. Debugging</p>
-<p>11. Mini proyecto práctico</p>
-<p>12. Resumen final</p></div>
-        </section>
-        <section class="slide" data-slide="5" data-doc-slide="true" data-title="🌎 ¿QUÉ ES EL OBJETO window?">
-            <div class="slide-header">
-                <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
-                <h2 class="slide-title">🌎 ¿QUÉ ES EL OBJETO window?</h2>
-            </div>
-            <div class="glass-card"><p>El objeto <code>window</code> es el objeto principal del navegador.</p>
-<p>Representa toda la ventana del navegador donde se ejecuta JavaScript.</p>
-<p>TODO en el navegador vive dentro de <code>window</code>.</p></div>
-        </section>
-        <section class="slide" data-slide="6" data-doc-slide="true" data-title="🧠 PIÉNSALO ASÍ">
-            <div class="slide-header">
-                <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
-                <h2 class="slide-title">🧠 PIÉNSALO ASÍ</h2>
-            </div>
-            <div class="glass-card"><pre class="code-block"><code>NAVEGADOR
- └── WINDOW
-      ├── DOCUMENT (HTML)
-      ├── SCREEN
-      ├── LOCATION
-      ├── HISTORY
-      ├── CONSOLE
-      ├── ALERT
-      ├── PROMPT
-      └── MUCHAS MÁS...</code></pre></div>
-        </section>
-        <section class="slide" data-slide="7" data-doc-slide="true" data-title="🔥 IMPORTANTE">
-            <div class="slide-header">
-                <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
-                <h2 class="slide-title">🔥 IMPORTANTE</h2>
-            </div>
-            <div class="glass-card"><p>Cuando escribes:</p>
-<pre class="code-block"><code>alert(&quot;Hola&quot;)</code></pre>
-<p>REALMENTE estás escribiendo:</p>
-<pre class="code-block"><code>window.alert(&quot;Hola&quot;)</code></pre>
-<p>El navegador permite omitir <code>window</code>.</p></div>
-        </section>
+        <section class="slide" data-slide="4" data-doc-slide="true" data-title="Objetivos y prerrequisitos"><div class="slide-header"><span class="slide-kicker">DOCUMENTACIÓN · TEMPORIZADORES.md</span><h2 class="slide-title">Objetivos y prerrequisitos</h2></div><div class="glass-card"><p>Repasa funciones (M12), eventos (M19) y Window (M24). Distingue tarea única, repetición y cancelación; mide tiempo real y evita intervalos duplicados.</p></div></section>
+        <section class="slide" data-slide="5" data-doc-slide="true" data-title="Una tarea diferida"><div class="slide-header"><span class="slide-kicker">DOCUMENTACIÓN · TEMPORIZADORES.md</span><h2 class="slide-title">Una tarea diferida</h2></div><div class="glass-card"><pre class="code-block"><code>const id = setTimeout(() => console.log("Listo"), 1000);
+clearTimeout(id); // Cancela si aún no se ejecutó.</code></pre><p>El retardo no bloquea el código siguiente. El identificador sirve para cancelar.</p></div></section>
+        <section class="slide" data-slide="6" data-doc-slide="true" data-title="Repetición y cancelación"><div class="slide-header"><span class="slide-kicker">DOCUMENTACIÓN · TEMPORIZADORES.md</span><h2 class="slide-title">Repetición y cancelación</h2></div><div class="glass-card"><pre class="code-block"><code>let ticks = 0;
+const id = setInterval(() => {
+  ticks += 1;
+  if (ticks === 3) clearInterval(id);
+}, 1000);</code></pre><p>Un tick no equivale necesariamente a un segundo real: la cola y la pestaña pueden retrasarlo.</p></div></section>
+        <section class="slide" data-slide="7" data-doc-slide="true" data-title="Orden y precisión"><div class="slide-header"><span class="slide-kicker">DOCUMENTACIÓN · TEMPORIZADORES.md</span><h2 class="slide-title">Orden y precisión</h2></div><div class="glass-card"><pre class="code-block"><code>setTimeout(() => console.log("B"), 0);
+console.log("A"); // A primero, B después.</code></pre><p>Usa performance.now() para medir tiempo transcurrido. Las microtareas se retoman con Promesas (M33).</p></div></section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
             <div class="callout callout-warn"><strong>⚠️ Memoria:</strong> Siempre limpia tus intervalos con <code>clearInterval(id)</code> cuando ya no se necesiten.</div>
@@ -98,12 +42,14 @@ setTimeout(() => clearInterval(id), 5000);</code></pre></div>
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · SETTIMEOUT VS SETINTERVAL</span><h2 class="slide-title">🎛️ Simulador de <code>setInterval</code> y <code>clearInterval</code></h2><p class="slide-lead">Ajusta el intervalo en milisegundos, inicia el contador y detenlo limpiando el identificador.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Intervalo <span id="tmMsVal">500ms</span></label><input type="range" id="tmMs" min="200" max="1500" step="100" value="500" /></div>
+      <div class="sim-control"><label for="tmMs">Intervalo <span id="tmMsVal">500ms</span></label><input type="range" id="tmMs" min="200" max="1500" step="100" value="500" /></div>
       <div class="sim-control academy-sim-row academy-gap-8"><button type="button" id="tmStart" class="preset-btn active academy-control-flex">▶ Iniciar</button><button type="button" id="tmStop" class="preset-btn academy-control-flex">⏹ Detener</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-center academy-demo-success" id="simStage"></div>
+                    <div class="sim-stage academy-sim-center academy-demo-success" id="simStage"></div><p id="tmStatus" role="status">Detenido.</p>
                     <pre class="sim-code" id="simCode"></pre>
+ <div class="glass-card"><h3>Tarea única cancelable</h3><label for="delayInput">Retardo (ms)</label><input id="delayInput" class="academy-control-full" type="number" min="0" max="5000" step="1" value="500"><button type="button" class="preset-btn" id="btnStartTimeout">Programar</button> <button type="button" class="preset-btn" id="btnCancelTimeout" disabled>Cancelar</button><p id="timeoutOutput" role="status">Sin tarea pendiente.</p></div>
+ <div class="glass-card"><h3>Orden del código (Promesas: ampliación M33)</h3><button type="button" class="preset-btn" id="btnEventLoop">Probar orden</button><div id="loopOutput" role="status"></div></div>
                 </div>
             </div>
         </section>
@@ -115,11 +61,11 @@ setTimeout(() => clearInterval(id), 5000);</code></pre></div>
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;t&quot; style=&quot;font-family:system-ui;font-size:20px;font-weight:700;padding:14px&quot;&gt;0s&lt;/div&gt;
 &lt;script&gt;
-  let s = 0; setInterval(() =&gt; { document.getElementById(&#x27;t&#x27;).textContent = (++s) + &#x27;s&#x27;; }, 1000);
-&lt;/script&gt;">Cronómetro Vivo</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
+  let ticks = 0; const id = setInterval(() =&gt; { document.getElementById(&#x27;t&#x27;).textContent = (++ticks) + &#x27; ticks&#x27;; if (ticks === 5) clearInterval(id); }, 1000);
+&lt;/script&gt;">Cinco ticks</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;t&quot; style=&quot;font-family:system-ui;font-size:20px;font-weight:700;padding:14px&quot;&gt;0s&lt;/div&gt;
 &lt;script&gt;
-  let s = 0; setInterval(() =&gt; { document.getElementById(&#x27;t&#x27;).textContent = (++s) + &#x27;s&#x27;; }, 1000);
+  let ticks = 0; const id = setInterval(() =&gt; { document.getElementById(&#x27;t&#x27;).textContent = (++ticks) + &#x27; ticks&#x27;; if (ticks === 5) clearInterval(id); }, 1000);
 &lt;/script&gt;</textarea><!-- title describe el iframe para accesibilidad -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
 </div>
@@ -132,20 +78,4 @@ setTimeout(() => clearInterval(id), 5000);</code></pre></div>
                 <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../05.%20Resize%20y%20Move/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=TEMPORIZADORES.md">Apuntes</a> <a class="nav-btn" href="../10.%20Callbacks/index.html">Siguiente módulo</a></div></section>
-    </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const ms = document.getElementById('tmMs'), mv = document.getElementById('tmMsVal'), bStart = document.getElementById('tmStart'), bStop = document.getElementById('tmStop');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      let id = null, ticks = 0;
-      function render() {
-        mv.textContent = ms.value + 'ms';
-        st.textContent = 'Ticks: ' + ticks;
-        cd.textContent = `const id = setInterval(() => ticks++, ${ms.value});
-// Para detener:
-clearInterval(id);`;
-      }
-      bStart.addEventListener('click', () => { clearInterval(id); id = setInterval(() => { ticks++; render(); }, Number(ms.value)); });
-      bStop.addEventListener('click', () => { clearInterval(id); id = null; });
-      ms.addEventListener('input', render); render();
-        })();
-    </script></body></html>
+    </main><div data-academy-slide-controls="dots"></div><script src="main.js" defer></script></body></html>

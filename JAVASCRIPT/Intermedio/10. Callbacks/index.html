@@ -99,13 +99,15 @@ Hola</code></pre>
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · FUNCIONES CALLBACK</span><h2 class="slide-title">🎛️ Simulador de Flujo con Callbacks</h2><p class="slide-lead">Elige ejecución síncrona o asíncrona y observa en qué orden se invoca la función de retorno.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Modo de ejecución</label><select id="cbMode"><option value="sync">Síncrono (inmediato)</option><option value="async">Asíncrono (setTimeout)</option></select></div>
-      <div class="sim-control"><label>Nombre de usuario</label><input type="text" id="cbName" value="Fredy" /></div>
+      <div class="sim-control"><label for="cbMode">Modo de ejecución</label><select id="cbMode"><option value="sync">Síncrono (inmediato)</option><option value="async">Asíncrono (setTimeout)</option></select></div>
+      <div class="sim-control"><label for="cbName">Nombre de usuario</label><input type="text" id="cbName" maxlength="100" value="Fredy" /></div>
       <div class="sim-control"><button type="button" id="cbRun" class="preset-btn active academy-control-full">▶ Ejecutar Callback</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
+ <div class="glass-card"><h3>Callback síncrono en una lista</h3><label for="numerosInput">Números separados por comas</label><input id="numerosInput" maxlength="200" value="2, 5, 8"><div class="sim-controls"><button type="button" class="preset-btn" data-op="doble">Doblar</button><button type="button" class="preset-btn" data-op="cuadrado">Cuadrado</button><button type="button" class="preset-btn" data-op="filtrar">Mayores que 5</button></div><p id="syncOutput" role="status">Elige una operación.</p></div>
+ <div class="glass-card"><h3>Callback con error primero (datos simulados, sin red)</h3><label for="userIdInput">ID de usuario (1, 2 o 3 existen)</label><input id="userIdInput" type="number" min="1" step="1" value="1"><div class="sim-controls"><button type="button" class="preset-btn" id="btnFetchUser">Buscar</button><button type="button" class="preset-btn" id="btnCallbackHell">Cadena de 3 pasos</button><button type="button" class="preset-btn" id="btnClearLog">Limpiar</button></div><p id="asyncOutput" role="status">Sin consulta.</p><div id="logTerminal"></div></div>
                 </div>
             </div>
         </section>
@@ -136,28 +138,4 @@ Hola</code></pre>
                 <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../09.%20Temporizadores/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=CALLBACKS.md">Apuntes</a> <a class="nav-btn" href="../11.%20Promesas/index.html">Siguiente módulo</a></div></section>
-    </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const mode = document.getElementById('cbMode'), nameIn = document.getElementById('cbName'), btn = document.getElementById('cbRun');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function run() {
-        const n = (nameIn.value || 'Fredy').trim(), isAsync = mode.value === 'async';
-        st.innerHTML = '<div style="color:#38bdf8;">1. Iniciando proceso...</div>';
-        cd.textContent = isAsync
-          ? `function procesar(nombre, cb) {
-  setTimeout(() => cb("Hola " + nombre), 500);
-}`
-          : `function procesar(nombre, cb) {
-  cb("Hola " + nombre);
-}`;
-        if (isAsync) {
-          st.innerHTML += '<div style="color:#94a3b8;">2. Hilo principal continúa sin bloquearse...</div>';
-          setTimeout(() => { st.innerHTML += '<div style="color:#00ff88;font-weight:700;">3. Callback ejecutado: "¡Hola ' + n + '!"</div>'; }, 500);
-        } else {
-          st.innerHTML += '<div style="color:#00ff88;font-weight:700;">2. Callback ejecutado al instante: "¡Hola ' + n + '!"</div>';
-          st.innerHTML += '<div style="color:#94a3b8;">3. Fin del proceso.</div>';
-        }
-      }
-      btn.addEventListener('click', run); [mode, nameIn].forEach(e => e.addEventListener('input', run)); run();
-        })();
-    </script></body></html>
+    </main><div data-academy-slide-controls="dots"></div><script src="main.js" defer></script></body></html>

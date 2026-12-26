@@ -646,3 +646,119 @@ test('M25/M27: solución literal de ejercicios y propiedades sin afirmar hardwar
     const code=read('JAVASCRIPT/Ejercicios/Intermedio/02 Mostrar Datos Web/main.js');
     for(const token of ['location.host','location.search','location.hash','innerWidth','screen.width','scrollY','textContent']) assert.ok(code.includes(token));
 });
+
+test('M28–M32: guías, prerrequisitos, soluciones, referencias y lector offline real', () => {
+    const packaged = vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for (const name of ['OBJETO NAVIGATOR','OBJETOS BARPROP','RESIZE Y MOVE','TEMPORIZADORES','CALLBACKS']) {
+        const source = read('JAVASCRIPT/Documentacion/apuntes/Intermedio/'+name+'.md');
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),source);
+        for (const part of ['Prerrequisitos','Objetivos verificables','Laboratorio','Ayudas progresivas','Evaluación','Referencias:']) assert.ok(source.includes(part),name+' '+part);
+        assert.ok(render(source).html.length>1000);
+    }
+});
+test('M28–M32: soluciones publicadas ejecutan estados, dimensiones, plazos y callbacks',()=>{
+    const from = (name,token) => fences(read('JAVASCRIPT/Documentacion/apuntes/Intermedio/'+name+'.md')).find(s=>s.includes(token));
+    assert.deepEqual(execute(from('OBJETO NAVIGATOR','function booleanoReportado')).output,[[['true','false','N/D']]]);
+    assert.deepEqual(execute(from('OBJETOS BARPROP','function resumenBarra')).output,[[{indicador:false,ancho:375}],[{indicador:null,ancho:800}]]);
+    const s=from('RESIZE Y MOVE','function llegoAlFinal');
+    const out=[],listeners={};
+    const win={innerWidth:375,innerHeight:667,addEventListener:(k,fn)=>listeners[k]=fn};
+    const doc={getElementById:()=>({addEventListener(){}})};
+    vm.runInNewContext(s+'\nconsole.log(llegoAlFinal({scrollHeight:1000,clientHeight:500,scrollTop:498}),llegoAlFinal({scrollHeight:1000,clientHeight:500,scrollTop:499}));',{document:doc,window:win,console:{log:(...v)=>out.push(v)}});
+    assert.deepEqual(out,[[375,667],[false,true]]);
+    assert.deepEqual(execute(from('TEMPORIZADORES','function restante')).output,[[[5,4,3,0,0]]]);
+    assert.deepEqual(execute(from('CALLBACKS','function saludar(nombre, callback)')).output,[['Hola Juan'],['Bienvenido'],[12],['Encender computador'],['Abrir navegador'],['Abrir página web']]);
+});
+function lessonHarness(extra={}) {
+    // DOM y reloj de prueba explícitos: no reemplazan el recorrido en Chrome.
+    const nodes=new Map(), events={}, pending=new Map();
+    let now=0,seq=0;
+    const slide={classList:{contains:()=>true}};
+    const element=()=>({
+        value:'', get valueAsNumber(){return this.value===''?NaN:Number(this.value);},
+        get textContent(){return this.children.length?this.children.map(c=>c.textContent).join(' '):this.text;},
+        set textContent(v){this.text=String(v);this.children=[];},text:'',children:[],events:{},attrs:{},
+        get childElementCount(){return this.children.length;},
+        append(...v){this.children.push(...v);},appendChild(v){this.children.push(v);},
+        replaceChildren(){this.children=[];this.text='';},
+        addEventListener(k,fn){this.events[k]=fn;},
+        setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},
+        closest(){return slide;},classList:{contains:()=>true}
+    });
+    const get=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};
+    const op=['doble','cuadrado','filtrar'].map(x=>Object.assign(element(),{dataset:{op:x}}));
+    const document={getElementById:get,createElement:element,querySelectorAll:()=>op,readyState:'complete'};
+    const window={addEventListener:(k,fn)=>events[k]=fn,matchMedia:()=>({matches:false,addEventListener(){}}),open:()=>null,
+        innerWidth:375,innerHeight:667,outerWidth:800,outerHeight:700,screenX:0,screenY:0};
+    const set=(fn,delay,repeat)=>{const key=++seq;pending.set(key,{fn,delay,repeat});return key;};
+    const fire=key=>{const task=pending.get(key);assert.ok(task);if(!task.repeat)pending.delete(key);task.fn();};
+    const context={document,window,performance:{now:()=>now},setTimeout:(fn,d)=>set(fn,d,false),setInterval:(fn,d)=>set(fn,d,true),
+        clearTimeout:id=>pending.delete(id),clearInterval:id=>pending.delete(id),MutationObserver:function(fn){this.observe=()=>{};this.callback=fn;},...extra};
+    return {get,op,events,pending,fire,context,time:v=>{now=v;},click:id=>get(id).events.click(),
+        run:p=>vm.runInNewContext(read(p),context)};
+}
+test('M28: resultados opcionales, rechazo, texto literal y copia manual',async ()=>{
+    const h=lessonHarness({navigator:{onLine:true,language:'es-CO',languages:['es-CO'],hardwareConcurrency:8,cookieEnabled:false,
+        clipboard:{writeText:()=>Promise.reject(new Error('<img>'))},storage:{estimate:async()=>({usage:1048576})}}});
+    h.run('JAVASCRIPT/Intermedio/08. Navigator/app.js');
+    assert.match(h.get('nvOnlineBadge').textContent,/según el navegador/);
+    assert.equal(h.get('nvPdf').textContent,'No disponible');
+    assert.match(h.get('nvCookies').textContent,/false/);
+    await h.click('btnEstimateStorage');
+    assert.equal(h.get('nvStorage').textContent,'1.00 MiB / N/D');
+    h.context.navigator.storage.estimate=()=>Promise.reject(new Error('no'));
+    await h.click('btnEstimateStorage');
+    assert.equal(h.get('nvStorage').textContent,'No se pudo estimar');
+    await h.click('btnCopyNavReport');
+    assert.match(h.get('nvLogTerminal').textContent,/<img>.*manualmente/);
+    assert.doesNotMatch(read('JAVASCRIPT/Intermedio/08. Navigator/app.js'),/\.innerHTML\s*=/);
+});
+test('M29 y M30: indicador ausente, popup bloqueado y API opcional ausente',()=>{
+    const h=lessonHarness();
+    h.context.window.locationbar={visible:false};
+    h.run('JAVASCRIPT/Intermedio/02. Objetos Barprop/objetos.js');
+    assert.match(h.get('barpropGrid').textContent,/locationbar.visible false/);
+    assert.match(h.get('barpropGrid').textContent,/menubar.visible N\/D/);
+    h.run('JAVASCRIPT/Intermedio/05. Resize y Move/resize y move.js');
+    assert.match(h.get('boxSizeLabel').textContent,/no disponible/);
+    h.click('btnTryPopup');
+    assert.match(h.get('popupStatus').textContent,/bloqueó/);
+});
+test('M31: reinicio, plazo medido, retardo cero, cancelación y cambio de periodo',()=>{
+    const h=lessonHarness();h.get('tmMs').value='500';h.get('delayInput').value='0';
+    h.run('JAVASCRIPT/Intermedio/09. Temporizadores/main.js');
+    h.click('tmStart');h.click('tmStart');assert.equal(h.pending.size,1);
+    h.time(1700);h.fire([...h.pending.keys()][0]);assert.match(h.get('simStage').textContent,/Ticks: 1.*1\.70 s/);
+    h.get('tmMs').value='700';h.get('tmMs').events.input();assert.equal(h.pending.size,0);
+    h.click('btnStartTimeout');assert.equal([...h.pending.values()][0].delay,0);
+    h.click('btnCancelTimeout');assert.equal(h.pending.size,0);
+    h.click('btnStartTimeout');h.time(2000);h.fire([...h.pending.keys()][0]);
+    assert.match(h.get('timeoutOutput').textContent,/solicitado 0 ms, tiempo medido 300 ms/);
+    h.get('delayInput').value='';h.click('btnStartTimeout');assert.equal(h.pending.size,0);
+    assert.equal(h.get('delayInput').attrs['aria-invalid'],'true');
+    h.click('tmStart');h.events.pagehide();assert.equal(h.pending.size,0);
+    assert.doesNotMatch(read('JAVASCRIPT/Intermedio/09. Temporizadores/index.html'),/DOCUMENTACIÓN OFICIAL · WINDOW.md/);
+});
+test('M32: callback síncrono/asíncrono, texto literal, error-first y cancelación',()=>{
+    const h=lessonHarness();h.get('cbName').value='<b>Ana</b>';h.get('cbMode').value='sync';
+    h.run('JAVASCRIPT/Intermedio/10. Callbacks/main.js');h.click('cbRun');
+    assert.equal(h.get('simStage').textContent,'Inicio Callback: Hola <b>Ana</b> Fin del código síncrono');
+    h.get('cbMode').value='async';h.click('cbRun');h.get('cbName').value='Carlos';h.click('cbRun');
+    assert.equal(h.pending.size,1);h.fire([...h.pending.keys()][0]);
+    assert.equal(h.get('simStage').textContent,'Inicio Fin del código síncrono Callback: Hola Carlos');
+    h.get('numerosInput').value='1,,2';h.op[0].events.click();assert.match(h.get('syncOutput').textContent,/Error/);
+    h.get('numerosInput').value='2,5,8';h.op[0].events.click();assert.equal(h.get('syncOutput').textContent,'Resultado: [4, 10, 16]');
+    h.get('userIdInput').value='99';h.click('btnFetchUser');h.fire([...h.pending.keys()][0]);assert.match(h.get('asyncOutput').textContent,/no encontrado/);
+    h.get('userIdInput').value='1';h.click('btnCallbackHell');h.fire([...h.pending.keys()][0]);h.click('btnClearLog');assert.equal(h.pending.size,0);
+    h.get('userIdInput').value='2';h.click('btnFetchUser');h.fire([...h.pending.keys()][0]);assert.match(h.get('asyncOutput').textContent,/Carlos Ruiz/);
+});
+test('22B: reloj monotónico y cancelación de reinicio inválido, solución literal',()=>{
+    const path='JAVASCRIPT/Ejercicios/Intermedio/12 Temporizadores Seguros/';
+    assert.equal(blocks(read(path+'index.html'))[0].trim(),read(path+'app.js').trim());
+    const h=lessonHarness();h.get('ex22b-sec').value='5';h.run(path+'app.js');h.click('ex22b-start');
+    h.time(2500);h.fire([...h.pending.keys()][0]);assert.equal(h.get('ex22b-out').textContent,'Restante: 3s');
+    h.get('ex22b-sec').value='';h.click('ex22b-start');assert.match(h.get('ex22b-out').textContent,/Error/);assert.equal(h.pending.size,0);
+    h.get('ex22b-sec').value='1';h.click('ex22b-start');h.time(4100);h.fire([...h.pending.keys()][0]);assert.equal(h.get('ex22b-out').textContent,'Completado (0s).');assert.equal(h.pending.size,0);
+});
+

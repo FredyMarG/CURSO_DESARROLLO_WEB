@@ -26,14 +26,14 @@
     <main class="container grid-layout">
         <section class="card">
             <h2>1. Estado de Objetos <code>BarProp</code> en <code>window</code></h2>
-            <p class="desc">Cada propiedad expone <code>.visible</code> (booleano). Por seguridad moderna, los scripts no pueden ocultarlas en pestañas normales.</p>
+            <p class="desc">Cada propiedad expone <code>.visible</code> (booleano de solo lectura). Sus valores no miden la interfaz física; si no existe la propiedad se indica N/D.</p>
             <div id="barpropGrid" class="kv-list"></div>
             <button type="button" id="btnRefresh" class="btn primary">Actualizar Lectura</button>
         </section>
 
         <section class="card">
             <h2>2. Estándar Moderno: <code>display-mode</code> (PWA)</h2>
-            <p class="desc">Detecta si la web se ejecuta en pestaña normal del navegador o como aplicación instalada (<code>standalone</code>).</p>
+            <p class="desc">Consulta el modo de visualización actual; standalone no prueba instalación.</p>
             <div id="displayModeOutput" class="output" aria-live="polite"></div>
         </section>
     </main>

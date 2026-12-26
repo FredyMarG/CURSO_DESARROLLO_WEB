@@ -1,5 +1,10 @@
 # 🌐 GUÍA RESIZE, MOVE Y SCROLL EN JAVASCRIPT
 
+**Prerrequisitos:** Window (M24), Screen y Scroll (M26–27), eventos (M19). ResizeObserver y matchMedia son ampliaciones de componente, no requisito.
+**Objetivos verificables:** distinguir tamaño exterior, viewport, posición y desplazamiento; solicitar cambios de ventana y comprobar el resultado sin inferir dispositivo.
+
+**Nivel:** JavaScript · Intermedio
+
 ---
 
 
@@ -13,7 +18,7 @@ Podemos:
 ✅ Mover ventanas  
 ✅ Detectar scroll  
 ✅ Hacer scroll automático  
-✅ Detectar pantallas móviles  
+✅ Clasificar anchos de viewport (no dispositivos)  
 
 Todo esto se hace mediante el objeto:
 
@@ -35,7 +40,7 @@ window
 
 # 📐 `resizeTo()`
 
-Redimensiona la ventana a un tamaño exacto.
+Solicita un tamaño exterior de ventana; puede ignorarse o aplicarse después.
 
 ---
 
@@ -110,7 +115,7 @@ Los navegadores modernos bloquean esto por seguridad.
 ```js
 const ventana = window.open("", "", "width=300,height=300")
 
-ventana.resizeTo(500, 500)
+if (ventana) ventana.resizeTo(500, 500); // Solicitud, no garantía
 ```
 
 ---
@@ -153,7 +158,7 @@ Nueva ventana: 1100x650
 
 | Método | Tipo |
 | --- | --- |
-| resizeTo | Tamaño exacto |
+| resizeTo | Tamaño solicitado (puede ignorarse) |
 | resizeBy | Cambio relativo |
 
 ---
@@ -249,14 +254,14 @@ Nueva posición: (150, 230)
 
 # 🪟 `minimize()`
 
-Intenta minimizar la ventana actual.
+Referencia histórica o propietaria, no API web estándar. No la invoques sin comprobar disponibilidad.
 
 ---
 
 # ✅ Ejemplo
 
 ```js
-window.minimize()
+if (typeof window.minimize === "function") window.minimize(); // No estándar
 ```
 
 ---
@@ -379,22 +384,22 @@ Cuando el usuario hace click:
 
 ---
 
-# 📏 DETECTAR TAMAÑO DE PANTALLA
+# 📏 DISTINGUIR TAMAÑO DE PANTALLA Y VIEWPORT
 
-Usando:
+La pantalla reportada se consulta con screen.width; para diseño utiliza el viewport:
 
 ```js
-screen.width
+window.innerWidth
 ```
 
 ---
 
-# ✅ Detectar móvil
+# ✅ Clasificar el ancho, no detectar el dispositivo
 
 ```js
-if(screen.width <= 768){
+if(window.innerWidth <= 768){
 
-    console.log("Móvil")
+    console.log("Viewport estrecho")
 
 }
 ```
@@ -403,11 +408,11 @@ if(screen.width <= 768){
 
 # 🧠 EXPLICACIÓN
 
-| Valor | Dispositivo |
+| Ancho CSS del viewport | Categoría de diseño |
 | --- | --- |
-| <= 768 | móvil |
-| <= 1024 | tablet |
-| > 1024 | escritorio |
+| <= 768 | estrecho |
+| 769–1024 | mediano |
+| > 1024 | amplio |
 
 ---
 
@@ -415,10 +420,10 @@ if(screen.width <= 768){
 
 ---
 
-# ✅ Cambiar diseño móvil
+# ✅ Cambiar diseño según ancho
 
 ```js
-if(screen.width <= 768){
+if(window.innerWidth <= 768){
 
     document.body.style.background = "lightblue"
 
@@ -636,11 +641,11 @@ window.addEventListener("resize", () => {
 
     if(window.innerWidth <= 768){
 
-        console.log("Modo móvil")
+        console.log("Viewport estrecho")
 
     }else{
 
-        console.log("Modo escritorio")
+        console.log("Viewport amplio")
 
     }
 
@@ -735,7 +740,7 @@ scrollY
 
 | Método | Función |
 | --- | --- |
-| resizeTo | tamaño exacto |
+| resizeTo | tamaño solicitado (puede ignorarse) |
 | resizeBy | cambio relativo |
 | moveTo | posición exacta |
 | moveBy | movimiento relativo |
@@ -774,17 +779,21 @@ Dado que `resizeTo()` y `moveTo()` están bloqueados en pestañas normales por s
 
 ```javascript
 // 1. Observar cambios de tamaño de un elemento específico (sin evento global resize)
+const panel = document.querySelector(".panel-grafico");
+if (panel && typeof ResizeObserver === "function") {
 const observer = new ResizeObserver((entries) => {
     for (const entry of entries) {
         console.log("Nuevo ancho:", entry.contentRect.width);
     }
 });
-observer.observe(document.querySelector(".panel-grafico"));
+observer.observe(panel);
+window.addEventListener("pagehide", () => observer.disconnect());
+}
 
 // 2. Detectar breakpoints CSS desde JavaScript
-const esMovil = window.matchMedia("(max-width: 768px)");
-esMovil.addEventListener("change", (e) => {
-    console.log("¿Modo móvil?:", e.matches);
+const estrecho = window.matchMedia("(max-width: 768px)");
+estrecho.addEventListener("change", (e) => {
+    console.log("¿Viewport estrecho?:", e.matches);
 });
 ```
 
@@ -815,3 +824,39 @@ Intenta resizeTo en una pestaña ordinaria.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** El navegador puede ignorarlo. Adapta el diseño al tamaño observado.
+
+
+
+## Laboratorio paso a paso — solicitar frente a observar
+1. Cambia el deslizador de la presentación. Es un ancho simulado; después redimensiona de verdad la ventana de práctica y compara inner/outer.
+2. Pulsa abrir popup. Si se bloquea, identifica el caso sin error. Si se abre, contrasta las medidas antes y después y cierra mediante el botón.
+3. Comprueba comportamiento al cambiar el tamaño de un elemento; si ResizeObserver falta, el ejercicio de ventana sigue disponible.
+4. Comprueba scroll en contenido suficientemente largo, incluido movimiento reducido (CSS/Scroll de M26).
+
+### Ayudas progresivas y solucionario separado
+1. No confundas coordenadas del viewport con las de pantalla.
+2. Usa `document.scrollingElement`, `scrollTop`, `clientHeight` y `scrollHeight`.
+3. Al pulsar el botón de bajar mide la altura real; al desplazar evalúa distancia restante (tolerancia de un píxel).
+4. Solución razonada para los tres ejercicios (con HTML `<button id="bajar">Bajar</button>` y contenido desplazable; inserta JS después de ese HTML):
+
+```javascript
+const bajar = document.getElementById("bajar");
+bajar.addEventListener("click", () => {
+    const area = document.scrollingElement;
+    if (area) window.scrollTo({top: area.scrollHeight, behavior:"instant"});
+});
+function medirVentana() {
+    console.log(window.innerWidth, window.innerHeight);
+}
+window.addEventListener("resize", medirVentana);
+medirVentana();
+function llegoAlFinal(area) {
+    return area.scrollHeight - area.clientHeight - area.scrollTop <= 1;
+}
+window.addEventListener("scroll", () => {
+    if (document.scrollingElement) console.log(llegoAlFinal(document.scrollingElement));
+});
+```
+
+**Evaluación:** ¿resizeTo devuelve el nuevo tamaño? No. ¿Ancho 375 demuestra un móvil? No. **Reto:** mostrar el tamaño real y una alerta de fin de lectura sin crear eventos duplicados.
+**Referencias:** [resizeTo](https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeTo), [moveTo](https://developer.mozilla.org/en-US/docs/Web/API/Window/moveTo), [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).

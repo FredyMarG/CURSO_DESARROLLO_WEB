@@ -3,7 +3,7 @@
  * JAVASCRIPT (INTERMEDIO) - MÓDULO: EL OBJETO NAVIGATOR (BOM)
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
+ * Demostración pedagógica; datos reportados o simulados según el entorno.
  * ============================================================================
  */
 
@@ -65,6 +65,7 @@ const navigatorSimulado = {
 
 // Seleccionamos el objeto navigator nativo en el navegador o el simulado en Node.js
 const navRef = esEntornoNavegador ? window.navigator : navigatorSimulado;
+console.log(esEntornoNavegador ? "Lecturas del navegador" : "Datos simulados: Node.js no expone el BOM del navegador.");
 
 /* ==========================================================================
    UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
@@ -129,7 +130,7 @@ if (esEntornoNavegador) {
 imprimirTitulo(4, "NavigatorContentUtils (PROTOCOLOS) Y NavigatorCookies");
 
 // Verificamos si las cookies están habilitadas
-console.log(`🍪 Cookies habilitadas (navigator.cookieEnabled): ${navRef.cookieEnabled}`);
+console.log(`🍪 Indicador de cookies (navigator.cookieEnabled): ${navRef.cookieEnabled}`);
 
 // Verificamos soporte para registrar manejadores de protocolos personalizados
 if ("registerProtocolHandler" in navRef) {
@@ -152,9 +153,9 @@ const nucleos = navRef.hardwareConcurrency || 4;
 // Calculamos cuántos Web Workers conviene crear según la potencia del equipo
 const workersOptimos = Math.max(1, nucleos - 1);
 
-console.log(`⚡ Hilos lógicos de CPU (hardwareConcurrency): ${nucleos}`);
-console.log(`   ↳ Pool óptimo sugerido de Web Workers: ${workersOptimos}`);
-console.log(`📄 Visor PDF nativo (pdfViewerEnabled): ${Boolean(navRef.pdfViewerEnabled)}`);
+console.log(`⚡ Procesadores lógicos reportados (hardwareConcurrency; valor de respaldo si falta): ${nucleos}`);
+console.log(`   ↳ Ejemplo de dimensionamiento, no óptimo garantizado de Web Workers: ${workersOptimos}`);
+console.log(`📄 Visor PDF nativo (pdfViewerEnabled): ${navRef.pdfViewerEnabled ?? "No disponible"}`);
 
 /* ==========================================================================
    BLOQUE 6: NavigatorStorageUtils Y NavigatorUserMedia (ASYNC)
@@ -167,16 +168,18 @@ async function ejecutarDiagnosticoAsincrono() {
     // 1. Storage API: estimación de uso y cuota asignada al origen
     if (navRef.storage && navRef.storage.estimate) {
         // Prepara { usage, quota } con el valor derivado de await navRef.storage.estimate().
+        try {
         const { usage, quota } = await navRef.storage.estimate();
         // Prepara usadoMB con el valor derivado de (usage / (1024 * 1024)).toFixed(2).
-        const usadoMB = (usage / (1024 * 1024)).toFixed(2);
+        const usadoMB = Number.isFinite(usage) ? (usage / 1024 ** 2).toFixed(2) : "N/D";
         // Prepara totalMB con el valor derivado de (quota / (1024 * 1024)).toFixed(2).
-        const totalMB = (quota / (1024 * 1024)).toFixed(2);
-        console.log(`💾 Espacio usado: ${usadoMB} MB de ${totalMB} MB disponibles.`);
+        const totalMB = Number.isFinite(quota) ? (quota / 1024 ** 2).toFixed(2) : "N/D";
+        console.log(`💾 Espacio usado: ${usadoMB} MiB / ${totalMB} MiB de cuota estimada.`);
+        } catch (error) { console.warn("No se pudo estimar el almacenamiento:", error.message); }
     }
 
     // 2. NavigatorUserMedia (mediaDevices): verificamos disponibilidad sin encender cámara al cargar
-    const soportaMedia = "mediaDevices" in navRef && "getUserMedia" in navRef.mediaDevices;
+    const soportaMedia = typeof navRef.mediaDevices?.getUserMedia === "function";
     console.log(`📷 ¿Soporta navigator.mediaDevices.getUserMedia()? ${soportaMedia}`);
 
     /* ==========================================================================
@@ -191,11 +194,11 @@ async function ejecutarDiagnosticoAsincrono() {
        ========================================================================== */
     imprimirTitulo(8, "BUENAS PRÁCTICAS Y RESUMEN TÉCNICO");
     console.log("✅ Usa Feature Detection ('mediaDevices' in navigator) en lugar de User-Agent Sniffing.");
-    console.log("✅ Detén las pistas (track.stop()) al cerrar cámara/micrófono para apagar el LED físico.");
+    console.log("✅ Detén las pistas (track.stop()) al cerrar cámara/micrófono para liberar las pistas de este flujo.");
     console.log("✅ Usa valores de respaldo (navigator.hardwareConcurrency || 2).");
     console.log("❌ No confíes ciegamente en navigator.onLine sin try/catch en fetch().");
     console.log("=".repeat(78));
-    console.log("🎓 ¡Módulo del Objeto Navigator (BOM) completado con éxito al 100%!");
+    console.log("Fin de la demostración; contrasta sus resultados con la práctica.");
     console.log("=".repeat(78));
 }
 

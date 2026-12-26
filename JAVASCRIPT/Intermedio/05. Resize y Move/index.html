@@ -56,7 +56,7 @@
 <p>✅ Mover ventanas</p>
 <p>✅ Detectar scroll</p>
 <p>✅ Hacer scroll automático</p>
-<p>✅ Detectar pantallas móviles</p>
+<p>✅ Clasificar anchos de viewport (no dispositivos)</p>
 <p>Todo esto se hace mediante el objeto:</p>
 <pre class="code-block"><code>window</code></pre></div>
         </section>
@@ -73,17 +73,17 @@
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · RESIZE Y MOVE.md</span>
                 <h2 class="slide-title">📐 resizeTo()</h2>
             </div>
-            <div class="glass-card"><p>Redimensiona la ventana a un tamaño exacto.</p></div>
+            <div class="glass-card"><p>Solicita un tamaño exterior de ventana; puede ignorarse o aplicarse después.</p></div>
         </section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-warn"><strong>⚠️ Restricción:</strong> <code>window.resizeTo()</code> solo funciona en ventanas emergentes creadas por el mismo script.</div>
+            <div class="callout callout-warn"><strong>⚠️ Restricción:</strong> <code>window.resizeTo()</code> está restringido a ventanas abiertas por script; incluso allí el navegador puede ignorar o diferir la solicitud.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Resize">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · EVENTO RESIZE Y BREAKPOINTS</span><h2 class="slide-title">🎛️ Simulador de <code>resize</code> y Breakpoints</h2><p class="slide-lead">Desliza el ancho simulado para disparar la lógica responsive que normalmente responde a <code>window.onresize</code>.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · EVENTO RESIZE Y BREAKPOINTS</span><h2 class="slide-title">🎛️ Simulador de <code>resize</code> y Breakpoints</h2><p class="slide-lead">Desliza un ancho ficticio: no modifica la ventana ni identifica el dispositivo. En la práctica auxiliar observa las medidas reales y las restricciones de resize/move.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Ancho simulado <span id="rzWVal">800px</span></label><input type="range" id="rzW" min="320" max="1280" step="20" value="800" /></div>
+      <div class="sim-control"><label for="rzW">Ancho simulado <span id="rzWVal">800px</span></label><input type="range" id="rzW" min="320" max="1280" step="20" value="800" /></div>
                 </div>
                 <div class="sim-stage-wrap">
                     <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center academy-align-cross-center" id="simStage"></div>
@@ -123,7 +123,7 @@
       const w = document.getElementById('rzW'), wv = document.getElementById('rzWVal'), st = document.getElementById('simStage'), cd = document.getElementById('simCode');
       function upd() {
         const px = Number(w.value); wv.textContent = px + 'px';
-        const mode = px < 640 ? '📱 Mobile (<640px)' : px < 1024 ? '📲 Tablet (640-1023px)' : '🖥️ Desktop (≥1024px)';
+        const mode = px < 640 ? 'Estrecho (menos de 640px)' : px < 1024 ? 'Mediano (640–1023px)' : 'Amplio (desde 1024px)';
         st.innerHTML = `<div style="width:${Math.min(100, Math.round(px/12.8))}%;padding:16px;border-radius:10px;background:rgba(56,189,248,0.18);border:1px solid #38bdf8;text-align:center;font-weight:700;color:#f8fafc;">${mode} — ${px}px</div>`;
         cd.textContent = `window.addEventListener("resize", () => {
   const ancho = window.innerWidth; // simulado: ${px}px

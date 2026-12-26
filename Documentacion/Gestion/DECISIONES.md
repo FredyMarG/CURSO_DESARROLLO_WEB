@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-INTERMEDIO-CONTENIDO-08 · 2026-12-26
+
+Navigator y BarProp se enseñan como datos reportados y señales con límites, no hardware físico, autenticación, red garantizada o barras observadas. Resize/move es solicitud, no resultado; el ancho simulado no acredita dispositivo. Temporizadores distinguen conteo de callbacks de tiempo medido y limpian tareas al reiniciar o salir. Callbacks se invocan realmente y manejan error y cancelación; se preservan ejemplos de consultas ficticias y orden con Promesas como adelantos opcionales. Se mantienen rutas, progreso, plantilla única y alcance V1.0. Evidencia en [matriz JS](MATRIZ_PEDAGOGICA_JS.md) y [auditorías](AUDITORIAS.md).
+
 ## JS-INTERMEDIO-CONTENIDO-07 · 2026-12-26
 
 Patrones constantes ejecutables para RegExp, nunca patrón arbitrario en simulador de validación; URL se analiza y muestra como texto, conserva claves repetidas y se separa de decisión de navegación; popup controlado solo local y modal con reinicio de estado; Screen y DPR son datos reportados, no hardware físico. Los adelantos M31/M42/M44/M52 son opcionales, sin alterar la ruta curricular. Se conserva plantilla, lector offline y alcance V1.0. Evidencias en [matriz JS](MATRIZ_PEDAGOGICA_JS.md) y [auditorías](AUDITORIAS.md).

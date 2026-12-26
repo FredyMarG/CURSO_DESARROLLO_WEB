@@ -14,14 +14,14 @@ function leerBarProps() { // Define función reutilizable
         ["window.toolbar.visible", window.toolbar?.visible]
     ];
 
-    barpropGrid.innerHTML = ""; // Actualiza contenido en el DOM
+    barpropGrid.replaceChildren(); // Actualiza contenido en el DOM
     barras.forEach(([nombre, estado]) => {
         const item = document.createElement("div"); // Declara e inicializa variable local
         item.className = "kv-item";
         const span = document.createElement("span"); // Declara e inicializa variable local
         span.textContent = nombre; // Actualiza contenido en el DOM
         const strong = document.createElement("strong"); // Declara e inicializa variable local
-        strong.textContent = String(Boolean(estado)); // Actualiza contenido en el DOM
+        strong.textContent = typeof estado === "boolean" ? String(estado) : "N/D"; // Actualiza contenido en el DOM
         item.append(span, strong);
         barpropGrid.appendChild(item);
     });

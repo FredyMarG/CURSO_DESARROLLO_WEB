@@ -1,5 +1,8 @@
 # GUÍA COMPLETA — El Objeto `Navigator` en JavaScript
 
+**Prerrequisitos:** M24 Window y M22 manejo de errores. Storage, Clipboard, MediaDevices y Promesas son ampliaciones: M33–34 y APIs posteriores; no bloquean el núcleo offline.
+**Objetivos verificables:** interpretar señales del navegador, distinguir ausencia de falso, y decidir por capacidad/resultado real, no por marca del navegador.
+
 > **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)  
 > **Objetivo:** Dominar el objeto global `window.navigator` y sus interfaces principales en JavaScript para inspeccionar el entorno del navegador, idioma, estado de conexión, capacidades de hardware, permisos de almacenamiento y acceso a dispositivos multimedia.
 
@@ -66,7 +69,7 @@ window.addEventListener("offline", () => {
 });
 ```
 
-> **Advertencia técnica:** Que `navigator.onLine` sea `true` garantiza que el equipo está conectado a un router o red local, pero no asegura necesariamente salida real hacia servidores externos.
+> **Advertencia técnica:** `navigator.onLine` es una heurística del agente de usuario: ni `true` garantiza acceso a una red o servidor, ni conviene bloquear una función basándose exclusivamente en `false`.
 
 ---
 
@@ -95,15 +98,15 @@ if ("registerProtocolHandler" in navigator) {
 La interfaz **`NavigatorStorageUtils`** (y su evolución moderna en la **Storage API** mediante `navigator.storage`) proporciona utilidades para gestionar el espacio de almacenamiento local y evitar que el navegador borre datos críticos cuando quede poco espacio en disco.
 
 * **`navigator.storage.estimate()`:** Retorna una promesa con la cuota total asignada (`quota`) y el espacio utilizado (`usage`) en bytes por el origen actual.
-* **`navigator.storage.persist()`:** Solicita permiso al navegador para marcar el almacenamiento (IndexedDB, Cache API, LocalStorage) como **persistente**, evitando su limpieza automática.
+* **`navigator.storage.persist()`:** Solicita permiso al navegador para marcar el almacenamiento (IndexedDB, Cache API, LocalStorage) como **persistente**, solicitando protección frente a ciertas políticas automáticas de expulsión; el usuario conserva la posibilidad de borrar datos.
 
 ```javascript
 const revisarAlmacenamiento = async () => {
     if ("storage" in navigator && "estimate" in navigator.storage) {
         const { usage, quota } = await navigator.storage.estimate();
-        const usadoMB = (usage / (1024 * 1024)).toFixed(2);
-        const totalMB = (quota / (1024 * 1024)).toFixed(2);
-        console.log(`Espacio usado: ${usadoMB} MB de ${totalMB} MB`);
+        const usadoMB = Number.isFinite(usage) ? (usage / 1024 ** 2).toFixed(2) : "N/D";
+        const totalMB = Number.isFinite(quota) ? (quota / 1024 ** 2).toFixed(2) : "N/D";
+        console.log(`Espacio usado: ${usadoMB} MiB / ${totalMB} MiB estimados`);
     }
 };
 ```
@@ -114,7 +117,7 @@ const revisarAlmacenamiento = async () => {
 
 La interfaz **`NavigatorCookies`** contiene una única propiedad booleana dedicada a verificar si el navegador tiene habilitado el uso de cookies en la sesión actual.
 
-* **`navigator.cookieEnabled`:** Devuelve `true` si las cookies están activadas y pueden escribirse/leerse, o `false` si el usuario las ha bloqueado por completo desde la configuración de privacidad.
+* **`navigator.cookieEnabled`:** Devuelve una indicación general de habilitación; `true` no acredita que una cookie concreta pueda escribirse o leerse en este origen/contexto.
 
 ```javascript
 if (!navigator.cookieEnabled) {
@@ -131,13 +134,13 @@ if (!navigator.cookieEnabled) {
 
 La interfaz **`NavigatorConcurrentHardware`** permite consultar la capacidad de procesamiento paralelo del dispositivo del usuario sin comprometer su privacidad exacta.
 
-* **`navigator.hardwareConcurrency`:** Devuelve un número entero con la cantidad de **procesadores lógicos (hilos/núcleos de CPU)** disponibles para ejecutar tareas simultáneas.
+* **`navigator.hardwareConcurrency`:** Reporta un número orientativo de procesadores lógicos disponibles para el agente de usuario; puede ser inferior al hardware físico.
 
 ```javascript
 const nucleos = navigator.hardwareConcurrency || 4;
 console.log(`Hilos lógicos disponibles: ${nucleos}`);
 
-// Uso típico: Crear un pool óptimo de Web Workers según la potencia del equipo
+// Uso típico: Crear un dimensionamiento inicial de Web Workers (ampliación, no garantía de rendimiento) según la potencia del equipo
 const cantidadWorkers = Math.max(1, nucleos - 1);
 ```
 
@@ -165,21 +168,35 @@ La interfaz **`NavigatorUserMedia`** (actualizada en el estándar moderno bajo *
 * **`navigator.mediaDevices.getUserMedia(constraints)`:** Método asíncrono que solicita permisos al usuario y devuelve una promesa con un objeto `MediaStream` listo para conectarse a una etiqueta `<video>` o `<audio>`.
 
 ```javascript
-const iniciarCamara = async () => {
+// HTML necesario: <video id="camara-preview" autoplay muted playsinline></video>
+// Invoca iniciarCamara desde un botón; vincula detenerCamara a otro botón.
+let flujo = null;
+let peticion = false;
+let version = 0;
+async function iniciarCamara() {
+    const video = document.getElementById("camara-preview");
+    if (!video || peticion || flujo || !navigator.mediaDevices?.getUserMedia) return;
+    peticion = true;
+    const actual = ++version;
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false
-        });
-        const videoEl = document.getElementById("camara-preview");
-        videoEl.srcObject = stream;
+        const nuevo = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        if (actual !== version) { nuevo.getTracks().forEach(pista => pista.stop()); return; }
+        flujo = nuevo;
+        video.srcObject = flujo;
     } catch (error) {
-        console.error("Permiso denegado o cámara no disponible:", error.message);
-    }
-};
+        console.error("Captura no disponible:", error.name);
+    } finally { peticion = false; }
+}
+function detenerCamara() {
+    ++version; // Si el permiso sigue pendiente, descarta y detén las pistas al resolver.
+    if (flujo) flujo.getTracks().forEach(pista => pista.stop());
+    flujo = null;
+    const video = document.getElementById("camara-preview");
+    if (video) video.srcObject = null;
+}
 ```
 
-> **Requisito obligatorio:** Al igual que las notificaciones, `getUserMedia()` solo funciona bajo **HTTPS** o `localhost`.
+> **Ampliación:** `getUserMedia()` exige contexto seguro (por ejemplo HTTPS o localhost), permisos y disponibilidad; no es requisito de las actividades offline. Inicia tras un clic y detén todas las pistas al cerrar.
 
 ---
 
@@ -237,6 +254,7 @@ A continuación se presenta un ejemplo práctico que inspecciona todas las inter
     <h2>Diagnóstico del Navegador</h2>
     <ul id="lista-info"></ul>
     <button id="btn-probar-camara">Probar Acceso a Cámara</button>
+    <button id="btn-detener-camara" type="button">Detener cámara</button>
     <video id="vista-previa" autoplay muted playsinline width="300"></video>
 </div>
 ```
@@ -251,34 +269,63 @@ const generarReporteNavigator = async () => {
     // 1. Consulta de almacenamiento asíncrona
     let infoAlmacenamiento = "No soportado";
     if (navigator.storage && navigator.storage.estimate) {
-        const { usage, quota } = await navigator.storage.estimate();
-        infoAlmacenamiento = `${(usage / 1e6).toFixed(2)} MB usados de ${(quota / 1e9).toFixed(2)} GB`;
+        try {
+            const { usage, quota } = await navigator.storage.estimate();
+            infoAlmacenamiento = Number.isFinite(usage) && Number.isFinite(quota) ? `${(usage / 1e6).toFixed(2)} MB / ${(quota / 1e9).toFixed(2)} GB estimados` : "Estimación incompleta";
+        } catch { infoAlmacenamiento = "No se pudo estimar"; }
     }
 
     // 2. Recopilación de interfaces de Navigator
     const datos = [
-        { etiqueta: "Navegador (User Agent)", valor: navigator.userAgent },
-        { etiqueta: "Idioma Principal", valor: `${navigator.language} (Lista: ${navigator.languages.join(", ")})` },
-        { etiqueta: "Estado de Red", valor: navigator.onLine ? "🟢 En línea" : "🔴 Sin conexión" },
-        { etiqueta: "Cookies Habilitadas", valor: navigator.cookieEnabled ? "Sí" : "No" },
-        { etiqueta: "Núcleos Lógicos (CPU)", valor: `${navigator.hardwareConcurrency || "Desconocido"} hilos` },
-        { etiqueta: "Visor PDF Nativo", valor: navigator.pdfViewerEnabled ? "Soportado" : "No soportado" },
-        { etiqueta: "Cuota de Almacenamiento", valor: infoAlmacenamiento }
+        ["Navegador (identificación reportada)", navigator.userAgent],
+        ["Idioma principal", navigator.language],
+        ["Señal de red", navigator.onLine],
+        ["Cookies (indicador)", navigator.cookieEnabled],
+        ["Procesadores lógicos reportados", navigator.hardwareConcurrency ?? "N/D"],
+        ["Visor PDF", navigator.pdfViewerEnabled ?? "N/D"],
+        ["Estimación del origen", infoAlmacenamiento]
     ];
-
-    listaInfo.innerHTML = datos
-        .map(item => `<li><strong>${item.etiqueta}:</strong> ${item.valor}</li>`)
-        .join("");
+    listaInfo.replaceChildren();
+    for (const [etiqueta, valor] of datos) {
+        const item = document.createElement("li");
+        item.textContent = etiqueta + ": " + valor;
+        listaInfo.append(item);
+    }
 };
 
-// 3. Prueba de NavigatorUserMedia (mediaDevices)
+// Captura opcional, explícita y cancelable incluso mientras se resuelve el permiso.
+let flujo = null;
+let generacion = 0;
+const detener = () => {
+    generacion += 1;
+    if (flujo) flujo.getTracks().forEach(pista => pista.stop());
+    flujo = null;
+    videoPreview.srcObject = null;
+    btnCamara.disabled = false;
+};
+document.getElementById("btn-detener-camara").addEventListener("click", detener);
+window.addEventListener("pagehide", detener);
 btnCamara.addEventListener("click", async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+        console.warn("Captura no disponible");
+        return;
+    }
+    detener();
+    const actual = generacion;
+    btnCamara.disabled = true;
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        videoPreview.srcObject = stream;
-    } catch (err) {
-        console.error(`No se pudo acceder a la cámara: ${err.name}`);
-        listaInfo.insertAdjacentHTML("beforeend", `<li>⚠️ Cámara: ${err.name}</li>`);
+        const nuevo = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        if (actual !== generacion) {
+            nuevo.getTracks().forEach(pista => pista.stop());
+            return;
+        }
+        flujo = nuevo;
+        videoPreview.srcObject = flujo;
+    } catch (error) {
+        if (actual === generacion) {
+            console.warn("No se pudo acceder a la cámara:", error.name);
+            btnCamara.disabled = false;
+        }
     }
 });
 
@@ -328,7 +375,7 @@ console.log("Permiso actual:", estado.state);
 ```
 
 ### 4. Información de Red (`navigator.connection`)
-La **Network Information API** permite adaptar la experiencia (calidad de imágenes, precarga de videos o modo ahorro de datos) según la conexión real del usuario:
+La **Network Information API** permite adaptar la experiencia (calidad de imágenes, precarga de videos o modo ahorro de datos) según una estimación disponible, sin asumir rendimiento real:
 ```javascript
 if ("connection" in navigator) {
     const conn = navigator.connection;
@@ -357,14 +404,16 @@ if (navigator.userAgentData) {
 }
 ```
 
-### 6. Telemetría confiable al salir (`navigator.sendBeacon()`)
-Cuando un usuario cierra la pestaña o navega a otra página, las peticiones `fetch()` tradicionales suelen cancelarse. **`navigator.sendBeacon(url, data)`** envía datos analíticos o registros en segundo plano de forma asíncrona y garantizada, sin bloquear la descarga de la página:
+### 6. Telemetría de mejor esfuerzo al ocultar la página (`navigator.sendBeacon()`)
+Cuando un usuario cierra la pestaña o navega a otra página, las peticiones `fetch()` tradicionales suelen cancelarse. **`navigator.sendBeacon(url, data)`** envía datos analíticos o registros en segundo plano de forma asíncrona; `true` solo significa que se aceptó en la cola, no que el servidor la recibió, sin bloquear la descarga de la página:
 ```javascript
 document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden" && "sendBeacon" in navigator) {
         const payload = JSON.stringify({ evento: "salida", timestamp: Date.now() });
         const blob = new Blob([payload], { type: "application/json" });
-        navigator.sendBeacon("/api/analytics", blob);
+        // Solo en un servidor de práctica propio y con consentimiento; no hay endpoint en Pages.
+        const enCola = navigator.sendBeacon("/api/analytics", blob);
+        console.log("Aceptado en cola:", enCola);
     }
 });
 ```
@@ -379,7 +428,7 @@ Además de `getUserMedia()`, `navigator.mediaDevices` incluye:
 # Ejercicios
 
 ## Nivel 1
-Crea una función `mostrarIdiomaYRed()` que imprima en consola el idioma principal del navegador (`navigator.language`) y si el usuario está conectado (`navigator.onLine ? "En línea" : "Sin conexión"`).
+Crea una función `mostrarIdiomaYRed()` que imprima en consola el idioma principal del navegador (`navigator.language`) y la señal de red reportada (`navigator.onLine`), no si Internet funciona.
 
 ## Nivel 2
 Implementa una función asíncrona `copiarTextoSeguro(texto)` que verifique mediante *Feature Detection* si `navigator.clipboard` existe. Si está disponible, copia el texto usando `writeText(texto)` dentro de un `try...catch` y muestra `"Texto copiado"` en consola.
@@ -395,7 +444,7 @@ Crea una función `dimensionarWorkers()` que lea `navigator.hardwareConcurrency`
 ```javascript
 const mostrarIdiomaYRed = () => {
     console.log("Idioma:", navigator.language);
-    console.log("Estado:", navigator.onLine ? "En línea" : "Sin conexión");
+    console.log("Estado:", navigator.onLine ? "En línea según navegador" : "Sin conexión según navegador");
 };
 mostrarIdiomaYRed();
 ```
@@ -403,7 +452,7 @@ mostrarIdiomaYRed();
 ## Solución Nivel 2
 ```javascript
 const copiarTextoSeguro = async (texto) => {
-    if (!("clipboard" in navigator)) {
+    if (typeof navigator.clipboard?.writeText !== "function") {
         console.warn("Clipboard API no soportada en este contexto.");
         return;
     }
@@ -425,8 +474,10 @@ const dimensionarWorkers = async () => {
 
     if (navigator.storage?.estimate) {
         const { usage, quota } = await navigator.storage.estimate();
-        const pct = ((usage / quota) * 100).toFixed(4);
-        console.log(`Almacenamiento usado: ${pct}%`);
+        if (Number.isFinite(usage) && Number.isFinite(quota) && quota > 0) {
+            const pct = ((usage / quota) * 100).toFixed(4);
+            console.log(`Almacenamiento usado: ${pct}%`);
+        } else console.log("Estimación incompleta");
     }
     return workers;
 };
@@ -439,7 +490,7 @@ const dimensionarWorkers = async () => {
 | Propiedad / Método | Tipo | Propósito | Requiere HTTPS |
 | :--- | :--- | :--- | :--- |
 | `navigator.language` / `languages` | String / Array | Idioma principal (BCP 47) y preferencias | No |
-| `navigator.onLine` | Boolean | Estado de conexión a red local | No |
+| `navigator.onLine` | Boolean | Indicio de conectividad, no prueba de acceso | No |
 | `navigator.cookieEnabled` | Boolean | Si las cookies están activas | No |
 | `navigator.hardwareConcurrency` | Number | Hilos lógicos de CPU | No |
 | `navigator.userAgentData` | Object | Client Hints estructurados (reemplaza `userAgent`) | Sí |
@@ -447,7 +498,7 @@ const dimensionarWorkers = async () => {
 | `navigator.clipboard.writeText()` | Promise | Copiar texto al portapapeles | Sí |
 | `navigator.share()` | Promise | Hoja nativa de compartir del SO | Sí |
 | `navigator.permissions.query()` | Promise | Consultar estado de permisos sin prompt | Sí |
-| `navigator.sendBeacon()` | Boolean | Enviar telemetría confiable al cerrar/ocultar página | No |
+| `navigator.sendBeacon()` | Boolean | Solicitar envío en cola; no acredita recepción | No |
 | `navigator.storage.estimate()` | Promise | Uso y cuota de almacenamiento | Sí |
 | `navigator.mediaDevices.getUserMedia()` | Promise | Acceso a cámara y micrófono (y `getDisplayMedia()`) | Sí |
 
@@ -460,3 +511,27 @@ Simula una conexión a una red sin salida a internet.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** onLine puede ser true. Gestiona también el fallo de la petición.
+
+
+
+## Laboratorio paso a paso — diagnóstico sin permisos
+1. Abre el simulador; anota idioma, señal de red y concurrencia reportada.
+2. Desconecta y vuelve a conectar la red; compara eventos con una petición a un recurso local disponible. No envíes datos personales ni actives cámara.
+3. Desactiva temporalmente la API de almacenamiento desde herramientas de desarrollo o usa un contexto no compatible. Compara N/D, rechazo y un resultado válido.
+4. Pulsa copiar: si no se autoriza, copia el reporte manualmente. Explica por qué la aplicación sigue siendo utilizable.
+
+### Ayudas progresivas
+1. Distingue señal de conectividad de resultado de una operación.
+2. Usa `typeof`, encadenamiento opcional y `textContent`.
+3. Devuelve N/D si la propiedad no existe; captura el rechazo de las APIs opcionales.
+4. Solución razonada adicional (núcleo sin red): los tres estados no se confunden.
+
+```javascript
+function booleanoReportado(valor) {
+    return typeof valor === "boolean" ? String(valor) : "N/D";
+}
+console.log([true, false, undefined].map(booleanoReportado)); // ["true","false","N/D"]
+```
+
+**Evaluación y reto:** ¿Puede onLine=true coexistir con error de petición? Sí. ¿cookieEnabled=true acredita una cookie concreta? No. Construye un panel autónomo que conserve las funciones offline y no recopile huellas de dispositivo. **Analogía:** un indicador del tablero no reemplaza comprobar la carretera.
+**Referencias:** [onLine](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine), [sendBeacon](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon), [StorageManager.estimate](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate), [MediaDevices.getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).

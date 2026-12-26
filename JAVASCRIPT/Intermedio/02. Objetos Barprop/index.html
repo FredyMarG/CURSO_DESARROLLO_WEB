@@ -6,7 +6,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">locationbar</span><span class="badge badge-purple">menubar</span><span class="badge badge-emerald">toolbar</span></div>
                 <h1 class="hero-title">Intermedio · 29<br /><span class="gradient-text">Objetos Barprop</span></h1>
-                <p class="hero-subtitle">Consulta la visibilidad de las barras de interfaz del navegador como menubar, toolbar y scrollbars.</p>
+                <p class="hero-subtitle">Inspecciona propiedades históricas de solo lectura; su booleano no mide las barras reales ni el viewport.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Concepto y Analogía</h3><p>Entiende el propósito real en aplicaciones web.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">💻</div><h3>2. Sintaxis y Ejemplos</h3><p>Código listo para copiar y probar.</p></div>
@@ -16,13 +16,13 @@
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Objetos Barprop">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Objetos Barprop?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Consulta la visibilidad de las barras de interfaz del navegador como menubar, toolbar y scrollbars.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Cada propiedad de <code>window</code> terminada en <code>bar</code> expone un booleano <code>.visible</code>.</div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Inspecciona propiedades históricas de solo lectura; su booleano no mide las barras reales ni el viewport.</p></div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Las seis propiedades históricas exponen un indicador de solo lectura <code>.visible</code>.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Lectura de barras">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Lectura de barras</h2></div>
-            <div class="glass-card"><pre class="code-block"><code>console.log(window.locationbar.visible);
-console.log(window.scrollbars.visible);</code></pre></div>
+            <div class="glass-card"><pre class="code-block"><code>console.log(window.locationbar?.visible ?? "N/D");
+console.log(window.scrollbars?.visible ?? "N/D");</code></pre></div>
         </section>
         <section class="slide" data-slide="4" data-doc-slide="true" data-title="📚 TEMARIO">
             <div class="slide-header">
@@ -51,8 +51,8 @@ console.log(window.scrollbars.visible);</code></pre></div>
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · OBJETOS BARPROP.md</span>
                 <h2 class="slide-title">🧠 ¿QUÉ SON LOS OBJETOS BARPROP?</h2>
             </div>
-            <div class="glass-card"><p>Los objetos <code>BarProp</code> representan las barras visibles del navegador.</p>
-<p>Permiten consultar si ciertas barras del navegador están visibles o no.</p>
+            <div class="glass-card"><p>Los objetos <code>BarProp</code> conservan los nombres históricos de las barras del navegador.</p>
+<p>El estándar vincula <code>visible</code> con el contexto popup; no permite inferir barras físicas ni pantalla completa.</p>
 <p>Todos pertenecen al objeto:</p>
 <pre class="code-block"><code>window</code></pre></div>
         </section>
@@ -85,10 +85,10 @@ console.log(window.scrollbars.visible);</code></pre></div>
             <div class="callout callout-tip"><strong>ℹ️ Nota:</strong> Los navegadores modernos restringen ocultar estas barras por seguridad anti-phishing.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Barprop">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · BARRAS DEL NAVEGADOR</span><h2 class="slide-title">🎛️ Inspector de Propiedades <code>BarProp</code></h2><p class="slide-lead">Comprueba la visibilidad reportada por el navegador actual para cada barra de interfaz.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · BARRAS DEL NAVEGADOR</span><h2 class="slide-title">🎛️ Inspector de Propiedades <code>BarProp</code></h2><p class="slide-lead">Lee el indicador booleano reportado (o N/D). El estándar lo relaciona con el contexto popup, no con la presencia física de cada barra.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Propiedad BarProp</label><select id="bpSel"><option value="locationbar">window.locationbar</option><option value="menubar">window.menubar</option><option value="personalbar">window.personalbar</option><option value="scrollbars">window.scrollbars</option><option value="statusbar">window.statusbar</option><option value="toolbar">window.toolbar</option></select></div>
+      <div class="sim-control"><label for="bpSel">Propiedad BarProp</label><select id="bpSel"><option value="locationbar">window.locationbar</option><option value="menubar">window.menubar</option><option value="personalbar">window.personalbar</option><option value="scrollbars">window.scrollbars</option><option value="statusbar">window.statusbar</option><option value="toolbar">window.toolbar</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
                     <div class="sim-stage academy-sim-stack academy-gap-8 academy-align-main-center" id="simStage"></div>
@@ -98,17 +98,17 @@ console.log(window.scrollbars.visible);</code></pre></div>
         </section>
         <section class="slide" data-slide="10" data-title="Quiz: Objetos Barprop">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 10 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
-            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Cada objeto Barprop tiene la propiedad .visible." data-err="Se consulta mediante .visible."><div class="quiz-q-title">1. ¿Qué propiedad booleana indica si una barra Barprop está visible?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">.visible</button><button class="quiz-option" data-opt="b">.open</button><button class="quiz-option" data-opt="c">.active</button></div><div class="quiz-feedback"></div></div></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Cada objeto Barprop tiene la propiedad .visible." data-err="Se consulta mediante .visible."><div class="quiz-q-title">1. ¿Qué propiedad booleana de solo lectura expone cada BarProp?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">.visible</button><button class="quiz-option" data-opt="b">.open</button><button class="quiz-option" data-opt="c">.active</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="11" data-lab="true" data-title="Laboratorio: Objetos Barprop">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById(&#x27;out&#x27;).textContent = &#x27;locationbar.visible: &#x27; + window.locationbar.visible;
+  document.getElementById(&#x27;out&#x27;).textContent = &#x27;locationbar.visible: &#x27; + (window.locationbar?.visible ?? &quot;N/D&quot;);
 &lt;/script&gt;">Comprobar Barprop</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById(&#x27;out&#x27;).textContent = &#x27;locationbar.visible: &#x27; + window.locationbar.visible;
+  document.getElementById(&#x27;out&#x27;).textContent = &#x27;locationbar.visible: &#x27; + (window.locationbar?.visible ?? &quot;N/D&quot;);
 &lt;/script&gt;</textarea><!-- title describe el iframe para accesibilidad -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
 </div>
@@ -120,16 +120,17 @@ console.log(window.scrollbars.visible);</code></pre></div>
                 <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JavaScript</span><span class="file-path">DOCUMENTACION/index.html</span></a>
                 <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
-        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Avanzado/08.%20Navigator/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=OBJETOS%20BARPROP.md">Apuntes</a> <a class="nav-btn" href="../05.%20Resize%20y%20Move/index.html">Siguiente módulo</a></div></section>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../08.%20Navigator/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=OBJETOS%20BARPROP.md">Apuntes</a> <a class="nav-btn" href="../05.%20Resize%20y%20Move/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
         (function () {
       const sel = document.getElementById('bpSel'), st = document.getElementById('simStage'), cd = document.getElementById('simCode');
       function upd() {
-        const k = sel.value, vis = window[k] ? window[k].visible : 'N/A';
-        st.innerHTML = `<div style="color:#38bdf8;">window.${k}.visible</div><div style="font-size:1.2rem;font-weight:800;color:${vis ? '#00ff88' : '#fbbf24'};">${vis}</div>`;
-        cd.textContent = `if (window.${k}.visible) {
-  console.log("La barra ${k} está visible");
-}`;
+        const k = sel.value; // La selección identifica una de las seis propiedades.
+        const vis = window[k]?.visible;
+        const label = typeof vis === 'boolean' ? String(vis) : 'N/D';
+        st.textContent = 'window.' + k + '.visible: ' + label + ' (indicador, no medición física)';
+        cd.textContent = `const estado = window.${k}?.visible;
+console.log(typeof estado === "boolean" ? estado : "N/D");`;
       }
       sel.addEventListener('input', upd); upd();
         })();

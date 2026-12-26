@@ -2,6 +2,8 @@
 
 Inventario para la revisión V1.0. Cada título enlaza a la presentación y cada guía a su fuente. Las columnas localizan evidencia para la revisión humana. Una coincidencia no certifica el dominio y una ausencia requiere inspección antes de abrir un hallazgo. Se preservan los cierres anteriores.
 
+Actualización 26 de diciembre (bloque 08): M28–M32 incorporan requisitos, objetivos, prácticas y soluciones contrastadas (incluidos tres ejercicios vinculados), referencias específicas y distinción de ampliaciones. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md); localiza evidencia, no certifica dominio.
+
 Actualización 26 de diciembre (bloque 07): M23–M27 incluyen prerrequisitos, objetivos, laboratorio reproducible, retos, soluciones y referencias; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). Localiza evidencia, no certificación.
 
 Actualización 26 de diciembre (bloque 06): M19–M22 incluyen prerrequisitos específicos, objetivos, laboratorio, soluciones y referencias; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). Se contrasta contenido y pruebas; los indicadores localizan evidencia, no certifican dominio.
@@ -114,11 +116,11 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [25. Location](../../JAVASCRIPT/Intermedio/03.%20Location/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/LOCATION.md) | Sí | Sí | Sí | Sí | Sí |
 | [26. Screen y Scroll](../../JAVASCRIPT/Intermedio/04.%20Screen%20y%20Scroll/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/SCREEN%20Y%20SCROLL.md) | Sí | Sí | Sí | Sí | Sí |
 | [27. Objeto Screen](../../JAVASCRIPT/Intermedio/07.%20Objeto%20Screen/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20SCREEN.md) | Sí | Sí | Sí | Sí | Sí |
-| [28. Navigator](../../JAVASCRIPT/Intermedio/08.%20Navigator/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20NAVIGATOR.md) | Revisar | Sí | Sí | Sí | Sí |
-| [29. Objetos Barprop](../../JAVASCRIPT/Intermedio/02.%20Objetos%20Barprop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETOS%20BARPROP.md) | Revisar | Sí | Sí | Sí | Sí |
-| [30. Resize y Move](../../JAVASCRIPT/Intermedio/05.%20Resize%20y%20Move/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/RESIZE%20Y%20MOVE.md) | Revisar | Sí | Sí | Sí | Sí |
-| [31. Temporizadores](../../JAVASCRIPT/Intermedio/09.%20Temporizadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md) | Sí | Sí | Sí | Sí | Revisar |
-| [32. Callbacks](../../JAVASCRIPT/Intermedio/10.%20Callbacks/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CALLBACKS.md) | Revisar | Sí | Sí | Sí | Sí |
+| [28. Navigator](../../JAVASCRIPT/Intermedio/08.%20Navigator/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20NAVIGATOR.md) | Sí | Sí | Sí | Sí | Sí |
+| [29. Objetos Barprop](../../JAVASCRIPT/Intermedio/02.%20Objetos%20Barprop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETOS%20BARPROP.md) | Sí | Sí | Sí | Sí | Sí |
+| [30. Resize y Move](../../JAVASCRIPT/Intermedio/05.%20Resize%20y%20Move/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/RESIZE%20Y%20MOVE.md) | Sí | Sí | Sí | Sí | Sí |
+| [31. Temporizadores](../../JAVASCRIPT/Intermedio/09.%20Temporizadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TEMPORIZADORES.md) | Sí | Sí | Sí | Sí | Sí |
+| [32. Callbacks](../../JAVASCRIPT/Intermedio/10.%20Callbacks/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CALLBACKS.md) | Sí | Sí | Sí | Sí | Sí |
 | [33. Promesas](../../JAVASCRIPT/Intermedio/11.%20Promesas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROMESAS.md) | Revisar | Sí | Sí | Sí | Sí |
 | [34. Async y await](../../JAVASCRIPT/Intermedio/12.%20Async%20y%20Await/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/ASYNC%20Y%20AWAIT.md) | Revisar | Sí | Sí | Sí | Sí |
 | [35. Datos estructurados (JSON)](../../JAVASCRIPT/Intermedio/13.%20Datos%20Estructurados%20%28JSON%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/DATOS%20ESTRUCTURADOS%20%28JSON%29.md) | Revisar | Sí | Sí | Sí | Revisar |
@@ -205,11 +207,11 @@ La ausencia de un encabezado en la guía no implica falta de ruta. El catálogo 
 | 25. Location | 24. Window |
 | 26. Screen y Scroll | 24. Window, 18. DOM |
 | 27. Objeto Screen | 26. Screen y Scroll |
-| 28. Navigator | 24. Window |
-| 29. Objetos Barprop | 24. Window |
-| 30. Resize y Move | 24. Window, 27. Objeto Screen |
-| 31. Temporizadores | 12. Funciones, 24. Window |
-| 32. Callbacks | 12. Funciones, 19. Eventos |
+| 28. Navigator | 24. Window, 22. Try/catch y errores (APIs asíncronas como ampliación M33–34) |
+| 29. Objetos Barprop | 24. Window, 28. Navigator |
+| 30. Resize y Move | 19. Eventos, 24. Window, 26. Screen y Scroll, 27. Objeto Screen |
+| 31. Temporizadores | 12. Funciones, 19. Eventos, 24. Window |
+| 32. Callbacks | 12. Funciones, 19. Eventos, 31. Temporizadores |
 | 33. Promesas | 32. Callbacks, 22. Try/catch y errores |
 | 34. Async y await | 33. Promesas |
 | 35. Datos estructurados (JSON) | 09. Arrays, 16. Programación orientada a objetos |

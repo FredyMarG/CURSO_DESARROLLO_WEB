@@ -1,5 +1,8 @@
 # GUÍA — Callbacks
 
+**Nivel:** Intermedio. **Prerrequisitos:** M12 funciones, M19 eventos, M31 temporizadores; Promesas y async/await son la continuación M33–34, no requisito.
+**Objetivos verificables:** pasar una función sin invocarla prematuramente, contrastar ejecución síncrona y diferida, implementar el contrato error-first y prevenir respuestas obsoletas.
+
 ## Introducción
 
 Los **Callbacks** son una técnica fundamental de JavaScript que consiste en **pasar una función como argumento a otra función** para que sea ejecutada posteriormente.
@@ -357,7 +360,7 @@ console.log(resultado);
 
 # 9. Uso en programación asíncrona
 
-Los callbacks fueron creados principalmente para esperar procesos lentos.
+Una función pasada como argumento puede ejecutarse síncronamente (por ejemplo map) o más tarde (temporizadores/eventos). Callback no implica asincronía.
 
 Por ejemplo:
 
@@ -825,7 +828,7 @@ Proceso terminado
 
 # 19. Resumen final
 
-Los callbacks permiten enviar una función como argumento a otra función para ejecutarla posteriormente.
+Los callbacks permiten enviar una función como argumento; la función receptora decide si la invoca ahora, después, varias veces o no la invoca.
 
 Fueron la base de la programación asíncrona en JavaScript, pero presentan varios problemas:
 
@@ -886,3 +889,45 @@ Pasa guardar y luego guardar() como argumento de un temporizador.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** La segunda forma invoca de inmediato y entrega su retorno.
+
+
+
+## Laboratorio paso a paso
+1. Ejecuta con nombre Ana en modo síncrono: inicio, callback, fin. Cambia a asíncrono: inicio, fin, callback.
+2. Ejecuta asíncrono dos veces con nombres diferentes. El último clic debe prevalecer; edita el nombre y verifica que no se inicie otra operación automáticamente.
+3. Dobla 2,5,8; prueba vacío intermedio, Infinity y desbordamiento. Comprueba el error antes de usar el resultado.
+4. Busca usuario 1 y luego 99; compara éxito y error. La consulta es simulada. Inicia la cadena, cambia ID o limpia para cancelar; no deben reaparecer resultados antiguos.
+
+### Ayudas progresivas
+1. Una función de orden superior recibe otra función.
+2. Usa callback como valor: `calcular(2, 3, multiplicar)`, no `multiplicar()`.
+3. En una operación con éxito/error acuerda `callback(error, datos)` y retorna tras el error.
+4. Solucionario razonado para ejercicios 1–4:
+
+```javascript
+function saludar(nombre, callback) {
+    console.log("Hola " + nombre);
+    callback();
+}
+saludar("Juan", () => console.log("Bienvenido"));
+function multiplicar(a, b, callback) {
+    return callback(a * b);
+}
+console.log(multiplicar(3, 4, resultado => resultado));
+function paso(nombre, callback) {
+    console.log(nombre);
+    callback();
+}
+paso("Encender computador", () =>
+    paso("Abrir navegador", () =>
+        paso("Abrir página web", () => {})));
+```
+
+```javascript
+// Ejercicio 4: pasa la función y conserva el identificador para cancelarla.
+const id = setTimeout(() => console.log("Proceso terminado"), 5000);
+// Si el usuario cancela antes: clearTimeout(id).
+```
+
+**Evaluación:** predice el orden y explica quién invoca el callback. ¿map es asíncrono por recibir una función? No. ¿Error-first exige Promise? No. **Reto:** separa tres operaciones simuladas con callbacks y maneja errores sin anidación innecesaria.
+**Referencias:** [Funciones MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions), [Callback function](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function), [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout).

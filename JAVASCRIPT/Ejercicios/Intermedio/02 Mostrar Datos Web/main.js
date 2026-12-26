@@ -11,6 +11,8 @@ document.getElementById("aceptar").addEventListener("click", () => {
         fragment: "Fragmento: " + (location.hash || "(vacío)"),
         viewport: "Viewport: " + innerWidth + " × " + innerHeight + " px CSS",
         screenSize: "Pantalla reportada: " + screen.width + " × " + screen.height + " px CSS",
+        barra: "locationbar.visible (indicador, no pantalla completa): " + (window.locationbar?.visible ?? "N/D"),
+        exterior: "Ventana exterior: " + outerWidth + " × " + outerHeight + " px CSS",
         desplazamiento: "Desplazamiento de página: " + Math.round(scrollY) + " px CSS"
     };
     for (const [id, texto] of Object.entries(datos)) { // Renderiza cada campo de la lectura actual.

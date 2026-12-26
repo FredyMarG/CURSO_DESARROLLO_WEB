@@ -10,6 +10,8 @@ const windowMetrics = document.getElementById("windowMetrics");
 const popupStatus = document.getElementById("popupStatus");
 
 // 1. ResizeObserver moderno sobre un elemento específico
+// API complementaria: si falta, la demostración de ventana sigue funcionando.
+if (typeof ResizeObserver === "function") {
 const observer = new ResizeObserver((entries) => {
     // Itera paso a paso sobre la colección o rango hasta agotar la condición.
     for (const entry of entries) {
@@ -21,6 +23,10 @@ const observer = new ResizeObserver((entries) => {
     }
 });
 observer.observe(resizableBox);
+window.addEventListener("pagehide", () => observer.disconnect());
+} else {
+    boxSizeLabel.textContent = "ResizeObserver no disponible en este contexto";
+}
 
 // 2. Métricas de ventana + matchMedia
 const mqMobile = window.matchMedia("(max-width: 768px)");
@@ -59,15 +65,32 @@ renderWindowMetrics();
 
 document.getElementById("btnTryPopup").addEventListener("click", () => {
     // Prepara win con el valor derivado de window.open("", "demoPopup", "width=360,heig….
-    const win = window.open("", "demoPopup", "width=360,height=260");
+    const win = window.open("", "_blank", "popup,width=360,height=260");
     // Corta la ejecución temprana si falta win para evitar referencias nulas.
     if (!win) {
         popupStatus.textContent = "El navegador bloqueó el popup emergente."; // Actualiza contenido en el DOM
         // Sale de la función sin ejecutar acciones adicionales.
         return;
     }
-    win.document.body.innerHTML = "<p style='font-family:sans-serif;padding:16px'>Popup de prueba</p>"; // Actualiza contenido en el DOM
-    win.resizeTo(420, 300);
-    win.moveTo(120, 120);
-    popupStatus.textContent = "Popup abierto y redimensionado con resizeTo(420, 300) y moveTo(120, 120)."; // Actualiza contenido en el DOM
+    // Una ventana nueva y del mismo origen permite leer medidas sin asumir éxito.
+    try {
+        const close = win.document.createElement("button");
+        close.textContent = "Cerrar ventana de práctica";
+        close.addEventListener("click", () => win.close());
+        win.document.body.append(close);
+        const antes = [win.outerWidth, win.outerHeight, win.screenX, win.screenY];
+        const medir = () => {
+            if (win.closed) return;
+            popupStatus.textContent = "Solicitud: 420 × 300; posición 120,120. Antes: " +
+                antes.join(", ") + ". Lectura: " +
+                [win.outerWidth, win.outerHeight, win.screenX, win.screenY].join(", ") +
+                ". El navegador puede ignorar o diferir la solicitud.";
+        };
+        win.addEventListener("resize", medir);
+        win.resizeTo(420, 300);
+        win.moveTo(120, 120);
+        medir();
+    } catch (error) {
+        popupStatus.textContent = "No se pudo controlar la ventana: " + error.name;
+    }
 });

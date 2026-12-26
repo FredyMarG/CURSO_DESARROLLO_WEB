@@ -13,6 +13,8 @@ function cumpleResolucion() {
 function actualizarResolucion() {
     validacion.className = "validacion academy-feedback-result " + (cumpleResolucion() ? "academy-feedback-success" : "academy-feedback-warning");
     validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple el umbral CSS de la simulación." : "No cumple el umbral CSS de la simulación."); // Distingue pantalla de ventana.
+    const idioma = navigator.language || "sin preferencia reportada"; // M28: no presupone ubicación ni idioma disponible.
+    document.getElementById("idioma-reportado").textContent = "Idioma preferido: " + idioma;
 }
 // Función mostrarResultado (recibiendo (texto, correcto)): encapsula esta lógica de 1 Comprar Computador.
 function mostrarResultado(texto, correcto) {

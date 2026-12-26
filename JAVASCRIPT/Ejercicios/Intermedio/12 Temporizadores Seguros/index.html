@@ -22,10 +22,10 @@
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
-                <p><strong>Competencias:</strong> M31 · Temporizadores: setTimeout, setInterval y cancelación determinista.</p>
+                <p><strong>Competencias:</strong> M31 · Temporizadores y M32 · Callbacks: setTimeout, setInterval y cancelación; reutiliza la función de actualización.</p>
                 <p><strong>Prerrequisitos:</strong> M12 · Funciones, M24 · Window, M31 · Temporizadores.</p>
                 <p><strong>Enunciado:</strong> Implementa una cuenta regresiva desde N segundos que evite crear intervalos duplicados si el usuario pulsa Iniciar varias veces y permita cancelar manualmente.</p>
-                <p><strong>Datos de ejemplo:</strong> Entrada: 5 segundos -> decrementa cada 1 s y se detiene al llegar a 0 o al pulsar Cancelar.</p>
+                <p><strong>Datos de ejemplo:</strong> Entrada: 5 segundos -> actualiza aproximadamente cada 1 s a partir de una fecha límite y se detiene al llegar a 0 o al pulsar Cancelar.</p>
                 <h3>Criterios de aceptación</h3>
                 <ul><li>Valida rango numérico</li><li>Evita intervalos duplicados</li><li>Detiene automáticamente al llegar a 0 y manualmente al cancelar.</li></ul>
                             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
@@ -51,12 +51,12 @@
             <h2>Ayudas progresivas (22B. Temporizadores Seguros)</h2>
                 <details><summary>Pista 1 · Orientación conceptual</summary><p>Guarda siempre el identificador devuelto por <code>setInterval()</code> en una variable compartida.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Llama a <code>clearInterval(timerId)</code> tanto al llegar a <code>0</code> como antes de crear un nuevo intervalo.</p></details>
-                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Valida que la entrada sea un entero positivo. 2) Limpia cualquier <code>timerId</code> activo. 3) Decrementa en cada tick y detén en <code><= 0</code>.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Limpia cualquier <code>timerId</code> previo. 2) Valida entero 1–30. 3) Calcula lo que falta desde una fecha límite en cada tick y pasa la función actualizar como callback y detén en <code><= 0</code>.</p></details>
                 <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Antes de iniciar un intervalo válido se cancela el anterior. Al llegar a cero o cancelar se libera el identificador.</p>
-            <h3>Casos de prueba</h3><p>1 segundo: completado tras un tick; 5 segundos: cuenta descendente; iniciar 5 y después 3: queda un intervalo; cancelar: no hay más ticks; 0, 31, 2.5 o vacío: error.</p>
-            <p><strong>Alternativa válida:</strong> Programar un setTimeout recursivo cancelable o calcular el tiempo restante con una fecha límite.</p>
+            <p>Antes de cada intento, incluso inválido, se cancela el anterior. Al llegar a cero o cancelar se libera el identificador.</p>
+            <h3>Casos de prueba</h3><p>1 segundo: completado al llegar al plazo; 5 segundos: cuenta descendente; iniciar 5 y después 3: queda un intervalo; cancelar: no hay más ticks; 0, 31, 2.5 o vacío: error sin actualizaciones del intervalo anterior.</p>
+            <p><strong>Alternativa válida:</strong> Programar un setTimeout recursivo cancelable o usar un intervalo que cuente ticks si solo interesa el número de ejecuciones.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
@@ -78,31 +78,40 @@
         }
     }
 
-    btnStart.addEventListener("click", () =&gt; {
-        const valor = Number(inputSec.value);
+    // El callback recibe el valor restante calculado; no se invoca al registrarlo.
+    function mostrarRestante(restante) {
+        salida.className = "output academy-feedback-result academy-feedback-warning";
+        salida.textContent = "Restante: " + restante + "s";
+    }
+    function iniciarCuenta(actualizar) {
+        // Cualquier nuevo intento cancela el anterior, incluso si es inválido.
+        limpiar();
+        const valor = inputSec.valueAsNumber;
         if (!Number.isInteger(valor) || valor &lt; 1 || valor &gt; 30) {
+            inputSec.setAttribute("aria-invalid", "true");
             salida.className = "output academy-feedback-result academy-feedback-error"; // Identifica el estado de la práctica con la plantilla global.
             salida.textContent = "Error: indica un entero entre 1 y 30 segundos.";
             return;
         }
-        // Cancela cualquier temporizador previo antes de iniciar otro nuevo.
-        limpiar();
+        inputSec.removeAttribute("aria-invalid");
+        // La fecha límite monotónica evita acumular retrasos de los callbacks.
+        const fin = performance.now() + valor * 1000;
         let restante = valor;
-        salida.className = "output academy-feedback-result academy-feedback-warning"; // Identifica el estado de la práctica con la plantilla global.
-        salida.textContent = `Restante: ${restante}s`;
+        actualizar(restante);
         timerId = setInterval(() =&gt; {
-            restante -= 1;
+            restante = Math.max(0, Math.ceil((fin - performance.now()) / 1000));
             if (restante &lt;= 0) {
                 limpiar();
                 salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
                 salida.textContent = "Completado (0s).";
                 return;
             }
-            salida.className = "output academy-feedback-result academy-feedback-warning"; // Identifica el estado de la práctica con la plantilla global.
-            salida.textContent = `Restante: ${restante}s`;
+            actualizar(restante);
         }, 1000);
-    });
+    }
+    btnStart.addEventListener("click", () =&gt; iniciarCuenta(mostrarRestante));
 
+    window.addEventListener("pagehide", limpiar);
     btnStop.addEventListener("click", () =&gt; {
         limpiar();
         salida.className = "output academy-feedback-result academy-feedback-warning"; // Identifica el estado de la práctica con la plantilla global.

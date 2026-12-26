@@ -48,7 +48,7 @@
         </ol>
             <h3>Criterios de aceptación</h3>
             <ul><li>Lee las propiedades reales de window.screen y las dimensiones de la ventana.</li><li>Comprueba el umbral ficticio de 1920 × 1080 px CSS; no garantiza capacidad física de compra.</li><li>Muestra confirmación de compra únicamente cuando el usuario acepta.</li></ul>
-            <p><strong>Resultado esperado:</strong> presenta los datos reales de pantalla y ventana y procesa la confirmación del usuario.</p>
+            <p><strong>Resultado esperado:</strong> presenta los datos reales de pantalla y ventana y procesa la confirmación del usuario. M28: muestra idioma reportado o alternativa; no modifica la decisión de compra.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -64,6 +64,7 @@
         <p class="validacion">
             
         </p>
+        <p id="idioma-reportado" role="status"></p>
         <button type="button" class="btn aceptar">✅ Aceptar</button>
         <button type="button" class="btn cancelar">❌ Cancelar</button>
     </div>
@@ -92,7 +93,7 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Se comparan las dimensiones de screen en píxeles CSS con el umbral ficticio de 1920 × 1080 px CSS. No equivalen necesariamente a la resolución física. Los botones aceptan o cancelan una compra simulada.</p>
-            <h3>Casos de prueba</h3><p>1920 × 1080: cumple; 2560 × 1440: cumple; 1366 × 768: no cumple; 1920 × 1079: no cumple; cancelar: Compra cancelada; redimensionar ventana: actualiza información sin cambiar necesariamente screen.</p>
+            <h3>Casos de prueba</h3><p>1920 × 1080: cumple; 2560 × 1440: cumple; 1366 × 768: no cumple; 1920 × 1079: no cumple; cancelar: Compra cancelada; redimensionar ventana: actualiza información sin cambiar necesariamente screen; idioma ausente: sin preferencia reportada.</p>
             <p><strong>Alternativa válida:</strong> Extraer una función pura que reciba ancho y alto y utilizarla desde el controlador.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles del HTML de la actividad.</p>
@@ -111,6 +112,8 @@ function cumpleResolucion() {
 function actualizarResolucion() {
     validacion.className = "validacion academy-feedback-result " + (cumpleResolucion() ? "academy-feedback-success" : "academy-feedback-warning");
     validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple el umbral CSS de la simulación." : "No cumple el umbral CSS de la simulación."); // Distingue pantalla de ventana.
+    const idioma = navigator.language || "sin preferencia reportada"; // M28: no presupone ubicación ni idioma disponible.
+    document.getElementById("idioma-reportado").textContent = "Idioma preferido: " + idioma;
 }
 // Función mostrarResultado (recibiendo (texto, correcto)): encapsula esta lógica de 1 Comprar Computador.
 function mostrarResultado(texto, correcto) {
