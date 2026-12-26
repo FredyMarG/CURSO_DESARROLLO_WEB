@@ -1,5 +1,9 @@
 # GUÍA — PESTAÑA TIMELINE / PERFORMANCE EN DEVTOOLS
 
+**Nivel:** Fundamentos (M17).  
+**Prerrequisitos:** Bucles y funciones (M10–M12); métricas web, asincronía y renderización son ampliaciones.  
+**Objetivos:** Medir una tarea y localizar trabajo en el hilo principal sin confundir tiempo, FPS y estabilidad.
+
 ---
 
 
@@ -906,3 +910,17 @@ Dominarla significa:
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — PESTAÑA TIMELINE / PERFORMANCE EN DEVTOOLS (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio Performance y comienza una grabación breve; ejecuta el cálculo publicado.
+2. Anota el tiempo real medido (no se impone un valor exacto). En Main localiza el trabajo JavaScript y el flame chart.
+3. Modifica el número de iteraciones de 100000 a 200000, repite varias veces y compara las medianas. Evita bucles infinitos o bloqueos prolongados.
+4. Como reto, explica por qué un cálculo rápido no demuestra que el sitio sea rápido durante todas las interacciones.
+
+### Solución razonada
+
+performance.now mide un intervalo con reloj monotónico, no el rendimiento universal. Una tarea larga es una tarea del hilo principal superior a 50 ms (según la API/browser); el ejemplo puede ser demasiado rápido para aparecer como tarea larga. Transform y opacity suelen evitar cambios de geometría, no garantizan ausencia total de layout o paint. LCP, INP y CLS requieren mediciones representativas; Lighthouse no verifica por sí solo la accesibilidad ni el cumplimiento V1.0.
+
+**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/performance/>.

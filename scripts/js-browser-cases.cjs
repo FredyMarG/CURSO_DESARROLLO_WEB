@@ -366,6 +366,73 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS '+name+': repetir no duplica ni altera resultados',verify(d));
   }
 
+
+  // M17–M18: práctica real de DevTools bajo el mismo origen, aislamiento de editores y DOM.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Fundamentos/20. Pestañas DevTools/index.html');
+  {
+    const d=page(),w=browser(), select=d.getElementById('dtTab');
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    select.value='network';select.dispatchEvent(new w.Event('input'));
+    check('JS M17: panel simulado accesible',select.labels.length===1 && d.getElementById('simStage').textContent.includes('404') && d.getElementById('simStage').getAttribute('aria-live')==='polite');
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M17 viewport '+width,()=>w.innerWidth===width);
+      check('JS M17: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Fundamentos/20. Pestañas DevTools/Application/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id), prefix='academy_devtools_demo:';
+    w.AcademySlides.goToSlide(7);
+    const sentinel='academy_test_m17_other';
+    const before=w.localStorage.getItem('js_progress');
+    w.localStorage.setItem(sentinel,'preservar');w.sessionStorage.setItem(sentinel,'sesion');
+    try{
+      by('keyInput').value='js_progress';by('valInput').value='<b>literal</b>';by('btnSaveLocal').focus();by('btnSaveLocal').click();
+      by('keyInput').value='__proto__';by('valInput').value='temporal';by('btnSaveSession').click();
+      check('JS M17 Application: guarda prefijado, texto literal, sin alterar progreso',w.localStorage.getItem(prefix+'js_progress')==='<b>literal</b>' && w.sessionStorage.getItem(prefix+'__proto__')==='temporal' && w.localStorage.getItem('js_progress')===before && !by('storageView').querySelector('b') && by('storageView').textContent.includes('__proto__'));
+      by('keyInput').value=' ';by('btnSaveLocal').click();
+      check('JS M17 Application: entrada vacía y foco',by('storageStatus').textContent.includes('clave no vacía') && d.activeElement===by('keyInput'));
+      by('btnClearStorage').click();
+      check('JS M17 Application: limpieza acotada sin borrar otros datos',w.localStorage.getItem(prefix+'js_progress')===null && w.sessionStorage.getItem(prefix+'__proto__')===null && w.localStorage.getItem(sentinel)==='preservar' && w.sessionStorage.getItem(sentinel)==='sesion' && w.localStorage.getItem('js_progress')===before);
+      check('JS M17 Application: editor aislado de Storage',d.getElementById('labPreview').getAttribute('sandbox')==='allow-scripts');
+    }finally{w.localStorage.removeItem(sentinel);w.sessionStorage.removeItem(sentinel);w.localStorage.removeItem(prefix+'js_progress');w.sessionStorage.removeItem(prefix+'__proto__');}
+  }
+  await go('JAVASCRIPT/Fundamentos/20. Pestañas DevTools/Networks/networks.html');
+  {
+    const d=page(),w=browser();w.AcademySlides.goToSlide(7);
+    d.getElementById('btnGetLocal').focus();d.getElementById('btnGetLocal').click();
+    const output=d.getElementById('netOutput');
+    for(let i=0;i<100&&!output.textContent.includes('Status: 200');i++)await fetch(new URL('../../../../RESOURCES%20COURSE/assets/icons/js.svg',w.location.href),{cache:'no-store'});
+    check('JS M17 Network: petición local real (200) y salida como texto',output.textContent.includes('Status: 200') && !output.querySelector('html') && d.activeElement===d.getElementById('btnGetLocal'));
+  }
+  await go('JAVASCRIPT/Fundamentos/13. Dom/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    by('dom-texto-input').value='<b>literal</b>';by('btn-aplicar-texto').click();
+    check('JS M18: texto literal, no marcado',by('caja-estilo').textContent==='<b>literal</b>'&&!by('caja-estilo').querySelector('b'));
+    by('dom-texto-input').value='';by('btn-aplicar-texto').click();
+    check('JS M18: cadena vacía conserva el nodo',by('caja-estilo').textContent==='');
+    by('dom-item-input').value='Primero';by('btn-add-prepend').click();
+    by('dom-item-input').value='Último';by('btn-add-append').click();
+    by('btn-add-lote').click();
+    const list=by('dom-lista');check('JS M18: orden y lote de nodos',list.children.length===7 && list.firstElementChild.querySelector('span').textContent==='Primero' && list.children[3].querySelector('span').textContent==='Último');
+    const first=list.firstElementChild.querySelector('button'),next=list.children[1].querySelector('button');
+    first.focus();first.click();
+    check('JS M18: elimina fila y restituye foco',list.children.length===6 && d.activeElement===next && next.getAttribute('aria-label').includes('Elemento inicial'));
+    by('btn-vaciar').click();check('JS M18: replaceChildren deja cero filas',list.children.length===0);
+    by('btn-inspeccionar-dom').click();check('JS M18: relaciones reales',by('out-nav').textContent.includes('Hijo 1') && by('out-nav').textContent.includes('Hijo 2'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M18 viewport '+width,()=>w.innerWidth===width);
+      check('JS M18: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

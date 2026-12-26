@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pestaña Application — DevTools | JS Mid Level</title>
+    <title>Pestaña Application — DevTools | JS Fundamentos</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="application.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body class="mode-presentation" data-theme="amber" data-tech="js" data-course-id="js">
     <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
     <header class="top-nav">
-        <div class="nav-brand"><span class="brand-badge">JS MID LEVEL · DEVTOOLS</span><div class="brand-title"><span>💾</span><span>Pestaña Application</span></div></div>
+        <div class="nav-brand"><span class="brand-badge">JS FUNDAMENTOS · DEVTOOLS</span><div class="brand-title"><span>💾</span><span>Pestaña Application</span></div></div>
         <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
         <div class="nav-actions">
             <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">DevTools</span></a>
@@ -50,7 +51,7 @@
         </section>
         <section class="slide" data-slide="5" data-title="Clear Site Data">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 5 · DEVTOOLS</span><h2 class="slide-title">Clear Site Data</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;">Con un solo clic en <strong>Clear site data</strong> reinicias todo el almacenamiento del origen para probar tu app como usuario nuevo.</p></div>
+            <div class="glass-card"><p style="line-height:1.65;"><strong>Clear site data</strong> elimina los almacenamientos seleccionados del origen. No lo uses en la academia: puede borrar el progreso, las evaluaciones y otras prácticas. Para experimentar, borra únicamente las claves que comienzan por <code>academy_devtools_demo:</code>.</p></div>
         </section>
         <section class="slide" data-slide="6" data-title="Quiz: Pestaña Application">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
@@ -59,21 +60,29 @@
         </section>
         <section class="slide" data-slide="7" data-lab="true" data-title="Laboratorio: Pestaña Application">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
-            <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+            <div class="glass-card academy-js-simulator">
+  <p>Experimento real: guarda una clave de práctica en cada almacenamiento, recarga y comprueba Application → Storage. El prefijo <code>academy_devtools_demo:</code> protege el progreso y los datos del curso.</p>
+  <div class="controls"><label for="keyInput">Clave</label><input id="keyInput" type="text" value="tema"><label for="valInput">Valor</label><input id="valInput" type="text" value="oscuro"></div>
+  <div class="row"><button id="btnSaveLocal" type="button">Guardar localStorage</button><button id="btnSaveSession" type="button">Guardar sessionStorage</button><button id="btnClearStorage" type="button" class="secondary">Borrar solo práctica</button></div>
+  <p id="storageStatus" role="status" aria-live="polite"></p><pre id="storageView" class="output" aria-live="polite"></pre>
+  <p>El editor siguiente representa los datos en memoria: su marco aislado no tiene acceso al almacenamiento del curso. No lleva persistencia.</p>
+</div><div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  localStorage.setItem('demo_devtools', JSON.stringify({ tema: 'oscuro' }));
-  document.getElementById('out').textContent = 'Clave guardada: ' + localStorage.getItem('demo_devtools');
-&lt;/script&gt;">Ejemplo Base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+  // Simulación en memoria dentro del editor aislado.
+  const demo = { tema: 'oscuro' };
+  document.getElementById('out').textContent = 'Valor simulado: ' + JSON.stringify(demo);
+&lt;/script&gt;">Ejemplo Base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" aria-label="Código del laboratorio" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  localStorage.setItem('demo_devtools', JSON.stringify({ tema: 'oscuro' }));
-  document.getElementById('out').textContent = 'Clave guardada: ' + localStorage.getItem('demo_devtools');
-&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
+  // Simulación en memoria dentro del editor aislado.
+  const demo = { tema: 'oscuro' };
+  document.getElementById('out').textContent = 'Valor simulado: ' + JSON.stringify(demo);
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
         </section>
         <section class="slide" data-slide="8" data-title="Volver a DevTools">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 8 · RECURSOS</span><h2 class="slide-title">📂 Continúa con DevTools</h2></div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="../index.html"><span class="file-name">🔍 Índice DevTools</span><span class="file-path">index.html</span></a>
-                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>
+                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación JS</span><span class="file-path">DOCUMENTACION/index.html</span></a>
                 <a class="file-card" href="../../../../index.html"><span class="file-name">🏠 Portal Principal</span><span class="file-path">index.html</span></a>
             </div></div>
         </section>

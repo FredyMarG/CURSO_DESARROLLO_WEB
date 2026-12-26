@@ -448,3 +448,45 @@ test('M13: el marco serializa programas con delimitadores de marcado y captura s
     vm.runInNewContext(script,{parent:{postMessage(data){messages.push(data)}},console:{},addEventListener(){}});
     assert.deepEqual(messages.map(x=>[x.type,x.text]),[['info','</script><b>literal</b>'],['error','Error: prueba'],['done','error']]);
 });
+
+
+test('M17–M18: siete guías y copias offline con nivel, objetivos, requisitos y solución', () => {
+    const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for(const name of ['PESTAÑA CONSOLA','PESTAÑA ELEMENTS','PESTAÑA APPLICATION','PESTAÑA NETWORK','PESTAÑA SOURCES','PESTAÑA TIMELINE','DOM']){
+        const raw=read(docs+name+'.md');
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),raw);
+        assert.match(raw,/\*\*Prerrequisitos:\*\*/);
+        assert.match(raw,/\*\*Objetivos:\*\*/);
+        assert.match(raw,/## Laboratorio paso a paso/);
+        assert.match(raw,/### Solución razonada/);
+    }
+});
+
+test('M17: almacenamiento real acotado al prefijo, incluso claves constructor y __proto__', () => {
+    const base=modulePath+'20. Pestañas DevTools/Application/';
+    const source=read(base+'application.js');
+    const storage = initial => {
+        const data=new Map(Object.entries(initial));
+        return {get length(){return data.size},key:i=>[...data.keys()][i]??null,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>{throw Error('No limpiar el origen')}};
+    };
+    const local=storage({js_progress:'preservar','academy_devtools_demo:constructor':'a','academy_devtools_demo:__proto__':'b'});
+    const session=storage({otra:'preservar','academy_devtools_demo:tema':'oscuro'});
+    const elements=new Map();
+    const document={getElementById(id){if(!elements.has(id))elements.set(id,{value:'',textContent:'',addEventListener(_,cb){this.click=cb},focus(){this.focused=true}});return elements.get(id)}};
+    vm.runInNewContext(source,{document,localStorage:local,sessionStorage:session});
+    assert.match(elements.get('storageView').textContent,/"__proto__": "b"/);
+    assert.doesNotMatch(elements.get('storageView').textContent,/js_progress|otra/);
+    elements.get('keyInput').value='js_progress';elements.get('valInput').value='<b>literal</b>';
+    elements.get('btnSaveLocal').click();
+    assert.equal(local.getItem('js_progress'),'preservar');
+    assert.equal(local.getItem('academy_devtools_demo:js_progress'),'<b>literal</b>');
+    elements.get('keyInput').value=' ';elements.get('btnSaveSession').click();
+    assert.match(elements.get('storageStatus').textContent,/clave no vacía/);
+    elements.get('btnClearStorage').click();
+    assert.equal(local.length,1);assert.equal(session.length,1);
+    assert.equal(local.getItem('js_progress'),'preservar');assert.equal(session.getItem('otra'),'preservar');
+    for(const html of ['Application/index.html','Consola/consola.html','Elements/elements.html','Networks/networks.html','Resources/resources.html','Timeline-Performance/timeline.html']){
+        assert.match(read(modulePath+'20. Pestañas DevTools/'+html),/<iframe id="labPreview"[^>]*sandbox="allow-scripts"/);
+    }
+});

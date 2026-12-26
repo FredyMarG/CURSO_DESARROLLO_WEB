@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-FUNDAMENTOS-CONTENIDO-05 · 2026-12-26
+
+Rol IA técnica/pedagógica. No usar clear() del origen en las prácticas de almacenamiento. Mantener editor opaco y demostrar Storage mediante controles de clave prefijada, lectura limitada, borrado selectivo y feedback. Network realiza GET local desde HTTP y conserva API externa como complemento opcional. Clasificación de cuatro auxiliares DevTools históricos en [auditoría](AUDITORIAS.md), sin eliminación. No se amplía V1.0.
+
 ## JS-FUNDAMENTOS-CONTENIDO-04 · 2026-12-26
 
 Rol IA técnica y pedagógica. Mantener el playground específico de flechas como simulador local, pero ejecutar las expresiones en un marco de origen opaco con `sandbox="allow-scripts"` (sin same-origin) y CSP restrictiva. No se reemplaza la plantilla ni el laboratorio compartido; no se modifica el progreso. No es garantía de aislamiento de CPU ni certificación de seguridad. Corregir datos y contratos de las demás simulaciones sin añadir requisitos a V1.0. Evidencias y pendientes en [matriz JS](MATRIZ_PEDAGOGICA_JS.md), JS-FUNDAMENTOS-CONTENIDO-04.

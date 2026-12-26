@@ -39,7 +39,7 @@ document.getElementById("btn-toggle-grande").addEventListener("click", () => { /
 
 document.getElementById("btn-aplicar-texto").addEventListener("click", () => { // Registra escuchador de evento en el DOM
     const texto = document.getElementById("dom-texto-input").value; // Declara e inicializa variable local
-    cajaEstilo.textContent = texto || "Elemento manipulable del DOM"; // Actualiza contenido en el DOM
+    cajaEstilo.textContent = texto; // Conserva incluso la cadena vacía; nunca interpreta marcado.
     registrar(`textContent actualizado de forma segura.`);
 });
 
@@ -55,7 +55,8 @@ function crearItemLista(texto) { // Define función reutilizable
     const btnDel = document.createElement("button"); // Declara e inicializa variable local
     btnDel.type = "button";
     btnDel.className = "btn-del";
-    btnDel.textContent = "Eliminar"; // Actualiza contenido en el DOM
+    btnDel.textContent = "Eliminar";
+    btnDel.setAttribute("aria-label", "Eliminar " + texto); // Distingue botones con el mismo rótulo visible.
 
     li.append(span, btnDel);
     return li; // Retorna el resultado de la función
@@ -82,7 +83,7 @@ document.getElementById("btn-add-lote").addEventListener("click", () => { // Reg
         fragmento.append(crearItemLista(`Lote Fragment #${base + i}`));
     }
     lista.append(fragmento);
-    registrar("3 elementos insertados en 1 solo reflow con DocumentFragment.");
+    registrar("3 elementos agrupados e insertados con una sola llamada append().");
 });
 
 document.getElementById("btn-vaciar").addEventListener("click", () => { // Registra escuchador de evento en el DOM
@@ -92,12 +93,17 @@ document.getElementById("btn-vaciar").addEventListener("click", () => { // Regis
 
 // Delegación de eventos: un solo listener para todos los botones actuales y futuros
 lista.addEventListener("click", (event) => { // Registra escuchador de evento en el DOM
-    const boton = event.target.closest(".btn-del"); // Declara e inicializa variable local
-    if (!boton) return; // Evalúa condición lógica
+    const boton = event.target instanceof Element ? event.target.closest(".btn-del") : null; // El target puede no ser un elemento.
+    if (!boton || !lista.contains(boton)) return; // No acepta coincidencias externas.
 
     const li = boton.closest("li"); // Declara e inicializa variable local
     const texto = li?.querySelector("span")?.textContent ?? ""; // Declara e inicializa variable local
-    li?.remove();
+    if (!li) return;
+    // Si el botón enfocado desaparece, mueve el foco al siguiente, anterior o a la entrada.
+    const destino = li.nextElementSibling?.querySelector(".btn-del") || li.previousElementSibling?.querySelector(".btn-del") || inputItem;
+    const teniaFoco = document.activeElement === boton;
+    li.remove();
+    if (teniaFoco) destino.focus();
     registrar(`Delegación de eventos: eliminado "${texto}".`);
 });
 

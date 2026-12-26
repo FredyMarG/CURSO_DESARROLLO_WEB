@@ -1,5 +1,9 @@
 # GUÍA — PESTAÑA ELEMENTS EN DEVTOOLS
 
+**Nivel:** Fundamentos (M17).  
+**Prerrequisitos:** HTML semántico, selectores y cascada CSS; DOM se estudia en M18.  
+**Objetivos:** Relacionar árbol DOM, cascada y estilos computados; comprobar cambios temporales y accesibilidad.
+
 ---
 
 
@@ -1517,3 +1521,16 @@ Porque juntas forman el ecosistema completo de debugging profesional.
 | **Box Model** interactivo | Visualiza y edita `margin`, `border`, `padding`, `content`. | Haz doble clic en cualquier número. |
 | **Event Listeners** | Lista todos los listeners adjuntos al nodo y ancestros. | Marca *Ancestors* o *Passive* para auditar. |
 | `Break on > Attribute modifications` | Pausa el JS cuando cambia un atributo del nodo. | Clic derecho sobre el nodo en el árbol DOM. |
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio Elements y selecciona la caja del ejemplo con Ctrl+Shift+C.
+2. En Styles localiza las dos reglas de color y desactiva la última. En Computed comprueba el resultado, luego modifica padding.
+3. Recarga y comprueba que se restauran los valores del código de origen. Como reto, explica por qué no basta comparar especificidad si intervienen origen, importancia o capas.
+
+### Solución razonada
+
+Las dos reglas tienen el mismo selector; la última gana por orden dentro de la misma cascada. Al desactivarla vuelve el primer color. La edición en vivo no modifica los archivos fuente salvo una configuración deliberada de edición local. El árbol de accesibilidad complementa, pero no reemplaza, Narrador y la revisión manual.
+
+**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/elements/>.

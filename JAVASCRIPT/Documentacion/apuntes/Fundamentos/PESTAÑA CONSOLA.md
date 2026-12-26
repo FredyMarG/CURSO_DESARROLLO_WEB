@@ -1,5 +1,9 @@
 # GUÍA — PESTAÑA CONSOLE EN DEVTOOLS
 
+**Nivel:** Fundamentos (M17).  
+**Prerrequisitos:** Funciones (M12), consola (M04), operadores y tipos (M01–M02).  
+**Objetivos:** Distinguir mensajes, errores y resultados de expresiones; diagnosticar coerción sin modificar código de origen.
+
 ---
 
 
@@ -902,3 +906,22 @@ Detén una suma de "3" y 2 antes de ejecutarla.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Inspeccionar los tipos explica "32". Con conversión numérica se obtiene 5.
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio Console y DevTools (F12). Selecciona el marco que ejecuta la vista previa en el selector de contexto de Console.
+2. Ejecuta estas expresiones una por una y predice el resultado. Compara el valor y el tipo; usa console.table para la lista.
+3. Cambia el dato a "texto": explica por qué Number devuelve NaN y qué validarías antes de sumar.
+
+```javascript
+console.log("3" + 2, Number("3") + 2);
+console.log(typeof ("3" + 2), typeof (Number("3") + 2));
+console.table([{ tema: "HTML" }, { tema: "DevTools" }]);
+```
+
+### Solución razonada
+
+La primera salida es "32" y 5; los tipos son string y number. La tabla contiene dos filas. Los helpers de Console no forman parte de JavaScript estándar y pueden variar por navegador. No pegues código desconocido en DevTools; evita imprimir credenciales. La pausa con un breakpoint se practica en Sources; la consola por sí sola no detiene la ejecución.
+
+**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/console/>.

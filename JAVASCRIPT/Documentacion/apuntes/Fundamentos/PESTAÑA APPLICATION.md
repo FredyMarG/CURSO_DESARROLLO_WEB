@@ -1,5 +1,9 @@
 # GUÍA — PESTAÑA APPLICATION EN DEVTOOLS
 
+**Nivel:** Fundamentos (M17).  
+**Prerrequisitos:** Variables, strings y objetos (M01–M16). Storage, cookies, bases de datos locales y Service Workers se profundizan después.  
+**Objetivos:** Distinguir almacenamiento persistente y de sesión, inspeccionar pares clave/valor sin afectar otros datos.
+
 ---
 
 
@@ -520,7 +524,7 @@ Puedes borrar:
 
 Herramienta muy importante.
 
-Permite limpiar TODO rápidamente.
+Puede limpiar datos seleccionados del origen. No lo ejecutes en el origen del curso: elimina solo claves de práctica.
 
 ---
 
@@ -652,7 +656,7 @@ Son esenciales profesionalmente.
 
 ---
 
-## ✅ Usa Clear Storage para debugging
+## ✅ Limpia solo datos de un origen desechable
 
 Muy útil.
 
@@ -820,9 +824,23 @@ Dominarla significa:
 
 | Sección | Qué inspecciona / Permite | Caso de uso |
 | :--- | :--- | :--- |
-| **Local / Session Storage** | Pares clave-valor persistentes o por pestaña. | Editar tokens o preferencias en vivo. |
+| **Local / Session Storage** | Pares clave-valor persistentes o por pestaña. | Inspeccionar preferencias ficticias; no guardar tokens ni credenciales reales. |
 | **IndexedDB** | Base de datos NoSQL asíncrona en el navegador. | Apps offline y almacenamiento de archivos/objetos. |
 | **Cookies** | `Name`, `Value`, `Domain`, `SameSite`, `HttpOnly`. | Depurar autenticación y expiración de sesión. |
 | **Service Workers** | Estado, actualización forzada y simulación offline. | Probar PWAs y estrategias de caché. |
 | **Cache Storage** | Respuestas HTTP cacheadas por Service Workers. | Auditar recursos guardados para modo offline. |
-| **Storage (Clear site data)** | Limpia todo el almacenamiento del origen en 1 clic. | Resetear estado limpio al probar flujos de login. |
+| **Storage (Clear site data)** | Limpia todo el almacenamiento del origen en 1 clic. | Solo para un origen de prueba desechable; nunca para el origen compartido de la academia. |
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio Application mediante HTTP local o GitHub Pages. En el formulario, guarda tema=oscuro en localStorage y tema=claro en sessionStorage.
+2. En DevTools filtra las claves que comienzan por `academy_devtools_demo:`. Recarga la misma pestaña para comprobar ambos valores.
+3. Pulsa Borrar solo práctica y comprueba que las demás claves del origen se conservan. Prueba una clave vacía; debe aparecer un mensaje.
+4. El editor aislado presenta una simulación en memoria: no almacena valores reales. No uses Clear site data ni clear() en el origen de la academia.
+
+### Solución razonada
+
+localStorage es por origen y normalmente se conserva entre sesiones; sessionStorage es por origen y contexto de navegación superior, sobrevive a una recarga de la misma pestaña y termina al cerrar la sesión de la pestaña. Una nueva pestaña puede heredar una copia inicial si tiene opener. Ambos almacenan strings; JSON es una forma de serializar datos, no un cifrado. La política de privacidad puede bloquear o limitar la API. La práctica elimina solo las claves prefijadas; no se borran claves de progreso ni evaluaciones. No guardes contraseñas, credenciales ni datos personales en este ejercicio.
+
+**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/storage/localstorage/>.

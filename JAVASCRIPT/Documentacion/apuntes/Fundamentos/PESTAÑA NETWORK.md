@@ -1,11 +1,15 @@
 # GUÍA — PESTAÑA NETWORK EN DEVTOOLS
 
+**Nivel:** Fundamentos (M17).  
+**Prerrequisitos:** HTML, URLs y herramientas del navegador; HTTP, Fetch y promesas se profundizan después.  
+**Objetivos:** Identificar método, código, respuesta y errores de red; distinguir peticiones reales de simulaciones.
+
 ---
 
 
 # 🌐 ¿QUÉ ES LA PESTAÑA NETWORK?
 
-La pestaña Network es una herramienta que permite ver TODA la comunicación entre el navegador e internet.
+La pestaña Network es una herramienta que permite inspeccionar peticiones y respuestas registradas por el navegador para el contexto seleccionado.
 
 ---
 
@@ -841,7 +845,7 @@ Es obligatorio profesionalmente.
 
 ---
 
-## ✅ Usa HAR para compartir bugs
+## ✅ Revisa y sanitiza HAR antes de compartir
 
 Muy usado en equipos.
 
@@ -953,7 +957,7 @@ Recarga.
 
 # 🧪 EJERCICIO 5
 
-Exporta un archivo HAR.
+Exporta solo un HAR de una práctica ficticia y revisa datos sensibles antes de compartirlo.
 
 ---
 
@@ -1030,3 +1034,17 @@ Dominarla significa:
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — PESTAÑA NETWORK EN DEVTOOLS (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio Network a través de HTTP local, abre Network y pulsa GET local. No requiere Internet ni una API remota.
+2. Selecciona networks.html, inspecciona Method, Status, Response, Size y Timing. Repite con caché habilitada y luego con Disable cache.
+3. Opcionalmente prueba 200/404/POST externos (necesitan conexión y servicio disponible). Si no hay red, explica el error y conserva el resultado local.
+4. Como reto, ejecuta dos peticiones seguidas y comprueba que solo la más reciente actualiza el resultado.
+
+### Solución razonada
+
+La petición local normalmente responde 200 con HTML; no es una API JSON. Una recarga/caché puede cambiar el código o el tamaño observado. Un 404 es respuesta HTTP; un fallo de CORS, DNS, timeout o desconexión puede impedir obtener una respuesta. El POST de la API de ejemplo no persiste datos. Un HAR puede incluir URLs, parámetros, cabeceras, cookies o cuerpos sensibles: no compartas contenido sin sanitizar, y revisa incluso la exportación sanitizada.
+
+**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/network/>.

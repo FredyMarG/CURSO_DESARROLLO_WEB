@@ -328,7 +328,7 @@ document.body.appendChild(tarjeta)</code></pre>
                     <button id="btn-toggle-grande" type="button" class="secondary">toggle("grande")</button>
                 </div>
                 <div class="controls">
-                    <label for="dom-texto-input">Nuevo texto (seguro con textContent):</label>
+                    <label for="dom-texto-input">Nuevo texto (seguro con textContent; vacío elimina el texto):</label>
                     <div class="row">
                         <input id="dom-texto-input" type="text" value="¡DOM actualizado!">
                         <button id="btn-aplicar-texto" type="button">Aplicar</button>
@@ -340,7 +340,7 @@ document.body.appendChild(tarjeta)</code></pre>
             <!-- Tarjeta 2: Delegación de eventos + Fragment + replaceChildren -->
             <section class="card" aria-labelledby="d2">
                 <h2 id="d2">2. Lista Dinámica, Delegación y <code>Fragment</code></h2>
-                <p class="note">Un único <code>addEventListener</code> en el <code>&lt;ul&gt;</code> padre detecta clics en cualquier botón eliminar usando <code>event.target.closest()</code>.</p>
+                <p class="note">Adelanto de eventos (M19): un único <code>addEventListener</code> en el <code>&lt;ul&gt;</code> padre detecta clics en cualquier botón eliminar usando <code>event.target.closest()</code>.</p>
                 <div class="controls">
                     <label for="dom-item-input">Nuevo elemento:</label>
                     <div class="row">
@@ -354,8 +354,8 @@ document.body.appendChild(tarjeta)</code></pre>
                     <button id="btn-vaciar" type="button" class="secondary">replaceChildren() (Vaciar)</button>
                 </div>
                 <ul id="dom-lista" class="dom-lista" aria-live="polite">
-                    <li><span>Elemento inicial 1</span><button type="button" class="btn-del">Eliminar</button></li>
-                    <li><span>Elemento inicial 2</span><button type="button" class="btn-del">Eliminar</button></li>
+                    <li><span>Elemento inicial 1</span><button type="button" class="btn-del" aria-label="Eliminar Elemento inicial 1">Eliminar</button></li>
+                    <li><span>Elemento inicial 2</span><button type="button" class="btn-del" aria-label="Eliminar Elemento inicial 2">Eliminar</button></li>
                 </ul>
             </section>
 

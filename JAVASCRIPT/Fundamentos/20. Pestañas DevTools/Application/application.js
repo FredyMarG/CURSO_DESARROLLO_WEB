@@ -1,62 +1,74 @@
-// DevTools Lab — Pestaña Application (inspección de localStorage y sessionStorage)
-
-// Referencias a los campos de entrada y al panel de salida
-const keyInput = document.getElementById("keyInput"); // Campo para el nombre de la clave
-const valInput = document.getElementById("valInput"); // Campo para el valor asociado
-const storageView = document.getElementById("storageView"); // Contenedor donde se imprime el estado actual
-
 /**
- * Lee todas las claves almacenadas en localStorage y sessionStorage
- * y las muestra formateadas como JSON en pantalla.
+ * Laboratorio Application: demuestra localStorage y sessionStorage reales sin tocar el progreso.
+ * Dependencias: controles de Application/index.html; APIs Storage y DOM del navegador.
  */
-function renderStorage() {
-    // Recolecta las entradas persistentes de localStorage
-    const localData = {};
-    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-    for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i); // Obtiene el nombre de la clave en el índice i
-        localData[k] = localStorage.getItem(k); // Recupera su valor como string
-    }
+"use strict";
 
-    // Recolecta las entradas temporales de sessionStorage (duran mientras la pestaña siga abierta)
-    const sessionData = {};
-    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-    for (let i = 0; i < sessionStorage.length; i++) {
-        // Prepara k con el valor derivado de sessionStorage.key(i).
-        const k = sessionStorage.key(i);
-        sessionData[k] = sessionStorage.getItem(k);
-    }
+// El prefijo es exclusivo de esta práctica; incluso una clave llamada "js_progress" se almacena bajo él.
+const PREFIJO_DEMO = "academy_devtools_demo:";
+const keyInput = document.getElementById("keyInput");
+const valInput = document.getElementById("valInput");
+const storageView = document.getElementById("storageView");
+const statusView = document.getElementById("storageStatus");
 
-    // Actualiza la vista textual de forma segura con textContent
-    storageView.textContent =
-        `localStorage:\n${JSON.stringify(localData, null, 2)}\n\n` +
-        `sessionStorage:\n${JSON.stringify(sessionData, null, 2)}`;
+// Extrae solo entradas de la práctica. La lista de claves permite borrar sin saltar índices.
+function clavesDemo(storage) {
+    const claves = [];
+    for (let i = 0; i < storage.length; i++) {
+        const clave = storage.key(i);
+        if (clave?.startsWith(PREFIJO_DEMO)) claves.push(clave);
+    }
+    return claves;
 }
 
-// Guarda el par clave/valor en localStorage al pulsar el botón correspondiente
-document.getElementById("btnSaveLocal").addEventListener("click", () => {
-    const k = keyInput.value.trim(); // Elimina espacios sobrantes en la clave
-    if (!k) return; // Evita guardar claves vacías
-    localStorage.setItem(k, valInput.value); // Persiste el dato en el navegador
-    renderStorage(); // Refresca el visor en pantalla
-});
+// El prototipo nulo evita tratar "__proto__" o "constructor" como propiedades especiales.
+function leerDemo(storage) {
+    const datos = Object.create(null);
+    for (const clave of clavesDemo(storage)) {
+        datos[clave.slice(PREFIJO_DEMO.length)] = storage.getItem(clave);
+    }
+    return datos;
+}
 
-// Guarda el par clave/valor en sessionStorage (solo para la sesión de esta pestaña)
-document.getElementById("btnSaveSession").addEventListener("click", () => {
-    // Captura el valor actual ingresado en el control para procesarlo en k.
-    const k = keyInput.value.trim();
-    // Corta la ejecución temprana si falta k para evitar referencias nulas.
-    if (!k) return;
-    sessionStorage.setItem(k, valInput.value);
-    renderStorage();
-});
+// Presenta valores como texto literal y no expone datos de otros ejercicios ni del curso.
+function renderStorage() {
+    storageView.textContent = "localStorage (práctica):\n" + JSON.stringify(leerDemo(localStorage), null, 2) +
+        "\n\nsessionStorage (práctica):\n" + JSON.stringify(leerDemo(sessionStorage), null, 2);
+}
 
-// Limpia ambos almacenamientos y actualiza el visor
+// Si Storage está deshabilitado, no simulamos un guardado real.
+function operar(accion, mensaje) {
+    try {
+        accion();
+        renderStorage();
+        statusView.textContent = mensaje;
+    } catch (error) {
+        statusView.textContent = "Almacenamiento no disponible: " + error.name + ". Prueba con HTTP local.";
+    }
+}
+
+function guardar(tipo) {
+    const clave = keyInput.value.trim();
+    if (!clave) {
+        statusView.textContent = "Escribe una clave no vacía.";
+        keyInput.focus();
+        return;
+    }
+    operar(() => {
+        // Se obtiene Storage dentro de try porque la política del navegador puede impedir su acceso.
+        const storage = tipo === "local" ? localStorage : sessionStorage;
+        storage.setItem(PREFIJO_DEMO + clave, valInput.value);
+    }, "Guardado solo en " + tipo + "Storage de la práctica.");
+}
+
+document.getElementById("btnSaveLocal").addEventListener("click", () => guardar("local"));
+document.getElementById("btnSaveSession").addEventListener("click", () => guardar("session"));
 document.getElementById("btnClearStorage").addEventListener("click", () => {
-    localStorage.clear(); // Borra todas las claves de localStorage
-    sessionStorage.clear(); // Borra todas las claves de sessionStorage
-    renderStorage();
+    operar(() => {
+        // Nunca usar clear(): elimina también el progreso y los datos de otras prácticas del origen.
+        for (const storage of [localStorage, sessionStorage]) {
+            for (const clave of clavesDemo(storage)) storage.removeItem(clave);
+        }
+    }, "Solo se borraron las claves de esta práctica.");
 });
-
-// Renderizado inicial al cargar la página
-renderStorage();
+operar(() => {}, "Listo. Usa Application para comprobar las claves con el prefijo de práctica.");

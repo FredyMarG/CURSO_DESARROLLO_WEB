@@ -1,5 +1,9 @@
 # GUÍA — PESTAÑA RESOURCES / SOURCES EN DEVTOOLS
 
+**Nivel:** Fundamentos (M17).  
+**Prerrequisitos:** Funciones, bucles y operadores (M02–M12). El DOM y eventos se practican después.  
+**Objetivos:** Pausar, inspeccionar valores y avanzar paso a paso sin alterar los archivos de origen.
+
 ---
 
 
@@ -917,3 +921,17 @@ Dominarla significa:
 | **Call Stack & Scope** | Muestra la pila de llamadas y variables locales/closures. | Entender cómo llegó la ejecución y qué valores tiene. |
 | **Pretty Print (`{}`)** | Formatea código minificado en líneas legibles. | Leer bundles de producción o librerías CDN. |
 | **Pause on caught/uncaught exceptions** | Detiene la ejecución justo cuando ocurre un `throw`. | Encontrar el origen exacto de errores silenciosos. |
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio Sources y ejecuta su ejemplo sumar(4,6).
+2. En Sources selecciona el documento del marco de vista previa. Coloca un breakpoint en la función o agrega temporalmente debugger; en el editor para repetir.
+3. Usa Step Into para entrar, inspecciona a y b en Scope, Step Over para avanzar y Resume para continuar. Retira el breakpoint.
+4. Como reto, cambia el segundo argumento a "6" y explica el resultado; no copies la salida sin predecirla.
+
+### Solución razonada
+
+Los valores 4 y 6 son números y se obtiene 10. Si el segundo es una cadena, + concatena "46". Step Over evita entrar en la llamada actual, Step Into entra en la función si es depurable; la ubicación puede cambiar según el navegador. Una edición en el panel Sources no es necesariamente permanente. La comprobación de interacción con el depurador requiere el navegador del estudiante.
+
+**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/javascript/>.

@@ -139,13 +139,13 @@ La página cambia visualmente</code></pre>
             <div class="callout callout-tip"><strong>✅ Tip:</strong> Presiona <code>Ctrl + Shift + I</code> (o <code>F12</code>) para abrir DevTools al instante.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de DevTools">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · CONSOLE, NETWORK Y STORAGE</span><h2 class="slide-title">🎛️ Simulador de Pestañas de Chrome DevTools</h2><p class="slide-lead">Cambia de pestaña para inspeccionar qué información muestra cada herramienta de DevTools.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · CONSOLE, NETWORK Y STORAGE</span><h2 class="slide-title">🎛️ Simulador de Pestañas de Chrome DevTools</h2><p class="slide-lead">Cambia de pestaña para inspeccionar una representación simulada. No se ejecutan peticiones ni se leen claves reales en este panel. Abre los laboratorios de Application y Network para probar las operaciones reales del navegador.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Pestaña DevTools</label><select id="dtTab"><option value="console">Console (log / warn / error / table)</option><option value="network">Network (Peticiones HTTP)</option><option value="application">Application (localStorage)</option></select></div>
+      <div class="sim-control"><label for="dtTab">Pestaña DevTools</label><select id="dtTab"><option value="console">Console (log / warn / error / table)</option><option value="network">Network (Peticiones HTTP)</option><option value="application">Application (localStorage)</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage" aria-live="polite"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -187,8 +187,8 @@ La página cambia visualmente</code></pre>
           st.innerHTML = '<div style="color:#00ff88;">GET /api/cursos | 200 OK | 1.2 kB | 42 ms</div><div style="color:#ff3358;">GET /api/404 | 404 Not Found | 0.3 kB | 18 ms</div>';
           cd.textContent = '// Pestaña Network: inspecciona Status, Headers, Preview y Timing';
         } else {
-          st.innerHTML = '<div style="color:#e2e8f0;">localStorage["tema"] = "cyan"</div><div style="color:#e2e8f0;">localStorage["curso_web_progress"] = "{...}"</div>';
-          cd.textContent = 'localStorage.setItem("tema", "cyan");';
+          st.innerHTML = '<div style="color:#e2e8f0;">localStorage["academy_devtools_demo:tema"] = "cyan"</div><div style="color:#e2e8f0;">sessionStorage["academy_devtools_demo:tema"] = "oscuro"</div>';
+          cd.textContent = 'localStorage.setItem("academy_devtools_demo:tema", "cyan");';
         }
       }
       tab.addEventListener('input', upd); upd();

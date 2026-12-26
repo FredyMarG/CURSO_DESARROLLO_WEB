@@ -1,5 +1,9 @@
 # 🌳 GUÍA DEFINITIVA DEL DOM EN JAVASCRIPT
 
+**Nivel:** Fundamentos (M18).  
+**Prerrequisitos:** HTML semántico, selectores CSS, variables, arrays y funciones (M01–M16). Los eventos, IntersectionObserver y asincronía son adelantos.  
+**Objetivos:** Seleccionar, modificar y crear nodos, tratar texto no confiable y distinguir colecciones vivas/estáticas.
+
 # 📖 ¿Qué es el DOM?
 
 DOM significa:
@@ -3008,7 +3012,7 @@ if (tarjeta && tarjeta.matches(".card.activa")) {
 
 ## 3️⃣ Delegación de Eventos (*Event Delegation*)
 
-En lugar de añadir un `addEventListener` a cada uno de los 100 botones de una lista (lo cual consume memoria y falla para elementos creados dinámicamente), escucha en el **contenedor padre** y filtra con `event.target.closest()`:
+En lugar de añadir un `addEventListener` a cada uno de los 100 botones de una lista (lo cual requiere registrar listeners en los elementos creados después), escucha en el **contenedor padre** y filtra con `event.target.closest()`:
 
 ```javascript
 const listaTareas = document.querySelector("#lista-tareas");
@@ -3073,7 +3077,7 @@ caja.append(p);
 
 * ✔️ Usa `querySelector()` / `querySelectorAll()` por su flexibilidad con selectores CSS.
 * ✔️ Usa `append()`, `prepend()` y `replaceChildren()` para manipular nodos de forma moderna.
-* ✔️ Usa `DocumentFragment` cuando insertes decenas o cientos de nodos en un bucle para evitar múltiples *reflows*.
+* ✔️ Usa `DocumentFragment` cuando insertes decenas o cientos de nodos en un bucle para agrupar operaciones; no se garantiza un número de cálculos de layout.
 * ✔️ Usa `classList` en lugar de manipular `element.style` en exceso para mantener separados los estilos (CSS) de la lógica (JS).
 
 ---
@@ -3089,7 +3093,7 @@ caja.append(p);
 | **Creación** | `document.createElement("tag")` | Crear nodo HTML en memoria |
 | **Inserción** | `padre.append(a, b)` / `padre.prepend(a)` | Insertar al final o al inicio |
 | **Reemplazo / Limpieza** | `padre.replaceChildren(...nodos)` | Vaciar o sustituir hijos |
-| **Rendimiento** | `document.createDocumentFragment()` | Agrupar inserciones en un solo render |
+| **Rendimiento** | `document.createDocumentFragment()` | Agrupar inserciones en una sola operación de inserción |
 | **Eventos** | `padre.addEventListener("click", fn)` | Base para delegación de eventos |
 | **Visibilidad** | `new IntersectionObserver(cb, opts)` | Lazy loading y animaciones al scroll |
 
@@ -3115,3 +3119,34 @@ Busca un id inexistente e intenta cambiar textContent.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** El selector devuelve null. Comprueba el id y el momento de carga.
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio DOM. Aplica el texto literal <b>Hola</b> y comprueba que no aparece un elemento b. Aplica un texto vacío: el nodo permanece, sin texto.
+2. Inserta una tarea con append y otra con prepend; añade el lote y comprueba el orden. Elimina una fila con teclado y verifica el foco.
+3. Selecciona un identificador inexistente: querySelector devuelve null; comprueba el selector antes de acceder a propiedades.
+4. Reto: sigue el Lab 03, añade el cuarto elemento sin usar innerHTML con datos del usuario y verifica en Elements y consola.
+
+### Solución razonada
+
+En un archivo HTML de práctica con `<ul id="lista"></ul>` y un script defer:
+
+```javascript
+const lista = document.querySelector("#lista");
+if (lista) {
+    const textos = ["Estudiar", "Practicar", "<b>Texto literal</b>", "Revisar"];
+    const fragmento = document.createDocumentFragment();
+    for (const texto of textos) {
+        const item = document.createElement("li");
+        item.textContent = texto;
+        fragmento.append(item);
+    }
+    lista.replaceChildren(fragmento);
+    console.log(lista.children.length, lista.querySelector("b")); // 4, null
+}
+```
+
+El fragmento agrupa nodos y queda vacío al insertarlo; el navegador decide cuándo calcula el layout. querySelectorAll devuelve una NodeList estática; childNodes es una NodeList viva que incluye texto, y children es una HTMLCollection viva de elementos. Para implementar delegación por cuenta propia estudia M19; aquí se suministra como adelanto.
+
+**Referencia oficial de la herramienta:** <https://developer.mozilla.org/es/docs/Web/API/DocumentFragment>.
