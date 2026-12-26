@@ -1,7 +1,8 @@
 # GUÍA COMPLETA — Funciones Flecha y Conceptos Avanzados de Funciones en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
-> **Objetivo:** Dominar el comportamiento de las funciones flecha, comprender la gestión avanzada del contexto `this`, y asimilar patrones clave del lenguaje como la recursividad, las cláusulas (closures), la desestructuración moderna y la manipulación avanzada de parámetros.
+> **Nivel:** JavaScript · Fundamentos (M13).  
+> **Prerrequisitos:** Variables, operadores, condicionales, arrays y funciones (M01–M12). Objetos, this, clases, excepciones y temporizadores se presentan como adelantos y se practican de nuevo tras sus módulos respectivos.  
+> **Objetivos:** Dominar el comportamiento de las funciones flecha, comprender la gestión avanzada del contexto `this`, y asimilar patrones clave del lenguaje como la recursividad, las cláusulas (closures), la desestructuración moderna y la manipulación avanzada de parámetros.
 
 ---
 
@@ -37,7 +38,7 @@ const duplicarFlecha = numero => numero * 2;
 La presencia de los paréntesis a la izquierda de la flecha (`=>`) está estrictamente determinada por la cantidad de parámetros que la función requiere recibir:
 
 ### 1. Un solo parámetro (Paréntesis Opcionales)
-Si la función recibe exactamente un argumento, los paréntesis no son obligatorios, permitiendo una escritura ultra limpia.
+Si se declara un único parámetro que sea un identificador simple (sin valor por defecto, rest ni desestructuración), los paréntesis son opcionales, permitiendo una escritura ultra limpia.
 ```javascript
 const saludar = nombre => `Hola ${nombre}`;
 ```
@@ -60,10 +61,12 @@ const sumar = (a, b) => a + b;
 
 Cuando se desea utilizar un retorno implícito para devolver un **objeto literal**, ocurre una ambigüedad sintáctica. En JavaScript, las llaves `{}` sirven tanto para definir el bloque de código del cuerpo de una función como para declarar la estructura de un objeto literal.
 
-Si intentas escribir la función de la siguiente forma, el motor interpretará las llaves como el bloque de la función, rompiendo el flujo o devolviendo `undefined`:
+Si intentas escribir la función de la siguiente forma, el motor interpretará las llaves como el bloque de la función, de modo que una etiqueta simple devuelve `undefined` y el caso con dos propiedades separadas por coma produce `SyntaxError`:
 ```javascript
 // ❌ INCORRECTO: El motor piensa que las llaves definen el cuerpo ejecutable de la función
-const crearUsuario = (id, nombre) => { id: id, nombre: nombre }; 
+const crearUsuario = id => { id: id; }; // Válido: bloque con etiqueta, sin return.
+console.log(crearUsuario(1)); // undefined
+// const invalida = (id, nombre) => { id: id, nombre: nombre }; // SyntaxError (no ejecutar) 
 ```
 
 Para solucionarlo, debes **envolver el objeto literal completo entre paréntesis `()`**. De esta forma, le indicas al intérprete que las llaves pertenecen a una expresión de valor que debe ser evaluada y retornada implícitamente:
@@ -77,7 +80,7 @@ const crearUsuario = (id, nombre) => ({ id: id, nombre: nombre });
 
 # El comportamiento de `this` contextual (Ámbito léxico)
 
-En las funciones tradicionales, el valor de la palabra clave `this` se define de forma dinámica por **cómo y dónde se invoca** la función. Esto causa que su contexto varíe constantemente según el entorno de ejecución.
+En las funciones tradicionales, el valor de la palabra clave `this` se define de forma dinámica por **la forma de invocación** la función. Esto causa que su contexto varíe constantemente según el entorno de ejecución.
 
 Las funciones flecha cambian por completo esta regla: **no tienen su propio `this`**. En su lugar, capturan el valor de `this` del contexto que las rodea en el momento exacto en que son declaradas. A esto se le conoce como ámbito léxico (*lexical scope*).
 
@@ -85,23 +88,35 @@ Las funciones flecha cambian por completo esta regla: **no tienen su propio `thi
 const contador = {
     valor: 0,
     iniciar: function() {
-        // En una función tradicional dentro de setInterval, 'this' pasaría a ser el objeto global o undefined
-        setInterval(() => {
+        // El receptor de un callback tradicional de setInterval depende de la implementación; no es el contador.
+        const intervalo = setInterval(() => {
             // ✅ Gracias a la función flecha, 'this' sigue apuntando léxicamente al objeto 'contador'
             this.valor++;
             console.log(this.valor);
+            if (this.valor === 3) clearInterval(intervalo); // Detiene la demostración.
         }, 1000);
     }
 };
+contador.iniciar(); // Imprime 1, 2 y 3; luego se detiene.
 ```
 
 ---
 
 # Modos estrictos y el impacto en `this`
 
-En JavaScript, activar el modo estricto (`"use strict";`) altera el comportamiento por defecto del objeto global. Si invocas una función tradicional de forma suelta en el ámbito global bajo modo estricto, su `this` se evaluará como `undefined` en lugar de apuntar al objeto `window` o `global`.
+En JavaScript, activar el modo estricto (`"use strict";`) cambia, entre otras reglas, el `this` de una función ordinaria llamada sin receptor. Si invocas una función tradicional de forma suelta en el ámbito global bajo modo estricto, su `this` se evaluará como `undefined` en lugar de apuntar al objeto `window` o `global`.
 
-Con las funciones flecha, **las reglas del modo estricto aplicadas a `this` son ignoradas por completo**. Debido a que buscan su contexto en el entorno superior inmediato, si una función flecha se define en el ámbito global, su `this` siempre será el objeto global (como `window` en el navegador), sin importar que el modo estricto esté encendido.
+Una flecha no tiene un enlace propio de `this`: conserva el del entorno que la contiene, que puede ser `undefined`. En un script clásico de navegador a nivel superior es `window`, incluso en modo estricto; en un módulo ECMAScript el `this` superior es `undefined`, y en un archivo CommonJS de Node es inicialmente `module.exports`. No equivale a `globalThis` en todos los entornos. El siguiente caso no depende del entorno:
+
+```javascript
+function fabrica() {
+    "use strict";
+    return () => this;
+}
+console.log(fabrica()() === undefined); // true
+const receptor = {};
+console.log(fabrica.call(receptor)() === receptor); // true
+```
 
 ---
 
@@ -114,11 +129,11 @@ Si intentas invocar una función flecha utilizando estas herramientas, el lengua
 * **El primer parámetro (el objeto que debe actuar como contexto de `this`) será completamente ignorado.**
 
 ```javascript
-const persona = { nombre: "Carlos" };
-const mostrarNombre = () => console.log(this.nombre);
-
-// Intentamos forzar que 'this' sea el objeto 'persona'
-mostrarNombre.call(persona); // ❌ Imprime 'undefined' (ignora a persona y mantiene el 'this' léxico global)
+function crearSaludo() {
+    return nombre => [this.nombre, nombre];
+}
+const mostrarNombre = crearSaludo.call({ nombre: "Origen" });
+console.log(mostrarNombre.call({ nombre: "Carlos" }, "Ana")); // ["Origen", "Ana"]
 ```
 
 ---
@@ -128,13 +143,15 @@ mostrarNombre.call(persona); // ❌ Imprime 'undefined' (ignora a persona y mant
 Debido a que las funciones flecha heredan el `this` de su entorno exterior léxico, **no deben usarlas jamás para definir métodos dentro de un objeto literal** si necesitas que dicho método acceda a las propiedades internas del propio objeto.
 
 ```javascript
-const coche = {
-    marca: "Toyota",
-    // ❌ ERROR: La función flecha captura el 'this' global de la ventana, no el objeto coche
-    obtenerMarca: () => `Este coche es un ${this.marca}`
-};
-
-console.log(coche.obtenerMarca()); // Imprime: "Este coche es un undefined"
+function crearCoche() {
+    return {
+        marca: "Toyota",
+        // Retiene el receptor de crearCoche, no el objeto recién creado.
+        obtenerMarca: () => `Este coche es un ${this.marca}`
+    };
+}
+const coche = crearCoche.call({ marca: "Otra marca" });
+console.log(coche.obtenerMarca()); // Este coche es un Otra marca
 ```
 
 ### La solución correcta:
@@ -152,38 +169,40 @@ const coche = {
 
 # Restricciones: La ausencia del constructor (`new`)
 
-Las funciones flecha no son funciones completas en la arquitectura interna del lenguaje; carecen del método interno oculto llamado `[[Construct]]`.
+Las funciones flecha son funciones invocables, pero carecen del método interno oculto llamado `[[Construct]]`.
 
 Por lo tanto, **no pueden ser llamadas jamás usando el operador `new`** para actuar como funciones constructoras de clases o instancias. Intentar hacerlo romperá la ejecución arrojando un error inmediato.
 
 ```javascript
-const Persona = (nombre) => {
-    this.nombre = nombre;
-};
+const Persona = nombre => ({ nombre }); // Es una fábrica, no un constructor.
 
 // ❌ ERROR CRÍTICO: TypeError: Persona is not a constructor
-const juan = new Persona("Juan"); 
+// const juan = new Persona("Juan"); // Descomenta únicamente para provocar TypeError. 
 ```
 
 ---
 
 # La ausencia del objeto `arguments` y la propiedad `prototype`
 
-Las funciones flecha se diseñaron para ser componentes ultraligeros en memoria. Por este motivo, se les eliminaron dos propiedades históricas:
+Las flechas difieren en sus enlaces y capacidad de construcción; no se debe deducir de ello una garantía de consumo de memoria:
 
 ### 1. No tienen objeto `arguments`
-En una función tradicional, la variable local `arguments` almacena un objeto similar a un array con todos los parámetros enviados a la función. Las funciones flecha no la poseen. Si necesitas capturar parámetros dinámicos, debes usar la sintaxis moderna del **parámetro Rest (`...args`)**:
+En una función tradicional, la variable local `arguments` almacena un objeto similar a un array con todos los parámetros enviados a la función. Las funciones flecha no crean su propio `arguments`, pero pueden acceder al de una función envolvente. Si necesitas capturar parámetros dinámicos, debes usar la sintaxis moderna del **parámetro Rest (`...args`)**:
 
 ```javascript
-// ❌ ERROR: arguments no está definido en este ámbito
-const miFuncion = () => console.log(arguments); 
+// El valor de arguments depende del entorno envolvente.
+function envolver(a) {
+    const flecha = () => arguments[0];
+    return flecha();
+}
+console.log(envolver(7)); // 7 
 
 // ✅ CORRECTO: Usando parámetro Rest para capturar una lista dinámica en un array real
 const miFuncionModerna = (...args) => console.log(args);
 ```
 
 ### 2. No tienen la propiedad `prototype`
-Como no pueden actuar como constructores ni ser utilizadas para la programación orientada a objetos clásica basada en prototipos, su propiedad `.prototype` no existe (es estrictamente `undefined`).
+Una flecha no tiene propiedad `.prototype` propia por defecto; aunque se le asigne una, no adquiere la capacidad interna de construcción `[[Construct]]`. Puede ser útil como callback o valor de una propiedad de un objeto.
 
 ---
 
@@ -196,8 +215,8 @@ No se permite colocar un salto de línea entre los parámetros de cierre y el to
 
 ```javascript
 // ❌ ERROR DE SINTAXIS (SyntaxError)
-const calcular = (a, b)
-=> a + b;
+// const calcular = (a, b)
+// => a + b;
 
 // ✅ CORRECTO (Si el cuerpo es largo, el salto va estrictamente DESPUÉS de la flecha)
 const calcularCorrecto = (a, b) => 
@@ -207,7 +226,7 @@ const calcularCorrecto = (a, b) =>
 ```
 
 ### ❌ Prohibido el uso del operador `yield`
-El cuerpo de una función flecha no puede contener la palabra clave `yield`. Esto significa que **es técnicamente imposible crear una función flecha generadora** (`function*`).
+Una flecha no puede usar `yield` como expresión propia de un generador (una función generadora anidada sí puede usarlo). Esto significa que **es técnicamente imposible crear una función flecha generadora** (`function*`).
 
 ---
 
@@ -215,7 +234,7 @@ El cuerpo de una función flecha no puede contener la palabra clave `yield`. Est
 
 Aunque la flecha (`=>`) no es un operador matemático ni de comparación convencional, tiene reglas de prioridad únicas durante la fase de lectura e interpretación del código (parseo). 
 
-En el orden de precedencia de JavaScript, la flecha tiene una prioridad más baja que la mayoría de los operadores. Esto obliga a que toda la expresión de parámetros de la izquierda sea resuelta y agrupada primero como una entidad única antes de unirse al bloque de instrucciones ejecutable de la derecha. Esto previene ambigüedades cuando se mezclan operadores lógicos o condicionales cerca de la declaración de la función.
+La flecha forma parte de la gramática de una expresión de función, no es un operador convencional. Al combinar con operadores, agrupa la función cuando sea necesario: `const fn = alternativa || (() => 0);`. El cuerpo de expresión puede contener una operación o un ternario. Un salto de línea antes de `=>` no es válido.
 
 ---
 
@@ -223,16 +242,18 @@ En el orden de precedencia de JavaScript, la flecha tiene una prioridad más baj
 
 La **recursividad** es una técnica de programación donde una función se llama a sí misma para resolver un problema dividiéndolo en subtareas más pequeñas. Toda función recursiva requiere obligatoriamente una **condición base** para detener las llamadas y evitar un desbordamiento de memoria conocido como *Stack Overflow*.
 
-Aunque las funciones flecha son anónimas por naturaleza, pueden ser recursivas perfectamente si se asignan a una constante o variable, permitiendo que hagan referencia a su propio identificador dentro de su cuerpo.
+Aunque la sintaxis de flecha no incluye un nombre de función propio (puede inferirse del binding), pueden ser recursivas perfectamente si se asignan a una constante o variable, permitiendo que hagan referencia a su propio identificador dentro de su cuerpo.
 
 ```javascript
 // Cálculo de un factorial mediante una función flecha recursiva
 const factorial = n => {
-    if (n <= 1) return 1; // Condición base de salida
+    if (!Number.isInteger(n) || n < 0 || n > 18) return null; // Dominio exacto con Number en este ejemplo.
+    if (n <= 1) return 1; // Condición base: 0! y 1! = 1
     return n * factorial(n - 1); // Llamada recursiva
 };
 
 console.log(factorial(5)); // Imprime: 120
+console.log(factorial(-1), factorial(2.5), factorial(19)); // null, null, null
 ```
 
 ---
@@ -412,14 +433,16 @@ console.log(procesarEnvio(producto));
 * **Usa el parámetro Rest en vez de arguments:** Garantiza que trabajas con un array legítimo de JavaScript, dándote acceso inmediato a herramientas de manipulación modernas.
 
 ### ❌ Errores Comunes
-* **Intentar usar funciones flecha en listeners del DOM esperando el elemento interactivo:** Al adjuntar eventos a elementos HTML usando funciones flecha, `this` no apuntará al elemento que recibió la acción (como el botón), sino al entorno global `window`.
+* **Intentar usar funciones flecha en listeners del DOM esperando el elemento interactivo:** Al adjuntar eventos a elementos HTML usando funciones flecha, `this` no apuntará al elemento que recibió la acción (como el botón), sino al `this` léxico del entorno envolvente.
 
 ```javascript
 const boton = document.getElementById("miBoton");
 
-// ❌ ERROR: 'this' no es el botón interactivo, apuntará a window y fallará
-boton.addEventListener("click", () => {
-    this.classList.add("activo"); 
+// No presupongas que this es el botón; usa evento.currentTarget en una flecha.
+// Incorrecto: boton.addEventListener("click", () => this.classList.add("activo"));
+// Alternativa con flecha: el elemento está en currentTarget.
+boton.addEventListener("click", evento => {
+    evento.currentTarget.classList.add("activo");
 });
 
 // ✅ CORRECTO: Usar la estructura de función tradicional para enlazar el elemento dinámico
@@ -446,7 +469,7 @@ function calcularAreaCirculo(radio) {
 Crea una función flecha llamada `crearCarrito` que implemente un *closure*. El entorno léxico debe resguardar un array privado de productos `const lista = [];`. La función debe retornar un objeto con dos métodos desestructuradores: `agregarProducto({ nombre, precio })` que añada un objeto al array, y `obtenerTotal()` que utilice un parámetro Rest o métodos de array modernos para calcular el costo total acumulado del carrito.
 
 ## Nivel 3 (Avanzado / Semi Senior)
-Escribe un script estructurado que intente forzar el contexto de una función flecha mediante el método `.call()`, y simultáneamente intente instanciarla con el operador `new`. Envuelve estas operaciones dentro de bloques de control de errores `try/catch` para capturar los fallos del sistema e imprime explicaciones técnicas personalizadas detallando las razones del fallo basadas en la ausencia de las propiedades internas de la función flecha.
+Escribe un script que compare una flecha creada en un receptor conocido, la invoque con `.call()` y otros argumentos y luego intente usar `new`. Explica que `.call()` no falla: ignora su `thisArg` pero pasa datos. Captura el TypeError de `new` con try/catch (adelanto del módulo de excepciones).
 
 ---
 
@@ -455,8 +478,8 @@ Escribe un script estructurado que intente forzar el contexto de una función fl
 * **Las funciones flecha** ofrecen una sintaxis compacta ideal para escribir operaciones cortas y callbacks limpios sin verbosidad.
 * **No poseen su propio `this`**, sino que lo heredan de forma fija del contexto que las rodea en el momento de su definición (ámbito léxico).
 * **Los métodos de alteración de contexto** (`call`, `apply`, `bind`) no surten ningún efecto para cambiar el `this` de una función flecha.
-* **Carecen de constructor**, por lo que lanzarían un error fatal si se intentan invocar mediante el operador `new`.
-* **No tienen acceso al objeto `arguments` ni a la propiedad `.prototype`**, lo que las vuelve estructuras ligeras pero inadecuadas para patrones de herencia clásica u orientada a objetos en JavaScript.
+* **Carecen de constructor**, por lo que lanzarían un TypeError si se intentan invocar mediante el operador `new`.
+* **No crean un objeto `arguments` propio ni tienen una propiedad `.prototype` propia**, lo que las hace inadecuadas para patrones de herencia clásica u orientada a objetos en JavaScript.
 * **La recursividad, los closures y las desestructuraciones en parámetros** se integran de forma natural y nativa dentro del ecosistema de las funciones flecha, potenciando la modularidad y la claridad del código JavaScript moderno.
 
 
@@ -464,14 +487,69 @@ Escribe un script estructurado que intente forzar el contexto de una función fl
 
 # Solucionario de Ejercicios Integradores
 
-## Solución Nivel 1 (Junior)
+## Soluciones de los tres enunciados
+
+### Nivel 1 — Área del círculo (Math.PI se profundiza en M15)
+
+```javascript
+const calcularAreaCirculo = radio => Math.PI * radio * radio;
+console.log(calcularAreaCirculo(0), calcularAreaCirculo(2)); // 0, 4π
+```
+
+### Nivel 2 — Carrito (objetos y métodos se profundizan en M16)
+
+```javascript
+const crearCarrito = () => {
+    const lista = []; // Estado separado por cada llamada a la fábrica.
+    return {
+        agregarProducto({ nombre, precio }) {
+            if (typeof nombre !== "string" || nombre.trim() === "" || !Number.isFinite(precio) || precio < 0) return false;
+            lista.push({ nombre, precio }); // Guarda datos del producto, no el objeto de entrada.
+            return true;
+        },
+        obtenerTotal() {
+            return lista.reduce((total, producto) => total + producto.precio, 0);
+        }
+    };
+};
+const carrito = crearCarrito();
+const otro = crearCarrito();
+console.log(carrito.agregarProducto({ nombre: "Libro", precio: 20 })); // true
+console.log(carrito.agregarProducto({ nombre: "Lápiz", precio: 0 })); // true
+console.log(carrito.agregarProducto({ nombre: "Inválido", precio: NaN })); // false
+console.log(carrito.obtenerTotal(), otro.obtenerTotal()); // 20, 0
+```
+
+### Nivel 3 — Contexto y constructor (ampliación)
+
+```javascript
+function crearServicio() {
+    "use strict";
+    return url => [this.nombre, url]; // Retiene el receptor de crearServicio, no el de call posterior.
+}
+const original = { nombre: "original" };
+const Servicio = crearServicio.call(original);
+const otro = { nombre: "inyectado" };
+console.log(Servicio.call(otro, "/api")); // ["original", "/api"]: call sí transmite argumentos.
+try {
+    new Servicio("/api");
+} catch (error) {
+    console.log(error.name); // TypeError: la flecha no posee [[Construct]].
+}
+```
+
+**Comprobación:** prueba una lista vacía, precio cero y otro carrito. El caso de área supone radio no negativo; para una aplicación valida el dominio. El nombre del error es estable, su mensaje depende del motor.
+
+## Ejemplos complementarios conservados
+
+### Saludo y cuadrado
 ```javascript
 const saludar = (nombre = "Invitado") => `¡Hola, ${nombre}!`;
 const calcularCuadrado = n => n * n;
 console.log(saludar("Laura"), calcularCuadrado(9));
 ```
 
-## Solución Nivel 2 (Semi Senior)
+### Parámetro Rest y usuario
 ```javascript
 const crearUsuario = (nombre, rol = "lector", ...permisos) => ({
     nombre,
@@ -481,7 +559,7 @@ const crearUsuario = (nombre, rol = "lector", ...permisos) => ({
 console.log(crearUsuario("Carlos", "editor", "leer", "escribir"));
 ```
 
-## Solución Nivel 3 (Avanzado / Closures & Recursividad)
+### Contador y factorial
 ```javascript
 const crearContador = (inicio = 0) => {
     let cuenta = inicio;
@@ -490,7 +568,10 @@ const crearContador = (inicio = 0) => {
 const contar = crearContador(10);
 console.log(contar(), contar()); // 11, 12
 
-const factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));
+const factorial = n => {
+    if (!Number.isInteger(n) || n < 0 || n > 18) return null;
+    return n <= 1 ? 1 : n * factorial(n - 1);
+};
 console.log("5! =", factorial(5)); // 120
 ```
 
@@ -500,9 +581,9 @@ console.log("5! =", factorial(5)); // 120
 
 | Característica | Función Tradicional | Función Flecha (`=>`) |
 | :--- | :--- | :--- |
-| `this` propio | Dinámico (según quién llame) | Léxico (hereda del contexto padre) |
-| Uso con `new` | ✅ Sí (constructor) | ❌ No (`TypeError`) |
-| Objeto `arguments` | ✅ Sí | ❌ No (usar `...rest`) |
+| `this` propio | Según la forma de invocación | Léxico (hereda del entorno) |
+| Uso con `new` | Sí en declaraciones/expresiones ordinarias constructoras | No (`TypeError`) |
+| Objeto `arguments` | Propio en función ordinaria | No propio (usar `...rest`) |
 | Retorno implícito | ❌ No | ✅ Sí (sin llaves `{}` o con `({})` para objetos) |
 
 ## Práctica de diagnóstico
@@ -514,3 +595,15 @@ Compara x => { x * 2 } con x => x * 2 para 3.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** La primera devuelve undefined. La segunda devuelve 6.
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el módulo y ejecuta el caso de retorno implícito. Predice duplicar(21) = 42.
+2. Selecciona el preset de objetos: el bloque con una etiqueta retorna undefined, el objeto con paréntesis retorna un objeto. El caso con dos propiedades sin paréntesis es un error de sintaxis, no un resultado válido.
+3. Ejecuta la prueba de modo estricto: una función ordinaria suelta retorna undefined; una flecha creada dentro de ella también. Una flecha creada dentro de un método conserva el receptor de ese método.
+4. Repite los tres retos sin consultar el código; compara con el solucionario separado. Comprueba factorial(0) = 1, factorial(5) = 120 y factorial(-1) = null en el dominio del ejemplo (0 a 18, para resultados enteros exactos con Number).
+5. Autoevaluación: ¿qué diferencia hay entre `call` y `new`? call ignora el receptor en una flecha pero transmite argumentos; new falla. ¿Puede heredarse arguments? Sí, de la función envolvente. ¿Una función flecha se convierte en método por asignarla a una propiedad? No adquiere un this propio.
+
+## Referencias oficiales
+
+- MDN: [Funciones flecha](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/Arrow_functions), [this](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/this), [Parámetros rest](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/rest_parameters).

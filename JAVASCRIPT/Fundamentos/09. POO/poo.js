@@ -31,7 +31,7 @@ class Animal { // Define clase
     }
 
     describir() {
-        // Entrega `${this.nombre} (${this.especie}) dice: ${th al invocador.
+        // Invoca sonido() de la instancia concreta: muestra el polimorfismo.
         return `${this.nombre} (${this.especie}) dice: ${this.sonido()}`;
     }
 }
@@ -74,17 +74,19 @@ class CuentaBancaria { // Define clase
     }
 
     depositar(monto) {
-        // Bifurca la lógica cuando se cumple (Number.isNaN(monto) || monto <= 0).
-        if (Number.isNaN(monto) || monto <= 0) {
-            throw new Error("El depósito debe ser mayor a 0."); // Lanza excepción controlada
+        // Rechaza cadenas, NaN, infinitos, cero y valores negativos sin alterar el saldo.
+        if (!Number.isFinite(monto) || monto <= 0) {
+            throw new Error("El depósito debe ser positivo y finito."); // Lanza excepción controlada
         }
-        this.#saldo += monto;
+        const siguiente = this.#saldo + monto;
+        if (!Number.isFinite(siguiente)) throw new RangeError("Saldo fuera del rango finito.");
+        this.#saldo = siguiente;
     }
 
     retirar(monto) {
-        // Bifurca la lógica cuando se cumple (Number.isNaN(monto) || monto <= 0).
-        if (Number.isNaN(monto) || monto <= 0) {
-            throw new Error("El retiro debe ser mayor a 0."); // Lanza excepción controlada
+        // Rechaza cadenas, NaN, infinitos, cero y valores negativos sin alterar el saldo.
+        if (!Number.isFinite(monto) || monto <= 0) {
+            throw new Error("El retiro debe ser positivo y finito."); // Lanza excepción controlada
         }
         // Bifurca la lógica cuando se cumple (monto > this.#saldo).
         if (monto > this.#saldo) {
@@ -130,7 +132,7 @@ class Validador { // Define clase
     static MIN_CARACTERES = 3;
 
     static esNombreValido(texto) {
-        // Entrega typeof texto === "string" && texto.trim().le al invocador.
+        // Comprueba el tipo antes de acceder a trim y exige longitud mínima tras recortar.
         return typeof texto === "string" && texto.trim().length >= this.MIN_CARACTERES;
     }
 }

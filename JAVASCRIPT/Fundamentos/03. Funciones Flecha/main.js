@@ -179,12 +179,12 @@ function tradicionalGlobal() {
     return this;
 }
 
-// Una función flecha ignora la regla de 'this = undefined' del modo estricto,
-// porque busca el 'this' léxico del entorno padre (objeto global / window).
+// La flecha retiene el this exterior: en un script clásico del navegador es Window,
+// en CommonJS es module.exports y en ESM es undefined. El modo estricto no lo cambia.
 const flechaGlobal = () => this;
 
 console.log("Tradicional en strict global  :", tradicionalGlobal()); // undefined
-console.log("Flecha en entorno global      :", typeof flechaGlobal());   // 'object'
+console.log("Flecha en entorno global      :", typeof flechaGlobal());   // depende del entorno
 
 
 // ==============================================================================
@@ -314,7 +314,9 @@ imprimirSeparador(13, "FUNCIONES RECURSIVAS (RECURSIVIDAD)");
 
 // Constante factorial: almacena la función flecha que procesa esta acción en Funciones flecha.
 const factorial = n => {
-    // Condición base: si n es 1 o menor, el factorial es 1
+    // Restringe el dominio a enteros de 0 a 18 para que el resultado sea un entero seguro.
+    if (!Number.isInteger(n) || n < 0 || n > 18) throw new RangeError("Usa un entero de 0 a 18.");
+    // Condición base: 0! y 1! son 1.
     if (n <= 1) return 1;
     // Llamada recursiva: n multiplicado por el factorial de n - 1
     return n * factorial(n - 1);
@@ -535,8 +537,11 @@ const crearCarrito = () => {
     return {
         // Método que recibe un objeto y desestructura nombre y precio en su firma
         agregarProducto: ({ nombre, precio }) => {
+            // Un nombre vacío o precio no finito/negativo no altera el estado.
+            if (typeof nombre !== "string" || nombre.trim() === "" || !Number.isFinite(precio) || precio < 0) return false;
             lista.push({ nombre, precio });
-            console.log(`  + Producto agregado: ${nombre} ($${precio})`);
+            console.log(`  + Producto agregado: ${nombre} (${precio})`);
+            return true;
         },
         // Ejecuta esta operación dentro del flujo interactivo (obtenerTotal: () => lista.reduce((total, pro).
         obtenerTotal: () => lista.reduce((total, prod) => total + prod.precio, 0),
@@ -557,28 +562,19 @@ console.log("Total acumulado del carrito   : $" + miCarrito.obtenerTotal());
 // capturando errores con try/catch e imprimiendo el diagnóstico técnico.
 console.log("\n--- EJERCICIO 3 (Avanzado): Forzar call() e Instanciar con new ---");
 // Constante ServicioApi: almacena la función flecha que procesa esta acción en Funciones flecha.
-const ServicioApi = (url) => {
-    this.url = url;
-};
-
-// 1. Intento con .call()
-const contextoForzado = { url: "https://servidor-falso.com" };
-ServicioApi.call(contextoForzado, "https://api.real.com");
-console.log("Prueba .call()                : El contexto fue ignorado exitosamente.");
-
-// 2. Intento con 'new'
-try {
-    // Prepara instancia con el valor derivado de new ServicioApi("https://api.real.com").
-    const instancia = new ServicioApi("https://api.real.com");
-} catch (error) {
-    console.log("✅ Excepción técnica capturada con try/catch:");
-    console.log(`   Nombre de la Excepción    : ${error.name}`);
-    console.log(`   Mensaje del Motor V8      : ${error.message}`);
-    console.log(`   ¿Posee .prototype?        : ${ServicioApi.prototype}`);
-    console.log("   Diagnóstico Técnico       : Las funciones flecha no implementan [[Construct]],");
-    console.log("                               por lo que no pueden ser instanciadas como constructores.");
+function crearServicio() {
+    "use strict";
+    return url => [this.nombre, url]; // Retiene el receptor de crearServicio, no el de call posterior.
 }
-
+const original = { nombre: "original" };
+const Servicio = crearServicio.call(original);
+const otro = { nombre: "inyectado" };
+console.log(Servicio.call(otro, "/api")); // ["original", "/api"]: call sí transmite argumentos.
+try {
+    new Servicio("/api");
+} catch (error) {
+    console.log(error.name); // TypeError: la flecha no posee [[Construct]].
+}
 
 // ==============================================================================
 // BLOQUE 23: RESUMEN TÉCNICO INTEGRAL
@@ -586,18 +582,18 @@ try {
 imprimirSeparador(23, "RESUMEN TÉCNICO INTEGRAL");
 
 console.log(`
-RESUMEN EJECUTIVO DE CONCEPTOS DOMINADOS:
+RESUMEN EJECUTIVO DE CONCEPTOS PRACTICADOS:
 1. Sintaxis compacta: 'param => expresion' (retorno implícito sin llaves ni return).
 2. Objetos literales: '() => ({ a: 1 })' (los paréntesis resuelven la ambigüedad).
 3. 'this' Léxico: Heredan el contexto de su entorno de declaración permanentemente.
 4. 'call/apply/bind': Ignoran el primer parámetro de contexto 'this'.
 5. Sin Constructor: Carecen de [[Construct]] y arrojan TypeError si se usa 'new'.
-6. Sin 'arguments' ni 'prototype': Utilizar Rest (...args) para recibir Arrays reales.
+6. Sin 'arguments' propio ni 'prototype' propio por defecto: Utilizar Rest (...args) para recibir Arrays reales.
 7. Recursividad: Perfectamente válida si se nombra la función flecha con const.
 8. Closures: Ideales para factorías de funciones y protección de variables privadas.
 9. Parámetros por Defecto: Valores de respaldo limpios en la firma (x = 10).
 10. Desestructuración: Extracción directa en parámetros '({ nombre, precio }) => ...'.
 `);
 console.log("==============================================================================");
-console.log("🎯 [FIN DEL MÓDULO]: Todos los 23 bloques ejecutados y explicados con éxito.");
+console.log("🎯 [FIN DEL MÓDULO]: Fin de las 23 demostraciones: contrasta su salida y resuelve los retos para demostrar comprensión.");
 console.log("==============================================================================\n");

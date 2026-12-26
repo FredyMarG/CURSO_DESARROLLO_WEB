@@ -1,5 +1,9 @@
 # 🧠 Guía Completa de Programación Orientada a Objetos (POO) en JavaScript
 
+**Nivel:** JavaScript · Fundamentos (M16).  
+**Prerrequisitos:** variables, arrays, funciones y flechas (M01–M13). Los prototipos, manejo de errores y DOM se profundizan después; ejecuta los ejemplos sin implementar esas herramientas todavía.  
+**Objetivos:** crear instancias independientes, encapsular invariantes, distinguir métodos de instancia/estáticos, y elegir herencia o composición según el modelo.
+
 La **Programación Orientada a Objetos (POO)** organiza el código en torno a **objetos** que combinan **datos (propiedades)** y **comportamiento (métodos)**. Desde ES6, JavaScript ofrece la sintaxis `class` (azúcar sintáctico sobre su sistema de prototipos) y en ES2022+ incorporó campos privados reales (`#`).
 
 ---
@@ -29,20 +33,23 @@ console.log(laptop instanceof Producto); // true
 
 ## 2. Encapsulamiento Real con Campos Privados (`#`) (ES2022)
 
-Antes se usaba el prefijo `_propiedad` por convención, pero seguía siendo accesible desde fuera. Hoy el prefijo `#` garantiza **privacidad estricta** a nivel del motor de JS:
+Antes se usaba el prefijo `_propiedad` por convención, pero seguía siendo accesible desde fuera. Hoy el prefijo `#` protege el acceso a ese elemento privado según las reglas del lenguaje; no es un mecanismo de cifrado:
 
 ```javascript
 class CuentaBancaria {
-    #saldo = 0; // Campo privado: inaccesible fuera de la clase
+    #saldo = 0; // Cada instancia tiene su propio estado privado.
 
     constructor(titular, saldoInicial = 0) {
+        if (!Number.isFinite(saldoInicial) || saldoInicial < 0) throw new RangeError("Saldo inicial inválido.");
         this.titular = titular;
-        if (saldoInicial > 0) this.#saldo = saldoInicial;
+        this.#saldo = saldoInicial;
     }
 
     depositar(monto) {
-        if (monto <= 0) throw new Error("El monto debe ser positivo.");
-        this.#saldo += monto;
+        if (!Number.isFinite(monto) || monto <= 0) throw new RangeError("El monto debe ser positivo y finito.");
+        const siguiente = this.#saldo + monto;
+        if (!Number.isFinite(siguiente)) throw new RangeError("Saldo fuera del rango finito.");
+        this.#saldo = siguiente;
     }
 
     get saldo() {
@@ -53,7 +60,7 @@ class CuentaBancaria {
 const cuenta = new CuentaBancaria("Ana", 100);
 cuenta.depositar(50);
 console.log(cuenta.saldo); // 150
-// console.log(cuenta.#saldo); // ❌ SyntaxError: Private field '#saldo' must be declared in an enclosing class
+// console.log(cuenta.#saldo); // SyntaxError si se descomenta fuera de la clase.
 ```
 
 ---
@@ -77,7 +84,7 @@ class Usuario {
 
     set edad(valor) {
         if (!Number.isInteger(valor) || valor < 0) {
-            throw new RangeError("La edad debe ser un entero positivo.");
+            throw new RangeError("La edad debe ser un entero no negativo.");
         }
         this.#edad = valor;
     }
@@ -151,7 +158,7 @@ console.log(Validador.esNombreValido("Ana"));   // false
 
 * Nombra las clases en `PascalCase` (`CuentaBancaria`, `CarritoCompras`).
 * Protege el estado interno crítico con campos privados `#` y valida en los `setters` o métodos públicos.
-* Prefiere la **composición** sobre jerarquías de herencia demasiado profundas (evita heredar más de 2 o 3 niveles).
+* Prefiere la **composición** sobre jerarquías de herencia demasiado profundas (evalúa la relación es-un y las responsabilidades; no hay un máximo universal de niveles).
 * Usa `instanceof` cuando necesites verificar si un objeto pertenece a una clase o subclase específica.
 
 ---
@@ -183,3 +190,29 @@ Crea dos instancias con saldo propio y modifica una.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** La segunda conserva su saldo. Si cambia, busca estado compartido.
+
+## Laboratorio paso a paso: objetos independientes y estado
+
+Una clase es el molde; cada instancia contiene su estado. El flujo válido es entrada → validación → actualización del saldo → lectura por getter. Si la entrada falla, no debe cambiar el estado. Esta cuenta es una simulación de Number, no una aplicación bancaria; para importes reales usa unidades enteras seguras y reglas de redondeo explícitas.
+
+1. Crea un perro; observa que el método describir de Animal llama al sonido sobrescrito en Perro. Prueba nombres/razas vacíos: el simulador usa Rex y Mestizo.
+2. Saldo inicial 100: deposita 50 y retira 20 (130). Prueba vacío, 0, negativo o una cantidad superior al saldo; el estado debe conservarse. Dos depósitos muy grandes no deben dejar Infinity.
+3. Compara un método estático de validación con saldo de una instancia. La guía de Validador con mínimo 4 y el simulador con mínimo 3 son ejemplos de reglas diferentes; no existe un mínimo universal.
+4. Reto: crea dos instancias y un método de retiro que rechace saldo insuficiente. Explica qué estado cambia y por qué. Las excepciones se profundizan más adelante.
+
+### Solución razonada
+
+```javascript
+class Contador {
+    #valor = 0;
+    incrementar() { this.#valor++; }
+    get valor() { return this.#valor; }
+}
+const a = new Contador();
+const b = new Contador();
+a.incrementar();
+a.incrementar();
+console.log(a.valor, b.valor); // 2, 0
+```
+
+Para el reto, comprueba con la CuentaBancaria del apartado 2 que dos instancias no comparten saldo. Un retiro válido exige Number.isFinite(monto), monto > 0 y monto <= saldo; solo después resta. Ante error retorna un aviso/lanza una excepción y conserva el saldo. **Autoevaluación:** ¿static se invoca con new? No se necesita instancia. ¿Se puede acceder a #saldo fuera de la clase? La sintaxis directa no es válida. ¿La composición siempre es mejor? No: compara si una relación representa realmente un subtipo y evita duplicar responsabilidad.

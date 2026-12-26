@@ -20,21 +20,30 @@ console.log(laptop.describir()); // &quot;Laptop Pro — $1200&quot;
 console.log(laptop instanceof Producto); // true</code></pre></div></div></section>
 <section class="slide" data-slide="3" data-title="2. Encapsulamiento Real con Campos Privados () (ES2022)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 16</span><h2 class="slide-title">2. Encapsulamiento Real con Campos Privados () (ES2022)</h2></div><div class="glass-card"><div><p>Antes se usaba el prefijo <code>_propiedad</code> por convención, pero seguía siendo accesible desde fuera. Hoy el prefijo <code>#</code> garantiza <strong>privacidad estricta</strong> a nivel del motor de JS:</p>
 <pre class="code-preview"><code>class CuentaBancaria {
-    #saldo = 0; // Campo privado: inaccesible fuera de la clase
+    #saldo = 0; // Cada instancia tiene su propio estado privado.
 
     constructor(titular, saldoInicial = 0) {
+        if (!Number.isFinite(saldoInicial) || saldoInicial &lt; 0) throw new RangeError("Saldo inicial inválido.");
         this.titular = titular;
-        if (saldoInicial &gt; 0) this.#saldo = saldoInicial;
+        this.#saldo = saldoInicial;
     }
 
     depositar(monto) {
-        if (monto &lt;= 0) throw new Error(&quot;El monto debe ser positivo.&quot;);
-        this.#saldo += monto;
+        if (!Number.isFinite(monto) || monto &lt;= 0) throw new RangeError("El monto debe ser positivo y finito.");
+        const siguiente = this.#saldo + monto;
+        if (!Number.isFinite(siguiente)) throw new RangeError("Saldo fuera del rango finito.");
+        this.#saldo = siguiente;
     }
 
     get saldo() {
         return this.#saldo;
-    }</code></pre></div></div></section>
+    }
+}
+
+const cuenta = new CuentaBancaria("Ana", 100);
+cuenta.depositar(50);
+console.log(cuenta.saldo); // 150
+// console.log(cuenta.#saldo); // SyntaxError si se descomenta fuera de la clase.</code></pre></div></div></section>
 <section class="slide" data-slide="4" data-title="3. Getters y Setters (get / set)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 16</span><h2 class="slide-title">3. Getters y Setters (get / set)</h2></div><div class="glass-card"><div><p>Permiten leer o modificar propiedades ejecutando validaciones o cálculos automáticos, pero usándolas con la sintaxis limpia de una propiedad (<code>obj.prop</code>) en lugar de un método (<code>obj.prop()</code>).</p>
 <pre class="code-preview"><code>class Usuario {
     #edad;
@@ -141,7 +150,7 @@ console.log(Validador.esNombreValido(&quot;Ana&quot;));   // false</code></pre><
                     </div>
                     <button id="btn-crear-perro" type="button">Instanciar Perro</button>
                 </div>
-                <pre class="code-preview">class Perro extends Animal { constructor(n, r) { super(n); } }</pre>
+                <pre class="code-preview">class Perro extends Animal { constructor(n, r) { super(n, "Perro"); this.raza = r; } }</pre>
                 <div id="out-poo-herencia" class="output" aria-live="polite">Pulsa "Instanciar Perro" para crear el objeto.</div>
             </section>
 
@@ -160,7 +169,7 @@ console.log(Validador.esNombreValido(&quot;Ana&quot;));   // false</code></pre><
                     </div>
                 </div>
                 <pre class="code-preview">class Cuenta { #saldo = 100; get saldo() { return this.#saldo; } }</pre>
-                <div id="out-poo-cuenta" class="output" aria-live="polite">Saldo inicial: $100</div>
+                <div id="out-poo-cuenta" class="output" aria-live="polite">Saldo inicial simulado: $100</div>
             </section>
 
             <!-- Tarjeta 3: Métodos Estáticos -->

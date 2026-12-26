@@ -273,6 +273,88 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS Ordenar Tareas: cupos exactos',JSON.stringify(sums)===JSON.stringify({estudio:24,practicos:24,trabajo:56,casa:8}));
   }
 
+
+  // M13–M16: ejecución real de los cuatro laboratorios y casos de error, foco y siete anchos.
+  for (const [label,route] of [
+    ['M13','03. Funciones Flecha'],['M14','10. Cadenas(Metodos)'],['M15','11. Math'],['M16','09. POO']
+  ]) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Fundamentos/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides && !!page().querySelector('[data-lab="true"]'));
+    const doc=page(), by=id=>doc.getElementById(id);
+    const lab=[...doc.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    browser().AcademySlides.goToSlide(lab+1);
+    const inspect=(id,btn,out,value,expected)=>{
+      const input=by(id),button=by(btn),output=by(out);
+      input.value=value;button.focus();button.click();
+      check('JS '+label+': '+id+' '+(value||'vacío'),output.textContent.includes(expected) && input.labels.length===1 && output.getAttribute('aria-live')==='polite' && doc.activeElement===button);
+    };
+    if(label==='M13'){
+      const editor=by('liveCodeEditor'), run=by('btnRunEditorCode'), log=by('consoleLogsContainer'), select=by('codePresetSelect');
+      select.value='preset-arrow-2';select.dispatchEvent(new (browser().Event)('change'));
+      run.focus();run.click();
+      await waitFor('M13 preset de objetos',()=>log.textContent.includes('Fredy'));
+      check('JS M13: objeto literal y bloque sin retorno se ejecutan',log.textContent.includes('undefined') && log.textContent.includes('Fredy') && log.getAttribute('role')==='log' && editor.hasAttribute('aria-label') && doc.activeElement===run);
+      const before=browser().console.log;
+      editor.value='try{parent.document.body}catch(e){console.log("DOM:"+e.name)};try{localStorage.getItem("js_progress")}catch(e){console.log("PROGRESO:"+e.name)};console.log("<b>literal</b>")';
+      run.click();
+      await waitFor('M13 aislamiento del playground',()=>log.textContent.includes('<b>literal</b>'));
+      check('JS M13: origen opaco, salida segura y consola anfitriona intacta',log.textContent.includes('DOM:SecurityError') && log.textContent.includes('PROGRESO:SecurityError') && !log.querySelector('b') && browser().console.log===before);
+      editor.value='throw new Error("prueba controlada")';
+      run.click();
+      await waitFor('M13 error controlado',()=>log.textContent.includes('prueba controlada'));
+      check('JS M13: captura de excepción',log.querySelector('.error-line')?.textContent.includes('prueba controlada'));
+      by('btnClearConsole').click();
+      check('JS M13: limpieza retira la ejecución',!doc.querySelector('iframe[title="Entorno aislado del playground"]') && log.textContent.includes('Consola limpiada'));
+    }else if(label==='M14'){
+      by('str-input').value='  Ana  ';
+      doc.querySelector('[data-str="trim"]').click();
+      check('JS M14: trim conserva entrada y mide UTF-16',by('out-str-trans').textContent.includes('7 unidades UTF-16') && by('out-str-trans').textContent.includes('"Ana"') && by('str-input').value==='  Ana  ');
+      inspect('str-buscar','btn-str-buscar','out-str-search','ana','false');
+      by('str-input').value='';
+      inspect('str-buscar','btn-str-buscar','out-str-search','a','.at(-1): undefined');
+      inspect('str-num-pad','btn-str-pad','out-str-pad','42','FAC-00042');
+      check('JS M14: texto vacío es cero palabras',by('out-str-pad').textContent.includes('[]'));
+      for(const v of ['','0','2.5','abc','1000'])inspect('str-num-pad','btn-str-pad','out-str-pad',v,'entero del 1 al 999');
+    }else if(label==='M15'){
+      inspect('math-num','btn-redondear','out-redondeo','-4.2','Math.floor(-4.2): -5');
+      inspect('math-num','btn-redondear','out-redondeo','','número finito');
+      by('math-max').value='0';
+      inspect('math-min','btn-random','out-random','0','Resultado: 0');
+      inspect('math-min','btn-random','out-random','1','enteros seguros');
+      inspect('math-min','btn-random','out-random','0.5','enteros seguros');
+      inspect('math-min','btn-random','out-random','','enteros seguros');
+      by('btn-flotante').click();
+      check('JS M15: aproximación decimal y EPSILON',by('out-flotante').textContent.includes('0.30000000000000004') && by('out-flotante').textContent.includes('true'));
+    }else{
+      inspect('poo-monto','btn-depositar','out-poo-cuenta','50','Saldo actual (getter): $150');
+      inspect('poo-monto','btn-retirar','out-poo-cuenta','20','Saldo actual (getter): $130');
+      for(const v of ['','0','-1']) inspect('poo-monto','btn-depositar','out-poo-cuenta',v,'$130');
+      inspect('poo-monto','btn-retirar','out-poo-cuenta','131','Fondos insuficientes');
+      check('JS M16: saldo sin mutación ante errores',by('out-poo-cuenta').textContent.includes('$130'));
+      by('poo-nombre').value='Luna';by('btn-crear-perro').click();
+      check('JS M16: herencia y polimorfismo',by('out-poo-herencia').textContent.includes('Luna (Perro) dice: ¡Guau!') && by('out-poo-herencia').textContent.includes('instanceof Animal: true'));
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';
+      await waitFor(label+' viewport '+width,()=>browser().innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,doc.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  for(const [name,verify] of [
+    ['05 Celular Nuevo',d=>d.querySelectorAll('#mobile tr').length===3 && d.querySelectorAll('#altag tr').length===3 && [...d.querySelectorAll('#func tr')].length===3 && [...d.querySelectorAll('#func tr')].every(row=>row.cells[1].textContent.includes('Encendido') && row.cells[3].textContent.includes('Apagado') && row.cells[4].textContent.includes('Foto tomada') && row.cells[5].textContent.includes('Grabando video'))],
+    ['06 Apps Celular Nuevo',d=>[...d.querySelectorAll('#mobile tr')].length===7 && [...d.querySelectorAll('#mobile tr')].every(row=>row.cells[3].textContent.includes('Instalada') && row.cells[4].textContent.includes('Iniciada') && row.cells[5].textContent.includes('Cerrada') && row.cells[6].textContent.includes('Desinstalada'))],
+    ['08 Materias y Profesores',d=>d.querySelectorAll('#tabla-contenido tr').length===12 && d.querySelectorAll('#info-complete tr').length===96 && [...d.querySelectorAll('#info-alumno tr')].reduce((n,row)=>n+Number(row.cells[1].textContent),0)===96]
+  ]){
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/'+name+'/index.html');
+    const d=page(),button=d.querySelector('button[onclick]');
+    button.focus();button.click();
+    check('JS '+name+': solución real y resultados completos',verify(d) && d.activeElement===button);
+    button.click();
+    check('JS '+name+': repetir no duplica ni altera resultados',verify(d));
+  }
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

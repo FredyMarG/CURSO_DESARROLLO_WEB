@@ -55,8 +55,10 @@ console.log("Total $100 con IVA del 19%         :", calcularTotal(100, 0.19));`,
 // ==========================================
 
 // ❌ Intento erróneo: JavaScript piensa que {} es un bloque de función
-const crearUsuarioErroneo = (id, nombre) => { id: id, nombre: nombre };
-console.log("Sin paréntesis (devuelve undefined):", crearUsuarioErroneo(1, "Ana"));
+// Las llaves abren un bloque; id: es una etiqueta, no una propiedad retornada.
+const crearUsuarioErroneo = id => { id: id; };
+// Con varias propiedades separadas por comas, sin paréntesis, se obtiene SyntaxError.
+console.log("Sin paréntesis (devuelve undefined):", crearUsuarioErroneo(1));
 
 // ✅ Solución estándar: Envolver el objeto entre paréntesis ({})
 const crearUsuarioCorrecto = (id, nombre, rol) => ({
@@ -103,6 +105,7 @@ contador.iniciar();`,
 
 // Función flecha recursiva para calcular el factorial:
 const factorial = n => {
+    if (!Number.isInteger(n) || n < 0 || n > 18) throw new RangeError("Usa un entero de 0 a 18.");
     if (n <= 1) return 1; // Condición base de parada
     return n * factorial(n - 1); // Llamada recursiva
 };
@@ -150,7 +153,7 @@ console.log(miCaja.abrir("5678"));`,
 // 6. PARÁMETROS REST (...args) VS ARGUMENTS
 // ==========================================
 
-// En funciones flecha, 'arguments' no existe.
+// Las flechas no tienen arguments propio; usa rest (...args).
 // Usamos Rest (...numeros) para obtener un Array nativo con .reduce():
 const sumarTodo = (multiplicador, ...numeros) => {
     console.log("¿Es Array legítimo?:", Array.isArray(numeros));
@@ -185,9 +188,7 @@ console.log(procesarRecibo(pedido));`,
 // 8. INTENTO DE USAR 'new' CON ARROW FUNCTION
 // ==========================================
 
-const CreadorAuto = (marca) => {
-    this.marca = marca;
-};
+const CreadorAuto = marca => ({ marca }); // Fábrica; no constructor.
 
 console.log("¿Tiene .prototype?:", CreadorAuto.prototype); // undefined
 
@@ -213,8 +214,10 @@ const crearCarrito = () => {
     return {
         // Desestructuración directa en la firma del método:
         agregarProducto: ({ nombre, precio }) => {
+            if (typeof nombre !== "string" || nombre.trim() === "" || !Number.isFinite(precio) || precio < 0) return false;
             lista.push({ nombre, precio });
             console.log(\`  + Agregado: \${nombre} ($ \${precio})\`);
+            return true;
         },
         // Total acumulado usando reduce funcional:
         obtenerTotal: () => lista.reduce((acum, prod) => acum + prod.precio, 0),
@@ -228,22 +231,19 @@ carrito.agregarProducto({ nombre: "Mouse Pad XL", precio: 30 });
 carrito.agregarProducto({ nombre: "Teclado RGB", precio: 120 });
 console.log("Total final a pagar:", "$" + carrito.obtenerTotal());`,
 
-    "preset-ex-arrow3": `// RETO 3: Forzar .call() e Instanciar con new (Avanzado)
-const Servicio = (url) => {
-    this.url = url;
-};
-
-// 1. call() procesa argumentos pero descarta el contexto:
-Servicio.call({ contexto: "invalido" }, "https://api.com");
-console.log("Prueba call() completada: contexto ignorado con éxito.");
-
-// 2. new arroja TypeError técnico:
+    "preset-ex-arrow3": `// RETO 3: Contexto léxico, call() y new
+function crearServicio() {
+    "use strict";
+    return url => [this.nombre, url]; // Retiene el receptor de crearServicio, no el de call posterior.
+}
+const original = { nombre: "original" };
+const Servicio = crearServicio.call(original);
+const otro = { nombre: "inyectado" };
+console.log(Servicio.call(otro, "/api")); // ["original", "/api"]: call sí transmite argumentos.
 try {
-    const s = new Servicio("https://api.com");
+    new Servicio("/api");
 } catch (error) {
-    console.error("Excepción capturada:", error.name);
-    console.error("Mensaje oficial   :", error.message);
-    console.log("Diagnóstico técnico : Carece de [[Construct]] y prototype");
+    console.log(error.name); // TypeError: la flecha no posee [[Construct]].
 }`
 };
 
@@ -336,95 +336,55 @@ class AppController { // Define clase
     }
 
     // Ejecuta el código del Playground capturando la consola virtual
+    static disposePlayground() {
+        // Detiene ejecuciones anteriores (incluidos sus temporizadores) al limpiar o volver a ejecutar.
+        if (this.playgroundListener) window.removeEventListener("message", this.playgroundListener);
+        this.playgroundFrame?.remove();
+        this.playgroundListener = null;
+        this.playgroundFrame = null;
+    }
+
     static runPlaygroundCode() {
-        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
         if (!textarea || !logsContainer) return;
-
-        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
+        this.disposePlayground();
+        logsContainer.replaceChildren();
         const codeToRun = textarea.value;
-        logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
-        // Función auxiliar para agregar líneas al panel de consola virtual
-        const appendVirtualLog = (type, args) => {
-            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
+        // El origen opaco del iframe impide acceder al DOM y localStorage del curso.
+        // La CSP restringe recursos y conexiones del ejemplo; no es un límite de CPU.
+        const frame = document.createElement("iframe");
+        frame.title = "Entorno aislado del playground";
+        frame.hidden = true;
+        frame.setAttribute("sandbox", "allow-scripts");
+        this.playgroundFrame = frame;
+        this.playgroundListener = event => {
+            // Ignora mensajes de otros marcos o de ejecuciones anteriores.
+            if (event.source !== frame.contentWindow || event.data?.channel !== "arrow-playground") return;
+            const { type, text } = event.data;
+            if (typeof text !== "string") return;
+            if (type === "done") {
+                this.showToast(text === "ok" ? "Código ejecutado con éxito" : "Error al ejecutar código", text !== "ok");
+                return;
+            }
+            if (!["info", "warn", "error"].includes(type)) return;
+            // La salida es texto, nunca HTML generado por el estudiante.
             const line = document.createElement("div");
-            line.className = `log-line ${type}-line`;
-            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
+            line.className = "log-line " + type + "-line";
             const timeSpan = document.createElement("span");
             timeSpan.className = "log-time";
-            timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
-            line.appendChild(timeSpan);
-
-            // Constante contentText: almacena la función flecha que procesa esta acción en Funciones flecha.
-            const contentText = args.map(arg => {
-                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
-                if (typeof arg === "object" && arg !== null) {
-                    try { // Inicia bloque protegido contra errores
-                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
-                        return JSON.stringify(arg, null, 2);
-                    } catch (e) {
-                        // Entrega String(arg) al invocador.
-                        return String(arg);
-                    }
-                }
-                // Entrega String(arg) al invocador.
-                return String(arg);
-            }).join(" ");
-
-            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
-            const textNode = document.createTextNode(" " + contentText);
-            line.appendChild(textNode);
-            logsContainer.appendChild(line);
+            timeSpan.textContent = "[" + new Date().toLocaleTimeString() + "]";
+            line.append(timeSpan, document.createTextNode(" " + text));
+            logsContainer.append(line);
             logsContainer.scrollTop = logsContainer.scrollHeight;
         };
-
-        // Guardamos los métodos originales de console
-        const originalLog = console.log;
-        // Prepara originalError con el valor derivado de console.error.
-        const originalError = console.error;
-        // Prepara originalWarn con el valor derivado de console.warn.
-        const originalWarn = console.warn;
-        // Prepara originalInfo con el valor derivado de console.info.
-        const originalInfo = console.info;
-
-        try { // Inicia bloque protegido contra errores
-            // Sobrescribimos console para interceptar la salida
-            console.log = (...args) => { // Imprime salida en consola
-                originalLog(...args);
-                appendVirtualLog("info", args);
-            };
-            console.error = (...args) => { // Imprime salida en consola
-                originalError(...args);
-                appendVirtualLog("error", args);
-            };
-            console.warn = (...args) => { // Imprime salida en consola
-                originalWarn(...args);
-                appendVirtualLog("warn", args);
-            };
-            console.info = (...args) => { // Imprime salida en consola
-                originalInfo(...args);
-                appendVirtualLog("info", args);
-            };
-
-            // Ejecutamos el código con Function para aislar ámbito
-            const runFn = new Function(codeToRun);
-            runFn();
-
-            AppController.showToast("Código ejecutado con éxito");
-        } catch (err) {
-            console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            AppController.showToast("Error al ejecutar código", true);
-        } finally {
-            // Restauramos los métodos originales de console
-            console.log = originalLog; // Imprime salida en consola
-            console.error = originalError; // Imprime salida en consola
-            console.warn = originalWarn; // Imprime salida en consola
-            console.info = originalInfo; // Imprime salida en consola
-        }
+        window.addEventListener("message", this.playgroundListener);
+        frame.addEventListener("load", () => {
+            if (this.playgroundFrame === frame) frame.contentWindow.postMessage({ type: "arrow-run", code: codeToRun }, "*");
+        }, { once: true });
+        frame.srcdoc = "<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; form-action 'none'; base-uri 'none'\"><script>\naddEventListener(\"message\", event => {\n    // Solo recibe el código del documento anfitrión; la consola del curso queda intacta.\n    if (event.source !== parent || event.data?.type !== \"arrow-run\" || typeof event.data.code !== \"string\") return;\n    const send = (type, text) => parent.postMessage({ channel: \"arrow-playground\", type, text }, \"*\");\n    const format = value => {\n        try { return typeof value === \"object\" && value !== null ? JSON.stringify(value, null, 2) : String(value); }\n        catch { return \"[valor no serializable]\"; }\n    };\n    // Captura las cuatro salidas dentro del marco de origen opaco.\n    for (const [method, type] of [[\"log\",\"info\"],[\"info\",\"info\"],[\"warn\",\"warn\"],[\"error\",\"error\"]]) {\n        console[method] = (...values) => send(type, values.map(format).join(\" \"));\n    }\n    addEventListener(\"error\", event => send(\"error\", event.message));\n    addEventListener(\"unhandledrejection\", event => send(\"error\", format(event.reason)));\n    try {\n        new Function(event.data.code)();\n        send(\"done\", \"ok\");\n    } catch (error) {\n        send(\"error\", error.name + \": \" + error.message);\n        send(\"done\", \"error\");\n    }\n}, { once: true });\n</script>";
+        document.body.append(frame);
     }
 
     // Vincula todos los escuchadores de eventos
@@ -575,12 +535,11 @@ class AppController { // Define clase
         if (btnTestStrictThis && strictThisResult) {
             // Escucha el evento "click" en btnTestStrictThis para actualizar el estado y la vista ante la interacción.
             btnTestStrictThis.addEventListener("click", () => {
-                strictThisResult.innerHTML = `
-                    <strong>En Ámbito Global con "use strict":</strong><br>
-                    1. <code>function trad() { return this; }</code> ➔ <code>undefined</code><br>
-                    2. <code>const flecha = () =&gt; this;</code> ➔ <code>window / global</code><br>
-                    <small>Las funciones flecha no se convierten en undefined porque buscan el 'this' léxico del entorno padre.</small>
-                `;
+                // La fábrica estricta permite comprobar ambos casos sin depender del ámbito global.
+                function fabrica() { "use strict"; return () => this; }
+                const receptor = { nombre: "receptor" };
+                const flecha = fabrica.call(receptor);
+                strictThisResult.textContent = "Sin receptor: " + fabrica()() + ". Con receptor: " + (flecha() === receptor) + ". call no cambia el receptor: " + (flecha.call({}) === receptor) + ".";
             });
         }
 
@@ -593,7 +552,10 @@ class AppController { // Define clase
             // Escucha el evento "click" en btnTestRecursion para actualizar el estado y la vista ante la interacción.
             btnTestRecursion.addEventListener("click", () => {
                 // Constante factorial: almacena la función flecha que procesa esta acción en Funciones flecha.
-                const factorial = n => (n <= 1 ? 1 : n * factorial(n - 1));
+                const factorial = n => {
+                    if (!Number.isInteger(n) || n < 0 || n > 18) throw new RangeError("Usa un entero de 0 a 18.");
+                    return n <= 1 ? 1 : n * factorial(n - 1);
+                };
                 // Prepara res con el valor derivado de factorial(5).
                 const res = factorial(5);
                 recursionResult.innerHTML = `
@@ -712,6 +674,7 @@ class AppController { // Define clase
         if (btnClearConsole && logsContainer) {
             // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
+                this.disposePlayground();
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
         }
@@ -780,11 +743,11 @@ class AppController { // Define clase
 4. **Restricciones Técnicas:**
    - Sin 'new' ni [[Construct]] (arroja TypeError).
    - .prototype es undefined.
-   - Sin 'arguments' (usar Rest: ...args).
+   - Sin 'arguments' propio (usar Rest: ...args).
    - Prohibido saltos de línea antes de '=>' y prohibido 'yield'.
 
 5. **Patrones Modernos:**
-   - Recursividad: factorial = n => (n <= 1 ? 1 : n * factorial(n - 1));
+   - Recursividad: factorial(n) requiere dominio 0–18 y condición base; ver ejemplo.
    - Closures: factorías y variables privadas protegidas en el entorno léxico.
    - Parámetros por Defecto: (puerto = 8080, timeout = 5000) => ...
    - Desestructuración en Firma: ({ nombre, precio }) => ...
@@ -843,10 +806,10 @@ class AppController { // Define clase
             terminalArrow.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; "use strict";</div>
                 <div class="term-line" style="color: var(--emerald);">&gt; const flecha = () =&gt; this;</div>
-                <div class="term-line" style="color: var(--emerald);">&gt; flecha() ➔ Window / Objeto Global</div>
+                <div class="term-line" style="color: var(--emerald);">&gt; flecha() ➔ this exterior (Window en script clásico; undefined en ESM)</div>
             `;
             // Bifurca la lógica cuando se cumple (feedbackText) feedbackText.innerHTML = "<str).
-            if (feedbackText) feedbackText.innerHTML = "<strong>Caso 3 (Ámbito Global):</strong> La función flecha ignora la regla de 'this = undefined' de modo estricto en el ámbito global.";
+            if (feedbackText) feedbackText.innerHTML = "<strong>Caso 3 (Ámbito Global):</strong> La flecha conserva el this exterior: puede ser Window, module.exports, undefined u otro receptor, según el entorno.";
         } else if (scenarioKey === "method") {
             terminalTrad.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; const coche = {</div>

@@ -2,6 +2,8 @@
 
 Inventario para la revisión V1.0. Cada título enlaza a la presentación y cada guía a su fuente. Las columnas localizan evidencia para la revisión humana. Una coincidencia no certifica el dominio y una ausencia requiere inspección antes de abrir un hallazgo. Se preservan los cierres anteriores.
 
+Actualización 26 de diciembre (bloque 04): JS M13–M16 y complementos CADENAS y OBJETOS Y DESESTRUCTURACION explicitan prerrequisitos, diagnóstico, laboratorios y referencias oficiales; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md), JS-FUNDAMENTOS-CONTENIDO-04. Son localizadores de evidencia, no certificación.
+
 Actualización 26 de diciembre (bloque 03): JS M09–M12 y complemento ARRAYS_METHODS incluyen objetivos, prácticas y soluciones, referencias y casos reproducibles; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md), JS-FUNDAMENTOS-CONTENIDO-03. Las columnas siguen siendo evidencia de localización, no certificación.
 
 Actualización 26 de diciembre: JS M06–M08 incorporan prerrequisitos explícitos y ejercicios/soluciones contrastados; los resultados individuales están en [MATRIZ_PEDAGOGICA_JS.md](MATRIZ_PEDAGOGICA_JS.md), JS-FUNDAMENTOS-CONTENIDO-02. No es cierre por inventario.
@@ -91,10 +93,10 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [10. Bucles](../../JAVASCRIPT/Fundamentos/06.%20Bucles/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/BUCLES.md) | Sí | Sí | Sí | Sí | Sí |
 | [11. For](../../JAVASCRIPT/Fundamentos/07.%20For/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FOR.md) | Sí | Sí | Sí | Sí | Sí |
 | [12. Funciones](../../JAVASCRIPT/Fundamentos/08.%20Funciones/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES.md) | Sí | Sí | Sí | Sí | Sí |
-| [13. Funciones flecha](../../JAVASCRIPT/Fundamentos/03.%20Funciones%20Flecha/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES%20FLECHA.md) | Revisar | Sí | Sí | Sí | Revisar |
-| [14. Cadenas y métodos](../../JAVASCRIPT/Fundamentos/10.%20Cadenas%28Metodos%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/METODOS%20DE%20CADENA.md) | Revisar | Sí | Sí | Sí | Sí |
-| [15. Objeto Math](../../JAVASCRIPT/Fundamentos/11.%20Math/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/MATH.md) | Revisar | Sí | Sí | Sí | Sí |
-| [16. Programación orientada a objetos](../../JAVASCRIPT/Fundamentos/09.%20POO/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/POO.md) | Revisar | Sí | Sí | Sí | Sí |
+| [13. Funciones flecha](../../JAVASCRIPT/Fundamentos/03.%20Funciones%20Flecha/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FUNCIONES%20FLECHA.md) | Sí | Sí | Sí | Sí | Sí |
+| [14. Cadenas y métodos](../../JAVASCRIPT/Fundamentos/10.%20Cadenas%28Metodos%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/METODOS%20DE%20CADENA.md) | Sí | Sí | Sí | Sí | Sí |
+| [15. Objeto Math](../../JAVASCRIPT/Fundamentos/11.%20Math/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/MATH.md) | Sí | Sí | Sí | Sí | Sí |
+| [16. Programación orientada a objetos](../../JAVASCRIPT/Fundamentos/09.%20POO/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/POO.md) | Sí | Sí | Sí | Sí | Sí |
 | [17. Herramientas DevTools](../../JAVASCRIPT/Fundamentos/20.%20Pesta%C3%B1as%20DevTools/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/PESTA%C3%91A%20CONSOLA.md) | Revisar | Sí | Sí | Sí | Sí |
 | [18. DOM](../../JAVASCRIPT/Fundamentos/13.%20Dom/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/DOM.md) | Revisar | Sí | Sí | Sí | Sí |
 | [19. Eventos](../../JAVASCRIPT/Intermedio/06.%20Eventos/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/EVENTOS.md) | Revisar | Sí | Sí | Sí | Sí |

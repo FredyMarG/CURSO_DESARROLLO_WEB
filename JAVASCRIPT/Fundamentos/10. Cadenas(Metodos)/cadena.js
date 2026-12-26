@@ -37,7 +37,7 @@ document.querySelectorAll("[data-str]").forEach((btn) => {
 
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         document.getElementById("out-str-trans").textContent =
-            `Original (${original.length} chars): ${JSON.stringify(original)}\nResultado (${resultado.length} chars): ${JSON.stringify(resultado)}\n(El original permanece inmutable)`;
+            `Original (${original.length} unidades UTF-16): ${JSON.stringify(original)}\nResultado (${resultado.length} unidades UTF-16): ${JSON.stringify(resultado)}\n(El original permanece inmutable)`;
         registrar(`String.${accion} -> ${JSON.stringify(resultado)}`);
     });
 });
@@ -51,20 +51,26 @@ document.getElementById("btn-str-buscar").addEventListener("click", () => { // R
     const indice = texto.indexOf(sub); // Declara e inicializa variable local
     const inicia = texto.startsWith(sub); // Declara e inicializa variable local
     const termina = texto.endsWith(sub); // Declara e inicializa variable local
-    const ultimoChar = texto.at(-1) ?? ""; // Declara e inicializa variable local
+    const ultimoChar = texto.at(-1); // Declara e inicializa variable local
     const primeros5 = texto.slice(0, 5); // Declara e inicializa variable local
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-str-search").textContent =
-        `Texto base: ${JSON.stringify(texto)}\n.includes("${sub}"): ${incluye}\n.indexOf("${sub}"): ${indice}\n.startsWith(): ${inicia} | .endsWith(): ${termina}\n.at(-1): "${ultimoChar}" | .slice(0, 5): "${primeros5}"`;
+        `Texto base: ${JSON.stringify(texto)}\n.includes("${sub}"): ${incluye}\n.indexOf("${sub}"): ${indice}\n.startsWith(): ${inicia} | .endsWith(): ${termina}\n.at(-1): ${String(ultimoChar)} | .slice(0, 5): ${JSON.stringify(primeros5)}`;
     registrar(`Búsqueda "${sub}" -> includes: ${incluye}, indexOf: ${indice}`);
 });
 
 // 3. padStart y split
 document.getElementById("btn-str-pad").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const val = document.getElementById("str-num-pad").value.trim() || "0"; // Declara e inicializa variable local
+    const val = document.getElementById("str-num-pad").value.trim(); // Conserva ceros iniciales de la cadena.
+    // El ejemplo de factura admite únicamente identificadores enteros del 1 al 999.
+    if (!/^\d{1,3}$/.test(val) || Number(val) === 0) {
+        document.getElementById("out-str-pad").textContent = "Escribe un entero del 1 al 999.";
+        return;
+    }
     const factura = `FAC-${val.padStart(5, "0")}`; // Declara e inicializa variable local
-    const palabras = document.getElementById("str-input").value.trim().split(/\s+/); // Declara e inicializa variable local
+    const texto = document.getElementById("str-input").value.trim();
+    const palabras = texto === "" ? [] : texto.split(/\s+/); // Un texto vacío no contiene palabras.
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-str-pad").textContent =

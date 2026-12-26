@@ -1,9 +1,9 @@
 # GUÍA DE ESTUDIO — Objetos Literales, Referencias y Desestructuración
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** JavaScript · Avanzado  
-**Prerrequisitos:** Variables y tipos (M01), Arrays (M09).  
-**Objetivo:** Comprender cómo se almacenan los objetos por referencia en memoria, cómo realizar copias superficiales sin mutar el original (`spread`) y cómo extraer propiedades o elementos mediante desestructuración y `rest`.
+**Nivel:** JavaScript · Fundamentos, complemento de M16  
+**Prerrequisitos:** Variables y tipos (M01), Arrays (M09), funciones (M12), flechas (M13) y objetos (M16).  
+**Objetivos:** Comprender cómo se almacenan los objetos por referencia en memoria, cómo realizar copias superficiales sin mutar el original (`spread`) y cómo extraer propiedades o elementos mediante desestructuración y `rest`.
 
 ## 1. Valores primitivos vs Referencias
 
@@ -22,7 +22,8 @@ console.log(original.precio, copia.precio); // 80, 100
 ## 2. Desestructuración de objetos y arreglos
 
 ```javascript
-// Extrae propiedades por nombre con alias y valor por defecto.
+// Este bloque es autónomo; crea su propia entrada.
+const original = { nombre: 'Teclado', precio: 80 };
 const { nombre, precio, stock = 0 } = original;
 
 // Extrae posiciones de un arreglo y agrupa el resto con ...rest.
@@ -62,7 +63,7 @@ console.log(precio, descuento, otros.detalle.cantidad); // 50, 0, 3
 
 ## Referencias oficiales
 
-- MDN Web Docs: Trabajar con objetos, Destructuring assignment, Spread syntax (`...`), `structuredClone()`.
+- MDN Web Docs: [Trabajar con objetos](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Working_with_objects), [Desestructuración](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Destructuring), [structuredClone](https://developer.mozilla.org/es/docs/Web/API/Window/structuredClone).
 
 ## Práctica de diagnóstico
 
@@ -73,3 +74,17 @@ Duplica un pedido con spread y cambia una propiedad de su dirección anidada.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Ambos comparten dirección. Copia también esa rama para conservar el historial.
+
+## Laboratorio paso a paso y solución razonada
+
+1. Ejecuta cada bloque de forma independiente. 2. Predice la copia de un objeto anidado: compara identidad con ===. 3. Cambia descuento a null y a undefined, observando cuándo se aplica el valor por defecto.
+
+```javascript
+const pedido = { detalle: { cantidad: 2 }, descuento: null };
+const copia = { ...pedido, detalle: { ...pedido.detalle } };
+copia.detalle.cantidad = 4;
+const { descuento = 0 } = copia;
+console.log(pedido.detalle.cantidad, copia.detalle.cantidad, descuento); // 2, 4, null
+```
+
+**Autoevaluación:** ¿spread clona el objeto interno? No. ¿El default se activa con null? No. Para el reto de clonación con structuredClone, verifica que el entorno lo soporte; la copia explícita de la rama anterior es suficiente sin APIs adicionales.

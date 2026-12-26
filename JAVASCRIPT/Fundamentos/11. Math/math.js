@@ -17,8 +17,13 @@ function registrar(mensaje) { // Define función reutilizable
 
 // 1. Redondeo
 document.getElementById("btn-redondear").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const n = Number(document.getElementById("math-num").value); // Declara e inicializa variable local
-    if (Number.isNaN(n)) return; // Evalúa condición lógica
+    const entrada = document.getElementById("math-num").value;
+    const n = Number(entrada);
+    // Number("") es 0: no permite distinguir el control vacío sin comprobar la cadena.
+    if (entrada.trim() === "" || !Number.isFinite(n)) {
+        document.getElementById("out-redondeo").textContent = "Escribe un número finito.";
+        return;
+    }
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.getElementById("out-redondeo").textContent =
@@ -32,21 +37,38 @@ document.getElementById("btn-redondear").addEventListener("click", () => { // Re
 });
 
 // 2. Aleatorio en rango y UUID
-document.getElementById("btn-random").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const min = Math.ceil(Number(document.getElementById("math-min").value) || 1); // Declara e inicializa variable local
-    const max = Math.floor(Number(document.getElementById("math-max").value) || 6); // Declara e inicializa variable local
-    const low = Math.min(min, max); // Declara e inicializa variable local
-    const high = Math.max(min, max); // Declara e inicializa variable local
+function aleatorioEntre(min, max) {
+    // El contrato admite enteros seguros y un ancho representable.
+    if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) || min > max) return null;
+    const ancho = max - min + 1;
+    if (!Number.isSafeInteger(ancho)) return null;
+    // Limita el resultado por posibles redondeos de coma flotante.
+    return Math.min(max, Math.floor(Math.random() * ancho) + min);
+}
 
-    const aleatorio = Math.floor(Math.random() * (high - low + 1)) + low; // Declara e inicializa variable local
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    document.getElementById("out-random").textContent =
-        `Rango [${low}, ${high}] -> Resultado: ${aleatorio}`;
-    registrar(`Aleatorio [${low}, ${high}] -> ${aleatorio}`);
+document.getElementById("btn-random").addEventListener("click", () => {
+    const entradaMin = document.getElementById("math-min").value;
+    const entradaMax = document.getElementById("math-max").value;
+    // El cero es una entrada legítima; vacío, fracciones y rango inverso no lo son.
+    const min = Number(entradaMin);
+    const max = Number(entradaMax);
+    const aleatorio = entradaMin === "" || entradaMax === "" ? null : aleatorioEntre(min, max);
+    const salida = document.getElementById("out-random");
+    if (aleatorio === null) {
+        salida.textContent = "Usa enteros seguros, mínimo menor o igual al máximo y un ancho seguro.";
+        return;
+    }
+    salida.textContent = `Rango [${min}, ${max}] -> Resultado: ${aleatorio}`;
+    registrar(`Aleatorio [${min}, ${max}] -> ${aleatorio}`);
 });
 
 document.getElementById("btn-uuid").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    const uuid = crypto.randomUUID(); // Declara e inicializa variable local
+    // randomUUID pertenece a Web Crypto, no a Math; requiere un contexto compatible.
+    if (typeof globalThis.crypto?.randomUUID !== "function") {
+        document.getElementById("out-random").textContent = "UUID no disponible en este entorno; usa localhost o HTTPS compatible.";
+        return;
+    }
+    const uuid = globalThis.crypto.randomUUID();
     document.getElementById("out-random").textContent = `crypto.randomUUID():\n${uuid}`; // Actualiza contenido en el DOM
     registrar(`UUID generado: ${uuid}`);
 });

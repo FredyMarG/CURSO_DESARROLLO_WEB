@@ -11,10 +11,11 @@ let mobiles = document.getElementById("mobile"),
     
     class Celular{ // Define clase
         /** Guarda las características físicas y de hardware del teléfono */
-        constructor(color,peso, tamaño, rdc,ram){
+        constructor(color,peso, tamaño, rdc,ram,resolucionPantalla){
             this.color = color,
             this.peso = peso,
-            this.tamaño  = tamaño,
+            this.tamaño  = tamaño, // Diagonal en pulgadas: no equivale a resolución.
+            this.resolucionPantalla = resolucionPantalla, // Dimensiones en píxeles del ejemplo simulado.
             this.resolucionDeCamara = rdc,
             this.memoriaRam = ram,
             this.encendido = false
@@ -56,11 +57,12 @@ let mobiles = document.getElementById("mobile"),
         }
         /** Resumen HTML con color, peso, tamaño, cámara y RAM */
         mobileInfo(){
-            // Entrega ` al invocador.
+            // Resumen HTML para datos ficticios; no interpolar entrada del usuario sin escapar.
             return `
             Color: <b>${this.color}</b><br>
             Peso: <b>${this.peso}</b><br>
             Tamaño: <b>${this.tamaño}</b><br>
+            Resolución de pantalla: <b>${this.resolucionPantalla}</b><br>
             resolución de Video: <b>${this.resolucionDeCamara}</b><br>
             Memoria Ram: <b>${this.memoriaRam}</b><br>
             `;
@@ -69,8 +71,8 @@ let mobiles = document.getElementById("mobile"),
 
     /** Extiende Celular con cámara extra y funciones premium */
     class CelularAltaGama extends Celular{ // Define clase
-        constructor(color,peso,tamaño,rdc,ram,rdce){
-            super(color,peso,tamaño,rdc,ram);
+        constructor(color,peso,tamaño,rdc,ram,rdce,resolucionPantalla){
+            super(color,peso,tamaño,rdc,ram,resolucionPantalla);
             this.resolucionDeCamaraExtra = rdce;
         }
         grabarVideoLento(){
@@ -81,21 +83,21 @@ let mobiles = document.getElementById("mobile"),
             return "Tiene Reconocimiento Facial"
         }
         infoAltaGama(){
-            // Entrega this.mobileInfo() + `Resolución de cámara ex al invocador.
+            // Reutiliza las especificaciones de la clase base y agrega la segunda cámara.
             return this.mobileInfo() + `Resolución de cámara extra: <b>${this.resolucionDeCamaraExtra}</b>`
         }
     }
 
 const celular = [
-    new Celular("rojo","150g","5'", "HD","1GB"),
-    new Celular("negro","155g","5.4'", "Full HD","2GB"),
-    new Celular("blanco","146g","5.9'", "Full HD","2GB")
+    new Celular("rojo","150g","5'", "HD","1GB","720 × 1280"),
+    new Celular("negro","155g","5.4'", "Full HD","2GB","1080 × 1920"),
+    new Celular("blanco","146g","5.9'", "Full HD","2GB","1080 × 1920")
 ]
 
 const celag = [
-    new CelularAltaGama("Rojo", "130g", "5.2'","4K","3GB","Full HD"),
-    new CelularAltaGama("Negro", "140g", "6'","4K","4GB"," HD"),
-    new CelularAltaGama("Azul", "136g", "5.5'", "8K", "16GB","Full HD")
+    new CelularAltaGama("Rojo", "130g", "5.2'","4K","3GB","Full HD","1080 × 2160"),
+    new CelularAltaGama("Negro", "140g", "6'","4K","4GB"," HD","1440 × 2560"),
+    new CelularAltaGama("Azul", "136g", "5.5'", "8K", "16GB","Full HD","1440 × 3200")
 ]
 
 /**
@@ -110,17 +112,23 @@ function mostrar(){ // Define función reutilizable
                         <td>${i+1}</td>
                         <td>${celular[i].color}</td>
                         <td>${celular[i].peso}</td>
-                        <td>${celular[i].tamaño}</td>
+                        <td>${celular[i].tamaño} / ${celular[i].resolucionPantalla}</td>
                         <td>${celular[i].resolucionDeCamara}</td>
                         <td>${celular[i].memoriaRam}</td>
                     </tr>`
+        // Ejecuta las acciones en orden: la cámara necesita que el celular siga encendido.
+        const encender = celular[i].presionarBotonEncendido();
+        const reinicio = celular[i].reiniciar();
+        const foto = celular[i].tomarFoto();
+        const video = celular[i].grabarVideo();
+        const apagar = celular[i].presionarBotonEncendido();
         func.innerHTML += `<tr>
                         <td>${i+1}</td>
-                        <td>${celular[i].presionarBotonEncendido()}</td>
-                        <td>${celular[i].reiniciar()}</td>
-                        <td>${celular[i].presionarBotonEncendido()}</td>
-                        <td>${celular[i].tomarFoto()}</td>
-                        <td>${celular[i].grabarVideo()}</td>
+                        <td>${encender}</td>
+                        <td>${reinicio}</td>
+                        <td>${apagar}</td>
+                        <td>${foto}</td>
+                        <td>${video}</td>
                     </tr>`
     }
 
@@ -129,7 +137,7 @@ function mostrar(){ // Define función reutilizable
                             <td>${i+1}</td>
                             <td>${celag[i].color}</td>
                             <td>${celag[i].peso}</td>
-                            <td>${celag[i].tamaño}</td>
+                            <td>${celag[i].tamaño} / ${celag[i].resolucionPantalla}</td>
                             <td>${celag[i].resolucionDeCamara}</td>
                             <td>${celag[i].memoriaRam}</td>
                             <td>${celag[i].reconocimientoFacial()}</td>

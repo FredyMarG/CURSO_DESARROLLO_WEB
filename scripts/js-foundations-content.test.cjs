@@ -341,3 +341,95 @@ test('M11 Ordenar Tareas: catorce días, cuatro cupos, límite diario y solucion
         assert.deepEqual(expected[i],[i+1,...hours]);
     }
 });
+
+
+test('M13–M16: seis guías alineadas con la copia offline y laboratorio razonado', () => {
+    const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for(const name of ['FUNCIONES FLECHA','CADENAS','METODOS DE CADENA','MATH','POO','OBJETOS Y DESESTRUCTURACION']){
+        const raw=read(docs+name+'.md');
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),raw);
+        assert.match(raw,/\*\*Objetivos:\*\*/);
+        assert.match(raw,/\*\*Prerrequisitos:\*\*/);
+        assert.match(raw,/## Laboratorio paso a paso/);
+        assert.match(raw,/soluci[oó]n/i);
+    }
+});
+
+test('M13: preset literal de objetos ejecutable, soluciones de cierre y this verificables', () => {
+    const app=read(modulePath+'03. Funciones Flecha/app.js');
+    const presets=vm.runInNewContext(app.split('// --- CONTROLADOR PRINCIPAL')[0]+'\nCodePresets;');
+    const obj=execute(presets['preset-arrow-2']).output;
+    assert.equal(obj[0][1],null); // JSON normaliza undefined.
+    assert.equal(obj[1][1].id,101);
+    assert.equal(obj[1][1].nombre,'Fredy');
+    const guide=fences(read(docs+'FUNCIONES FLECHA.md'));
+    const cart=guide.find(x=>x.includes('const otro = crearCarrito()'));
+    assert.deepEqual(execute(cart).output,[[true],[true],[false],[20,0]]);
+    const context=guide.find(x=>x.includes('function crearServicio()'));
+    assert.deepEqual(execute(context).output,[[['original','/api']],['TypeError']]);
+    assert.deepEqual(execute(presets['preset-ex-arrow3']).output,execute(context).output);
+    const strict=guide.find(x=>x.includes('function fabrica()'));
+    assert.deepEqual(execute(strict).output,[[true],[true]]);
+    const recursive=guide.find(x=>x.includes('factorial(-1)'));
+    assert.equal(execute(recursive,'factorial(0)').result,1);
+    for(const n of [-1,2.5,19])assert.equal(execute(recursive,'factorial('+n+')').result,null);
+});
+
+test('M14: cadenas, Unicode y limpieza con ejemplos reales del apunte', () => {
+    const guide=fences(read(docs+'CADENAS.md'));
+    const normalize=guide.find(x=>x.includes('function normalizarBusqueda'));
+    assert.equal(execute(normalize,'normalizarBusqueda("  Ana ")').result,'ana');
+    assert.equal(execute(normalize,'normalizarBusqueda(null)').result,'');
+    const solution=fences(read(docs+'METODOS DE CADENA.md')).find(x=>x.includes('const codigo = "JS-2025-PRO"'));
+    const logs=execute(solution).output;
+    assert.deepEqual(logs.slice(0,3),[['PRO'],[true,7],[2,1]]);
+});
+
+test('M15: Math entero inclusivo, cero, extremos y contrato de rango', () => {
+    const guide=fences(read(docs+'MATH.md')).find(x=>x.includes('function aleatorioEntre'));
+    const slide=blocks(read(modulePath+'11. Math/index.html')).find(x=>x.includes('function aleatorioEntre'));
+    const src=read(modulePath+'11. Math/math.js');
+    const shim=src.slice(src.indexOf('function aleatorioEntre'),src.indexOf('document.getElementById("btn-random")'));
+    for(const code of [guide,slide,shim]){
+        assert.equal(execute(code,'aleatorioEntre(0,0)').result,0);
+        for(const args of ['2,1','1.5,2','NaN,0','-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER']) assert.equal(execute(code,'aleatorioEntre('+args+')').result,null);
+        for(let i=0;i<100;i++){
+            const x=execute(shim,'aleatorioEntre(-3,3)').result;
+            assert.ok(Number.isInteger(x)&&x>=-3&&x<=3);
+        }
+    }
+});
+
+test('M16: saldo privado finito, instancias independientes y sin mutar ante errores', () => {
+    const source=read(modulePath+'09. POO/poo.js');
+    const cls=source.slice(source.indexOf('class CuentaBancaria'),source.indexOf('// Prepara cuenta'));
+    const check=execute(cls,`const a=new CuentaBancaria(), b=new CuentaBancaria();
+    a.depositar(50); a.retirar(20);
+    for(const x of [Infinity, NaN, -1, 0, "5", 999]) { try{a.retirar(x)}catch{console.log(a.saldo)} }
+    for(const x of [Infinity, NaN, -1, 0, "5"]) { try{a.depositar(x)}catch{console.log(a.saldo)} }
+    console.log(a.saldo,b.saldo);
+    a.depositar(Number.MAX_VALUE); try{a.depositar(Number.MAX_VALUE)}catch{console.log(Number.isFinite(a.saldo))}
+    `).output;
+    assert.deepEqual(check.slice(0,11),Array(11).fill([130]));
+    assert.deepEqual(check.slice(11),[[130,100],[true]]);
+    const guide=fences(read(docs+'OBJETOS Y DESESTRUCTURACION.md')).find(x=>x.includes('const pedido = { detalle: { cantidad: 2 }, descuento: null }'));
+    assert.deepEqual(execute(guide).output[0],[2,4,null]);
+});
+
+test('M16 actividades: tres soluciones literales coinciden y estados de teléfono y app son reproducibles', () => {
+    for(const name of ['05 Celular Nuevo','06 Apps Celular Nuevo','08 Materias y Profesores']){
+        const base='JAVASCRIPT/Ejercicios/Fundamentos/'+name+'/';
+        const source=read(base+'main.js');
+        assert.equal(blocks(read(base+'index.html'))[0].trim(),source.trim());
+        if(name.startsWith('05')){
+            const cls=source.slice(source.indexOf('class Celular'),source.indexOf('const celular ='));
+            assert.deepEqual(execute(cls,`const c=new Celular("rojo","150g","5'","HD","1GB","720 × 1280"); console.log(c.tomarFoto()); console.log(c.presionarBotonEncendido(),c.reiniciar(),c.tomarFoto(),c.grabarVideo(),c.presionarBotonEncendido(),c.encendido);`).output,[['El celular está apagado'],['Celular Encendido','Reiniciando el Celular','Foto tomada en una resolución de HD','Grabando video en HD','Celular Apagado',false]]);
+        }else if(name.startsWith('06')){
+            const cls=source.slice(source.indexOf('class App'),source.indexOf('/**\n * Crea varias instancias'));
+            assert.deepEqual(execute(cls,`const app=new App("1","5","1MB");console.log(app.abrir(),app.instalar(),app.instalar(),app.abrir(),app.desinstalar(),app.instalada,app.iniciada);`).output,[['Instala la app primero.','App Instalada Correctamente','La app ya está instalada.','App Iniciada','App Desinstalada Correctamente',false,false]]);
+        }else{
+            assert.match(source,/Object\.hasOwn\(materias, materia\)/);
+        }
+    }
+});

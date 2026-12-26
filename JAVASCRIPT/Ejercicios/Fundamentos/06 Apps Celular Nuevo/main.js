@@ -22,6 +22,7 @@ class App { // Define clase
             this.instalada = true;
             return "App Instalada Correctamente"; // Retorna el resultado de la función
         }
+        return "La app ya está instalada.";
     }
     /** Quita la instalación si la app estaba instalada */
     desinstalar(){
@@ -30,13 +31,15 @@ class App { // Define clase
             this.iniciada = false; // Desinstalar también detiene la ejecución.
             return "App Desinstalada Correctamente"; // Retorna el resultado de la función
         }
+        return "La app no está instalada.";
     }
     /** Inicia la app solo si está instalada y no estaba en ejecución */
     abrir(){
         if (this.iniciada === false && this.instalada === true) { // Evalúa condición lógica
             this.iniciada = true;
             return "App Iniciada"; // Retorna el resultado de la función
-        }   
+        }
+        return this.instalada ? "La app ya está abierta." : "Instala la app primero.";   
     }
     /** Cierra la app si estaba abierta e instalada */
     cerrar(){
@@ -44,10 +47,11 @@ class App { // Define clase
             this.iniciada = false;
             return "App Cerrada"; // Retorna el resultado de la función
         }
+        return this.instalada ? "La app ya está cerrada." : "Instala la app primero.";
     }
     /** Devuelve un resumen HTML con descargas, puntuación y peso */
     appInfo(){
-        // Entrega ` al invocador.
+        // Formatea datos de demostración estáticos; no interpolar datos externos sin escapar.
         return `
         Descargas: <b>${this.descargas}</b><br>
         Puntuación: <b>${this.puntuacion}</b><br>

@@ -122,8 +122,8 @@ console.log(crearSlug("  Guía de JavaScript: ¡Nivel Pro!  "));
                     </div>
                     <button id="btn-str-buscar" type="button">Analizar Búsqueda y Corte</button>
                 </div>
-                <pre class="code-preview">str.includes(sub); str.at(-1); str.slice(0, 10);</pre>
-                <div id="out-str-search" class="output" aria-live="polite">Analiza el texto superior con la subcadena indicada.</div>
+                <pre class="code-preview">str.includes(sub); str.at(-1); str.slice(0, 5);</pre>
+                <div id="out-str-search" class="output" aria-live="polite">Analiza el texto superior tras trim(), distinguiendo mayúsculas y minúsculas.</div>
             </section>
 
             <section class="card" aria-labelledby="s3">
@@ -137,7 +137,7 @@ console.log(crearSlug("  Guía de JavaScript: ¡Nivel Pro!  "));
                     <button id="btn-str-pad" type="button">Formatear con .padStart(5, "0")</button>
                 </div>
                 <pre class="code-preview">"42".padStart(5, "0") // "00042"</pre>
-                <div id="out-str-pad" class="output" aria-live="polite">Resultado del relleno y split().</div>
+                <div id="out-str-pad" class="output" aria-live="polite">Resultado del relleno y split(): el texto vacío se interpreta como cero palabras.</div>
             </section>
         </div><section class="console-panel" aria-label="Consola en vivo">
             <div class="console-header">

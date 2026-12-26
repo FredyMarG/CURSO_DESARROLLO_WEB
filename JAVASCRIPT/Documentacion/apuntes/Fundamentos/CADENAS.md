@@ -1,6 +1,10 @@
 # 🔤 Guía Completa de Cadenas de Texto (Strings)
 
-En JavaScript, una cadena de texto (`string`) es una secuencia inmutable de caracteres UTF-16. Comprender su **inmutabilidad** es fundamental: ningún método modifica el string original; todos devuelven un **nuevo string**.
+**Nivel:** JavaScript · Fundamentos, complemento de M14.  
+**Prerrequisitos:** variables, operadores, cadenas y arrays (M01–M09).  
+**Objetivos:** crear y comparar strings, medir unidades UTF-16, seleccionar métodos de transformación y comprobar que el texto original permanece.
+
+En JavaScript, una cadena de texto (`string`) es una secuencia inmutable de unidades de código UTF-16. Comprender su **inmutabilidad** es fundamental: ningún método modifica el string original; los métodos de transformación devuelven strings; otros devuelven índices, booleanos o arrays.
 
 ---
 
@@ -16,10 +20,11 @@ const palabra = "JavaScript";
 console.log(palabra.length);  // 10
 console.log(palabra[0]);      // "J"
 console.log(palabra.at(-1));  // "t" (último carácter)
-console.log(palabra.at(-6));  // "S"
+console.log(palabra.at(-6));  // "S" (posición 4)
 
 // ❌ Error común: los strings son inmutables
-palabra[0] = "j"; // No hace nada (en modo estricto lanza TypeError)
+// palabra[0] = "j"; // No cambia la cadena; en modo estricto lanza TypeError.
+console.log("😀".length); // 2 unidades de código, no 2 emojis
 ```
 
 ---
@@ -77,13 +82,13 @@ const tarjeta = "4242".padStart(16, "*"); // "************4242"
 ## 5. Caso Práctico: Normalización de Entrada de Usuario
 
 ```javascript
-function normalizarEmail(entrada) {
+function normalizarBusqueda(entrada) {
     if (typeof entrada !== "string") return "";
     return entrada.trim().toLowerCase();
 }
 
-console.log(normalizarEmail("  Usuario.Dev@Correo.COM  "));
-// "usuario.dev@correo.com"
+console.log(normalizarBusqueda("  JavaScript  ")); // "javascript"
+// Es una clave de búsqueda, no una validación o normalización universal de correos.
 ```
 
 ---
@@ -119,3 +124,19 @@ console.log(normalizarEmail("  Usuario.Dev@Correo.COM  "));
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🔤 Guía Completa de Cadenas de Texto (Strings) (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+
+## Laboratorio paso a paso
+
+1. Compara " JS " antes y después de trim sin reasignar el valor original. 2. Divide "a,b" con split y revisa los dos elementos. 3. Predice el caso vacío y posición cero.
+
+### Solución razonada y reto
+
+```javascript
+const original = " JS ";
+const limpio = original.trim();
+console.log(original.length, limpio.length); // 4, 2
+console.log("a,b".split(","), "".split(",")); // ["a", "b"], [""]
+console.log("JS".indexOf("J"), "JS".indexOf("j")); // 0, -1
+```
+
+Reto: transforma la búsqueda con toLowerCase sin alterar el texto mostrado. La solución es comparar ambas copias en minúsculas (no transformar el dato original). **Autoevaluación:** ¿indexOf devuelve false si no encuentra? No, devuelve -1. ¿slice acepta negativos? Sí. ¿Cómo detectas si una cadena está vacía tras eliminar espacios? `texto.trim() === ""`.

@@ -31,8 +31,8 @@ function solucion() {
  * @returns {[string[], string]|boolean} Array de datos o false si falla.
  */
 const obtenerInformacion = (materia) => {
-    // Acceso seguro mediante corchetes para claves dinámicas
-    return materias[materia] !== undefined ? [materias[materia], materia] : false;
+    // Comprueba que la clave sea propia: toString y otras propiedades heredadas no son materias.
+    return Object.hasOwn(materias, materia) ? [materias[materia], materia] : false;
 }
 
 /** @type {string[]} Lista de nombres de las materias extraídas del objeto de datos */
@@ -62,7 +62,7 @@ const mostrarInformacion = () => {
                                 </tr>`;
         }
     }
-    // Una sola inserción al DOM es mucho más eficiente que múltiples +=
+    // Una sola inserción evita volver a analizar las filas previas; los datos son literales de este ejercicio.
     info.innerHTML = htmlBuffer;
 }
 mostrarInformacion()
@@ -117,7 +117,7 @@ const clasesAlumno = (alumno) => {
 const obtenerTodosLosAlumnos = () => {
     // Prepara listaAplanada con el valor derivado de Object.values(materias).flatMap(data => data….
     const listaAplanada = Object.values(materias).flatMap(data => data.slice(1));
-    // Set es ideal aquí: O(n) de complejidad y garantiza que no haya nombres repetidos
+    // Set elimina nombres repetidos conservando el orden de inserción; no depende de ordenar el arreglo.
     return [...new Set(listaAplanada)];
 }
 

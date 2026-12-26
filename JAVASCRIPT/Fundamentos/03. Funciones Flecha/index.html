@@ -439,19 +439,19 @@
                         <!-- Item 3: use strict -->
                         <div class="char-detail-view" id="ctx-view-3">
                             <div class="char-view-header">
-                                <span class="badge badge-emerald">5.3 Inmunidad a las Reglas de 'use strict' sobre 'this'</span>
-                                <h3>En el ámbito global, no se convierte en undefined</h3>
+                                <span class="badge badge-emerald">5.3 Contexto léxico y modo estricto</span>
+                                <h3>La flecha conserva el this léxico, que puede ser undefined</h3>
                             </div>
                             <p class="char-text">
                                 En modo estricto, invocar una función tradicional de forma suelta en el ámbito global establece <code>this = undefined</code>.
-                                Una función flecha declarada en el ámbito global hereda el objeto global (como <code>window</code> en el navegador o <code>module.exports</code> en Node),
+                                Una flecha conserva el <code>this</code> exterior: <code>window</code> en un script clásico, <code>module.exports</code> en CommonJS o <code>undefined</code> en ESM;
                                 ignorando la regla del modo estricto para funciones independientes.
                             </p>
                             <div class="char-interactive-card">
                                 <button class="btn-run-action" id="btnTestStrictThis">
                                     ▶ Probar 'this' Global en Strict Mode
                                 </button>
-                                <div class="mutation-result-box" id="strictThisResult">
+                                <div class="mutation-result-box" id="strictThisResult" aria-live="polite">
                                     Haz clic para comprobar la diferencia entre función tradicional y flecha...
                                 </div>
                             </div>
@@ -470,7 +470,7 @@
                     <span class="section-tag slide-kicker">Anatomía del Motor V8</span>
                     <h2>Restricciones Técnicas: Métodos, 'new', 'arguments' y Sintaxis</h2>
                     <p class="section-desc academy-card-description">
-                        Las funciones flecha son estructuras ultraligeras sin overhead de prototipos. Conoce sus 4 límites técnicos:
+                        Las funciones flecha ofrecen sintaxis concisa, no una garantía de rendimiento. Conoce sus cuatro límites técnicos:
                     </p>
                 </div>
 
@@ -497,8 +497,8 @@
                             <h4>Memoria Ultraligera</h4>
                         </div>
                         <p>
-                            No poseen el objeto <code>arguments</code> (usar <code>...args</code>) y su propiedad
-                            <code>.prototype</code> es estrictamente <code>undefined</code>.
+                            No poseen un objeto <code>arguments</code> propio (usar <code>...args</code>) y su propiedad
+                            <code>.prototype</code> no es una propiedad propia por defecto.
                         </p>
                         <div class="code-snippet-tiny">
                             <code>F.prototype === undefined; // ✅ true</code>
@@ -512,11 +512,11 @@
                             <h4>No como Métodos de Objeto</h4>
                         </div>
                         <p>
-                            Capturan el <code>this</code> exterior (global), provocando que <code>this.propiedad</code> devuelva <code>undefined</code>.
+                            Capturan el <code>this</code> exterior, no el objeto literal; el resultado depende del contexto y puede ser un TypeError.
                             Usar métodos ES6 <code>metodo() {}</code>.
                         </p>
                         <div class="code-snippet-tiny">
-                            <code>obj = { v: 1, get: () =&gt; this.v }; // ❌ undefined</code>
+                            <code>obj = { v: 1, get: () =&gt; this.v }; // No lee necesariamente obj.v</code>
                         </div>
                     </div>
 
@@ -833,7 +833,8 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="liveCodeEditor" spellcheck="false"></textarea>
+                    <p class="academy-note">El editor ejecuta JavaScript en un marco aislado del almacenamiento y DOM del curso. Las conexiones de red del ejemplo se restringen; evita bucles infinitos.</p>
+                    <textarea id="liveCodeEditor" aria-label="Código JavaScript del playground" spellcheck="false"></textarea>
                         </div>
                     </div>
 
@@ -851,7 +852,7 @@
                             </button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-live="polite">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la salida...
                             </div>
@@ -922,15 +923,26 @@ console.log("Área radio 5:", calcularAreaCirculo(5));</code></pre>
                         </div>
                         <div class="ex-solution-box" id="sol-arrow-2">
                             <pre><code>const crearCarrito = () =&gt; {
-    const lista = []; // Array privado por closure
+    const lista = []; // Estado separado por cada llamada a la fábrica.
     return {
-        agregarProducto: ({ nombre, precio }) =&gt; lista.push({ nombre, precio }),
-        obtenerTotal: () =&gt; lista.reduce((tot, p) =&gt; tot + p.precio, 0)
+        agregarProducto({ nombre, precio }) {
+            if (typeof nombre !== "string" || nombre.trim() === "" || !Number.isFinite(precio) || precio &lt; 0) return false;
+            lista.push({ nombre, precio }); // Guarda datos del producto, no el objeto de entrada.
+            return true;
+        },
+        obtenerTotal() {
+            return lista.reduce((total, producto) =&gt; total + producto.precio, 0);
+        }
     };
 };
 const carrito = crearCarrito();
+const otro = crearCarrito();
+console.log(carrito.agregarProducto({ nombre: "Libro", precio: 20 })); // true
+console.log(carrito.agregarProducto({ nombre: "Lápiz", precio: 0 })); // true
+console.log(carrito.agregarProducto({ nombre: "Inválido", precio: NaN })); // false
+console.log(carrito.obtenerTotal(), otro.obtenerTotal()); // 20, 0
 carrito.agregarProducto({ nombre: "Laptop", precio: 1200 });
-console.log("Total:", carrito.obtenerTotal());</code></pre>
+console.log("Total:", carrito.obtenerTotal()); // 1220</code></pre>
                         </div>
                     </div>
 
@@ -941,7 +953,7 @@ console.log("Total:", carrito.obtenerTotal());</code></pre>
                             <h3>Forzar .call() e Instanciar con 'new'</h3>
                         </div>
                         <p class="ex-desc">
-                            Intenta forzar el contexto con <code>.call()</code> e instanciar con <code>new</code> bajo bloques <code>try/catch</code>,
+                            Crea una flecha con un receptor conocido, comprueba que <code>.call()</code> transmite parámetros sin cambiar dicho receptor e intenta instanciar con <code>new</code> bajo <code>try/catch</code>,
                             imprimiendo las explicaciones técnicas basadas en la ausencia de <code>[[Construct]]</code>.
                         </p>
                         <div class="ex-footer">
@@ -953,15 +965,18 @@ console.log("Total:", carrito.obtenerTotal());</code></pre>
                             </button>
                         </div>
                         <div class="ex-solution-box" id="sol-arrow-3">
-                            <pre><code>const Api = (url) =&gt; { this.url = url; };
-// 1. call() ignora el primer parámetro de contexto:
-Api.call({ forzado: true });
-
-// 2. new arroja TypeError por carecer de [[Construct]]:
+                            <pre><code>function crearServicio() {
+    "use strict";
+    return url =&gt; [this.nombre, url]; // Retiene el receptor de crearServicio, no el de call posterior.
+}
+const original = { nombre: "original" };
+const Servicio = crearServicio.call(original);
+const otro = { nombre: "inyectado" };
+console.log(Servicio.call(otro, "/api")); // ["original", "/api"]: call sí transmite argumentos.
 try {
-    new Api();
-} catch (e) {
-    console.error("Excepción:", e.name, "-", e.message);
+    new Servicio("/api");
+} catch (error) {
+    console.log(error.name); // TypeError: la flecha no posee [[Construct]].
 }</code></pre>
                         </div>
                     </div>
@@ -1036,7 +1051,7 @@ const fact = n => n <= 1 ? 1 : n * fact(n - 1);</code></pre>
                         <h3 class="academy-example-title">Ámbito Léxico de 'this'</h3>
                         <pre class="academy-example-code"><code>// Hereda 'this' del contexto padre
 // No usar como método ni con 'new'</code></pre>
-                        <p class="academy-example-note">No poseen arguments, prototype ni constructor propio.</p>
+                        <p class="academy-example-note">No poseen arguments propio, ni prototype propio por defecto, ni [[Construct]].</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
