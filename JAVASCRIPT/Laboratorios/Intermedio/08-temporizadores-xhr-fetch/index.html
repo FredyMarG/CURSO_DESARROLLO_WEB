@@ -23,7 +23,8 @@
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Requiere servidor HTTP local (Live Server o http://localhost) para fetch().</p>
                 <pre class="code-block"><code>mkdir lab-05b-xhr-fetch && cd lab-05b-xhr-fetch
-touch index.html app.js</code></pre>
+touch index.html app.js
+printf '%s\n' '{"curso":"JS"}' &gt; datos.json</code></pre>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
@@ -33,46 +34,91 @@ touch index.html app.js</code></pre>
   &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;button id="cargar"&gt;Cargar con Fetch&lt;/button&gt;
+  &lt;button id="cargarXHR" type="button"&gt;Cargar con XHR&lt;/button&gt;
+  &lt;button id="cargar" type="button"&gt;Cargar con Fetch&lt;/button&gt;
+  &lt;button id="cancelar" type="button"&gt;Cancelar&lt;/button&gt;
   &lt;pre id="salida" role="status"&gt;&lt;/pre&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
                 <h3>app.js</h3>
-                <pre class="code-block"><code>// Versión moderna equivalente a XMLHttpRequest usando fetch + AbortController + setTimeout.
-const salida = document.querySelector("#salida");
-async function obtenerJsonConTimeout(url, ms = 3000) {
+                <pre class="code-block"><code>// Ambos clientes comparten el contrato: JSON válido, HTTP 2xx y 204/205 sin cuerpo.
+// XHR usa sus propios eventos y timeout; fetch representa la migración.
+function obtenerJsonXHR(url, ms, signal) {
+    return new Promise((resolve, reject) =&gt; {
+        const xhr = new XMLHttpRequest();
+        const cancelar = () =&gt; xhr.abort(); // Enlace explícito con el control externo.
+        xhr.open("GET", url, true);
+        xhr.timeout = ms;
+        xhr.onload = () =&gt; {
+            if (xhr.status &lt; 200 || xhr.status &gt;= 300) return reject(new Error("HTTP " + xhr.status));
+            if (xhr.status === 204 || xhr.status === 205) return resolve(null);
+            try { resolve(JSON.parse(xhr.responseText)); }
+            catch (error) { reject(error); }
+        };
+        xhr.onerror = () =&gt; reject(new Error("Fallo de red"));
+        xhr.ontimeout = () =&gt; reject(new DOMException("Tiempo agotado", "TimeoutError"));
+        xhr.onabort = () =&gt; reject(new DOMException("Cancelada", "AbortError"));
+        xhr.onloadend = () =&gt; signal.removeEventListener("abort", cancelar);
+        if (signal.aborted) return reject(new DOMException("Cancelada", "AbortError"));
+        signal.addEventListener("abort", cancelar, {once:true});
+        try { xhr.send(); }
+        catch (error) { signal.removeEventListener("abort", cancelar); reject(error); }
+    });
+}
+async function obtenerJsonConTimeout(url, ms, signal) {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() =&gt; controller.abort(), ms);
+    const cancelar = () =&gt; controller.abort(new DOMException("Cancelada", "AbortError"));
+    if (signal.aborted) cancelar();
+    else signal.addEventListener("abort", cancelar, {once:true});
+    // El plazo incluye la lectura del cuerpo, no solamente las cabeceras.
+    const timeoutId = setTimeout(() =&gt; controller.abort(new DOMException("Tiempo agotado","TimeoutError")), ms);
     try {
-        const res = await fetch(url, { signal: controller.signal });
+        const res = await fetch(url, {signal:controller.signal});
         if (!res.ok) throw new Error("HTTP " + res.status);
+        if (res.status === 204 || res.status === 205) return null;
         return await res.json();
     } finally {
-        // Limpia siempre el temporizador para evitar fugas aunque la red responda antes.
         clearTimeout(timeoutId);
+        signal.removeEventListener("abort", cancelar);
     }
 }
-document.querySelector("#cargar").addEventListener("click", async () =&gt; {
+const salida = document.querySelector("#salida");
+let active = null;
+async function cargar(cliente) {
+    // Al repetir, invalida la operación anterior antes de que pinte.
+    if (active) active.abort();
+    const controller = new AbortController();
+    active = controller;
+    salida.setAttribute("aria-busy", "true");
     salida.textContent = "Cargando...";
     try {
-        const datos = await obtenerJsonConTimeout("./datos.json", 3000);
-        salida.textContent = JSON.stringify(datos);
-    } catch (err) {
-        salida.textContent = err.name === "AbortError" ? "Tiempo agotado" : err.message;
+        const datos = await cliente("./datos.json", 3000, controller.signal);
+        if (active === controller) salida.textContent = datos === null ? "null (JSON o respuesta sin cuerpo)" : JSON.stringify(datos);
+    } catch (error) {
+        if (active === controller) salida.textContent = error.name === "TimeoutError" ? "Tiempo agotado" :
+            error.name === "AbortError" ? "Cancelada" : error.message;
+    } finally {
+        if (active === controller) {
+            active = null;
+            salida.setAttribute("aria-busy", "false");
+        }
     }
-});</code></pre>
+}
+document.querySelector("#cargarXHR").addEventListener("click", () =&gt; cargar(obtenerJsonXHR));
+document.querySelector("#cargar").addEventListener("click", () =&gt; cargar(obtenerJsonConTimeout));
+document.querySelector("#cancelar").addEventListener("click", () =&gt; { if (active) active.abort(); });</code></pre>
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, errores frecuentes y reto</h2>
-                <p><strong>Resultado esperado:</strong> Con datos.json válido imprime el JSON; si falta devuelve "HTTP 404"; si tarda más de 3 s devuelve "Tiempo agotado".</p>
+                <p><strong>Resultado esperado:</strong> Con datos.json válido ambos clientes muestran {&quot;curso&quot;:&quot;JS&quot;}; si falta, HTTP 404; si el cuerpo no es JSON, muestran error de sintaxis; cancelar durante una consulta muestra Cancelada. El tiempo agotado exige una respuesta deliberadamente retrasada (puedes usar el control de red de DevTools y verificar la duración); el plazo incluye lectura del cuerpo.</p>
                 <p><strong>Errores frecuentes:</strong> Olvidar clearTimeout en finally o no comprobar res.ok antes de res.json().</p>
                 <h3>Reto autónomo</h3>
-                <p>Cancela manualmente una petición anterior si el usuario vuelve a pulsar el botón antes de terminar.</p>
+                <p>Comprueba que una petición obsoleta no modifica la salida tras una segunda consulta. Como reto, añade un tiempo límite editable validado (entero positivo) y registra los resultados de XHR y Fetch.</p>
                 <div class="academy-hints-list">
                     <details><summary>Nivel 1 · Orientación</summary><p><code>fetch()</code> reemplaza los callbacks de <code>XMLHttpRequest</code> usando Promesas y <code>AbortController</code>.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Combina <code>setTimeout</code>, <code>clearTimeout</code> dentro de <code>finally</code> y <code>res.ok</code>.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Crea <code>AbortController</code>. 2) Programa el timeout. 3) Pasa <code>signal</code> a <code>fetch</code>. 4) Limpia el timeout en <code>finally</code>.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p>Un código 404 resuelve la promesa de <code>fetch</code>; por eso <code>if (!res.ok) throw new Error(...)</code> es obligatorio.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p>Un 404 puede cumplir la promesa de fetch y disparar load de XHR: verifica el estado en ambos. La solución distingue TimeoutError de AbortError y solo la operación vigente cambia aria-busy.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>

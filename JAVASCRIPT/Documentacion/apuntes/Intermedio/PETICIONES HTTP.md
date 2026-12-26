@@ -1,5 +1,11 @@
 # GUÍA — Peticiones HTTP
 
+**Nivel:** Intermedio. **Prerrequisitos:** M25 Location, M35 JSON; Fetch se practica en M37.
+
+## Objetivos verificables
+
+Interpretar solicitud y respuesta, métodos seguros/idempotentes, estados HTTP, cabeceras y respuestas sin cuerpo; diferenciar HTTP, red y permisos del navegador.
+
 > **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
 > **Objetivo:** Comprender completamente cómo funcionan las peticiones HTTP, el modelo Cliente-Servidor, la naturaleza sin estado del protocolo, sus métodos y los códigos de respuesta del mundo real.
 
@@ -29,7 +35,7 @@ Es una computadora remota conectada a internet las 24 horas que recibe la solici
 [ Cliente ]  <--- ( Respuesta / Response ) ---  [ Servidor ]
 ```
 
-El cliente **siempre** inicia la conversación. El servidor no puede hablarle al cliente si este no le ha preguntado algo primero.
+En el intercambio petición/respuesta HTTP ordinario el cliente inicia la solicitud y el servidor responde. Otros mecanismos de comunicación persistente pertenecen a protocolos o APIs posteriores.
 
 ---
 
@@ -116,10 +122,10 @@ El servidor utiliza un número de 3 dígitos para informarle rápidamente al cli
 *   **`204 No Content`:** Operación exitosa sin cuerpo de respuesta (muy común en `DELETE`).
 
 ### 🟡 3xx — Redirecciones y Caché
-*   **`301 Moved Permanently`:** La página o recurso cambió de dirección URL para siempre.
+*   **`301 Moved Permanently`:** El servidor indica una nueva dirección permanente; el cliente puede seguirla o almacenarla según sus reglas.
 *   **`304 Not Modified`:** El recurso no cambió desde la última petición; el navegador usa su caché local.
 
-### 🔴 4xx — Errores del Cliente (Te equivocaste tú)
+### 🔴 4xx — Error relacionado con la solicitud o sus condiciones
 *   **`400 Bad Request`:** Los datos enviados están mal formateados o incompletos.
 *   **`401 Unauthorized`:** No has iniciado sesión o tu token es inválido/expirado.
 *   **`403 Forbidden`:** El servidor sabe quién eres, pero **no tienes permisos** para entrar ahí.
@@ -128,7 +134,7 @@ El servidor utiliza un número de 3 dígitos para informarle rápidamente al cli
 *   **`422 Unprocessable Entity`:** Sintaxis JSON válida, pero errores de validación de negocio.
 *   **`429 Too Many Requests`:** Superaste el límite de peticiones permitidas (Rate Limiting).
 
-### 💥 5xx — Errores del Servidor (Se rompió el sistema)
+### 💥 5xx — El servidor no pudo completar la solicitud
 *   **`500 Internal Server Error`:** El código del servidor falló catastróficamente (un bug, base de datos caída, etc.).
 *   **`502 Bad Gateway` / `503 Service Unavailable` / `504 Gateway Timeout`:** Fallos de proxy, sobrecarga temporal o tiempo de espera agotado entre servidores.
 
@@ -136,12 +142,12 @@ El servidor utiliza un número de 3 dígitos para informarle rápidamente al cli
 
 # CORS (Cross-Origin Resource Sharing) y Preflight `OPTIONS`
 
-Por seguridad (**Same-Origin Policy**), los navegadores bloquean peticiones `fetch()` o `XHR` hacia un origen distinto (diferente protocolo, dominio o puerto, ej. de `http://localhost:5173` a `https://api.miweb.com`), a menos que el servidor responda con cabeceras **CORS** explícitas:
+Por seguridad (**Same-Origin Policy**), el navegador restringe el acceso de scripts a respuestas de otro origen (diferente protocolo, dominio o puerto, ej. de `http://localhost:5173` a `https://api.miweb.com`), a menos que el servidor responda con cabeceras **CORS** explícitas:
 
 *   **`Access-Control-Allow-Origin`:** Indica qué dominios pueden leer la respuesta (`*` o `https://miweb.com`).
 *   **`Access-Control-Allow-Methods`:** Verbos permitidos (`GET, POST, PUT, DELETE`).
 *   **`Access-Control-Allow-Headers`:** Cabeceras personalizadas permitidas (ej. `Authorization, Content-Type`).
-*   **Petición Preflight (`OPTIONS`):** Antes de enviar un `POST` con `application/json` o cabeceras `Authorization` a otro origen, el navegador envía automáticamente una petición previa `OPTIONS` para preguntar al servidor si tiene permiso. **CORS se configura en el servidor, nunca se "desactiva" en JavaScript del cliente.**
+*   **Petición Preflight (`OPTIONS`):** En una solicitud CORS no simple, por ejemplo POST con application/json o Authorization, el navegador normalmente realiza una petición previa OPTIONS (puede reutilizar una autorización de preflight almacenada) para preguntar al servidor si tiene permiso. **CORS se configura en el servidor, nunca se "desactiva" en JavaScript del cliente.**
 
 ---
 
@@ -202,7 +208,7 @@ En JavaScript, `fetch()` solo arroja un error real (entra al `catch`) si hay un 
 Si usas `PUT` enviando solo el campo `{ edad: 30 }` a un usuario que tiene nombre, correo y edad, podrías borrar accidentalmente el nombre y el correo. Usa `PATCH` si solo vas a alterar propiedades específicas.
 
 ### ❌ Enviar datos sensibles en la URL de un GET
-Las URLs quedan grabadas en el historial del navegador, en los logs del servidor y en los proxies de red. Nunca pases contraseñas o tokens directamente dentro de los parámetros de búsqueda de un método `GET`; usa el Body de un `POST` bajo una conexión HTTPS segura.
+Las URLs quedan grabadas en el historial del navegador, en los logs del servidor y en los proxies de red. Nunca pases contraseñas o tokens directamente dentro de los parámetros de búsqueda de un método `GET`; usa mecanismos apropiados de autenticación y HTTPS. El cuerpo de un POST tampoco garantiza secreto si se registra o se transmite sin TLS.
 
 ---
 
@@ -260,3 +266,30 @@ Compara una respuesta 204 y una 404 en un cliente HTTP.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** 204 indica éxito sin contenido. 404 señala un recurso ausente.
+
+
+## Laboratorio reproducible y evidencias
+
+En la presentación, elige GET/200, HEAD/200, DELETE/204, GET condicional/304, POST/201, PATCH/400 y GET/503. Explica por qué HEAD, 204 y 304 no llevan cuerpo y por qué 304 no sirve para una actualización. Luego abre la academia por un servidor HTTP local (cualquiera disponible, sin instalar frameworks), F12 → Red, recarga una página, selecciona un archivo CSS y una guía o JSON de la academia; contrasta método, estado, URL y cabeceras de solicitudes reales. Si no hay una petición Fetch/XHR en esa vista, abre el lector de apuntes por HTTP o el sublaboratorio AJAX local. Registra los valores observados, no supongas que el caché siempre devuelve 304.
+
+**Ayudas progresivas.** 1. Separa request de response. 2. Consulta método, status y Content-Type. 3. Distingue fallo de red del estado HTTP y respuesta vacía de JSON. 4. Para la biblioteca define método, ruta, código y efecto; no deduzcas el estado solo del verbo.
+
+### Soluciones razonadas
+
+```javascript
+function clasificarHttp(metodo, status) {
+    // La semántica no depende del formato JSON.
+    const familia = Math.floor(status / 100);
+    const sinCuerpo = metodo === "HEAD" || familia === 1 || status === 204 || status === 205 || status === 304;
+    return {familia, sinCuerpo, exito: familia === 2};
+}
+for (const [m,s] of [["GET",200],["HEAD",200],["DELETE",204],["GET",304],["POST",201],["GET",404],["GET",503]]) {
+    console.log(m,s,clasificarHttp(m,s));
+}
+```
+
+**Resultado y explicación.** Nivel 1: cliente → GET /feed con Accept; servidor → status, Content-Type y contenido si procede; navegador actualiza la vista. Nivel 2: usa el registro real de Red, compara cabeceras de una solicitud estática y otra dinámica; 304 es validación condicional, no error de red. Nivel 3: GET /libros/999 → 404; POST /libros → 201 y Location cuando se conoce la URI creada; DELETE /libros/1 sin autenticación → 401 (con desafío apropiado); 403 si se reconoce la identidad pero se rechaza el acceso. Los estados son diseño del servidor, deben comprobarse en cada respuesta. GET, HEAD y OPTIONS son seguros en su semántica; PUT y DELETE son idempotentes (mismo efecto pretendido tras repetir, no necesariamente mismo estado), POST/PATCH no tienen garantía general. CORS controla la exposición de respuestas al script y puede impedir una preflight; una solicitud simple puede llegar aunque el script no pueda leer su respuesta. No es autenticación y no se desactiva como solución.
+
+**Evaluación.** Predice familia, cuerpo y sentido de cada caso, justifica qué método puede repetirse, observa las cabeceras reales y explica por qué una respuesta 404 no prueba que falló la conexión.
+
+**Referencias:** [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP), [métodos](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).

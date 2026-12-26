@@ -1,5 +1,11 @@
 # GUÍA — AJAX y XMLHttpRequest
 
+**Nivel:** Intermedio. **Prerrequisitos:** M36 HTTP, M19 Eventos, M32 Callbacks y M35 JSON; comparar con M37 Fetch.
+
+## Objetivos verificables
+
+Distinguir readyState de status, eventos load/error/timeout/abort, ejecutar XHR local, devolver errores a un callback y construir FormData sin cabecera multipart manual.
+
 > **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
 > **Objetivo:** Comprender la evolución de la carga asíncrona de datos mediante AJAX, dominar el uso clásico del objeto `XMLHttpRequest`, interactuar de forma segura con servidores locales y manejar formularios complejos con `FormData`.
 
@@ -17,7 +23,7 @@ Gracias a AJAX, el navegador puede pedirle datos al servidor y actualizar una pa
 
 Para practicar y realizar peticiones AJAX reales con JavaScript, **no puedes simplemente abrir un archivo `.html` haciendo doble clic en tu computadora**.
 
-Si intentas hacer una petición AJAX desde una ruta de archivo local (`file:///C:/...`), el navegador bloqueará tu solicitud por razones de estricta seguridad (**Errores de CORS**). Necesitas un entorno que simule un servidor real de internet (`http://localhost`).
+Una petición AJAX desde file:// puede bloquearse por políticas de origen del navegador. Para resultados reproducibles sirve los archivos mediante HTTP local. Necesitas un entorno que simule un servidor real de internet (`http://localhost`).
 
 ### 🚀 Herramientas rápidas para montar tu servidor:
 
@@ -296,7 +302,7 @@ console.log(xhr.responseText); // ❌ ERROR: Estará vacío porque el mensajero 
 ```
 
 ### ❌ Ignorar el estado del código HTTP en `onload`
-El evento `.onload` se ejecutará de todas formas si la petición fue a un servidor y este respondió, incluso si respondió con un error catastrófico `500 Internal Server Error`. Asegúrate de verificar siempre la propiedad `xhr.status === 200`.
+El evento `.onload` se ejecutará de todas formas si la petición fue a un servidor y este respondió, incluso si respondió con un error catastrófico `500 Internal Server Error`. Verifica los códigos que admite el contrato; para éxito general usa el rango 200–299 y no intentes parsear JSON cuando no hay cuerpo.
 
 ---
 
@@ -309,7 +315,7 @@ Crea una instancia de un objeto `XMLHttpRequest` que realice una petición `GET`
 Construye una función reutilizable llamada `hacerPeticion(url, callback)` que encapsule la lógica base de un objeto `XMLHttpRequest` moderno, aislando los estados y devolviendo la información parseada a la función callback provista una vez termine la descarga de forma correcta.
 
 ## Nivel 3
-Escribe un script de JavaScript que capture el envío de un formulario de registro HTML utilizando `e.preventDefault()`, extraiga todos sus inputs usando un objeto `FormData`, agregue dinámicamente un token de seguridad adicional con `.append()` y despacha toda la carga hacia una API simulada mediante un método `POST` usando `XMLHttpRequest`.
+Escribe un script de JavaScript que capture el envío de un formulario de registro HTML utilizando `e.preventDefault()`, extraiga todos sus inputs usando un objeto `FormData`, agregue un campo de demostración no secreto con `.append()` (un token real de seguridad debe proceder de un mecanismo autorizado, no inventarse en el cliente) y despacha toda la carga hacia una API simulada mediante un método `POST` usando `XMLHttpRequest`.
 
 ---
 
@@ -318,7 +324,7 @@ Escribe un script de JavaScript que capture el envío de un formulario de regist
 *   **AJAX** permite actualizar secciones de una página web pidiendo datos asíncronos en segundo plano sin interrumpir la experiencia del usuario.
 *   **`XMLHttpRequest`** es el objeto nativo histórico que orquesta este flujo de comunicación mediante eventos de estado (`readyState`).
 *   **`ActiveXObject`** fue la implementación propietaria de Microsoft para permitir AJAX dentro de los ecosistemas antiguos de Internet Explorer.
-*   El evento moderno **`.onload`** simplifica la lectura de respuestas al activarse únicamente cuando la operación de red se ha completado.
+*   El evento moderno **`.onload`** simplifica la lectura de respuestas al activarse cuando la descarga se completa, incluso si el estado HTTP indica error. error, timeout y abort son caminos distintos.
 *   **`FormData`** permite agrupar y serializar colecciones complejas de inputs de formularios y archivos binarios nativos de forma automática y transparente antes de ser despachados mediante una petición `POST`.
 
 ---
@@ -336,7 +342,7 @@ Escribe un script de JavaScript que capture el envío de un formulario de regist
 | `xhr.timeout` / `ontimeout` | Tiempo máximo en ms y su manejador. | `xhr.timeout = 5000;` |
 | `xhr.upload.onprogress` | Mide el progreso de subida de archivos. | `xhr.upload.onprogress = (e) => { ... };` |
 | `xhr.abort()` | Cancela una petición en curso. | `xhr.abort();` |
-| `xhr.status` / `responseText` | Código HTTP y texto devuelto por el servidor. | `if (xhr.status === 200) JSON.parse(xhr.responseText);` |
+| `xhr.status` / `responseText` | Código HTTP y texto de respuesta; 0 antes de cabeceras o sin respuesta. | `if (xhr.status >= 200 && xhr.status < 300) console.log(xhr.responseText);` |
 | `new FormData(form)` | Serializa campos y archivos de un `<form>`. | `const fd = new FormData(formEl);` |
 
 ## Referencias oficiales
@@ -353,3 +359,54 @@ Simula un 500 que llega al evento load de XMLHttpRequest.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** load permite leer la respuesta. Inspecciona status para clasificar el fallo.
+
+
+## Laboratorio reproducible y evidencias
+
+En el simulador manual prueba estados 0–4 con 200, 204, 500 y 0. Abre Ajax Editor desde HTTP local o Pages; pulsa Leer archivo local con XHR, observa status y texto real, y consulta transiciones de la consola. En la pestaña FormData crea un registro ficticio, prueba correo inválido y escribe una cadena con signos de etiquetas en nombre; el texto nunca se interpreta como HTML. La tabla solo es memoria local; no se envían datos a terceros. Al terminar M40, Lab 08 compara ambas implementaciones con plazo/cancelación.
+
+**Ayudas progresivas.** 1. open configura, send transmite. 2. load no significa éxito HTTP. 3. Devuelve resultado o error una sola vez por callback. 4. Usa FormData real y deja al navegador generar la frontera multipart; no uses Token ficticio como autenticación.
+
+### Soluciones razonadas
+
+```javascript
+function hacerPeticion(url, callback, comoJson = true) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET",url,true);
+    xhr.timeout = 3000;
+    xhr.onload = () => {
+        if (xhr.status < 200 || xhr.status >= 300) return callback(new Error("HTTP " + xhr.status));
+        if (xhr.status === 204 || xhr.status === 205) return callback(null,null);
+        let resultado;
+        try { resultado = comoJson ? JSON.parse(xhr.responseText) : xhr.responseText; }
+        catch (error) { return callback(error); }
+        callback(null,resultado);
+    };
+    xhr.onerror = () => callback(new Error("Fallo de red"));
+    xhr.ontimeout = () => callback(new Error("Tiempo agotado"));
+    xhr.onabort = () => callback(new Error("Cancelada"));
+    xhr.send();
+    return xhr; // Permite al llamador cancelar si sigue activa.
+}
+function enviarFormulario(evento, url, callback) {
+    evento.preventDefault();
+    const datos = new FormData(evento.currentTarget);
+    datos.append("origen","practica");
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST",url,true);
+    xhr.timeout = 3000;
+    xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ?
+        callback(null,xhr.responseText) : callback(new Error("HTTP " + xhr.status));
+    xhr.onerror = () => callback(new Error("Fallo de red"));
+    xhr.ontimeout = () => callback(new Error("Tiempo agotado"));
+    xhr.onabort = () => callback(new Error("Cancelada"));
+    xhr.send(datos); // No fijar Content-Type: el navegador añade boundary.
+    return xhr;
+}
+```
+
+**Resultado y explicación.** Nivel 1: crea datos.txt con Hola JS en el directorio servido, llama hacerPeticion('./datos.txt',(error, texto)=>console.log(error ? error.message : texto),false); resultado Hola JS. Nivel 2: crea datos.json con {"curso":"JS"}; llama la misma función con comoJson por defecto; luego renombra archivo (HTTP 404) o introduce sintaxis inválida (SyntaxError), y compara con cancelación. Nivel 3: formulario con name en sus inputs, llama enviarFormulario desde el evento submit y muestra el resultado vía textContent. Un servidor de archivos estáticos puede no aceptar POST (405); es un resultado HTTP válido. Para 201 usa un endpoint de práctica autorizado que reciba multipart; no se exige backend previo. Contrasta la formación de campos y respuesta ficticia en Ajax Editor. ActiveXObject se conserva como historia, no requisito en un navegador actual.
+
+**Evaluación.** Demuestra XHR real local, justifica 0 y 4 con un 500 y un fallo de red, distingue JSON inválido, muestra el contrato del callback y evita HTML no confiable.
+
+**Referencias:** [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), [readyState](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState), [status](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/status), [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData).

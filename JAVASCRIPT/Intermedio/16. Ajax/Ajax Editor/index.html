@@ -176,14 +176,16 @@ xhr.send(JSON.stringify({ nombre: 'Ana', rol: 'dev' }));</pre>
         </nav> <!-- Cierre de la barra de navegación de pestañas -->
 
         <section class="info-card"> <!-- Sección de tarjeta principal que envuelve el simulador y las explicaciones -->
-            <div class="status-badge">Laboratorio AJAX Activo</div> <!-- Insignia superior que indica el estado operativo del simulador -->
+            <div class="status-badge">Laboratorio AJAX Activo</div>
+                <p>La simulación no requiere XAMPP. Para observar XHR real del mismo origen, usa HTTP local o Pages; no se envían datos a terceros.</p>
+                <button type="button" id="runLocalXhr" class="nav-btn">Leer archivo local con XHR</button><p id="localXhrStatus" role="status">Esperando acción.</p> <!-- Insignia superior que indica el estado operativo del simulador -->
 
             <!-- Etiqueta Informativa de Servidor Local XAMPP -->
             <label class="xampp-info-label"> <!-- Etiqueta interactiva informativa para recordar la ruta de trabajo en el servidor local -->
                 <span class="xampp-icon">📁</span> <!-- Icono de carpeta de archivos para representar el directorio del servidor local -->
                 <div class="xampp-content"> <!-- Contenedor de los textos informativos de la etiqueta -->
-                    <span class="xampp-title">Servidor Local XAMPP Requerido</span> <!-- Título distintivo de la etiqueta informativa -->
-                    <span class="xampp-text">Revisar en <strong>XAMPP</strong> <code>htdocs</code> la carpeta <code>codigo</code> para los archivos del backend</span> <!-- Texto explicativo con la ruta de la carpeta de código en htdocs -->
+                    <span class="xampp-title">XAMPP como alternativa de servidor local</span> <!-- Título distintivo de la etiqueta informativa -->
+                    <span class="xampp-text">Puedes usar Live Server u otro servidor HTTP local; XAMPP es una alternativa, no un requisito del simulador.</span> <!-- Texto explicativo con la ruta de la carpeta de código en htdocs -->
                 </div> <!-- Cierre del contenedor de textos -->
             </label> <!-- Cierre de la etiqueta informativa de XAMPP -->
 
@@ -204,7 +206,7 @@ xhr.send(JSON.stringify({ nombre: 'Ana', rol: 'dev' }));</pre>
 
                 <div class="spam-alert"> <!-- Cuadro de advertencia técnica sobre entornos locales y errores de CORS -->
                     <span>⚠️</span> <!-- Icono de advertencia de seguridad -->
-                    <p><strong>Requisito de Servidor Local:</strong> Las peticiones AJAX fallarán por políticas de seguridad (CORS) si abres este archivo con doble clic directo (<code>file:///C:/...</code>). Debes utilizar un servidor local como <strong>Live Server</strong> en VS Code o <code>http-server</code> en Node.js.</p> <!-- Explicación sobre la necesidad de usar un servidor local -->
+                    <p><strong>Requisito de Servidor Local:</strong> Las peticiones AJAX desde file:// pueden fallar por políticas de origen si abres este archivo con doble clic directo (<code>file:///C:/...</code>). Debes utilizar un servidor local como <strong>Live Server</strong> en VS Code o <code>http-server</code> en Node.js.</p> <!-- Explicación sobre la necesidad de usar un servidor local -->
                 </div> <!-- Cierre del cuadro de alerta informativa -->
 
                 <div class="demo-panel"> <!-- Panel interactivo con controles de configuración para probar peticiones AJAX -->
@@ -356,12 +358,12 @@ if (window.XMLHttpRequest) {
                         <div class="form-row"> <!-- Fila de campos de formulario -->
                             <div class="control-group"> <!-- Grupo de control para el nombre del usuario -->
                                 <label for="inputNombre">Nombre Completo</label> <!-- Etiqueta descriptiva del nombre -->
-                                <input type="text" id="inputNombre" class="form-input" placeholder="Ej: Diana Prince" value="Diana Prince"> <!-- Campo de entrada de texto -->
+                                <input type="text" id="inputNombre" required maxlength="60" class="form-input" placeholder="Ej: Diana Prince" value="Diana Prince"> <!-- Campo de entrada de texto -->
                             </div> <!-- Cierre del grupo de nombre -->
 
                             <div class="control-group"> <!-- Grupo de control para el correo del usuario -->
                                 <label for="inputCorreo">Correo Electrónico</label> <!-- Etiqueta descriptiva del correo -->
-                                <input type="email" id="inputCorreo" class="form-input" placeholder="diana@correo.com" value="diana@correo.com"> <!-- Campo de entrada de email -->
+                                <input type="email" id="inputCorreo" required maxlength="100" class="form-input" placeholder="diana@correo.com" value="diana@correo.com"> <!-- Campo de entrada de email -->
                             </div> <!-- Cierre del grupo de correo -->
                         </div> <!-- Cierre de la fila de campos -->
 
@@ -376,7 +378,7 @@ if (window.XMLHttpRequest) {
                             </div> <!-- Cierre del grupo de perfil -->
                         </div> <!-- Cierre de la segunda fila -->
 
-                        <button class="btn http-util-ajax-editor-7" id="sendFormDataBtn">Enviar con FormData y POST 📤</button> <!-- Botón para emitir el formulario dinámico -->
+                        <button class="btn http-util-ajax-editor-7" id="sendFormDataBtn" type="button">Enviar con FormData y POST 📤</button> <!-- Botón para emitir el formulario dinámico -->
                     </form> <!-- Cierre del formulario -->
 
                     <!-- Base de Datos en Memoria que se Actualiza en Tiempo Real -->

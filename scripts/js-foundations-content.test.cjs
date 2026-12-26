@@ -857,3 +857,83 @@ test('M35–M37: solución literal del laboratorio distingue HTTP, JSON, contrat
         response=r;await button.run();assert.ok(out.textContent.includes(expected));assert.equal(button.disabled,false);assert.equal(out.attrs['aria-busy'],'false');
     }
 });
+
+
+test('M36–M38: guías con objetivos, laboratorio, soluciones y lector offline sincronizado',()=>{
+    const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for(const name of ['PETICIONES HTTP','FETCH','AJAX']){
+        const source=asyncGuide(name);assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),source);
+        for(const token of ['Prerrequisitos','Objetivos verificables','Laboratorio reproducible','Ayudas progresivas','Soluciones razonadas','Evaluación','Referencias:']) assert.ok(source.includes(token),name+' '+token);
+        assert.ok(render(source).html.length>1000);
+    }
+});
+test('M36: método, estado, cabeceras y cuerpos sin respuesta ficticia contradictoria',()=>{
+    const h=lessonHarness(),m=h.get('htMeth'),s=h.get('htCode'),stage=h.get('simStage'),code=h.get('simCode');
+    m.value='GET';s.value='200';vm.runInNewContext(lessonInline('15. Peticiones HTTP'),h.context);
+    assert.match(code.textContent,/Host: example.test/);assert.match(code.textContent,/"status":200/);
+    m.value='HEAD';m.events.input();assert.match(stage.textContent,/Sin cuerpo/);assert.doesNotMatch(code.textContent,/"status":200/);
+    m.value='DELETE';s.value='204';s.events.input();assert.match(stage.textContent,/Sin cuerpo/);assert.doesNotMatch(code.textContent,/Content-Type/);
+    m.value='POST';s.value='201';s.events.input();assert.match(code.textContent,/Content-Type: application\/json/);assert.match(code.textContent,/Location: \/api\/recurso\/1/);
+    s.value='304';s.events.input();assert.match(code.textContent,/no corresponde/);
+    m.value='GET';m.events.input();assert.match(code.textContent,/If-None-Match/);assert.match(stage.textContent,/3xx/);assert.doesNotMatch(code.textContent,/"status":304/);
+    s.value='503';s.events.input();assert.match(stage.textContent,/5xx/);
+    const source=fences(asyncGuide('PETICIONES HTTP')).find(x=>x.includes('function clasificarHttp'));
+    const output=execute(source).output;assert.deepEqual(output.slice(0,4).map(x=>x[2].sinCuerpo),[false,true,true,true]);
+});
+test('M37: Response real local, 404 JSON/HTML, 204, sintaxis y red simulada',async ()=>{
+    const h=lessonHarness({Response,SyntaxError,TypeError}),url=h.get('ftUrl'),check=h.get('ftCheck'),stage=h.get('simStage');
+    url.value='/api/usuarios';check.value='yes';vm.runInNewContext(lessonInline('17. Fetch'),h.context);await settle();
+    assert.match(stage.textContent,/200.*JSON válido/);
+    for(const [path,guard,pattern] of [['/api/404','yes',/Error HTTP.*404/],['/api/404','no',/no lo convierte en éxito/],['/api/404-html','no',/404.*SyntaxError/],['/api/204','yes',/204.*sin cuerpo/],['/api/205','yes',/205.*sin cuerpo/],['/api/invalido','yes',/200.*SyntaxError/],['/sin-red','yes',/no hay respuesta HTTP/]]){
+        url.value=path;check.value=guard;url.events.input();await settle();assert.match(stage.textContent,pattern);
+    }
+    url.value='/api/404';url.events.input();url.value='/api/usuarios';url.events.input();await settle();
+    assert.match(stage.textContent,/200.*JSON válido/);
+    const source=fences(asyncGuide('FETCH')).find(x=>x.includes('async function leerTexto(url'));
+    const output=[];await vm.runInNewContext(source+'\nprobarFetch();',{Response,fetch,console:{log:(...v)=>output.push(v)}});
+    assert.ok(output.some(x=>x[0]==='HTTP 403'));assert.ok(output.some(x=>x[0]==='Tarea 1'));
+});
+test('M38: readyState no implica HTTP exitoso, status 0, 204 y 500',()=>{
+    const h=lessonHarness(),state=h.get('axState'),status=h.get('axStatus'),stage=h.get('simStage');
+    state.value='0';status.value='500';vm.runInNewContext(lessonInline('16. Ajax'),h.context);
+    assert.match(stage.textContent,/status: 0.*no hay cabeceras/);
+    state.value='2';state.events.input();assert.match(stage.textContent,/status: 500/);
+    state.value='4';state.events.input();assert.match(stage.textContent,/500.*load puede ocurrir/);
+    status.value='0';status.events.input();assert.match(stage.textContent,/posible error de red/);
+    status.value='204';status.events.input();assert.match(stage.textContent,/éxito sin cuerpo/);
+});
+test('M38: solución XHR publicada usa callback, no confunde HTTP ni error de sintaxis',()=>{
+    const source=fences(asyncGuide('AJAX')).find(x=>x.includes('function hacerPeticion(url'));
+    let xhr;class XHR {constructor(){xhr=this;}open(...v){this.args=v;}send(){this.sent=true;}}
+    const out=[],ctx={XMLHttpRequest:XHR,console};vm.runInNewContext(source+'\nwindow.hacerPeticion=hacerPeticion;',{...ctx,window:ctx});
+    for(const [status,body,expected] of [[200,'{"curso":"JS"}','JS'],[204,'','null'],[500,'{}','HTTP 500'],[200,'{','SyntaxError']]){
+        ctx.hacerPeticion('/local',(e,v)=>out.push(e?e.name==='SyntaxError'?e.name:e.message:v===null?'null':v.curso));
+        assert.equal(xhr.sent,true);xhr.status=status;xhr.responseText=body;xhr.onload();assert.equal(out.at(-1),expected);
+    }
+    ctx.hacerPeticion('/local',(e)=>out.push(e.message));xhr.onerror();assert.equal(out.at(-1),'Fallo de red');
+    const editor=read('JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/main.js');
+    assert.doesNotMatch(editor,/linea\.innerHTML|nuevaFila\.innerHTML/);assert.match(editor,/const formData = new FormData\(\)/);
+});
+test('M36–M38: Lab 08 solución literal consulta HTTP real local, 204, 404, sintaxis y plazo',async ()=>{
+    const http=require('node:http'),server=http.createServer((req,res)=>{
+        if(req.url==='/vacio'){res.writeHead(204);return res.end();}
+        if(req.url==='/falta'){res.writeHead(404);return res.end();}
+        if(req.url==='/invalido'){res.writeHead(200);return res.end('{');}
+        if(req.url==='/lento'){res.writeHead(200);res.flushHeaders();const id=setTimeout(()=>res.end('{}'),500);res.on('close',()=>clearTimeout(id));return;}
+        res.writeHead(200,{'Content-Type':'application/json'});res.end('{"curso":"JS"}');
+    });
+    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+    try{
+        const base='http://127.0.0.1:'+server.address().port,code=blocks(read('JAVASCRIPT/Laboratorios/Intermedio/08-temporizadores-xhr-fetch/index.html'))[2];
+        const nodes={},document={querySelector(id){return nodes[id]??={setAttribute(){},addEventListener(){}};}};
+        const context={document,fetch,AbortController,DOMException,setTimeout,clearTimeout};
+        vm.runInNewContext(code+'\nthis.consultar=obtenerJsonConTimeout;',context);
+        const get=(p,ms=3000,sig=new AbortController().signal)=>context.consultar(base+p,ms,sig);
+        assert.equal((await get('/ok')).curso,'JS');assert.equal(await get('/vacio'),null);
+        await assert.rejects(get('/falta'),/HTTP 404/);await assert.rejects(get('/invalido'),{name:'SyntaxError'});
+        await assert.rejects(get('/lento',30),{name:'TimeoutError'});
+        const controller=new AbortController();const pending=get('/lento',3000,controller.signal);controller.abort();
+        await assert.rejects(pending,{name:'AbortError'});
+    } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+});

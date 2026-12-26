@@ -1,5 +1,11 @@
 # GUÍA — API Fetch y Axios
 
+**Nivel:** Intermedio. **Prerrequisitos:** M33 Promesas, M34 Async/Await, M35 JSON, M36 HTTP. Axios es ampliación M39.
+
+## Objetivos verificables
+
+Distinguir respuesta HTTP y rechazo de transporte, elegir lector del cuerpo, manejar respuesta vacía y sintaxis inválida, controlar cancelación y URL de objeto, practicar sin servicio externo.
+
 > **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
 > **Objetivo:** Comprender la evolución moderna del consumo de APIS en JavaScript, dominando el uso de la API Fetch nativa y sus lectores de cuerpo, así como la integración, ventajas y comparativas con la popular biblioteca Axios.
 
@@ -104,7 +110,7 @@ fetch("/archivo.bin")
 # Manejo de errores HTTP (`if (!res.ok)`), `Headers`, `Request` y `Response`
 
 ### 1. Validación obligatoria de `res.ok`
-A diferencia de Axios, `fetch()` **solo rechaza la promesa cuando hay un fallo de red** (sin internet, DNS caído o bloqueo CORS). Si el servidor responde `404 Not Found` o `500 Internal Server Error`, la promesa se **resuelve** normalmente. Por eso es imprescindible validar `res.ok` (que es `true` solo para códigos `200–299`):
+Fetch puede rechazar por fallo de red, restricciones (incluido CORS), parámetros de solicitud inválidos o cancelación; la lectura del cuerpo también puede fallar. Si el servidor responde `404 Not Found` o `500 Internal Server Error`, la promesa se **resuelve** normalmente. Por eso es imprescindible validar `res.ok` (que es `true` solo para códigos `200–299`):
 
 ```javascript
 async function obtenerPerfil(id) {
@@ -346,7 +352,7 @@ Además, si la comida llega fría o quemada (Error 500), el mesero grita y se la
 
 # Buenas prácticas
 
-✅ **Evalúa siempre la propiedad `response.ok` en Fetch:** Dado que Fetch no rebota las respuestas `404` ni `500` al bloque `catch`, es una obligación absoluta de arquitectura verificar `if (!response.ok)` para lanzar un error personalizado controlado.
+✅ **Evalúa siempre la propiedad `response.ok` en Fetch:** Dado que Fetch no rebota las respuestas `404` ni `500` al bloque `catch`, cuando el objetivo es éxito HTTP, verifica `response.ok` o estados esperados explícitamente para lanzar un error personalizado controlado.
 
 ✅ **Aísla Axios en una instancia configurada:** En lugar de llamar a `axios.get` por toda tu aplicación, crea una instancia base reutilizable usando `axios.create({ baseURL: 'https://api.com' })`. Esto centralizará los nombres de dominio y cabeceras.
 
@@ -372,13 +378,13 @@ Los flujos de datos del cuerpo en Fetch se consumen como canales secuenciales de
 # Ejercicios prácticos
 
 ## Nivel 1
-Escribe un script utilizando la API Fetch nativa que consuma una lista de tareas simulada, valide mediante `response.ok` que no existan fallos en la comunicación y procese el resultado usando el lector `.text()` para imprimirlo tal cual en pantalla.
+Escribe un script utilizando la API Fetch nativa que consuma una lista de tareas simulada, valide mediante `response.ok` el éxito HTTP y maneje por separado rechazos de transporte y procese el resultado usando el lector `.text()` para imprimirlo tal cual en pantalla.
 
 ## Nivel 2
-Crea un visualizador de imágenes dinámico. Debes realizar un `fetch()` hacia la URL de una imagen en internet, capturar su flujo binario puro usando el método de lectura de cuerpo `.blob()`, transformarlo en una URL válida del sistema de archivos e inyectarlo en el atributo `.src` de un elemento de imagen del DOM.
+Crea un visualizador de imágenes dinámico. Debes realizar un `fetch()` hacia una imagen local servida por HTTP (también puede ser una imagen autorizada de internet con CORS apropiado), capturar su flujo binario puro usando el método de lectura de cuerpo `.blob()`, crear una URL de objeto temporal y revocarla cuando deje de utilizarse e inyectarlo en el atributo `.src` de un elemento de imagen del DOM.
 
 ## Nivel 3
-Toma el ejercicio anterior de registro de usuarios mediante `POST` y realízalo utilizando la sintaxis condensada y moderna de la biblioteca **Axios**. Asegúrate de simular una respuesta de error del servidor de tipo `403 Forbidden` para demostrar cómo es interceptado directamente por el bloque del `catch`.
+Realiza primero el registro de usuarios mediante POST nativo y contrasta un 403; como ampliación tras M39 repítelo usando Axios. Asegúrate de simular una respuesta de error del servidor de tipo `403 Forbidden` para demostrar cómo es interceptado directamente por el bloque del `catch`.
 
 ---
 
@@ -399,7 +405,7 @@ Toma el ejercicio anterior de registro de usuarios mediante `POST` y realízalo 
 | `res.ok` / `res.status` | Verifica éxito HTTP (`200–299`) y código numérico. | `if (!res.ok) throw new Error(res.status)` |
 | `res.json()` / `res.text()` | Lee el stream del cuerpo como JSON o texto plano. | `const data = await res.json()` |
 | `res.blob()` / `res.arrayBuffer()` | Lee datos binarios (imágenes, PDFs, audio). | `const img = await res.blob()` |
-| `res.clone()` | Clona una `Response` para leer el cuerpo dos veces. | `const copy = res.clone()` |
+| `res.clone()` | Clona una `Response` antes de consumir o bloquear su cuerpo; las dos ramas consumen datos. | `const copy = res.clone()` |
 | `new Headers(obj)` | Manipula cabeceras HTTP de forma segura. | `headers.set("Authorization", "Bearer ...")` |
 | `new Request(url, init)` | Encapsula una petición reutilizable. | `const req = new Request(url, { method: "POST" })` |
 | `new FormData(form)` | Envía formularios y archivos `multipart/form-data`. | `fetch(url, { method: "POST", body: formData })` |
@@ -420,3 +426,59 @@ Simula un 404 con cuerpo JSON válido en fetch.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** La promesa puede resolverse con ok falso. Verifica el estado antes de mostrar datos.
+
+
+## Laboratorio reproducible y evidencias
+
+En la presentación selecciona 200 válido, 404 con JSON, 404 con HTML, 204, 200 inválido y fallo de red simulado. Alterna validación: observarás Response real, aun cuando el transporte se prepara localmente. Luego abre por HTTP el Lab 06, crea cursos.json según sus pasos, comprueba 404 retirando temporalmente ese archivo en tu carpeta de práctica, JSON inválido y [] sin conexión externa. Para imagen usa una propia del directorio servido. Axios se explica después; no se requiere instalarlo aquí.
+
+**Ayudas progresivas.** 1. Separa await fetch de await res.json/text. 2. Comprueba status y body vacío. 3. Mantén URL de objeto hasta que se sustituya o se cierre la vista; revócala. 4. Usa try/catch y distingue un 403 de un fallo de transporte.
+
+### Soluciones razonadas
+
+```javascript
+async function leerTexto(url, cliente = fetch) {
+    // Dependencia inyectable para contrastar resultados sin conexión.
+    const res = await cliente(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.text();
+}
+async function leerJson(url, cliente = fetch) {
+    const res = await cliente(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (res.status === 204 || res.status === 205) return null;
+    return await res.json();
+}
+async function mostrarImagen(url, imagen, anterior) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    if (!blob.type.startsWith("image/")) throw new Error("No es una imagen");
+    const nueva = URL.createObjectURL(blob);
+    imagen.src = nueva;
+    if (anterior) URL.revokeObjectURL(anterior);
+    return nueva; // Conserva la URL mientras se use; revócala al cerrar la vista.
+}
+async function crearUsuario(url, usuario, cliente = fetch) {
+    const res = await cliente(url, {
+        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(usuario)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (res.status === 204 || res.status === 205) return null;
+    return await res.json();
+}
+// Resultados deterministas sin servicio real.
+async function probarFetch() {
+    console.log(await leerTexto("/local", async () => new Response("Tarea 1")));
+    console.log(await leerJson("/vacio", async () => new Response(null,{status:204})));
+    try { await crearUsuario("/usuarios",{nombre:"Ana"},async () => new Response("prohibido",{status:403})); }
+    catch (error) { console.log(error.message); }
+}
+probarFetch();
+```
+
+**Resultado y explicación.** Tarea 1, null, HTTP 403. Nivel 2: con una imagen real local, inicializa anterior = undefined, llama mostrarImagen y guarda el retorno para la siguiente selección; al desmontar, revoca la URL. Si falla, conserva la imagen anterior y muestra el error como texto. Un objeto URL no es una ruta del disco. El 404 con JSON puede parsearse sin que la operación sea exitosa; 404 HTML puede provocar SyntaxError si se intenta leer JSON. Para cancelar usa AbortController y conserva identidad de petición; AbortSignal.timeout es opcional si está disponible. La cancelación del cliente no asegura que el servidor deshaga una operación ya iniciada.
+
+**Evaluación.** Explica por qué no se debe consumir JSON del 204, contrasta 404 JSON/HTML y red, reproduce lectura HTTP local, justifica selección de lector y libera la URL de objeto.
+
+**Referencias:** [Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response), [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController), [URL.revokeObjectURL](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static).

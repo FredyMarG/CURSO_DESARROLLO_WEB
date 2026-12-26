@@ -17,7 +17,7 @@
         <section class="slide" data-slide="2" data-title="Fundamentos: Fetch API">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Fetch API?</h2></div>
             <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Consume APIs REST modernas de forma nativa usando Promesas y <code>async/await</code> sin librerías externas.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>fetch()</code> es la evolución moderna de AJAX: devuelve una Promesa que primero resuelve la respuesta HTTP y luego el cuerpo JSON.</div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>fetch()</code> es la evolución moderna de AJAX: devuelve una Promesa que devuelve una promesa de Response; después puedes leer el cuerpo con un método apropiado, si hay contenido.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Patrón seguro con fetch()">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Patrón seguro con fetch()</h2></div>
@@ -37,14 +37,14 @@ const data = await res.json();</code></pre></div>
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · FETCH.md</span>
                 <h2 class="slide-title">Nivel 2</h2>
             </div>
-            <div class="glass-card"><p>Crea un visualizador de imágenes dinámico. Debes realizar un <code>fetch()</code> hacia la URL de una imagen en internet, capturar su flujo binario puro usando el método de lectura de cuerpo <code>.blob()</code>, transformarlo en una URL válida del sistema de archivos e inyectarlo en el atributo <code>.src</code> de un elemento de imagen del DOM.</p></div>
+            <div class="glass-card"><p>Crea un visualizador de imágenes dinámico. Debes realizar un <code>fetch()</code> hacia la URL de una imagen en internet, capturar su flujo binario puro usando el método de lectura de cuerpo <code>.blob()</code>, crear una URL de objeto temporal e inyectarlo en el atributo <code>.src</code> de un elemento de imagen del DOM.</p></div>
         </section>
         <section class="slide" data-slide="6" data-doc-slide="true" data-title="Nivel 3">
             <div class="slide-header">
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · FETCH.md</span>
                 <h2 class="slide-title">Nivel 3</h2>
             </div>
-            <div class="glass-card"><p>Toma el ejercicio anterior de registro de usuarios mediante <code>POST</code> y realízalo utilizando la sintaxis condensada y moderna de la biblioteca <strong>Axios</strong>. Asegúrate de simular una respuesta de error del servidor de tipo <code>403 Forbidden</code> para demostrar cómo es interceptado directamente por el bloque del <code>catch</code>.</p>
+            <div class="glass-card"><p>Como ampliación después del M39, toma el ejercicio de registro de usuarios mediante <code>POST</code> y realízalo utilizando la sintaxis condensada y moderna de la biblioteca <strong>Axios</strong>. Asegúrate de simular una respuesta de error del servidor de tipo <code>403 Forbidden</code> para demostrar cómo es interceptado directamente por el bloque del <code>catch</code>.</p>
 <h3 class="academy-text-accent">Resumen</h3>
 <ul class="styled-list">
 <li>*   <strong>API Fetch</strong> es el estándar moderno basado en <strong>Promesas</strong> para realizar peticiones asíncronas de manera nativa en el navegador, reemplazando el esquema antiguo de XHR.</li>
@@ -78,14 +78,14 @@ const data = await res.json();</code></pre></div>
             </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de Fetch API">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · FETCH Y RESPONSE.OK</span><h2 class="slide-title">🎛️ Simulador de <code>fetch()</code> y Validación <code>res.ok</code></h2><p class="slide-lead">Prueba qué ocurre con un 404 cuando validas <code>if (!res.ok)</code> frente a cuando no lo validas.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · FETCH Y RESPONSE.OK</span><h2 class="slide-title">🎛️ Simulador de <code>fetch()</code> y Validación <code>res.ok</code></h2><p class="slide-lead">Respuesta nativa preparada localmente: compara 404 JSON/HTML, 204 sin cuerpo, JSON inválido y rechazo de transporte simulado.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Endpoint</label><select id="ftUrl"><option value="/api/usuarios">/api/usuarios (200 OK)</option><option value="/api/404">/api/404 (404 Not Found)</option></select></div>
-      <div class="sim-control"><label>Validar if (!res.ok)</label><select id="ftCheck"><option value="yes">Sí (buena práctica)</option><option value="no">No (trampa clásica)</option></select></div>
+      <div class="sim-control"><label for="ftUrl">Escenario local (sin red)</label><select id="ftUrl"><option value="/api/usuarios">/api/usuarios (200 OK)</option><option value="/api/404">/api/404 (404 Not Found, JSON válido)</option><option value="/api/404-html">404, cuerpo HTML</option><option value="/api/204">204 sin cuerpo</option><option value="/api/205">205 sin cuerpo</option><option value="/api/invalido">200, JSON inválido</option><option value="/sin-red">Fallo de red simulado</option></select></div>
+      <div class="sim-control"><label for="ftCheck">Validar estado y cuerpo vacío</label><select id="ftCheck"><option value="yes">Sí (buena práctica)</option><option value="no">No (trampa clásica)</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -118,21 +118,47 @@ const data = await res.json();</code></pre></div>
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../15.%20Peticiones%20HTTP/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=FETCH.md">Apuntes</a> <a class="nav-btn" href="../16.%20Ajax/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const url = document.getElementById('ftUrl'), chk = document.getElementById('ftCheck');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function upd() {
-        const is404 = url.value.includes('404'), validate = chk.value === 'yes';
-        if (is404 && validate) {
-          st.innerHTML = '<div style="color:#ff3358;font-weight:700;">🛡️ Error interceptado: HTTP 404 (throw new Error)</div><div style="color:#94a3b8;">Evitaste parsear HTML de error como JSON.</div>';
-        } else if (is404 && !validate) {
-          st.innerHTML = '<div style="color:#fbbf24;font-weight:700;">⚠️ ¡fetch NO entró al catch()! Intentó res.json() en un 404.</div>';
-        } else {
-          st.innerHTML = '<div style="color:#00ff88;font-weight:700;">✅ 200 OK → {"id":1,"nombre":"Ana"}</div>';
+(function () {
+    "use strict";
+    // Usa Response real con cuerpos preparados localmente; no hay petición externa.
+    const get = id => document.getElementById(id);
+    const url = get("ftUrl"), check = get("ftCheck"), stage = get("simStage"), code = get("simCode");
+    let revision = 0;
+    function simular(path) {
+        if (path === "/sin-red") return Promise.reject(new TypeError("Fallo de red simulado"));
+        if (path === "/api/204") return Promise.resolve(new Response(null,{status:204}));
+        if (path === "/api/205") return Promise.resolve(new Response(null,{status:205}));
+        if (path === "/api/404-html") return Promise.resolve(new Response("<h1>No encontrado</h1>",{status:404}));
+        if (path === "/api/404") return Promise.resolve(new Response('{"error":"No encontrado"}',{status:404}));
+        if (path === "/api/invalido") return Promise.resolve(new Response("{",{status:200}));
+        return Promise.resolve(new Response('{"id":1,"nombre":"Ana"}',{status:200}));
+    }
+    async function update() {
+        const current = ++revision, path = url.value, validate = check.value === "yes";
+        // Separa fallo de transporte, estado HTTP, cuerpo vacío y sintaxis JSON.
+        stage.textContent = "Preparando respuesta local…";
+        code.textContent = 'async function cargar() {\n  const res = await fetch("' + path + '");\n' +
+            (validate ? '  if (!res.ok) throw new Error("HTTP " + res.status);\n  if (res.status === 204 || res.status === 205) return null;\n' : '') +
+            '  return await res.json();\n}';
+        let res;
+        try {
+            res = await simular(path);
+            if (validate && !res.ok) throw new Error("HTTP " + res.status);
+            if (validate && (res.status === 204 || res.status === 205)) {
+                if (current === revision) stage.textContent = res.status + " · éxito sin cuerpo: no se invoca res.json().";
+                return;
+            }
+            const data = await res.json();
+            if (current === revision) stage.textContent = res.status + " · " +
+                (res.ok ? "JSON válido: " : "HTTP no exitoso; leer JSON no lo convierte en éxito: ") + JSON.stringify(data);
+        } catch (error) {
+            if (current !== revision) return;
+            stage.textContent = !res ? "Fallo de red simulado: no hay respuesta HTTP." :
+                error instanceof SyntaxError ? "HTTP " + res.status + " · SyntaxError al leer JSON." :
+                "Error HTTP interceptado: " + res.status;
         }
-        const guard = validate ? 'if (!res.ok) throw new Error(res.status);\n' : '';
-        cd.textContent = `const res = await fetch("${url.value}");\n${guard}const data = await res.json();`;
-      }
-      [url, chk].forEach(e => e.addEventListener('input', upd)); upd();
-        })();
-    </script></body></html>
+    }
+    [url,check].forEach(control => control.addEventListener("input",update));
+    update();
+})();
+</script></body></html>

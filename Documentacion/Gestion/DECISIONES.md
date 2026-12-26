@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-INTERMEDIO-CONTENIDO-10 · 2026-12-26
+
+M36–38: separar modelo HTTP de tráfico real, Response local de fetch real, estados XHR de códigos HTTP. GET local real en Ajax Editor, FormData sin transmisión externa y datos literales en DOM; el POST externo es opcional. Lab 08 conserva XHR y Fetch comparables después de M40. Axios se mantiene ampliación M39; no se exige para aprender Fetch. Se preserva estándar V1.0 y anteriores aprobaciones; revisión específica y evidencia en AUDITORIAS/TAREAS.
+
 ## JS-INTERMEDIO-CONTENIDO-09 · 2026-12-26
 
 Contenido local, promesas y async/await antes de HTTP real. M35 distingue gramática y contrato de datos; Lab 06 se conserva tras M37. Se corrige la superposición de operaciones por identidad y temporizador cancelable; no se adjudica cancelación genérica a Promise. Se mantienen los auxiliares históricos sin borrar material, y quedan explícitamente fuera de las pruebas de presentación. Se conserva el estándar V1.0 y los cierres y confirmaciones existentes; validación individual y SHA de base en AUDITORIAS/TAREAS.

@@ -77,14 +77,14 @@ const solicitud = {
             </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de Peticiones HTTP">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · VERBOS Y CÓDIGOS DE ESTADO</span><h2 class="slide-title">🎛️ Simulador de Petición y Respuesta HTTP</h2><p class="slide-lead">Combina métodos HTTP y códigos de estado para ver su semántica y categoría.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · VERBOS Y CÓDIGOS DE ESTADO</span><h2 class="slide-title">🎛️ Simulador de Petición y Respuesta HTTP</h2><p class="slide-lead">Modelo local, no envía peticiones: combina métodos y estados para distinguir cabeceras, cuerpo y categoría.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Método HTTP</label><select id="htMeth"><option value="GET">GET (Leer)</option><option value="POST">POST (Crear)</option><option value="PUT">PUT (Reemplazar)</option><option value="DELETE">DELETE (Eliminar)</option></select></div>
-      <div class="sim-control"><label>Código de Estado</label><select id="htCode"><option value="200">200 OK</option><option value="201">201 Created</option><option value="400">400 Bad Request</option><option value="404">404 Not Found</option><option value="500">500 Internal Server Error</option></select></div>
+      <div class="sim-control"><label for="htMeth">Método HTTP</label><select id="htMeth"><option value="GET">GET (Leer)</option><option value="HEAD">HEAD (Solo cabeceras de GET)</option><option value="POST">POST (Crear)</option><option value="PUT">PUT (Reemplazar)</option><option value="PATCH">PATCH (Modificar parcialmente)</option><option value="DELETE">DELETE (Eliminar)</option></select></div>
+      <div class="sim-control"><label for="htCode">Código de Estado</label><select id="htCode"><option value="200">200 OK</option><option value="201">201 Created</option><option value="204">204 No Content</option><option value="205">205 Reset Content</option><option value="301">301 Moved Permanently</option><option value="304">304 Not Modified</option><option value="400">400 Bad Request</option><option value="401">401 Unauthorized</option><option value="403">403 Forbidden</option><option value="404">404 Not Found</option><option value="429">429 Too Many Requests</option><option value="500">500 Internal Server Error</option><option value="503">503 Service Unavailable</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -116,20 +116,36 @@ const solicitud = {
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../13.%20Datos%20Estructurados%20(JSON)/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=PETICIONES%20HTTP.md">Apuntes</a> <a class="nav-btn" href="../17.%20Fetch/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const m = document.getElementById('htMeth'), c = document.getElementById('htCode');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function upd() {
-        const code = Number(c.value);
-        const cat = code < 300 ? { t: '2xx Éxito', col: '#00ff88' } : code < 500 ? { t: '4xx Error del Cliente', col: '#fbbf24' } : { t: '5xx Error del Servidor', col: '#ff3358' };
-        st.innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><span style="padding:5px 10px;border-radius:8px;background:rgba(56,189,248,0.18);color:#38bdf8;font-weight:700;">${m.value} /api/recurso</span><span>➔</span><span style="padding:5px 10px;border-radius:8px;border:1px solid ${cat.col};color:${cat.col};font-weight:700;">${code} · ${cat.t}</span></div>`;
-        cd.textContent = `${m.value} /api/recurso HTTP/1.1
-Accept: application/json
-
-// Respuesta:
-HTTP/1.1 ${code}
-Content-Type: application/json`;
-      }
-      [m, c].forEach(e => e.addEventListener('input', upd)); upd();
-        })();
-    </script></body></html>
+(function () {
+    "use strict";
+    // Modelo local de HTTP/1.1: ninguna petición sale del navegador.
+    const get = id => document.getElementById(id);
+    const method = get("htMeth"), status = get("htCode"), stage = get("simStage"), code = get("simCode");
+    const reasons = {200:"OK",201:"Created",204:"No Content",205:"Reset Content",301:"Moved Permanently",304:"Not Modified",
+        400:"Bad Request",401:"Unauthorized",403:"Forbidden",404:"Not Found",429:"Too Many Requests",500:"Internal Server Error",503:"Service Unavailable"};
+    function update() {
+        const verb = method.value, number = Number(status.value);
+        const family = number < 300 ? "2xx Éxito" : number < 400 ? "3xx Redirección o validación de caché" :
+            number < 500 ? "4xx Error del cliente" : "5xx Error del servidor";
+        const noBody = verb === "HEAD" || number === 204 || number === 205 || number === 304;
+        // Los verbos no determinan por sí solos el estado, depende del servidor.
+        stage.textContent = verb + " /api/recurso → " + number + " " + reasons[number] + " · " + family +
+            (noBody ? " · Sin cuerpo de respuesta." : " · Puede incluir cuerpo.") +
+            (number === 304 ? " Solo para una consulta condicional GET/HEAD." : "");
+        const requestBody = ["POST","PUT","PATCH"].includes(verb) ? '{"nombre":"Ana"}' : "";
+        const request = verb + " /api/recurso HTTP/1.1\nHost: example.test\nAccept: application/json" +
+            (number === 304 && ["GET","HEAD"].includes(verb) ? '\nIf-None-Match: "v1"' : "") +
+            (requestBody ? "\nContent-Type: application/json\nContent-Length: " + requestBody.length + "\n\n" + requestBody : "\n");
+        const responseBody = noBody ? "" : JSON.stringify({status:number});
+        const response = "HTTP/1.1 " + number + " " + reasons[number] +
+            (number === 301 ? "\nLocation: /api/nuevo" : "") +
+            (number === 201 ? "\nLocation: /api/recurso/1" : "") +
+            (number === 304 ? '\nETag: "v1"' : "") +
+            (responseBody ? "\nContent-Type: application/json\nContent-Length: " + responseBody.length + "\n\n" + responseBody : "\n");
+        code.textContent = number === 304 && !["GET","HEAD"].includes(verb) ?
+            "304 no corresponde a este método: selecciona GET o HEAD condicional." : request + "\n\nRespuesta hipotética:\n" + response;
+    }
+    [method,status].forEach(control => control.addEventListener("input",update));
+    update();
+})();
+</script></body></html>

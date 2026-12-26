@@ -11,6 +11,7 @@ const urlUsuarios = "https://reqres.in/api/users"; // Almacena la dirección de 
 // Escucha el evento "submit" en formulario para actualizar el estado y la vista ante la interacción.
 formulario.addEventListener("submit", (evento) => { // Recibe el evento de envío del formulario.
     evento.preventDefault(); // Evita que el navegador recargue o navegue a otra página.
+    if (botonEnviar.disabled) return; // Evita envíos simultáneos incluso desde teclado.
 
     const datosFormulario = new FormData(formulario); // Recoge los valores introducidos en el formulario.
     const usuario = { // Agrupa los datos con la estructura esperada por la API.
@@ -18,6 +19,11 @@ formulario.addEventListener("submit", (evento) => { // Recibe el evento de enví
         job: datosFormulario.get("job").trim() // Obtiene el trabajo y elimina espacios al principio y al final.
     }; // Termina la creación del objeto con los datos del usuario.
 
+    if (!usuario.name || !usuario.job) {
+        actualizarEstado("error", "Completa nombre y ocupación sin espacios vacíos.");
+        return;
+    }
+    salidaRespuesta.textContent = "Esperando respuesta…"; // Descarta el resultado anterior.
     const peticion = new XMLHttpRequest(); // Crea el objeto que realizará la solicitud HTTP.
 
     actualizarEstado("loading", "Enviando datos al servidor..."); // Informa que la solicitud está en curso.
@@ -25,7 +31,10 @@ formulario.addEventListener("submit", (evento) => { // Recibe el evento de enví
     botonEnviar.querySelector("span:first-child").textContent = "Enviando..."; // Actualiza el texto del botón.
 
     peticion.addEventListener("load", () => { // Atiende la respuesta cuando termina la comunicación HTTP.
-        if (peticion.status >= 200 && peticion.status < 300) { // Comprueba si el código HTTP indica éxito.
+        if (peticion.status === 204 || peticion.status === 205) {
+            salidaRespuesta.textContent = "Respuesta exitosa sin cuerpo.";
+            actualizarEstado("success", `Respuesta recibida correctamente (HTTP ${peticion.status}).`);
+        } else if (peticion.status >= 200 && peticion.status < 300) { // Comprueba si el código HTTP indica éxito.
             try { // Intenta interpretar la respuesta como JSON válido.
                 const respuesta = JSON.parse(peticion.responseText); // Convierte el texto recibido en un objeto.
 

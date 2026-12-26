@@ -77,14 +77,14 @@ xhr.send(); // 3. Dispara la solicitud.</code></pre>
             </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de XMLHttpRequest">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · CICLO AJAX</span><h2 class="slide-title">🎛️ Simulador de <code>readyState</code> en <code>XMLHttpRequest</code></h2><p class="slide-lead">Recorre los 5 estados del objeto <code>XMLHttpRequest</code> desde 0 (UNSENT) hasta 4 (DONE).</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · CICLO AJAX</span><h2 class="slide-title">🎛️ Simulador de <code>readyState</code> en <code>XMLHttpRequest</code></h2><p class="slide-lead">Simulación manual: recorre 0–4, comprueba cuándo hay cabeceras y distingue DONE, load y éxito HTTP.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>readyState <span id="axStateVal">4</span></label><input type="range" id="axState" min="0" max="4" value="4" /></div>
-      <div class="sim-control"><label>HTTP Status simulado</label><select id="axStatus"><option value="200">200 OK</option><option value="404">404 Not Found</option></select></div>
+      <div class="sim-control"><label for="axState">readyState <span id="axStateVal">4</span></label><input type="range" id="axState" min="0" max="4" value="4" /></div>
+      <div class="sim-control"><label for="axStatus">HTTP Status simulado</label><select id="axStatus"><option value="200">200 OK</option><option value="204">204 No Content</option><option value="404">404 Not Found</option><option value="500">500 Internal Server Error</option><option value="0">0 (sin respuesta HTTP)</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -108,22 +108,34 @@ xhr.send(); // 3. Dispara la solicitud.</code></pre>
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../17.%20Fetch/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=AJAX.md">Apuntes</a> <a class="nav-btn" href="../18.%20Libreria%20Axios/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const s = document.getElementById('axState'), sv = document.getElementById('axStateVal'), stEl = document.getElementById('axStatus');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      const names = ['0: UNSENT (creado)', '1: OPENED (open() llamado)', '2: HEADERS_RECEIVED', '3: LOADING (descargando)', '4: DONE (completado)'];
-      function upd() {
-        const idx = Number(s.value); sv.textContent = idx;
-        const ok = idx === 4 && stEl.value === '200';
-        st.innerHTML = names.map((n, i) => '<div style="padding:6px 10px;border-radius:6px;background:' + (i === idx ? 'rgba(56,189,248,0.2)' : 'rgba(255,255,255,0.03)') + ';color:' + (i === idx ? '#38bdf8' : '#64748b') + ';font-weight:' + (i === idx ? '700' : '400') + ';">' + n + '</div>').join('') +
-          (idx === 4 ? '<div style="margin-top:6px;color:' + (ok ? '#00ff88' : '#ff3358') + ';">status: ' + stEl.value + (ok ? ' → JSON listo' : ' → Recurso no encontrado') + '</div>' : '');
-        cd.textContent = `const xhr = new XMLHttpRequest();
-xhr.open("GET", "/api/datos");
-xhr.onload = () => {
-  if (xhr.status === 200) console.log(xhr.responseText);
-};
-xhr.send();`;
-      }
-      [s, stEl].forEach(e => e.addEventListener('input', upd)); upd();
-        })();
-    </script></body></html>
+(function () {
+    "use strict";
+    // Recorrido manual de estados XHR; no emite una solicitud.
+    const get = id => document.getElementById(id);
+    const state = get("axState"), label = get("axStateVal"), status = get("axStatus");
+    const stage = get("simStage"), code = get("simCode");
+    const names = ["0: UNSENT (creado)","1: OPENED (open configurado)","2: HEADERS_RECEIVED","3: LOADING (cuerpo)","4: DONE (terminado)"];
+    function update() {
+        const idx = Number(state.value), http = Number(status.value);
+        label.textContent = String(idx);
+        let message = names[idx];
+        if (idx < 2) message += " · status: 0 (todavía no hay cabeceras).";
+        else if (http === 0) message += idx === 4 ? " · status: 0; posible error de red, cancelación o timeout." :
+            " · Combinación no aplicable: sin cabeceras no se observa estado HTTP.";
+        else {
+            message += " · status: " + http;
+            if (idx === 4) message += http === 204 ? " · éxito sin cuerpo." : http >= 200 && http < 300 ?
+                " · load: respuesta exitosa; comprueba el formato." : " · load puede ocurrir con error HTTP.";
+            else if (http === 204 && idx === 3) message += " · 204 no tiene cuerpo; loading no describe descarga.";
+        }
+        stage.textContent = message;
+        code.textContent = 'const xhr = new XMLHttpRequest();\nxhr.open("GET", "/api/datos");\n' +
+            'xhr.onload = () => {\n  if (xhr.status === 204) console.log("Sin cuerpo");\n' +
+            '  else if (xhr.status >= 200 && xhr.status < 300) console.log(xhr.responseText);\n' +
+            '  else console.error("HTTP", xhr.status);\n};\nxhr.onerror = () => console.error("Red");\n' +
+            'xhr.ontimeout = () => console.error("Tiempo agotado");\nxhr.timeout = 3000;\nxhr.send();';
+    }
+    [state,status].forEach(control => control.addEventListener("input",update));
+    update();
+})();
+</script></body></html>

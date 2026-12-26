@@ -15,48 +15,38 @@ const baseDatosAjax = {
     siguienteId: 2
 }; // Fin del objeto de base de datos
 
-// Función demostrativa que emula una petición AJAX con XMLHttpRequest clásico
-const demoAjaxClasico = (url, metodo = "GET") => {
-    // Encabezado estilizado en consola para guiar al estudiante
-    console.info(`%c[AJAX INICIO] Preparando XMLHttpRequest a: ${url}...`, "color: #818cf8; font-weight: bold;");
-
-    // 1. Instanciamos el objeto XMLHttpRequest tradicional
-    const xhr = new XMLHttpRequest();
-    // Imprime el estado inicial (readyState 0: UNSENT)
-    console.log("[XHR readyState 0: UNSENT] Objeto instanciado en memoria.");
-
-    // 2. Configuramos la petición con método y ruta destino (readyState 1: OPENED)
-    xhr.open(metodo, url, true);
-    // Imprime el estado tras abrir la conexión
-    console.log("[XHR readyState 1: OPENED] Conexión configurada con método " + metodo);
-
-    // 3. Registramos el escuchador del evento readystatechange (Forma Clásica)
-    xhr.onreadystatechange = function() {
-        // Imprime en consola cada transición de estado por la que transita el objeto
-        console.log(`[XHR readyState ${xhr.readyState}] Transición de estado detectada.`);
-
-        // Evaluamos si el estado alcanzó la fase final 4 (DONE)
-        if (xhr.readyState === 4) {
-            // Evaluamos si el código de estado HTTP es 200 (OK)
-            if (xhr.status === 200) {
-                // Mensaje en verde indicando que los datos llegaron con éxito
-                console.log("%c[AJAX 200 OK] Respuesta recibida con éxito:", "color: #34d399; font-weight: bold;");
-                // Muestra la propiedad responseText simulada
-                console.log(xhr.responseText || baseDatosAjax.usuarios);
-            } else {
-                // Mensaje en rojo en caso de que el código no sea exitoso
-                console.error(`[AJAX ERROR] Falló la petición con código de estado: ${xhr.status}`);
-            } // Fin de validación de status
-        } // Fin de evaluación de readyState
-    }; // Fin de onreadystatechange
-
-    // 4. Simulamos el disparo físico del envío de la petición por la red
-    console.log("[XHR readyState 2: HEADERS_RECEIVED] Disparando xhr.send()...");
-}; // Fin de la función
-
-// Ejecución inicial de demostración para estudiantes que abran la consola (F12)
-demoAjaxClasico("https://api.ejemplo.com/usuarios", "GET");
-
+// Demostración HTTP local real, iniciada explícitamente por el estudiante.
+function demoAjaxClasico(url, salida, boton) {
+    // No promete una conexión desde file:// ni requiere servicios externos.
+    if (location.protocol === "file:") {
+        salida.textContent = "Abre esta página desde un servidor HTTP local.";
+        return;
+    }
+    const xhr = new XMLHttpRequest(); // UNSENT: aún no hay petición configurada.
+    boton.disabled = true;
+    salida.textContent = "Preparando XHR local…";
+    xhr.addEventListener("readystatechange", () => {
+        // Registra estados realmente observados, no cabeceras inventadas.
+        console.log("XHR readyState", xhr.readyState, "status", xhr.status);
+    });
+    xhr.addEventListener("load", () => {
+        // load no implica éxito HTTP ni garantiza JSON.
+        salida.textContent = xhr.status >= 200 && xhr.status < 300 ?
+            "HTTP " + xhr.status + " · " + (xhr.responseText || "Sin cuerpo") : "Error HTTP " + xhr.status;
+    });
+    xhr.addEventListener("error", () => { salida.textContent = "Fallo de red"; });
+    xhr.addEventListener("timeout", () => { salida.textContent = "Tiempo agotado"; });
+    xhr.addEventListener("abort", () => { salida.textContent = "Petición cancelada"; });
+    xhr.addEventListener("loadend", () => { boton.disabled = false; });
+    try {
+        xhr.open("GET", url, true); // Configura la petición; todavía no la envía.
+        xhr.timeout = 3000;
+        xhr.send(); // Ahora sí envía la petición al origen de la academia.
+    } catch (error) {
+        salida.textContent = "No se pudo iniciar XHR: " + error.message;
+        boton.disabled = false;
+    }
+}
 
 // ===================================================================
 // LÓGICA DE INTERACCIÓN CON EL DOM — DASHBOARD DE AJAX Y XMLHTTPREQUEST
@@ -64,6 +54,9 @@ demoAjaxClasico("https://api.ejemplo.com/usuarios", "GET");
 
 // Registramos el evento DOMContentLoaded para inicializar la lógica cuando el DOM esté listo
 document.addEventListener("DOMContentLoaded", () => {
+    const botonLocal = document.getElementById("runLocalXhr");
+    const salidaLocal = document.getElementById("localXhrStatus");
+    botonLocal.addEventListener("click", () => demoAjaxClasico("../Ajax%20Htdocs/informacion.txt", salidaLocal, botonLocal));
 
     // --- 1. CONTROL DEL SISTEMA DE PESTAÑAS (TABS) ---
     // Referencia al botón selector de la pestaña de readyState
@@ -113,7 +106,12 @@ document.addEventListener("DOMContentLoaded", () => {
         // Asigna las clases de formato y color según el tipo (info, success, error, warning, log)
         linea.className = `terminal-line ${tipo}`;
         // Formatea el cursor terminal '>' junto al mensaje recibido
-        linea.innerHTML = `<span class="terminal-prompt">&gt;</span>${mensaje}`;
+        const prompt = document.createElement("span");
+        prompt.className = "terminal-prompt";
+        prompt.textContent = ">";
+        const texto = document.createElement("span");
+        texto.textContent = mensaje; // Incluye posibles entradas del estudiante como texto, nunca HTML.
+        linea.append(prompt, texto);
         // Agrega la línea al final del cuerpo de la terminal
         ajaxTerminal.appendChild(linea);
         // Desplaza automáticamente el scroll al fondo para mantener visible la última entrada
@@ -246,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
         step1Circle.className = "step-circle state-fulfilled";
         step1Status.className = "step-status-text state-fulfilled-text";
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        step1Status.textContent = "Conexión abierta: readyState 1 (OPENED)";
+        step1Status.textContent = "Petición configurada: readyState 1 (OPENED)";
 
         // Fase 2: Inicia envío y descarga (HEADERS_RECEIVED & LOADING)
         step2Circle.className = "step-circle state-pending";
@@ -257,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
         demoNote.textContent = `Evento: ${tecnicaEvento} | readyState: 2 (HEADERS_RECEIVED) ➡️ 3 (LOADING)`;
 
         // Registra el envío en la terminal
-        logToTerminal(`[XHR SEND] xhr.send() — Solicitud física transmitida.`, "warning");
+        logToTerminal(`[XHR SEND] xhr.send() — envío simulado en esta pestaña.`, "warning");
 
         // Pausa simulando la descarga de los paquetes de datos
         const tiempoDescarga = Math.max(latencia - 400, 300);
@@ -389,6 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Escuchador de clic en el botón de envío de formulario con FormData
     sendFormDataBtn.addEventListener("click", async () => {
+        if (sendFormDataBtn.disabled) return; // Evita acumulación de envíos simultáneos.
         // Captura el valor actual ingresado en el control para procesarlo en nombreValor.
         const nombreValor = inputNombre.value.trim();
         // Captura el valor actual ingresado en el control para procesarlo en correoValor.
@@ -397,13 +396,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const rolValor = inputRol.value;
 
         // Corta la ejecución temprana si falta nombreValor || !correoValor para evitar referencias nulas.
-        if (!nombreValor || !correoValor) {
+        if (!nombreValor || !correoValor || !inputCorreo.checkValidity()) {
             formResult.className = "error";
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            formResult.textContent = "Por favor completa el nombre y el correo antes de enviar.";
+            formResult.textContent = "Completa el nombre e introduce un correo válido antes de enviar.";
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            formDemoNote.textContent = "Validación: Faltan campos requeridos antes de instanciar FormData.";
-            logToTerminal("[VALIDACIÓN] Nombre y correo son obligatorios.", "warning");
+            formDemoNote.textContent = "Validación: los campos requeridos deben ser válidos antes de instanciar FormData.";
+            logToTerminal("[VALIDACIÓN] Nombre y correo válido son obligatorios.", "warning");
             // Sale de la función sin ejecutar acciones adicionales.
             return;
         } // Fin de validación
@@ -418,8 +417,12 @@ document.addEventListener("DOMContentLoaded", () => {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         formDemoNote.textContent = "Enviando FormData: El navegador calcula el boundary de multipart/form-data";
 
-        // Registra en la terminal la instanciación de FormData
-        logToTerminal(`[FORMDATA] const formData = new FormData(formulario);`, "log");
+        // Construye FormData real aunque el transporte de esta sección sea simulado.
+        const formData = new FormData();
+        formData.append("nombre", nombreValor);
+        formData.append("correo", correoValor);
+        formData.append("rol", rolValor);
+        logToTerminal(`[FORMDATA] const formData = new FormData();`, "log");
         logToTerminal(`[FORMDATA APPEND] nombre: "${nombreValor}", correo: "${correoValor}", rol: "${rolValor}"`, "info");
         logToTerminal(`[XHR POST] xhr.open("POST", "/api/usuarios", true); xhr.send(formData);`, "warning");
 
@@ -431,9 +434,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // Constante nuevoUsuario: construye el objeto de configuración o estado para Ajax Editor.
         const nuevoUsuario = {
             id: nuevoId,
-            nombre: nombreValor,
-            correo: correoValor,
-            rol: rolValor
+            nombre: formData.get("nombre"),
+            correo: formData.get("correo"),
+            rol: formData.get("rol")
         };
         // Agregamos el nuevo registro al array de usuarios del servidor
         baseDatosAjax.usuarios.push(nuevoUsuario);
@@ -442,12 +445,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const nuevaFila = document.createElement("tr");
         nuevaFila.id = `ajax-row-${nuevoId}`;
         nuevaFila.className = "selected-row";
-        nuevaFila.innerHTML = `
-            <td>${nuevoId}</td>
-            <td>${nombreValor}</td>
-            <td>${correoValor}</td>
-            <td>${rolValor}</td>
-        `;
+        // Crea celdas de texto: los valores escritos no deben interpretarse como HTML.
+        for (const valor of [nuevoId, nuevoUsuario.nombre, nuevoUsuario.correo, nuevoUsuario.rol]) {
+            const celda = document.createElement("td");
+            celda.textContent = String(valor);
+            nuevaFila.appendChild(celda);
+        }
 
         // Agrega la fila a la tabla visible en pantalla
         ajaxDbTableBody.appendChild(nuevaFila);

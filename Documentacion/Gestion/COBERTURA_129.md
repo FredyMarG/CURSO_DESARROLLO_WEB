@@ -124,9 +124,9 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [33. Promesas](../../JAVASCRIPT/Intermedio/11.%20Promesas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROMESAS.md) | Sí | Sí | Sí | Sí | Sí |
 | [34. Async y await](../../JAVASCRIPT/Intermedio/12.%20Async%20y%20Await/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/ASYNC%20Y%20AWAIT.md) | Sí | Sí | Sí | Sí | Sí |
 | [35. Datos estructurados (JSON)](../../JAVASCRIPT/Intermedio/13.%20Datos%20Estructurados%20%28JSON%29/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/DATOS%20ESTRUCTURADOS%20%28JSON%29.md) | Sí | Sí | Sí | Sí | Sí |
-| [36. Peticiones HTTP](../../JAVASCRIPT/Intermedio/15.%20Peticiones%20HTTP/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PETICIONES%20HTTP.md) | Revisar | Sí | Sí | Sí | Sí |
-| [37. Fetch](../../JAVASCRIPT/Intermedio/17.%20Fetch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/FETCH.md) | Revisar | Sí | Sí | Sí | Sí |
-| [38. Ajax (XMLHttpRequest)](../../JAVASCRIPT/Intermedio/16.%20Ajax/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AJAX.md) | Revisar | Sí | Sí | Sí | Sí |
+| [36. Peticiones HTTP](../../JAVASCRIPT/Intermedio/15.%20Peticiones%20HTTP/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PETICIONES%20HTTP.md) | Sí | Sí | Sí | Sí | Sí |
+| [37. Fetch](../../JAVASCRIPT/Intermedio/17.%20Fetch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/FETCH.md) | Sí | Sí | Sí | Sí | Sí |
+| [38. Ajax (XMLHttpRequest)](../../JAVASCRIPT/Intermedio/16.%20Ajax/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AJAX.md) | Sí | Sí | Sí | Sí | Sí |
 | [39. Librería Axios](../../JAVASCRIPT/Intermedio/18.%20Libreria%20Axios/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AXIOS.md) | Revisar | Sí | Sí | Sí | Sí |
 | [40. Código obsoleto](../../JAVASCRIPT/Intermedio/19.%20Codigo%20Obsoleto/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CODIGO%20OBSOLETO.md) | Revisar | Sí | Sí | Sí | Sí |
 | [41. Memoización](../../JAVASCRIPT/Avanzado/05.%20Memoization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MEMOIZATION.md) | Revisar | Sí | Sí | Sí | Revisar |

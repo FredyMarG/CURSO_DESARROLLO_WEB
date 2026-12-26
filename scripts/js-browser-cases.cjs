@@ -510,6 +510,65 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
 
+
+  // M36–38: semántica HTTP, Response local real y estados XHR manuales.
+  for (const [label,route] of [['M36','15. Peticiones HTTP'],['M37','17. Fetch'],['M38','16. Ajax']]) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Intermedio/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides&&!!page().querySelector('[data-lab="true"]'));
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    const stage=by('simStage'),code=by('simCode');
+    if(label==='M36'){
+      const method=by('htMeth'),status=by('htCode');method.focus();input(method,'HEAD');
+      check('JS M36: HEAD sin cuerpo y foco',stage.textContent.includes('Sin cuerpo')&&d.activeElement===method&&method.labels.length===1);
+      input(method,'DELETE');input(status,'204');
+      check('JS M36: 204 sin cuerpo',stage.textContent.includes('Sin cuerpo')&&!code.textContent.includes('Content-Type'));
+      input(method,'GET');input(status,'304');
+      check('JS M36: 304 condicional sin cuerpo',code.textContent.includes('If-None-Match')&&stage.textContent.includes('3xx'));
+      input(method,'POST');input(status,'201');
+      check('JS M36: POST 201 incluye cuerpo y Location',code.textContent.includes('Content-Type')&&code.textContent.includes('Location'));
+    }else if(label==='M37'){
+      const url=by('ftUrl'),guard=by('ftCheck');
+      for(const [path,v,expected] of [['/api/404','yes','Error HTTP interceptado'],['/api/404','no','no lo convierte en éxito'],['/api/404-html','no','SyntaxError'],['/api/204','yes','sin cuerpo'],['/api/invalido','yes','SyntaxError'],['/sin-red','yes','no hay respuesta HTTP'],['/api/usuarios','yes','JSON válido']]){
+        input(url,path);input(guard,v);
+        await waitFor('M37 '+path+' '+v,()=>stage.textContent.includes(expected));
+        check('JS M37: '+path+' · '+v+' · '+expected,url.labels.length===1&&stage.getAttribute('role')==='status');
+      }
+    }else{
+      const state=by('axState'),status=by('axStatus');state.focus();input(state,'0');input(status,'500');
+      check('JS M38: estado inicial sin cabeceras y foco',stage.textContent.includes('status: 0')&&d.activeElement===state&&state.labels.length===1);
+      input(state,'4');check('JS M38: DONE 500 no equivale a éxito',stage.textContent.includes('load puede ocurrir con error HTTP'));
+      input(status,'204');check('JS M38: DONE 204 sin cuerpo',stage.textContent.includes('éxito sin cuerpo'));
+      input(status,'0');check('JS M38: status 0 no inventa código HTTP',stage.textContent.includes('posible error de red'));
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('Ajax Editor motor',()=>!!w.AcademySlides&&!!by('runLocalXhr'));
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.jsHttpDemo==='ajax-editor');
+    if(lab>=0)w.AcademySlides.goToSlide(lab+1);
+    by('runLocalXhr').click();
+    await waitFor('M38 XHR local real',()=>by('localXhrStatus').textContent.includes('Pedro')&&!by('runLocalXhr').disabled);
+    check('JS M38: XHR local real HTTP 200',by('localXhrStatus').textContent.includes('HTTP 200'));
+    by('tabFormData').click();
+    const name=by('inputNombre'),email=by('inputCorreo'),button=by('sendFormDataBtn'),table=by('ajaxDbTableBody'),before=table.rows.length;
+    name.value='<b>literal</b>';email.value='incorrecto';button.click();
+    check('JS M38: email inválido no inserta fila',table.rows.length===before&&by('formResult').textContent.includes('correo válido'));
+    email.value='ana@example.test';button.click();
+    await waitFor('M38 FormData literal',()=>table.rows.length===before+1&&!button.disabled);
+    const last=table.rows[table.rows.length-1];
+    check('JS M38: datos de formulario seguros como texto',last.textContent.includes('<b>literal</b>')&&!last.querySelector('b')&&!by('ajaxTerminal').querySelector('b'));
+  }
+
   // M33–35: controles reales y siete anchos. Se prueba el orden sin depender
   // de tiempos exactos de ejecución del runner.
   for (const [label,route] of [['M33','11. Promesas'],['M34','12. Async y Await'],['M35','13. Datos Estructurados (JSON)']]) {
