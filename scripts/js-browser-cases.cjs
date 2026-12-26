@@ -551,7 +551,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       const size=by('rzW'),stage=by('simStage'),before=w.innerWidth;
       size.focus();input(size,'320');
       check('JS M30: ancho estrecho simulado no cambia viewport',stage.textContent.includes('Estrecho')&&w.innerWidth===before&&size.labels.length===1&&d.activeElement===size);
-      input(size,'1024');check('JS M30: ancho amplio simulado no identifica dispositivo',stage.textContent.includes('Amplio')&&!stage.textContent.includes('Desktop'));
+      input(size,'1040');check('JS M30: ancho amplio simulado no identifica dispositivo',stage.textContent.includes('Amplio')&&!stage.textContent.includes('Desktop'));
     }else{
       const original={setTimeout:w.setTimeout,clearTimeout:w.clearTimeout,setInterval:w.setInterval,clearInterval:w.clearInterval};
       const pending=new Map();let seq=0;

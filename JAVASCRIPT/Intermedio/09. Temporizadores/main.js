@@ -112,8 +112,15 @@
         status.textContent = "Intervalo detenido.";
     }
     window.addEventListener("pagehide", limpiar); // Libera al salir del documento.
-    // El motor de diapositivas alterna .active; no deja timers al salir del laboratorio.
-    const slide = stage.closest(".slide"); // Observa solo la sección propia, no toda la página.
-    new MutationObserver(() => { if (!slide.classList.contains("active")) limpiar(); }).observe(slide, {attributes:true, attributeFilter:["class"]});
+    // La plantilla real mueve los controles a una tarjeta continua (.jr-card);
+    // en el modo heredado sí puede existir una sección .slide. No se observa null.
+    const slide = stage.closest(".slide");
+    if (slide && typeof MutationObserver === "function") {
+        new MutationObserver(() => {
+            if (!slide.classList.contains("active")) limpiar();
+        }).observe(slide, {attributes:true, attributeFilter:["class"]});
+    }
+    // En ambos modos, al ocultar el documento se descarta toda tarea pendiente.
+    document.addEventListener("visibilitychange", () => { if (document.hidden) limpiar(); });
     render();
 })();

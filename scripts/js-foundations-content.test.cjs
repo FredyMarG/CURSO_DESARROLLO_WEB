@@ -688,7 +688,7 @@ function lessonHarness(extra={}) {
     });
     const get=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};
     const op=['doble','cuadrado','filtrar'].map(x=>Object.assign(element(),{dataset:{op:x}}));
-    const document={getElementById:get,createElement:element,querySelectorAll:()=>op,readyState:'complete'};
+    const document={getElementById:get,createElement:element,querySelectorAll:()=>op,readyState:'complete',addEventListener:(k,fn)=>events[k]=fn,hidden:false};
     const window={addEventListener:(k,fn)=>events[k]=fn,matchMedia:()=>({matches:false,addEventListener(){}}),open:()=>null,
         innerWidth:375,innerHeight:667,outerWidth:800,outerHeight:700,screenX:0,screenY:0};
     const set=(fn,delay,repeat)=>{const key=++seq;pending.set(key,{fn,delay,repeat});return key;};
@@ -727,6 +727,7 @@ test('M29 y M30: indicador ausente, popup bloqueado y API opcional ausente',()=>
 });
 test('M31: reinicio, plazo medido, retardo cero, cancelación y cambio de periodo',()=>{
     const h=lessonHarness();h.get('tmMs').value='500';h.get('delayInput').value='0';
+    h.get('simStage').closest=()=>null; // La tarjeta reconstruida no desciende de .slide.
     h.run('JAVASCRIPT/Intermedio/09. Temporizadores/main.js');
     h.click('tmStart');h.click('tmStart');assert.equal(h.pending.size,1);
     h.time(1700);h.fire([...h.pending.keys()][0]);assert.match(h.get('simStage').textContent,/Ticks: 1.*1\.70 s/);
@@ -737,11 +738,13 @@ test('M31: reinicio, plazo medido, retardo cero, cancelación y cambio de period
     assert.match(h.get('timeoutOutput').textContent,/solicitado 0 ms, tiempo medido 300 ms/);
     h.get('delayInput').value='';h.click('btnStartTimeout');assert.equal(h.pending.size,0);
     assert.equal(h.get('delayInput').attrs['aria-invalid'],'true');
+    h.click('tmStart');h.context.document.hidden=true;h.events.visibilitychange();assert.equal(h.pending.size,0);
     h.click('tmStart');h.events.pagehide();assert.equal(h.pending.size,0);
     assert.doesNotMatch(read('JAVASCRIPT/Intermedio/09. Temporizadores/index.html'),/DOCUMENTACIÓN OFICIAL · WINDOW.md/);
 });
 test('M32: callback síncrono/asíncrono, texto literal, error-first y cancelación',()=>{
     const h=lessonHarness();h.get('cbName').value='<b>Ana</b>';h.get('cbMode').value='sync';
+    h.get('simStage').closest=()=>null; // Mismo montaje continuo que academy.js.
     h.run('JAVASCRIPT/Intermedio/10. Callbacks/main.js');h.click('cbRun');
     assert.equal(h.get('simStage').textContent,'Inicio Callback: Hola <b>Ana</b> Fin del código síncrono');
     h.get('cbMode').value='async';h.click('cbRun');h.get('cbName').value='Carlos';h.click('cbRun');
