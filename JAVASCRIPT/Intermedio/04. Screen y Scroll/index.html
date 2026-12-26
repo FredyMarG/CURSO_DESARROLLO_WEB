@@ -6,7 +6,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">window.screen</span><span class="badge badge-purple">scrollY</span><span class="badge badge-emerald">scrollTo()</span></div>
                 <h1 class="hero-title">Intermedio · 26<br /><span class="gradient-text">Screen y Scroll</span></h1>
-                <p class="hero-subtitle">Obtén la resolución física del monitor con <code>screen</code> y controla el desplazamiento suave de la página.</p>
+                <p class="hero-subtitle">Consulta las dimensiones reportadas en píxeles CSS con <code>screen</code> y controla el desplazamiento suave de la página.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Concepto y Analogía</h3><p>Entiende el propósito real en aplicaciones web.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">💻</div><h3>2. Sintaxis y Ejemplos</h3><p>Código listo para copiar y probar.</p></div>
@@ -16,8 +16,8 @@
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Screen y Scroll">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Screen y Scroll?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Obtén la resolución física del monitor con <code>screen</code> y controla el desplazamiento suave de la página.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>screen</code> mide el monitor físico; <code>window.scrollY</code> mide cuántos píxeles has bajado en la página.</div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Consulta las dimensiones reportadas en píxeles CSS con <code>screen</code> y controla el desplazamiento suave de la página.</p></div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>screen</code> informa las dimensiones de pantalla en píxeles CSS; <code>window.scrollY</code> mide cuántos píxeles CSS has bajado en la página.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Scroll suave por código">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Scroll suave por código</h2></div>
@@ -59,7 +59,7 @@ window.scrollTo({ top: 0, behavior: "smooth" });</code></pre></div>
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · SCREEN Y SCROLL.md</span>
                 <h2 class="slide-title">🖥️ ¿QUÉ ES screen?</h2>
             </div>
-            <div class="glass-card"><p>El objeto <code>screen</code> contiene información sobre la pantalla física del usuario.</p>
+            <div class="glass-card"><p>El objeto <code>screen</code> contiene información sobre la pantalla que el navegador informa (píxeles CSS).</p>
 <p>Permite conocer:</p>
 <p>✅ resolución</p>
 <p>✅ profundidad de color</p>
@@ -71,7 +71,7 @@ window.scrollTo({ top: 0, behavior: "smooth" });</code></pre></div>
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · SCREEN Y SCROLL.md</span>
                 <h2 class="slide-title">🧠 PIÉNSALO ASÍ</h2>
             </div>
-            <div class="glass-card"><pre class="code-block"><code>MONITOR REAL DEL USUARIO
+            <div class="glass-card"><pre class="code-block"><code>PANTALLA REPORTADA (PX CSS)
          ↓
       SCREEN</code></pre></div>
         </section>
@@ -88,14 +88,14 @@ window.scrollTo({ top: 0, behavior: "smooth" });</code></pre></div>
         </section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> Usa <code>{ behavior: "smooth" }</code> para botones de "Volver arriba".</div>
+            <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> Usa scroll suave solo si el usuario lo prefiere; mide el contenedor con scrollTop, la página con scrollY y el viewport con innerWidth.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Screen y Scroll">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · SCREEN Y SCROLLTO</span><h2 class="slide-title">🎛️ Simulador de <code>scrollTo()</code> y Métricas <code>screen</code></h2><p class="slide-lead">Desplaza el contenedor con botones programáticos y observa la lectura de <code>scrollTop</code>.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Posición destino (top)</label><input type="range" id="scPos" min="0" max="240" step="20" value="0" /></div>
-      <div class="sim-control"><button type="button" id="scGo" class="preset-btn active academy-control-full">scrollTo({ behavior: 'smooth' })</button></div>
+      <div class="sim-control"><label for="scPos">Posición destino (top)</label><input type="range" id="scPos" min="0" max="240" step="20" value="0" /></div>
+      <div class="sim-control"><button type="button" id="scGo" class="preset-btn active academy-control-full">Desplazar contenedor</button></div>
                 </div>
                 <div class="sim-stage-wrap">
                     <div class="sim-stage academy-sim-stack academy-gap-10" id="simStage"></div>
@@ -131,10 +131,11 @@ window.scrollTo({ top: 0, behavior: "smooth" });</code></pre></div>
     </main><div data-academy-slide-controls="dots"></div><script>
         (function () {
       const pos = document.getElementById('scPos'), go = document.getElementById('scGo'), st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      st.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.8rem;color:#38bdf8;">screen: ${screen.width}x${screen.height} | avail: ${screen.availWidth}x${screen.availHeight}</div><div id="scBox" style="height:120px;overflow-y:auto;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:10px;"><div style="height:360px;background:linear-gradient(180deg,rgba(56,189,248,0.25),rgba(168,85,247,0.25));border-radius:6px;padding:10px;">Contenido desplazable (360px)</div></div><div id="scRead" style="font-family:var(--font-mono);font-size:0.82rem;color:#00ff88;">scrollTop: 0px</div>`;
+      st.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.8rem;color:#38bdf8;">pantalla CSS: ${screen.width}x${screen.height} | disponible: ${screen.availWidth}x${screen.availHeight}</div><div id="scBox" tabindex="0" role="region" aria-label="Área desplazable de prueba" style="height:120px;overflow-y:auto;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:10px;"><div style="height:360px;background:linear-gradient(180deg,rgba(56,189,248,0.25),rgba(168,85,247,0.25));border-radius:6px;padding:10px;">Contenido desplazable (360px)</div></div><div id="scRead" role="status" style="font-family:var(--font-mono);font-size:0.82rem;color:#00ff88;">scrollTop: 0px</div>`;
       const box = document.getElementById('scBox'), rd = document.getElementById('scRead');
-      function upd() { cd.textContent = `elemento.scrollTo({ top: ${pos.value}, behavior: "smooth" });`; }
-      go.addEventListener('click', () => { box.scrollTo({ top: Number(pos.value), behavior: 'smooth' }); upd(); });
+      function behavior() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"; } // Respeta el ajuste del usuario.
+      function upd() { cd.textContent = "elemento.scrollTo({ top: " + pos.value + ", behavior: " + JSON.stringify(behavior()) + " });"; }
+      go.addEventListener('click', () => { box.scrollTo({ top: Number(pos.value), behavior: behavior() }); upd(); });
       box.addEventListener('scroll', () => { rd.textContent = 'scrollTop: ' + Math.round(box.scrollTop) + 'px'; });
       pos.addEventListener('input', upd); upd();
         })();

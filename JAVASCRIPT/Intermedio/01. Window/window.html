@@ -14,7 +14,7 @@
         <div class="container">
             <span class="badge">Browser Object Model</span>
             <h1>El Objeto Global <code>window</code> &amp; Modal <code>&lt;dialog&gt;</code></h1>
-            <p class="subtitle">Gestiona ventanas emergentes seguras (<code>open</code>/<code>close</code>/<code>closed</code>) y reemplaza <code>alert()</code>/<code>prompt()</code> con <code>&lt;dialog&gt;</code>.</p>
+            <p class="subtitle">Gestiona ventanas emergentes de demostración del mismo origen (<code>open</code>/<code>close</code>/<code>closed</code>) y reemplaza <code>alert()</code>/<code>prompt()</code> con <code>&lt;dialog&gt;</code>.</p>
         </div>
             <nav class="container browser-demo-nav" aria-label="Recursos de la demostración">
             <a class="btn" href="index.html">Volver al módulo</a>
@@ -26,7 +26,7 @@
     <main class="container grid-layout">
         <section class="card">
             <h2>1. Control de Ventanas (<code>open</code>, <code>close</code>, <code>closed</code>)</h2>
-            <p class="desc">Abre una ventana hija controlada por script, verifica su estado <code>.closed</code> y ciérrala desde aquí.</p>
+            <p class="desc">Abre una ventana hija controlada por script, verifica su estado <code>.closed</code> y ciérrala desde aquí. El navegador puede bloquear la apertura; para enlaces externos utiliza un enlace con <code>rel="noopener"</code> y no accedas a su documento.</p>
             <div class="btn-row">
                 <button type="button" id="btnOpenWin" class="btn primary">Abrir Ventana</button>
                 <button type="button" id="btnCheckWin" class="btn">Verificar .closed</button>
@@ -46,9 +46,9 @@
         </section>
     </main>
 
-    <dialog id="modernDialog" class="dialog-box">
+    <dialog id="modernDialog" class="dialog-box" aria-labelledby="dialogTitle">
         <form method="dialog" class="dialog-form">
-            <h3>Confirmar Acción</h3>
+            <h3 id="dialogTitle">Confirmar Acción</h3>
             <label for="dialogNameInput">Tu nombre:</label>
             <input id="dialogNameInput" type="text" placeholder="Ej. Camila" required>
             <div class="btn-row">

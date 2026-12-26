@@ -1,11 +1,15 @@
 # 🖥️📜 GUÍA SCREEN, SCROLL, RESIZE Y MOVE EN JAVASCRIPT
 
+**Nivel:** Intermedio (M26).  
+**Prerrequisitos:** DOM (M18), eventos (M19), Window (M24).  
+**Objetivos verificables:** diferenciar coordenadas de página/contenedor, screen/viewport; usar scrollTo y scrollBy, comparar medida antes/después y respetar reducción de movimiento. Resize/Move, temporizadores, matchMedia e IntersectionObserver se profundizan después: aquí son ampliaciones opcionales.
+
 ---
 
 
 # 🖥️ ¿QUÉ ES `screen`?
 
-El objeto `screen` contiene información sobre la pantalla física del usuario.
+El objeto `screen` contiene información reportada de la pantalla asociada a la ventana, en píxeles CSS. No certifica resolución física.
 
 Permite conocer:
 
@@ -19,7 +23,7 @@ Permite conocer:
 # 🧠 PIÉNSALO ASÍ
 
 ```txt
-MONITOR REAL DEL USUARIO
+PANTALLA REPORTADA POR EL NAVEGADOR
          ↓
       SCREEN
 ```
@@ -62,7 +66,7 @@ MONITOR COMPLETO
 
 # 📏 `screen.width`
 
-Devuelve el ancho total de la pantalla.
+Devuelve el ancho total reportado en píxeles CSS.
 
 ---
 
@@ -84,7 +88,7 @@ console.log(screen.width)
 
 # 📐 `screen.height`
 
-Devuelve el alto total de la pantalla.
+Devuelve el alto total reportado en píxeles CSS.
 
 ---
 
@@ -120,8 +124,8 @@ console.log(screen.height)
 # 📱 Caso real responsive
 
 ```js
-if(screen.width < 768){
-    console.log("Modo móvil")
+if(window.innerWidth < 768){
+    console.log("Viewport estrecho")
 }
 ```
 
@@ -131,7 +135,7 @@ if(screen.width < 768){
 
 Muestra el ancho disponible.
 
-Excluye barras del sistema operativo.
+Reporta el espacio disponible para ventanas; la diferencia no identifica una barra individual.
 
 ---
 
@@ -290,7 +294,7 @@ La nueva ventana se abrirá 100px a la derecha y 100px abajo.
 
 ---
 
-# 🧠 CASO REAL AVANZADO — Segundo monitor
+# 🧠 CASO REAL AVANZADO — Segundo monitor (aproximación, no detecta monitores; el navegador puede ignorarla)
 
 ```js
 const anchoMonitor1 = screen.width
@@ -542,7 +546,7 @@ window.addEventListener("scroll", () => {
 
 ---
 
-# ⚡ OPTIMIZACIÓN DE RENDIMIENTO (PRO)
+# ⚡ OPTIMIZACIÓN DE RENDIMIENTO (ampliación tras temporizadores M31)
 
 El evento `scroll` se dispara decenas de veces por segundo. Escucharlo sin control puede ralentizar la web (un fenómeno llamado "jank").
 
@@ -567,9 +571,9 @@ window.addEventListener("scroll", throttle(() => {
 
 ---
 
-# 👁️ INTERSECTION OBSERVER API
+# 👁️ INTERSECTION OBSERVER API (adelanto opcional M52)
 
-Es la alternativa moderna a calcular `scrollY`. Permite ejecutar código solo cuando un elemento entra o sale del Viewport de forma nativa y eficiente.
+Observa intersecciones de un elemento con una raíz; no reemplaza la lectura de coordenada exacta. El callback se invoca inicialmente y al cruzar umbrales o cambiar isIntersecting.
 
 ```js
 const opciones = {
@@ -579,7 +583,7 @@ const opciones = {
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
             entry.target.classList.add("visible");
             console.log("Elemento detectado");
         }
@@ -600,7 +604,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 window.scrollTo({
     top: 0,
-    behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+    behavior: prefersReducedMotion.matches ? "instant" : "smooth"
 });
 ```
 
@@ -651,7 +655,7 @@ setInterval(() => {
 
 ---
 
-# 🚀 MINI PROYECTO PRÁCTICO
+# 🚀 MINI PROYECTO PRÁCTICO (temporizador opcional M31)
 
 ---
 
@@ -659,7 +663,7 @@ setInterval(() => {
 
 Crear un sistema que:
 
-✅ detecte resolución
+✅ detecte dimensiones CSS reportadas
 ✅ detecte scroll
 ✅ haga scroll automático
 ✅ muestre información consola
@@ -670,7 +674,7 @@ Crear un sistema que:
 
 ```js
 console.log(`
-Resolución:
+Dimensiones CSS reportadas:
 ${screen.width} x ${screen.height}
 `)
 
@@ -681,7 +685,7 @@ window.addEventListener("scroll", () => {
 setTimeout(() => {
     window.scrollTo({
         top: 800,
-        behavior: "smooth"
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
     })
 }, 3000)
 ```
@@ -729,7 +733,7 @@ Son herramientas FUNDAMENTALES en desarrollo web moderno.
 
 ---
 
-# 🚀 Scroll Moderno: `scrollIntoView()` e `IntersectionObserver`
+# 🚀 Scroll Moderno: `scrollIntoView()` e `IntersectionObserver` (segunda API: adelanto M52)
 
 1. **Desplazamiento suave a un elemento:**
 ```javascript
@@ -758,7 +762,7 @@ document.querySelectorAll(".animar").forEach((el) => observer.observe(el));
 
 * ✅ Usa `{ behavior: "smooth" }` en `scrollTo()` y `scrollIntoView()` respetando `prefers-reduced-motion` en CSS.
 * ✅ Reemplaza listeners pesados de `scroll` por `IntersectionObserver` para *lazy loading*, animaciones o scroll infinito.
-* ✅ Si usas `window.addEventListener("scroll", fn, { passive: true })`, nunca bloquees el hilo principal.
+* ✅ Si usas `window.addEventListener("scroll", fn, { passive: true })`, evita trabajo costoso; passive no convierte la función en asíncrona ni impide tareas largas.
 
 ---
 
@@ -766,7 +770,7 @@ document.querySelectorAll(".animar").forEach((el) => observer.observe(el));
 
 | Propiedad / Método | Función | Ejemplo |
 | :--- | :--- | :--- |
-| `screen.width` / `screen.height` | Resolución total de la pantalla. | `screen.width` |
+| `screen.width` / `screen.height` | Dimensiones reportadas en píxeles CSS. | `screen.width` |
 | `screen.availWidth` / `availHeight` | Espacio útil sin barra de tareas. | `screen.availHeight` |
 | `window.scrollX` / `window.scrollY` | Desplazamiento actual en píxeles. | `if (window.scrollY > 300) ...` |
 | `window.scrollTo({ top, behavior })` | Desplaza a una coordenada exacta. | `window.scrollTo({ top: 0, behavior: "smooth" })` |
@@ -788,3 +792,51 @@ Desplaza una página larga 100 px desde arriba sin animación.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** scrollY cambia y screen.height permanece estable en la misma pantalla.
+
+## Modelo mental y procedimiento de medición
+Pantalla es el escritorio reportado; viewport, ventana sobre un documento largo. Un contenedor con overflow es ventana independiente dentro de la página.
+```text
+screen.width/height → tamaño de pantalla informado, no área de la web
+innerWidth/innerHeight → viewport de la página
+scrollY / scrollX → coordenada de desplazamiento de página
+element.scrollTop → desplazamiento propio del contenedor
+```
+scrollTo establece posición absoluta; scrollBy suma desplazamiento relativo. El navegador limita coordenada al área realmente desplazable; el valor puede ser fraccional. Para medir sin esperar animación usa behavior:"instant"; "auto" puede seguir CSS scroll-behavior. Preferir control accionado por usuario. Desplazar no siempre cambia foco; si navegas mediante teclado, decide explícitamente el destino del foco.
+
+## Laboratorio paso a paso
+1. En simulador M26 compara screen.width con innerWidth; cambia tamaño de ventana, no resolución.
+2. Selecciona 200 px de destino y pulsa botón; comprueba scrollTop de la caja. Usa Tab y flechas para desplazar contenedor (nombre y foco); vuelve a cero.
+3. En scroll.html compara scrollY con desplazamiento interno. Comprueba preferencia de movimiento reducido.
+4. Adelanto opcional M52: acerca tarjeta; el indicador exige ratio >=0.4, no contacto con borde.
+
+## Ejercicios y reto autónomo
+- Guiado: distinguir qué valores cambian al desplazar página, contenedor o cambiar viewport.
+- Semiguiado: botón para ir a posición y otro para avanzar 100 px; medir scrollTop antes/después.
+- Autónomo: lector de sección extensa con volver al inicio, teclado y reposo ante movimiento reducido. Probar contenido corto, fin y cambio de tamaño.
+- Evaluación: registra predicción y resultado en dos anchos; explica si no hay espacio desplazable.
+
+### Ayudas progresivas
+1. Concepto: ¿cambió pantalla, recorte o posición?
+2. Herramienta: scrollTo, scrollBy, scrollTop, scrollHeight/clientHeight.
+3. Procedimiento: altura y overflow; calcula máximo, pide cambio y lee coordenada observada.
+4. Solución: reproduce caso en página/iframe local.
+
+### Solución razonada
+```html
+<div id="caja" tabindex="0" aria-label="Área larga" role="region" style="height:100px;overflow:auto">
+  <div style="height:400px">Contenido de prueba</div>
+</div>
+<button id="avanzar">Avanzar 100</button>
+<output id="medida" role="status"></output>
+<script>
+const caja = document.getElementById("caja");
+const medida = document.getElementById("medida");
+document.getElementById("avanzar").addEventListener("click", () => {
+    caja.scrollBy({top:100, behavior:"instant"});
+    medida.textContent = caja.scrollTop + " de " + (caja.scrollHeight - caja.clientHeight);
+});
+</script>
+```
+Resultados: 100, 200, 300, 300 px en caso normal de 400/100. Si contenido menor, máximo 0. El estilo es local del ejemplo, no CSS de la plataforma.
+
+Referencias: [Screen](https://developer.mozilla.org/en-US/docs/Web/API/Screen), [scrollTo](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo), [Element.scrollTop](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop), [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver), [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).

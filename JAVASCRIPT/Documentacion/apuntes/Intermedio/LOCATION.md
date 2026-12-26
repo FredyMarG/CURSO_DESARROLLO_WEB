@@ -1,5 +1,9 @@
 # 🌐 GUÍA — LOCATION EN JAVASCRIPT
 
+**Nivel:** Intermedio (M25).  
+**Prerrequisitos:** cadenas (M07), DOM (M18), Window (M24).  
+**Objetivos verificables:** identificar componentes de URL, distinguir lectura/construcción de navegación, conservar parámetros repetidos y fragmento, tratar entradas inválidas. No exige temporizadores ni History API, que llegan después.
+
 ---
 
 
@@ -672,7 +676,7 @@ Detectar si el usuario está en HTTPS.
 
 # ✅ Ejercicio 3
 
-Crear una redirección automática después de 5 segundos.
+Ampliación opcional tras temporizadores (M31): en página de pruebas, simular redirección después de 5 segundos con alternativa para cancelar.
 
 ---
 
@@ -739,8 +743,9 @@ const params = new URLSearchParams(window.location.search);
 params.set("orden", "recientes");
 params.delete("debug");
 
-// Actualizar la barra de direcciones sin recargar la página (SPAs)
-history.replaceState(null, "", `?${params.toString()}`);
+// Actualizar la barra de direcciones sin recargar (adelanto opcional M44; mismo origen).
+urlActual.search = params.toString();
+history.replaceState(null, "", urlActual); // Conserva el fragmento.
 ```
 
 ---
@@ -750,14 +755,14 @@ history.replaceState(null, "", `?${params.toString()}`);
 | Propiedad / API | Qué hace | Ejemplo |
 | :--- | :--- | :--- |
 | `location.href` | Lee la URL completa o redirige al asignarle valor. | `location.href = "/dashboard";` |
-| `location.pathname` | Ruta relativa sin dominio ni query string. | `"/productos/42"` |
+| `location.pathname` | Componente de ruta sin host, consulta ni fragmento. | `"/productos/42"` |
 | `location.search` | Cadena de parámetros desde `?`. | `"?categoria=tech&page=2"` |
 | `location.hash` | Fragmento ancla desde `#`. | `"#seccion-precios"` |
 | `location.assign(url)` | Navega guardando entrada en el historial. | `location.assign("https://ejemplo.com")` |
-| `location.replace(url)` | Redirige reemplazando el historial (sin botón Atrás). | `location.replace("/login")` |
+| `location.replace(url)` | Sustituye la entrada actual; Atrás puede acceder a otras entradas anteriores. | `location.replace("/login")` |
 | `location.reload()` | Recarga la página actual. | `location.reload()` |
 | `new URL(str)` | Parsea protocolo, host, pathname y searchParams. | `new URL(location.href).hostname` |
-| `new URLSearchParams(str)` | Lee, agrega, modifica o serializa query params. | `params.get("token")` |
+| `new URLSearchParams(str)` | Lee, agrega, modifica o serializa query params. | `params.get("orden")` |
 
 ## Referencias oficiales
 
@@ -773,3 +778,66 @@ Separa ?q=azul#lista en search y hash.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Obtienes ?q=azul y #lista. El fragmento no es parte de la consulta.
+
+## Distinciones y diagnóstico
+Location es la dirección actual; URL es un objeto para analizar y construir direcciones sin navegar. Como una dirección postal, hostname es el edificio, port la puerta de servicio, pathname el recorrido, search filtros y hash destino dentro del documento. El fragmento no se envía en la petición HTTP al servidor. No uses una URL como HTML ni como prueba de identidad; https protege transporte, no garantiza legitimidad.
+
+```text
+URL escrita → new URL (puede lanzar) → componentes / searchParams
+                         ↓
+                   decisión de navegación separada
+```
+
+```javascript
+const url = new URL("https://curso.dev:8080/temas?q=azul&q=verde&x=#lista");
+console.log(url.host, url.hostname, url.port); // curso.dev:8080 curso.dev 8080
+console.log(url.search, url.hash); // ?q=azul&q=verde&x= #lista
+console.log(url.searchParams.get("q"), url.searchParams.getAll("q")); // azul ["azul","verde"]
+console.log(url.searchParams.get("x"), url.searchParams.get("ausente")); // "" null
+url.searchParams.append("q", "rojo");
+url.searchParams.set("x", "uno dos");
+console.log(url.href); // conserva q repetidos y #lista; espacio serializado como +
+const relativa = new URL("../index.html", "https://curso.dev/temas/js/");
+console.log(relativa.href); // https://curso.dev/temas/index.html
+```
+
+Una URL absoluta puede usar otros esquemas (file:, data:, etc.). Que new URL funcione no autoriza navegar a ella. Si el destino depende de datos, verifica origen y protocolo contra destinos permitidos; no guardes secretos en consulta. assign y href pueden navegar y crear entrada; replace sustituye la actual, reload solicita recarga. Cambiar solo hash normalmente no recarga el documento. Una URL relativa exige base; file: suele tener host vacío.
+
+## Laboratorio paso a paso
+1. En el simulador introduce https://curso.dev:8080/temas?q=azul&q=verde#lista; predice host, hostname, port, search y hash.
+2. Usa URL inválida y corrígela; debe aparecer error sin navegación. Usa file: para observar host vacío. El texto se presenta literalmente.
+3. Abre location.html: agrega promo=2026, verifica repetidos y fragmento. Si promo ya existe, set reemplaza sus apariciones.
+4. En Mostrar Datos Web abre ruta local con query/hash ficticios y compara campos; registra viewport y scrollY sin confundirlo con screen.
+
+## Ejercicios y evaluación
+- Guiado: mostrar URL actual y si protocol es https:, sin deducir seguridad del destino.
+- Semiguiado: construir enlace relativo con base y consulta conservando repetidos.
+- Autónomo: inspector que maneje URL inválida, muestre pathname/search/hash/host/hostname como texto y no navegue a partir de datos arbitrarios.
+- Ampliación: temporizador cancelable en M31, History API en M44.
+- Evaluación: URL con puerto, repetidos, valor vacío, hash, file: e inválida. Entrega casos y justificación de por qué no navegar.
+
+### Ayudas progresivas
+1. Concepto: separa análisis de navegación.
+2. Herramienta: new URL, searchParams.getAll, set y append.
+3. Procedimiento: try/catch, leer propiedades y conservar pares ordenados en array, salida literal.
+4. Solución: compara location.js y ejemplo puro.
+
+### Solución razonada
+
+```javascript
+function inspeccionarURL(texto) {
+    try {
+        const u = new URL(texto);
+        return { protocol: u.protocol, host: u.host, pathname: u.pathname, search: u.search, hash: u.hash, params: [...u.searchParams] };
+    } catch {
+        return null;
+    }
+}
+console.log(inspeccionarURL("https://curso.dev:8080/?q=uno&q=dos#final"));
+console.log(inspeccionarURL("file:///curso/index.html")); // host vacío
+console.log(inspeccionarURL("no es una URL")); // null
+```
+
+Object.fromEntries perdería valores de una clave repetida. Conservamos pares y hash. Ninguna llamada navega.
+
+Referencias: [Location](https://developer.mozilla.org/en-US/docs/Web/API/Location), [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL), [URLSearchParams.getAll](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll), [Location.replace](https://developer.mozilla.org/en-US/docs/Web/API/Location/replace).

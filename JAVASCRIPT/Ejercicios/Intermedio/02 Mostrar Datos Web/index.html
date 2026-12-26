@@ -44,8 +44,8 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Extrae href, hostname, pathname y protocol desde window.location.</li><li>Formatea cada propiedad en tarjetas o filas legibles.</li><li>Funciona tanto en servidor HTTP local como en GitHub Pages.</li></ul>
-            <p><strong>Resultado esperado:</strong> despliega los cuatro componentes reales de la URL actual sin errores.</p>
+            <ul><li>Extrae href, hostname, pathname y protocol desde window.location.</li><li>Formatea cada propiedad en tarjetas o filas legibles.</li><li>Funciona en servidor local, GitHub Pages y archivo local; puede no existir host. Separa consulta y fragmento y registra scrollY y las dimensiones CSS.</li></ul>
+            <p><strong>Resultado esperado:</strong> despliega los componentes reales de la URL actual, incluyendo host, consulta y fragmento; distingue viewport, pantalla CSS y desplazamiento.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -71,6 +71,12 @@
             <p id="host" class="resultado-msg"></p>
             <p id="path" class="resultado-msg"></p>
             <p id="href" class="resultado-msg"></p>
+            <p id="hostPort" class="resultado-msg"></p>
+            <p id="query" class="resultado-msg"></p>
+            <p id="fragment" class="resultado-msg"></p>
+            <p id="viewport" class="resultado-msg"></p>
+            <p id="screenSize" class="resultado-msg"></p>
+            <p id="desplazamiento" class="resultado-msg"></p>
         </div>
     </div>
             </article>
@@ -97,14 +103,25 @@
             <p><strong>Alternativa válida:</strong> Construir un objeto URL a partir de location.href y leer sus propiedades.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles del HTML de la actividad.</p>
-            <pre class="code-block"><code>/** Consulta información de navegación mediante window.location. */
+            <pre class="code-block"><code>/** Lee la URL actual y dimensiones de ventana/pantalla; no navega ni envía datos. */
 const solucion = document.getElementById("solucion"); // Contenedor de resultados.
 document.getElementById("aceptar").addEventListener("click", () =&gt; {
-    const datos = {protocol: "Protocolo: " + location.protocol, host: "Host: " + location.hostname, path: "Ruta: " + location.pathname, href: "URL completa: " + location.href}; // Lee los campos disponibles.
-    for (const [id, texto] of Object.entries(datos)) { // Recorre cada campo de navegación.
-        document.getElementById(id).textContent = texto; // Renderiza como texto seguro.
+    const datos = { // Descompone la URL sin cortar cadenas manualmente.
+        protocol: "Protocolo: " + location.protocol,
+        host: "Hostname: " + (location.hostname || "(sin hostname)"),
+        path: "Ruta: " + location.pathname,
+        href: "URL completa: " + location.href,
+        hostPort: "Host (incluye puerto si se especifica): " + (location.host || "(sin host)"),
+        query: "Consulta: " + (location.search || "(vacía)"),
+        fragment: "Fragmento: " + (location.hash || "(vacío)"),
+        viewport: "Viewport: " + innerWidth + " × " + innerHeight + " px CSS",
+        screenSize: "Pantalla reportada: " + screen.width + " × " + screen.height + " px CSS",
+        desplazamiento: "Desplazamiento de página: " + Math.round(scrollY) + " px CSS"
+    };
+    for (const [id, texto] of Object.entries(datos)) { // Renderiza cada campo de la lectura actual.
+        document.getElementById(id).textContent = texto; // Texto, nunca HTML.
     }
-    solucion.hidden = false; // Presenta los resultados.
+    solucion.hidden = false; // Presenta los resultados sin mover el foco.
 });</code></pre>
         </details>
     </section>

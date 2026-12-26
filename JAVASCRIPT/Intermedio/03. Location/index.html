@@ -89,10 +89,10 @@ console.log(location.pathname);
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · ANATOMÍA DE URL</span><h2 class="slide-title">🎛️ Desglose Interactivo de <code>window.location</code></h2><p class="slide-lead">Edita la URL de prueba para ver cómo JavaScript separa protocolo, host, ruta, query y hash.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>URL de prueba</label><input type="text" id="locUrl" value="https://curso.dev:8080/js/fetch?nivel=mid#lab" /></div>
+      <div class="sim-control"><label for="locUrl">URL de prueba absoluta (no navega)</label><input type="text" id="locUrl" value="https://curso.dev:8080/js/fetch?nivel=mid#lab" /></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-6" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-6" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -123,19 +123,31 @@ console.log(location.pathname);
             </div></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../01.%20Window/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=LOCATION.md">Apuntes</a> <a class="nav-btn" href="../04.%20Screen%20y%20Scroll/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
+        // Descompone una URL absoluta sin navegar ni introducir HTML a partir de la entrada.
         (function () {
-      const inp = document.getElementById('locUrl'), st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function upd() {
-        try {
-          const u = new URL(inp.value);
-          st.innerHTML = ['protocol', 'hostname', 'port', 'pathname', 'search', 'hash']
-            .map(k => '<div><span style="color:#38bdf8;">' + k + ':</span> <span style="color:#00ff88;">"' + (u[k] || '') + '"</span></div>').join('');
-          cd.textContent = `const url = new URL("${u.href}");
-// url.pathname === "${u.pathname}"`;
-        } catch {
-          st.innerHTML = '<div style="color:#ff3358;">URL inválida (incluye https://)</div>';
-        }
-      }
-      inp.addEventListener('input', upd); upd();
+            const input = document.getElementById('locUrl'); // Cadena que el estudiante puede editar.
+            const stage = document.getElementById('simStage'); // Región de resultado.
+            const code = document.getElementById('simCode'); // Ejemplo exacto de constructor.
+            function update() {
+                try {
+                    const url = new URL(input.value.trim()); // Lanza TypeError si no es una URL absoluta válida.
+                    const props = ['protocol', 'host', 'hostname', 'port', 'pathname', 'search', 'hash']; // host incluye puerto.
+                    const rows = props.map(key => key + ': ' + JSON.stringify(url[key])); // Conserva valores vacíos.
+                    rows.push('Parámetros: ' + JSON.stringify([...url.searchParams])); // Conserva repetidos y orden.
+                    stage.replaceChildren(...rows.map(value => { // Conserva una fila por propiedad.
+                        const row = document.createElement('div');
+                        row.textContent = value; // Incluso data: se muestra literalmente.
+                        return row;
+                    }));
+                    input.setAttribute('aria-invalid', 'false');
+                    code.textContent = 'const url = new URL(' + JSON.stringify(url.href) + ');\nconsole.log(url.pathname, [...url.searchParams]);';
+                } catch {
+                    stage.textContent = 'URL absoluta inválida; prueba https://curso.dev/ruta?q=js#lab.';
+                    input.setAttribute('aria-invalid', 'true');
+                    code.textContent = 'new URL(valor); // TypeError si falta una base o la URL no es válida';
+                }
+            }
+            input.addEventListener('input', update); // Actualiza sin navegar.
+            update(); // Muestra el ejemplo inicial.
         })();
     </script></body></html>

@@ -2,6 +2,8 @@
 
 Inventario para la revisión V1.0. Cada título enlaza a la presentación y cada guía a su fuente. Las columnas localizan evidencia para la revisión humana. Una coincidencia no certifica el dominio y una ausencia requiere inspección antes de abrir un hallazgo. Se preservan los cierres anteriores.
 
+Actualización 26 de diciembre (bloque 07): M23–M27 incluyen prerrequisitos, objetivos, laboratorio reproducible, retos, soluciones y referencias; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). Localiza evidencia, no certificación.
+
 Actualización 26 de diciembre (bloque 06): M19–M22 incluyen prerrequisitos específicos, objetivos, laboratorio, soluciones y referencias; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). Se contrasta contenido y pruebas; los indicadores localizan evidencia, no certifican dominio.
 
 Actualización 26 de diciembre (bloque 05): M17 DevTools con sus seis guías y M18 DOM incluyen requisitos, objetivos, laboratorio, solución y referencias; ver [matriz](MATRIZ_PEDAGOGICA_JS.md). Localización de evidencias, no certificación.
@@ -107,11 +109,11 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [20. Prototipos](../../JAVASCRIPT/Intermedio/04.%20Prototipos/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/PROTOTIPOS.md) | Sí | Sí | Sí | Sí | Sí |
 | [21. Objeto Date](../../JAVASCRIPT/Intermedio/06.%20Objeto%20Date/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20DATE.md) | Sí | Sí | Sí | Sí | Sí |
 | [22. Try/catch y errores](../../JAVASCRIPT/Intermedio/08.%20Try-Catch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TRY-CATCH.md) | Sí | Sí | Sí | Sí | Sí |
-| [23. Expresiones regulares](../../JAVASCRIPT/Intermedio/14.%20Expresiones%20Regulares/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/EXPRESIONES%20REGULARES.md) | Revisar | Sí | Sí | Sí | Sí |
-| [24. Window](../../JAVASCRIPT/Intermedio/01.%20Window/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/WINDOW.md) | Revisar | Sí | Sí | Sí | Sí |
-| [25. Location](../../JAVASCRIPT/Intermedio/03.%20Location/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/LOCATION.md) | Revisar | Sí | Sí | Sí | Sí |
-| [26. Screen y Scroll](../../JAVASCRIPT/Intermedio/04.%20Screen%20y%20Scroll/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/SCREEN%20Y%20SCROLL.md) | Revisar | Sí | Sí | Sí | Sí |
-| [27. Objeto Screen](../../JAVASCRIPT/Intermedio/07.%20Objeto%20Screen/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20SCREEN.md) | Revisar | Sí | Sí | Sí | Sí |
+| [23. Expresiones regulares](../../JAVASCRIPT/Intermedio/14.%20Expresiones%20Regulares/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/EXPRESIONES%20REGULARES.md) | Sí | Sí | Sí | Sí | Sí |
+| [24. Window](../../JAVASCRIPT/Intermedio/01.%20Window/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/WINDOW.md) | Sí | Sí | Sí | Sí | Sí |
+| [25. Location](../../JAVASCRIPT/Intermedio/03.%20Location/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/LOCATION.md) | Sí | Sí | Sí | Sí | Sí |
+| [26. Screen y Scroll](../../JAVASCRIPT/Intermedio/04.%20Screen%20y%20Scroll/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/SCREEN%20Y%20SCROLL.md) | Sí | Sí | Sí | Sí | Sí |
+| [27. Objeto Screen](../../JAVASCRIPT/Intermedio/07.%20Objeto%20Screen/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20SCREEN.md) | Sí | Sí | Sí | Sí | Sí |
 | [28. Navigator](../../JAVASCRIPT/Intermedio/08.%20Navigator/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO%20NAVIGATOR.md) | Revisar | Sí | Sí | Sí | Sí |
 | [29. Objetos Barprop](../../JAVASCRIPT/Intermedio/02.%20Objetos%20Barprop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETOS%20BARPROP.md) | Revisar | Sí | Sí | Sí | Sí |
 | [30. Resize y Move](../../JAVASCRIPT/Intermedio/05.%20Resize%20y%20Move/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/RESIZE%20Y%20MOVE.md) | Revisar | Sí | Sí | Sí | Sí |

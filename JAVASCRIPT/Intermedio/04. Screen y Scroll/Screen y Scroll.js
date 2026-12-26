@@ -1,56 +1,53 @@
-// Guía Interactiva — Screen, Scroll e IntersectionObserver
-
-const screenStats = document.getElementById("screenStats"); // Declara e inicializa variable local
-const observerStatus = document.getElementById("observerStatus"); // Declara e inicializa variable local
-const scrollContainer = document.getElementById("scrollContainer"); // Declara e inicializa variable local
-const targetCard = document.getElementById("targetCard"); // Declara e inicializa variable local
-const seccionObjetivo = document.getElementById("seccionObjetivo"); // Declara e inicializa variable local
-
-function renderStats() { // Define función reutilizable
-    // Constante data: inicializa el arreglo de elementos ([).
+/** Screen/scroll de página y contenedor, con ampliación opcional de IntersectionObserver. Depende de scroll.html. */
+const screenStats = document.getElementById("screenStats"); // Tabla de lecturas reales.
+const observerStatus = document.getElementById("observerStatus"); // Estado de intersección anunciado.
+const scrollContainer = document.getElementById("scrollContainer"); // Raíz del observador, no la página.
+const targetCard = document.getElementById("targetCard"); // Tarjeta cuya fracción visible se mide.
+const seccionObjetivo = document.getElementById("seccionObjetivo"); // Destino de scrollIntoView.
+const values = new Map(); // Conserva nodos para no reconstruir las filas en cada scroll.
+function renderStats() {
     const data = [
-        ["screen.width × height", `${screen.width} × ${screen.height}`],
-        ["screen.availWidth × availHeight", `${screen.availWidth} × ${screen.availHeight}`],
-        ["screen.colorDepth", `${screen.colorDepth} bits`],
-        ["window.scrollX, scrollY", `${Math.round(window.scrollX)}, ${Math.round(window.scrollY)}`]
+        ["screen.width × height (px CSS)", screen.width + " × " + screen.height],
+        ["screen.availWidth × availHeight", screen.availWidth + " × " + screen.availHeight],
+        ["screen.colorDepth (reportado)", screen.colorDepth + " bits"],
+        ["window.innerWidth × innerHeight", window.innerWidth + " × " + window.innerHeight],
+        ["window.scrollX, scrollY", Math.round(window.scrollX) + ", " + Math.round(window.scrollY)]
     ];
-    screenStats.innerHTML = ""; // Actualiza contenido en el DOM
-    data.forEach(([k, v]) => {
-        const div = document.createElement("div"); // Declara e inicializa variable local
-        div.className = "kv-item";
-        const span = document.createElement("span"); // Declara e inicializa variable local
-        span.textContent = k; // Actualiza contenido en el DOM
-        const strong = document.createElement("strong"); // Declara e inicializa variable local
-        strong.textContent = v; // Actualiza contenido en el DOM
-        div.append(span, strong);
-        screenStats.appendChild(div);
-    });
+    for (const [key, value] of data) {
+        if (!values.has(key)) { // Crea cada fila solamente al inicializar.
+            const row = document.createElement("div");
+            row.className = "kv-item";
+            const label = document.createElement("span");
+            label.textContent = key;
+            const output = document.createElement("strong");
+            values.set(key, output);
+            row.append(label, output);
+            screenStats.appendChild(row);
+        }
+        const output = values.get(key);
+        if (output.textContent !== value) output.textContent = value; // Solo cambia texto al variar medida.
+    }
 }
-
-// Escucha el evento "scroll" en window para actualizar el estado y la vista ante la interacción.
-window.addEventListener("scroll", renderStats, { passive: true });
+window.addEventListener("scroll", renderStats, {passive: true}); // Lee coordenada real de ventana.
+window.addEventListener("resize", renderStats); // Actualiza viewport al cambiar tamaño.
 renderStats();
-
-document.getElementById("btnScrollBottom").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    seccionObjetivo.scrollIntoView({ behavior: "smooth", block: "center" });
+const behavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"; // Respeta preferencia actual.
+document.getElementById("btnScrollBottom").addEventListener("click", () => {
+    seccionObjetivo.scrollIntoView({behavior: behavior(), block: "center"}); // Pide desplazar a un nodo existente.
 });
-
-document.getElementById("btnScrollTop").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    window.scrollTo({ top: 0, behavior: "smooth" });
+document.getElementById("btnScrollTop").addEventListener("click", () => {
+    window.scrollTo({top: 0, behavior: behavior()}); // Pide coordenada absoluta de página.
 });
-
-// Prepara io con el valor derivado de new IntersectionObserver((entries) => {.
-const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        // Ejecuta esta operación dentro del flujo interactivo (targetCard.classList.toggle("visible", entry).
-        targetCard.classList.toggle("visible", entry.isIntersecting);
-        observerStatus.className = entry.isIntersecting ? "output ok" : "output";
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        observerStatus.textContent = entry.isIntersecting
-            ? "Estado: ¡Visible en el viewport del contenedor!"
-            : "Estado: Fuera de vista";
-    });
-}, { root: scrollContainer, threshold: 0.4 });
-
-io.observe(targetCard);
-
+if (typeof IntersectionObserver === "function") { // La medición básica no depende del adelanto M52.
+    const io = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            const visible = entry.isIntersecting && entry.intersectionRatio >= 0.4; // Exige al menos 40 %, no contacto.
+            targetCard.classList.toggle("visible", visible); // Estado visual coherente con el umbral.
+            observerStatus.className = visible ? "output ok" : "output";
+            observerStatus.textContent = visible ? "Estado: al menos 40 % visible en el contenedor" : "Estado: menos del 40 % visible";
+        }
+    }, {root: scrollContainer, threshold: 0.4}); // Mide fracción de tarjeta respecto al contenedor.
+    io.observe(targetCard);
+} else {
+    observerStatus.textContent = "IntersectionObserver no disponible; puedes medir scrollTop manualmente.";
+}

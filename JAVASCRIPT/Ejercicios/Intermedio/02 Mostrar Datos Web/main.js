@@ -1,9 +1,20 @@
-/** Consulta información de navegación mediante window.location. */
+/** Lee la URL actual y dimensiones de ventana/pantalla; no navega ni envía datos. */
 const solucion = document.getElementById("solucion"); // Contenedor de resultados.
 document.getElementById("aceptar").addEventListener("click", () => {
-    const datos = {protocol: "Protocolo: " + location.protocol, host: "Host: " + location.hostname, path: "Ruta: " + location.pathname, href: "URL completa: " + location.href}; // Lee los campos disponibles.
-    for (const [id, texto] of Object.entries(datos)) { // Recorre cada campo de navegación.
-        document.getElementById(id).textContent = texto; // Renderiza como texto seguro.
+    const datos = { // Descompone la URL sin cortar cadenas manualmente.
+        protocol: "Protocolo: " + location.protocol,
+        host: "Hostname: " + (location.hostname || "(sin hostname)"),
+        path: "Ruta: " + location.pathname,
+        href: "URL completa: " + location.href,
+        hostPort: "Host (incluye puerto si se especifica): " + (location.host || "(sin host)"),
+        query: "Consulta: " + (location.search || "(vacía)"),
+        fragment: "Fragmento: " + (location.hash || "(vacío)"),
+        viewport: "Viewport: " + innerWidth + " × " + innerHeight + " px CSS",
+        screenSize: "Pantalla reportada: " + screen.width + " × " + screen.height + " px CSS",
+        desplazamiento: "Desplazamiento de página: " + Math.round(scrollY) + " px CSS"
+    };
+    for (const [id, texto] of Object.entries(datos)) { // Renderiza cada campo de la lectura actual.
+        document.getElementById(id).textContent = texto; // Texto, nunca HTML.
     }
-    solucion.hidden = false; // Presenta los resultados.
+    solucion.hidden = false; // Presenta los resultados sin mover el foco.
 });

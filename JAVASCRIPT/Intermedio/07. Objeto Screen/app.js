@@ -1,58 +1,57 @@
-/** Simulador educativo: el motor común gestiona la navegación y evaluación. */
+/** Inspector Screen: lee valores reportados de navegador, depende de index.html. No transmite datos. */
 (function () {
-    'use strict';
-    // LABORATORIO EN VIVO DE window.screen
-    // =========================================================================
-    const mTotal = document.getElementById('mTotal'); // Declara e inicializa variable local
-    const mAvail = document.getElementById('mAvail'); // Declara e inicializa variable local
-    const mColorOrient = document.getElementById('mColorOrient'); // Declara e inicializa variable local
-    const screenConsole = document.getElementById('screenConsole'); // Declara e inicializa variable local
-    let ultimoReporte = {}; // Declara e inicializa variable local
-
-    function actualizarMetricasScreen() { // Define función reutilizable
-        const dpr = window.devicePixelRatio || 1; // Declara e inicializa variable local
-        const barraH = screen.height - screen.availHeight; // Declara e inicializa variable local
-        const barraW = screen.width - screen.availWidth; // Declara e inicializa variable local
-        const orient = screen.orientation?.type || 'no disponible'; // Declara e inicializa variable local
-        const angulo = screen.orientation?.angle ?? 0; // Declara e inicializa variable local
-
+    "use strict";
+    const mTotal = document.getElementById("mTotal"); // Dimensiones reportadas total.
+    const mAvail = document.getElementById("mAvail"); // Dimensiones disponibles.
+    const mColorOrient = document.getElementById("mColorOrient"); // Profundidad y orientación.
+    const screenConsole = document.getElementById("screenConsole"); // Reporte seleccionable.
+    const status = document.getElementById("screenCopyStatus"); // Feedback de portapapeles.
+    let ultimoReporte = {}; // Última instantánea, no almacenamiento persistente.
+    function actualizarMetricasScreen() {
+        const dpr = window.devicePixelRatio || 1; // Relación píxeles físicos/CSS de la página; puede variar.
+        const diffH = screen.height - screen.availHeight; // No identifica barra del sistema individual.
+        const diffW = screen.width - screen.availWidth;
+        const orient = screen.orientation?.type || "no disponible";
+        const angle = screen.orientation?.angle ?? null; // Ausente no significa 0 grados.
+        const orientation = orient + " (" + (angle === null ? "ángulo no disponible" : angle + "°") + ")";
         ultimoReporte = {
-            screen: {
+            screen: { // Datos informados en píxeles CSS y bits, no inventario de hardware.
                 width: screen.width,
                 height: screen.height,
                 availWidth: screen.availWidth,
                 availHeight: screen.availHeight,
                 colorDepth: screen.colorDepth,
                 pixelDepth: screen.pixelDepth,
-                orientation: `${orient} (${angulo}°)`
+                orientation
             },
-            window: {
+            window: { // Referencia diferente a screen; puede cambiar con la ventana.
                 innerWidth: window.innerWidth,
                 innerHeight: window.innerHeight,
                 outerWidth: window.outerWidth,
                 outerHeight: window.outerHeight,
                 devicePixelRatio: dpr
             },
-            hardwareFisicoEstimado: `${Math.round(screen.width * dpr)} x ${Math.round(screen.height * dpr)} px`,
-            espacioBarraSO: `${barraW}px ancho / ${barraH}px alto`
+            productoScreenPorDPRNoEsHardware: Math.round(screen.width * dpr) + " × " + Math.round(screen.height * dpr) + " px",
+            diferenciaTotalDisponible: diffW + "px CSS ancho / " + diffH + "px CSS alto"
         };
-
-        if (mTotal) mTotal.textContent = `${screen.width} × ${screen.height} px`; // Evalúa condición lógica
-        if (mAvail) mAvail.textContent = `${screen.availWidth} × ${screen.availHeight} px`; // Evalúa condición lógica
-        if (mColorOrient) mColorOrient.textContent = `${screen.colorDepth} bits · ${orient} (${angulo}°)`; // Evalúa condición lógica
-        if (screenConsole) screenConsole.textContent = JSON.stringify(ultimoReporte, null, 2); // Evalúa condición lógica
+        mTotal.textContent = screen.width + " × " + screen.height + " px CSS";
+        mAvail.textContent = screen.availWidth + " × " + screen.availHeight + " px CSS";
+        mColorOrient.textContent = screen.colorDepth + " bits · " + orientation;
+        screenConsole.textContent = JSON.stringify(ultimoReporte, null, 2); // Texto literal seleccionable.
+        status.textContent = ""; // No atribuye la copia de un reporte anterior al nuevo.
     }
-
-    document.getElementById('btnRefreshScreen')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        actualizarMetricasScreen();
+    document.getElementById("btnRefreshScreen").addEventListener("click", actualizarMetricasScreen);
+    document.getElementById("btnCopyScreen").addEventListener("click", async () => {
+        const snapshot = JSON.stringify(ultimoReporte, null, 2); // Copia la instantánea visible, no la actualiza a mitad.
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error("API no disponible");
+            await navigator.clipboard.writeText(snapshot); // Puede rechazarse por permisos o contexto.
+            status.textContent = "Reporte copiado.";
+        } catch {
+            status.textContent = "No se pudo copiar automáticamente. Selecciona el reporte y cópialo manualmente.";
+        }
     });
-
-    document.getElementById('btnCopyScreen')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        navigator.clipboard?.writeText(JSON.stringify(ultimoReporte, null, 2));
-    });
-
-    // Escucha el evento "resize" en window para actualizar el estado y la vista ante la interacción.
-    window.addEventListener('resize', actualizarMetricasScreen);
-    screen.orientation?.addEventListener('change', actualizarMetricasScreen);
+    window.addEventListener("resize", actualizarMetricasScreen); // Actualiza viewport del contexto.
+    screen.orientation?.addEventListener("change", actualizarMetricasScreen); // API opcional.
     actualizarMetricasScreen();
 })();

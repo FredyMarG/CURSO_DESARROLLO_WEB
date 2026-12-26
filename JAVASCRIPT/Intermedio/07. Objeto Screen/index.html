@@ -9,7 +9,7 @@
                 <div class="hero-badges">
                     <span class="badge badge-purple">BOM (Browser Object Model)</span>
                     <span class="badge badge-cyan">window.screen</span>
-                    <span class="badge badge-emerald">Métricas de Hardware</span>
+                    <span class="badge badge-emerald">Métricas reportadas por el navegador</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -18,7 +18,7 @@
                 </h1>
 
                 <p class="hero-subtitle">
-                    Consulta en tiempo real la resolución física del monitor, el área útil libre de barras del sistema, la profundidad de color y la orientación mediante <code>window.screen</code>.
+                    Consulta en tiempo real las dimensiones que reporta el navegador en píxeles CSS, el área útil libre de barras del sistema, la profundidad de color y la orientación mediante <code>window.screen</code>.
                 </p>
 
                 <div class="hero-grid">
@@ -30,12 +30,12 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🪟</div>
                         <h3>Área Disponible</h3>
-                        <p>Descuenta la barra de tareas o Dock usando <code>availWidth</code> y <code>availHeight</code>.</p>
+                        <p>Consulta el espacio disponible usando <code>availWidth</code> y <code>availHeight</code>.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">🎨</div>
                         <h3>Profundidad de Color</h3>
-                        <p>Detecta bits por píxel del panel mediante <code>colorDepth</code> y <code>pixelDepth</code>.</p>
+                        <p>Consulta profundidad reportada mediante <code>colorDepth</code> y <code>pixelDepth</code>.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">📱</div>
@@ -55,7 +55,7 @@
                 </div>
 
                 <p class="lead-text">
-                    <code>window.screen</code> (o simplemente <code>screen</code>) forma parte del <strong>Browser Object Model (BOM)</strong> y expone propiedades de solo lectura sobre la pantalla física donde se muestra el navegador.
+                    <code>window.screen</code> (o simplemente <code>screen</code>) forma parte del <strong>Browser Object Model (BOM)</strong> y expone propiedades de solo lectura sobre la pantalla asociada al navegador; valores reportados, no medición del hardware.
                 </p>
 
                 <div class="comparison-grid academy-horizontal-grid">
@@ -88,7 +88,7 @@
 
                 <div class="code-card">
                     <div class="code-header"><span>dimensiones_screen.js</span></div>
-                    <pre><code>// Resolución total de la pantalla (ej. 1920 x 1080)
+                    <pre><code>// Dimensiones totales reportadas en píxeles CSS (ej. 1920 x 1080)
 const anchoTotal = screen.width;
 const altoTotal  = screen.height;
 
@@ -96,13 +96,13 @@ const altoTotal  = screen.height;
 const anchoDisponible = screen.availWidth;
 const altoDisponible  = screen.availHeight;
 
-// Píxeles reservados por el sistema operativo
-const altoBarraSO = altoTotal - altoDisponible;
-console.log(`Barra del SO: ${altoBarraSO}px`);</code></pre>
+// Diferencia entre las alturas total y disponible (no identifica una barra concreta)
+const diferenciaAlto = altoTotal - altoDisponible;
+console.log(`Diferencia: ${diferenciaAlto}px CSS`);</code></pre>
                 </div>
 
                 <div class="callout-box academy-mt-16">
-                    <strong>Uso práctico:</strong> Cuando abras una ventana emergente con <code>window.open()</code>, usa <code>screen.availWidth</code> y <code>screen.availHeight</code> para centrarla sin que quede tapada por la barra de tareas.
+                    <strong>Uso práctico:</strong> Cuando abras una ventana emergente con <code>window.open()</code>, usa <code>screen.availWidth</code> y <code>screen.availHeight</code> para estimar el área útil; el navegador puede ajustar o ignorar tamaño y posición.
                 </div>
             </div>
         </section>
@@ -118,11 +118,11 @@ console.log(`Barra del SO: ${altoBarraSO}px`);</code></pre>
                 <div class="comparison-grid academy-horizontal-grid">
                     <div class="glass-card border-cyan">
                         <h3>🎨 <code>screen.colorDepth</code></h3>
-                        <p>Devuelve el número de bits empleados para representar cada color en un píxel. En pantallas actuales suele ser <code>24</code> (16.7 millones de colores) o <code>30</code> (HDR).</p>
+                        <p>Reporta profundidad de color; muchos navegadores devuelven <code>24</code>. No demuestra HDR, gamut ni capacidad física del panel.</p>
                     </div>
                     <div class="glass-card border-emerald">
                         <h3>🔬 <code>screen.pixelDepth</code></h3>
-                        <p>Devuelve la profundidad de bits por píxel del búfer de pantalla. En los navegadores modernos coincide prácticamente siempre con <code>colorDepth</code>.</p>
+                        <p>Reporta profundidad de píxel; normalmente coincide con <code>colorDepth</code> por compatibilidad.</p>
                     </div>
                 </div>
 
@@ -130,7 +130,7 @@ console.log(`Barra del SO: ${altoBarraSO}px`);</code></pre>
                     <div class="code-header"><span>profundidad_color.js</span></div>
                     <pre><code>console.log("Bits de color:", screen.colorDepth); // 24
 console.log("Bits por píxel:", screen.pixelDepth); // 24
-console.log("Colores posibles:", 2 ** screen.colorDepth); // 16,777,216</code></pre>
+console.log("Colores posibles:", 2 ** screen.colorDepth); // combinaciones teóricas si devuelve 24; no mide colores del panel</code></pre>
                 </div>
             </div>
         </section>
@@ -180,8 +180,8 @@ console.log("Colores posibles:", 2 ** screen.colorDepth); // 16,777,216</code></
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td><code>screen.width / height</code></td><td>Monitor físico completo</td><td>No</td></tr>
-                            <tr><td><code>screen.availWidth / availHeight</code></td><td>Monitor sin barra de tareas / dock</td><td>No</td></tr>
+                            <tr><td><code>screen.width / height</code></td><td>Pantalla reportada en píxeles CSS</td><td>No</td></tr>
+                            <tr><td><code>screen.availWidth / availHeight</code></td><td>Área disponible reportada</td><td>No</td></tr>
                             <tr><td><code>window.outerWidth / outerHeight</code></td><td>Ventana completa del navegador (con pestañas y bordes)</td><td>Sí</td></tr>
                             <tr><td><code>window.innerWidth / innerHeight</code></td><td>Viewport visible de tu página web</td><td>Sí</td></tr>
                         </tbody>
@@ -199,17 +199,16 @@ console.log("Colores posibles:", 2 ** screen.colorDepth); // 16,777,216</code></
                 </div>
 
                 <p class="lead-text">
-                    En pantallas Retina o smartphones modernos, 1 píxel CSS puede equivaler a 2×2 o 3×3 píxeles físicos reales. Multiplicando <code>screen.width</code> por <code>window.devicePixelRatio</code> obtienes la resolución física real del panel.
-                </p>
+                    El DPR relaciona píxeles físicos del dispositivo y píxeles CSS para la página. El zoom de página puede cambiarlo; multiplicar screen.width por DPR da un producto orientativo, no una medición fiable de la resolución física del monitor. El navegador o el sistema pueden limitar los datos que exponen.</p>
 
                 <div class="code-card">
                     <div class="code-header"><span>densidad_hidpi.js</span></div>
                     <pre><code>const dpr = window.devicePixelRatio || 1;
-const fisicoAncho = Math.round(screen.width * dpr);
-const fisicoAlto  = Math.round(screen.height * dpr);
+const productoAncho = Math.round(screen.width * dpr);
+const productoAlto  = Math.round(screen.height * dpr);
 
 console.log(`CSS Lógico: ${screen.width}x${screen.height} | DPR: ${dpr}x`);
-console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
+console.log(`Producto orientativo (no resolución física): ${productoAncho}x${productoAlto}`);</code></pre>
                 </div>
             </div>
         </section>
@@ -268,7 +267,7 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
 
                     <div class="cards-grid-3" id="screenMetricsGrid">
                         <div class="glass-card border-cyan">
-                            <h3>📐 Resolución Total</h3>
+                            <h3>📐 Dimensiones CSS reportadas</h3>
                             <p class="academy-demo-metric academy-demo-cyan" id="mTotal">-</p>
                         </div>
                         <div class="glass-card border-emerald">
@@ -281,6 +280,7 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                         </div>
                     </div>
 
+                    <p id="screenCopyStatus" role="status"></p>
                     <pre id="screenConsole" class="code-block-mini academy-mt-14 academy-demo-log"></pre>
                 </div>
             </div>
@@ -298,7 +298,7 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                     <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
 
                     <div class="quiz-question" data-answer="b">
-                        <p><strong>1. ¿Qué propiedad descuenta la barra de tareas o el Dock del sistema operativo?</strong></p>
+                        <p><strong>1. ¿Qué propiedades informan del área disponible para ventanas?</strong></p>
                         <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
                             <button type="button" class="quiz-option" data-opt="a">screen.width y screen.height</button>
                             <button type="button" class="quiz-option" data-opt="b">screen.availWidth y screen.availHeight</button>
@@ -310,7 +310,7 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                     <div class="quiz-question" data-answer="a">
                         <p><strong>2. ¿Qué mide <code>screen.colorDepth</code>?</strong></p>
                         <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
-                            <button type="button" class="quiz-option" data-opt="a">La cantidad de bits usados por píxel para representar colores</button>
+                            <button type="button" class="quiz-option" data-opt="a">La profundidad de color reportada por el navegador</button>
                             <button type="button" class="quiz-option" data-opt="b">El brillo actual del monitor en porcentaje</button>
                             <button type="button" class="quiz-option" data-opt="c">La frecuencia de refresco en Hz</button>
                         </div>

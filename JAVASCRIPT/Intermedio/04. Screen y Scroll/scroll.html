@@ -35,9 +35,9 @@
 
         <section class="card">
             <h2>2. <code>IntersectionObserver</code> en Contenedor</h2>
-            <p class="desc">Haz scroll dentro del recuadro para detectar cuando la tarjeta objetivo entra en pantalla.</p>
-            <div id="observerStatus" class="output" aria-live="polite">Estado: Fuera de vista</div>
-            <div id="scrollContainer" class="scroll-container">
+            <p class="desc">Ampliación opcional del módulo 52: desplaza el recuadro con rueda o teclado para comprobar si al menos el 40 % de la tarjeta está visible.</p>
+            <div id="observerStatus" class="output" aria-live="polite">Estado: esperando medida</div>
+            <div id="scrollContainer" class="scroll-container" tabindex="0" role="region" aria-label="Área desplazable del observador">
                 <div class="spacer">Desplázate hacia abajo ↓</div>
                 <div id="targetCard" class="target-card">🎯 Elemento Observado</div>
                 <div class="spacer">Fin del contenedor</div>
@@ -46,7 +46,7 @@
 
         <section id="seccionObjetivo" class="card full-width">
             <h2>Sección Objetivo de <code>scrollIntoView({ behavior: "smooth" })</code></h2>
-            <p class="desc">Llegaste aquí con desplazamiento suave nativo.</p>
+            <p class="desc">Desplazamiento nativo; sin animación si se prefiere movimiento reducido.</p>
         </section>
     </main>
 

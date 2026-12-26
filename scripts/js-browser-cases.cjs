@@ -509,6 +509,116 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
   frame.style.width='1366px';
+  // M23–M27: casos semánticos de los cinco simuladores y actividades de BOM.
+  for(const [label,route] of [
+    ['M23','14. Expresiones Regulares'],['M24','01. Window'],['M25','03. Location'],
+    ['M26','04. Screen y Scroll'],['M27','07. Objeto Screen']
+  ]){
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Intermedio/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides && !!page().querySelector('[data-lab="true"]'));
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    const input=(element,value)=>{element.value=value;element.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    if(label==='M23'){
+      const mode=by('rxSimMode'), text=by('rxSimText'), stage=by('rxSimStage');
+      text.focus();input(text,'hola1234');
+      check('JS M23: coincidencia parcial y foco',stage.textContent.includes('Parcial: true | Completa: false')&&d.activeElement===text&&text.labels.length===1&&mode.labels.length===1);
+      input(text,'2026');check('JS M23: cuatro dígitos exactos',stage.textContent.includes('Parcial: true | Completa: true'));
+      mode.value='groups';mode.dispatchEvent(new w.Event('change'));input(text,'2026-02-31');
+      check('JS M23: forma no certifica calendario',stage.textContent.includes('"dia":"31"')&&stage.textContent.includes('no calendario'));
+      input(text,'no-fecha');check('JS M23: no desreferencia null',stage.textContent.includes('Sin coincidencia'));
+      mode.value='lastindex';mode.dispatchEvent(new w.Event('change'));input(text,'12 34');
+      check('JS M23: dos coincidencias reales y sus índices',stage.textContent==='1: true (lastIndex=2) | 2: true (lastIndex=5)');
+      input(text,'123');check('JS M23: fracaso restablece lastIndex',stage.textContent==='1: true (lastIndex=3) | 2: false (lastIndex=0)');
+    }else if(label==='M24'){
+      const select=by('wnProp'),btn=by('wnRef'),stage=by('simStage');
+      btn.focus();btn.click();
+      check('JS M24: medidas del contexto actual, etiqueta y foco',stage.textContent.includes('innerWidth = '+w.innerWidth+'px')&&select.labels.length===1&&d.activeElement===btn);
+      select.value='outer';select.dispatchEvent(new w.Event('input'));
+      check('JS M24: dimensión exterior distinta de viewport',stage.textContent.includes('outerWidth = '+w.outerWidth+'px'));
+      select.value='dims';select.dispatchEvent(new w.Event('input'));
+    }else if(label==='M25'){
+      const url=by('locUrl'),stage=by('simStage');
+      url.focus();input(url,'https://curso.dev:8080/temas?q=uno&q=dos#lista');
+      check('JS M25: host, hostname, repetidos y fragmento',stage.textContent.includes('host: "curso.dev:8080"')&&stage.textContent.includes('hostname: "curso.dev"')&&stage.textContent.includes('[["q","uno"],["q","dos"]]')&&stage.textContent.includes('hash: "#lista"')&&url.labels.length===1&&d.activeElement===url);
+      input(url,'data:text/plain,<b>literal</b>');
+      check('JS M25: URL opaca literal, sin nodo inyectado',stage.textContent.includes('<b>literal</b>')&&!stage.querySelector('b'));
+      input(url,'no-url');check('JS M25: error de análisis reemplaza salida anterior',url.getAttribute('aria-invalid')==='true'&&stage.textContent.includes('inválida')&&!by('simCode').textContent.includes('curso.dev'));
+      input(url,'https://curso.dev/?q=uno&q=dos#lista');
+      check('JS M25: recupera del error sin navegar',url.getAttribute('aria-invalid')==='false'&&w.location.pathname.includes('Location'));
+    }else if(label==='M26'){
+      const pos=by('scPos'),btn=by('scGo'),box=by('scBox');
+      const original=w.matchMedia;
+      try {
+        w.matchMedia=query=>query.includes('prefers-reduced-motion')?{matches:true}:original.call(w,query);
+        input(pos,'200');btn.focus();btn.click();
+        check('JS M26: scrollTop real e instantáneo con reducción de movimiento',Math.round(box.scrollTop)===200&&by('simCode').textContent.includes('"instant"')&&pos.labels.length===1&&d.activeElement===btn);
+        box.focus();check('JS M26: contenedor desplazable accesible al teclado',d.activeElement===box&&box.getAttribute('role')==='region'&&!!box.getAttribute('aria-label'));
+        input(pos,'0');btn.click();check('JS M26: retorno a cero',box.scrollTop===0);
+      }finally{w.matchMedia=original;}
+    }else{
+      by('btnRefreshScreen').focus();by('btnRefreshScreen').click();
+      const report=JSON.parse(by('screenConsole').textContent);
+      check('JS M27: medidas reales CSS y producto orientativo separado',report.screen.width===w.screen.width&&report.window.innerWidth===w.innerWidth&&typeof report.productoScreenPorDPRNoEsHardware==='string'&&!('hardwareFisicoEstimado' in report)&&d.activeElement===by('btnRefreshScreen'));
+      // Simula explícitamente resultados de permisos sin tocar el portapapeles del usuario.
+      const previous=Object.getOwnPropertyDescriptor(w.navigator,'clipboard');
+      try {
+        Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Permiso de prueba'))}});
+        by('btnCopyScreen').click();await waitFor('M27 copia rechazada',()=>by('screenCopyStatus').textContent.includes('manualmente'));
+        check('JS M27: copia rechazada ofrece alternativa',by('screenCopyStatus').getAttribute('role')==='status');
+        let copied='';
+        Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async value=>{copied=value;}}});
+        by('btnCopyScreen').click();await waitFor('M27 copia confirmada',()=>by('screenCopyStatus').textContent==='Reporte copiado.');
+        check('JS M27: éxito solo tras resolver la promesa',copied===by('screenConsole').textContent);
+      }finally{if(previous)Object.defineProperty(w.navigator,'clipboard',previous);else delete w.navigator.clipboard;}
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Intermedio/01. Window/window.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),dialog=by('modernDialog'),open=by('btnShowModal'),name=by('dialogNameInput'),submit=dialog.querySelector('button[type="submit"]');
+    // Prueba controlada de bloqueo: no abrir ventanas externas durante regresiones.
+    const nativeOpen=w.open;try{w.open=()=>null;by('btnOpenWin').click();check('JS M24: popup sin referencia muestra alternativa',by('winStatus').textContent.includes('bloqueó'));}finally{w.open=nativeOpen;}
+    open.focus();open.click();
+    name.value='   ';submit.click();check('JS M24: espacios no confirman diálogo',dialog.open&&!name.validity.valid&&dialog.getAttribute('aria-labelledby')==='dialogTitle');
+    name.value='Camila';name.dispatchEvent(new w.Event('input'));submit.click();
+    await waitFor('M24 dialog confirmado',()=>by('modalResult').textContent.includes('Camila'));
+    check('JS M24: confirmación y restitución del foco',!dialog.open&&d.activeElement===open);
+    open.click();check('JS M24: segundo intento reinicia returnValue',dialog.returnValue===''&&name.value==='');
+    if(typeof dialog.requestClose==='function')dialog.requestClose();else{dialog.dispatchEvent(new w.Event('cancel',{cancelable:true}));dialog.close();}
+    await waitFor('M24 cancelación nueva',()=>by('modalResult').textContent.includes('cancelado'));
+    check('JS M24: camino cancel tras confirmar no reutiliza resultado',!dialog.open&&d.activeElement===open&&!by('modalResult').textContent.includes('Camila'));
+  }
+  await go('JAVASCRIPT/Intermedio/03. Location/location.html');
+  {
+    const d=page(),by=id=>d.getElementById(id);
+    by('urlInput').value='https://curso.dev/a?q=uno&q=dos&promo=x&promo=y#fin';by('btnParseUrl').click();by('btnAddParam').click();
+    const parsed=new URL(by('urlInput').value);
+    check('JS M25 demo: set conserva repetidos ajenos y fragmento',parsed.searchParams.getAll('q').join(',')==='uno,dos'&&parsed.searchParams.getAll('promo').join(',')==='2026'&&parsed.hash==='#fin'&&by('urlOutput').textContent.includes('"dos"'));
+    by('urlInput').value='inválida';by('btnParseUrl').click();check('JS M25 demo: falla con estado accesible',by('urlInput').getAttribute('aria-invalid')==='true');
+  }
+  await go('JAVASCRIPT/Ejercicios/Intermedio/02 Mostrar Datos Web/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    w.history.replaceState(null,'','?q=azul#lista');by('aceptar').focus();by('aceptar').click();
+    check('JS actividad Mostrar Datos Web: query/hash/host y medidas reales',by('query').textContent.includes('?q=azul')&&by('fragment').textContent.includes('#lista')&&by('hostPort').textContent.includes(w.location.host)&&by('viewport').textContent.includes(String(w.innerWidth))&&by('screenSize').textContent.includes(String(w.screen.width))&&by('desplazamiento').textContent.includes(String(Math.round(w.scrollY)))&&d.activeElement===by('aceptar'));
+  }
+  await go('JAVASCRIPT/Ejercicios/Intermedio/01 Comprar Computador/index.html');
+  {
+    const d=page(),w=browser();
+    d.querySelector('.aceptar').click();
+    const actual=w.screen.width>=1920&&w.screen.height>=1080;
+    check('JS actividad Comprar Computador: decisión se refiere a CSS reportado',d.querySelector('.validacion').textContent.includes('px CSS')&&d.getElementById('msg-respuesta').textContent.includes(actual?'confirmada':'umbral'));
+    d.querySelector('.cancelar').click();check('JS actividad Comprar Computador: cancelación explícita',d.getElementById('msg-respuesta').textContent==='Compra cancelada.');
+  }
+  frame.style.width='1366px';
+
   await go('JAVASCRIPT/Intermedio/06. Eventos/Event Flow/index.html');
   {
     const d=page(),w=browser(),by=id=>d.getElementById(id);

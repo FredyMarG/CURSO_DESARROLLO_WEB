@@ -47,7 +47,7 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Lee las propiedades reales de window.screen y las dimensiones de la ventana.</li><li>Comprueba resolución mínima suficiente para el escenario.</li><li>Muestra confirmación de compra únicamente cuando el usuario acepta.</li></ul>
+            <ul><li>Lee las propiedades reales de window.screen y las dimensiones de la ventana.</li><li>Comprueba el umbral ficticio de 1920 × 1080 px CSS; no garantiza capacidad física de compra.</li><li>Muestra confirmación de compra únicamente cuando el usuario acepta.</li></ul>
             <p><strong>Resultado esperado:</strong> presenta los datos reales de pantalla y ventana y procesa la confirmación del usuario.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -91,7 +91,7 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Se comparan las dimensiones de screen en píxeles CSS con el mínimo Full HD reportado. No equivalen necesariamente a la resolución física. Los botones aceptan o cancelan una compra simulada.</p>
+            <p>Se comparan las dimensiones de screen en píxeles CSS con el umbral ficticio de 1920 × 1080 px CSS. No equivalen necesariamente a la resolución física. Los botones aceptan o cancelan una compra simulada.</p>
             <h3>Casos de prueba</h3><p>1920 × 1080: cumple; 2560 × 1440: cumple; 1366 × 768: no cumple; 1920 × 1079: no cumple; cancelar: Compra cancelada; redimensionar ventana: actualiza información sin cambiar necesariamente screen.</p>
             <p><strong>Alternativa válida:</strong> Extraer una función pura que reciba ancho y alto y utilizarla desde el controlador.</p>
             <h3>Código completo de la demostración</h3>
@@ -104,24 +104,24 @@ const validacion = document.querySelector(".validacion"); // Información de la 
 
 // Función cumpleResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
 function cumpleResolucion() {
-    return screen.width &gt;= 1920 &amp;&amp; screen.height &gt;= 1080; // Full HD mínimo en dimensiones reportadas por el navegador.
+    return screen.width &gt;= 1920 &amp;&amp; screen.height &gt;= 1080; // Umbral ficticio de 1920 × 1080 px CSS, no prueba Full HD físico.
 }
 
 // Función actualizarResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
 function actualizarResolucion() {
     validacion.className = "validacion academy-feedback-result " + (cumpleResolucion() ? "academy-feedback-success" : "academy-feedback-warning");
-    validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple la resolución mínima reportada." : "No cumple la resolución mínima reportada."); // Distingue pantalla de ventana.
+    validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple el umbral CSS de la simulación." : "No cumple el umbral CSS de la simulación."); // Distingue pantalla de ventana.
 }
 // Función mostrarResultado (recibiendo (texto, correcto)): encapsula esta lógica de 1 Comprar Computador.
 function mostrarResultado(texto, correcto) {
     mensaje.textContent = texto; // Inserta la respuesta como texto.
-    mensaje.className = "resultado-msg academy-feedback-result " + (correcto ? "academy-feedback-success" : "academy-feedback-warning"); // Estado semántico.
+    mensaje.className = "resultado-msg academy-feedback-result " + (correcto ? "success academy-feedback-success" : "error academy-feedback-warning"); // Estado semántico.
     solucion.hidden = false; // Presenta el resultado.
     // La respuesta permanece visible hasta la siguiente decisión, para facilitar su lectura.
 }
 document.querySelector(".aceptar").addEventListener("click", () =&gt; {
     const valido = cumpleResolucion(); // Comprueba la condición del ejercicio.
-    mostrarResultado(valido ? "Compra simulada confirmada." : "La resolución reportada es inferior a Full HD.", valido); // No simula éxito si no cumple.
+    mostrarResultado(valido ? "Compra simulada confirmada." : "Las dimensiones CSS reportadas son inferiores al umbral de la simulación.", valido); // No simula éxito si no cumple.
 });
 document.querySelector(".cancelar").addEventListener("click", () =&gt; mostrarResultado("Compra cancelada.", false)); // Cancela la decisión.
 window.addEventListener("resize", actualizarResolucion); // Refresca las dimensiones.

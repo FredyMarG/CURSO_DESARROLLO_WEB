@@ -44,10 +44,10 @@ const profundidadDeColor = screenAPI.colorDepth;
 // Prepara profundidadDePixel con el valor derivado de screenAPI.pixelDepth.
 const profundidadDePixel = screenAPI.pixelDepth;
 
-console.log("=== 🖥️ GUÍA PRÁCTICA DEL OBJETO SCREEN ==="); // Imprime salida en consola
-console.log("Resolución total (width x height):", anchoTotal, "x", altoTotal); // Imprime salida en consola
+console.log("=== GUÍA PRÁCTICA DEL OBJETO SCREEN (" + (esNavegador ? "medición del navegador" : "datos simulados en Node") + ") ==="); // Imprime salida en consola
+console.log("Dimensiones reportadas (px CSS, width x height):", anchoTotal, "x", altoTotal); // Imprime salida en consola
 console.log("Área disponible (availWidth x availHeight):", anchoDisponible, "x", altoDisponible); // Imprime salida en consola
-console.log("Espacio reservado por barra del SO:", `${anchoTotal - anchoDisponible}px ancho / ${altoTotal - altoDisponible}px alto`); // Imprime salida en consola
+console.log("Diferencia total-disponible (px CSS):", `${anchoTotal - anchoDisponible}px ancho / ${altoTotal - altoDisponible}px alto`); // Imprime salida en consola
 console.log("Profundidad de color / píxel:", profundidadDeColor, "bits /", profundidadDePixel, "bits"); // Imprime salida en consola
-console.log("Orientación:", screenAPI.orientation?.type || "desconocida", `(${screenAPI.orientation?.angle ?? 0}°)`); // Imprime salida en consola
-console.log("Píxeles físicos estimados (DPR " + dpr + "x):", Math.round(anchoTotal * dpr), "x", Math.round(altoTotal * dpr)); // Imprime salida en consola
+console.log("Orientación:", screenAPI.orientation?.type || "desconocida", `(${screenAPI.orientation?.angle ?? "no disponible"}°)`); // Imprime salida en consola
+console.log("Producto screen × DPR (no prueba hardware; DPR " + dpr + "x):", Math.round(anchoTotal * dpr), "x", Math.round(altoTotal * dpr)); // Imprime salida en consola

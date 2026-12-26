@@ -50,7 +50,7 @@
                     Una expresión regular describe un patrón de texto. Usa la forma <strong>literal</strong> cuando el patrón es fijo (se compila una vez al cargar) y <code>new RegExp()</code> solo cuando necesitas armar el patrón desde una variable:
                 </p>
                 <pre class="code-block"><code>const fijo = /^[a-z0-9]+$/i; // Recomendado si no cambia
-const palabra = 'node';
+const palabra = 'node'; // Texto fijo de confianza; si es externo, RegExp.escape() cuando esté disponible.
 const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en strings</code></pre>
             </div>
         </section>
@@ -68,10 +68,10 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
                 <table class="compare-table">
                     <thead><tr><th>Flag</th><th>Efecto</th><th>Ejemplo</th></tr></thead>
                     <tbody>
-                        <tr><td><code>g</code></td><td>Global: encuentra <strong>todas</strong> las coincidencias, no solo la 1.ª</td><td><code>'a1b2'.match(/\d/g)</code> → <code>['1','2']</code></td></tr>
+                        <tr><td><code>g</code></td><td>Global: los métodos de búsqueda global recorren coincidencias; <code>test()</code> solo devuelve un booleano y conserva <code>lastIndex</code></td><td><code>'a1b2'.match(/\d/g)</code> → <code>['1','2']</code></td></tr>
                         <tr><td><code>i</code></td><td>Ignora mayúsculas y minúsculas</td><td><code>/node/i.test('NODE')</code> → <code>true</code></td></tr>
                         <tr><td><code>m</code></td><td>Multilínea: <code>^</code> y <code>$</code> aplican a cada línea</td><td><code>/^error/gm</code></td></tr>
-                        <tr><td><code>u</code></td><td>Soporte Unicode completo (acentos y emojis)</td><td><code>/\p{L}+/gu</code></td></tr>
+                        <tr><td><code>u</code></td><td>Modo Unicode: procesa puntos de código y permite escapes de propiedades; no equivale a grafemas</td><td><code>/\p{L}+/gu</code></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -91,8 +91,8 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
                     <thead><tr><th>Patrón</th><th>Coincide con</th></tr></thead>
                     <tbody>
                         <tr><td><code>\d</code> / <code>\D</code></td><td>Dígito (<code>0–9</code>) / Cualquier carácter que NO sea dígito</td></tr>
-                        <tr><td><code>\w</code> / <code>\W</code></td><td>Letra ASCII, número o <code>_</code> / Símbolos y espacios</td></tr>
-                        <tr><td><code>\s</code> / <code>\S</code></td><td>Espacio, tabulador o salto / Carácter visible</td></tr>
+                        <tr><td><code>\w</code> / <code>\W</code></td><td>Letra ASCII, número o <code>_</code> / Todo carácter no incluido (también muchas letras Unicode)</td></tr>
+                        <tr><td><code>\s</code> / <code>\S</code></td><td>Espacio, tabulador o salto / Carácter que no es espacio en blanco</td></tr>
                         <tr><td><code>[a-z]</code> / <code>[^0-9]</code></td><td>Rango de letras / Todo excepto números</td></tr>
                     </tbody>
                 </table>
@@ -103,11 +103,11 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
         <section class="slide" data-slide="5" data-title="Anclas: ^, $ y \b">
             <div class="slide-header">
                 <span class="slide-kicker">INTERMEDIO · 5 · LÍMITES EXACTOS</span>
-                <h2 class="slide-title">Anclas: Por Qué <code>^</code> y <code>$</code> Son Obligatorios al Validar</h2>
+                <h2 class="slide-title">Anclas: <code>^</code> y <code>$</code> para validar la cadena completa</h2>
             </div>
             <div class="glass-card">
                 <p>
-                    Sin <code>^</code> (inicio) y <code>$</code> (fin), <code>/\d{4}/</code> devolvería <code>true</code> para <code>"hola1234mundo"</code> porque encontró 4 dígitos en el medio. Para validar todo el texto usa siempre anclas:
+                    Sin <code>^</code> (inicio) y <code>$</code> (fin), <code>/\d{4}/</code> devolvería <code>true</code> para <code>"hola1234mundo"</code> porque encontró 4 dígitos en el medio. Para validar este formato completo usa ambas anclas sin bandera <code>m</code>; comprobar formato no demuestra que el dato exista:
                 </p>
                 <pre class="code-block"><code>/\d{4}/.test('hola1234mundo');   // true (¡peligro en validaciones!)
 /^\d{4}$/.test('hola1234mundo'); // false (exige exactamente 4 dígitos)
@@ -149,7 +149,7 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
                 </p>
                 <pre class="code-block"><code>const re = /^(?&lt;anio&gt;\d{4})-(?&lt;mes&gt;\d{2})-(?&lt;dia&gt;\d{2})$/;
 const res = '2026-11-25'.match(re);
-console.log(res.groups); // { anio: '2026', mes: '11', dia: '25' }</code></pre>
+console.log(res?.groups); // { anio: '2026', mes: '11', dia: '25' }</code></pre>
             </div>
         </section>
 
@@ -163,7 +163,7 @@ console.log(res.groups); // { anio: '2026', mes: '11', dia: '25' }</code></pre>
                 <p>
                     Elige el método según si quieres validar, extraer o transformar texto:
                 </p>
-                <pre class="code-block"><code>// 1) Validar (booleano)
+                <pre class="code-block"><code>// 1) Validar forma orientativa de correo (booleano, no comprueba existencia)
 /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test('ana@dev.io'); // true
 
 // 2) Limpiar espacios múltiples con replace()
@@ -202,10 +202,10 @@ console.log(re.test('123')); // false (busca desde índice 3!)
                     Evita cuantificadores anidados como <code>(a+)+</code> (pueden congelar el hilo principal de JS/Node ante entradas maliciosas, ataque llamado <strong>ReDoS</strong>). Usa patrones simples y acotados:
                 </p>
                 <table class="compare-table">
-                    <thead><tr><th>Validación</th><th>Patrón seguro</th></tr></thead>
+                    <thead><tr><th>Validación</th><th>Patrón de formato (no garantía de seguridad)</th></tr></thead>
                     <tbody>
                         <tr><td>Slug de URL</td><td><code>/^[a-z0-9]+(?:-[a-z0-9]+)*$/</code></td></tr>
-                        <tr><td>Fecha ISO <code>YYYY-MM-DD</code></td><td><code>/^\d{4}-\d{2}-\d{2}$/</code></td></tr>
+                        <tr><td>Forma de fecha <code>YYYY-MM-DD</code> (no fecha civil válida)</td><td><code>/^\d{4}-\d{2}-\d{2}$/</code></td></tr>
                         <tr><td>Solo dígitos (PIN 4–6)</td><td><code>/^\d{4,6}$/</code></td></tr>
                     </tbody>
                 </table>
@@ -243,16 +243,17 @@ console.log(re.test('123')); // false (busca desde índice 3!)
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Caso RegExp</label>
+                        <label for="rxSimMode">Caso RegExp</label>
                         <select id="rxSimMode">
                             <option value="anchors">Sin anclas vs con ^ y $</option>
                             <option value="groups">Grupos nombrados (?&lt;clave&gt;...)</option>
                             <option value="lastindex">Trampa de .test() con flag g</option>
                         </select>
                     </div>
+                    <div class="sim-control"><label for="rxSimText">Texto de prueba (máximo 120 caracteres)</label><input id="rxSimText" type="text" maxlength="120" value="hola1234" /></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-align-main-center" id="rxSimStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-align-main-center" id="rxSimStage" role="status"></div>
                     <pre class="sim-code" id="rxSimCode"></pre>
                 </div>
             </div>
@@ -309,7 +310,7 @@ console.log(re.test('123')); // false (busca desde índice 3!)
                 <div class="lab-presets">
                     <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  // Pruebas de validación de emails, fechas con grupos nombrados y creación de slugs
+  // Comprueba formatos orientativos: no valida existencia de correos ni fechas civiles
   const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const emails = [&#x27;ana@curso.dev&#x27;, &#x27;malo@&#x27;, &#x27;sin-arroba.com&#x27;];
 
@@ -317,14 +318,14 @@ console.log(re.test('123')); // false (busca desde índice 3!)
   const fecha = &#x27;2026-11-25&#x27;.match(reFecha)?.groups;
 
   document.getElementById(&#x27;out&#x27;).innerHTML =
-    emails.map(e =&gt; `&lt;div&gt;${e}: ${reEmail.test(e) ? &#x27;✅ válido&#x27; : &#x27;❌ inválido&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;) +
+    emails.map(e =&gt; `&lt;div&gt;${e}: ${reEmail.test(e) ? &#x27;✅ coincide en forma&#x27; : &#x27;❌ no coincide&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;) +
     `&lt;pre&gt;Fecha extraída: ${JSON.stringify(fecha)}&lt;/pre&gt;`;
 &lt;/script&gt;">Validador + Grupos Nombrados</button>
                 </div>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  // Pruebas de validación de emails, fechas con grupos nombrados y creación de slugs
+  // Comprueba formatos orientativos: no valida existencia de correos ni fechas civiles
   const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const emails = [&#x27;ana@curso.dev&#x27;, &#x27;malo@&#x27;, &#x27;sin-arroba.com&#x27;];
 
@@ -332,7 +333,7 @@ console.log(re.test('123')); // false (busca desde índice 3!)
   const fecha = &#x27;2026-11-25&#x27;.match(reFecha)?.groups;
 
   document.getElementById(&#x27;out&#x27;).innerHTML =
-    emails.map(e =&gt; `&lt;div&gt;${e}: ${reEmail.test(e) ? &#x27;✅ válido&#x27; : &#x27;❌ inválido&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;) +
+    emails.map(e =&gt; `&lt;div&gt;${e}: ${reEmail.test(e) ? &#x27;✅ coincide en forma&#x27; : &#x27;❌ no coincide&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;) +
     `&lt;pre&gt;Fecha extraída: ${JSON.stringify(fecha)}&lt;/pre&gt;`;
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
@@ -340,36 +341,38 @@ console.log(re.test('123')); // false (busca desde índice 3!)
             </div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../08.%20Try-Catch/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=EXPRESIONES%20REGULARES.md">Apuntes</a> <a class="nav-btn" href="../01.%20Window/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        // IIFE para aislar variables del simulador
+        // Simulador M23: entradas acotadas y patrones constantes, sin evaluar código del estudiante.
         (function () {
-            const mode = document.getElementById('rxSimMode');
-            const stage = document.getElementById('rxSimStage');
-            const code = document.getElementById('rxSimCode');
-            if (!mode || !stage || !code) return;
-
-            // Actualiza la explicación visual y el ejemplo según la opción seleccionada
+            const mode = document.getElementById('rxSimMode'); // Selección de la competencia.
+            const input = document.getElementById('rxSimText'); // Texto, nunca sintaxis de expresión regular.
+            const stage = document.getElementById('rxSimStage'); // Resultado anunciado como texto.
+            const code = document.getElementById('rxSimCode'); // Código reproducible.
+            const examples = {anchors: 'hola1234', groups: '2026-11-25', lastindex: '123'}; // Casos iniciales.
             function update() {
+                const text = input.value.slice(0, 120); // Acota incluso valores asignados por un script.
                 if (mode.value === 'anchors') {
-                    stage.innerHTML = `
-                        <div style="color:#ff3358;">/\\d{4}/.test('hola1234') -> true (encuentra en el medio)</div>
-                        <div style="color:#00ff88;font-weight:700;">/^\\d{4}$/.test('hola1234') -> false (exige exactitud)</div>
-                    `;
-                    code.textContent = `/^\\d{4}$/.test('2026'); // true`;
+                    const partial = /\d{4}/.test(text); // Busca cuatro dígitos en cualquier posición.
+                    const whole = /^\d{4}$/.test(text); // Exige exactamente cuatro dígitos.
+                    stage.textContent = 'Parcial: ' + partial + ' | Completa: ' + whole;
+                    code.textContent = '/\\d{4}/.test(' + JSON.stringify(text) + '); // ' + partial + '\n/^\\d{4}$/.test(' + JSON.stringify(text) + '); // ' + whole;
                 } else if (mode.value === 'groups') {
-                    stage.innerHTML = `
-                        <div style="color:#00ff88;font-weight:700;">(?&lt;nombre&gt;...) crea propiedades limpias en match().groups</div>
-                        <div style="color:#38bdf8;">Ideal para fechas, versiones SemVer o rutas.</div>
-                    `;
-                    code.textContent = `const { groups } = '2026-11-25'.match(/^(?<anio>\\d{4})-(?<mes>\\d{2})-(?<dia>\\d{2})$/);`;
+                    const match = /^(?<anio>\d{4})-(?<mes>\d{2})-(?<dia>\d{2})$/.exec(text); // Extrae solo la forma.
+                    stage.textContent = match ? JSON.stringify(match.groups) + ' (forma, no calendario)' : 'Sin coincidencia (null)';
+                    code.textContent = 'const re = /^(?<anio>\\d{4})-(?<mes>\\d{2})-(?<dia>\\d{2})$/;\nconsole.log(re.exec(' + JSON.stringify(text) + ')?.groups);';
                 } else {
-                    stage.innerHTML = `
-                        <div style="color:#ff3358;">const r = /\\d+/g; r.test('123') -> true; r.test('123') -> false!</div>
-                        <div style="color:#00ff88;font-weight:700;">Usa /\\d+/ sin flag "g" cuando valides con .test()</div>
-                    `;
-                    code.textContent = `const soloDigitos = /^\\d+$/;\nsoloDigitos.test('123'); // siempre true`;
+                    const pattern = /\d+/g; // Patrón nuevo por prueba, mismo objeto en las dos llamadas.
+                    const first = pattern.test(text); // Actualiza lastIndex si encuentra una coincidencia.
+                    const firstIndex = pattern.lastIndex; // Guarda estado antes de la segunda llamada.
+                    const second = pattern.test(text); // Busca desde lastIndex, puede encontrar otro grupo.
+                    stage.textContent = '1: ' + first + ' (lastIndex=' + firstIndex + ') | 2: ' + second + ' (lastIndex=' + pattern.lastIndex + ')';
+                    code.textContent = 'const re = /\\d+/g;\nre.test(' + JSON.stringify(text) + ');\nre.test(' + JSON.stringify(text) + ');';
                 }
             }
-            mode.addEventListener('input', update);
-            update();
+            mode.addEventListener('change', () => { // Cambia de escenario con un ejemplo pertinente.
+                input.value = examples[mode.value];
+                update();
+            });
+            input.addEventListener('input', update); // Recalcula al escribir; no mueve el foco.
+            update(); // Inicializa la vista.
         })();
     </script></body></html>

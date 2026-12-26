@@ -1,5 +1,9 @@
 # 🌐 GUÍA OBJETO WINDOW EN JAVASCRIPT
 
+**Nivel:** Intermedio (M24).  
+**Prerrequisitos:** DOM (M18), eventos (M19), funciones y condicionales.  
+**Objetivos verificables:** distinguir Window, Document y objeto global; tratar apertura bloqueada, cierre y mismo origen; comparar diálogo nativo y modal con teclado; medir viewport y desplazamiento. No requiere Node ni servicios externos.
+
 ---
 
 
@@ -166,11 +170,15 @@ button.addEventListener('click', () => {
 ### 🔄 INTERACTUAR CON LA VENTANA ABIERTA
 
 ```js
-const ventana = window.open("https://google.com")
-
-ventana.document.title = "Mi Ventana"
-
-ventana.document.body.innerHTML = "<h1>Hola</h1>"
+// Ejecutar desde un botón. about:blank hereda el origen de quien abre.
+const ventana = window.open("", "_blank", "width=400,height=300");
+if (ventana && !ventana.closed) {
+    ventana.document.title = "Mi Ventana";
+    const titulo = ventana.document.createElement("h1");
+    titulo.textContent = "Hola";
+    ventana.document.body.replaceChildren(titulo);
+}
+// No intentes leer el DOM de un sitio de otro origen.
 ```
 
 ---
@@ -200,7 +208,7 @@ Solo funciona correctamente si la ventana fue abierta con JavaScript.
 ```js
 const ventana = window.open("https://google.com")
 
-ventana.close()
+if (ventana && !ventana.closed) ventana.close();
 ```
 
 ---
@@ -349,7 +357,7 @@ console.log(nombre)
 
 #### ⚠️ IMPORTANTE
 
-Todo lo que devuelve es TEXTO.
+Devuelve cadena (posiblemente vacía) si se acepta, o null si se cancela.
 
 ---
 
@@ -372,9 +380,11 @@ Resultado:
 #### ✅ Solución
 
 ```js
-const edad = Number(prompt("Edad"))
-
-console.log(edad + 10)
+const respuesta = prompt("Edad");
+if (respuesta !== null && respuesta.trim() !== "") {
+    const edad = Number(respuesta);
+    if (Number.isFinite(edad) && edad >= 0) console.log(edad + 10);
+}
 ```
 
 ---
@@ -489,10 +499,10 @@ if(eliminar){
 ### ✅ Solicitar edad
 
 ```js
-const edad = Number(prompt("¿Edad?"))
-
-if(edad >= 18){
-    alert("Mayor de edad")
+const respuesta = prompt("¿Edad?");
+if (respuesta !== null && respuesta.trim() !== "") {
+    const edad = Number(respuesta);
+    if (Number.isInteger(edad) && edad >= 18) alert("Mayor de edad");
 }
 ```
 
@@ -611,7 +621,7 @@ console.log(window)
 ### ✅ Verificar si ventana está cerrada
 
 ```js
-console.log(ventana.closed)
+console.log(ventana ? ventana.closed : "Sin referencia")
 ```
 
 ---
@@ -651,21 +661,22 @@ Crear una página que:
 ### ✅ Código
 
 ```js
-const nombre = prompt("¿Nombre?")
+const entrada = prompt("¿Nombre?");
+const nombre = entrada?.trim();
 
-const entrar = confirm(`Hola ${nombre}, ¿entrar?`)
+const entrar = Boolean(nombre) && confirm(`Hola ${nombre}, ¿entrar?`)
 
 if(entrar){
 
     alert(`Bienvenido ${nombre}`)
 
     const ventana = window.open(
-        "https://google.com",
-        "MiVentana",
+        "", // ventana local de demostración; no requiere red
+        "_blank",
         "width=600,height=400"
     )
 
-    console.log(ventana.closed)
+    console.log(ventana ? ventana.closed : "Sin referencia de ventana");
 
 }else{
 
@@ -709,14 +720,14 @@ Es una de las bases MÁS importantes del desarrollo web frontend profesional.
 
 ## 🚀 Alternativas Modernas a `alert()`, `prompt()` y `confirm()`
 
-Los diálogos nativos (`alert`, `prompt`, `confirm`) **bloquean por completo el hilo principal** y no se pueden estilizar. En aplicaciones modernas se utiliza la etiqueta HTML nativa **`<dialog>`** con `.showModal()`:
+Los diálogos nativos (`alert`, `prompt`, `confirm`) suspenden el flujo de script que espera la respuesta (el navegador puede suprimirlos) y no se pueden estilizar. En aplicaciones modernas se utiliza la etiqueta HTML nativa **`<dialog>`** con `.showModal()`:
 
 ```javascript
 const modal = document.querySelector("#mi-dialogo");
 modal.showModal(); // Abre modal accesible con soporte nativo para tecla ESC y ::backdrop
 ```
 
-Además, al usar `window.open(url, "_blank", "noopener,noreferrer")`, evita que la pestaña abierta acceda a `window.opener` (seguridad contra *tabnabbing*).
+Además, al usar `window.open(url, "_blank", "noopener,noreferrer")`, evita que la pestaña abierta acceda a `window.opener` (protección contra tabnabbing); puede devolver null aun cuando se abra la página. No se usa ese modo cuando el ejercicio necesita controlar una ventana local de confianza.
 
 ---
 
@@ -725,9 +736,9 @@ Además, al usar `window.open(url, "_blank", "noopener,noreferrer")`, evita que 
 | Propiedad / Método | Descripción | Ejemplo |
 | :--- | :--- | :--- |
 | `window.open(url, target, features)` | Abre nueva pestaña o ventana segura. | `window.open(url, "_blank", "noopener,noreferrer")` |
-| `ventana.close()` / `.closed` | Cierra ventana abierta por script y verifica estado. | `if (!win.closed) win.close();` |
+| `ventana.close()` / `.closed` | Cierra ventana abierta por script y verifica estado. | `if (win && !win.closed) win.close();` |
 | `window.innerWidth` / `innerHeight` | Ancho y alto del área visible del viewport. | `console.log(window.innerWidth)` |
-| `window.devicePixelRatio` | Densidad de píxeles de la pantalla (Retina/HiDPI). | `window.devicePixelRatio` |
+| `window.devicePixelRatio` | Relación de píxeles físicos y CSS de la página; puede cambiar con zoom. | `window.devicePixelRatio` |
 | `dialog.showModal()` | Reemplazo moderno, no bloqueante, de `alert`/`confirm`. | `document.querySelector("dialog").showModal()` |
 | `window.print()` | Abre el diálogo de impresión del navegador. | `btnPrint.onclick = () => window.print()` |
 | `window.stop()` | Detiene la descarga de recursos de la página. | `window.stop()` |
@@ -746,3 +757,45 @@ Abre una ventana bloqueada por el navegador y examina el retorno.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Si recibes null, ofrece un enlace y evita acceder a la ventana.
+
+## Laboratorio autónomo de ventanas y diálogo accesible
+Window es el contexto de navegación, como el marco de un escritorio; document es su hoja de contenido. Un WindowProxy puede seguir representando una ventana aunque navegue a otro origen. No es permiso para leer el DOM. En scripts clásicos, var global puede ser propiedad de Window; let/const global y declaraciones de módulo no tienen esa equivalencia; Node no ofrece window.
+
+```text
+clic → window.open → referencia o null
+                          ↓
+                 mismo origen + abierta → acceso al documento
+                 otro origen → no leer DOM
+```
+
+1. Abre window.html. Antes de abrir, consulta estado; solicita ventana en blanco, lee closed y ciérrala. Si se bloquea la apertura, registra null y usa el diálogo local. No desactives protecciones.
+2. Abre el modal con Tab/Enter. Envía solo espacios: permanece abierto. Confirma nombre ficticio; verifica texto y retorno de foco.
+3. Vuelve a abrir, cancela con Escape; no debe conservar confirmación anterior. Prueba Cancelar explícito.
+4. En inspector Window, reduce ancho, compara innerWidth y outerWidth; cambia selección a scroll. En marco incrustado las medidas son de su contexto.
+
+## Ejercicios y evaluación
+- Guiado: obtener ancho/alto interior y exterior; registrar una medida antes/después.
+- Semiguiado: convertir prompt a número, distinguir cancelar, vacío, inválido y cero.
+- Autónomo: reconstruir diálogo de confirmación con nombre accesible, validación, cancelar/Escape y retorno de foco. Alternativa enlace local si popup no está disponible.
+- Evaluación: demuestra cuatro estados del valor, explica el límite cross-origin, prueba cancelar después de confirmar; no se acredita dominio por ejecutar referencia.
+
+### Ayudas progresivas
+1. Conceptual: open puede dar null; dialog conserva returnValue.
+2. Herramienta: trim, Number.isFinite, showModal, close, eventos cancel y close.
+3. Procedimiento: primero null/vacío, luego conversión; reinicia returnValue al abrir y restaura foco.
+4. Solución: compara tu implementación con Window.js y este caso puro.
+
+### Solución razonada
+```javascript
+function leerCantidad(valor) {
+    if (valor === null) return "cancelado";
+    if (valor.trim() === "") return "vacío";
+    const numero = Number(valor);
+    return Number.isFinite(numero) ? numero : "inválido";
+}
+console.log([null, "", "hola", "0", "12"].map(leerCantidad));
+// ["cancelado", "vacío", "inválido", 0, 12]
+```
+El diálogo del ejercicio es formulario method="dialog": submit establece returnValue a confirmación; Escape no debe reutilizar resultado antiguo. Enlaces externos no necesitan acceso a ventana, usa noopener; la demostración local controlada se conserva.
+
+Referencias: [Window](https://developer.mozilla.org/en-US/docs/Web/API/Window), [open](https://developer.mozilla.org/en-US/docs/Web/API/Window/open), [same-origin](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy), [HTMLDialogElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement).

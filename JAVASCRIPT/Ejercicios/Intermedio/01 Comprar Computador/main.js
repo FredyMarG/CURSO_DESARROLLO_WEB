@@ -6,13 +6,13 @@ const validacion = document.querySelector(".validacion"); // Información de la 
 
 // Función cumpleResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
 function cumpleResolucion() {
-    return screen.width >= 1920 && screen.height >= 1080; // Full HD mínimo en dimensiones reportadas por el navegador.
+    return screen.width >= 1920 && screen.height >= 1080; // Umbral ficticio de 1920 × 1080 px CSS, no prueba Full HD físico.
 }
 
 // Función actualizarResolucion (sin parámetros): encapsula esta lógica de 1 Comprar Computador.
 function actualizarResolucion() {
     validacion.className = "validacion academy-feedback-result " + (cumpleResolucion() ? "academy-feedback-success" : "academy-feedback-warning");
-    validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple la resolución mínima reportada." : "No cumple la resolución mínima reportada."); // Distingue pantalla de ventana.
+    validacion.textContent = "Pantalla: " + screen.width + " × " + screen.height + " px CSS. Ventana: " + innerWidth + " × " + innerHeight + ". " + (cumpleResolucion() ? "Cumple el umbral CSS de la simulación." : "No cumple el umbral CSS de la simulación."); // Distingue pantalla de ventana.
 }
 // Función mostrarResultado (recibiendo (texto, correcto)): encapsula esta lógica de 1 Comprar Computador.
 function mostrarResultado(texto, correcto) {
@@ -23,7 +23,7 @@ function mostrarResultado(texto, correcto) {
 }
 document.querySelector(".aceptar").addEventListener("click", () => {
     const valido = cumpleResolucion(); // Comprueba la condición del ejercicio.
-    mostrarResultado(valido ? "Compra simulada confirmada." : "La resolución reportada es inferior a Full HD.", valido); // No simula éxito si no cumple.
+    mostrarResultado(valido ? "Compra simulada confirmada." : "Las dimensiones CSS reportadas son inferiores al umbral de la simulación.", valido); // No simula éxito si no cumple.
 });
 document.querySelector(".cancelar").addEventListener("click", () => mostrarResultado("Compra cancelada.", false)); // Cancela la decisión.
 window.addEventListener("resize", actualizarResolucion); // Refresca las dimensiones.

@@ -89,21 +89,21 @@ const ok = confirm("¿Continuar?");
 <pre class="code-block"><code>alert(&quot;Hola&quot;)</code></pre>
 <p>REALMENTE estás escribiendo:</p>
 <pre class="code-block"><code>window.alert(&quot;Hola&quot;)</code></pre>
-<p>El navegador permite omitir <code>window</code>.</p></div>
+<p>En el navegador las propiedades globales de Window pueden consultarse sin el prefijo, pero una variable local puede ocultarlas. Los módulos y las declaraciones let/const no crean automáticamente propiedades de window. Node.js no ofrece Window.</p></div>
         </section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> En aplicaciones reales, reemplaza <code>alert()</code> y <code>confirm()</code> por modales HTML/CSS no bloqueantes.</div>
+            <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> En aplicaciones reales, reemplaza <code>alert()</code> y <code>confirm()</code> por modales nativos <code>&lt;dialog&gt;</code> con foco, nombre, cancelación y devolución de foco. Una ventana externa puede devolver null (bloqueo o noopener) y su DOM está protegido por el mismo origen.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Window">
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · BROWSER OBJECT MODEL</span><h2 class="slide-title">🎛️ Inspector en Vivo del Objeto <code>window</code></h2><p class="slide-lead">Consulta en tiempo real las dimensiones del viewport y propiedades clave del BOM.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Propiedad a inspeccionar</label><select id="wnProp"><option value="dims">innerWidth / innerHeight</option><option value="outer">outerWidth / outerHeight</option><option value="scroll">scrollX / scrollY</option></select></div>
+      <div class="sim-control"><label for="wnProp">Propiedad a inspeccionar</label><select id="wnProp"><option value="dims">innerWidth / innerHeight</option><option value="outer">outerWidth / outerHeight</option><option value="scroll">scrollX / scrollY</option></select></div>
       <div class="sim-control"><button type="button" id="wnRef" class="preset-btn active academy-control-full">↻ Leer window ahora</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-align-main-center" id="simStage" role="status"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -143,9 +143,9 @@ const ok = confirm("¿Continuar?");
           outer: `window.outerWidth = ${window.outerWidth}px | window.outerHeight = ${window.outerHeight}px`,
           scroll: `window.scrollX = ${Math.round(window.scrollX)}px | window.scrollY = ${Math.round(window.scrollY)}px`
         };
-        st.innerHTML = '<div style="color:#00ff88;font-weight:700;">' + map[pr.value] + '</div>';
+        st.textContent = map[pr.value]; // Actualiza el resultado sin marcado HTML.
         cd.textContent = `console.log(${pr.value === 'dims' ? 'window.innerWidth, window.innerHeight' : pr.value === 'outer' ? 'window.outerWidth, window.outerHeight' : 'window.scrollX, window.scrollY'});`;
       }
-      btn.addEventListener('click', upd); pr.addEventListener('input', upd); window.addEventListener('resize', upd); upd();
+      btn.addEventListener('click', upd); pr.addEventListener('input', upd); window.addEventListener('resize', upd); window.addEventListener('scroll', () => { if (pr.value === 'scroll') upd(); }, {passive:true}); upd();
         })();
     </script></body></html>

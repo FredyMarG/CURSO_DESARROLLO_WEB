@@ -577,3 +577,72 @@ test('M19: solucionario literal de delegación, identidad de tarea y retorno de 
     assert.match(script,/row.contains\(document.activeElement\)/);
     assert.match(script,/board.contains\(btn\)/);
 });
+
+test('M23–M27: cinco guías completas y copias offline idénticas', () => {
+    const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for(const name of ['EXPRESIONES REGULARES','WINDOW','LOCATION','SCREEN Y SCROLL','OBJETO SCREEN']){
+        const source=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/'+name+'.md');
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),source);
+        for(const part of ['Prerrequisitos','Objetivos verificables','Laboratorio','Ayudas progresivas','Solución razonada','Referencias:']) assert.ok(source.includes(part),name+' '+part);
+    }
+});
+test('M23: ejecuta ejemplos de anclas, Unicode y lastIndex y las tres soluciones', () => {
+    const source=fences(read('JAVASCRIPT/Documentacion/apuntes/Intermedio/EXPRESIONES REGULARES.md'));
+    assert.deepEqual(execute(source.find(x=>x.includes('re.lastIndex'))).output,[[false],[true],[false],[true],[true,2],[true,5],[false,0]]);
+    const result=execute(source.find(x=>x.includes('const postal ='))).output;
+    assert.deepEqual(result,[[true,false,false],[{user:'ana',dom:'curso.dev'},null],['curso-js','']]);
+    const html=read('JAVASCRIPT/Intermedio/14. Expresiones Regulares/index.html');
+    assert.match(html,/for="rxSimText"/);assert.match(html,/sandbox="allow-scripts"/);
+});
+test('M24: solución distingue cancelar, vacío, inválido y cero; restablece valor del modal', () => {
+    const f=fences(read('JAVASCRIPT/Documentacion/apuntes/Intermedio/WINDOW.md')).find(x=>x.includes('function leerCantidad'));
+    assert.deepEqual(execute(f).output,[[['cancelado','vacío','inválido',0,12]]]);
+    const script=read('JAVASCRIPT/Intermedio/01. Window/Window.js');
+    assert.match(script,/returnValue = ""/);assert.match(script,/addEventListener\("cancel"/);
+    assert.match(script,/if \(!ventanaHija\)/);assert.doesNotMatch(script,/\.innerHTML\s*=/);
+});
+test('M25: URL real, host/hostname, repetidos, vacío, fragmento y ausencia de navegación', () => {
+    const blocks=fences(read('JAVASCRIPT/Documentacion/apuntes/Intermedio/LOCATION.md'));
+    const code=blocks.find(x=>x.includes('function inspeccionarURL'));
+    const out=[];
+    vm.runInNewContext(code,{URL,console:{log:v=>out.push(v)}});
+    assert.deepEqual(JSON.parse(JSON.stringify(out)),[
+        {protocol:'https:',host:'curso.dev:8080',pathname:'/',search:'?q=uno&q=dos',hash:'#final',params:[['q','uno'],['q','dos']]},
+        {protocol:'file:',host:'',pathname:'/curso/index.html',search:'',hash:'',params:[]},null
+    ]);
+    const u=new URL('https://curso.dev/?q=1&q=2&promo=old&promo=old2&x=#final');
+    u.searchParams.set('promo','2026');
+    assert.deepEqual([...u.searchParams],[['q','1'],['q','2'],['promo','2026'],['x','']]);
+    assert.equal(u.hash,'#final');
+    assert.doesNotMatch(read('JAVASCRIPT/Intermedio/03. Location/index.html'),/st\.innerHTML|stage\.innerHTML/);
+});
+test('M26: umbral de observador y reducción de movimiento, sin dependencia de la ampliación', () => {
+    const script=read('JAVASCRIPT/Intermedio/04. Screen y Scroll/Screen y Scroll.js');
+    let callback,options,scroll,visible;
+    const nodes=new Map(),node=()=>({textContent:'',className:'',append(){},appendChild(){},events:{},addEventListener(k,fn){this.events[k]=fn;},scrollIntoView(v){scroll=v;},classList:{toggle:(k,v)=>visible=v}});
+    const document={getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node};
+    const window={innerWidth:375,innerHeight:667,scrollX:0,scrollY:0,addEventListener(){},matchMedia:()=>({matches:true}),scrollTo:v=>scroll=v};
+    const screen={width:1920,height:1080,availWidth:1920,availHeight:1040,colorDepth:24};
+    vm.runInNewContext(script,{document,window,screen,IntersectionObserver:function(cb,o){callback=cb;options=o;this.observe=()=>{};}});
+    assert.equal(options.threshold,0.4);assert.equal(options.root,nodes.get('scrollContainer'));
+    callback([{isIntersecting:true,intersectionRatio:0.1}]);assert.equal(visible,false);
+    callback([{isIntersecting:true,intersectionRatio:0.4}]);assert.equal(visible,true);
+    nodes.get('btnScrollBottom').events.click();assert.equal(scroll.behavior,'instant');
+    vm.runInNewContext(script,{document,window,screen});
+    assert.match(nodes.get('observerStatus').textContent,/no disponible/);
+});
+test('M27: datos simulados identificados y producto con DPR no se presenta como hardware', () => {
+    const source=fences(read('JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO SCREEN.md')).find(x=>x.includes('function resumen('));
+    assert.deepEqual(execute(source).output,[[{pantallaCSS:[1920,1080],viewportCSS:[375,667],disponibleCSS:[1920,1040],diferenciasCSS:[0,40],productoOrientativo:[2400,1350],orientacion:'no disponible'}]]);
+    const cli=require('node:child_process').execFileSync(process.execPath,[path.join(root,'JAVASCRIPT/Intermedio/07. Objeto Screen/main.js')],{encoding:'utf8'});
+    assert.match(cli,/datos simulados en Node/);assert.match(cli,/no prueba hardware/);
+});
+test('M25/M27: solución literal de ejercicios y propiedades sin afirmar hardware físico', () => {
+    for(const name of ['01 Comprar Computador','02 Mostrar Datos Web']){
+        const base='JAVASCRIPT/Ejercicios/Intermedio/'+name+'/';
+        assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
+    }
+    const code=read('JAVASCRIPT/Ejercicios/Intermedio/02 Mostrar Datos Web/main.js');
+    for(const token of ['location.host','location.search','location.hash','innerWidth','screen.width','scrollY','textContent']) assert.ok(code.includes(token));
+});

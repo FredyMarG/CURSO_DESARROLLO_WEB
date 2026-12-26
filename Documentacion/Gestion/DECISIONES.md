@@ -1,5 +1,10 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-INTERMEDIO-CONTENIDO-07 · 2026-12-26
+
+Patrones constantes ejecutables para RegExp, nunca patrón arbitrario en simulador de validación; URL se analiza y muestra como texto, conserva claves repetidas y se separa de decisión de navegación; popup controlado solo local y modal con reinicio de estado; Screen y DPR son datos reportados, no hardware físico. Los adelantos M31/M42/M44/M52 son opcionales, sin alterar la ruta curricular. Se conserva plantilla, lector offline y alcance V1.0. Evidencias en [matriz JS](MATRIZ_PEDAGOGICA_JS.md) y [auditorías](AUDITORIAS.md).
+
+
 ## JS-INTERMEDIO-CONTENIDO-06 · 2026-12-26
 
 Conservar el patrón de ejecución aislada validado en M13 al corregir M20/M21, sin habilitar same-origin ni acceso al progreso. La comparación de prototipos mide identidad de funciones, no consumo de RAM. M19 registra eventos reales; M22 usa operaciones locales y distingue fallos de datos, de programación y prácticas de red posteriores. Los editores y subpresentaciones conservan sus rutas. No se amplían V1.0 ni las tecnologías obligatorias, no se reabren Git/HTML/CSS ni se transfieren confirmaciones humanas JS a Node. Evidencia individual en [matriz JS](MATRIZ_PEDAGOGICA_JS.md), [auditorías](AUDITORIAS.md) y [tareas](TAREAS.md).
