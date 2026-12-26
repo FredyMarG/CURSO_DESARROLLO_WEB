@@ -104,13 +104,13 @@ console.log(path.join(carpetaActual, 'datos', 'cursos.json'));
 
 ## 4. `node:os`: información del sistema
 
-`os` permite consultar información del equipo donde se ejecuta Node.js.
+`os` permite consultar información del equipo donde se ejecuta Node.js. `os.freemem()` y `os.totalmem()` devuelven bytes; dividir entre 1024² convierte a mebibytes (MiB). Para megabytes decimales (MB), divide entre 1 000 000.
 
 ```js
 import os from 'node:os';
 console.log('Sistema:', os.platform());
 console.log('Arquitectura:', os.arch());
-console.log('Memoria libre (MB):', Math.round(os.freemem() / 1024 ** 2));
+console.log('Memoria libre (MiB):', Math.round(os.freemem() / 1024 ** 2));
 console.log('Directorio temporal:', os.tmpdir());
 console.log('CPUs lógicas:', os.cpus().length);
 ```

@@ -1,11 +1,24 @@
 # GUÍA DE ESTUDIO — Módulo 16: Autenticación, Sesiones y JWT en Node.js
 
-> **Nivel:** Backend Seguridad | **Modalidad:** Teoría + Flujo Auth | **Requisitos:** Módulos 13, 14 y 15
+> **Nivel:** Avanzado · Seguridad backend | **Modalidad:** Teoría + Flujo Auth | **Requisitos:** Módulos 13, 14 y 15
+
+## Objetivos y prerrequisitos
+
+Antes de comenzar, debes poder usar funciones asíncronas, comparar datos con Node, ejecutar pruebas nativas, distinguir métodos y estados HTTP y explicar qué es una variable de entorno (módulos 09, 11, 13–15). No necesitas Express, TypeScript ni bases externas.
+
+Al terminar podrás:
+
+- Distinguir identidad, credencial, permiso y propiedad del recurso.
+- Reproducir el hash con sal y la verificación de una contraseña de práctica sin guardar ni imprimir credenciales reales.
+- Explicar la diferencia entre una sesión con identificador opaco y un JWT firmado; identificar qué datos son públicos al decodificar el token.
+- Probar las decisiones 401, 403 y 200, incluida la expiración, con identidades ficticias y un reloj controlable.
 
 ## 1. Autenticación vs Autorización
 
 - **Autenticación (AuthN):** Verificar **quién eres** (ej. comprobar correo y contraseña al iniciar sesión).
 - **Autorización (AuthZ):** Verificar **qué puedes hacer** según tu rol o propiedad del recurso (ej. solo `admin` puede borrar cursos; un usuario solo edita sus propias tareas).
+
+**Analogía:** la recepción de un edificio comprueba tu identificación (autenticación); la llave que te habilita una habitación concreta representa el permiso (autorización). Una identificación válida no abre todas las habitaciones. En una API de tareas, se diferencia comprobar la sesión de comprobar quién es propietario de la tarea.
 
 ## 2. Registro y Verificación Segura de Contraseñas
 
@@ -39,7 +52,7 @@ export async function verifyPassword(password, storedHash) {
 
 | Enfoque | Cómo funciona | Ventajas | Precauciones |
 | :--- | :--- | :--- | :--- |
-| **Sesiones + Cookie `HttpOnly`** | El servidor guarda la sesión en BD/Redis y envía un `session_id` en cookie | Fácil de revocar al instante; JS del navegador no puede leerla | Proteger contra CSRF (`SameSite=Lax` o `Strict`) |
+| **Sesiones + Cookie `HttpOnly`** | El servidor guarda el estado de sesión (memoria en un laboratorio; un almacén compartido si procede en producción) y envía un `session_id` en cookie | Fácil de revocar al instante; JS del navegador no puede leerla | Proteger contra CSRF; usar `SameSite=Lax` o `Strict` según el flujo, junto con controles de solicitudes de cambio de estado |
 | **JWT (JSON Web Token)** | Token firmado (`Header.Payload.Signature`) que viaja en `Authorization: Bearer <token>` | Sin estado en servidor (*stateless*); ideal para APIs móviles/microservicios | Expiración corta (`exp`); nunca guardar secretos en el Payload |
 
 ## 4. Anatomía de un JWT y Verificación
@@ -50,7 +63,7 @@ El siguiente ejemplo de JWT firmado con HMAC (JWS compacto) tiene 3 partes separ
 - **Signature:** firma HMAC con `process.env.JWT_SECRET` para garantizar que nadie alteró el token.
 
 ```js
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 
 function base64url(input) {
   return Buffer.from(input).toString('base64url');
@@ -83,7 +96,19 @@ sequenceDiagram
     end
 ```
 
-## 6. Checklist de Seguridad Auth
+## 6. Buenas prácticas y errores frecuentes
+
+| Síntoma o error | Motivo | Corrección y verificación |
+| --- | --- | --- |
+| Dos usuarios con la misma contraseña tienen el mismo hash | Se usó una función rápida, sin sal independiente | Genera una sal aleatoria; prueba que dos hashes del mismo texto sean distintos y ambos verifiquen. |
+| Una cuenta puede leer la tarea de otra | Se comprobó solo el token, no el recurso | Evalúa propietario o rol en el servidor; prueba 403 con identidad válida pero ajena. |
+| Un JWT decodificado se acepta sin verificar | Base64URL codifica, no autentica | La decodificación permite leer; la verificación criptográfica y de claims determina si se acepta. |
+| Una sesión vencida sigue autorizando | Se omitió comprobar su vigencia antes de consultar el recurso | Compara la expiración con el reloj actual; prueba el instante exacto del vencimiento. |
+| Se imprime la contraseña, el token o el hash almacenado | Se expone material sensible a los registros | Registra resultado y motivo general sin credenciales ni secretos. |
+
+`HttpOnly` evita que JavaScript lea el valor de la cookie, pero no evita que el navegador envíe la cookie en una solicitud; por eso se evalúan CSRF y XSS por separado. Valida tipos y límites de los datos antes de derivar claves. En producción se requiere además limitar intentos, proteger el transporte y gestionar sesiones y secretos; este módulo no implementa un sistema de acceso completo.
+
+## 7. Checklist de Seguridad Auth
 
 - [ ] Contraseñas hasheadas con `scrypt` / `argon2` / `bcrypt` y sal única.
 - [ ] Tokens con expiración corta (`15m`–`1h`) y `JWT_SECRET` largo en variable de entorno.
@@ -126,6 +151,77 @@ En este contrato se esperan 401, 403 y 200. En los dos primeros casos el cuerpo 
 
 Añade una sesión vencida y especifica qué dato debe comprobarse antes de consultar el pedido.
 
+
+
+## Laboratorio guiado nativo — Verificar identidad y permiso
+
+Trabaja en una carpeta local vacía, con Node y Git Bash. El laboratorio no necesita paquetes npm, base de datos, navegador ni credenciales reales. Las funciones de contraseña del apartado 2 son el primer archivo; el control de permisos del segundo ejemplo representa **solo la decisión** después de verificar una credencial, no un mecanismo de autenticación completo.
+
+1. Guarda exactamente el ejemplo de `hashPassword` y `verifyPassword` del apartado 2 en `credenciales.mjs`. La extensión .mjs activa ESM sin package.json.
+2. Guarda el siguiente archivo como `identidad.test.mjs` junto al anterior:
+
+```js
+import { test } from 'node:test'; // Ejecuta casos nativos sin dependencias.
+import assert from 'node:assert/strict'; // Distingue igualdad de identidad y comparación profunda.
+import { hashPassword, verifyPassword } from './credenciales.mjs'; // Reutiliza las funciones aprendidas.
+
+test('sal independiente y contraseña correcta', async () => {
+  const primero = await hashPassword('secreto-ficticio'); // Texto exclusivo del laboratorio.
+  const segundo = await hashPassword('secreto-ficticio'); // Otra sal para la misma entrada.
+  assert.notEqual(primero, segundo); // Dos representaciones con sal propia.
+  assert.equal(await verifyPassword('secreto-ficticio', primero), true); // Comprueba una derivación.
+  assert.equal(await verifyPassword('secreto-ficticio', segundo), true); // La otra también verifica.
+});
+
+test('rechaza contraseña equivocada y formato inválido', async () => {
+  const guardado = await hashPassword('secreto-ficticio'); // Prepara un hash válido.
+  assert.equal(await verifyPassword('otra', guardado), false); // La clave derivada no coincide.
+  assert.equal(await verifyPassword('otra', 'formato-invalido'), false); // No compara buffers inválidos.
+});
+
+function estado(sesion, tarea, ahora) {
+  if (!sesion || sesion.expira <= ahora) return 401; // Sin identidad vigente no se consulta el permiso.
+  if (sesion.usuario !== tarea.propietario) return 403; // Identidad válida sin propiedad.
+  return 200; // La identidad vigente es propietaria.
+}
+
+test('identidad ausente y expiración exacta', () => {
+  const tarea = { propietario: 'ana' }; // Recurso ficticio compartido por los casos.
+  assert.equal(estado(null, tarea, 100), 401); // Sesión inexistente.
+  assert.equal(estado({usuario: 'ana', expira: 100}, tarea, 100), 401); // En el instante final ya venció.
+});
+
+test('identidad ajena frente al titular', () => {
+  const tarea = { propietario: 'ana' }; // Mantiene fijo el recurso para comparar.
+  assert.equal(estado({usuario: 'luis', expira: 101}, tarea, 100), 403); // No pertenece al usuario autenticado.
+  assert.equal(estado({usuario: 'ana', expira: 101}, tarea, 100), 200); // Identidad vigente y propietaria.
+});
+```
+
+3. Ejecuta `node --test identidad.test.mjs`. Espera cuatro pruebas aprobadas y cero fallos. No hace falta imprimir los hashes ni la contraseña.
+4. Cambia temporalmente `expira <= ahora` por `expira < ahora`. Predice qué prueba falla y por qué. Ejecuta, observa la diferencia y restaura la condición. Vuelve a ejecutar hasta obtener cuatro aciertos.
+5. Explica por qué recibir `usuario: 'ana'` en un cuerpo JSON no crea una sesión autenticada. La función presupone que el servidor ya verificó la credencial y comparó los permisos del recurso.
+
+## Transferencia, evaluación y hoja de referencia nativa
+
+**Ejercicios progresivos:** (1) identifica qué corresponde a AuthN y qué a AuthZ en una consulta autenticada; (2) predice si un JWT legible pero con firma inválida debe autorizar; (3) añade una prueba para la misma identidad que solicita dos tareas con propietarios distintos. Para el reto autónomo, describe cómo se invalidaría una sesión cerrada y qué cambiaría para credenciales firmadas con expiración.
+
+**Pistas escalonadas para el reto:** 1) recuerda que la vigencia de la credencial precede al permiso; 2) utiliza el reloj controlado y el identificador de sesión; 3) compara una sesión ausente, una vigente y una retirada sin consultar datos reales; 4) contrasta tu diseño con el solucionario a continuación.
+
+**Solucionario separado:** (1) verificar la sesión es AuthN y comprobar propiedad es AuthZ; (2) no debe aceptarse: sin verificación válida se responde 401; (3) espera 200 cuando es propietaria y 403 para la otra tarea. Una sesión de servidor se puede retirar de su almacén; un JWT emitido necesita expirar o un mecanismo explícito de revocación adicional.
+
+**Criterios de evaluación:** presenta la salida de las cuatro pruebas, el fallo de la mutación y su restauración; explica los tres estados HTTP y el límite de la simulación; identifica al menos dos errores de protección de credenciales y su corrección. No se evalúa aquí la instalación ni el despliegue de frameworks o motores de base de datos.
+
+| Referencia | Uso |
+| --- | --- |
+| `randomBytes(16)` | Sal aleatoria por contraseña. |
+| `scryptAsync(password, salt, 64)` | Derivación de clave de 64 bytes para verificar. |
+| `timingSafeEqual(a, b)` | Comparación de buffers de igual longitud. |
+| `401 / 403 / 200` | Identidad no válida / permiso insuficiente / operación autorizada. |
+| `exp` y reloj actual | Comprobación de vencimiento; JWT expresa el tiempo en segundos. |
+| `node --test identidad.test.mjs` | Repite la evidencia nativa. |
+
+**Resumen técnico:** autenticación no es autorización, codificar no es cifrar ni verificar, y una credencial válida no concede acceso universal. Primero comprueba la identidad y vigencia; después toma una decisión sobre el recurso.
 
 ## Integración avanzada complementaria — Del pedido al aviso
 

@@ -200,7 +200,7 @@ node --test --experimental-test-coverage
 | `node --test` | Ejecuta todos los archivos `*.test.js` automáticamente |
 | `describe` / `it` / `test` | Agrupa y define casos de prueba |
 | `beforeEach` / `afterEach` | Prepara y limpia estado por cada test |
-| `assert.strictEqual(a, b)` | Igualdad estricta (`===`) |
+| `assert.strictEqual(a, b)` | Igualdad estricta mediante `Object.is` (distingue `+0` y `-0`, y considera igual `NaN` a sí mismo) |
 | `assert.deepStrictEqual(a, b)` | Compara objetos y arrays en profundidad |
 | `assert.rejects(fn, /err/)` | Verifica que una función asíncrona rechace |
 | `t.mock.fn(impl)` | Crea un espía/mock nativo con historial de llamadas |

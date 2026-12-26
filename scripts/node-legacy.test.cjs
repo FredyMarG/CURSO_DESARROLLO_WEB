@@ -228,8 +228,8 @@ test('Node: los controles de simulación y editores tienen nombre accesible', ()
             controls++;
         }
     }
-    assert.equal(editors, 16);
-    assert.equal(controls, 21);
+    assert.equal(editors, 17); // Incluye el editor ya accesible del módulo 01.
+    assert.equal(controls, 23); // Incluye los dos controles ya asociados del módulo 01.
 });
 
 // Demuestra la diferencia exacta entre la aserción estricta de Node y el operador ===.
@@ -238,4 +238,42 @@ test('Node: aserción estricta distingue ceros con signo y acepta NaN', () => {
     assert.notEqual(+0, -0);
     assert.throws(() => assert.equal(+0, -0), {code: 'ERR_ASSERTION'});
     assert.deepEqual({ok: true}, {ok: true});
+});
+
+/** Comprueba el lector offline y la reproducibilidad del nuevo laboratorio nativo. */
+test('Node: las 17 guías offline son idénticas a sus Markdown', () => {
+    const vm = require('node:vm'); // El registro generado solo necesita una ventana vacía.
+    const context = {window: {}};
+    vm.runInNewContext(read('NODE/Documentacion/docs-data.js'), context);
+    const map = context.window.DOCS_CONTENT;
+    const files = fs.readdirSync(path.join(ROOT, 'NODE/Documentacion/apuntes')).filter(file => file.endsWith('.md')).sort();
+    assert.equal(files.length, 17);
+    assert.deepEqual(Object.keys(map).sort(), files);
+    for (const file of files) assert.equal(map[file], read('NODE/Documentacion/apuntes/' + file), file);
+});
+
+test('Node: laboratorio de identidad nativa reproducible y sensible a expiración', () => {
+    const source = read('NODE/Documentacion/apuntes/AUTENTICACION Y JWT.md');
+    const examples = [...source.matchAll(/\x60\x60\x60js\n([\s\S]*?)\x60\x60\x60/g)].map(match => match[1]);
+    const credentials = examples.find(example => example.includes('export async function hashPassword'));
+    const verification = examples.find(example => example.includes("test('sal independiente"));
+    assert.ok(credentials && verification, 'El laboratorio mantiene sus dos archivos ejecutables');
+    const folder = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'node-auth-guide-'));
+    try {
+        fs.writeFileSync(path.join(folder, 'credenciales.mjs'), credentials);
+        const identityTest = path.join(folder, 'identidad.test.mjs');
+        fs.writeFileSync(identityTest, verification);
+        const env = {...process.env}; // Arranca un ejecutor autónomo, no un hijo de la sesión de node:test.
+        delete env.NODE_TEST_CONTEXT;
+        const run = () => execFileSync(process.execPath, ['--test', '--test-reporter=tap', identityTest], {cwd: folder, stdio: 'pipe', encoding: 'utf8', env});
+        assert.match(run(), /^# pass 4$/m);
+        const mutation = verification.replace('sesion.expira <= ahora', 'sesion.expira < ahora');
+        assert.notEqual(mutation, verification, 'Deben existir la condición y el caso de mutación');
+        fs.writeFileSync(identityTest, mutation);
+        assert.throws(run, error => error.status === 1 && /^# fail 1$/m.test(error.stdout));
+        fs.writeFileSync(identityTest, verification);
+        assert.match(run(), /^# pass 4$/m);
+    } finally {
+        fs.rmSync(folder, {recursive:true, force:true}); // Solo la carpeta temporal del laboratorio.
+    }
 });

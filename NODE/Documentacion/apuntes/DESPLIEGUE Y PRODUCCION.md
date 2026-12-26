@@ -2,6 +2,12 @@
 
 > **Nivel:** Avanzado | **Modalidad:** Teoría + laboratorio nativo + checklist operativo | **Requisitos:** Módulos 11, 14 y 15. El módulo 16 precede a las ampliaciones con autenticación.
 
+## Objetivos y prerrequisitos
+
+Antes de comenzar, ejecuta una API HTTP nativa, interpreta estados y cabeceras, lee variables de entorno, usa señales y distingue una prueba de una observación manual (módulos 11, 14 y 15). La autenticación del módulo 16 se aplica a servicios privados; no necesitas frameworks, TypeScript, Docker ni motores de bases de datos para el laboratorio de este módulo.
+
+Al terminar podrás configurar y validar un puerto, comprobar la respuesta de salud, distinguir vida del proceso de disponibilidad, demostrar un cierre limpio con una señal y justificar una decisión de reversión sin sobreescribir datos posteriores.
+
 ## 1. Desarrollo vs Producción
 
 El código que funciona en tu portátil (`localhost:3000`) necesita ajustes clave antes de recibir usuarios reales en internet:
@@ -66,6 +72,21 @@ process.on('SIGINT', () => apagar('SIGINT')); // Permite Ctrl+C en la terminal.
 
 El ejemplo solo cierra HTTP; no tiene una base de datos ni una cola. Si tu aplicación posee esos recursos, deja de recibir trabajo nuevo, espera el trabajo pendiente con un plazo definido y cierra cada recurso antes de finalizar. Un proceso vivo puede seguir indisponible para recibir trabajo. La señal de `/health` no demuestra disponibilidad ni confirma que el cierre vaya a completarse dentro de un plazo.
 
+**Analogía:** un restaurante puede tener las luces encendidas (proceso vivo) pero la cocina cerrada a nuevos pedidos (servicio no disponible). Antes de cerrar, termina las comidas ya iniciadas; después apaga equipos. En un servidor, la vida del proceso, la aceptación de trabajo y el cierre de sus recursos son decisiones diferentes.
+
+```mermaid
+flowchart TD
+    A[Versión candidata probada] --> B[Arranque y configuración válida]
+    B --> C{Responde salud y está disponible}
+    C -->|Sí| D[Recibir trabajo]
+    C -->|No| E[Investigar y decidir reversión]
+    D --> F[Anunciar indisponibilidad]
+    F --> G[Drenar trabajo pendiente y cerrar recursos]
+    G --> H[Terminar proceso]
+```
+
+La flecha de disponibilidad representa una decisión operativa, no una función automática de `server.close()`. En el laboratorio de salud y disponibilidad se puede observar 200 en salud incluso durante la fase de drenaje; la retirada del tráfico corresponde al orquestador o a la política explícita del servicio.
+
 ## 3. Contenedores con Docker (ampliación complementaria)
 
 Docker puede empaquetar dependencias y fijar un entorno base, mejorando la reproducibilidad. No garantiza un comportamiento idéntico entre máquinas: la arquitectura, los recursos, la red, las configuraciones y los servicios externos pueden variar. Este ejemplo supone Docker instalado, una aplicación en `src/index.js` y un `package-lock.json` compatible. No necesitas Docker para realizar el laboratorio nativo.
@@ -92,9 +113,9 @@ Antes de construir la imagen, excluye en `.dockerignore` al menos `.env`, otros 
 
 ## 5. Checklist Pre-Despliegue
 
-- [ ] `npm test` pasa al 100% antes de subir cambios.
+- [ ] Las pruebas nativas (`node --test`) o el script `npm test` si el proyecto lo define se completan sin fallos antes de publicar.
 - [ ] `.env` está en `.gitignore` y existe un `.env.example` sin valores reales.
-- [ ] `package.json` define `"scripts": { "start": "node src/index.js" }` y `"engines": { "node": ">=20" }`.
+- [ ] Si el proyecto usa package.json, declara su punto de arranque (`"start": "node src/index.js"` es un ejemplo) y una versión de Node compatible (`"engines"`); un archivo .mjs autónomo puede arrancar directamente con Node.
 - [ ] Existe ruta `GET /health` y manejo de `SIGTERM` / `SIGINT`.
 - [ ] Si el proyecto usa dependencias de npm, revisa `npm audit`, sus hallazgos y las correcciones compatibles. El laboratorio nativo no requiere dependencias externas.
 
@@ -140,6 +161,54 @@ En el laboratorio nativo, `/health` devuelve 200 antes y después de `prepararCi
 ### Reto autónomo
 
 Escribe un plan de reversión con versión anterior, comprobación de lectura y criterio para detener el despliegue.
+
+
+## Errores frecuentes y diagnóstico inicial
+
+| Síntoma | Causa o límite | Cómo comprobarlo |
+| --- | --- | --- |
+| `PORT=abc` impide arrancar | El puerto debe analizarse y validarse antes de escuchar | Ejecuta el ejemplo del apartado 2 y comprueba que no imprime un puerto de escucha. |
+| `EADDRINUSE` | Otro proceso ya ocupa el puerto | En una copia del laboratorio elige `PORT=0` y usa el puerto que realmente se asignó. No detengas procesos ajenos. |
+| Salud 200 con almacén inaccesible | Salud comprueba el proceso, no todos sus recursos | Compara `/health` y `/ready` en el laboratorio nativo. |
+| Terminar el proceso corta una operación | No se esperó el cierre de recursos activos | Distingue anunciar indisponibilidad, dejar de aceptar trabajo y esperar operaciones; confirma el código de salida. |
+| Un secreto aparece en la imagen o en Git | Se empacaron archivos de entorno o se registró su valor | Excluye los archivos, revisa el contenido entregado y rota cualquier secreto realmente expuesto. No compartas credenciales en la evidencia. |
+
+## Laboratorio y evaluación por niveles
+
+Realiza las pruebas en una carpeta de práctica sin datos reales y con Node instalado. Trabaja en una terminal Git Bash, usando otra para las peticiones.
+
+1. **Guiado:** guarda el servidor del apartado 2 como `servidor.mjs`. Ejecuta primero `PORT=abc node servidor.mjs` y comprueba que rechaza la configuración. Después ejecuta `PORT=0 node servidor.mjs`, anota el puerto impreso y consulta `/health` sustituyendo el puerto del ejemplo por el real. Detén con Ctrl+C y comprueba el mensaje de cierre y el retorno a la terminal.
+2. **Semiguiado:** ejecuta desde la raíz `node --test NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/solucion.test.cjs`. Predice los códigos de `/health` y `/ready` antes y después del drenaje, identifica los casos 404 y 405 y compara tus predicciones con las pruebas.
+3. **Autónomo:** diseña una entrega de una versión ficticia que falla en disponibilidad tras arrancar. Especifica qué evidencia permite dejar de recibir trabajo, verificar lectura de datos y decidir si volver a una versión anterior es seguro.
+
+**Pistas escalonadas (reto autónomo):**
+
+1. Concepto: que un proceso siga vivo no significa que pueda asumir trabajo nuevo.
+2. Herramienta: usa los estados HTTP, el resultado del test y la referencia de Git de la candidata.
+3. Procedimiento: registra primero la versión y las comprobaciones; suspende entradas si la capacidad requerida falla; verifica compatibilidad del esquema antes de revertir.
+4. Solucionario razonado: separado a continuación; realiza tu predicción antes de consultarlo.
+
+### Solucionario del laboratorio
+
+- **Guiado:** el puerto inválido produce un error sin escuchar; el puerto 0 solicita asignación al sistema. Consulta el puerto impreso y espera 200 con `ok: true` y un tiempo de actividad no negativo. La interrupción pide un cierre limpio, no una prueba de un despliegue público.
+- **Semiguiado:** salud conserva 200; disponibilidad cambia de 200 a 503. Los códigos 404 y 405 representan ruta inexistente y método no permitido según el contrato del laboratorio. Ese 503 anuncia indisponibilidad, no bloquea por sí solo toda ruta de negocio.
+- **Autónomo:** registra SHA, predicción, estado de salud, disponibilidad y lectura de prueba. Suspende nuevos trabajos según la política del servicio. Solo recupera la versión anterior si puede trabajar con los datos y el esquema actuales; no sobrescribas escrituras posteriores. Si no existe reversión compatible, conserva la evidencia y plantea una migración segura.
+
+**Evaluación:** acredita 1) rechazo de configuración y arranque válido, 2) resultados del laboratorio con explicación de estados, 3) diferencia entre indisponibilidad y cierre y 4) decisión de reversión justificada sin pérdida de datos. No se exige publicar en Internet ni utilizar servicios externos. El registro de pruebas es evidencia técnica; el dominio se valida explicando y reconstruyendo el ejemplo.
+
+## Hoja de referencia y resumen técnico
+
+| Comando o concepto | Propósito |
+| --- | --- |
+| `PORT=0 node servidor.mjs` | Selección de puerto efímero para practicar. |
+| `curl -i http://127.0.0.1:3000/health` | Consulta HTTP; sustituye 3000 por el puerto impreso si cambia. |
+| `node --test` | Ejecuta las pruebas nativas del proyecto. |
+| `process.env` | Lee configuración sin incrustar secretos. |
+| `server.close(callback)` | Deja de aceptar nuevas conexiones y notifica el cierre. |
+| `process.exitCode` | Establece resultado sin forzar salida inmediata. |
+| `git rev-parse HEAD` | Identifica la versión que se prueba. |
+
+**Resumen:** configura, prueba y documenta el proceso antes de recibir trabajo; distingue salud de disponibilidad, cierra recursos por orden y decide la reversión con evidencia de compatibilidad. Docker, plataformas externas y almacenes conectados amplían el escenario, pero no reemplazan los fundamentos nativos.
 
 ## Laboratorio complementario de entrega y reversión de la API de pedidos
 

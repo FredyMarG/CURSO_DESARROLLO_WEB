@@ -1,5 +1,19 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## NODE-GUÍAS-NATIVAS-Y-REGRESIÓN-01 · 2026-12-25
+
+La base `a8d9fa1739c2a1332b5ea4d3776e3c73a25632ce` obtuvo [Chrome](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51880182824/job/160397464022), Windows, Ubuntu y [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51880182783) exitosos; CI global falló por conteos del nuevo test de etiquetas (se omitió M01 del total). Las 17 presentaciones aprobaron el recorrido inicial en siete anchos (119), navegación/estados accesibles, índice, foco y lector; M06 cuatro combinaciones de entrada literal. Se corrige el conteo: 23 controles y 17 editores, donde M01 ya tenía 2 + 1.
+
+| Módulo | Contraste realizado | Evidencia técnica |
+| --- | --- | --- |
+| 06 Módulos | Entrada libre como texto y literales JS escapados, ruta dependiente del SO | 6 combinaciones locales, 4 comprobaciones Chrome |
+| 10 Nativos | Bytes de `os.freemem` y conversión MiB en presentación y guía | Ejecutado en Node real |
+| 15 Testing | `node:assert/strict` usa Object.is; NaN y ±0 | Prueba nativa de igualdad y hoja de referencia corregida |
+| 16 Autenticación | Hash con sal independiente, vigencia y propiedad; distinguir AuthN/AuthZ, cookies, JWT | Laboratorio 4/4, mutación 3/4, restauración 4/4 |
+| 17 Despliegue | Configuración, salud, disponibilidad, cierre y reversión | Puerto inválido rechazado, HTTP 200, SIGTERM código 0 |
+
+Las cuatro guías afectadas preservan prácticas anteriores, y el lector se comprueba por igualdad exacta de las 17 fuentes Markdown. Referencias oficiales ya presentes: [API OS](https://nodejs.org/docs/latest-v24.x/api/os.html), [API Assert](https://nodejs.org/docs/latest-v24.x/api/assert.html), [API Crypto](https://nodejs.org/docs/latest-v24.x/api/crypto.html), [API Process](https://nodejs.org/docs/latest-v24.x/api/process.html). La evidencia de implementación no sustituye el dominio humano. Pendiente CI y Pages del SHA posterior.
+
 ## NODE-PORTADA-EVALUACIÓN-NATIVA-01 · 2026-12-25
 
 La portada y la evaluación avanzada distinguen explícitamente núcleo de Node y ampliación. M14: API HTTP nativa antes de adaptadores de terceros; M15: prueba de regla de negocio y mutación controlada; M17: salud/disponibilidad y recuperación de JSON sin motores externos. La evaluación teórica conserva 18 preguntas, la clave y el umbral de 80 %; las cinco preguntas específicas de extensión se conservan en autoevaluación no calificable con sus soluciones. Las competencias históricas indicadas para TypeScript, Jest, Express, Prisma/PostgreSQL, MongoDB/Mongoose y los servicios adicionales se tratan como ampliación, no como prerrequisito obligatorio de Node nativo. Evidencias: HTTP 200/404, 13/13 pruebas nativas, un fallo esperado tras mutación y 4/4 tras restauración; prueba estructural seleccionada 1/1. La comprobación humana de dominio sigue pendiente y no se sustituye por la calificación ni las pruebas automatizadas. Confirmar CI/Pages del cambio.
