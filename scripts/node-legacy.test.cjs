@@ -131,6 +131,38 @@ test('Node: niveles 8/6/3, catálogo de navegación y progreso histórico', () =
     }
 });
 
+// La extensión avanzada no constituye un requisito implícito del núcleo Node.
+test('Node: evaluación nativa y ampliación avanzada no calificable', () => {
+    const evaluation = read('NODE/Evaluaciones/avanzado.html');
+    const form = evaluation.match(/<form\b[^>]*data-academy-quiz="avanzado"[\s\S]*?<\/form>/)?.[0];
+    assert.ok(form, 'Se conserva el identificador de la evaluación');
+    // El motor mantiene los 18 identificadores, nombres y claves de respuesta de la evaluación.
+    const fields = [...form.matchAll(/<fieldset\b[^>]*data-question="(\d+)"[^>]*data-answer="([abc])"[\s\S]*?<\/fieldset>/g)];
+    assert.deepEqual(fields.map(field => Number(field[1])), Array.from({length: 18}, (_, i) => i + 1));
+    assert.equal(fields.map(field => field[2]).join(''), 'abcabcbcabcabacbac', 'Claves de respuesta históricas');
+    for (const field of fields) {
+        const options = [...field[0].matchAll(/<input\b[^>]*name="q(\d+)"[^>]*value="([abc])"/g)];
+        assert.deepEqual(options.map(option => option[1]), [field[1], field[1], field[1]]);
+        assert.deepEqual(options.map(option => option[2]), ['a', 'b', 'c']);
+    }
+    // El contenido complementario permanece accesible, pero sin campos que entren al motor de calificación.
+    const optional = evaluation.match(/<section\b[^>]*aria-labelledby="ampliacion-node"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(optional && !form.includes('ampliacion-node'));
+    assert.ok(!/data-question=|<input\b/.test(optional));
+    for (const concept of ['PostgreSQL', 'TypeScript', '409', '9000', '503']) assert.ok(optional.includes(concept));
+    assert.equal((optional.match(/<summary>Consultar solución<\/summary>/g) || []).length, 5);
+    assert.ok(!/PostgreSQL|Prisma|Mongoose|MongoDB|TypeScript|Jest|Express/.test(form));
+    // La portada practica HTTP y testing nativos antes de la ampliación explícitamente opcional.
+    const portal = read('NODE/index.html');
+    const nativeHttp = portal.indexOf('node "NODE/Proyectos/Intermedio/api-catalogo/servidor.cjs"');
+    const laterAdapter = portal.indexOf('Después, práctica de adaptadores de terceros');
+    const nativeTest = portal.indexOf('node --test "NODE/Ejercicios/Avanzado/03-pruebas-validacion/solucion.test.cjs"');
+    const extension = portal.indexOf('Ampliación opcional · Extensión de pedidos');
+    const extensionTest = portal.indexOf('En la extensión de pedidos ejecuta npm ci y npm test');
+    assert.ok(nativeHttp >= 0 && nativeHttp < laterAdapter);
+    assert.ok(nativeTest >= 0 && nativeTest < extension && extension < extensionTest);
+});
+
 // Verifica el paquete real que publica Pages y su igualdad con las redirecciones anteriores.
 test('Node: Pages genera exactamente los 25 accesos históricos sin sobrescribir módulos', () => {
     const generator = require('./node-legacy-routes.cjs');

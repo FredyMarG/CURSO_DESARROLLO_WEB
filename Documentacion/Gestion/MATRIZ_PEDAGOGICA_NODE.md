@@ -1,8 +1,12 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## NODE-PORTADA-EVALUACIÓN-NATIVA-01 · 2026-12-25
+
+La portada y la evaluación avanzada distinguen explícitamente núcleo de Node y ampliación. M14: API HTTP nativa antes de adaptadores de terceros; M15: prueba de regla de negocio y mutación controlada; M17: salud/disponibilidad y recuperación de JSON sin motores externos. La evaluación teórica conserva 18 preguntas, la clave y el umbral de 80 %; las cinco preguntas específicas de extensión se conservan en autoevaluación no calificable con sus soluciones. Las competencias históricas indicadas para TypeScript, Jest, Express, Prisma/PostgreSQL, MongoDB/Mongoose y los servicios adicionales se tratan como ampliación, no como prerrequisito obligatorio de Node nativo. Evidencias: HTTP 200/404, 13/13 pruebas nativas, un fallo esperado tras mutación y 4/4 tras restauración; prueba estructural seleccionada 1/1. La comprobación humana de dominio sigue pendiente y no se sustituye por la calificación ni las pruebas automatizadas. Confirmar CI/Pages del cambio.
+
 ## Evidencia técnica transversal Node · 2026-12-25
 
-En `07c548bcdcd0aba780bb868189996443ced8e695`, 105 fuentes y 509 referencias locales de origen/destino Node confirmadas con cero errores y advertencias en [CI 51866654885](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51866654885), Windows y Ubuntu; [Pages 51866654883](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51866654883) aprobadas. NODE-SINTAXIS-INTEGRAL-01 amplía el comprobador sintáctico: localmente 66 comprobaciones JS y 16 JSON Node sin errores y 18/18 pruebas del validador. Pendiente confirmación remota del cambio sintáctico; estos controles no acreditan la comprensión, práctica ni dominio de las competencias.
+En `07c548bcdcd0aba780bb868189996443ced8e695`, 105 fuentes y 509 referencias locales de origen/destino Node confirmadas con cero errores y advertencias en [CI 51866654885](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51866654885), Windows y Ubuntu; [Pages 51866654883](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51866654883) aprobadas. NODE-SINTAXIS-INTEGRAL-01 amplía el comprobador sintáctico: localmente 66 comprobaciones JS y 16 JSON Node sin errores y 18/18 pruebas del validador. Confirmación remota en `8e751c3443041e7c09d17a7b8ae253693101f48e`: [CI 51873144784](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51873144784) y [Pages 51873144780](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51873144780) exitosas; 66 JS/16 JSON Node y 18/18 pruebas en Windows y Ubuntu. Estos controles no acreditan la comprensión, práctica ni dominio de las competencias.
 
 ## NODE-DESPLIEGUE-NATIVO-CI-01 · 2026-12-25
 

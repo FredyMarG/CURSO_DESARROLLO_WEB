@@ -28,6 +28,58 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
             check('Node: sin desbordamiento '+name+' a '+width,page().documentElement.scrollWidth<=width+1);
         }
     }
+    // La evaluación integral Node conserva la nota del núcleo y excluye la autoevaluación complementaria.
+    frame.style.width = '1366px';
+    const evaluationRoute = 'NODE/Evaluaciones/avanzado.html';
+    await go(evaluationRoute, doc => !!doc.querySelector('[data-academy-quiz="avanzado"] progress'));
+    const storage = browser().localStorage; // Solo el almacenamiento de la instancia de prueba en Chrome.
+    const formerResult = storage.getItem('node_assessments');
+    storage.removeItem('node_assessments');
+    try {
+        const doc = page();
+        const form = doc.querySelector('[data-academy-quiz="avanzado"]');
+        const questions = [...form.querySelectorAll('[data-question]')];
+        const optional = doc.querySelector('[aria-labelledby="ampliacion-node"]');
+        const summary = form.querySelector('[data-academy-quiz-summary]');
+        const submit = form.querySelector('button[type="submit"]');
+        const progress = form.querySelector('progress');
+        check('Node Eval: 18 preguntas calificables y cinco autoevaluaciones separadas', questions.length === 18 && progress.max === 18 && optional?.querySelectorAll(':scope > details').length === 5 && !optional.querySelector('input,[data-question]'));
+        // Abre el enunciado y su solución de forma independiente; no cambia el progreso ni la nota.
+        const firstOptional = optional.querySelector(':scope > details');
+        firstOptional.querySelector(':scope > summary').click();
+        const solution = firstOptional.querySelector(':scope > details');
+        solution.querySelector(':scope > summary').click();
+        check('Node Eval: solución complementaria visible sin calificar', firstOptional.open && solution.open && progress.value === 0 && storage.getItem('node_assessments') === null);
+        // Comprueba la vista con la solución abierta en las siete resoluciones del estándar.
+        for (const width of [320,375,390,768,1024,1366,1920]) {
+            frame.style.width = width + 'px';
+            await waitFor('Node Eval viewport ' + width, () => browser().innerWidth === width);
+            check('Node Eval: sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+        }
+        frame.style.width = '1366px';
+        // Una entrega vacía conserva el estado inicial; las respuestas incorrectas no aprueban.
+        submit.click();
+        check('Node Eval: respuestas vacías sin calificación', storage.getItem('node_assessments') === null);
+        for (const question of questions) [...question.querySelectorAll('input[type="radio"]')].find(input => input.value !== question.dataset.answer).click();
+        submit.click();
+        const wrong = JSON.parse(storage.getItem('node_assessments') || '{}').avanzado;
+        check('Node Eval: 0/18 sin aprobación', wrong?.score === 0 && wrong.total === 18 && wrong.passed === false && /0\/18 \(0%\)/.test(summary.textContent));
+        // Seleccionar los aciertos actualiza el contador y guarda el resultado del núcleo.
+        for (const question of questions) [...question.querySelectorAll('input[type="radio"]')].find(input => input.value === question.dataset.answer).click();
+        submit.click();
+        const right = JSON.parse(storage.getItem('node_assessments') || '{}').avanzado;
+        check('Node Eval: 18/18 y 100% sin responder ampliaciones', progress.value === 18 && right?.score === 18 && right.total === 18 && right.passed === true && /18\/18 \(100%\)/.test(summary.textContent));
+        await go(evaluationRoute, doc => !!doc.querySelector('[data-academy-quiz="avanzado"] progress'));
+        const reloaded = page().querySelector('[data-academy-quiz="avanzado"]');
+        reloaded.querySelector('button[type="reset"]').click();
+        await waitFor('Node Eval reinicio del contador', () => reloaded.querySelector('progress').value === 0);
+        check('Node Eval: reiniciar conserva la calificación persistida', !reloaded.querySelector('input:checked') && JSON.parse(browser().localStorage.getItem('node_assessments') || '{}').avanzado?.score === 18);
+    } finally {
+        // Restaura el estado original del navegador de pruebas, no el progreso de un estudiante.
+        if (formerResult === null) browser().localStorage.removeItem('node_assessments');
+        else browser().localStorage.setItem('node_assessments', formerResult);
+    }
+
     // No emula APIs externas: valida presentación y controles de los cuatro simuladores.
     const paths = ["JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/index.html","JAVASCRIPT/Intermedio/16. Ajax/Ajax Htdocs/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios-Fetch-Htdocs/index.html"];
     for (const path of paths) {
