@@ -303,7 +303,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Entrada en el REPL (&gt;)</label>
+                        <label for="nodeReplCmd">Entrada en el REPL (&gt;)</label>
                         <select id="nodeReplCmd">
                             <option value="math">15 + 27</option>
                             <option value="prev">_ * 2 (usar último resultado)</option>
@@ -314,7 +314,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Multiplicador para _ <span id="nodeReplMultVal">2</span></label>
+                        <label for="nodeReplMult">Multiplicador para _ <span id="nodeReplMultVal">2</span></label>
                         <input type="range" id="nodeReplMult" min="1" max="10" value="2" />
                     </div>
                 </div>
@@ -433,7 +433,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.65&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.65&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const catalogo = [];
   function agregarCurso(id, nombre, lecciones) {

@@ -310,14 +310,14 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Método HTTP</label>
+                        <label for="nodeHttpMethod">Método HTTP</label>
                         <select id="nodeHttpMethod">
                             <option value="GET">GET</option>
                             <option value="POST">POST</option>
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Endpoint (req.url)</label>
+                        <label for="nodeHttpRoute">Endpoint (req.url)</label>
                         <select id="nodeHttpRoute">
                             <option value="/api/bienvenida">/api/bienvenida</option>
                             <option value="/api/cursos">/api/cursos</option>
@@ -326,7 +326,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Query (?categoria=)</label>
+                        <label for="nodeHttpQuery">Query (?categoria=)</label>
                         <select id="nodeHttpQuery">
                             <option value="">(sin filtro)</option>
                             <option value="backend">backend</option>
@@ -505,7 +505,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const cursos = [
     { id: 1, nombre: &#x27;HTML y CSS&#x27;, nivel: &#x27;Fundamentos&#x27; },

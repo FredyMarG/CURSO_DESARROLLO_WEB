@@ -255,7 +255,7 @@ console.log(path.join(carpetaActual, 'datos', 'cursos.json'));</code></pre>
 console.log('SO y versión:', os.type(), os.release(), os.version());
 console.log('Plataforma / Equipo:', os.platform(), os.hostname());
 console.log('Usuario / Temporal:', os.homedir(), os.tmpdir());
-console.log('RAM libre / total (MB):', Math.round(os.freemem() / 1024 ** 2), '/', Math.round(os.totalmem() / 1024 ** 2));
+console.log('RAM libre / total (MiB):', Math.round(os.freemem() / 1024 ** 2), '/', Math.round(os.totalmem() / 1024 ** 2));
 console.log('CPUs lógicas:', os.cpus().length);</code></pre>
                 <div class="tip-box">
                     <strong>💡 Aplicación práctica:</strong> Útil para diagnósticos del
@@ -491,7 +491,7 @@ for (const e of entradas) {
                     <tbody>
                         <tr><td>1. Crear carpeta <code>logs/</code> y añadir línea con fecha</td><td><code>mkdir({ recursive: true })</code> + <code>appendFile()</code></td></tr>
                         <tr><td>2. Resolver ruta relativa al archivo actual en ESM</td><td><code>dirname(fileURLToPath(import.meta.url))</code></td></tr>
-                        <tr><td>3. Mostrar plataforma, CPUs y RAM libre en MB</td><td><code>os.platform()</code>, <code>os.cpus().length</code>, <code>os.freemem()</code></td></tr>
+                        <tr><td>3. Mostrar plataforma, CPUs y RAM libre en MiB</td><td><code>os.platform()</code>, <code>os.cpus().length</code>, <code>os.freemem()</code></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -511,7 +511,7 @@ for (const e of entradas) {
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Módulo Nativo</label>
+                        <label for="nativeSimMode">Módulo Nativo</label>
                         <select id="nativeSimMode">
                             <option value="fs">
                                 node:fs/promises (mkdir + writeFile + ENOENT)
@@ -692,7 +692,7 @@ for (const e of entradas) {
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">
 &lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const cursos = [{ id: 1, titulo: &#x27;Node.js&#x27; }, { id: 2, titulo: &#x27;Archivos Nativos&#x27; }];
@@ -767,10 +767,10 @@ Turno 2:                                                  leer → …</code></p
                 } else if (mode.value === "os") {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">os.platform() / os.arch() ➔ 'win32' / 'x64'</div>
-                        <div style="color:#00ff88;font-weight:700;">os.cpus().length ➔ 8 núcleos lógicos | os.freemem() en MB</div>
+                        <div style="color:#00ff88;font-weight:700;">os.cpus().length ➔ 8 núcleos lógicos | os.freemem() devuelve bytes; divide por 1024² para obtener MiB</div>
                         <div style="color:#fbbf24;">os.tmpdir() ➔ ruta de carpeta temporal del sistema operativo</div>
                     `;
-                    code.textContent = `import os from 'node:os';\nconsole.log(os.platform(), os.arch(), os.tmpdir());\nconsole.log('CPUs:', os.cpus().length);`;
+                    code.textContent = `import os from 'node:os';\nconsole.log(os.platform(), os.arch(), os.tmpdir());\nconsole.log('CPUs:', os.cpus().length);\nconsole.log('RAM libre (MiB):', Math.round(os.freemem() / 1024 ** 2));`;
                 } else {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">process.pid: 14820 | process.cwd(): C:\\curso-node | exitCode: 0</div>

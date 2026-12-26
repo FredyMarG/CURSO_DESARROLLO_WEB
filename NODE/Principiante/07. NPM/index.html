@@ -331,7 +331,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Escenario npm</label>
+                        <label for="npmSimMode">Escenario npm</label>
                         <!-- Selector conectado al script inferior (#npmSimMode) -->
                         <select id="npmSimMode">
                             <option value="install">Instalar dependencias (paso a paso)</option>
@@ -444,7 +444,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Evaluador didáctico de rangos SemVer (^ y ~) desde 1.4.2
   function cumpleRango(version, rango) {

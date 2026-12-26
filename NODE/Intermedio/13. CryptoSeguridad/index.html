@@ -309,7 +309,7 @@ console.log('SHA-256:', hash.digest('hex'));</code></pre>
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Caso de Uso</label>
+                        <label for="cryptoSimMode">Caso de Uso</label>
                         <select id="cryptoSimMode">
                             <option value="tokens">randomUUID() vs randomBytes(32)</option>
                             <option value="hash">SHA-256 (Integridad) vs HMAC (Autenticidad)</option>
@@ -408,7 +408,7 @@ console.log('SHA-256:', hash.digest('hex'));</code></pre>
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;Calculando SHA-256 y HMAC...&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;Calculando SHA-256 y HMAC...&lt;/div&gt;
 &lt;script&gt;
   // Cálculo real de SHA-256 y firma HMAC-SHA256 usando Web Crypto
   (async () =&gt; {

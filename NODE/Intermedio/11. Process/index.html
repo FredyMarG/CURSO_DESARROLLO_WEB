@@ -310,7 +310,7 @@ for await (const chunk of process.stdin) {
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Escenario de proceso</label>
+                        <label for="procSimMode">Escenario de proceso</label>
                         <select id="procSimMode">
                             <option value="env">.env nativo (--env-file / loadEnvFile)</option>
                             <option value="argv">Argumentos CLI con util.parseArgs()</option>
@@ -412,7 +412,7 @@ for await (const chunk of process.stdin) {
 &lt;/script&gt;">Configuración desde process.env</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Simulador didáctico de process.argv.slice(2) + parseo de flags --clave valor
   const argv = [&#x27;/usr/bin/node&#x27;, &#x27;src/server.js&#x27;, &#x27;--port&#x27;, &#x27;4000&#x27;, &#x27;--watch&#x27;, &#x27;tareas.json&#x27;];

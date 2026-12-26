@@ -217,7 +217,7 @@ const firma = createHmac('sha256', process.env.JWT_SECRET)
 &lt;/script&gt;">Ejemplo Práctico</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt;
 &lt;script&gt;
   // Decodifica la parte Payload de un JWT de ejemplo (Base64URL)
   const payloadObj = { sub: 'usr_101', rol: 'estudiante', exp: 1893456000 };

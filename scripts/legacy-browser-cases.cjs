@@ -22,10 +22,63 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
             check('Node: clave histórica ' + name, page().body.dataset.courseProgressKey === 'NODE/Fundamentos/' + name + '/index.html');
         }
         check('Node: única hoja y tema ' + name, page().querySelectorAll('link[rel="stylesheet"]').length===1 && browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim()==='#10b981');
-        for (const width of [375,1366]) {
+        // El carrusel reconstruido es la interfaz final, no las diapositivas de la fuente.
+        await waitFor('Node: carrusel canónico ' + name, () => !!page()?.getElementById('jrNextBtn') && !!page().querySelector('.jr-slide-index'));
+        const doc = page();
+        const panes = [...doc.querySelectorAll('.jr-doc-slide')];
+        const index = doc.querySelector('.jr-slide-index');
+        const indexButton = [...doc.querySelectorAll('button[aria-haspopup="dialog"]')].find(button => button.textContent === 'Índice de diapositivas');
+        const choices = [...index.querySelectorAll('li button')];
+        const current = () => panes.findIndex(pane => pane.classList.contains('active'));
+        const accessibleState = active => panes.every((pane, i) => pane.inert === (i !== active) && pane.getAttribute('aria-hidden') === String(i !== active));
+        check('Node: inicio y estados accesibles ' + name, panes.length > 1 && choices.length === panes.length && current() === 0 && accessibleState(0));
+        // Confirma que los controles de simulación se vinculan a las etiquetas de la fuente.
+        const controls = [...doc.querySelectorAll('.sim-controls input,.sim-controls select,#labEditor')];
+        check('Node: nombres accesibles de simulación y editor ' + name, controls.every(control => control.getAttribute('aria-label') || [...(control.labels || [])].some(label => label.textContent.trim())));
+        // Comprueba la primera diapositiva en las siete anchuras de V1.0.
+        for (const width of [320,375,390,768,1024,1366,1920]) {
             frame.style.width = width+'px';
             await waitFor(name+' viewport '+width,()=>browser().innerWidth===width);
-            check('Node: sin desbordamiento '+name+' a '+width,page().documentElement.scrollWidth<=width+1);
+            check('Node: sin desbordamiento '+name+' a '+width,doc.documentElement.scrollWidth<=width+1);
+        }
+        frame.style.width = '1366px';
+        doc.getElementById('jrNextBtn').click();
+        check('Node: siguiente y estado inerte ' + name, current() === 1 && accessibleState(1));
+        doc.getElementById('jrPrevBtn').click();
+        check('Node: anterior y estado inerte ' + name, current() === 0 && accessibleState(0));
+        // El índice nativo informa la posición actual, permite el salto y devuelve el foco.
+        indexButton.focus();
+        indexButton.click();
+        check('Node: índice modal y posición actual ' + name, index.open && choices[0].getAttribute('aria-current') === 'step');
+        choices[1].click();
+        await waitFor('Node: devolución de foco ' + name, () => !index.open && doc.activeElement === indexButton);
+        check('Node: salto por índice y devolución de foco ' + name, current() === 1 && choices[1].getAttribute('aria-current') === 'step' && accessibleState(1));
+        doc.getElementById('jrPrevBtn').click();
+        // El lector integrado recupera la guía asociada sin dependencias de Internet.
+        const guide = doc.getElementById('jrMdToggleBtn');
+        guide.click();
+        await waitFor('Node: guía integrada ' + name, () => !!doc.querySelector('#jrMdBody h2') && !!browser().DOCS_CONTENT?.[doc.body.dataset.courseDocFile]);
+        check('Node: guía asociada visible ' + name, guide.getAttribute('aria-expanded') === 'true' && !!doc.querySelector('#jrMdToc button'));
+        guide.click();
+        check('Node: cierre accesible del lector ' + name, guide.getAttribute('aria-expanded') === 'false');
+        if (name === '06. Modulos') {
+            // Entrada de texto inocua con marcado y caracteres que antes rompían el ejemplo.
+            const input = doc.getElementById('nodeModArg');
+            const mode = doc.getElementById('nodeModType');
+            const system = doc.getElementById('nodeModSys');
+            const stage = doc.getElementById('nodeModStage');
+            const code = doc.getElementById('nodeModCode');
+            const marker = '<b data-node-test>O\'Neil\\prueba</b>';
+            input.value = marker;
+            for (const variant of ['esm', 'cjs']) {
+                system.value = variant;
+                for (const origin of ['local', 'path']) {
+                    mode.value = origin;
+                    input.dispatchEvent(new (browser().Event)('input', {bubbles: true}));
+                    const literal = JSON.stringify(marker + (origin === 'path' ? '.js' : ''));
+                    check('Node: entrada literal segura ' + variant + '/' + origin, !stage.querySelector('[data-node-test]') && stage.textContent.includes(literal) && code.textContent.includes(literal));
+                }
+            }
         }
     }
     // La evaluación integral Node conserva la nota del núcleo y excluye la autoevaluación complementaria.

@@ -66,6 +66,20 @@ const installationScriptReplacements = [
         "                    nvm: `$ nvm list\\n  * 22.14.0 (Currently using 64-bit executable)\\n    20.18.1`"
     ]
 ];
+const correctedScriptHashes = new Map([
+    // Huellas SHA-256 de la IIFE histórica y del reemplazo exacto: no se exceptúa el módulo completo.
+    ['06. Modulos', ['78bfac363bf6fe1f21eabb4f97809012e393b802d837bf823a8fcfae765b464c', 'e8de7fcc0bb17390f8b696031e3d18e6349219292494311de32ca52b9f122947']],
+    ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', '3a7348e3e5081314d3fda249b16c607829d86b1e78f1cebbc459f2078df35869']],
+    ['15. Testing', ['4b898b85ed87c68d63d421785d45f6b3991a731567a573216a587d1ac5529782', '3bd5a91696ebeb7638977c4bc95435ff5b0534615fbecf0bd4db997940dfe479']]
+]);
+const digest = source => require('node:crypto').createHash('sha256').update(source).digest('hex');
+// Solo se sustituyen los conceptos incorrectos identificados, conservando los bloques restantes.
+function correctHistoricalBlock(name, text) {
+    if (name === '10. ArchivosNativos') return text.replace('RAM libre / total (MB):', 'RAM libre / total (MiB):');
+    if (name === '15. Testing' && text === 'Pruebas nativas y aserciones estrictas (===).') return 'Pruebas nativas y aserciones estrictas (Object.is para equal).';
+    return text;
+}
+
 for (const [i, name] of NAMES.entries()) {
     test('Ruta histórica Node: ' + name, () => {
         const oldPath = 'NODE/' + name + '/index.html';
@@ -83,12 +97,17 @@ for (const [i, name] of NAMES.entries()) {
         const available = new Set(blocks(canonical));
         const installation = name === '03. Instalacion'; // Solo esta ruta admite cambios de consola autorizados.
         for (const text of blocks(old)) {
-            const expected = (installation ? installationBlocks.get(text) || text : text).replace('NODE/Fundamentos/', 'NODE/Principiante/');
+            const expected = correctHistoricalBlock(name, installation ? installationBlocks.get(text) || text : text).replace('NODE/Fundamentos/', 'NODE/Principiante/');
             assert.ok(available.has(expected), 'Bloque educativo ausente: ' + expected.slice(0, 100));
         }
         for (const script of scripts(old)) {
             const expected = installation ? installationScriptReplacements.reduce((source, [from,to]) => source.replace(from,to), script) : script;
-            assert.ok(scripts(canonical).includes(expected), 'Simulador histórico no conservado íntegramente');
+            const hashes = correctedScriptHashes.get(name);
+            if (hashes && digest(expected) === hashes[0]) {
+                assert.ok(scripts(canonical).some(source => digest(source) === hashes[1]), 'Falta la corrección exacta del simulador histórico');
+            } else {
+                assert.ok(scripts(canonical).includes(expected), 'Simulador histórico no conservado íntegramente');
+            }
         }
         if (installation) {
             for (const [from,to] of installationBlocks) {
@@ -190,4 +209,33 @@ test('Node: Pages genera exactamente los 25 accesos históricos sin sobrescribir
     } finally {
         fs.rmSync(folder,{recursive:true,force:true}); // Solo elimina el paquete temporal desechable.
     }
+});
+
+/** Asegura los nombres accesibles en el código que se traslada al carrusel de Node. */
+test('Node: los controles de simulación y editores tienen nombre accesible', () => {
+    let editors = 0; // Módulos con laboratorio embebido.
+    let controls = 0; // Controles de simulación con etiqueta explícita.
+    for (const [i, name] of NAMES.entries()) {
+        const source = read('NODE/' + level(i + 1) + '/' + name + '/index.html');
+        const editor = source.match(/<textarea id="labEditor"[^>]*>/);
+        if (editor) {
+            assert.match(editor[0], /aria-label="Editor de código del laboratorio"/, name);
+            editors++;
+        }
+        const simulation = source.match(/<div class="sim-controls">[\s\S]*?<div class="sim-stage-wrap">/)?.[0] || '';
+        for (const [, id] of simulation.matchAll(/<(?:select|input)\b[^>]*\bid="([^"]+)"/g)) {
+            assert.ok(simulation.includes('<label for="' + id + '">'), name + ': ' + id);
+            controls++;
+        }
+    }
+    assert.equal(editors, 16);
+    assert.equal(controls, 21);
+});
+
+// Demuestra la diferencia exacta entre la aserción estricta de Node y el operador ===.
+test('Node: aserción estricta distingue ceros con signo y acepta NaN', () => {
+    assert.equal(NaN, NaN);
+    assert.notEqual(+0, -0);
+    assert.throws(() => assert.equal(+0, -0), {code: 'ERR_ASSERTION'});
+    assert.deepEqual({ok: true}, {ok: true});
 });

@@ -236,7 +236,7 @@ npm -v</code></pre>
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Comando en Terminal</label>
+                        <label for="nodeInstCmd">Comando en Terminal</label>
                         <select id="nodeInstCmd">
                             <option value="version">node -v &amp;&amp; npm -v</option>
                             <option value="where">command -v node</option>
@@ -245,14 +245,14 @@ npm -v</code></pre>
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>"type" en package.json</label>
+                        <label for="nodeInstType">"type" en package.json</label>
                         <select id="nodeInstType">
                             <option value="module">module (ESM moderno)</option>
                             <option value="commonjs">commonjs (require clásico)</option>
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Puerto del script dev <span id="nodeInstPortVal">3000</span></label>
+                        <label for="nodeInstPort">Puerto del script dev <span id="nodeInstPortVal">3000</span></label>
                         <input type="range" id="nodeInstPort" min="3000" max="8080" step="100" value="3000" />
                     </div>
                 </div>
@@ -384,7 +384,7 @@ node --check src/index.js</code></pre>
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.6&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.6&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const pkg = {
     name: &#x27;entorno-node&#x27;,

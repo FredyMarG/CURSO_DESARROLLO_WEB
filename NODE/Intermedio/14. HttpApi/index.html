@@ -295,7 +295,7 @@ enviarJson(res, status, { error: error.message });</code></pre>
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Endpoint REST</label>
+                        <label for="httpSimMode">Endpoint REST</label>
                         <select id="httpSimMode">
                             <option value="get">GET /api/tareas?estado=pendiente</option>
                             <option value="post">POST /api/tareas (201 vs 400)</option>
@@ -372,7 +372,7 @@ enviarJson(res, status, { error: error.message });</code></pre>
 &lt;/script&gt;">Parser URL y Query Params</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Prueba new URL() y URLSearchParams igual que en src/server.js
   const reqUrl = &#x27;/api/tareas?estado=pendiente&amp;limite=5&#x27;;

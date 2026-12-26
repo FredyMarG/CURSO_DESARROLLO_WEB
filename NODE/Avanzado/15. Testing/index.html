@@ -53,7 +53,7 @@
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">🧪</div>
                         <h3>1. node:test y assert</h3>
-                        <p>Pruebas nativas y aserciones estrictas (<code>===</code>).</p>
+                        <p>Pruebas nativas y aserciones estrictas (<code>Object.is</code> para <code>equal</code>).</p>
                     </div>
                     <div class="hero-card" data-jump="4">
                         <div class="hero-card-icon">⚡</div>
@@ -291,7 +291,7 @@ node --test --experimental-test-coverage</code></pre>
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Caso de prueba</label>
+                        <label for="testSimMode">Caso de prueba</label>
                         <select id="testSimMode">
                             <option value="equal">assert.equal vs assert.deepEqual</option>
                             <option value="rejects">assert.throws vs assert.rejects</option>
@@ -317,7 +317,7 @@ node --test --experimental-test-coverage</code></pre>
                     <span class="quiz-score">Puntaje: 0 / 3 (0 respondidas)</span>
                     <button class="quiz-reset-btn">↻ Reiniciar Quiz</button>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: assert.deepEqual compara propiedades y elementos internos de objetos y arreglos." data-err="assert.equal compara referencias (===); para objetos/arreglos debes usar assert.deepEqual.">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: assert.deepEqual compara propiedades y elementos internos de objetos y arreglos." data-err="En node:assert/strict, assert.equal usa Object.is; compara la identidad de objetos. Para comparar su contenido profundamente usa assert.deepEqual.">
                     <div class="quiz-q-title">1. ¿Qué método de <code>node:assert/strict</code> compara dos objetos distintos con las mismas propiedades?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">assert.equal(a, b)</button>
@@ -373,7 +373,7 @@ node --test --experimental-test-coverage</code></pre>
 &lt;/script&gt;">Mini Test Runner (AAA)</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Mini corredor estilo node:test + assert/strict en el navegador
   const results = [];
@@ -414,10 +414,10 @@ node --test --experimental-test-coverage</code></pre>
                 if (mode.value === 'equal') {
                     // Caso 1: comparación estricta de primitivos vs comparación profunda de objetos
                     stage.innerHTML = `
-                        <div style="color:#00ff88;font-weight:700;">assert.equal(a, b) usa === para primitivos</div>
-                        <div style="color:#38bdf8;">assert.deepEqual(obj1, obj2) compara objetos y arreglos por valor.</div>
+                        <div style="color:#00ff88;font-weight:700;">assert.equal(a, b) de node:assert/strict usa Object.is (NaN es igual a NaN; +0 y -0 son distintos)</div>
+                        <div style="color:#38bdf8;">assert.deepEqual(obj1, obj2) de node:assert/strict compara profundamente propiedades y elementos.</div>
                     `;
-                    code.textContent = `assert.equal(2 + 2, 4);\nassert.deepEqual({ ok: true }, { ok: true });`;
+                    code.textContent = `assert.equal(2 + 2, 4);\nassert.equal(NaN, NaN);\nassert.notEqual(+0, -0);\nassert.deepEqual({ ok: true }, { ok: true });`;
                 } else if (mode.value === 'rejects') {
                     // Caso 2: verificación de errores síncronos y promesas rechazadas
                     stage.innerHTML = `

@@ -316,7 +316,7 @@ console.log('2: Síncrono fin');
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Escenario Asíncrono</label>
+                        <label for="asyncSimMode">Escenario Asíncrono</label>
                         <select id="asyncSimMode">
                             <option value="eventloop">Orden Event Loop (Síncrono → Microtarea → Timer)</option>
                             <option value="concurrency">Secuencial (await + await) vs Concurrente (Promise.all)</option>
@@ -420,7 +420,7 @@ console.log('2: Síncrono fin');
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const log = [];
   const print = msg =&gt; {

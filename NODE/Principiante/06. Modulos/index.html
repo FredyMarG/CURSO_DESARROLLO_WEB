@@ -325,14 +325,14 @@ const __dirname = path.dirname(__filename);</code></pre>
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Sistema de Módulos</label>
+                        <label for="nodeModSys">Sistema de Módulos</label>
                         <select id="nodeModSys">
                             <option value="esm">ESM (import / export)</option>
                             <option value="cjs">CommonJS (require / module.exports)</option>
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Origen del Módulo</label>
+                        <label for="nodeModType">Origen del Módulo</label>
                         <select id="nodeModType">
                             <option value="local">Local (./saludo.js)</option>
                             <option value="path">Nativo (node:path)</option>
@@ -340,7 +340,7 @@ const __dirname = path.dirname(__filename);</code></pre>
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Argumento de prueba</label>
+                        <label for="nodeModArg">Argumento de prueba</label>
                         <input type="text" id="nodeModArg" value="Fredy" />
                     </div>
                 </div>
@@ -455,7 +455,7 @@ const __dirname = path.dirname(__filename);</code></pre>
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Simulamos el módulo saludo.js exportado y consumido desde app.js
   const moduloSaludo = (() =&gt; {
@@ -477,47 +477,55 @@ const __dirname = path.dirname(__filename);</code></pre>
     <div data-academy-slide-controls="dots"></div>
     
     <script>
+        // Simulador didáctico de sistemas de módulos; no ejecuta el código mostrado.
         (function () {
+            // Referencias a los controles y a los contenedores de resultados.
             const sys = document.getElementById('nodeModSys');
             const modType = document.getElementById('nodeModType');
             const arg = document.getElementById('nodeModArg');
             const stage = document.getElementById('nodeModStage');
             const code = document.getElementById('nodeModCode');
-            if (!stage) return;
+            if (!sys || !modType || !arg || !stage || !code) return; // Evita operar si falta un control.
 
             function update() {
-                const name = (arg.value || 'Fredy').trim();
+                const name = (arg.value || 'Fredy').trim(); // Texto libre introducido por el estudiante.
+                const literalName = JSON.stringify(name); // Escapa comillas, barras y saltos para un literal JS válido.
+                const literalFilename = JSON.stringify(name + '.js'); // Mantiene la extensión dentro del mismo literal.
                 const isEsm = sys.value === 'esm';
                 let result = '';
                 let snippet = '';
                 if (modType.value === 'local') {
-                    result = `saludar("${name}") ➔ "Hola, ${name} 👋"`;
+                    result = `saludar(${literalName}) ➔ "Hola, ${name}"`; // Ilustra el retorno real de la función del ejemplo.
                     snippet = isEsm
-                        ? `// saludo.js\nexport function saludar(n) { return \`Hola, \${n}\`; }\n\n// app.js\nimport { saludar } from './saludo.js';\nconsole.log(saludar('${name}'));`
-                        : `// saludo.js\nmodule.exports = { saludar: n => \`Hola, \${n}\` };\n\n// app.js\nconst { saludar } = require('./saludo.js');\nconsole.log(saludar('${name}'));`;
+                        ? `// saludo.js\nexport function saludar(n) { return \`Hola, \${n}\`; }\n\n// app.js\nimport { saludar } from './saludo.js';\nconsole.log(saludar(${literalName}));`
+                        : `// saludo.js\nmodule.exports = { saludar: n => \`Hola, \${n}\` };\n\n// app.js\nconst { saludar } = require('./saludo.js');\nconsole.log(saludar(${literalName}));`;
                 } else if (modType.value === 'path') {
-                    result = `path.join('src', '${name}.js') ➔ "src/${name}.js"`;
+                    result = `path.join('src', ${literalFilename}) ➔ normaliza la ruta según el sistema (ej.: src/Fredy.js en POSIX)`;
                     snippet = isEsm
-                        ? `import path from 'node:path';\nconsole.log(path.join('src', '${name}.js'));`
-                        : `const path = require('node:path');\nconsole.log(path.join('src', '${name}.js'));`;
+                        ? `import path from 'node:path';\nconsole.log(path.join('src', ${literalFilename}));`
+                        : `const path = require('node:path');\nconsole.log(path.join('src', ${literalFilename}));`;
                 } else {
-                    result = `os.platform() ➔ "win32" | os.cpus().length ➔ 8`;
+                    result = `Ejemplo: os.platform() ➔ "win32" | os.cpus().length ➔ 8 (depende del equipo)`;
                     snippet = isEsm
                         ? `import os from 'node:os';\nconsole.log(os.platform(), os.cpus().length);`
                         : `const os = require('node:os');\nconsole.log(os.platform(), os.cpus().length);`;
                 }
+                // Solo el marcado fijo se interpreta como HTML; las salidas dinámicas se insertan como texto.
                 stage.innerHTML = `
                     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.84rem;">
-                        <span style="padding:6px 12px;border-radius:8px;background:rgba(168,85,247,0.18);border:1px solid #a855f7;color:#e9d5ff;">${modType.value === 'local' ? 'saludo.js' : 'node:' + modType.value}</span>
-                        <span style="color:#38bdf8;font-weight:700;">—(${isEsm ? 'export/import' : 'exports/require'})➔</span>
+                        <span style="padding:6px 12px;border-radius:8px;background:rgba(168,85,247,0.18);border:1px solid #a855f7;color:#e9d5ff;" data-node-mod-source></span>
+                        <span style="color:#38bdf8;font-weight:700;" data-node-mod-directive></span>
                         <span style="padding:6px 12px;border-radius:8px;background:rgba(0,240,255,0.14);border:1px solid #00f0ff;color:#cffafe;">app.js</span>
                     </div>
-                    <div style="padding:12px;border-radius:10px;background:#020617;border:1px solid rgba(0,255,136,0.3);color:#00ff88;font-family:var(--font-mono);font-size:0.86rem;">▶ ${result}</div>
+                    <div style="padding:12px;border-radius:10px;background:#020617;border:1px solid rgba(0,255,136,0.3);color:#00ff88;font-family:var(--font-mono);font-size:0.86rem;" data-node-mod-result></div>
                 `;
-                code.textContent = snippet;
+                stage.querySelector('[data-node-mod-source]').textContent = modType.value === 'local' ? 'saludo.js' : 'node:' + modType.value; // Origen del módulo.
+                stage.querySelector('[data-node-mod-directive]').textContent = `—(${isEsm ? 'export/import' : 'exports/require'})➔`; // Sistema elegido.
+                stage.querySelector('[data-node-mod-result]').textContent = '▶ ' + result; // No interpreta etiquetas aportadas por el estudiante.
+                code.textContent = snippet; // Muestra código para copiar, nunca lo ejecuta.
             }
-            [sys, modType, arg].forEach(el => el.addEventListener('input', update));
-            update();
+            [sys, modType, arg].forEach(el => el.addEventListener('input', update)); // Recalcula al modificar un control.
+            update(); // Inicializa la demostración.
         })();
     </script>
 </body>

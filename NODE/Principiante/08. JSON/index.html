@@ -327,7 +327,7 @@ const datos = require('./datos.json');</code></pre>
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Escenario JSON</label>
+                        <label for="jsonSimMode">Escenario JSON</label>
                         <!-- Selector conectado al script inferior (#jsonSimMode) -->
                         <select id="jsonSimMode">
                             <option value="strict">Reglas estrictas vs JS literal</option>
@@ -496,7 +496,7 @@ const datos = require('./datos.json');</code></pre>
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Prueba JSON.stringify con replacer (oculta secretos) y JSON.parse con reviver (restaura Date)
   const payload = {
