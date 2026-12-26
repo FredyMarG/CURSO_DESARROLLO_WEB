@@ -246,6 +246,7 @@ test('almacenamiento: lecturas simultáneas observan JSON anterior o nuevo compl
     for (let i = 0; i < 4; i++) {
       let terminado = false;
       const escritura = guardarTareas(estados[(i + 1) % 2]).finally(() => { terminado = true; });
+      escritura.catch(() => {}); // Registra el rechazo desde el inicio; await escritura sigue exigiendo que se complete.
       do {
         const leido = await leerTareas(); // Si se truncara el destino aparecería SyntaxError o una lista incompleta.
         assert.deepEqual(leido, leido[0]?.id === 'a' ? estados[0] : estados[1]);

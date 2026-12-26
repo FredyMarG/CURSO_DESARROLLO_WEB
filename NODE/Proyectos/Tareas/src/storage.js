@@ -39,6 +39,16 @@ export function encolarEscritura(operacion) {
   return siguiente; // Quien llamó recibe el resultado o el rechazo original.
 }
 
+// La cola del archivo coordina consultas y reemplazos de esta instancia sin bloquear la cola de dominio.
+// En Windows, un lector simultáneo con handle abierto puede impedir rename con EPERM.
+// No usamos writeQueue aquí: las operaciones de dominio ya están dentro de ella y se crearían esperas circulares.
+let fileQueue = Promise.resolve();
+function encolarArchivo(operacion) {
+  const actual = fileQueue.then(operacion); // Una E/S sobre la instantánea comienza al cerrar la anterior.
+  fileQueue = actual.catch(() => {}); // Si falla el disco, la próxima operación aún puede ejecutarse.
+  return actual;
+}
+
 // Valida el estado persistido para que un archivo inválido no se confunda con ausencia de tareas.
 function validarTareas(tareas) {
   if (!Array.isArray(tareas)) throw new TypeError('El archivo de tareas debe contener una lista');
@@ -54,40 +64,44 @@ function validarTareas(tareas) {
 }
 
 // Lee y deserializa la lista de tareas desde data/tareas.json
-export async function leerTareas() {
-  try {
-    const contenido = await readFile(TAREAS_PATH, 'utf8'); // Lee texto UTF-8 de la instantánea completa.
-    const tareas = JSON.parse(contenido); // JSON inválido produce una excepción; no lo reemplaza por [].
-    validarTareas(tareas); // Confirma que las operaciones reciben registros adecuados.
-    return tareas;
-  } catch (error) {
-    // Si el archivo aún no existe (primer uso), devolvemos un arreglo vacío
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
+export function leerTareas() {
+  return encolarArchivo(async () => { // Espera que cualquier reemplazo anterior haya cerrado el archivo.
+    try {
+      const contenido = await readFile(TAREAS_PATH, 'utf8'); // Lee texto UTF-8 de la instantánea completa.
+      const tareas = JSON.parse(contenido); // JSON inválido produce una excepción; no lo reemplaza por [].
+      validarTareas(tareas); // Confirma que las operaciones reciben registros adecuados.
+      return tareas;
+    } catch (error) {
+      // Si el archivo aún no existe (primer uso), devolvemos un arreglo vacío
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    }
+  });
 }
 
 // Escribe fuera del destino para que los lectores no observen JSON truncado.
-export async function guardarTareas(tareas) {
-  validarTareas(tareas); // Comprueba todos los registros antes de alterar el disco.
-  await ensureDataDir(); // Asegura la carpeta elegida por el alumno o la prueba.
-  const temporal = join(DATA_DIR, '.tareas.' + randomUUID() + '.tmp'); // Mismo sistema de archivos que el destino.
-  const handle = await open(temporal, 'wx', 0o600); // Creación exclusiva; nunca pisa otro temporal.
-  try {
+export function guardarTareas(tareas) {
+  return encolarArchivo(async () => { // No renombra mientras una lectura de este proceso conserva un descriptor abierto.
+    validarTareas(tareas); // Comprueba todos los registros antes de alterar el disco.
+    await ensureDataDir(); // Asegura la carpeta elegida por el alumno o la prueba.
+    const temporal = join(DATA_DIR, '.tareas.' + randomUUID() + '.tmp'); // Mismo sistema de archivos que el destino.
+    const handle = await open(temporal, 'wx', 0o600); // Creación exclusiva; nunca pisa otro temporal.
     try {
-      await handle.writeFile(JSON.stringify(tareas, null, 2) + '\n', 'utf8'); // Escribe la nueva lista completa.
-    } finally {
-      await handle.close(); // Cierra el descriptor incluso si escribir falló; necesario antes de renombrar en Windows.
+      try {
+        await handle.writeFile(JSON.stringify(tareas, null, 2) + '\n', 'utf8'); // Escribe la nueva lista completa.
+      } finally {
+        await handle.close(); // Cierra el descriptor incluso si escribir falló; necesario antes de renombrar en Windows.
+      }
+      await rename(temporal, TAREAS_PATH); // Reemplazo en el mismo directorio: lectores ven la versión anterior o la nueva cuando el FS lo admite.
+    } catch (error) {
+      try {
+        await rm(temporal, { force: true }); // Retira solo el temporal que creó esta operación.
+      } catch {
+        // No sustituye el diagnóstico original por un fallo secundario de limpieza.
+      }
+      throw error; // El llamador sabe que la publicación de la lista no tuvo éxito.
     }
-    await rename(temporal, TAREAS_PATH); // Reemplazo en el mismo directorio: lectores ven la versión anterior o la nueva cuando el FS lo admite.
-  } catch (error) {
-    try {
-      await rm(temporal, { force: true }); // Retira solo el temporal que creó esta operación.
-    } catch {
-      // No sustituye el diagnóstico original por un fallo secundario de limpieza.
-    }
-    throw error; // El llamador sabe que la publicación de la lista no tuvo éxito.
-  }
+  });
 }
 
 // Agrega un evento al final de data/eventos.ndjson sin reescribir todo el archivo
