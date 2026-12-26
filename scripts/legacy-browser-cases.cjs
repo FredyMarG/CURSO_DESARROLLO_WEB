@@ -295,6 +295,28 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
         }
     }
 
+    // Pedidos: el itinerario obligatorio no depende de paquetes de terceros.
+    frame.style.width = '1366px';
+    await go('NODE/Proyectos/Tareas/pedidos/index.html', doc => !!doc.getElementById('pedidos-nativo') && !!doc.getElementById('pedidos-complemento'));
+    {
+        const doc = page();
+        const native = doc.getElementById('pedidos-nativo');
+        const optional = doc.getElementById('pedidos-complemento');
+        const nativeSection = native.closest('section');
+        const optionalSection = optional.closest('section');
+        const nativeLink = nativeSection.querySelector('a[href="cli-nativa.js"]');
+        check('Node pedidos: núcleo antes de ampliación y comandos sin instalación', !!(native.compareDocumentPosition(optional) & 4) && nativeSection.textContent.includes('node cli-nativa.js 1 2') && !nativeSection.textContent.includes('npm ci') && optionalSection.textContent.includes('npm ci --ignore-scripts'));
+        check('Node pedidos: fuentes de CLI y pruebas nativas enlazadas', !!nativeLink && !!nativeSection.querySelector('a[href="pruebas-nativas.test.js"]') && !!nativeSection.querySelector('a[href="repositorio.test.js"]'));
+        nativeLink.focus();
+        check('Node pedidos: foco del enlace y secciones con nombre', doc.activeElement === nativeLink && nativeSection.getAttribute('aria-labelledby') === native.id && optionalSection.getAttribute('aria-labelledby') === optional.id);
+        check('Node pedidos: plantilla y tema únicos', doc.querySelectorAll('link[rel="stylesheet"]').length === 1 && browser().getComputedStyle(doc.body).getPropertyValue('--tech-accent').trim() === '#10b981');
+        for (const width of [320,375,390,768,1024,1366,1920]) {
+            frame.style.width = width + 'px';
+            await waitFor('Node pedidos viewport ' + width, () => browser().innerWidth === width);
+            check('Node pedidos: sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+        }
+    }
+
     // No emula APIs externas: valida presentación y controles de los cuatro simuladores.
     const paths = ["JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/index.html","JAVASCRIPT/Intermedio/16. Ajax/Ajax Htdocs/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios-Fetch-Htdocs/index.html"];
     for (const path of paths) {

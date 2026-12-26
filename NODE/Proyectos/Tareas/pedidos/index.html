@@ -20,12 +20,30 @@
       </nav>
     </div>
     <div class="academy-hero"><h1 class="academy-card-title">Un pedido, dos clientes HTTP</h1>
-      <p class="academy-card-description">Registra un pedido desde la terminal. Sustituye Fetch por Axios sin tocar la regla de cantidad ni la forma del pedido guardado.</p>
+      <p class="academy-card-description">Registra un pedido desde la terminal con Node.js nativo. Después, como ampliación, sustituye Fetch por Axios sin tocar las reglas ni el almacenamiento.</p>
     </div>
   </header>
-  <section class="course-surface">
-    <h2>Prepara la práctica</h2>
-    <p>Antes de empezar repasa módulos ES, promesas, npm, HTTP y pruebas. Usa la copia completa del repositorio y Node.js 22.12 o posterior. Esta extensión del gestor reutiliza el servidor del segundo proyecto. La instalación solo afecta a la carpeta pedidos.</p>
+  <section class="course-surface" aria-labelledby="pedidos-nativo">
+    <h2 id="pedidos-nativo">Primero · Recorrido con Node.js nativo</h2>
+    <p>Prerrequisitos: módulos ES, promesas, <a href="../../Intermedio/api-catalogo/index.html">HTTP y API de catálogo</a>, y Node.js 22.12 o posterior. No instales paquetes para esta primera práctica. <a href="cli-nativa.js">La CLI nativa</a> utiliza process.argv para argumentos, Fetch para consultar HTTP, randomUUID para la identidad y Map o un archivo JSON para guardar. El caso de uso también funciona sin Express, TypeScript ni un motor de base de datos.</p>
+    <pre class="code-block"><code>cd NODE/Proyectos/Tareas/pedidos
+node -v
+node cli-nativa.js 1 2
+node cli-nativa.js 1 0
+echo $?
+node --test pruebas-nativas.test.js repositorio.test.js</code></pre>
+    <p>Comprueba un JSON de Cuaderno, producto 1, cantidad 2 y un ID nuevo. Cero devuelve stderr y código 1, sin guardar ni consultar. La CLI abre una API local en un puerto libre y la cierra al terminar.</p>
+    <h3>Conserva pedidos sin una base de datos</h3>
+    <pre class="code-block"><code>lab=$(mktemp -d)
+node cli-nativa.js 1 2 "$lab/pedidos.json"
+node cli-nativa.js 1 3 "$lab/pedidos.json"
+cat "$lab/pedidos.json"</code></pre>
+    <p>Ejecuta las órdenes de forma sucesiva. Verifica dos IDs diferentes y cantidades 2 y 3. No uses un archivo personal ni escribas simultáneamente desde dos procesos. Examina las <a href="pruebas-nativas.test.js">pruebas nativas</a> y <a href="repositorio.test.js">pruebas de almacenamiento</a>. En una terminal de depuración JavaScript de VS Code, ejecuta <code>node cli-nativa.js 1 2</code>; coloca puntos antes de consultar y guardar en dominio.js. Repite con cero: no debe consultar ni guardar.</p>
+    <p><strong>Criterio del núcleo:</strong> explica la separación de argumentos, dominio, HTTP y almacenamiento, y demuestra la persistencia, la ausencia y los rechazos. Las herramientas de terceros de la próxima sección son opcionales, no prerrequisitos para este criterio.</p>
+  </section>
+  <section class="course-surface" aria-labelledby="pedidos-complemento">
+    <h2 id="pedidos-complemento">Ampliación opcional · Axios, Yargs y Winston</h2>
+    <p>Después de completar el recorrido nativo, repasa npm y pruebas. Usa la copia completa del repositorio y Node.js 22.12 o posterior. Esta extensión del gestor reutiliza el servidor del segundo proyecto. Yargs sustituye la lectura manual de argumentos, Winston permite configurar registros y Axios ofrece otro cliente HTTP. Nodemon reinicia el proceso durante el desarrollo. La instalación solo afecta a la carpeta pedidos.</p>
     <p>Desde la raíz del repositorio, abre Git Bash. La primera instalación requiere conexión. Los dos clientes consultan después el servidor local en un puerto libre.</p>
     <pre class="code-block"><code>cd NODE/Proyectos/Tareas/pedidos
 node -v
@@ -38,7 +56,7 @@ npm start -- --cliente axios --producto 1 --cantidad 2</code></pre>
   <section class="course-surface">
     <h2>Del argumento al pedido</h2>
     <ol>
-      <li><strong>Entrada.</strong> Yargs interpreta las opciones en <a href="cli.js">cli.js</a>. El arranque conecta los colaboradores. Winston envía los registros a stderr para separar diagnósticos y datos.</li>
+      <li><strong>Entrada.</strong> En el recorrido opcional, Yargs interpreta las opciones en <a href="cli.js">cli.js</a>. El arranque conecta los colaboradores. Winston envía los registros a stderr para separar diagnósticos y datos.</li>
       <li><strong>Dominio.</strong> En <a href="dominio.js">dominio.js</a>, prepararPedido es una función fábrica. Devuelve un caso de uso que recuerda el catálogo, el repositorio y el generador de ID inyectados. La entidad pedido tiene identidad propia. La cantidad debe ser entera y positiva, incluso si la solicitud viene de otra interfaz.</li>
       <li><strong>Datos.</strong> La API HTTP es la fuente del catálogo. En <a href="adaptadores.js">adaptadores.js</a> ambos clientes cumplen buscar(id). Devuelven un producto, null ante 404 o un error ante otro fallo. El caso de uso depende de ese contrato, sin conocer las respuestas específicas de Axios.</li>
       <li><strong>Persistencia.</strong> El repositorio de pedidos ofrece guardar y obtener. Un Map permite pruebas aisladas. Para conservar datos entre procesos, cambia el adaptador. Una base de datos puede imponer unicidad de forma atómica cuando llegan dos escrituras simultáneas.</li>
@@ -46,7 +64,7 @@ npm start -- --cliente axios --producto 1 --cantidad 2</code></pre>
     <p>Este ejemplo aplica la separación de dependencias de Clean Architecture y una idea de DDD. La regla pertenece al pedido y usa el vocabulario del negocio. Separar archivos solo resulta útil si puedes cambiar infraestructura sin reescribir la decisión de negocio.</p>
   </section>
   <section class="course-surface">
-    <h2>Investiga tres fallos</h2>
+    <h2>Investiga tres fallos · CLI complementaria</h2>
     <pre class="code-block"><code>node cli.js --cantidad 0
 echo $?
 node cli.js --producto 999999 --cliente axios
@@ -62,9 +80,9 @@ NIVEL_LOG=error node cli.js --cantidad 1</code></pre>
 
   <section class="course-surface" aria-labelledby="persistencia-titulo">
     <h2 id="persistencia-titulo">Segundo adaptador de almacenamiento · Persistencia en JSON</h2>
-    <p>Antes de esta extensión, cada proceso iniciaba un Map vacío. El nuevo <a href="repositorio-archivo.js">repositorio de archivo</a> cumple las mismas operaciones guardar y obtener, sin importar clientes HTTP, Yargs o Winston. La CLI elige la infraestructura mediante <code>--archivo</code>; si no lo especificas, conserva la memoria como antes.</p>
+    <p>Antes de esta extensión, cada proceso iniciaba un Map vacío. El nuevo <a href="repositorio-archivo.js">repositorio de archivo</a> cumple las mismas operaciones guardar y obtener, sin importar clientes HTTP, Yargs o Winston. La CLI nativa recibe la ruta como tercer argumento; la complementaria utiliza <code>--archivo</code>. Si no especificas ruta, ambas conservan la memoria.</p>
     <h3>Modalidad guiada · Prueba la persistencia entre ejecuciones</h3>
-    <p>En Git Bash, desde la carpeta pedidos, instala las dependencias una vez con el comando de preparación anterior. Utiliza un directorio temporal nuevo y ejecuta los procesos sucesivamente (no en paralelo):</p>
+    <p>Para comparar los dos clientes de la ampliación, en Git Bash y desde la carpeta pedidos, instala las dependencias una vez con el comando de preparación anterior. Utiliza un directorio temporal nuevo y ejecuta los procesos sucesivamente (no en paralelo):</p>
     <pre class="code-block"><code>lab=$(mktemp -d)
 npm start -- --cliente fetch --producto 1 --cantidad 2 --archivo "$lab/pedidos.json"
 npm start -- --cliente axios --producto 1 --cantidad 3 --archivo "$lab/pedidos.json"
@@ -98,7 +116,7 @@ node --test repositorio.test.js</code></pre>
     <details><summary>Pista y solución razonada</summary>
       <p>Tras validar cantidad y antes de llamar a buscar usa <code>if (cantidad &gt; 50) throw new RangeError("Máximo 50");</code>. Crea un catálogo falso que incremente un contador. Para 51 unidades espera un rechazo y cero consultas. Para 49 y 50 usa IDs distintos. Revisa la prueba de persistencia en <a href="pruebas.js">pruebas.js</a> y explica por qué esperar guardar con await evita una confirmación prematura.</p>
     </details>
-    <p>Entrega las salidas de ambos clientes, las pruebas de frontera y una explicación de cómo conservarías los pedidos tras reiniciar. Comprueba que el dominio no importa ningún paquete de red.</p>
+    <p>Entrega la salida del cliente nativo, las pruebas de frontera y una explicación de cómo conservarías los pedidos tras reiniciar. Si realizas la ampliación, contrasta además las salidas de ambos clientes. Comprueba que el dominio no importa ningún paquete de red.</p>
     <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../public/index.html">Gestor de tareas</a><a class="academy-pill-btn" href="../../../Evaluaciones/avanzado.html">Evaluación avanzada</a></nav>
   </section>
 <section class="course-surface"><h2>Ampliación avanzada complementaria · API de pedidos</h2><p>Esta práctica es opcional para aprender Node.js nativo. Primero completa la API con node:http, el gestor en JavaScript y las pruebas con node:test. Express es un framework HTTP, TypeScript añade comprobación de tipos, y Jest es otro ejecutor de pruebas: compara sus funciones con las herramientas nativas en la guía de Testing antes de usarlos.</p><p>Después de probar el gestor, abre NODE/Proyectos/Tareas/extension en tu copia local. Con Node 24 ejecuta <code>npm ci</code>, <code>npm test</code>, <code>unset MOTOR CLAVE_AULA</code> en Git Bash y <code>npm start</code> para la demostración en memoria sin credenciales. Desde otra terminal envía dos veces el mismo pedido.</p><pre><code>curl -i -X PUT http://127.0.0.1:3030/pedidos/demo -H 'Content-Type: application/json' -d '{"cantidad":3}'</code></pre><p>Comprueba 201 y después 200. Cambia a cuatro unidades y explica el 409. Por defecto el servidor usa memoria local. Detén con Ctrl+C. Consulta el proyecto completo al final de la guía de Testing en <a href="../../../Documentacion/index.html?doc=TESTING.md">Documentación de Node.js</a>.</p></section><section class="course-surface"><h2>Persistencia, permisos y avisos · Práctica complementaria</h2><p>PostgreSQL es un motor relacional y Prisma su herramienta de acceso en esta extensión. MongoDB es un motor documental y Mongoose su biblioteca de modelado. Primero estudia tabla, clave primaria, INSERT y SELECT, o colección, documento, _id y consulta, según el motor que elijas. No necesitas instalar ambos ni usarlos para ejecutar el gestor nativo.</p><p>En la extensión, prueba el mismo pedido con PostgreSQL o MongoDB. Contrasta credenciales vencidas y permisos insuficientes. Ejecuta <code>npm run avisos</code> para seguir un evento repetido hasta su confirmación por WebSocket sin enviar correo externo.</p><a class="academy-pill-btn" href="../../../Documentacion/index.html?doc=AUTENTICACION%20Y%20JWT.md">Abrir las cuatro prácticas de integración</a></section></main>

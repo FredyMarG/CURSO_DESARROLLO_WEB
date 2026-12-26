@@ -6,16 +6,7 @@
 import { readFile, mkdir, open, rename, rm } from 'node:fs/promises';
 import { dirname, basename, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-
-// Validamos el formato que pertenece al repositorio antes de usar o guardar registros.
-function validarPedido(pedido) {
-    if (!pedido || typeof pedido.id !== 'string' || !pedido.id.trim() ||
-        !Number.isSafeInteger(pedido.productoId) || pedido.productoId < 1 ||
-        typeof pedido.nombre !== 'string' || !pedido.nombre.trim() ||
-        !Number.isSafeInteger(pedido.cantidad) || pedido.cantidad < 1) {
-        throw new TypeError('Registro de pedido inválido');
-    }
-}
+import { validarPedido } from './dominio.js'; // Comparte el contrato de representación con memoria y el caso de uso.
 
 // Validar también la estructura persistida evita reemplazar datos dañados por una lista falsa.
 async function leer(ruta) {

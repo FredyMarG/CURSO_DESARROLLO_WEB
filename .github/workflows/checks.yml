@@ -74,6 +74,8 @@ jobs:
       - run: node --test "NODE/Ejercicios/Intermedio/02-resultados-asincronos/concurrencia.test.cjs"
       - run: node --test "NODE/Laboratorios/Intermedio/02-lectura-validacion-json/lectura-confinada.test.cjs"
       - run: node --test "NODE/Proyectos/Tareas/pedidos/repositorio.test.js"
+      - name: Pedidos Node nativo sin dependencias externas
+        run: node --test "NODE/Proyectos/Tareas/pedidos/pruebas-nativas.test.js"
       # Incluye todas las suites nativas publicadas en ejercicios y laboratorios Node.
       - run: node --test "NODE/Ejercicios/Avanzado/03-pruebas-validacion/solucion.test.cjs"
       - run: node --test "NODE/Ejercicios/Retos/retos.test.mjs"
@@ -81,6 +83,32 @@ jobs:
       - run: node --test "NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/solucion.test.cjs"
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
+
+  # La ampliación existente instala su lockfile en un trabajo aislado, no en las suites nativas.
+  pedidos-complemento:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: NODE/Proyectos/Tareas/pedidos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar únicamente el lockfile de la práctica complementaria
+        run: npm ci --ignore-scripts
+      - name: Contrastar Fetch y Axios con el catálogo real
+        run: npm test
+      - name: Verificar la CLI complementaria con Yargs y Winston
+        shell: bash
+        run: |
+          for cliente in fetch axios; do
+            resultado=$(node cli.js --cliente "$cliente" --producto 1 --cantidad 2)
+            node -e 'const p=JSON.parse(process.argv[1]); if(p.productoId!==1 || p.nombre!=="Cuaderno" || p.cantidad!==2 || !p.id) process.exit(1)' "$resultado"
+          done
+          if node cli.js --cantidad 0; then exit 1; fi
 
   # Trabajo 2: recorrido automatizado en navegador Chrome real sobre portal y curso Git y GitHub.
   browser:
