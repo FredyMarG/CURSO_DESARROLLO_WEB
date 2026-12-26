@@ -208,6 +208,42 @@ test('SyntaxTests: un script clásico no puede usar sintaxis de ES module (expor
     assert.equal(errors[0].includes('classic.js:1:'), true);
 });
 
+test('SyntaxTests: modo ampliado respeta los ámbitos de paquete Node y los modos declarados en HTML', async t => {
+    const { root, write } = createFixture(t);
+    // Los package.json declaran modos opuestos; las extensiones explícitas prevalecen sobre ellos.
+    write('NODE/comun/package.json', '{"type":"commonjs"}');
+    write('NODE/modulo/package.json', '{"type":"module"}');
+    write('NODE/comun/valido.js', 'return 1;');
+    write('NODE/modulo/valido.js', 'await Promise.resolve();');
+    write('NODE/comun/moderno.mjs', 'export const n = 1;');
+    write('NODE/modulo/legacy.cjs', 'return 1;');
+    // Comprueba que el modo del navegador prevalece y que nunca se ejecutan los fragmentos.
+    write('NODE/comun/navegador.js', 'export const n = 1;');
+    write('NODE/comun/clasico.js', 'throw new Error("no ejecutar");');
+    write('NODE/comun/index.html', '<script type="module" src="navegador.js"></script><script src="clasico.js"></script><script>throw new Error("no ejecutar");</script><script type="application/json">{"ok":true}</script>');
+
+    // El modo histórico sigue omitiendo todas las fuentes del curso Node.
+    const historical = await syntax.validate(root);
+    assert.deepEqual([historical.jsCount, historical.jsonCount, historical.errors.length], [0, 0, 0]);
+    const valid = await syntax.validate(root, { includeNode: true });
+    assert.deepEqual(valid.errors, []);
+    assert.deepEqual([valid.jsCount, valid.jsonCount, valid.nodeJsCount, valid.nodeJsonCount], [7, 3, 7, 3]);
+
+    // La extensión .js debe respetar el tipo del paquete; el modo clásico del navegador rechaza return de nivel superior.
+    write('NODE/comun/valido.js', '// línea uno\nexport const n = 1;');
+    write('NODE/modulo/valido.js', '// línea uno\nreturn 1;');
+    write('NODE/comun/clasico.js', '// línea uno\nreturn 1;');
+    write('NODE/comun/datos.json', '{"roto":}');
+    const invalid = await syntax.validate(root, { includeNode: true });
+    assert.equal(invalid.errors.length, 4);
+    // Comprueba los diagnósticos de ruta y línea, también cuando Node valida el archivo en disco.
+    assert.ok(invalid.errors.some(error => error.includes('NODE/comun/valido.js:2:')));
+    assert.ok(invalid.errors.some(error => error.includes('NODE/modulo/valido.js:2:')));
+    assert.ok(invalid.errors.some(error => error.includes('NODE/comun/clasico.js:2:')));
+    assert.ok(invalid.errors.some(error => error.includes('NODE/comun/datos.json:1: JSON inválido')));
+    assert.deepEqual((await syntax.validate(root)).errors, []);
+});
+
 // --- 10-12. Pruebas adicionales solicitadas en Auditoría 16 ---
 test('Extra: ignora comentarios HTML, soporta comillas dobles, simples y atributos sin comillas', t => {
     const { root, write } = createFixture(t);

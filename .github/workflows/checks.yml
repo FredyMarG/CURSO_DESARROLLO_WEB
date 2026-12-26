@@ -31,6 +31,9 @@ jobs:
       - run: node scripts/validate-catalog.cjs
       # Valida sintaxis de todos los scripts JS y JSON (incluidos inline).
       - run: node scripts/check-frontend-syntax.cjs
+      # Añade los programas Node, sus package.json y las vistas HTML del curso a la validación sintáctica.
+      - name: Sintaxis JavaScript y JSON de los cinco cursos (incluye Node)
+        run: node scripts/check-frontend-syntax.cjs --include-node
       # Pruebas unitarias de los validadores anteriores.
       - run: node --test scripts/validators.test.cjs
       # Conserva el contrato de estilos, temas y enlaces de las vistas activas.

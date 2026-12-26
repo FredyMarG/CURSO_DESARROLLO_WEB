@@ -1,9 +1,9 @@
 /**
  * Propósito: Validador estático de sintaxis JavaScript (clásico, CommonJS y ES Module) y JSON en Node.js nativo.
  * Responsabilidades: Recorrer los archivos HTML, JSON, JS, MJS y CJS del repositorio, determinar el modo de cada
- * script (desde `<script type="...">` o heurística ES module), validar JSON (rechazando constantes no estándar)
+ * script (desde `<script type="...">`, el contexto de paquete Node o la heurística ES module), validar JSON (rechazando constantes no estándar)
  * y comprobar sintaxis JS usando `node --check` (para `module`/`commonjs`) y `node:vm` (para `classic`),
- * con ejecución concurrente acotada y reporte exacto de línea.
+ * con ejecución concurrente acotada y reporte exacto de línea. `--include-node` amplía el alcance histórico a NODE/.
  * Dependencias: `./check-links.cjs` (`inventory`, `Page`, `ROOT`) y módulos nativos `node:fs`, `node:path`,
  * `node:vm`, `node:child_process`, `node:os` como herramienta de infraestructura (no constituyen requisito
  * para estudiar el curso de Git y GitHub).
@@ -32,12 +32,13 @@ function stripBom(text) {
 }
 
 /**
- * Valida la sintaxis de un fragmento o archivo JavaScript según su modo (`classic`, `module` o `commonjs`).
- * @param {{filePath: string, offset: number, kind: string, code: string}} task Descriptor de validación.
+ * Valida la sintaxis de un fragmento o archivo JavaScript según su modo (`classic`, `module`, `commonjs` o `node-file`).
+ * @param {{filePath: string, offset: number, kind: string, code: string, nativePath?: string}} task Descriptor de validación.
  * @returns {Promise<string|null>} Mensaje de error formateado o `null` si la sintaxis es válida.
  */
 function checkJs(task) {
-    const { filePath, offset, kind, code } = task;
+    // nativePath identifica el archivo real de Node cuando importa su ámbito package.json.
+    const { filePath, offset, kind, code, nativePath } = task;
     // Omite scripts vacíos o con solo espacios en blanco.
     if (!code.trim()) return Promise.resolve(null);
 
@@ -54,14 +55,16 @@ function checkJs(task) {
         }
     }
 
-    // Para `module` y `commonjs`, ejecuta `node --no-experimental-detect-module --input-type=<kind> --check` por stdin.
+    // Usa el modo explícito por stdin para módulos del navegador y el archivo real para programas Node.
     return new Promise(resolve => {
-        // Lanza el binario actual de Node (`process.execPath`) en modo comprobación sintáctica sin ejecutar el código.
-        const child = spawn(
-            process.execPath,
-            ['--no-experimental-detect-module', `--input-type=${kind}`, '--check'],
-            { stdio: ['pipe', 'ignore', 'pipe'] }
-        );
+        // `--check` no ejecuta el programa; pasar el archivo real conserva las reglas de extensión, package.json y detección del runtime.
+        const args = nativePath
+            ? ['--check', nativePath]
+            : ['--no-experimental-detect-module', `--input-type=${kind}`, '--check'];
+        // Los programas Node se leen de disco; los fragmentos y los modos explícitos se envían por stdin.
+        const child = spawn(process.execPath, args, { stdio: [nativePath ? 'ignore' : 'pipe', 'ignore', 'pipe'] });
+        // Una imposibilidad de arrancar el comprobador cuenta como error, no como validación satisfactoria.
+        child.on('error', error => resolve(`${filePath}:${offset}: no se pudo comprobar sintaxis: ${error.message}`));
         // Acumulador de la salida de error estándar (`stderr`) emitida por Node.
         let stderr = '';
         // Configura decodificación UTF-8 para leer el mensaje de error sintáctico.
@@ -74,15 +77,15 @@ function checkJs(task) {
                 resolve(null);
                 return;
             }
-            // Extrae el número de línea relativo desde `[stdin]:N` y lo suma al desplazamiento dentro del HTML.
-            const lineMatch = /^\[stdin\]:(\d+)/m.exec(stderr);
+            // Extrae la línea de `[stdin]:N` o del archivo nativo (incluidas rutas Windows y espacios).
+            const lineMatch = (nativePath ? /^.*\.[cm]?js:(\d+)\r?$/m : /^\[stdin\]:(\d+)/m).exec(stderr);
             const line = offset + (lineMatch ? Number(lineMatch[1]) - 1 : 0);
             // Selecciona la línea con `SyntaxError:` o, en su defecto, el texto recortado de `stderr`.
             const detail = stderr.split(/\r?\n/).find(s => s.includes('SyntaxError:')) || stderr.trim();
             resolve(`${filePath}:${line}: ${detail}`);
         });
-        // Envía el código fuente al flujo `stdin` del subproceso y lo cierra para iniciar la comprobación.
-        child.stdin.end(code);
+        // Solo los modos por stdin necesitan enviar el código; el archivo nativo ya fue pasado por argumento.
+        if (!nativePath) child.stdin.end(code);
     });
 }
 
@@ -116,19 +119,25 @@ async function mapConcurrent(items, concurrency, worker) {
 /**
  * Valida todos los archivos JS/MJS/CJS, scripts embebidos en HTML y archivos/bloques JSON del repositorio.
  * @param {string} root Ruta raíz del repositorio a inspeccionar.
- * @returns {Promise<{jsCount: number, jsonCount: number, errors: string[]}>} Totales y lista de errores.
+ * @param {{includeNode?: boolean}} [options] Amplía el alcance a Node sin cambiar el comportamiento histórico.
+ * @returns {Promise<{jsCount: number, jsonCount: number, nodeJsCount?: number, nodeJsonCount?: number, errors: string[]}>} Totales y lista de errores.
  */
-async function validate(root) {
+async function validate(root, { includeNode = false } = {}) {
     const resolvedRoot = path.resolve(root);
-    const files = links.inventory(resolvedRoot);
+    // Reutiliza el mismo inventario seguro, con inclusión de NODE solo bajo solicitud expresa.
+    const files = links.inventory(resolvedRoot, { includeNode });
     const tasks = [];
     const errors = [...(files.accessErrors || [])];
     let jsonCount = 0;
+    // Cuenta los JSON de Node por separado para acreditar que el modo ampliado no los omite.
+    let nodeJsonCount = 0;
     // Registra para cada `.js` qué modos (`classic` o `module`) declaran sus etiquetas `<script>` en HTML.
     const modes = new Map();
 
     /** Valida una cadena JSON calculando la línea exacta en caso de error de sintaxis. */
     function readJson(filePath, startLine, content) {
+        // Incluye tanto los archivos JSON como los bloques JSON embebidos en HTML de Node.
+        if (includeNode && filePath.startsWith('NODE/')) nodeJsonCount += 1;
         try {
             JSON.parse(content);
         } catch (error) {
@@ -188,6 +197,11 @@ async function validate(root) {
         if (!['.js', '.mjs', '.cjs'].includes(suffix)) continue;
         const code = stripBom(fs.readFileSync(files.get(name), 'utf8'));
         let kinds;
+        // Los .js de Node con modo HTML declarado son scripts del navegador; el resto se comprueba con su contexto real de archivo.
+        if (includeNode && name.startsWith('NODE/') && (suffix !== '.js' || !modes.has(name))) {
+            tasks.push({ filePath: name, offset: 1, kind: 'node-file', code, nativePath: files.get(name) });
+            continue;
+        }
         if (suffix === '.mjs') {
             kinds = ['module'];
         } else if (suffix === '.cjs') {
@@ -208,27 +222,39 @@ async function validate(root) {
         if (err) errors.push(err);
     }
 
-    return { jsCount: tasks.length, jsonCount, errors };
+    // Devuelve los contadores específicos únicamente cuando la ampliación fue solicitada.
+    const nodeCounts = includeNode ? {
+        nodeJsCount: tasks.filter(task => task.filePath.startsWith('NODE/')).length,
+        nodeJsonCount
+    } : {};
+    return { jsCount: tasks.length, jsonCount, ...nodeCounts, errors };
 }
 
-/** Interpreta el argumento opcional `--root` desde la línea de comandos. */
+/** Interpreta los argumentos opcionales `--root` y `--include-node` desde la línea de comandos. */
 function parseArgs(argv) {
     let root = links.ROOT;
+    // La invocación sin argumentos conserva el alcance previo.
+    let includeNode = false;
     for (let i = 0; i < argv.length; i += 1) {
         if (argv[i] === '--root' && argv[i + 1]) {
             root = path.resolve(argv[i + 1]);
             i += 1;
+        } else if (argv[i] === '--include-node') {
+            // Activa la revisión de los recursos y programas del curso Node.
+            includeNode = true;
         }
     }
-    return { root };
+    return { root, includeNode };
 }
 
 // Punto de entrada CLI cuando se ejecuta `node scripts/check-frontend-syntax.cjs`.
 if (require.main === module) {
-    const { root } = parseArgs(process.argv.slice(2));
-    validate(root).then(({ jsCount, jsonCount, errors }) => {
+    const { root, includeNode } = parseArgs(process.argv.slice(2));
+    validate(root, { includeNode }).then(({ jsCount, jsonCount, nodeJsCount, nodeJsonCount, errors }) => {
         for (const error of errors) console.log(error);
         console.log(`JavaScript: ${jsCount}; JSON: ${jsonCount}; errores: ${errors.length}.`);
+        // Expone evidencia específica del alcance Node sin alterar la salida histórica.
+        if (includeNode) console.log(`NODE: JavaScript ${nodeJsCount}; JSON ${nodeJsonCount}.`);
         process.exitCode = errors.length > 0 ? 1 : 0;
     });
 }

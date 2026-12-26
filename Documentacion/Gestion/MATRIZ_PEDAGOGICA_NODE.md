@@ -1,5 +1,9 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## Evidencia técnica transversal Node · 2026-12-25
+
+En `07c548bcdcd0aba780bb868189996443ced8e695`, 105 fuentes y 509 referencias locales de origen/destino Node confirmadas con cero errores y advertencias en [CI 51866654885](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51866654885), Windows y Ubuntu; [Pages 51866654883](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/51866654883) aprobadas. NODE-SINTAXIS-INTEGRAL-01 amplía el comprobador sintáctico: localmente 66 comprobaciones JS y 16 JSON Node sin errores y 18/18 pruebas del validador. Pendiente confirmación remota del cambio sintáctico; estos controles no acreditan la comprensión, práctica ni dominio de las competencias.
+
 ## NODE-DESPLIEGUE-NATIVO-CI-01 · 2026-12-25
 
 La competencia de despliegue del módulo 17 se practica sin framework: configuración validada (incluye puerto efímero para pruebas), HTTP local, salud, terminación por señal y disponibilidad durante el drenaje. El laboratorio 03 distingue 200/503 y no promete rechazar por sí solo rutas de negocio. Evidencia técnica: ejecutar el ejemplo con puerto 0, consultar salud, observar SIGTERM y código 0; ejecutar las pruebas del laboratorio desde la raíz. Docker y la reversión de Pedidos con Express, TypeScript y motores externos permanecen como ampliaciones, no exigencias del núcleo Node. La matriz histórica de herramientas avanzadas se interpreta como cobertura complementaria, conforme a NODE-ALCANCE-NATIVO-01.
