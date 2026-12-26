@@ -15,17 +15,18 @@
             </div>
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Eventos en JavaScript">
-            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Eventos en JavaScript?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Responde a clics, teclas, formularios y carga de página comprendiendo la propagación de eventos (bubbling y capturing).</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Un evento sube desde el hijo clicado hacia sus ancestros (bubbling) como una burbuja en el agua.</div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué son los eventos en JavaScript?</h2></div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Responde a clics, teclas, formularios y carga de página comprendiendo la propagación de eventos (bubbling y capturing).</p><p><strong>Prerrequisitos:</strong> M12 funciones y M18 DOM. <strong>Objetivos:</strong> registrar y retirar listeners; distinguir target/currentTarget; prever captura, objetivo y burbujeo; validar formularios y mantener acceso por teclado.</p></div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Un evento click recorre primero los ancestros en captura, llega al objetivo y después puede burbujear. No todos los eventos burbujean.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Event Listener y Delegación">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Event Listener y Delegación</h2></div>
             <div class="glass-card"><pre class="code-block"><code>contenedor.addEventListener("click", (e) => {
-  if (e.target.matches("button")) {
-    console.log("Botón clicado:", e.target.textContent);
+  const boton = e.target.closest("button");
+  if (boton &amp;&amp; contenedor.contains(boton)) {
+    console.log("Botón activado:", boton.textContent);
   }
-});</code></pre></div>
+});</code></pre><p>El listener vive en el contenedor; target puede ser un icono interno y currentTarget es el contenedor. closest encuentra el botón incluso si se pulsa su icono. stopPropagation detiene el recorrido, preventDefault cancela la acción nativa si es cancelable.</p></div>
         </section>
         <section class="slide" data-slide="4" data-doc-slide="true" data-title="📚 TEMARIO">
             <div class="slide-header">
@@ -105,14 +106,18 @@ JavaScript ejecuta una función</code></pre>
             <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> Usa <code>e.stopPropagation()</code> solo cuando necesites frenar el burbujeo hacia el padre.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Event Flow">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · BUBBLING VS CAPTURING</span><h2 class="slide-title">🎛️ Simulador de Flujo de Eventos (<code>stopPropagation</code>)</h2><p class="slide-lead">Haz clic en el botón hijo para ver el orden en que se disparan los listeners.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · BUBBLING VS CAPTURING</span><h2 class="slide-title">🎛️ Simulador de Flujo de Eventos (<code>stopPropagation</code>)</h2><p class="slide-lead">Pulsa el botón hijo con ratón, Enter o Espacio. El orden se registra desde los listeners reales, no se calcula de antemano.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Fase de escucha</label><select id="evPhase"><option value="bubble">Bubbling (Hijo ➔ Padre)</option><option value="capture">Capturing (Padre ➔ Hijo)</option></select></div>
-      <div class="sim-control"><label>e.stopPropagation()</label><select id="evStop"><option value="no">No detener</option><option value="yes">Detener en el hijo</option></select></div>
+      <div class="sim-control"><label for="evPhase">Fase de escucha</label><select id="evPhase"><option value="bubble">Bubbling (Hijo ➔ Padre)</option><option value="capture">Capturing (Padre ➔ Hijo)</option></select></div>
+      <div class="sim-control"><label for="evStop">e.stopPropagation()</label><select id="evStop"><option value="no">No detener</option><option value="yes">Detener en el hijo</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10" id="simStage">
+                        <!-- Contenedor de escucha; la interacción principal es un botón nativo utilizable con teclado. -->
+                        <div id="evParent" class="glass-card"><p>Contenedor Padre (pulsa aquí o en el hijo)</p><button id="evChild" type="button" class="lab-run-btn">Clic aquí (Hijo · 0)</button></div>
+                        <div id="evLog" class="output" role="status" aria-live="polite">Pulsa el botón hijo para observar el flujo real.</div>
+                    </div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -146,32 +151,49 @@ JavaScript ejecuta una función</code></pre>
                 <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JavaScript</span><span class="file-path">DOCUMENTACION/index.html</span></a>
                 <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
-        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Fundamentos/13.%20Dom/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=EVENTOS.md">Apuntes</a> <a class="nav-btn" href="../../Avanzado/04.%20Prototipos/index.html">Siguiente módulo</a></div></section>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Fundamentos/13.%20Dom/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=EVENTOS.md">Apuntes</a> <a class="nav-btn" href="../04.%20Prototipos/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const ph = document.getElementById('evPhase'), stop = document.getElementById('evStop');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      st.innerHTML = '<div id="evParent" style="padding:18px;border:1px dashed #38bdf8;border-radius:12px;background:rgba(56,189,248,0.08);cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;"><span>Contenedor Padre (haz clic aquí o en el hijo)</span><button id="evChild" type="button" class="lab-run-btn">🖱️ Clic aquí (Hijo · 0)</button></div><div id="evLog" style="font-family:var(--font-mono);font-size:0.84rem;color:#00ff88;padding:8px 12px;border-radius:8px;background:rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.08);">Haz clic en el botón hijo o en el contenedor padre...</div>';
-      function updCode() {
-        const stopLine = stop.value === 'yes' ? 'e.stopPropagation();\n  ' : '';
-        cd.textContent = `padre.addEventListener("click", fn, ${ph.value === 'capture'});\nhijo.addEventListener("click", e => {\n  ${stopLine}// ...\n}, ${ph.value === 'capture'});`;
+    // Práctica real del DOM: registra la fase observada sin inferirla a partir del selector.
+    (() => {
+      const ph = document.getElementById('evPhase'); // Controla la fase del listener del padre.
+      const stop = document.getElementById('evStop'); // Decide si el hijo detiene la propagación.
+      const parent = document.getElementById('evParent');
+      const child = document.getElementById('evChild');
+      const log = document.getElementById('evLog');
+      const code = document.getElementById('simCode');
+      let controller; // Cancela los listeners anteriores al cambiar la configuración.
+      let count = 0; // Cuenta activaciones del botón, no clics directos en el padre.
+      let order = []; // Conserva el orden de callbacks que realmente se ejecutan.
+      const report = label => {
+        order.push(label);
+        log.textContent = order.join(' → '); // No interpreta HTML.
+      };
+      function bind() {
+        controller?.abort();
+        controller = new AbortController();
+        const capture = ph.value === 'capture';
+        const signal = controller.signal;
+        // La captura de preparación se registra primero: limpia incluso si luego se detiene en captura.
+        parent.addEventListener('click', () => { order = []; }, {capture:true, signal});
+        parent.addEventListener('click', event => {
+          report(event.target === parent ? 'Padre (target directo)' :
+            event.eventPhase === Event.CAPTURING_PHASE ? 'Padre (capture)' : 'Padre (bubble)');
+        }, {capture, signal});
+        child.addEventListener('click', event => {
+          child.textContent = 'Clic aquí (Hijo · ' + (++count) + ')';
+          if (stop.value === 'yes') {
+            event.stopPropagation(); // No cancela los listeners que ya se ejecutaron en captura.
+            report('Hijo (detenido)');
+          } else report('Hijo');
+        }, {signal});
+        updateCode();
       }
-      let clickCount = 0;
-      const childBtn = document.getElementById('evChild');
-      const logEl = document.getElementById('evLog');
-      document.getElementById('evParent').addEventListener('click', (e) => {
-        if (e.target === childBtn) return;
-        logEl.textContent = '▶ 1. Contenedor Padre (target directo, no se presionó el hijo)';
-      });
-      childBtn.addEventListener('click', (e) => {
-        if (stop.value === 'yes') e.stopPropagation();
-        clickCount++;
-        childBtn.textContent = `🖱️ Clic aquí (Hijo · ${clickCount})`;
-        const order = ph.value === 'capture'
-          ? (stop.value === 'yes' ? ['1. Padre (capture)', '2. Hijo (detenido)'] : ['1. Padre (capture)', '2. Hijo'])
-          : (stop.value === 'yes' ? ['1. Hijo (detenido, no sube al Padre)'] : ['1. Hijo', '2. Padre (bubble)']);
-        logEl.textContent = `▶ [Clic #${clickCount}] ` + order.join('  ➔  ');
-      });
-      [ph, stop].forEach(e => e.addEventListener('input', updCode)); updCode();
-        })();
+      function updateCode() {
+        const stopLine = stop.value === 'yes' ? 'e.stopPropagation();\n  ' : '';
+        code.textContent = 'padre.addEventListener("click", fn, ' + (ph.value === 'capture') + ');\nhijo.addEventListener("click", e => {\n  ' + stopLine + '// registrar fase\n});';
+      }
+      ph.addEventListener('change', bind); // No acumula manejadores al alternar fases.
+      stop.addEventListener('change', updateCode);
+      bind();
+    })();
     </script></body></html>

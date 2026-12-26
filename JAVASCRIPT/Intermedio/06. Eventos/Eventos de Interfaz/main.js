@@ -1,17 +1,17 @@
-// Guía Interactiva — Eventos de Interfaz
+/** // Guía Interactiva — Eventos de Interfaz. Usa controles de index.html; no usa red ni modifica progreso. */
 
-const selectInput = document.getElementById("selectInput"); // Declara e inicializa variable local
-const selectOutput = document.getElementById("selectOutput"); // Declara e inicializa variable local
-const resizeOutput = document.getElementById("resizeOutput"); // Declara e inicializa variable local
-const scrollBox = document.getElementById("scrollBox"); // Declara e inicializa variable local
-const scrollOutput = document.getElementById("scrollOutput"); // Declara e inicializa variable local
-const demoImg = document.getElementById("demoImg"); // Declara e inicializa variable local
-const imgStatus = document.getElementById("imgStatus"); // Declara e inicializa variable local
+const selectInput = document.getElementById("selectInput"); // Campo de texto seleccionable con ratón o teclado.
+const selectOutput = document.getElementById("selectOutput"); // Salida del rango seleccionado.
+const resizeOutput = document.getElementById("resizeOutput"); // Medidas CSS del viewport, no del monitor.
+const scrollBox = document.getElementById("scrollBox"); // Recuadro desplazable de prueba.
+const scrollOutput = document.getElementById("scrollOutput"); // Posición de desplazamiento real.
+const demoImg = document.getElementById("demoImg"); // Imagen desechable para probar error de decodificación.
+const imgStatus = document.getElementById("imgStatus"); // Región de estado de carga.
 
 selectInput.addEventListener("select", (e) => { // Registra escuchador de evento en el DOM
-    const start = e.target.selectionStart; // Declara e inicializa variable local
-    const end = e.target.selectionEnd; // Declara e inicializa variable local
-    const texto = e.target.value.slice(start, end); // Declara e inicializa variable local
+    const start = e.target.selectionStart; // Índice inicial de selección, inclusivo.
+    const end = e.target.selectionEnd; // Índice final de selección, exclusivo.
+    const texto = e.target.value.slice(start, end); // Extrae el rango sin modificar la entrada.
     selectOutput.textContent = `Seleccionado (${start}..${end}): "${texto}"`; // Actualiza contenido en el DOM
 });
 
@@ -29,12 +29,13 @@ scrollBox.addEventListener("scroll", () => { // Registra escuchador de evento en
 
 demoImg.addEventListener("error", () => { // Registra escuchador de evento en el DOM
     imgStatus.className = "status-text err";
-    imgStatus.textContent = "Evento error disparado: la imagen no pudo cargarse (404)."; // Actualiza contenido en el DOM
+    imgStatus.textContent = "Evento error disparado: no se pudo decodificar la imagen; el evento por sí solo no informa un estado HTTP."; // Actualiza contenido en el DOM
 });
 
 document.getElementById("btnBrokenImg").addEventListener("click", () => { // Registra escuchador de evento en el DOM
     imgStatus.className = "status-text";
     imgStatus.textContent = "Intentando cargar imagen..."; // Actualiza contenido en el DOM
-    demoImg.src = "ruta-inexistente-404.png";
+    // Un URI local con bytes no válidos reproduce error sin red ni enlace inexistente.
+    demoImg.src = "data:image/png;base64,AAAA";
 });
 

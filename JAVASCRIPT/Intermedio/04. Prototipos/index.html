@@ -10,7 +10,7 @@
             <div class="slide-content hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-purple">Orientación a Objetos en JS</span>
-                    <span class="badge badge-cyan">Junior → Semi Senior</span>
+                    <span class="badge badge-cyan">Intermedio</span>
                     <span class="badge badge-emerald">Arquitectura de Memoria</span>
                 </div>
 
@@ -21,14 +21,15 @@
                 <p class="hero-subtitle">
                     Descubre el verdadero corazón del modelo de objetos en JavaScript: cómo funciona la 
                     <strong>delegación</strong>, la <strong>cadena de prototipos</strong> y por qué es 
-                    mucho más ligera y flexible que las clases tradicionales.
+                    permite compartir métodos y delegar la búsqueda de propiedades.
                 </p>
 
+                <p><strong>Prerrequisitos:</strong> M12 funciones, M16 POO. <strong>Objetivos:</strong> distinguir propiedad propia, heredada y ausente; inspeccionar la cadena, compartir métodos y diagnosticar sombreado y estado mutable compartido.</p>
                 <div class="hero-card-grid hero-grid">
                     <div class="hero-mini-card hero-card" data-jump="2">
                         <div class="mini-card-icon">🧬</div>
                         <h3>El Secreto de JS</h3>
-                        <p>No existen clases reales; todo es delegación de prototipos.</p>
+                        <p>La sintaxis class construye sobre la herencia prototípica, con reglas propias.</p>
                     </div>
                     <div class="hero-mini-card hero-card" data-jump="4">
                         <div class="mini-card-icon">⛓️</div>
@@ -38,7 +39,7 @@
                     <div class="hero-mini-card hero-card" data-jump="5">
                         <div class="mini-card-icon">💾</div>
                         <h3>Existencia en Memoria</h3>
-                        <p>Ahorro masivo de RAM al compartir una sola copia de métodos.</p>
+                        <p>Identidad compartida de métodos; los bytes dependen del motor.</p>
                     </div>
                     <div class="hero-mini-card hero-card" data-jump="6">
                         <div class="mini-card-icon">🧰</div>
@@ -69,7 +70,7 @@
                     <span class="section-tag slide-kicker">Fundamento 01</span>
                     <h2>¿Qué es realmente un Prototipo?</h2>
                     <p class="section-desc academy-card-description">
-                        A diferencia de Java o C# donde una clase es un plano intangible, en JavaScript los objetos 
+                        En JavaScript los objetos 
                         se vinculan directamente con otros <strong>objetos vivos</strong>.
                     </p>
                 </div>
@@ -84,7 +85,7 @@
                             <p>
                                 Un <strong>prototipo</strong> es un mecanismo mediante el cual los objetos en JavaScript 
                                 heredan características entre sí. Cada objeto tiene un enlace interno oculto 
-                                (referenciado como <code>[[Prototype]]</code>) que apunta a otro objeto.
+                                (referenciado como <code>[[Prototype]]</code>) que apunta a otro objeto o a null.
                             </p>
                             <p class="highlight-callout">
                                 💡 <strong>Delegación, no copia:</strong> Cuando pides una propiedad, tu objeto no la tiene clonada; 
@@ -96,9 +97,9 @@
                             <div class="vs-box class-box">
                                 <h4>Clases Tradicionales (Java/C++)</h4>
                                 <ul>
-                                    <li>Las clases son <em>moldes estáticos</em> en papel.</li>
-                                    <li>Al instanciar, se <strong>copian</strong> todas las funciones.</li>
-                                    <li>No puedes modificar la estructura en caliente.</li>
+                                    <li>Las clases describen estructura y comportamiento mediante el modelo de cada lenguaje.</li>
+                                    <li>Los métodos de instancia pueden compartirse; no se presupone una copia por objeto.</li>
+                                    <li>Las reglas de modificación dependen del lenguaje y del objeto.</li>
                                 </ul>
                             </div>
                             <div class="vs-box proto-box">
@@ -106,7 +107,7 @@
                                 <ul>
                                     <li>Los prototipos son <strong>objetos reales en RAM</strong>.</li>
                                     <li>No se copian métodos; existe <strong>delegación viva</strong>.</li>
-                                    <li>Son mutables en cualquier instante de ejecución.</li>
+                                    <li>Un prototipo puede modificarse si sus propiedades y extensibilidad lo permiten.</li>
                                 </ul>
                             </div>
                         </div>
@@ -177,7 +178,7 @@
                         </div>
                         <div class="comp-body">
                             <p>
-                                Es una propiedad especial que <strong>solo poseen las funciones y clases</strong>. 
+                                Es una propiedad especial que <strong>poseen constructores ordinarios y clases; las flechas no la tienen por defecto</strong>. 
                                 Actúa como la bandeja de donde se asignará el prototipo a todos los objetos creados con el operador <code>new</code>.
                             </p>
                             <div class="visual-box">
@@ -208,30 +209,31 @@
                         </div>
                         <div class="comp-body">
                             <p>
-                                Es el enlace real que tiene <strong>toda instancia</strong> hacia el prototipo que le dio vida. 
+                                [[Prototype]] enlaza a otro objeto o null. __proto__ es un acceso legado que puede faltar; usa Object.getPrototypeOf. 
                                 Permite navegar hacia arriba en la cadena de búsqueda.
                             </p>
                             <div class="visual-box">
                                 <span class="vis-icon">🚗</span>
                                 <div class="vis-text">
                                     <strong>miAuto.__proto__</strong>
-                                    <small>Apunta directamente a Automovil.prototype en memoria física.</small>
+                                    <small>Devuelve la referencia a Automovil.prototype en este ejemplo.</small>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <div class="glass-card"><p><strong>Casos límite:</strong> Object.create(null) no hereda de Object.prototype; una propiedad propia con valor undefined oculta otra heredada. Object.hasOwn distingue existencia propia de su valor; in consulta toda la cadena. Reemplazar Constructor.prototype no cambia el prototipo de instancias ya creadas, a diferencia de mutar el objeto compartido. Las clases usan esta delegación, pero tienen reglas adicionales como no poder llamarse sin new.</p></div>
                 <!-- Comparativa Visual Interactiva -->
                 <div class="identity-checker">
                     <div class="identity-expr">
                         <code>Object.getPrototypeOf(miAuto) === Automovil.prototype</code>
                     </div>
                     <button class="btn-check-identity" id="btnCheckIdentity">
-                        🔍 Comprobar Identidad en Memoria
+                        🔍 Comprobar identidad de objeto
                     </button>
                     <div class="identity-result" id="identityResult">
-                        Presiona el botón para comprobar la referencia en RAM
+                        Presiona el botón para comprobar la identidad de objeto
                     </div>
                 </div>
 
@@ -413,7 +415,7 @@
                         </button>
                         <button class="char-tab-btn" data-char="3">
                             <span class="char-num">4.3</span>
-                            <span class="char-title">Existe en RAM</span>
+                            <span class="char-title">Es un objeto</span>
                         </button>
                         <button class="char-tab-btn" data-char="4">
                             <span class="char-num">4.4</span>
@@ -476,36 +478,36 @@
                         <!-- Item 3: Existencia física en memoria -->
                         <div class="char-detail-view" id="char-view-3">
                             <div class="char-view-header">
-                                <span class="badge badge-emerald">4.3 Tiene una existencia física en la memoria (Heap RAM)</span>
-                                <h3>Ahorro masivo de recursos en aplicaciones de alto rendimiento</h3>
+                                <span class="badge badge-emerald">4.3 Identidad de funciones compartidas</span>
+                                <h3>Compara referencias distintas, no consumo de memoria</h3>
                             </div>
                             <p class="char-text">
-                                En Java o C++, los planos no son instancias. En JS, el <strong>Prototype Object</strong> ocupa una dirección 
-                                real en el Heap desde el primer milisegundo. Si creas 10,000 enemigos en un videojuego, el método <code>atacar()</code> 
-                                solo consume memoria <strong>una sola vez</strong>.
+                                Cada llamada a un constructor que crea una función nueva genera una identidad de función distinta.
+                                Un método definido una vez en el prototipo puede compartirse. Aquí contamos referencias reales mediante Set;
+                                el espacio de memoria y las optimizaciones dependen del motor, no se deducen de ese conteo.
                             </p>
                             
                             <!-- Calculadora interactiva de RAM -->
                             <div class="memory-calc-widget">
                                 <div class="calc-row">
-                                    <label for="instanceCountSlider">Número de Instancias Simuladas:</label>
+                                    <label for="instanceCountSlider">Número de instancias de prueba:</label>
                                     <input type="range" id="instanceCountSlider" min="100" max="10000" step="100" value="2500">
                                     <span class="slider-val" id="instanceCountVal">2,500 instancias</span>
                                 </div>
                                 <div class="memory-comparison-bars">
                                     <div class="mem-bar-group">
-                                        <span>Sin Prototipos (Método clonado en cada instancia):</span>
+                                        <span>Método propio nuevo en cada instancia:</span>
                                         <div class="mem-progress bad">
                                             <div class="bar-fill academy-demo-width-80" id="badMemFill"></div>
                                         </div>
-                                        <strong id="badMemText">~2,500 funciones duplicadas en RAM</strong>
+                                        <strong id="badMemText" role="status" aria-live="polite">2,500 funciones distintas</strong>
                                     </div>
                                     <div class="mem-bar-group">
-                                        <span>Con Prototipo (Compartido por referencia viva):</span>
+                                        <span>Método compartido en prototipo:</span>
                                         <div class="mem-progress good">
                                             <div class="bar-fill academy-demo-width-2"></div>
                                         </div>
-                                        <strong class="text-emerald">¡Solo 1 función única en toda la RAM! (99.9% de ahorro)</strong>
+                                        <strong class="text-emerald" id="goodMemText" role="status" aria-live="polite">1 función compartida</strong>
                                     </div>
                                 </div>
                             </div>
@@ -800,7 +802,8 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="liveCodeEditor" spellcheck="false"></textarea>
+                    <p>Ejecuta ejemplos breves en un marco de origen aislado. No accede al progreso ni a la red. No es un límite de CPU: evita bucles infinitos. Limpiar o repetir retira la ejecución anterior.</p>
+                    <textarea id="liveCodeEditor" spellcheck="false" aria-label="Código JavaScript del playground"></textarea>
                         </div>
                     </div>
 
@@ -816,7 +819,7 @@
                             <button class="btn-clear-console" id="btnClearConsole">Limpiar</button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-live="polite">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la salida...
                             </div>
@@ -899,7 +902,7 @@ Personaje.prototype.curar = function(pts) {
 };
 
 console.log(guerrero.curar(20)); // "Thor curado. Vida: 120"
-console.log(guerrero.curar === mago.curar); // true (Misma dirección RAM!)</code></pre>
+console.log(guerrero.curar === mago.curar); // true (Misma identidad de función)</code></pre>
                         </div>
                     </div>
 
@@ -974,7 +977,7 @@ console.log(Object.hasOwn(dev, "empresa"));  // false (Heredada!)</code></pre>
                     <div class="summary-card">
                         <div class="sum-icon">3️⃣</div>
                         <h4>Ahorro de Memoria Vital</h4>
-                        <p>Colocar métodos en el prototipo los mantiene como una sola referencia física compartida en RAM.</p>
+                        <p>Colocar métodos en el prototipo los mantiene como una identidad de función compartida.</p>
                     </div>
 
                     <div class="summary-card">

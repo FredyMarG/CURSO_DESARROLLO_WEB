@@ -490,3 +490,90 @@ test('M17: almacenamiento real acotado al prefijo, incluso claves constructor y 
         assert.match(read(modulePath+'20. Pestañas DevTools/'+html),/<iframe id="labPreview"[^>]*sandbox="allow-scripts"/);
     }
 });
+
+test('M19–M22: cuatro guías exactas en el lector offline, sin secciones de eventos vacías', () => {
+    const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for(const name of ['EVENTOS','PROTOTIPOS','OBJETO DATE','TRY-CATCH']){
+        const raw=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/'+name+'.md');
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),raw);
+        assert.match(raw,/\*\*Prerrequisitos:\*\*/);
+        assert.match(raw,/\*\*Objetivos:\*\*/);
+        assert.match(raw,/## Laboratorio paso a paso/);
+        assert.match(raw,/### Solución razonada/);
+    }
+    const eventos=packaged['EVENTOS.md'];
+    const section=eventos.slice(eventos.indexOf('# 10. EVENTOS DE TECLADO'),eventos.indexOf('# 24. DELEGACIÓN'));
+    for(const sectionBody of section.split(/^## /m).slice(1)){
+        const text=sectionBody.split('\n').slice(1).join('\n').split(/^#/m)[0].trim();
+        assert.ok(text.length>35,sectionBody.split('\n')[0]);
+    }
+    for(const dir of ['Event Flow','Eventos de Interfaz','Eventos de Mouse','Eventos de Teclado','Handlers']){
+        const p='JAVASCRIPT/Intermedio/06. Eventos/'+dir+'/index.html';
+        assert.match(read(p),/<iframe id="labPreview"[^>]*sandbox="allow-scripts"/);
+    }
+});
+
+test('M20: verifica el bloque literal de sombreado, identidad, null y sustitución del prototipo', () => {
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/PROTOTIPOS.md');
+    const code=fences(guide).find(x=>x.includes('const diccionario = Object.create(null)'));
+    assert.ok(code);
+    const logs=execute(code).output;
+    assert.deepEqual(logs,[[true,false,true],[true,null,2],[2,true],[3,3],[null,true,false],[true,true]]);
+    const source=read('JAVASCRIPT/Intermedio/04. Prototipos/main.js');
+    assert.match(source,/Object\.setPrototypeOf\(arr, objeto\)/);
+    assert.deepEqual(execute(source,'console.log(Array.isArray(arr),typeof arr.map,typeof arr.hablar)').output.slice(-1),[[true,'undefined','function']]);
+    assert.doesNotMatch(read('JAVASCRIPT/Intermedio/04. Prototipos/app.js'),/memoryKbs|count \* 280/);
+});
+
+test('M21: fecha civil real, bisiestos, normalización, formato y equivalencia UTC', () => {
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/OBJETO DATE.md');
+    const code=fences(guide).find(x=>x.includes('function formatearFechaCivil'));
+    assert.ok(code);
+    assert.deepEqual(execute(code).output,[['09/02/2024'],['29/02/2024'],[null],[null],[true],[0,true]]);
+    assert.equal(execute(code,'formatearFechaCivil(2025,13,1)').result,null);
+    const preset=read('JAVASCRIPT/Intermedio/06. Objeto Date/app.js');
+    const src=preset.slice(preset.indexOf('const CodePresets ='),preset.indexOf('class AppController'));
+    const codePreset=vm.runInNewContext(src+'\nCodePresets["preset-ex-date1"];');
+    assert.match(codePreset,/padStart\(2, "0"\)/);
+    assert.deepEqual(execute(codePreset.replace('new Date()','new Date(2024,1,9)')).output,[['Fecha actual (DD/MM/YYYY):','09/02/2024']]);
+});
+
+test('M20 y M21: código serializado en marco opaco, conserva salida literal incluso si falla', () => {
+    for(const dir of ['04. Prototipos','06. Objeto Date']){
+        const source=read('JAVASCRIPT/Intermedio/'+dir+'/app.js');
+        const setup=source.slice(source.indexOf('const encodedCode ='),source.indexOf('document.body.append(frame);'));
+        const frame={};const codeToRun='console.log("</script><b>literal</b>"); throw new Error("prueba")';
+        vm.runInNewContext(setup,{frame,codeToRun});
+        assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+        assert.doesNotMatch(frame.srcdoc,/<b>literal<\/b>/);
+        const messages=[];
+        vm.runInNewContext(frame.srcdoc.match(/<script>([\s\S]*)<\/script>/)[1],{parent:{postMessage(data){messages.push(data)}},console:{},addEventListener(){}});
+        assert.deepEqual(messages.map(x=>[x.type,x.text]),[['info','</script><b>literal</b>'],['error','Error: prueba'],['done','error']]);
+        assert.match(source,/setAttribute\("sandbox", "allow-scripts"\)/);
+        assert.match(source,/event.source !== frame.contentWindow/);
+    }
+});
+
+test('M22: solución de excepciones, saldo sin mutación, causa y cierre; promedio y casos de frontera', () => {
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/TRY-CATCH.md');
+    const solution=fences(guide).find(x=>x.includes('let saldo = 100;')&&x.includes('let cargando'));
+    assert.deepEqual(execute(solution).output,[[18],['RangeError'],['TypeError'],['TypeError'],['ReferenceError','string'],['RangeError',100],[60],['No se pudo leer la respuesta ficticia','SyntaxError'],[false]]);
+    const src=read('JAVASCRIPT/Intermedio/08. Try-Catch/main.js');
+    const cls=src.slice(src.indexOf('class ValidationError'),src.indexOf('const jsonInput'));
+    const fn=src.slice(src.indexOf('function validarEdad'),src.indexOf('document.getElementById("btnBreakJson")'));
+    assert.deepEqual(execute(cls+fn,'for(const raw of ["18","17","", "0", "18.5","Infinity","NaN"]){try{console.log(validarEdad(raw))}catch(e){console.log(e.name)}}').output,[[18],['ValidationError'],['TypeError'],['ValidationError'],['TypeError'],['TypeError'],['TypeError']]);
+    const base='JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/';
+    const ex=read(base+'main.js'), calculation=ex.slice(ex.indexOf('function calcularPromedio'),ex.indexOf('const notaForm'));
+    assert.equal(blocks(read(base+'index.html'))[0].trim(),ex.trim());
+    assert.deepEqual(execute(calculation,'for(const raw of ["7","0","4.5","","-1","11","Infinity"]){try{console.log(calcularPromedio(8,9,raw).promedio)}catch(e){console.log(e.name)}}').output,[[8],[17/3],[21.5/3],['RangeError'],['RangeError'],['RangeError'],['RangeError']]);
+});
+
+test('M19: solucionario literal de delegación, identidad de tarea y retorno de foco', () => {
+    const source=read('JAVASCRIPT/Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html');
+    const script=source.match(/<script>\s*(\/\* Demostración[\s\S]*?)<\/script>/)[1].trim();
+    const solution=blocks(source).find(b=>b.includes('Demostración de delegación'));
+    assert.equal(solution.trim(),script);
+    assert.match(script,/row.contains\(document.activeElement\)/);
+    assert.match(script,/board.contains\(btn\)/);
+});

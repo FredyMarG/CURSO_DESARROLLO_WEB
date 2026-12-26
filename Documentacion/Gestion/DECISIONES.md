@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-INTERMEDIO-CONTENIDO-06 · 2026-12-26
+
+Conservar el patrón de ejecución aislada validado en M13 al corregir M20/M21, sin habilitar same-origin ni acceso al progreso. La comparación de prototipos mide identidad de funciones, no consumo de RAM. M19 registra eventos reales; M22 usa operaciones locales y distingue fallos de datos, de programación y prácticas de red posteriores. Los editores y subpresentaciones conservan sus rutas. No se amplían V1.0 ni las tecnologías obligatorias, no se reabren Git/HTML/CSS ni se transfieren confirmaciones humanas JS a Node. Evidencia individual en [matriz JS](MATRIZ_PEDAGOGICA_JS.md), [auditorías](AUDITORIAS.md) y [tareas](TAREAS.md).
+
 ## JS-FUNDAMENTOS-CONTENIDO-05 · 2026-12-26
 
 Rol IA técnica/pedagógica. No usar clear() del origen en las prácticas de almacenamiento. Mantener editor opaco y demostrar Storage mediante controles de clave prefijada, lectura limitada, borrado selectivo y feedback. Network realiza GET local desde HTTP y conserva API externa como complemento opcional. Clasificación de cuatro auxiliares DevTools históricos en [auditoría](AUDITORIAS.md), sin eliminación. No se amplía V1.0.

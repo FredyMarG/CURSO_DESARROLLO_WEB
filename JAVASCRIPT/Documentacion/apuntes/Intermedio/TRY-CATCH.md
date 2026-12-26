@@ -1,5 +1,11 @@
 # GUÍA — TRY...CATCH EN JAVASCRIPT
 
+**Nivel:** Intermedio (M22).
+
+**Prerrequisitos:** M06 condicionales, M12 funciones. Async/await, APIs y bases de datos se tratan como adelantos, no requisitos.
+
+**Objetivos:** explicar propagación de excepciones, distinguir error esperado y fallo inesperado, relanzar conservando causa, comprobar limpieza con finally y presentar salida útil al usuario.
+
 ---
 
 
@@ -11,7 +17,7 @@ Es una estructura utilizada para detectar y manejar excepciones durante la ejecu
 
 # 🧠 DEFINICIÓN SIMPLE
 
-Permite evitar que una aplicación se rompa cuando ocurre un error.
+Permite decidir cómo recuperar o propagar una excepción que ocurre durante el flujo protegido. No evita todos los fallos.
 
 ---
 
@@ -23,7 +29,7 @@ Try...Catch es un mecanismo de manejo de excepciones que permite interceptar err
 
 # 🚀 ¿POR QUÉ EXISTE?
 
-Sin Try...Catch cualquier excepción detendría completamente la ejecución.
+Sin un manejador aplicable, una excepción interrumpe el flujo actual y se propaga por la pila. En navegador, una excepción no capturada en un listener no detiene necesariamente toda la página; el proceso Node puede terminar si no se maneja.
 
 ---
 
@@ -81,7 +87,7 @@ Buscar Catch
  ↓
 Sí → Ejecutar Catch
  ↓
-No → Detener programa
+No → Propagar al invocador/entorno
 ```
 
 ---
@@ -151,7 +157,7 @@ catch(error){
 
 # IMPORTANTE
 
-JavaScript supervisa constantemente lo que ocurre dentro del bloque.
+El bloque instala una región de manejo de excepciones durante su ejecución; las funciones síncronas invocadas dentro pueden propagar errores hacia él.
 
 ---
 
@@ -204,7 +210,7 @@ La aplicación no se detiene abruptamente.
 
 # 🧠 OBJETO ERROR
 
-Cuando Catch captura una excepción recibe un objeto.
+Catch recibe el valor lanzado, que puede ser de cualquier tipo. Prefiere lanzar objetos Error para obtener name, message y, según el entorno, stack.
 
 ---
 
@@ -309,7 +315,7 @@ console.log(error.stack);
 
 # ¿PARA QUÉ SIRVE?
 
-Permite localizar exactamente dónde ocurrió el problema.
+Ayuda a identificar la pila de llamadas asociada al error; el formato y disponibilidad de stack dependen del entorno y no siempre indican la causa raíz.
 
 ---
 
@@ -319,7 +325,7 @@ Permite localizar exactamente dónde ocurrió el problema.
 
 # DEFINICIÓN
 
-Captura cualquier excepción sin importar el tipo.
+Captura cualquier valor lanzado en el flujo protegido sin discriminar su tipo de forma automática.
 
 ---
 
@@ -415,9 +421,8 @@ catch(error){
     }
     else{
 
-        console.log(
-            "Error desconocido"
-        );
+        // No se conoce una recuperación segura: conserva la excepción.
+        throw error;
 
     }
 
@@ -531,7 +536,7 @@ Algo salió mal
 
 # ¿QUÉ ES?
 
-Bloque que se ejecuta siempre.
+Bloque ejecutado al salir de try/catch, incluso con return o throw. No es garantía frente a terminación forzada del proceso, caída de la pestaña o bucle que nunca termina. Evita return o throw en finally porque puede sustituir el retorno o error anterior.
 
 ---
 
@@ -764,6 +769,8 @@ Permite registrar el error y seguir propagándolo.
 
 # LOGIN
 
+Pseudocódigo de una operación local; en una aplicación real no confundir fallo de autenticación, caída del servicio y error de programación, ni exponer detalles sensibles.
+
 ```javascript
 try{
 
@@ -782,6 +789,8 @@ catch(error){
 ---
 
 # API
+
+Adelanto conceptual M34–M37: si obtenerDatos devuelve una promesa, un catch alrededor de esa llamada sin await no captura su rechazo futuro. El fragmento de abajo solo representa una operación síncrona.
 
 ```javascript
 try{
@@ -973,7 +982,11 @@ throw new Error(
 ## Manejar tipos específicos cuando sea posible
 
 ```javascript
-if(error instanceof TypeError)
+if (error instanceof TypeError) {
+    console.log(error.message);
+} else {
+    throw error;
+}
 ```
 
 ---
@@ -1088,6 +1101,7 @@ Dominar estas herramientas permite crear aplicaciones más robustas, seguras y f
 ### 1. Optional Catch Binding (ES2019)
 Si no necesitas inspeccionar el objeto `error` (por ejemplo, al intentar un `JSON.parse` con valor de respaldo), puedes omitir los paréntesis:
 ```javascript
+const raw = "{invalido}";
 let datos;
 try {
     datos = JSON.parse(raw);
@@ -1100,9 +1114,9 @@ try {
 Al capturar un error técnico y relanzar uno de dominio, conserva el error original en `cause`:
 ```javascript
 try {
-    await conectarDB();
+    JSON.parse("{invalido}"); // Operación síncrona reproducible sin DB.
 } catch (err) {
-    throw new Error("No se pudo iniciar el servicio de usuarios", { cause: err });
+    throw new Error("No se pudo leer la configuración local", { cause: err });
 }
 ```
 
@@ -1115,7 +1129,7 @@ try {
 | `try { ... }` | Envuelve código susceptible de lanzar excepciones. | `try { riesgos(); }` |
 | `catch (err) { ... }` | Captura el error lanzado en `try` (solo síncrono o `await`). | `catch (err) { console.error(err.message); }` |
 | `catch { ... }` | Captura sin declarar variable de error (ES2019). | `catch { return fallback; }` |
-| `finally { ... }` | Se ejecuta **siempre** (haya error o no, incluso tras `return`). | `finally { loader.hide(); }` |
+| `finally { ... }` | Se ejecuta al salir normalmente o por return/throw; no garantiza ejecución si finaliza el entorno de forma abrupta. | `finally { loader.hide(); }` |
 | `throw new Error(msg)` | Lanza una excepción personalizada. | `throw new Error("ID inválido");` |
 | `err.name` / `err.message` / `err.stack` | Tipo, descripción y traza de llamadas del error. | `console.error(err.name, err.stack);` |
 | `err.cause` | Error original encadenado (ES2022). | `new Error("Fallo API", { cause: err })` |
@@ -1134,3 +1148,76 @@ Lanza un Error dentro de try y registra catch y finally.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Se ejecutan ambos en ese orden. Relanza si no puedes recuperar la operación.
+
+
+## Límites del mecanismo
+
+Un SyntaxError al analizar el mismo script impide ejecutarlo, incluido su try. Una llamada como JSON.parse("{mal}") sí puede lanzar SyntaxError durante la ejecución. Un try que registra un listener o temporizador no captura las excepciones que se produzcan más tarde dentro del callback; protege ese flujo en su propio manejador. Promesas y await se estudiarán en M33–M34. No requieren ejercicio de red aquí.
+
+Ejemplo: try recibe el control, la función llamada lanza Error, la pila se desenrolla hasta catch, y finally se ejecuta al salir. Es como el responsable de un taller que puede corregir un problema conocido o escalarlo, pero no declarar que reparó una máquina desconocida.
+
+## Laboratorio paso a paso
+
+1. Crea errores.js en una carpeta práctica y ejecuta con node errores.js o copia bloques independientes a la consola del navegador.
+2. Antes de ejecutar, predice el orden de try/catch/finally en los cinco casos de la solución.
+3. Cambia un caso válido por inválido; verifica name y message, no el texto exacto del motor para ReferenceError.
+4. Abre la presentación M22: introduce JSON válido, incorrecto y texto con marcado HTML como contenido JSON; comprueba que se muestra como texto. Prueba edad vacía, 0, 17, 18, 18.5 y causa encadenada.
+5. Reto semiguiado: un dato inválido no debe mutar saldo ni mostrar éxito. Reto autónomo: crea una función pura que valide un dato, distinga RangeError de falla inesperada, conserve la causa y siempre quite el estado de carga.
+
+### Pistas progresivas
+
+1. Concepto: una excepción cambia el flujo, no equivale a un retorno normal.
+2. Herramientas: throw new TypeError/RangeError/Error, instanceof, finally, cause.
+3. Procedimiento: valida antes de modificar estado; intercepta únicamente el fallo recuperable; libera o restablece estado en finally.
+4. Solucionario separado para los cinco ejercicios previos:
+
+### Solución razonada
+
+```javascript
+// 1. Regla ficticia de edad: ausencia no es cero, y 18 sí se acepta.
+function validarEdad(raw) {
+    if (typeof raw !== "string" || !raw.trim()) throw new TypeError("Edad ausente");
+    const edad = Number(raw);
+    if (!Number.isSafeInteger(edad) || edad < 0) throw new TypeError("Edad inválida");
+    if (edad < 18) throw new RangeError("Se requieren 18 años o más");
+    return edad;
+}
+for (const entrada of ["18", "17", "", "18.5"]) {
+    try { console.log(validarEdad(entrada)); }
+    catch (err) { console.log(err.name); }
+}
+// Salidas: 18, RangeError, TypeError, TypeError.
+
+// 2 y 3. ReferenceError en una operación ejecutada; lee name y message.
+try { console.log(variableQueNoExiste); }
+catch (err) { console.log(err.name, typeof err.message); } // ReferenceError string
+
+// 4. Saldo ficticio: se calcula primero, se modifica solo si la validación pasa.
+let saldo = 100;
+function retirar(monto) {
+    if (!Number.isFinite(monto) || monto <= 0 || monto > saldo) throw new RangeError("Monto inválido");
+    saldo -= monto;
+    return saldo;
+}
+try { retirar(101); }
+catch (err) { console.log(err.name, saldo); } // RangeError 100
+console.log(retirar(40)); // 60
+
+// 5. Simulación local de API: no hay HTTP, ni promesa, ni servidor.
+let cargando = true;
+try {
+    JSON.parse("{mal json}");
+} catch (origen) {
+    const error = new Error("No se pudo leer la respuesta ficticia", { cause: origen });
+    console.log(error.message, error.cause.name); // ... SyntaxError
+} finally {
+    cargando = false;
+}
+console.log(cargando); // false
+```
+
+Alternativa válida: si el dato inválido es normal y esperable, devuelve un objeto {ok:false, mensaje} sin usar excepciones para control rutinario; reserva throw a fallos del contrato. No ocultes errores de programación como si fueran un dato inválido.
+
+**Evaluación:** explica qué ocurre si catch relanza el Error, por qué finally no debe devolver otro valor, por qué JSON.parse inválido se captura pero la sintaxis rota del propio archivo no, y qué evidencia entregarías para probar que saldo y cargando quedan correctos. Inserta un caso válido y otro inválido en cada ejercicio y verifica con consola.
+
+Referencias específicas: [try...catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch), [throw](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw), [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error), [Error.cause](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause).

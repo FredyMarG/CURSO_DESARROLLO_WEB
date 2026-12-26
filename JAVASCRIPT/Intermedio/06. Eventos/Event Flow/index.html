@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Event Flow (Capturing & Bubbling) — Guía Interactiva | JS Mid Level</title>
+    <title>Event Flow (Capturing & Bubbling) — Guía Interactiva | JS Intermedio</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
@@ -43,6 +43,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">Capturing</span><span class="badge badge-cyan">Target</span><span class="badge badge-cyan">Bubbling</span><span class="badge badge-cyan">stopPropagation()</span></div>
                 <h1 class="hero-title">Eventos del DOM:<br /><span class="gradient-text">Event Flow (Capturing & Bubbling)</span></h1>
+                <p><strong>Prerrequisitos:</strong> M12 Funciones, M18 DOM y evento básico de M19. <strong>Objetivo:</strong> Predecir y verificar las fases y el efecto de detener la propagación en un ancestro.</p>
                 <p class="hero-subtitle">Comprende cómo viajan los eventos por el árbol del DOM desde window hasta el elemento destino y de regreso.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Fundamentos</h3><p>Concepto, fases y analogía clara.</p></div>
@@ -195,7 +196,7 @@ contenedor.addEventListener('click', (e) => {
       </section>
       <section class="card">
         <div class="terminal-header"><h2>Orden de Ejecución</h2><button type="button" id="btnClear" class="btn small">Limpiar</button></div>
-        <div id="flowLog" class="terminal" aria-live="polite">Haz clic en el botón "Hijo" para observar el flujo.</div>
+        <div id="flowLog" class="terminal" role="log" aria-live="polite">Haz clic en el botón "Hijo" para observar el flujo.</div>
       </section>
     </div>
         </section>
@@ -250,7 +251,7 @@ contenedor.addEventListener('click', (e) => {
   document.getElementById(&#x27;hijo&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; { out.innerHTML = &#x27;&lt;div&gt;1. Hijo (Target)&lt;/div&gt;&#x27;; });
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>

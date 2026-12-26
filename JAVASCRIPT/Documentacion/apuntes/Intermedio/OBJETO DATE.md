@@ -1,15 +1,17 @@
 # GUÍA — El Objeto Date en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
+> **Nivel:** Intermedio (M21).
+> **Prerrequisitos:** M12 funciones, M14 cadenas y M16 objetos.
+> **Objetivos:** representar instantes, distinguir zona local y UTC, diagnosticar fechas inválidas, formatear sin ambigüedad.
 > **Objetivo:** Comprender el funcionamiento del objeto nativo `Date` en JavaScript, dominar sus métodos de extracción de tiempo y evitar las trampas clásicas de indexación y métodos obsoletos.
 
 ---
 
 # ¿Qué es el Objeto Date?
 
-El objeto **`Date`** es una herramienta nativa en JavaScript que permite trabajar con fechas y horas. Internamente, almacena un número entero que representa los milisegundos transcurridos desde el **1 de enero de 1970 a las 00:00:00 UTC** (conocido como *Unix Epoch*).
+El objeto **`Date`** es una herramienta nativa en JavaScript que permite trabajar con fechas y horas. Internamente, almacena un número entero (o NaN para una fecha inválida) que representa los milisegundos transcurridos desde el **1 de enero de 1970 a las 00:00:00 UTC** (conocido como *Unix Epoch*).
 
-A diferencia de otros tipos de datos primitivos, para utilizar `Date` y acceder a sus métodos de lectura es obligatorio **instanciarlo** mediante la palabra reservada `new Date()`. Una vez creado el objeto, podemos extraer el año, mes, día, hora, minutos y segundos mediante métodos específicos (*getters*).
+A diferencia de otros tipos de datos primitivos, para utilizar `Date` y acceder a sus métodos de lectura se utiliza una instancia, por ejemplo mediante `new Date()`. Las funciones estáticas Date.now(), Date.parse() y Date.UTC() no requieren instancia. Date() sin new devuelve una cadena de la fecha actual. Una vez creado el objeto, podemos extraer el año, mes, día, hora, minutos y segundos mediante métodos específicos (*getters*).
 
 ---
 
@@ -25,7 +27,7 @@ const ahora = new Date();
 1. **`getDate()`:** Devuelve el día del mes en formato numérico (`1` al `31`).
 2. **`getDay()`:** Devuelve el día de la semana (`0` para Domingo hasta `6` para Sábado). *(Nota: En apuntes suele confundirse con `getDays()`, pero en JS es singular).*
 3. **`getMonth()`:** Devuelve el mes del año indexado desde cero (`0` para Enero hasta `11` para Diciembre).
-4. **`getFullYear()`:** Devuelve el año completo en 4 dígitos (ej. `2026`). *(Reemplaza al antiguo y obsoleto `getYear()`).*
+4. **`getFullYear()`:** Devuelve el año numérico completo (ej. `2026`), que no tiene longitud fija. *(Reemplaza al antiguo y obsoleto `getYear()`).*
 5. **`getHours()`:** Devuelve la hora en formato militar de 24 horas (`0` a `23`).
 6. **`getMinutes()`:** Devuelve los minutos actuales (`0` a `59`).
 7. **`getSeconds()`:** Devuelve los segundos actuales (`0` a `59`).
@@ -54,7 +56,7 @@ console.log(`Fecha: ${diaMes}/${mes}/${anio} - Hora: ${horas}:${minutos}:${segun
 
 # Comparativa: Código con trampas vs. Estándar moderno
 
-En tu imagen de referencia aparecen `getDays()` y `getYear()`. Es fundamental conocer la diferencia entre lo que suele aparecer en apuntes antiguos y cómo lo ejecuta realmente el motor de JavaScript moderno:
+En apuntes antiguos pueden aparecer `getDays()` y `getYear()`. Es fundamental conocer la diferencia entre lo que suele aparecer en apuntes antiguos y cómo lo ejecuta realmente el motor de JavaScript moderno:
 
 ### Enfoque propenso a errores / Obsoleto (`getYear` y `getDays`)
 ```javascript
@@ -91,7 +93,7 @@ const mesReal = fecha.getMonth() + 1; // Devuelve 10
 Imagina que tienes un reloj mecánico antiguo con múltiples esferas e indicadores en tu pared:
 
 ```
-1. La instancia (new Date()) es como tomar una fotografía instantánea del reloj en este preciso milisegundo; las agujas en la foto quedan congeladas.
+1. La instancia (new Date()) es como tomar una fotografía instantánea del reloj en este preciso milisegundo; las agujas en la foto quedan congeladas hasta modificar el objeto con un método setter como setHours.
 2. Llamar a getHours(), getMinutes() o getSeconds() es simplemente mirar la aguja de las horas, los minutos o el segundero dentro de esa foto.
 3. Llamar a getMonth() o getDay() es mirar las rueditas del calendario que empiezan a contar desde la posición 0 en lugar de la posición 1.
 ```
@@ -180,10 +182,10 @@ const dia = hoy.getDate();
 const mes = hoy.getMonth() + 1; // Sumamos 1 porque enero es 0
 const anio = hoy.getFullYear(); // Evitamos getYear() para obtener los 4 dígitos
 
-const fechaFormateada = `${dia}/${mes}/${anio}`;
+const fechaFormateada = `${String(dia).padStart(2, "0")}/${String(mes).padStart(2, "0")}/${String(anio).padStart(4, "0")}`;
 console.log(fechaFormateada);
 ```
-> **Nota clave:** Usamos `getFullYear()` para evitar el problema del año de 2/3 dígitos de `getYear()`, y sumamos `1` al resultado de `getMonth()`.
+> **Nota clave:** Usamos `getFullYear()` para evitar el problema del año de 2/3 dígitos de `getYear()`, sumamos `1` al resultado de `getMonth()` y usamos padStart para el formato solicitado (años 0000–9999).
 
 ### Solución Nivel 2
 ```javascript
@@ -199,6 +201,7 @@ function obtenerNombreDia(fecha) {
         "Sábado"
     ];
     
+    if (!Number.isFinite(fecha.getTime())) return "Fecha inválida";
     const indiceDia = fecha.getDay();
     return diasSemana[indiceDia];
 }
@@ -250,7 +253,7 @@ console.log(formato); // Ej: "jueves, 19 de noviembre de 2026, 7:20 p. m."
 ```
 
 ### 2. Timestamps rápidos con `Date.now()`
-Si solo necesitas medir milisegundos o generar marcas de tiempo numéricas sin crear un objeto completo, usa `Date.now()`.
+Date.now() devuelve la marca temporal actual en milisegundos. Para medir duración en navegador, performance.now() es un reloj monotónico preferible (adelanto M60); el reloj civil puede ajustarse.
 
 ### 3. El futuro moderno: la API `Temporal`
 Aunque `Date` ha sido el estándar desde 1995, presenta problemas históricos bien conocidos: es **mutable** (métodos como `setHours()` alteran la instancia original), los meses empiezan en `0`, y su soporte de zonas horarias es limitado.  
@@ -297,3 +300,52 @@ Construye new Date(2024, 1, 29) y consulta getMonth().
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Devuelve 1 para febrero. El mes empieza en cero.
+
+
+## Instante, fecha civil y zona horaria
+
+Un Date no conserva la zona IANA ni el texto original; guarda un instante. Los getters locales usan la zona del entorno, y los getters UTC interpretan ese mismo número en UTC. Una fecha ISO sin hora como "2026-01-01" se interpreta a medianoche UTC; una fecha con hora sin offset se interpreta localmente. Un sufijo Z significa UTC; +HH:MM o -HH:MM indica un desplazamiento explícito. Para una fecha civil de cumpleaños, conserva la fecha de calendario o componentes locales, no la conviertas implícitamente a un instante. Para mostrar en una zona concreta, Intl.DateTimeFormat admite timeZone.
+
+Date acepta también componentes fuera del rango y los normaliza: new Date(2024, 1, 30) cae en marzo. Una cadena no interpretable produce Invalid Date; getTime() devuelve NaN y toISOString() lanza RangeError. Comprueba calendario explícitamente al validar una fecha civil. Temporal queda como consulta opcional con detección de disponibilidad; no es dependencia del curso.
+
+## Laboratorio paso a paso: valida y formatea
+
+1. En una consola local copia el bloque siguiente, pero predice primero las salidas para febrero de 2024 y 2025.
+2. Compara el timestamp del mismo instante expresado con Z y -05:00.
+3. Obtén la fecha local y UTC: cambia el ambiente de zona horaria en DevTools como ampliación, sin modificar el código.
+4. Reto: muestra DD/MM/YYYY para los días y meses de un dígito y diagnostica 30/02, un mes fuera de rango y una cadena inválida.
+5. No dependas de la hora del día del sistema para exigir un valor fijo; usa una fecha de prueba.
+
+### Pistas progresivas
+
+1. Concepto: los meses del constructor de componentes empiezan en cero y JavaScript puede normalizar fechas.
+2. Herramienta: Number.isInteger, Date, getTime/getFullYear/getMonth/getDate, padStart.
+3. Procedimiento: restringe el rango, construye con componentes, comprueba que los componentes obtenidos sean los iniciales.
+4. Contrasta con la solución.
+
+### Solución razonada
+
+```javascript
+function formatearFechaCivil(anio, mes, dia) {
+    // Este ejercicio admite años 1000–9999, meses civiles 1–12 y días 1–31.
+    if (![anio, mes, dia].every(Number.isInteger) ||
+        anio < 1000 || anio > 9999 || mes < 1 || mes > 12 || dia < 1 || dia > 31) return null;
+    const fecha = new Date(anio, mes - 1, dia); // Zona local, no cadena UTC.
+    if (!Number.isFinite(fecha.getTime()) ||
+        fecha.getFullYear() !== anio || fecha.getMonth() !== mes - 1 ||
+        fecha.getDate() !== dia) return null; // Detecta normalización de días inexistentes.
+    return String(dia).padStart(2, "0") + "/" + String(mes).padStart(2, "0") + "/" + anio;
+}
+console.log(formatearFechaCivil(2024, 2, 9)); // 09/02/2024
+console.log(formatearFechaCivil(2024, 2, 29)); // 29/02/2024
+console.log(formatearFechaCivil(2025, 2, 29)); // null
+console.log(formatearFechaCivil(2024, 2, 30)); // null
+console.log(new Date("2026-01-01T05:00:00Z").getTime() === new Date("2026-01-01T00:00:00-05:00").getTime()); // true
+console.log(new Date("2026-01-01").getUTCHours(), Number.isNaN(new Date("no-fecha").getTime())); // 0 true
+```
+
+Alternativa válida: validar el calendario mediante UTC explícito o mantener fecha civil como texto ISO tras validación; no adoptar una librería si las funciones nativas bastan. Los ejemplos usan fechas normales del entorno local. Casos históricos con cambios de zona que omiten un día pueden requerir representar fecha civil sin Date.
+
+**Evaluación:** predice getMonth y getDay; explica por qué dos cadenas de offset pueden referir el mismo instante; distingue Invalid Date de normalización de un día inexistente; justifica por qué un reloj requiere crear/actualizar instancias periódicamente. Comprueba la salida sin depender de la zona de un servidor.
+
+Referencias específicas: [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date), [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat), [Date.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse).

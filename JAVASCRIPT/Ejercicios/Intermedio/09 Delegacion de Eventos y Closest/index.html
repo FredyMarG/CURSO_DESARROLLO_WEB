@@ -80,13 +80,13 @@
                 const toggleBtn = document.createElement('button');
                 toggleBtn.type = 'button';
                 toggleBtn.dataset.action = 'toggle';
-                toggleBtn.setAttribute('aria-label', 'Completar o desmarcar tarea');
+                toggleBtn.setAttribute('aria-label', 'Completar o desmarcar tarea: ' + text);
                 toggleBtn.setAttribute('aria-pressed', 'false'); // Expone el estado inicial a tecnologías de asistencia.
                 toggleBtn.textContent = '✓';
                 const deleteBtn = document.createElement('button');
                 deleteBtn.type = 'button';
                 deleteBtn.dataset.action = 'delete';
-                deleteBtn.setAttribute('aria-label', 'Eliminar tarea');
+                deleteBtn.setAttribute('aria-label', 'Eliminar tarea: ' + text);
                 deleteBtn.textContent = '✕';
                 actions.append(toggleBtn, deleteBtn);
                 li.append(span, actions);
@@ -96,8 +96,9 @@
             // Único listener delegado en el padre: cubre elementos existentes y futuros
             board.addEventListener('click', (e) => {
                 const btn = e.target.closest('[data-action]'); // Busca el botón de acción más cercano
-                if (!btn) return; // Ignora clics en zonas vacías o texto
+                if (!btn || !board.contains(btn)) return; // Ignora zonas fuera de las acciones del tablero
                 const row = btn.closest('li'); // Sube al <li> contenedor de la tarea
+                if (!row || row.parentElement !== board) return; // No actúa sobre una lista anidada.
                 const action = btn.dataset.action; // Lee la acción solicitada (toggle o delete)
 
                 if (action === 'toggle') { // Marca o desmarca la tarea como completada
@@ -109,7 +110,11 @@
                     log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
                 } else if (action === 'delete') { // Elimina la fila directamente del DOM
                     const id = row.dataset.id;
+                    // Si desaparece el control enfocado, el foco pasa a otra fila o al campo de alta.
+                    const hadFocus = row.contains(document.activeElement);
+                    const next = row.nextElementSibling || row.previousElementSibling;
                     row.remove();
+                    if (hadFocus) (next?.querySelector('[data-action="delete"]') || input).focus();
                     log.className = 'academy-practice-output academy-feedback-result academy-feedback-success'; // Confirma la eliminación.
                     log.textContent = `Delegado [delete] eliminó tarea #${id} sin re-registrar listeners.`;
                 }
@@ -147,7 +152,7 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>El único listener de clic del tablero recibe eventos propagados desde sus descendientes. closest identifica el botón y la fila, dataset indica la acción, classList.toggle alterna el estado y aria-pressed informa a lectores de pantalla. textContent conserva las entradas como texto literal.</p>
+            <p>El único listener de clic del tablero recibe eventos propagados desde sus descendientes. closest identifica el botón y la fila, dataset indica la acción, classList.toggle alterna el estado y aria-pressed informa a lectores de pantalla. textContent conserva las entradas como texto literal. Si se elimina la fila enfocada, el foco pasa al control de eliminar contiguo o al campo de alta. Los nombres de los botones identifican la tarea.</p>
             <h3>Casos de prueba</h3>
             <ul><li>Agregar «Estudiar DOM»: de 3 a 4 filas con la nueva tarea pendiente.</li><li>Pulsar Completar dos veces: aria-pressed cambia de false a true y vuelve a false.</li><li>Eliminar la nueva tarea: quedan las 3 originales.</li><li>Agregar &lt;b&gt;Prueba&lt;/b&gt;: se muestran las etiquetas literalmente, sin crear un nodo b.</li><li>Agregar una entrada vacía: se crea una tarea con nombre automático «Tarea dinámica #N».</li><li>Pulsar sobre el texto de una fila: no cambia el estado ni elimina la fila.</li></ul>
             <p><strong>Alternativa válida:</strong> crear los botones mediante una función auxiliar que reciba acción, etiqueta y texto, conservando el listener delegado y textContent.</p>
@@ -173,13 +178,13 @@
                 const toggleBtn = document.createElement('button');
                 toggleBtn.type = 'button';
                 toggleBtn.dataset.action = 'toggle';
-                toggleBtn.setAttribute('aria-label', 'Completar o desmarcar tarea');
+                toggleBtn.setAttribute('aria-label', 'Completar o desmarcar tarea: ' + text);
                 toggleBtn.setAttribute('aria-pressed', 'false'); // Expone el estado inicial a tecnologías de asistencia.
                 toggleBtn.textContent = '✓';
                 const deleteBtn = document.createElement('button');
                 deleteBtn.type = 'button';
                 deleteBtn.dataset.action = 'delete';
-                deleteBtn.setAttribute('aria-label', 'Eliminar tarea');
+                deleteBtn.setAttribute('aria-label', 'Eliminar tarea: ' + text);
                 deleteBtn.textContent = '✕';
                 actions.append(toggleBtn, deleteBtn);
                 li.append(span, actions);
@@ -189,8 +194,9 @@
             // Único listener delegado en el padre: cubre elementos existentes y futuros
             board.addEventListener('click', (e) =&gt; {
                 const btn = e.target.closest('[data-action]'); // Busca el botón de acción más cercano
-                if (!btn) return; // Ignora clics en zonas vacías o texto
+                if (!btn || !board.contains(btn)) return; // Ignora zonas fuera de las acciones del tablero
                 const row = btn.closest('li'); // Sube al &lt;li&gt; contenedor de la tarea
+                if (!row || row.parentElement !== board) return; // No actúa sobre una lista anidada.
                 const action = btn.dataset.action; // Lee la acción solicitada (toggle o delete)
 
                 if (action === 'toggle') { // Marca o desmarca la tarea como completada
@@ -202,7 +208,11 @@
                     log.textContent = `Delegado [toggle] tarea #${row.dataset.id}: ${done ? 'completada' : 'pendiente'} (1 listener total).`;
                 } else if (action === 'delete') { // Elimina la fila directamente del DOM
                     const id = row.dataset.id;
+                    // Si desaparece el control enfocado, el foco pasa a otra fila o al campo de alta.
+                    const hadFocus = row.contains(document.activeElement);
+                    const next = row.nextElementSibling || row.previousElementSibling;
                     row.remove();
+                    if (hadFocus) (next?.querySelector('[data-action="delete"]') || input).focus();
                     log.className = 'academy-practice-output academy-feedback-result academy-feedback-success'; // Confirma la eliminación.
                     log.textContent = `Delegado [delete] eliminó tarea #${id} sin re-registrar listeners.`;
                 }

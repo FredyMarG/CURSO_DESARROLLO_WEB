@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Event Handlers y Opciones Modernas — Guía Interactiva | JS Mid Level</title>
+    <title>Event Handlers y Opciones Modernas — Guía Interactiva | JS Intermedio</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
@@ -43,6 +43,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">addEventListener</span><span class="badge badge-cyan">{ once }</span><span class="badge badge-cyan">AbortController</span><span class="badge badge-cyan">CustomEvent</span></div>
                 <h1 class="hero-title">Eventos del DOM:<br /><span class="gradient-text">Event Handlers y Opciones Modernas</span></h1>
+                <p><strong>Prerrequisitos:</strong> M12 Funciones, M18 DOM y evento básico de M19. <strong>Objetivo:</strong> Registrar listeners únicos, retirarlos y emitir/recibir eventos personalizados.</p>
                 <p class="hero-subtitle">Aprende a registrar listeners limpios, autolimitarlos con { once }, cancelarlos con AbortController y crear eventos propios.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Fundamentos</h3><p>Concepto, fases y analogía clara.</p></div>
@@ -207,7 +208,7 @@ document.dispatchEvent(ev);</pre>
         <h2>3. Eventos Personalizados (<code>CustomEvent</code>)</h2>
         <p class="desc">Emite un evento de dominio <code>usuario:notificacion</code> con payload en <code>e.detail</code>.</p>
         <div class="btn-row">
-          <input id="customMsgInput" type="text" value="Pedido #402 confirmado">
+          <label for="customMsgInput">Mensaje del evento personalizado</label><input id="customMsgInput" type="text" value="Pedido #402 confirmado">
           <button type="button" id="btnDispatchCustom" class="btn primary">Disparar CustomEvent</button>
         </div>
         <div id="customOutput" class="output" aria-live="polite">Ningún evento personalizado recibido aún.</div>
@@ -261,7 +262,7 @@ document.dispatchEvent(ev);</pre>
   }, { once: true });
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>

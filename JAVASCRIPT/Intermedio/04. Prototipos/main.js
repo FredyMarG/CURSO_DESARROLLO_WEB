@@ -54,7 +54,7 @@ class Objeto {
 
     // Definimos el método 'hablar' dentro del cuerpo de la clase
     // IMPORTANTE: Este método NO se copia en cada instancia.
-    // JavaScript lo almacena físicamente una sola vez en: Objeto.prototype.hablar
+    // La referencia compartida reside en: Objeto.prototype.hablar
     hablar(){
         // Al invocarse, imprime por consola el mensaje "hola"
         console.log("hola");
@@ -71,7 +71,7 @@ class Objeto {
 //   1. Crea un nuevo objeto vacío en memoria: {}
 //   2. Vincula el [[Prototype]] del nuevo objeto a Objeto.prototype
 //   3. Ejecuta el constructor enlazando 'this' al nuevo objeto creado
-//   4. Retorna el nuevo objeto
+//   4. Retorna el nuevo objeto salvo que el constructor ordinario retorne otro objeto
 let objeto = new Objeto();
 
 // Verificamos que el prototipo de esta instancia apunta directamente al prototipo de la clase:
@@ -91,7 +91,7 @@ let arr = [];
 // BLOQUE 6: MUTACIÓN MANUAL DE LA CADENA DE PROTOTIPOS (__proto__)
 // ==============================================================================
 
-// Asignamos 'objeto' directamente como el prototipo de 'arr' modificando su propiedad __proto__
+// Vinculamos 'objeto' como prototipo de 'arr' mediante Object.setPrototypeOf; __proto__ es el acceso legado.
 // ¿QUÉ SUCEDE AQUÍ INTERNAMENTE?:
 // Rompemos la cadena de prototipos por defecto de 'arr' (que apuntaba a Array.prototype)
 // y ahora redirigimos su enlace [[Prototype]] para que apunte directamente a 'objeto'.
@@ -110,7 +110,7 @@ let arr = [];
 //    │
 //    ▼ [[Prototype]]
 // [ null ] (Fin de la cadena)
-arr.__proto__ = objeto;
+Object.setPrototypeOf(arr, objeto); // API estándar; solo como experimento de un array desechable.
 
 
 // ==============================================================================
@@ -120,8 +120,8 @@ arr.__proto__ = objeto;
 // Invocamos el método hablar() desde el array 'arr'
 // ¿CÓMO RESUELVE JAVASCRIPT ESTA LLAMADA PASO A PASO?:
 // 1. Busca si 'hablar' existe directamente dentro de 'arr' ──> NO existe.
-// 2. Sube a través de su prototipo (arr.__proto__ = objeto) y busca 'hablar' en 'objeto' ──> NO existe como propiedad propia de 'objeto'.
-// 3. Sube al prototipo de 'objeto' (objeto.__proto__ = Objeto.prototype) y busca 'hablar' ──> ¡SÍ EXISTE!
+// 2. Sube a través de su prototipo (Object.getPrototypeOf(arr) === objeto) y busca 'hablar' en 'objeto' ──> NO existe como propiedad propia de 'objeto'.
+// 3. Sube al prototipo de 'objeto' (Object.getPrototypeOf(objeto) === Objeto.prototype) y busca 'hablar' ──> ¡SÍ EXISTE!
 // 4. Ejecuta Objeto.prototype.hablar() e imprime: "hola"
 arr.hablar();
 
@@ -132,7 +132,7 @@ arr.hablar();
 // NOTA SOBRE arr.__proto__:
 // Aunque usar '__proto__' funciona para experimentar y entender la delegación, en código
 // profesional de producción se desaconseja modificar __proto__ directamente en caliente porque:
-// 1. Desoptimiza el motor de JavaScript (V8 en Chrome/Node), ralentizando el acceso a propiedades.
+// 1. Cambiar el prototipo puede invalidar optimizaciones del motor y dificultar el razonamiento.
 // 2. Al cambiar el prototipo de 'arr', este array pierde acceso directo a los métodos de Array.prototype (.map, .filter).
 //
 // FORMA MODERNA ESTÁNDAR RECOMENDADA:

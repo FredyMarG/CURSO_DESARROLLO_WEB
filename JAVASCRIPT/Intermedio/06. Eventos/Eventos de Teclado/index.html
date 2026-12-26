@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eventos de Teclado y Atajos — Guía Interactiva | JS Mid Level</title>
+    <title>Eventos de Teclado y Atajos — Guía Interactiva | JS Intermedio</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
@@ -43,6 +43,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">keydown</span><span class="badge badge-cyan">keyup</span><span class="badge badge-cyan">e.key</span><span class="badge badge-cyan">e.code</span></div>
                 <h1 class="hero-title">Eventos del DOM:<br /><span class="gradient-text">Eventos de Teclado y Atajos</span></h1>
+                <p><strong>Prerrequisitos:</strong> M12 Funciones, M18 DOM y evento básico de M19. <strong>Objetivo:</strong> Distinguir key y code, modificadores, repetición, composición y navegación por teclado.</p>
                 <p class="hero-subtitle">Captura pulsaciones, distingue caracteres de teclas físicas y construye atajos modernos como Ctrl + K.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Fundamentos</h3><p>Concepto, fases y analogía clara.</p></div>
@@ -180,7 +181,7 @@
       <section class="card">
         <h2>1. Inspector de Teclas en Vivo</h2>
         <p class="desc">Escribe en el campo o presiona combinaciones como <kbd>Ctrl</kbd> + <kbd>K</kbd> o <kbd>Shift</kbd> + <kbd>Enter</kbd>.</p>
-        <input id="keyInput" type="text" placeholder="Haz clic aquí y presiona teclas...">
+        <label for="keyInput">Campo para inspeccionar teclas</label><input id="keyInput" type="text" placeholder="Haz clic aquí y presiona teclas...">
         <div class="metrics">
           <div class="metric"><span>e.key</span><strong id="valKey">—</strong></div>
           <div class="metric"><span>e.code</span><strong id="valCode">—</strong></div>
@@ -189,7 +190,7 @@
       </section>
       <section class="card">
         <h2>2. Historial de Pulsaciones</h2>
-        <div id="keyLog" class="terminal" aria-live="polite"></div>
+        <div id="keyLog" class="terminal" role="log" aria-live="polite"></div>
       </section>
     </div>
         </section>
@@ -240,7 +241,7 @@
   });
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>

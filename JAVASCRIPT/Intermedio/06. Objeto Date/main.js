@@ -310,7 +310,7 @@ const mesAjustado = hoy.getMonth() + 1; // Sumamos 1 porque Enero es 0
 const anioCompleto = hoy.getFullYear(); // Evitamos getYear() para obtener los 4 dígitos
 
 // Prepara fechaFormateada con el valor derivado de `${dia}/${mesAjustado}/${anioCompleto}`.
-const fechaFormateada = `${dia}/${mesAjustado}/${anioCompleto}`;
+const fechaFormateada = `${String(dia).padStart(2, "0")}/${String(mesAjustado).padStart(2, "0")}/${String(anioCompleto).padStart(4, "0")}`;
 console.log("Resultado Ejercicio 1 (DD/MM/YYYY):", fechaFormateada);
 
 
@@ -334,6 +334,7 @@ function obtenerNombreDia(fecha) {
     ];
 
     // Prepara indiceDia con el valor derivado de fecha.getDay().
+    if (!Number.isFinite(fecha.getTime())) return "Fecha inválida";
     const indiceDia = fecha.getDay();
     // Entrega diasSemana[indiceDia] al invocador.
     return diasSemana[indiceDia];

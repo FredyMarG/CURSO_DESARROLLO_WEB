@@ -139,7 +139,7 @@ const dia = hoy.getDate();
 const mes = hoy.getMonth() + 1; // Sumamos 1 porque enero es 0
 const anio = hoy.getFullYear(); // Evitamos getYear() para obtener los 4 dígitos
 
-const fechaFormateada = \`\${dia}/\${mes}/\${anio}\`;
+const fechaFormateada = \`\${String(dia).padStart(2, "0")}/\${String(mes).padStart(2, "0")}/\${String(anio).padStart(4, "0")}\`;
 console.log("Fecha actual (DD/MM/YYYY):", fechaFormateada);`,
 
     "preset-ex-date2": `// RETO NIVEL 2 (Semi-Senior): Función obtenerNombreDia(fecha)
@@ -155,6 +155,7 @@ function obtenerNombreDia(fecha) {
         "Sábado"
     ];
 
+    if (!Number.isFinite(fecha.getTime())) return "Fecha inválida";
     const indiceDia = fecha.getDay();
     return diasSemana[indiceDia];
 }
@@ -250,6 +251,7 @@ class AppController { // Define clase
 
     // Carga un preset de código en el textarea del Playground
     static loadPlaygroundPreset(presetKey) {
+        this.disposePlayground(); // No mantiene temporizadores de un ejemplo anterior.
         // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
         // Corta la ejecución temprana si falta textarea para evitar referencias nulas.
@@ -266,100 +268,54 @@ class AppController { // Define clase
     }
 
     // Ejecuta el código del Playground capturando la consola virtual
+    static disposePlayground() {
+        // Detiene ejecuciones anteriores (incluidos sus temporizadores) al limpiar o volver a ejecutar.
+        if (this.playgroundListener) window.removeEventListener("message", this.playgroundListener);
+        this.playgroundFrame?.remove();
+        this.playgroundListener = null;
+        this.playgroundFrame = null;
+    }
+
     static runPlaygroundCode() {
-        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
         const logsContainer = document.getElementById("consoleLogsContainer");
-        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
         if (!textarea || !logsContainer) return;
-
-        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
+        this.disposePlayground();
+        logsContainer.replaceChildren();
         const codeToRun = textarea.value;
-        logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
-        // Función auxiliar para agregar líneas al panel de consola virtual
-        const appendVirtualLog = (type, args) => {
-            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
+        // El origen opaco del iframe impide acceder al DOM y localStorage del curso.
+        // La CSP restringe recursos y conexiones del ejemplo; no es un límite de CPU.
+        const frame = document.createElement("iframe");
+        frame.title = "Entorno aislado del playground";
+        frame.hidden = true;
+        frame.setAttribute("sandbox", "allow-scripts");
+        this.playgroundFrame = frame;
+        this.playgroundListener = event => {
+            // Ignora mensajes de otros marcos o de ejecuciones anteriores.
+            if (event.source !== frame.contentWindow || event.data?.channel !== "date-playground") return;
+            const { type, text } = event.data;
+            if (typeof text !== "string") return;
+            if (type === "done") {
+                this.showToast(text === "ok" ? "Código ejecutado con éxito" : "Error al ejecutar código", text !== "ok");
+                return;
+            }
+            if (!["info", "warn", "error"].includes(type)) return;
+            // La salida es texto, nunca HTML generado por el estudiante.
             const line = document.createElement("div");
-            line.className = `log-line ${type}-line`;
-            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
+            line.className = "log-line " + type + "-line";
             const timeSpan = document.createElement("span");
             timeSpan.className = "log-time";
-            timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
-            line.appendChild(timeSpan);
-
-            // Constante contentText: almacena la función flecha que procesa esta acción en 06. Objeto Date.
-            const contentText = args.map(arg => {
-                // Bifurca la lógica cuando se cumple (arg instanceof Date).
-                if (arg instanceof Date) {
-                    // Entrega arg.toString() al invocador.
-                    return arg.toString();
-                }
-                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
-                if (typeof arg === "object" && arg !== null) {
-                    try { // Inicia bloque protegido contra errores
-                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
-                        return JSON.stringify(arg, null, 2);
-                    } catch (e) {
-                        // Entrega String(arg) al invocador.
-                        return String(arg);
-                    }
-                }
-                // Entrega String(arg) al invocador.
-                return String(arg);
-            }).join(" ");
-
-            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
-            const textNode = document.createTextNode(" " + contentText);
-            line.appendChild(textNode);
-            logsContainer.appendChild(line);
+            timeSpan.textContent = "[" + new Date().toLocaleTimeString() + "]";
+            line.append(timeSpan, document.createTextNode(" " + text));
+            logsContainer.append(line);
             logsContainer.scrollTop = logsContainer.scrollHeight;
         };
-
-        // Guardamos los métodos originales de console
-        const originalLog = console.log;
-        // Prepara originalError con el valor derivado de console.error.
-        const originalError = console.error;
-        // Prepara originalWarn con el valor derivado de console.warn.
-        const originalWarn = console.warn;
-        // Prepara originalInfo con el valor derivado de console.info.
-        const originalInfo = console.info;
-
-        try { // Inicia bloque protegido contra errores
-            // Sobrescribimos console para interceptar la salida
-            console.log = (...args) => { // Imprime salida en consola
-                originalLog(...args);
-                appendVirtualLog("info", args);
-            };
-            console.error = (...args) => { // Imprime salida en consola
-                originalError(...args);
-                appendVirtualLog("error", args);
-            };
-            console.warn = (...args) => { // Imprime salida en consola
-                originalWarn(...args);
-                appendVirtualLog("warn", args);
-            };
-            console.info = (...args) => { // Imprime salida en consola
-                originalInfo(...args);
-                appendVirtualLog("info", args);
-            };
-
-            // Ejecutamos el código con Function para aislar ámbito
-            const runFn = new Function(codeToRun);
-            runFn();
-
-            AppController.showToast("Código ejecutado con éxito");
-        } catch (err) {
-            console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            AppController.showToast("Error al ejecutar código", true);
-        } finally {
-            // Restauramos los métodos originales de console
-            console.log = originalLog; // Imprime salida en consola
-            console.error = originalError; // Imprime salida en consola
-            console.warn = originalWarn; // Imprime salida en consola
-            console.info = originalInfo; // Imprime salida en consola
-        }
+        window.addEventListener("message", this.playgroundListener);
+        // Codifica los caracteres que podrían cerrar la etiqueta script; ejecuta al cargar el marco, sin carrera entre load y message.
+        const encodedCode = JSON.stringify(codeToRun).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+        frame.srcdoc = "<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; form-action 'none'; base-uri 'none'\"><script>\n(function (code) {\n    // El programa se entrega como cadena JSON (no como marcado HTML); la consola del curso queda intacta.\n    const send = (type, text) => parent.postMessage({ channel: \"date-playground\", type, text }, \"*\");\n    const format = value => {\n        try { if (value instanceof Date) return value.toString(); return typeof value === \"object\" && value !== null ? JSON.stringify(value, null, 2) : String(value); }\n        catch { return \"[valor no serializable]\"; }\n    };\n    // Captura las cuatro salidas dentro del marco de origen opaco.\n    for (const [method, type] of [[\"log\",\"info\"],[\"info\",\"info\"],[\"warn\",\"warn\"],[\"error\",\"error\"]]) {\n        console[method] = (...values) => send(type, values.map(format).join(\" \"));\n    }\n    addEventListener(\"error\", event => send(\"error\", event.message));\n    addEventListener(\"unhandledrejection\", event => send(\"error\", format(event.reason)));\n    try {\n        new Function(code)();\n        send(\"done\", \"ok\");\n    } catch (error) {\n        send(\"error\", error.name + \": \" + error.message);\n        send(\"done\", \"error\");\n    }\n})(__PROGRAM__);\n</script>".replace("__PROGRAM__", () => encodedCode);
+        document.body.append(frame);
     }
 
     // Vincula todos los escuchadores de eventos
@@ -628,6 +584,13 @@ class AppController { // Define clase
             btnRunEditorCode.addEventListener("click", () => {
                 this.runPlaygroundCode();
             });
+            document.getElementById("liveCodeEditor").addEventListener("keydown", event => {
+                if (event.ctrlKey && event.key === "Enter" && !event.isComposing) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    this.runPlaygroundCode();
+                }
+            });
         }
 
         // Slide 9: Botón limpiar consola
@@ -638,6 +601,7 @@ class AppController { // Define clase
         if (btnClearConsole && logsContainer) {
             // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
+                this.disposePlayground();
                 logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
             });
         }
@@ -743,11 +707,11 @@ class AppController { // Define clase
             if (feedbackText) feedbackText.innerHTML = "<strong>getDays() vs. getDay():</strong> En apuntes suele escribirse con 's' al final por error, pero en JavaScript oficial es singular: <code>getDay()</code>.";
         } else if (scenarioKey === "anio") {
             terminalTraps.innerHTML = `
-                <div class="term-line" style="color: var(--amber);">&gt; const anio = new Date("2026-10-29").getYear();</div>
+                <div class="term-line" style="color: var(--amber);">&gt; const anio = new Date(2026, 9, 29).getYear();</div>
                 <div class="term-line" style="color: var(--rose);">&gt; // Devuelve: 126 (Porque calcula 2026 - 1900) ⚠️</div>
             `;
             terminalModern.innerHTML = `
-                <div class="term-line" style="color: var(--emerald);">&gt; const anio = new Date("2026-10-29").getFullYear();</div>
+                <div class="term-line" style="color: var(--emerald);">&gt; const anio = new Date(2026, 9, 29).getFullYear();</div>
                 <div class="term-line" style="color: var(--cyan);">&gt; // Devuelve: 2026 (Año completo de 4 dígitos) ✅</div>
             `;
             // Bifurca la lógica cuando se cumple (feedbackText) feedbackText.innerHTML = "<str).

@@ -27,55 +27,37 @@ const nota2 = Math.floor(Math.random() * 10) + 1;
  */
 btnAceptar.addEventListener("click", () => {
     solucionSection.hidden = false;
+    document.getElementById("nota").focus(); // Hace accesible el formulario que acaba de revelarse.
 });
 
 /**
- * Evento principal de ejecución.
- * Se dispara al intentar guardar la tercera nota. 
- * Implementa un bloque try-catch para gestionar errores de validación.
+ * El dato recibido se valida antes del cálculo. La función pura admite 0 y decimales.
+ * Las primeras dos notas son datos simulados; no se envían a un servidor.
  */
-const notaForm = document.querySelector(".nota-form");
-// Bifurca la lógica cuando se cumple (notaForm).
-if (notaForm) {
-    // Escucha el evento "submit" en notaForm para actualizar el estado y la vista ante la interacción.
-    notaForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        sendButton.click();
-    });
+function calcularPromedio(n1, n2, raw) {
+    if (typeof raw !== "string" || raw.trim() === "") throw new RangeError("La nota debe ser un número entre 0 y 10");
+    const tercera = Number(raw);
+    if (![n1, n2, tercera].every(n => Number.isFinite(n) && n >= 0 && n <= 10)) {
+        throw new RangeError("La nota debe ser un número entre 0 y 10");
+    }
+    return { tercera, promedio: (n1 + n2 + tercera) / 3 };
 }
 
-// Escucha el evento "click" en sendButton para actualizar el estado y la vista ante la interacción.
-sendButton.addEventListener("click", () => {
-    let resultado, mensaje;
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 5 Promedio de Notas Corrección.
+const notaForm = document.querySelector(".nota-form");
+const notaInput = document.getElementById("nota");
+notaForm.addEventListener("submit", evento => {
+    // Un mismo camino para el botón y Enter; novalidate permite mostrar nuestros diagnósticos.
+    evento.preventDefault();
+    let datos;
     try {
-        // 1. Sanitización: Convertimos la entrada a número decimal válido
-        const raw = document.getElementById("nota").value.trim();
-        // Prepara prevRes con el valor derivado de Number(raw).
-        const prevRes = Number(raw);
-        
-        // 2. Validación de datos: Comprobamos que sea número en el rango [0, 10]
-        if (raw === "" || Number.isNaN(prevRes) || prevRes < 0 || prevRes > 10) {
-            // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
-            throw new Error("La nota debe ser un número entre 0 y 10");
-        }
-
-        // 3. Procesamiento: Cálculo del promedio aritmético simple
-        const promedio = (nota1 + nota2 + prevRes) / 3;
-        
-        // 4. Lógica de Negocio: Obtenemos el mensaje cualitativo y el estado de aprobación
-        mensaje = definirMensaje(promedio);
-        resultado = verificarNota(nota1, nota2, prevRes);
-        
-        // 5. Interfaz: Actualizamos y mostramos el modal con los resultados
-        abrirModal(resultado, mensaje, prevRes, promedio);
-
+        datos = calcularPromedio(nota1, nota2, notaInput.value);
     } catch (error) {
-        // Manejo de excepciones: Captura errores de validación y los muestra al usuario
-        resultado = "Error";
-        mensaje = error.message;
-        abrirModal(resultado, mensaje, null, null);
+        if (!(error instanceof RangeError)) throw error; // Conserva fallos inesperados para depuración.
+        abrirModal("Error", error.message, null, null);
+        return;
     }
+    // La interfaz se actualiza después de una validación correcta, no dentro del catch de entrada.
+    abrirModal(verificarNota(nota1, nota2, datos.tercera), definirMensaje(datos.promedio), datos.tercera, datos.promedio);
 });
 
 /**
@@ -197,4 +179,9 @@ modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.classList.contains("modal__close-button")) {
         modal.close();
     }
+});
+// Al cerrar una entrada inválida vuelvo al campo; en una válida, al botón de envío.
+modal.addEventListener("close", () => {
+    if (notaInput.getAttribute("aria-invalid") === "true") notaInput.focus();
+    else sendButton.focus();
 });

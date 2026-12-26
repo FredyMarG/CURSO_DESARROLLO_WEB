@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eventos de Interfaz (UI) — Guía Interactiva | JS Mid Level</title>
+    <title>Eventos de Interfaz (UI) — Guía Interactiva | JS Intermedio</title>
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
@@ -43,6 +43,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">select</span><span class="badge badge-cyan">resize</span><span class="badge badge-cyan">scroll</span><span class="badge badge-cyan">error</span></div>
                 <h1 class="hero-title">Eventos del DOM:<br /><span class="gradient-text">Eventos de Interfaz (UI)</span></h1>
+                <p><strong>Prerrequisitos:</strong> M12 Funciones, M18 DOM y evento básico de M19. <strong>Objetivo:</strong> Observar selección, viewport, desplazamiento y fallo de carga sin inferir un estado HTTP.</p>
                 <p class="hero-subtitle">Reacciona a cambios de ventana, desplazamiento, selección de texto y fallos al cargar recursos multimedia.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Fundamentos</h3><p>Concepto, fases y analogía clara.</p></div>
@@ -182,20 +183,20 @@ img.addEventListener(&#x27;error&#x27;, () =&gt; {
       <section class="card">
         <h2>1. Evento <code>select</code> &amp; <code>focus</code>/<code>blur</code></h2>
         <p class="desc">Selecciona parte del texto dentro del campo para capturar el fragmento exacto.</p>
-        <input id="selectInput" type="text" value="Selecciona cualquier palabra de esta frase con el mouse">
+        <label for="selectInput">Texto para seleccionar con ratón o teclado</label><input id="selectInput" type="text" value="Selecciona cualquier palabra de esta frase con el mouse">
         <div id="selectOutput" class="output" aria-live="polite">Texto seleccionado: (ninguno)</div>
       </section>
       <section class="card">
         <h2>2. Evento <code>resize</code> &amp; <code>scroll</code> Pasivo</h2>
         <p class="desc">Redimensiona la ventana o haz scroll en el recuadro inferior.</p>
         <div class="output" id="resizeOutput">Viewport: —</div>
-        <div id="scrollBox" class="scroll-box"><div class="scroll-inner">Desplázate verticalmente aquí para medir <code>scrollTop</code> en tiempo real.</div></div>
+        <div id="scrollBox" class="scroll-box" tabindex="0" aria-label="Recuadro desplazable de prueba"><div class="scroll-inner">Desplázate verticalmente aquí para medir <code>scrollTop</code> en tiempo real.</div></div>
         <div class="output" id="scrollOutput">Scroll interno: 0 px</div>
       </section>
       <section class="card full-width">
         <h2>3. Evento <code>error</code> en Carga de Imagen</h2>
-        <p class="desc">Simula una ruta rota para observar cómo el evento <code>error</code> permite aplicar un fallback limpio.</p>
-        <div class="btn-row"><button type="button" id="btnBrokenImg" class="btn primary">Cargar URL Rota</button><span id="imgStatus" class="status-text">Esperando prueba...</span></div>
+        <p class="desc">Intenta decodificar una imagen inválida local para observar cómo el evento <code>error</code> permite aplicar un fallback limpio.</p>
+        <div class="btn-row"><button type="button" id="btnBrokenImg" class="btn primary">Cargar imagen inválida</button><span id="imgStatus" class="status-text" role="status" aria-live="polite">Esperando prueba...</span></div>
         <img id="demoImg" alt="Vista previa de prueba" hidden>
       </section>
     </div>
@@ -249,7 +250,7 @@ img.addEventListener(&#x27;error&#x27;, () =&gt; {
   });
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>

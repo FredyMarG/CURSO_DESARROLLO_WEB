@@ -24,6 +24,7 @@
                     formatea relojes digitales con <code>padStart()</code> y evita las trampas clásicas de indexación en cero y métodos obsoletos.
                 </p>
 
+                <p><strong>Prerrequisitos:</strong> M12 funciones, M14 cadenas, M16 objetos. <strong>Objetivos:</strong> representar instantes, comparar UTC con hora local, detectar fechas inválidas y dar formato reproducible.</p>
                 <div class="hero-card-grid hero-grid">
                     <div class="hero-mini-card hero-card" data-jump="2">
                         <div class="mini-card-icon">⏱️</div>
@@ -182,7 +183,7 @@
                                 <li><strong>1. <code>getDate()</code>:</strong> Día del mes numérico (<code>1</code> al <code>31</code>).</li>
                                 <li><strong>2. <code>getDay()</code>:</strong> Día de la semana (<code>0</code> Domingo a <code>6</code> Sábado).</li>
                                 <li><strong>3. <code>getMonth()</code>:</strong> Mes indexado en cero (<code>0</code> Enero a <code>11</code> Diciembre).</li>
-                                <li><strong>4. <code>getFullYear()</code>:</strong> Año completo de 4 dígitos (ej. <code>2026</code>).</li>
+                                <li><strong>4. <code>getFullYear()</code>:</strong> Año numérico completo (ej. <code>2026</code>; puede tener menos o más de cuatro cifras).</li>
                             </ul>
                             <div class="visual-box">
                                 <span class="vis-icon">⚠️</span>
@@ -479,6 +480,7 @@
                     <p class="section-desc academy-card-description">
                         Domina las 4 reglas esenciales para evitar errores de calendario en entrevistas técnicas y proyectos de producción:
                     </p>
+                <p><strong>Zona horaria:</strong> Date almacena un instante, no una zona IANA. getDate/getHours usan la zona local; getUTCDate/getUTCHours usan UTC. Una cadena YYYY-MM-DD se interpreta en UTC; una fecha-hora sin offset en hora local. Para una fecha civil usa componentes locales o una cadena de fecha y valida el calendario.</p><p><strong>Validez:</strong> new Date("no-fecha").getTime() devuelve NaN. Verifica antes de formatear. Los componentes pueden normalizarse (30 de febrero pasa a marzo); no basta comprobar NaN para validar una fecha de calendario. Una instancia conserva el instante hasta que se modifica con un setter; no es inmutable.</p>
                 </div>
 
                 <div class="best-practices-grid">
@@ -749,7 +751,8 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="liveCodeEditor" spellcheck="false"></textarea>
+                    <p>Ejecuta ejemplos breves en un marco de origen aislado. No accede al progreso ni a la red. No es un límite de CPU: evita bucles infinitos. Limpiar o repetir retira la ejecución anterior.</p>
+                    <textarea id="liveCodeEditor" spellcheck="false" aria-label="Código JavaScript del playground"></textarea>
                         </div>
                     </div>
 
@@ -767,7 +770,7 @@
                             </button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-live="polite">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la salida...
                             </div>
@@ -817,7 +820,7 @@ const dia = hoy.getDate();
 const mes = hoy.getMonth() + 1; // Sumamos 1 porque enero es 0
 const anio = hoy.getFullYear(); // Evitamos getYear() para obtener 4 dígitos
 
-const fechaFormateada = `${dia}/${mes}/${anio}`;
+const fechaFormateada = `${String(dia).padStart(2, "0")}/${String(mes).padStart(2, "0")}/${String(anio).padStart(4, "0")}`;
 console.log(fechaFormateada);</code></pre>
                         </div>
                     </div>
@@ -846,6 +849,7 @@ console.log(fechaFormateada);</code></pre>
         "Domingo", "Lunes", "Martes", "Miércoles",
         "Jueves", "Viernes", "Sábado"
     ];
+    if (!Number.isFinite(fecha.getTime())) return "Fecha inválida";
     const indiceDia = fecha.getDay();
     return diasSemana[indiceDia];
 }
@@ -1015,7 +1019,7 @@ getDay() -> 0..6 (0 = Domingo)</code></pre>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../04.%20Prototipos/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=OBJETO%20DATE.md">Apuntes</a> <a class="nav-btn" href="../../Intermedio/08.%20Try-Catch/index.html">Siguiente módulo</a></div></section>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../04.%20Prototipos/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=OBJETO%20DATE.md">Apuntes</a> <a class="nav-btn" href="../08.%20Try-Catch/index.html">Siguiente módulo</a></div></section>
     <div class="toast-notification" id="toastNotification">
         <span class="toast-icon" id="toastIcon">✔</span>
         <span class="toast-message" id="toastMsg">Mensaje</span>

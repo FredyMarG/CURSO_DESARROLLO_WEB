@@ -134,13 +134,13 @@ function initSlide3Demo() {
         const protoInstancia = Object.getPrototypeOf(miAuto);
         // Tomamos el Prototype Object del molde constructor
         const protoConstructor = Automovil.prototype;
-        // Comprobamos con igualdad estricta (===) si ambas variables apuntan al mismo espacio físico de RAM
+        // Comprobamos con igualdad estricta (===) si ambas variables apuntan al mismo referencia de objeto
         const sonIdenticos = protoInstancia === protoConstructor;
 
         // Pintamos el resultado explicativo
         resultBox.innerHTML = `
             <span style="color:#34d399; font-weight:700;">¡IDENTIDAD CONFIRMADA! (true)</span><br>
-            Ambos apuntan exactamente a la misma posición física de memoria en RAM.<br>
+            Ambos apuntan exactamente a la misma referencia de objeto.<br>
             <code>miAuto.__proto__ === Automovil.prototype</code> es <strong>${sonIdenticos}</strong>.
         `;
     });
@@ -490,20 +490,24 @@ function initSlide5Characteristics() {
 
     // Bifurca la lógica cuando se cumple (slider && sliderVal && badFill && badText).
     if (slider && sliderVal && badFill && badText) {
-        // Escucha el evento "input" en slider para actualizar el estado y la vista ante la interacción.
-        slider.addEventListener("input", (e) => {
-            // Leemos el valor del control deslizante (100 a 10,000)
-            const count = parseInt(e.target.value, 10);
-            sliderVal.textContent = `${count.toLocaleString()} instancias`; // Actualiza contenido en el DOM
-
-            // Calculamos el porcentaje relativo para la barra de mala práctica
-            const pct = Math.min(100, Math.max(10, (count / 10000) * 100));
-            badFill.style.width = `${pct}%`;
-
-            // Estimación pedagógica: cada función de objeto duplicada toma ~280 bytes en el Heap
-            const memoryKbs = ((count * 280) / 1024).toFixed(1);
-            badText.textContent = `~${count.toLocaleString()} funciones duplicadas (desperdicia ~${memoryKbs} KB de RAM)`; // Actualiza contenido en el DOM
-        });
+        // Construye objetos de los dos escenarios y cuenta identidades distintas, no bytes de memoria.
+        function compareReferences() {
+            const count = Number(slider.value); // El range limita la cantidad a 100–10000.
+            sliderVal.textContent = count.toLocaleString() + " instancias";
+            function Own() { this.atacar = function () { return "ataque"; }; }
+            function Shared() {}
+            Shared.prototype.atacar = function () { return "ataque"; };
+            const own = new Set(), shared = new Set(); // Set identifica referencias sin duplicarlas.
+            for (let i = 0; i < count; i++) {
+                own.add(new Own().atacar);
+                shared.add(new Shared().atacar);
+            }
+            badFill.style.width = Math.max(1, count / 100) + "%"; // Escala de cantidad, no porcentaje de memoria.
+            badText.textContent = own.size.toLocaleString() + " funciones distintas";
+            document.getElementById("goodMemText").textContent = shared.size + " función compartida";
+        }
+        slider.addEventListener("input", compareReferences);
+        compareReferences(); // Inicializa el resultado a partir del valor visible.
     }
 
     // 4.4 Modificado y llamado directamente sin instanciar
@@ -758,7 +762,7 @@ const auto2 = new Automovil("Toyota", "Supra");
 
 console.log(auto1.arrancar());
 console.log(auto2.arrancar());
-console.log("¿Comparten la misma función física en RAM?:", auto1.arrancar === auto2.arrancar);`,
+console.log("¿Comparten la misma referencia de función?:", auto1.arrancar === auto2.arrancar);`,
 
             "preset-3": `// 3. Cadena de Prototipos de 3 niveles con Object.create
 const abuelo = { apellido: "Pérez" };
@@ -824,7 +828,7 @@ Personaje.prototype.curar = function(pts) {
 
 console.log(guerrero.curar(25));
 console.log(mago.curar(40));
-console.log("¿Comparten la referencia exacta en RAM?:", guerrero.curar === mago.curar);`,
+console.log("¿Comparten la referencia de función?:", guerrero.curar === mago.curar);`,
 
             "preset-ex3": `// RETO NIVEL 3: Cadena de 3 Niveles con Object.hasOwn()
 const Entidad = {
@@ -858,6 +862,13 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
         if (this.btnRun) {
             // Escucha el evento "click" en this.btnRun para actualizar el estado y la vista ante la interacción.
             this.btnRun.addEventListener("click", () => this.runCode());
+            this.editor?.addEventListener("keydown", event => {
+                if (event.ctrlKey && event.key === "Enter" && !event.isComposing) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    this.runCode();
+                }
+            });
         }
         // Bifurca la lógica cuando se cumple (this.btnClear).
         if (this.btnClear) {
@@ -885,6 +896,7 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
     static loadPreset(key) {
         // Bifurca la lógica cuando se cumple (this.editor && this.presets[key]).
         if (this.editor && this.presets[key]) {
+            this.disposePlayground();
             this.editor.value = this.presets[key];
             // Bifurca la lógica cuando se cumple (this.presetSelect && this.presets[key] && !k).
             if (this.presetSelect && this.presets[key] && !key.startsWith("preset-ex")) {
@@ -895,6 +907,7 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
 
     // Limpia las líneas impresas en la consola virtual
     static clearConsole() {
+        this.disposePlayground();
         // Bifurca la lógica cuando se cumple (this.consoleContainer).
         if (this.consoleContainer) {
             this.consoleContainer.innerHTML = `
@@ -917,61 +930,64 @@ console.log("¿'empresa' es propia?:", Object.hasOwn(dev, "empresa"));`
         // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
         const line = document.createElement("div");
         line.className = `log-line log-${type}`;
-        line.innerHTML = `<span class="log-time">[${timeStr}]</span> ${message}`; // Actualiza contenido en el DOM
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "log-time";
+        timeSpan.textContent = "[" + timeStr + "]";
+        line.append(timeSpan, document.createTextNode(" " + message)); // Salida literal del ejemplo.
         this.consoleContainer.appendChild(line);
         // Desplaza el scroll automáticamente al final
         this.consoleContainer.scrollTop = this.consoleContainer.scrollHeight;
     }
 
     // Ejecuta el código JavaScript escrito por el usuario de forma segura en un sandbox
+    static disposePlayground() {
+        // Detiene ejecuciones anteriores (incluidos sus temporizadores) al limpiar o volver a ejecutar.
+        if (this.playgroundListener) window.removeEventListener("message", this.playgroundListener);
+        this.playgroundFrame?.remove();
+        this.playgroundListener = null;
+        this.playgroundFrame = null;
+    }
+
     static runCode() {
-        // Corta la ejecución temprana si falta this.editor para evitar referencias nulas.
-        if (!this.editor) return;
-        // Captura el valor actual ingresado en el control para procesarlo en userCode.
-        const userCode = this.editor.value;
-        this.appendLog("--- Ejecutando snippet ---", "info");
+        const textarea = document.getElementById("liveCodeEditor");
+        const logsContainer = document.getElementById("consoleLogsContainer");
+        if (!textarea || !logsContainer) return;
+        this.disposePlayground();
+        logsContainer.replaceChildren();
+        const codeToRun = textarea.value;
 
-        // Almacén de registros capturados
-        const logsCaptured = [];
-
-        try { // Inicia bloque protegido contra errores
-            // Emulador de salida de consola que redirige a la consola visual
-            const customConsole = {
-                log: (...args) => {
-                    // Constante formatted: almacena la función flecha que procesa esta acción en 04. Prototipos.
-                    const formatted = args.map((arg) => {
-                        // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
-                        if (typeof arg === "object" && arg !== null) {
-                            try { // Inicia bloque protegido contra errores
-                                // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
-                                return JSON.stringify(arg, (k, v) => typeof v === "function" ? "[Function]" : v);
-                            } catch (e) {
-                                // Entrega String(arg) al invocador.
-                                return String(arg);
-                            }
-                        }
-                        // Entrega String(arg) al invocador.
-                        return String(arg);
-                    }).join(" ");
-                    logsCaptured.push(formatted);
-                    this.appendLog(formatted, "normal");
-                },
-                error: (...args) => {
-                    // Prepara formatted con el valor derivado de args.join(" ").
-                    const formatted = args.join(" ");
-                    this.appendLog(formatted, "error");
-                }
-            };
-
-            // Ejecutamos en función con alcance aislado pasando nuestro customConsole
-            const runner = new Function("console", userCode);
-            runner(customConsole);
-
-            this.appendLog("✔ Ejecución finalizada sin errores.", "success");
-        } catch (err) {
-            // Captura de errores en tiempo de ejecución (ej. sintaxis o referencias inválidas)
-            this.appendLog(`❌ Error en tiempo de ejecución: ${err.message}`, "error");
-        }
+        // El origen opaco del iframe impide acceder al DOM y localStorage del curso.
+        // La CSP restringe recursos y conexiones del ejemplo; no es un límite de CPU.
+        const frame = document.createElement("iframe");
+        frame.title = "Entorno aislado del playground";
+        frame.hidden = true;
+        frame.setAttribute("sandbox", "allow-scripts");
+        this.playgroundFrame = frame;
+        this.playgroundListener = event => {
+            // Ignora mensajes de otros marcos o de ejecuciones anteriores.
+            if (event.source !== frame.contentWindow || event.data?.channel !== "prototype-playground") return;
+            const { type, text } = event.data;
+            if (typeof text !== "string") return;
+            if (type === "done") {
+                this.appendLog(text === "ok" ? "Ejecución finalizada sin errores." : "Ejecución finalizada con error.", text === "ok" ? "success" : "error");
+                return;
+            }
+            if (!["info", "warn", "error"].includes(type)) return;
+            // La salida es texto, nunca HTML generado por el estudiante.
+            const line = document.createElement("div");
+            line.className = "log-line log-" + (type === "info" ? "normal" : type);
+            const timeSpan = document.createElement("span");
+            timeSpan.className = "log-time";
+            timeSpan.textContent = "[" + new Date().toLocaleTimeString() + "]";
+            line.append(timeSpan, document.createTextNode(" " + text));
+            logsContainer.append(line);
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+        };
+        window.addEventListener("message", this.playgroundListener);
+        // Codifica los caracteres que podrían cerrar la etiqueta script; ejecuta al cargar el marco, sin carrera entre load y message.
+        const encodedCode = JSON.stringify(codeToRun).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+        frame.srcdoc = "<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; form-action 'none'; base-uri 'none'\"><script>\n(function (code) {\n    // El programa se entrega como cadena JSON (no como marcado HTML); la consola del curso queda intacta.\n    const send = (type, text) => parent.postMessage({ channel: \"prototype-playground\", type, text }, \"*\");\n    const format = value => {\n        try { return typeof value === \"object\" && value !== null ? JSON.stringify(value, (key, entry) => typeof entry === \"function\" ? \"[Function]\" : entry, 2) : String(value); }\n        catch { return \"[valor no serializable]\"; }\n    };\n    // Captura las cuatro salidas dentro del marco de origen opaco.\n    for (const [method, type] of [[\"log\",\"info\"],[\"info\",\"info\"],[\"warn\",\"warn\"],[\"error\",\"error\"]]) {\n        console[method] = (...values) => send(type, values.map(format).join(\" \"));\n    }\n    addEventListener(\"error\", event => send(\"error\", event.message));\n    addEventListener(\"unhandledrejection\", event => send(\"error\", format(event.reason)));\n    try {\n        new Function(code)();\n        send(\"done\", \"ok\");\n    } catch (error) {\n        send(\"error\", error.name + \": \" + error.message);\n        send(\"done\", \"error\");\n    }\n})(__PROGRAM__);\n</script>".replace("__PROGRAM__", () => encodedCode);
+        document.body.append(frame);
     }
 }
 
@@ -1021,7 +1037,7 @@ function initSlide10Summary() {
     const cheatSheetMarkdown = `# CHULETA MAESTRA — Prototipos en JavaScript
 
 ## 1. El Concepto Clave
-JavaScript no tiene clases tradicionales: tiene **delegación prototípica**. Cada objeto tiene un enlace oculto [[Prototype]] hacia otro objeto vivo en RAM.
+JavaScript no tiene clases tradicionales: tiene **delegación prototípica**. Cada objeto tiene un enlace oculto [[Prototype]] a otro objeto o null.
 
 ## 2. Métodos Estándar Recomendados
 - **Crear objeto con prototipo:** \`const hijo = Object.create(padre);\`
@@ -1033,7 +1049,7 @@ JavaScript no tiene clases tradicionales: tiene **delegación prototípica**. Ca
 Si busca una propiedad y no existe, devuelve \`undefined\`.
 
 ## 4. Regla de Oro de Memoria
-Define los atributos únicos en el constructor y **todos los métodos en el prototipo** (\`Clase.prototype.metodo = ...\`) para que solo existan una sola vez en la memoria RAM.`;
+Define los atributos únicos en el constructor y **los métodos que deban compartirse en el prototipo** (\`Clase.prototype.metodo = ...\`) para que compartan identidad. Mide antes de afirmar un ahorro en bytes.`;
 
     // Escucha el evento "click" en btnCopyCheat para actualizar el estado y la vista ante la interacción.
     btnCopyCheat.addEventListener("click", () => {

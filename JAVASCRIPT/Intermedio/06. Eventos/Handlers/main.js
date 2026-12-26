@@ -1,7 +1,7 @@
-// Guía Interactiva — Event Handlers Modernos
+/** // Guía Interactiva — Event Handlers Modernos. Usa controles de index.html; no usa red ni modifica progreso. */
 
-const onceOutput = document.getElementById("onceOutput"); // Declara e inicializa variable local
-const btnOnce = document.getElementById("btnOnce"); // Declara e inicializa variable local
+const onceOutput = document.getElementById("onceOutput"); // Estado del listener de un solo uso.
+const btnOnce = document.getElementById("btnOnce"); // Botón nativo de la primera práctica.
 
 btnOnce.addEventListener("click", () => { // Registra escuchador de evento en el DOM
     onceOutput.className = "output ok";
@@ -10,13 +10,13 @@ btnOnce.addEventListener("click", () => { // Registra escuchador de evento en el
 }, { once: true });
 
 // 2. AbortController para remover listeners limpiamente
-const btnTarget = document.getElementById("btnTarget"); // Declara e inicializa variable local
-const abortOutput = document.getElementById("abortOutput"); // Declara e inicializa variable local
-let clickCount = 0; // Declara e inicializa variable local
-let controller = null; // Declara e inicializa variable local
+const btnTarget = document.getElementById("btnTarget"); // Elemento cuya escucha se activa o retira.
+const abortOutput = document.getElementById("abortOutput"); // Estado del grupo de listeners.
+let clickCount = 0; // Solo aumenta mientras el listener siga conectado.
+let controller = null; // No existe grupo hasta activarlo por primera vez.
 
 function activarListener() { // Define función reutilizable
-    if (controller) controller.abort(); // Evalúa condición lógica
+    if (controller) controller.abort(); // Retira el grupo anterior sin duplicar escuchas.
     controller = new AbortController();
     btnTarget.addEventListener("click", () => { // Registra escuchador de evento en el DOM
         clickCount += 1;
@@ -28,7 +28,7 @@ function activarListener() { // Define función reutilizable
 }
 
 document.getElementById("btnAbort").addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    if (controller) controller.abort(); // Evalúa condición lógica
+    if (controller) controller.abort(); // Retira el grupo anterior sin duplicar escuchas.
     abortOutput.className = "output";
     abortOutput.textContent = "Listener desconectado con controller.abort()."; // Actualiza contenido en el DOM
 });
@@ -37,8 +37,8 @@ document.getElementById("btnRebind").addEventListener("click", activarListener);
 activarListener();
 
 // 3. CustomEvent
-const customMsgInput = document.getElementById("customMsgInput"); // Declara e inicializa variable local
-const customOutput = document.getElementById("customOutput"); // Declara e inicializa variable local
+const customMsgInput = document.getElementById("customMsgInput"); // Dato ficticio del evento personalizado.
+const customOutput = document.getElementById("customOutput"); // Salida de detail como texto literal.
 
 document.addEventListener("usuario:notificacion", (e) => { // Registra escuchador de evento en el DOM
     customOutput.className = "output ok";

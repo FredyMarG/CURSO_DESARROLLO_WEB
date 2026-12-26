@@ -433,6 +433,163 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
 
+  // M19–M22: verifica ejecución real, accesibilidad de controles, seguridad y casos de frontera.
+  frame.style.width='1366px';
+  for(const [label,route] of [
+    ['M19','06. Eventos'],['M20','04. Prototipos'],['M21','06. Objeto Date'],['M22','08. Try-Catch']
+  ]){
+    await go('JAVASCRIPT/Intermedio/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides && !!page().querySelector('[data-lab="true"]'));
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    if(label==='M19'){
+      const phase=by('evPhase'),stop=by('evStop'),child=by('evChild'),log=by('evLog');
+      child.focus();child.click();
+      check('JS M19: propagación real, burbujeo y foco',log.textContent==='Hijo → Padre (bubble)' && d.activeElement===child && phase.labels.length===1 && stop.labels.length===1);
+      stop.value='yes';stop.dispatchEvent(new w.Event('change'));child.click();
+      check('JS M19: stop en objetivo no llega al padre en burbujeo',log.textContent==='Hijo (detenido)');
+      phase.value='capture';phase.dispatchEvent(new w.Event('change'));child.click();
+      check('JS M19: captura anterior no se deshace',log.textContent==='Padre (capture) → Hijo (detenido)');
+      stop.value='no';stop.dispatchEvent(new w.Event('change'));child.click();
+      check('JS M19: captura y objetivo en orden',log.textContent==='Padre (capture) → Hijo');
+      phase.value='bubble';phase.dispatchEvent(new w.Event('change'));child.click();
+      check('JS M19: cambiar fases varias veces no duplica listeners',log.textContent==='Hijo → Padre (bubble)');
+    }else if(label==='M20'||label==='M21'){
+      const editor=by('liveCodeEditor'),run=by('btnRunEditorCode'), log=by('consoleLogsContainer'), select=by('codePresetSelect');
+      const waitOutput=async(predicate)=>{
+        for(let i=0;i<100;i++){
+          if(predicate()) return;
+          await fetch(new URL('../../../RESOURCES%20COURSE/assets/icons/js.svg',w.location.href),{cache:'no-store'});
+        }
+        throw new Error(label+' · consola: '+log.textContent.slice(0,250));
+      };
+      select.value=label==='M20'?'preset-4':'preset-date-4';select.dispatchEvent(new w.Event('change'));
+      run.focus();run.click();
+      await waitOutput(()=>log.textContent.includes(label==='M20'?'¿Misma función con prototipo?: true':'08:05:09'));
+      check('JS '+label+': preset ejecutado en marco opaco y salida accesible',!!d.querySelector('iframe[title="Entorno aislado del playground"][sandbox="allow-scripts"]') && log.getAttribute('role')==='log' && editor.hasAttribute('aria-label') && d.activeElement===run);
+      if(label==='M20')check('JS M20: compara identidad real',log.textContent.includes('¿Misma función sin prototipo?: false'));
+      else check('JS M21: comparación reloj de un dígito',log.textContent.includes('8:5:9') && log.textContent.includes('08:05:09'));
+      const previousConsole=w.console.log;
+      editor.value='try{parent.document.body}catch(e){console.log("DOM:"+e.name)};try{localStorage.getItem("js_progress")}catch(e){console.log("PROGRESO:"+e.name)};console.log("<b>literal</b>")';
+      run.click();await waitOutput(()=>log.textContent.includes('<b>literal</b>'));
+      check('JS '+label+': DOM y progreso inaccesibles desde el editor, salida literal',log.textContent.includes('DOM:SecurityError') && log.textContent.includes('PROGRESO:SecurityError') && !log.querySelector('b') && w.console.log===previousConsole);
+      editor.value='throw new Error("prueba controlada")';
+      editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
+      await waitOutput(()=>log.textContent.includes('prueba controlada'));
+      check('JS '+label+': Ctrl+Enter y captura de excepción',log.textContent.includes('Error: prueba controlada'));
+      by('btnClearConsole').click();
+      check('JS '+label+': limpiar retira el marco activo',!d.querySelector('iframe[title="Entorno aislado del playground"]'));
+      if(label==='M20'){
+        w.AcademySlides.goToSlide(5);
+        by('instanceCountSlider').value='100';by('instanceCountSlider').dispatchEvent(new w.Event('input'));
+        check('JS M20: cuenta referencias, no promete bytes',by('badMemText').textContent==='100 funciones distintas' && by('goodMemText').textContent==='1 función compartida');
+        w.AcademySlides.goToSlide(lab+1);
+      }
+    }else{
+      const op=by('tcOp'),stage=by('simStage');
+      for(const [v,expected] of [['ok','Parseado:'],['syntax','SyntaxError'],['throw','TypeError']]){
+        op.value=v;op.dispatchEvent(new w.Event('input'));
+        check('JS M22: flujo real '+v,stage.textContent.includes(expected)&&stage.textContent.includes('finally:')&&op.labels.length===1);
+      }
+      by('jsonInput').value='{"x":"<b>literal</b>"}';by('btnParseJson').click();
+      check('JS M22: JSON real renderizado como texto',by('jsonOutput').textContent.includes('<b>literal</b>')&&!by('jsonOutput').querySelector('b'));
+      by('btnBreakJson').click();check('JS M22: prepara error con foco',d.activeElement===by('jsonInput'));
+      by('btnParseJson').click();check('JS M22: SyntaxError y finally',by('jsonOutput').textContent.includes('SyntaxError')&&by('traceTerminal').textContent.includes('finally:'));
+      for(const [v,expected] of [['','TypeError'],['0','ValidationError'],['17','ValidationError'],['18','Acceso permitido'],['18.5','TypeError']]){
+        by('edadInput').value=v;by('btnValidarEdad').click();
+        check('JS M22: validar edad '+(v||'vacía'),by('errorOutput').textContent.includes(expected)&&by('traceTerminal').textContent.includes('finally:')&&by('edadInput').getAttribute('aria-invalid')===String(v!=='18'));
+      }
+      by('btnErrorCausa').click();check('JS M22: causa de Error',by('errorOutput').textContent.includes('Causa raíz: SyntaxError'));
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';
+      await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Intermedio/06. Eventos/Event Flow/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    w.AcademySlides.goToSlide(11);
+    const child=by('hijo'),log=by('flowLog'),capture=by('chkCapture'),stop=by('chkStop');
+    const order=()=>[...log.children].map(n=>n.textContent.replace(/^• /,'')).join(' | ');
+    child.click();check('JS M19 Event Flow: burbujeo real',order()==='[TARGET] → Hijo (Botón) | [BUBBLING] → Padre (Azul) | [BUBBLING] → Abuelo (Rojo)');
+    capture.checked=true;capture.dispatchEvent(new w.Event('change'));child.click();
+    check('JS M19 Event Flow: captura no se pierde al alcanzar al hijo',order()==='[CAPTURING] → Abuelo (Rojo) | [CAPTURING] → Padre (Azul) | [TARGET] → Hijo (Botón)');
+    stop.checked=true;child.click();
+    check('JS M19 Event Flow: detener en captura impide objetivo',order().includes('[STOP]')&&!order().includes('TARGET'));
+    capture.checked=false;capture.dispatchEvent(new w.Event('change'));child.click();
+    check('JS M19 Event Flow: detener en burbujeo impide abuelo',order().includes('TARGET')&&order().includes('[STOP]')&&!order().includes('Abuelo'));
+  }
+  await go('JAVASCRIPT/Intermedio/06. Eventos/Handlers/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);w.AcademySlides.goToSlide(11);
+    by('btnOnce').click();by('btnOnce').click();
+    check('JS M19 Handlers: once consume el listener',by('onceOutput').textContent.includes('removido automáticamente'));
+    by('btnTarget').click();by('btnAbort').click();by('btnTarget').click();
+    check('JS M19 Handlers: abort desconecta',by('abortOutput').textContent.includes('desconectado'));
+    by('btnRebind').click();by('btnTarget').click();
+    check('JS M19 Handlers: restablece sin duplicar',by('abortOutput').textContent.includes('Clic #2'));
+    by('customMsgInput').value='<b>literal</b>';by('btnDispatchCustom').click();
+    check('JS M19 Handlers: CustomEvent y payload literal',by('customOutput').textContent.includes('<b>literal</b>')&&!by('customOutput').querySelector('b'));
+  }
+  await go('JAVASCRIPT/Intermedio/06. Eventos/Eventos de Teclado/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);w.AcademySlides.goToSlide(11);
+    const input=by('keyInput');input.focus();
+    input.dispatchEvent(new w.KeyboardEvent('keydown',{key:'A',code:'KeyQ',shiftKey:true,repeat:true,bubbles:true}));
+    check('JS M19 Teclado: significado, posición y repetición',by('valKey').textContent==='A'&&by('valCode').textContent==='KeyQ'&&by('valMods').textContent==='Shift'&&by('keyLog').textContent.includes('repeat=true')&&d.activeElement===input&&input.labels.length===1);
+  }
+  await go('JAVASCRIPT/Intermedio/06. Eventos/Eventos de Mouse/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);w.AcademySlides.goToSlide(11);
+    const pad=by('mousePad'),log=by('mouseLog');
+    const r=pad.getBoundingClientRect();
+    pad.dispatchEvent(new w.MouseEvent('mousemove',{clientX:Math.round(r.left)+12,clientY:Math.round(r.top)+8,bubbles:true}));
+    check('JS M19 Mouse: coordenadas relativas',by('coordsText').textContent.includes('X: 12px')&&by('coordsText').textContent.includes('Y: 8px'));
+    for(let i=0;i<30;i++)pad.dispatchEvent(new w.MouseEvent('click',{button:0,bubbles:true}));
+    check('JS M19 Mouse: registro acotado',log.children.length===25);
+  }
+  await go('JAVASCRIPT/Intermedio/06. Eventos/Eventos de Interfaz/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);w.AcademySlides.goToSlide(11);
+    const input=by('selectInput');input.value='Ana Bogotá';input.setSelectionRange(0,3);input.dispatchEvent(new w.Event('select'));
+    check('JS M19 Interfaz: selección y etiqueta',by('selectOutput').textContent.includes('"Ana"')&&input.labels.length===1);
+    by('btnBrokenImg').click();
+    for(let i=0;i<100&&!by('imgStatus').textContent.includes('no se pudo decodificar');i++)await fetch(new URL('../../../../RESOURCES%20COURSE/assets/icons/js.svg',w.location.href),{cache:'no-store'});
+    check('JS M19 Interfaz: error de decodificación real, no 404 inferido',by('imgStatus').textContent.includes('no se pudo decodificar')&&by('imgStatus').getAttribute('role')==='status');
+  }
+  await go('JAVASCRIPT/Ejercicios/Intermedio/11 Herencia por Prototipos/index.html');
+  {
+    const d=page(),by=id=>d.getElementById(id);
+    for(const [key,expected] of [['marca','Object.hasOwn = true | en cadena (in) = true'],['describir','Object.hasOwn = false | en cadena (in) = true'],['toString','Heredada de Object.prototype'],['inexistente','Object.hasOwn = false | en cadena (in) = false']]){
+      by('ex22a-prop').value=key;by('ex22a-run').click();
+      check('JS M20 Herencia: '+key,by('ex22a-out').textContent.includes(expected));
+    }
+  }
+  await go('JAVASCRIPT/Ejercicios/Intermedio/09 Delegacion de Eventos y Closest/index.html');
+  {
+    const d=page(),by=id=>d.getElementById(id),board=by('taskBoard'),input=by('newTaskInput');
+    input.value='Tarea X';by('btnAddTask').click();
+    const row=board.lastElementChild,del=row.querySelector('[data-action="delete"]'),next=row.previousElementSibling.querySelector('[data-action="delete"]');
+    del.focus();del.click();
+    check('JS M19 Delegación: elimina fila, identifica tarea y recupera foco',!row.isConnected&&d.activeElement===next&&next.getAttribute('aria-label').includes('Probar elementos dinámicos'));
+  }
+  await go('JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),dialog=d.querySelector('dialog'),input=by('nota');
+    by('aceptar').click();check('JS M22 Promedio: formulario revelado con foco',d.activeElement===input);
+    input.value='';d.querySelector('form.nota-form').requestSubmit();
+    check('JS M22 Promedio: submit vacío muestra error accesible',dialog.open&&d.querySelector('.resultado').textContent==='Error'&&input.getAttribute('aria-invalid')==='true');
+    dialog.close();await waitFor('M22 foco tras cierre',()=>d.activeElement===input);
+    input.value='0';by('guardar').click();
+    check('JS M22 Promedio: cero válido y modal correcto',dialog.open&&d.querySelector('.tercera').textContent==='Nota 3: 0'&&input.getAttribute('aria-invalid')==='false');
+    dialog.close();
+  }
+  frame.style.width='1366px';
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

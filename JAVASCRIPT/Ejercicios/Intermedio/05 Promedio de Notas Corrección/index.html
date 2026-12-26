@@ -56,7 +56,7 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Valida que las tres notas ingresadas estén entre 0 y 10.</li><li>Calcula el promedio exacto y determina si aprueba (>= 7).</li><li>Muestra un mensaje distinto según aprobación, reprobación o dato inválido.</li></ul>
+            <ul><li>Valida que las dos notas previas simuladas y la tercera ingresada estén entre 0 y 10.</li><li>Calcula el promedio exacto y determina si aprueba (>= 7).</li><li>Muestra un mensaje distinto según aprobación, reprobación o dato inválido.</li></ul>
             <p><strong>Resultado esperado:</strong> calcula el promedio de 3 calificaciones y muestra el veredicto en un modal accesible.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -74,11 +74,11 @@
     </div>
 
     <div id="solucion" class="solucion" hidden> <!-- Sección del formulario -->
-        <form class="nota-form">
+        <form class="nota-form" novalidate>
             <h2>Introduce la nota del alumno</h2>
             <label for="nota">Nota del último examen (0–10)</label>
-            <input type="number" id="nota" aria-label="Nota del alumno" step="any" placeholder="Nota del alumno" min="0" max="10" required />
-            <button type="button" id="guardar" class="guardar">Guardar nota</button>
+            <input type="number" id="nota" step="any" placeholder="Nota del alumno" min="0" max="10" required />
+            <button type="submit" id="guardar" class="guardar">Guardar nota</button>
         </form>
     </div>
 
@@ -110,7 +110,7 @@
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Combina bloques <code>try / catch</code>, lanzamiento de errores con <code>throw new Error(...)</code>, validación <code>Number.isNaN()</code>, la fórmula <code>(nota1 + nota2 + nota3) / 3</code> y <code>Math.round()</code> para el mensaje cualitativo.</p>
+            <p>Combina bloques <code>try / catch</code>, lanzamiento de errores con <code>throw new Error(...)</code>, validación <code>Number.isFinite()</code>, la fórmula <code>(nota1 + nota2 + nota3) / 3</code> y <code>Math.round()</code> para el mensaje cualitativo.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
@@ -152,55 +152,37 @@ const nota2 = Math.floor(Math.random() * 10) + 1;
  */
 btnAceptar.addEventListener("click", () =&gt; {
     solucionSection.hidden = false;
+    document.getElementById("nota").focus(); // Hace accesible el formulario que acaba de revelarse.
 });
 
 /**
- * Evento principal de ejecución.
- * Se dispara al intentar guardar la tercera nota. 
- * Implementa un bloque try-catch para gestionar errores de validación.
+ * El dato recibido se valida antes del cálculo. La función pura admite 0 y decimales.
+ * Las primeras dos notas son datos simulados; no se envían a un servidor.
  */
-const notaForm = document.querySelector(".nota-form");
-// Bifurca la lógica cuando se cumple (notaForm).
-if (notaForm) {
-    // Escucha el evento "submit" en notaForm para actualizar el estado y la vista ante la interacción.
-    notaForm.addEventListener("submit", (e) =&gt; {
-        e.preventDefault();
-        sendButton.click();
-    });
+function calcularPromedio(n1, n2, raw) {
+    if (typeof raw !== "string" || raw.trim() === "") throw new RangeError("La nota debe ser un número entre 0 y 10");
+    const tercera = Number(raw);
+    if (![n1, n2, tercera].every(n =&gt; Number.isFinite(n) &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 10)) {
+        throw new RangeError("La nota debe ser un número entre 0 y 10");
+    }
+    return { tercera, promedio: (n1 + n2 + tercera) / 3 };
 }
 
-// Escucha el evento "click" en sendButton para actualizar el estado y la vista ante la interacción.
-sendButton.addEventListener("click", () =&gt; {
-    let resultado, mensaje;
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 5 Promedio de Notas Corrección.
+const notaForm = document.querySelector(".nota-form");
+const notaInput = document.getElementById("nota");
+notaForm.addEventListener("submit", evento =&gt; {
+    // Un mismo camino para el botón y Enter; novalidate permite mostrar nuestros diagnósticos.
+    evento.preventDefault();
+    let datos;
     try {
-        // 1. Sanitización: Convertimos la entrada a número decimal válido
-        const raw = document.getElementById("nota").value.trim();
-        // Prepara prevRes con el valor derivado de Number(raw).
-        const prevRes = Number(raw);
-        
-        // 2. Validación de datos: Comprobamos que sea número en el rango [0, 10]
-        if (raw === "" || Number.isNaN(prevRes) || prevRes &lt; 0 || prevRes &gt; 10) {
-            // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
-            throw new Error("La nota debe ser un número entre 0 y 10");
-        }
-
-        // 3. Procesamiento: Cálculo del promedio aritmético simple
-        const promedio = (nota1 + nota2 + prevRes) / 3;
-        
-        // 4. Lógica de Negocio: Obtenemos el mensaje cualitativo y el estado de aprobación
-        mensaje = definirMensaje(promedio);
-        resultado = verificarNota(nota1, nota2, prevRes);
-        
-        // 5. Interfaz: Actualizamos y mostramos el modal con los resultados
-        abrirModal(resultado, mensaje, prevRes, promedio);
-
+        datos = calcularPromedio(nota1, nota2, notaInput.value);
     } catch (error) {
-        // Manejo de excepciones: Captura errores de validación y los muestra al usuario
-        resultado = "Error";
-        mensaje = error.message;
-        abrirModal(resultado, mensaje, null, null);
+        if (!(error instanceof RangeError)) throw error; // Conserva fallos inesperados para depuración.
+        abrirModal("Error", error.message, null, null);
+        return;
     }
+    // La interfaz se actualiza después de una validación correcta, no dentro del catch de entrada.
+    abrirModal(verificarNota(nota1, nota2, datos.tercera), definirMensaje(datos.promedio), datos.tercera, datos.promedio);
 });
 
 /**
@@ -322,6 +304,11 @@ modal.addEventListener("click", (e) =&gt; {
     if (e.target === modal || e.target.classList.contains("modal__close-button")) {
         modal.close();
     }
+});
+// Al cerrar una entrada inválida vuelvo al campo; en una válida, al botón de envío.
+modal.addEventListener("close", () =&gt; {
+    if (notaInput.getAttribute("aria-invalid") === "true") notaInput.focus();
+    else sendButton.focus();
 });</code></pre>
         </details>
     </section>

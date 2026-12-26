@@ -1,4 +1,4 @@
-// Guía Interactiva — Eventos de Teclado
+/** Inspector de key, code, modificadores y repetición en un campo local. No observa otros campos ni transmite datos. */
 
 // Referencia el nodo "keyInput" en keyInput para leer entradas o reflejar cambios en pantalla.
 const keyInput = document.getElementById("keyInput");
@@ -14,7 +14,7 @@ const keyLog = document.getElementById("keyLog");
 // Escucha el evento "keydown" en keyInput para actualizar el estado y la vista ante la interacción.
 keyInput.addEventListener("keydown", (e) => {
     valKey.textContent = e.key === " " ? "Space" : e.key; // Actualiza contenido en el DOM
-    valCode.textContent = e.code; // Actualiza contenido en el DOM
+    valCode.textContent = e.code; // Posición física, no necesariamente carácter.
 
     // Constante mods: inicializa el arreglo de elementos ([]).
     const mods = [];
@@ -30,7 +30,7 @@ keyInput.addEventListener("keydown", (e) => {
 
     // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
     const line = document.createElement("div");
-    line.textContent = `keydown → key="${e.key}" | code="${e.code}"${mods.length ? ` | [${mods.join("+")}]` : ""}`; // Actualiza contenido en el DOM
+    line.textContent = `keydown → key="${e.key}" | code="${e.code}" | repeat=${e.repeat} | composing=${e.isComposing}${mods.length ? ` | [${mods.join("+")}]` : ""}`; // Actualiza contenido en el DOM
     keyLog.prepend(line);
-    if (keyLog.children.length > 25) keyLog.lastElementChild.remove();
+    if (keyLog.children.length > 25) keyLog.lastElementChild.remove(); // Evita acumular registros sin límite.
 });

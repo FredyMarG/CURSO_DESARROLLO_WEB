@@ -6,7 +6,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">try / catch</span><span class="badge badge-purple">finally</span><span class="badge badge-emerald">throw new Error</span></div>
                 <h1 class="hero-title">Intermedio · 22<br /><span class="gradient-text">Manejo de Errores (Try-Catch)</span></h1>
-                <p class="hero-subtitle">Captura errores en tiempo de ejecución para evitar que tu aplicación se rompa y muestra mensajes útiles al usuario.</p>
+                <p class="hero-subtitle">Maneja excepciones de ejecución que ocurren dentro del bloque o llamadas síncronas que este realiza. No captura automáticamente callbacks posteriores ni errores de sintaxis que impiden analizar el propio script.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Concepto y Analogía</h3><p>Entiende el propósito real en aplicaciones web.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">💻</div><h3>2. Sintaxis y Ejemplos</h3><p>Código listo para copiar y probar.</p></div>
@@ -16,8 +16,8 @@
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Manejo de Errores (Try-Catch)">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Manejo de Errores (Try-Catch)?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Captura errores en tiempo de ejecución para evitar que tu aplicación se rompa y muestra mensajes útiles al usuario.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>try</code> es la red de seguridad de un trapecista: si algo falla adentro, <code>catch</code> lo atrapa sin caer al vacío.</div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p><strong>Prerrequisitos:</strong> M06 condicionales y M12 funciones. <strong>Objetivos:</strong> distinguir excepción, valor inválido y recuperación; leer name/message, relanzar errores inesperados y usar finally para limpiar.</p><p>Maneja excepciones de ejecución que ocurren dentro del bloque o llamadas síncronas que este realiza. No captura automáticamente callbacks posteriores ni errores de sintaxis que impiden analizar el propio script.</p></div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>try</code> es la red de seguridad de un trapecista: si se lanza una excepción durante esa ejecución, <code>catch</code> decide si recuperarla o propagarla.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Bloque try / catch / finally">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Bloque try / catch / finally</h2></div>
@@ -190,17 +190,37 @@ catch(error){
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · MANEJO DE ERRORES</span><h2 class="slide-title">🎛️ Simulador de <code>try / catch / finally</code></h2><p class="slide-lead">Selecciona una operación válida o con error para inspeccionar el flujo y las propiedades del objeto <code>Error</code>.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Operación a evaluar</label><select id="tcOp"><option value="ok">JSON.parse('{"ok":true}')</option><option value="syntax">JSON.parse('{mal json}')</option><option value="throw">throw new TypeError("Dato inválido")</option></select></div>
+      <div class="sim-control"><label for="tcOp">Operación a evaluar</label><select id="tcOp"><option value="ok">JSON.parse('{"ok":true}')</option><option value="syntax">JSON.parse('{mal json}')</option><option value="throw">throw new TypeError("Dato inválido")</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8" id="simStage" role="log" aria-live="polite"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
+            <div class="academy-horizontal-grid">
+                <article class="glass-card">
+                    <h3>Práctica real: analizar texto</h3>
+                    <label for="jsonInput">JSON de prueba</label>
+                    <textarea id="jsonInput" rows="3">{"curso":"JS","activo":true}</textarea>
+                    <button id="btnParseJson" type="button" class="lab-run-btn">Analizar</button>
+                    <button id="btnBreakJson" type="button" class="lab-run-btn">Preparar JSON inválido</button>
+                    <div id="jsonOutput" class="output" role="status" aria-live="polite">Esperando prueba.</div>
+                </article>
+                <article class="glass-card">
+                    <h3>Práctica real: excepción de validación</h3>
+                    <p>Regla ficticia del ejemplo: edad entera no negativa; acceso a partir de 18.</p>
+                    <label for="edadInput">Edad de prueba</label>
+                    <input id="edadInput" type="number" min="0" step="1" value="18">
+                    <button id="btnValidarEdad" type="button" class="lab-run-btn">Validar</button>
+                    <button id="btnErrorCausa" type="button" class="lab-run-btn">Ver causa encadenada</button>
+                    <div id="errorOutput" class="output" role="status" aria-live="polite">Esperando prueba.</div>
+                </article>
+            </div>
+            <div id="traceTerminal" class="terminal" role="log" aria-live="polite" aria-label="Traza de ejecución">Esperando ejecución.</div>
         </section>
         <section class="slide" data-slide="10" data-title="Quiz: Manejo de Errores (Try-Catch)">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 10 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
-            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="finally se ejecuta siempre tras try/catch." data-err="catch solo corre si hay error; finally corre siempre."><div class="quiz-q-title">1. ¿Qué bloque se ejecuta SIEMPRE al final, haya habido error o no?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">finally</button><button class="quiz-option" data-opt="b">catch</button><button class="quiz-option" data-opt="c">throw</button></div><div class="quiz-feedback"></div></div></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="finally se ejecuta al salir del bloque try/catch en el flujo normal de JavaScript, incluso si hay return o throw." data-err="catch solo corre si hay error; finally corre siempre."><div class="quiz-q-title">1. ¿Qué bloque se ejecuta al salir de try/catch, tanto al completar como al propagar una excepción?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">finally</button><button class="quiz-option" data-opt="b">catch</button><button class="quiz-option" data-opt="c">throw</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="11" data-lab="true" data-title="Laboratorio: Manejo de Errores (Try-Catch)">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
@@ -224,31 +244,36 @@ catch(error){
                 <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JavaScript</span><span class="file-path">DOCUMENTACION/index.html</span></a>
                 <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
-        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Avanzado/06.%20Objeto%20Date/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=TRY-CATCH.md">Apuntes</a> <a class="nav-btn" href="../14.%20Expresiones%20Regulares/index.html">Siguiente módulo</a></div></section>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../06.%20Objeto%20Date/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=TRY-CATCH.md">Apuntes</a> <a class="nav-btn" href="../14.%20Expresiones%20Regulares/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
-        (function () {
-      const op = document.getElementById('tcOp'), st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function upd() {
-        const v = op.value, lines = [];
+    // Demostración inicial: ejecuta operaciones reales y muestra cada resultado como texto.
+    (() => {
+      const op = document.getElementById('tcOp');
+      const stage = document.getElementById('simStage');
+      const code = document.getElementById('simCode');
+      function update() {
+        const v = op.value;
+        stage.replaceChildren(); // Restablece solo el registro de esta demostración.
+        const add = text => {
+          const line = document.createElement('div');
+          line.textContent = text;
+          stage.append(line);
+        };
         try {
-          lines.push('<span style="color:#38bdf8;">▶ Ejecutando bloque try...</span>');
-          if (v === 'ok') { const d = JSON.parse('{"ok":true}'); lines.push('<span style="color:#00ff88;">✅ Parseado: ' + JSON.stringify(d) + '</span>'); }
-          else if (v === 'syntax') { JSON.parse('{mal json}'); }
-          else { throw new TypeError('Dato inválido'); }
-        } catch (e) {
-          lines.push('<span style="color:#ff3358;">❌ catch(e): ' + e.name + ' → ' + e.message + '</span>');
+          add('try: ejecutando operación');
+          if (v === 'ok') add('Parseado: ' + JSON.stringify(JSON.parse('{"ok":true}')));
+          else if (v === 'syntax') JSON.parse('{mal json}');
+          else throw new TypeError('Dato inválido');
+        } catch (error) {
+          add('catch: ' + error.name + ' → ' + error.message);
         } finally {
-          lines.push('<span style="color:#fbbf24;">🏁 finally: limpieza ejecutada siempre.</span>');
+          add('finally: salida del bloque (haya error o no)');
         }
-        st.innerHTML = lines.join('');
-        cd.textContent = `try {
-  ${v === 'ok' ? 'JSON.parse(\'{"ok":true}\');' : v === 'syntax' ? 'JSON.parse(\'{mal json}\');' : 'throw new TypeError("Dato inválido");'}
-} catch (err) {
-  console.error(err.name, err.message);
-} finally {
-  // Siempre se ejecuta
-}`;
+        const operation = v === 'ok' ? 'JSON.parse(\'{"ok":true}\');' :
+          v === 'syntax' ? "JSON.parse('{mal json}');" : 'throw new TypeError("Dato inválido");';
+        code.textContent = 'try {\n  ' + operation + '\n} catch (err) {\n  console.error(err.name, err.message);\n} finally {\n  // limpieza\n}';
       }
-      op.addEventListener('input', upd); upd();
-        })();
-    </script></body></html>
+      op.addEventListener('input', update);
+      update();
+    })();
+    </script><script src="main.js" defer></script></body></html>
