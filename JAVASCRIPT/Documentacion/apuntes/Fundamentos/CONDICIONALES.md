@@ -1,5 +1,9 @@
 # 🚦 Guía Completa de Estructuras Condicionales
 
+**Nivel:** Fundamentos · 06. **Objetivos:** elegir una rama, expresar un límite inclusivo, distinguir ausencia y falsedad y verificar entradas antes de comparar.
+
+**Prerrequisitos:** variables, operadores y consola. Los ejemplos con funciones, objetos, arrays, switch y ternario anticipan contenidos posteriores; la primera práctica usa comparaciones y bloques.
+
 Las estructuras condicionales controlan el flujo de ejecución de un programa permitiendo tomar decisiones según si una expresión es verdadera (*truthy*) o falsa (*falsy*).
 
 ---
@@ -26,7 +30,7 @@ if (nota >= 90) {
 
 En JavaScript, cualquier valor puede evaluarse dentro de un `if` como booleano mediante coerción implícita.
 
-### Los únicos valores *Falsy* en JavaScript:
+### Valores *falsy* del lenguaje:
 1. `false`
 2. `0`, `-0` y `0n` (`BigInt` cero)
 3. `""`, `''`, `` `` `` (string vacío)
@@ -34,7 +38,9 @@ En JavaScript, cualquier valor puede evaluarse dentro de un `if` como booleano m
 5. `undefined`
 6. `NaN`
 
-### Valores *Truthy* (todo lo demás):
+En el navegador existe además la excepción histórica `document.all` (no imitarla en código nuevo).
+
+### Valores *Truthy* (los demás valores):
 `"0"`, `"false"`, `" "`, `[]` (array vacío), `{}` (objeto vacío), `function() {}`, cualquier número distinto de `0` o `NaN`.
 
 ```javascript
@@ -58,7 +64,7 @@ En lugar de anidar múltiples `if` uno dentro de otro (el antipatrón "pirámide
 function procesarPago(usuario, monto) {
     if (usuario) {
         if (usuario.activo) {
-            if (monto > 0) {
+            if (typeof monto === "number" && Number.isFinite(monto) && monto > 0) {
                 return `Pago de $${monto} procesado.`;
             }
         }
@@ -70,7 +76,7 @@ function procesarPago(usuario, monto) {
 function procesarPagoLimpio(usuario, monto) {
     if (!usuario) return "Usuario requerido.";
     if (!usuario.activo) return "Usuario inactivo.";
-    if (monto <= 0) return "El monto debe ser mayor a 0.";
+    if (typeof monto !== "number" || !Number.isFinite(monto) || monto <= 0) return "El monto debe ser un número finito mayor a 0.";
 
     return `Pago de $${monto} procesado.`;
 }
@@ -110,7 +116,8 @@ const permisosPorRol = {
     invitado: "Solo lectura",
 };
 
-const mensaje = permisosPorRol[rol] ?? "Rol desconocido";
+// Solo se aceptan claves propias: "constructor" no es un rol.
+const mensaje = Object.hasOwn(permisosPorRol, rol) ? permisosPorRol[rol] : "Rol desconocido";
 ```
 
 ---
@@ -149,9 +156,11 @@ const tarifa = edad >= 18 ? 15 : 8;
 | **Cláusula de guarda** | Validar precondiciones al inicio de funciones | `if (!user) return;` |
 | **Ternario `? :`** | Asignar uno de dos valores en línea | `const estado = ok ? "ON" : "OFF";` |
 | **`switch`** | Múltiples valores exactos con lógica distinta | `switch (codigo) { case 200: ... break; }` |
-| **Objeto / `Map`** | Mapeo directo clave → valor sin lógica extra | `const label = mapa[estado] ?? "Otro";` |
+| **Objeto / `Map`** | Mapeo directo clave → valor sin lógica extra | `const label = Object.hasOwn(mapa, estado) ? mapa[estado] : "Otro";` |
 
 ## Referencias oficiales
+
+- [MDN: valores truthy/falsy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) y [Object.hasOwn](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn).
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🚦 Guía Completa de Estructuras Condicionales (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
@@ -165,3 +174,53 @@ Prueba edad > 18 para un ingreso permitido desde los 18.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** El límite queda fuera. Usa >= y comprueba 17, 18 y 19.
+
+## Laboratorio · valida antes de comparar
+
+Una puerta comprueba primero que exista un documento y luego la edad. No confunde ausencia con cero.
+
+```text
+[Leer texto] -> ¿Ausente? -> Sí: inválido
+                    No -> ¿Entero válido? -> No: inválido
+                                    Sí -> ¿18 o más? -> acceso / rechazo
+```
+
+1. Ejecuta este bloque en una consola nueva para cada entrada: `"17"`, `"18"`, `"19"`, `""`, `" "`, `"18x"`, `"18.5"`, `"Infinity"`. Cambia solo la constante inicial.
+2. Anota antes de cada ejecución qué rama se tomará. Compara con `Number("")` y explica por qué no basta comprobar el número tras convertir.
+
+```javascript
+const textoEdad = "18"; // Texto de ejemplo recibido de un formulario.
+const edad = Number(textoEdad); // Convierte el texto completo, no un prefijo numérico.
+if (textoEdad.trim() === "" || !Number.isInteger(edad) || edad < 0 || edad > 120) {
+    console.log("Edad inválida"); // La ausencia y edades fuera del dominio no son menores válidos.
+} else if (edad >= 18) {
+    console.log("Acceso permitido"); // Incluye exactamente 18.
+} else {
+    console.log("Acceso denegado"); // Solo llegan edades válidas inferiores a 18.
+}
+```
+
+### Ejercicios y evaluación
+
+- Guiado: cambia el dato por 17, 18 y 19; explica qué operadores importan.
+- Semiguiado: incorpora la condición de una entrada válida (booleano) sin permitir menores.
+- Autónomo: después de Funciones, refactoriza en guardas y comprueba que las salidas coinciden.
+
+Pista conceptual: la edad inválida no es una edad válida menor. Pista de herramienta: `Number.isInteger` y `trim()`. Pista de procedimiento: valida primero, evalúa el umbral después y finalmente la entrada.
+
+### Solución razonada (consulta después del intento)
+
+```javascript
+const texto = "18"; // Sustituye en cada intento.
+const tieneEntrada = true; // Usa false para probar rechazo aunque tenga 18 años.
+const edad = Number(texto); // Conserva el texto para comprobar la ausencia.
+if (texto.trim() === "" || !Number.isInteger(edad) || edad < 0 || edad > 120) {
+    console.log("Edad inválida");
+} else if (edad >= 18 && tieneEntrada) {
+    console.log("Acceso permitido");
+} else {
+    console.log("Acceso denegado");
+}
+```
+
+La solución permite 18 con entrada y rechaza 17 aunque tenga entrada, 19 sin entrada e inválidos. Contrasta las salidas y justifica el orden. Alternativa válida: dos `if` anidados después de validar.

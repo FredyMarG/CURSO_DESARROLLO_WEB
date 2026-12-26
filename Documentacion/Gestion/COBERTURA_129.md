@@ -2,6 +2,8 @@
 
 Inventario para la revisión V1.0. Cada título enlaza a la presentación y cada guía a su fuente. Las columnas localizan evidencia para la revisión humana. Una coincidencia no certifica el dominio y una ausencia requiere inspección antes de abrir un hallazgo. Se preservan los cierres anteriores.
 
+Actualización 26 de diciembre: JS M06–M08 incorporan prerrequisitos explícitos y ejercicios/soluciones contrastados; los resultados individuales están en [MATRIZ_PEDAGOGICA_JS.md](MATRIZ_PEDAGOGICA_JS.md), JS-FUNDAMENTOS-CONTENIDO-02. No es cierre por inventario.
+
 Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tres acentos graves, diagnóstico de errores, una actividad y una referencia externa en cada guía. La práctica puede estar en otra página. Los nombres de los apartados varían entre cursos.
 
 ## GIT y GITHUB
@@ -80,9 +82,9 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [03. Concatenación](../../JAVASCRIPT/Fundamentos/03.%20Concatenacion/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONCATENACION.md) | Revisar | Sí | Sí | Sí | Sí |
 | [04. Consola y depuración](../../JAVASCRIPT/Fundamentos/12.%20Console.log/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONSOLE.LOG.md) | Revisar | Sí | Sí | Sí | Sí |
 | [05. Modo estricto](../../JAVASCRIPT/Fundamentos/01.%20Modo%20Estricto/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/MODO%20ESTRICTO.md) | Sí | Sí | Sí | Sí | Sí |
-| [06. Condicionales](../../JAVASCRIPT/Fundamentos/04.%20Condicionales/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONDICIONALES.md) | Revisar | Sí | Sí | Sí | Sí |
-| [07. Switch](../../JAVASCRIPT/Fundamentos/07.%20Switch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md) | Revisar | Sí | Sí | Sí | Sí |
-| [08. Operador ternario](../../JAVASCRIPT/Fundamentos/02.%20Operador%20Ternario/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADOR%20TERNARIO.md) | Revisar | Sí | Sí | Sí | Sí |
+| [06. Condicionales](../../JAVASCRIPT/Fundamentos/04.%20Condicionales/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONDICIONALES.md) | Sí | Sí | Sí | Sí | Sí |
+| [07. Switch](../../JAVASCRIPT/Fundamentos/07.%20Switch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md) | Sí | Sí | Sí | Sí | Sí |
+| [08. Operador ternario](../../JAVASCRIPT/Fundamentos/02.%20Operador%20Ternario/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADOR%20TERNARIO.md) | Sí | Sí | Sí | Sí | Sí |
 | [09. Arrays](../../JAVASCRIPT/Fundamentos/05.%20Arrays/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/ARRAYS.md) | Revisar | Sí | Sí | Sí | Revisar |
 | [10. Bucles](../../JAVASCRIPT/Fundamentos/06.%20Bucles/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/BUCLES.md) | Revisar | Sí | Sí | Sí | Sí |
 | [11. For](../../JAVASCRIPT/Fundamentos/07.%20For/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/FOR.md) | Sí | Sí | Sí | Sí | Revisar |

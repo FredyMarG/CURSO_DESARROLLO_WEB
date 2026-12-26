@@ -11,7 +11,7 @@
                 <div class="hero-badges">
                     <span class="badge badge-purple">Seguridad & Calidad de Código</span>
                     <span class="badge badge-cyan">Junior → Semi Senior</span>
-                    <span class="badge badge-emerald">Optimización V8</span>
+                    <span class="badge badge-emerald">Semántica y motor</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -37,8 +37,8 @@
                     </div>
                     <div class="hero-mini-card hero-card" data-jump="5">
                         <div class="mini-card-icon">🚀</div>
-                        <h3>Mayor Rendimiento</h3>
-                        <p>Optimización del compilador y ahorro de recursos en RAM.</p>
+                        <h3>Comportamiento predecible</h3>
+                        <p>Cambios del lenguaje que pueden facilitar optimizaciones, sin prometer velocidad ni memoria.</p>
                     </div>
                     <div class="hero-mini-card hero-card" data-jump="8">
                         <div class="mini-card-icon">📝</div>
@@ -105,7 +105,7 @@
                                 <ul>
                                     <li>Lanza excepciones inmediatas y descriptivas.</li>
                                     <li>Prohíbe ensuciar el objeto global <code>window</code>.</li>
-                                    <li>Permite al compilador optimizar el código al máximo.</li>
+                                    <li>Puede facilitar optimizaciones, que dependen del motor y del programa.</li>
                                 </ul>
                             </div>
                         </div>
@@ -173,14 +173,13 @@
                         </div>
                         <div class="comp-body">
                             <p>
-                                Debe ser <strong>la primera instrucción ejecutable</strong> del archivo. Si colocas una sola sentencia antes, 
-                                la directiva será ignorada como un string ordinario.
+                                Debe estar en el <strong>prólogo de directivas</strong>, antes de declaraciones u otras sentencias. Otro literal de cadena inicial puede precederla.
                             </p>
                             <div class="visual-box">
                                 <span class="vis-icon">📄</span>
                                 <div class="vis-text">
                                     <strong>"use strict"; al inicio</strong>
-                                    <small>Protege el 100% de las funciones y variables del archivo.</small>
+                                    <small>Aplica la semántica estricta al script y a sus funciones, no es una barrera de seguridad.</small>
                                 </div>
                             </div>
                         </div>
@@ -283,7 +282,7 @@
                     <h2>Convierte Errores Silenciosos en Excepciones Explícitas</h2>
                     <p class="section-desc academy-card-description">
                         En modo descuidado, JavaScript ignora fallos graves y sigue corriendo. 
-                        En modo estricto, detiene la ejecución inmediatamente y arroja un <code>TypeError</code> claro.
+                        En modo estricto, ciertas operaciones que fallaban en silencio lanzan una excepción (por ejemplo TypeError); una variable inexistente también puede producir ReferenceError.
                     </p>
                 </div>
 
@@ -352,8 +351,7 @@
                     <span class="section-tag slide-kicker">Rendimiento Interno V8</span>
                     <h2>Optimización del Motor y Tiempos de Ejecución</h2>
                     <p class="section-desc academy-card-description">
-                        El código ambiguo fuerza al compilador a realizar comprobaciones costosas. 
-                        El Modo Estricto elimina 3 cuellos de botella críticos en la memoria RAM:
+                        El modo estricto cambia tres comportamientos del lenguaje que pueden facilitar optimizaciones. No garantiza un ahorro de memoria ni mejor rendimiento:
                     </p>
                 </div>
 
@@ -385,15 +383,14 @@
                             </div>
                             <p class="char-text">
                                 En modo normal, <code>eval("var secreta = 42;")</code> inyecta la variable en tu función actual. 
-                                En modo estricto, <code>eval()</code> crea un entorno de ámbito aislado, permitiendo al compilador 
-                                optimizar las variables locales sin temor a modificaciones invisibles.
+                                En modo estricto, <code>eval()</code> directo y estricto mantiene sus declaraciones dentro de la evaluación. No impide leer o modificar variables externas; no es un sandbox.
                             </p>
                             <div class="char-interactive-card">
                                 <button class="btn-run-action" id="btnTestEvalIsolation">
                                     ▶ Probar Aislamiento de eval()
                                 </button>
                                 <div class="mutation-result-box" id="evalIsolationResult">
-                                    Haz clic para comprobar cómo eval() no escapa de su celda en Modo Estricto...
+                                    Comprueba que la declaración var del eval directo estricto no aparece fuera de él.
                                 </div>
                             </div>
                         </div>
@@ -428,7 +425,7 @@
                             <p class="char-text">
                                 La sentencia <code>with (objeto) { ... }</code> hacía imposible saber en tiempo de compilación 
                                 si una variable pertenecía al objeto o al ámbito local. El Modo Estricto <strong>prohíbe 'with'</strong>, 
-                                arrojando un <code>SyntaxError</code> y permitiendo que V8 ejecute optimizaciones inline rápidas.
+                                arrojando un <code>SyntaxError</code>; el efecto sobre el rendimiento depende del programa y del motor.
                             </p>
                             <div class="char-interactive-card">
                                 <button class="btn-run-action" id="btnTestWithBlock">
@@ -552,7 +549,7 @@
                         </div>
                         <p>Llamar una función simple sin objeto contexto en modo normal asignaba <code>this = window</code>. En Strict Mode, <code>this</code> es limpiamente <code>undefined</code>.</p>
                         <div class="code-snippet-tiny">
-                            <code>function f() { console.log(this); } // undefined</code>
+                            <code>function f() { "use strict"; console.log(this); } f(); // undefined</code>
                         </div>
                     </div>
                 </div>
@@ -799,7 +796,7 @@ console.log("Total:", procesarPedido(1, 100, 2));</code></pre>
                     <div class="summary-card">
                         <div class="sum-icon">1️⃣</div>
                         <h4>Siempre en Línea 1</h4>
-                        <p>Debe ser la primera instrucción ejecutable del archivo o función.</p>
+                        <p>Debe estar en el prólogo de directivas del script o función con parámetros simples.</p>
                     </div>
 
                     <div class="summary-card">
@@ -810,8 +807,8 @@ console.log("Total:", procesarPedido(1, 100, 2));</code></pre>
 
                     <div class="summary-card">
                         <div class="sum-icon">3️⃣</div>
-                        <h4>Motor Más Rápido</h4>
-                        <p>Aísla <code>eval()</code> y desvincula <code>arguments</code> para optimizar la compilación V8.</p>
+                        <h4>Semántica más explícita</h4>
+                        <p>El eval directo estricto no exporta declaraciones, pero no es un sandbox; arguments no está ligado al parámetro y sigue siendo mutable.</p>
                     </div>
 
                     <div class="summary-card">

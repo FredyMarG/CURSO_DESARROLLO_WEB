@@ -1,9 +1,9 @@
 # 🛡️ GUÍA MAESTRA DINÁMICA: El Modo Estricto (`"use strict"`) en JavaScript
 
-> **Nivel:** Desde Principiante hasta Semi-Senior / Senior  
-> **Prerrequisitos:** Fundamentos de JavaScript (Variables, Funciones, Objetos y Ámbitos)  
+> **Nivel:** Fundamentos · 05; las secciones sobre funciones, objetos y módulos son ampliaciones para después de estudiarlos  
+> **Prerrequisitos:** Variables, operadores, concatenación y consola. Funciones, objetos y módulos se revisitan después; no se exigen para la práctica inicial.  
 > **Tiempo Estimado de Estudio:** 45 - 60 minutos  
-> **Objetivo de Aprendizaje:** Comprender a nivel profundo e interactivo qué es el Modo Estricto, cómo transforma fallos silenciosos en excepciones inmediatas, cómo optimiza la memoria en el motor V8, cómo blinda el código hacia ES6+ y cómo escribir código profesional, libre de malas prácticas.
+> **Objetivo de Aprendizaje:** Comprender a nivel profundo e interactivo qué es el Modo Estricto, cómo transforma fallos silenciosos en excepciones inmediatas, cómo cambia la semántica de `arguments`, `eval` y `this`, y qué errores convierte en excepciones. No promete más velocidad ni seguridad por sí solo.
 
 ---
 
@@ -58,7 +58,7 @@ En **ECMAScript 5 (ES5 - 2009)**, el comité introdujo la solución definitiva: 
 | **Modificar propiedad de solo lectura** | Falla en silencio (no cambia nada ni te avisa). | Arroja `TypeError` inmediato. |
 | **Valor de `this` en funciones sueltas** | Apunta al objeto global (`window` / `global`). | Es estrictamente `undefined`. |
 | **Parámetros duplicados en funciones** | Permite nombres repetidos; el último pisa al anterior. | Arroja `SyntaxError` al compilar. |
-| **Rendimiento del motor (V8)** | Más lento por comprobaciones dinámicas continuas. | Más rápido y optimizable por compilador JIT. |
+| **Rendimiento del motor (V8)** | Depende del programa y del motor. | Facilita algunas optimizaciones; no garantiza mayor velocidad ni menor memoria. |
 
 ---
 
@@ -255,15 +255,12 @@ try {
 
 ## 4. Optimización de Memoria y Tiempos de Ejecución en el Motor JS
 
-¿Por qué tu código corre más rápido en Modo Estricto?  
-Los motores modernos como **V8** (Chrome / Node.js) o **SpiderMonkey** (Firefox) utilizan compiladores Just-In-Time (JIT). Cuando el código es ambiguo, el motor no puede predecir los tipos ni el alcance de las variables y debe desactivar optimizaciones avanzadas.
-
-El Modo Estricto garantiza certidumbre a través de 3 optimizaciones críticas:
+Los motores modernos como **V8** (Chrome / Node.js) o **SpiderMonkey** (Firefox) pueden aprovechar restricciones del lenguaje para optimizar. El modo estricto no garantiza tiempos ni memoria: mide la carga concreta si necesitas comparar. Los tres cambios siguientes son semánticos y pueden facilitar optimizaciones:
 
 ### 1. Desvinculación de `arguments` y los parámetros de la función
 
-*   **En Sloppy Mode:** Mutar un parámetro cambiaba automáticamente el valor en `arguments[i]`, obligando al motor a sincronizar continuamente dos estructuras en memoria.
-*   **En Strict Mode:** `arguments` almacena una instantánea inmutable de los valores con los que la función fue invocada.
+*   **En Sloppy Mode:** En funciones ordinarias con parámetros simples, reasignar un parámetro puede cambiar `arguments[i]`; las listas no simples ya carecen de ese enlace.
+*   **En Strict Mode:** `arguments[i]` y el parámetro son independientes. `arguments` sigue siendo mutable; cambiar su índice no cambia el parámetro.
 
 ```javascript
 // ==============================================================================
@@ -276,7 +273,7 @@ function calcularDescuento(precioBase) {
     // Reasignamos el parámetro formal
     precioBase = 200;
 
-    // En Sloppy Mode: arguments[0] también cambiaría a 200 (desperdicio de CPU).
+    // En Sloppy Mode: arguments[0] también cambiaría a 200 (en una función ordinaria con parámetros simples).
     // En Strict Mode: arguments[0] mantiene intacto el valor original con que se llamó.
     console.log("Parámetro 'precioBase' modificado:", precioBase);       // 200
     console.log("Argumento original recibido en memoria:", arguments[0]); // 100
@@ -290,8 +287,8 @@ calcularDescuento(100);
 
 ### 2. Aislamiento estricto de la función `eval()`
 
-*   **En Sloppy Mode:** Una llamada a `eval("var secreta = 42;")` creaba la variable `secreta` en el ámbito de la función que la rodeaba, contaminando variables locales.
-*   **En Strict Mode:** `eval()` crea un ámbito propio y aislado. Las variables declaradas dentro de `eval` mueren dentro de él.
+*   **En Sloppy Mode:** El `eval` directo de código no estricto puede introducir declaraciones `var` en el ámbito de la función que lo rodea.
+*   **En Strict Mode:** El `eval` directo estricto mantiene sus declaraciones `var` dentro de la evaluación. No es un sandbox: todavía puede leer o modificar variables externas y nunca debe ejecutar texto no confiable.
 
 ```javascript
 // ==============================================================================
@@ -305,7 +302,7 @@ function ejecutarInstruccionDinamica() {
 
     try {
         // En Sloppy Mode: 'resultadoTemporal' existiría aquí afuera valiendo 500.
-        // En Strict Mode: 'resultadoTemporal' está protegida dentro del sandbox de eval.
+        // En Strict Mode: 'resultadoTemporal' no sale del ámbito de declaración del eval directo.
         console.log(resultadoTemporal);
     } catch (error) {
         console.error("🛡️ eval() no contaminó el entorno:", error.name);
@@ -542,7 +539,7 @@ if (contexto === undefined) {
 ## 9. Los 5 Errores Fatales más Comunes
 
 ### ❌ Error 1: Colocar `"use strict"` después de otra sentencia
-La directiva solo es válida si es la **primera instrucción ejecutable**. Si colocas una variable antes, el motor interpretará `"use strict"` como una cadena de texto sin propósito y el modo estricto **NO se activará**.
+La directiva es válida dentro del **prólogo de directivas** (la secuencia inicial de sentencias que son literales de cadena); puede seguir a otras directivas, pero no a una declaración ni a otra clase de sentencia. Si colocas una variable antes, el motor interpretará `"use strict"` como una cadena de texto sin propósito y el modo estricto **NO se activará**.
 
 ```javascript
 // ❌ INCORRECTO:
@@ -749,7 +746,7 @@ variableX = 50;
 <summary>👉 Clic aquí para ver la respuesta explicada</summary>
 
 **Respuesta:** Porque `"use strict"` está en la línea 2, precedido por una sentencia ejecutable (`console.log`).  
-**Explicación:** La especificación de ECMAScript estipula que la directiva `"use strict"` debe ser la primera sentencia ejecutable del script (únicamente se permiten comentarios o espacios antes de ella). Al haber un `console.log` previo, el motor la trata como un string literal huérfano y el archivo continúa en Sloppy Mode.
+**Explicación:** La especificación de ECMAScript estipula que la directiva `"use strict"` debe integrar el prólogo de directivas del script; otros literales de cadena iniciales, espacios y comentarios pueden precederla. Al haber un `console.log` previo, el motor la trata como un string literal huérfano y el archivo continúa en Sloppy Mode.
 </details>
 
 ---
@@ -808,6 +805,8 @@ import log, { VERSION, saludar } from './utilidades.js';
 
 ## Referencias oficiales
 
+- [MDN: Modo estricto](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Strict_mode) y [eval directo](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval).
+
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para 🛡️ GUÍA MAESTRA DINÁMICA: El Modo Estricto (`"use strict"`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
 
@@ -820,3 +819,43 @@ En un script aislado con "use strict", asigna una variable inexistente.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** ReferenceError indica que falta declararla. Repite con let.
+
+## Laboratorio inicial · el prólogo y los límites
+
+**Objetivos:** distinguir directiva, error de referencia y seguridad; predecir la salida en un script clásico. No necesitas escribir funciones ni usar frameworks para el primer paso.
+
+1. Abre un archivo HTML de prueba con un script clásico, sin otros scripts. Copia el primer bloque y revisa la consola. Repite quitando la segunda directiva solo en ese archivo temporal; no alteres el proyecto real.
+2. Predice qué ocurre si antepones una declaración de variable. Registra el nombre del error y explica qué activa el modo estricto. No uses `eval` con texto de usuarios ni supongas que el modo estricto aísla código.
+
+### Ejemplo reproducible (script clásico aislado)
+
+```javascript
+"curso de JavaScript"; // Otro literal inicial: todavía estamos en el prólogo de directivas.
+"use strict"; // Activa la variante estricta del lenguaje antes de cualquier declaración.
+let contador = 0; // La variable local tiene declaración explícita.
+contador += 1; // Modifica una variable declarada, una acción válida en modo estricto.
+console.log(contador); // Resultado: 1.
+```
+
+### Reto complementario (después de Funciones)
+
+Pronostica si el argumento cambia al reasignar el parámetro y si después se puede modificar el propio objeto `arguments`.
+
+- Pista 1: una vinculación y un valor son conceptos diferentes.
+- Pista 2: observa `arguments[0]` antes y después de reasignar el parámetro.
+- Pista 3: cambia después el índice y vuelve a observar el parámetro.
+
+### Solución del reto
+
+```javascript
+"use strict"; // El modo estricto impide el enlace entre parámetro e índice.
+function compararArgumentos(precio) {
+    precio = 200; // Reasigna el parámetro formal sin tocar el argumento recibido.
+    console.log(precio, arguments[0]); // 200, 100.
+    arguments[0] = 300; // El objeto arguments no es inmutable.
+    console.log(precio, arguments[0]); // 200, 300.
+}
+compararArgumentos(100); // Invoca con un precio inicial conocido.
+```
+
+**Evaluación:** explica por qué la directiva no evita escribir código que modifique otras variables. Distingue un error de sintaxis (al analizar) de un error de referencia (al ejecutar). El resultado no acredita dominio por sí solo.

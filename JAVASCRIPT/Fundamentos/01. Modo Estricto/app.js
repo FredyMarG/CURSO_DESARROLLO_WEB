@@ -238,7 +238,7 @@ function initSlide5Optimization() { // Define función reutilizable
             evalResult.innerHTML = `
                 <strong style="color:#34d399">typeof variableEnEval fuera de eval(): "${tipo}"</strong><br>
                 En Modo Estricto, eval() no contamina las variables locales circundantes.<br>
-                <small style="color:#94a3b8">El motor V8 puede optimizar en memoria sin miedo a alteraciones dinámicas.</small>
+                <small style="color:#94a3b8">Las declaraciones del eval directo estricto no salen de él; no es aislamiento de seguridad.</small>
             `;
         });
     }
@@ -253,7 +253,9 @@ function initSlide5Optimization() { // Define función reutilizable
                 "use strict";
                 function demo(a) {
                     a = 999;
-                    return { param: a, argCero: arguments[0] };
+                    const original = arguments[0]; // Guarda el valor recibido antes de modificar arguments.
+                    arguments[0] = 300; // El índice se puede escribir sin reasignar a.
+                    return { param: a, argCero: original, argNuevo: arguments[0] };
                 }
                 return demo(10);
             `);
@@ -262,7 +264,7 @@ function initSlide5Optimization() { // Define función reutilizable
             argsResult.innerHTML = `
                 Parámetro modificado <code>a</code>: <strong style="color:#38bdf8">${res.param}</strong> | 
                 <code>arguments[0]</code> original: <strong style="color:#34d399">${res.argCero}</strong><br>
-                <span style="color:#94a3b8">¡Son totalmente independientes! No se gasta memoria ni ciclos de reloj sincronizándolos en caliente.</span>
+                <span style="color:#94a3b8">Después de escribir arguments[0]: ${res.argNuevo}; a sigue siendo ${res.param}. Son independientes, no inmutables. No demuestra una mejora de rendimiento.</span>
             `;
         });
     }
@@ -653,7 +655,7 @@ Coloca siempre \`"use strict";\` en la **primera línea** absoluta de tu archivo
 - Octales con cero inicial (\`0123\`) ➔ \`SyntaxError\` (usar \`0o123\`).
 - En funciones libres, \`this\` es de forma segura \`undefined\` (no \`window\`).
 
-## 4. Mayor Rendimiento y Optimización V8
+## 4. Cambios semánticos y posibles optimizaciones (sin garantía de velocidad)
 - \`eval()\` aislado en su propio ámbito.
 - \`arguments\` y los parámetros de función desvinculados en memoria.
 - Bloque \`with\` totalmente prohibido.`;

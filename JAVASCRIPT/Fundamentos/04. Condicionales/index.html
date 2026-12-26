@@ -14,7 +14,7 @@ if (nota &gt;= 90) {
     console.log(&quot;Necesita mejorar&quot;);
 }</code></pre></div></div></section>
 <section class="slide" data-slide="3" data-title="2. Truthy y Falsy" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 06</span><h2 class="slide-title">2. Truthy y Falsy</h2></div><div class="glass-card"><div><p>En JavaScript, cualquier valor puede evaluarse dentro de un <code>if</code> como booleano mediante coerción implícita.</p>
-<h4>Los únicos valores *Falsy* en JavaScript:</h4>
+<h4>Valores falsy del lenguaje (en navegador existe además la excepción histórica document.all):</h4>
 <p>1. <code>false</code></p>
 <p>2. <code>0</code>, <code>-0</code> y <code>0n</code> (<code>BigInt</code> cero)</p>
 <p>3. <code>&quot;&quot;</code>, <code>&#x27;&#x27;</code>, `<code> </code><code> </code>` (string vacío)</p>
@@ -35,7 +35,7 @@ if (carrito.length &gt; 0) {
 function procesarPago(usuario, monto) {
     if (usuario) {
         if (usuario.activo) {
-            if (monto &gt; 0) {
+            if (typeof monto === &quot;number&quot; &amp;&amp; Number.isFinite(monto) &amp;&amp; monto &gt; 0) {
                 return `Pago de $${monto} procesado.`;
             }
         }
@@ -46,7 +46,10 @@ function procesarPago(usuario, monto) {
 // ✅ Limpio y profesional (Cláusulas de guarda)
 function procesarPagoLimpio(usuario, monto) {
     if (!usuario) return &quot;Usuario requerido.&quot;;
-    if (!usuario.activo) return &quot;Usuario inactivo.&quot;;</code></pre></div></div></section>
+    if (!usuario.activo) return &quot;Usuario inactivo.&quot;;
+    if (typeof monto !== &quot;number&quot; || !Number.isFinite(monto) || monto &lt;= 0) return &quot;El monto debe ser un número finito mayor a 0.&quot;;
+    return `Pago de ${monto} procesado.`;
+}</code></pre></div></div></section>
 <section class="slide" data-slide="5" data-title="4. Sentencia switch" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 06</span><h2 class="slide-title">4. Sentencia switch</h2></div><div class="glass-card"><div><p>Ideal cuando comparas <strong>una misma expresión</strong> contra múltiples valores exactos (usa comparación estricta <code>===</code> internamente).</p>
 <pre class="code-preview"><code>const rol = &quot;editor&quot;;
 
@@ -70,7 +73,7 @@ switch (rol) {
     invitado: &quot;Solo lectura&quot;,
 };
 
-const mensaje = permisosPorRol[rol] ?? &quot;Rol desconocido&quot;;</code></pre></div></div></section>
+const mensaje = Object.hasOwn(permisosPorRol, rol) ? permisosPorRol[rol] : &quot;Rol desconocido&quot;;</code></pre></div></div></section>
 <section class="slide" data-slide="6" data-title="5. Operador Ternario (? :)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 06</span><h2 class="slide-title">5. Operador Ternario (? :)</h2></div><div class="glass-card"><div><p>Es una <strong>expresión</strong> (devuelve un valor) pensada para asignaciones simples en una sola línea:</p>
 <pre class="code-preview"><code>const edad = 19;
 const tarifa = edad &gt;= 18 ? 15 : 8;</code></pre></div></div></section>
@@ -90,7 +93,7 @@ const tarifa = edad &gt;= 18 ? 15 : 8;</code></pre></div></div></section>
 <tr><td><strong>Cláusula de guarda</strong></td><td>Validar precondiciones al inicio de funciones</td><td><code>if (!user) return;</code></td></tr>
 <tr><td><strong>Ternario <code>? :</code></strong></td><td>Asignar uno de dos valores en línea</td><td><code>const estado = ok ? "ON" : "OFF";</code></td></tr>
 <tr><td><strong><code>switch</code></strong></td><td>Múltiples valores exactos con lógica distinta</td><td><code>switch (codigo) { case 200: ... break; }</code></td></tr>
-<tr><td><strong>Objeto / <code>Map</code></strong></td><td>Mapeo directo clave → valor sin lógica extra</td><td><code>const label = mapa[estado] ?? "Otro";</code></td></tr>
+<tr><td><strong>Objeto / <code>Map</code></strong></td><td>Mapeo directo clave → valor sin lógica extra</td><td><code>const label = Object.hasOwn(mapa, estado) ? mapa[estado] : "Otro";</code></td></tr>
 </tbody></table></div></div></section>
 <section class="slide" data-slide="10" data-title="9. Buenas Prácticas y Errores Comunes (Condicionales)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 06</span><h2 class="slide-title">9. Buenas Prácticas y Errores Comunes (Condicionales)</h2></div><div class="glass-card"><div><ul>
           <li>Usa <code>"use strict"</code> o ES Modules para detectar errores silenciosos al instante.</li>
@@ -117,7 +120,7 @@ const tarifa = edad &gt;= 18 ? 15 : 8;</code></pre></div></div></section>
             <!-- Tarjeta 1: if / else if / else + Ternario -->
             <section class="card" aria-labelledby="cd1">
                 <h2 id="cd1">1. Saludo por Hora (<code>if / else if</code>)</h2>
-                <p class="note">Ajusta la hora del día (0–23) para ver qué rama del bloque condicional se ejecuta.</p>
+                <p class="note">Ajusta la hora entera del día (0–23) para ver qué rama del bloque condicional se ejecuta.</p>
                 <div class="controls">
                     <div>
                         <label for="input-hora">Hora del día (0–23):</label>
@@ -153,7 +156,7 @@ const tarifa = edad &gt;= 18 ? 15 : 8;</code></pre></div></div></section>
             <!-- Tarjeta 3: Truthy & Falsy -->
             <section class="card" aria-labelledby="cd3">
                 <h2 id="cd3">3. Laboratorio Truthy vs Falsy</h2>
-                <p class="note">En JS solo 6 valores (<code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>) son <em>falsy</em>. ¡Incluso <code>[]</code> y <code>{}</code> son <em>truthy</em>!</p>
+                <p class="note">En JS son falsy <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> (y la excepción histórica <code>document.all</code> en navegadores). ¡Incluso <code>[]</code> y <code>{}</code> son <em>truthy</em>!</p>
                 <div class="controls">
                     <div>
                         <label for="select-truthy">Valor a evaluar con <code>Boolean(valor)</code>:</label>
@@ -182,7 +185,7 @@ const tarifa = edad &gt;= 18 ? 15 : 8;</code></pre></div></div></section>
                         <input id="chk-entrada" type="checkbox" checked> Tiene entrada VIP
                     </label>
                     <div>
-                        <label for="input-edad-acceso">Edad del visitante:</label>
+                        <label for="input-edad-acceso">Edad del visitante (entera, 0–120):</label>
                         <input id="input-edad-acceso" type="number" min="0" max="120" value="21">
                     </div>
                     <button id="btn-eval-acceso" type="button">Validar Acceso</button>

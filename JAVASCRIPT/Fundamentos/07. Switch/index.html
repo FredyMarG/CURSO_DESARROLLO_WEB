@@ -17,14 +17,15 @@
         <section class="slide" data-slide="2" data-title="Fundamentos: Sentencia Switch">
             <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Sentencia Switch?</h2></div>
             <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Evalúa múltiples casos exactos de forma limpia en lugar de encadenar muchos if / else if.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>switch</code> funciona como un selector de canales: salta al <code>case</code> que coincide y se detiene con <code>break</code>.</div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>switch</code> funciona como un selector de canales: empieza en el <code>case</code> que coincide por igualdad estricta (o <code>default</code> sin coincidencia). Sigue las instrucciones hasta un <code>break</code> o el final.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Estructura de switch">
             <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Estructura de switch</h2></div>
-            <div class="glass-card"><pre class="code-block"><code>switch (rol) {
-  case "admin": accesoTotal(); break;
-  case "editor": editarContenido(); break;
-  default: soloLectura();
+            <div class="glass-card"><pre class="code-block"><code>const rol = "editor"; // Cambia el dato y predice la rama.
+switch (rol) {
+  case "admin": console.log("Acceso total"); break;
+  case "editor": console.log("Puede editar"); break;
+  default: console.log("Solo lectura");
 }</code></pre></div>
         </section>
         <section class="slide" data-slide="4" data-doc-slide="true" data-title="PASO 1">
@@ -58,7 +59,7 @@ case 3</code></pre></div>
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · SWITCH.md</span>
                 <h2 class="slide-title">PASO 7</h2>
             </div>
-            <div class="glass-card"><p>Finaliza.</p>
+            <div class="glass-card"><p>Tras encontrar la coincidencia ejecuta su bloque. Si no hay break, también ejecuta las instrucciones de las ramas siguientes, aunque no coincidan. Si ningún case coincide, comienza en default cuando existe.</p>
 <h3 class="academy-text-accent">🔬 DIAGRAMA INTERNO</h3>
 <pre class="code-block"><code>              switch()
                   |
@@ -77,7 +78,11 @@ case 3</code></pre></div>
       Case      instrucciones
                     |
                     V
-             ¿Existe break?</code></pre>
+             ¿Existe break?
+             /       \\
+           Sí         No
+           |          |
+         Final     Continúa</code></pre>
 <h3 class="academy-text-accent">🧩 ANATOMÍA COMPLETA</h3>
 <pre class="code-block"><code>switch(expresion){
 
@@ -103,11 +108,11 @@ case 3</code></pre></div>
             <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · CONTROL DE FLUJO</span><h2 class="slide-title">🎛️ Simulador de <code>switch</code> (Efecto <code>break</code>)</h2><p class="slide-lead">Cambia el valor evaluado y activa o desactiva <code>break</code> para observar el fall-through.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Valor (rol)</label><select id="swVal"><option value="admin">admin</option><option value="editor">editor</option><option value="invitado">invitado</option><option value="otro">otro (default)</option></select></div>
-      <div class="sim-control"><label>Usar break;</label><select id="swBreak"><option value="yes">Sí (detener al coincidir)</option><option value="no">No (fall-through)</option></select></div>
+      <div class="sim-control"><label for="swVal">Valor (rol)</label><select id="swVal"><option value="admin">admin</option><option value="editor">editor</option><option value="invitado">invitado</option><option value="otro">otro (default)</option></select></div>
+      <div class="sim-control"><label for="swBreak">Usar break;</label><select id="swBreak"><option value="yes">Sí (detener al coincidir)</option><option value="no">No (fall-through)</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage" aria-live="polite"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
@@ -140,28 +145,47 @@ case 3</code></pre></div>
                 <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JavaScript</span><span class="file-path">DOCUMENTACION/index.html</span></a>
                 <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
-        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Fundamentos/04.%20Condicionales/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=SWITCH.md">Apuntes</a> <a class="nav-btn" href="../../Avanzado/02.%20Operador%20Ternario/index.html">Siguiente módulo</a></div></section>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Fundamentos/04.%20Condicionales/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=SWITCH.md">Apuntes</a> <a class="nav-btn" href="../../Fundamentos/02.%20Operador%20Ternario/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
+        // Simulador educativo: muestra caída intencional y el código ejecutable equivalente.
         (function () {
-      const val = document.getElementById('swVal'), brk = document.getElementById('swBreak');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function upd() {
-        const v = val.value, useBrk = brk.value === 'yes';
-        const log = [];
-        switch (v) {
-          case 'admin': log.push('Acceso total'); if (useBrk) break;
-          case 'editor': log.push('Puede editar'); if (useBrk) break;
-          case 'invitado': log.push('Solo lectura'); if (useBrk) break;
-          default: log.push('Rol desconocido (default)');
-        }
-        st.innerHTML = log.map(x => '<div style="padding:8px 12px;border-radius:8px;background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.35);color:#00ff88;font-family:var(--font-mono);font-size:0.84rem;">▶ ' + x + '</div>').join('');
-        cd.textContent = `switch ("${v}") {
-  case "admin": log("Acceso total");${useBrk ? ' break;' : ''}
-  case "editor": log("Puede editar");${useBrk ? ' break;' : ''}
-  case "invitado": log("Solo lectura");${useBrk ? ' break;' : ''}
-  default: log("Rol desconocido");
+          const val = document.getElementById('swVal'); // Rol exacto, obtenido del select.
+          const brk = document.getElementById('swBreak'); // Permite comparar ejecución con/sin break.
+          const st = document.getElementById('simStage'); // Región viva de resultados.
+          const cd = document.getElementById('simCode'); // Código generado como texto literal.
+          function upd() {
+            const v = val.value; // Los valores son cadenas, no se convierte el tipo.
+            const useBrk = brk.value === 'yes'; // Interruptor para demostrar el fall-through.
+            const log = []; // Conserva el orden de las ramas efectivamente ejecutadas.
+            switch (v) {
+              case 'admin':
+                log.push('Acceso total'); // Primera rama posible.
+                if (useBrk) break; // Sin break sigue a editor aunque no coincida.
+              case 'editor':
+                log.push('Puede editar'); // Segunda rama.
+                if (useBrk) break;
+              case 'invitado':
+                log.push('Solo lectura'); // Tercera rama.
+                if (useBrk) break;
+              default:
+                log.push('Rol desconocido (default)'); // Entrada sin coincidencia o caída desde invitado.
+            }
+            // Renderiza mensajes fijos como texto, reutilizando el estilo de registro compartido.
+            st.replaceChildren(...log.map(x => {
+              const row = document.createElement('div'); // Un nodo por rama ejecutada.
+              row.className = 'log-line ok'; // Sin estilos en línea.
+              row.textContent = '▶ ' + x; // No interpreta marcado.
+              return row;
+            }));
+            // El ejemplo se puede copiar en una consola y reproduce el mismo orden.
+            cd.textContent = `switch (${JSON.stringify(v)}) {
+  case "admin": console.log("Acceso total");${useBrk ? ' break;' : ''}
+  case "editor": console.log("Puede editar");${useBrk ? ' break;' : ''}
+  case "invitado": console.log("Solo lectura");${useBrk ? ' break;' : ''}
+  default: console.log("Rol desconocido (default)");
 }`;
-      }
-      [val, brk].forEach(e => e.addEventListener('input', upd)); upd();
+          }
+          [val, brk].forEach(e => e.addEventListener('input', upd)); // Recalcula al cambiar cualquiera de las opciones.
+          upd(); // Presenta el resultado inicial sin exigir interacción.
         })();
     </script></body></html>

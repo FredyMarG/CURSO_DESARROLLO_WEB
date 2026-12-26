@@ -1,6 +1,7 @@
 # GUÍA — El Operador Ternario en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
+> **Nivel:** Fundamentos · 08 (ampliación sobre funciones flecha después del módulo 13)
+> **Prerrequisitos:** variables, operadores, condicionales y switch. La función flecha del ejercicio 3 se estudia más adelante; aquí puedes resolverlo usando solo constantes.
 > **Objetivo:** Comprender la estructura del único operador de JavaScript que acepta tres operandos, dominar su sintaxis compacta y aprender cuándo es una buena práctica usarlo como alternativa a `if...else`.
 
 ---
@@ -65,7 +66,7 @@ if (esMiembro) {
 ```javascript
 const esMiembro = true;
 
-// Todo compactado en una línea inmutable (const)
+// La expresión elige un valor y const impide reasignar el identificador
 const mensaje = esMiembro ? "La tarifa es de $2.00" : "La tarifa es de $10.00";
 ```
 
@@ -111,7 +112,10 @@ No hay estados intermedios ni caminos alternativos; es una bifurcación directa 
 ✅ **Prioriza la legibilidad:** Si la condición matemática o lógica es muy larga, envuelve la condición entre paréntesis `()` para que visualmente quede claro dónde termina la pregunta y dónde empieza la respuesta.
 
 ```javascript
+const puntuacionCredito = 720; // Ejemplo ficticio, no una regla financiera real.
+const ingresosMensuales = 3500;
 const beneficio = (puntuacionCredito > 700 && ingresosMensuales > 3000) ? "Aprobado" : "Rechazado";
+console.log(beneficio); // Aprobado
 ```
 
 ---
@@ -119,7 +123,7 @@ const beneficio = (puntuacionCredito > 700 && ingresosMensuales > 3000) ? "Aprob
 # Errores comunes
 
 ### ❌ Anidamiento excesivo (Ternarios encadenados)
-Intentar replicar un `if...else if...else` usando múltiples operadores ternarios seguidos destruye por completo la legibilidad del código. Es considerado un antipatrón en el desarrollo profesional.
+Intentar replicar un `if...else if...else` usando múltiples operadores ternarios seguidos destruye por completo la legibilidad del código. Suele dificultar el mantenimiento; no es un error del lenguaje y puede ser apropiado si cada rama es breve y clara.
 
 ```javascript
 // ❌ EVITAR ESTO: Es confuso y difícil de mantener
@@ -155,7 +159,7 @@ if (rol === "admin") {
 ```
 
 ## Nivel 3
-Crea una función flecha llamada `obtenerMensajeEnvio` que reciba dos parámetros: `totalCompra` y `esPremium` (booleano). Utiliza un operador ternario dentro del retorno implícito de la función para devolver `"Envío Gratis"` si el total de la compra es mayor o igual a 50 o si el usuario es premium. De lo contrario, debe devolver `"Costo de envío: $5"`.
+Primero resuelve la condición con dos constantes. Después del módulo Funciones flecha, crea una función llamada `obtenerMensajeEnvio` que reciba dos parámetros: `totalCompra` y `esPremium` (booleano). Utiliza un operador ternario dentro del retorno implícito de la función para devolver `"Envío Gratis"` si el total de la compra es mayor o igual a 50 o si el usuario es premium. De lo contrario, debe devolver `"Costo de envío: $5"`.
 
 ---
 
@@ -163,7 +167,7 @@ Crea una función flecha llamada `obtenerMensajeEnvio` que reciba dos parámetro
 
 * **El operador ternario** (`? :`) es una expresión compacta de tres operandos que sirve como alternativa directa a la estructura `if...else`.
 * **Retorna un valor implícitamente**, lo que lo hace perfecto para realizar asignaciones directas de variables basadas en condiciones específicas.
-* **No debe ser anidado** ni encadenado de forma sucesiva debido a que reduce severamente la legibilidad y mantenibilidad del software.
+* **Evita anidar** si dificulta comprender las ramas; no está prohibido por la sintaxis.
 
 
 ---
@@ -172,20 +176,61 @@ Crea una función flecha llamada `obtenerMensajeEnvio` que reciba dos parámetro
 
 * **Operador Ternario (`cond ? a : b`):** Ideal cuando necesitas elegir entre **dos valores distintos** según una condición booleana.
 * **Nullish Coalescing (`valor ?? "defecto"`):** Úsalo cuando solo quieras asignar un respaldo si el valor es `null` o `undefined` (a diferencia del ternario, respeta `0`, `false` y `""`).
-* **Cortocircuito (`cond && accion()`):** Útil en JSX/React o expresiones simples cuando no hay rama `else`, aunque en JavaScript puro un `if` suele ser más legible.
+* **Cortocircuito (`cond && accion()`):** Útil en expresiones simples cuando no hay rama `else`; un `if` suele ser más legible. No requiere React ni JSX.
 
 ---
 
 # Solucionario paso a paso
 
-## Solución Nivel 1
+Trabaja primero sin ver las respuestas. Pista 1: el ternario selecciona uno de dos valores, no ambos. Pista 2: usa `%` para el resto, `===` para el rol y `||` para las condiciones alternativas. Pista 3: prueba los dos resultados y el límite de 50.
+
+## Respuesta al ejercicio 1 · Par o impar
+
+```javascript
+const numero = 7; // Prueba también 0, 2 y -3.
+const resultado = numero % 2 === 0 ? "Par" : "Impar"; // Resto cero significa par para un entero.
+console.log(resultado); // Impar.
+```
+
+## Respuesta al ejercicio 2 · Acceso
+
+```javascript
+const rol = "admin"; // Cambia a "lector" para comprobar la otra rama.
+const acceso = rol === "admin" ? true : false; // La comparación estricta entrega booleano.
+console.log(acceso); // true.
+```
+
+La alternativa `const acceso = rol === "admin";` es más directa: no requiere ternario cuando la comparación ya es booleana.
+
+## Respuesta al ejercicio 3 · Envío
+
+```javascript
+const totalCompra = 50; // Umbral inclusivo; cambia a 49.
+const esPremium = false; // Cambia a true aunque el total sea menor.
+const mensajeEnvio = totalCompra >= 50 || esPremium ? "Envío Gratis" : "Costo de envío: $5";
+console.log(mensajeEnvio); // Envío Gratis.
+```
+
+Ampliación posterior con función flecha:
+
+```javascript
+const obtenerMensajeEnvio = (totalCompra, esPremium) =>
+    (totalCompra >= 50 || esPremium) ? "Envío Gratis" : "Costo de envío: $5";
+console.log(obtenerMensajeEnvio(49, false)); // Costo de envío: $5.
+console.log(obtenerMensajeEnvio(50, false)); // Envío Gratis.
+console.log(obtenerMensajeEnvio(0, true)); // Envío Gratis.
+```
+
+### Ejemplos complementarios conservados (no corresponden a las respuestas anteriores)
+
+## Ejemplo adicional · Umbral de edad
 ```javascript
 const edad = 20;
 const acceso = edad >= 18 ? "Permitido" : "Denegado";
 console.log(acceso);
 ```
 
-## Solución Nivel 2
+## Ejemplo adicional · Descuento por membresía
 ```javascript
 const esMiembro = true;
 const total = 100;
@@ -193,7 +238,7 @@ const precioFinal = esMiembro ? total * 0.8 : total;
 console.log(`Precio final: $${precioFinal}`);
 ```
 
-## Solución Nivel 3
+## Ejemplo adicional · Calificación encadenada (compara con if/else)
 ```javascript
 const nota = 85;
 const calificacion = nota >= 90 ? "Excelente"
@@ -215,6 +260,8 @@ console.log(calificacion);
 
 ## Referencias oficiales
 
+- [MDN: operador condicional](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Conditional_operator) y [const](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/const).
+
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — El Operador Ternario en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
 
@@ -227,3 +274,19 @@ Usa puntos ? "sí" : "no" con -1 si necesitas saldo positivo.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Devuelve "sí". Una comparación > 0 expresa el requisito.
+
+## Laboratorio: una sola rama se evalúa
+
+1. Ejecuta el siguiente código en una consola nueva. Predice el contador antes de cambiar la condición.
+2. Cambia `activo` a false. Compara el resultado con dos asignaciones independientes.
+
+```javascript
+const activo = true; // Selecciona la rama que se ejecutará.
+let contador = 0; // Hace visible una posible ejecución de la rama alternativa.
+const salida = activo ? "Activo" : ++contador; // Solo evalúa una alternativa.
+console.log(salida, contador); // Activo, 0; con false: 1, 1.
+```
+
+**Precisión:** `const` impide reasignar el identificador, no vuelve inmutable un objeto. El ternario no garantiza inmutabilidad; también se puede asignar a let. `??` conserva 0, false y cadena vacía porque solo trata null y undefined como ausentes.
+
+**Evaluación:** comprueba los tres ejercicios con casos normales y límites, explica por qué `const acceso = rol === "admin"` evita un ternario redundante y cuándo sería mejor if/else. El código de paridad presupone un entero; validar otros tipos es una tarea distinta.

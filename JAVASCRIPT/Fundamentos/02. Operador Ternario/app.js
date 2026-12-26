@@ -30,9 +30,9 @@ const AppState = {
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
 // Diccionario que contiene los códigos interactivos listos para ejecutar en el editor virtual
 const CodePresets = {
-    // Preset 1: Asignación directa inmutable con const
+    // Preset 1: Inicialización directa con const
     "preset-ternary-1": `// ==========================================
-// 1. ASIGNACIÓN DIRECTA INMUTABLE CON 'const'
+// 1. INICIALIZACIÓN DIRECTA CON 'const'
 // ==========================================
 
 const puntaje = 85;
@@ -141,7 +141,7 @@ console.log("Prueba con 10 :", 10 % 2 === 0 ? "Par" : "Impar");`,
     "preset-ex-ternary2": `// RETO 2: Optimización de Rol (Semi-Senior)
 let rol = "admin";
 
-// Estructura ternaria inmutable:
+// Expresión ternaria:
 const acceso = rol === "admin" ? true : false;
 
 console.log(\`Rol "\${rol}" -> Acceso:\`, acceso);
@@ -374,7 +374,7 @@ class AppController { // Define clase
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; const edad = 20;</div>
                     <div class="term-line" style="color: var(--cyan);">&gt; const estado = edad &gt;= 18 ? "Adulto" : "Menor de edad";</div>
-                    <div class="term-line" style="color: var(--emerald);">&gt; estado ➔ "Adulto" (Asignación inmutable limpia)</div>
+                    <div class="term-line" style="color: var(--emerald);">&gt; estado ➔ "Adulto" (Inicialización de const)</div>
                 `;
                 this.showToast("Expresión ternaria evaluada");
             });
@@ -690,10 +690,10 @@ class AppController { // Define clase
             `;
             terminalTernary.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; const tarifa = esSocio ? "$2.00" : "$10.00";</div>
-                <div class="term-line" style="color: var(--cyan);">&gt; // 1 sola línea + inmutable con const ✅</div>
+                <div class="term-line" style="color: var(--cyan);">&gt; // 1 sola línea + const no reasignable ✅</div>
             `;
             // Bifurca la lógica cuando se cumple (feedbackText).
-            if (feedbackText) feedbackText.innerHTML = "<strong>Tarifa:</strong> El operador ternario condensa la evaluación y garantiza inmutabilidad con <code>const</code>.";
+            if (feedbackText) feedbackText.innerHTML = "<strong>Tarifa:</strong> El operador ternario condensa la evaluación y permite inicializar <code>const</code>, que impide reasignar el identificador, no mutar objetos.";
         } else if (scenarioKey === "descuento") {
             terminalIfElse.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; let desc;</div>

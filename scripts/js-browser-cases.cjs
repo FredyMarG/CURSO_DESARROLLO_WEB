@@ -100,6 +100,79 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width = '1366px';
 
+  // M05–M08: comprueba las decisiones reales y nombres de controles en Chrome.
+  for (const [label, route] of [
+    ['M05','01. Modo Estricto'], ['M06','04. Condicionales'],
+    ['M07','07. Switch'], ['M08','02. Operador Ternario']
+  ]) {
+    frame.style.width = '1366px';
+    await go('JAVASCRIPT/Fundamentos/' + route + '/index.html');
+    await waitFor(label + ' motor y laboratorio', () => !!browser().AcademySlides && !!page().querySelector('[data-lab="true"]'));
+    const doc = page();
+    const by = id => doc.getElementById(id);
+    const lab = [...doc.querySelectorAll('.presentation-wrapper .slide')].findIndex(slide => slide.dataset.lab === 'true');
+    browser().AcademySlides.goToSlide(lab + 1);
+    if (label === 'M05') {
+      await waitFor('M05 demostración de arguments', () => !!by('btnTestArgumentsIndependence'));
+      by('btnTestArgumentsIndependence').click();
+      const result = by('argumentsIndependenceResult').textContent;
+      check('JS M05: arguments mutable e independiente', result.includes('999') && result.includes('10') && result.includes('300') && result.includes('no inmutables'));
+    } else if (label === 'M06') {
+      const input = by('input-hora'), button = by('btn-eval-hora'), output = by('out-hora');
+      button.focus();
+      for (const [value, expected] of [['','hora entera válida'],['1.5','hora entera válida'],['0','Buenos días'],['12','Buenas tardes'],['18','Buenas tardes'],['19','Buenas noches'],['24','hora entera válida']]) {
+        input.value = value; button.click();
+        check('JS M06: hora ' + (value || 'vacía'), output.textContent.includes(expected) && input.labels.length === 1 && output.getAttribute('aria-live') === 'polite' && doc.activeElement === button);
+      }
+      const age=by('input-edad-acceso'), entry=by('chk-entrada'), action=by('btn-eval-acceso');
+      action.focus();
+      for (const [value, permit, expected] of [['',true,'Edad inválida'],['18.5',true,'Edad inválida'],['121',true,'Edad inválida'],['17',true,'Denegado'],['18',true,'Acceso concedido'],['19',false,'entrada válida']]) {
+        age.value=value; entry.checked=permit; action.click();
+        check('JS M06: edad ' + (value || 'vacía') + ' entrada=' + permit, by('out-acceso').textContent.includes(expected) && doc.activeElement === action);
+      }
+      const select=by('select-rol'), unexpected=doc.createElement('option');
+      unexpected.value='constructor'; unexpected.textContent='constructor'; select.append(unexpected); select.value='constructor';
+      by('btn-eval-rol').click();
+      check('JS M06: clave heredada no otorga permisos', (by('out-rol').textContent.match(/Sin permisos asignados/g)||[]).length===2);
+    } else if (label === 'M07') {
+      const val=by('swVal'), brk=by('swBreak'), stage=by('simStage');
+      const change=(el, value)=>{el.value=value; el.dispatchEvent(new (browser().Event)('input',{bubbles:true}));};
+      check('JS M07: controles con nombre y región viva', val.labels.length===1 && brk.labels.length===1 && stage.getAttribute('aria-live')==='polite');
+      for (const [role, mode, expected] of [['admin','yes',['Acceso total']],['admin','no',['Acceso total','Puede editar','Solo lectura','Rol desconocido (default)']],['editor','no',['Puede editar','Solo lectura','Rol desconocido (default)']],['otro','yes',['Rol desconocido (default)']]]) {
+        change(val,role); change(brk,mode);
+        const actual=[...stage.children].map(el=>el.textContent.replace(/^▶ /,''));
+        check('JS M07: ' + role + ' break=' + mode, JSON.stringify(actual)===JSON.stringify(expected) && by('simCode').textContent.includes('console.log'));
+      }
+      brk.focus(); check('JS M07: foco del select',doc.activeElement===brk);
+    } else {
+      await waitFor('M08 demostración de evaluación condicional', () => !!by('btnTestShortCircuit'));
+      by('btnTestShortCircuit').click();
+      const output=by('shortCircuitResult').textContent;
+      check('JS M08: solo ejecuta la rama elegida', output.includes('Respuesta Verdadera') && output.includes('false') && output.includes('Descartada'));
+    }
+    for (const width of [320,375,390,768,1024,1366,1920]) {
+      frame.style.width=width+'px';
+      await waitFor(label+' viewport '+width,()=>browser().innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,doc.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+
+  // Fiesta: usa los prompts reales sustituyendo solo las respuestas, sin intervención humana.
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/02 Fiesta y Entrada/index.html');
+  await waitFor('Fiesta: control de solución',()=>!!page().getElementById('sol'));
+  {
+    const doc=page(), current=browser().prompt, button=doc.getElementById('sol');
+    try {
+      for (const [inputs, expected, time] of [[['18abc'],'edad entera válida',''],[['18','2.5'],'gratis','02:30'],[['19','3'],'debes pagar','03:00'],[['18',null],'hora decimal válida','']]) {
+        const queue=[...inputs];
+        browser().prompt=()=>queue.shift();
+        button.focus(); button.click();
+        check('JS Fiesta: '+inputs.join('/')+' · '+expected,doc.getElementById('msg').textContent.includes(expected) && doc.getElementById('hora').textContent.includes(time) && queue.length===0 && doc.activeElement===button);
+      }
+    } finally { browser().prompt=current; }
+  }
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

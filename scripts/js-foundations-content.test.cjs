@@ -124,3 +124,113 @@ test('M03 y M04: ejemplos de concatenación y aserción se ejecutan sin datos ex
         assert.equal(execute(snippet).output.length, 2);
     }
 });
+
+
+// M05–M08: ejecuta los ejemplos publicados y las soluciones, no solo su inventario.
+test('M05–M08: cuatro guías corregidas y sincronizadas literalmente con el lector offline', () => {
+    const packaged = vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js') + '\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length, 70);
+    for (const name of ['MODO ESTRICTO','CONDICIONALES','SWITCH','OPERADOR TERNARIO']) {
+        const raw = read(docs + name + '.md');
+        assert.equal(packaged[name + '.md'].replace(/\r\n/g,'\n'), raw);
+        assert.match(raw, /\*\*Prerrequisitos/);
+        assert.match(raw, /[Ll]aboratorio/);
+        assert.match(raw, /[Ss]oluci[oó]n/);
+    }
+    assert.doesNotMatch(read(docs+'MODO ESTRICTO.md'), /instantánea inmutable|sandbox de eval/);
+    assert.doesNotMatch(read(modulePath+'01. Modo Estricto/index.html'), /Motor Más Rápido|optimizar el código al máximo/);
+});
+
+test('M05: directiva en prólogo, argumentos independientes pero mutables y eval directo sin sandbox', () => {
+    const guide = read(docs+'MODO ESTRICTO.md');
+    const prologue = fences(guide).find(b => b.includes('"curso de JavaScript"'));
+    const args = fences(guide).find(b => b.includes('function compararArgumentos'));
+    assert.ok(prologue && args);
+    assert.deepEqual(execute(prologue).output, [[1]]);
+    assert.throws(() => execute(prologue, 'noDeclarada = 1;'), /not defined/);
+    assert.deepEqual(execute(args).output, [[200,100],[200,300]]);
+    // Contrasta aislamiento de declaraciones con modificación de un binding exterior.
+    assert.equal(execute('"use strict"; let visible = 1; eval("var temporal = 2; visible = 3");', 'JSON.stringify([visible, typeof temporal])').result, '[3,"undefined"]');
+});
+
+test('M06: ejemplo de guardas completo y no admite monto NaN, infinito o texto', () => {
+    const guide = fences(read(docs+'CONDICIONALES.md')).find(b => b.includes('function procesarPagoLimpio'));
+    const slide = blocks(read(modulePath+'04. Condicionales/index.html')).find(b => b.includes('function procesarPagoLimpio'));
+    for (const source of [guide, slide]) {
+        assert.ok(source);
+        assert.match(execute(source, 'procesarPagoLimpio({activo:true}, 20)').result, /20 procesado/);
+        for (const value of ['NaN','Infinity','"20"','0','-1']) {
+            assert.match(execute(source, 'procesarPagoLimpio({activo:true}, '+value+')').result, /número finito/);
+        }
+    }
+    const age = fences(read(docs+'CONDICIONALES.md')).find(b => b.includes('const textoEdad = "18"'));
+    for (const [value, expected] of [['17','Acceso denegado'],['18','Acceso permitido'],['19','Acceso permitido'],['','Edad inválida'],['18x','Edad inválida'],['18.5','Edad inválida']]) {
+        assert.deepEqual(execute(age.replace('"18"', JSON.stringify(value))).output, [[expected]]);
+    }
+});
+
+test('M07: las cinco soluciones publicadas se ejecutan y el trimestre rechaza tipos incorrectos', () => {
+    const solution = read(docs+'SWITCH.md').split('### Solucionario independiente de los cinco ejercicios')[1];
+    assert.ok(solution);
+    const snippets = fences(solution);
+    assert.equal(snippets.length, 5);
+    const outputs = snippets.map(b => execute(b).output[0][0]);
+    assert.deepEqual(outputs, ['Eliminar','Lectura','Precaución','Izquierda','T4']);
+    for (const [value, expected] of [['1','T1'],['3','T1'],['4','T2'],['12','T4'],['13','Mes inválido'],['"12"','Mes inválido'],['2.5','Mes inválido']]) {
+        assert.deepEqual(execute(snippets[4].replace('const mes = 12;', 'const mes = '+value+';')).output, [[expected]]);
+    }
+    const roles = fences(read(docs+'SWITCH.md')).find(b => b.includes('const rol = "constructor"'));
+    assert.deepEqual(execute(roles).output, [['Acceso denegado']]);
+    const html = read(modulePath+'07. Switch/index.html');
+    assert.match(html, /<label for="swVal">/); assert.match(html, /<label for="swBreak">/);
+    assert.match(html, /id="simStage" aria-live="polite"/);
+});
+
+test('M08: respuestas reales de paridad, acceso y envío coinciden con enunciados y límites', () => {
+    const guide = fences(read(docs+'OPERADOR TERNARIO.md'));
+    const parity = guide.find(b => b.includes('const resultado = numero % 2'));
+    const role = guide.find(b => b.includes('const acceso = rol === "admin" ? true : false'));
+    const shipping = guide.find(b => b.includes('const obtenerMensajeEnvio ='));
+    assert.ok(parity && role && shipping);
+    for (const [n, result] of [[0,'Par'],[2,'Par'],[-3,'Impar']]) assert.deepEqual(execute(parity.replace('numero = 7','numero = '+n)).output, [[result]]);
+    assert.deepEqual(execute(role).output, [[true]]);
+    assert.deepEqual(execute(role.replace('rol = "admin"','rol = "lector"')).output, [[false]]);
+    assert.deepEqual(execute(shipping).output, [['Costo de envío: $5'],['Envío Gratis'],['Envío Gratis']]);
+    const slide = blocks(read(modulePath+'02. Operador Ternario/index.html')).find(b => b.includes('const obtenerMensajeEnvio ='));
+    assert.equal(execute(slide,'obtenerMensajeEnvio(50, false)').result,'Envío Gratis');
+    assert.equal(execute(slide,'obtenerMensajeEnvio(49, false)').result,'Costo de envío: $5');
+});
+
+test('Fiesta: datos completos, horario inclusivo/exclusivo, pase único y solución idéntica', () => {
+    const base = 'JAVASCRIPT/Ejercicios/Fundamentos/02 Fiesta y Entrada/';
+    const source = read(base+'main.js');
+    const solution = blocks(read(base+'index.html')).find(b => b.includes('function evaluarEntradaFiesta'));
+    assert.equal(solution.trim(), source.trim());
+    const module = {exports:{}};
+    vm.runInNewContext(source, {module});
+    const {evaluarEntradaFiesta: evalEntry, parseNumeroFiesta: parse} = module.exports;
+    assert.equal(parse(' 2.5 '),2.5);
+    for (const x of ['',' ','18abc','2.5h',null,'0x12','Infinity']) assert.ok(Number.isNaN(parse(x)));
+    assert.equal(evalEntry(17,2,false).permitido,false);
+    assert.equal(evalEntry(18.5,2,false).permitido,false);
+    assert.equal(evalEntry(18,0.49,false).permitido,false);
+    assert.equal(evalEntry(18,0.5,false).horaTexto,'Son las 00:30');
+    assert.equal(evalEntry(18,0.5,false).gratis,false);
+    const first=evalEntry(18,2,false);
+    assert.equal(first.gratis,true); assert.equal(first.nuevoFree,true);
+    const second=evalEntry(19,2.5,first.nuevoFree);
+    assert.equal(second.horaTexto,'Son las 02:30'); assert.equal(second.gratis,false);
+    assert.equal(evalEntry(18,7,false).permitido,false);
+    assert.equal(evalEntry(18,24,false).permitido,false);
+    assert.equal(evalEntry(18,NaN,false).nuevoFree,false);
+});
+
+test('Lab02: solución literal autónoma acepta notas válidas y rechaza conjunto inválido completo', () => {
+    const html=read('JAVASCRIPT/Laboratorios/Fundamentos/02-condiciones-y-colecciones/index.html');
+    const solution=blocks(html).find(b=>b.includes('function resumirNotas'));
+    assert.ok(solution);
+    const valid=execute(solution,'JSON.stringify(resumirNotas([4,2,5,3]))');
+    assert.deepEqual(JSON.parse(valid.result),{ok:true,aprobadas:[4,5,3],promedio:4});
+    assert.deepEqual(JSON.parse(execute(solution,'JSON.stringify(resumirNotas([]))').result),{ok:true,aprobadas:[],promedio:0});
+    for(const x of ['[3, "4"]','[6]','[-1]','[NaN]','null']) assert.equal(JSON.parse(execute(solution,'JSON.stringify(resumirNotas('+x+'))').result).ok,false);
+});

@@ -1,5 +1,9 @@
 # GUÍA — SENTENCIA SWITCH EN JAVASCRIPT
 
+**Nivel:** Fundamentos · 07. **Objetivos:** elegir casos exactos, comprobar el tipo, prever fall-through y diseñar una rama por defecto.
+
+**Prerrequisitos:** variables, igualdad estricta y condicionales. Funciones, objetos, Map, APIs y máquinas de estado son ampliaciones posteriores, no requisitos para el menú inicial.
+
 ---
 
 
@@ -17,7 +21,7 @@ Es una estructura que permite elegir entre varias opciones posibles.
 
 # 🧠 DEFINICIÓN PROFESIONAL
 
-La sentencia `switch` es una estructura de selección múltiple que evalúa una expresión y ejecuta el bloque de código asociado al primer caso que coincida utilizando comparación estricta.
+La sentencia `switch` es una estructura de selección múltiple que evalúa una expresión y empieza a ejecutar en el primer caso que coincida por comparación estricta (o en default cuando ninguno coincide), y continúa hasta una salida como break o el final.
 
 ---
 
@@ -48,6 +52,7 @@ Supongamos que tenemos un sistema con muchas opciones.
 # ❌ SIN SWITCH
 
 ```javascript
+const opcion = 2; // Prueba valores de 1 a 4 y una opción desconocida.
 if(opcion === 1){
     console.log("Crear");
 }
@@ -69,6 +74,7 @@ A medida que crecen las opciones, el código se vuelve difícil de mantener.
 # ✅ CON SWITCH
 
 ```javascript
+const opcion = 2; // Ejecuta este bloque por separado del anterior.
 switch(opcion){
 
     case 1:
@@ -301,7 +307,7 @@ Porque evita ejecutar casos posteriores.
 
 # DEFINICIÓN
 
-Caso ejecutado cuando ninguna opción coincide.
+Punto de entrada cuando ningún caso coincide. Si está después de un caso sin break, también puede ejecutarse por caída desde ese caso.
 
 ---
 
@@ -412,6 +418,7 @@ Una técnica profesional.
 # EJEMPLO
 
 ```javascript
+const mes = 1; // Mes numérico; cambia a 2 o 12 para probar la agrupación.
 switch(mes){
 
     case 12:
@@ -547,6 +554,8 @@ switch(true){
 
 # MENÚ INTERACTIVO
 
+Los siguientes fragmentos de aplicaciones son esquemas: las funciones con nombres como crearUsuario se implementan después de estudiar Funciones. No se requiere una API ni un videojuego para esta práctica.
+
 ```javascript
 switch(opcion){
 
@@ -675,7 +684,7 @@ case ...
 case ...
 ```
 
-Puede ser mejor usar objetos.
+Puede ser más legible usar objetos en un mapeo directo. No se puede asegurar que sea más rápido sin medir; estas alternativas son ampliaciones después de Objetos y Funciones.
 
 ---
 
@@ -690,7 +699,9 @@ const acciones = {
 
 };
 
-acciones[accion]();
+// Evita invocar propiedades heredadas o acciones inexistentes.
+if (Object.hasOwn(acciones, accion)) acciones[accion]();
+else console.log("Acción desconocida");
 ```
 
 ---
@@ -802,11 +813,11 @@ Probar cada ruta.
 
 ---
 
-## Siempre usar break
+## Usar break al separar ramas; omitirlo solo al agrupar o cuando la caída sea intencional
 
 ---
 
-## Siempre usar default
+## Declarar default cuando los valores no contemplados requieran respuesta
 
 ---
 
@@ -984,7 +995,9 @@ const acciones = {
     lector: () => "Solo lectura"
 };
 
-const resultado = (acciones[rol] ?? (() => "Acceso denegado"))();
+const rol = "constructor"; // Prueba también "admin", "editor" y "lector".
+const resultado = Object.hasOwn(acciones, rol) ? acciones[rol]() : "Acceso denegado";
+console.log(resultado); // Acceso denegado; las propiedades heredadas no otorgan permisos.
 ```
 
 ---
@@ -999,9 +1012,11 @@ const resultado = (acciones[rol] ?? (() => "Acceso denegado"))();
 | Fall-through intencional | Agrupa varios `case` que comparten lógica. | `case "sab": case "dom": esFinde = true;` |
 | `default:` | Rama por defecto si ningún `case` coincide. | `default: console.warn("Desconocido");` |
 | `switch (true)` | Permite evaluar rangos y condiciones booleanas. | `case nota >= 90: return "A";` |
-| Object / `Map` Lookup | Alternativa declarativa sin `break`. | `const msg = mapa[codigo] ?? "Otro";` |
+| Object / `Map` Lookup | Alternativa declarativa sin `break`. | `const msg = Object.hasOwn(mapa, codigo) ? mapa[codigo] : "Otro";` |
 
 ## Referencias oficiales
+
+- [MDN: switch y fall-through](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) y [Object.hasOwn](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn).
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — SENTENCIA SWITCH EN JAVASCRIPT (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
@@ -1015,3 +1030,90 @@ Usa "2" frente a case 2 con una rama default.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Se ejecuta default. Normaliza el tipo antes del switch.
+
+## Laboratorio paso a paso · coincidencia y caída
+
+1. Abre una consola nueva. Ejecuta el bloque y observa el resultado. Cambia `opcion` por `"2"` (cadena), por 1 y por 9. Predice antes de ejecutar.
+2. Quita solo el primer break y prueba 1. Comprueba que la segunda rama también se ejecuta aunque no coincida; vuelve a restaurarlo.
+
+```javascript
+const opcion = 2; // El tipo number importa: "2" no equivale a 2.
+switch (opcion) {
+    case 1: console.log("Crear"); break; // Una salida evita ejecutar Editar.
+    case 2: console.log("Editar"); break; // Se ejecuta con la entrada 2.
+    default: console.log("Opción desconocida"); // No hay coincidencia.
+}
+```
+
+**Práctica semiguiada:** añade Eliminar y Salir. **Reto autónomo:** agrupa meses del mismo trimestre, y rechaza meses no enteros o fuera de 1–12 a través de default. No necesitas bucles ni funciones.
+
+Pista conceptual: un case compara igualdad exacta. Pista de herramienta: break termina el switch. Pista de procedimiento: define el dato, escribe cada rama, prueba coincidencias y default, luego modifica una sola salida.
+
+### Solucionario independiente de los cinco ejercicios
+
+Ejecuta cada bloque separadamente y cambia solo la constante inicial. Son soluciones de referencia, no la única forma válida.
+
+#### 1. Menú
+
+```javascript
+const opcion = 3;
+switch (opcion) {
+    case 1: console.log("Crear"); break;
+    case 2: console.log("Editar"); break;
+    case 3: console.log("Eliminar"); break;
+    case 4: console.log("Salir"); break;
+    default: console.log("Opción desconocida");
+}
+```
+
+#### 2. Permisos
+
+```javascript
+const rol = "Invitado";
+switch (rol) {
+    case "Admin": console.log("Total"); break;
+    case "Editor": console.log("Edición"); break;
+    case "Cliente": case "Invitado": console.log("Lectura"); break; // Agrupación intencional.
+    default: console.log("Denegado");
+}
+```
+
+#### 3. Semáforo
+
+```javascript
+const luz = "Amarillo";
+switch (luz) {
+    case "Rojo": console.log("Detener"); break;
+    case "Amarillo": console.log("Precaución"); break;
+    case "Verde": console.log("Avanzar"); break;
+    default: console.log("Estado desconocido");
+}
+```
+
+#### 4. Teclas (simulación sin DOM)
+
+```javascript
+const tecla = "A";
+switch (tecla) {
+    case "W": console.log("Arriba"); break;
+    case "A": console.log("Izquierda"); break;
+    case "S": console.log("Abajo"); break;
+    case "D": console.log("Derecha"); break;
+    default: console.log("Sin movimiento");
+}
+```
+
+#### 5. Trimestre
+
+```javascript
+const mes = 12;
+switch (mes) {
+    case 1: case 2: case 3: console.log("T1"); break;
+    case 4: case 5: case 6: console.log("T2"); break;
+    case 7: case 8: case 9: console.log("T3"); break;
+    case 10: case 11: case 12: console.log("T4"); break;
+    default: console.log("Mes inválido");
+}
+```
+
+**Evaluación y evidencia:** prueba 1, 3, 4, 12, 13, "12" y 2.5; deben salir T1, T1, T2, T4 e inválido en los tres últimos. Explica por qué cambiar el orden de cases agrupados no cambia el resultado cuando conservas break.

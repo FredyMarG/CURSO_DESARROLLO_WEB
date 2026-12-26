@@ -10,7 +10,7 @@
                 <div class="hero-badges">
                     <span class="badge badge-purple">Operador de 3 Operandos</span>
                     <span class="badge badge-cyan">Junior → Semi Senior</span>
-                    <span class="badge badge-emerald">Inmutabilidad con 'const'</span>
+                    <span class="badge badge-emerald">Asignación con 'const'</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -20,7 +20,7 @@
 
                 <p class="hero-subtitle">
                     Descubre el único operador de tres operandos del lenguaje: aprende cómo transformar
-                    bloques extensos de <code>if...else</code> en <strong>expresiones inmutables de una sola línea</strong>,
+                    bloques extensos de <code>if...else</code> en <strong>expresiones de una sola línea</strong>,
                     domina la inyección dinámica en <strong>Template Literals</strong> y previene los antipatrones de anidamiento.
                 </p>
 
@@ -32,7 +32,7 @@
                     </div>
                     <div class="hero-mini-card hero-card" data-jump="4">
                         <div class="mini-card-icon">🔒</div>
-                        <h3>Inmutabilidad 'const'</h3>
+                        <h3>Asignación con 'const'</h3>
                         <p>Elimina el uso forzado de variables mutables 'let'.</p>
                     </div>
                     <div class="hero-mini-card hero-card" data-jump="8">
@@ -109,7 +109,7 @@
                                 <ul>
                                     <li>Devuelve el valor evaluado inmediatamente.</li>
                                     <li>Sintaxis compacta en una sola línea.</li>
-                                    <li>Permite declarar variables con <code>const</code> inmutable.</li>
+                                    <li>Permite inicializar <code>const</code> directamente. La constante no se reasigna; sus objetos pueden mutar.</li>
                                 </ul>
                             </div>
                         </div>
@@ -207,11 +207,11 @@
                         <div class="comp-header">
                             <span class="comp-badge badge-emerald">Coerción Booleana</span>
                             <h3>Valores Falsy en JS</h3>
-                            <span class="comp-subtitle">false, 0, "", null, undefined, NaN</span>
+                            <span class="comp-subtitle">false, 0, -0, 0n, "", null, undefined, NaN</span>
                         </div>
                         <div class="comp-body">
                             <p>
-                                Cualquier valor distinto de los 6 Falsy históricos se evalúa automáticamente como <code>true</code> (Truthy),
+                                Los demás valores del lenguaje se convierten en <code>true</code> (truthy), salvo la excepción histórica document.all del navegador;
                                 incluyendo cadenas con texto, números distintos de cero, arrays <code>[]</code> y objetos <code>{}</code>.
                             </p>
                             <div class="visual-box">
@@ -283,11 +283,11 @@
         <!-- ==============================================
              SLIDE 4: INMUTABILIDAD CON 'const' VS IF...ELSE
              ============================================== -->
-        <section class="slide" id="slide-4" data-slide="4" data-title="Inmutabilidad con 'const'">
+        <section class="slide" id="slide-4" data-slide="4" data-title="Asignación con 'const'">
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="section-tag slide-kicker">Fundamento 03</span>
-                    <h2>Inmutabilidad con 'const' vs. Reasignación Mutable con 'let'</h2>
+                    <h2>Asignación con 'const' vs. Reasignación Mutable con 'let'</h2>
                     <p class="section-desc academy-card-description">
                         Descubre cómo el operador ternario previene errores de reasignación accidental y promueve
                         código funcional seguro:
@@ -336,14 +336,14 @@
                         <!-- Columna Ternario -->
                         <div class="error-mode-card card-strict" id="cardTernaryResult">
                             <div class="mode-header">
-                                <span class="badge badge-emerald">Operador Ternario (Inmutable)</span>
+                                <span class="badge badge-emerald">Operador Ternario (Expresión)</span>
                                 <h4>Expresión Concisa</h4>
                             </div>
                             <div class="mode-terminal" id="terminalTernary">
                                 <div class="term-line">&gt; Esperando simulación...</div>
                             </div>
                             <div class="mode-status status-safe" id="statusTernary">
-                                🛡️ Declaración inmutable con 'const' en una sola línea limpia.
+                                🛡️ Inicialización con 'const': impide reasignar el identificador, no congelar objetos.
                             </div>
                         </div>
                     </div>
@@ -522,7 +522,7 @@
                     <div class="practice-card good">
                         <div class="practice-header">
                             <span class="status-pill pill-good">✅ BUENA PRÁCTICA: ASIGNACIÓN</span>
-                            <h4>Asignaciones Inmutables Cortas</h4>
+                            <h4>Asignaciones Cortas</h4>
                         </div>
                         <p>
                             Ideal cuando la decisión cabe en una sola línea y define un valor atómico
@@ -691,7 +691,7 @@
                     <h2>Laboratorio de Código: Prueba el Operador Ternario</h2>
                     <p class="section-desc academy-card-description">
                         Experimenta con código interactivo en tiempo real. Carga ejemplos predefinidos o escribe tus propias condiciones
-                        para evaluar el comportamiento de expresiones, valores truthy/falsy y retornos inmutables:
+                        para evaluar el comportamiento de expresiones, valores truthy/falsy y valores seleccionados:
                     </p>
                 </div>
 
@@ -703,7 +703,7 @@
                                 <label for="codePresetSelect">Cargar Ejemplo:</label>
                                 <select id="codePresetSelect">
                                     <option value="preset-ternary-1">
-                                        1. Asignación directa inmutable con const
+                                        1. Inicialización directa con const
                                     </option>
                                     <option value="preset-ternary-2">
                                         2. Evaluación de Truthy y Falsy (Coerción)
@@ -812,7 +812,7 @@ console.log(`El número ${numero} es:`, resultado);</code></pre>
                         </div>
                         <p class="ex-desc">
                             Optimiza un bloque tradicional <code>if (rol === "admin") { acceso = true; } else { acceso = false; }</code>
-                            utilizando un único operador ternario dinámico e inmutable.
+                            utilizando un único ternario. Como alternativa, la comparación por sí sola ya entrega true o false.
                         </p>
                         <div class="ex-footer">
                             <button class="btn-ex-action" data-load-preset="preset-ex-ternary2">
@@ -825,7 +825,7 @@ console.log(`El número ${numero} es:`, resultado);</code></pre>
                         <div class="ex-solution-box" id="sol-ternary-2">
                             <pre><code>const rol = "admin";
 
-// Con operador ternario inmutable:
+// Con operador ternario y una constante no reasignable:
 const acceso = rol === "admin" ? true : false;
 
 console.log("Acceso concedido:", acceso);</code></pre>
@@ -839,8 +839,8 @@ console.log("Acceso concedido:", acceso);</code></pre>
                             <h3>obtenerMensajeEnvio con Retorno Implícito</h3>
                         </div>
                         <p class="ex-desc">
-                            Crea una función flecha <code>obtenerMensajeEnvio(totalCompra, esPremium)</code> que use un ternario
-                            en su retorno implícito para devolver <code>"Envío Gratis"</code> si total &gt;= 50 o es premium; de lo contrario <code>"Costo de envío: $5"</code>.
+                            Después de estudiar Funciones flecha, crea <code>obtenerMensajeEnvio(totalCompra, esPremium)</code> que use un ternario
+                            en su retorno implícito (antes resuelve con dos constantes) para devolver <code>"Envío Gratis"</code> si total &gt;= 50 o es premium; de lo contrario <code>"Costo de envío: $5"</code>.
                         </p>
                         <div class="ex-footer">
                             <button class="btn-ex-action" data-load-preset="preset-ex-ternary3">
