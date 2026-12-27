@@ -20,7 +20,7 @@
 
                 <p class="hero-subtitle">
                     Aprende a capturar la posición física del usuario en tiempo real: domina el método asíncrono
-                    <code>getCurrentPosition()</code>, extrae coordenadas exactas (latitud, longitud, precisión),
+                    <code>getCurrentPosition()</code>, extrae coordenadas estimadas (latitud, longitud, precisión),
                     gestiona los 3 códigos de error nativos y calibra hardware y batería con <code>options</code>.
                 </p>
 
@@ -69,8 +69,7 @@
                     <span class="section-tag slide-kicker">Fundamento 01</span>
                     <h2>Introducción a la API de Geolocalización y el Método <code>getCurrentPosition()</code></h2>
                     <p class="section-desc academy-card-description">
-                        A diferencia de la resolución de direcciones IP en servidores, esta API consulta directamente fuentes
-                        de hardware y red del cliente (GPS, Wi-Fi, antenas celulares y dirección IP):
+                        A diferencia de la resolución de direcciones IP en servidores, el navegador obtiene una estimación mediante las fuentes disponibles (GPS, Wi-Fi, telefonía celular o incluso IP), sin garantizar ninguna en particular:
                     </p>
                 </div>
 
@@ -86,8 +85,7 @@
                                 los navegadores bloquean la API si se ejecuta sobre HTTP inseguro (solo se permite en HTTPS o <code>localhost</code>).
                             </p>
                             <p>
-                                <strong>Consentimiento del Usuario:</strong> El navegador muestra un cuadro de diálogo nativo; si el usuario
-                                cancela o bloquea el permiso, se dispara de inmediato el callback de error con <code>PERMISSION_DENIED</code>.
+                                <strong>Consentimiento del Usuario:</strong> El navegador puede solicitar permiso si aún no existe una decisión. Si el acceso está bloqueado o denegado, el callback de error recibe <code>PERMISSION_DENIED</code>.
                             </p>
                             <p class="highlight-callout">
                                 💡 <strong>Sintaxis Básica:</strong> <code>navigator.geolocation.getCurrentPosition(success, error, options)</code>
@@ -106,7 +104,7 @@
                             <div class="vs-box proto-box">
                                 <h4>Geolocation API (Cliente)</h4>
                                 <ul>
-                                    <li>Alta precisión métrica (GPS, Wi-Fi, antenas).</li>
+                                    <li>La precisión varía según fuentes disponibles y entorno.</li>
                                     <li>Acceso a margen de error (<code>accuracy</code> en metros).</li>
                                     <li>Protección estricta de privacidad por el navegador.</li>
                                 </ul>
@@ -142,10 +140,11 @@
 <span class="c-variable">geolocation</span>.<span class="c-func">getCurrentPosition</span>(<span class="c-func">posicion</span>, <span class="c-func">err</span>);</code></pre>
 
                             <!-- Widget de Consulta en Vivo -->
+                            <p>Los controles siguientes solicitan ubicación real de forma voluntaria. Puedes practicar sin conceder permiso en el editor simulado de la diapositiva 9.</p>
                             <div class="geo-live-card">
                                 <div class="geo-status-banner" id="geoLiveStatusBanner">
                                     <span>📡 Estado:</span>
-                                    <strong id="geoLiveStatusText">Listo para consultar geolocalización</strong>
+                                    <strong id="geoLiveStatusText" role="status">Listo para consultar geolocalización</strong>
                                 </div>
                                 <div class="geo-metrics-grid">
                                     <div class="geo-metric-box">
@@ -241,7 +240,7 @@
                         <div class="comp-header">
                             <span class="comp-badge badge-emerald">Metadatos de Lectura</span>
                             <h3>Propiedad timestamp</h3>
-                            <span class="comp-subtitle">Momento exacto de la captura</span>
+                            <span class="comp-subtitle">Momento de adquisición de la posición</span>
                         </div>
                         <div class="comp-body">
                             <p>
@@ -307,7 +306,7 @@
                                 <td><code>coords.altitude</code></td>
                                 <td>Número o <code>null</code></td>
                                 <td>Metros sobre el elipsoide</td>
-                                <td>Principalmente chips GPS (móviles)</td>
+                                <td>Depende de los proveedores disponibles</td>
                             </tr>
                             <tr>
                                 <td><code>position.timestamp</code></td>
@@ -340,16 +339,16 @@
                     <div class="simulator-controls">
                         <span class="sim-label">Selecciona el Escenario de Error a Evaluar:</span>
                         <div class="sim-buttons-group">
-                            <button class="sim-prop-btn active" data-scenario="denied">
+                            <button class="sim-prop-btn active" data-scenario="denied" aria-pressed="true">
                                 1. PERMISSION_DENIED (Código 1)
                             </button>
-                            <button class="sim-prop-btn" data-scenario="unavailable">
+                            <button class="sim-prop-btn" data-scenario="unavailable" aria-pressed="false">
                                 2. POSITION_UNAVAILABLE (Código 2)
                             </button>
-                            <button class="sim-prop-btn" data-scenario="timeout">
+                            <button class="sim-prop-btn" data-scenario="timeout" aria-pressed="false">
                                 3. TIMEOUT (Código 3)
                             </button>
-                            <button class="sim-prop-btn" data-scenario="inseguro">
+                            <button class="sim-prop-btn" data-scenario="inseguro" aria-pressed="false">
                                 4. Contexto Inseguro (HTTP)
                             </button>
                         </div>
@@ -384,7 +383,7 @@
                                 <div class="term-line">&gt; Esperando simulación...</div>
                             </div>
                             <div class="mode-status status-safe" id="statusSerialized">
-                                🛡️ Feedback claro al usuario para guiarlo a habilitar permisos o reintentar.
+                                🛡️ Feedback claro y alternativa sin ubicación real, respetando la decisión del usuario.
                             </div>
                         </div>
                     </div>
@@ -436,11 +435,11 @@
                         <div class="char-detail-view active" id="flow-view-1">
                             <div class="char-view-header">
                                 <span class="badge badge-purple">5.1 enableHighAccuracy (Booleano - Default: false)</span>
-                                <h3>¿Activar chip GPS satelital o conformarse con Wi-Fi e IP?</h3>
+                                <h3>¿Solicitar mayor precisión o aceptar el comportamiento predeterminado?</h3>
                             </div>
                             <p class="char-text">
-                                <strong>false:</strong> Usa triangulación rápida de redes Wi-Fi e IP. Responde en milisegundos y ahorra batería.<br>
-                                <strong>true:</strong> Solicita encender el chip GPS del dispositivo. Ofrece máxima exactitud (radio de pocos metros), pero tarda más en conectar con satélites y consume más batería.
+                                <strong>false:</strong> No solicita alta precisión. Puede reducir tiempo y consumo, sin garantías.<br>
+                                <strong>true:</strong> Solicita mayor precisión sin garantizar un sensor ni un radio concreto; puede tardar más y consumir más energía.
                             </p>
                             <div class="char-interactive-card">
                                 <button class="btn-run-action" id="btnTestHighAccuracy">
@@ -460,7 +459,7 @@
                             </div>
                             <p class="char-text">
                                 Define cuántos milisegundos esperará la aplicación antes de disparar el callback de error con <code>error.TIMEOUT</code>.
-                                <strong>Detalle técnico crucial:</strong> El temporizador comienza a contar <em>después</em> de que el usuario acepta el diálogo de permisos (el tiempo que tarda en hacer clic no cuenta contra el timeout).
+                                <strong>Detalle técnico crucial:</strong> El límite se aplica a la adquisición; no incluye la espera del permiso ni de que el documento sea visible.
                             </p>
                             <div class="char-interactive-card">
                                 <button class="btn-run-action" id="btnTestTimeout">
@@ -479,8 +478,8 @@
                                 <h3>Vigencia máxima permitida para reutilizar posición en caché</h3>
                             </div>
                             <p class="char-text">
-                                <strong>maximumAge: 0:</strong> Obliga al hardware a calcular una posición nueva en tiempo real.<br>
-                                <strong>maximumAge: 60000 (1 min):</strong> Si el navegador tiene una posición obtenida hace menos de 60 segundos, la entrega al instante sin encender de nuevo el GPS, ahorrando tiempo y energía.
+                                <strong>maximumAge: 0:</strong> No acepta la posición previamente almacenada.<br>
+                                <strong>maximumAge: 60000 (1 min):</strong> Si el navegador tiene una posición obtenida hace menos de 60 segundos, puede reutilizarla; no garantiza respuesta instantánea.
                             </p>
                             <div class="char-interactive-card">
                                 <button class="btn-run-action" id="btnTestMaxAge">
@@ -518,7 +517,7 @@
                         </div>
                         <p>
                             Escribir <code>enableHightAccuracy</code> con <strong>"t"</strong> intermedia hace que el navegador
-                            ignore la opción sin avisar y use el valor por defecto (<code>false</code>), perdiendo el GPS.
+                            ignore la opción sin avisar y use el valor por defecto (<code>false</code>), sin solicitar mayor precisión.
                         </p>
                         <div class="code-snippet-tiny">
                             <code>const options = { enableHightAccuracy: true }; // ❌ Ignorado silenciosamente</code>
@@ -624,13 +623,13 @@
                                 <span class="badge badge-emerald">2. Probar Rastreador Completo en Vivo</span>
                             </div>
                             <p>
-                                Consulta tu posición real del sistema o simula una captura exitosa con enlace geográfico:
+                                Elige consultar tu ubicación real o practicar con datos ficticios. La academia no envía las coordenadas; al abrir el mapa las compartes con OpenStreetMap.
                             </p>
 
                             <div class="geo-live-card academy-mt-05rem">
                                 <div class="geo-status-banner" id="trackerBanner">
                                     <span>📍 Rastreador:</span>
-                                    <strong id="trackerBannerText">Listo para triangular</strong>
+                                    <strong id="trackerBannerText" role="status">Listo para triangular</strong>
                                 </div>
                                 <div class="geo-metrics-grid">
                                     <div class="geo-metric-box">
@@ -647,7 +646,7 @@
                                     </div>
                                 </div>
                                 <div class="academy-mt-05rem academy-text-center">
-                                    <a class="academy-initially-hidden academy-demo-map-link" id="trackerMapLink" href="#" target="_blank">
+                                    <a class="academy-initially-hidden academy-demo-map-link" id="trackerMapLink" target="_blank" rel="noopener noreferrer">
                                         🗺️ Abrir ubicación en OpenStreetMap
                                     </a>
                                 </div>
@@ -655,9 +654,10 @@
 
                             <div class="char-interactive-card academy-mt-1rem">
                                 <button class="btn-run-action" id="btnRunTrackerDemo">
-                                    ▶ Ejecutar Rastreador (GPS Real / Simulado)
+                                    ▶ Consultar ubicación real
                                 </button>
-                                <div class="mutation-result-box" id="trackerDemoResult">
+                                <button class="btn-run-action" id="btnSimulateTrackerDemo">Simular ubicación ficticia</button>
+                                <div class="mutation-result-box" id="trackerDemoResult" role="status">
                                     Haz clic para disparar la consulta con enableHighAccuracy: true...
                                 </div>
                             </div>
@@ -706,8 +706,8 @@
                                 <span class="ws-sub" id="officeSubLeft">Pregunta el nombre del vecindario (Wi-Fi / IP)</span>
                             </div>
                             <div class="ws-items" id="officeItemsLeft">
-                                <div class="ws-item">Responde casi instantáneamente en pocos milisegundos</div>
-                                <div class="ws-item">Ahorra 100% de batería al no encender el chip GPS</div>
+                                <div class="ws-item">Puede responder más rápidamente</div>
+                                <div class="ws-item">Puede reducir el consumo adicional de energía</div>
                             </div>
                             <div class="ws-status" id="officeStatusLeft">
                                 Precisión moderada a nivel de vecindario o calle
@@ -724,10 +724,10 @@
                             <div class="ws-avatar" id="officeAvatarRight">🛰️</div>
                             <div class="ws-header">
                                 <h3 id="officeTitleRight">2. Visor Láser Satelital (enableHighAccuracy: true)</h3>
-                                <span class="ws-sub" id="officeSubRight">Triangulación por Constelación GPS</span>
+                                <span class="ws-sub" id="officeSubRight">Petición de mayor precisión</span>
                             </div>
                             <div class="ws-items" id="officeItemsRight">
-                                <div class="ws-item highlight-item">Ubica la puerta exacta de tu casa con margen métrico</div>
+                                <div class="ws-item highlight-item">Puede reducir la incertidumbre de la ubicación</div>
                                 <div class="ws-item highlight-item">Requiere esperar conexión con satélites y gasta más batería</div>
                             </div>
                             <div class="ws-status" id="officeStatusRight">
@@ -756,7 +756,7 @@
                     <span class="section-tag slide-kicker">Playground &amp; Sandbox</span>
                     <h2>Laboratorio de Código: Experimenta con la Geolocation API</h2>
                     <p class="section-desc academy-card-description">
-                        Ejecuta y prueba los 6 ejemplos interactivos del curso o carga los retos resueltos con nuestro entorno en vivo:
+                        Ejecuta los ejemplos y retos con coordenadas ficticias, sin permisos ni acceso al almacenamiento de la academia. Selecciona un resultado reproducible:
                     </p>
                 </div>
 
@@ -785,6 +785,18 @@
                                     <option value="preset-geo-6">
                                         6. Proyecto Completo: Rastreador con enlace a OpenStreetMap
                                     </option>
+                                    <option value="preset-ex-geo1">Reto 1</option>
+                                    <option value="preset-ex-geo2">Reto 2</option>
+                                    <option value="preset-ex-geo3">Reto 3</option>
+                                </select>
+                            </div>
+                            <div class="preset-dropdown">
+                                <label for="geoSimulationScenario">Resultado simulado:</label>
+                                <select id="geoSimulationScenario">
+                                    <option value="success">Éxito</option>
+                                    <option value="denied">Permiso denegado</option>
+                                    <option value="unavailable">Posición no disponible</option>
+                                    <option value="timeout">Tiempo agotado</option>
                                 </select>
                             </div>
                             <div class="editor-actions">
@@ -799,7 +811,7 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="liveCodeEditor" spellcheck="false"></textarea>
+                    <textarea id="liveCodeEditor" aria-label="Código de geolocalización simulada" spellcheck="false"></textarea>
                         </div>
                     </div>
 
@@ -811,13 +823,13 @@
                                 <span class="dot yellow"></span>
                                 <span class="dot green"></span>
                             </div>
-                            <span class="console-title">Consola Virtual de Salida (Geolocation Activa)</span>
+                            <span class="console-title">Consola de geolocalización simulada</span>
                             <button class="btn-clear-console" id="btnClearConsole">
                                 Limpiar
                             </button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-live="polite">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la salida...
                             </div>
@@ -989,7 +1001,7 @@ navigator.geolocation.getCurrentPosition(
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">10. Rastreo Continuo (watchPosition) y Cheatsheet</h2>
-                    <p class="slide-description academy-card-description">Monitorea cambios de ubicación en tiempo real y detén el GPS correctamente para ahorrar batería.</p>
+                    <p class="slide-description academy-card-description">Monitorea cambios de ubicación y cancela el seguimiento cuando no sea necesario.</p>
                 </div>
                 <div class="academy-examples-grid">
                     
@@ -1001,14 +1013,14 @@ navigator.geolocation.getCurrentPosition(
   err => console.error(err.code),
   { enableHighAccuracy: true }
 );</code></pre>
-                        <p class="academy-example-note">Se dispara automáticamente cada vez que el usuario se desplaza.</p>
+                        <p class="academy-example-note">El navegador comunica actualizaciones cuando detecta cambios significativos, sin frecuencia garantizada.</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
                         <div class="academy-example-symbol">🔋</div>
                         <h3 class="academy-example-title">Detener con clearWatch()</h3>
                         <pre class="academy-example-code"><code>navigator.geolocation.clearWatch(id);</code></pre>
-                        <p class="academy-example-note">Libera el sensor GPS cuando el usuario cierra el mapa o finaliza la ruta.</p>
+                        <p class="academy-example-note">Cancela el seguimiento cuando el usuario cierra el mapa o finaliza la ruta; el sistema gestiona sus sensores.</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
@@ -1031,7 +1043,7 @@ navigator.geolocation.getCurrentPosition(
             </div>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
-                <div class="quiz-question" data-answer="a" data-ok="getCurrentPosition() solicita permiso al usuario y entrega las coordenadas en un callback." data-err="Revisa la teoría de Geolocalization e inténtalo de nuevo.">
+                <div class="quiz-question" data-answer="a" data-ok="getCurrentPosition() requiere permiso y entrega las coordenadas en un callback." data-err="Revisa la teoría de Geolocalization e inténtalo de nuevo.">
                     <div class="quiz-q-title">1. ¿Qué método solicita la ubicación actual una sola vez?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">navigator.geolocation.getCurrentPosition()</button>
@@ -1053,14 +1065,22 @@ navigator.geolocation.getCurrentPosition(
                     <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   const soportado = 'geolocation' in navigator;
-  document.getElementById('out').textContent = 'Geolocalización soportada: ' + soportado;
-&lt;/script&gt;">Ejemplo Base</button>
+  document.getElementById('out').textContent = 'API presente: ' + soportado + '; contexto seguro: ' + window.isSecureContext + '. Esto no confirma permiso.';
+&lt;/script&gt;">Comprobar entorno</button>
+                    <button class="preset-btn" data-code="&lt;div id='out'&gt;&lt;/div&gt;
+&lt;script&gt;
+  // Ejemplo reproducible, no solicita una ubicación.
+  const error = { code: 1 };
+  const mensajes = { 1: 'Permiso denegado: ingresar ciudad manualmente.', 2: 'No disponible.', 3: 'Tiempo agotado.' };
+  document.getElementById('out').textContent = mensajes[error.code] || 'Error desconocido';
+&lt;/script&gt;">Diagnóstico simulado</button>
                 </div>
+                <p>Comprueba la presencia de la API sin confundirla con el permiso. Cambia el código de error a 2, 3 y otro valor y predice la alternativa antes de ejecutar.</p>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   const soportado = 'geolocation' in navigator;
-  document.getElementById('out').textContent = 'Geolocalización soportada: ' + soportado;
+  document.getElementById('out').textContent = 'API presente: ' + soportado + '; contexto seguro: ' + window.isSecureContext + '. Esto no confirma permiso.';
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

@@ -1230,3 +1230,75 @@ test('M44: guía offline coincide con fuente y mantiene 70 entradas',()=>{
     assert.equal(Object.keys(packed).length,70);
     assert.equal(packed['HISTORIAL.md'].replace(/\r\n/g,'\n'),read('JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md'));
 });
+
+// M45: proveedor real sustituido explícitamente en prueba; datos del editor ficticios.
+test('M45: evita repetir seguimiento, invalida callbacks antiguos y separa datos reales y simulados',()=>{
+    const pending=[],watches=[],clear=[];
+    const geo={getCurrentPosition(ok,err){pending.push({ok,err});},
+        watchPosition(ok,err){watches.push({ok,err});return watches.length-1;},clearWatch(id){clear.push(id);}};
+    const h=lessonHarness({navigator:{geolocation:geo}});
+    const get=h.get;
+    for(const id of ['btnTestGeoLive','btnTestWatchLive','btnStopWatchLive','trackerMapLink'])Object.assign(get(id),{style:{},focus(){}});
+    h.context.window.isSecureContext=true;
+    const source=read('JAVASCRIPT/Avanzado/12. Geolocalization/app.js')+'\nAppController.bindGeoLiveDemos();';
+    vm.runInNewContext(source,h.context);
+    const pos={coords:{latitude:1,longitude:2,accuracy:3}};
+    h.click('btnTestWatchLive');h.click('btnTestWatchLive');
+    assert.equal(watches.length,1);
+    watches[0].ok(pos);assert.match(get('metricLat').textContent,/1.000000/);
+    h.click('btnStopWatchLive');assert.deepEqual(clear,[0]);
+    watches[0].ok({coords:{latitude:99,longitude:2,accuracy:3}});
+    assert.match(get('geoLiveStatusText').textContent,/detenido/);
+    h.click('btnTestGeoLive');h.click('btnTestGeoLive');
+    pending[1].ok(pos);pending[0].err({code:1,message:'<img>'});
+    assert.equal(get('geoLiveStatusText').textContent,'Posición obtenida.');
+    h.click('btnRunTrackerDemo');pending[2].err({code:1,message:'denegado'});
+    assert.match(get('trackerBannerText').textContent,/No se obtuvo ubicación/);
+    assert.equal(get('trackerMapLink').style.display,'none');
+    h.click('btnSimulateTrackerDemo');
+    assert.match(get('trackerBannerText').textContent,/ficticios/);
+    assert.match(get('trackerMapLink').href,/openstreetmap/);
+    h.click('btnTestWatchLive');h.events.pagehide();assert.deepEqual(clear,[0,1]);
+    watches[1].ok(pos);assert.equal(get('metricLat').textContent,'--.------°');
+    assert.equal(get('trackerMapLink').style.display,'none');
+});
+test('M45: marco de origen opaco con datos ficticios, cuatro escenarios y nueve presets reproducibles',()=>{
+    const dir='JAVASCRIPT/Avanzado/12. Geolocalization/';
+    const elements={liveCodeEditor:{value:''},geoSimulationScenario:{value:'success'},consoleLogsContainer:{replaceChildren(){}}};
+    const doc={getElementById:id=>elements[id],addEventListener(){},createElement(){return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};},
+        body:{append(frame){this.frame=frame;}}};
+    const ctx=vm.createContext({document:doc,console});
+    vm.runInContext(read(dir+'app.js')+'\nglobalThis.Controller=AppController;globalThis.presets=CodePresets;',ctx);
+    const controller=ctx.Controller;
+    function execute(code,scenario){
+        elements.liveCodeEditor.value=code;elements.geoSimulationScenario.value=scenario;
+        controller.runPlaygroundCode();const frame=doc.body.frame;
+        assert.equal(frame.attrs.sandbox,'allow-scripts');assert.match(frame.srcdoc,/connect-src 'none'/);
+        assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+        const logs=[],timers=[];
+        vm.runInNewContext(frame.srcdoc.match(/<script>([\s\S]*?)<\/script>/)[1],{
+            console:{},parent:{postMessage:data=>logs.push(data)},addEventListener(){},
+            setTimeout:fn=>timers.push(fn),setInterval:fn=>timers.push(fn),clearInterval(){}});
+        for(const f of timers)f();
+        assert.ok(logs.every(l=>l.token===controller.playgroundToken));
+        controller.clearPlayground();assert.equal(frame.removed,true);
+        return logs;
+    }
+    for(const [preset,code] of Object.entries(ctx.presets)){
+        const denied=preset==='preset-geo-3'||preset==='preset-ex-geo2';
+        const logs=execute(code,denied?'denied':'success');
+        assert.ok(logs.length>=2,preset);
+        assert.ok(logs.some(l=>l.texto.includes('Simulación')));
+        if(denied)assert.ok(logs.some(l=>/deneg/i.test(l.texto)));
+        else assert.ok(!logs.some(l=>l.clase==='error'),preset);
+    }
+    for(const [scenario,code] of [['success','4.710989'],['denied','1'],['unavailable','2'],['timeout','3']]){
+        const logs=execute('navigator.geolocation.getCurrentPosition(p=>console.log(p.coords.latitude),e=>console.log(e.code));console.log("</script><b>literal</b>");',scenario);
+        assert.ok(logs.some(l=>l.texto===code));assert.ok(logs.some(l=>l.texto==='</script><b>literal</b>'));
+    }
+});
+test('M45: guía offline igual a fuente y 70 entradas',()=>{
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);
+    assert.equal(packed['GEOLOCALIZACIÓN.md'].replace(/\r\n/g,'\n'),read('JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACIÓN.md'));
+});

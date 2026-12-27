@@ -3,7 +3,7 @@
  * 📍 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DE GEOLOCALIZACIÓN (GEOLOCATION API)
  * ==============================================================================
  * Archivo: main.js
- * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
+ * Propósito: Guía práctica ejecutable, con explicaciones pedagógicas de sus operaciones
  * Ejecución: Directamente en la consola del navegador o en terminal con 'node main.js'
  * 
  * TEMARIO DEL MÓDULO (DOCUMENTACION/apuntes/GEOLOCALIZACIÓN.md):
@@ -33,7 +33,7 @@
 "use strict";
 
 // Aísla las declaraciones de la demostración de otros scripts de la presentación.
-(function ejecutarDemostracionGeografica() {
+function ejecutarDemostracionGeografica() {
 
 // Función auxiliar para imprimir divisores pedagógicos en la consola
 function imprimirSeparador(numeroBloque, titulo) {
@@ -67,7 +67,7 @@ const navigator = { geolocation: null }; // Referencia local, no modifica naviga
             // Simulamos la latencia asíncrona de consulta a satélites/red con un temporizador de 100 ms
             setTimeout(() => {
                 // Si se configuró un timeout extremadamente bajo (< 100ms), simulamos un fallo por tiempo agotado
-                if (options.timeout && options.timeout < 100) {
+                if (options.timeout !== undefined && options.timeout < 100) {
                     // Si el usuario proporcionó un callback de error válido
                     if (typeof errorCallback === "function") {
                         // Invocamos el callback de error con código 3 (TIMEOUT)
@@ -249,13 +249,13 @@ const tablaComparativa = [
     {
         criterio: "Frecuencia",
         getCurrentPosition: "1 sola vez (disparo único)",
-        watchPosition: "Continua (cada cambio de posición)"
+        watchPosition: "Continua (actualizaciones detectadas)"
     },
     // Fila 2: Impacto en consumo energético y sensores
     {
         criterio: "Uso de Recursos",
         getCurrentPosition: "Bajo (se apaga de inmediato)",
-        watchPosition: "Alto (mantiene sensores GPS activos)"
+        watchPosition: "Puede ser mayor (depende del proveedor)"
     },
     // Fila 3: Necesidad de método de parada
     {
@@ -366,7 +366,7 @@ navigator.geolocation.getCurrentPosition((pos) => {
     // Imprime la altitud o 'null' si el hardware no la soporta
     console.log("Altitud sobre nivel mar  :", altitude !== null ? altitude + " m" : "null (no disponible)");
     // Imprime la velocidad actual del dispositivo en metros por segundo
-    console.log("Velocidad instantánea    :", speed !== null ? speed + " m/s" : "null (estático)");
+    console.log("Velocidad instantánea    :", speed !== null ? speed + " m/s" : "null (no disponible)");
     // Imprime la hora local en que se capturó la señal
     console.log("Hora de captura satelital:", horaLectura);
 });
@@ -436,7 +436,7 @@ imprimirSeparador(11, "CALIBRACIÓN CON EL OBJETO options");
 
 // Objeto de configuración con las tres propiedades estándar de la API
 const opcionesConfiguradas = {
-    // Exige al hardware activar el chip GPS para máxima precisión (mayor consumo)
+    // Solicita mayor precisión; puede aumentar el consumo
     enableHighAccuracy: true,
     // Tiempo máximo de espera en milisegundos antes de disparar el error TIMEOUT (5 segundos)
     timeout: 5000,
@@ -457,7 +457,7 @@ imprimirSeparador(12, "ANALOGÍAS DEL MUNDO REAL");
 // Imprime las metáforas visuales de Fotografía vs Transmisión y el Mensajero Láser
 console.log(`
 📸 ANALOGÍA A: LA FOTOGRAFÍA VS. LA TRANSMISIÓN EN VIVO
-  - getCurrentPosition() es tomar UNA FOTO con la cámara: capturas el instante exacto,
+  - getCurrentPosition() es tomar UNA FOTO con la cámara: obtienes una estimación en un momento,
     guardas la imagen y guardas la cámara en el bolsillo (gasto mínimo de batería).
   - watchPosition() es iniciar una TRANSMISIÓN EN VIVO (Live Streaming): la cámara
     permanece encendida todo el tiempo transmitiendo cada paso que das (máximo detalle,
@@ -466,7 +466,7 @@ console.log(`
 🛰️ ANALOGÍA B: EL MENSAJERO Y EL LÁSER SATELITAL (enableHighAccuracy)
   - Con enableHighAccuracy: false, el repartidor mira la estación de tren más cercana (rápido).
   - Con enableHighAccuracy: true, el repartidor enciende un visor láser satelital para
-    ubicar la puerta exacta de tu casa (toma más tiempo y consume más batería).
+    aproximar mejor la ubicación (puede tardar y consumir más energía).
 `);
 
 
@@ -610,4 +610,11 @@ console.log("🎯 [FIN DEL LABORATORIO]: Módulo de Geolocation API (con watchPo
 // Línea divisoria de fin
 console.log("=".repeat(78) + "\n");
 
-})(); // Finaliza la demostración aislada.
+}
+// En Node se ejecuta al invocar el archivo; en navegador se ofrece una llamada voluntaria.
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { ejecutarDemostracionGeografica };
+    if (require.main === module) ejecutarDemostracionGeografica();
+} else {
+    window.ejecutarDemostracionGeografica = ejecutarDemostracionGeografica;
+}

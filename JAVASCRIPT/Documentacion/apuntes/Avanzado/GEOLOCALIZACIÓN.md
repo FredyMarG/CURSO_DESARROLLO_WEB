@@ -1,15 +1,15 @@
 # GUÍA COMPLETA — Geolocation API en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)  
+> **Nivel:** Avanzado (módulo 45)  
 > **Objetivo:** Dominar el uso de la API nativa de Geolocalización en JavaScript, comprender la ejecución asíncrona de `getCurrentPosition()`, la gestión de callbacks de éxito y error, y la optimización de precisión mediante el objeto de configuración `options`.
 
 ---
 
 # Introducción a la API de Geolocalización
 
-La **Geolocation API** de HTML5 permite a las aplicaciones web acceder a la ubicación geográfica física del dispositivo del usuario (latitud, longitud, altitud, etc.). A diferencia de los métodos basados en resolución de direcciones IP en servidores, esta API consulta directamente fuentes de hardware y red del sistema del cliente (GPS, antenas de telefonía celular, redes Wi-Fi y dirección IP).
+La **Geolocation API** de HTML5 permite a las aplicaciones web acceder a la ubicación geográfica física del dispositivo del usuario (latitud, longitud, altitud, etc.). A diferencia de los métodos basados en resolución de direcciones IP en servidores, esta API utiliza las fuentes de ubicación disponibles a través del navegador (GPS, antenas, Wi-Fi o IP); no exige un proveedor específico.
 
-Para proteger la privacidad del usuario, la API implementa un modelo de seguridad estricto: **solo funciona en contextos seguros (HTTPS o localhost)** y requiere siempre el consentimiento explícito del usuario a través de un diálogo del navegador antes de emitir cualquier dato.
+Para proteger la privacidad del usuario, la API implementa un modelo de seguridad estricto: **solo funciona en contextos seguros (HTTPS o localhost)** y requiere autorización; el usuario puede haber concedido o denegado el permiso anteriormente. Una Permissions Policy también puede impedir su uso. Comprueba window.isSecureContext; utiliza localhost o HTTPS para reproducir las consultas reales. Un archivo offline sirve para estudiar y simular, sin garantía de permiso real.
 
 ```javascript
 // Verificación de soporte en el navegador
@@ -32,7 +32,7 @@ navigator.geolocation.getCurrentPosition(successCallback, errorCallback, options
 
 * **`successCallback`** *(Obligatorio)*: Función que se invoca si el navegador obtiene con éxito las coordenadas geográficas.
 * **`errorCallback`** *(Opcional, pero recomendado)*: Función que se ejecuta si el usuario rechaza los permisos o si el dispositivo no logra triangular la posición.
-* **`options`** *(Opcional)*: Objeto JSON que permite personalizar la precisión, los límites de tiempo de espera y el ciclo de vida de la memoria caché.
+* **`options`** *(Opcional)*: Objeto JavaScript que permite personalizar la precisión, los límites de tiempo de espera y el ciclo de vida de la memoria caché.
 
 ---
 
@@ -51,9 +51,9 @@ navigator.geolocation.getCurrentPosition((position) => {
 ### Propiedades clave de `position.coords`
 * **`latitude`**: Latitud decimal en grados.
 * **`longitude`**: Longitud decimal en grados.
-* **`accuracy`**: Nivel de precisión de la latitud y longitud, medido en metros.
-* **`altitude`**: Altura sobre el nivel del mar en metros (o `null` si no está disponible).
-* **`speed`**: Velocidad de desplazamiento horizontal en metros por segundo.
+* **`accuracy`**: Incertidumbre horizontal en metros (nivel de confianza del 95 %; no distancia exacta garantizada).
+* **`altitude`**: Altura respecto al elipsoide de referencia WGS84 en metros (o `null` si no está disponible).
+* **`speed`**: Velocidad de desplazamiento horizontal en metros por segundo o null cuando no está disponible.
 
 ---
 
@@ -103,18 +103,18 @@ const opciones = {
 
 ### 1. `enableHighAccuracy` (Booleano)
 * **Valor por defecto:** `false`
-* **Propósito:** Indica si la aplicación desea obtener la mejor precisión posible. Cuando se establece en `true`, el navegador intentará activar el chip GPS del dispositivo móvil en lugar de conformarse con la triangulación rápida de redes Wi-Fi o IP.
-* **Impacto:** Ofrece coordenadas mucho más exactas, pero incrementa el tiempo de respuesta y consume más batería.
+* **Propósito:** Indica si la aplicación desea obtener la mejor precisión posible. Es una preferencia, no una orden de activar GPS; el navegador y el sistema eligen las fuentes.
+* **Impacto:** Puede mejorar la precisión a costa de tiempo y energía, sin garantía.
 
 ### 2. `timeout` (Entero en milisegundos)
 * **Valor por defecto:** `Infinity`
 * **Propósito:** Define el tiempo máximo que la aplicación está dispuesta a esperar antes de abortar la búsqueda y disparar el callback de error con el código `TIMEOUT`.
-* **Detalle técnico:** El temporizador empieza a contar únicamente **después** de que el usuario haya aceptado el diálogo de permisos.
+* **Detalle técnico:** El tiempo límite se refiere a la adquisición de posición; excluye la espera del permiso y de que el documento sea visible.
 
 ### 3. `maximumAge` (Entero en milisegundos)
 * **Valor por defecto:** `0`
 * **Propósito:** Determina la antigüedad máxima permitida de una posición guardada en caché.
-* **Comportamiento:** Si se define como `0`, el dispositivo se ve forzado a recalcular la posición en tiempo real. Si se pasa un valor como `60000` (1 minuto), el navegador reutilizará una posición previamente almacenada si esta tiene menos de un minuto de antigüedad.
+* **Comportamiento:** Si se define como `0`, no se acepta una posición previamente almacenada. Si se pasa un valor como `60000` (1 minuto), el navegador podrá reutilizar una posición almacenada si cumple el límite de antigüedad.
 
 ---
 
@@ -122,11 +122,11 @@ const opciones = {
 
 ### 1. El Servicio de Mensajería y el GPS (`enableHighAccuracy`) 🛰️
 * Con `enableHighAccuracy: false`, el repartidor solo pregunta en qué vecindario estás mirando el nombre de la estación de tren más cercana (rápido, pero aproximado a unas cuantas calles).
-* Con `enableHighAccuracy: true`, el repartidor enciende un visor láser satelital para ubicar la puerta exacta de tu casa (toma más tiempo y gasta más energía).
+* Con `enableHighAccuracy: true`, el repartidor enciende un visor láser satelital para reducir la incertidumbre sobre la ubicación (toma más tiempo y gasta más energía).
 
 ### 2. El Mensaje de Texto con Vencimiento (`timeout` y `maximumAge`) ⏱️
 * **`timeout`** es como esperar que un amigo te responda un mensaje con su ubicación: si no contesta en 10 segundos, asumes que no está disponible y sigues con tu plan.
-* **`maximumAge`** es como mirar la última foto que te mandó: si la envió hace 2 minutos (`maximumAge > 0`), asumes que sigue en ese café; si necesitas saber dónde está en este segundo exacto (`maximumAge: 0`), le pides que te mande una foto nueva de inmediato.
+* **`maximumAge`** es como mirar la última foto que te mandó: si la envió hace 2 minutos (`maximumAge > 0`), asumes que sigue en ese café; si necesitas saber dónde está con información reciente (`maximumAge: 0`), le pides que te mande una foto nueva de inmediato.
 
 ---
 
@@ -147,7 +147,7 @@ const opciones = {
                      │
            ┌─────────┴─────────┐
            ▼                   ▼
-       [ SÍ ]                [ NO ] ──► Muestra diálogo nativo de permisos
+       [ SÍ ]                [ NO ] ──► Solicita permiso si procede
            │                                      │
            │                            ┌─────────┴─────────┐
            │                            ▼                   ▼
@@ -162,7 +162,7 @@ const opciones = {
      ¿Caché válida?         ¿Caché caducada?
               │                   │
               │                   ▼
-              │        Activa GPS / Redes según enableHighAccuracy
+              │        Adquiere posición según fuentes disponibles y preferencia
               │                   │
               │         ¿Responde antes de timeout?
               │                   │
@@ -180,7 +180,7 @@ const opciones = {
 
 ### ✅ Buenas Prácticas
 * **Maneja siempre el callback de error:** Nunca omitas la función de error; de lo contrario, si el usuario bloquea el permiso, tu aplicación fallará silenciosamente sin retroalimentación visual.
-* **Ajusta `maximumAge` para ahorrar recursos:** Si tu aplicación no necesita navegación paso a paso en tiempo real, define un `maximumAge` razonable (por ejemplo, de 1 a 5 minutos) para evitar encender el GPS innecesariamente.
+* **Ajusta `maximumAge` para ahorrar recursos:** Si tu aplicación no necesita navegación paso a paso en tiempo real, define un `maximumAge` razonable (por ejemplo, de 1 a 5 minutos) para evitar adquisiciones innecesarias.
 
 ### ❌ Errores Comunes
 * **Confundir la sintaxis de las opciones:** Escribir erróneamente `enableHightAccuracy` en lugar de `enableHighAccuracy` (con terminación en `-gh` y no `-ght`), lo que provoca que el navegador ignore la propiedad y use el valor por defecto (`false`).
@@ -208,7 +208,7 @@ const boton = document.getElementById("btn-localizar");
 const estado = document.getElementById("estado");
 
 const opcionesConfiguracion = {
-    enableHighAccuracy: true, // Solicita la máxima precisión (GPS si está disponible)
+    enableHighAccuracy: true, // Solicita mayor precisión sin garantizar un proveedor
     timeout: 8000,            // Espera como máximo 8 segundos
     maximumAge: 0             // No utiliza posiciones guardadas previamente
 };
@@ -261,7 +261,7 @@ boton.addEventListener("click", () => {
 
 # Conceptos Complementarios: Seguimiento en Tiempo Real (`watchPosition` y `clearWatch`)
 
-Mientras que `getCurrentPosition()` obtiene la ubicación **una sola vez**, **`watchPosition()`** suscribe un observador continuo que se dispara automáticamente cada vez que el usuario se desplaza o cambia la precisión del GPS:
+Mientras que `getCurrentPosition()` obtiene la ubicación **una sola vez**, **`watchPosition()`** suscribe un observador continuo que comunica actualizaciones según el navegador detecta cambios; la frecuencia no se garantiza:
 
 ```javascript
 // Iniciar rastreo continuo (ideal para apps de mapas o running)
@@ -309,7 +309,7 @@ const manejarErrorGeo = (err) => {
     const mensajes = {
         1: "Permiso de ubicación denegado por el usuario.",
         2: "Ubicación no disponible en este momento.",
-        3: "Tiempo de espera agotado al buscar señal GPS."
+        3: "Tiempo de espera agotado al adquirir posición."
     };
     console.error(mensajes[err.code] || "Error desconocido de geolocalización.");
 };
@@ -319,6 +319,7 @@ const manejarErrorGeo = (err) => {
 ```javascript
 let idRastreo = null;
 const iniciarRastreo = () => {
+    if (idRastreo !== null || !window.isSecureContext || !navigator.geolocation) return;
     idRastreo = navigator.geolocation.watchPosition(
         (pos) => console.log(pos.coords.latitude, pos.coords.longitude),
         (err) => console.error(err.message),
@@ -331,6 +332,7 @@ const detenerRastreo = () => {
         idRastreo = null;
     }
 };
+window.addEventListener("pagehide", detenerRastreo);
 ```
 
 ---
@@ -342,20 +344,28 @@ const detenerRastreo = () => {
 | `getCurrentPosition(ok, err, opt)` | Método | Obtiene la ubicación una sola vez |
 | `watchPosition(ok, err, opt)` | Método | Rastreo continuo (retorna `watchId`) |
 | `clearWatch(watchId)` | Método | Detiene el rastreo continuo |
-| `pos.coords.latitude / longitude` | Number | Coordenadas geográficas exactas |
-| `enableHighAccuracy` | Boolean | Activa GPS de alta precisión (consume más batería) |
+| `pos.coords.latitude / longitude` | Number | Coordenadas geográficas estimadas |
+| `enableHighAccuracy` | Boolean | Solicita mayor precisión (puede consumir más energía) |
+
+## Laboratorio y comprobación del aprendizaje
+
+**Prerrequisitos:** Navigator, callbacks, eventos y manejo de errores. Repasa el módulo Navigator y las promesas de la ruta de JavaScript antes de diseñar la práctica.
+
+1. En la diapositiva 9, ejecuta el ejemplo base con Éxito. Debes obtener los datos ficticios y el mensaje de la simulación. Cambia el resultado a Permiso denegado y comprueba el mensaje sin entregar tu ubicación.
+2. Ejecuta el ejemplo de errores con cada opción: denegación (1), indisponibilidad (2) y vencimiento (3). El simulador elige una respuesta predecible; no prueba el proveedor físico.
+3. En la diapositiva 7, elige Simular. Verifica que el mapa queda preparado sin abrirlo. Si deseas probar la posición real en HTTPS o localhost, usa el botón específico; rechaza el permiso y observa que el error no se sustituye por una ubicación aparentemente real.
+4. En la diapositiva 2, si decides conceder permiso, inicia y detén el seguimiento. La aplicación deja de aceptar callbacks del seguimiento cancelado, incluso tras salir de la página.
+
+**Proyecto autónomo:** añade a una aplicación de búsqueda cercana un modo manual por ciudad y uno real, diferenciados. Informa la incertidumbre; no conserves posición ni la remitas a terceros sin una finalidad y decisión explícitas. Antes de abrir un mapa, informa que el enlace comparte las coordenadas con el proveedor.
+
+**Pistas:** conserva el identificador retornado por watchPosition, evita iniciar un segundo seguimiento, llama a clearWatch al detenerlo y usa un identificador de solicitud para ignorar resultados antiguos de getCurrentPosition (no dispone de cancelación directa).
+
+**Solución de diagnóstico:** el permiso bloqueado conserva disponible el modo manual o ficticio. No inventes una ubicación real ante un fallo. Un callback de una consulta anterior no debe sustituir el resultado nuevo. Comprueba estos criterios en éxito y error.
+
+**Evaluación:** ¿por qué enableHighAccuracy: true no garantiza GPS? ¿Qué tiempo excluye timeout? ¿Qué diferencia hay entre detener un seguimiento y cancelar lógicamente una lectura única? Respuestas: es una preferencia; excluye espera del permiso y visibilidad; clearWatch cancela el registro de seguimiento, una lectura única requiere descartar su resultado obsoleto.
 
 ## Referencias oficiales
 
-- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Geolocation API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
-- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
-
-## Práctica de diagnóstico
-
-**Prerrequisitos.** Navigator y callbacks.
-
-Simula permiso denegado en una búsqueda cercana.
-
-Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
-
-**Resultado esperado.** El error de permiso debe permitir ingresar la ciudad manualmente.
+- [W3C Geolocation API — PositionOptions, adquisición y privacidad](https://www.w3.org/TR/2024/REC-geolocation-20240614/).
+- [MDN Geolocation](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation).
+- [MDN watchPosition](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition) y [clearWatch](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/clearWatch).

@@ -9,7 +9,7 @@
  * ==============================================================================
  */
 
-// Activamos el modo estricto para garantizar ejecución segura y sin errores silenciosos
+// El modo estricto convierte determinados fallos silenciosos en errores; no aísla el código
 "use strict"; // Activa el modo estricto de JavaScript
 
 // --- ESTADO GLOBAL DE LA APLICACIÓN ---
@@ -17,7 +17,7 @@ const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
     // Cantidad total de diapositivas en la presentación (13 diapositivas)
-    totalSlides: 11,
+    totalSlides: 13,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     activeScenario: "denied",
@@ -91,7 +91,7 @@ const onError = (error) => {
     switch (error.code) {
         case error.PERMISSION_DENIED: // Código 1
             console.error("❌ PERMISSION_DENIED: El usuario denegó el acceso.");
-            console.log("💡 Consejo: Muestra un mensaje guiando al usuario a activar permisos en el candado de la URL.");
+            console.log("💡 Consejo: ofrece una alternativa manual y explica cómo cambiar los permisos si el usuario lo desea.");
             break;
 
         case error.POSITION_UNAVAILABLE: // Código 2
@@ -119,7 +119,7 @@ navigator.geolocation.getCurrentPosition(pos => console.log("OK:", pos.coords), 
 "use strict";
 
 const opcionesGPS = {
-    // 1. enableHighAccuracy: Solicita GPS satelital en lugar de solo Wi-Fi/IP
+    // 1. enableHighAccuracy: Solicita mayor precisión sin imponer una fuente concreta
     enableHighAccuracy: true,
 
     // 2. timeout: Espera como máximo 6 segundos antes de disparar error
@@ -150,7 +150,7 @@ const opcionesErroneas = {
 
 // ✅ FORMA CORRECTA: Termina en "-gh" ("enableHighAccuracy")
 const opcionesCorrectas = {
-    enableHighAccuracy: true // Activa correctamente el chip GPS
+    enableHighAccuracy: true // Solicita correctamente una mayor precisión
 };
 
 console.log("¿Existe 'enableHighAccuracy' en opcionesCorrectas?:", "enableHighAccuracy" in opcionesCorrectas);
@@ -234,6 +234,15 @@ class AppController { // Define clase
 
         this.bindEvents();
         this.bindGeoLiveDemos();
+        // Solo se aceptan resultados del marco actual de origen opaco.
+        window.addEventListener("message", event => {
+            const data = event.data;
+            if (!this.playgroundFrame || event.source !== this.playgroundFrame.contentWindow ||
+                event.origin !== "null" || data?.tipo !== "geo-demo" ||
+                data.token !== this.playgroundToken || typeof data.texto !== "string") return;
+            this.printLog(data.clase, data.texto);
+        });
+        window.addEventListener("pagehide", () => this.clearPlayground());
 
         this.loadPlaygroundPreset("preset-geo-1");
     }
@@ -291,295 +300,216 @@ class AppController { // Define clase
         const select = document.getElementById("codePresetSelect"); // Declara e inicializa variable local
         if (select && CodePresets[presetKey]) { // Evalúa condición lógica
             select.value = presetKey;
+            const scenario = document.getElementById("geoSimulationScenario");
+            if (scenario) scenario.value = presetKey === "preset-geo-3" || presetKey === "preset-ex-geo2" ? "denied" : "success";
         }
+    }
+
+    static clearPlayground() {
+        // Eliminar el marco detiene los temporizadores de la simulación anterior.
+        this.playgroundFrame?.remove();
+        this.playgroundFrame = null;
+        this.playgroundToken = null;
+        document.getElementById("consoleLogsContainer")?.replaceChildren();
+    }
+
+    static printLog(type, text) {
+        const logs = document.getElementById("consoleLogsContainer");
+        if (!logs) return;
+        const line = document.createElement("div");
+        line.className = "log-line " + (["info", "warn", "error"].includes(type) ? type : "info") + "-line";
+        // Los mensajes y las coordenadas de práctica se muestran como texto, no HTML.
+        line.textContent = "[" + new Date().toLocaleTimeString() + "] " + text;
+        logs.append(line);
+        while (logs.children.length > 100) logs.firstElementChild.remove();
+        logs.scrollTop = logs.scrollHeight;
     }
 
     static runPlaygroundCode() {
-        const textarea = document.getElementById("liveCodeEditor"); // Declara e inicializa variable local
-        const logsContainer = document.getElementById("consoleLogsContainer"); // Declara e inicializa variable local
-        if (!textarea || !logsContainer) return; // Evalúa condición lógica
-
-        const codeToRun = textarea.value; // Declara e inicializa variable local
-        logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
-
-        // Constante appendVirtualLog: almacena la función flecha que procesa esta acción en Geolocation API.
-        const appendVirtualLog = (type, args) => {
-            const line = document.createElement("div"); // Declara e inicializa variable local
-            line.className = `log-line ${type}-line`;
-            const timeSpan = document.createElement("span"); // Declara e inicializa variable local
-            timeSpan.className = "log-time";
-            timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
-            line.appendChild(timeSpan);
-
-            // Constante contentText: almacena la función flecha que procesa esta acción en Geolocation API.
-            const contentText = args.map(arg => {
-                if (typeof arg === "object" && arg !== null) { // Evalúa condición lógica
-                    try { // Inicia bloque protegido contra errores
-                        return JSON.stringify(arg, null, 2); // Retorna el resultado de la función
-                    } catch (e) {
-                        return String(arg); // Retorna el resultado de la función
-                    }
-                }
-                return String(arg); // Retorna el resultado de la función
-            }).join(" ");
-
-            const textNode = document.createTextNode(" " + contentText); // Declara e inicializa variable local
-            line.appendChild(textNode);
-            logsContainer.appendChild(line);
-            logsContainer.scrollTop = logsContainer.scrollHeight;
-        };
-
-        const originalLog = console.log; // Declara e inicializa variable local
-        const originalError = console.error; // Declara e inicializa variable local
-        const originalWarn = console.warn; // Declara e inicializa variable local
-        const originalInfo = console.info; // Declara e inicializa variable local
-
-        try { // Inicia bloque protegido contra errores
-            console.log = (...args) => { // Imprime salida en consola
-                originalLog(...args);
-                appendVirtualLog("info", args);
+        const textarea = document.getElementById("liveCodeEditor");
+        if (!textarea) return;
+        this.clearPlayground();
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.title = "Simulación aislada de geolocalización";
+        frame.hidden = true;
+        this.playgroundFrame = frame;
+        const token = this.playgroundToken = String(Date.now()) + "-" + Math.random();
+        const serializar = valor => JSON.stringify(valor).replace(/</g, "\\u003c");
+        const scenario = document.getElementById("geoSimulationScenario")?.value ?? "success";
+        // El editor usa coordenadas ficticias; nunca solicita un permiso real.
+        frame.srcdoc = `<!doctype html><html lang="es"><meta charset="utf-8">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'">
+            <script>
+            const token = ${serializar(token)};
+            const codigo = ${serializar(textarea.value)};
+            const escenario = ${serializar(scenario)};
+            const enviar = (clase,...args) => {
+                const texto = args.map(valor => {
+                    try { return typeof valor === "object" ? JSON.stringify(valor) : String(valor); }
+                    catch { return String(valor); }
+                }).join(" ");
+                parent.postMessage({tipo:"geo-demo", token, clase, texto},"*");
             };
-            console.error = (...args) => { // Imprime salida en consola
-                originalError(...args);
-                appendVirtualLog("error", args);
+            for (const [metodo,clase] of Object.entries({log:"info",info:"info",warn:"warn",error:"error"}))
+                console[metodo] = (...args) => enviar(clase,...args);
+            // Datos constantes y errores reproducibles, no emulación del proveedor de ubicación.
+            const resultado = (ok,error,options={}) => {
+                const code = {denied:1,unavailable:2,timeout:3}[escenario];
+                if (code) error?.({code,message:["","Permiso denegado","Posición no disponible","Tiempo agotado"][code],
+                    PERMISSION_DENIED:1,POSITION_UNAVAILABLE:2,TIMEOUT:3});
+                else ok({coords:{latitude:4.710989,longitude:-74.072092,accuracy:options.enableHighAccuracy?12:100,
+                    altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:Date.now()});
             };
-            console.warn = (...args) => { // Imprime salida en consola
-                originalWarn(...args);
-                appendVirtualLog("warn", args);
+            const geolocation = {
+                getCurrentPosition(ok,error,options) { setTimeout(()=>resultado(ok,error,options),50); },
+                watchPosition(ok,error,options) { return setInterval(()=>resultado(ok,error,options),1000); },
+                clearWatch(id) { clearInterval(id); }
             };
-            console.info = (...args) => { // Imprime salida en consola
-                originalInfo(...args);
-                appendVirtualLog("info", args);
-            };
-
-            const runFn = new Function(codeToRun); // Declara e inicializa variable local
-            runFn();
-
-            AppController.showToast("Código ejecutado");
-        } catch (err) {
-            console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            AppController.showToast("Error al ejecutar código", true);
-        } finally {
-            console.log = originalLog; // Imprime salida en consola
-            console.error = originalError; // Imprime salida en consola
-            console.warn = originalWarn; // Imprime salida en consola
-            console.info = originalInfo; // Imprime salida en consola
-        }
+            const navegador = {geolocation};
+            addEventListener("error", e=>enviar("error",e.message));
+            addEventListener("unhandledrejection", e=>enviar("error",String(e.reason)));
+            try { new Function("navigator","console",codigo)(navegador,console); }
+            catch (error) { enviar("error",error.name + ": " + error.message); }
+            enviar("info","Simulación: datos ficticios; los callbacks pueden seguir informando.");
+            </script></html>`;
+        document.body.append(frame);
     }
 
-    // Vincula las demostraciones interactivas de geolocalización (Slide 2 y Slide 7)
+    // Las consultas reales se inician únicamente mediante los controles expresos.
     static bindGeoLiveDemos() {
-        // Slide 2: Consulta en vivo (getCurrentPosition y watchPosition)
-        const btnTestGeoLive = document.getElementById("btnTestGeoLive"); // Declara e inicializa variable local
-        const btnTestWatchLive = document.getElementById("btnTestWatchLive"); // Declara e inicializa variable local
-        const btnStopWatchLive = document.getElementById("btnStopWatchLive"); // Declara e inicializa variable local
-        const statusBanner = document.getElementById("geoLiveStatusBanner"); // Declara e inicializa variable local
-        const statusText = document.getElementById("geoLiveStatusText"); // Declara e inicializa variable local
-        const metricLat = document.getElementById("metricLat"); // Declara e inicializa variable local
-        const metricLng = document.getElementById("metricLng"); // Declara e inicializa variable local
-        const metricAcc = document.getElementById("metricAcc"); // Declara e inicializa variable local
-        const testStatus = document.getElementById("testGeoLiveStatus"); // Declara e inicializa variable local
-        const consoleOutput1 = document.getElementById("console-output-1"); // Declara e inicializa variable local
-
-        let liveWatchId = null; // Declara e inicializa variable local
-        let liveWatchTick = 0; // Declara e inicializa variable local
-
-        if (btnTestWatchLive) { // Evalúa condición lógica
-            btnTestWatchLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                if (!navigator.geolocation) { // Evalúa condición lógica
-                    AppController.showToast("Geolocalización no compatible", true);
-                    return; // Retorna el resultado de la función
-                }
-
-                liveWatchTick = 0;
-                btnTestWatchLive.style.display = "none";
-                if (btnStopWatchLive) btnStopWatchLive.style.display = "inline-flex"; // Evalúa condición lógica
-
-                if (statusBanner) { // Evalúa condición lógica
-                    statusBanner.className = "geo-status-banner warning";
-                    statusText.textContent = "📡 watchPosition() activo: esperando cambios..."; // Actualiza contenido en el DOM
-                }
-                if (testStatus) testStatus.textContent = "Rastreando en tiempo real"; // Evalúa condición lógica
-
-                liveWatchId = navigator.geolocation.watchPosition(
-                    (pos) => {
-                        liveWatchTick++;
-                        const { latitude, longitude, accuracy, speed } = pos.coords; // Declara e inicializa variable local
-                        if (statusBanner) { // Evalúa condición lógica
-                            statusBanner.className = "geo-status-banner success";
-                            statusText.textContent = `📡 watchPosition() [Tick #${liveWatchTick}] actualizado`; // Actualiza contenido en el DOM
-                        }
-                        if (metricLat) metricLat.textContent = `${latitude.toFixed(6)}°`; // Evalúa condición lógica
-                        if (metricLng) metricLng.textContent = `${longitude.toFixed(6)}°`; // Evalúa condición lógica
-                        if (metricAcc) metricAcc.textContent = `±${Math.round(accuracy)} m`; // Evalúa condición lógica
-
-                        if (consoleOutput1) { // Evalúa condición lógica
-                            const line = document.createElement("div"); // Declara e inicializa variable local
-                            line.className = "term-line";
-                            line.style.color = "var(--emerald)";
-                            line.textContent = `> [watchPosition #${liveWatchId}] Tick #${liveWatchTick}: Lat ${latitude.toFixed(6)}°, Lng ${longitude.toFixed(6)}°, Margen ±${Math.round(accuracy)}m`; // Actualiza contenido en el DOM
-                            consoleOutput1.appendChild(line);
-                            consoleOutput1.scrollTop = consoleOutput1.scrollHeight;
-                        }
-                    },
-                    (err) => {
-                        if (statusBanner) { // Evalúa condición lógica
-                            statusBanner.className = "geo-status-banner error";
-                            statusText.textContent = `Error en watch (${err.code}): ${err.message}`; // Actualiza contenido en el DOM
-                        }
-                    },
-                    { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
-                );
-
-                AppController.showToast(`watchPosition iniciado (ID: #${liveWatchId})`);
-            });
-        }
-
-        if (btnStopWatchLive) { // Evalúa condición lógica
-            btnStopWatchLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                if (liveWatchId !== null) { // Evalúa condición lógica
-                    navigator.geolocation.clearWatch(liveWatchId);
-                    if (statusBanner) { // Evalúa condición lógica
-                        statusBanner.className = "geo-status-banner";
-                        statusText.textContent = `🛑 clearWatch(#${liveWatchId}) ejecutado. Rastreo detenido.`; // Actualiza contenido en el DOM
-                    }
-                    if (consoleOutput1) { // Evalúa condición lógica
-                        const line = document.createElement("div"); // Declara e inicializa variable local
-                        line.className = "term-line";
-                        line.style.color = "var(--amber)";
-                        line.textContent = `> navigator.geolocation.clearWatch(${liveWatchId}) ➔ Sensores GPS y batería liberados.`; // Actualiza contenido en el DOM
-                        consoleOutput1.appendChild(line);
-                        consoleOutput1.scrollTop = consoleOutput1.scrollHeight;
-                    }
-                    liveWatchId = null;
-                    btnStopWatchLive.style.display = "none";
-                    if (btnTestWatchLive) btnTestWatchLive.style.display = "inline-flex"; // Evalúa condición lógica
-                    if (testStatus) testStatus.textContent = "Rastreo detenido"; // Evalúa condición lógica
-                    AppController.showToast("clearWatch() ejecutado");
-                }
-            });
-        }
-
-        if (btnTestGeoLive) { // Evalúa condición lógica
-            btnTestGeoLive.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                if (!navigator.geolocation) { // Evalúa condición lógica
-                    if (statusBanner) { // Evalúa condición lógica
-                        statusBanner.className = "geo-status-banner error";
-                        statusText.textContent = "Geolocalización no soportada en este entorno"; // Actualiza contenido en el DOM
-                    }
-                    return; // Retorna el resultado de la función
-                }
-
-                if (statusBanner) { // Evalúa condición lógica
-                    statusBanner.className = "geo-status-banner warning";
-                    statusText.textContent = "Consultando sensores y satélites..."; // Actualiza contenido en el DOM
-                }
-                if (testStatus) testStatus.textContent = "Esperando respuesta..."; // Evalúa condición lógica
-
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        const { latitude, longitude, accuracy } = pos.coords; // Declara e inicializa variable local
-                        if (statusBanner) { // Evalúa condición lógica
-                            statusBanner.className = "geo-status-banner success";
-                            statusText.textContent = "Posición obtenida con éxito ✅"; // Actualiza contenido en el DOM
-                        }
-                        if (metricLat) metricLat.textContent = `${latitude.toFixed(6)}°`; // Evalúa condición lógica
-                        if (metricLng) metricLng.textContent = `${longitude.toFixed(6)}°`; // Evalúa condición lógica
-                        if (metricAcc) metricAcc.textContent = `±${Math.round(accuracy)} m`; // Evalúa condición lógica
-                        if (testStatus) testStatus.textContent = "Lectura completada"; // Evalúa condición lógica
-
-                        if (consoleOutput1) { // Evalúa condición lógica
-                            consoleOutput1.innerHTML = `
-                                <div class="term-line" style="color: var(--cyan);">&gt; navigator.geolocation.getCurrentPosition(success, error, options)</div>
-                                <div class="term-line" style="color: var(--emerald);">&gt; Latitud: ${latitude.toFixed(6)}° | Longitud: ${longitude.toFixed(6)}°</div>
-                                <div class="term-line" style="color: var(--amber);">&gt; Precisión: ±${Math.round(accuracy)} metros (95% confianza)</div>
-                            `;
-                        }
-                        AppController.showToast("Ubicación real capturada con éxito");
-                    },
-                    (err) => {
-                        // Constante errorTexts: construye el objeto de configuración o estado para Geolocation API.
-                        const errorTexts = {
-                            1: "El usuario denegó el permiso de ubicación (PERMISSION_DENIED).",
-                            2: "Posición no disponible en este momento (POSITION_UNAVAILABLE).",
-                            3: "Tiempo límite de espera excedido (TIMEOUT)."
-                        };
-                        const msg = errorTexts[err.code] || err.message; // Declara e inicializa variable local
-                        if (statusBanner) { // Evalúa condición lógica
-                            statusBanner.className = "geo-status-banner error";
-                            statusText.textContent = `Error (${err.code}): ${msg}`; // Actualiza contenido en el DOM
-                        }
-                        if (testStatus) testStatus.textContent = "Fallo en consulta"; // Evalúa condición lógica
-
-                        if (consoleOutput1) { // Evalúa condición lógica
-                            consoleOutput1.innerHTML = `
-                                <div class="term-line" style="color: var(--rose);">&gt; Error de geolocalización (Código ${err.code}):</div>
-                                <div class="term-line" style="color: var(--rose);">&gt; ${msg}</div>
-                            `;
-                        }
-                        AppController.showToast("No se pudo obtener la ubicación", true);
-                    },
-                    { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
-                );
-            });
-        }
-
-        // Slide 7: Rastreador Completo
-        const btnRunTrackerDemo = document.getElementById("btnRunTrackerDemo"); // Declara e inicializa variable local
-        const trackerBanner = document.getElementById("trackerBanner"); // Declara e inicializa variable local
-        const trackerBannerText = document.getElementById("trackerBannerText"); // Declara e inicializa variable local
-        const trackerLat = document.getElementById("trackerLat"); // Declara e inicializa variable local
-        const trackerLng = document.getElementById("trackerLng"); // Declara e inicializa variable local
-        const trackerAcc = document.getElementById("trackerAcc"); // Declara e inicializa variable local
-        const trackerMapLink = document.getElementById("trackerMapLink"); // Declara e inicializa variable local
-        const trackerDemoResult = document.getElementById("trackerDemoResult"); // Declara e inicializa variable local
-
-        if (btnRunTrackerDemo) { // Evalúa condición lógica
-            btnRunTrackerDemo.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                if (trackerBanner) { // Evalúa condición lógica
-                    trackerBanner.className = "geo-status-banner warning";
-                    trackerBannerText.textContent = "Conectando con hardware GPS..."; // Actualiza contenido en el DOM
-                }
-
-                // Constante procesarExito: almacena la función flecha que procesa esta acción en Geolocation API.
-                const procesarExito = (lat, lng, acc) => {
-                    if (trackerBanner) { // Evalúa condición lógica
-                        trackerBanner.className = "geo-status-banner success";
-                        trackerBannerText.textContent = "Coordenadas fijadas en mapa ✅"; // Actualiza contenido en el DOM
-                    }
-                    if (trackerLat) trackerLat.textContent = `${lat.toFixed(6)}°`; // Evalúa condición lógica
-                    if (trackerLng) trackerLng.textContent = `${lng.toFixed(6)}°`; // Evalúa condición lógica
-                    if (trackerAcc) trackerAcc.textContent = `±${Math.round(acc)} m`; // Evalúa condición lógica
-
-                    // Construye el enlace directo a OpenStreetMap centrado en las coordenadas obtenidas (zoom 16).
-                    const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
-                    if (trackerMapLink) { // Evalúa condición lógica
-                        trackerMapLink.href = osmUrl;
-                        trackerMapLink.style.display = "inline-block";
-                    }
-                    if (trackerDemoResult) { // Evalúa condición lógica
-                        trackerDemoResult.innerHTML = `
-                            <code>Lat: ${lat.toFixed(6)}° | Lng: ${lng.toFixed(6)}° | ±${Math.round(acc)}m</code><br>
-                            <small style="color: var(--emerald);">Enlace generado: <a href="${osmUrl}" target="_blank" style="color: var(--cyan); text-decoration: underline;">Abrir en OpenStreetMap</a></small>
-                        `;
-                    }
-                    AppController.showToast("Rastreador actualizado");
-                };
-
-                if (navigator.geolocation) { // Evalúa condición lógica
-                    navigator.geolocation.getCurrentPosition(
-                        (pos) => procesarExito(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy),
-                        () => {
-                            // Si el usuario deniega o falla, aplicamos coordenadas de demostración pedagógica
-                            procesarExito(40.416775, -3.703790, 8); // Madrid, España
-                        },
-                        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-                    );
-                } else {
-                    procesarExito(40.416775, -3.703790, 8);
-                }
-            });
-        }
+        const get = id => document.getElementById(id);
+        const consultar = get("btnTestGeoLive"), iniciar = get("btnTestWatchLive"), detener = get("btnStopWatchLive");
+        const banner = get("geoLiveStatusBanner"), estado = get("geoLiveStatusText"), status = get("testGeoLiveStatus");
+        const logs = get("console-output-1");
+        let watchId = null, generation = 0, tick = 0;
+        const feedback = (clase, mensaje) => {
+            if (banner) banner.className = "geo-status-banner " + clase;
+            if (estado) estado.textContent = mensaje;
+            if (status) status.textContent = mensaje;
+        };
+        const log = (text) => {
+            if (!logs) return;
+            const node = document.createElement("div");
+            node.className = "term-line";
+            node.textContent = text;
+            logs.append(node);
+            while (logs.children.length > 100) logs.firstElementChild.remove();
+            logs.scrollTop = logs.scrollHeight;
+        };
+        const metrics = (pos, prefix="metric") => {
+            const lat = get(prefix+"Lat"), lng = get(prefix+"Lng"), acc = get(prefix+"Acc");
+            if (lat) lat.textContent = pos ? pos.coords.latitude.toFixed(6)+"°" : "--.------°";
+            if (lng) lng.textContent = pos ? pos.coords.longitude.toFixed(6)+"°" : "--.------°";
+            if (acc) acc.textContent = pos ? "±"+Math.round(pos.coords.accuracy)+" m" : "±-- m";
+        };
+        const buttons = active => {
+            if (iniciar) iniciar.disabled = active;
+            if (consultar) consultar.disabled = active;
+            if (detener) detener.style.display = active ? "inline-flex" : "none";
+        };
+        const release = (notify=false) => {
+            // Invalida también callbacks que el navegador ya haya encolado.
+            generation++;
+            if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+            watchId = null;
+            buttons(false);
+            if (notify) {
+                feedback("", "Rastreo detenido.");
+                log("> clearWatch(): seguimiento cancelado.");
+                iniciar?.focus();
+            }
+        };
+        const supported = () => Boolean(window.isSecureContext && navigator.geolocation);
+        const options = {enableHighAccuracy:true,timeout:6000,maximumAge:0};
+        iniciar?.addEventListener("click", () => {
+            if (!supported()) { feedback("error", "Geolocalización no disponible: utiliza HTTPS o localhost."); return; }
+            if (watchId !== null) return;
+            const mine = ++generation;
+            tick = 0;
+            metrics(null);
+            buttons(true);
+            detener?.focus();
+            feedback("warning", "Rastreo activo: esperando actualizaciones.");
+            watchId = navigator.geolocation.watchPosition(pos => {
+                if (mine !== generation) return;
+                tick++;
+                metrics(pos);
+                feedback("success", "Posición actualizada (lectura "+tick+").");
+                log("> watchPosition: lectura "+tick+"; precisión ±"+Math.round(pos.coords.accuracy)+" m.");
+            }, err => {
+                if (mine !== generation) return;
+                // En una denegación no tiene sentido seguir esperando.
+                if (err.code === 1) { release(); iniciar?.focus(); }
+                feedback("error", "Error de seguimiento ("+err.code+"): "+err.message);
+            }, options);
+        });
+        detener?.addEventListener("click", () => release(true));
+        consultar?.addEventListener("click", () => {
+            if (!supported()) { feedback("error", "Geolocalización no disponible: utiliza HTTPS o localhost."); return; }
+            if (watchId !== null) return;
+            const mine = ++generation;
+            metrics(null);
+            feedback("warning", "Consultando ubicación; puede solicitarse permiso.");
+            navigator.geolocation.getCurrentPosition(pos => {
+                if (mine !== generation) return;
+                metrics(pos);
+                feedback("success", "Posición obtenida.");
+                log("> Lectura única: precisión ±"+Math.round(pos.coords.accuracy)+" m.");
+            }, err => {
+                if (mine !== generation) return;
+                metrics(null);
+                feedback("error", "Error de consulta ("+err.code+"): "+err.message);
+                log("> La consulta falló. Puedes utilizar el simulador sin permiso.");
+            }, options);
+        });
+        const trackerBanner = get("trackerBanner"), trackerText = get("trackerBannerText");
+        const map = get("trackerMapLink"), result = get("trackerDemoResult");
+        let trackerGeneration = 0;
+        const trackerStatus = (clase, mensaje) => {
+            if (trackerBanner) trackerBanner.className = "geo-status-banner "+clase;
+            if (trackerText) trackerText.textContent = mensaje;
+            if (result) result.textContent = mensaje;
+        };
+        const resetTracker = () => {
+            if (map) { map.removeAttribute("href"); map.style.display="none"; }
+            metrics(null,"tracker");
+        };
+        const displayTracker = (pos, simulated) => {
+            metrics(pos,"tracker");
+            trackerStatus("success", simulated ? "Datos ficticios de demostración." : "Posición real obtenida localmente.");
+            const {latitude, longitude} = pos.coords;
+            // No hay petición externa hasta que el estudiante decida abrir el mapa.
+            if (map) {
+                map.href = "https://www.openstreetmap.org/?mlat="+latitude+"&mlon="+longitude+"#map=16/"+latitude+"/"+longitude;
+                map.style.display="inline-block";
+            }
+        };
+        get("btnRunTrackerDemo")?.addEventListener("click", () => {
+            const mine = ++trackerGeneration;
+            resetTracker();
+            if (!supported()) { trackerStatus("error","Geolocalización real no disponible."); return; }
+            trackerStatus("warning","Consultando ubicación; puede solicitarse permiso.");
+            navigator.geolocation.getCurrentPosition(pos => {
+                if (mine === trackerGeneration) displayTracker(pos,false);
+            }, err => {
+                if (mine === trackerGeneration) trackerStatus("error","No se obtuvo ubicación ("+err.code+"). Usa la simulación si prefieres.");
+            }, options);
+        });
+        get("btnSimulateTrackerDemo")?.addEventListener("click", () => {
+            trackerGeneration++;
+            resetTracker();
+            displayTracker({coords:{latitude:4.710989,longitude:-74.072092,accuracy:12}},true);
+        });
+        window.addEventListener("pagehide", () => {
+            release();
+            trackerGeneration++;
+            metrics(null);
+            logs?.replaceChildren();
+            resetTracker();
+            feedback("", "Consulta detenida al salir de la página.");
+            trackerStatus("", "Listo para consultar o simular.");
+        });
     }
 
     static bindEvents() {
@@ -613,9 +543,10 @@ class AppController { // Define clase
         scenarioBtns.forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 // Limpia la selección visual previa antes de resaltar el elemento activo.
-                scenarioBtns.forEach(b => b.classList.remove("active"));
+                scenarioBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
                 // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
+                btn.setAttribute("aria-pressed", "true");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
         });
@@ -648,8 +579,8 @@ class AppController { // Define clase
         if (btnTestHighAccuracy && highAccuracyResult) { // Evalúa condición lógica
             btnTestHighAccuracy.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 highAccuracyResult.innerHTML = `
-                    <span style="color: var(--amber);">enableHighAccuracy: false</span> ➔ Triangulación por Wi-Fi/IP (±100m a ±1km, 50ms, 0% batería extra)<br>
-                    <span style="color: var(--emerald);">enableHighAccuracy: true</span>  ➔ Chip GPS activo (±3m a ±15m, mayor demora, consumo alto de batería) ✅
+                    <span style="color: var(--amber);">enableHighAccuracy: false</span> ➔ No pide precisión alta; la fuente y la precisión varían<br>
+                    <span style="color: var(--emerald);">enableHighAccuracy: true</span> ➔ Solicita mayor precisión; puede aumentar demora y consumo ✅
                 `;
             });
         }
@@ -660,8 +591,8 @@ class AppController { // Define clase
         if (btnTestTimeout && timeoutResult) { // Evalúa condición lógica
             btnTestTimeout.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 timeoutResult.innerHTML = `
-                    <span style="color: var(--cyan);">timeout: 5000 (5 segundos):</span> Si el GPS no fija satélites antes de 5000ms, aborta y dispara <code>error.TIMEOUT</code>.<br>
-                    <small style="color: var(--emerald);">Nota clave: El tiempo que el usuario tarda en aceptar el diálogo de permisos NO descuenta del timeout.</small>
+                    <span style="color: var(--cyan);">timeout: 5000 (5 segundos):</span> Si no se obtiene una posición en el intervalo de adquisición, aborta y dispara <code>error.TIMEOUT</code>.<br>
+                    <small style="color: var(--emerald);">Nota clave: la espera del permiso y de visibilidad no cuenta para el tiempo de adquisición.</small>
                 `;
             });
         }
@@ -672,8 +603,8 @@ class AppController { // Define clase
         if (btnTestMaxAge && maxAgeResult) { // Evalúa condición lógica
             btnTestMaxAge.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 maxAgeResult.innerHTML = `
-                    <span style="color: var(--amber);">maximumAge: 0:</span> Fuerza un nuevo cálculo satelital sin aceptar caché.<br>
-                    <span style="color: var(--emerald);">maximumAge: 60000:</span> Si hay una lectura de hace menos de 1 minuto, la devuelve al instante (0ms de espera).
+                    <span style="color: var(--amber);">maximumAge: 0:</span> No acepta una posición previamente almacenada.<br>
+                    <span style="color: var(--emerald);">maximumAge: 60000:</span> Si hay una lectura de hace menos de 1 minuto, el navegador puede reutilizarla.
                 `;
             });
         }
@@ -719,9 +650,17 @@ class AppController { // Define clase
         const logsContainer = document.getElementById("consoleLogsContainer"); // Declara e inicializa variable local
         if (btnClearConsole && logsContainer) { // Evalúa condición lógica
             btnClearConsole.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
+                this.clearPlayground();
+                this.printLog("info", "Consola limpiada.");
             });
         }
+
+        document.getElementById("liveCodeEditor")?.addEventListener("keydown", event => {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                event.preventDefault();
+                this.runPlaygroundCode();
+            }
+        });
 
         // Slide 10: Retos
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
@@ -775,9 +714,9 @@ class AppController { // Define clase
    - \`3 (TIMEOUT)\`: Tiempo de espera excedido.
 
 4. **Objeto \`options\`:**
-   - \`enableHighAccuracy: true\` (Activa GPS satelital).
+   - \`enableHighAccuracy: true\` (Solicita mayor precisión).
    - \`timeout: 5000\` (Límite en ms).
-   - \`maximumAge: 0\` (Forzar lectura en tiempo real).
+   - \`maximumAge: 0\` (No aceptar una posición almacenada).
 `;
                 navigator.clipboard.writeText(cheatText).then(() => {
                     this.showToast("Chuleta Markdown copiada al portapapeles");
@@ -799,11 +738,11 @@ class AppController { // Define clase
             `;
             terminalSerialized.innerHTML = `
                 <div class="term-line" style="color: var(--emerald);">&gt; if (error.code === error.PERMISSION_DENIED) {</div>
-                <div class="term-line" style="color: var(--cyan);">&gt;   mostrarAlerta("Permiso denegado. Actívalo en el candado del navegador.");</div>
+                <div class="term-line" style="color: var(--cyan);">&gt;   mostrarAlerta("Permiso denegado. Puedes usar la opción manual.");</div>
                 <div class="term-line" style="color: var(--emerald);">&gt; }</div>
             `;
             if (feedbackText) { // Evalúa condición lógica
-                feedbackText.innerHTML = "<strong>PERMISSION_DENIED (1):</strong> Ocurre cuando el usuario cancela o bloquea los permisos. Siempre debes mostrar una guía visual para que sepa cómo desbloquearlo."; // Actualiza contenido en el DOM
+                feedbackText.innerHTML = "<strong>PERMISSION_DENIED (1):</strong> Ocurre cuando el acceso está denegado o bloqueado. Ofrece una alternativa y explica los permisos sin presionar al usuario."; // Actualiza contenido en el DOM
             }
         } else if (scenarioKey === "unavailable") {
             terminalImplicit.innerHTML = `
@@ -866,18 +805,18 @@ class AppController { // Define clase
             if (subLeft) subLeft.textContent = "Pregunta el nombre del vecindario (Wi-Fi / IP)"; // Evalúa condición lógica
             // Bifurca la lógica cuando se cumple (itemsLeft).
             if (itemsLeft) itemsLeft.innerHTML = `
-                <div class="ws-item">Responde casi instantáneamente en pocos milisegundos</div>
-                <div class="ws-item">Ahorra 100% de batería al no encender el chip GPS</div>
+                <div class="ws-item">Puede responder más rápidamente</div>
+                <div class="ws-item">Puede reducir el consumo adicional de energía</div>
             `;
             if (statusLeft) statusLeft.textContent = "Precisión moderada a nivel de vecindario o calle"; // Evalúa condición lógica
             if (arrowLabel) arrowLabel.textContent = "Calibración"; // Evalúa condición lógica
 
             if (avatarRight) avatarRight.textContent = "🛰️"; // Evalúa condición lógica
             if (titleRight) titleRight.textContent = "2. Visor Láser Satelital (enableHighAccuracy: true)"; // Evalúa condición lógica
-            if (subRight) subRight.textContent = "Triangulación por Constelación GPS"; // Evalúa condición lógica
+            if (subRight) subRight.textContent = "Petición de mayor precisión"; // Evalúa condición lógica
             // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
-                <div class="ws-item highlight-item">Ubica la puerta exacta de tu casa con margen métrico</div>
+                <div class="ws-item highlight-item">Ubica la ubicación aproximada de tu casa con margen métrico</div>
                 <div class="ws-item highlight-item">Requiere esperar conexión con satélites y gasta más batería</div>
             `;
             if (statusRight) statusRight.textContent = "Precisión de alta fidelidad (±3 a ±10 metros)"; // Evalúa condición lógica
@@ -904,7 +843,7 @@ class AppController { // Define clase
             // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
                 <div class="ws-item highlight-item">maximumAge > 0: Acepta la última foto si tiene menos de X minutos</div>
-                <div class="ws-item highlight-item">maximumAge: 0: Pide una foto fresca tomada en este segundo exacto</div>
+                <div class="ws-item highlight-item">maximumAge: 0: Pide una foto fresca tomada reciente</div>
             `;
             if (statusRight) statusRight.textContent = "Equilibrio entre inmediatez (caché) y frescura de datos"; // Evalúa condición lógica
 

@@ -709,6 +709,84 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
 
   frame.style.width='1366px';
+  // M45: pruebas de geolocalización sin solicitar ubicación personal a CI.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/12. Geolocalization/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const slideFor=id=>[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#'+id))+1;
+    await waitFor('M45 motor y editor',()=>!!w.AcademySlides&&!!by('geoSimulationScenario'));
+    w.AcademySlides.goToSlide(slideFor('liveCodeEditor'));
+    const editor=by('liveCodeEditor'),run=by('btnRunEditorCode'),out=by('consoleLogsContainer'),select=by('codePresetSelect'),scenario=by('geoSimulationScenario');
+    editor.value='console.log("<\/script><b>literal</b>");try{void parent.document.body}catch(e){console.log("aislado:"+e.name)}try{localStorage.getItem("progreso")}catch(e){console.log("storage:"+e.name)}navigator.geolocation.getCurrentPosition(p=>console.log("lat:"+p.coords.latitude),e=>console.log(e.code));';
+    // Este literal se serializa por el runner dentro de HTML; evita introducir un cierre de script sin escapar.
+    scenario.value='success';const original=w.console.log;
+    run.focus();run.click();
+    await esperarCambioNativo('M45 simulación aislada',()=>out.textContent.includes('lat:4.710989'),()=>({output:out.textContent}));
+    const isolated=d.querySelector('iframe[title="Simulación aislada de geolocalización"]');
+    check('JS M45: editor aislado y salida literal',!!isolated&&isolated.getAttribute('sandbox')==='allow-scripts'&&
+      out.textContent.includes('<\/script><b>literal</b>')&&!out.querySelector('b')&&out.textContent.includes('aislado:SecurityError')&&
+      out.textContent.includes('storage:SecurityError')&&w.console.log===original&&d.activeElement===run&&out.getAttribute('role')==='log');
+    for(const [key,expected] of [['preset-geo-1','Objeto position completo'],['preset-geo-2','Latitud'],['preset-geo-3','PERMISSION_DENIED'],
+      ['preset-geo-4','Precisión obtenida'],['preset-geo-5','enableHighAccuracy'],['preset-geo-6','Enlace al mapa'],
+      ['preset-ex-geo1','Latitud'],['preset-ex-geo2','Permiso denegado'],['preset-ex-geo3','Enlace generado']]){
+      select.value=key;select.dispatchEvent(new w.Event('change'));run.click();
+      await esperarCambioNativo('M45 preset '+key,()=>out.textContent.includes(expected)&&out.textContent.includes('Simulación:'),()=>({key,output:out.textContent}));
+      check('JS M45: ejecuta '+key,out.textContent.includes('Simulación:'));
+    }
+    select.value='preset-geo-3';select.dispatchEvent(new w.Event('change'));
+    for(const [key,expected] of [['denied','PERMISSION_DENIED'],['unavailable','POSITION_UNAVAILABLE'],['timeout','TIMEOUT']]){
+      scenario.value=key;run.click();
+      await esperarCambioNativo('M45 error '+key,()=>out.textContent.includes(expected),()=>({output:out.textContent}));
+      check('JS M45: escenario '+key,out.textContent.includes(expected));
+    }
+    const reto=d.querySelector('[data-load-preset="preset-ex-geo2"]');reto.click();
+    check('JS M45: reto y escenario vinculados',select.value==='preset-ex-geo2'&&scenario.value==='denied'&&editor.value.includes('switch'));
+    editor.value='console.log("atajo")';editor.focus();editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
+    await esperarCambioNativo('M45 atajo',()=>out.textContent.includes('atajo'),()=>({output:out.textContent}));
+    check('JS M45: atajo conserva foco',d.activeElement===editor);
+    by('btnClearConsole').click();check('JS M45: limpiar elimina marco',!d.querySelector('iframe[title="Simulación aislada de geolocalización"]'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M45 viewport '+width,()=>w.innerWidth===width);
+      check('JS M45: editor sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+    frame.style.width='1366px';
+    w.AcademySlides.goToSlide(slideFor('labEditor'));
+    const labPresets=[...d.querySelectorAll('.lab-presets .preset-btn')];
+    labPresets[1].click();
+    await waitFor('M45 diagnóstico de laboratorio',()=>by('labEditor').value.includes('Permiso denegado: ingresar ciudad manualmente'));
+    check('JS M45: laboratorio tiene alternativa reproducible',labPresets.length===2&&by('labPreview').getAttribute('sandbox')==='allow-scripts');
+    // Sustitución explícita del proveedor nativo; se prueba el ciclo de vida de UI, no hardware.
+    const pending=[],watches=[],clears=[],native=Object.getOwnPropertyDescriptor(w.navigator,'geolocation');
+    Object.defineProperty(w.navigator,'geolocation',{configurable:true,value:{
+      getCurrentPosition(ok,err){pending.push({ok,err});},watchPosition(ok,err){watches.push({ok,err});return watches.length-1;},
+      clearWatch(id){clears.push(id);}
+    }});
+    try {
+      w.AcademySlides.goToSlide(slideFor('btnTestGeoLive'));
+      const start=by('btnTestWatchLive'),stop=by('btnStopWatchLive'),status=by('geoLiveStatusText'),pos={coords:{latitude:4,longitude:5,accuracy:10}};
+      start.click();start.click();
+      check('JS M45: solo un watch, foco al detener',watches.length===1&&start.disabled&&d.activeElement===stop);
+      watches[0].ok(pos);check('JS M45: el callback actualiza métricas',by('metricLat').textContent==='4.000000°');
+      stop.click();watches[0].ok({coords:{latitude:99,longitude:1,accuracy:1}});
+      check('JS M45: detener invalida callback y restaura foco',clears.length===1&&clears[0]===0&&status.textContent.includes('detenido')&&d.activeElement===start);
+      by('btnTestGeoLive').click();by('btnTestGeoLive').click();pending[1].ok(pos);pending[0].err({code:1,message:'<img>'});
+      check('JS M45: lectura tardía no reemplaza la nueva',status.textContent==='Posición obtenida.');
+      w.AcademySlides.goToSlide(slideFor('btnRunTrackerDemo'));
+      by('btnRunTrackerDemo').click();pending[2].err({code:1,message:'denegado'});
+      check('JS M45: denegación no muestra ubicación ficticia como real',by('trackerBannerText').textContent.includes('No se obtuvo')&&!by('trackerMapLink').hasAttribute('href'));
+      by('btnSimulateTrackerDemo').click();
+      check('JS M45: simulación explícita y enlace seguro',by('trackerBannerText').textContent.includes('ficticios')&&
+        by('trackerMapLink').href.startsWith('https://www.openstreetmap.org/')&&by('trackerMapLink').rel.includes('noreferrer'));
+      w.AcademySlides.goToSlide(slideFor('btnTestGeoLive'));start.click();
+      // Se simula pagehide para probar limpieza; no se afirma navegación física o GPS.
+      w.dispatchEvent(new w.Event('pagehide'));watches[1].ok(pos);
+      check('JS M45: salida elimina seguimiento y datos',clears.length===2&&by('metricLat').textContent==='--.------°'&&!by('trackerMapLink').hasAttribute('href'));
+    } finally {
+      if(native)Object.defineProperty(w.navigator,'geolocation',native);else delete w.navigator.geolocation;
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');
