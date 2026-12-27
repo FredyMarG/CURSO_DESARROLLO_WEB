@@ -1354,10 +1354,32 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       row.querySelector('.delete').click();
       await esperarCambioNativo('M51 ejercicio borrar',()=>b2('contadorNombres').textContent.startsWith('2 registros')&&!b2('add').disabled,()=>({estado:b2('estadoIdb').textContent}));
       check('JS M51 ejercicio: eliminación tras commit conserva otras filas',!e2.querySelector('.nombres').textContent.includes('Nombre editado M51')&&e2.querySelector('.nombres').textContent.includes('Marcador dos M51'));
+      // Mantener el control de scroll del documento y verificar que los controles no se recorten dentro de la práctica.
+      const demo=e2.querySelector('[data-js-demo="indexed-db"]'), card=demo.querySelector('.contenedor-app');
+      const controls=()=>[...card.querySelectorAll('input,button,.nombre h2,.contador-idb')].filter(el=>el.getClientRects().length);
+      function comprobarReflujo(width,modo){
+        const caja=card.getBoundingClientRect();
+        const fuera=controls().map(el=>({el:el.id||el.className||el.tagName,r:el.getBoundingClientRect()}))
+          .filter(({r})=>r.width<=0||r.left<caja.left-1||r.right>caja.right+1||r.left< -1||r.right>width+1)
+          .map(({el,r})=>({el,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}));
+        const scroll=e2.documentElement.scrollWidth;
+        const valido=scroll<=width+1&&fuera.length===0;
+        check('JS M51 ejercicio: sin desbordamiento a '+width+' ('+modo+')'+(valido?'':' '+JSON.stringify({scroll,fuera})),valido);
+      }
       for(const width of [320,375,390,768,1024,1366,1920]){
         frame.style.width=width+'px';await waitFor('M51 ejercicio viewport '+width,()=>w2.innerWidth===width);
-        check('JS M51 ejercicio: sin desbordamiento a '+width,e2.documentElement.scrollWidth<=width+1);
+        comprobarReflujo(width,'consulta');
       }
+      // Un nombre sin espacios es un caso real que no debe expandir Grid ni ocultar sus acciones.
+      const editable=e2.querySelector('.nombre h2'), original=editable.textContent;
+      editable.focus();editable.textContent='N'.repeat(120);
+      editable.dispatchEvent(new w2.Event('input',{bubbles:true}));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('M51 ejercicio edición viewport '+width,()=>w2.innerWidth===width);
+        comprobarReflujo(width,'edición de nombre largo');
+      }
+      editable.dispatchEvent(new w2.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+      check('JS M51 ejercicio: cancela borrador largo, conserva datos y foco',editable.textContent===original&&!b2('add').disabled&&e2.activeElement===editable);
     }finally{
       // Solo datos de este entorno desechable. No borrar bases ni usar deleteDatabase.
       await operar(browser(),'BD','nombres','readwrite',s=>s.clear());

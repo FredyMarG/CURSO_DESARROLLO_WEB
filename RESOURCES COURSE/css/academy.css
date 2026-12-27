@@ -24733,8 +24733,9 @@ html:root:root body [data-js-demo="indexed-db"] {
 }
 
 .barra-idb input {
-    flex: 1; /* Atajo de flex-grow, flex-shrink y flex-basis (1) para el reparto de espacio. */
-    min-width: 150px;
+    flex: 1 1 150px; /* Prefiere 150px para leer el filtro, pero puede compartir fila o encogerse. */
+    min-width: 0; /* No impone un ancho mínimo superior al espacio entre los bordes de la tarjeta. */
+    max-width: 100%; /* El campo nunca necesita superar el ancho interior de la barra. */
     background: #0b0904; /* Aplica el fondo visual del componente (#0b0904). */
     color: var(--color-texto);
     border: 1px solid var(--borde-suave); /* Dibuja el contorno físico de la caja (1px solid var(--borde-suave)). */
@@ -24791,8 +24792,8 @@ html:root:root body [data-js-demo="indexed-db"] {
 .nombre {
     /* Disposición en cuadrícula de dos columnas: nombre y opciones */
     display: grid;
-    /* Primera columna flexible para el texto y segunda para las opciones */
-    grid-template-columns: 1fr auto;
+    /* El mínimo cero permite que los nombres largos se partan antes de empujar las acciones fuera de la tarjeta. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
     /* Centrado vertical de los elementos */
     align-items: center;
     /* Fondo ligeramente translúcido para cada tarjeta */
@@ -24831,8 +24832,8 @@ html:root:root body [data-js-demo="indexed-db"] {
     user-select: text;
     /* Transición suave al enfocar */
     transition: var(--transicion-rapida);
-    /* Evita desbordamiento si el texto es muy largo */
-    word-break: break-word;
+    min-width: 0; /* Deja que el elemento editable se ajuste a la columna de Grid. */
+    overflow-wrap: anywhere; /* Divide incluso un nombre sin espacios sin ampliar la fila. */
 }
 
 /* Estilo visual cuando el usuario hace clic para editar el h2 (contenteditable) */
@@ -24847,16 +24848,19 @@ html:root:root body [data-js-demo="indexed-db"] {
 
 /* Contenedor de botones de acción (.options) */
 .options {
-    /* Disposición flexible en fila */
-    display: flex;
-    /* Alineación vertical */
-    align-items: center;
-    /* Espacio entre el botón de guardar y eliminar */
-    gap: 6px;
+    display: grid; /* Las dos acciones comparten una cuadrícula sin depender del ancho intrínseco de sus textos. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Cada botón ocupa una columna reducible en vez de sumar dos mínimos automáticos. */
+    min-width: 0; /* Permite encoger el grupo al ancho asignado por la fila padre. */
+    max-width: 100%; /* Acota el grupo incluso cuando un nombre no tiene espacios. */
+    align-items: center; /* Conserva la alineación vertical de las acciones. */
+    gap: 6px; /* Separa Guardar de Eliminar para distinguir sus zonas táctiles. */
 }
 
 /* Estilo base para todos los botones dentro de .options */
 .options button {
+    min-width: 0; /* El texto de la acción se puede distribuir en el espacio de su columna. */
+    overflow-wrap: anywhere; /* Evita que una etiqueta larga ensanche la fila. */
+    white-space: normal; /* Permite saltos de línea sin recortar el texto ni ocultar el botón. */
     /* Fondo transparente */
     background: transparent;
     /* Sin borde por defecto */
@@ -24986,6 +24990,31 @@ html:root:root body [data-js-demo="indexed-db"] {
     padding: 5px 14px; /* Reserva relleno interior (padding: 5px 14px) dentro de la insignia o etiqueta visual (.badge-modulo), separando su contenido del borde y ampliando el área visual o táctil. */
     border-radius: 999px;
     margin-bottom: 12px; /* Aplica separación exterior (margin-bottom: 12px) en la insignia o etiqueta visual (.badge-modulo) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
+}
+
+/* Reflujo del ejercicio en móvil: no oculta contenido, cambia la distribución. */
+@media (max-width: 600px) {
+    & {
+        padding: 16px 0 24px; /* El panel global ya aporta margen lateral; evita consumirlo dos veces en 320px. */
+    }
+    .contenedor-app {
+        padding: clamp(10px, 4vw, 20px); /* Conserva separación interior proporcional sin quitar ancho a los controles. */
+    }
+    .nombre {
+        grid-template-columns: minmax(0, 1fr); /* Apila el nombre y las acciones cuando no caben juntos. */
+        gap: 6px; /* Separa el campo editable de Guardar y Eliminar. */
+    }
+    .options {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); /* Usa dos columnas si caben; en tarjetas angostas pasa a una. */
+    }
+    .contador-idb {
+        max-width: 100%; /* Limita la cápsula de resultados al ancho disponible. */
+        overflow-wrap: anywhere; /* Permite leer todos los contadores aunque la línea necesite partirse. */
+    }
+}
+.nombre h2[contenteditable]:focus-visible {
+    outline: 2px solid var(--color-primario); /* Distingue el campo al recibir foco por teclado sin modificar su geometría. */
+    outline-offset: 2px; /* Separa el indicador del texto editable y del borde interior. */
 }
 
 }

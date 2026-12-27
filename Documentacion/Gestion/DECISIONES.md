@@ -1,5 +1,8 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-10B · 2026-12-27
+
+Corregir el reflujo demostrado del ejercicio 25 de IndexedDB en la hoja central, limitando las reglas al escenario. No ocultar controles ni relajar la comprobación previa; conservar datos y solución. Comprobar consulta, edición larga y cancelación en Chrome a siete anchuras; el fallo no implica reabrir otros cursos. Ver [AUDITORIAS.md](AUDITORIAS.md) y [TAREAS.md](TAREAS.md).
 ## JS-AVANZADO-CONTENIDO-10 · 2026-12-27
 
 M51: la demostración de terminal no debe abrir las bases del navegador; mantener BD/nombres para el ejercicio y LaboratorioMasterDB/usuarios para el dashboard. Confirmar escritura al completar transacción y renderizar datos en texto. Muestras a demanda, operaciones acotadas y respaldo no ficticio; conservar claves, rutas y plantilla. No ampliar V1.0 ni sustituir validación humana.

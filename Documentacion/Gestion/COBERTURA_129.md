@@ -1,5 +1,6 @@
 # Cobertura de los cinco cursos · 17 de diciembre de 2026
 
+Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-10B): `b66c9af6cb97202d44c515ddfa9e4b03f207b65e`, Pages exitosa, 100/100 contenido JS en Windows y Ubuntu; CI fallida por desbordamiento a 320 px del ejercicio M51. Dashboard y casos de transacción, aislamiento y persistencia aprobados; no se acredita cierre del bloque. Corrección CSS y refuerzo de prueba publicados conjuntamente, nuevo CI/Pages pendientes. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md).
 Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-10): CI/Pages exitosas `72eea43f4c04a4b3e2e7b9f2d9156e75d8a5dac3`, M50 35/35 y JS Chrome 1087/1087. M51 IndexedDB y ejercicio 25 contrastados y corregidos localmente: aislamiento de datos, transacciones, aborto, texto literal, CRUD, guía y solucionario; CI/Pages del SHA nuevo pendientes. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). No acredita dominio.
 
 Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-09): CI/Pages exitosas de `3f214974f09c037ed001bfe2daa1b6fab69f703c`, M49 32/32 y JavaScript Chrome 1052/1052, 60 módulos. M50 Cookies y ejercicio 30 corregidos y contrastados localmente: ámbito, caducidad, atributos, aislamiento de datos y confirmación observable, guía/lector y solucionario; nuevo CI/Pages pendientes. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). No acredita dominio.
