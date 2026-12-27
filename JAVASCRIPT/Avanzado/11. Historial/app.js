@@ -2,7 +2,8 @@
  * ============================================================================
  * JAVASCRIPT (AVANZADO) - MÓDULO: OBJETO HISTORY (API DE HISTORIAL)
  * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL, SIMULADORES INTERACTIVOS, AUDIO Y PLAYGROUND
+ * CONTROLADOR PRINCIPAL, SIMULADORES Y EDITOR AISLADO
+ * Depende del DOM de index.html, la plantilla de navegación y SimuladorHistory (main.js).
  * ============================================================================
  */
 
@@ -73,15 +74,20 @@ console.log("=== INSPECCIÓN DEL HISTORIAL ===");
 console.log("Total de entradas en la sesión (history.length):", window.history.length);
 console.log("Estado actual (history.state):", window.history.state);
 
+// Prepara entradas antes de recorrer la pila del modelo.
+window.history.pushState({ vista: "lista" }, "", "?vista=lista");
+window.history.pushState({ vista: "detalle" }, "", "?vista=detalle");
 // Simulación de retroceso
 console.log("\\n-> Retrocediendo 1 página con history.back()...");
-// window.history.back(); // Descomentar en entorno con navegación previa
+window.history.back();
+console.log(window.location.search);
 
 // Simulación de avance
 console.log("-> Avanzando 1 página con history.forward()...");
-// window.history.forward();
+window.history.forward();
+console.log(window.location.search);
 
-console.log("¡Comandos analizados correctamente!");`,
+console.log("¡Comandos ejecutados en el modelo!");`,
 
         'preset-hist-2': `// 2. Saltos Relativos con history.go(delta)
 console.log("=== NAVEGACIÓN RELATIVA CON GO() ===");
@@ -90,13 +96,16 @@ console.log("history.go(1)   <===>  history.forward()");
 console.log("history.go(0)   <===>  location.reload()");
 
 console.log("\\n-> Probando cálculo de deltas:");
+for (const pagina of [1, 2, 3]) window.history.pushState({ pagina }, "", "?pagina=" + pagina);
 const saltar = (delta) => {
     console.log(\`Ejecutando salto relativo: \${delta > 0 ? '+' : ''}\${delta} páginas\`);
-    // window.history.go(delta);
+    window.history.go(delta);
+    console.log(window.location.search);
 };
 
 saltar(-2); // Salta dos páginas atrás
-saltar(3);  // Salta tres páginas adelante`,
+saltar(2);  // Salta dos páginas adelante
+saltar(3);  // Fuera del rango: no cambia de entrada`,
 
         'preset-hist-3': `// 3. Adición de Entradas con pushState()
 console.log("=== AGREGANDO ENTRADA CON PUSHSTATE ===");
@@ -133,6 +142,7 @@ window.history.replaceState(estadoFiltro, "", "?filtro=laptops-gaming&page=2");
 
 console.log("✅ Entrada actual sobrescrita.");
 console.log("Longitud posterior:", window.history.length, "(¡Permanece idéntica!)");
+console.log("URL actualizada:", window.location.search);
 console.log("history.state actualizado:", window.history.state);`,
 
         'preset-hist-5': `// 5. Lectura de history.state y Evento popstate
@@ -146,7 +156,11 @@ const miManejador = (event) => {
 
 window.addEventListener('popstate', miManejador);
 console.log("Listener registrado en window.");
-console.log("Pulsa las flechas Atrás / Adelante del navegador para probar.");
+console.log("Recorre la pila del modelo sin abandonar la academia.");
+window.history.pushState({ seccion: "catalogo" }, "", "?seccion=catalogo");
+window.history.pushState({ seccion: "detalle" }, "", "?seccion=detalle");
+window.history.back();
+window.history.forward();
 
 // NOTA: Para remover el listener más adelante:
 // window.removeEventListener('popstate', miManejador);`,
@@ -185,7 +199,8 @@ app.ruta('/inicio', (s) => console.log("🏠 Renderizando Inicio"));
 app.ruta('/articulos', (s) => console.log("📰 Renderizando Artículos"));
 
 app.navegar('/inicio', { rol: 'admin' });
-app.navegar('/articulos', { cat: 'js' });`,
+app.navegar('/articulos', { cat: 'js' });
+window.history.back();`,
 
         // Presets de los Retos Prácticos
         'preset-ex-hist1': `// RETO NIVEL 1: Paginador con pushState
@@ -286,7 +301,8 @@ class CheckoutFlow {
 
 const checkout = new CheckoutFlow();
 checkout.avanzar(2); // Datos de entrega
-checkout.avanzar(3); // Método de pago`
+checkout.avanzar(3); // Método de pago
+checkout.cancelar();`
     };
 
     /* ==========================================================================
@@ -409,7 +425,7 @@ checkout.avanzar(3); // Método de pago`
 
             // Slide 10: Cheat Sheet & Retos
             this.dom.accordionHeaders = document.querySelectorAll('.accordion-header'); // Obtiene referencia al elemento del DOM
-            this.dom.btnLoadChallenges = document.querySelectorAll('[data-load-challenge]'); // Obtiene referencia al elemento del DOM
+            this.dom.btnLoadChallenges = document.querySelectorAll('[data-load-preset]'); // Obtiene referencia al elemento del DOM
             this.dom.btnRestartPresentation = document.getElementById('btnRestartPresentation'); // Obtiene referencia al elemento del DOM
             this.dom.btnCopySummaryCheat = document.getElementById('btnCopySummaryCheat'); // Obtiene referencia al elemento del DOM
 
@@ -426,6 +442,18 @@ checkout.avanzar(3); // Método de pago`
         }
 
         bindEvents() {
+            // Solo recibe mensajes del marco opaco de esta ejecución, no de otros marcos.
+            window.addEventListener("message", event => {
+                const dato = event.data;
+                if (!this.playgroundFrame || event.source !== this.playgroundFrame.contentWindow ||
+                    event.origin !== "null" || dato?.tipo !== "historial-demo" ||
+                    dato.token !== this.playgroundToken || typeof dato.texto !== "string") return;
+                const clases = ["log-line", "info-line", "warn-line", "error-line"];
+                this.printToConsole(dato.texto.slice(0, 5000), clases.includes(dato.clase) ? dato.clase : "log-line");
+            });
+            // Retira las tareas del editor al abandonar la página.
+            window.addEventListener("pagehide", () => this.clearConsole());
+            document.getElementById("btnHistoryConsoleExamples")?.addEventListener("click", () => ejecutarEjemplosHistory());
             // Conserva los eventos de cada simulador; la navegación se monta desde slides.js.
             // Slide 2: Mockup Navegador
             if (this.dom.btnMockBack) this.dom.btnMockBack.addEventListener('click', () => this.mockNavBack()); // Evalúa condición lógica
@@ -495,6 +523,13 @@ checkout.avanzar(3); // Método de pago`
                 });
             }
             if (this.dom.btnRunEditorCode) this.dom.btnRunEditorCode.addEventListener('click', () => this.runPlaygroundCode()); // Evalúa condición lógica
+            // El atajo anunciado ejecuta el editor, sin mover el foco ni activar navegación.
+            this.dom.liveCodeEditor?.addEventListener("keydown", event => {
+                if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                    event.preventDefault();
+                    this.runPlaygroundCode();
+                }
+            });
             if (this.dom.btnClearConsole) this.dom.btnClearConsole.addEventListener('click', () => this.clearConsole()); // Evalúa condición lógica
 
             // Slide 10: Acordeones
@@ -513,8 +548,10 @@ checkout.avanzar(3); // Método de pago`
             // Cargar retos al Playground
             this.dom.btnLoadChallenges.forEach(btn => {
                 btn.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    const challengeKey = e.currentTarget.getAttribute('data-load-challenge'); // Declara e inicializa variable local
-                    this.goToSlide(9);
+                    const challengeKey = e.currentTarget.getAttribute('data-load-preset'); // Declara e inicializa variable local
+                    const slides = [...document.querySelectorAll('.presentation-wrapper .slide')];
+                    const destino = slides.findIndex(slide => slide.querySelector('#liveCodeEditor'));
+                    if (destino >= 0) this.goToSlide(destino + 1);
                     if (this.dom.codePresetSelect) { // Evalúa condición lógica
                         this.dom.codePresetSelect.value = challengeKey;
                     }
@@ -624,7 +661,10 @@ checkout.avanzar(3); // Método de pago`
             if (prompt) { // Evalúa condición lógica
                 prompt.textContent = text; // Actualiza contenido en el DOM
             } else {
-                this.dom.consoleOutput1.innerHTML = `<div class="console-prompt">${text}</div>`; // Actualiza contenido en el DOM
+                const linea = document.createElement("div");
+                linea.className = "console-prompt";
+                linea.textContent = text;
+                this.dom.consoleOutput1.append(linea);
             }
         }
 
@@ -797,10 +837,12 @@ checkout.avanzar(3); // Método de pago`
                 urlActual: window.location.href
             };
             if (this.dom.historyStateResult) { // Evalúa condición lógica
-                this.dom.historyStateResult.innerHTML = `
-                    <strong>Lectura inmediata de window.history.state:</strong><br/>
-                    <code>${JSON.stringify(res, null, 2)}</code>
-                `;
+                const titulo = document.createElement("strong");
+                titulo.textContent = "Lectura real de window.history.state:";
+                const contenido = document.createElement("code");
+                try { contenido.textContent = JSON.stringify(res, null, 2); }
+                catch { contenido.textContent = "Estado no representable en JSON; consulta history.state en DevTools."; }
+                this.dom.historyStateResult.replaceChildren(titulo, document.createElement("br"), contenido);
             }
         }
 
@@ -817,12 +859,13 @@ checkout.avanzar(3); // Método de pago`
 
         testNoTriggerRule() {
             if (this.dom.noTriggerResult) { // Evalúa condición lógica
-                this.dom.noTriggerResult.innerHTML = `
-                    <span style="color: var(--amber); font-weight: bold;">⚠️ Verificación de Regla de Oro:</span><br/>
-                    Se ejecutó <code>history.pushState({ demo: true }, '', '?demo=ok')</code>.<br/>
-                    El evento <strong>popstate NO se disparó</strong>.<br/>
-                    <em>Conclusión: Si usas pushState, debes renderizar tú mismo la vista en tu código.</em>
-                `;
+                const modelo = new SimuladorHistory();
+                let notificaciones = 0;
+                modelo.addEventListener("popstate", () => notificaciones++);
+                modelo.pushState({ demo: true }, "", "?demo=ok");
+                modelo.replaceState({ demo: false }, "", "?demo=editado");
+                this.dom.noTriggerResult.textContent =
+                    `Modelo: pushState y replaceState generaron ${notificaciones} eventos popstate. En el navegador tampoco lo disparan directamente: renderiza la vista desde tu código.`;
             }
         }
 
@@ -923,7 +966,7 @@ checkout.avanzar(3); // Método de pago`
                 if (this.dom.officeItemsLeft) { // Evalúa condición lógica
                     this.dom.officeItemsLeft.innerHTML = `
                         <div class="ws-item">Lavas un plato nuevo y lo colocas en la cima de la torre</div>
-                        <div class="ws-item">El tamaño total de la pila (history.length) se incrementa en +1</div>
+                        <div class="ws-item">Al final, history.length aumenta en uno; al retroceder se descartan entradas futuras</div>
                     `;
                 }
                 if (this.dom.officeStatusLeft) this.dom.officeStatusLeft.textContent = 'El usuario podrá volver al plato anterior pulsando "Atrás"'; // Evalúa condición lógica
@@ -939,7 +982,7 @@ checkout.avanzar(3); // Método de pago`
                 }
                 if (this.dom.officeStatusRight) this.dom.officeStatusRight.textContent = 'Evita inflar la pila al filtrar búsquedas o cambiar de pestaña'; // Evalúa condición lógica
 
-                if (this.dom.officeArrowLabel) this.dom.officeArrowLabel.textContent = 'Pila LIFO'; // Evalúa condición lógica
+                if (this.dom.officeArrowLabel) this.dom.officeArrowLabel.textContent = 'Secuencia con índice'; // Evalúa condición lógica
                 if (this.dom.officeBannerIcon) this.dom.officeBannerIcon.textContent = '🍽️'; // Evalúa condición lógica
                 if (this.dom.officeBannerText) { // Evalúa condición lógica
                     this.dom.officeBannerText.innerHTML = '<strong>pushState vs replaceState:</strong> Usa <code>pushState()</code> cuando el cambio represente una página nueva a la que el usuario querrá volver; usa <code>replaceState()</code> para filtros, paginación o formularios multipaso.'; // Actualiza contenido en el DOM
@@ -989,89 +1032,71 @@ checkout.avanzar(3); // Método de pago`
         }
 
         clearConsole() {
-            if (this.dom.consoleLogsContainer) { // Evalúa condición lógica
-                this.dom.consoleLogsContainer.innerHTML = ''; // Actualiza contenido en el DOM
-            }
+            // Retirar el marco termina sus tareas pendientes y deja inválido el token anterior.
+            this.playgroundFrame?.remove();
+            this.playgroundFrame = null;
+            this.playgroundToken = null;
+            this.dom.consoleLogsContainer?.replaceChildren();
         }
 
-        printToConsole(msg, lineClass = 'log-line') {
-            if (!this.dom.consoleLogsContainer) return; // Evalúa condición lógica
-            const line = document.createElement('div'); // Declara e inicializa variable local
+        printToConsole(msg, lineClass = "log-line") {
+            const contenedor = this.dom.consoleLogsContainer;
+            if (!contenedor) return;
+            const line = document.createElement("div");
             line.className = `log-line ${lineClass}`;
-
-            const time = new Date().toLocaleTimeString(); // Declara e inicializa variable local
-            const timeSpan = `<span class="log-time">[${time}]</span> `; // Declara e inicializa variable local
-
-            if (typeof msg === 'object') { // Evalúa condición lógica
-                try { // Inicia bloque protegido contra errores
-                    line.innerHTML = timeSpan + `<pre style="margin:0; display:inline;">${JSON.stringify(msg, null, 2)}</pre>`; // Actualiza contenido en el DOM
-                } catch (e) {
-                    line.innerHTML = timeSpan + String(msg); // Actualiza contenido en el DOM
-                }
-            } else {
-                line.innerHTML = timeSpan + String(msg); // Actualiza contenido en el DOM
-            }
-
-            this.dom.consoleLogsContainer.appendChild(line);
-            this.dom.consoleLogsContainer.scrollTop = this.dom.consoleLogsContainer.scrollHeight;
+            const tiempo = document.createElement("span");
+            tiempo.className = "log-time";
+            tiempo.textContent = `[${new Date().toLocaleTimeString()}] `;
+            // La salida del estudiante es texto, nunca marcado ejecutable.
+            line.append(tiempo, document.createTextNode(String(msg)));
+            contenedor.append(line);
+            // Acota la salida para evitar acumular nodos sin límite.
+            while (contenedor.children.length > 100) contenedor.firstElementChild.remove();
+            contenedor.scrollTop = contenedor.scrollHeight;
         }
 
         runPlaygroundCode() {
-            if (!this.dom.liveCodeEditor) return; // Evalúa condición lógica
-            const code = this.dom.liveCodeEditor.value; // Declara e inicializa variable local
-
+            if (!this.dom.liveCodeEditor) return;
+            const code = this.dom.liveCodeEditor.value;
             this.clearConsole();
-            const oldLog = console.log; // Declara e inicializa variable local
-            const oldInfo = console.info; // Declara e inicializa variable local
-            const oldWarn = console.warn; // Declara e inicializa variable local
-            const oldError = console.error; // Declara e inicializa variable local
-
-            // Constante formatArgs: almacena la función flecha que procesa esta acción en 11. Historial.
-            const formatArgs = (args) => {
-                // Entrega args.map(arg => { al invocador.
-                return args.map(arg => {
-                    if (arg === null) return 'null'; // Evalúa condición lógica
-                    if (arg === undefined) return 'undefined'; // Evalúa condición lógica
-                    if (typeof arg === 'object') { // Evalúa condición lógica
-                        try { // Inicia bloque protegido contra errores
-                            return JSON.stringify(arg); // Retorna el resultado de la función
-                        } catch (e) {
-                            return String(arg); // Retorna el resultado de la función
-                        }
-                    }
-                    return String(arg); // Retorna el resultado de la función
-                }).join(' ');
-            };
-
-            console.log = (...args) => { // Imprime salida en consola
-                oldLog(...args);
-                this.printToConsole(formatArgs(args), 'log-line');
-            };
-            console.info = (...args) => { // Imprime salida en consola
-                oldInfo(...args);
-                this.printToConsole(formatArgs(args), 'info-line');
-            };
-            console.warn = (...args) => { // Imprime salida en consola
-                oldWarn(...args);
-                this.printToConsole(formatArgs(args), 'warn-line');
-            };
-            console.error = (...args) => { // Imprime salida en consola
-                oldError(...args);
-                this.printToConsole(formatArgs(args), 'error-line');
-            };
-
-            try { // Inicia bloque protegido contra errores
-                const runFn = new Function(code); // Declara e inicializa variable local
-                runFn();
-                this.printToConsole('--- Ejecución completada sin errores ---', 'info-line');
-            } catch (err) {
-                this.printToConsole(`Error de ejecución: ${err.name} - ${err.message}`, 'error-line');
-            } finally {
-                console.log = oldLog; // Imprime salida en consola
-                console.info = oldInfo; // Imprime salida en consola
-                console.warn = oldWarn; // Imprime salida en consola
-                console.error = oldError; // Imprime salida en consola
-            }
+            const frame = document.createElement("iframe");
+            // Sin allow-same-origin el código no puede leer el DOM o almacenamiento de la academia.
+            frame.setAttribute("sandbox", "allow-scripts");
+            frame.title = "Ejecución aislada del modelo de historial";
+            frame.hidden = true;
+            const token = String(Date.now()) + "-" + Math.random();
+            this.playgroundFrame = frame;
+            this.playgroundToken = token;
+            // Serializa como literal JS y escapa < para impedir que cierre el script del marco.
+            const serializar = valor => JSON.stringify(valor).replace(/</g, "\\u003c");
+            frame.srcdoc = `<!doctype html><html lang="es"><meta charset="utf-8">
+                <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'">
+                <script>
+                const token = ${serializar(token)};
+                const codigo = ${serializar(code)};
+                const enviar = (clase, ...args) => {
+                    const texto = args.map(valor => {
+                        try { return typeof valor === "object" ? JSON.stringify(valor) : String(valor); }
+                        catch { return String(valor); }
+                    }).join(" ");
+                    parent.postMessage({tipo:"historial-demo",token,clase,texto},"*");
+                };
+                // Captura únicamente la consola de este marco; sigue disponible para temporizadores.
+                for (const [metodo, clase] of Object.entries({log:"log-line",info:"info-line",warn:"warn-line",error:"error-line"}))
+                    console[metodo] = (...args) => enviar(clase,...args);
+                const modelo = new (${SimuladorHistory.toString()})();
+                const ventana = {history:modelo,location:modelo.location,
+                    addEventListener:modelo.addEventListener.bind(modelo),
+                    removeEventListener:modelo.removeEventListener.bind(modelo)};
+                addEventListener("error", evento => enviar("error-line", evento.message));
+                addEventListener("unhandledrejection", evento => enviar("error-line", String(evento.reason)));
+                try {
+                    // Solo dentro del marco opaco; los nombres window/history/location señalan el modelo.
+                    new Function("window","history","location","console",codigo)(ventana,modelo,modelo.location,console);
+                    enviar("info-line","Fin de la ejecución síncrona; las tareas pendientes pueden seguir informando.");
+                } catch (error) { enviar("error-line",error.name + ": " + error.message); }
+                </script></html>`;
+            document.body.append(frame);
         }
 
         /* --------------------------------------------------------------------------

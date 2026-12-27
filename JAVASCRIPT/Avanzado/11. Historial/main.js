@@ -3,8 +3,8 @@
  * 📜 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DEL OBJETO HISTORY (API DE HISTORIAL)
  * ==============================================================================
  * Archivo: main.js
- * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
- * Ejecución: Directamente en la consola del navegador o en terminal con 'node main.js'
+ * Propósito: Guía práctica ejecutable, comentada con ejemplos del modelo didáctico
+ * Ejecución: botón «Ejemplos completos en DevTools» o terminal con 'node main.js'
  * 
  * TEMARIO DEL MÓDULO (DOCUMENTACION/apuntes/HISTORIAL.md):
  * 1. Introducción al objeto 'history' y el modelo de pila de navegación (stack)
@@ -18,7 +18,7 @@
  * 9. La regla de oro: pushState y replaceState NUNCA disparan el evento popstate
  * 10. Analogía 1 del Mundo Real: La Pila de Platos 🍽️ (pushState vs. replaceState)
  * 11. Analogía 2 del Mundo Real: El Álbum de Fotos con Notas 📖 (state y popstate)
- * 12. Diagrama de flujo conceptual: Pila LIFO, puntero de navegación y truncamiento
+ * 12. Diagrama de flujo conceptual: Lista de entradas, puntero de navegación y truncamiento
  * 13. Buenas prácticas: Manejo seguro de 'state === null' y configuración de servidor SPA
  * 14. Errores comunes: DOMException SecurityError (Cross-Origin) y el error 404 en F5
  * 15. Proyecto Integrador: Mini Router SPA Completo con gestión de estado e historial
@@ -42,229 +42,94 @@ function imprimirSeparador(numeroBloque, titulo) {
 // ==============================================================================
 // COMPATIBILIDAD UNIVERSAL Y AISLAMIENTO SEGURO
 // ==============================================================================
-// Para permitir que este script se ejecute tanto en Node.js como en navegadores
-// web (incluso bajo protocolo file:///) sin provocar recargas de página destructivas
-// (como go(0)) ni errores de origen nulo, empleamos un simulador de History
-// de alta fidelidad que reproduce al 100% las especificaciones del W3C/WHATWG.
-
-// Definimos la clase del simulador de la API de historial para entornos sin navegador o con restricciones
+// Modelo didáctico en memoria, no la API nativa ni un navegador completo.
+// El modelo notifica inmediatamente; el recorrido del navegador real es asíncrono.
 class SimuladorHistory {
-    // Constructor que inicializa el origen base seguro de la simulación
     constructor(origen = "https://ejemplo.curso.dev") {
-        // Almacena el origen HTTP base para verificar reglas de Same-Origin Policy
-        this._origen = origen;
-        // Registro interno de oyentes para el evento personalizado 'popstate'
-        this._listeners = { popstate: [] };
-        // Estructura interna de pila (Array) que almacena las entradas históricas de navegación
-        this._stack = [{
-            // Estado inicial nulo de la primera página cargada
-            state: null,
-            // URL completa inicial de arranque de la aplicación
-            url: `${origen}/index.html`,
-            // Título asociado a la entrada inicial
-            title: "Página Inicial"
-        }];
-        // Puntero numérico que señala el índice del elemento actualmente activo en la pila
+        // Normaliza protocolo, host y puerto; el modelo solo admite orígenes HTTP(S).
+        const base = new URL(origen);
+        if (!["http:", "https:"].includes(base.protocol)) throw new TypeError("Se requiere un origen HTTP(S)");
+        this._origen = base.origin;
+        // Un Set evita registrar dos veces el mismo manejador; solo admite popstate.
+        this._listeners = new Set();
+        // Una pila de entradas independientes y un índice representan el historial.
+        this._stack = [{ state: null, url: this._origen + "/index.html" }];
         this._pointer = 0;
-        // Objeto reactivo location que emula window.location de los navegadores
-        this.location = {
-            // Dirección URL completa actual visible
-            href: `${origen}/index.html`,
-            // Origen de protocolo, dominio y puerto
-            origin: origen,
-            // Ruta relativa del recurso solicitado
-            pathname: "/index.html",
-            // Parámetros de consulta (query string) iniciales vacíos
-            search: "",
-            // Fragmento hash de la URL inicial vacío
-            hash: ""
-        };
+        this.location = {}; // Mantiene una referencia estable para el ejemplo.
+        this._actualizarLocation(this._stack[0].url);
     }
 
-    // Getter que emula la propiedad 'history.length' devolviendo el número total de entradas en la pila
-    get length() {
-        // Entrega this._stack.length al invocador.
-        return this._stack.length;
-    }
+    get length() { return this._stack.length; } // Incluye las entradas futuras.
+    // structuredClone conserva false, 0, fechas y ciclos; no confunde falsy con null.
+    get state() { return structuredClone(this._stack[this._pointer].state); }
+    back() { this.go(-1); } // Una entrada anterior.
+    forward() { this.go(1); } // Una entrada posterior.
 
-    // Getter que emula 'history.state' devolviendo una copia profunda del estado de la entrada activa
-    get state() {
-        // Obtiene la entrada correspondiente a la posición actual del puntero
-        const item = this._stack[this._pointer];
-        // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
-        return item && item.state ? JSON.parse(JSON.stringify(item.state)) : null;
-    }
-
-    // Método que emula 'history.back()' retrocediendo exactamente una posición en la pila
-    back() {
-        // Delega la operación en el método go pasando un delta de -1
-        this.go(-1);
-    }
-
-    // Método que emula 'history.forward()' avanzando exactamente una posición en la pila
-    forward() {
-        // Delega la operación en el método go pasando un delta de +1
-        this.go(1);
-    }
-
-    // Método que emula 'history.go(delta)' permitiendo saltos relativos arbitrarios en el historial
     go(delta = 0) {
-        // Si el delta es cero, la especificación dicta recargar el documento actual
+        // Limitación explícita del modelo: solo deltas enteros, no coerciones Web IDL.
+        if (!Number.isInteger(delta)) throw new TypeError("El delta del modelo debe ser entero");
         if (delta === 0) {
-            // Imprime mensaje explicativo informando de la simulación de recarga (location.reload())
-            console.log("   [Simulador] -> history.go(0): Simula recarga completa del documento (location.reload).");
-            // Sale inmediatamente para evitar bucles o recargas reales no deseadas
-            return;
+            console.log("[Modelo] go(0): representa una recarga sin recargar el documento real.");
+            return; // No cambia índice ni notifica popstate en esta simulación.
         }
-        // Prepara nuevoIndex con el valor derivado de this._pointer + delta.
         const nuevoIndex = this._pointer + delta;
-        // Bifurca la lógica cuando se cumple (nuevoIndex >= 0 && nuevoIndex < this._stack.).
-        if (nuevoIndex >= 0 && nuevoIndex < this._stack.length) {
-            // Actualiza el puntero interno a la nueva posición alcanzada
-            this._pointer = nuevoIndex;
-            // Extrae la entrada histórica en esa posición de la pila
-            const item = this._stack[this._pointer];
-            // Actualiza el objeto location con la URL del registro activado
-            this._actualizarLocation(item.url);
-
-            // Crea el objeto de evento popstate conteniendo el estado clonado y el tipo de evento
-            const evt = { state: this.state, type: "popstate" };
-            // Notifica y ejecuta cada una de las funciones escuchadoras suscritas a 'popstate'
-            this._listeners.popstate.forEach(fn => fn(evt));
-        } else {
-            // Si el índice excede los límites (más atrás que el origen o más adelante que el tope)
-            console.log(`   [Simulador] -> history.go(${delta}): Límite de pila alcanzado (sin efecto).`);
-        }
+        // Un destino fuera de la pila no modifica estado ni emite un evento.
+        if (nuevoIndex < 0 || nuevoIndex >= this.length) return;
+        this._pointer = nuevoIndex;
+        this._actualizarLocation(this._stack[nuevoIndex].url);
+        // El objeto contiene una copia del estado restaurado; notificación síncrona simplificada.
+        const evt = { state: this.state, type: "popstate" };
+        // Copia el conjunto antes de notificar para evitar añadir suscriptores a mitad del recorrido.
+        Array.from(this._listeners).forEach(fn => fn(evt));
     }
 
-    // Método que emula 'history.pushState(state, unused, url)' agregando una nueva entrada a la pila
+    _crearEntrada(state, url) {
+        // Resuelve rutas relativas y URLs //host antes de validar o tocar la pila.
+        const resuelta = url == null ? new URL(this.location.href) : new URL(url, this.location.href);
+        if (resuelta.origin !== this._origen || !["http:", "https:"].includes(resuelta.protocol) ||
+            resuelta.username || resuelta.password) {
+            throw new DOMException("No se permite cambiar el origen o las credenciales en el modelo", "SecurityError");
+        }
+        // Una función no es clonable: el error ocurre antes de tocar las entradas existentes.
+        return { state: structuredClone(state), url: resuelta.href };
+    }
+
     pushState(state, unused, url) {
-        // Validación de seguridad para URLs absolutas con protocolo HTTP o HTTPS
-        if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
-            // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
-            try {
-                // Parsea la URL candidata usando la clase estándar URL
-                const parsed = new URL(url);
-                // Si el origen de la URL difiere del origen base registrado, se rechaza la operación
-                if (parsed.origin !== this._origen) {
-                    // Lanza excepción emulando el DOMException SecurityError del navegador
-                    throw new Error("SecurityError: No se permite cambiar el origen (Same-Origin Policy)");
-                }
-            } catch (err) {
-                // Si el error corresponde al SecurityError, se propaga hacia arriba
-                if (err.message.includes("SecurityError")) throw err;
-            }
-        }
-
-        // Si el puntero actual no está en la cima (usuario retrocedió previamente), truncamos entradas futuras
-        if (this._pointer < this._stack.length - 1) {
-            // Elimina todos los elementos posteriores al puntero actual (destruye el camino hacia adelante)
-            this._stack.splice(this._pointer + 1);
-        }
-
-        // Resuelve la URL absoluta combinando la ruta proporcionada con la URL activa de base
-        const resolvedUrl = url ? new URL(url, this.location.href).href : this.location.href;
-        // Agrega la nueva entrada en la cima de la pila con copia clonada de los datos de estado
-        this._stack.push({
-            // Clona profundamente los datos de estado usando JSON para emular Structured Clone
-            state: state ? JSON.parse(JSON.stringify(state)) : null,
-            // Asigna la URL final resuelta
-            url: resolvedUrl,
-            // Asigna el título o cadena vacía si no se indicó
-            title: unused || ""
-        });
-        // Mueve el puntero activo a la nueva entrada creada al final del array
-        this._pointer = this._stack.length - 1;
-        // Sincroniza las propiedades del objeto location simulado
-        this._actualizarLocation(resolvedUrl);
+        // unused es un argumento de compatibilidad, no cambia el título.
+        const entrada = this._crearEntrada(state, url);
+        // Una rama nueva después de retroceder descarta futuras entradas.
+        this._stack.splice(this._pointer + 1);
+        this._stack.push(entrada);
+        this._pointer = this.length - 1;
+        this._actualizarLocation(entrada.url);
     }
 
-    // Método que emula 'history.replaceState(state, unused, url)' modificando la entrada actual sin crear otra
     replaceState(state, unused, url) {
-        // Verificación de seguridad de Same-Origin Policy para URLs absolutas
-        if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
-            // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
-            try {
-                // Prepara parsed con el valor derivado de new URL(url).
-                const parsed = new URL(url);
-                // Si el origen difiere, bloquea la ejecución de inmediato
-                if (parsed.origin !== this._origen) {
-                    // Lanza error de seguridad por violación de origen cruzado
-                    throw new Error("SecurityError: No se permite cambiar el origen (Same-Origin Policy)");
-                }
-            } catch (err) {
-                // Bifurca la lógica cuando se cumple (err.message.includes("SecurityError").
-                if (err.message.includes("SecurityError")) throw err;
-            }
-        }
-
-        // Resuelve la URL completa basada en la URL activa previa
-        const resolvedUrl = url ? new URL(url, this.location.href).href : this.location.href;
-        // Reemplaza los datos de la entrada señalada por el puntero actual sin alterar el tamaño de la pila
-        this._stack[this._pointer] = {
-            // Almacena una copia clonada del nuevo estado provisto
-            state: state ? JSON.parse(JSON.stringify(state)) : null,
-            // Actualiza la URL asignada a esta entrada
-            url: resolvedUrl,
-            // Asigna el título o valor por defecto
-            title: unused || ""
-        };
-        // Sincroniza el objeto location con la nueva URL
-        this._actualizarLocation(resolvedUrl);
+        // Solo sustituye la entrada actual, conservando la longitud.
+        const entrada = this._crearEntrada(state, url);
+        this._stack[this._pointer] = entrada;
+        this._actualizarLocation(entrada.url);
     }
 
-    // Método para registrar oyentes de eventos sobre la instancia del simulador
     addEventListener(event, callback) {
-        // Si el evento solicitado existe en la lista de eventos soportados
-        if (this._listeners[event]) {
-            // Añade la función callback al array de suscriptores
-            this._listeners[event].push(callback);
-        }
+        if (event === "popstate" && typeof callback === "function") this._listeners.add(callback);
     }
-
-    // Método para desuscribir un callback de un evento específico
     removeEventListener(event, callback) {
-        // Bifurca la lógica cuando se cumple (this._listeners[event]).
-        if (this._listeners[event]) {
-            // Filtra el array removiendo la referencia de la función que coincide
-            this._listeners[event] = this._listeners[event].filter(fn => fn !== callback);
-        }
+        if (event === "popstate") this._listeners.delete(callback);
     }
-
-    // Método interno privado para descomponer y actualizar las partes de la URL en el objeto location
-    _actualizarLocation(urlStr) {
-        // Asigna el href completo con la cadena de URL recibida
-        this.location.href = urlStr;
-        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 11. Historial.
-        try {
-            // Parsea la cadena con el constructor URL nativo de JavaScript
-            const parsed = new URL(urlStr);
-            // Actualiza la ruta (pathname)
-            this.location.pathname = parsed.pathname;
-            // Actualiza los parámetros de búsqueda (search)
-            this.location.search = parsed.search;
-            // Actualiza el ancla o hash
-            this.location.hash = parsed.hash;
-        } catch (e) {
-            // Ignora silenciosamente errores de parseo en formatos no canónicos
+    _actualizarLocation(url) {
+        const parsed = new URL(url);
+        // Actualiza la referencia sin navegar el documento donde vive el modelo.
+        for (const clave of ["href", "origin", "pathname", "search", "hash"]) {
+            this.location[clave] = parsed[clave];
         }
     }
 }
 
-// Creamos una instancia del simulador de historial con el dominio de prueba de la clase
-const simHistory = new SimuladorHistory("https://ejemplo.curso.dev");
-
-// Comprobamos si el objeto window no existe en el entorno global actual (caso de Node.js)
-if (typeof globalThis.window === "undefined") {
-    // Si no existe, apuntamos window al propio objeto globalThis
-    globalThis.window = globalThis;
-}
-// Comprobamos si window.history no está definido
-if (typeof globalThis.window.history === "undefined") {
-    // Si no está definido, inyectamos nuestra instancia de simulador de alta fidelidad
-    globalThis.window.history = simHistory;
-}
-
+// Los ejemplos se ejecutan a petición, sin sustituir window/history globales.
+function ejecutarEjemplosHistory() {
+    const simHistory = new SimuladorHistory();
+    const window = { history: simHistory, location: simHistory.location };
 
 // ==============================================================================
 // BLOQUE 1: INTRODUCCIÓN AL OBJETO HISTORY Y LA PILA DE NAVEGACIÓN
@@ -275,9 +140,9 @@ imprimirSeparador(1, "INTRODUCCIÓN AL OBJETO HISTORY Y LA PILA DE NAVEGACIÓN")
 // Explica el rol de window.history dentro del navegador
 console.log("El objeto 'window.history' representa el historial de sesión de la pestaña actual.");
 // Detalla el principio de funcionamiento como estructura de datos tipo Pila
-console.log("Funciona como una estructura de datos tipo PILA (LIFO: Last In, First Out).");
+console.log("Se representa con una secuencia de entradas y un índice; no es una pila LIFO estricta porque permite avanzar.");
 // Aclara cuándo se añaden entradas a dicha pila
-console.log("Cada vez que el usuario visita una página o una URL cambia, se añade una entrada.");
+console.log("Algunas navegaciones crean entradas; replaceState cambia la actual sin añadir otra.");
 // Muestra el encabezado de inspección de propiedades en consola
 console.log("\nInspección del objeto history en este entorno:");
 // Imprime el tipo de dato devuelto por el operador typeof al consultar window.history
@@ -379,7 +244,7 @@ console.log("¡SIN RECARGAR LA PÁGINA NI PEDIR NADA AL SERVIDOR!");
 // Desglose de cada uno de los 3 parámetros de pushState
 console.log("\nParámetros que recibe pushState(state, unused, url):");
 // Explicación del primer argumento: estado clonado
-console.log("1. state (Objeto JS): Datos asociados a esta entrada (serializados vía Structured Clone).");
+console.log("1. state (valor clonable): Datos asociados a esta entrada (serialización estructurada).");
 // Explicación del segundo argumento: título no utilizado
 console.log("2. unused (String): Parámetro heredado del estándar (históricamente título). Hoy se pasa '' o null.");
 // Explicación del tercer argumento: URL relativa o absoluta del mismo origen
@@ -460,7 +325,7 @@ console.log("- NO soporta: Funciones, Nodos del DOM (Element), Symbols ni refere
 // Explicación del límite de tamaño en bytes
 console.log("\nLímite de tamaño:");
 // Rango típico de cuota permitida en el navegador
-console.log("Cada navegador impone un límite (generalmente entre 2 MB y 64 MB de datos serializados).");
+console.log("Los navegadores pueden imponer límites de tamaño, frecuencia y estado del documento; no hay una cuota portátil garantizada.");
 // Consecuencia al exceder la cuota de memoria asignada
 console.log("Superar este límite lanzará una excepción DOMException.");
 // Impresión del estado actual registrado
@@ -552,7 +417,7 @@ console.log("1. Navegar normalmente o hacer 'pushState':");
 // Acción física: colocar un plato encima
 console.log("   Tomas un PLATO NUEVO y lo colocas encima de la torre.");
 // Consecuencia: mayor altura (length)
-console.log("   La torre ahora es más alta (history.length aumenta en +1).");
+console.log("   Al final aumenta la longitud en uno; si retrocediste, descarta entradas futuras.");
 
 // Explica el caso de replaceState
 console.log("\n2. Hacer 'replaceState':");
@@ -588,10 +453,10 @@ console.log("- 'popstate' es cuando tú ojeas el álbum hacia atrás: al llegar 
 console.log("  despegas el Post-It ('event.state') y lees exactamente en qué estado la dejaste.");
 
 // ==============================================================================
-// BLOQUE 12: DIAGRAMA DE FLUJO CONCEPTUAL: PILA LIFO Y TRUNCAMIENTO
+// BLOQUE 12: DIAGRAMA DE FLUJO CONCEPTUAL: SECUENCIA Y TRUNCAMIENTO
 // ==============================================================================
 // Imprime el encabezado del Bloque 12
-imprimirSeparador(12, "DIAGRAMA DE FLUJO: PILA LIFO, PUNTERO Y TRUNCAMIENTO");
+imprimirSeparador(12, "DIAGRAMA DE FLUJO: SECUENCIA, PUNTERO Y TRUNCAMIENTO");
 
 // Imprime el diagrama esquemático con estados de la pila y puntero
 console.log(`
@@ -895,3 +760,11 @@ setTimeout(() => {
     // Imprime la línea divisoria final
     console.log("=".repeat(78) + "\n");
 }, 80);
+
+}
+
+// En Node permite importar el modelo sin ejecutar los ejemplos ni modificar globalThis.
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { SimuladorHistory, ejecutarEjemplosHistory };
+    if (require.main === module) ejecutarEjemplosHistory();
+}

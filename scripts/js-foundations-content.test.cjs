@@ -1142,3 +1142,91 @@ test('31A Medios y Visibilidad: el código de práctica y solución literal sepa
     assert.match(h.get('ex31a-out').textContent,/Visibilidad: hidden.*ancho 1, movimiento 0, visibilidad 1/);
     assert.equal(h.pending.size,0);
 });
+
+// M44: contraste del modelo, aislamiento del editor y actividad nativa.
+test('M44: estado clonable, origen, truncamiento atómico y eventos del modelo',()=>{
+    const {SimuladorHistory}=require('../JAVASCRIPT/Avanzado/11. Historial/main.js');
+    assert.equal(typeof globalThis.window,'undefined'); // Importar no instala un window global.
+    const h=new SimuladorHistory();let eventos=0;
+    const marcar=()=>eventos++;
+    h.addEventListener('popstate',marcar);h.addEventListener('popstate',marcar);
+    h.pushState(false,'','?vista=1');h.pushState(0,'','?vista=2');
+    assert.equal(h.state,0);assert.equal(h.length,3);assert.equal(eventos,0);
+    h.back();assert.equal(h.state,false);assert.equal(eventos,1);
+    for(const url of ['//otro.test/x','javascript:alert(1)','https://otro.test/x','https://usuario@ejemplo.curso.dev/x']){
+        assert.throws(()=>h.pushState({},'',url),{name:'SecurityError'});
+        assert.throws(()=>h.replaceState({},'',url),{name:'SecurityError'});
+        assert.equal(h.length,3);assert.equal(h.state,false);
+    }
+    assert.throws(()=>h.pushState(()=>{},'','?bad=1'),{name:'DataCloneError'});
+    assert.equal(h.length,3);h.forward();assert.equal(h.state,0);
+    h.back();h.back();const estado={fecha:new Date(0)};estado.self=estado;
+    h.pushState(estado,'','?vista=3');assert.equal(h.length,2);
+    assert.equal(h.state.fecha.getTime(),0);const copia=h.state;assert.equal(copia.self,copia);
+    h.replaceState(null,'','?vista=4');assert.equal(h.length,2);assert.equal(h.state,null);
+    assert.equal(eventos,4);h.removeEventListener('popstate',marcar);h.back();assert.equal(eventos,4);
+});
+test('M44: genera marco opaco, serializa cierre de script y mantiene salida asíncrona en el modelo',()=>{
+    const dir='JAVASCRIPT/Avanzado/11. Historial/';
+    const doc={addEventListener(){},createElement(){return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};},body:{append(f){this.frame=f;}}};
+    const ctx=vm.createContext({document:doc,URL,URLSearchParams,structuredClone,DOMException,console});
+    vm.runInContext(read(dir+'main.js'),ctx);
+    // Obtiene el controlador sin simular todos los elementos de la página.
+    const source=read(dir+'app.js').replace('// Inicialización al cargar el DOM','globalThis.TestController=AppController;globalThis.presets=CodePresets;\n    // Inicialización al cargar el DOM');
+    vm.runInContext(source,ctx);
+    const controller=Object.create(ctx.TestController.prototype);
+    controller.dom={liveCodeEditor:{value:'console.log("</script><b>texto</b>");window.history.pushState(false,"","?vista=1");console.log(window.history.state);setTimeout(()=>console.log("async"),10);'},consoleLogsContainer:{replaceChildren(){}}};
+    controller.runPlaygroundCode();const frame=doc.body.frame;
+    assert.equal(frame.attrs.sandbox,'allow-scripts');assert.match(frame.srcdoc,/connect-src 'none'/);
+    assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+    assert.ok(!frame.srcdoc.includes('</script><b>'));
+    const messages=[],pending=[];
+    const child={URL,URLSearchParams,structuredClone,DOMException,console:{},parent:{postMessage:data=>messages.push(data)},addEventListener(){},setTimeout:fn=>pending.push(fn)};
+    vm.runInNewContext(frame.srcdoc.match(/<script>([\s\S]*?)<\/script>/)[1],child);
+    assert.ok(messages.some(x=>x.texto==='</script><b>texto</b>'));assert.ok(messages.some(x=>x.texto==='false'));
+    pending[0]();assert.ok(messages.some(x=>x.texto==='async'));
+    assert.ok(messages.every(x=>x.token===controller.playgroundToken));
+    controller.clearConsole();assert.equal(frame.removed,true);assert.equal(controller.playgroundToken,null);
+    assert.doesNotMatch(source,/line\.innerHTML|historyStateResult\.innerHTML/);
+    // Ejecuta literalmente los seis ejemplos y tres retos del selector, sin navegador simulado implícito.
+    for(const [preset,expected] of [['preset-hist-1','?vista=detalle'],['preset-hist-2','?pagina=3'],
+        ['preset-hist-3','?seccion=catalogo'],['preset-hist-4','?filtro=laptops-gaming'],
+        ['preset-hist-5','POPSTATE DISPARADO'],['preset-hist-6','Renderizando Inicio'],
+        ['preset-ex-hist1','?page=3'],['preset-ex-hist2','Filtro aplicado: javascript'],['preset-ex-hist3','Restaurando Checkout al Paso: 2']]){
+        controller.dom.liveCodeEditor.value=ctx.presets[preset];controller.runPlaygroundCode();
+        const logs=[],timers=new Map();let seq=0;
+        const child={URL,URLSearchParams,structuredClone,DOMException,console:{},parent:{postMessage:data=>logs.push(data)},
+            addEventListener(){},setTimeout:fn=>{timers.set(++seq,fn);return seq;},clearTimeout:id=>timers.delete(id)};
+        vm.runInNewContext(doc.body.frame.srcdoc.match(/<script>([\s\S]*?)<\/script>/)[1],child);
+        for(const fn of timers.values())fn();
+        assert.ok(logs.some(x=>x.texto.includes(expected)),preset+': '+JSON.stringify(logs));
+        assert.ok(!logs.some(x=>x.clase==='error-line'),preset);
+        controller.clearConsole();
+    }
+
+});
+test('31B: solución literal y vista por URL, replace sin alta, fallo explícito',()=>{
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Historial SPA/';
+    const code=read(dir+'app.js');assert.ok(blocks(read(dir+'index.html')).includes(code.trimEnd()));
+    const h=lessonHarness({URL,URLSearchParams});
+    const botones=['resumen','detalle','ajustes'].map(v=>Object.assign(h.get(v),{dataset:{ex31bView:v}}));
+    h.context.document.querySelectorAll=()=>botones;
+    const win=h.context.window;
+    win.location=new URL('file:///C:/Curso/index.html?extra=1#marcador');
+    let pushes=0,replaces=0,fail=false;
+    h.context.history={length:1,pushState(state,unused,url){if(fail)throw new DOMException('bloqueado','SecurityError');this.length++;pushes++;win.location=new URL(url);},
+        replaceState(state,unused,url){replaces++;win.location=new URL(url);}};
+    h.run(dir+'app.js');
+    h.click('resumen');assert.equal(pushes,1);assert.equal(win.location.pathname,'/C:/Curso/index.html');
+    assert.equal(win.location.searchParams.get('extra'),'1');assert.equal(win.location.hash,'#marcador');
+    h.click('resumen');assert.equal(pushes,1);h.click('ex31b-replace');assert.equal(replaces,1);
+    assert.equal(h.context.history.length,2);
+    win.location=new URL('file:///C:/Curso/index.html?vista=ajustes');h.events.popstate({state:{vista:'detalle'}});
+    assert.match(h.get('ex31b-out').textContent,/Vista activa: ajustes/);assert.equal(h.get('ajustes').attrs['aria-pressed'],'true');
+    fail=true;h.click('detalle');assert.match(h.get('ex31b-out').textContent,/No se actualizó.*HTTP local/);assert.equal(pushes,1);
+});
+test('M44: guía offline coincide con fuente y mantiene 70 entradas',()=>{
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);
+    assert.equal(packed['HISTORIAL.md'].replace(/\r\n/g,'\n'),read('JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md'));
+});

@@ -1,5 +1,7 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+Actualización 26 de diciembre (JS-AVANZADO-CONTENIDO-03): M44 Historial y ejercicio 31B contrastados en contenido, modelo aislado frente a API nativa, ruta, estado, prerrequisitos y solución literal. Evidencia y CI de base M42–43 en [MATRIZ_PEDAGOGICA_JS.md](MATRIZ_PEDAGOGICA_JS.md); nuevo CI/Pages por confirmar. No modifica el estándar ni acredita dominio.
+
 ## JS-AVANZADO-CONTENIDO-02 · 2026-12-26
 
 M42: separar coincidencia real y modelo de ancho, contar transiciones y no inventar resize/change; consulta CSS no acredita dispositivo ni rendimiento nulo. M43: distinguir visibilidad, atención y foco, medir tramos y separar sensor de simulación; intención manual y promesa de play controlada. Ejemplos de consola no modifican el navegador; práctica conjunta sin sondeo, preservar rutas y plantilla. No ampliar V1.0; evidencia en AUDITORIAS/TAREAS.

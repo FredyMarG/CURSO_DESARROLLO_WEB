@@ -1,6 +1,7 @@
 # GUÍA COMPLETA — History API en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)  
+> **Nivel:** Avanzado (M44).
+> **Prerrequisitos:** M25 Location, objetos, eventos y DOM de JavaScript.  
 > **Objetivo:** Dominar el objeto nativo `history` del navegador, comprender la manipulación de la pila de navegación con `back()`, `forward()` y `go()`, inspeccionar `history.length`, y gestionar el enrutamiento dinámico en aplicaciones SPA mediante `pushState()`, `replaceState()`, la propiedad `state` y el evento `popstate`.
 
 ---
@@ -45,7 +46,7 @@ document.getElementById("btn-avanzar").addEventListener("click", () => {
 La propiedad de solo lectura **`history.length`** retorna un número entero que representa la cantidad total de entradas almacenadas en la pila de historial de la pestaña activa, incluyendo la página cargada actualmente.
 
 * Si el usuario abre una pestaña nueva y entra por primera vez a un sitio, `history.length` suele ser `1` o `2` (dependiendo de la configuración inicial de la pestaña del navegador).
-* Cada vez que se navega a un enlace externo o se ejecuta con éxito `history.pushState()`, el valor de `history.length` se incrementa en `1`.
+* Si estás en la última entrada, `history.pushState()` agrega una y aumenta `history.length` en uno. Si retrocediste, descarta las entradas posteriores y agrega una nueva: la longitud total puede mantenerse o reducirse.
 * No es posible leer la lista de URLs que componen el historial por motivos estrictos de privacidad y seguridad del usuario.
 
 ```javascript
@@ -82,8 +83,8 @@ history.go(0);  // Recarga la página actual
 El método **`history.pushState(state, unused, url)`** agrega una nueva entrada a la parte superior de la pila del historial, actualiza la dirección visual en la barra del navegador y **no provoca una recarga de la página**.
 
 Acepta tres parámetros:
-1. **`state`**: Objeto JavaScript serializable (hasta ~2MB según el navegador) que contiene los datos asociados con la nueva entrada del historial.
-2. **`unused`**: Parámetro reservado históricamente para el título de la página; la gran mayoría de navegadores lo ignoran, por lo que se recomienda pasar una cadena vacía `""`.
+1. **`state`**: Valor compatible con la serialización estructurada para almacenamiento (por ejemplo, objeto, cadena, número o null). Las funciones no son clonables; algunos navegadores limitan tamaño y frecuencia, sin cuota portátil garantizada.
+2. **`unused`**: Argumento de compatibilidad que no cambia el título; pasa una cadena vacía `""`.
 3. **`url`**: La nueva dirección URL relativa o absoluta que se mostrará en la barra de direcciones. Debe pertenecer obligatoriamente al **mismo origen** (*Same-Origin Policy*: mismo protocolo, dominio y puerto).
 
 ```javascript
@@ -126,7 +127,7 @@ if (estadoActual) {
 ```
 
 ### 🔔 El evento `popstate`
-El evento `popstate` se dispara en la ventana global (`window`) **únicamente cuando el usuario navega activamente por la pila del historial**, ya sea presionando los botones físicos Atrás / Adelante del navegador o ejecutando `history.back()`, `history.forward()` o `history.go()`.
+El evento `popstate` se dispara en la ventana global (`window`) en una navegación por el historial que restaura una entrada del mismo documento, según las condiciones del navegador, ya sea presionando los botones físicos Atrás / Adelante del navegador o ejecutando `history.back()`, `history.forward()` o `history.go()`.
 
 > **Nota crítica:** Llamar directamente a `pushState()` o `replaceState()` **no dispara** el evento `popstate`.
 
@@ -171,7 +172,7 @@ window.addEventListener("popstate", (event) => {
           ▼                                               ▼
   Crea nueva entrada en la cima               Sobrescribe la entrada actual
   URL cambia sin recargar                     URL cambia sin recargar
-  history.length incrementa (+1)             history.length se mantiene intacto
+  Agrega entrada; descarta posteriores             history.length se mantiene intacto
   (NO dispara popstate)                       (NO dispara popstate)
           │                                               │
           └───────────────────────┬───────────────────────┘
@@ -294,11 +295,11 @@ if ("scrollRestoration" in history) {
 ```
 
 ### 2. `popstate` vs `hashchange`
-* **`popstate`:** Se dispara al navegar por entradas del historial creadas con `pushState()` / `replaceState()`.
+* **`popstate`:** Puede notificarse al recorrer entradas del mismo documento; no es un aviso de cada cambio de URL.
 * **`hashchange`:** Se dispara exclusivamente cuando cambia la parte `#ancla` de la URL (`window.location.hash`).
 
 ### 3. La evolución moderna: `Navigation API` (`window.navigation`)
-La **Navigation API** es el sucesor moderno de `History API` diseñado específicamente para aplicaciones SPA. A diferencia de `history.pushState()` (que no dispara `popstate` ni intercepta clics en enlaces `<a>` automáticamente), `window.navigation` centraliza **todas** las navegaciones en un único evento `navigate`:
+La **Navigation API** es el sucesor moderno de `History API` diseñado específicamente para aplicaciones SPA. A diferencia de `history.pushState()` (que no dispara `popstate` ni intercepta clics en enlaces `<a>` automáticamente), `window.navigation` permite observar navegaciones compatibles con un evento `navigate`:
 ```javascript
 if ("navigation" in window) {
     navigation.addEventListener("navigate", (event) => {
@@ -380,3 +381,19 @@ Añade un estado con pushState y después usa Atrás.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** La inserción no dispara popstate. La navegación al estado anterior sí puede hacerlo.
+
+
+## Laboratorio paso a paso: distinguir modelo y API real
+
+Referencia normativa: [WHATWG HTML — History interface](https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-history-interface).
+
+1. En la presentación M44, abre el editor y ejecuta los ejemplos 1, 2 y 5. Predice la URL de prueba después de cada back/forward y comprueba la salida. El modelo en memoria guarda las entradas con clonación estructurada y notifica inmediatamente: no recarga ni altera el historial de la academia.
+2. Ejecuta el ejercicio 31B «Historial SPA» mediante el servidor HTTP local de la academia (no requiere internet). Abre DevTools y registra location.href y history.length.
+3. Elige Resumen, después Detalle. La ruta del documento y los demás parámetros deben conservarse y la longitud aumenta al crear entradas al final.
+4. Repite Detalle: no agrega una entrada. Pulsa «Normalizar entrada actual»: replaceState cambia el estado asociado sin añadir una entrada. Confirma que la longitud permanece igual.
+5. Pulsa Atrás y espera popstate: la vista vuelve a Resumen. Después elige Ajustes; el camino futuro se descarta. Comprueba que no se presupone un incremento de longitud de uno.
+6. Recarga o abre directamente la URL con ?vista=detalle: la carga inicial recupera la vista desde la URL, incluso si history.state es null. Si un navegador rechaza la operación bajo file://, usa HTTP local; la práctica informa el error sin fingir una transición.
+
+**Evaluación.** Explica por qué el modelo no es una implementación del navegador, por qué pushState y replaceState no emiten popstate directamente y qué diferencia hay entre modificar URL, estado y DOM. Predice el efecto de una URL cross-origin y una función como state; justifica por qué no se guardan secretos en history.state.
+
+**Solución razonada.** En el modelo la URL y la clonación se validan antes de truncar la pila. Una URL de otro origen da SecurityError y una función no clonable da DataCloneError sin alterar entradas previas. En 31B la URL identifica la vista y el estado la acompaña; el render se llama explícitamente después de pushState/replaceState y al cargar, mientras popstate se escucha para restaurar tras la navegación asíncrona real. La longitud total depende de la posición y del historial anterior.

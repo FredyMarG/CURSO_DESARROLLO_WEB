@@ -614,6 +614,87 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       check('JS 31A: práctica sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
     }
   }
+  // M44: editor opaco, salida literal y navegación de modelo sin modificar la academia.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/11. Historial/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M44 modelo y motor',()=>!!w.AcademySlides&&!!w.appController&&!!by('liveCodeEditor'));
+    const slide=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#liveCodeEditor'));
+    w.AcademySlides.goToSlide(slide+1);
+    const editor=by('liveCodeEditor'),run=by('btnRunEditorCode'),out=by('consoleLogsContainer');
+    const originalUrl=w.location.href, originalLength=w.history.length, originalLog=w.console.log, originalState=JSON.stringify(w.history.state);
+    editor.value='console.log("<\/script><b>literal</b>");try{void parent.document.body;console.log("acceso inesperado")}catch(e){console.log("aislado:"+e.name)}try{globalThis.localStorage.getItem("js_progress")}catch(e){console.log("progreso:"+e.name)}window.history.pushState(false,"","?vista=prueba");console.log("estado:"+window.history.state);setTimeout(()=>console.log("async listo"),30);';
+    run.focus();run.click();
+    await esperarCambioNativo('M44 salida aislada',()=>out.textContent.includes('async listo'),()=>({output:out.textContent,frame:!!d.querySelector('iframe[title="Ejecución aislada del modelo de historial"]')}));
+    check('JS M44: sandbox, texto literal, salida asíncrona y foco',out.textContent.includes('<\/script><b>literal</b>')&&
+      out.textContent.includes('aislado:SecurityError')&&out.textContent.includes('progreso:SecurityError')&&out.textContent.includes('estado:false')&&!out.querySelector('b')&&
+      d.activeElement===run&&editor.getAttribute('aria-label')&&out.getAttribute('role')==='log'&&
+      d.querySelector('iframe[title="Ejecución aislada del modelo de historial"]').getAttribute('sandbox')==='allow-scripts');
+    check('JS M44: editor no modifica URL, pila, estado ni consola principal',w.location.href===originalUrl&&
+      w.history.length===originalLength&&JSON.stringify(w.history.state)===originalState&&w.console.log===originalLog);
+    // Cada preset se carga desde su selector real. El reto de temporizador exige el resultado final.
+    const select=by('codePresetSelect');
+    for(const [preset,expected] of [['preset-hist-1','?vista=detalle'],['preset-hist-2','?pagina=3'],
+      ['preset-hist-3','?seccion=catalogo'],['preset-hist-4','?filtro=laptops-gaming'],
+      ['preset-hist-5','POPSTATE DISPARADO'],['preset-hist-6','Renderizando Inicio'],
+      ['preset-ex-hist1','?page=3'],['preset-ex-hist2','Filtro aplicado: javascript'],['preset-ex-hist3','Restaurando Checkout al Paso: 2']]){
+      select.value=preset;select.dispatchEvent(new w.Event('change'));run.click();
+      await esperarCambioNativo('M44 preset '+preset,()=>out.textContent.includes(expected)&&out.textContent.includes('Fin de la ejecución síncrona'),
+        ()=>({preset,output:out.textContent}));
+      check('JS M44: ejecuta '+preset,!out.querySelector('.error-line'));
+    }
+    // Las ayudas de retos usan su atributo real y el control de selección conserva el valor.
+    const reto=d.querySelector('[data-load-preset="preset-ex-hist2"]');reto.click();
+    check('JS M44: reto carga su preset en editor',select.value==='preset-ex-hist2'&&editor.value.includes('filtrarConDebounce'));
+    editor.value='console.log("atajo ejecutado")';editor.focus();
+    editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
+    await esperarCambioNativo('M44 atajo editor',()=>out.textContent.includes('atajo ejecutado'),()=>({output:out.textContent}));
+    check('JS M44: Ctrl+Enter ejecuta sin perder foco',d.activeElement===editor);
+    const savedState=w.history.state;
+    try {
+      w.history.replaceState({literal:'<b>estado</b>'},'',originalUrl);
+      by('btnTestHistoryState').click();
+      check('JS M44: estado real se muestra como texto',by('historyStateResult').textContent.includes('<b>estado</b>')&&!by('historyStateResult').querySelector('b'));
+    } finally { w.history.replaceState(savedState,'',originalUrl); }
+    by('btnClearConsole').click();
+    check('JS M44: limpiar retira marco y resultado',!d.querySelector('iframe[title="Ejecución aislada del modelo de historial"]')&&out.textContent==='');
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M44 viewport '+width,()=>w.innerWidth===width);
+      check('JS M44: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  // 31B utiliza History API real bajo HTTP; el ejercicio no exige dependencias externas.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Historial SPA/index.html?extra=1#marca');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),out=by('ex31b-out');
+    const resumen=d.querySelector('[data-ex31b-view="resumen"]'),detalle=d.querySelector('[data-ex31b-view="detalle"]');
+    const originalPath=w.location.pathname, originalHash=w.location.hash;
+    resumen.focus();resumen.click();
+    check('JS 31B: push conserva ruta, query, hash, foco y estado',w.location.pathname===originalPath&&
+      new w.URL(w.location.href).searchParams.get('extra')==='1'&&w.location.hash===originalHash&&
+      w.history.state.vista==='resumen'&&out.textContent.includes('Vista activa: resumen')&&
+      resumen.getAttribute('aria-pressed')==='true'&&d.activeElement===resumen);
+    const length=w.history.length;resumen.click();by('ex31b-replace').click();
+    check('JS 31B: repetición y replace sin aumentar longitud',w.history.length===length&&
+      out.textContent.includes('Entrada reemplazada')&&w.history.state.vista==='resumen');
+    detalle.click();
+    check('JS 31B: segunda navegación añade entrada al final',w.history.length===length+1&&w.history.state.vista==='detalle');
+    const events=[];const listener=e=>events.push({trusted:e.isTrusted,state:e.state});
+    w.addEventListener('popstate',listener);w.history.back();
+    await esperarCambioNativo('31B popstate nativo',()=>events.length===1&&events[0].trusted&&
+      events[0].state?.vista==='resumen'&&out.textContent.includes('Vista activa: resumen'),
+      ()=>({url:w.location.href,output:out.textContent,events}));
+    w.removeEventListener('popstate',listener);
+    check('JS 31B: restaura vista por URL y anuncia popstate',out.textContent.includes('Navegación restaurada')&&
+      resumen.getAttribute('aria-pressed')==='true'&&detalle.getAttribute('aria-pressed')==='false'&&out.getAttribute('role')==='status');
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('31B viewport '+width,()=>w.innerWidth===width);
+      check('JS 31B: práctica sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   frame.style.width='1366px';
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
@@ -1625,3 +1706,4 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS offline operación principal · ' + item.path.replace('JAVASCRIPT/Ejercicios/', ''), await item.act(page()));
   }
 };
+

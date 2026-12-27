@@ -278,7 +278,7 @@
                             </tr>
                             <tr>
                                 <td><code>history.go(1)</code></td>
-                                <td>+1</td>
+                                <td>+1 al final; si se retrocedió, descarta entradas futuras</td>
                                 <td><code>history.forward()</code></td>
                                 <td>Avanza a la entrada inmediatamente siguiente.</td>
                             </tr>
@@ -349,7 +349,7 @@
                                 <div class="term-line">&gt; Esperando simulación...</div>
                             </div>
                             <div class="mode-status status-danger" id="statusImplicit">
-                                📦 Añade un nuevo plato a la torre: history.length se incrementa en +1.
+                                📦 Añade un nuevo plato a la torre: history.length aumenta en uno solo si estabas al final.
                             </div>
                         </div>
 
@@ -668,7 +668,7 @@
                             </div>
                             <div class="ws-items" id="officeItemsLeft">
                                 <div class="ws-item">Lavas un plato nuevo y lo colocas en la cima de la torre</div>
-                                <div class="ws-item">El tamaño total de la pila (history.length) se incrementa en +1</div>
+                                <div class="ws-item">Al final aumenta en uno; al retroceder se descartan entradas futuras</div>
                             </div>
                             <div class="ws-status" id="officeStatusLeft">
                                 El usuario podrá volver al plato anterior pulsando "Atrás"
@@ -717,14 +717,14 @@
                     <span class="section-tag slide-kicker">Playground &amp; Sandbox</span>
                     <h2>Laboratorio de Código: Experimenta con la History API</h2>
                     <p class="section-desc academy-card-description">
-                        Ejecuta y prueba los 6 ejemplos interactivos del curso o carga los retos resueltos con nuestro entorno en vivo:
+                        Ejecuta los seis ejemplos o los retos resueltos en un modelo de historial en memoria aislado de la academia. El modelo notifica de forma síncrona; usa el ejercicio Historial SPA para contrastar el evento nativo. Evita ejecutar bucles infinitos.
                     </p>
                 </div>
 
-                <div class="playground-layout">
+                <div class="playground-layout academy-grid-min-240">
                     <!-- Editor de Código -->
                     <div class="editor-pane">
-                        <div class="editor-toolbar">
+                        <div class="editor-toolbar academy-flex-wrap">
                             <div class="preset-dropdown">
                                 <label for="codePresetSelect">Cargar Ejemplo:</label>
                                 <select id="codePresetSelect">
@@ -746,9 +746,14 @@
                                     <option value="preset-hist-6">
                                         6. Enrutador SPA completo con renderizado dinámico
                                     </option>
+                                    <optgroup label="Retos resueltos">
+                                        <option value="preset-ex-hist1">Reto 1. Paginador</option>
+                                        <option value="preset-ex-hist2">Reto 2. Filtro con debounce</option>
+                                        <option value="preset-ex-hist3">Reto 3. Checkout</option>
+                                    </optgroup>
                                 </select>
                             </div>
-                            <div class="editor-actions">
+                            <div class="editor-actions academy-flex-wrap"><button type="button" class="btn-toolbar" id="btnHistoryConsoleExamples">Ejemplos completos en DevTools</button>
                                 <button class="btn-toolbar" id="btnResetCode" title="Restaurar código">
                                     ↺ Restaurar
                                 </button>
@@ -760,7 +765,7 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="liveCodeEditor" spellcheck="false"></textarea>
+                    <textarea id="liveCodeEditor" aria-label="Código del modelo de historial" spellcheck="false"></textarea>
                         </div>
                     </div>
 
@@ -772,13 +777,13 @@
                                 <span class="dot yellow"></span>
                                 <span class="dot green"></span>
                             </div>
-                            <span class="console-title">Consola Virtual de Salida (History API Activa)</span>
+                            <span class="console-title">Consola del modelo de historial</span>
                             <button class="btn-clear-console" id="btnClearConsole">
                                 Limpiar
                             </button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-label="Salida del código">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la salida...
                             </div>
@@ -902,7 +907,7 @@ window.addEventListener("popstate", (e) => {
                     <div class="summary-card">
                         <div class="sum-icon">2️⃣</div>
                         <h4>pushState vs replaceState</h4>
-                        <p><code>pushState()</code> agranda la pila (+1); <code>replaceState()</code> sobrescribe la entrada actual.</p>
+                        <p><code>pushState()</code> agrega una entrada y descarta las posteriores; <code>replaceState()</code> sobrescribe la entrada actual.</p>
                     </div>
 
                     <div class="summary-card">
@@ -1005,13 +1010,13 @@ history.back() / forward() / go(n)</code></pre>
                 <div class="lab-presets">
                     <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Entradas en historial de esta pestaña: ' + history.length;
+  document.getElementById('out').textContent = 'Entradas que expone este marco aislado (no la academia): ' + history.length;
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Entradas en historial de esta pestaña: ' + history.length;
+  document.getElementById('out').textContent = 'Entradas que expone este marco aislado (no la academia): ' + history.length;
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

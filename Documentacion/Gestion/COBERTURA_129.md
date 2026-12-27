@@ -1,5 +1,7 @@
 # Cobertura de los cinco cursos · 17 de diciembre de 2026
 
+Actualización 26 de diciembre (JS-AVANZADO-CONTENIDO-03): M44 Historial y ejercicio 31B contrastados en contenido, modelo aislado frente a API nativa, ruta, estado, prerrequisitos y solución literal. Evidencia y CI de base M42–43 en [MATRIZ_PEDAGOGICA_JS.md](MATRIZ_PEDAGOGICA_JS.md); nuevo CI/Pages por confirmar. No modifica el estándar ni acredita dominio.
+
 Actualización 26 de diciembre (M42–43): guías, presentaciones y ejercicio 31A Medios y Visibilidad con prerrequisitos, sensor/modelo, laboratorio, ayudas y solución, referencias específicas y pruebas de contenido. Ver JS-AVANZADO-CONTENIDO-02 en [matriz JS](MATRIZ_PEDAGOGICA_JS.md). Localiza evidencia, no certifica dominio.
 
 Actualización 26 de diciembre (avance M41): guía y presentación Memoización, laboratorio LRU, objetivos/prerrequisitos, prácticas, soluciones y referencias específicos; ver JS-AVANZADO-CONTENIDO-01. Localiza evidencia, no certifica dominio.
