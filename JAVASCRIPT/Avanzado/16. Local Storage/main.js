@@ -3,13 +3,13 @@
  * 💾 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DE LOCALSTORAGE Y SESSIONSTORAGE
  * ==============================================================================
  * Archivo: main.js
- * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
- * Ejecución: Directamente en la consola del navegador o en terminal con 'node main.js'
+ * Propósito: Guía práctica ejecutable y modelo de Storage para el editor aislado
+ * Ejecución: Terminal con 'node main.js' (modelo en memoria); app.js usa la API real en botones acotados.
  * 
  * TEMARIO DEL MÓDULO (DOCUMENTACION/apuntes/LOCALSTORAGE.md):
- * 1. ¿Qué es el Almacenamiento Web (Web Storage) y por qué supera a las Cookies?
+ * 1. ¿Qué es el Almacenamiento Web (Web Storage) y cómo se diferencia de las cookies?
  * 2. Primer contacto práctico: Guardar y leer con setItem("nombre", "Fredy") y getItem()
- * 3. Diferencias clave: LocalStorage (Permanente) vs. SessionStorage (Temporal por pestaña)
+ * 3. Diferencias clave: LocalStorage (Persistencia sin caducidad propia) vs. SessionStorage (Temporal por pestaña)
  * 4. Anatomía de los 4 métodos fundamentales: setItem(), getItem(), removeItem() y clear()
  * 5. El problema de la conversión implícita a texto: "[object Object]"
  * 6. Solución profesional: Serialización con JSON.stringify() y Parseo con JSON.parse()
@@ -19,7 +19,7 @@
  * 10. Buena práctica 2: Verificar existencia (null) y valores por defecto
  * 11. Limitaciones de seguridad: Por qué jamás guardar contraseñas ni datos sensibles (XSS)
  * 12. Error común 1: Asumir que booleanos ("false") o números ("0") conservan su tipo original
- * 13. Error común 2: Límites de cuota de almacenamiento (5MB - 10MB y QuotaExceededError)
+ * 13. Error común 2: Cuota variable y manejo de QuotaExceededError y SecurityError
  * 14. Resolución paso a paso del Ejercicio Nivel 1 (Token en SessionStorage)
  * 15. Resolución paso a paso de los Ejercicios Nivel 2 (Historial) y Nivel 3 (Sistema de Idioma)
  * 16. Resumen maestro y chuleta técnica
@@ -42,49 +42,48 @@ function imprimirSeparador(numeroBloque, titulo) {
 // ==============================================================================
 // COMPATIBILIDAD UNIVERSAL (NAVEGADOR NATIVO + SIMULADOR SI SE EJECUTA EN NODE.JS)
 // ==============================================================================
-// En el navegador existen 'window.localStorage' y 'window.sessionStorage' de forma nativa.
-// Para que este archivo también pueda ejecutarse con 'node main.js' en la terminal sin errores,
-// creamos un almacenamiento en memoria compatible si 'localStorage' no está definido en el entorno:
+// Modelo didáctico en memoria: no toca Storage nativo ni pretende reproducir su cuota,
+// eventos, persistencia, aislamiento de origen ni errores de política del navegador.
 function crearStorageCompatible() {
-    // Constante almacen: construye el objeto de configuración o estado para 16. Local Storage.
-    const almacen = {};
-    // Entrega { al invocador.
+    // Map evita colisiones con propiedades heredadas como "__proto__".
+    const almacen = new Map();
     return {
         setItem(clave, valor) {
-            // Web Storage convierte siempre la clave y el valor a cadena de texto (String)
-            almacen[String(clave)] = String(valor);
+            // El modelo convierte claves y valores ordinarios a texto, como los ejemplos nativos.
+            almacen.set(String(clave), String(valor));
         },
         getItem(clave) {
-            // Si la clave existe devuelve su string; si no existe, devuelve estrictamente null
-            return Object.prototype.hasOwnProperty.call(almacen, String(clave))
-                ? almacen[String(clave)]
-                : null;
+            // Una cadena vacía es un valor válido; solo la ausencia produce null.
+            return almacen.has(String(clave)) ? almacen.get(String(clave)) : null;
         },
         removeItem(clave) {
-            delete almacen[String(clave)];
+            // Elimina únicamente el par solicitado.
+            almacen.delete(String(clave));
         },
         clear() {
-            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-            for (const k of Object.keys(almacen)) {
-                delete almacen[k];
-            }
+            // Elimina todos los pares DE ESTE modelo, nunca los del origen real.
+            almacen.clear();
+        },
+        key(indice) {
+            // Permite enumerar las claves del modelo por posición (orden de inserción).
+            return Array.from(almacen.keys())[Number(indice) >>> 0] ?? null;
         },
         get length() {
-            // Entrega Object.keys(almacen).length al invocador.
-            return Object.keys(almacen).length;
+            // Número de pares actualmente guardados, no bytes ni cuota.
+            return almacen.size;
         }
     };
 }
 
-// Si estamos en Node.js (donde no existe window.localStorage o es un stub sin métodos), inyectamos el simulador en globalThis
-if (typeof globalThis.localStorage === "undefined" || typeof globalThis.localStorage.setItem !== "function") {
-    globalThis.localStorage = crearStorageCompatible();
-}
-// Compara valor y tipo sin coerción implícita (typeof globalThis.sessionStorage === "undefi).
-if (typeof globalThis.sessionStorage === "undefined" || typeof globalThis.sessionStorage.setItem !== "function") {
-    globalThis.sessionStorage = crearStorageCompatible();
-}
-
+// Se comparte solo la fábrica con el playground. Al abrir una lección no se ejecutan
+// los ejercicios de terminal, ni se reemplaza o borra el Storage nativo de la academia.
+if (typeof window !== "undefined") {
+    window.AcademyStorageModel = crearStorageCompatible;
+} else {
+    // Dos instancias independientes representan los dos almacenes durante esta ejecución.
+    const localStorage = crearStorageCompatible();
+    const sessionStorage = crearStorageCompatible();
+    console.log("SIMULACIÓN DE TERMINAL: pares en memoria; la persistencia se prueba en HTTP local.");
 
 // ==============================================================================
 // BLOQUE 1: ¿QUÉ ES EL ALMACENAMIENTO WEB (WEB STORAGE)?
@@ -95,12 +94,12 @@ imprimirSeparador(1, "¿QUÉ ES EL ALMACENAMIENTO WEB (WEB STORAGE)?");
 // localmente en el dispositivo del usuario bajo un formato de CLAVE-VALOR (key-value).
 // Ventajas frente a las antiguas Cookies:
 // 1. No viaja al servidor en cada petición HTTP (mayor velocidad y menor consumo de red).
-// 2. Capacidad muy superior: entre 5MB y 10MB por origen (frente a los apenas 4KB de una Cookie).
+// 2. Capacidad muy superior: cuota variable por origen (frente a los apenas 4KB de una Cookie).
 // 3. Interfaz nativa en JavaScript limpia y directa (.setItem, .getItem, .removeItem, .clear).
 
 console.log("Formato de almacenamiento        : Pares Clave-Valor (Key-Value) en texto (String)");
-console.log("Capacidad frente a Cookies       : Web Storage (5MB - 10MB) vs. Cookies (4KB)");
-console.log("Tráfico de red HTTP              : 0 bytes (los datos permanecen 100% en el cliente)");
+console.log("Capacidad frente a Cookies       : Web Storage (cuota variable) vs. Cookies (tamaño limitado)");
+console.log("Tráfico de red HTTP              : No se envía automáticamente en HTTP; un script sí puede enviarlo");
 
 
 // ==============================================================================
@@ -128,18 +127,18 @@ imprimirSeparador(3, "DIFERENCIAS CLAVE: LOCALSTORAGE VS. SESSIONSTORAGE");
 const comparativaStorage = [
     {
         criterio: "Persistencia",
-        localStorage: "Permanente (no expira al cerrar pestaña o navegador)",
-        sessionStorage: "Temporal (se destruye al cerrar la pestaña)"
+        localStorage: "Puede sobrevivir cierres; sujeto a política, cuota y borrado",
+        sessionStorage: "Por origen y sesión de pestaña; puede restaurarse"
     },
     {
         criterio: "Ámbito (Scope)",
         localStorage: "Compartido entre todas las pestañas del mismo origen",
-        sessionStorage: "Aislado en la pestaña actual donde fue creado"
+        sessionStorage: "Por origen y sesión de pestaña; una ventana con opener puede copiar el estado inicial"
     },
     {
         criterio: "Capacidad",
-        localStorage: "Generalmente de 5MB a 10MB",
-        sessionStorage: "Generalmente hasta 5MB"
+        localStorage: "Cuota dependiente del navegador",
+        sessionStorage: "Cuota dependiente del navegador"
     },
     {
         criterio: "Casos de uso",
@@ -223,11 +222,11 @@ console.log(`
    - Mientras trabajas, tienes papeles sobre la mesa. Pero al recargar la página o apagar
      la computadora, el escritorio se limpia por completo.
 2. El Archivador Metálico en el Rincón (localStorage 💾):
-   - Lo que guardes bajo llave en el archivador permanecerá intacto para siempre, incluso
+   - Lo que guardes bajo llave en el archivador puede persistir entre sesiones mientras no se borre ni sea desalojado, incluso
      si apagas la luz, cierras la oficina y vuelves semanas después.
 3. El Bloc de Notas Temporal por Cliente (sessionStorage ⏱️):
    - Mientras atiendes a un cliente en una ventana (pestaña abierta), el bloc conserva tus apuntes;
-     en cuanto el cliente se retira y cierras esa pestaña, la hoja se desecha inmediatamente.
+     en cuanto el cliente se retira y cierras esa pestaña, la hoja normalmente se descarta al terminar la sesión de pestaña.
 `);
 
 
@@ -275,7 +274,7 @@ const cargarAjustesSeguros = (clave) => {
         // Recupera datos persistidos en localStorage para inicializar datos.
         const datos = localStorage.getItem(clave);
         // Si la clave existe la parseamos; si es null devolvemos null sin error
-        return datos ? JSON.parse(datos) : null;
+        return datos === null ? null : JSON.parse(datos);
     } catch (error) {
         console.warn(`⚠️ Alerta: El contenido de '${clave}' no es un JSON válido. Retornando null.`);
         // Entrega null al invocador.
@@ -352,11 +351,11 @@ console.log("✅ Solución con JSON.parse()     :", esLogueadoParseado, `(tipo: 
 // ==============================================================================
 imprimirSeparador(13, "ERROR COMÚN 2: LÍMITES DE CAPACIDAD (QUOTA EXCEEDED)");
 
-// Aunque el límite habitual es de 5MB a 10MB por dominio, si intentamos almacenar
+// Aunque el límite habitual es de una cuota por origen que depende de la implementación, si intentamos almacenar
 // imágenes en Base64 o catálogos gigantescos, el navegador lanzará 'QuotaExceededError'.
 // Además, en móviles con poca memoria libre, el sistema operativo puede vaciar el almacenamiento.
 
-console.log("Límite típico por origen (Origin): 5 MB a 10 MB máximo");
+console.log("Cuota por origen: variable; acceso también puede fallar con SecurityError");
 console.log("Excepción al superar el límite   : DOMException: QuotaExceededError");
 
 
@@ -370,7 +369,7 @@ imprimirSeparador(14, "RESOLUCIÓN EJERCICIO NIVEL 1 (JUNIOR): SESSIONSTORAGE");
 // sessionStorage. Luego, recupera dicho valor, muéstralo en la consola del navegador
 // y finalmente elimínalo de forma selectiva sin borrar el resto de elementos.
 
-// 1. Guardamos el token en la sesión temporal:
+// 1. Guardamos un token FICTICIO de práctica, nunca una credencial real:
 sessionStorage.setItem("token", "xyz123");
 
 // 2. Recuperamos el valor y lo mostramos en consola:
@@ -404,7 +403,7 @@ const obtenerHistorial = () => {
     const datosRaw = localStorage.getItem("busquedas");
 
     // Si datosRaw es null (no existe la clave), retornamos un array vacío []
-    if (!datosRaw) {
+    if (datosRaw === null) {
         // Entrega [] al invocador.
         return [];
     }
@@ -412,9 +411,11 @@ const obtenerHistorial = () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 16. Local Storage.
     try {
         // Convertimos la cadena de texto de vuelta a un Array real de JavaScript
-        return JSON.parse(datosRaw);
+        const datos = JSON.parse(datosRaw);
+        // Un JSON válido puede tener un tipo incorrecto; solo se acepta un array de textos.
+        return Array.isArray(datos) && datos.every(item => typeof item === "string") ? datos : [];
     } catch (error) {
-        console.error("Historial corrupto, reseteando...", error);
+        console.error("Historial corrupto, usando respaldo sin borrar...", error);
         // Entrega [] al invocador.
         return [];
     }
@@ -437,9 +438,11 @@ const IDIOMA_KEY = "app_lang";
 localStorage.removeItem(IDIOMA_KEY);
 
 /**
- * Guarda la elección de idioma del usuario de forma permanente
+ * Guarda una preferencia de idioma (no una credencial)
  */
 const cambiarIdioma = (nuevoIdioma) => {
+    // Acepta solo los idiomas que la interfaz sabe representar.
+    if (nuevoIdioma !== "es" && nuevoIdioma !== "en") throw new RangeError("Idioma no admitido");
     // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
     localStorage.setItem(IDIOMA_KEY, nuevoIdioma);
     console.log(`Idioma cambiado con éxito a      : ${nuevoIdioma}`);
@@ -453,7 +456,7 @@ const inicializarIdioma = () => {
     const idiomaGuardado = localStorage.getItem(IDIOMA_KEY);
 
     // Bifurca la lógica cuando se cumple (idiomaGuardado).
-    if (idiomaGuardado) {
+    if (idiomaGuardado === "es" || idiomaGuardado === "en") {
         console.log(`Idioma cargado del usuario       : ${idiomaGuardado}`);
         // Entrega idiomaGuardado al invocador.
         return idiomaGuardado;
@@ -481,7 +484,7 @@ imprimirSeparador(16, "RESUMEN MAESTRO DE LOCALSTORAGE Y SESSIONSTORAGE");
 
 console.log(`
 RESUMEN TÉCNICO:
-1. localStorage persiste de forma permanente en el navegador; sessionStorage muere al cerrar la pestaña.
+1. localStorage no tiene vencimiento propio; sessionStorage pertenece a la sesión de pestaña. Ninguno garantiza conservación.
 2. Los 4 métodos universales son: .setItem(k, v), .getItem(k), .removeItem(k) y .clear().
 3. Web Storage SOLO almacena strings: guardar un objeto sin serializar produce "[object Object]".
 4. Usa siempre JSON.stringify() antes de guardar objetos/arrays y JSON.parse() (dentro de try...catch) al leerlos.
@@ -491,3 +494,5 @@ RESUMEN TÉCNICO:
 console.log("==============================================================================");
 console.log("🎯 [FIN DEL LABORATORIO]: Módulo de LocalStorage y SessionStorage completado.");
 console.log("==============================================================================\n");
+
+} // Final de la demostración exclusiva de terminal.

@@ -5,7 +5,7 @@
  * Archivo: main.js
  * Propósito: Detectar si el usuario ya eligió un idioma previamente en
  *            localStorage; si no existe, mostrar el modal de selección, guardar
- *            su preferencia de forma permanente y traducir la interfaz en vivo.
+ *            su preferencia sin prometer permanencia y traducir la interfaz en vivo.
  * Documentación pedagógica detallada línea por línea.
  * ==============================================================================
  */
@@ -32,6 +32,29 @@ const btnCambiarIdioma = document.getElementById("btnCambiarIdioma");
 const btnBorrarStorage = document.getElementById("btnBorrarStorage");
 
 
+// Conservamos la clave histórica del ejercicio 27 para no perder elecciones existentes.
+// El resto de la academia usa otras claves; nunca llamamos clear ni leemos claves ajenas.
+const CLAVE_IDIOMA = "idioma";
+let idiomaActivo = "es";
+function leerIdioma() {
+    try {
+        // Acceder a localStorage también puede lanzar SecurityError.
+        return { valor: localStorage.getItem(CLAVE_IDIOMA), error: null };
+    } catch (error) {
+        return { valor: null, error: error.name };
+    }
+}
+
+function guardarIdioma(codigoIdioma) {
+    try {
+        localStorage.setItem(CLAVE_IDIOMA, codigoIdioma);
+        return true;
+    } catch {
+        // El idioma puede aplicarse a la vista temporalmente; no se promete que persista.
+        return false;
+    }
+}
+
 // ==============================================================================
 // 2. DICCIONARIO DE TRADUCCIONES (INTERNACIONALIZACIÓN - i18n)
 // ==============================================================================
@@ -41,15 +64,15 @@ const btnBorrarStorage = document.getElementById("btnBorrarStorage");
 const traducciones = {
     es: {
         titulo: "¡Bienvenido a tu Aplicación Web! 🇪🇸",
-        descripcion: "Tu preferencia de idioma (<strong>Español</strong>) se ha guardado en <code>localStorage</code>. Si recargas la página o cierras el navegador, el modal ya no volverá a aparecer porque tu elección persiste localmente.",
+        descripcion: "Estás usando Español. Si la escritura en localStorage fue exitosa, la preferencia se restaura tras recargar mientras el navegador conserve los datos.",
         btnCambiar: "🌐 Cambiar idioma",
-        btnBorrar: "🗑️ Borrar localStorage y reiniciar"
+        btnBorrar: "🗑️ Borrar solo idioma y reiniciar"
     },
     en: {
         titulo: "Welcome to your Web Application! 🇺🇸",
-        descripcion: "Your language preference (<strong>English</strong>) has been saved in <code>localStorage</code>. If you reload the page or close the browser, the modal won't appear again because your choice persists locally.",
+        descripcion: "You are using English. If the localStorage write succeeded, your preference is restored after reloading as long as the browser retains the data.",
         btnCambiar: "🌐 Change language",
-        btnBorrar: "🗑️ Clear localStorage & reset"
+        btnBorrar: "🗑️ Remove only language & reset"
     }
 };
 
@@ -59,31 +82,37 @@ const traducciones = {
 // ==============================================================================
 
 // Declaramos una función que recibe el código de idioma ("es" o "en") y actualiza los textos del DOM
-const aplicarIdiomaUI = (codigoIdioma) => {
+const aplicarIdiomaUI = (codigoIdioma, guardado = leerIdioma().valor === codigoIdioma) => {
+    // Solo los códigos admitidos se convierten en idioma activo.
+    idiomaActivo = codigoIdioma === "en" ? "en" : "es";
     // Obtenemos el paquete de textos correspondiente al código (o español por defecto si no coincide)
-    const textos = traducciones[codigoIdioma] || traducciones.es;
+    const textos = traducciones[idiomaActivo];
 
     // Actualizamos el atributo 'lang' de la etiqueta raíz <html> por accesibilidad y SEO
-    document.documentElement.lang = codigoIdioma;
+    // El enunciado y navegación permanecen en español; solo cambia el idioma de la demo.
+    document.querySelector(".contenido-pagina").lang = idiomaActivo;
 
     // Mostramos en la píldora superior el valor exacto almacenado actualmente en localStorage
     if (estadoStorage) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        estadoStorage.textContent = `localStorage.getItem("idioma") ➔ "${codigoIdioma}"`;
-        estadoStorage.classList.toggle("academy-feedback-success", localStorage.getItem("idioma") === codigoIdioma); // Distingue la preferencia persistida del valor predeterminado.
+        estadoStorage.textContent = guardado
+            ? `localStorage.getItem("idioma") → "${idiomaActivo}"`
+            : `Idioma activo: "${idiomaActivo}" · No persistido (comprueba Storage).`;
+        estadoStorage.classList.toggle("academy-feedback-success", guardado); // Distingue la preferencia persistida del valor predeterminado.
     }
 
     // Actualizamos el título, la descripción y el texto de los botones en la página principal
     if (tituloPagina) tituloPagina.textContent = textos.titulo;
     // Bifurca la lógica cuando se cumple (descripcionPagina).
-    if (descripcionPagina) descripcionPagina.innerHTML = textos.descripcion;
+    if (descripcionPagina) descripcionPagina.textContent = textos.descripcion;
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     if (btnCambiarIdioma) btnCambiarIdioma.textContent = textos.btnCambiar;
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     if (btnBorrarStorage) btnBorrarStorage.textContent = textos.btnBorrar;
 
     // Imprimimos el mensaje de confirmación en la consola del navegador
-    console.log(`El idioma activo es: ${codigoIdioma}`);
+    actualizarEstadisticasStorage();
+    console.log(`El idioma activo es: ${idiomaActivo}`);
 };
 
 
@@ -97,6 +126,8 @@ let cierreModal = null;
 // Solicita la salida visual y oculta el modal al terminar.
 const cerrarModal = () => {
     clearTimeout(cierreModal); // Cancela un cierre anterior.
+    btnCambiarIdioma?.focus(); // Devuelve el foco a un control que permanece visible.
+    modal.inert = true; // No permite volver a los botones durante la animación de cierre.
     modal.dataset.modalState = "closing"; // La plantilla controla la animación.
     cierreModal = setTimeout(() => { // Espera la salida original.
         modal.hidden = true; // Retira el diálogo del flujo y de la navegación.
@@ -108,7 +139,9 @@ const cerrarModal = () => {
 const abrirModal = () => {
     clearTimeout(cierreModal); // Cancela la ocultación pendiente.
     modal.hidden = false; // Restablece la visibilidad.
-    modal.dataset.modalState = "open"; // Activa la animación compartida.
+    modal.dataset.modalState = "open";
+    modal.inert = false;
+    modal.querySelector("button")?.focus(); // Abre la selección desde el control activado. // Activa la animación compartida.
 };
 
 // ==============================================================================
@@ -120,9 +153,9 @@ const definirIdioma = () => {
     // Escuchamos el clic en el botón con clase '.en' (Inglés)
     document.querySelector(".en").addEventListener("click", () => {
         // Guardamos de forma permanente la clave "idioma" con el valor "en" en localStorage
-        localStorage.setItem("idioma", "en");
-        // Traducimos inmediatamente la interfaz al inglés
-        aplicarIdiomaUI("en");
+        const persistido = guardarIdioma("en");
+        // Aplica el idioma aunque el navegador deniegue Storage.
+        aplicarIdiomaUI("en", persistido);
         // Cerramos la ventana modal con animación suave
         cerrarModal();
     });
@@ -130,9 +163,8 @@ const definirIdioma = () => {
     // Escuchamos el clic en el botón con clase '.es' (Español)
     document.querySelector(".es").addEventListener("click", () => {
         // Guardamos de forma permanente la clave "idioma" con el valor "es" en localStorage
-        localStorage.setItem("idioma", "es");
-        // Traducimos inmediatamente la interfaz al español
-        aplicarIdiomaUI("es");
+        const persistido = guardarIdioma("es");
+        aplicarIdiomaUI("es", persistido);
         // Cerramos la ventana modal con animación suave
         cerrarModal();
     });
@@ -153,8 +185,13 @@ if (btnCambiarIdioma) {
 if (btnBorrarStorage) {
     // Escucha el evento "click" en btnBorrarStorage para actualizar el estado y la vista ante la interacción.
     btnBorrarStorage.addEventListener("click", () => {
-        localStorage.removeItem("idioma");
-        location.reload();
+        try {
+            localStorage.removeItem(CLAVE_IDIOMA);
+            location.reload(); // Repite la inicialización sin la clave de este ejercicio.
+        } catch (error) {
+            estadoStorage.textContent = "No se pudo eliminar la preferencia: " + error.name;
+            estadoStorage.classList.remove("academy-feedback-success");
+        }
     });
 }
 
@@ -167,18 +204,14 @@ const storageStats = document.getElementById("storageStats");
 function actualizarEstadisticasStorage() {
     // Corta la ejecución temprana si falta storageStats para evitar referencias nulas.
     if (!storageStats) return;
-    // Valor numérico inicial totalBytes (0) usado como punto de partida o límite.
-    let totalBytes = 0;
-    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-    for (let i = 0; i < localStorage.length; i++) {
-        // Prepara k con el valor derivado de localStorage.key(i).
-        const k = localStorage.key(i);
-        // Recupera datos persistidos en localStorage para inicializar v.
-        const v = localStorage.getItem(k) || "";
-        totalBytes += k.length + v.length;
+    // Cuenta únicamente la clave de la práctica, no valores de otras aplicaciones del origen.
+    const lectura = leerIdioma();
+    if (lectura.error) {
+        storageStats.textContent = "Almacenamiento no disponible (" + lectura.error + ").";
+        return;
     }
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    storageStats.textContent = `Claves guardadas en este origen: ${localStorage.length} (${totalBytes} caracteres aprox.)`;
+    storageStats.textContent = lectura.valor === null ? "Claves de esta práctica: 0" :
+        "Claves de esta práctica: 1 (" + (CLAVE_IDIOMA.length + lectura.valor.length) + " caracteres aproximados, no bytes).";
 }
 
 // Bifurca la lógica cuando se cumple (btnExportStorage).
@@ -187,7 +220,8 @@ if (btnExportStorage) {
     btnExportStorage.addEventListener("click", () => {
         // Constante payload: construye el objeto de configuración o estado para Local Storage.
         const payload = {
-            idioma: localStorage.getItem("idioma") || "es",
+            idioma: idiomaActivo,
+            persistido: leerIdioma().valor === idiomaActivo,
             exportadoEn: new Date().toISOString()
         };
         // Serializa los datos de blob a texto JSON para almacenamiento o envío.
@@ -199,7 +233,8 @@ if (btnExportStorage) {
         a.href = url;
         a.download = "preferencias-localstorage.json";
         a.click();
-        URL.revokeObjectURL(url);
+        // El clic inicia la descarga; se libera la referencia en la siguiente tarea.
+        setTimeout(() => URL.revokeObjectURL(url), 0);
     });
 }
 
@@ -214,15 +249,19 @@ actualizarEstadisticasStorage();
 definirIdioma();
 
 // Consultamos en localStorage si ya existe un valor asociado a la clave "idioma"
-const idioma = localStorage.getItem("idioma");
+const lecturaInicial = leerIdioma();
+const idioma = lecturaInicial.valor;
 
 // Evaluamos si el usuario entra por primera vez (getItem devuelve estrictamente 'null' si no existe):
 if (idioma !== "es" && idioma !== "en") {
     // Si no hay idioma guardado, dejamos el modal visible en pantalla esperando su elección
-    console.log("Primera visita detectada (idioma === null). Mostrando modal de selección...");
+    estadoStorage.textContent = lecturaInicial.error ? "Storage no disponible (" + lecturaInicial.error + "); puedes elegir idioma temporalmente." :
+        "No hay preferencia válida. Elige Español o Inglés.";
+    console.log("Sin preferencia válida: primera visita, valor desconocido o almacenamiento no disponible.");
 } else {
     // Si ya existe un idioma guardado ("es" o "en"), ocultamos el modal de inmediato
     modal.hidden = true; // Oculta la selección si ya existe una preferencia.
+    modal.inert = true;
     modal.dataset.modalState = "closed";
     // Y aplicamos directamente el idioma recuperado de localStorage en la interfaz
     aplicarIdiomaUI(idioma);

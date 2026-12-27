@@ -1057,6 +1057,117 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // M49: comprobar que cargar el módulo y ejecutar clear() en el editor no borran
+  // valores reales de otros componentes. Se usan claves ficticias y se restauran al final.
+  frame.style.width='1366px';
+  {
+    const marker='academy.m49.verificacion.no-borrar';
+    const previous={local:browser().localStorage.getItem(marker),session:browser().sessionStorage.getItem(marker)};
+    browser().localStorage.setItem(marker,'progreso de prueba');
+    browser().sessionStorage.setItem(marker,'sesión de prueba');
+    try {
+      await go('JAVASCRIPT/Avanzado/16. Local Storage/index.html');
+      const d=page(),w=browser(),by=id=>d.getElementById(id);
+      await waitFor('M49 plantilla y modelo',()=>!!w.AcademyStorageModel&&!!by('jrSlideInd')&&!!by('liveCodeEditor')?.closest('.jr-card'));
+      check('JS M49: abrir la presentación preserva Storage local y de sesión',w.localStorage.getItem(marker)==='progreso de prueba'&&w.sessionStorage.getItem(marker)==='sesión de prueba');
+      const showControl=async id=>{
+        const target=by(id),pane=target.closest('.jr-doc-slide');
+        if(pane){
+          const box=pane.closest('.jr-doc-slides'),pos=[...box.querySelectorAll('#jrSlidesBody > .jr-doc-slide')].indexOf(pane);
+          const index=box.querySelector('.jr-slides-btns [aria-haspopup="dialog"]'),dialog=box.querySelector('.jr-slide-index');
+          index.click();await waitFor('M49 índice '+id,()=>dialog.open);
+          dialog.querySelectorAll('li button')[pos].click();
+          await waitFor('M49 lámina '+id,()=>pane.classList.contains('active')&&!pane.inert&&!dialog.open);
+        }
+        await waitFor('M49 control visible '+id,()=>target.getClientRects().length>0&&!target.closest('[inert]'));
+        return target;
+      };
+      const nameKey='academy.js.m49.demo.nombre',oldName=w.localStorage.getItem(nameKey);
+      const sessionKey='academy.js.m49.demo.usuario_demo',oldSession=w.sessionStorage.getItem(sessionKey);
+      try{
+        const intro=await showControl('btnTestStorageIntro');intro.focus();intro.click();
+        check('JS M49: escritura nativa con clave propia y foco',w.localStorage.getItem(nameKey)==='Fredy'&&by('testStorageIntroStatus').textContent.includes('API nativa')&&d.activeElement===intro);
+        const methods=await showControl('btnCheckStorageMethods');methods.click();
+        check('JS M49: set/get/remove nativos y clear solo del modelo',by('storageMethodsResult').textContent.includes('getItem = null')&&by('storageMethodsResult').textContent.includes('length = 0')&&w.sessionStorage.getItem(sessionKey)===null&&w.sessionStorage.getItem(marker)==='sesión de prueba');
+        await showControl('btnTestStorageIntro');
+        // Error controlado de cuota solo para la clave de esta demo; nunca llena el disco.
+        const oldSet=w.Storage.prototype.setItem;
+        try{
+          w.Storage.prototype.setItem=function(k,v){if(k===nameKey)throw new w.DOMException('cuota de prueba','QuotaExceededError');return oldSet.call(this,k,v);};
+          intro.click();
+          check('JS M49: cuota denegada no anuncia persistencia',by('console-output-1').textContent.includes('QuotaExceededError')&&by('testStorageIntroStatus').textContent.includes('No se pudo'));
+        }finally{w.Storage.prototype.setItem=oldSet;}
+        // Otro documento del mismo origen observa el evento real; quien publica no lo recibe.
+        const receiver=d.createElement('iframe');receiver.hidden=true;d.body.append(receiver);
+        const received=[],self=[];const onSelf=e=>{if(e.key===nameKey)self.push(e);};
+        w.addEventListener('storage',onSelf);
+        try{
+          receiver.contentWindow.addEventListener('storage',e=>received.push(e));
+          w.localStorage.setItem(nameKey,'evento M49');
+          await esperarCambioNativo('M49 evento nativo de otro documento',()=>received.some(e=>e.key===nameKey&&e.newValue==='evento M49'),()=>({events:received.map(e=>e.key)}));
+          check('JS M49: storage entrega valores al otro documento, no al escritor',received.some(e=>e.key===nameKey&&e.oldValue==='Fredy'&&e.newValue==='evento M49')&&self.length===0);
+        }finally{w.removeEventListener('storage',onSelf);receiver.remove();}
+      }finally{
+        if(oldName===null)w.localStorage.removeItem(nameKey);else w.localStorage.setItem(nameKey,oldName);
+        if(oldSession===null)w.sessionStorage.removeItem(sessionKey);else w.sessionStorage.setItem(sessionKey,oldSession);
+      }
+      const editor=await showControl('liveCodeEditor'),out=by('consoleLogsContainer'),run=by('btnRunEditorCode'),select=by('codePresetSelect');
+      editor.focus();editor.value='localStorage.setItem("x",1);sessionStorage.setItem("y",2);localStorage.clear();sessionStorage.clear();console.log(localStorage.length,sessionStorage.length,"<b>literal M49</b>");try{void parent.document.body}catch(e){console.log("aislado:"+e.name)}try{window.localStorage.clear()}catch(e){console.log("Storage nativo:"+e.name)}';
+      editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
+      await esperarCambioNativo('M49 editor aislado',()=>out.textContent.includes('0 0 <b>literal M49</b>')&&out.textContent.includes('Storage nativo:SecurityError'),()=>({output:out.textContent}));
+      check('JS M49: Ctrl+Enter, origin opaco, texto literal y claves reales intactas',d.activeElement===editor&&out.textContent.includes('aislado:SecurityError')&&!out.querySelector('b')&&d.querySelector('iframe[title="Laboratorio aislado de Web Storage"]').getAttribute('sandbox')==='allow-scripts'&&w.localStorage.getItem(marker)==='progreso de prueba'&&w.sessionStorage.getItem(marker)==='sesión de prueba');
+      for(const [preset,expected] of [['preset-storage-1','Fredy'],['preset-storage-2','0 elementos'],['preset-storage-3','[object Object]'],['preset-storage-4','La aplicación continúa'],['preset-storage-5','boolean'],['preset-storage-6','Paso 2 de 3'],['preset-ex-storage1','xyz123'],['preset-ex-storage2','Historial recuperado'],['preset-ex-storage3','Idioma cargado']]){
+        select.value=preset;select.dispatchEvent(new w.Event('change'));run.click();
+        await esperarCambioNativo('M49 '+preset,()=>out.textContent.includes(expected),()=>({output:out.textContent,selected:select.value}));
+        check('JS M49: preset '+preset,out.textContent.includes('Simulación')&&out.textContent.includes(expected)&&!out.querySelector('.error-line'));
+      }
+      const solution=await showControl('btnRestartPresentation');
+      const toggle=d.querySelector('[data-sol="sol-storage-1"]'),box=by('sol-storage-1');
+      toggle.click();check('JS M49: solución abierta y anunciada',!box.hidden&&box.getClientRects().length>0&&toggle.getAttribute('aria-expanded')==='true');
+      toggle.click();check('JS M49: solución cerrada y fuera del foco',box.hidden&&toggle.getAttribute('aria-expanded')==='false');
+      d.querySelector('[data-load-preset="preset-ex-storage1"]').click();
+      check('JS M49: reto lleva al editor visible y selecciona el preset',d.activeElement===editor&&select.value==='preset-ex-storage1');
+      by('btnClearConsole').click();
+      check('JS M49: limpiar elimina solo la ejecución vigente',!d.querySelector('iframe[title="Laboratorio aislado de Web Storage"]')&&w.localStorage.getItem(marker)==='progreso de prueba'&&w.sessionStorage.getItem(marker)==='sesión de prueba');
+      solution.click();await waitFor('M49 vuelta a inicio',()=>by('jrPrevBtn').disabled);
+      check('JS M49: volver a inicio controla el carrusel reconstruido',by('jrPrevBtn').disabled);
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('M49 viewport '+width,()=>w.innerWidth===width);
+        check('JS M49: editor y portada sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1&&editor.getBoundingClientRect().width<=width);
+      }
+      frame.style.width='1366px';
+      // Ejercicio 27: se preserva la clave histórica y se distingue el estado temporal.
+      const oldLang=w.localStorage.getItem('idioma');w.localStorage.removeItem('idioma');
+      try{
+        await go('JAVASCRIPT/Ejercicios/Avanzado/Local Storage/index.html');
+        const ed=page(),ew=browser(),eb=id=>ed.getElementById(id);
+        await waitFor('M49 ejercicio 27',()=>!!eb('estadoStorage')&&ed.querySelector('.en'));
+        ed.querySelector('.en').click();
+        check('JS M49 ejercicio: inglés persiste, scoped lang y vuelve el foco',ew.localStorage.getItem('idioma')==='en'&&ed.querySelector('.contenido-pagina').lang==='en'&&ed.documentElement.lang==='es'&&ed.activeElement===eb('btnCambiarIdioma'));
+        await go('JAVASCRIPT/Ejercicios/Avanzado/Local Storage/index.html');
+        const d2=page(),w2=browser(),b2=id=>d2.getElementById(id);
+        await waitFor('M49 ejercicio recupera idioma',()=>d2.querySelector('.contenido-pagina')?.lang==='en');
+        check('JS M49 ejercicio: recarga conserva elección y no enumera claves ajenas',d2.querySelector('.modal-overlay').hidden&&b2('storageStats').textContent.includes('Claves de esta práctica: 1'));
+        b2('btnCambiarIdioma').click();
+        check('JS M49 ejercicio: abrir selector lleva foco a opción',d2.activeElement===d2.querySelector('.en'));
+        const setter=w2.Storage.prototype.setItem;
+        try{
+          w2.Storage.prototype.setItem=function(k,v){if(k==='idioma')throw new w2.DOMException('prueba','QuotaExceededError');return setter.call(this,k,v);};
+          d2.querySelector('.es').click();
+          check('JS M49 ejercicio: fallo de persistencia no impide cambio temporal',d2.querySelector('.contenido-pagina').lang==='es'&&b2('estadoStorage').textContent.includes('No persistido')&&w2.localStorage.getItem('idioma')==='en');
+        }finally{w2.Storage.prototype.setItem=setter;}
+        b2('btnBorrarStorage').click();
+        await waitFor('M49 ejercicio borrar y recargar',()=>page()!==d2&&browser().localStorage.getItem('idioma')===null&&!page().querySelector('.modal-overlay')?.hidden);
+        check('JS M49 ejercicio: borrar solo idioma conserva clave ajena',browser().localStorage.getItem(marker)==='progreso de prueba');
+      }finally{
+        if(oldLang===null)browser().localStorage.removeItem('idioma');else browser().localStorage.setItem('idioma',oldLang);
+      }
+    }finally{
+      if(previous.local===null)browser().localStorage.removeItem(marker);else browser().localStorage.setItem(marker,previous.local);
+      if(previous.session===null)browser().sessionStorage.removeItem(marker);else browser().sessionStorage.setItem(marker,previous.session);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-08 · 2026-12-27
+
+M49: no ejecutar demostraciones de terminal sobre el Storage nativo al visitar una lección; separar modelo de editor opaco de API real por prefijo de práctica. Nunca ejecutar clear sobre el origen compartido de la academia. Conservar clave histórica `idioma` del ejercicio 27 y `academia_lab06_tareas` del Lab 09; no limpiar antiguas claves genéricas sin comprobar sus consumidores. Aislar el idioma del fragmento que se traduce, reconocer persistencia denegada y mantener la plantilla central. No ampliar V1.0; evidencias en AUDITORIAS/TAREAS.
+
 Actualización 26 de diciembre (JS-AVANZADO-CONTENIDO-03): M44 Historial y ejercicio 31B contrastados en contenido, modelo aislado frente a API nativa, ruta, estado, prerrequisitos y solución literal. Evidencia y CI de base M42–43 en [MATRIZ_PEDAGOGICA_JS.md](MATRIZ_PEDAGOGICA_JS.md); nuevo CI/Pages por confirmar. No modifica el estándar ni acredita dominio.
 
 ## JS-AVANZADO-CONTENIDO-02 · 2026-12-26

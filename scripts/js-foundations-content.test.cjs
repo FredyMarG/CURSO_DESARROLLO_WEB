@@ -1430,3 +1430,100 @@ test('M48: ejemplo de animación del apunte mantiene velocidad y copia offline',
     assert.equal(Object.keys(packed).length,70);
     assert.equal(packed['CANVAS.md'].replace(/\r\n/g,'\n'),guide);
 });
+
+test('M49: abrir presentación no toca Storage real; modelo independiente y prefijo nativo',()=>{
+    const dir='JAVASCRIPT/Avanzado/16. Local Storage/';
+    const window={};let reads=0;
+    Object.defineProperties(window,{
+        localStorage:{get(){reads++;throw new DOMException('denegado','SecurityError');}},
+        sessionStorage:{get(){reads++;throw new DOMException('denegado','SecurityError');}}
+    });
+    const context=vm.createContext({window,console:{log(){},warn(){},error(){}},document:{addEventListener(){}}});
+    vm.runInContext(read(dir+'main.js'),context);
+    assert.equal(reads,0,'abrir la presentación no accede a Storage');
+    const model=window.AcademyStorageModel;
+    const local=model(),session=model();
+    local.setItem('__proto__','literal');local.setItem('vacio','');local.setItem('falso',false);
+    assert.equal(local.getItem('__proto__'),'literal');assert.equal(local.getItem('vacio'),'');
+    assert.equal(local.getItem('falso'),'false');assert.equal(local.getItem('ausente'),null);
+    assert.equal(local.length,3);assert.equal(local.key(0),'__proto__');assert.equal(local.key(3),null);
+    session.setItem('otra','conservada');local.clear();
+    assert.equal(local.length,0);assert.equal(session.getItem('otra'),'conservada');
+    vm.runInContext(read(dir+'app.js')+'\nglobalThis.usar=usarStorageDemo;',context);
+    const output={textContent:''};
+    assert.equal(context.usar('localStorage',()=>assert.fail('no ejecutar'),output),false);
+    assert.match(output.textContent,/SecurityError/);assert.equal(reads,1);
+    const real=model();real.setItem('progreso','no tocar');
+    const ctx2={window:{localStorage:real},console,document:{addEventListener(){}}};
+    vm.runInNewContext(read(dir+'app.js')+'\nglobalThis.usar=usarStorageDemo;',ctx2);
+    assert.equal(ctx2.usar('localStorage',demo=>{demo.setItem('progreso','prueba');assert.equal(demo.getItem('progreso'),'prueba');demo.removeItem('progreso');assert.equal(demo.clear,undefined);},output),true);
+    assert.equal(real.getItem('progreso'),'no tocar');assert.equal(real.length,1);
+    assert.equal(ctx2.usar('localStorage',()=>{throw new DOMException('cuota','QuotaExceededError');},output),false);
+    assert.match(output.textContent,/QuotaExceededError/);
+});
+
+test('M49: los nueve presets se ejecutan aislados y conservan literal, clave ausente y tipo',()=>{
+    const dir='JAVASCRIPT/Avanzado/16. Local Storage/';
+    const editor={value:''},output={replaceChildren(){}};
+    const doc={getElementById:id=>({liveCodeEditor:editor,consoleLogsContainer:output})[id],
+        addEventListener(){},createElement(){return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};},
+        body:{append(frame){this.frame=frame;}}};
+    const context=vm.createContext({window:{},document:doc,console});
+    vm.runInContext(read(dir+'main.js'),context);
+    vm.runInContext(read(dir+'app.js')+'\nglobalThis.Controller=AppController;globalThis.presets=CodePresets;',context);
+    const run=code=>{
+        editor.value=code;context.Controller.runPlaygroundCode();const frame=doc.body.frame;
+        assert.equal(frame.attrs.sandbox,'allow-scripts');
+        assert.match(frame.srcdoc,/connect-src 'none'/);
+        assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+        const logs=[];
+        vm.runInNewContext(frame.srcdoc.match(/<script>([\s\S]*?)<\/script>/)[1],{
+            console:{},parent:{postMessage:msg=>logs.push(msg)},addEventListener(){}});
+        assert.ok(logs.every(log=>log.tipo==='storage-demo'&&log.token===context.Controller.playgroundToken));
+        context.Controller.clearPlayground();assert.equal(frame.removed,true);
+        return logs;
+    };
+    assert.equal(Object.keys(context.presets).length,9);
+    for(const [key,code] of Object.entries(context.presets)){
+        const logs=run(code);
+        assert.ok(logs.length>=2,key);
+        assert.ok(!logs.some(l=>l.clase==='error'),key);
+        assert.match(logs[0].texto,/Simulación/);
+    }
+    assert.ok(run('localStorage.setItem("a","b");sessionStorage.setItem("a","c");localStorage.clear();console.log(localStorage.length,sessionStorage.getItem("a"),"</script><b>literal</b>")').some(l=>l.texto==='0 c </script><b>literal</b>'));
+    assert.ok(run('console.log(localStorage.getItem("a"))').some(l=>l.texto==='null'));
+});
+
+test('M49: reto versionado, tipos incorrectos, fallo de cuota y solución offline íntegra',()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/LOCALSTORAGE.md');
+    const snippet=fences(guide).find(b=>b.includes('function crearHistorial'));
+    assert.ok(snippet);
+    const factory=vm.runInNewContext(snippet+'\ncrearHistorial;');
+    const map=new Map([['otro','conservar']]);let fail=false;
+    const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(fail)throw new Error('cuota');map.set(k,v);},removeItem:k=>{if(fail)throw new Error('acceso');map.delete(k);}};
+    const hist=factory(storage,'lista');
+    assert.equal(hist.cargar().estado,'leído');assert.equal(hist.agregar('uno').estado,'persistido');
+    assert.deepEqual(Array.from(factory(storage,'lista').cargar().items),['uno']);
+    map.set('lista','{"version":1,"items":[1]}');assert.equal(hist.cargar().estado,'respaldo');
+    assert.equal(map.get('lista'),'{"version":1,"items":[1]}');
+    fail=true;assert.equal(hist.agregar('dos').estado,'temporal');assert.deepEqual(Array.from(hist.borrar().items),['dos']);
+    fail=false;assert.equal(hist.borrar().estado,'eliminado');assert.equal(map.get('otro'),'conservar');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);assert.equal(packed['LOCALSTORAGE.md'].replace(/\r\n/g,'\n'),guide);
+});
+
+test('M49: solucionario del ejercicio 27 y laboratorio 09 mantienen claves y errores individuales',()=>{
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Local Storage/';
+    assert.ok(blocks(read(dir+'index.html')).some(code=>code.trim()===read(dir+'main.js').trim()));
+    const lab=blocks(read('JAVASCRIPT/Laboratorios/Avanzado/09-persistencia-local/index.html')).find(b=>b.includes('const clave'));
+    assert.ok(lab);
+    const events={},output={textContent:''},map=new Map([['ajena','conservar']]);let deny=false;
+    const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(deny)throw new Error('cuota');map.set(k,v);},removeItem:k=>{if(deny)throw new Error('denegado');map.delete(k);}};
+    vm.runInNewContext(lab,{localStorage:storage,document:{querySelector:id=>id==='#salida'?output:{addEventListener:(_,cb)=>events[id]=cb}}});
+    events['#guardar']();assert.equal(output.textContent,'Guardado');
+    events['#cargar']();assert.equal(output.textContent,'Leer\nPracticar');
+    map.set('academia_lab06_tareas','[1]');events['#cargar']();assert.equal(output.textContent,'Formato incorrecto');
+    deny=true;events['#guardar']();assert.match(output.textContent,/No guardado/);
+    events['#borrar']();assert.match(output.textContent,/No eliminado/);
+    deny=false;events['#borrar']();events['#cargar']();assert.equal(output.textContent,'Sin tareas');assert.equal(map.get('ajena'),'conservar');
+});

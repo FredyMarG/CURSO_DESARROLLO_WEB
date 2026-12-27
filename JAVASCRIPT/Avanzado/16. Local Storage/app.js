@@ -17,7 +17,7 @@ const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
     // Cantidad total de diapositivas en la presentación (13 diapositivas)
-    totalSlides: 11,
+    totalSlides: 13,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     activeScenario: "objeto",
@@ -94,7 +94,7 @@ console.log("✅ Objeto JS     :", objetoRecuperado.tema, "| Volumen:", objetoRe
 const cargarAjustes = (clave) => {
     try {
         const datos = localStorage.getItem(clave);
-        return datos ? JSON.parse(datos) : null;
+        return datos === null ? null : JSON.parse(datos);
     } catch (error) {
         console.warn("Error al parsear JSON corrupto:", error.message);
         return null;
@@ -131,18 +131,18 @@ console.log("✅ Con JSON.parse:", booleanoReal, "| Tipo:", typeof booleanoReal)
 // 6. LOCALSTORAGE 💾 VS. SESSIONSTORAGE ⏱️
 // ==========================================
 
-// Guardamos en localStorage (Permanente entre cierres de navegador)
+// Guardamos en el modelo de localStorage (la API real puede conservar entre sesiones)
 localStorage.setItem("preferencia_tema", "oscuro");
 
-// Guardamos en sessionStorage (Temporal solo para esta pestaña)
+// Guardamos en el modelo de sessionStorage (la API real está ligada a la sesión de pestaña)
 sessionStorage.setItem("paso_formulario", "Paso 2 de 3");
 
-console.log("En LocalStorage (Permanente) :", localStorage.getItem("preferencia_tema"));
+console.log("En LocalStorage (modelo de persistencia) :", localStorage.getItem("preferencia_tema"));
 console.log("En SessionStorage (Temporal) :", sessionStorage.getItem("paso_formulario"));`,
 
     // Presets de los 3 Retos del Curso
     "preset-ex-storage1": `// RETO NIVEL 1 (Junior): Uso de SessionStorage
-// 1. Guardamos el token en la sesión temporal
+// 1. Guardamos el token FICTICIO de práctica en la sesión temporal (no una credencial)
 sessionStorage.setItem("token", "xyz123");
 
 // 2. Recuperamos el valor y lo imprimimos
@@ -164,15 +164,16 @@ const obtenerHistorial = () => {
     const datosRaw = localStorage.getItem("busquedas");
 
     // Si datosRaw es null (no existe la clave), retornamos el array vacío []
-    if (!datosRaw) {
+    if (datosRaw === null) {
         return [];
     }
 
     try {
         // Convertimos la cadena de texto de vuelta a un array de JavaScript
-        return JSON.parse(datosRaw);
+        const datos = JSON.parse(datosRaw);
+        return Array.isArray(datos) && datos.every(item => typeof item === "string") ? datos : [];
     } catch (error) {
-        console.error("Historial corrupto, reseteando...", error);
+        console.error("Historial corrupto, usando respaldo sin borrar...", error);
         return [];
     }
 };
@@ -188,6 +189,7 @@ const IDIOMA_KEY = "app_lang";
 localStorage.removeItem(IDIOMA_KEY);
 
 const cambiarIdioma = (nuevoIdioma) => {
+    if (nuevoIdioma !== "es" && nuevoIdioma !== "en") throw new RangeError("Idioma no admitido");
     localStorage.setItem(IDIOMA_KEY, nuevoIdioma);
     console.log(\`Idioma cambiado con éxito a: \${nuevoIdioma}\`);
 };
@@ -195,7 +197,7 @@ const cambiarIdioma = (nuevoIdioma) => {
 const inicializarIdioma = () => {
     const idiomaGuardado = localStorage.getItem(IDIOMA_KEY);
 
-    if (idiomaGuardado) {
+    if (idiomaGuardado === "es" || idiomaGuardado === "en") {
         console.log(\`Idioma cargado desde la configuración del usuario: \${idiomaGuardado}\`);
         return idiomaGuardado;
     }
@@ -213,13 +215,63 @@ const idiomaAlRecargar = inicializarIdioma();`
 };
 
 
+// Los botones de la lección sí usan la API nativa. Las claves del ejemplo tienen
+// prefijo propio: distintas rutas en GitHub Pages pueden compartir el mismo origen.
+const PREFIJO_DEMO = "academy.js.m49.demo.";
+function usarStorageDemo(tipo, accion, salida) {
+    try {
+        // El getter de Storage puede lanzar SecurityError; por eso está dentro del try.
+        const storage = window[tipo];
+        const demo = {
+            setItem: (clave, valor) => storage.setItem(PREFIJO_DEMO + clave, valor),
+            getItem: clave => storage.getItem(PREFIJO_DEMO + clave),
+            removeItem: clave => storage.removeItem(PREFIJO_DEMO + clave)
+        };
+        // Sin clear() nativo: nunca se enumeran o se borran datos ajenos a la práctica.
+        accion(demo);
+        return true;
+    } catch (error) {
+        // No fingir una escritura persistida si el navegador rechaza el acceso o la cuota.
+        salida.textContent = "Storage no disponible: " + error.name + ". Prueba en HTTP local o revisa permisos/espacio.";
+        return false;
+    }
+}
+
 // --- CONTROLADOR PRINCIPAL DE LA APLICACIÓN (AppController) ---
 class AppController { // Define clase
     static init() {
         // Inicializamos los componentes visuales y escuchadores de eventos
 
 
+        // La plantilla trasladó los nodos de teoría y laboratorio a tarjetas reales;
+        // reaplica el ámbito de estilos existente sin duplicar CSS local.
+        document.querySelector(".jr-doc-slides")?.classList.add("academy-js-module-content");
+        document.getElementById("liveCodeEditor")?.closest(".jr-card")?.classList.add("academy-js-module-content");
         this.bindEvents();
+        // Estas tarjetas eran atajos del carrusel histórico: activa su destino real tras homologar.
+        document.querySelectorAll("[data-jump]").forEach(control => {
+            const jump = event => {
+                if (event.type === "keydown" && (control.tagName === "BUTTON" || !["Enter", " "].includes(event.key))) return;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                const target = Number(control.dataset.jump);
+                if (target === 9) {
+                    const editor = document.getElementById("liveCodeEditor");
+                    editor?.focus();
+                    editor?.scrollIntoView({block: "center"});
+                    return;
+                }
+                const choice = document.querySelectorAll(".jr-slide-index li button")[target - 1];
+                if (choice) {
+                    choice.click();
+                    document.querySelector(".jr-slides-btns [aria-haspopup=dialog]")?.focus();
+                } else {
+                    this.goToSlide(target);
+                }
+            };
+            control.addEventListener("click", jump, true);
+            control.addEventListener("keydown", jump, true);
+        });
 
         this.loadPlaygroundPreset("preset-storage-1");
     }
@@ -289,8 +341,10 @@ class AppController { // Define clase
         const textarea = document.getElementById("liveCodeEditor");
         // Corta la ejecución temprana si falta textarea para evitar referencias nulas.
         if (!textarea) return;
-        const code = CodePresets[presetKey] || "// Código no disponible";
+        const code = Object.hasOwn(CodePresets, presetKey) ? CodePresets[presetKey] : "// Código no disponible";
+        this.clearPlayground();
         textarea.value = code;
+        this.appendPlaygroundLog("info", "Preset preparado. Ejecuta para abrir un nuevo modelo en memoria.");
 
         // Referencia el nodo "codePresetSelect" en select para leer entradas o reflejar cambios en pantalla.
         const select = document.getElementById("codePresetSelect");
@@ -300,96 +354,65 @@ class AppController { // Define clase
         }
     }
 
-    // Ejecuta el código del Playground capturando la consola virtual
+    // Retira el documento anterior para cancelar sus callbacks y rechazar mensajes tardíos.
+    static clearPlayground() {
+        this.playgroundFrame?.remove();
+        this.playgroundFrame = null;
+        this.playgroundToken = null;
+        document.getElementById("consoleLogsContainer")?.replaceChildren();
+    }
+
+    static appendPlaygroundLog(clase, texto) {
+        const logs = document.getElementById("consoleLogsContainer");
+        if (!logs) return;
+        const line = document.createElement("div");
+        line.className = "log-line " + (["info", "warn", "error"].includes(clase) ? clase : "info") + "-line";
+        // Los datos que imprime el estudiante no se interpretan como etiquetas ni atributos.
+        line.textContent = texto.slice(0, 4000);
+        logs.append(line);
+        while (logs.children.length > 100) logs.firstElementChild.remove();
+        logs.scrollTop = logs.scrollHeight;
+    }
+
+    // El editor no recibe el Storage del origen de la academia. Cada ejecución crea dos
+    // almacenes en memoria dentro de un marco opaco; clear() solo vacía ese modelo.
     static runPlaygroundCode() {
-        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
         const textarea = document.getElementById("liveCodeEditor");
-        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
-        const logsContainer = document.getElementById("consoleLogsContainer");
-        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
-        if (!textarea || !logsContainer) return;
-
-        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
-        const codeToRun = textarea.value;
-        logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
-
-        // Función auxiliar para agregar líneas al panel de consola virtual
-        const appendVirtualLog = (type, args) => {
-            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
-            const line = document.createElement("div");
-            line.className = `log-line ${type}-line`;
-            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
-            const timeSpan = document.createElement("span");
-            timeSpan.className = "log-time";
-            timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
-            line.appendChild(timeSpan);
-
-            // Constante contentText: almacena la función flecha que procesa esta acción en 16. Local Storage.
-            const contentText = args.map(arg => {
-                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
-                if (typeof arg === "object" && arg !== null) {
-                    try { // Inicia bloque protegido contra errores
-                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
-                        return JSON.stringify(arg, null, 2);
-                    } catch (e) {
-                        // Entrega String(arg) al invocador.
-                        return String(arg);
-                    }
-                }
-                // Entrega String(arg) al invocador.
-                return String(arg);
-            }).join(" ");
-
-            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
-            const textNode = document.createTextNode(" " + contentText);
-            line.appendChild(textNode);
-            logsContainer.appendChild(line);
-            logsContainer.scrollTop = logsContainer.scrollHeight;
-        };
-
-        // Guardamos los métodos originales de console
-        const originalLog = console.log;
-        // Prepara originalError con el valor derivado de console.error.
-        const originalError = console.error;
-        // Prepara originalWarn con el valor derivado de console.warn.
-        const originalWarn = console.warn;
-        // Prepara originalInfo con el valor derivado de console.info.
-        const originalInfo = console.info;
-
-        try { // Inicia bloque protegido contra errores
-            // Sobrescribimos console para interceptar la salida
-            console.log = (...args) => { // Imprime salida en consola
-                originalLog(...args);
-                appendVirtualLog("info", args);
+        if (!textarea) return;
+        this.clearPlayground();
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.title = "Laboratorio aislado de Web Storage";
+        frame.hidden = true;
+        this.playgroundFrame = frame;
+        const token = this.playgroundToken = String(Date.now()) + "-" + Math.random();
+        // Escapa '<' para que un cierre de script escrito por el estudiante siga siendo texto.
+        const serializar = valor => JSON.stringify(valor).replace(/</g, "\\u003c");
+        // main.js comparte la fábrica didáctica; ninguna de sus operaciones toca global Storage.
+        const modelo = window.AcademyStorageModel.toString();
+        frame.srcdoc = `<!doctype html><html lang="es"><meta charset="utf-8">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'">
+            <script>
+            const token = ${serializar(token)};
+            const codigo = ${serializar(textarea.value)};
+            const crear = (${modelo});
+            const local = crear(), session = crear();
+            const enviar = (clase,...args) => {
+                const texto = args.map(valor => {
+                    try { return typeof valor === "object" ? JSON.stringify(valor) : String(valor); }
+                    catch { return String(valor); }
+                }).join(" ");
+                parent.postMessage({tipo:"storage-demo", token, clase, texto},"*");
             };
-            console.error = (...args) => { // Imprime salida en consola
-                originalError(...args);
-                appendVirtualLog("error", args);
-            };
-            console.warn = (...args) => { // Imprime salida en consola
-                originalWarn(...args);
-                appendVirtualLog("warn", args);
-            };
-            console.info = (...args) => { // Imprime salida en consola
-                originalInfo(...args);
-                appendVirtualLog("info", args);
-            };
-
-            // Ejecutamos el código con Function para aislar ámbito
-            const runFn = new Function(codeToRun);
-            runFn();
-
-            AppController.showToast("Código ejecutado con éxito");
-        } catch (err) {
-            console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            AppController.showToast("Error al ejecutar código", true);
-        } finally {
-            // Restauramos los métodos originales de console
-            console.log = originalLog; // Imprime salida en consola
-            console.error = originalError; // Imprime salida en consola
-            console.warn = originalWarn; // Imprime salida en consola
-            console.info = originalInfo; // Imprime salida en consola
-        }
+            for (const [metodo,clase] of Object.entries({log:"info",info:"info",warn:"warn",error:"error"}))
+                console[metodo] = (...args) => enviar(clase,...args);
+            addEventListener("error", e=>enviar("error",e.message));
+            addEventListener("unhandledrejection", e=>enviar("error",String(e.reason)));
+            enviar("info","Simulación: almacenamiento separado en memoria; se reinicia en cada ejecución.");
+            try { new Function("localStorage","sessionStorage","console",codigo)(local,session,console); }
+            catch (error) { enviar("error",error.name + ": " + error.message); }
+            </script></html>`;
+        document.body.append(frame);
     }
 
     // Vincula todos los escuchadores de eventos
@@ -404,9 +427,9 @@ class AppController { // Define clase
                 const codeEl = document.getElementById(targetId);
                 // Bifurca la lógica cuando se cumple (codeEl).
                 if (codeEl) {
-                    navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => { // Actualiza contenido en el DOM
+                    Promise.resolve().then(() => navigator.clipboard.writeText(codeEl.textContent.trim())).then(() => { // Actualiza contenido en el DOM
                         this.showToast("Código copiado al portapapeles");
-                    });
+                    }).catch(() => this.showToast("No se pudo copiar; selecciona el código manualmente.", true));
                 }
             });
         });
@@ -425,19 +448,13 @@ class AppController { // Define clase
         if (btnTestStorageIntro && consoleOutput1) {
             // Escucha el evento "click" en btnTestStorageIntro para actualizar el estado y la vista ante la interacción.
             btnTestStorageIntro.addEventListener("click", () => {
-                // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
-                localStorage.setItem("nombre", "Fredy");
-                // Recupera datos persistidos en localStorage para inicializar nombre.
-                const nombre = localStorage.getItem("nombre");
-
-                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-                if (statusStorageIntro) statusStorageIntro.textContent = "Guardado en Navegador";
-                consoleOutput1.innerHTML = `
-                    <div class="term-line" style="color: var(--cyan);">&gt; localStorage.setItem("nombre", "Fredy");</div>
-                    <div class="term-line" style="color: var(--cyan);">&gt; let nombre = localStorage.getItem("nombre");</div>
-                    <div class="term-line" style="color: var(--emerald);">&gt; Salida ➔ "${nombre}" (Persistido en disco local ✅)</div>
-                `;
-                this.showToast("Clave 'nombre' guardada en localStorage");
+                const ok = usarStorageDemo("localStorage", storage => {
+                    storage.setItem("nombre", "Fredy");
+                    const nombre = storage.getItem("nombre");
+                    consoleOutput1.textContent = 'Clave academy.js.m49.demo.nombre → ' + nombre;
+                }, consoleOutput1);
+                if (statusStorageIntro) statusStorageIntro.textContent = ok ? "Guardado y leído con API nativa" : "No se pudo acceder a Storage";
+                this.showToast(ok ? "Clave de práctica guardada" : "Storage no disponible", !ok);
             });
         }
 
@@ -449,20 +466,19 @@ class AppController { // Define clase
         if (btnCheckStorageMethods && storageMethodsResult) {
             // Escucha el evento "click" en btnCheckStorageMethods para actualizar el estado y la vista ante la interacción.
             btnCheckStorageMethods.addEventListener("click", () => {
-                sessionStorage.setItem("usuario_demo", "Carlos");
-                // Prepara leido con el valor derivado de sessionStorage.getItem("usuario_demo").
-                const leido = sessionStorage.getItem("usuario_demo");
-                sessionStorage.removeItem("usuario_demo");
-                // Prepara trasBorrar con el valor derivado de sessionStorage.getItem("usuario_demo").
-                const trasBorrar = sessionStorage.getItem("usuario_demo");
-
-                storageMethodsResult.innerHTML = `
-                    <code>1. setItem("usuario", "Carlos")</code> |
-                    <code>2. getItem("usuario") ➔ "${leido}"</code><br>
-                    <code>3. removeItem("usuario")</code> |
-                    <code>4. getItem("usuario") ➔ ${trasBorrar}</code><br>
-                    <small style="color: var(--emerald);">Los 4 métodos funcionan de manera idéntica tanto en localStorage como en sessionStorage.</small>
-                `;
+                usarStorageDemo("sessionStorage", storage => {
+                    storage.setItem("usuario_demo", "Carlos");
+                    const leido = storage.getItem("usuario_demo");
+                    storage.removeItem("usuario_demo");
+                    const trasBorrar = storage.getItem("usuario_demo");
+                    // El cuarto método se ensaya en memoria para no borrar toda la sesión real.
+                    const modelo = window.AcademyStorageModel();
+                    modelo.setItem("uno", 1);
+                    modelo.setItem("dos", 2);
+                    modelo.clear();
+                    storageMethodsResult.textContent = 'API nativa (clave de práctica): setItem → getItem = ' + leido +
+                        ' → removeItem → getItem = ' + trasBorrar + '. Modelo aislado: clear() → length = ' + modelo.length + '.';
+                }, storageMethodsResult);
             });
         }
 
@@ -472,9 +488,10 @@ class AppController { // Define clase
             // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
                 // Limpia la selección visual previa antes de resaltar el elemento activo.
-                scenarioBtns.forEach(b => b.classList.remove("active"));
+                scenarioBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
                 // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
+                btn.setAttribute("aria-pressed", "true");
                 AppState.activeScenario = btn.getAttribute("data-scenario");
             });
         });
@@ -495,17 +512,18 @@ class AppController { // Define clase
             // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
             tab.addEventListener("click", () => {
                 // Limpia la selección visual previa antes de resaltar el elemento activo.
-                flowTabs.forEach(t => t.classList.remove("active"));
+                flowTabs.forEach(t => { t.classList.remove("active"); t.setAttribute("aria-pressed", "false"); });
                 // Marca visualmente este control como activo tras la selección.
                 tab.classList.add("active");
+                tab.setAttribute("aria-pressed", "true");
                 // Prepara viewId con el valor derivado de `flow-view-${tab.getAttribute("data-flow")}`.
                 const viewId = `flow-view-${tab.getAttribute("data-flow")}`;
                 // Limpia la selección visual previa antes de resaltar el elemento activo.
-                document.querySelectorAll(".char-detail-view").forEach(v => v.classList.remove("active"));
+                document.querySelectorAll(".char-detail-view").forEach(v => { v.classList.remove("active"); v.hidden = true; });
                 // Referencia el nodo viewId en targetView para leer entradas o reflejar cambios en pantalla.
                 const targetView = document.getElementById(viewId);
                 // Marca visualmente este control como activo tras la selección.
-                if (targetView) targetView.classList.add("active");
+                if (targetView) { targetView.hidden = false; targetView.classList.add("active"); }
             });
         });
 
@@ -562,16 +580,13 @@ class AppController { // Define clase
         if (btnTestHistoryStorage && historyStorageResult) {
             // Escucha el evento "click" en btnTestHistoryStorage para actualizar el estado y la vista ante la interacción.
             btnTestHistoryStorage.addEventListener("click", () => {
-                // Constante busquedas: inicializa el arreglo de elementos (["cursos js", "fetch api", "flexbox css"…).
-                const busquedas = ["cursos js", "fetch api", "flexbox css"];
-                // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
-                localStorage.setItem("busquedas", JSON.stringify(busquedas));
-                // Recupera datos persistidos en localStorage para inicializar recuperado.
-                const recuperado = JSON.parse(localStorage.getItem("busquedas"));
-                historyStorageResult.innerHTML = `
-                    <code>JSON guardado: '${localStorage.getItem("busquedas")}'</code><br>
-                    <small style="color: var(--emerald);">Array reconstruido (${recuperado.length} ítems): <code>[${recuperado.map(x => `"${x}"`).join(", ")}]</code></small>
-                `;
+                usarStorageDemo("localStorage", storage => {
+                    const busquedas = ["cursos js", "fetch api", "flexbox css"];
+                    storage.setItem("busquedas", JSON.stringify(busquedas));
+                    const crudo = storage.getItem("busquedas");
+                    const recuperado = JSON.parse(crudo);
+                    historyStorageResult.textContent = "JSON guardado: " + crudo + ". Array reconstruido: " + recuperado.length + " ítems.";
+                }, historyStorageResult);
             });
         }
 
@@ -580,13 +595,14 @@ class AppController { // Define clase
         const langStorageResult = document.getElementById("langStorageResult");
         if (btnTestLangStorage && langStorageResult) {
             btnTestLangStorage.addEventListener("click", () => {
-                AppState.demoLangToggle = AppState.demoLangToggle === "es" ? "en" : "es";
-                localStorage.setItem("app_lang", AppState.demoLangToggle);
-                const actual = localStorage.getItem("app_lang");
-                langStorageResult.innerHTML = `
-                    <code>cambiarIdioma("${actual}") ➔ localStorage.getItem("app_lang") === "${actual}"</code><br>
-                    <small style="color: var(--cyan);">Idioma activo persistido: <strong>${actual === "es" ? "Español (es)" : "Inglés (en)"}</strong> (Pulsa de nuevo para alternar).</small>
-                `;
+                usarStorageDemo("localStorage", storage => {
+                    // Lee la preferencia real de la demostración antes de alternar.
+                    const anterior = storage.getItem("app_lang");
+                    const nuevo = anterior === "en" ? "es" : "en";
+                    storage.setItem("app_lang", nuevo);
+                    const actual = storage.getItem("app_lang");
+                    langStorageResult.textContent = "Idioma de práctica persistido: " + actual + ". Pulsa de nuevo para alternar.";
+                }, langStorageResult);
             });
         }
 
@@ -596,9 +612,10 @@ class AppController { // Define clase
             // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
             btn.addEventListener("click", () => {
                 // Limpia la selección visual previa antes de resaltar el elemento activo.
-                officeBtns.forEach(b => b.classList.remove("active"));
+                officeBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
                 // Marca visualmente este control como activo tras la selección.
                 btn.classList.add("active");
+                btn.setAttribute("aria-pressed", "true");
                 AppState.activeOfficeState = btn.getAttribute("data-office");
                 this.updateOfficeView(AppState.activeOfficeState);
             });
@@ -645,7 +662,8 @@ class AppController { // Define clase
         if (btnClearConsole && logsContainer) {
             // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
-                logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
+                this.clearPlayground();
+                this.appendPlaygroundLog("info", "Consola limpiada.");
             });
         }
 
@@ -656,7 +674,10 @@ class AppController { // Define clase
                 // Prepara presetKey con el valor derivado de btn.getAttribute("data-load-preset").
                 const presetKey = btn.getAttribute("data-load-preset");
                 this.loadPlaygroundPreset(presetKey);
-                this.goToSlide(9); // Salta al playground
+                // El laboratorio está en una tarjeta visible, no en el carrusel histórico.
+                const editor = document.getElementById("liveCodeEditor");
+                editor?.focus();
+                editor?.scrollIntoView({block: "center"});
                 this.showToast("Reto cargado en el Playground");
             });
         });
@@ -671,8 +692,12 @@ class AppController { // Define clase
                 const solBox = document.getElementById(solId);
                 // Bifurca la lógica cuando se cumple (solBox).
                 if (solBox) {
-                    // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("active");).
+                    // Sincroniza visibilidad, foco y estado anunciado por el botón.
                     solBox.classList.toggle("active");
+                    const abierto = solBox.classList.contains("active");
+                    solBox.classList.toggle("visible", abierto);
+                    solBox.hidden = !abierto;
+                    btn.setAttribute("aria-expanded", String(abierto));
                     btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
             });
@@ -684,7 +709,10 @@ class AppController { // Define clase
         if (btnRestart) {
             // Escucha el evento "click" en btnRestart para actualizar el estado y la vista ante la interacción.
             btnRestart.addEventListener("click", () => {
-                this.goToSlide(1);
+                // El índice real controla las láminas reconstruidas.
+                const first = document.querySelector(".jr-slide-index li button");
+                if (first) { first.click(); document.getElementById("jrSlideInd")?.scrollIntoView({block: "center"}); document.querySelector(".jr-slides-btns [aria-haspopup=dialog]")?.focus(); }
+                else this.goToSlide(1);
             });
         }
 
@@ -698,8 +726,8 @@ class AppController { // Define clase
                 const cheatText = `# GUÍA MAESTRA: LOCALSTORAGE Y SESSIONSTORAGE EN JAVASCRIPT
 
 1. **Diferencia Clave:**
-   - \`localStorage\`: Permanente (no expira al cerrar el navegador).
-   - \`sessionStorage\`: Temporal (se destruye al cerrar la pestaña actual).
+   - \`localStorage\`: Sin caducidad propia; puede perderse por borrado o políticas.
+   - \`sessionStorage\`: Por origen y sesión de pestaña; puede restaurarse.
 
 2. **Los 4 Métodos Fundamentales:**
    - \`setItem("clave", "valor")\`: Guarda o actualiza un par clave-valor.
@@ -719,9 +747,9 @@ class AppController { // Define clase
    - Recordar que \`"false"\` en string es *truthy*; usar \`JSON.parse()\` o comparar \`=== "true"\`.
    - Nunca almacenar contraseñas ni datos sensibles en Web Storage.
 `;
-                navigator.clipboard.writeText(cheatText).then(() => {
+                Promise.resolve().then(() => navigator.clipboard.writeText(cheatText)).then(() => {
                     this.showToast("Chuleta Markdown copiada al portapapeles");
-                });
+                }).catch(() => this.showToast("No se pudo copiar; consulta la guía.", true));
             });
         }
     }
@@ -748,7 +776,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--cyan);">&gt; JSON.parse(localStorage.getItem("cfg")).tema ➔ "oscuro" ✅</div>
             `;
             // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
-            if (feedbackText) feedbackText.innerHTML = "<strong>Objeto Literal:</strong> Guardar un objeto sin <code>JSON.stringify()</code> invoca <code>.toString()</code> y destruye tus datos en <code>'[object Object]'</code>.";
+            if (feedbackText) feedbackText.innerHTML = "<strong>Objeto Literal:</strong> Guardar un objeto literal sin serializar lo convierte a texto y pierde su estructura en <code>'[object Object]'</code>.";
         } else if (scenarioKey === "array") {
             terminalImplicit.innerHTML = `
                 <div class="term-line" style="color: var(--amber);">&gt; localStorage.setItem("items", ["js", "css"]);</div>
@@ -809,20 +837,20 @@ class AppController { // Define clase
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (titleRight) titleRight.textContent = "2. El Archivador Metálico (LocalStorage)";
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            if (subRight) subRight.textContent = "Persistencia Permanente en el Rincón de la Oficina";
+            if (subRight) subRight.textContent = "Persistencia entre sesiones, sin garantía";
             // Bifurca la lógica cuando se cumple (itemsRight).
             if (itemsRight) itemsRight.innerHTML = `
-                <div class="ws-item highlight-item">Lo que guardes ahí permanece intacto para siempre</div>
-                <div class="ws-item highlight-item">Aunque apagues la luz y cierres la oficina por vacaciones, sigue ahí</div>
+                <div class="ws-item highlight-item">Puede conservarse entre sesiones; no garantiza persistencia</div>
+                <div class="ws-item highlight-item">Como un archivador, no como copia de seguridad</div>
             `;
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            if (statusRight) statusRight.textContent = "Sobrevive al cierre de pestañas, reinicios del navegador y del sistema";
+            if (statusRight) statusRight.textContent = "Puede sobrevivir cierres del navegador mientras no se borre o desaloje";
 
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "🗄️";
             // Bifurca la lógica cuando se cumple (bannerText).
             if (bannerText) {
-                bannerText.innerHTML = "<strong>Archivador Metálico (LocalStorage):</strong> Ideal para guardar preferencias permanentes que deben seguir ahí cuando el usuario regrese días después."; // Actualiza contenido en el DOM
+                bannerText.innerHTML = "<strong>Archivador Metálico (LocalStorage):</strong> Útil para preferencias no sensibles entre visitas, nunca como única copia."; // Actualiza contenido en el DOM
             }
         } else {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
@@ -837,7 +865,7 @@ class AppController { // Define clase
                 <div class="ws-item highlight-item">En cuanto el cliente se va y cierras la pestaña, tiras el papel</div>
             `;
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            if (statusRight) statusRight.textContent = "Se destruye automáticamente al cerrar la pestaña del navegador";
+            if (statusRight) statusRight.textContent = "Normalmente termina con la sesión de pestaña; la restauración puede conservarla";
 
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (bannerIcon) bannerIcon.textContent = "📝";
@@ -852,4 +880,21 @@ class AppController { // Define clase
 // Inicializamos la aplicación interactiva cuando el DOM esté completamente cargado
 document.addEventListener("DOMContentLoaded", () => {
     AppController.init();
+    // El atajo vive en el editor y no secuestra el teclado del resto del curso.
+    document.getElementById("liveCodeEditor")?.addEventListener("keydown", event => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+            event.preventDefault();
+            AppController.runPlaygroundCode();
+        }
+    });
+    // El origen opaco, el WindowProxy y el token delimitan los mensajes de la ejecución vigente.
+    window.addEventListener("message", event => {
+        const dato = event.data;
+        if (event.origin !== "null" || !AppController.playgroundFrame ||
+            event.source !== AppController.playgroundFrame.contentWindow ||
+            dato?.tipo !== "storage-demo" || dato.token !== AppController.playgroundToken ||
+            typeof dato.texto !== "string") return;
+        AppController.appendPlaygroundLog(dato.clase, dato.texto);
+    });
+    window.addEventListener("pagehide", () => AppController.clearPlayground());
 });
