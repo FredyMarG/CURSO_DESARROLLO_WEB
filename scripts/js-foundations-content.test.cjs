@@ -1349,3 +1349,62 @@ test('M46: solución publicada del lector coincide exactamente con la práctica'
     const dir='JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/';
     assert.ok(blocks(read(dir+'index.html')).some(code=>code.trim()===read(dir+'main.js').trim()));
 });
+
+test('M47: modelo FileReader mantiene estado, bytes, aborto y lectura nueva sin resultados tardíos',async()=>{
+    const source=read('JAVASCRIPT/Avanzado/14. File Reader/main.js');
+    const code=source.slice(source.indexOf('class SimuladorBlob'),source.indexOf('// Determinamos la clase de FileReader'));
+    const ctx=vm.createContext({Buffer,DOMException,TextEncoder,TextDecoder,setInterval,clearInterval});
+    vm.runInContext(code+'\nglobalThis.Reader=SimuladorFileReader;globalThis.BlobModel=SimuladorBlob;',ctx);
+    const reader=new ctx.Reader(),events=[];
+    const first=new Blob(['anterior']),last=new Blob(['último']);
+    const firstStart=()=>{reader.removeEventListener('loadstart',firstStart);reader.abort();};
+    reader.addEventListener('loadstart',firstStart);
+    reader.addEventListener('abort',()=>{events.push('abort');reader.readAsText(last);});
+    const done=new Promise(resolve=>reader.addEventListener('loadend',resolve));
+    reader.readAsText(first);
+    assert.throws(()=>reader.readAsText(last),{name:'InvalidStateError'});
+    await done;
+    assert.equal(reader.result,'último');assert.equal(reader.readyState,reader.DONE);assert.deepEqual(events,['abort']);
+    const bytes=new ctx.Reader(), blob=new ctx.BlobModel(['é']);
+    const byteDone=new Promise(resolve=>bytes.addEventListener('loadend',resolve));
+    bytes.readAsArrayBuffer(blob);await byteDone;
+    assert.equal(bytes.result.byteLength,2);assert.equal(new TextDecoder().decode(bytes.result),'é');
+});
+test('M47: guía y lector offline coinciden y el ejemplo del editor protege su origen',()=>{
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);
+    assert.equal(packed['FILE READER.md'].replace(/\r\n/g,'\n'),read('JAVASCRIPT/Documentacion/apuntes/Avanzado/FILE READER.md'));
+    const app=read('JAVASCRIPT/Avanzado/14. File Reader/app.js');
+    const code=app.slice(app.indexOf('    class AppController'),app.lastIndexOf('    // Inicialización al cargar el DOM'));
+    const editor={value:'console.log("</script><b>literal</b>")'};
+    const elements={liveCodeEditor:editor,consoleLogsContainer:{replaceChildren(){}}};
+    const doc={getElementById:id=>elements[id],createElement(){return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};},body:{append(frame){this.frame=frame;}}};
+    const context=vm.createContext({document:doc,console});
+    vm.runInContext(code+'\nglobalThis.Controller=AppController;',context);
+    const controller=Object.create(context.Controller.prototype);controller.dom=elements;
+    controller.runPlaygroundCode();const frame=doc.body.frame;
+    assert.equal(frame.attrs.sandbox,'allow-scripts');assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+    const messages=[];
+    vm.runInNewContext(frame.srcdoc.match(/<script>([\s\S]*?)<\/script>/)[1],{console:{},parent:{postMessage:v=>messages.push(v)},addEventListener(){}});
+    assert.ok(messages.some(v=>v.texto==='</script><b>literal</b>'&&v.tipo==='file-demo'));
+    controller.clearConsole();assert.equal(frame.removed,true);
+});
+
+
+test('M47: la solución autónoma no permite que una promesa anterior sustituya la vista',async()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/FILE READER.md');
+    const source=fences(guide).find(code=>code.includes('async function mostrarTexto'));
+    assert.ok(source);
+    const show=vm.runInNewContext(source+'\nmostrarTexto;');
+    let finishOld,finishNew;
+    const old={text:()=>new Promise(resolve=>{finishOld=resolve;})};
+    const newer={text:()=>new Promise(resolve=>{finishNew=resolve;})};
+    const out={textContent:''};
+    const first=show(old,out),last=show(newer,out);
+    finishNew('<b>nuevo</b>');await last;finishOld('antiguo');await first;
+    assert.equal(out.textContent,'<b>nuevo</b>');
+    const html=read('JAVASCRIPT/Avanzado/14. File Reader/index.html');
+    assert.match(html,/id="inputLocalText"[^>]* hidden/);
+    assert.match(html,/id="multiFilePreviewBox"[^>]* hidden/);
+    assert.match(html,/id="galleryCountStatus" role="status"/);
+});

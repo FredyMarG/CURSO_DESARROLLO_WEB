@@ -43,8 +43,8 @@ function imprimirSeparador(numeroBloque, titulo) {
 // COMPATIBILIDAD UNIVERSAL: SIMULADOR DE FILEREADER PARA NODE.JS Y NAVEGADORES
 // ==============================================================================
 // En navegadores web, window.FileReader, window.Blob y window.File existen de forma nativa.
-// Para permitir que este script se ejecute con total fidelidad en Node.js mediante 'node main.js'
-// o en navegadores bajo el protocolo 'file:///', creamos clases simuladoras respetando la especificación W3C:
+// Para que este modelo didáctico se ejecute en Node.js mediante 'node main.js'
+// o en navegadores bajo el protocolo 'file:///', creamos clases simuladoras acotadas; el navegador usa sus clases nativas cuando están disponibles:
 
 // Declaración de la clase SimuladorBlob que emula un Binary Large Object inmutable
 class SimuladorBlob {
@@ -55,28 +55,22 @@ class SimuladorBlob {
         // Asignación de nombre simbólico del archivo
         this.name = options.name || "archivo.bin";
         
-        // Variable acumuladora para consolidar el contenido textual o binario de las partes
-        let contenidoStr = "";
-        // Iteramos sobre cada una de las partes suministradas en el arreglo
-        for (const parte of partes) {
-            // Si la parte es una cadena de texto estándar
-            if (typeof parte === "string") {
-                // Concatenamos directamente el string
-                contenidoStr += parte;
-            // Si la parte es un arreglo de bytes tipados o un Buffer de Node.js
-            } else if (parte instanceof Uint8Array || (typeof Buffer !== "undefined" && Buffer.isBuffer(parte))) {
-                // Convertimos el búfer binario a su representación textual UTF-8
-                contenidoStr += parte.toString();
-            // Si la parte es otra instancia de Blob simulado
-            } else if (parte instanceof SimuladorBlob) {
-                // Extraemos su contenido crudo interno
-                contenidoStr += parte._raw;
-            }
-        }
-        // Asignamos el contenido crudo procesado a la propiedad interna _raw
-        this._raw = contenidoStr;
-        // Calculamos el tamaño real en bytes utilizando Buffer en Node o cálculo por longitud de caracteres
-        this.size = (typeof Buffer !== "undefined") ? Buffer.byteLength(this._raw, "utf-8") : this._raw.length;
+        // Mantiene bytes reales de las partes admitidas en el modelo.
+        const bytes = partes.map(parte => {
+            if (typeof parte === "string") return new TextEncoder().encode(parte);
+            if (parte instanceof SimuladorBlob) return parte._bytes;
+            if (ArrayBuffer.isView(parte)) return new Uint8Array(parte.buffer,parte.byteOffset,parte.byteLength);
+            if (parte instanceof ArrayBuffer) return new Uint8Array(parte);
+            return new TextEncoder().encode(String(parte));
+        });
+        this.size = bytes.reduce((sum,parte)=>sum+parte.byteLength,0);
+        this._bytes = new Uint8Array(this.size);
+        let offset=0;
+        for (const parte of bytes) { this._bytes.set(parte,offset); offset+=parte.byteLength; }
+    }
+
+    async arrayBuffer() {
+        return this._bytes.slice().buffer; // Copia para que el alumno no modifique el Blob original.
     }
 }
 
@@ -93,277 +87,94 @@ class SimuladorFile extends SimuladorBlob {
     }
 }
 
-// Declaración de la clase SimuladorFileReader que implementa la máquina de estados de FileReader
+// Modelo didáctico para Node: los bytes se leen con Blob; el ritmo y los eventos son simulados.
+// No pretende ser una implementación completa del File API ni medir rendimiento del navegador.
 class SimuladorFileReader {
-    // Constructor que inicializa los estados y propiedades del lector
     constructor() {
-        // Constante de estado 0: El lector ha sido instanciado pero no ha iniciado ninguna lectura
-        this.EMPTY = 0;
-        // Constante de estado 1: La lectura está en progreso en segundo plano
-        this.LOADING = 1;
-        // Constante de estado 2: La operación ha finalizado (con éxito, error o cancelación)
-        this.DONE = 2;
-        // Estado actual del lector, inicialmente en EMPTY (0)
+        this.EMPTY = 0; this.LOADING = 1; this.DONE = 2; // Estados observables en el modelo.
         this.readyState = this.EMPTY;
-        
-        // Propiedad que almacenará el resultado final de la lectura (string o Data URL)
         this.result = null;
-        // Propiedad que almacenará el objeto de error si la lectura falla
         this.error = null;
-        // Diccionario interno de escuchadores de eventos registrados mediante addEventListener
-        this._listeners = {};
-        // Bandera booleana interna para registrar si la operación fue abortada por el usuario
-        this._abortado = false;
+        this._listeners = new Map(); // Eventos registrados por nombre.
+        this._version = 0; // Descarta callbacks de una lectura reemplazada.
+        this._timer = null; // Permite cancelar el progreso pendiente.
     }
 
-    // Método para registrar funciones callback ante eventos específicos
     addEventListener(event, callback) {
-        // Si no existe un arreglo para este evento, lo creamos vacío
-        if (!this._listeners[event]) this._listeners[event] = [];
-        // Insertamos el callback al arreglo de oyentes del evento
-        this._listeners[event].push(callback);
+        if (!this._listeners.has(event)) this._listeners.set(event,new Set());
+        this._listeners.get(event).add(callback);
     }
 
-    // Método para eliminar funciones callback previamente registradas
     removeEventListener(event, callback) {
-        // Si no hay oyentes registrados para el evento, salimos de inmediato
-        if (!this._listeners[event]) return;
-        // Filtramos el arreglo conservando solo los callbacks diferentes al suministrado
-        this._listeners[event] = this._listeners[event].filter(fn => fn !== callback);
+        this._listeners.get(event)?.delete(callback);
     }
 
-    // Método interno auxiliar para despachar eventos a los listeners y a las propiedades on<evento>
-    _despachar(event, data = {}) {
-        // Construimos el objeto de evento con referencia a la instancia target y propiedades adicionales
-        const evtObj = { target: this, type: event, ...data };
-        // Si existe un manejador asignado directamente por propiedad (ej: reader.onload = fn), lo ejecutamos
-        if (this[`on${event}`]) this[`on${event}`](evtObj);
-        // Si existen escuchadores agregados con addEventListener, los iteramos y ejecutamos
-        if (this._listeners[event]) {
-            // Invocamos cada callback pasándole el objeto de evento construido
-            this._listeners[event].forEach(fn => fn(evtObj));
-        }
+    _despachar(event,data={}) {
+        const evt = {target:this,type:event,...data};
+        this["on"+event]?.(evt);
+        for (const fn of this._listeners.get(event) || []) fn(evt);
     }
 
-    // Método abort() para cancelar inmediatamente una lectura en curso
     abort() {
-        // Solo podemos abortar si el lector está en estado LOADING (1)
-        if (this.readyState === this.LOADING) {
-            // Marcamos la bandera de aborto como verdadera
-            this._abortado = true;
-            // Transicionamos el estado inmediatamente a DONE (2)
-            this.readyState = this.DONE;
-            // El resultado de una operación abortada debe ser estrictamente null según la norma
-            this.result = null;
-            // Despachamos el evento 'abort' a los escuchadores
-            this._despachar("abort");
-            // Despachamos el evento 'loadend' que siempre señala la terminación formal del ciclo
-            this._despachar("loadend");
-        }
+        this.result = null;
+        if (this.readyState !== this.LOADING) return; // No emite un aborto de una lectura que ya terminó.
+        const version = ++this._version;
+        clearInterval(this._timer);
+        this._timer = null;
+        this.readyState = this.DONE;
+        this._despachar("abort");
+        if (version === this._version) this._despachar("loadend"); // No cierra una nueva lectura iniciada en abort.
     }
 
-    // Método readAsText para leer el contenido interpretándolo como una cadena string UTF-8
-    readAsText(blob, encoding = "UTF-8") {
-        // Si el lector ya se encuentra en estado de lectura activa, lanzamos la excepción InvalidStateError
+    _leer(blob, convertir) {
         if (this.readyState === this.LOADING) {
-            // Lanzamiento formal del error según el estándar W3C
-            throw new Error("InvalidStateError: La instancia ya está ejecutando una lectura activa.");
+            throw new DOMException("La instancia ya está ejecutando una lectura activa.","InvalidStateError");
         }
-
-        // Cambiamos el estado a LOADING (1)
+        const version = ++this._version;
         this.readyState = this.LOADING;
-        // Reiniciamos la bandera de cancelación
-        this._abortado = false;
-        // Despachamos el primer evento del ciclo de vida: 'loadstart'
-        this._despachar("loadstart");
-
-        // Calculamos el tamaño total en bytes del blob
-        const total = blob.size || 1024;
-        // Definimos el número de pasos progresivos para simular la emisión del evento 'progress'
-        const pasos = 3;
-        // Contador del paso actual de avance
-        let pasoActual = 1;
-
-        // Configuramos un intervalo asíncrono para emitir los pulsos de lectura de bytes
-        const intervalo = setInterval(() => {
-            // Si la operación fue cancelada con abort(), detenemos el temporizador y salimos
-            if (this._abortado) {
-                // Limpieza del intervalo
-                clearInterval(intervalo);
-                // Salida inmediata
-                return;
-            }
-
-            // Calculamos la porción de bytes leídos hasta el paso actual
-            const cargado = Math.min(total, Math.round((pasoActual / pasos) * total));
-            // Despachamos el evento 'progress' con las métricas requeridas por el estándar
-            this._despachar("progress", {
-                // Indica que el tamaño total del archivo es conocido y computable
-                lengthComputable: true,
-                // Cantidad acumulada de bytes transferidos hasta el momento
-                loaded: cargado,
-                // Tamaño total en bytes del archivo
-                total: total
+        this.result = null;
+        this.error = null;
+        const vigente = () => this._version === version && this.readyState === this.LOADING;
+        const total = blob.size;
+        let pasos = 0;
+        // El primer ciclo simula loadstart y tres muestras; la frecuencia no representa al navegador.
+        this._timer = setInterval(() => {
+            if (!vigente()) return;
+            if (pasos === 0) this._despachar("loadstart");
+            if (!vigente()) return; // Un manejador puede haber abortado.
+            pasos++;
+            this._despachar("progress",{lengthComputable:true,loaded:Math.round(total*pasos/3),total});
+            if (!vigente() || pasos < 3) return;
+            clearInterval(this._timer);
+            this._timer = null;
+            Promise.resolve().then(() => blob.arrayBuffer()).then(convertir).then(result => {
+                if (!vigente()) return;
+                this.result = result;
+                this.readyState = this.DONE;
+                this._despachar("load");
+                if (version === this._version) this._despachar("loadend");
+            },error => {
+                if (!vigente()) return;
+                this.error = error;
+                this.readyState = this.DONE;
+                this._despachar("error");
+                if (version === this._version) this._despachar("loadend");
             });
-
-            // Si hemos alcanzado la totalidad de los bytes
-            if (cargado >= total) {
-                // Detenemos el intervalo de avance
-                clearInterval(intervalo);
-                // Actualizamos el estado formalmente a DONE (2)
-                this.readyState = this.DONE;
-
-                // Función interna para asignar el resultado y despachar load y loadend
-                const finalizar = (texto) => {
-                    // Almacenamos el contenido leído en la propiedad result
-                    this.result = texto;
-                    // Despachamos el evento 'load' indicando éxito en la lectura
-                    this._despachar("load");
-                    // Despachamos el evento 'loadend' indicando conclusión del proceso
-                    this._despachar("loadend");
-                };
-
-                // Si el objeto blob posee el método nativo text() de la API Fetch/Blob
-                if (typeof blob.text === "function") {
-                    // Resolvemos la promesa nativa de texto
-                    blob.text().then(txt => finalizar(txt)).catch(err => {
-                        // Si ocurre un error, lo registramos en la propiedad error
-                        this.error = err;
-                        // Despachamos el evento de fallo 'error'
-                        this._despachar("error");
-                        // Despachamos el cierre definitivo 'loadend'
-                        this._despachar("loadend");
-                    });
-                // Si es nuestro SimuladorBlob, leemos la propiedad interna _raw
-                } else {
-                    // Invocamos finalizar con el texto almacenado en _raw
-                    finalizar(blob._raw || String(blob));
-                }
-            }
-            // Incrementamos el contador de paso
-            pasoActual++;
-        }, 30); // Intervalo de 30 milisegundos entre eventos progress
+        },30);
     }
 
-    // Método readAsDataURL para leer el contenido y codificarlo como URI en Base64
+    readAsText(blob,encoding="UTF-8") {
+        // Decodifica los bytes, no convierte un array de números en una cadena.
+        this._leer(blob,buffer => new TextDecoder(encoding).decode(buffer));
+    }
+
     readAsDataURL(blob) {
-        // Verificamos que la instancia no esté ocupada en otra lectura simultánea
-        if (this.readyState === this.LOADING) {
-            // Error normativo si se intenta reutilizar la misma instancia al mismo tiempo
-            throw new Error("InvalidStateError: La instancia ya está ejecutando una lectura activa.");
-        }
-
-        // Marcamos el estado como LOADING
-        this.readyState = this.LOADING;
-        // Reseteamos bandera de aborto
-        this._abortado = false;
-        // Disparamos evento inicial loadstart
-        this._despachar("loadstart");
-
-        // Configuramos un temporizador asíncrono para simular el procesamiento de Base64
-        setTimeout(() => {
-            // Si la operación fue abortada previamente, no realizamos nada
-            if (this._abortado) return;
-
-            // Función interna para consolidar la Data URI final
-            const finalizar = (base64Str) => {
-                // Determinamos el tipo MIME o usamos un fallback genérico octet-stream
-                const mime = blob.type || "application/octet-stream";
-                // Construimos la Data URI con el formato: data:[mediatype];base64,<datos>
-                this.result = `data:${mime};base64,${base64Str}`;
-                // Marcamos el estado como DONE (2)
-                this.readyState = this.DONE;
-
-                // Emitimos el evento progress completado al 100%
-                this._despachar("progress", {
-                    // Tamaño computable
-                    lengthComputable: true,
-                    // Bytes cargados igual al total
-                    loaded: blob.size || 1024,
-                    // Total de bytes
-                    total: blob.size || 1024
-                });
-                // Disparamos el evento de éxito load
-                this._despachar("load");
-                // Disparamos el evento de finalización absoluta loadend
-                this._despachar("loadend");
-            };
-
-            // Si el objeto blob posee el método arrayBuffer() de la API de streams
-            if (typeof blob.arrayBuffer === "function") {
-                // Obtenemos el búfer binario de forma asíncrona
-                blob.arrayBuffer().then(buf => {
-                    // Convertimos el búfer a string Base64 con Buffer en Node
-                    finalizar(Buffer.from(buf).toString("base64"));
-                }).catch(err => {
-                    // Asignación de error en fallo
-                    this.error = err;
-                    // Despacho de error
-                    this._despachar("error");
-                    // Despacho de loadend
-                    this._despachar("loadend");
-                });
-            // Si es un Blob simulado, usamos su texto interno codificado en Base64
-            } else {
-                // Conversión de _raw a Base64
-                finalizar(Buffer.from(blob._raw || "datos_binarios").toString("base64"));
-            }
-        }, 50); // Simulación con 50 milisegundos de latencia
+        // Node usa Buffer únicamente para esta codificación didáctica.
+        this._leer(blob,buffer => "data:" + (blob.type || "application/octet-stream") + ";base64," + Buffer.from(buffer).toString("base64"));
     }
 
-    // Método readAsArrayBuffer para procesar bytes crudos en memoria
     readAsArrayBuffer(blob) {
-        // Comprobamos si la instancia ya está procesando una lectura activa
-        if (this.readyState === this.LOADING) {
-            // Lanzamos error de estado inválido
-            throw new Error("InvalidStateError: La instancia ya está ejecutando una lectura activa.");
-        }
-
-        // Marcamos el estado interno en LOADING
-        this.readyState = this.LOADING;
-        // Reiniciamos bandera de cancelación
-        this._abortado = false;
-        // Despachamos evento inicial loadstart
-        this._despachar("loadstart");
-
-        // Temporizador para simular lectura binaria
-        setTimeout(() => {
-            // Si fue abortado, salimos
-            if (this._abortado) return;
-
-            // Función para finalizar y guardar buffer
-            const finalizar = (buffer) => {
-                // Asignamos el buffer en result
-                this.result = buffer;
-                // Marcamos estado finalizado DONE
-                this.readyState = this.DONE;
-                // Despachamos evento load
-                this._despachar("load");
-                // Despachamos evento loadend
-                this._despachar("loadend");
-            };
-
-            // Si el objeto blob posee arrayBuffer nativo
-            if (typeof blob.arrayBuffer === "function") {
-                // Resolvemos promesa nativa
-                blob.arrayBuffer().then(buf => finalizar(buf)).catch(err => {
-                    // Guardamos error
-                    this.error = err;
-                    // Despachamos error
-                    this._despachar("error");
-                    // Despachamos loadend
-                    this._despachar("loadend");
-                });
-            // Si es simulado
-            } else {
-                // Convertimos el texto crudo a buffer
-                const rawStr = blob._raw || "datos_binarios";
-                // Creamos buffer
-                const buf = new Uint8Array(Buffer.from(rawStr)).buffer;
-                // Finalizamos
-                finalizar(buf);
-            }
-        }, 30); // Latencia de 30ms
+        this._leer(blob,buffer => buffer); // Conserva exactamente el ArrayBuffer original.
     }
 }
 
@@ -710,7 +521,7 @@ setTimeout(() => {
     // Evento 5: abort
     console.log("5. 'abort'     -> Lectura cancelada por el usuario (reader.abort()).");
     // Evento 6: loadend
-    console.log("6. 'loadend'   -> Finalización formal absoluta (siempre se dispara al final).");
+    console.log("6. 'loadend'   -> Finalización de lectura tras éxito, error o aborto (si no se inicia otra lectura desde el manejador).");
 }, 720);
 
 // ==============================================================================

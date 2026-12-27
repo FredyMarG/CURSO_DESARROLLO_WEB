@@ -85,7 +85,7 @@
         progressSim: {
             timer: null,
             loaded: 0,
-            total: 8192 * 1024, // 8 MB
+            total: 8192 * 1024, // 8 MiB: la unidad binaria es exacta.
             isRunning: false
         },
 
@@ -152,15 +152,15 @@ console.log("=== LECTURA DE MÚLTIPLES ARCHIVOS ===");
 
 // Simulamos una lista de 3 archivos recibidos de <input multiple>
 const archivosMock = [
-    new Blob(["img1"], { type: "image/png" }),
-    new Blob(["img2"], { type: "image/jpeg" }),
-    new Blob(["img3"], { type: "image/webp" })
+    new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="red"/></svg>'], { type: "image/svg+xml" }),
+    new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="green"/></svg>'], { type: "image/svg+xml" }),
+    new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="blue"/></svg>'], { type: "image/svg+xml" })
 ];
 
 console.log("Procesando", archivosMock.length, "archivos en paralelo:");
 
 archivosMock.forEach((archivo, indice) => {
-    // REGLA: Cada archivo requiere su propia instancia de FileReader
+    // REGLA: Cada archivo concurrente usa su propia instancia de FileReader
     const lector = new FileReader();
     
     lector.addEventListener("load", () => {
@@ -193,7 +193,9 @@ function manejarSolturaDeArchivos(eventoDrop) {
     });
 }
 
-console.log("Función de dropzone lista para escuchar eventos dragover y drop.");`,
+console.log("Función de dropzone lista para escuchar eventos dragover y drop.");
+// Demostración de la lógica con un objeto de evento explícitamente simulado.
+manejarSolturaDeArchivos({preventDefault(){},dataTransfer:{files:[new File(["hola"],"nota.txt",{type:"text/plain"})]}});`,
 
         'preset-file-5': `// 5. Monitoreo de Progreso de Lectura con progress
 console.log("=== MONITOREO DE EVENTO PROGRESS ===");
@@ -205,7 +207,7 @@ const archivoPesado = new Blob([datosGrandes], { type: "application/octet-stream
 const reader = new FileReader();
 
 reader.addEventListener("progress", (e) => {
-    if (e.lengthComputable) {
+    if (e.lengthComputable && e.total > 0) {
         const porcentaje = Math.round((e.loaded / e.total) * 100);
         console.log(\`📊 Progreso: \${porcentaje}% (\${(e.loaded / 1024).toFixed(0)} / \${(e.total / 1024).toFixed(0)} KB)\`);
     }
@@ -225,19 +227,20 @@ const reader = new FileReader();
 
 reader.addEventListener("loadstart", () => {
     console.log("Iniciando lectura pesada...");
-    // Simulamos que el usuario pulsa 'Cancelar' a los 2 milisegundos
-    setTimeout(() => {
-        console.log("🛑 El usuario canceló la operación. Ejecutando reader.abort()...");
+    // En este ejemplo se cancela mientras el lector está LOADING.
+    // Un temporizador no garantiza que una lectura pequeña siga activa.
+    if (reader.readyState === FileReader.LOADING) {
+        console.log("🛑 Cancelación explícita de la lectura de prueba.");
         reader.abort();
-    }, 2);
+    }
 });
 
 reader.addEventListener("abort", () => {
-    console.log("⚠️ Evento 'abort' capturado: La lectura fue cancelada exitosamente.");
+    console.log("⚠️ Evento 'abort' capturado: La lectura fue cancelada.");
 });
 
 reader.addEventListener("loadend", () => {
-    console.log("🏁 Evento 'loadend': Limpieza de recursos finalizada.");
+    console.log("🏁 Evento 'loadend': Operación terminada (éxito, error o aborto).");
 });
 
 reader.readAsArrayBuffer(archivoGrande);`,
@@ -256,7 +259,8 @@ function leerYValidarJSON(archivo) {
         try {
             const objetoParseado = JSON.parse(reader.result);
             console.log("✅ JSON válido analizado con éxito:", objetoParseado);
-            console.log("Claves encontradas:", Object.keys(objetoParseado));
+            if (objetoParseado !== null && typeof objetoParseado === "object") console.log("Claves encontradas:", Object.keys(objetoParseado));
+            else console.log("JSON válido escalar; no tiene claves de objeto.");
         } catch (error) {
             console.error("❌ Archivo corrompido: La sintaxis no es un JSON válido.", error.message);
         }
@@ -305,12 +309,13 @@ function procesarArchivosArrastrados(fileList) {
 
 // Prueba
 procesarArchivosArrastrados([
-    new Blob(["# Título Markdown"], { type: "text/markdown" }),
-    new Blob(["data_bin"], { type: "image/png" }),
-    new Blob([new Uint8Array(10)], { type: "application/zip" })
+    new File(["# Título Markdown"], "notas.md", { type: "text/markdown" }),
+    new File(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'], "pixel.svg", { type: "image/svg+xml" }),
+    new File([new Uint8Array(10)], "datos.zip", { type: "application/zip" })
 ]);`,
 
         'preset-ex-file3': `// RETO NIVEL 3: Clase FileUploaderManager con Progreso y Abort
+// El nombre histórico se conserva: gestiona una lectura local, no sube datos.
 class FileUploaderManager {
     constructor(archivo) {
         this.archivo = archivo;
@@ -324,7 +329,7 @@ class FileUploaderManager {
         });
 
         this.reader.addEventListener("progress", (e) => {
-            if (e.lengthComputable) {
+            if (e.lengthComputable && e.total > 0) {
                 const pct = Math.round((e.loaded / e.total) * 100);
                 console.log(\`📊 [progress] \${pct}% completado\`);
             }
@@ -339,7 +344,7 @@ class FileUploaderManager {
         });
 
         this.reader.addEventListener("loadend", () => {
-            console.log("🏁 [loadend] Limpieza de recursos completada");
+            console.log("🏁 [loadend] Operación finalizada");
         });
     }
 
@@ -354,7 +359,10 @@ class FileUploaderManager {
 
 const mockPesado = new Blob([new Uint8Array(200 * 1024)]);
 const gestor = new FileUploaderManager(mockPesado);
-gestor.iniciar();`
+gestor.iniciar();
+const cancelado = new FileUploaderManager(mockPesado);
+cancelado.iniciar();
+if (cancelado.reader.readyState === FileReader.LOADING) cancelado.cancelar();`
     };
 
     /* ==========================================================================
@@ -368,7 +376,21 @@ gestor.iniciar();`
 
         init() {
             this.cacheDom();
+            this.readGroups = new Map(); // Cada vista controla exclusivamente sus lectores actuales.
             this.bindEvents();
+            window.addEventListener("message", event => {
+                const data = event.data;
+                if (event.source !== this.playgroundFrame?.contentWindow || event.origin !== "null" ||
+                    data?.tipo !== "file-demo" || data.token !== this.playgroundToken || typeof data.texto !== "string") return;
+                this.printToConsole(data.texto.slice(0, 4000), data.clase);
+            });
+            window.addEventListener("pagehide", () => {
+                this.clearConsole();
+                for (const channel of this.readGroups.keys()) this.beginReadGroup(channel);
+                clearInterval(AppState.progressSim.timer); // El escenario ficticio tampoco sigue al abandonar la página.
+                AppState.progressSim.timer = null;
+                AppState.progressSim.isRunning = false;
+            });
 
 
             // Inicializar simuladores específicos
@@ -526,7 +548,7 @@ gestor.iniciar();`
                 // Escucha el evento "click" en this.dom.btnSelectMultipleFiles para actualizar el estado y la vista ante la interacción.
                 this.dom.btnSelectMultipleFiles.addEventListener('click', () => this.dom.inputMultipleFiles.click());
                 // Escucha el evento "change" en this.dom.inputMultipleFiles para actualizar el estado y la vista ante la interacción.
-                this.dom.inputMultipleFiles.addEventListener('change', (e) => this.handleMultipleFilesInput(e.target.files));
+                this.dom.inputMultipleFiles.addEventListener('change', e => { this.handleMultipleFilesInput(e.target.files); e.target.value = ''; });
             }
             if (this.dom.btnLoadDemoMultiFiles) { // Evalúa condición lógica
                 // Escucha el evento "click" en this.dom.btnLoadDemoMultiFiles para actualizar el estado y la vista ante la interacción.
@@ -547,7 +569,7 @@ gestor.iniciar();`
             }
             if (this.dom.btnCloseMultiPreview) { // Evalúa condición lógica
                 // Escucha el evento "click" en this.dom.btnCloseMultiPreview para actualizar el estado y la vista ante la interacción.
-                this.dom.btnCloseMultiPreview.addEventListener('click', () => this.closeMultiPreview());
+                this.dom.btnCloseMultiPreview.addEventListener('click', () => this.closeMultiPreview(true));
             }
             if (this.dom.btnSelectMultipleImages && this.dom.inputMultipleGallery) { // Evalúa condición lógica
                 // Escucha el evento "click" en this.dom.btnSelectMultipleImages para actualizar el estado y la vista ante la interacción.
@@ -563,6 +585,15 @@ gestor.iniciar();`
             // Slide 5: Zona Drag & Drop Interactiva
             if (this.dom.interactiveMainDropZone) { // Evalúa condición lógica
                 this.setupDropZone(this.dom.interactiveMainDropZone, (file) => this.handleMainDropFile(file));
+            }
+
+            const mainInput = document.getElementById('inputMainDrop');
+            mainInput?.addEventListener('change', e => { this.handleMainDropFile(e.target.files[0]); e.target.value = ''; });
+            // Acciones equivalentes para las zonas que ya abren el selector mediante clic.
+            for (const zone of [this.dom.dropZoneText,this.dom.dropZoneImage,this.dom.dropZoneMultiple]) {
+                zone?.addEventListener('keydown', event => {
+                    if (event.target === zone && ['Enter',' '].includes(event.key)) { event.preventDefault(); zone.click(); }
+                });
             }
 
             // Slide 7: Progreso
@@ -717,35 +748,62 @@ gestor.iniciar();`
         /* --------------------------------------------------------------------------
            SLIDE 2: LECTURA DE TEXTO CON READASTEXT
            -------------------------------------------------------------------------- */
+        // Reemplaza un grupo de lecturas: primero invalida callbacks, luego aborta.
+        beginReadGroup(channel) {
+            const old = this.readGroups.get(channel);
+            const group = {channel, readers:new Set()};
+            this.readGroups.set(channel, group);
+            for (const reader of old?.readers || []) {
+                if (reader.readyState === FileReader.LOADING) reader.abort();
+            }
+            return group;
+        }
+
+        withinLimit(files) {
+            // Límite didáctico de memoria: lotes de hasta 20 archivos y 20 MiB en total.
+            return files.length <= 20 && files.reduce((sum,file)=>sum+file.size,0) <= 20*1024*1024;
+        }
+
+        readLocal(group, file, method, onLoad, onError) {
+            const reader = new FileReader();
+            group.readers.add(reader);
+            const current = () => this.readGroups.get(group.channel) === group;
+            reader.addEventListener('load', () => { if (current()) onLoad(reader.result); });
+            reader.addEventListener('error', () => { if (current()) onError(reader.error); });
+            reader.addEventListener('loadend', () => group.readers.delete(reader));
+            try {
+                reader[method](file); // El llamador decide la estrategia; nunca se usa un método proporcionado por el archivo.
+            } catch (error) {
+                group.readers.delete(reader);
+                if (current()) onError(error);
+            }
+        }
+
         initSlideText() {}
 
         handleLocalTextInput(e) {
             const file = e.target.files[0]; // Declara e inicializa variable local
-            if (file) this.readTextFile(file); // Evalúa condición lógica
+            if (file) this.readTextFile(file);
+            e.target.value = ''; // Permite repetir la selección.
         }
 
         readTextFile(file) {
-            if (this.dom.textReadStatus) this.dom.textReadStatus.textContent = `Leyendo "${file.name}"...`; // Evalúa condición lógica
-
-            const reader = new FileReader(); // Declara e inicializa variable local
-            reader.addEventListener('load', () => { // Registra escuchador de evento en el DOM
-                if (this.dom.textViewerResult) { // Evalúa condición lógica
-                    this.dom.textViewerResult.textContent = reader.result; // Actualiza contenido en el DOM
-                }
-                if (this.dom.textReadStatus) { // Evalúa condición lógica
-                    this.dom.textReadStatus.textContent = `✅ "${file.name}" (${(file.size / 1024).toFixed(1)} KB) cargado`; // Actualiza contenido en el DOM
-                }
-                this.showToast(`Archivo "${file.name}" leído como texto`);
-            });
-
-            reader.addEventListener('error', () => { // Registra escuchador de evento en el DOM
-                if (this.dom.textReadStatus) this.dom.textReadStatus.textContent = '❌ Error al leer archivo'; // Evalúa condición lógica
-            });
-
-            reader.readAsText(file, 'UTF-8');
+            const group = this.beginReadGroup('text');
+            const status = this.dom.textReadStatus;
+            if (!this.withinLimit([file])) {
+                if (status) status.textContent = 'Archivo demasiado grande (20 MiB máximo).';
+                return;
+            }
+            if (status) status.textContent = 'Leyendo "' + file.name + '"…';
+            this.readLocal(group, file, 'readAsText', value => {
+                if (this.dom.textViewerResult) this.dom.textViewerResult.textContent = value;
+                if (status) status.textContent = '✅ "' + file.name + '" leído como texto.';
+                this.showToast('Archivo leído como texto');
+            }, () => { if (status) status.textContent = '❌ Error al leer archivo'; });
         }
 
         loadDemoText() {
+            this.beginReadGroup('text'); // El demo sustituye una lectura pendiente.
             if (this.dom.textViewerResult) { // Evalúa condición lógica
                 this.dom.textViewerResult.textContent = AppState.demos.text; // Actualiza contenido en el DOM
             }
@@ -762,34 +820,34 @@ gestor.iniciar();`
 
         handleLocalImageInput(e) {
             const file = e.target.files[0]; // Declara e inicializa variable local
-            if (file) this.readImageFile(file); // Evalúa condición lógica
+            if (file) this.readImageFile(file);
+            e.target.value = ''; // Permite repetir la selección.
         }
 
         readImageFile(file) {
-            if (!file.type.startsWith('image/')) { // Evalúa condición lógica
-                this.showToast('El archivo debe ser una imagen válida', '⚠️');
-                return; // Retorna el resultado de la función
+            const group = this.beginReadGroup('image');
+            const status = this.dom.imageReadStatus;
+            if (!file.type.startsWith('image/') || !this.withinLimit([file])) {
+                if (status) status.textContent = 'Elige una imagen de hasta 20 MiB.';
+                return;
             }
-
-            if (this.dom.imageReadStatus) this.dom.imageReadStatus.textContent = `Procesando "${file.name}"...`; // Evalúa condición lógica
-
-            const reader = new FileReader(); // Declara e inicializa variable local
-            reader.addEventListener('load', () => { // Registra escuchador de evento en el DOM
-                if (this.dom.imagePreviewPlaceholder) this.dom.imagePreviewPlaceholder.style.display = 'none'; // Evalúa condición lógica
-                if (this.dom.imagePreviewElement) { // Evalúa condición lógica
-                    this.dom.imagePreviewElement.style.display = 'block';
-                    this.dom.imagePreviewElement.src = reader.result;
+            if (status) status.textContent = 'Procesando "' + file.name + '"…';
+            this.readLocal(group, file, 'readAsDataURL', value => {
+                const image = this.dom.imagePreviewElement;
+                if (image) {
+                    // La lectura de bytes no demuestra que el navegador pueda decodificar la imagen.
+                    image.onerror = () => { if (this.readGroups.get('image') === group && status) status.textContent = 'No se pudo decodificar la imagen.'; };
+                    image.src = value;
+                    image.alt = file.name;
+                    image.style.display = 'block';
                 }
-                if (this.dom.imageReadStatus) { // Evalúa condición lógica
-                    this.dom.imageReadStatus.textContent = `✅ "${file.name}" (${(file.size / 1024).toFixed(1)} KB)`; // Actualiza contenido en el DOM
-                }
-                this.showToast('Imagen convertida a Data URL (Base64)');
-            });
-
-            reader.readAsDataURL(file);
+                if (this.dom.imagePreviewPlaceholder) this.dom.imagePreviewPlaceholder.style.display = 'none';
+                if (status) status.textContent = '✅ Data URL generada para "' + file.name + '".';
+            }, () => { if (status) status.textContent = '❌ Error al leer imagen'; });
         }
 
         loadDemoImage() {
+            this.beginReadGroup('image');
             if (this.dom.imagePreviewPlaceholder) this.dom.imagePreviewPlaceholder.style.display = 'none'; // Evalúa condición lógica
             if (this.dom.imagePreviewElement) { // Evalúa condición lógica
                 this.dom.imagePreviewElement.style.display = 'block';
@@ -808,7 +866,10 @@ gestor.iniciar();`
 
         handleMultipleFilesInput(fileList) {
             const files = Array.from(fileList || []); // Declara e inicializa variable local
-            if (!files.length) return; // Evalúa condición lógica
+            if (!files.length) return; // Conserva el lote si se cancela la elección.
+            const group = this.beginReadGroup('multi');
+            this.closeMultiPreview();
+            if (!this.withinLimit(files)) { this.showToast('Lote demasiado grande: hasta 20 archivos y 20 MiB.','⚠️'); return; }
 
             if (this.dom.multiFilesListContainer) { // Evalúa condición lógica
                 this.dom.multiFilesListContainer.innerHTML = ''; // Actualiza contenido en el DOM
@@ -822,7 +883,7 @@ gestor.iniciar();`
 
                 // Detección inteligente de tipo para seleccionar el método FileReader óptimo
                 const isImage = file.type.startsWith('image/'); // Declara e inicializa variable local
-                // Prepara isText con el valor derivado de file.type.startsWith('text/') ||.
+                // El MIME y la extensión orientan la elección de representación; no prueban el contenido.
                 const isText = file.type.startsWith('text/') ||
                                file.type.includes('json') ||
                                file.type.includes('csv') ||
@@ -845,45 +906,20 @@ gestor.iniciar();`
                     else icon = '📄'; // Rama alternativa
                 }
 
-                // REGLA CLAVE: Instanciamos un FileReader único e independiente por cada archivo
-                const reader = new FileReader(); // Declara e inicializa variable local
-
-                reader.addEventListener('load', () => { // Registra escuchador de evento en el DOM
+                // Cada archivo tiene un lector, pero el lote comparte una identidad vigente.
+                this.readLocal(group, file, method, content => {
                     loadedCount++;
-                    const sizeStr = (file.size / 1024).toFixed(1) + ' KB'; // Declara e inicializa variable local
-                    this.renderMultiFileCard({
-                        name: file.name,
-                        sizeStr: sizeStr,
-                        type: file.type || 'desconocido',
-                        icon: icon,
-                        method: method,
-                        methodClass: methodClass,
-                        content: reader.result
-                    });
-
-                    if (loadedCount === files.length) { // Evalúa condición lógica
-                        this.showToast(`¡Lote de ${files.length} archivos procesado con éxito!`);
-                    }
-                });
-
-                reader.addEventListener('error', () => { // Registra escuchador de evento en el DOM
-                    console.error(`Error leyendo ${file.name}`); // Imprime salida en consola
-                });
-
-                // Ejecutamos el método según corresponda
-                if (isImage) { // Evalúa condición lógica
-                    reader.readAsDataURL(file);
-                } else if (isText) {
-                    reader.readAsText(file, 'UTF-8');
-                } else {
-                    reader.readAsArrayBuffer(file);
-                }
+                    this.renderMultiFileCard({name:file.name,sizeStr:(file.size/1024).toFixed(1)+' KB',type:file.type || 'desconocido',icon,method,methodClass,content});
+                    if (loadedCount === files.length) this.showToast('Lote de ' + files.length + ' archivos leído.');
+                }, () => this.showToast('No se pudo leer ' + file.name, '⚠️'));
             });
 
             this.updateMultiFilesStats(files.length, totalBytes);
         }
 
         loadDemoMultiFiles() {
+            this.beginReadGroup('multi');
+            this.closeMultiPreview();
             if (this.dom.multiFilesListContainer) { // Evalúa condición lógica
                 this.dom.multiFilesListContainer.innerHTML = ''; // Actualiza contenido en el DOM
             }
@@ -909,9 +945,11 @@ gestor.iniciar();`
         }
 
         clearMultiFiles() {
+            this.beginReadGroup('multi');
+            this.beginReadGroup('gallery');
             if (this.dom.multiFilesListContainer) { // Evalúa condición lógica
                 this.dom.multiFilesListContainer.innerHTML = `
-                    <div style="text-align: center; color: var(--text-dim); padding: 1.2rem; font-size: 0.85rem;">
+                    <div class="academy-empty-state">
                         Pulsa <strong>"📁 Cargar Varios Archivos"</strong>, <strong>"⚡ Lote Demo Multiarchivo"</strong> o arrastra archivos arriba para procesarlos en paralelo...
                     </div>
                 `;
@@ -920,7 +958,8 @@ gestor.iniciar();`
                 this.dom.galleryGridContainer.innerHTML = ''; // Actualiza contenido en el DOM
                 this.dom.galleryGridContainer.style.display = 'none'; // Restablece el estado inicial al limpiar.
             }
-            if (this.dom.inputMultipleFiles) this.dom.inputMultipleFiles.value = ''; // Evalúa condición lógica
+            if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = 'Sin imágenes seleccionadas para la galería.';
+            if (this.dom.inputMultipleFiles) this.dom.inputMultipleFiles.value = ''; // Permite volver a elegir el lote anterior.
             if (this.dom.inputMultipleGallery) this.dom.inputMultipleGallery.value = ''; // Evalúa condición lógica
             this.updateMultiFilesStats(0, 0);
             this.closeMultiPreview();
@@ -932,23 +971,21 @@ gestor.iniciar();`
 
             const card = document.createElement('div'); // Declara e inicializa variable local
             card.className = 'multifile-card-item';
-            card.innerHTML = `
-                <div class="multifile-item-left">
-                    <span class="multifile-item-icon">${info.icon}</span>
-                    <div class="multifile-item-info">
-                        <div class="multifile-item-name" title="${info.name}">${info.name}</div>
-                        <div class="multifile-item-meta">${info.sizeStr} • ${info.type}</div>
-                    </div>
-                </div>
-                <div class="multifile-item-right">
-                    <span class="badge-method ${info.methodClass}">${info.method}()</span>
-                    <button class="btn-inspect-file">👁️ Inspeccionar</button>
-                </div>
-            `;
+            // Plantilla constante: nombre y MIME pueden contener caracteres de marcado.
+            card.innerHTML = '<div class="multifile-item-left"><span class="multifile-item-icon"></span><div class="multifile-item-info"><div class="multifile-item-name"></div><div class="multifile-item-meta"></div></div></div><div class="multifile-item-right"><span class="badge-method"></span><button type="button" class="btn-inspect-file">👁️ Inspeccionar</button></div>';
+            card.querySelector('.multifile-item-icon').textContent = info.icon;
+            const name = card.querySelector('.multifile-item-name');
+            name.title = info.name;
+            name.textContent = info.name;
+            card.querySelector('.multifile-item-meta').textContent = info.sizeStr + ' • ' + info.type;
+            const badge = card.querySelector('.badge-method');
+            if (['badge-method-dataurl','badge-method-text','badge-method-buffer'].includes(info.methodClass)) badge.classList.add(info.methodClass);
+            badge.textContent = info.method + '()';
 
             const btnInspect = card.querySelector('.btn-inspect-file'); // Declara e inicializa variable local
             btnInspect.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
                 e.stopPropagation();
+                this.previewTrigger = e.currentTarget; // Control que abrió la vista, para devolver el foco.
                 this.previewMultiFile(info.name, info.type, info.content, info.method);
             });
 
@@ -968,6 +1005,7 @@ gestor.iniciar();`
                 const img = document.createElement('img'); // Declara e inicializa variable local
                 img.src = content;
                 img.alt = name;
+                img.addEventListener('error', () => { if (img.isConnected) img.replaceWith(document.createTextNode('No se pudo decodificar la imagen.')); });
                 this.dom.multiFilePreviewBody.appendChild(img);
             } else if (method === 'readAsText') {
                 const pre = document.createElement('pre'); // Declara e inicializa variable local
@@ -979,14 +1017,20 @@ gestor.iniciar();`
             }
 
             // Marca visualmente este control como activo tras la selección.
+            this.dom.multiFilePreviewBox.hidden = false; // La región se muestra y permite enfocar su control de cierre.
             this.dom.multiFilePreviewBox.classList.add('active');
             this.dom.multiFilePreviewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            this.dom.btnCloseMultiPreview?.focus({preventScroll:true});
         }
 
-        closeMultiPreview() {
+        closeMultiPreview(restoreFocus = false) {
             if (this.dom.multiFilePreviewBox) { // Evalúa condición lógica
                 // Limpia la selección visual previa antes de resaltar el elemento activo.
                 this.dom.multiFilePreviewBox.classList.remove('active');
+                this.dom.multiFilePreviewBox.hidden = true; // Retira también los controles ocultos del recorrido de teclado.
+                this.dom.multiFilePreviewBody?.replaceChildren(); // Libera la vista anterior al cerrar o sustituir el lote.
+                if (restoreFocus && this.previewTrigger?.isConnected) this.previewTrigger.focus();
+                this.previewTrigger = null;
             }
         }
 
@@ -1004,24 +1048,27 @@ gestor.iniciar();`
         }
 
         handleMultipleGalleryInput(e) {
-            const files = Array.from(e.target.files).filter(f => f.type.startsWith('image/')); // Declara e inicializa variable local
-            if (!files.length) return; // Evalúa condición lógica
-
-            if (this.dom.galleryGridContainer) this.dom.galleryGridContainer.innerHTML = ''; // Evalúa condición lógica
-            if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = `${files.length} imágenes`; // Evalúa condición lógica
-
+            const selection = Array.from(e.target.files); // Conserva el lote antes de limpiar el input.
+            e.target.value = ''; // Permite repetir la selección incluso si el tipo no es válido.
+            const files = selection.filter(f => f.type.startsWith('image/'));
+            if (!files.length) { if (selection.length) this.showToast('No se seleccionaron imágenes.','⚠️'); return; }
+            const group = this.beginReadGroup('gallery');
+            if (!this.withinLimit(files)) { this.showToast('Lote demasiado grande: hasta 20 archivos y 20 MiB.','⚠️'); return; }
+            if (this.dom.galleryGridContainer) { this.dom.galleryGridContainer.replaceChildren(); this.dom.galleryGridContainer.style.display = 'none'; }
+            let loaded = 0; // Cuenta únicamente lecturas logradas, no la decodificación.
+            if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = '0 de ' + files.length + ' leídas';
             files.forEach(file => {
-                const reader = new FileReader(); // Declara e inicializa variable local
-                reader.addEventListener('load', () => { // Registra escuchador de evento en el DOM
-                    this.renderGalleryCard(reader.result, file.name, (file.size / 1024).toFixed(1) + ' KB');
-                });
-                reader.readAsDataURL(file);
+                this.readLocal(group, file, 'readAsDataURL', value => {
+                    this.renderGalleryCard(value,file.name,(file.size/1024).toFixed(1)+' KB');
+                    loaded++;
+                    if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = loaded + ' de ' + files.length + ' leídas';
+                }, () => this.showToast('No se pudo leer ' + file.name,'⚠️'));
             });
-
-            this.showToast(`${files.length} imágenes procesadas en paralelo`);
+            e.target.value = '';
         }
 
         loadDemoGallery() {
+            this.beginReadGroup('gallery');
             if (this.dom.galleryGridContainer) this.dom.galleryGridContainer.innerHTML = ''; // Evalúa condición lógica
             if (this.dom.galleryCountStatus) this.dom.galleryCountStatus.textContent = '4 imágenes demo'; // Evalúa condición lógica
 
@@ -1038,10 +1085,14 @@ gestor.iniciar();`
             if (!this.dom.galleryGridContainer) return; // Evalúa condición lógica
             const fig = document.createElement('figure'); // Declara e inicializa variable local
             fig.className = 'tarjeta-miniatura';
-            fig.innerHTML = `
-                <img src="${dataUrl}" alt="${name}">
-                <figcaption title="${name} (${sizeStr})">${name} (${sizeStr})</figcaption>
-            `;
+            const image = document.createElement('img');
+            image.alt = name;
+            image.src = dataUrl; // La Data URL procede del FileReader o del demo local.
+            image.addEventListener("error", () => { caption.textContent = name + ": no se pudo decodificar la imagen."; });
+            const caption = document.createElement('figcaption');
+            caption.title = name + ' (' + sizeStr + ')';
+            caption.textContent = caption.title; // Un nombre de archivo no es marcado.
+            fig.append(image, caption);
             this.dom.galleryGridContainer.appendChild(fig);
             this.dom.galleryGridContainer.style.display = 'grid'; // Muestra la galería al incorporar su primera miniatura.
         }
@@ -1052,43 +1103,35 @@ gestor.iniciar();`
         initSlideDropZone() {}
 
         handleMainDropFile(file) {
-            const out = this.dom.dropZoneResultBox; // Declara e inicializa variable local
-            if (!out) return; // Evalúa condición lógica
-
-            const isImg = file.type.startsWith('image/'); // Declara e inicializa variable local
-            const reader = new FileReader(); // Declara e inicializa variable local
-
-            out.innerHTML = `
-                <div style="font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6;">
-                    <div>📂 <strong>Archivo detectado:</strong> ${file.name}</div>
-                    <div>⚖️ <strong>Tamaño:</strong> ${(file.size / 1024).toFixed(2)} KB</div>
-                    <div>🏷️ <strong>Tipo MIME:</strong> ${file.type || 'Desconocido'}</div>
-                    <div style="color: var(--cyan); margin-top: 0.35rem;">⏳ Procesando contenido con FileReader...</div>
-                </div>
-            `;
-
-            if (isImg) { // Evalúa condición lógica
-                reader.addEventListener('load', () => { // Registra escuchador de evento en el DOM
-                    out.innerHTML += `
-                        <div style="margin-top: 0.75rem;">
-                            <span class="badge badge-emerald">Previsualización de Imagen</span><br/>
-                            <img src="${reader.result}" style="max-height: 110px; border-radius: 6px; margin-top: 0.5rem; border: 1px solid var(--border-subtle);" alt="${file.name}">
-                        </div>
-                    `;
-                });
-                reader.readAsDataURL(file);
-            } else {
-                reader.addEventListener('load', () => { // Registra escuchador de evento en el DOM
-                    const firstLines = reader.result.split('\n').slice(0, 4).join('\n'); // Declara e inicializa variable local
-                    out.innerHTML += `
-                        <div style="margin-top: 0.75rem;">
-                            <span class="badge badge-purple">Primeras Líneas de Texto</span>
-                            <pre style="background: rgba(0,0,0,0.4); padding: 0.5rem; border-radius: 4px; font-size: 0.78rem; margin-top: 0.4rem; color: var(--cyan);">${firstLines}</pre>
-                        </div>
-                    `;
-                });
-                reader.readAsText(file, 'UTF-8');
-            }
+            const out = this.dom.dropZoneResultBox;
+            if (!out || !file) return;
+            const group = this.beginReadGroup('drop'); // Una nueva selección invalida la previa.
+            out.replaceChildren();
+            if (!this.withinLimit([file])) { out.textContent = 'Archivo demasiado grande (límite de 20 MiB).'; return; }
+            const isImg = file.type.startsWith('image/');
+            const isText = file.type.startsWith('text/') || /\.(json|csv|md|txt|xml|log)$/i.test(file.name);
+            if (!isImg && !isText) { out.textContent = 'Tipo de archivo no admitido en este ejemplo.'; return; }
+            const meta = document.createElement('div');
+            meta.textContent = 'Archivo: ' + file.name + ' · ' + (file.size / 1024).toFixed(2) + ' KB · ' + (file.type || 'desconocido');
+            out.append(meta);
+            const estado = document.createElement('p');
+            estado.textContent = 'Leyendo archivo local…';
+            out.append(estado);
+            this.readLocal(group, file, isImg ? 'readAsDataURL' : 'readAsText', value => {
+                estado.textContent = 'Lectura completada.';
+                if (isImg) {
+                    const img = document.createElement('img');
+                    img.alt = file.name;
+                    img.src = value;
+                    img.style.maxHeight = '110px';
+                    img.addEventListener('error', () => { if (this.readGroups.get('drop') === group) estado.textContent = 'No se pudo decodificar la imagen.'; });
+                    out.append(img);
+                } else {
+                    const pre = document.createElement('pre');
+                    pre.textContent = value.split('\n').slice(0,4).join('\n'); // Nunca se interpreta como HTML.
+                    out.append(pre);
+                }
+            }, () => { estado.textContent = 'No se pudo leer el archivo.'; });
         }
 
         /* --------------------------------------------------------------------------
@@ -1242,98 +1285,67 @@ gestor.iniciar();`
            SLIDE 9: PLAYGROUND INTERACTIVO
            -------------------------------------------------------------------------- */
         loadCodePreset(presetKey) {
-            const code = CodePresets[presetKey]; // Declara e inicializa variable local
+            const code = Object.hasOwn(CodePresets, presetKey) ? CodePresets[presetKey] : null; // Declara e inicializa variable local
             if (code && this.dom.liveCodeEditor) { // Evalúa condición lógica
                 this.dom.liveCodeEditor.value = code;
                 this.clearConsole();
-                this.printToConsole(`/* Preset cargado: [${presetKey}]. Haz clic en "Ejecutar Código" (Ctrl + Enter) */`, 'info-line');
+                this.printToConsole(`/* Preset cargado: [${presetKey}]. Haz clic en "Ejecutar Código" (Ctrl + Enter) */`, 'info');
             }
         }
 
         clearConsole() {
-            if (this.dom.consoleLogsContainer) { // Evalúa condición lógica
-                this.dom.consoleLogsContainer.innerHTML = ''; // Actualiza contenido en el DOM
-            }
+            // Eliminar el marco detiene los temporizadores de la práctica anterior.
+            this.playgroundFrame?.remove();
+            this.playgroundFrame = null;
+            this.playgroundToken = null;
+            document.getElementById("consoleLogsContainer")?.replaceChildren();
         }
 
-        printToConsole(msg, lineClass = 'log-line') {
-            if (!this.dom.consoleLogsContainer) return; // Evalúa condición lógica
-            const line = document.createElement('div'); // Declara e inicializa variable local
-            line.className = `log-line ${lineClass}`;
-
-            const time = new Date().toLocaleTimeString(); // Declara e inicializa variable local
-            const timeSpan = `<span class="log-time">[${time}]</span> `; // Declara e inicializa variable local
-
-            if (typeof msg === 'object') { // Evalúa condición lógica
-                try { // Inicia bloque protegido contra errores
-                    line.innerHTML = timeSpan + `<pre style="margin:0; display:inline;">${JSON.stringify(msg, null, 2)}</pre>`; // Actualiza contenido en el DOM
-                } catch (e) {
-                    line.innerHTML = timeSpan + String(msg); // Actualiza contenido en el DOM
-                }
-            } else {
-                line.innerHTML = timeSpan + String(msg); // Actualiza contenido en el DOM
-            }
-
-            this.dom.consoleLogsContainer.appendChild(line);
-            this.dom.consoleLogsContainer.scrollTop = this.dom.consoleLogsContainer.scrollHeight;
+        printToConsole(text, type = "info") {
+            const logs = this.dom.consoleLogsContainer;
+            if (!logs) return;
+            const line = document.createElement("div");
+            line.className = "log-line " + (["info", "warn", "error"].includes(type) ? type : "info") + "-line";
+            // Los mensajes de práctica se muestran como texto, no HTML.
+            line.textContent = "[" + new Date().toLocaleTimeString() + "] " + text;
+            logs.append(line);
+            while (logs.children.length > 100) logs.firstElementChild.remove();
+            logs.scrollTop = logs.scrollHeight;
         }
 
         runPlaygroundCode() {
-            if (!this.dom.liveCodeEditor) return; // Evalúa condición lógica
-            const code = this.dom.liveCodeEditor.value; // Declara e inicializa variable local
-
+            const textarea = this.dom.liveCodeEditor;
+            if (!textarea) return;
             this.clearConsole();
-            const oldLog = console.log; // Declara e inicializa variable local
-            const oldInfo = console.info; // Declara e inicializa variable local
-            const oldWarn = console.warn; // Declara e inicializa variable local
-            const oldError = console.error; // Declara e inicializa variable local
-
-            // Constante formatArgs: almacena la función flecha que procesa esta acción en 14. File Reader.
-            const formatArgs = (args) => {
-                // Entrega args.map(arg => { al invocador.
-                return args.map(arg => {
-                    if (arg === null) return 'null'; // Evalúa condición lógica
-                    if (arg === undefined) return 'undefined'; // Evalúa condición lógica
-                    if (typeof arg === 'object') { // Evalúa condición lógica
-                        try { // Inicia bloque protegido contra errores
-                            return JSON.stringify(arg); // Retorna el resultado de la función
-                        } catch (e) {
-                            return String(arg); // Retorna el resultado de la función
-                        }
-                    }
-                    return String(arg); // Retorna el resultado de la función
-                }).join(' ');
-            };
-
-            console.log = (...args) => { // Imprime salida en consola
-                oldLog(...args);
-                this.printToConsole(formatArgs(args), 'log-line');
-            };
-            console.info = (...args) => { // Imprime salida en consola
-                oldInfo(...args);
-                this.printToConsole(formatArgs(args), 'info-line');
-            };
-            console.warn = (...args) => { // Imprime salida en consola
-                oldWarn(...args);
-                this.printToConsole(formatArgs(args), 'warn-line');
-            };
-            console.error = (...args) => { // Imprime salida en consola
-                oldError(...args);
-                this.printToConsole(formatArgs(args), 'error-line');
-            };
-
-            try { // Inicia bloque protegido contra errores
-                const runFn = new Function(code); // Declara e inicializa variable local
-                runFn();
-                this.printToConsole('--- Ejecución asíncrona despachada sin errores sintácticos ---', 'info-line');
-            } catch (err) {
-                this.printToConsole(`Error de ejecución: ${err.name} - ${err.message}`, 'error-line');
-            } finally {
-                console.log = oldLog; // Imprime salida en consola
-                console.info = oldInfo; // Imprime salida en consola
-                console.warn = oldWarn; // Imprime salida en consola
-                console.error = oldError; // Imprime salida en consola
-            }
+            const frame = document.createElement("iframe");
+            frame.setAttribute("sandbox", "allow-scripts");
+            frame.title = "Laboratorio aislado de FileReader";
+            frame.hidden = true;
+            this.playgroundFrame = frame;
+            const token = this.playgroundToken = String(Date.now()) + "-" + Math.random();
+            const serializar = valor => JSON.stringify(valor).replace(/</g, "\\u003c");
+            // El navegador lee Blob de demostración en un origen opaco, sin tocar el documento de la academia.
+            frame.srcdoc = `<!doctype html><html lang="es"><meta charset="utf-8">
+                <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'">
+                <script>
+                const token = ${serializar(token)};
+                const codigo = ${serializar(textarea.value)};
+                const enviar = (clase,...args) => {
+                    const texto = args.map(valor => {
+                        try { return typeof valor === "object" ? JSON.stringify(valor) : String(valor); }
+                        catch { return String(valor); }
+                    }).join(" ");
+                    parent.postMessage({tipo:"file-demo", token, clase, texto},"*");
+                };
+                for (const [metodo,clase] of Object.entries({log:"info",info:"info",warn:"warn",error:"error"}))
+                    console[metodo] = (...args) => enviar(clase,...args);
+                addEventListener("error", e=>enviar("error",e.message));
+                addEventListener("unhandledrejection", e=>enviar("error",String(e.reason)));
+                try { new Function("console",codigo)(console); }
+                catch (error) { enviar("error",error.name + ": " + error.message); }
+                enviar("info","Lectura de Blob de demostración: los callbacks pueden informar de forma asíncrona.");
+                </script></html>`;
+            document.body.append(frame);
         }
 
         /* --------------------------------------------------------------------------
@@ -1355,7 +1367,7 @@ gestor.iniciar();`
 3. \`load\`: La lectura finalizó satisfactoriamente. Los datos están listos en \`reader.result\`.
 4. \`error\`: Ocurrió un problema de lectura. El detalle reside en \`reader.error\`.
 5. \`abort\`: La lectura fue cancelada programáticamente con \`reader.abort()\`.
-6. \`loadend\`: Conclusión formal absoluta del ciclo (siempre se dispara al final).
+6. \`loadend\`: Fin de operación tras éxito, error o aborto; no indica por sí mismo éxito.
 
 ## 3. Integración con Drag & Drop
 - Extrae los archivos desde \`e.dataTransfer.files\`.

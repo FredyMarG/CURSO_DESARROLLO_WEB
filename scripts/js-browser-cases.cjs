@@ -28,6 +28,33 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       browser().AcademySlides.goToSlide(lab + 1);
       required(active() === lab);
       browser().AcademySlides.goToSlide(1);
+      // El motor anterior conserva compatibilidad, pero el carrusel reconstruido es el que usa el estudiante.
+      const d=page();
+      const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+      const realPrev=d.getElementById('jrPrevBtn'),realNext=d.getElementById('jrNextBtn');
+      const indicator=d.getElementById('jrSlideInd');
+      if(!panes.length||!realPrev||!realNext||!indicator)throw new Error('Carrusel visible no montado.');
+      const activeReal=i=>{
+        if(!panes.every((pane,j)=>pane.classList.contains('active')===(j===i)&&pane.inert===(j!==i)&&pane.getAttribute('aria-hidden')===String(j!==i)))
+          throw new Error('Estado accesible de lámina visible: '+(i+1));
+        if(panes[i].getClientRects().length===0||indicator.textContent!==`Diapositiva ${i+1} / ${panes.length}`)
+          throw new Error('Lámina reconstruida sin caja o posición correcta: '+(i+1));
+      };
+      activeReal(0);
+      for(let i=1;i<panes.length;i++){
+        if(realNext.disabled)throw new Error('Siguiente visible inhabilitado antes del final.');
+        realNext.click();activeReal(i);
+      }
+      if(!realNext.disabled)throw new Error('Última lámina no inhabilita Siguiente.');
+      for(let i=panes.length-2;i>=0;i--){
+        if(realPrev.disabled)throw new Error('Anterior visible inhabilitado antes del inicio.');
+        realPrev.click();activeReal(i);
+      }
+      if(!realPrev.disabled)throw new Error('Primera lámina no inhabilita Anterior.');
+      const realLab=d.getElementById('labEditor');
+      if(!realLab?.closest('.jr-card')||realLab.getClientRects().length===0||realLab.closest('[inert]'))
+        throw new Error('Laboratorio real no visible y disponible.');
+      check(module.title+' · '+panes.length+' láminas reconstruidas recorridas y laboratorio visible',true);
       const accent = browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim();
       if (accent !== '#facc15') throw new Error('Tema incorrecto: ' + accent);
       const sheets = [...page().querySelectorAll('link[rel="stylesheet"]')];
@@ -907,6 +934,87 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     for(const width of [320,375,390,768,1024,1366,1920]){
       frame.style.width=width+'px';await waitFor('M46 ejercicio viewport '+width,()=>w.innerWidth===width);
       check('JS M46: lector sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
+  // M47: laboratorio usa FileReader del navegador con datos de memoria; no es acceso al disco personal.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/14. File Reader/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M47 controlador',()=>!!w.appController&&!!w.AcademySlides);
+    const ctrl=w.appController;
+    // Usa el carrusel reconstruido que realmente ve el estudiante. AcademySlides conserva
+    // secciones históricas vacías y no puede activar los paneles .jr-doc-slide.
+    const showControl=async id=>{
+      const target=by(id),pane=target?.closest('.jr-doc-slide');
+      if(pane){
+        const box=pane.closest('.jr-doc-slides');
+        const position=[...box.querySelectorAll('#jrSlidesBody > .jr-doc-slide')].indexOf(pane);
+        const index=box.querySelector('.jr-slides-btns [aria-haspopup="dialog"]');
+        const dialog=box.querySelector('.jr-slide-index');
+        if(position<0||!index||!dialog)throw new Error('M47: índice ausente para '+id);
+        index.click();
+        await waitFor('M47 índice abierto '+id,()=>dialog.open);
+        dialog.querySelectorAll('li button')[position].click();
+        await waitFor('M47 lámina activa '+id,()=>pane.classList.contains('active')&&!pane.inert&&pane.getAttribute('aria-hidden')==='false'&&!dialog.open);
+        check('JS M47: índice visible selecciona '+id,pane.classList.contains('active')&&!pane.inert);
+      }else if(!target?.closest('.jr-card')){
+        const position=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.contains(target));
+        if(position<0)throw new Error('M47: control sin región '+id);
+        w.AcademySlides.goToSlide(position+1);
+      }
+      await esperarCambioNativo('M47 control visible '+id,()=>target.getClientRects().length>0&&w.getComputedStyle(target).visibility==='visible'&&!target.closest('[inert]'),()=>({id,paneClass:pane?.className,aria:pane?.getAttribute('aria-hidden'),rects:target?.getClientRects().length,visibility:target&&w.getComputedStyle(target).visibility}));
+    };
+    const txt=(data,name='prueba.txt')=>new w.File([data],name,{type:'text/plain'});
+    const choose=(input,file)=>{
+      const dt=new w.DataTransfer();dt.items.add(file);input.files=dt.files;
+      input.dispatchEvent(new w.Event('change',{bubbles:true}));
+    };
+    await showControl('dropZoneText');
+    const zone=by('dropZoneText'),textInput=by('inputLocalText');
+    let pickerRequests=0;const nativeClick=textInput.click;
+    try{ textInput.click=()=>{pickerRequests++;}; zone.focus();zone.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+      check('JS M47: alternativa de teclado conserva el foco',pickerRequests===1&&d.activeElement===zone);
+    }finally{textInput.click=nativeClick;}
+    choose(textInput,txt('anterior'));
+    choose(by('inputLocalText'),txt('último'));
+    await esperarCambioNativo('M47 última lectura',()=>by('textViewerResult').textContent==='último',()=>({output:by('textViewerResult').textContent}));
+    ctrl.readTextFile(txt('tardío'));by('btnLoadDemoText').click();
+    check('JS M47: el demo reemplaza una lectura anterior',by('textReadStatus').textContent.includes('demo'));
+    await showControl('inputMainDrop');
+    const dropOut=by('dropZoneResultBox');
+    choose(by('inputMainDrop'),txt('<img id="m47-inyectado">','<img id="m47-nombre">'));
+    await esperarCambioNativo('M47 texto local',()=>dropOut.querySelector('pre')?.textContent.includes('m47-inyectado'),()=>({output:dropOut.textContent}));
+    check('JS M47: nombre y contenido se muestran literalmente',!d.querySelector('#m47-inyectado,#m47-nombre')&&dropOut.textContent.includes('m47-nombre')&&dropOut.querySelector('pre').textContent.includes('<img'));
+    await showControl('btnSelectMultipleFiles');
+    ctrl.handleMultipleFilesInput([txt('datos','<img id="m47-multi">')]);
+    await esperarCambioNativo('M47 lote local',()=>!!d.querySelector('.multifile-item-name'),()=>({output:by('multiFilesListContainer').textContent}));
+    check('JS M47: nombre de archivo no se interpreta como marcado',d.querySelector('.multifile-item-name').textContent.includes('m47-multi')&&!d.querySelector('#m47-multi'));
+    const inspect=d.querySelector('.btn-inspect-file'),preview=by('multiFilePreviewBox'),close=by('btnCloseMultiPreview');
+    inspect.focus();inspect.click();
+    check('JS M47: inspección visible y foco de cierre',!preview.hidden&&d.activeElement===close&&preview.textContent.includes('datos'));
+    close.click();
+    check('JS M47: cierre retira contenido y restaura foco',preview.hidden&&d.activeElement===inspect);
+    ctrl.handleMultipleFilesInput([txt('tardío')]);by('btnClearMultiFiles').click();
+    await new Promise(resolve=>setTimeout(resolve,80));
+    check('JS M47: limpiar no permite reaparecer una lectura antigua',!d.querySelector('.multifile-card-item')&&by('multiFilesCount').textContent==='0');
+    await showControl('liveCodeEditor');
+    const editor=by('liveCodeEditor'),out=by('consoleLogsContainer'),run=by('btnRunEditorCode'),select=by('codePresetSelect');
+    editor.value='const r=new FileReader();r.onload=()=>console.log(r.result);r.readAsText(new Blob(["<b>literal</b>"]));try{void parent.document.body}catch(e){console.log("aislado:"+e.name)}';
+    run.click();
+    await esperarCambioNativo('M47 lectura asíncrona en sandbox',()=>out.textContent.includes('<b>literal</b>')&&out.textContent.includes('aislado:SecurityError'),()=>({output:out.textContent}));
+    check('JS M47: salida asíncrona literal y editor aislado',!out.querySelector('b')&&d.querySelector('iframe[title="Laboratorio aislado de FileReader"]').getAttribute('sandbox')==='allow-scripts');
+    for(const [preset,expected] of [['preset-file-1','Ciclo de vida'],['preset-file-2','Imagen convertida'],['preset-file-3','Archivo 3'],['preset-file-4','Función de dropzone'],['preset-file-5','Lectura completada'],['preset-file-6','Evento \'abort\''],['preset-ex-file1','JSON válido'],['preset-ex-file2','Tipo de archivo no admitido'],['preset-ex-file3','Lectura concluida']]){
+      select.value=preset;select.dispatchEvent(new w.Event('change'));run.click();
+      await esperarCambioNativo('M47 '+preset,()=>out.textContent.includes(expected),()=>({output:out.textContent,selected:select.value}));
+      check('JS M47: preset '+preset,out.textContent.includes(expected));
+    }
+    by('btnClearConsole').click();
+    check('JS M47: limpiar elimina el marco',!d.querySelector('iframe[title="Laboratorio aislado de FileReader"]'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M47 viewport '+width,()=>w.innerWidth===width);
+      check('JS M47: editor sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
     }
   }
 

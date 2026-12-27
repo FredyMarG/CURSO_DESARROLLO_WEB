@@ -82,11 +82,11 @@
                             </div>
                             <p>
                                 <strong><code>reader.readAsText(blob[, encoding])</code></strong>
-                                inicia la lectura asíncrona del archivo especificado. Cuando la operación concluye, el resultado se expone en <code>reader.result</code>.
+                                inicia la lectura asíncrona del archivo especificado. Solo cuando la lectura termina con éxito, el resultado se expone en <code>reader.result</code>.
                             </p>
                             <ul>
                                 <li><strong><code>blob</code>:</strong> Un objeto <code>File</code> o <code>Blob</code> obtenido de un <code>&lt;input type="file"&gt;</code> o evento drop.</li>
-                                <li><strong><code>encoding</code>:</strong> Codificación de caracteres (por defecto <code>"UTF-8"</code>).</li>
+                                <li><strong><code>encoding</code>:</strong> Codificación de caracteres: si no se determina otra por BOM, argumento o MIME, se usa <code>"UTF-8"</code> como respaldo.</li>
                                 <li><strong>Formatos ideales:</strong> <code>.txt</code>, <code>.json</code>, <code>.csv</code>, <code>.md</code>, <code>.xml</code>, código fuente.</li>
                             </ul>
                         </div>
@@ -103,9 +103,9 @@
                             <div class="vs-box proto-box">
                                 <h4>FileReader API</h4>
                                 <ul>
-                                    <li>Lectura 100% en memoria en el cliente.</li>
-                                    <li>Respuesta instantánea y offline.</li>
-                                    <li>Máxima privacidad y seguridad.</li>
+                                    <li>Lectura asíncrona local; el resultado se conserva en memoria.</li>
+                                    <li>Puede funcionar offline; el tiempo depende del archivo y del equipo.</li>
+                                    <li>No requiere enviar el archivo a un servidor. Procesa los datos como entrada no confiable.</li>
                                 </ul>
                             </div>
                         </div>
@@ -132,18 +132,19 @@
 <span class="c-variable">reader</span>.<span class="c-func">readAsText</span>(<span class="c-prop">archivo</span>, <span class="c-string">"UTF-8"</span>);</code></pre>
 
                             <!-- Zona Interactiva de Prueba -->
-                            <div class="file-drop-zone academy-p-12rem" id="dropZoneText">
+                            <div class="file-drop-zone academy-p-12rem" id="dropZoneText" tabindex="0" role="button">
                                 <span class="drop-icon">📄</span>
                                 <div class="drop-text-primary">Selecciona o arrastra un archivo de texto</div>
                                 <div class="drop-text-secondary">Soporta .txt, .json, .csv o .md</div>
-                                <input type="file" id="inputLocalText" class="file-hidden-input" accept=".txt,.json,.csv,.md,text/*" />
+
                             </div>
+                            <input type="file" aria-label="Seleccionar archivo de texto" id="inputLocalText" class="file-hidden-input" hidden accept=".txt,.json,.csv,.md,text/*" />
 
                             <div class="interactive-test-bar">
                                 <button class="btn-run-action" id="btnLoadDemoText">
                                     ▶ Cargar Documento de Prueba Demo
                                 </button>
-                                <span class="run-status" id="textReadStatus">Esperando archivo</span>
+                                <span class="run-status" id="textReadStatus" role="status">Esperando archivo</span>
                             </div>
 
                             <div class="file-text-viewer" id="textViewerResult">Haz clic en "Cargar Documento de Prueba Demo" o selecciona tu propio archivo arriba para ver el texto extraído aquí...</div>
@@ -188,7 +189,7 @@
                                 <span class="vis-icon">💡</span>
                                 <div class="vis-text">
                                     <strong>¿Sabías que?</strong>
-                                    <small>Base64 incrementa el peso del archivo aproximadamente un 33% respecto a sus bytes binarios originales.</small>
+                                    <small>Base64 representa cada tres bytes con cuatro caracteres, además del prefijo Data URL; la memoria real depende de la representación de la cadena. No modifica el archivo original.</small>
                                 </div>
                             </div>
                         </div>
@@ -215,18 +216,19 @@
 <span class="c-variable">reader</span>.<span class="c-func">readAsDataURL</span>(<span class="c-prop">archivoImagen</span>);</code></pre>
 
                             <!-- Zona Interactiva de Imagen -->
-                            <div class="file-drop-zone academy-p-12rem" id="dropZoneImage">
+                            <div class="file-drop-zone academy-p-12rem" id="dropZoneImage" tabindex="0" role="button">
                                 <span class="drop-icon">🖼️</span>
                                 <div class="drop-text-primary">Selecciona o arrastra una imagen</div>
                                 <div class="drop-text-secondary">PNG, JPG, SVG, WebP o GIF</div>
-                                <input type="file" id="inputLocalImage" class="file-hidden-input" accept="image/*" />
+
                             </div>
+                            <input type="file" aria-label="Seleccionar imagen" id="inputLocalImage" class="file-hidden-input" hidden accept="image/*" />
 
                             <div class="interactive-test-bar">
                                 <button class="btn-run-action" id="btnLoadDemoImage">
                                     ▶ Cargar Imagen Demo
                                 </button>
-                                <span class="run-status" id="imageReadStatus">Sin imagen</span>
+                                <span class="run-status" id="imageReadStatus" role="status">Sin imagen</span>
                             </div>
 
                             <div class="file-image-preview-container" id="imagePreviewContainer">
@@ -273,7 +275,7 @@
                                         <li>Binarios ➔ leer con <code>readAsArrayBuffer()</code>.</li>
                                     </ul>
                                 </li>
-                                <li><strong>Instanciar un nuevo <code>FileReader</code> para CADA archivo</strong> (evita la excepción <code>InvalidStateError</code>).</li>
+                                <li><strong>Usar un <code>FileReader</code> por archivo si se leen en paralelo</strong> (evita la excepción <code>InvalidStateError</code>).</li>
                                 <li>Renderizar tarjetas interactivas con tamaño, estado y previsualización.</li>
                             </ol>
                         </div>
@@ -301,7 +303,7 @@
 });</code></pre>
 
                             <!-- Zona de Arrastre para Varios Archivos -->
-                            <div class="multifile-drop-zone" id="dropZoneMultiple">
+                            <div class="multifile-drop-zone" id="dropZoneMultiple" tabindex="0" role="button">
                                 <span class="drop-icon">📂</span>
                                 <div class="drop-text-primary">Arrastra y suelta varios archivos aquí</div>
                                 <div class="drop-text-secondary">Soporta cualquier combinación: imágenes, documentos, JSON, CSV o texto</div>
@@ -321,13 +323,13 @@
                                 <button class="btn-run-action academy-action-outline-danger" id="btnClearMultiFiles">
                                     🗑️ Limpiar
                                 </button>
-                                <input type="file" id="inputMultipleFiles" class="file-hidden-input" multiple />
-                                <input type="file" id="inputMultipleGallery" class="file-hidden-input" accept="image/*" multiple />
+                                <input type="file" aria-label="Seleccionar varios archivos" id="inputMultipleFiles" class="file-hidden-input" hidden multiple />
+                                <input type="file" aria-label="Seleccionar varias imágenes" id="inputMultipleGallery" class="file-hidden-input" hidden accept="image/*" multiple />
                             </div>
 
                             <!-- Barra de Estadísticas y Conteo -->
                             <div class="multifile-stats-bar" id="multiFilesStatsBar">
-                                <span>Archivos en memoria: <strong class="multifile-stats-badge" id="multiFilesCount">0</strong></span>
+                                <span>Archivos seleccionados: <strong class="multifile-stats-badge" id="multiFilesCount" aria-live="polite">0</strong></span>
                                 <span>Peso total: <strong class="multifile-stats-badge" id="multiFilesTotalSize">0 KB</strong></span>
                             </div>
 
@@ -339,10 +341,10 @@
                             </div>
 
                             <!-- Panel de Previsualización del Archivo Seleccionado -->
-                            <div class="multifile-preview-panel" id="multiFilePreviewBox">
+                            <div class="multifile-preview-panel" id="multiFilePreviewBox" role="region" aria-labelledby="multiFilePreviewTitle" hidden>
                                 <div class="multifile-preview-header">
                                     <span id="multiFilePreviewTitle">📄 Vista Previa de Contenido</span>
-                                    <button class="btn-close-preview" id="btnCloseMultiPreview" title="Cerrar vista previa">✕</button>
+                                    <button class="btn-close-preview" id="btnCloseMultiPreview" type="button" aria-label="Cerrar vista previa" title="Cerrar vista previa">✕</button>
                                 </div>
                                 <div class="multifile-preview-body" id="multiFilePreviewBody">
                                     <!-- Contenido inyectado dinámicamente -->
@@ -350,7 +352,8 @@
                             </div>
 
                             <!-- Galería tradicional de imágenes (respaldo compatible) -->
-                            <div class="file-gallery-grid academy-initially-hidden" id="galleryGridContainer"></div>
+                            <p id="galleryCountStatus" role="status">Sin imágenes seleccionadas para la galería.</p>
+                            <div class="file-gallery-grid academy-initially-hidden academy-grid-min-235" id="galleryGridContainer"></div>
                         </div>
                     </div>
                 </div>
@@ -399,11 +402,13 @@
                             <div class="file-drop-zone" id="interactiveMainDropZone">
                                 <span class="drop-icon">📥</span>
                                 <div class="drop-text-primary">Arrastra y suelta aquí cualquier archivo</div>
-                                <div class="drop-text-secondary">Detecta automáticamente imágenes o texto plano</div>
+                                <div class="drop-text-secondary">Detecta imágenes o texto plano</div>
                             </div>
+                            <label for="inputMainDrop">O elige el archivo (máximo 20 MiB)</label>
+                            <input type="file" id="inputMainDrop" accept="image/*,text/*,.json,.csv,.md,.xml,.log">
 
                             <div class="char-interactive-card academy-mt-08rem">
-                                <div class="mutation-result-box" id="dropZoneResultBox">
+                                <div class="mutation-result-box" id="dropZoneResultBox" role="status">
                                     Estado: Esperando que sueltes un archivo en la zona de arrastre superior...
                                 </div>
                             </div>
@@ -445,9 +450,9 @@
                             </tr>
                             <tr>
                                 <td><code>progress</code></td>
-                                <td>Durante la lectura continua de bytes.</td>
+                                <td>Puede ocurrir mientras se leen bytes; no garantiza pasos intermedios.</td>
                                 <td><code>e.lengthComputable</code>, <code>e.loaded</code>, <code>e.total</code></td>
-                                <td>Calcular porcentaje: <code>(loaded / total) * 100</code>.</td>
+                                <td>Calcular porcentaje solo si <code>lengthComputable</code> y <code>total &gt; 0</code>.</td>
                             </tr>
                             <tr>
                                 <td><code>load</code></td>
@@ -469,9 +474,9 @@
                             </tr>
                             <tr>
                                 <td><code>loadend</code></td>
-                                <td>Conclusión definitiva (éxito, error o aborto).</td>
+                                <td>Fin después de éxito, error o aborto, salvo que un manejador ya inicie otra lectura.</td>
                                 <td>Ciclo cerrado</td>
-                                <td>Ocultar loaders, resetear botones y liberar memoria.</td>
+                                <td>Restablecer la interfaz de la operación vigente; no acredita éxito ni libera automáticamente todos los datos.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -488,7 +493,7 @@
                     <span class="section-tag slide-kicker">Laboratorio 03</span>
                     <h2>Monitoreo de Progreso en Tiempo Real con <code>progress</code> y <code>loadend</code></h2>
                     <p class="section-desc academy-card-description">
-                        Simula o experimenta con la lectura de archivos de gran tamaño calculando el avance de bytes:
+                        El siguiente visualizador simula el avance de bytes. No lee un archivo de 8 MiB; para observar eventos nativos usa el laboratorio con Blob.
                     </p>
                 </div>
 
@@ -500,7 +505,7 @@
                                 <span class="badge badge-emerald">Fórmula de Progreso</span>
                             </div>
                             <pre class="code-block"><code id="code-sample-progress"><span class="c-variable">reader</span>.<span class="c-func">addEventListener</span>(<span class="c-string">"progress"</span>, (<span class="c-prop">e</span>) =&gt; {
-  <span class="c-keyword">if</span> (<span class="c-prop">e</span>.<span class="c-prop">lengthComputable</span>) {
+  <span class="c-keyword">if</span> (<span class="c-prop">e</span>.<span class="c-prop">lengthComputable</span> &amp;&amp; e.total &gt; 0) {
     <span class="c-keyword">const</span> <span class="c-variable">porcentaje</span> = <span class="c-func">Math</span>.<span class="c-func">round</span>((<span class="c-prop">e</span>.<span class="c-prop">loaded</span> / <span class="c-prop">e</span>.<span class="c-prop">total</span>) * <span class="c-number">100</span>);
     <span class="c-variable">barra</span>.<span class="c-prop">style</span>.<span class="c-prop">width</span> = <span class="c-variable">porcentaje</span> + <span class="c-string">"%"</span>;
   }
@@ -517,7 +522,7 @@
 
                             <div class="interactive-test-bar">
                                 <button class="btn-run-action" id="btnStartProgressSim">
-                                    ▶ Iniciar Simulación de Lectura (8 MB)
+                                    ▶ Iniciar Simulación de Lectura (8 MiB)
                                 </button>
                                 <button class="btn-run-action academy-action-abort" id="btnAbortProgressSim">
                                     ⏹ Cancelar (abort)
@@ -533,13 +538,13 @@
                                     <div class="file-progress-bar-fill" id="fileProgressBarFill"></div>
                                 </div>
                                 <div class="file-progress-stats">
-                                    <span id="progressBytesLoaded">0 KB leídos</span>
-                                    <span id="progressBytesTotal">Total: 8,192 KB</span>
+                                    <span id="progressBytesLoaded">0 KiB leídos</span>
+                                    <span id="progressBytesTotal">Total: 8192 KiB</span>
                                 </div>
                             </div>
 
                             <div class="char-interactive-card academy-mt-08rem">
-                                <div class="mutation-result-box" id="progressEventLogBox">
+                                <div class="mutation-result-box" id="progressEventLogBox" role="status">
                                     Estado: Listo para iniciar la lectura y registrar eventos en tiempo real...
                                 </div>
                             </div>
@@ -667,6 +672,11 @@
                                     <option value="preset-file-6">
                                         6. Cancelación de lectura asíncrona con abort()
                                     </option>
+                                    <optgroup label="Retos">
+                                        <option value="preset-ex-file1">Reto 1: JSON</option>
+                                        <option value="preset-ex-file2">Reto 2: tipos MIME</option>
+                                        <option value="preset-ex-file3">Reto 3: gestor de lectura</option>
+                                    </optgroup>
                                 </select>
                             </div>
                             <div class="editor-actions">
@@ -681,6 +691,7 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
+                    <label for="liveCodeEditor">Código del laboratorio con Blob</label>
                     <textarea id="liveCodeEditor" spellcheck="false"></textarea>
                         </div>
                     </div>
@@ -699,7 +710,7 @@
                             </button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-label="Salida de lectura">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la salida...
                             </div>
@@ -801,7 +812,7 @@
                     <div class="summary-card">
                         <div class="sum-icon">5️⃣</div>
                         <h4>Instancias Únicas</h4>
-                        <p>Nunca reutilices la misma instancia de <code>FileReader</code> simultáneamente.</p>
+                        <p>No reutilices simultáneamente la misma instancia de <code>FileReader</code> simultáneamente.</p>
                     </div>
                 </div>
 
@@ -861,7 +872,7 @@ progress -> e.loaded / e.total</code></pre>
                 <pre class="code-box">const texto = await file.text();
 const buffer = await file.arrayBuffer();
 const url = URL.createObjectURL(file);
-img.onload = () => URL.revokeObjectURL(url);</pre>
+// Al reemplazar o retirar la vista: URL.revokeObjectURL(url);</pre>
             </div>
         </section>
     
