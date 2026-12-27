@@ -11,181 +11,153 @@
     // Activamos el modo estricto para garantizar rigor en la ejecución de JavaScript
     'use strict'; // Activa el modo estricto de JavaScript
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    // Objeto centralizado que almacena el estado reactivo de la presentación y el laboratorio
-    const AppState = {
-        // Índice de la diapositiva actualmente visible (1 a 11)
-        currentSlide: 1,
-        // Cantidad total de diapositivas interactivas
-        totalSlides: 12,
-        // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
-        viewMode: 'slides',
-        overviewOpen: false
-    };
-
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
-
-    /* ==========================================================================
-       3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
-       ========================================================================== */
-    // Orquesta la paginación, barra de progreso, atajos de teclado y modal de índice
-    // La navegación pertenece al motor compartido slides.js; conserva la simulación.
-
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE NOTIFICATIONS API
-       ========================================================================== */
-    // Gestiona permisos reales, emisión de notificaciones nativas y registro de eventos
+    // La vista consulta permisos reales solo al iniciar y al volver a la pestaña.
+    // No pide permiso ni crea notificaciones automáticamente.
     const NTLabController = {
-        // Ejecuta esta operación dentro del flujo interactivo (init() {).
+        pendiente: false,
+
         init() {
-            this.banner = document.getElementById('ntPermissionBanner'); // Obtiene referencia al elemento del DOM
-            this.permText = document.getElementById('ntPermissionText'); // Obtiene referencia al elemento del DOM
-            this.supportBadge = document.getElementById('ntSupportBadge'); // Obtiene referencia al elemento del DOM
-
-            this.titleInput = document.getElementById('ntTitleInput'); // Obtiene referencia al elemento del DOM
-            this.bodyInput = document.getElementById('ntBodyInput'); // Obtiene referencia al elemento del DOM
-            this.tagInput = document.getElementById('ntTagInput'); // Obtiene referencia al elemento del DOM
-
-            this.btnRequestPerm = document.getElementById('btnRequestPerm'); // Obtiene referencia al elemento del DOM
-            this.btnSendNotif = document.getElementById('btnSendNotif'); // Obtiene referencia al elemento del DOM
-            this.btnSimNotif = document.getElementById('btnSimNotif'); // Obtiene referencia al elemento del DOM
-            this.btnClearLogs = document.getElementById('btnClearNtLogs'); // Obtiene referencia al elemento del DOM
-            this.terminal = document.getElementById('ntLogTerminal'); // Obtiene referencia al elemento del DOM
-
+            // Conserva referencias a los controles de la plantilla; no cambia rutas ni progreso.
+            const by = id => document.getElementById(id);
+            this.banner = by('ntPermissionBanner');
+            this.permText = by('ntPermissionText');
+            this.supportBadge = by('ntSupportBadge');
+            this.titleInput = by('ntTitleInput');
+            this.bodyInput = by('ntBodyInput');
+            this.tagInput = by('ntTagInput');
+            this.btnRequestPerm = by('btnRequestPerm');
+            this.btnSendNotif = by('btnSendNotif');
+            this.btnSimNotif = by('btnSimNotif');
+            this.btnClearLogs = by('btnClearNtLogs');
+            this.terminal = by('ntLogTerminal');
+            this.status = by('ntLabStatus');
             this.bindControls();
             this.updatePermissionUI();
+            // Un cambio manual en los ajustes del navegador puede modificar el permiso.
+            window.addEventListener('focus', () => this.updatePermissionUI());
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) this.updatePermissionUI();
+            });
         },
 
-        // Actualiza las insignias y colores según Notification.permission
+        // El soporte no garantiza que la API pueda utilizarse en el contexto actual.
+        estado() {
+            if (!window.isSecureContext) return 'inseguro';
+            if (typeof window.Notification !== 'function') return 'no soportado';
+            return window.Notification.permission;
+        },
+
         updatePermissionUI() {
-            const supported = 'Notification' in window; // Declara e inicializa variable local
-
-            if (this.supportBadge) { // Evalúa condición lógica
-                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-                this.supportBadge.textContent = supported
-                    ? 'Soporte Nativo: Disponible ✔️'
-                    : 'Soporte Nativo: No disponible ❌';
-                this.supportBadge.className = supported ? 'badge badge-emerald' : 'badge badge-purple';
+            const perm = this.estado();
+            const disponible = ['default', 'granted', 'denied'].includes(perm);
+            if (this.supportBadge) {
+                this.supportBadge.textContent = disponible ? 'API disponible; verifica el permiso' : 'Modo simulado: ' + perm;
+                this.supportBadge.className = disponible ? 'badge badge-emerald' : 'badge badge-purple';
             }
-
-            if (!supported) { // Evalúa condición lógica
-                if (this.permText) this.permText.textContent = 'Notification no soportada en este entorno'; // Evalúa condición lógica
-                return; // Retorna el resultado de la función
+            if (this.permText) {
+                this.permText.textContent = disponible ? 'Notification.permission === "' + perm + '"' : perm;
             }
-
-            const perm = Notification.permission; // Declara e inicializa variable local
-            if (this.permText) { // Evalúa condición lógica
-                this.permText.textContent = `Notification.permission === "${perm}"`; // Actualiza contenido en el DOM
-            }
-
-            if (this.banner) { // Evalúa condición lógica
+            if (this.banner) {
                 this.banner.className = 'nt-permission-banner';
-                if (perm === 'granted') this.banner.classList.add('is-granted'); // Evalúa condición lógica
-                if (perm === 'denied') this.banner.classList.add('is-denied'); // Evalúa condición lógica
+                if (perm === 'granted') this.banner.classList.add('is-granted');
+                if (perm === 'denied') this.banner.classList.add('is-denied');
+            }
+            // No se insiste si el permiso está bloqueado o la solicitud sigue pendiente.
+            if (this.btnRequestPerm) this.btnRequestPerm.disabled = this.pendiente || perm !== 'default';
+            if (this.btnSendNotif) this.btnSendNotif.disabled = this.pendiente || perm !== 'granted';
+            return perm;
+        },
+
+        // La salida accesible es interna: no equivale a mostrar una alerta del SO.
+        anunciar(mensaje) {
+            if (this.status) this.status.textContent = mensaje;
+            this.log(mensaje);
+        },
+
+        // Los valores del alumno se mantienen como texto. No se envían a un servicio.
+        datos() {
+            return {
+                title: this.titleInput?.value.trim() || 'Notificación de prueba',
+                body: this.bodyInput?.value.trim() || 'Contenido de prueba',
+                tag: this.tagInput?.value.trim() || 'demo-notificacion'
+            };
+        },
+
+        async solicitar() {
+            // Este método solo se invoca desde el botón; la llamada conserva el gesto.
+            if (this.pendiente || this.estado() !== 'default') return;
+            this.pendiente = true;
+            this.updatePermissionUI();
+            try {
+                const resultado = await window.Notification.requestPermission();
+                this.anunciar(resultado === 'granted' ? 'Permiso concedido. Pulsa Enviar si quieres probar una alerta real.' :
+                    resultado === 'denied' ? 'Permiso denegado. Usa el aviso interno; revisa ajustes si decides cambiarlo.' :
+                        'Solicitud sin decisión. El aviso interno sigue disponible.');
+            } catch (error) {
+                this.anunciar('No se pudo solicitar permiso: ' + error.message + '. Usa la simulación.');
+            } finally {
+                this.pendiente = false;
+                const estado = this.updatePermissionUI();
+                // La solicitud puede deshabilitar el control enfocado; restaura un destino útil.
+                if (estado === 'granted') this.btnSendNotif?.focus();
+                else if (estado === 'default') this.btnRequestPerm?.focus();
+                else this.btnSimNotif?.focus();
             }
         },
 
-        // Vincula los botones del laboratorio
+        emitir() {
+            // Reconsulta el permiso: el usuario pudo revocarlo entre interacciones.
+            if (this.updatePermissionUI() !== 'granted') {
+                this.anunciar('Aviso interno disponible: falta permiso para la notificación real.');
+                this.btnSimNotif?.focus();
+                return;
+            }
+            const { title, body, tag } = this.datos();
+            try {
+                // Constructor de escritorio no persistente: algunos móviles lo rechazan.
+                const noti = new window.Notification(title, { body, tag });
+                this.anunciar('Notificación solicitada al sistema (no confirma visualización): ' + title);
+                noti.addEventListener('show', () => this.anunciar('Evento show recibido.'));
+                noti.addEventListener('click', () => {
+                    window.focus(); // El navegador decide si permite enfocar la ventana.
+                    noti.close();
+                    this.anunciar('Evento click recibido; se solicitó foco y cierre.');
+                });
+                noti.addEventListener('close', () => this.anunciar('Evento close recibido.'));
+                noti.addEventListener('error', () => this.anunciar('Evento error: usa el aviso interno.'));
+            } catch (error) {
+                // Permiso concedido no evita TypeError ni restricciones del dispositivo.
+                this.anunciar('No se pudo crear la alerta: ' + error.message + '. Usa el aviso interno.');
+            }
+        },
+
         bindControls() {
-            // Botón para solicitar permiso nativo mediante Notification.requestPermission()
-            if (this.btnRequestPerm) { // Evalúa condición lógica
-                this.btnRequestPerm.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    if (!('Notification' in window)) { // Evalúa condición lógica
-                        this.log('❌ Tu navegador no soporta la API Notification.');
-                        return; // Retorna el resultado de la función
-                    }
-
-                    try { // Inicia bloque protegido contra errores
-                        this.log('🔑 Solicitando permiso mediante Notification.requestPermission()...');
-                        const result = await Notification.requestPermission(); // Declara e inicializa variable local
-                        this.updatePermissionUI();
-                        this.log(`📋 Decisión del usuario: "${result}"`);
-                    } catch (err) {
-                        this.log(`⚠️ Error al solicitar permiso: ${err.message}`);
-                    }
-                });
-            }
-
-            // Botón para emitir una notificación real en el sistema operativo
-            if (this.btnSendNotif) { // Evalúa condición lógica
-                this.btnSendNotif.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (!('Notification' in window)) { // Evalúa condición lógica
-                        this.log('❌ Notification API no disponible en este navegador.');
-                        return; // Retorna el resultado de la función
-                    }
-
-                    if (Notification.permission !== 'granted') { // Evalúa condición lógica
-                        this.log(`⚠️ No se puede emitir alerta real: permiso actual es "${Notification.permission}". Pulsa "Solicitar Permiso" primero.`);
-                        return; // Retorna el resultado de la función
-                    }
-
-                    const title = (this.titleInput && this.titleInput.value.trim()) || 'Notificación Master Level'; // Declara e inicializa variable local
-                    const body = (this.bodyInput && this.bodyInput.value.trim()) || 'Contenido de prueba'; // Declara e inicializa variable local
-                    const tag = (this.tagInput && this.tagInput.value.trim()) || 'master-level-tag'; // Declara e inicializa variable local
-
-                    // Instanciamos la notificación nativa real
-                    const noti = new Notification(title, { body, tag }); // Declara e inicializa variable local
-                    this.log(`🔔 Notificación real enviada -> "${title}" (tag: "${tag}")`);
-
-                    // Registramos eventos sobre la instancia creada
-                    noti.addEventListener('show', () => this.log('👁️ [Evento show] La alerta apareció en pantalla.'));
-                    noti.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                        window.focus();
-                        noti.close();
-                        this.log('🖱️ [Evento click] Usuario pulsó la notificación -> window.focus() + close().');
-                    });
-                    // Escucha el evento "close" en noti para actualizar el estado y la vista ante la interacción.
-                    noti.addEventListener('close', () => this.log('❎ [Evento close] La notificación fue cerrada.'));
-                    // Escucha el evento "error" en noti para actualizar el estado y la vista ante la interacción.
-                    noti.addEventListener('error', () => this.log('❌ [Evento error] Ocurrió un error al mostrar la notificación.'));
-                });
-            }
-
-            // Botón para simular la notificación en el terminal sin requerir permiso del SO
-            if (this.btnSimNotif) { // Evalúa condición lógica
-                this.btnSimNotif.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    const title = (this.titleInput && this.titleInput.value.trim()) || '¡Nuevo Mensaje!'; // Declara e inicializa variable local
-                    const body = (this.bodyInput && this.bodyInput.value.trim()) || 'Alerta simulada'; // Declara e inicializa variable local
-                    const tag = (this.tagInput && this.tagInput.value.trim()) || 'demo-tag'; // Declara e inicializa variable local
-                    this.log(`🧪 [Simulación] new Notification("${title}", { body: "${body}", tag: "${tag}" })`);
-                });
-            }
-
-            // Botón para limpiar la consola del laboratorio
-            if (this.btnClearLogs) { // Evalúa condición lógica
-                this.btnClearLogs.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (this.terminal) { // Evalúa condición lógica
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
-                        this.log('🧹 Terminal de eventos limpiado.');
-                    }
-                });
-            }
+            this.btnRequestPerm?.addEventListener('click', () => this.solicitar());
+            this.btnSendNotif?.addEventListener('click', () => this.emitir());
+            this.btnSimNotif?.addEventListener('click', () => {
+                const { title, body, tag } = this.datos();
+                this.anunciar('[Simulación · aviso interno] ' + title + ' — ' + body + ' (tag: ' + tag + ')');
+            });
+            this.btnClearLogs?.addEventListener('click', () => {
+                this.terminal?.replaceChildren();
+                this.anunciar('Terminal de eventos limpiado.');
+            });
         },
 
-        // Registra una línea con marca temporal en el terminal
         log(message) {
-            if (!this.terminal) return; // Evalúa condición lógica
-
-            const now = new Date(); // Declara e inicializa variable local
-            // Constante timeStr: inicializa el arreglo de elementos ([).
-            const timeStr = [
-                String(now.getHours()).padStart(2, '0'),
-                String(now.getMinutes()).padStart(2, '0'),
-                String(now.getSeconds()).padStart(2, '0')
-            ].join(':');
-
-            const line = document.createElement('div'); // Declara e inicializa variable local
+            if (!this.terminal) return;
+            // Creación de nodos: message proviene en parte de entradas libres.
+            const line = document.createElement('div');
             line.className = 'nt-log-line';
-            line.innerHTML = `
-                <span class="nt-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
-
-            this.terminal.appendChild(line);
+            const time = document.createElement('span');
+            time.className = 'nt-log-time';
+            time.textContent = '[' + new Date().toLocaleTimeString() + ']';
+            const text = document.createElement('span');
+            text.textContent = message;
+            line.append(time, text);
+            this.terminal.append(line);
+            // Limita el número de líneas sin afectar preferencias o almacenamiento.
+            while (this.terminal.children.length > 100) this.terminal.firstElementChild.remove();
             this.terminal.scrollTop = this.terminal.scrollHeight;
         }
     };

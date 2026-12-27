@@ -85,7 +85,7 @@
                             &nbsp;&nbsp;console.log("Navegador sin soporte");<br>
                             }</code>
                         </div>
-                        <p class="academy-mt-075rem">Requiere protocolo <strong>HTTPS</strong> en producción o <code>localhost</code> durante desarrollo.</p>
+                        <p class="academy-mt-075rem">Comprueba <code>window.isSecureContext</code> (normalmente HTTPS o localhost) y soporte. Un permiso concedido no garantiza mostrar una alerta.</p>
                     </div>
                 </div>
             </div>
@@ -116,7 +116,7 @@
                         <div class="feat-icon">✅</div>
                         <h4>"granted"</h4>
                         <div class="feat-code"><code>Notification.permission === "granted"</code></div>
-                        <p>El usuario autorizó las notificaciones para este dominio. Ya puedes instanciar <code>new Notification()</code>.</p>
+                        <p>El usuario autorizó las notificaciones para este dominio. Puedes intentar el constructor en un navegador compatible; gestiona sus posibles fallos.</p>
                     </div>
 
                     <div class="feature-card">
@@ -147,20 +147,21 @@
                         <span class="badge badge-emerald">Uso Moderno con async / await</span>
                         <span class="code-file-label">permisos.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">pedirPermiso</span> = <span class="token-keyword">async</span> () =&gt; {
-    <span class="token-comment">// La promesa se resuelve con "granted", "denied" o "default"</span>
-    <span class="token-keyword">const</span> resultado = <span class="token-keyword">await</span> <span class="token-variable">Notification</span>.<span class="token-function">requestPermission</span>();
-
-    <span class="token-keyword">if</span> (resultado === <span class="token-string">"granted"</span>) {
-        <span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"✅ ¡Permiso concedido por el usuario!"</span>);
-    } <span class="token-keyword">else</span> {
-        <span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"❌ El usuario rechazó o cerró la solicitud."</span>);
+                    <pre class="code-block"><code>const pedirPermiso = async () =&gt; {
+    // Invocar desde un botón, comprobar contexto, soporte y permiso.
+    if (!window.isSecureContext || !("Notification" in window)) return "no disponible";
+    if (Notification.permission !== "default") return Notification.permission;
+    try {
+        return await Notification.requestPermission();
+    } catch (error) {
+        console.error(error.message);
+        return "no disponible";
     }
 };</code></pre>
                 </div>
 
                 <div class="note-box alert-note">
-                    <strong>⚠️ Regla de oro del gesto del usuario:</strong> Llama siempre a <code>requestPermission()</code> dentro de un evento iniciado por el usuario (como el <code>click</code> de un botón). Si lo ejecutas automáticamente al cargar la página, los navegadores modernos lo bloquearán.
+                    <strong>⚠️ Regla de oro del gesto del usuario:</strong> Llama siempre a <code>requestPermission()</code> dentro de un evento iniciado por el usuario (como el <code>click</code> de un botón). Si lo ejecutas automáticamente al cargar la página, el navegador puede bloquearla o ignorarla.
                 </div>
             </div>
         </section>
@@ -239,7 +240,7 @@
                         <ul class="feature-list">
                             <li><code>"click"</code>: El usuario hizo clic sobre la tarjeta de notificación.</li>
                             <li><code>"close"</code>: El usuario cerró la alerta o expiró automáticamente.</li>
-                            <li><code>"show"</code>: Instante exacto en que la notificación aparece en pantalla.</li>
+                            <li><code>"show"</code>: El navegador informa que mostró la notificación; no demuestra que el usuario la leyó.</li>
                             <li><code>"error"</code>: Ocurrió un fallo al intentar mostrar la notificación.</li>
                         </ul>
                     </div>
@@ -369,7 +370,7 @@
                     <span class="slide-badge slide-kicker">Probador Real de la API</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Emisor de Notificaciones</h2>
                     <p class="slide-description academy-card-description">
-                        Consulta tu permiso actual, solicita autorización con un clic y personaliza los argumentos de <code>new Notification(titulo, options)</code>.
+                        Consulta tu permiso actual, solicita autorización solo con un clic y personaliza los argumentos del constructor. El permiso pertenece al origen. En móvil puede fallar el constructor; siempre puedes practicar con una simulación interna.
                     </p>
                 </div>
 
@@ -378,7 +379,7 @@
                     <div class="nt-permission-banner" id="ntPermissionBanner">
                         <div>
                             <strong>Permiso Actual: </strong>
-                            <code id="ntPermissionText">Notification.permission === "default"</code>
+                            <code id="ntPermissionText">Verificando contexto…</code>
                         </div>
                         <span class="badge badge-cyan" id="ntSupportBadge">Soporte Nativo: Verificando...</span>
                     </div>
@@ -401,17 +402,18 @@
 
                     <!-- Barra de acciones reales y simuladas -->
                     <div class="nt-controls-bar">
-                        <button class="nav-btn" id="btnRequestPerm">🔑 Solicitar Permiso (requestPermission)</button>
-                        <button class="nav-btn" id="btnSendNotif">🔔 Enviar Notificación Real</button>
+                        <button class="nav-btn" id="btnRequestPerm" disabled>🔑 Solicitar Permiso (requestPermission)</button>
+                        <button class="nav-btn" id="btnSendNotif" disabled>🔔 Enviar Notificación Real</button>
                         <button class="nav-btn" id="btnSimNotif">🧪 Simular en Terminal</button>
                         <button class="nav-btn" id="btnClearNtLogs">🧹 Limpiar Logs</button>
                     </div>
 
                     <!-- Terminal de registro de eventos -->
-                    <div class="nt-log-terminal" id="ntLogTerminal">
+                    <p id="ntLabStatus" role="status" aria-live="polite">Simulación interna disponible sin permiso.</p>
+                    <div class="nt-log-terminal" id="ntLogTerminal" role="log" aria-label="Registro de notificaciones" tabindex="0">
                         <div class="nt-log-line">
                             <span class="nt-log-time">[00:00:00]</span>
-                            <span>Laboratorio de Notifications API listo. Pulsa "Solicitar Permiso" para comenzar.</span>
+                            <span>Laboratorio listo. Usa la simulación; solicita permiso solo si deseas probar una alerta nativa.</span>
                         </div>
                     </div>
                 </div>
@@ -427,7 +429,7 @@
                     <span class="slide-badge slide-kicker">Caso de Uso Real</span>
                     <h2 class="slide-title">9. Proyecto Integrador: Sistema de Alertas Inteligente</h2>
                     <p class="slide-description academy-card-description">
-                        Patrón completo que gestiona el botón de permisos, actualiza la interfaz y emite alertas interactivas con <code>click</code>.
+                        Patrón de envío reutilizable con alternativa interna y control de errores. La guía contiene el proyecto completo de permisos y envío.
                     </p>
                 </div>
 
@@ -436,18 +438,20 @@
                         <span class="badge badge-cyan">Gestión Completa de Permisos y Eventos</span>
                         <span class="code-file-label">alertas.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">mostrarNotificacion</span> = (titulo, mensaje) =&gt; {
-    <span class="token-keyword">if</span> (<span class="token-variable">Notification</span>.<span class="token-variable">permission</span> !== <span class="token-string">"granted"</span>) <span class="token-keyword">return</span>;
-
-    <span class="token-keyword">const</span> alerta = <span class="token-keyword">new</span> <span class="token-function">Notification</span>(titulo, {
-        body: mensaje,
-        tag: <span class="token-string">"alerta-sistema"</span>
-    });
-
-    alerta.<span class="token-function">addEventListener</span>(<span class="token-string">"click"</span>, () =&gt; {
-        <span class="token-variable">window</span>.<span class="token-function">focus</span>();
-        alerta.<span class="token-function">close</span>();
-    });
+                    <pre class="code-block"><code>const mostrarNotificacion = (titulo, mensaje) =&gt; {
+    const aviso = () =&gt; console.log("Aviso interno:", titulo, mensaje);
+    if (!window.isSecureContext || !("Notification" in window) ||
+        Notification.permission !== "granted") return aviso();
+    try {
+        const alerta = new Notification(titulo, { body: mensaje, tag: "alerta-sistema" });
+        alerta.addEventListener("error", aviso);
+        alerta.addEventListener("click", () =&gt; {
+            window.focus(); // Solicitud de foco, depende del navegador.
+            alerta.close();
+        });
+    } catch {
+        aviso(); // Permisos y dispositivos pueden impedir la creación.
+    }
 };</code></pre>
                 </div>
             </div>
@@ -493,7 +497,7 @@
                 </div>
 
                 <div class="note-box alert-note academy-mt-15rem academy-text-center">
-                    <strong>🎓 ¡Felicidades!</strong> Has completado el módulo de <strong>Notifications API en JavaScript Master Level</strong>.
+                    <strong>🎓 ¡Felicidades!</strong> Has recorrido el contenido de <strong>Notifications API en JavaScript Master Level</strong>.
                 </div>
             </div>
         </section>
@@ -514,16 +518,16 @@
                         <div class="academy-example-symbol">📲</div>
                         <h3 class="academy-example-title">showNotification() en PWA</h3>
                         <pre class="academy-example-code"><code>const reg = await navigator.serviceWorker.ready;
-reg.showNotification('Pedido #402', {
+await reg.showNotification('Pedido #402', {
   actions: [{ action: 'ver', title: 'Ver' }]
 });</code></pre>
-                        <p class="academy-example-note">Permite mostrar botones interactivos y alertas incluso con la pestaña cerrada.</p>
+                        <p class="academy-example-note">Ampliación posterior: requiere Service Worker activo (M57), contexto seguro y permiso. Puede mantener interacción tras cerrar la pestaña; no implica recibir Push automáticamente ni garantía de botones en todos los dispositivos.</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
                         <div class="academy-example-symbol">👀</div>
                         <h3 class="academy-example-title">Sinergia con visibilitychange</h3>
-                        <pre class="academy-example-code"><code>if (document.hidden && Notification.permission === 'granted') {
+                        <pre class="academy-example-code"><code>if (window.isSecureContext &amp;&amp; "Notification" in window &amp;&amp; document.hidden &amp;&amp; Notification.permission === 'granted') {
   new Notification('Nuevo mensaje');
 }</code></pre>
                         <p class="academy-example-note">Muestra alerta externa solo si el usuario no está mirando la pestaña.</p>
@@ -549,7 +553,7 @@ tag -> reemplaza alertas repetidas</code></pre>
             </div>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
-                <div class="quiz-question" data-answer="a" data-ok="Siempre debes solicitar permiso explícito con Notification.requestPermission()." data-err="Revisa la teoría de Notifications e inténtalo de nuevo.">
+                <div class="quiz-question" data-answer="a" data-ok="Solicita permiso con requestPermission() tras un gesto explícito solo si el estado es default. No insistas cuando esté denegado." data-err="Revisa la teoría de Notifications e inténtalo de nuevo.">
                     <div class="quiz-q-title">1. ¿Qué método solicita permiso al usuario antes de mostrar una notificación?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Notification.requestPermission()</button>

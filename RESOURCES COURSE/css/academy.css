@@ -14535,9 +14535,9 @@ body[data-tech="js"] .academy-js-simulator .ca-log-time {
 }
 
 /* Simulador 22. Notifications: reglas educativas aisladas. */
-body[data-tech="js"] .academy-js-simulator .nt-dashboard-mockup {
-    /* Fondo oscuro glassmorphism con 85% de opacidad */
-    background: rgba(8, 12, 22, 0.85);
+body[data-tech="js"] .nt-dashboard-mockup {
+    /* Superficie de la plantilla: responde a tema claro y oscuro. */
+    background: var(--surface);
     /* Borde fino translúcido */
     border: 1px solid var(--tech-accent-border);
     /* Esquinas redondeadas estándar */
@@ -14555,9 +14555,9 @@ body[data-tech="js"] .academy-js-simulator .nt-dashboard-mockup {
     /* Sombra de profundidad elevada */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
-body[data-tech="js"] .academy-js-simulator .nt-permission-banner {
-    /* Fondo oscuro translúcido */
-    background: rgba(14, 21, 38, 0.75);
+body[data-tech="js"] .nt-dashboard-mockup .nt-permission-banner {
+    /* Superficie común que mantiene contraste con el texto del tema. */
+    background: var(--surface);
     /* Borde fino sutil */
     border: 1px solid var(--tech-accent-soft);
     /* Esquinas redondeadas */
@@ -14577,27 +14577,27 @@ body[data-tech="js"] .academy-js-simulator .nt-permission-banner {
     /* Transición suave */
     transition: all var(--transition-fast);
 }
-body[data-tech="js"] .academy-js-simulator .nt-permission-banner.is-granted {
+body[data-tech="js"] .nt-dashboard-mockup .nt-permission-banner.is-granted {
     /* Borde verde esmeralda */
     border-color: var(--emerald);
     /* Resplandor suave esmeralda */
     box-shadow: 0 0 18px var(--emerald-glow);
 }
-body[data-tech="js"] .academy-js-simulator .nt-permission-banner.is-denied {
+body[data-tech="js"] .nt-dashboard-mockup .nt-permission-banner.is-denied {
     /* Borde carmesí */
     border-color: var(--rose);
     /* Fondo sutil rojizo */
     background: rgba(244, 63, 94, 0.08);
 }
-body[data-tech="js"] .academy-js-simulator .nt-builder-grid {
+body[data-tech="js"] .nt-dashboard-mockup .nt-builder-grid {
     /* Rejilla CSS adaptable */
     display: grid;
     /* Columnas automáticas con ancho mínimo de 210px */
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
     /* Separación entre campos */
     gap: 0.85rem;
 }
-body[data-tech="js"] .academy-js-simulator .nt-field-group {
+body[data-tech="js"] .nt-dashboard-mockup .nt-field-group {
     /* Disposición en columna */
     display: flex;
     /* Orientación vertical */
@@ -14605,39 +14605,42 @@ body[data-tech="js"] .academy-js-simulator .nt-field-group {
     /* Separación entre etiqueta e input */
     gap: 0.35rem;
 }
-body[data-tech="js"] .academy-js-simulator .nt-field-label {
+body[data-tech="js"] .nt-dashboard-mockup .nt-field-label {
     /* Tamaño de texto compacto */
     font-size: 0.78rem;
-    /* Color atenuado */
-    color: var(--text-dim);
+    /* Texto secundario del tema, no fijo sobre fondo claro. */
+    color: var(--academy-text, var(--text-main));
     /* Tipografía monoespaciada */
     font-family: var(--font-mono);
 }
-body[data-tech="js"] .academy-js-simulator .nt-input {
-    /* Fondo oscuro profundo */
-    background: rgba(5, 8, 17, 0.8);
+body[data-tech="js"] .nt-dashboard-mockup .nt-input {
+    /* Fondo del tema de la academia, para no combinar texto oscuro con fondo negro. */
+    background: var(--surface);
     /* Borde fino sutil */
     border: 1px solid var(--tech-accent-soft);
     /* Esquinas redondeadas */
     border-radius: var(--radius-sm);
     /* Relleno cómodo */
     padding: 0.55rem 0.75rem;
-    /* Color de texto brillante */
-    color: var(--text-main);
+    /* Texto dependiente de la apariencia global. */
+    color: var(--academy-text, var(--text-main));
     /* Tipografía principal */
     font-family: var(--font-sans);
     /* Tamaño legible */
     font-size: 0.88rem;
-    /* Elimina contorno nativo */
-    outline: none;
+    /* Permite que el control se adapte a su columna en resoluciones estrechas. */
+    min-width: 0;
+    width: 100%;
     /* Transición suave de borde */
     transition: border-color var(--transition-fast);
 }
-body[data-tech="js"] .academy-js-simulator .nt-input:focus {
-    /* Ilumina el borde con color cian */
+body[data-tech="js"] .nt-dashboard-mockup .nt-input:focus {
+    /* Foco perceptible con color propio de JavaScript. */
     border-color: var(--tech-accent);
+    outline: 2px solid var(--tech-accent);
+    outline-offset: 2px;
 }
-body[data-tech="js"] .academy-js-simulator .nt-controls-bar {
+body[data-tech="js"] .nt-dashboard-mockup .nt-controls-bar {
     /* Contenedor flexible horizontal */
     display: flex;
     /* Permite ajuste de línea */
@@ -14647,7 +14650,7 @@ body[data-tech="js"] .academy-js-simulator .nt-controls-bar {
     /* Separación entre botones */
     gap: 0.55rem;
 }
-body[data-tech="js"] .academy-js-simulator .nt-log-terminal {
+body[data-tech="js"] .nt-dashboard-mockup .nt-log-terminal {
     /* Fondo negro azabache */
     background: #050811;
     /* Borde fino sutil */
@@ -14666,18 +14669,19 @@ body[data-tech="js"] .academy-js-simulator .nt-log-terminal {
     font-size: 0.76rem;
     /* Altura de línea */
     line-height: 1.5;
-    /* Color verde consola */
-    color: var(--emerald);
+    /* Texto claro sobre el fondo oscuro constante del registro. */
+    color: #d1fae5;
+    overflow-wrap: anywhere;
 }
-body[data-tech="js"] .academy-js-simulator .nt-log-line {
+body[data-tech="js"] .nt-dashboard-mockup .nt-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
     /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
-body[data-tech="js"] .academy-js-simulator .nt-log-time {
-    /* Color atenuado */
-    color: var(--text-dim);
+body[data-tech="js"] .nt-dashboard-mockup .nt-log-time {
+    /* La hora también debe contrastar sobre el fondo oscuro. */
+    color: #cbd5e1;
     /* Espacio derecho */
     margin-right: 0.4rem;
 }

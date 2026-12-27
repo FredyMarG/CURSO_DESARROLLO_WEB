@@ -3,7 +3,7 @@
  * JAVASCRIPT (AVANZADO) - MÓDULO: NOTIFICATIONS API
  * ARCHIVO: main.js
  * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
+ * Demostración pedagógica local con modelo simulado.
  * ============================================================================
  */
 
@@ -13,8 +13,8 @@
 /* ==========================================================================
    0. ADAPTADOR UNIVERSAL PARA EJECUCIÓN EN NAVEGADOR Y NODE.JS
    ========================================================================== */
-// Detectamos si estamos en un navegador web real con soporte nativo para Notification
-const esEntornoNavegador = typeof window !== "undefined" && "Notification" in window;
+// Este archivo ejecuta solo el modelo de consola, incluso en navegador.
+// Las acciones nativas requieren el botón explícito del laboratorio app.js.
 
 // Creamos una clase simulada de Notification para poder ejecutar y probar la guía en Node.js
 class NotificationSimulada {
@@ -77,8 +77,8 @@ class NotificationSimulada {
     }
 }
 
-// Seleccionamos la API nativa del navegador o nuestro simulador si estamos en Node.js
-const NotificationAPI = esEntornoNavegador ? window.Notification : NotificationSimulada;
+// La demostración no consulta ni modifica el permiso real del navegador.
+const NotificationAPI = NotificationSimulada;
 
 /* ==========================================================================
    UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
@@ -102,8 +102,8 @@ imprimirTitulo(1, "¿QUÉ ES LA NOTIFICATIONS API Y CUÁNDO USARLA?");
 // Explicamos sus características principales en consola
 console.log("🔔 Notificaciones Nativas del Sistema Operativo:");
 console.log("   - Se muestran fuera de la ventana del navegador (centro de avisos de Windows/macOS/Android).");
-console.log("   - Siguen siendo visibles aunque el navegador esté minimizado o en segundo plano.");
-console.log("   - Requisito obligatorio de seguridad: funciona solo en HTTPS o en localhost.");
+console.log("   - Pueden aparecer en segundo plano; la visualización depende del navegador y el sistema.");
+console.log("   - El uso nativo depende de soporte, contexto seguro, origen y permiso. El modelo no los modifica.");
 
 /* ==========================================================================
    BLOQUE 2: VERIFICACIÓN DE SOPORTE Y 'Notification.permission'
@@ -127,10 +127,8 @@ imprimirTitulo(3, "SOLICITUD DE PERMISO Y ENVÍO DE NOTIFICACIONES");
 async function ejecutarFlujoNotificaciones() {
     // 1. Solicitamos permiso de forma asíncrona (en navegador real debe ir dentro de un evento click)
     console.log("🔑 Solicitando autorización mediante Notification.requestPermission()...");
-    // Prepara resultado con el valor derivado de esEntornoNavegador.
-    const resultado = esEntornoNavegador
-        ? NotificationAPI.permission
-        : await NotificationAPI.requestPermission();
+    // En el modelo la decisión es reproducible; no consulta el permiso real.
+    const resultado = await NotificationAPI.requestPermission();
 
     // Informamos la decisión obtenida
     console.log(`   ↳ Resultado del permiso: "${resultado}"`);
@@ -142,20 +140,20 @@ async function ejecutarFlujoNotificaciones() {
             // Texto descriptivo debajo del título
             body: "Tu reporte mensual ya está listo para descargar.",
             // Ruta del icono que acompaña la alerta
-            icon: "https://cdn-icons-png.flaticon.com/512/1827/1827347.png",
+            icon: "", // El modelo no descarga imágenes ni muestra alertas del SO.
             // Etiqueta única para reemplazar alertas anteriores con el mismo tag sin hacer spam
             tag: "reporte-mensual",
             // Indica si la notificación debe emitirse sin sonido
             silent: false
         };
 
-        // Creamos y mostramos la notificación nativa
+        // Construimos únicamente la instancia simulada, sin mostrar nada en el SO.
         const alerta = new NotificationAPI("¡Proceso Completado!", opciones);
 
         // 3. Registramos eventos de interacción sobre la instancia de notificación
         alerta.addEventListener("click", () => {
             // En el navegador enfocamos la ventana de la aplicación
-            if (esEntornoNavegador) window.focus();
+            // Se representa el clic únicamente en el modelo; no se cambia el foco de la página.
             // Informamos en consola la interacción del usuario
             console.log("   🖱️ [EVENTO click] El usuario pulsó la notificación -> window.focus() + close().");
             // Cerramos la notificación tras el clic
@@ -169,9 +167,7 @@ async function ejecutarFlujoNotificaciones() {
         });
 
         // En Node.js simulamos que el usuario hace clic sobre la alerta para disparar los eventos
-        if (!esEntornoNavegador) {
-            alerta._simularClic();
-        }
+        alerta._simularClic();
     } else {
         // En navegador, recordamos que requestPermission() debe invocarse tras un clic de botón
         console.log("   ℹ️ En el navegador, haz clic en el botón del Laboratorio (Slide 9) para solicitar permiso.");
@@ -203,10 +199,10 @@ async function ejecutarFlujoNotificaciones() {
     imprimirTitulo(6, "RESUMEN TÉCNICO DE NOTIFICATIONS API");
     console.log("1. 🔍 Notification.permission: 'default' | 'granted' | 'denied'.");
     console.log("2. 🔑 Notification.requestPermission(): retorna Promesa con la decisión del usuario.");
-    console.log("3. 🔔 new Notification(titulo, options): dispara la alerta en el sistema operativo.");
+    console.log("3. 🔔 new Notification(titulo, options): solicita una alerta nativa si está disponible; el modelo no la emite.");
     console.log("4. 🖱️ Eventos: 'click', 'close', 'show', 'error' sobre la instancia creada.");
     console.log("=".repeat(78));
-    console.log("🎓 ¡Módulo de Notifications API completado con éxito al 100%!");
+    console.log("🎓 Demostración simulada terminada; el dominio requiere práctica y evaluación.");
     console.log("=".repeat(78));
 }
 

@@ -1,6 +1,7 @@
 # GUÍA COMPLETA — Notifications API en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)  
+> **Nivel:** Avanzado · M54 (repaso progresivo)  
+> **Prerrequisitos:** M53, eventos DOM, promesas, `async/await`, contexto seguro y visibilidad de documento. Service Worker es ampliación posterior, no requisito de este módulo.  
 > **Objetivo:** Dominar la API nativa de Notificaciones (*Notifications API*) en JavaScript para solicitar permisos de forma segura al usuario, verificar el estado de autorización y emitir alertas visuales a nivel de sistema operativo incluso cuando el usuario no está mirando la pestaña activa.
 
 ---
@@ -9,15 +10,15 @@
 
 La **Notifications API** permite que una página o aplicación web envíe notificaciones nativas que se muestran fuera de la ventana del navegador, directamente en el centro de notificaciones del sistema operativo (Windows, macOS, Linux, Android).
 
-A diferencia de un `alert()` tradicional o un *toast* interno en HTML, estas alertas son visibles aunque el usuario haya minimizado el navegador o esté trabajando en otra aplicación, lo que las hace ideales para chats, recordatorios, correos entrantes o alertas críticas.
+A diferencia de un `alert()` tradicional o un *toast* interno en HTML, estas alertas pueden aparecer fuera de la pestaña si el navegador y el sistema lo permiten, lo que las hace ideales para chats, recordatorios, correos entrantes o alertas críticas.
 
-> **Requisito de seguridad:** Por políticas estrictas de privacidad, esta API funciona únicamente en **contextos seguros (HTTPS)** o en entornos locales de desarrollo (`localhost`).
+> **Requisito de seguridad:** Por políticas estrictas de privacidad, comprueba `window.isSecureContext` (normalmente HTTPS o localhost), soporte y estado del permiso. El permiso corresponde al origen (esquema, host y puerto), no solo al dominio. Algunos navegadores limitan solicitudes desde marcos de otro origen.
 
 ---
 
 # Verificación de estado: `Notification.permission`
 
-Antes de intentar mostrar cualquier alerta, es obligatorio consultar la propiedad estática **`Notification.permission`**, la cual devuelve una cadena de texto (*string*) con el estado actual de autorización del usuario para ese dominio:
+Antes de intentar mostrar cualquier alerta, es obligatorio consultar la propiedad estática **`Notification.permission`**, la cual devuelve una cadena de texto (*string*) con el estado actual de autorización del usuario para el origen actual:
 
 * **`"default"`:** El usuario aún no ha tomado una decisión (ni aceptó ni rechazó). El navegador se comporta como si el permiso estuviera denegado hasta que se solicite explícitamente.
 * **`"granted"`:** El usuario concedió permiso explícito para mostrar notificaciones.
@@ -36,30 +37,31 @@ if (!("Notification" in window)) {
 
 # Solicitud de autorización: `Notification.requestPermission()`
 
-El método estático **`Notification.requestPermission()`** despliega el cuadro de diálogo nativo del navegador preguntando al usuario si desea permitir notificaciones del sitio.
+El método estático **`Notification.requestPermission()`** solicita autorización al navegador. Puede devolver un estado sin mostrar un diálogo; un permiso bloqueado se modifica en ajustes, no insistiendo por código.
 
 Este método es asíncrono y devuelve una **Promesa (*Promise*)** que se resuelve con la decisión final del usuario (`"granted"`, `"denied"` o `"default"`).
 
 ```javascript
 // Uso moderno con async / await
 const pedirPermiso = async () => {
-    const resultado = await Notification.requestPermission();
-    
-    if (resultado === "granted") {
-        console.log("¡Permiso concedido por el usuario!");
-    } else {
-        console.log("El usuario rechazó o cerró la solicitud.");
+    if (!window.isSecureContext || !("Notification" in window)) return "no disponible";
+    if (Notification.permission !== "default") return Notification.permission;
+    try {
+        return await Notification.requestPermission();
+    } catch (error) {
+        console.error(error.message);
+        return "no disponible";
     }
 };
 ```
 
-> **Regla de oro de los navegadores:** Este método **debe ejecutarse dentro de un evento iniciado por el usuario** (como el `click` de un botón). Si intentas llamarlo automáticamente al cargar la página (`DOMContentLoaded`), los navegadores modernos bloquearán la solicitud de inmediato.
+> **Regla de oro de los navegadores:** Este método **debe ejecutarse dentro de un evento iniciado por el usuario** (como el `click` de un botón). Si intentas llamarlo automáticamente al cargar la página (`DOMContentLoaded`), el navegador puede bloquearla o ignorarla. Invoca pedirPermiso desde un botón, no automáticamente.
 
 ---
 
 # Creación y envío: `new Notification(msg, options)`
 
-Una vez que `Notification.permission === "granted"`, puedes crear y disparar la notificación instanciando el constructor **`new Notification(titulo, options)`**.
+Una vez que `Notification.permission === "granted"`, puedes intentar solicitar una notificación no persistente instanciando el constructor. En muchos móviles genera `TypeError`; captura esa excepción y conserva un aviso interno. El permiso no garantiza visualización ni lectura. El mecanismo persistente se estudia en Service Worker. Puedes usar **`new Notification(titulo, options)`**.
 
 *(Nota: Aunque conceptualmente representa el mensaje principal, el primer argumento es el **título** de la alerta, y el segundo es un objeto opcional de configuración).*
 
@@ -69,18 +71,19 @@ Una vez que `Notification.permission === "granted"`, puedes crear y disparar la 
 * **`image`:** URL de una imagen grande destacada dentro del cuerpo de la alerta (soportado en varios navegadores).
 * **`tag`:** Identificador único. Si envías dos notificaciones con el mismo `tag`, la nueva reemplaza a la anterior en lugar de apilar varias alertas iguales.
 * **`silent`:** Booleano (`true` / `false`). Si es `true`, silencia el sonido o vibración predeterminada del sistema.
-* **`requireInteraction`:** Booleano. Si es `true`, la notificación permanece fija en pantalla hasta que el usuario haga clic o la cierre manualmente.
+* **`requireInteraction`:** Booleano. Si es `true`, solicita al sistema que permanezca visible; el navegador y el SO pueden ignorarlo.
 
 ```javascript
 const enviarAlerta = () => {
-    if (Notification.permission === "granted") {
-        const opciones = {
+    if (!window.isSecureContext || !("Notification" in window) || Notification.permission !== "granted") return;
+    try {
+        const notificacion = new Notification("¡Proceso Completado!", {
             body: "Tu reporte mensual ya está listo para descargar.",
-            icon: "https://cdn-icons-png.flaticon.com/512/1827/1827347.png",
             tag: "reporte-mensual"
-        };
-
-        const notificacion = new Notification("¡Proceso Completado!", opciones);
+        });
+        notificacion.addEventListener("error", () => console.warn("Usa el aviso interno"));
+    } catch (error) {
+        console.warn("Aviso interno:", error.message);
     }
 };
 ```
@@ -94,15 +97,16 @@ Cada objeto creado con `new Notification()` permite escuchar interacciones direc
 * **`click`:** Se dispara cuando el usuario hace clic sobre la notificación (muy útil para enfocar la pestaña con `window.focus()` o redirigir a una ruta).
 * **`close`:** Se ejecuta cuando el usuario cierra la notificación o el sistema la oculta tras expirar su tiempo.
 * **`error`:** Se activa si ocurre algún fallo al intentar mostrar la alerta.
-* **`show`:** Se dispara en el instante en que la notificación aparece en pantalla.
+* **`show`:** El navegador informa que se mostró, sin asegurar que el usuario haya leído el mensaje.
 
 ```javascript
-const noti = new Notification("Nuevo mensaje", { body: "Haz clic para leerlo" });
-
-noti.addEventListener("click", () => {
-    window.focus(); // Trae la ventana del navegador al frente
-    noti.close();   // Cierra la notificación
-});
+// Tras un clic explícito y con soporte, contexto y permiso comprobados:
+function vincularNotificacion(noti) {
+    noti.addEventListener("click", () => {
+        window.focus(); // Solicita foco; el navegador decide.
+        noti.close();   // Solicita el cierre.
+    });
+}
 ```
 
 ---
@@ -144,7 +148,7 @@ noti.addEventListener("click", () => {
            ( Fin: No mostrar )  ( new Notification(msg, options) )
                                           │
                                           ▼
-                                [ Alerta visible en el SO ]
+                                [ Solicitud al SO; observar show/error ]
 ```
 
 ---
@@ -171,73 +175,77 @@ A continuación se presenta una implementación completa que gestiona el botón 
 <div class="panel-notificaciones">
     <button id="btn-activar">Activar Notificaciones</button>
     <button id="btn-enviar" disabled>Enviar Alerta de Prueba</button>
-    <p id="estado-permiso">Estado actual: verificando...</p>
+    <p id="estado-permiso" role="status">Estado actual: verificando...</p>
 </div>
 ```
 
 ```javascript
-// Lógica de JavaScript Moderno
+// Lógica del proyecto: permiso consultado al cargar, nunca solicitado automáticamente.
 const btnActivar = document.getElementById("btn-activar");
 const btnEnviar = document.getElementById("btn-enviar");
 const textoEstado = document.getElementById("estado-permiso");
+let pendiente = false;
 
-// Función para actualizar la interfaz según el permiso actual
-const actualizarInterfaz = () => {
-    if (!("Notification" in window)) {
-        textoEstado.innerText = "Tu navegador no soporta Notifications API.";
-        btnActivar.disabled = true;
+function estado() {
+    if (!window.isSecureContext || !("Notification" in window)) return "no disponible";
+    return Notification.permission;
+}
+
+function actualizarInterfaz() {
+    const permiso = estado();
+    btnActivar.disabled = pendiente || permiso !== "default";
+    btnEnviar.disabled = pendiente || permiso !== "granted";
+    textoEstado.textContent = "Permiso: " + permiso + ". Aviso interno disponible.";
+}
+
+btnActivar.addEventListener("click", async () => {
+    if (pendiente || estado() !== "default") return;
+    pendiente = true;
+    actualizarInterfaz();
+    let error = "";
+    try { await Notification.requestPermission(); }
+    catch (e) { error = e.message; }
+    finally {
+        pendiente = false;
+        actualizarInterfaz();
+        if (error) textoEstado.textContent = "Solicitud fallida: " + error;
+        if (estado() === "granted") btnEnviar.focus();
+        else if (estado() === "default") btnActivar.focus();
+        else { textoEstado.setAttribute("tabindex", "-1"); textoEstado.focus(); }
+    }
+});
+
+function mostrarNotificacion(titulo, mensaje) {
+    // No se promete alerta real si el constructor falla o el estado cambió.
+    if (estado() !== "granted") {
+        actualizarInterfaz();
+        textoEstado.textContent = "Aviso interno: " + titulo + " — " + mensaje;
         return;
     }
-
-    const permiso = Notification.permission;
-    textoEstado.innerText = `Estado actual del permiso: ${permiso}`;
-
-    if (permiso === "granted") {
-        btnActivar.disabled = true;
-        btnEnviar.disabled = false;
-    } else if (permiso === "denied") {
-        btnActivar.disabled = true;
-        textoEstado.innerText += " (Debes habilitarlo manualmente en el candado de la URL)";
+    try {
+        const alerta = new Notification(titulo, { body: mensaje, tag: "alerta-sistema" });
+        textoEstado.textContent = "Alerta solicitada al sistema: " + titulo;
+        alerta.addEventListener("error", () => {
+            textoEstado.textContent = "Aviso interno: " + titulo;
+        });
+        alerta.addEventListener("click", () => { window.focus(); alerta.close(); });
+    } catch (e) {
+        textoEstado.textContent = "Aviso interno: " + titulo + " (" + e.message + ")";
     }
-};
+}
 
-// 1. Solicitar permiso tras interacción del usuario
-btnActivar.addEventListener("click", async () => {
-    const decision = await Notification.requestPermission();
-    actualizarInterfaz();
-
-    if (decision === "granted") {
-        mostrarNotificacion("¡Listo!", "Las notificaciones han sido activadas correctamente.");
-    }
-});
-
-// 2. Función reutilizable para instanciar notificaciones
-const mostrarNotificacion = (titulo, mensaje) => {
-    if (Notification.permission !== "granted") return;
-
-    const alerta = new Notification(titulo, {
-        body: mensaje,
-        icon: "https://cdn-icons-png.flaticon.com/512/3602/3602145.png",
-        tag: "alerta-sistema"
-    });
-
-    alerta.addEventListener("click", () => {
-        window.focus();
-        alerta.close();
-    });
-};
-
-// 3. Disparar notificación de prueba
-btnEnviar.addEventListener("click", () => {
-    mostrarNotificacion(
-        "Nueva Tarea Asignada",
-        "Tienes una revisión de código pendiente en el proyecto principal."
-    );
-});
-
-// Inicializar estado al cargar
+btnEnviar.addEventListener("click", () => mostrarNotificacion("Nueva tarea", "Revisa el proyecto."));
+window.addEventListener("focus", actualizarInterfaz);
 actualizarInterfaz();
 ```
+
+### Modalidades del proyecto y criterios de aceptación
+
+- **Guiado:** guarda el HTML y el JavaScript del ejemplo en una carpeta temporal y enlaza el script con defer. Sirve la carpeta por HTTP en localhost. Abre la página; comprueba que no solicita permisos ni envía avisos automáticamente. Los botones reflejan el estado. No introduzcas información personal.
+- **Semiguiado:** añade un botón de aviso interno que funcione siempre (incluido denied) y diferencia en el texto del estado las solicitudes rechazadas y los fallos de emisión; conserva el foco y usa textContent.
+- **Autónomo:** diseña un aviso de tarea con una política que evite duplicados (tag estable), solo intente alertas nativas en segundo plano con permiso, y ofrezca siempre una alternativa interna. Documenta qué modificarías para una notificación persistente después de estudiar Service Workers.
+
+**Comprueba:** cero peticiones automáticas al cargar; default permite solicitar, denied no insiste, granted habilita envío sin emitir automáticamente; ausencia de soporte y excepción del constructor ofrecen aviso interno; entrada con etiquetas se visualiza literalmente. Explica la diferencia entre “solicitada al sistema” y “show recibido”. Un aviso del SO real es opcional si el dispositivo no lo soporta.
 
 ---
 
@@ -253,12 +261,12 @@ actualizarInterfaz();
 
 # Conceptos Complementarios: Service Worker Notifications y Botones de Acción
 
-En aplicaciones web progresivas (**PWAs**) o cuando necesitas mostrar botones interactivos (`actions`) dentro de la notificación incluso con la pestaña cerrada, se utiliza **`registration.showNotification()`** desde un Service Worker:
+Como ampliación posterior a Service Workers, las notificaciones persistentes permiten interacción más allá de la vida de la página. Requieren un registro activo, permiso y contexto seguro. Recibir mensajes cuando la página está cerrada necesita además una fuente de evento (por ejemplo Push, no incluido aquí). Se utiliza **`registration.showNotification()`** desde un Service Worker:
 
 ```javascript
 // Dentro de un contexto con Service Worker registrado
 const reg = await navigator.serviceWorker.ready;
-reg.showNotification("Nuevo Pedido #402", {
+await reg.showNotification("Nuevo Pedido #402", {
     body: "Un cliente acaba de confirmar su compra.",
     tag: "pedido-402",
     actions: [
@@ -268,28 +276,38 @@ reg.showNotification("Nuevo Pedido #402", {
 });
 ```
 
-> **Nota:** La propiedad `actions` solo está disponible en notificaciones mostradas mediante `ServiceWorkerRegistration.showNotification()`, no en el constructor `new Notification()` directo.
+> **Nota:** La opción `actions` corresponde a notificaciones persistentes; su disponibilidad y cantidad dependen de plataforma. El Service Worker maneja `notificationclick` y `notificationclose`. No registres un worker en la raíz de la academia para esta prueba.
 
 ---
 
 # Ejercicios
 
 ## Nivel 1
-Escribe un script que verifique si `"Notification" in window` es verdadero e imprima en consola el valor actual de `Notification.permission`.
+Escribe un script que verifique contexto seguro y soporte y muestre el permiso actual sin solicitarlo.
 
 ## Nivel 2
-Crea un botón en HTML (`#btn-permiso`) que, al hacer clic, solicite autorización mediante `Notification.requestPermission()` usando `async/await` y muestre un mensaje distinto para `"granted"` y `"denied"`.
+Crea un botón en HTML (`#btn-permiso`) que, al hacer clic, solicite autorización mediante `Notification.requestPermission()` usando `async/await` y muestre un mensaje distinto para `"granted"`, `"denied"` y `"default"`; maneja ausencia y rechazo.
 
 ## Nivel 3
-Crea una función `notificarSiOculto(titulo, mensaje)` que combine `document.hidden` con `Notification`: si la pestaña está oculta y el permiso es `"granted"`, lanza una notificación con `tag: "aviso-unico"` y enfoca la ventana al hacer clic; si está visible, imprime el aviso en consola.
+Crea una función `notificarSiOculto(titulo, mensaje)` que combine `document.hidden` con `Notification`: si la pestaña está oculta y el permiso es `"granted"`, lanza una notificación con `tag: "aviso-unico"` y enfoca la ventana al hacer clic; si está visible, falta autorización o falla el constructor, muestra un aviso interno como texto.
 
 ---
+
+# Ayudas progresivas
+
+| Reto | Pista conceptual | Herramienta | Procedimiento |
+| --- | --- | --- | --- |
+| 1 | Detectar no es pedir | isSecureContext, Notification.permission | Verifica contexto y soporte; informa sin llamada nativa |
+| 2 | Una solicitud exige gesto y puede no tener decisión | click, await, try/catch | Consulta default, espera decisión, no insistas si denied |
+| 3 | El permiso no garantiza visualización | document.hidden, tag, textContent | Si no procede la alerta o falla, usa un aviso interno |
+
+La cuarta ayuda es cada solución; predice resultados antes de consultar.
 
 # Solucionario paso a paso
 
 ## Solución Nivel 1
 ```javascript
-if ("Notification" in window) {
+if (window.isSecureContext && "Notification" in window) {
     console.log("Permiso actual:", Notification.permission);
 } else {
     console.log("Este navegador no soporta Notifications API.");
@@ -299,25 +317,24 @@ if ("Notification" in window) {
 ## Solución Nivel 2
 ```javascript
 document.getElementById("btn-permiso").addEventListener("click", async () => {
-    const decision = await Notification.requestPermission();
-    console.log(decision === "granted" ? "✅ Autorizado" : "🚫 No autorizado");
+    if (!window.isSecureContext || !("Notification" in window)) return console.log("Aviso interno disponible");
+    try {
+        const decision = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+        console.log(decision === "granted" ? "Autorizado" : decision === "denied" ? "Denegado" : "Sin decisión");
+    } catch (e) { console.warn("Aviso interno:", e.message); }
 });
 ```
 
 ## Solución Nivel 3
 ```javascript
 const notificarSiOculto = (titulo, mensaje) => {
-    if (!document.hidden) {
-        console.log(`💬 Aviso interno: ${titulo} - ${mensaje}`);
-        return;
-    }
-    if (Notification.permission === "granted") {
+    const aviso = () => console.log("Aviso interno:", titulo, mensaje);
+    if (!document.hidden || !window.isSecureContext || !("Notification" in window) || Notification.permission !== "granted") return aviso();
+    try {
         const noti = new Notification(titulo, { body: mensaje, tag: "aviso-unico" });
-        noti.addEventListener("click", () => {
-            window.focus();
-            noti.close();
-        });
-    }
+        noti.addEventListener("click", () => { window.focus(); noti.close(); });
+        noti.addEventListener("error", aviso);
+    } catch { aviso(); }
 };
 ```
 
@@ -337,12 +354,35 @@ const notificarSiOculto = (titulo, mensaje) => {
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Notifications API en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
 - **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
 
-## Práctica de diagnóstico
+## Laboratorio de diagnóstico: autorización no equivale a visualización
 
-**Prerrequisitos.** Permisos y promesas.
+1. Ejecuta este modelo puro en consola (Node o navegador, sin solicitar permisos reales). Predice la salida.
+2. Cambia un solo campo y explica por qué se mantiene o cambia el destino.
+3. En la presentación M54, usa Simular en Terminal con texto literal `<b>hola</b>`. El aviso no debe interpretarse como HTML.
+4. Opcional: en un navegador de escritorio compatible, abre desde HTTPS o localhost, pulsa Solicitar Permiso solo si deseas habilitarlo y después pulsa Enviar Notificación Real. Observa el estado/eventos; ajusta o revoca el permiso desde los controles del navegador. No se exige notificación real en plataformas incompatibles.
 
-Simula Notification.permission igual a denied.
+```javascript
+function decidirAviso({ seguro, soportado, permiso, oculta }) {
+    if (!seguro || !soportado || permiso !== "granted" || !oculta) return "interno";
+    return "intentar nativo";
+}
 
-Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
+const base = { seguro: true, soportado: true, permiso: "granted", oculta: true };
+for (const cambio of [
+    {}, { permiso: "denied" }, { permiso: "default" },
+    { soportado: false }, { seguro: false }, { oculta: false }
+]) {
+    console.log(decidirAviso({ ...base, ...cambio }));
+}
+```
 
-**Resultado esperado.** Evita insistir y ofrece avisos visibles dentro de la página.
+**Resultado esperado:** "intentar nativo" seguido de cinco "interno". Aun en el primer caso, captura error del constructor y usa el aviso interno; nunca asumas que el SO muestra la alerta. El modelo no modifica permisos reales.
+
+**Autoevaluación:** ¿Qué diferencia existe entre default y denied? ¿Por qué no debes solicitar al cargar? ¿Qué ocurre si el constructor falla pese a granted? ¿Qué requisito adicional necesita una alerta persistente? Verifica tus respuestas contra las secciones y casos de arriba. No confundas permiso, evento show y dominio del estudiante.
+
+### Referencias específicas
+
+- [MDN: Using the Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API)
+- [MDN: Notification constructor](https://developer.mozilla.org/en-US/docs/Web/API/Notification/Notification)
+- [MDN: showNotification](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/showNotification)
+- [WHATWG Notifications](https://notifications.spec.whatwg.org/)

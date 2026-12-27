@@ -1857,3 +1857,56 @@ test('M53: solución literal de diagnóstico, paridad de dos guías y referencia
     ]);
     assert.match(guide,/CORS/);assert.match(guide,/no-cors/);assert.match(aux,/Material complementario/);
 });
+
+
+test('M54: la demostración inicial jamás toca Notification real aunque haya permiso concedido',async()=>{
+    const source=read('JAVASCRIPT/Avanzado/22. Notifications/main.js');
+    let accesos=0;
+    const window={get Notification(){accesos++;throw Error('No debe acceder a API nativa');}};
+    await vm.runInNewContext(source,{window,console:{log(){},error(){}}});
+    assert.equal(accesos,0);
+});
+
+test('M54: flujo de permisos, solicitud única, fallo del constructor y texto literal',async()=>{
+    const elements=new Map();let focus=null,request=0,created=0,resolve;
+    function element(){
+        return {children:[],events:{},classList:{add(){}},textContent:'',value:'',disabled:false,
+            addEventListener(k,f){this.events[k]=f;},append(...nodes){this.children.push(...nodes);},
+            replaceChildren(){this.children=[];},focus(){focus=this;}};
+    }
+    const by=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+    class Fake {
+        static permission='default';static requestPermission(){request++;return new Promise(r=>{resolve=r;});}
+        constructor(){created++;throw TypeError('constructor rechazado');}
+    }
+    const listeners={};
+    const window={isSecureContext:true,Notification:Fake,addEventListener(k,v){listeners[k]=v;}};
+    const document={readyState:'complete',getElementById:by,createElement:element,addEventListener(){}};
+    vm.runInNewContext(read('JAVASCRIPT/Avanzado/22. Notifications/app.js'),{window,document});
+    assert.equal(request,0);assert.equal(created,0);
+    assert.equal(by('btnSendNotif').disabled,true);
+    const pending=by('btnRequestPerm').events.click();
+    const second=by('btnRequestPerm').events.click();await second;assert.equal(request,1);
+    Fake.permission='denied';resolve('denied');await pending;
+    assert.equal(by('btnRequestPerm').disabled,true);assert.equal(by('btnSendNotif').disabled,true);
+    assert.equal(focus,by('btnSimNotif'));assert.match(by('ntLabStatus').textContent,/denegado/);
+    by('ntTitleInput').value='<img src=x onerror=alert(1)>';
+    by('btnSimNotif').events.click();
+    assert.match(by('ntLabStatus').textContent,/<img src=x onerror=alert\(1\)>/);
+    const last=by('ntLogTerminal').children.at(-1);
+    assert.match(last.children.at(-1).textContent,/<img/);assert.equal(last.innerHTML,undefined);
+    Fake.permission='granted';listeners.focus();assert.equal(by('btnSendNotif').disabled,false);
+    by('btnSendNotif').events.click();assert.equal(created,1);assert.match(by('ntLabStatus').textContent,/constructor rechazado/);
+    window.isSecureContext=false;listeners.focus();assert.equal(by('btnRequestPerm').disabled,true);assert.equal(by('btnSendNotif').disabled,true);
+    by('btnClearNtLogs').events.click();assert.equal(by('ntLogTerminal').children.length,1);
+});
+
+test('M54: laboratorio literal y paridad del lector offline',()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/NOTIFICATIONS.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['NOTIFICATIONS.md'],guide);assert.equal(Object.keys(packed).length,70);
+    const code=fences(guide).find(c=>c.includes('function decidirAviso('));
+    const output=[];vm.runInNewContext(code,{console:{log:v=>output.push(v)}});
+    assert.deepEqual(output,['intentar nativo','interno','interno','interno','interno','interno']);
+    assert.match(guide,/Service Worker es ampliación posterior/);
+});

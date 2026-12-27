@@ -1487,6 +1487,59 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+
+  // M54: la interfaz se prueba con inyección explícita de API, sin solicitar permiso real.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/22. Notifications/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M54 laboratorio iniciado',()=>!!by('ntPermissionText')&&!by('ntPermissionText').textContent.includes('Verificando'));
+    const status=by('ntLabStatus'),log=by('ntLogTerminal'),simulate=by('btnSimNotif'),request=by('btnRequestPerm'),send=by('btnSendNotif');
+    if(!simulate.getClientRects().length){
+      const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+      const index=panes.findIndex(p=>p.contains(simulate));
+      if(index>=0) for(let i=0;i<index;i++)by('jrNextBtn').click();
+    }
+    await waitFor('M54 controles visibles',()=>simulate.getClientRects().length>0);
+    by('ntTitleInput').value='<b>literal M54</b>';simulate.focus();simulate.click();
+    check('JS M54: simulación literal sin permiso, foco',log.textContent.includes('<b>literal M54</b>')&&!log.querySelector('b')&&d.activeElement===simulate);
+    const original=Object.getOwnPropertyDescriptor(w,'Notification');
+    let solicitudes=0,creadas=0,resolve,instancia,fallo=false;
+    class Prueba extends w.EventTarget {
+      static permission='default';
+      static requestPermission(){solicitudes++;return new Promise(r=>{resolve=r;});}
+      constructor(title,options){super();creadas++;if(fallo)throw new TypeError('constructor no disponible');this.title=title;this.options=options;instancia=this;}
+      close(){this.dispatchEvent(new w.Event('close'));}
+    }
+    try{
+      Object.defineProperty(w,'Notification',{configurable:true,value:Prueba});
+      w.dispatchEvent(new w.Event('focus'));
+      check('JS M54: estado default habilita solo petición',!request.disabled&&send.disabled);
+      request.focus();request.click();request.click();
+      check('JS M54: una sola petición pendiente',solicitudes===1&&request.disabled&&send.disabled);
+      Prueba.permission='denied';resolve('denied');
+      await esperarCambioNativo('M54 permiso denegado',()=>status.textContent.includes('Permiso denegado'),()=>({status:status.textContent}));
+      check('JS M54: denegado no insiste, foco alternativo',request.disabled&&send.disabled&&d.activeElement===simulate&&creadas===0);
+      Prueba.permission='granted';w.dispatchEvent(new w.Event('focus'));
+      check('JS M54: estado concedido habilita envío explícito',request.disabled&&!send.disabled&&creadas===0);
+      send.click();check('JS M54: notificación solo tras clic y sin afirmar aparición',creadas===1&&status.textContent.includes('no confirma visualización')&&instancia.title==='<b>literal M54</b>');
+      instancia.dispatchEvent(new w.Event('show'));check('JS M54: evento show distinguido',status.textContent.includes('Evento show'));
+      instancia.dispatchEvent(new w.Event('error'));check('JS M54: evento error ofrece aviso interno',status.textContent.includes('Evento error'));
+      fallo=true;send.click();check('JS M54: fallo de constructor controlado',status.textContent.includes('constructor no disponible')&&status.textContent.includes('aviso interno'));
+      Prueba.permission='default';w.dispatchEvent(new w.Event('focus'));request.click();resolve('default');
+      await esperarCambioNativo('M54 sin decisión',()=>status.textContent.includes('Solicitud sin decisión'),()=>({status:status.textContent}));
+      check('JS M54: default tras cierre de permiso',!request.disabled&&send.disabled&&d.activeElement===request);
+      by('btnClearNtLogs').click();check('JS M54: limpieza y estado accesible',log.children.length===1&&status.getAttribute('role')==='status');
+    }finally{
+      if(original)Object.defineProperty(w,'Notification',original);else delete w.Notification;
+      w.dispatchEvent(new w.Event('focus'));
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M54 viewport '+width,()=>w.innerWidth===width);
+      check('JS M54: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');
