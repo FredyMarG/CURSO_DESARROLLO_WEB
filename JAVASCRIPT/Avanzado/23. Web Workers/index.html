@@ -19,7 +19,7 @@
                 </h1>
 
                 <p class="hero-subtitle">
-                    Ejecuta cálculos pesados y procesamiento masivo de datos en hilos secundarios paralelos sin congelar el hilo principal ni bloquear la interfaz del usuario.
+                    Ejecuta cálculos pesados y procesamiento masivo de datos en un hilo secundario; así el cálculo no ocupa directamente el hilo principal. La respuesta de la UI depende también de la carga y del coste de los mensajes.
                 </p>
 
                 <div class="hero-grid">
@@ -38,7 +38,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🛑</div>
                         <h3>Ciclo Controlado</h3>
-                        <p>Destruye procesos al instante con <code>worker.terminate()</code> o <code>self.close()</code>.</p>
+                        <p>Detiene un worker sin esperar a que termine su tarea con <code>worker.terminate()</code> o <code>self.close()</code>.</p>
                     </div>
 
                     <div class="hero-card">
@@ -59,7 +59,7 @@
                     <span class="slide-badge slide-kicker">Arquitectura de Navegador</span>
                     <h2 class="slide-title">1. ¿Por qué son necesarios los Web Workers?</h2>
                     <p class="slide-description academy-card-description">
-                        JavaScript es un lenguaje de <strong>un solo hilo</strong>: si una operación bloquea ese hilo, la interfaz entera deja de responder.
+                        Cada contexto JavaScript ejecuta instrucciones en su propio hilo; una tarea larga del hilo principal puede retrasar eventos y presentación.
                     </p>
                 </div>
 
@@ -70,7 +70,7 @@
                         <p>Si ejecutas un bucle de 2 mil millones de iteraciones en <code>main.js</code>:</p>
                         <ul class="comp-list">
                             <li>❌ Los botones dejan de responder a los clics.</li>
-                            <li>❌ Las animaciones CSS y el scroll se congelan.</li>
+                            <li>❌ Pueden retrasarse el scroll, los eventos y las actualizaciones visuales.</li>
                             <li>❌ El navegador muestra el aviso de <em>"La página no responde"</em>.</li>
                         </ul>
                     </div>
@@ -81,7 +81,7 @@
                         <p>Delegar la carga pesada a un hilo secundario mantiene el navegador ágil:</p>
                         <ul class="comp-list">
                             <li>✔️ El usuario sigue navegando y haciendo clic sin interrupciones.</li>
-                            <li>✔️ El cálculo corre en paralelo en otro núcleo de la CPU.</li>
+                            <li>✔️ El cálculo puede avanzar en paralelo; el navegador y el sistema deciden cómo planificarlo.</li>
                             <li>✔️ Al finalizar, el resultado llega limpio mediante evento.</li>
                         </ul>
                     </div>
@@ -107,7 +107,7 @@
                         <div class="feat-icon">⚙️</div>
                         <h4>Dedicated Worker</h4>
                         <div class="feat-code"><code>new Worker("worker.js")</code></div>
-                        <p>El más común. Pertenece exclusivamente al script/pestaña que lo creó y muere automáticamente al cerrarla.</p>
+                        <p>Canal dedicado al contexto creador; su ciclo de vida no debe depender de cerrar la pestaña.</p>
                     </div>
 
                     <div class="feature-card">
@@ -119,9 +119,9 @@
 
                     <div class="feature-card">
                         <div class="feat-icon">🧱</div>
-                        <h4>Abstract Worker</h4>
+                        <h4>Shared Worker y AbstractWorker</h4>
                         <div class="feat-code"><code>onerror (Interfaz Base)</code></div>
-                        <p>No se instancia directamente; es la interfaz base de la que heredan <code>Worker</code> y <code>SharedWorker</code>.</p>
+                        <p><code>SharedWorker</code> puede conectar contextos del mismo origen mediante puertos. <code>AbstractWorker</code> es una interfaz común, no un tipo instanciable.</p>
                     </div>
                 </div>
             </div>
@@ -193,18 +193,17 @@
                         <span class="badge badge-cyan">En main.js (Hilo Principal)</span>
                         <h3>Enviar y Escuchar Respuesta</h3>
                         <div class="code-snippet code-block">
-                            <code>const worker = new Worker("worker.js");<br><br>
-                            // 1. Enviamos carga de trabajo<br>
-                            worker.postMessage({ accion: "calcular", n: 500000 });<br><br>
-                            // 2. Recibimos respuesta en e.data<br>
+                            <code>const worker = new Worker("doble.js");<br>
                             worker.onmessage = (e) =&gt; {<br>
                             &nbsp;&nbsp;console.log("Resultado:", e.data);<br>
-                            };</code>
+                            &nbsp;&nbsp;worker.terminate();<br>
+                            };<br>
+                            worker.postMessage({ accion: "calcular", n: 500000 });</code>
                         </div>
                     </div>
 
                     <div class="col-card glass-card">
-                        <span class="badge badge-emerald">En worker.js (Hilo Secundario)</span>
+                        <span class="badge badge-emerald">En doble.js (ejemplo separado)</span>
                         <h3>Procesar y Devolver</h3>
                         <div class="code-snippet code-block">
                             <code>// 1. Escuchamos mensajes del padre<br>
@@ -276,13 +275,13 @@
                     <div class="feature-card">
                         <div class="feat-icon">🔒</div>
                         <h4>Mismo Origen</h4>
-                        <p><code>worker.js</code> debe provenir del mismo protocolo, dominio y puerto. URLs externas lanzan <code>SecurityError</code>.</p>
+                        <p><code>worker.js</code> debe provenir del mismo protocolo, dominio y puerto. Una URL de otro origen puede ser rechazada por el navegador.</p>
                     </div>
 
                     <div class="feature-card">
                         <div class="feat-icon">🌐</div>
                         <h4>Bloqueo en `file://`</h4>
-                        <p>Abrir <code>index.html</code> directamente desde disco bloquea la carga del worker; usa siempre <code>localhost</code> o Live Server.</p>
+                        <p>Con <code>file://</code> el archivo externo puede estar bloqueado. El laboratorio intenta un Blob local; si falla, usa HTTP en localhost.</p>
                     </div>
 
                     <div class="feature-card">
@@ -337,7 +336,7 @@
                     <span class="slide-badge slide-kicker">Worker Real en Segundo Plano</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Cálculo Pesado sin Congelar la UI</h2>
                     <p class="slide-description academy-card-description">
-                        Inicia un cálculo intensivo de <strong>500,000,000 iteraciones</strong> en un Web Worker real mientras compruebas con el botón de clics que la interfaz sigue respondiendo al instante.
+                        Predice la suma de 0 a n−1, ejecuta hasta <strong>10 000 000 iteraciones</strong> en un Worker real y prueba el contador y la cancelación. Una ejecución rápida puede concluir antes del siguiente clic; no mide por sí sola la fluidez.
                     </p>
                 </div>
 
@@ -346,7 +345,7 @@
                     <div class="ww-status-banner" id="wwStatusBanner">
                         <div>
                             <strong>Estado del Worker: </strong>
-                            <code id="wwStatusText">En espera (hilo secundario inactivo)</code>
+                            <code id="wwStatusText" role="status" aria-live="polite">En espera (hilo secundario inactivo)</code>
                         </div>
                         <span class="badge badge-cyan" id="wwBadgeState">Listo</span>
                     </div>
@@ -362,21 +361,23 @@
                             <span class="ww-metric-value" id="wwWorkerResult">-</span>
                         </div>
                         <div class="ww-metric-card">
-                            <span class="ww-metric-label">⏱️ Tiempo de Ejecución</span>
+                            <span class="ww-metric-label">⏱️ Tiempo total (arranque y respuesta)</span>
                             <span class="ww-metric-value" id="wwElapsedTime">0 ms</span>
                         </div>
                     </div>
 
                     <!-- Controles interactivos del laboratorio -->
+                    <label for="wwIterations">Iteraciones (entero de 0 a 10 000 000)</label>
+                    <input id="wwIterations" type="number" min="0" max="10000000" step="1" value="5000000">
                     <div class="ww-controls-bar">
-                        <button class="nav-btn" id="btnStartWorker">🚀 Iniciar Cálculo en Worker (500M)</button>
+                        <button class="nav-btn" id="btnStartWorker">🚀 Iniciar cálculo en Worker</button>
                         <button class="nav-btn" id="btnTestUiFluency">🖱️ Probar Fluidez UI (Clic aquí)</button>
                         <button class="nav-btn" id="btnTerminateWorker" disabled>🛑 Cancelar (terminate)</button>
                         <button class="nav-btn" id="btnClearWwLogs">🧹 Limpiar Logs</button>
                     </div>
 
                     <!-- Terminal de eventos del Worker -->
-                    <div class="ww-log-terminal" id="wwLogTerminal">
+                    <div class="ww-log-terminal" id="wwLogTerminal" tabindex="0" role="region" aria-label="Registro de eventos del Worker">
                         <div class="ww-log-line">
                             <span class="ww-log-time">[00:00:00]</span>
                             <span>Laboratorio de Web Workers listo. Inicia el cálculo y pulsa "Probar Fluidez UI" al mismo tiempo.</span>
@@ -405,12 +406,13 @@
                         <h3>Hilo Principal</h3>
                         <div class="code-snippet code-block">
                             <code>const w = new Worker("worker.js", { name: "calculo" });<br>
-                            w.postMessage({ iteraciones: 2_000_000_000 });<br>
                             w.onmessage = (e) =&gt; {<br>
-                            &nbsp;&nbsp;console.log("Resultado:", e.data);<br>
+                            &nbsp;&nbsp;console.log(e.data); // {ok, iteraciones, suma}<br>
                             &nbsp;&nbsp;w.terminate();<br>
                             };<br>
-                            w.onerror = (err) =&gt; console.error(err.message);</code>
+                            w.onerror = (err) =&gt; { console.error(err.message); w.terminate(); };<br>
+                            w.onmessageerror = () =&gt; w.terminate();<br>
+                            w.postMessage({ iteraciones: 1000 });</code>
                         </div>
                     </div>
 
@@ -418,14 +420,11 @@
                         <span class="badge badge-emerald">worker.js</span>
                         <h3>Hilo Secundario</h3>
                         <div class="code-snippet code-block">
-                            <code>self.onmessage = (e) =&gt; {<br>
-                            &nbsp;&nbsp;const { iteraciones } = e.data;<br>
-                            &nbsp;&nbsp;let suma = 0;<br>
-                            &nbsp;&nbsp;for (let i = 0; i &lt; iteraciones; i++) {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;suma += i;<br>
-                            &nbsp;&nbsp;}<br>
-                            &nbsp;&nbsp;self.postMessage(suma);<br>
-                            };</code>
+                            <code>// La función de worker.js valida el rango y calcula la suma.<br>
+                            self.onmessage = (e) =&gt; {<br>
+                            &nbsp;&nbsp;self.postMessage(calcularSumaMensaje(e.data));<br>
+                            };<br>
+                            // Con 1000 iteraciones: {ok: true, iteraciones: 1000, suma: 499500}</code>
                         </div>
                     </div>
                 </div>
@@ -441,7 +440,7 @@
                     <span class="slide-badge slide-kicker">Síntesis Final</span>
                     <h2 class="slide-title">10. Resumen Técnico del Módulo</h2>
                     <p class="slide-description academy-card-description">
-                        Conceptos clave para paralelizar tareas pesadas en aplicaciones web modernas sin sacrificar fluidez.
+                        Conceptos clave para paralelizar tareas pesadas en aplicaciones web modernas reduciendo trabajo del hilo principal.
                     </p>
                 </div>
 
@@ -472,7 +471,7 @@
                 </div>
 
                 <div class="note-box alert-note academy-mt-15rem academy-text-center">
-                    <strong>🎓 ¡Felicidades!</strong> Has completado el módulo de <strong>Web Workers API en JavaScript Master Level</strong>.
+                    <strong>🎓 ¡Felicidades!</strong> Contrasta el resultado, cancelación y errores antes de considerar dominada la API.
                 </div>
             </div>
         </section>
@@ -485,7 +484,7 @@
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">11. Transferable Objects, Blob Workers y Cheatsheet</h2>
-                    <p class="slide-description academy-card-description">Transfiere memoria binaria en ~0 ms sin copiarla, crea workers en línea y depura errores.</p>
+                    <p class="slide-description academy-card-description">Transfiere la propiedad de memoria binaria sin clonar el bloque, crea workers en línea y distingue errores de envío y recepción.</p>
                 </div>
                 <div class="academy-examples-grid">
                     
@@ -502,7 +501,15 @@ worker.postMessage(buf, [buf]);
                         <div class="academy-example-symbol">🧩</div>
                         <h3 class="academy-example-title">Inline Blob Worker</h3>
                         <pre class="academy-example-code"><code>const blob = new Blob([code], { type: 'text/javascript' });
-const w = new Worker(URL.createObjectURL(blob));</code></pre>
+const url = URL.createObjectURL(blob);
+try {
+  const w = new Worker(url);
+  w.onmessage = () =&gt; w.terminate();
+  w.onerror = () =&gt; w.terminate();
+  w.postMessage(2);
+} finally {
+  URL.revokeObjectURL(url);
+}</code></pre>
                         <p class="academy-example-note">Útil para librerías autocontenidas sin archivos externos.</p>
                     </div>
 
@@ -530,7 +537,7 @@ worker.onerror & messageerror</code></pre>
                     <div class="quiz-q-title">1. ¿Qué ventaja principal aporta un Web Worker?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Accede directamente al DOM</button>
-                        <button class="quiz-option" data-opt="b">Ejecuta tareas pesadas en un hilo secundario sin congelar la UI</button>
+                        <button class="quiz-option" data-opt="b">Ejecuta tareas pesadas fuera del hilo principal para evitar bloquearlo</button>
                         <button class="quiz-option" data-opt="c">Reemplaza al servidor backend</button>
                     </div>
                     <div class="quiz-feedback"></div>
@@ -543,20 +550,81 @@ worker.onerror & messageerror</code></pre>
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Web Workers</h2>
             </div>
+            <p>Prueba 12 → 144 y 0 → 0. Si el marco aislado rechaza un Worker de Blob, usa el laboratorio principal por HTTP local; no equivale a falta de soporte general.</p>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;label for=&quot;n&quot;&gt;Número&lt;/label&gt;
+&lt;input id=&quot;n&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;12&quot;&gt;
+&lt;button id=&quot;run&quot;&gt;Calcular cuadrado&lt;/button&gt;
+&lt;p id=&quot;out&quot; role=&quot;status&quot;&gt;En espera&lt;/p&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Web Workers soportados: ' + (typeof Worker !== 'undefined');
-&lt;/script&gt;">Ejemplo Base</button>
+const run = document.getElementById(&quot;run&quot;);
+const out = document.getElementById(&quot;out&quot;);
+run.onclick = () =&gt; {
+  const n = document.getElementById(&quot;n&quot;).valueAsNumber;
+  if (!Number.isInteger(n) || n &lt; 0 || n &gt; 1000) {
+    out.textContent = &quot;Entrada inválida&quot;; return;
+  }
+  let url, worker, timer;
+  const finish = text =&gt; {
+    clearTimeout(timer);
+    if (worker) worker.terminate();
+    if (url) URL.revokeObjectURL(url);
+    run.disabled = false;
+    out.textContent = text;
+  };
+  try {
+    url = URL.createObjectURL(new Blob([
+      &quot;self.onmessage = e =&gt; self.postMessage(e.data * e.data);&quot;
+    ], {type:&quot;text/javascript&quot;}));
+    worker = new Worker(url);
+    run.disabled = true;
+    worker.onmessage = e =&gt; finish(&quot;Cuadrado: &quot; + e.data);
+    worker.onerror = e =&gt; { e.preventDefault(); finish(&quot;Worker bloqueado aquí; usa localhost.&quot;); };
+    worker.onmessageerror = () =&gt; finish(&quot;Error de recepción&quot;);
+    timer = setTimeout(() =&gt; finish(&quot;Tiempo agotado&quot;), 5000);
+    worker.postMessage(n);
+  } catch (e) { finish(&quot;Worker no disponible aquí; usa localhost.&quot;); }
+};
+&lt;/script&gt;">Cuadrado con Blob Worker</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;label for="n"&gt;Número&lt;/label&gt;
+&lt;input id="n" type="number" min="0" max="1000" value="12"&gt;
+&lt;button id="run"&gt;Calcular cuadrado&lt;/button&gt;
+&lt;p id="out" role="status"&gt;En espera&lt;/p&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Web Workers soportados: ' + (typeof Worker !== 'undefined');
+const run = document.getElementById("run");
+const out = document.getElementById("out");
+run.onclick = () =&gt; {
+  const n = document.getElementById("n").valueAsNumber;
+  if (!Number.isInteger(n) || n &lt; 0 || n &gt; 1000) {
+    out.textContent = "Entrada inválida"; return;
+  }
+  let url, worker, timer;
+  const finish = text =&gt; {
+    clearTimeout(timer);
+    if (worker) worker.terminate();
+    if (url) URL.revokeObjectURL(url);
+    run.disabled = false;
+    out.textContent = text;
+  };
+  try {
+    url = URL.createObjectURL(new Blob([
+      "self.onmessage = e =&gt; self.postMessage(e.data * e.data);"
+    ], {type:"text/javascript"}));
+    worker = new Worker(url);
+    run.disabled = true;
+    worker.onmessage = e =&gt; finish("Cuadrado: " + e.data);
+    worker.onerror = e =&gt; { e.preventDefault(); finish("Worker bloqueado aquí; usa localhost."); };
+    worker.onmessageerror = () =&gt; finish("Error de recepción");
+    timer = setTimeout(() =&gt; finish("Tiempo agotado"), 5000);
+    worker.postMessage(n);
+  } catch (e) { finish("Worker no disponible aquí; usa localhost."); }
+};
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../22.%20Notifications/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=WEB%20WORKERS.md">Apuntes</a> <a class="nav-btn" href="../21.%20Cache/index.html">Siguiente módulo</a></div></section>
-    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
+    </main><div data-academy-slide-controls="dots"></div><script src="worker.js" defer></script><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

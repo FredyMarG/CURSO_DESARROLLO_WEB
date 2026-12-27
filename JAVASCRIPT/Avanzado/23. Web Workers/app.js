@@ -1,244 +1,156 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: WEB WORKERS API
- * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * Laboratorio M55: un Worker dedicado por cálculo, con cancelación y limpieza.
+ * El motor común conserva navegación, progreso y presentación.
  */
-
 (function () {
-    // Activamos el modo estricto para garantizar rigor en la ejecución de JavaScript
-    'use strict'; // Activa el modo estricto de JavaScript
+    'use strict';
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    // Objeto centralizado que almacena el estado reactivo de la presentación y del laboratorio
-    const AppState = {
-        // Índice de la diapositiva actualmente visible (1 a 11)
-        currentSlide: 1,
-        // Cantidad total de diapositivas interactivas
-        totalSlides: 12,
-        // Modo de visualización activo: 'slides' (presentación) o 'guide' (documento continuo)
-        viewMode: 'slides',
-        overviewOpen: false,
+    function init() {
+        // Recuperamos los controles del laboratorio; la navegación sigue siendo global.
+        const by = id => document.getElementById(id);
+        const start = by('btnStartWorker');
+        const cancel = by('btnTerminateWorker');
+        const input = by('wwIterations');
+        const test = by('btnTestUiFluency');
+        const clear = by('btnClearWwLogs');
+        const status = by('wwStatusText');
+        const badge = by('wwBadgeState');
+        const banner = by('wwStatusBanner');
+        const result = by('wwWorkerResult');
+        const time = by('wwElapsedTime');
+        const logPanel = by('wwLogTerminal');
+        let active = null; // Identidad de la ejecución actual; las anteriores se ignoran.
+        let clicks = 0; // Solo cuenta interacciones explícitas con el botón de prueba.
 
-        // Estado del laboratorio interactivo de Web Workers
-        wwLab: {
-            // Referencia a la instancia activa de Worker
-            worker: null,
-            // Contador de clics realizados en la interfaz principal para probar fluidez
-            uiClicks: 0,
-            // Marca de tiempo de inicio del cálculo para medir duración
-            startTime: 0
+        // Tratamos mensajes y errores como texto, nunca como HTML interpretado.
+        function log(message) {
+            const row = document.createElement('div');
+            row.className = 'ww-log-line';
+            const stamp = document.createElement('span');
+            stamp.className = 'ww-log-time';
+            stamp.textContent = '[' + new Date().toLocaleTimeString('es-CO') + '] ';
+            const detail = document.createElement('span');
+            detail.textContent = message;
+            row.append(stamp, detail);
+            logPanel.append(row);
+            // Acotamos memoria y tamaño del registro sin afectar el estado del cálculo.
+            while (logPanel.children.length > 40) logPanel.firstElementChild.remove();
+            logPanel.scrollTop = logPanel.scrollHeight;
         }
-    };
 
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
+        // Actualizamos el texto anunciado, no solo el color del estado.
+        function render(state, message, value, elapsed) {
+            const labels = { idle: 'Listo', running: 'Ejecutando', done: 'Completado', error: 'Error', cancel: 'Cancelado' };
+            banner.className = 'ww-status-banner is-' + state;
+            status.textContent = message;
+            badge.textContent = labels[state];
+            result.textContent = value;
+            time.textContent = elapsed;
+        }
 
-    /* ==========================================================================
-       3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
-       ========================================================================== */
-    // Orquesta la paginación, barra de progreso, atajos de teclado y modal de índice
-    // La navegación pertenece al motor compartido slides.js; conserva la simulación.
+        // Invalida primero la identidad para que ninguna respuesta tardía cambie la UI.
+        function cleanup(run, restoreFocus = true) {
+            if (active !== run) return;
+            active = null;
+            clearTimeout(run.timer);
+            if (run.worker) {
+                // Desconectamos los receptores y detenemos una tarea que ya no necesitamos.
+                run.worker.onmessage = run.worker.onerror = run.worker.onmessageerror = null;
+                run.worker.terminate();
+            }
+            // Revocamos incluso si el constructor falló después de crear la URL temporal.
+            if (run.url) URL.revokeObjectURL(run.url);
+            const returnFocus = restoreFocus && document.activeElement === cancel;
+            start.disabled = false;
+            cancel.disabled = true;
+            input.disabled = false;
+            if (returnFocus) start.focus();
+        }
 
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE WEB WORKERS (WWLabController)
-       ========================================================================== */
-    // Gestiona la ejecución real de un Worker en segundo plano y mide la fluidez del hilo principal
-    const WWLabController = {
-        // Ejecuta esta operación dentro del flujo interactivo (init() {).
-        init() {
-            this.banner = document.getElementById('wwStatusBanner'); // Obtiene referencia al elemento del DOM
-            this.statusText = document.getElementById('wwStatusText'); // Obtiene referencia al elemento del DOM
-            this.badgeState = document.getElementById('wwBadgeState'); // Obtiene referencia al elemento del DOM
+        // Toda salida de una ejecución usa el mismo camino de liberación.
+        function finish(run, state, message, value) {
+            if (active !== run) return;
+            const elapsed = Math.round(performance.now() - run.started) + ' ms';
+            cleanup(run);
+            render(state, message, value, elapsed);
+            log(message);
+        }
 
-            this.uiClicksEl = document.getElementById('wwUiClicks'); // Obtiene referencia al elemento del DOM
-            this.workerResultEl = document.getElementById('wwWorkerResult'); // Obtiene referencia al elemento del DOM
-            this.elapsedTimeEl = document.getElementById('wwElapsedTime'); // Obtiene referencia al elemento del DOM
-
-            this.btnStart = document.getElementById('btnStartWorker'); // Obtiene referencia al elemento del DOM
-            this.btnTestUi = document.getElementById('btnTestUiFluency'); // Obtiene referencia al elemento del DOM
-            this.btnTerminate = document.getElementById('btnTerminateWorker'); // Obtiene referencia al elemento del DOM
-            this.btnClearLogs = document.getElementById('btnClearWwLogs'); // Obtiene referencia al elemento del DOM
-            this.terminal = document.getElementById('wwLogTerminal'); // Obtiene referencia al elemento del DOM
-
-            this.bindControls();
-        },
-
-        // Crea una instancia de Worker compatible tanto con localhost (worker.js) como con file:// (Blob)
-        createWorkerInstance() {
-            try { // Inicia bloque protegido contra errores
-                // Si estamos bajo protocolo http/https usamos el archivo externo worker.js directamente
-                if (window.location.protocol !== 'file:') { // Evalúa condición lógica
-                    return new Worker('worker.js', { name: 'worker-calculo-intensivo' }); // Retorna el resultado de la función
+        start.addEventListener('click', () => {
+            if (active) return; // Impide calcular dos veces con el mismo controlador.
+            const n = input.valueAsNumber;
+            if (!Number.isSafeInteger(n) || n < 0 || n > 10_000_000) {
+                render('error', 'Usa un entero entre 0 y 10000000.', 'Sin resultado', '—');
+                input.focus();
+                return;
+            }
+            const run = { worker: null, url: null, timer: null, started: performance.now() };
+            active = run;
+            try {
+                // En HTTP(S) el navegador carga el archivo real del mismo origen.
+                if (typeof window.Worker !== 'function') throw new Error('Worker no disponible');
+                let source = 'worker.js';
+                let mode = 'archivo del mismo origen';
+                if (window.location.protocol === 'file:') {
+                    // El Blob usa exactamente la función local conocida, sin aceptar código externo.
+                    const code = calcularSumaMensaje.toString() + '\nself.onmessage = e => self.postMessage(calcularSumaMensaje(e.data));';
+                    run.url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+                    source = run.url;
+                    mode = 'Blob local';
                 }
-            } catch (_) {
-                // Si falla por seguridad local, continuamos hacia el respaldo con Blob
-            }
-
-            // Respaldo dinámico mediante Blob para que funcione incluso abriendo index.html con doble clic
-            const workerCode = `
-                self.onmessage = (e) => {
-                    const { iteraciones } = e.data;
-                    let suma = 0;
-                    for (let i = 0; i < iteraciones; i++) {
-                        suma += i;
+                const worker = new window.Worker(source, { name: 'worker-calculo-intensivo' });
+                run.worker = worker;
+                // Registramos todos los receptores antes de enviar los datos.
+                worker.onmessage = event => {
+                    const data = event.data;
+                    if (data?.ok !== true || data.iteraciones !== n || !Number.isSafeInteger(data.suma)) {
+                        finish(run, 'error', 'Respuesta inválida del Worker.', 'Sin resultado');
+                        return;
                     }
-                    self.postMessage(suma);
+                    finish(run, 'done', 'Cálculo completado (' + mode + ').', String(data.suma));
                 };
-            `;
-            const blob = new Blob([workerCode], { type: 'application/javascript' }); // Declara e inicializa variable local
-            const blobUrl = URL.createObjectURL(blob); // Declara e inicializa variable local
-            return new Worker(blobUrl, { name: 'worker-calculo-blob' }); // Retorna el resultado de la función
-        },
-
-        // Vincula los eventos de los botones del laboratorio
-        bindControls() {
-            // Botón para probar que la interfaz nunca se congela durante el cálculo
-            if (this.btnTestUi) { // Evalúa condición lógica
-                this.btnTestUi.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    AppState.wwLab.uiClicks++;
-                    if (this.uiClicksEl) this.uiClicksEl.textContent = AppState.wwLab.uiClicks; // Evalúa condición lógica
-                });
+                worker.onerror = event => {
+                    event.preventDefault(); // El mensaje se informa explícitamente en el laboratorio.
+                    finish(run, 'error', 'Error en Worker: ' + (event.message || 'no pudo ejecutarse'), 'Sin resultado');
+                };
+                worker.onmessageerror = () => finish(run, 'error', 'No se pudo deserializar la respuesta.', 'Sin resultado');
+                // La espera incluye arranque y transferencia; no es un benchmark de CPU.
+                run.timer = setTimeout(() => finish(run, 'error', 'Tiempo de espera agotado.', 'Sin resultado'), 30000);
+                const moveFocus = document.activeElement === start;
+                cancel.disabled = false;
+                if (moveFocus) cancel.focus();
+                start.disabled = true;
+                input.disabled = true;
+                render('running', 'Calculando ' + n + ' iteraciones (' + mode + ')…', 'Calculando…', '…');
+                log('postMessage: ' + n + ' iteraciones.');
+                worker.postMessage({ iteraciones: n });
+            } catch (error) {
+                // Constructor, Blob, seguridad o envío pueden fallar de forma síncrona.
+                finish(run, 'error', 'No se pudo iniciar: ' + error.message, 'Sin resultado');
             }
+        });
 
-            // Botón para iniciar el cálculo pesado en el Web Worker
-            if (this.btnStart) { // Evalúa condición lógica
-                this.btnStart.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (typeof window.Worker === 'undefined') { // Evalúa condición lógica
-                        this.log('❌ Tu navegador no soporta Web Workers.');
-                        return; // Retorna el resultado de la función
-                    }
-
-                    // Si existía un worker previo, lo limpiamos antes de crear uno nuevo
-                    this.cleanupWorker();
-
-                    // Actualizamos interfaz al estado de ejecución
-                    if (this.banner) this.banner.className = 'ww-status-banner is-running'; // Evalúa condición lógica
-                    if (this.statusText) this.statusText.textContent = 'Calculando 500,000,000 iteraciones en hilo secundario...'; // Evalúa condición lógica
-                    if (this.badgeState) { // Evalúa condición lógica
-                        this.badgeState.textContent = 'Ejecutando ⚙️'; // Actualiza contenido en el DOM
-                        this.badgeState.className = 'badge badge-cyan';
-                    }
-                    if (this.workerResultEl) this.workerResultEl.textContent = 'Calculando...'; // Evalúa condición lógica
-                    if (this.elapsedTimeEl) this.elapsedTimeEl.textContent = '...'; // Evalúa condición lógica
-
-                    this.btnStart.disabled = true;
-                    if (this.btnTerminate) this.btnTerminate.disabled = false; // Evalúa condición lógica
-
-                    // Creamos el worker y guardamos el tiempo de inicio
-                    AppState.wwLab.startTime = performance.now();
-                    const worker = this.createWorkerInstance(); // Declara e inicializa variable local
-                    AppState.wwLab.worker = worker;
-
-                    this.log('🚀 [main.js -> worker] postMessage({ iteraciones: 500000000 }) enviado.');
-                    worker.postMessage({ iteraciones: 500_000_000 });
-
-                    // Escuchamos la respuesta final del hilo secundario
-                    worker.onmessage = (e) => {
-                        const elapsed = Math.round(performance.now() - AppState.wwLab.startTime); // Declara e inicializa variable local
-                        if (this.banner) this.banner.className = 'ww-status-banner is-done'; // Evalúa condición lógica
-                        if (this.statusText) this.statusText.textContent = 'Cálculo completado sin congelar el Main Thread.'; // Evalúa condición lógica
-                        if (this.badgeState) { // Evalúa condición lógica
-                            this.badgeState.textContent = 'Completado ✅'; // Actualiza contenido en el DOM
-                            this.badgeState.className = 'badge badge-emerald';
-                        }
-                        if (this.workerResultEl) this.workerResultEl.textContent = e.data.toLocaleString('es-ES'); // Evalúa condición lógica
-                        if (this.elapsedTimeEl) this.elapsedTimeEl.textContent = `${elapsed} ms`; // Evalúa condición lógica
-
-                        this.log(`📥 [onmessage] Resultado recibido en ${elapsed} ms: ${e.data.toLocaleString('es-ES')}`);
-                        this.cleanupWorker();
-                    };
-
-                    // Capturamos posibles errores del worker
-                    worker.onerror = (err) => {
-                        if (this.banner) this.banner.className = 'ww-status-banner'; // Evalúa condición lógica
-                        if (this.statusText) this.statusText.textContent = `Error en worker: ${err.message}`; // Evalúa condición lógica
-                        this.log(`❌ [onerror] Fallo en el hilo secundario: ${err.message}`);
-                        this.cleanupWorker();
-                    };
-                });
+        cancel.addEventListener('click', () => {
+            if (active) finish(active, 'cancel', 'Cálculo cancelado con terminate().', 'Abortado');
+        });
+        test.addEventListener('click', () => {
+            clicks++;
+            by('wwUiClicks').textContent = String(clicks);
+        });
+        clear.addEventListener('click', () => {
+            logPanel.replaceChildren();
+            log('Registro limpiado.');
+        });
+        // No dejamos trabajo pendiente al abandonar ni una UI congelada al regresar.
+        window.addEventListener('pagehide', () => {
+            if (active) {
+                cleanup(active, false);
+                render('idle', 'En espera (cálculo anterior descartado).', '—', '—');
             }
-
-            // Botón para abortar manualmente el worker con terminate()
-            if (this.btnTerminate) { // Evalúa condición lógica
-                this.btnTerminate.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (AppState.wwLab.worker) { // Evalúa condición lógica
-                        this.cleanupWorker();
-                        if (this.banner) this.banner.className = 'ww-status-banner'; // Evalúa condición lógica
-                        if (this.statusText) this.statusText.textContent = 'Worker destruido manualmente con terminate().'; // Evalúa condición lógica
-                        if (this.badgeState) { // Evalúa condición lógica
-                            this.badgeState.textContent = 'Terminado 🛑'; // Actualiza contenido en el DOM
-                            this.badgeState.className = 'badge badge-purple';
-                        }
-                        if (this.workerResultEl) this.workerResultEl.textContent = 'Abortado'; // Evalúa condición lógica
-                        this.log('🛑 [worker.terminate()] Hilo secundario destruido inmediatamente.');
-                    }
-                });
-            }
-
-            // Botón para limpiar el terminal del laboratorio
-            if (this.btnClearLogs) { // Evalúa condición lógica
-                this.btnClearLogs.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (this.terminal) { // Evalúa condición lógica
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
-                        this.log('🧹 Terminal de eventos limpiado.');
-                    }
-                });
-            }
-        },
-
-        // Termina la instancia activa del worker y restablece los botones
-        cleanupWorker() {
-            if (AppState.wwLab.worker) { // Evalúa condición lógica
-                AppState.wwLab.worker.terminate();
-                AppState.wwLab.worker = null;
-            }
-            if (this.btnStart) this.btnStart.disabled = false; // Evalúa condición lógica
-            if (this.btnTerminate) this.btnTerminate.disabled = true; // Evalúa condición lógica
-        },
-
-        // Registra una línea con marca temporal en el terminal
-        log(message) {
-            if (!this.terminal) return; // Evalúa condición lógica
-
-            const now = new Date(); // Declara e inicializa variable local
-            // Constante timeStr: inicializa el arreglo de elementos ([).
-            const timeStr = [
-                String(now.getHours()).padStart(2, '0'),
-                String(now.getMinutes()).padStart(2, '0'),
-                String(now.getSeconds()).padStart(2, '0')
-            ].join(':');
-
-            const line = document.createElement('div'); // Declara e inicializa variable local
-            line.className = 'ww-log-line';
-            line.innerHTML = `
-                <span class="ww-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
-
-            this.terminal.appendChild(line);
-            this.terminal.scrollTop = this.terminal.scrollHeight;
-        }
-    };
-
-    /* ==========================================================================
-       5. ARRANQUE DE LA APLICACIÓN (DOM READY)
-       ========================================================================== */
-    function startApplication() { // Define función reutilizable
-        // El motor común ya controla las diapositivas.
-        WWLabController.init();
+        });
     }
 
-    if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
-        document.addEventListener('DOMContentLoaded', startApplication);
-    } else {
-        startApplication();
-    }
+    // Los scripts defer se ejecutan después de construir el documento.
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 })();
-

@@ -1,5 +1,5 @@
 /**
- * Ejecuta cálculo numérico con respaldo seguro y renderiza texto sin riesgo XSS.
+ * Suma primos en un Worker si es posible; identifica el respaldo y muestra texto literal.
  */
 (function () {
     const inputN = document.getElementById("ex31c-n");
@@ -9,10 +9,13 @@
     if (!btn || !salida) return;
     if (inputTag) inputTag.value = "<img src=x onerror=alert(1)>";
 
+    // Función autosuficiente: se comparte con el Blob sin depender del DOM.
     function sumarPrimos(limite) {
-        let suma = 0;
+        // Validamos también en el receptor, antes de cualquier cálculo.
+        if (!Number.isInteger(limite) || limite < 10 || limite > 5000) throw new RangeError("N inválido");
+        let suma = 0; // Acumula primos, no todos los números del rango.
         for (let n = 2; n <= limite; n++) {
-            let esPrimo = true;
+            let esPrimo = true; // Basta buscar divisores hasta la raíz cuadrada.
             for (let d = 2; d * d <= n; d++) {
                 if (n % d === 0) { esPrimo = false; break; }
             }
@@ -22,6 +25,7 @@
     }
 
     btn.addEventListener("click", async () => {
+        if (btn.disabled) return; // Evita envíos concurrentes.
         const limite = Number(inputN.value);
         if (!Number.isInteger(limite) || limite < 10 || limite > 5000) {
             salida.className = "output academy-feedback-result academy-feedback-error"; // Identifica el estado de la práctica con la plantilla global.
@@ -34,23 +38,36 @@
         let total;
         let worker;
         let url;
+        let timer;
+        let modo = "Worker real";
+        const recuperarFoco = document.activeElement === btn;
+        salida.textContent = "Calculando…";
         try {
             const fuente = sumarPrimos.toString() + "\nself.onmessage = e => self.postMessage(sumarPrimos(e.data));";
             url = URL.createObjectURL(new Blob([fuente], { type: "text/javascript" }));
             worker = new Worker(url);
             total = await new Promise((resolve, reject) => {
-                worker.onmessage = e => resolve(e.data);
+                worker.onmessage = e => {
+                    if (Number.isSafeInteger(e.data) && e.data >= 0) resolve(e.data);
+                    else reject(new Error("Respuesta inválida"));
+                };
                 worker.onerror = e => { e.preventDefault(); reject(new Error("Worker no disponible")); };
+                worker.onmessageerror = () => reject(new Error("Error de recepción"));
+                timer = setTimeout(() => reject(new Error("Tiempo agotado")), 5000);
                 worker.postMessage(limite);
             });
         } catch (_) {
-            total = sumarPrimos(limite); // Respaldo acotado al rango validado.
+            modo = "Respaldo síncrono (no Worker)";
         } finally {
+            // Si hay un Worker, se detiene antes de ejecutar el respaldo.
+            clearTimeout(timer);
             if (worker) worker.terminate();
             if (url) URL.revokeObjectURL(url);
-            btn.disabled = false;
         }
+        if (modo !== "Worker real") total = sumarPrimos(limite); // Rango validado.
+        btn.disabled = false;
+        if (recuperarFoco && document.activeElement === document.body) btn.focus();
         salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
-        salida.textContent = `Primos <= ${limite}: suma = ${total} | Etiqueta segura: ${etiqueta}`;
+        salida.textContent = `Primos <= ${limite}: suma = ${total} | Etiqueta segura: ${etiqueta} | Modo: ${modo}`;
     });
 })();

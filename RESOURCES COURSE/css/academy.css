@@ -14687,7 +14687,7 @@ body[data-tech="js"] .nt-dashboard-mockup .nt-log-time {
 }
 
 /* Simulador 23. Web Workers: reglas educativas aisladas. */
-body[data-tech="js"] .academy-js-simulator .ww-dashboard-mockup {
+body[data-tech="js"] .ww-dashboard-mockup {
     /* Fondo oscuro glassmorphism con 85% de opacidad */
     background: rgba(8, 12, 22, 0.85);
     /* Borde fino translúcido */
@@ -14707,7 +14707,7 @@ body[data-tech="js"] .academy-js-simulator .ww-dashboard-mockup {
     /* Sombra de profundidad elevada */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
-body[data-tech="js"] .academy-js-simulator .ww-status-banner {
+body[data-tech="js"] .ww-dashboard-mockup .ww-status-banner {
     /* Fondo oscuro translúcido */
     background: rgba(14, 21, 38, 0.75);
     /* Borde fino sutil */
@@ -14729,27 +14729,27 @@ body[data-tech="js"] .academy-js-simulator .ww-status-banner {
     /* Transición suave */
     transition: all var(--transition-fast);
 }
-body[data-tech="js"] .academy-js-simulator .ww-status-banner.is-running {
+body[data-tech="js"] .ww-dashboard-mockup .ww-status-banner.is-running {
     /* Borde cian brillante */
     border-color: var(--tech-accent);
     /* Resplandor suave cian */
     box-shadow: 0 0 18px var(--tech-accent-soft);
 }
-body[data-tech="js"] .academy-js-simulator .ww-status-banner.is-done {
+body[data-tech="js"] .ww-dashboard-mockup .ww-status-banner.is-done {
     /* Borde verde esmeralda */
     border-color: var(--emerald);
     /* Resplandor suave esmeralda */
     box-shadow: 0 0 18px var(--emerald-glow);
 }
-body[data-tech="js"] .academy-js-simulator .ww-metrics-grid {
+body[data-tech="js"] .ww-dashboard-mockup .ww-metrics-grid {
     /* Rejilla CSS adaptable */
     display: grid;
-    /* Columnas automáticas con ancho mínimo de 190px */
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    /* Columnas automáticas de hasta 190px mínimos sin desbordar */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
     /* Separación entre tarjetas */
     gap: 0.85rem;
 }
-body[data-tech="js"] .academy-js-simulator .ww-metric-card {
+body[data-tech="js"] .ww-dashboard-mockup .ww-metric-card {
     /* Fondo oscuro de tarjeta */
     background: rgba(14, 21, 38, 0.65);
     /* Borde fino sutil */
@@ -14765,13 +14765,13 @@ body[data-tech="js"] .academy-js-simulator .ww-metric-card {
     /* Separación interna */
     gap: 0.35rem;
 }
-body[data-tech="js"] .academy-js-simulator .ww-metric-label {
+body[data-tech="js"] .ww-dashboard-mockup .ww-metric-label {
     /* Tamaño compacto */
     font-size: 0.78rem;
     /* Color atenuado */
     color: var(--text-dim);
 }
-body[data-tech="js"] .academy-js-simulator .ww-metric-value {
+body[data-tech="js"] .ww-dashboard-mockup .ww-metric-value {
     /* Tipografía monoespaciada */
     font-family: var(--font-mono);
     /* Tamaño grande legible */
@@ -14781,9 +14781,9 @@ body[data-tech="js"] .academy-js-simulator .ww-metric-value {
     /* Color cian brillante */
     color: var(--tech-accent);
     /* Permite partir números largos */
-    word-break: break-all;
+    overflow-wrap: anywhere;
 }
-body[data-tech="js"] .academy-js-simulator .ww-controls-bar {
+body[data-tech="js"] .ww-dashboard-mockup .ww-controls-bar {
     /* Contenedor flexible horizontal */
     display: flex;
     /* Permite ajuste de línea */
@@ -14793,7 +14793,7 @@ body[data-tech="js"] .academy-js-simulator .ww-controls-bar {
     /* Separación entre botones */
     gap: 0.55rem;
 }
-body[data-tech="js"] .academy-js-simulator .ww-log-terminal {
+body[data-tech="js"] .ww-dashboard-mockup .ww-log-terminal {
     /* Fondo negro azabache */
     background: #050811;
     /* Borde fino sutil */
@@ -14815,13 +14815,13 @@ body[data-tech="js"] .academy-js-simulator .ww-log-terminal {
     /* Color verde consola */
     color: var(--emerald);
 }
-body[data-tech="js"] .academy-js-simulator .ww-log-line {
+body[data-tech="js"] .ww-dashboard-mockup .ww-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
     /* Establece el margen exterior inferior en 0.2rem. */
     word-break: break-all;
 }
-body[data-tech="js"] .academy-js-simulator .ww-log-time {
+body[data-tech="js"] .ww-dashboard-mockup .ww-log-time {
     /* Color atenuado */
     color: var(--text-dim);
     /* Espacio derecho */
@@ -14829,6 +14829,40 @@ body[data-tech="js"] .academy-js-simulator .ww-log-time {
 }
 
 /* Simulador 24. Service Workers: reglas educativas aisladas. */
+/* Los controles de M55 conservan el tema y se adaptan al ancho disponible. */
+body[data-tech="js"] .ww-dashboard-mockup {
+    min-width: 0;
+    max-width: 100%;
+    color: #f1f5f9;
+    overflow-wrap: anywhere;
+}
+body[data-tech="js"] .ww-dashboard-mockup #wwIterations {
+    width: min(100%, 16rem);
+    min-width: 0;
+    padding: .6rem;
+    color: #f1f5f9;
+    background: #0e1526;
+    border: 1px solid #94a3b8;
+    border-radius: var(--radius-sm);
+}
+body[data-tech="js"] .ww-dashboard-mockup .ww-metric-label,
+body[data-tech="js"] .ww-dashboard-mockup .ww-log-time {
+    color: #cbd5e1;
+}
+body[data-tech="js"] .ww-dashboard-mockup .ww-log-terminal {
+    overflow-wrap: anywhere;
+    color: #d1fae5;
+}
+body[data-tech="js"] .ww-dashboard-mockup :is(button, input, [tabindex]):focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 2px;
+}
+body[data-tech="js"] .ww-dashboard-mockup .ww-controls-bar button {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+}
+
 body[data-tech="js"] .academy-js-simulator .sw-dashboard-mockup {
     /* Fondo oscuro glassmorphism con 85% de opacidad */
     background: rgba(8, 12, 22, 0.85);

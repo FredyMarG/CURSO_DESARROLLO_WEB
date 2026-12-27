@@ -1910,3 +1910,77 @@ test('M54: laboratorio literal y paridad del lector offline',()=>{
     assert.deepEqual(output,['intentar nativo','interno','interno','interno','interno','interno']);
     assert.match(guide,/Service Worker es ampliación posterior/);
 });
+
+
+test('M55: protocolo real, validación, límites, precisión y receptor del Worker',()=>{
+    const dir='JAVASCRIPT/Avanzado/23. Web Workers/';
+    const {calcularSumaMensaje}=require('../'+dir+'worker.js');
+    for(const n of [0,1,5,1000,10_000_000]){
+        const data=calcularSumaMensaje({iteraciones:n});
+        assert.deepEqual(data,{ok:true,iteraciones:n,suma:n*(n-1)/2 || 0});
+    }
+    for(const data of [null,{}, {iteraciones:'3'}, {iteraciones:-1}, {iteraciones:1.5},{iteraciones:10_000_001},{iteraciones:Infinity}])assert.equal(calcularSumaMensaje(data).ok,false);
+    const replies=[];
+    class WorkerGlobalScope {postMessage(v){replies.push(v);}}
+    const self=new WorkerGlobalScope();
+    vm.runInNewContext(read(dir+'worker.js'),{self,WorkerGlobalScope});
+    self.onmessage({data:{iteraciones:1000}});
+    self.onmessage({data:{}});
+    assert.equal(replies[0].suma,499500);
+    assert.equal(replies[1].ok,false);
+    const plainWindow={};vm.runInNewContext(read(dir+'worker.js'),{self:plainWindow});
+    assert.equal(plainWindow.onmessage,undefined);
+});
+
+test('M55: controlador Blob local, errores síncronos, recepción, cancelación y descarte tardío',()=>{
+    const dir='JAVASCRIPT/Avanzado/23. Web Workers/';
+    const elements=new Map(),revoke=[],created=[],listeners={};let current=null,throwConstructor=false;
+    function element(){
+        return {events:{},children:[],textContent:'',disabled:false,valueAsNumber:1000,
+            addEventListener(k,f){this.events[k]=f;},append(...nodes){this.children.push(...nodes);},
+            replaceChildren(){this.children=[];},focus(){current=this;}};
+    }
+    const by=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+    class FakeWorker {
+        constructor(url){if(throwConstructor)throw Error('<b>fallo</b>');this.url=url;created.push(this);}
+        postMessage(data){this.data=data;}
+        terminate(){this.dead=true;}
+    }
+    let blob,urls=0;
+    const URL={createObjectURL(value){blob=value;return 'blob:'+ ++urls;},revokeObjectURL(value){revoke.push(value);}};
+    const window={Worker:FakeWorker,location:{protocol:'file:'},addEventListener(k,v){listeners[k]=v;}};
+    const document={readyState:'complete',getElementById:by,createElement:element,get activeElement(){return current;}};
+    const context={window,document,URL,Blob,performance,setTimeout:()=>123,clearTimeout(){}};
+    vm.runInNewContext(read(dir+'worker.js')+'\n'+read(dir+'app.js'),context);
+    const start=by('btnStartWorker'),cancel=by('btnTerminateWorker'),status=by('wwStatusText');
+    start.focus();start.events.click();
+    assert.equal(start.disabled,true);assert.equal(current,cancel);
+    assert.equal(created[0].data.iteraciones,1000);
+    const late=created[0].onmessage;
+    cancel.events.click();assert.equal(created[0].dead,true);
+    assert.equal(current,start);assert.equal(by('wwWorkerResult').textContent,'Abortado');
+    late({data:{ok:true,iteraciones:1000,suma:499500}});assert.equal(by('wwWorkerResult').textContent,'Abortado');
+    start.events.click();created[1].onmessage({data:{ok:true,iteraciones:1000,suma:499500}});
+    assert.equal(by('wwWorkerResult').textContent,'499500');assert.match(status.textContent,/Blob local/);
+    start.events.click();created[2].onmessageerror();assert.match(status.textContent,/deserializar/);
+    start.events.click();listeners.pagehide();assert.equal(start.disabled,false);
+    throwConstructor=true;start.events.click();assert.match(status.textContent,/<b>fallo<\/b>/);
+    assert.equal(by('wwLogTerminal').children.at(-1).children.at(-1).textContent,'No se pudo iniciar: <b>fallo</b>');
+    assert.equal(start.disabled,false);assert.equal(cancel.disabled,true);
+    assert.deepEqual(revoke,['blob:1','blob:2','blob:3','blob:4','blob:5']);
+    assert.ok(blob instanceof Blob);
+    by('wwIterations').valueAsNumber=NaN;start.events.click();assert.equal(created.length,4);
+    assert.equal(current,by('wwIterations'));
+});
+
+test('M55: solución literal 31C y paridad offline del diagnóstico de copia y transferencia',()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/WEB WORKERS.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['WEB WORKERS.md'],guide);assert.equal(Object.keys(packed).length,70);
+    const code=fences(guide).find(c=>c.includes('const original = { datos:'));
+    const out=[];vm.runInNewContext(code,{structuredClone,ArrayBuffer,console:{log:(...v)=>out.push(v)}});
+    assert.deepEqual(out,[[2,3,0,4],['DataCloneError']]);
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Workers y XSS/';
+    assert.equal(blocks(read(dir+'index.html')).at(-1),read(dir+'app.js').trim());
+    assert.match(read(dir+'app.js'),/Respaldo síncrono/);
+});

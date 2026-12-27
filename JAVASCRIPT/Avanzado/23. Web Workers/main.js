@@ -43,8 +43,8 @@ class WorkerSimulado {
         // Mostramos en consola el envío desde el hilo principal
         console.log(`   📤 [Hilo Principal -> '${this.name}'] postMessage(${JSON.stringify(datos)})`);
 
-        // Simulamos el procesamiento en segundo plano y el retorno de la respuesta
-        if (datos && datos.accion === "calcular") {
+        // Modelo síncrono para practicar el protocolo; no crea un hilo ni mide concurrencia.
+        if (datos && datos.accion === "calcular" && Number.isSafeInteger(datos.iteraciones) && datos.iteraciones >= 0 && datos.iteraciones <= 10_000_000) {
             // Calculamos la suma solicitada
             let suma = 0;
             // Itera paso a paso sobre la colección o rango hasta agotar la condición.
@@ -62,13 +62,13 @@ class WorkerSimulado {
     terminate() {
         // Marcamos el worker como inactivo
         this._activo = false;
-        // Confirmamos la liberación de memoria en consola
-        console.log(`   🛑 [terminate()] Worker '${this.name}' finalizado y memoria liberada.`);
+        // Confirmamos el cambio de estado del modelo en consola
+        console.log(`   🛑 [terminate()] Worker '${this.name}' marcado como inactivo (modelo).`);
     }
 }
 
-// Seleccionamos la clase nativa en el navegador o el simulador en Node.js
-const WorkerAPI = esEntornoNavegador ? window.Worker : WorkerSimulado;
+// Proporcionamos únicamente el modelo síncrono; el laboratorio usa la API nativa.
+const WorkerAPI = WorkerSimulado; // La guía de consola nunca inicia un Worker real.
 
 /* ==========================================================================
    UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
@@ -91,22 +91,22 @@ imprimirTitulo(1, "¿QUÉ SON LOS WEB WORKERS? (SINGLE-THREAD VS MULTIHILO)");
 
 // Explicamos el problema del hilo único y la solución de los Web Workers
 console.log("⚠️ Problema del Hilo Único (Main Thread):");
-console.log("   - JavaScript ejecuta lógica, eventos de clic y renderizado de UI en un solo hilo.");
-console.log("   - Una tarea pesada (ej. bucle de millones de iteraciones) congela toda la página.");
+console.log("   - El hilo principal procesa tareas JS y eventos; el trabajo largo puede retrasar la presentación.");
+console.log("   - Una tarea pesada (ej. bucle de millones de iteraciones) puede retrasar la respuesta de la página.");
 console.log("\n✅ Solución con Web Workers:");
-console.log("   - Crean hilos secundarios reales del sistema operativo en segundo plano.");
-console.log("   - La interfaz de usuario permanece fluida y respondiendo a clics en todo momento.");
+console.log("   - Crean contextos de ejecución separados; el sistema decide cómo planificarlos.");
+console.log("   - La UI puede responder mientras se calcula; hay costes de arranque y mensajería.");
 
 /* ==========================================================================
    BLOQUE 2: TIPOS DE WEB WORKERS
    ========================================================================== */
 // Imprimimos la cabecera del segundo bloque
-imprimirTitulo(2, "TIPOS DE WEB WORKERS: DEDICATED, SERVICE Y ABSTRACT WORKER");
+imprimirTitulo(2, "TIPOS DE WEB WORKERS: DEDICATED, SHARED, SERVICE Y ABSTRACTWORKER");
 
 // Detallamos los tres conceptos principales de la especificación
-console.log("1. ⚙️ Dedicated Worker: Pertenece exclusivamente a la pestaña que lo instanció.");
+console.log("1. ⚙️ Dedicated Worker: Se comunica mediante un canal dedicado con su contexto creador.");
 console.log("2. 🌐 Service Worker  : Proxy de red programable (caché offline, PWAs y Push).");
-console.log("3. 🧱 Abstract Worker : Interfaz base de la que heredan Worker y SharedWorker.");
+console.log("3. 🔗 Shared Worker: conecta contextos del mismo origen a través de puertos.\n4. 🧱 AbstractWorker: interfaz común, no worker instanciable.");
 
 /* ==========================================================================
    BLOQUE 3: EL CONSTRUCTOR Worker(url, options) Y COMUNICACIÓN
@@ -153,7 +153,7 @@ imprimirTitulo(4, "POLÍTICA SAME-ORIGIN Y LIMITACIONES DEL HILO SECUNDARIO");
 
 // Enumeramos las reglas estrictas de seguridad del navegador
 console.log("1. 🔒 Mismo Origen: El script 'worker.js' debe pertenecer al mismo dominio, protocolo y puerto.");
-console.log("2. 🚫 Sin protocolo file://: Abrir index.html con doble clic bloquea el Worker (usa localhost).");
+console.log("2. 🚫 Sin protocolo file://: El archivo externo puede bloquearse; usa localhost o prueba el Blob local.");
 console.log("3. 🧩 Sin acceso al DOM: Dentro de un Worker NO existen 'document', 'window' ni 'parent'.");
 
 /* ==========================================================================
@@ -188,11 +188,11 @@ console.log("   • self.close() -> Cierra el worker desde su propio código int
 imprimirTitulo(7, "MANEJO DE ERRORES: worker.onerror Y messageerror");
 
 // Explicamos cómo capturar fallos silenciosos en el hilo secundario
-console.log("🛡️ Captura obligatoria de errores en producción:");
+console.log("🛡️ Gestión de los diferentes fallos:");
 console.log("   1. worker.onerror = (err) => { ... }");
-console.log("      ↳ Expone err.message (texto), err.filename (archivo) y err.lineno (línea exacta).");
+console.log("      ↳ Puede exponer err.message, err.filename y err.lineno; algunos errores tienen información limitada.");
 console.log("   2. worker.addEventListener('messageerror', (e) => { ... })");
-console.log("      ↳ Se dispara si falla el Structured Clone Algorithm (ej. intentar enviar una función).");
+console.log("      ↳ Se dispara si falla la deserialización en el receptor; enviar una función puede lanzar DataCloneError al llamar postMessage.");
 
 // En Node.js demostramos cómo el hilo principal captura un error simulado del worker
 if (!esEntornoNavegador) {
@@ -213,13 +213,13 @@ if (!esEntornoNavegador) {
    BLOQUE 8: TRANSFERABLE OBJECTS (ArrayBuffer) PARA MÁXIMO RENDIMIENTO
    ========================================================================== */
 // Imprimimos la cabecera del octavo bloque
-imprimirTitulo(8, "TRANSFERABLE OBJECTS: MOVER MEMORIA EN 0 MS SIN COPIAR");
+imprimirTitulo(8, "TRANSFERABLE OBJECTS: TRANSFERIR PROPIEDAD SIN CLONAR EL BUFFER");
 
 // Explicamos la diferencia entre clonar datos y transferir la propiedad de la memoria
 console.log("⚡ Structured Clone (por defecto): worker.postMessage(datos)");
-console.log("   - Copia el objeto completo. Un ArrayBuffer de 100 MB tarda varios ms y duplica la RAM.");
+console.log("   - Copia el objeto completo. Un ArrayBuffer grande puede costar tiempo y memoria al clonarse.");
 console.log("\n🚀 Transferable Objects: worker.postMessage(buffer, [buffer])");
-console.log("   - Transfiere la propiedad del bloque de memoria al Worker en ~0 ms sin copiar bytes.");
+console.log("   - Transfiere la propiedad del bloque de memoria al Worker sin clonar el bloque; el tiempo total depende del entorno.");
 console.log("   - Tras transferirse, el buffer original en el emisor queda vacío (byteLength === 0).");
 
 // Demostración real en memoria de un ArrayBuffer (funciona igual en Node.js y navegador)
@@ -234,7 +234,7 @@ imprimirTitulo(9, "WORKERS DINÁMICOS CON Blob Y URL.createObjectURL()");
 
 // Explicamos cómo crear un worker sin archivo físico separado
 console.log("🧩 ¿Cuándo usar un Blob Worker?");
-console.log("   - Útil en librerías de un solo archivo o para evitar errores CORS en entornos locales.");
+console.log("   - Útil en librerías de un solo archivo o para un ejemplo local con código conocido; no evita las políticas del navegador.");
 console.log("   - Patrón estándar:");
 console.log("     const blob = new Blob([codigoWorker], { type: 'application/javascript' });");
 console.log("     const url = URL.createObjectURL(blob);");
@@ -265,10 +265,10 @@ if (!esEntornoNavegador) {
 // --- NIVEL 2: Procesar una lista grande de datos con medición de rendimiento ---
 console.log("\n📗 [NIVEL 2] Filtrar y contar elementos pares en 1,000,000 de registros:");
 // Medimos el tiempo usando performance.now()
-const inicioN2 = performance.now();
+const inicioN2 = performance.now(); // Medición del modelo síncrono, no de un Worker.
 // Valor numérico inicial paresEncontrados (0) usado como punto de partida o límite.
 let paresEncontrados = 0;
-// Simulamos el recorrido que ejecutaría el worker en segundo plano
+// Recorremos en el hilo actual: este resultado no acredita paralelismo.
 for (let i = 1; i <= 1_000_000; i++) {
     // Compara valor y tipo sin coerción implícita (i % 2 === 0).
     if (i % 2 === 0) paresEncontrados++;
@@ -278,8 +278,8 @@ const duracionN2 = (performance.now() - inicioN2).toFixed(2);
 console.log(`   ↳ Números pares encontrados: ${paresEncontrados.toLocaleString("es-ES")} en ${duracionN2} ms`);
 
 // --- NIVEL 3: Arquitectura segura con validación de soporte y manejo de errores ---
-console.log("\n📙 [NIVEL 3] Función segura crearWorkerSeguro(ruta, onSuccess, onError):");
-// Definimos una función reutilizable lista para producción
+console.log("\n📙 [NIVEL 3] Modelo crearWorkerSeguro(ruta, onSuccess, onError):");
+// Ilustramos el registro de callbacks sobre el modelo síncrono.
 function crearWorkerSeguro(ruta, onSuccess, onError) {
     // Verificamos si el entorno soporta Worker
     if (typeof WorkerAPI === "undefined") {
@@ -297,7 +297,7 @@ function crearWorkerSeguro(ruta, onSuccess, onError) {
     return instancia;
 }
 // Probamos la función auxiliar en consola
-const wSeguro = crearWorkerSeguro(
+const wSeguro = !esEntornoNavegador && crearWorkerSeguro(
     "worker.js",
     (res, inst) => { console.log(`   ↳ [Éxito Nivel 3] Respuesta: ${res}`); inst.terminate(); },
     (err, inst) => { console.log(`   ↳ [Error Nivel 3] ${err.message}`); inst.terminate(); }
@@ -314,11 +314,11 @@ if (wSeguro && !esEntornoNavegador) {
 imprimirTitulo(11, "BUENAS PRÁCTICAS Y RESUMEN TÉCNICO");
 
 // Listamos los puntos esenciales
-console.log("1. ✅ Usa 'worker.onerror' y 'messageerror' para capturar fallos dentro del hilo secundario.");
+console.log("1. ✅ Usa 'worker.onerror' y 'messageerror' para fallos de ejecución y de deserialización respectivamente.");
 console.log("2. ✅ Llama a 'worker.terminate()' (o 'self.close()') cuando el worker termine su tarea.");
 console.log("3. ✅ Considera Transferable Objects (ArrayBuffer) para mover grandes archivos sin copiarlos.");
 console.log("4. ✅ Usa 'Blob' + 'URL.createObjectURL()' si necesitas crear workers dinámicos sin archivo externo.");
 console.log("5. ❌ Nunca intentes usar document.querySelector() ni window dentro de 'worker.js'.");
 console.log("=".repeat(78));
-console.log("🎓 ¡Módulo de Web Workers API completado con éxito al 100%!");
+console.log("Fin de la demostración de consola. Contrasta los resultados en el laboratorio real.");
 console.log("=".repeat(78));

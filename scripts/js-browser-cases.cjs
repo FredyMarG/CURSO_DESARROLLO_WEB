@@ -1540,6 +1540,69 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+
+
+  // M55: Worker real de archivo, ciclo de vida y respaldo de ejercicio diferenciado.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/23. Web Workers/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M55 controles',()=>!!by('wwIterations'));
+    const start=by('btnStartWorker'),cancel=by('btnTerminateWorker'),status=by('wwStatusText'),log=by('wwLogTerminal'),input=by('wwIterations');
+    if(!start.getClientRects().length){
+      const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+      const index=panes.findIndex(p=>p.contains(start));
+      if(index>=0) for(let i=0;i<index;i++)by('jrNextBtn').click();
+    }
+    await waitFor('M55 visible',()=>start.getClientRects().length>0);
+    input.value='1000';start.focus();start.click();
+    check('JS M55: inicio único y foco en cancelar',start.disabled&&!cancel.disabled&&d.activeElement===cancel);
+    by('btnTestUiFluency').click();
+    await esperarCambioNativo('M55 respuesta real',()=>!start.disabled,()=>({status:status.textContent,log:log.textContent}));
+    check('JS M55: Worker de archivo, 499500 y contador',status.textContent.includes('archivo del mismo origen')&&by('wwWorkerResult').textContent==='499500'&&by('wwUiClicks').textContent==='1');
+    input.value='10000000';start.focus();start.click();cancel.click();
+    check('JS M55: cancelar antes de recibir y recuperar foco',by('wwWorkerResult').textContent==='Abortado'&&!start.disabled&&cancel.disabled&&d.activeElement===start);
+    input.value='-1';start.click();
+    check('JS M55: rango inválido no inicia, foco y estado accesible',status.textContent.includes('entero')&&!start.disabled&&cancel.disabled&&d.activeElement===input&&status.getAttribute('role')==='status');
+    const descriptor=Object.getOwnPropertyDescriptor(w,'Worker');
+    try {
+      Object.defineProperty(w,'Worker',{configurable:true,value:class {constructor(){throw new Error('<b>fallo M55</b>');}}});
+      input.value='5';start.click();
+      check('JS M55: fallo síncrono recupera botones y muestra error literal',!start.disabled&&cancel.disabled&&log.textContent.includes('<b>fallo M55</b>')&&!log.querySelector('b'));
+    } finally {
+      if(descriptor)Object.defineProperty(w,'Worker',descriptor);else delete w.Worker;
+    }
+    input.value='0';start.click();
+    await esperarCambioNativo('M55 recuperación',()=>!start.disabled,()=>({status:status.textContent,log:log.textContent}));
+    check('JS M55: cero válido tras fallo',by('wwWorkerResult').textContent==='0'&&status.textContent.includes('completado'));
+    by('btnClearWwLogs').click();check('JS M55: registro limpio',log.children.length===1);
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M55 viewport '+width,()=>w.innerWidth===width);
+      check('JS M55: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Workers y XSS/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),start=by('ex31c-run'),out=by('ex31c-out');
+    by('ex31c-n').value='50';by('ex31c-tag').value='<b>literal M55</b>';
+    start.click();
+    await esperarCambioNativo('M55 31C real',()=>!start.disabled,()=>({out:out.textContent}));
+    check('JS M55 31C: modo Worker real y texto literal',out.textContent.includes('suma = 328')&&out.textContent.includes('Modo: Worker real')&&out.textContent.includes('<b>literal M55</b>')&&!out.querySelector('b'));
+    const descriptor=Object.getOwnPropertyDescriptor(w,'Worker');
+    try{
+      Object.defineProperty(w,'Worker',{configurable:true,value:class {constructor(){throw new Error('bloqueado');}}});
+      by('ex31c-n').value='10';start.click();
+      await esperarCambioNativo('M55 31C respaldo',()=>!start.disabled,()=>({out:out.textContent}));
+      check('JS M55 31C: respaldo identificado, suma exacta',out.textContent.includes('suma = 17')&&out.textContent.includes('Respaldo síncrono (no Worker)'));
+    }finally{if(descriptor)Object.defineProperty(w,'Worker',descriptor);else delete w.Worker;}
+    by('ex31c-n').value='9';start.click();check('JS M55 31C: límite controlado',out.textContent.includes('Error: N'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M55 31C viewport '+width,()=>w.innerWidth===width);
+      check('JS M55 31C: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

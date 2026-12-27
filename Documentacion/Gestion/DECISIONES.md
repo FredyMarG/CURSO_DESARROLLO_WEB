@@ -1,5 +1,10 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-14 · 2026-12-27
+
+M55: conservar el cálculo histórico como análisis de precisión, no carga por defecto. Compartir el protocolo validado entre archivo y Blob local, distinguir modelo síncrono, Worker real y respaldo de 31C; sin código arbitrario ni servidor externo. Liberar recursos en todas las salidas y recuperar estado/foco. Los ajustes CSS pertenecen al simulador en la hoja central y no cambian rutas, plantilla, catálogo ni claves. La comparación de transferencia no acredita rendimiento universal. Evidencias y pendientes en AUDITORIAS y matriz JS.
+
+
 ## JS-AVANZADO-CONTENIDO-10B · 2026-12-27
 
 Corregir el reflujo demostrado del ejercicio 25 de IndexedDB en la hoja central, limitando las reglas al escenario. No ocultar controles ni relajar la comprobación previa; conservar datos y solución. Comprobar consulta, edición larga y cancelación en Chrome a siete anchuras; el fallo no implica reabrir otros cursos. Ver [AUDITORIAS.md](AUDITORIAS.md) y [TAREAS.md](TAREAS.md).
