@@ -4,11 +4,11 @@
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía pedagógica ejecutable completa y comentada LÍNEA POR LÍNEA al 100%
- * Ejecución: En consola del navegador o directamente en terminal con 'node main.js'
+ * Ejecución: node main.js en terminal · modelo limitado, no IndexedDB nativo de navegador
  * 
  * ESTRUCTURA DEL ARCHIVO:
- * 1. Compatibilidad universal: Soporte nativo de navegador y simulador para Node.js
- * 2. CÓDIGO ORIGINAL DEL ALUMNO (100% CONSERVADO):
+ * 1. Simulador en memoria de terminal; API nativa en app.js
+ * 2. CÓDIGO ORIGINAL DEL ALUMNO (adaptado al modelo de terminal):
  *    - const IDBRequest = indexedDB.open("BD", 1)
  *    - IDBRequest.addEventListener("upgradeneeded", ...)
  *    - IDBRequest.addEventListener("success", ...)
@@ -35,11 +35,11 @@
 // ==============================================================================
 // 0. COMPATIBILIDAD UNIVERSAL: NAVEGADOR NATIVO + SIMULADOR NOSQL PARA NODE.JS
 // ==============================================================================
-// Si el entorno no posee 'indexedDB' de forma nativa (por ejemplo, al ejecutar con 'node main.js'),
-// inicializamos un simulador en memoria para que el código del alumno funcione sin excepciones:
-if (typeof indexedDB === "undefined") {
-    // Definimos el objeto global indexedDB en el entorno de Node.js
-    globalThis.indexedDB = (() => {
+// Nunca conectar la lección automáticamente a BD/nombres ni BibliotecaDB reales.
+// El modelo usa eventos y mapas, no reproduce rollback, cuotas, bloqueos ni todos los índices.
+if (typeof window === "undefined") {
+    console.log("MODELO EN MEMORIA: no acredita persistencia, rollback ni comportamiento completo de IndexedDB.");
+    const indexedDB = (() => {
         // Objeto interno que almacenará las bases de datos en memoria
         const baseDeDatos = {};
         // Retornamos el objeto simulador con el método estándar open()
@@ -105,7 +105,7 @@ if (typeof indexedDB === "undefined") {
                             // Entrega { al invocador.
                             return {
                                 createIndex(indexName, keyPath, indexOptions = {}) {
-                                    // Simulación de creación de índices
+                                    // Índice no implementado en el modelo; practicar createIndex en IndexedDB real.
                                 }
                             };
                         },
@@ -146,7 +146,7 @@ if (typeof indexedDB === "undefined") {
                                                 if (pk === undefined && s.opciones.autoIncrement) {
                                                     pk = s.autoIncrementCounter++;
                                                 }
-                                                s.datos.set(pk, JSON.parse(JSON.stringify(valor)));
+                                                s.datos.set(pk, structuredClone(valor));
                                                 req.result = pk;
                                                 // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
@@ -169,7 +169,7 @@ if (typeof indexedDB === "undefined") {
                                                 if (pk === undefined && s.opciones.autoIncrement) {
                                                     pk = s.autoIncrementCounter++;
                                                 }
-                                                s.datos.set(pk, JSON.parse(JSON.stringify(valor)));
+                                                s.datos.set(pk, structuredClone(valor));
                                                 req.result = pk;
                                                 // Bifurca la lógica cuando se cumple (req.onsuccess) req.onsuccess({ target: req }).
                                                 if (req.onsuccess) req.onsuccess({ target: req });
@@ -305,7 +305,6 @@ if (typeof indexedDB === "undefined") {
             }
         };
     })();
-}
 
 // ==============================================================================
 // 1. CÓDIGO ORIGINAL DEL ALUMNO
@@ -497,7 +496,7 @@ const addObjetoPromesa = (objeto) => {
         // Operación add
         const req = store.add(objeto);
         // Si tiene éxito resolvemos entregando la clave asignada
-        req.onsuccess = () => resolve(req.result);
+        tx.addEventListener("complete", () => resolve(req.result));
         // Si falla rechazamos con el error
         req.onerror = () => reject(req.error);
     });
@@ -670,3 +669,4 @@ IDBRequest.addEventListener("success", () => {
         resolverEjercicioNivel1();
     }, 250);
 });
+} // Fin de los ejemplos exclusivos de terminal.

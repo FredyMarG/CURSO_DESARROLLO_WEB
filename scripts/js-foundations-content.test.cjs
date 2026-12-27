@@ -1612,3 +1612,49 @@ test('M50 ejercicio 30: lectura de retorno, rechazo de escritura y respaldo file
     offline.denyFile();offline.controls.accept.handlers.click();assert.match(offline.controls.cookieStatus.textContent,/No se confirmó/);
     assert.equal(native.map.get('ajena'),'conservar');
 });
+
+test('M51: confirmar solo complete, rechazar aborto y recorrer cursor conservando clave',async()=>{
+    const {transaccion,listar,abrir}=require('../JAVASCRIPT/Avanzado/18. IndexedDB/app.js');
+    let tx,req={result:7};
+    const db={transaction(nombre,modo){
+        assert.equal(nombre,'usuarios');assert.equal(modo,'readwrite');
+        tx={objectStore(){return {add(){return req;}}},abort(){this.onabort();}};
+        return tx;
+    }};
+    let confirmado=false;
+    const escritura=transaccion(db,'readwrite',s=>s.add({nombre:'demo'})).then(k=>{confirmado=true;return k;});
+    await Promise.resolve();assert.equal(confirmado,false);
+    tx.oncomplete();assert.equal(await escritura,7);
+    const rechazo=transaccion(db,'readwrite',s=>s.add({nombre:'abortar'}));
+    tx.error=new Error('rollback');tx.onabort();await assert.rejects(rechazo,/rollback/);
+    const readDb={transaction(nombre,modo){assert.equal(modo,'readonly');tx={objectStore(){return {openCursor(){return req;}}}};return tx;}};
+    req={};const lectura=listar(readDb);
+    req.result={key:'texto',value:{nombre:'<b>literal</b>'},continue(){}};
+    req.onsuccess();req.result=null;req.onsuccess();tx.oncomplete();
+    assert.deepEqual(await lectura,[{key:'texto',val:{nombre:'<b>literal</b>'}}]);
+    const logs=[];let cerrada=0,cambio=0,creado=0;
+    let apertura={};
+    const fake={open(nombre,v){assert.equal(nombre,'LaboratorioMasterDB');assert.equal(v,1);return apertura;}};
+    const conexion=abrir(fake,msg=>logs.push(msg),()=>cambio++);
+    apertura.result={objectStoreNames:{contains(){return creado===1;}},createObjectStore(){creado++;},close(){cerrada++;}};
+    apertura.onblocked();apertura.onupgradeneeded();apertura.onsuccess();
+    assert.equal(await conexion,apertura.result);apertura.result.onversionchange();
+    assert.equal(cerrada,1);assert.equal(cambio,1);assert.match(logs[0],/bloqueada/);
+});
+
+test('M51: terminal no accede a DB del ejercicio al visitar, guía offline y solución exacta',()=>{
+    const dir='JAVASCRIPT/Avanzado/18. IndexedDB/';
+    let native=0;
+    const ctx={window:{},console};
+    Object.defineProperty(ctx,'indexedDB',{get(){native++;throw new Error('no acceder');}});
+    vm.runInNewContext(read(dir+'main.js'),ctx);assert.equal(native,0);
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/INDEXEDDB.md');
+    const snippet=fences(guide).find(x=>x.includes('async function pruebaIndexedDB'));
+    assert.ok(snippet);new vm.Script(snippet);
+    assert.match(snippet,/req\.onsuccess = \(\) => tx\.abort\(\)/);
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);assert.equal(packed['INDEXEDDB.md'].replace(/\r\n/g,'\n'),guide);
+    const ex='JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/';
+    assert.ok(blocks(read(ex+'index.html')).some(code=>code.trim()===read(ex+'main.js').trim()));
+    assert.doesNotMatch(read(dir+'app.js'),/innerHTML/);assert.doesNotMatch(read(ex+'main.js'),/innerHTML\s*=/);
+});

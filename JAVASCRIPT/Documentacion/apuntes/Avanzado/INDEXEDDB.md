@@ -1,7 +1,11 @@
 # GUÍA — Almacenamiento en el Navegador con IndexedDB
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
+> **Nivel:** Avanzado · M51
 > **Objetivo:** Comprender la arquitectura de bases de datos NoSQL en el navegador mediante IndexedDB, dominar su ciclo de vida basado en eventos y transacciones, y aprender a guardar, consultar, actualizar y eliminar grandes volúmenes de datos de forma persistente y asíncrona.
+
+**Prerrequisitos:** M34 async/await, M35 JSON y M49 Web Storage, eventos y manejo de errores.
+
+**Entorno:** el dashboard nativo usa LaboratorioMasterDB/usuarios y el ejercicio 25 conserva BD/nombres; usa únicamente datos ficticios. La práctica terminal main.js es un modelo limitado de mapas/eventos; no prueba rollback, índice real, cuota ni persistencia. El editor de origen opaco no acredita acceso a IndexedDB. Para ejemplos independientes usa un host de práctica y nombres de BD nuevos; file:// y contextos restringidos pueden denegar acceso. No se necesita MongoDB, SQL ni Node.js para usar IndexedDB.
 
 ---
 
@@ -9,7 +13,7 @@
 
 **IndexedDB** es una base de datos transaccional orientada a objetos (NoSQL) integrada directamente en los navegadores web modernos. Permite almacenar **grandes cantidades de datos estructurados** (incluyendo archivos y objetos complejos como *Blobs*) de forma persistente en el dispositivo del usuario.
 
-A diferencia de opciones simples como `localStorage` o las *Cookies*, IndexedDB funciona de manera **completamente asíncrona** para no bloquear el hilo principal de la interfaz de usuario. Esto la convierte en la herramienta estándar para aplicaciones web progresivas (**PWA**), aplicaciones con soporte *offline* y plataformas que requieren alto rendimiento local.
+A diferencia de opciones simples como `localStorage` o las *Cookies*, IndexedDB usa **solicitudes asíncronas**; evita bloquear esperando al almacenamiento, aunque procesar muchos resultados en JavaScript puede bloquear el hilo principal. Esto la convierte en la herramienta estándar para aplicaciones web progresivas (**PWA**), aplicaciones con soporte *offline* y plataformas que requieren alto rendimiento local.
 
 ---
 
@@ -22,11 +26,11 @@ const solicitud = indexedDB.open("NombreBaseDatos", 1);
 ```
 
 ### 🔍 Desglose de los elementos clave:
-1. **Base de Datos (`IDBDatabase`):** El contenedor principal identificado por un nombre único y un número de versión entero (ej. `1`, `2`).
+1. **Base de Datos (`IDBDatabase`):** El contenedor principal identificado por un nombre único y un número de versión entero (ej. `1`, `2`) dentro de su origen (esquema, host y puerto; sujeto a política de almacenamiento).
 2. **Almacén de Objetos (`Object Store`):** Equivalente a una "tabla" en SQL o una "colección" en MongoDB. Aquí se guardan los registros.
-3. **Clave Primaria (`keyPath`):** La propiedad única que identifica cada objeto dentro del almacén (ej. `id`, `email`) o un generador automático (`autoIncrement: true`).
+3. **Clave Primaria (`keyPath`):** La clave identifica un registro. keyPath permite obtenerla desde el valor; también se puede pasar por separado y usar autoIncrement. Los valores se clonan mediante el algoritmo de clonación estructurada; no son referencias vivas ni se admiten funciones o nodos DOM.
 4. **Índices (`Index`):** Permiten realizar búsquedas rápidas por propiedades distintas a la clave primaria (ej. buscar usuarios por `nombre` o `categoria`).
-5. **Transacción (`IDBTransaction`):** Un envoltorio seguro para leer o escribir datos. Si algo falla dentro de ella, todos los cambios se revierten automáticamente (`rollback`).
+5. **Transacción (`IDBTransaction`):** Un envoltorio seguro para leer o escribir datos. Si aborta, todos sus cambios se revierten. El error de una solicitud normalmente aborta si no se cancela el evento; success no confirma la transacción.
 
 ---
 
@@ -42,7 +46,7 @@ const request = indexedDB.open("TiendaDB", 1);
 request.onupgradeneeded = (event) => {
     const db = event.target.result;
     // Creamos el almacén "productos" con clave primaria "id"
-    db.createObjectStore("productos", { keyPath: "id" });
+    if (!db.objectStoreNames.contains("productos")) db.createObjectStore("productos", { keyPath: "id" });
 };
 
 // 3. Se ejecuta cuando la conexión está lista para operar
@@ -56,7 +60,8 @@ request.onsuccess = (event) => {
     // Guardamos un objeto JavaScript nativo (sin convertir a string)
     almacen.add({ id: 1, nombre: "Teclado Mecánico", precio: 85 });
     
-    console.log("Producto guardado con éxito");
+    transaccion.oncomplete = () => console.log("Transacción confirmada");
+    transaccion.onabort = () => console.log("Abortada", transaccion.error);
 };
 ```
 
@@ -79,20 +84,20 @@ console.log(recuperado.nombre);
 
 ### Estructura moderna (`IndexedDB`)
 ```javascript
-// Asíncrono: no congela la interfaz de usuario
-// Soporta cientos de Megabytes y guarda objetos nativos directamente
+// Asíncrono: las solicitudes no esperan de forma síncrona
+// Cuota dependiente del navegador; admite clonación estructurada
 const tx = db.transaction(["usuarios"], "readonly");
 const req = tx.objectStore("usuarios").get(1);
 
 req.onsuccess = () => {
-    console.log(req.result.nombre); // Imprime: "Ana"
+    console.log(req.result?.nombre ?? "No encontrado"); // Ana si existe la clave
 };
 ```
 
 | Característica | `localStorage` | `IndexedDB` |
 | :--- | :--- | :--- |
-| **Capacidad** | Limitada (~5 MB a 10 MB) | Muy amplia (cientos de MB o GB según disco) |
-| **Ejecución** | Síncrona (bloqueante) | Asíncrona (no bloqueante) |
+| **Capacidad** | Limitada (~5 MB a 10 MB) | Variable según navegador, espacio y política |
+| **Ejecución** | Síncrona (bloqueante) | Solicitudes asíncronas; procesar valores puede costar CPU |
 | **Tipos de datos** | Solo texto (`String`) | Objetos, Arrays, `Date`, `Blob`, `File` |
 | **Búsquedas** | Solo por clave exacta | Claves primarias, índices y rangos |
 
@@ -143,15 +148,15 @@ Imagina que necesitas guardar documentos y objetos de valor en un banco:
 
 ✅ **Usa transacciones `"readonly"` siempre que no modifiques datos:** Las transacciones de solo lectura permiten que el navegador ejecute múltiples consultas en paralelo, mejorando notablemente el rendimiento.
 
-✅ **Envuelve IndexedDB en Promesas (o usa librerías como `idb`):** La API nativa usa *callbacks* antiguos (`onsuccess`/`onerror`). En proyectos reales, encapsular las peticiones en `new Promise()` te permite usar `async/await` de forma limpia.
+✅ **Envuelve IndexedDB en Promesas (o usa librerías como `idb`):** La API nativa usa eventos y callbacks (`onsuccess`/`onerror`). En proyectos reales, encapsular las peticiones en `new Promise()` te permite usar `async/await` de forma limpia.
 
 ```javascript
 const obtenerPorId = (db, storeName, id) => {
     return new Promise((resolve, reject) => {
         const tx = db.transaction([storeName], "readonly");
         const req = tx.objectStore(storeName).get(id);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        tx.oncomplete = () => resolve(req.result);
+        tx.onabort = () => reject(tx.error || new Error("Abortada"));
     });
 };
 ```
@@ -190,7 +195,7 @@ const request = indexedDB.open("MiDB", 2);
 Escribe el código necesario para abrir una base de datos llamada `"BibliotecaDB"` en su versión `1`. Dentro del evento correspondiente, crea un almacén de objetos llamado `"libros"` cuya clave primaria (`keyPath`) sea `"isbn"`.
 
 ## Nivel 2
-Completa y corrige el siguiente bloque de código para guardar un objeto `{ isbn: "978-3", titulo: "Clean Code" }` dentro del almacén `"libros"`. Asegúrate de usar el modo de transacción correcto y manejar el evento `onsuccess` de la solicitud de guardado:
+Completa y corrige el siguiente bloque de código para guardar un objeto `{ isbn: "978-3", titulo: "Clean Code" }` dentro del almacén `"libros"`. Asegúrate de usar el modo de transacción correcto y manejar el evento `complete` de la transacción (success de solicitud no basta):
 ```javascript
 const guardarLibro = (db, libro) => {
     const tx = db.transaction(["libros"], "readonly"); // <-- Revisar modo
@@ -250,12 +255,12 @@ const guardarLibro = (db, libro) => {
     // 2. Usamos .put() para insertar o actualizar si el ISBN ya existía
     const peticion = store.put(libro);
     
-    peticion.onsuccess = () => {
-        console.log(`Libro "${libro.titulo}" guardado correctamente.`);
+    tx.oncomplete = () => {
+        console.log(`Libro "${libro.titulo}" confirmado por la transacción.`);
     };
     
-    peticion.onerror = () => {
-        console.error("No se pudo guardar el libro:", peticion.error);
+    tx.onabort = () => {
+        console.error("No se pudo guardar el libro:", tx.error || "Abortada");
     };
 };
 
@@ -308,7 +313,7 @@ const mostrarCatalogo = async (db) => {
 
 # Resumen
 
-* **IndexedDB** es una base de datos NoSQL asíncrona en el navegador ideal para guardar grandes volúmenes de objetos nativos y archivos de forma persistente.
+* **IndexedDB** es una base de datos de objetos en el navegador, útil para datos estructurados; la cuota y permanencia no están garantizadas.
 * **Su arquitectura gira en torno a eventos y transacciones:** La estructura se define en `onupgradeneeded` y las operaciones se ejecutan dentro de transacciones `"readonly"` o `"readwrite"`.
 * **Encapsular las solicitudes en `Promise`** permite integrar IndexedDB con la sintaxis moderna de `async/await`, facilitando su combinación con `fetch()` para aplicaciones *offline-first*.
 
@@ -351,10 +356,76 @@ store.openCursor().onsuccess = (e) => {
 | `store.add()` / `put()` / `get()` / `delete()` | Operaciones CRUD sobre el almacén |
 | `store.getAll()` | Obtiene todos los registros en un arreglo |
 
+## Laboratorio real reproducible: success frente a complete
+
+En Git Bash abre un entorno HTTP de práctica separado (o usa DevTools en una página local desechable); no ejecutes los fragmentos que declaran BD/nombres sobre el ejercicio. El siguiente bloque completo usa un nombre único y nunca abre las bases publicadas. El ejemplo crea un índice, añade un registro, aborta después de una solicitud exitosa y comprueba que no quedó persistida. Ejecuta en consola del navegador, no en Node:
+
+```javascript
+async function pruebaIndexedDB() {
+    const nombre = "M51_prueba_" + Date.now();
+    const db = await new Promise((resolve, reject) => {
+        const req = indexedDB.open(nombre, 1);
+        req.onupgradeneeded = () => {
+            const s = req.result.createObjectStore("libros", { keyPath: "isbn" });
+            s.createIndex("por_categoria", "categoria");
+        };
+        req.onerror = () => reject(req.error);
+        req.onblocked = () => console.log("Bloqueada: cierra otras conexiones");
+        req.onsuccess = () => resolve(req.result);
+    });
+    db.onversionchange = () => db.close();
+    try {
+        // Un request puede completar y luego abortar toda la transacción.
+        const aborto = await new Promise((resolve, reject) => {
+            const tx = db.transaction("libros", "readwrite");
+            tx.onabort = () => resolve("abortada");
+            tx.oncomplete = () => reject(new Error("Se esperaba aborto"));
+            const req = tx.objectStore("libros").add({ isbn:"a", categoria:"demo" });
+            req.onsuccess = () => tx.abort(); // Elimina solo los cambios de esta transacción.
+        });
+        const antes = await new Promise((resolve, reject) => {
+            const tx = db.transaction("libros", "readonly");
+            const req = tx.objectStore("libros").count();
+            tx.oncomplete = () => resolve(req.result);
+            tx.onabort = () => reject(tx.error || new Error("Abortada"));
+        });
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction("libros", "readwrite");
+            tx.objectStore("libros").put({ isbn:"b", categoria:"demo" });
+            tx.oncomplete = () => resolve();
+            tx.onabort = () => reject(tx.error || new Error("Abortada"));
+        });
+        const libros = await new Promise((resolve, reject) => {
+            const tx = db.transaction("libros", "readonly");
+            const req = tx.objectStore("libros").index("por_categoria").getAll("demo");
+            tx.oncomplete = () => resolve(req.result);
+            tx.onabort = () => reject(tx.error || new Error("Abortada"));
+        });
+        console.log({ aborto, antes, libros }); // abortada, 0, [{isbn:"b",categoria:"demo"}]
+    } finally {
+        db.close(); // Libera esta conexión, no borra bases ajenas.
+    }
+    console.log("Base de prueba creada:", nombre, "Puedes retirarla desde DevTools.");
+}
+pruebaIndexedDB().catch(error => console.error(error.name, error.message));
+```
+
+1. Compara el resultado esperado con la consola y con DevTools → Application → IndexedDB.
+2. En el dashboard de M51 agrega texto literal con caracteres HTML, edita, recarga y elimina. Comprueba que el ejercicio 25 no recibe las filas del dashboard. En ambos, vacía solo con confirmación.
+3. Provoca `ConstraintError` con dos `add` de la misma clave dentro de una transacción, predice el resultado antes y comprueba que no quedan cambios parciales.
+4. Observa que `setTimeout` o esperar una promesa ajena puede dejar una transacción inactiva. Encadena nuevas solicitudes dentro de los eventos apropiados; no bases el orden en tiempos arbitrarios.
+5. Abre la misma BD de prueba en dos pestañas; solicita una versión superior. `versionchange` permite cerrar la conexión previa, `blocked` avisa que sigue abierta. No reinicies automáticamente un almacén existente.
+
+**Ayudas (cuatro niveles):** 1) identifica la transacción y su alcance, 2) usa add/put, complete/abort y un cursor, 3) reproduce la secuencia anterior con dos claves y registra antes/después, 4) compara el resultado con el código de laboratorio y el solucionario del ejercicio 25. Conserva el borrador si falla una operación. El almacenamiento está sujeto a cuota, borrado por usuario, partición, evicción y durabilidad de implementación: complete acredita confirmación de transacción, no escritura física infalible.
+
+**Evaluación:** explica cuándo elegir IndexedDB frente a Storage y cookies; predice versión, transacción y clave; diagnostica error de clave duplicada, aborto, ausencia, bloqueo y permisos; reconstruye un catálogo pequeño con índice y cursor, sin copiar. Registra salida y prueba real, no solo resultado del simulador.
+
 ## Referencias oficiales
 
-- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA — Almacenamiento en el Navegador con IndexedDB (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
-- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+- [MDN · Using IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB)
+- [MDN · complete event](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event)
+- [MDN · IDBTransaction](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction)
+- [W3C · Indexed Database API](https://www.w3.org/TR/IndexedDB/)
 
 ## Práctica de diagnóstico
 

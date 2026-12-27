@@ -9,7 +9,7 @@
             <div class="slide-content hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-purple">Base de Datos NoSQL en el Navegador</span>
-                    <span class="badge badge-cyan">Junior → Semi Senior</span>
+                    <span class="badge badge-cyan">Avanzado · M51</span>
                     <span class="badge badge-emerald">Persistencia Asíncrona</span>
                 </div>
 
@@ -25,6 +25,7 @@
                     hasta la modernización con <strong>Promesas</strong> y <code>async/await</code>.
                 </p>
 
+                <details class="course-learning-guide"><summary>Qué debes saber y qué practicarás</summary><p><strong>Prerrequisitos:</strong> M34 async/await, M35 JSON y M49 Web Storage (eventos, manejo de errores y objetos).</p><p><strong>Objetivos:</strong> distinguir origen y alcance, crear almacén e índice en actualización de esquema, usar CRUD y confirmar transacciones, diagnosticar abortos y recuperar registros tras recarga sin garantizar permanencia.</p><p><a href="#m51-teoria">Ir a teoría interactiva</a> · <a href="#m51-lab">Ir al dashboard nativo</a> · <a href="../../Ejercicios/Avanzado/IndexedDB/index.html">Ejercicio 25</a></p></details>
                 <div class="hero-card-grid hero-grid">
                     <div class="hero-mini-card hero-card" data-jump="2">
                         <div class="mini-card-icon">🏛️</div>
@@ -68,7 +69,7 @@
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Conceptos Fundamentales</span>
-                    <h2 class="slide-title">1. Anatomía y Arquitectura de IndexedDB</h2>
+                    <h2 class="slide-title" id="m51-teoria" tabindex="-1">1. Anatomía y Arquitectura de IndexedDB</h2>
                     <p class="slide-description academy-card-description">
                         IndexedDB no es una base de datos relacional con tablas y filas SQL, sino un almacén orientado a objetos (NoSQL).
                     </p>
@@ -78,12 +79,12 @@
                     <div class="feature-card">
                         <div class="feature-icon">📁</div>
                         <h3>1. Base de Datos (IDBDatabase)</h3>
-                        <p>El contenedor global identificado por un nombre único y un número entero de versión (ej. <code>"BD", 1</code>). Un dominio web puede tener múltiples bases de datos.</p>
+                        <p>El contenedor global identificado por un nombre único y un número entero de versión (ej. <code>"BD", 1</code>). Un origen (esquema, host y puerto) puede tener varias bases; las políticas del navegador pueden particionar o restringir el acceso.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon">🗄️</div>
                         <h3>2. Almacén de Objetos (Object Store)</h3>
-                        <p>Equivalente a una "tabla" en SQL o una "colección" en MongoDB. Almacena registros como objetos nativos de JavaScript sin serializar a texto plano.</p>
+                        <p>Equivalente a una "tabla" en SQL o una "colección" en MongoDB. Almacena valores mediante clonación estructurada, no solo JSON; no guarda funciones ni nodos DOM.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon">🔑</div>
@@ -108,13 +109,13 @@
                     <span class="slide-badge slide-kicker">Ciclo de Vida</span>
                     <h2 class="slide-title">2. Conexión y el Evento <code>upgradeneeded</code></h2>
                     <p class="slide-description academy-card-description">
-                        La conexión es asíncrona y se basa en eventos. La regla de oro: <strong>los almacenes sólo pueden crearse dentro de <code>upgradeneeded</code></strong>.
+                        La conexión es asíncrona y se basa en eventos. Los almacenes e índices se crean en la transacción de actualización <code>upgradeneeded</code>. Usa nombres propios de práctica. Una actualización puede quedar <code>blocked</code> por pestañas abiertas; cierra conexiones ante <code>versionchange</code>.
                     </p>
                 </div>
 
                 <div class="code-showcase">
                     <pre><code class="language-javascript"><span class="code-comment">// 1. Solicitamos abrir la base de datos indicando nombre y versión entera</span>
-<span class="code-keyword">const</span> IDBRequest = indexedDB.<span class="code-function">open</span>(<span class="code-string">"BD"</span>, <span class="code-number">1</span>);
+<span class="code-keyword">const</span> IDBRequest = indexedDB.<span class="code-function">open</span>(<span class="code-string">"M51_Prueba"</span>, <span class="code-number">1</span>);
 
 <span class="code-comment">// 2. Se dispara ÚNICAMENTE si la base es nueva o se incrementa el número de versión</span>
 IDBRequest.<span class="code-function">addEventListener</span>(<span class="code-string">"upgradeneeded"</span>, () => {
@@ -160,9 +161,9 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
                     <div class="col-card glass-card">
                         <div class="col-icon">✍️</div>
                         <h3>Modo "readwrite" (Lectura y Escritura)</h3>
-                        <p>Bloquea el almacén de forma exclusiva para garantizar consistencia. Permite añadir, modificar y borrar registros. Si una operación falla, todo se revierte (rollback automático).</p>
+                        <p>Coordina transacciones sobre almacenes que se solapan. Permite añadir, modificar y borrar. Si la transacción aborta, se revierten sus cambios. El éxito de una solicitud no es el commit.</p>
                         <div class="code-snippet code-block">
-                            <code>const tx = db.transaction("nombres", "readwrite");</code>
+                            <code>const tx = db.transaction("nombres", "readwrite");<br>tx.oncomplete = () =&gt; console.log("Confirmado");<br>tx.onabort = () =&gt; console.log("Abortado", tx.error);</code>
                         </div>
                     </div>
                 </div>
@@ -275,7 +276,7 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
                             <tr>
                                 <td><strong>Ejecución</strong></td>
                                 <td>Síncrona (congela el hilo principal)</td>
-                                <td><span class="badge badge-cyan">Asíncrona (no bloqueante)</span></td>
+                                <td><span class="badge badge-cyan">Solicitudes asíncronas (procesar grandes resultados aún consume CPU)</span></td>
                             </tr>
                             <tr>
                                 <td><strong>Tipos de datos</strong></td>
@@ -378,57 +379,60 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Laboratorio en Vivo</span>
-                    <h2 class="slide-title">9. Explorador y Dashboard de IndexedDB</h2>
+                    <h2 class="slide-title" id="m51-lab" tabindex="-1">9. Explorador y Dashboard de IndexedDB</h2>
                     <p class="slide-description academy-card-description">
-                        Interactúa en vivo con la base de datos real del navegador: inserta registros, navega con cursor y monitorea eventos.
+                        Interactúa con IndexedDB real de este origen: inserta, edita, elimina y recorre con cursor. No se añaden muestras automáticamente; pulsa Cargar ejemplos. Solo se opera en LaboratorioMasterDB/usuarios, no en el ejercicio 25. Una confirmación de complete acredita la transacción; si el navegador bloquea el acceso, se informa sin fingir persistencia.
                     </p>
                 </div>
 
                 <!-- Dashboard del Laboratorio -->
-                <div class="idb-dashboard-mockup">
-                    <div class="idb-header-status">
+                <div class="idb-dashboard-mockup glass-card">
+                    <div class="idb-header-status academy-display-flex academy-flex-wrap academy-gap-8">
                         <div class="idb-db-info">
                             <span class="icon-db">🗄️</span>
                             <span>Base: <code>LaboratorioMasterDB</code> (v1) / Almacén: <code>usuarios</code></span>
                         </div>
                         <div class="idb-status-badges">
-                            <span class="badge badge-emerald" id="idbConnStatus">🟢 Conectado</span>
+                            <span class="badge" id="idbConnStatus" role="status">Sin conectar</span>
                             <span class="badge badge-cyan" id="idbRecordCount">0 registros</span>
                         </div>
                     </div>
 
                     <!-- Formulario de Inserción -->
-                    <form class="idb-form-grid" onsubmit="return false;">
+                    <form class="idb-form-grid academy-display-grid academy-gap-10">
                         <div class="idb-input-group">
                             <label for="idbInputNombre">Nombre del Usuario:</label>
-                            <input type="text" id="idbInputNombre" class="idb-input" placeholder="Ej: Fredy Developer" />
+                            <input type="text" id="idbInputNombre" class="idb-input academy-simulator-field" maxlength="120" placeholder="Ej: Fredy Developer" />
                         </div>
                         <div class="idb-input-group">
                             <label for="idbInputRol">Rol / Cargo:</label>
-                            <input type="text" id="idbInputRol" class="idb-input" placeholder="Ej: Tech Lead" />
+                            <input type="text" id="idbInputRol" class="idb-input academy-simulator-field" maxlength="120" placeholder="Ej: Tech Lead" />
                         </div>
                         <div class="idb-input-group">
                             <label for="idbInputNivel">Nivel:</label>
-                            <input type="text" id="idbInputNivel" class="idb-input" placeholder="Ej: Master" />
+                            <input type="text" id="idbInputNivel" class="idb-input academy-simulator-field" maxlength="120" placeholder="Ej: Master" />
                         </div>
-                        <button class="idb-btn idb-btn-primary" id="idbBtnAdd">
+                        <button type="submit" class="nav-btn idb-btn idb-btn-primary" id="idbBtnAdd" disabled>
                             <span>➕ Agregar (addObjeto)</span>
                         </button>
                     </form>
 
                     <!-- Barra de Herramientas -->
-                    <div class="idb-toolbar">
-                        <button class="idb-btn" id="idbBtnRefresh">
+                    <div class="idb-toolbar academy-display-flex academy-flex-wrap academy-gap-8 academy-mt-14">
+                        <button type="button" class="nav-btn idb-btn" id="idbBtnConnect">Conectar o reintentar</button>
+                        <button type="button" class="nav-btn idb-btn" id="idbBtnExamples" disabled>Cargar dos ejemplos</button>
+                        <button type="button" class="nav-btn idb-btn" id="idbBtnCancel" disabled>Cancelar edición</button>
+                        <button type="button" class="nav-btn idb-btn" id="idbBtnRefresh" disabled>
                             <span>🔄 Recorrer con Cursor (leerObjetos)</span>
                         </button>
-                        <button class="idb-btn idb-btn-danger" id="idbBtnClear">
+                        <button type="button" class="nav-btn idb-btn idb-btn-danger" id="idbBtnClear" disabled>
                             <span>🧹 Vaciar Almacén (.clear)</span>
                         </button>
                     </div>
 
                     <!-- Tabla de Registros en Tiempo Real -->
-                    <div class="idb-table-wrapper">
-                        <table class="idb-data-table">
+                    <div class="idb-table-wrapper table-scroll academy-mt-14" tabindex="0" role="region" aria-label="Tabla desplazable de registros">
+                        <table class="idb-data-table styled-table" aria-label="Registros del almacén usuarios">
                             <thead>
                                 <tr>
                                     <th>Clave (PK)</th>
@@ -447,7 +451,7 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
                     </div>
 
                     <!-- Terminal de Logs de IndexedDB -->
-                    <div class="idb-log-terminal" id="idbLogTerminal">
+                    <div class="idb-log-terminal academy-demo-console code-block-mini" id="idbLogTerminal" role="log" aria-live="polite" aria-label="Eventos de IndexedDB">
                         <div class="idb-log-line"><span class="idb-log-time">[Inicio]</span> Esperando conexión con IndexedDB...</div>
                     </div>
                 </div>
@@ -471,11 +475,11 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
                     <div class="col-card glass-card">
                         <span class="badge badge-cyan">Nivel 1 &amp; Nivel 2</span>
                         <h3>BibliotecaDB y Transacciones</h3>
-                        <p>Creación de almacén con clave explícita y guardado seguro con <code>.put()</code>.</p>
+                        <p>Creación de almacén en actualización y <code>.put()</code> dentro de una transacción. Espera complete; no confirma almacenamiento permanente.</p>
                         <div class="code-snippet code-block">
                             <code>db.createObjectStore("libros", { keyPath: "isbn" });<br>
                             const tx = db.transaction(["libros"], "readwrite");<br>
-                            tx.objectStore("libros").put(libro);</code>
+                            tx.objectStore("libros").put(libro);<br>tx.oncomplete = () =&gt; console.log("Guardado");<br>tx.onabort = () =&gt; console.log("Abortado");</code>
                         </div>
                     </div>
                     <div class="col-card glass-card">
@@ -484,8 +488,10 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
                         <p>Lectura masiva no bloqueante compatible con <code>async/await</code>.</p>
                         <div class="code-snippet code-block">
                             <code>return new Promise((resolve, reject) => {<br>
-                            &nbsp;&nbsp;const req = store.getAll();<br>
-                            &nbsp;&nbsp;req.onsuccess = () => resolve(req.result);<br>
+                            &nbsp;&nbsp;const tx = db.transaction("libros", "readonly");<br>
+                            &nbsp;&nbsp;const req = tx.objectStore("libros").getAll();<br>
+                            &nbsp;&nbsp;tx.oncomplete = () =&gt; resolve(req.result);<br>
+                            &nbsp;&nbsp;tx.onabort = () =&gt; reject(tx.error || new Error("Abortada"));<br>
                             });</code>
                         </div>
                     </div>
@@ -508,9 +514,11 @@ IDBRequest.<span class="code-function">addEventListener</span>(<span class="code
                     <div class="col-card glass-card academy-example-card">
                         <div class="academy-example-symbol">🔍</div>
                         <h3 class="academy-example-title">Índices Secundarios (createIndex)</h3>
-                        <pre class="academy-example-code"><code>store.createIndex('por_email', 'email', { unique: true });
-const req = store.index('por_email').get('a@b.com');</code></pre>
-                        <p class="academy-example-note">Permite consultar por propiedades distintas a la keyPath principal.</p>
+                        <pre class="academy-example-code"><code>// En upgradeneeded:
+store.createIndex('por_email', 'email', { unique: true });
+// Después de abrir y en una nueva transacción readonly:
+const req = db.transaction("usuarios").objectStore("usuarios").index('por_email').get('a@b.com');</code></pre>
+                        <p class="academy-example-note">Permite consultar por propiedades distintas a la keyPath principal. Una clave única duplicada puede abortar la transacción.</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
@@ -557,20 +565,20 @@ add() / put() / get() / getAll()</code></pre>
         <!-- LABORATORIO INTERACTIVO -->
         <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 18. IndexedDB">
             <div class="slide-header">
-                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">PRÁCTICA INMEDIATA · EDITOR AISLADO</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: IndexedDB</h2>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
                     <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'IndexedDB disponible: ' + ('indexedDB' in window);
+  document.getElementById('out').textContent = 'Presencia de la interfaz: ' + ('indexedDB' in window) + '. Este iframe opaco no confirma acceso ni persistencia; usa el dashboard nativo.';
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'IndexedDB disponible: ' + ('indexedDB' in window);
+  document.getElementById('out').textContent = 'Presencia de la interfaz: ' + ('indexedDB' in window) + '. Este iframe opaco no confirma acceso ni persistencia; usa el dashboard nativo.';
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

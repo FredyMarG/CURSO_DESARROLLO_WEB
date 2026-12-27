@@ -1,5 +1,10 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-10 · 2026-12-27
+
+M51: la demostración de terminal no debe abrir las bases del navegador; mantener BD/nombres para el ejercicio y LaboratorioMasterDB/usuarios para el dashboard. Confirmar escritura al completar transacción y renderizar datos en texto. Muestras a demanda, operaciones acotadas y respaldo no ficticio; conservar claves, rutas y plantilla. No ampliar V1.0 ni sustituir validación humana.
+
+
 ## JS-AVANZADO-CONTENIDO-09 · 2026-12-27
 
 M50: separar composición y modelo de terminal, editor de cabecera y API de cookies real por prefijo/ruta. No mostrar ni eliminar claves ajenas; leer de vuelta y diferenciar fallo, ausencia y valor observable. Conservar claves de ejercicio 30 y respaldo histórico file://; la demo no instala rastreadores ni acredita consentimiento real. Cookie Store es ampliación opcional, no requisito. Actualizar referencias de cobertura y prerrequisitos sin cambiar rutas o V1.0.

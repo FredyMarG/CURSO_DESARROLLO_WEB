@@ -1274,6 +1274,98 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // M51: almacenamiento nativo en el perfil temporal de CI. Las bases de usuario no se tocan.
+  frame.style.width='1366px';
+  {
+    const moduleRoute='JAVASCRIPT/Avanzado/18. IndexedDB/index.html', exerciseRoute='JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html';
+    async function operar(w,nombre,storeName,modo,accion){
+      const db=await new Promise((resolve,reject)=>{
+        const r=w.indexedDB.open(nombre,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(storeName))r.result.createObjectStore(storeName,{autoIncrement:true});};
+        r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+      });
+      try{return await new Promise((resolve,reject)=>{
+        const tx=db.transaction(storeName,modo),r=accion(tx.objectStore(storeName));
+        tx.oncomplete=()=>resolve(r.result);tx.onabort=()=>reject(tx.error||new Error('Abortada'));
+      });}finally{db.close();}
+    }
+    // Si el antiguo script se ejecutara al abrir la lección, modificaría 1 y borraría 2 en BD/nombres.
+    await operar(browser(),'BD','nombres','readwrite',s=>s.clear());
+    await operar(browser(),'BD','nombres','readwrite',s=>{s.put({nombre:'Marcador uno M51'},1);return s.put({nombre:'Marcador dos M51'},2);});
+    await go(moduleRoute);
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M51 dashboard nativo',()=>by('idbConnStatus')?.textContent.includes('Conectado')&&!by('idbBtnAdd').disabled);
+    await esperarCambioNativo('M51 dashboard visible',()=>by('idbTableBody').closest('.jr-card')&&by('idbBtnAdd').getClientRects().length>0,()=>({estado:by('idbConnStatus').textContent}));
+    const oldConfirm=w.confirm;w.confirm=()=>true;
+    const log=by('idbLogTerminal'),name=by('idbInputNombre'),add=by('idbBtnAdd'),body=by('idbTableBody');
+    try{
+      by('idbBtnClear').click();w.confirm=oldConfirm;await esperarCambioNativo('M51 almacén vacío',()=>by('idbRecordCount').textContent==='0 registros'&&!add.disabled,()=>({log:log.textContent}));
+      name.value='<b>literal M51</b>';by('idbInputRol').value='Prueba';add.click();
+      await esperarCambioNativo('M51 alta',()=>by('idbRecordCount').textContent==='1 registro'&&!add.disabled,()=>({log:log.textContent}));
+      check('JS M51: alta confirmada y dato literal con foco',body.textContent.includes('<b>literal M51</b>')&&!body.querySelector('b')&&log.textContent.includes('Alta confirmada por complete')&&d.activeElement===name);
+      body.querySelector('button[aria-label^="Editar registro"]').click();
+      check('JS M51: edición de clave existente',name.value==='<b>literal M51</b>'&&add.textContent.includes('Guardar'));
+      name.value='Editado M51';add.click();
+      await esperarCambioNativo('M51 put confirmado',()=>body.textContent.includes('Editado M51')&&!add.disabled,()=>({log:log.textContent}));
+      check('JS M51: put modifica sin duplicar',by('idbRecordCount').textContent==='1 registro'&&log.textContent.includes('Put confirmada por complete'));
+      // Provocación controlada de rollback real, no una simulación de cuota.
+      const originalAdd=w.IDBObjectStore.prototype.add;
+      try{
+        w.IDBObjectStore.prototype.add=function(...args){const req=originalAdd.apply(this,args);if(args[0]?.nombre==='ABORTAR M51')req.addEventListener('success',()=>this.transaction.abort());return req;};
+        name.value='ABORTAR M51';add.click();
+        await esperarCambioNativo('M51 aborto',()=>log.textContent.includes('No se confirmó')&&!add.disabled,()=>({log:log.textContent}));
+        check('JS M51: aborto conserva entrada y no añade fila',name.value==='ABORTAR M51'&&by('idbRecordCount').textContent==='1 registro'&&!body.textContent.includes('ABORTAR M51'));
+      }finally{w.IDBObjectStore.prototype.add=originalAdd;}
+      const records=await operar(w,'BD','nombres','readonly',s=>s.getAll());
+      check('JS M51: la lección no modifica BD/nombres del ejercicio',records.length===2&&records[0].nombre==='Marcador uno M51'&&records[1].nombre==='Marcador dos M51');
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('M51 viewport '+width,()=>w.innerWidth===width);
+        check('JS M51: dashboard sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1&&by('idbLogTerminal').getBoundingClientRect().width<=width);
+      }
+      frame.style.width='1366px';
+      await go(moduleRoute);
+      const r=page(),rw=browser(),rb=id=>r.getElementById(id);
+      await esperarCambioNativo('M51 recarga conserva registro',()=>rb('idbTableBody').textContent.includes('Editado M51')&&!rb('idbBtnAdd').disabled,()=>({estado:rb('idbConnStatus').textContent}));
+      check('JS M51: recarga real no repuebla ni borra',rb('idbRecordCount').textContent==='1 registro');
+      rb('idbTableBody').querySelector('[data-del]').click();
+      await esperarCambioNativo('M51 borrado',()=>rb('idbRecordCount').textContent==='0 registros'&&!rb('idbBtnAdd').disabled,()=>({log:rb('idbLogTerminal').textContent}));
+      check('JS M51: eliminar tras complete y foco',rb('idbLogTerminal').textContent.includes('Eliminación confirmada por complete')&&r.activeElement===rb('idbBtnRefresh'));
+      // Ejercicio 25: la base histórica conserva las filas previas.
+      await go(exerciseRoute);
+      const e=page(),ew=browser(),eb=id=>e.getElementById(id);
+      await esperarCambioNativo('M51 ejercicio 25 conecta',()=>eb('contadorNombres').textContent.startsWith('2 registros')&&!eb('add').disabled,()=>({estado:eb('estadoIdb').textContent}));
+      check('JS M51 ejercicio: conserva los dos registros históricos',e.querySelector('.nombres').textContent.includes('Marcador uno M51')&&e.querySelector('.nombres').textContent.includes('Marcador dos M51'));
+      eb('name').value='';eb('add').click();check('JS M51 ejercicio: vacío no guarda',eb('name').getAttribute('aria-invalid')==='true');
+      eb('name').value='<i>Nombre M51</i>';eb('name').dispatchEvent(new ew.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+      await esperarCambioNativo('M51 ejercicio alta',()=>eb('contadorNombres').textContent.startsWith('3 registros')&&!eb('add').disabled,()=>({estado:eb('estadoIdb').textContent}));
+      const fila=[...e.querySelectorAll('.nombre')].find(f=>f.querySelector('h2').textContent==='<i>Nombre M51</i>');
+      check('JS M51 ejercicio: texto literal y alta resaltada',!!fila&&!fila.querySelector('i')&&fila.classList.contains('academy-feedback-added')&&e.activeElement===eb('name'));
+      const title=fila.querySelector('h2');title.focus();title.textContent='Nombre editado M51';title.dispatchEvent(new ew.Event('input',{bubbles:true}));
+      check('JS M51 ejercicio: edición pendiente impide escritura concurrente',eb('add').disabled&&eb('btnLimpiarIdb').disabled&&!fila.querySelector('.guardar-nombre').disabled);
+      title.dispatchEvent(new ew.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+      await esperarCambioNativo('M51 ejercicio edición',()=>e.querySelector('.nombres').textContent.includes('Nombre editado M51')&&!eb('add').disabled,()=>({estado:eb('estadoIdb').textContent}));
+      check('JS M51 ejercicio: edición confirmada',eb('estadoIdb').textContent.includes('confirmados por complete'));
+      eb('buscarNombre').value='Nombre editado';eb('buscarNombre').dispatchEvent(new ew.Event('input',{bubbles:true}));
+      check('JS M51 ejercicio: filtro conserva total y coincidencia',eb('contadorNombres').textContent.includes('3 registros')&&eb('contadorNombres').textContent.includes('1 coinciden'));
+      await go(exerciseRoute);
+      const e2=page(),w2=browser(),b2=id=>e2.getElementById(id);
+      await esperarCambioNativo('M51 ejercicio recarga',()=>e2.querySelector('.nombres').textContent.includes('Nombre editado M51')&&!b2('add').disabled,()=>({estado:b2('estadoIdb').textContent}));
+      check('JS M51 ejercicio: recarga persiste edición',b2('contadorNombres').textContent.startsWith('3 registros'));
+      const row=[...e2.querySelectorAll('.nombre')].find(f=>f.querySelector('h2').textContent==='Nombre editado M51');
+      row.querySelector('.delete').click();
+      await esperarCambioNativo('M51 ejercicio borrar',()=>b2('contadorNombres').textContent.startsWith('2 registros')&&!b2('add').disabled,()=>({estado:b2('estadoIdb').textContent}));
+      check('JS M51 ejercicio: eliminación tras commit conserva otras filas',!e2.querySelector('.nombres').textContent.includes('Nombre editado M51')&&e2.querySelector('.nombres').textContent.includes('Marcador dos M51'));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('M51 ejercicio viewport '+width,()=>w2.innerWidth===width);
+        check('JS M51 ejercicio: sin desbordamiento a '+width,e2.documentElement.scrollWidth<=width+1);
+      }
+    }finally{
+      // Solo datos de este entorno desechable. No borrar bases ni usar deleteDatabase.
+      await operar(browser(),'BD','nombres','readwrite',s=>s.clear());
+      await operar(browser(),'LaboratorioMasterDB','usuarios','readwrite',s=>s.clear());
+      frame.style.width='1366px';
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');
