@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS avanzado · Intersection Observer · 2026-12-27
+
+Base exacta `1e5f11cb69f8c5bc357da202ed650c64aa51ca65`. [CI y Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions?query=branch%3Amain) exitosas para esa base según Actions por SHA. Se da por superada la regresión de reflujo M51 en CI.
+
+- M52, ejercicio de publicaciones. Corregidas las pistas sobre imágenes ajenas al ejercicio, el recuento anticipado y la espera de una intersección extra al terminar un lote exacto. Solución sincronizada. El catálogo se solicita una vez por HTTP y la creación de tarjetas es progresiva.
+- 101/101 pruebas de contenido JS locales, incluidos tamaños 0, 1, 5, 6, 9, 12 y 13. Pasan enlaces y sintaxis con Node, catálogo y git diff --check. El ZIP local carece del historial para comparar rutas antiguas y contrato. Chromium 131 local presentó fallos en prácticas HTML 07, 11 y 12, pendientes de contraste con CI.
+- [ ] Verificar CI y Pages de esta entrega, resto de M52, M53–60, laboratorio 12 y actividades pendientes. Conservar validaciones humanas previas. Sigue pendiente la verificación de Node con Narrador, depuración y dominio. Sin certificación global.
+
 ## JS-AVANZADO-CONTENIDO-10B · 2026-12-27
 
 Roles: IA técnica, auditora, ejecutora y de experiencia de usuario. Base exacta `b66c9af6cb97202d44c515ddfa9e4b03f207b65e`, árbol `5f382ff032c4e9a719ba59e573fb3bc2c7aa7d5a`. [CI 52119765781](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52119765781) fallida; [Pages 52119765753](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52119765753) exitosa del mismo SHA. Ubuntu 161161660990 y Windows 161161661427 aprobaron 100/100 pruebas de contenido JS, validación de catálogo/enlaces (incluido Node), sintaxis y contrato según el flujo; inventario 161161661459 y Pedidos complemento 161161661531 exitosos. [Chrome 161161661513](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52119765781/job/161161661513): 714 verificaciones JS correctas y una fallida («M51 ejercicio: sin desbordamiento a 320»), cero errores de navegador y recursos faltantes. El recorrido 60 módulos fue ejecutado; los casos funcionales M51 (alta literal, edición, recarga, aborto real y conservación de BD/nombres histórica) y los siete anchos del dashboard pasaron. No se ejecutaron los restantes anchos del ejercicio ni los casos JS posteriores al primer fallo. Git 2893/2893, HTML 5597/5597, homologación 7852/7852 y Node compatibilidad 524/524; gestor Node exitoso.

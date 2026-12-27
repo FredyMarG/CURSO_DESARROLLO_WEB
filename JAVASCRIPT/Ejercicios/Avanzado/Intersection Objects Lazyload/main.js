@@ -92,9 +92,6 @@ const cargarMasPublis = (entries, obs) => {
     if (entries[0].isIntersecting) {
         // Dejamos de observar el elemento actual para que no vuelva a disparar la carga al subir/bajar
         obs.unobserve(entries[0].target);
-        lotesCargados += 1;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        if (lazyHud) lazyHud.textContent = `👀 IntersectionObserver activo · Lotes observados: ${lotesCargados} · Publicaciones: ${contador + 4}`;
         // Cargamos el siguiente lote de 4 publicaciones
         cargarPublicaciones(4);
     }
@@ -136,41 +133,39 @@ const cargarPublicaciones = async (num) => {
         // Creamos un fragmento de documento para insertar todos los nodos en una sola operación
         const documentFragment = document.createDocumentFragment();
 
-        // Iteramos la cantidad de veces indicada por el parámetro 'num'
-        for (let i = 0; i < num; i++) {
-            // Comprobamos si todavía existen publicaciones disponibles en el arreglo
-            if (datosPublicaciones[contador] !== undefined) {
-                // Construimos la tarjeta HTML con el nombre y contenido del elemento actual
-                const newPublicacion = createPublicationCode(
-                    datosPublicaciones[contador].nombre,
-                    datosPublicaciones[contador].contenido
-                );
-                // Añadimos la nueva tarjeta al fragmento temporal
-                documentFragment.appendChild(newPublicacion);
-                // Observamos cada tarjeta para animarla cuando aparezca en pantalla
-                observerAnimacion.observe(newPublicacion);
-                // Incrementamos el contador global para apuntar al siguiente registro
-                contador++;
-                // Si es la última tarjeta del lote actual, la ponemos bajo vigilancia del observer
-                if (i === num - 1) observer.observe(newPublicacion);
-            } else {
-                // Si ya no hay más datos, creamos el mensaje de finalización
-                const noMore = document.createElement("H3");
-                // Asignamos una clase CSS específica para darle estilo
-                noMore.classList.add("sin-mas", "academy-feedback-result", "academy-feedback-success"); // Destaca el final del catálogo.
-                // Definimos el texto informativo
-                noMore.textContent = "No hay más publicaciones";
-                // Añadimos el mensaje al fragmento
-                documentFragment.appendChild(noMore);
-                // Desconectamos el observador por completo porque ya no quedan elementos por cargar
-                observer.disconnect();
-                // Salimos del ciclo inmediatamente
-                break;
-            }
+        const inicio = contador; // Conserva el total anterior para detectar lotes vacíos.
+        const limite = Math.min(inicio + num, datosPublicaciones.length); // Respeta el tamaño real del catálogo.
+        while (contador < limite) { // Recorre solo las tarjetas disponibles.
+            // Construimos la tarjeta HTML con el nombre y contenido del elemento actual
+            const newPublicacion = createPublicationCode(
+                datosPublicaciones[contador].nombre,
+                datosPublicaciones[contador].contenido
+            );
+            // Añadimos la nueva tarjeta al fragmento temporal
+            documentFragment.appendChild(newPublicacion);
+            // Observamos cada tarjeta para animarla cuando aparezca en pantalla
+            observerAnimacion.observe(newPublicacion);
+            // Incrementamos el contador global para apuntar al siguiente registro
+            contador++;
+            // Solo la última tarjeta con datos pendientes dispara otra carga.
+            if (contador === limite && contador < datosPublicaciones.length) observer.observe(newPublicacion);
+        }
+        if (contador === datosPublicaciones.length) { // Termina incluso si el último lote está completo.
+            // Si ya no hay más datos, creamos el mensaje de finalización
+            const noMore = document.createElement("H3");
+            // Asignamos una clase CSS específica para darle estilo
+            noMore.classList.add("sin-mas", "academy-feedback-result", "academy-feedback-success"); // Destaca el final del catálogo.
+            // Definimos el texto informativo
+            noMore.textContent = "No hay más publicaciones";
+            // Añadimos el mensaje al fragmento
+            documentFragment.appendChild(noMore);
+            // Desconectamos el observador por completo porque ya no quedan elementos por cargar
+            observer.disconnect();
         }
 
-        // Insertamos todo el fragmento acumulado dentro del contenedor del DOM
-        publicaciones.appendChild(documentFragment);
+        publicaciones.appendChild(documentFragment); // Publica antes de anunciar el total.
+        if (contador > inicio) lotesCargados += 1; // El aviso final no cuenta como lote.
+        lazyHud.textContent = `Lotes: ${lotesCargados} · Publicaciones: ${contador}`; // Anuncia cifras reales.
     } catch (error) {
         // Mostramos en consola si ocurrió algún problema al obtener o procesar los datos
         console.error("Error al cargar las publicaciones:", error);

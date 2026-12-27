@@ -1658,3 +1658,42 @@ test('M51: terminal no accede a DB del ejercicio al visitar, guía offline y sol
     assert.ok(blocks(read(ex+'index.html')).some(code=>code.trim()===read(ex+'main.js').trim()));
     assert.doesNotMatch(read(dir+'app.js'),/innerHTML/);assert.doesNotMatch(read(ex+'main.js'),/innerHTML\s*=/);
 });
+
+test('M52: lotes reales, centinela único y final inmediato incluso con catálogo exacto',async()=>{
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/';
+    const source=read(dir+'main.js');
+    const solution=read(dir+'index.html').split('<pre class="code-block"><code>')[1].split('</code></pre>')[0];
+    assert.equal(solution.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),source.trim());
+    for(const size of [0,1,5,6,9,12,13]){
+        const observers=[];
+        // Cada observador conserva sus propios destinos, como en el navegador.
+        class IntersectionObserver {
+            constructor(callback){this.callback=callback;this.targets=new Set();observers.push(this);}
+            observe(node){this.targets.add(node);}
+            unobserve(node){this.targets.delete(node);}
+            disconnect(){this.targets.clear();}
+        }
+        const element=()=>({classList:{add(){}},setAttribute(){},addEventListener(){},children:[],appendChild(n){this.children.push(n);}});
+        const feed=element();
+        let hud,requests=0;
+        feed.parentNode={insertBefore(node){hud=node;}};
+        const document={querySelector:()=>feed,createElement:element,createDocumentFragment:element};
+        const fetch=async()=>{requests++;return {ok:true,json:async()=>({content:Array(size).fill({nombre:'A',contenido:'B'})})};};
+        await vm.runInNewContext(source,{IntersectionObserver,document,fetch});
+        const [loader]=observers;
+        for(let total=Math.min(5,size),batch=size?1:0;;total=Math.min(total+4,size),batch++){
+            assert.equal(hud.textContent,'Lotes: '+batch+' · Publicaciones: '+total);
+            const nodes=feed.children.flatMap(fragment=>fragment.children);
+            if(total===size){
+                assert.equal(nodes.length,size+1);
+                assert.equal(nodes.at(-1).textContent,'No hay más publicaciones');
+                assert.equal(loader.targets.size,0);
+                break;
+            }
+            assert.equal(nodes.length,total);
+            assert.deepEqual([...loader.targets],[nodes.at(-1)]);
+            for(const isIntersecting of [false,true]) loader.callback([{target:nodes.at(-1),isIntersecting}],loader);
+        }
+        assert.equal(requests,1);
+    }
+});
