@@ -226,7 +226,7 @@
                 <!-- Probador Interactivo de Métodos HTTP -->
                 <div class="identity-checker">
                     <div class="identity-expr">
-                        <code>fetch(endpoint, { method: "POST | GET | PUT | DELETE", headers: {...}, body: JSON })</code>
+                        <code>fetch(endpoint, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos) })</code>
                     </div>
                     <button class="btn-check-identity" id="btnCheckHttpMethods">
                         🔍 Inspeccionar Comportamiento de los Verbos HTTP
@@ -419,7 +419,7 @@
                             </div>
                             <p class="char-text">
                                 Cuando el cliente envía una petición HTTP, el servidor responde con un código numérico:
-                                <strong>2xx</strong> (ej. <code>200 OK</code>, <code>201 Created</code>) indica éxito y procede a procesar el JSON;
+                                <strong>2xx</strong> (ej. <code>200 OK</code>, <code>201 Created</code>) indica éxito HTTP; comprueba si hay cuerpo (204 no tiene), su formato y la forma de los datos antes de usarlo;
                                 <strong>4xx</strong> (error del cliente, ej. <code>404 Not Found</code>) o <strong>5xx</strong> (fallo del servidor, ej. <code>500</code>)
                                 debe desviarse al bloque <code>catch</code> para mostrar una alerta controlada en pantalla.
                             </p>
@@ -440,7 +440,7 @@
                                 <h3>Fetch NO lanza excepción automática en errores 404 o 500</h3>
                             </div>
                             <p class="char-text">
-                                En JavaScript, <code>fetch()</code> solo rechaza su promesa automáticamente si falla la red física (sin internet).
+                                En JavaScript, <code>fetch()</code> puede rechazar su promesa por fallos de red, CORS, cancelación o una petición inválida. Una respuesta HTTP 404 o 500 no la rechaza por sí sola.
                                 Si el servidor devuelve un error <code>404</code> o <code>500</code>, debemos verificar explícitamente
                                 <code>if (!response.ok) throw new Error(...)</code> antes de transformar o mutar nuestros datos.
                             </p>
@@ -524,11 +524,10 @@
                             <h4>Usar Variables de Entorno</h4>
                         </div>
                         <p>
-                            Almacena siempre las credenciales y API Keys en archivos de configuración <code>.env</code> fuera del
-                            control de versiones para evitar filtraciones en repositorios públicos.
+                            Guarda las claves privadas solo en el servidor, fuera del código y del control de versiones. Un archivo <code>.env</code> incorporado al bundle del navegador no protege secretos; tampoco debes registrarlos en la consola.
                         </p>
                         <div class="code-snippet-tiny">
-                            <code>const apiKey = process.env.REACT_APP_MI_API_KEY; // ✅</code>
+                            <code>const apiKey = process.env.API_KEY; // solo servidor, no imprimir</code>
                         </div>
                     </div>
                 </div>
@@ -695,8 +694,7 @@
                     <span class="section-tag slide-kicker">Playground &amp; Sandbox</span>
                     <h2>Laboratorio de Código: Prueba Peticiones HTTP y APIs en Vivo</h2>
                     <p class="section-desc academy-card-description">
-                        Experimenta con código interactivo en tiempo real (incluye simulador de servidor HTTP integrado para
-                        <code>api.ejemplo.com</code> y <code>api.ficticia.com</code>). Carga los ejemplos o ejecuta los 3 retos del curso:
+                        Practica con un contrato HTTP local (sin conexiones a los dominios ficticios ni persistencia). El editor usa un marco de origen aislado y restringe las conexiones; ejecuta solo código de estudio, no código ajeno ni bucles infinitos. Escribe <code>await</code> para esperar cada operación antes del cierre. Carga los ejemplos o ejecuta los 3 retos del curso:
                     </p>
                 </div>
 
@@ -725,6 +723,7 @@
                                     <option value="preset-api-6">
                                         6. Error común: Olvidar await vs. Resolución correcta
                                     </option>
+                                    <option value="preset-api-7">7. Contrato HTTP: errores, 204, JSON y cancelación</option>
                                 </select>
                             </div>
                             <div class="editor-actions">
@@ -739,7 +738,7 @@
 
                         <div class="textarea-container">
                             <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="liveCodeEditor" spellcheck="false"></textarea>
+                    <textarea id="liveCodeEditor" aria-label="Editor de código JavaScript" spellcheck="false"></textarea>
                         </div>
                     </div>
 
@@ -757,7 +756,8 @@
                             </button>
                         </div>
 
-                        <div class="console-logs-container" id="consoleLogsContainer">
+                        <p id="apiPlaygroundStatus" role="status" aria-live="polite">Consola lista</p>
+                        <div class="console-logs-container" id="consoleLogsContainer" role="log" aria-live="polite" aria-label="Salida del laboratorio" tabindex="0">
                             <div class="log-line info-line">
                                 <span class="log-time">[Consola lista]</span> Presiona "Ejecutar Código" para ver la respuesta HTTP...
                             </div>
@@ -789,18 +789,21 @@
                             <h3>Diseño de Endpoints RESTful (Biblioteca)</h3>
                         </div>
                         <p class="ex-desc">
-                            Diseña conceptualmente las rutas (Endpoints) utilizando el estándar RESTful para una biblioteca escolar.
+                            Diseña conceptualmente las rutas (Endpoints) utilizando el estilo REST sobre HTTP para una biblioteca escolar.
                             Define la URL y el método HTTP para: 1) Obtener la lista completa de libros, y 2) Registrar un libro nuevo.
                         </p>
+                        <details><summary>Pista 1 · Concepto</summary><p>Distingue consultar una colección de agregar un recurso.</p></details>
+                        <details><summary>Pista 2 · Herramienta</summary><p>Usa GET y POST; mantén la ruta /v1/libros para la colección.</p></details>
+                        <details><summary>Pista 3 · Procedimiento</summary><p>Comprueba el GET 200; en POST envía título y autor como JSON con Content-Type. Comprueba 201.</p></details>
                         <div class="ex-footer">
                             <button class="btn-ex-action" data-load-preset="preset-ex-api1">
                                 Cargar en Playground
                             </button>
-                            <button class="btn-ex-solution" data-sol="sol-api-1">
+                            <button class="btn-ex-solution" data-sol="sol-api-1" aria-controls="sol-api-1" aria-expanded="false">
                                 Ver Solución
                             </button>
                         </div>
-                        <div class="ex-solution-box" id="sol-api-1">
+                        <div class="ex-solution-box" id="sol-api-1" hidden>
                             <pre><code>// 1. Obtener la lista completa de libros:
 // Método HTTP: GET
 // Endpoint   : https://api.bibliotecaescolar.edu/v1/libros
@@ -823,15 +826,18 @@
                             Corrige y optimiza la función <code>conseguirDatos()</code> agregando el manejo correcto de asincronía
                             (<code>async/await</code>) y la validación de errores (<code>response.ok</code>) antes de transformar el cuerpo a JSON.
                         </p>
+                        <details><summary>Pista 1 · Concepto</summary><p>Una promesa resuelta con Response no contiene aún los datos.</p></details>
+                        <details><summary>Pista 2 · Herramienta</summary><p>Espera fetch, verifica ok y espera json; maneja errores de transporte, HTTP y lectura.</p></details>
+                        <details><summary>Pista 3 · Procedimiento</summary><p>Prueba perfil 200 y cambia a /v1/no-existe: debes entrar en catch y no leer el error como perfil.</p></details>
                         <div class="ex-footer">
                             <button class="btn-ex-action" data-load-preset="preset-ex-api2">
                                 Cargar en Playground
                             </button>
-                            <button class="btn-ex-solution" data-sol="sol-api-2">
+                            <button class="btn-ex-solution" data-sol="sol-api-2" aria-controls="sol-api-2" aria-expanded="false">
                                 Ver Solución
                             </button>
                         </div>
-                        <div class="ex-solution-box" id="sol-api-2">
+                        <div class="ex-solution-box" id="sol-api-2" hidden>
                             <pre><code>async function conseguirDatos() {
     try {
         const respuesta = await fetch("https://api.ejemplo.com/perfil");
@@ -858,15 +864,18 @@
                             <code>https://api.ficticia.com/productos</code> con el objeto JSON <code>{ nombre: "Teclado Mecánico", precio: 85 }</code>
                             y la cabecera <code>Content-Type: application/json</code>.
                         </p>
+                        <details><summary>Pista 1 · Concepto</summary><p>El cuerpo HTTP no es un objeto JavaScript en memoria.</p></details>
+                        <details><summary>Pista 2 · Herramienta</summary><p>Serializa nombre y precio con JSON.stringify y declara application/json.</p></details>
+                        <details><summary>Pista 3 · Procedimiento</summary><p>Prueba 201 con precio numérico; cambia el precio a texto y comprueba 422. No se guarda el producto.</p></details>
                         <div class="ex-footer">
                             <button class="btn-ex-action" data-load-preset="preset-ex-api3">
                                 Cargar en Playground
                             </button>
-                            <button class="btn-ex-solution" data-sol="sol-api-3">
+                            <button class="btn-ex-solution" data-sol="sol-api-3" aria-controls="sol-api-3" aria-expanded="false">
                                 Ver Solución
                             </button>
                         </div>
-                        <div class="ex-solution-box" id="sol-api-3">
+                        <div class="ex-solution-box" id="sol-api-3" hidden>
                             <pre><code>async function crearProducto() {
     const respuesta = await fetch("https://api.ficticia.com/productos", {
         method: "POST",
@@ -890,7 +899,7 @@
                     <div class="summary-card">
                         <div class="sum-icon">1️⃣</div>
                         <h4>Puente Estructurado</h4>
-                        <p>Una API comunica sistemas independientes sin exponer la lógica interna del servidor.</p>
+                        <p>Una API es un contrato entre componentes; las APIs HTTP permiten comunicar clientes y servidores.</p>
                     </div>
 
                     <div class="summary-card">
@@ -914,7 +923,7 @@
                     <div class="summary-card">
                         <div class="sum-icon">5️⃣</div>
                         <h4>Protege tus Claves</h4>
-                        <p>Nunca expongas API Keys privadas en el Front-end; usa variables de entorno <code>.env</code>.</p>
+                        <p>Nunca expongas API Keys privadas en el Front-end; usa secretos configurados únicamente en el servidor.</p>
                     </div>
                 </div>
 
@@ -980,7 +989,7 @@ JSON.stringify(body) // para POST/PUT</code></pre>
             </div>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
-                <div class="quiz-question" data-answer="b" data-ok="Las APIs modernas (fetch, caches, clipboard) retornan Promesas para usar con async/await." data-err="Revisa la teoría de Apis e inténtalo de nuevo.">
+                <div class="quiz-question" data-answer="b" data-ok="Algunas operaciones de APIs modernas, como fetch y clipboard.writeText, retornan promesas; otras APIs son síncronas o usan eventos." data-err="Revisa la teoría de Apis e inténtalo de nuevo.">
                     <div class="quiz-q-title">1. ¿Qué significa que una Web API devuelva una Promesa?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Que bloquea la pantalla</button>
@@ -1018,4 +1027,4 @@ JSON.stringify(body) // para POST/PUT</code></pre>
     <div class="toast-notification" id="toastNotification">
         <span class="toast-icon" id="toastIcon">✔</span>
         <span class="toast-message" id="toastMsg">Mensaje</span>
-    </div></main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
+    </div></main><div data-academy-slide-controls="dots"></div><script src="modelo-api.js" defer></script><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

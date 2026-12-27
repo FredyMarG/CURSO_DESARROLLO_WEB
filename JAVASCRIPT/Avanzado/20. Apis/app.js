@@ -17,7 +17,7 @@ const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
     // Cantidad total de diapositivas en la presentación (13 diapositivas)
-    totalSlides: 11,
+    totalSlides: 13,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     activeScenario: "formato",
@@ -27,102 +27,7 @@ const AppState = {
 
 
 
-// --- SERVIDOR SIMULADO DE FETCH PARA EL PLAYGROUND ---
-// Permite que las URLs pedagógicas del curso ('api.ejemplo.com', 'api.ficticia.com',
-// 'api.bibliotecaescolar.edu') respondan de forma realista y sin errores de red.
-function crearFetchSimulado(consolaVirtual) {
-    // Entrega function fetchPlayground(url, opciones = {}) al invocador.
-    return function fetchPlayground(url, opciones = {}) {
-        // Prepara metodo con el valor derivado de (opciones.method || "GET").toUpperCase().
-        const metodo = (opciones.method || "GET").toUpperCase();
-        // Prepara cabeceras con el valor derivado de opciones.headers || {}.
-        const cabeceras = opciones.headers || {};
-
-        // Entrega new Promise((resolve) => { al invocador.
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                // Caso 1: Ruta simulada con error 404
-                if (String(url).includes("404") || String(url).includes("no-existe")) {
-                    resolve({
-                        ok: false,
-                        status: 404,
-                        statusText: "Not Found",
-                        url: url,
-                        headers: cabeceras,
-                        json: async () => ({
-                            error: "Recurso no encontrado en el servidor",
-                            codigo: 404
-                        })
-                    });
-                    // Sale de la función sin ejecutar acciones adicionales.
-                    return;
-                }
-
-                // Caso 2: Petición POST (Creación de recurso en /productos o /libros)
-                if (metodo === "POST") {
-                    // Variable datosEnviados: construye el objeto de configuración o estado para 20. Apis.
-                    let datosEnviados = {};
-                    try { // Inicia bloque protegido contra errores
-                        datosEnviados = opciones.body ? JSON.parse(opciones.body) : {};
-                    } catch (e) {
-                        datosEnviados = { rawBody: opciones.body };
-                    }
-
-                    resolve({
-                        ok: true,
-                        status: 201,
-                        statusText: "Created",
-                        url: url,
-                        headers: cabeceras,
-                        json: async () => ({
-                            estado: "201 Created ✅",
-                            endpoint: url,
-                            cabeceraContentType: cabeceras["Content-Type"] || cabeceras["content-type"] || "no especificada",
-                            recursoCreado: {
-                                id: 101,
-                                ...datosEnviados
-                            }
-                        })
-                    });
-                    // Sale de la función sin ejecutar acciones adicionales.
-                    return;
-                }
-
-                // Caso 3: Biblioteca Escolar (GET /libros)
-                if (String(url).includes("/libros")) {
-                    resolve({
-                        ok: true,
-                        status: 200,
-                        statusText: "OK",
-                        url: url,
-                        json: async () => ([
-                            { id: 1, titulo: "Cien años de soledad", autor: "Gabriel García Márquez", disponible: true },
-                            { id: 2, titulo: "El Quijote", autor: "Miguel de Cervantes", disponible: true }
-                        ])
-                    });
-                    // Sale de la función sin ejecutar acciones adicionales.
-                    return;
-                }
-
-                // Caso 4: Petición GET por defecto (/usuarios/42 o /perfil)
-                resolve({
-                    ok: true,
-                    status: 200,
-                    statusText: "OK",
-                    url: url,
-                    json: async () => ({
-                        id: 42,
-                        nombre: "Ana López",
-                        rol: "Desarrolladora",
-                        activo: true,
-                        endpoint: url
-                    })
-                });
-            }, 60);
-        });
-    };
-}
-
+// El modelo HTTP está en modelo-api.js; el editor lo recibe dentro del marco aislado.
 
 // --- PRESETS DE CÓDIGO PARA EL PLAYGROUND (SLIDE 9 & RETOS) ---
 // Diccionario que contiene los códigos interactivos listos para ejecutar en el editor virtual
@@ -134,7 +39,7 @@ const CodePresets = {
 
 console.log("Enviando petición GET al Endpoint '/v1/usuarios/42'...");
 
-fetch('https://api.ejemplo.com/v1/usuarios/42')
+await fetch('https://api.ejemplo.com/v1/usuarios/42')
   .then(response => {
       console.log("Código de estado HTTP:", response.status, response.statusText);
       return response.json();
@@ -186,7 +91,7 @@ async function consultarUsuario() {
     }
 }
 
-consultarUsuario();`,
+await consultarUsuario();`,
 
     // Preset 4: Petición POST enviando Headers y Body JSON
     "preset-api-4": `// ==========================================
@@ -209,11 +114,12 @@ async function guardarRecurso() {
         body: JSON.stringify(nuevoUsuario)
     });
 
+    if (!response.ok) throw new Error(\`HTTP: \${response.status}\`);
     const confirmacion = await response.json();
     console.log("Respuesta del servidor (POST):", confirmacion);
 }
 
-guardarRecurso();`,
+await guardarRecurso();`,
 
     // Preset 5: Manejo de Errores HTTP 404 en bloque try...catch
     "preset-api-5": `// ==========================================
@@ -237,7 +143,7 @@ async function buscarRecursoInexistente() {
     }
 }
 
-buscarRecursoInexistente();`,
+await buscarRecursoInexistente();`,
 
     // Preset 6: Error común: Olvidar await vs. Resolución correcta
     "preset-api-6": `// ==========================================
@@ -251,11 +157,31 @@ console.log("Lectura síncrona sin await (❌):", respuestaSinAwait.nombre); // 
 // ✅ CORRECTO: Esperar la resolución con async / await
 async function lecturaCorrecta() {
     const response = await fetch("https://api.ejemplo.com/v1/usuarios/42");
+    if (!response.ok) throw new Error(\`HTTP: \${response.status}\`);
     const datos = await response.json();
     console.log("Lectura asíncrona con await (✅):", datos.nombre, "-", datos.rol);
 }
 
-lecturaCorrecta();`,
+await lecturaCorrecta();`,
+
+    // Contrasta estados, formato, cancelación y método sin depender de Internet.
+    "preset-api-7": `// Contrato HTTP local: cambia ruta, método o cuerpo y predice el estado.
+const base = "https://api.ejemplo.com/v1/";
+for (const ruta of ["usuarios/42", "no-existe", "sin-cuerpo", "json-invalido"]) {
+    const r = await fetch(base + ruta);
+    console.log(ruta, r.status, r.ok);
+    if (!r.ok || r.status === 204) continue;
+    try { console.log(await r.json()); }
+    catch (error) { console.warn(error.name); }
+}
+const invalido = await fetch(base + "usuarios", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: "{"
+});
+console.log("Cuerpo incorrecto", invalido.status);
+const c = new AbortController();
+c.abort();
+try { await fetch(base + "usuarios/42", { signal: c.signal }); }
+catch (error) { console.log(error.name); }`,
 
     // Presets de los 3 Retos del Curso
     "preset-ex-api1": `// RETO NIVEL 1 (Junior): Diseño de Endpoints RESTful para Biblioteca Escolar
@@ -267,6 +193,7 @@ lecturaCorrecta();`,
 async function probarBibliotecaREST() {
     // 1. Petición GET para listar todos los libros
     const resLista = await fetch("https://api.bibliotecaescolar.edu/v1/libros");
+    if (!resLista.ok) throw new Error(\`HTTP: \${resLista.status}\`);
     const libros = await resLista.json();
     console.log("1. GET /v1/libros (Catálogo actual):", libros);
 
@@ -276,11 +203,12 @@ async function probarBibliotecaREST() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ titulo: "Rayuela", autor: "Julio Cortázar" })
     });
+    if (!resNuevo.ok) throw new Error(\`HTTP: \${resNuevo.status}\`);
     const confirmacion = await resNuevo.json();
     console.log("2. POST /v1/libros (Libro registrado):", confirmacion);
 }
 
-probarBibliotecaREST();`,
+await probarBibliotecaREST();`,
 
     "preset-ex-api2": `// RETO NIVEL 2 (Semi-Senior): Optimizar conseguirDatos() con async/await y validación
 async function conseguirDatos() {
@@ -302,7 +230,7 @@ async function conseguirDatos() {
     }
 }
 
-conseguirDatos().then(perfil => {
+await conseguirDatos().then(perfil => {
     console.log("Perfil obtenido con éxito:", perfil);
 });`,
 
@@ -334,7 +262,7 @@ async function registrarProducto() {
     }
 }
 
-registrarProducto();`
+await registrarProducto();`
 };
 
 
@@ -416,105 +344,102 @@ class AppController { // Define clase
         if (!textarea) return;
         const code = CodePresets[presetKey] || "// Código no disponible";
         textarea.value = code;
+        this.activePreset = presetKey;
 
         // Referencia el nodo "codePresetSelect" en select para leer entradas o reflejar cambios en pantalla.
         const select = document.getElementById("codePresetSelect");
         // Bifurca la lógica cuando se cumple (select && CodePresets[presetKey]).
-        if (select && CodePresets[presetKey]) {
+        if (select && [...select.options].some(option => option.value === presetKey)) {
             select.value = presetKey;
         }
     }
 
-    // Ejecuta el código del Playground capturando salidas síncronas y asíncronas (fetch / async-await)
-    static async runPlaygroundCode() {
-        // Referencia el nodo "liveCodeEditor" en textarea para leer entradas o reflejar cambios en pantalla.
-        const textarea = document.getElementById("liveCodeEditor");
-        // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
-        const logsContainer = document.getElementById("consoleLogsContainer");
-        // Corta la ejecución temprana si falta textarea || !logsContainer para evitar referencias nulas.
-        if (!textarea || !logsContainer) return;
+    // Cancela la sesión anterior y descarta sus mensajes antes de reutilizar la consola.
+    static stopPlayground() {
+        if (this.stopExecution) this.stopExecution();
+    }
 
-        // Captura el valor actual ingresado en el control para procesarlo en codeToRun.
-        const codeToRun = textarea.value;
-        logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
-
-        // Función auxiliar para agregar líneas al panel de consola virtual
-        const appendVirtualLog = (type, args) => {
-            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
-            const line = document.createElement("div");
-            line.className = `log-line ${type}-line`;
-            // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
-            const timeSpan = document.createElement("span");
-            timeSpan.className = "log-time";
-            timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
-            line.appendChild(timeSpan);
-
-            // Constante contentText: almacena la función flecha que procesa esta acción en 20. Apis.
-            const contentText = args.map(arg => {
-                // Bifurca la lógica cuando se cumple (arg instanceof Promise).
-                if (arg instanceof Promise) {
-                    // Entrega "[Objeto Promise pendiente]" al invocador.
-                    return "[Objeto Promise pendiente]";
-                }
-                // Compara valor y tipo sin coerción implícita (typeof arg === "object" && arg !== null).
-                if (typeof arg === "object" && arg !== null) {
-                    try { // Inicia bloque protegido contra errores
-                        // Serializa la estructura en memoria a formato JSON válido para almacenamiento o envío.
-                        return JSON.stringify(arg, null, 2);
-                    } catch (e) {
-                        // Entrega String(arg) al invocador.
-                        return String(arg);
-                    }
-                }
-                // Entrega String(arg) al invocador.
-                return String(arg);
-            }).join(" ");
-
-            // Prepara textNode con el valor derivado de document.createTextNode(" " + contentText).
-            const textNode = document.createTextNode(" " + contentText);
-            line.appendChild(textNode);
-            logsContainer.appendChild(line);
-            logsContainer.scrollTop = logsContainer.scrollHeight;
+    // El código se ejecuta en un iframe de origen opaco, no en el DOM de la academia.
+    static runPlaygroundCode() {
+        const editor = document.getElementById("liveCodeEditor");
+        const logs = document.getElementById("consoleLogsContainer");
+        const status = document.getElementById("apiPlaygroundStatus");
+        if (!editor || !logs || !status) return;
+        this.stopPlayground();
+        logs.replaceChildren();
+        status.textContent = "Ejecutando código con red simulada…";
+        const frame = document.createElement("iframe");
+        frame.title = "Entorno aislado del laboratorio de APIs";
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.referrerPolicy = "no-referrer";
+        frame.hidden = true;
+        const codigo = editor.value;
+        const runId = String(Date.now()) + "-" + String(Math.random());
+        let total = 0;
+        let timeout;
+        // Solo se renderizan cadenas de texto; nunca se interpreta HTML de los logs.
+        const append = (type, value) => {
+            if (total++ >= 100) return;
+            const row = document.createElement("div");
+            row.className = "log-line " + (type === "error" ? "log-error" : type === "warn" ? "log-normal" : "info-line");
+            row.textContent = value.slice(0, 4000);
+            logs.append(row);
+            logs.scrollTop = logs.scrollHeight;
         };
-
-        // Creamos un objeto console dedicado para capturar logs incluso dentro de promesas diferidas
-        const customConsole = {
-            log: (...args) => {
-                window.console.log(...args); // Imprime salida en consola
-                appendVirtualLog("info", args);
-            },
-            error: (...args) => {
-                window.console.error(...args); // Imprime salida en consola
-                appendVirtualLog("error", args);
-            },
-            warn: (...args) => {
-                window.console.warn(...args); // Imprime salida en consola
-                appendVirtualLog("warn", args);
-            },
-            info: (...args) => {
-                window.console.info(...args); // Imprime salida en consola
-                appendVirtualLog("info", args);
-            }
+        const cleanup = () => {
+            clearTimeout(timeout);
+            window.removeEventListener("message", receive);
+            frame.remove();
+            this.stopExecution = null;
         };
-
-        // Creamos el simulador inteligente de fetch para las rutas del curso
-        const simulatedFetch = crearFetchSimulado(customConsole);
-
-        try { // Inicia bloque protegido contra errores
-            // Ejecutamos el código dentro de un envoltorio asíncrono con console y fetch inyectados
-            const runFn = new Function(
-                "console",
-                "fetch",
-                `"use strict"; return (async () => {\n${codeToRun}\n})();`
-            );
-            // Aguarda la resolución de la promesa (runFn(customConsole, simulatedFetch)) antes de procesar el resultado.
-            await runFn(customConsole, simulatedFetch);
-
-            AppController.showToast("Código ejecutado con éxito");
-        } catch (err) {
-            customConsole.error("Excepción:", err.name, "-", err.message);
-            AppController.showToast("Error al ejecutar código", true);
-        }
+        const finish = (ok, mensaje) => {
+            status.textContent = mensaje;
+            if (!ok) append("error", mensaje);
+            cleanup();
+            this.showToast(mensaje, !ok);
+        };
+        // El identificador, origen opaco y ventana de origen separan cada ejecución.
+        const receive = event => {
+            if (event.source !== frame.contentWindow || event.origin !== "null") return;
+            const msg = event.data;
+            if (!msg || msg.runId !== runId) return;
+            if (msg.kind === "log" && typeof msg.value === "string") append(msg.type, msg.value);
+            if (msg.kind === "done") finish(msg.ok === true, msg.ok === true ? "Ejecución finalizada" : "Error de ejecución");
+        };
+        // El código editado llega como dato vía postMessage, nunca se interpola en srcdoc.
+        const bootstrap = function (fetchLocal) {
+            addEventListener("message", async event => {
+                if (event.source !== parent || !event.data || event.data.kind !== "run") return;
+                const { runId, code } = event.data;
+                const send = (kind, data) => parent.postMessage({ runId, kind, ...data }, "*");
+                const serialize = arg => {
+                    if (arg instanceof Promise) return "[Objeto Promise pendiente]";
+                    try { return typeof arg === "object" && arg !== null ? JSON.stringify(arg, null, 2) : String(arg); }
+                    catch { return "[Valor no serializable]"; }
+                };
+                const consoleLocal = Object.fromEntries(["log", "error", "warn", "info"].map(type =>
+                    [type, (...args) => send("log", { type, value: args.map(serialize).join(" ") })]));
+                try {
+                    // Solo aquí se interpreta código educativo; el marco no comparte origen.
+                    const ejecutar = new Function("console", "fetch", '"use strict"; return (async () => {\n' + code + '\n})();');
+                    await ejecutar(consoleLocal, fetchLocal);
+                    send("done", { ok: true });
+                } catch (error) {
+                    consoleLocal.error("Excepción:", error.name, "-", error.message);
+                    send("done", { ok: false });
+                }
+            }, { once: true });
+        };
+        const csp = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; form-action 'none'; base-uri 'none'";
+        frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' + csp + '"><script>(' +
+            bootstrap.toString() + ')(' + fetchSimulado.toString() + ');<\/script>';
+        frame.addEventListener("load", () => {
+            frame.contentWindow.postMessage({ kind: "run", runId, code: codigo }, "*");
+        }, { once: true });
+        window.addEventListener("message", receive);
+        this.stopExecution = cleanup;
+        timeout = setTimeout(() => finish(false, "Tiempo límite de la ejecución asíncrona"), 5000);
+        document.body.append(frame);
     }
 
     // Vincula todos los escuchadores de eventos
@@ -551,7 +476,7 @@ class AppController { // Define clase
             // Escucha el evento "click" en btnTestApiIntro para actualizar el estado y la vista ante la interacción.
             btnTestApiIntro.addEventListener("click", () => {
                 // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-                if (statusApiIntro) statusApiIntro.textContent = "200 OK (JSON Recibido)";
+                if (statusApiIntro) statusApiIntro.textContent = "Simulación: 200 OK (JSON recibido)";
                 consoleOutput1.innerHTML = `
                     <div class="term-line" style="color: var(--cyan);">&gt; GET https://api.ejemplo.com/v1/usuarios/42 ➔ 200 OK</div>
                     <div class="term-line" style="color: var(--emerald);">&gt; { "id": 42, "nombre": "Ana López", "rol": "Desarrolladora", "activo": true }</div>
@@ -651,7 +576,7 @@ class AppController { // Define clase
             // Escucha el evento "click" en btnTestStatusFlow para actualizar el estado y la vista ante la interacción.
             btnTestStatusFlow.addEventListener("click", () => {
                 statusFlowResult.innerHTML = `
-                    <span style="color: var(--emerald);">✔ Si Código = 200 OK (2xx) ➔ Respuesta Exitosa ➔ Procesar JSON ➔ Renderizar en Pantalla.</span><br>
+                    <span style="color: var(--emerald);">✔ Si Código = 200 OK (2xx) ➔ Éxito HTTP ➔ Validar cuerpo y procesar JSON si corresponde ➔ Renderizar en Pantalla.</span><br>
                     <span style="color: var(--amber);">⚠️ Si Código = 404 / 500 (4xx/5xx) ➔ Error en Petición/Servidor ➔ Capturar en catch ➔ Mostrar alerta.</span>
                 `;
             });
@@ -733,7 +658,7 @@ class AppController { // Define clase
             // Escucha el evento "click" en btnResetCode para actualizar el estado y la vista ante la interacción.
             btnResetCode.addEventListener("click", () => {
                 // Captura el valor actual ingresado en el control para procesarlo en currentPreset.
-                const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-api-1";
+                const currentPreset = this.activePreset || "preset-api-1";
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
             });
@@ -749,6 +674,14 @@ class AppController { // Define clase
             });
         }
 
+        // El atajo anunciado funciona únicamente dentro del editor; conserva el foco.
+        document.getElementById("liveCodeEditor")?.addEventListener("keydown", event => {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                event.preventDefault();
+                this.runPlaygroundCode();
+            }
+        });
+
         // Slide 9: Botón limpiar consola
         const btnClearConsole = document.getElementById("btnClearConsole");
         // Referencia el nodo "consoleLogsContainer" en logsContainer para leer entradas o reflejar cambios en pantalla.
@@ -757,7 +690,9 @@ class AppController { // Define clase
         if (btnClearConsole && logsContainer) {
             // Escucha el evento "click" en btnClearConsole para actualizar el estado y la vista ante la interacción.
             btnClearConsole.addEventListener("click", () => {
-                logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
+                this.stopPlayground();
+                logsContainer.textContent = "Consola limpiada.";
+                document.getElementById("apiPlaygroundStatus").textContent = "Consola lista";
             });
         }
 
@@ -784,8 +719,10 @@ class AppController { // Define clase
                 // Bifurca la lógica cuando se cumple (solBox).
                 if (solBox) {
                     // Ejecuta esta operación dentro del flujo interactivo (solBox.classList.toggle("active");).
-                    solBox.classList.toggle("active");
-                    btn.textContent = solBox.classList.contains("active") ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
+                    const expanded = solBox.classList.toggle("active");
+                    solBox.hidden = !expanded;
+                    btn.setAttribute("aria-expanded", String(expanded));
+                    btn.textContent = expanded ? "Ocultar Solución" : "Ver Solución"; // Actualiza contenido en el DOM
                 }
             });
         });
@@ -810,7 +747,7 @@ class AppController { // Define clase
                 const cheatText = `# GUÍA MAESTRA: LAS APIs EN EL DESARROLLO WEB
 
 1. **¿Qué es una API?**
-   Interfaz de código (Application Programming Interface) que comunica aplicaciones a través de la red sin exponer los detalles internos del servidor.
+   Interfaz de código (Application Programming Interface); las APIs HTTP permiten comunicar clientes y servidores sin exponer su implementación.
 
 2. **Los 4 Componentes de una Petición HTTP:**
    - **Endpoint (Ruta):** URL del recurso (ej. \`https://api.ejemplo.com/v1/usuarios/42\`).

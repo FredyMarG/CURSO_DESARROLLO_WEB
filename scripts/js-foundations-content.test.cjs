@@ -1783,3 +1783,77 @@ test('M52 ejercicio 26: tamaños de frontera, centinela único y fin inmediato c
         assert.equal(requests,1);
     }
 });
+
+
+test('M53: contrato HTTP local usa Response nativa y diferencia estado, cuerpo y cancelación',async()=>{
+    const {fetchSimulado:fetch}=require('../JAVASCRIPT/Avanzado/20. Apis/modelo-api.js');
+    const base='https://api.ejemplo.com/v1/';
+    let r=await fetch(base+'usuarios/42');
+    assert.ok(r instanceof Response);assert.equal(r.status,200);assert.equal(r.ok,true);
+    assert.equal((await r.json()).nombre,'Ana López');assert.equal(r.bodyUsed,true);
+    await assert.rejects(r.json(),TypeError);
+    r=await fetch(base+'no-existe');assert.equal(r.status,404);assert.equal(r.ok,false);
+    r=await fetch('https://otro.invalid/v1/usuarios/42');assert.equal(r.status,404);
+    r=await fetch(base+'usuarios/42',{method:'POST'});assert.equal(r.status,405);assert.equal(r.headers.get('Allow'),'GET');
+    r=await fetch(base+'sin-cuerpo');assert.equal(r.status,204);assert.equal(r.ok,true);assert.equal(await r.text(),'');
+    r=await fetch(base+'json-invalido');assert.equal(r.ok,true);await assert.rejects(r.json(),SyntaxError);
+    const controller=new AbortController();controller.abort();
+    await assert.rejects(fetch(base+'usuarios/42',{signal:controller.signal}),{name:'AbortError'});
+});
+
+test('M53: POST distingue 415, 400, 422 y 201 sin reflejar secretos ni persistir',async()=>{
+    const {fetchSimulado:fetch}=require('../JAVASCRIPT/Avanzado/20. Apis/modelo-api.js');
+    const url='https://api.ficticia.com/productos';
+    const post=(body,headers={ 'Content-Type':'application/json','Authorization':'Bearer secreto-de-prueba' })=>fetch(url,{method:'POST',headers,body});
+    assert.equal((await post('{}',{})).status,415);
+    assert.equal((await post('{')).status,400);
+    for(const body of ['null','[]','{}','{"nombre":"A","precio":-1}','{"nombre":"A","precio":"85"}'])assert.equal((await post(body)).status,422);
+    const r=await post('{"nombre":"Teclado","precio":85,"id":8}');
+    assert.equal(r.status,201);assert.equal(r.headers.get('Location'),'/productos/101');
+    assert.equal(r.headers.has('Authorization'),false);
+    assert.deepEqual((await r.json()).recursoCreado,{nombre:'Teclado',precio:85,id:101});
+    assert.equal((await fetch(url+'/101')).status,404);
+    const books=await fetch('https://api.bibliotecaescolar.edu/v1/libros');
+    assert.equal((await books.json()).length,2);
+});
+
+test('M53: los diez presets ejecutan las operaciones antes de resolver y el marco recibe código como dato',async()=>{
+    const dir='JAVASCRIPT/Avanzado/20. Apis/';
+    const {fetchSimulado}=require('../'+dir+'modelo-api.js');
+    const source=read(dir+'app.js'),html=read(dir+'index.html');
+    const presets=vm.runInNewContext(source+'\nCodePresets;',{document:{addEventListener(){}}});
+    assert.equal(Object.keys(presets).length,10);
+    for(const [name,code] of Object.entries(presets)){
+        const logs=[];
+        const out=Object.fromEntries(['log','warn','error','info'].map(type=>[type,(...args)=>logs.push(args.join(' '))]));
+        await new Function('console','fetch','"use strict"; return (async()=>{\n'+code+'\n})();')(out,fetchSimulado);
+        assert.ok(logs.length,name);
+        if(name==='preset-api-1')assert.ok(logs.some(l=>l.includes('Datos JSON recibidos')));
+        if(name==='preset-api-7')assert.ok(logs.some(l=>l.includes('AbortError')));
+    }
+    assert.match(source,/setAttribute\("sandbox", "allow-scripts"\)/);
+    assert.doesNotMatch(source,/allow-same-origin/);
+    assert.match(source,/connect-src 'none'/);
+    assert.match(source,/event.source !== frame.contentWindow/);
+    assert.match(source,/event.origin !== "null"/);
+    assert.match(source,/row.textContent = value/);
+    assert.match(html,/src="modelo-api\.js" defer/);
+    const main=read(dir+'main.js');
+    assert.doesNotMatch(main,/process\.env\.REACT_APP|console\.log\([^\n]*apiKeySegura/);
+});
+
+test('M53: solución literal de diagnóstico, paridad de dos guías y referencias del laboratorio',async()=>{
+    const docs='JAVASCRIPT/Documentacion/apuntes/Avanzado/';
+    const guide=read(docs+'APIs.md'),aux=read(docs+'APIS MODERNAS Y SEGURIDAD.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);assert.equal(packed['APIs.md'],guide);assert.equal(packed['APIS MODERNAS Y SEGURIDAD.md'],aux);
+    const exercise=fences(guide).find(code=>code.includes('async function leerContrato(response)'));
+    assert.ok(exercise);
+    const logs=[];
+    await vm.runInNewContext(exercise,{Response,AbortController,fetch,console:{log:val=>logs.push(val)}});
+    assert.deepEqual(JSON.parse(JSON.stringify(logs)),[
+        {estado:200,resultado:'Ana'},{estado:404,resultado:'HTTP'},{estado:204,resultado:'sin cuerpo'},
+        {estado:200,resultado:'JSON inválido'},{estado:200,resultado:'datos inválidos'},'AbortError'
+    ]);
+    assert.match(guide,/CORS/);assert.match(guide,/no-cors/);assert.match(aux,/Material complementario/);
+});

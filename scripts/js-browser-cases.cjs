@@ -1449,6 +1449,44 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+
+  // M53: ejecución asíncrona aislada, contrato HTTP reproducible y foco en el atajo.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/20. Apis/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M53 editor preparado',()=>!!by('liveCodeEditor')?.value);
+    const editor=by('liveCodeEditor'),select=by('codePresetSelect'),output=by('consoleLogsContainer'),status=by('apiPlaygroundStatus');
+    if(!editor.getClientRects().length){
+      const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+      const index=panes.findIndex(p=>p.contains(editor));
+      if(index>=0) for(let i=0;i<index;i++)by('jrNextBtn').click();
+    }
+    await waitFor('M53 editor visible',()=>editor.getClientRects().length>0);
+    async function run(preset){
+      select.value=preset;select.dispatchEvent(new w.Event('change',{bubbles:true}));
+      by('btnRunEditorCode').click();
+      await esperarCambioNativo('M53 '+preset,()=>status.textContent!=='Ejecutando código con red simulada…',()=>({status:status.textContent,logs:output.textContent}));
+      check('JS M53: termina '+preset,status.textContent==='Ejecución finalizada');
+    }
+    await run('preset-api-1');check('JS M53: GET y JSON antes del cierre',output.textContent.includes('Datos JSON recibidos')&&output.textContent.includes('Ana López'));
+    await run('preset-api-4');check('JS M53: POST 201 y datos',output.textContent.includes('201 Created')&&output.textContent.includes('Carlos Mendoza'));
+    await run('preset-api-5');check('JS M53: HTTP 404 se maneja',output.textContent.includes('404')&&output.textContent.includes('Capturado en catch'));
+    await run('preset-api-7');check('JS M53: 204, JSON inválido, 400 y AbortError', ['sin-cuerpo 204 true','json-invalido 200 true','SyntaxError','Cuerpo incorrecto 400','AbortError'].every(s=>output.textContent.includes(s)));
+    editor.value="try { parent.document.body.dataset.m53 = 'tocado'; } catch(e) { console.log(e.name); } console.log('<b>literal M53</b>');";
+    editor.focus();editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
+    await esperarCambioNativo('M53 marco aislado',()=>status.textContent==='Ejecución finalizada',()=>({status:status.textContent,logs:output.textContent}));
+    check('JS M53: origen aislado, HTML literal, foco conservado',output.textContent.includes('SecurityError')&&output.textContent.includes('<b>literal M53</b>')&&!output.querySelector('b')&&!d.body.dataset.m53&&d.activeElement===editor);
+    editor.value="throw new Error('fallo M53');";by('btnRunEditorCode').click();
+    await esperarCambioNativo('M53 excepción',()=>status.textContent==='Error de ejecución',()=>({status:status.textContent,logs:output.textContent}));
+    check('JS M53: excepción se anuncia',output.textContent.includes('fallo M53')&&status.getAttribute('role')==='status');
+    check('JS M53: marco descartado tras ejecución',!d.querySelector('iframe[title="Entorno aislado del laboratorio de APIs"]'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M53 ancho '+width,()=>w.innerWidth===width);
+      check('JS M53: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

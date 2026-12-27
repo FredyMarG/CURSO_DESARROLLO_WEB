@@ -1,7 +1,9 @@
 # GUÍA DE ESTUDIO — APIs Modernas, Observers y Seguridad Frontend
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** JavaScript · Avanzado  
+**Nivel:** JavaScript · Avanzado · Material complementario posterior a M53
+
+**Prerrequisitos:** DOM y eventos para Pointer Events, fundamentos de observadores para las secciones correspondientes y HTTP/seguridad del navegador. No se exige dominar todas estas APIs antes de practicar Fetch.  
 **Objetivo:** Dominar Pointer Events, ResizeObserver, MutationObserver, Clipboard API, límites de Web Crypto y prácticas esenciales de seguridad frontend (prevención XSS, fórmulas CSV seguras y aislamiento de Service Workers).
 
 ## 1. Pointer Events vs Mouse y Touch
@@ -34,12 +36,14 @@ if (panel && 'ResizeObserver' in window) {
     }
   });
   ro.observe(panel);
+  // Al desmontar esta vista, deja de observar el panel.
+  window.addEventListener('pagehide', () => ro.disconnect(), { once: true });
 }
 ```
 
 ## 3. Seguridad Frontend (reglas esenciales)
 
-1. **Nunca uses `eval()` ni `new Function()`** sobre entradas del usuario (por ejemplo, fórmulas de hojas de cálculo); usa un analizador explícito o expresiones permitidas.
+1. **No uses `eval()` ni `new Function()` en el origen de la aplicación** sobre entradas del usuario (por ejemplo, fórmulas de hojas de cálculo); usa un analizador explícito o expresiones permitidas. El editor educativo de M53 ejecuta código explícitamente solicitado en un marco de origen aislado con conexiones restringidas; no es un aislamiento completo de recursos ni un entorno para ejecutar código desconocido.
 2. **Trata datos externos como texto** (`textContent`) en lugar de `innerHTML` para prevenir XSS.
 3. **Al exportar CSV**, neutraliza celdas que inicien con `=`, `+`, `-`, `@` anteponiendo `'` si provienen de texto libre.
 4. **Web Crypto (`crypto.subtle`)** sirve para hashes e integridad en cliente, pero nunca sustituye la autenticación ni el secreto en servidor.

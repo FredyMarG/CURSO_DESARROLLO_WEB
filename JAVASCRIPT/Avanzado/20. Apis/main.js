@@ -39,67 +39,9 @@ function imprimirSeparador(numeroBloque, titulo) {
     console.log("=".repeat(78));
 }
 
-// ==============================================================================
-// SIMULADOR LOCAL DE RED (MOCK FETCH) PARA EJECUCIÓN 100% SEGURA SIN INTERNET
-// ==============================================================================
-// Como las rutas del temario ('api.ejemplo.com', 'api.ficticia.com') son dominios
-// pedagógicos ficticios, creamos un simulador local de respuestas HTTP que emula
-// fielmente el objeto Response de Fetch API (status, ok, statusText, json()).
-function fetchSimulado(url, opciones = {}) {
-    // Extraemos el método HTTP configurado o asignamos 'GET' por defecto
-    const metodo = (opciones.method || "GET").toUpperCase();
-
-    // Retornamos una Promesa que resuelve un objeto Response simulado
-    return new Promise((resolve) => {
-        // Simulamos una ruta con error 404 si la URL incluye '/no-existe'
-        if (url.includes("/no-existe")) {
-            resolve({
-                ok: false,
-                status: 404,
-                statusText: "Not Found",
-                url: url,
-                json: async () => ({ error: "Recurso no encontrado en el servidor" })
-            });
-            // Sale de la función sin ejecutar acciones adicionales.
-            return;
-        }
-
-        // Si es una petición POST, devolvemos estado 201 (Created) y el cuerpo enviado
-        if (metodo === "POST") {
-            // Convierte la cadena JSON en estructura JavaScript accesible dentro de cuerpoRecibido.
-            const cuerpoRecibido = opciones.body ? JSON.parse(opciones.body) : {};
-            resolve({
-                ok: true,
-                status: 201,
-                statusText: "Created",
-                url: url,
-                json: async () => ({
-                    mensaje: "Recurso creado exitosamente",
-                    idGenerado: 101,
-                    datosGuardados: cuerpoRecibido
-                })
-            });
-            // Sale de la función sin ejecutar acciones adicionales.
-            return;
-        }
-
-        // Por defecto, para peticiones GET exitosas devolvemos estado 200 (OK)
-        resolve({
-            ok: true,
-            status: 200,
-            statusText: "OK",
-            url: url,
-            json: async () => ({
-                id: 42,
-                nombre: "Ana López",
-                rol: "Desarrolladora",
-                activo: true,
-                endpointConsultado: url
-            })
-        });
-    });
-}
-
+// El mismo contrato local se carga antes de este script en el navegador.
+// Al ejecutar main.js con Node se importa únicamente el modelo, sin red ni secretos.
+const clienteLocal = typeof module !== "undefined" && module.exports ? require("./modelo-api.js").fetchSimulado : fetchSimulado;
 
 // ==============================================================================
 // BLOQUE 1: DEFINICIÓN DE API (APPLICATION PROGRAMMING INTERFACE)
@@ -108,8 +50,8 @@ imprimirSeparador(1, "DEFINICIÓN DE API (APPLICATION PROGRAMMING INTERFACE)");
 
 // Una API es un conjunto de reglas, protocolos y definiciones que permite que
 // diferentes aplicaciones de software se comuniquen e intercambien datos entre sí.
-// Actúa como un puente o intermediario: tu aplicación solicita datos o servicios
-// a un servidor externo sin necesidad de conocer cómo está programado por dentro.
+// En el caso de una API web, el cliente solicita datos al servidor sin conocer su implementación.
+// También hay APIs locales, como DOM, que no requieren HTTP.
 
 // Constante definicionAPI: construye el objeto de configuración o estado para 20. Apis.
 const definicionAPI = {
@@ -131,8 +73,8 @@ imprimirSeparador(2, "INTERFAZ DE CÓDIGO (API) VS. INTERFAZ DE USUARIO (UI)");
 
 // 1. UI (User Interface): Conecta a un ser humano con una máquina mediante botones,
 //    formularios, colores y pantallas visuales.
-// 2. API (Application Programming Interface): Conecta una máquina (código) con otra
-//    máquina (servidor) mediante peticiones estructuradas y datos en formato JSON.
+// 2. API (Application Programming Interface): ofrece un contrato al código cliente.
+//    Una API HTTP puede intercambiar JSON u otras representaciones.
 
 console.log("Interfaz de Usuario (UI)         : Humano  <──(Botones / Pantallas)──> Aplicación");
 console.log("Interfaz de Programación (API)   : Código  <──(Peticiones HTTP/JSON)─> Servidor");
@@ -211,7 +153,7 @@ verbosHTTP.forEach(item => {
 // ==============================================================================
 imprimirSeparador(6, "FORMATO DE DATOS ESTÁNDAR: JSON");
 
-// JSON (JavaScript Object Notation) es el formato universal de intercambio de datos en la web.
+// JSON (JavaScript Object Notation) es un formato común de intercambio de datos en la web.
 // Reglas clave de JSON:
 // - Las claves (keys) SIEMPRE deben ir entre comillas dobles "".
 // - Soporta strings, números, booleanos (true/false), null, arrays [] y objetos {}.
@@ -302,8 +244,8 @@ console.log(`
 imprimirSeparador(10, "BUENA PRÁCTICA 1: VALIDAR SIEMPRE 'response.ok'");
 
 // ⚠️ DATO TÉCNICO CRÍTICO DE FETCH:
-// En JavaScript, 'fetch()' SOLO rechaza la promesa automáticamente si ocurre un fallo
-// físico de red (ej. cable desconectado, sin Wi-Fi o fallo de DNS).
+// En JavaScript, 'fetch()' puede rechazar la promesa si ocurre un fallo
+// de red, una cancelación, CORS u otra condición que impida obtener una respuesta utilizable.
 // Si el servidor responde con un error HTTP 404 (No encontrado) o 500 (Error interno),
 // ¡la promesa de fetch SE RESUELVE SIN ENTRAR AL CATCH!
 // Por eso es obligatorio verificar 'if (!response.ok)' antes de llamar a 'response.json()'.
@@ -333,13 +275,9 @@ imprimirSeparador(11, "BUENA PRÁCTICA 2: VARIABLES DE ENTORNO (.env)");
 // En su lugar, se leen desde variables de entorno configuradas en archivos '.env'
 // (ignorados en Git mediante .gitignore).
 
-// Simulamos la lectura segura desde 'process.env' en Node.js con valor de respaldo:
-const apiKeySegura = (typeof process !== "undefined" && process.env && process.env.REACT_APP_MI_API_KEY)
-    ? process.env.REACT_APP_MI_API_KEY
-    : "CLAVE_CARGADA_DESDE_ENTORNO_SEGURO";
-
-console.log("Lectura desde variable de entorno:", apiKeySegura);
-
+// No se leen ni se imprimen credenciales reales en esta demostración.
+// En un servidor se configura process.env.API_KEY; nunca se incluye en el bundle cliente.
+console.log("Ejemplo de servidor: API_KEY configurada fuera del código; no imprimirla.");
 
 // ==============================================================================
 // BLOQUE 12: ERROR COMÚN 1: EXPONER API KEYS EN EL CLIENTE (FRONT-END)
@@ -367,7 +305,7 @@ imprimirSeparador(13, "ERROR COMÚN 2: OLVIDAR AWAIT / .THEN() EN LLAMADAS ASÍN
 // ❌ ERROR FRECUENTE:
 // Intentar acceder a las propiedades de los datos inmediatamente sin esperar a que
 // la Promesa de red se resuelva:
-const promesaPendiente = fetchSimulado("https://api.ejemplo.com/usuarios");
+const promesaPendiente = clienteLocal("https://api.ejemplo.com/usuarios");
 
 // Como 'promesaPendiente' es un objeto Promise (no el JSON final), '.nombre' no existe aún:
 console.log("Acceso síncrono sin 'await' (❌) :", promesaPendiente.nombre); // Imprime: undefined
@@ -380,7 +318,7 @@ console.log("¿Qué contiene realmente?         :", promesaPendiente instanceof 
 imprimirSeparador(14, "RESOLUCIÓN DE LOS 3 EJERCICIOS OFICIALES DEL CURSO");
 
 // --- EJERCICIO 1 (Nivel 1 — Junior): Diseño de Endpoints RESTful ---
-// Enunciado: Diseña conceptualmente las rutas (Endpoints) utilizando el estándar RESTful
+// Enunciado: Diseña conceptualmente las rutas (Endpoints) utilizando el estilo REST sobre HTTP
 // para un sistema de biblioteca escolar. Escribe la URL y el método HTTP necesario para:
 // 1. Obtener la lista completa de libros.
 // 2. Registrar un libro nuevo en el catálogo.
@@ -418,7 +356,7 @@ console.log("   Cuerpo (Body) a enviar en POST:", JSON.stringify(disenoBibliotec
 // }
 
 // Declaramos la función corregida con la palabra clave 'async'
-async function conseguirDatos(clienteFetch = fetchSimulado) {
+async function conseguirDatos(clienteFetch = clienteLocal) {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 20. Apis.
     try {
         // 1. Esperamos con 'await' a que el servidor responda a la petición HTTP
@@ -450,8 +388,8 @@ async function conseguirDatos(clienteFetch = fetchSimulado) {
 // en el cuerpo un objeto JSON con las propiedades 'nombre: "Teclado Mecánico"' y 'precio: 85'.
 // Asegúrate de incluir la cabecera (Header) correspondiente para indicar contenido JSON.
 
-// Función asíncrona registrarProducto (recibiendo (clienteFetch = fetchSimulado)): encapsula esta lógica de 20. Apis.
-async function registrarProducto(clienteFetch = fetchSimulado) {
+// Función asíncrona registrarProducto (recibiendo (clienteFetch = clienteLocal)): encapsula esta lógica de 20. Apis.
+async function registrarProducto(clienteFetch = clienteLocal) {
     // Definimos el Endpoint de destino solicitado en el enunciado
     const url = "https://api.ficticia.com/productos";
 
@@ -504,7 +442,7 @@ async function ejecutarLaboratorioAsincrono() {
     console.log("\n--- Ejecutando Ejercicio 3: registrarProducto() con POST y JSON ---");
     // Prepara confirmacionPost con el valor derivado de await registrarProducto().
     const confirmacionPost = await registrarProducto();
-    console.log("Respuesta del servidor (201)     :", JSON.stringify(confirmacionPost));
+    console.log("Respuesta local simulada (201)   :", JSON.stringify(confirmacionPost));
 
     // ==============================================================================
     // BLOQUE 16: RESUMEN MAESTRO Y CHULETA TÉCNICA
@@ -513,10 +451,10 @@ async function ejecutarLaboratorioAsincrono() {
 
     console.log(`
 RESUMEN TÉCNICO:
-1. Una API (Application Programming Interface) es una interfaz de código que comunica sistemas a través de la red.
+1. Una API (Application Programming Interface) es una interfaz de código; una API web comunica sistemas a través de HTTP.
 2. Anatomía HTTP: Endpoint (URL), Método (GET, POST, PUT, PATCH, DELETE), Headers (metadatos) y Body (carga útil).
-3. JSON es el estándar universal de intercambio: 'JSON.stringify()' serializa a texto y 'JSON.parse()' / 'response.json()' convierte a objeto JS.
-4. RESTful utiliza recursos en URLs y verbos HTTP con JSON; SOAP es un protocolo rígido basado en XML y WSDL.
+3. JSON es un formato común de intercambio: 'JSON.stringify()' serializa a texto y 'JSON.parse()' / 'response.json()' convierte a objeto JS.
+4. REST es un estilo arquitectónico; las APIs REST sobre HTTP suelen utilizar recursos y métodos HTTP, con formatos como JSON; SOAP es un protocolo rígido basado en XML y WSDL.
 5. REGLA DE ORO DE FETCH: Validar siempre 'if (!response.ok)' porque los estados 404 o 500 no disparan el catch por sí solos.
 6. SEGURIDAD: Jamás exponer API Keys privadas en el Front-end; utilizar variables de entorno (.env) en un servidor intermediario.
 `);
