@@ -787,6 +787,102 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+
+  // M46: los eventos sintéticos verifican el receptor, no el gesto físico del sistema operativo.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/13. Drag & Drop/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M46 motor y editor',()=>!!w.AcademySlides&&!!by('liveCodeEditor'));
+    const slideFor=id=>[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#'+id))+1;
+    const dispatch=(target,id,css='')=>{
+      const dt=new w.DataTransfer();
+      dt.setData('text/plain',id);dt.setData('text/url-pattern',css);
+      target.dispatchEvent(new w.DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));
+    };
+    w.AcademySlides.goToSlide(slideFor('demoCuadrado'));
+    const zone=by('demoCuadrado'),status=by('demoCuadradoStatus');
+    dispatch(zone,'<img id="m46-injected">');
+    check('JS M46: drop ajeno no crea HTML ni marca éxito',status.textContent.includes('no admitido')&&!d.querySelector('#m46-injected')&&!zone.classList.contains('zona-completada'));
+    dispatch(zone,'circulo');
+    check('JS M46: receptor admite ID previsto',zone.classList.contains('zona-completada')&&status.textContent.includes('circulo'));
+    w.AcademySlides.goToSlide(slideFor('canvas-destino'));
+    const canvas=by('canvas-destino'),swatches=[...d.querySelectorAll('.textura-swatch')],result=by('texturizerLiveResult');
+    check('JS M46: tres alternativas nativas de teclado y toque',swatches.length===3&&swatches.every(s=>s.tagName==='BUTTON'&&s.draggable));
+    swatches[0].focus();swatches[0].click();const before=canvas.style.background;
+    check('JS M46: seleccionar aplica textura y conserva foco',before.length>0&&d.activeElement===swatches[0]&&result.textContent.includes('Selección directa'));
+    dispatch(canvas,'<img id="m46-injected">','url("https://example.invalid/image")');
+    check('JS M46: rechaza CSS e identificador ajenos',canvas.style.background===before&&result.textContent.includes('no admitida')&&!d.querySelector('#m46-injected'));
+    dispatch(canvas,swatches[1].id,'url("https://example.invalid/image")');
+    check('JS M46: drop resuelve patrón local, no el del payload',canvas.style.background!==before&&!canvas.style.background.includes('example.invalid')&&result.textContent.includes('Drop nativo'));
+    w.AcademySlides.goToSlide(slideFor('liveCodeEditor'));
+    const editor=by('liveCodeEditor'),run=by('btnRunEditorCode'),out=by('consoleLogsContainer'),select=by('codePresetSelect');
+    editor.value='console.log("<\\/script><b>literal</b>");try{void parent.document.body}catch(e){console.log("aislado:"+e.name)}';
+    run.click();
+    await esperarCambioNativo('M46 consola aislada',()=>out.textContent.includes('aislado:SecurityError'),()=>({output:out.textContent}));
+    check('JS M46: consola literal y marco opaco',out.textContent.includes('<b>literal</b>')&&!out.querySelector('b')&&d.querySelector('iframe[title="Simulación aislada de Drag & Drop"]').getAttribute('sandbox')==='allow-scripts');
+    for(const option of select.options){
+      select.value=option.value;select.dispatchEvent(new w.Event('change'));run.click();
+      await esperarCambioNativo('M46 preset '+option.value,()=>out.textContent.includes('Simulación:'),()=>({output:out.textContent}));
+      check('JS M46: ejecuta '+option.value,!out.querySelector('.error-line'));
+    }
+    const reto=d.querySelector('[data-load-preset="preset-ex-drag3"]');reto.click();
+    check('JS M46: reto vinculado y editor etiquetado',select.value==='preset-ex-drag3'&&editor.labels.length===1);
+    editor.value='console.log("atajo M46")';editor.focus();
+    editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true}));
+    await esperarCambioNativo('M46 atajo',()=>out.textContent.includes('atajo M46'),()=>({output:out.textContent}));
+    check('JS M46: atajo conserva foco',d.activeElement===editor);
+    by('btnClearConsole').click();
+    check('JS M46: limpiar elimina el marco',!d.querySelector('iframe[title="Simulación aislada de Drag & Drop"]'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M46 viewport '+width,()=>w.innerWidth===width);
+      check('JS M46: editor sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
+  // Archivo auténtico creado localmente en Chrome, sin acceso a ficheros personales.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/index.html');
+  {
+    const d=page(),w=browser(),input=d.getElementById('archivoLocal'),result=d.querySelector('.resultado'),status=d.getElementById('estadoArchivo');
+    const choose=file=>{
+      const dt=new w.DataTransfer();dt.items.add(file);input.files=dt.files;
+      input.dispatchEvent(new w.Event('change',{bubbles:true}));
+    };
+    const txt=(text,name='prueba.txt')=>new w.File([text],name,{type:'text/plain'});
+    input.focus();
+    choose(txt('<b>literal</b>'));
+    await esperarCambioNativo('M46 FileReader texto',()=>result.textContent==='<b>literal</b>',()=>({status:status.textContent,result:result.textContent}));
+    check('JS M46 FileReader: lectura literal, foco y progreso accesible',!result.querySelector('b')&&d.activeElement===input&&d.querySelector('[role="progressbar"]').getAttribute('aria-valuenow')==='100');
+    choose(txt('anterior'));choose(txt('último'));
+    await esperarCambioNativo('M46 última selección',()=>result.textContent==='último',()=>({status:status.textContent,result:result.textContent}));
+    check('JS M46 FileReader: solo la última lectura actualiza',result.textContent==='último');
+    choose(txt(''));
+    check('JS M46 FileReader: vacío rechazado',result.textContent.includes('vacío')&&d.querySelector('[role="progressbar"]').getAttribute('aria-valuenow')==='0');
+    choose(new w.File(['x'],'archivo.bin',{type:'application/octet-stream'}));
+    check('JS M46 FileReader: MIME no admitido',result.textContent.includes('no admitido'));
+    const bytes=Uint8Array.from(w.atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTfsAAAAASUVORK5CYII='),c=>c.charCodeAt(0));
+    const revoked=[],revoke=w.URL.revokeObjectURL;
+    w.URL.revokeObjectURL=url=>{revoked.push(url);revoke.call(w.URL,url);};
+    try{
+      choose(new w.File([bytes],'pixel.png',{type:'image/png'}));
+      await esperarCambioNativo('M46 imagen local',()=>!!result.querySelector('img')&&result.querySelector('img').complete&&result.querySelector('img').naturalWidth===1,()=>({status:status.textContent,result:result.textContent}));
+      const url=result.querySelector('img').src;
+      check('JS M46 FileReader: imagen local decodificada',url.startsWith('blob:')&&result.querySelector('img').alt==='pixel.png');
+      choose(txt('otra'));
+      await esperarCambioNativo('M46 revoca URL',()=>result.textContent==='otra',()=>({status:status.textContent,result:result.textContent}));
+      check('JS M46 FileReader: revoca URL al reemplazar',revoked.includes(url));
+    } finally {w.URL.revokeObjectURL=revoke;}
+    const dt=new w.DataTransfer();dt.items.add(txt('soltado'));
+    d.querySelector('.zona-arrastre').dispatchEvent(new w.DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));
+    await esperarCambioNativo('M46 FileReader drop',()=>result.textContent==='soltado',()=>({status:status.textContent,result:result.textContent}));
+    check('JS M46 FileReader: selector y drop comparten procesamiento',result.textContent==='soltado');
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M46 ejercicio viewport '+width,()=>w.innerWidth===width);
+      check('JS M46: lector sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

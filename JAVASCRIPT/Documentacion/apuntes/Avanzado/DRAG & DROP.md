@@ -1,21 +1,21 @@
 # GUÍA COMPLETA — API de Drag & Drop en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)  
-> **Objetivo:** Dominar la API nativa de Arrastre y Soltar (*Drag & Drop*) en JavaScript, comprender la gestión del ciclo de vida de los eventos tanto en el objeto como en la zona de destino, y asimilar la persistencia y transferencia de datos mediante la propiedad `dataTransfer`.
+> **Nivel:** Avanzado; práctica progresiva  
+> **Objetivo:** Dominar la API nativa de Arrastre y Soltar (*Drag & Drop*) en JavaScript, comprender la gestión del ciclo de vida de los eventos tanto en el objeto como en la zona de destino, y asimilar la transferencia temporal de datos mediante la propiedad `dataTransfer`.
 
 ---
 
 # Introducción a la API nativa de Drag & Drop
 
-La API de **Drag & Drop** (Arrastrar y Soltar) de HTML5 proporciona soporte nativo para interactuar con elementos de la interfaz de usuario mediante gestos del mouse o paneles táctiles. Anteriormente, lograr este comportamiento requería calcular manualmente coordenadas de posición (`clientX`, `clientY`) con eventos redundantes de ratón. 
+La API de **Drag & Drop** (Arrastrar y Soltar) de HTML5 proporciona soporte nativo para interactuar con elementos de la interfaz de usuario mediante gestos de arrastre que el navegador admite; en dispositivos táctiles el soporte y la experiencia varían. Anteriormente, lograr este comportamiento requería calcular manualmente coordenadas de posición (`clientX`, `clientY`) con eventos redundantes de ratón. 
 
-Hoy en día, el lenguaje expone un ecosistema especializado de eventos arquitectónicos que permiten no solo mover elementos visualmente, sino también **transferir tipos de datos complejos** entre componentes de la aplicación o incluso desde el sistema operativo del usuario hacia el navegador.
+Hoy en día, el lenguaje expone un ecosistema especializado de eventos arquitectónicos que permiten no solo mover elementos visualmente, sino también **transferir cadenas por formato y archivos** entre componentes de la aplicación o incluso desde el sistema operativo del usuario hacia el navegador.
 
 ---
 
 # Configuración inicial: El atributo `draggable`
 
-Para que un elemento del DOM pueda iniciar el ciclo de vida de arrastre, es un requisito estrictamente obligatorio declarar de forma explícita el atributo booleano `draggable` en su etiqueta HTML. Por defecto, solo las imágenes (`<img>`) y los enlaces (`<a>`) lo tienen activo de manera nativa.
+Para que un elemento del DOM pueda iniciar el ciclo de vida de arrastre, es un requisito estrictamente obligatorio declarar de forma explícita el atributo enumerado `draggable` (`true`, `false` o estado automático) en su etiqueta HTML. Por defecto, las imágenes (`<img>`), los enlaces con `href` y el texto seleccionado pueden arrastrarse de forma nativa. Un atributo vacío no equivale a `draggable="true"`.
 
 ```html
 <!-- Configuración correcta en un elemento personalizado -->
@@ -28,8 +28,8 @@ Para que un elemento del DOM pueda iniciar el ciclo de vida de arrastre, es un r
 
 Los **eventos del objeto** gestionan exclusivamente el comportamiento y el estado del elemento que el usuario ha seleccionado y está moviendo por la pantalla.
 
-* **`dragstart`**: Se dispara en el milisegundo exacto en que el usuario hace clic y comienza a desplazar el elemento. Es el único momento adecuado para inicializar la carga de datos que se va a transportar.
-* **`drag`**: Se ejecuta continuamente (de manera cíclica a alta frecuencia) mientras el objeto está siendo desplazado por el cursor. Es ideal para actualizar interfaces dinámicas o coordenadas temporales.
+* **`dragstart`**: Se dispara cuando el navegador reconoce el comienzo del arrastre; un clic por sí solo no lo activa. Es el único momento adecuado para inicializar la carga de datos que se va a transportar.
+* **`drag`**: Se ejecuta continuamente (periódicamente, con frecuencia decidida por el navegador) mientras el objeto está siendo desplazado por el cursor. Es ideal para actualizar interfaces dinámicas o coordenadas temporales.
 * **`dragend`**: Se gatilla al finalizar la operación de arrastre, ya sea porque el objeto se soltó con éxito en una zona válida o porque el usuario canceló la acción (por ejemplo, presionando la tecla `Esc`). Se utiliza para restaurar estilos visuales u opacidades.
 
 ```javascript
@@ -53,7 +53,7 @@ objeto.addEventListener("dragend", () => {
 Los **eventos de zona** controlan los contenedores o elementos del DOM destinados a actuar como receptores (*drop zones*) de los objetos arrastrados.
 
 * **`dragenter`**: Se dispara cuando el cursor del ratón (llevando el objeto arrastrable) entra por primera vez en los límites geométricos de la zona de destino. Sirve para iluminar o cambiar el diseño de la zona indicando que es un receptor válido.
-* **`dragmove` (o `dragover`)**: Se ejecuta de forma repetitiva mientras el elemento permanezca flotando dentro de los márgenes de la zona receptora. **Nota crítica de la API nativa:** Por defecto, los navegadores prohíben soltar cosas en elementos genéricos. Para permitir el evento `drop`, es obligatorio anular el comportamiento base en este evento usando `e.preventDefault()`.
+* **`dragover`**: Se ejecuta de forma repetitiva mientras el elemento permanezca flotando dentro de los márgenes de la zona receptora. **Nota crítica de la API nativa:** Por defecto, los navegadores prohíben soltar cosas en elementos genéricos. Para permitir el evento `drop`, es obligatorio anular el comportamiento base en este evento usando `e.preventDefault()`.
 * **`dragleave`**: Se activa cuando el usuario saca el cursor de los límites de la zona receptora sin haber soltado el archivo u objeto. Se usa para limpiar los estilos de resaltado de la interfaz.
 * **`drop`**: El evento culmen del ciclo de vida. Se dispara cuando el usuario suelta el botón del ratón exactamente encima de la zona receptora habilitada. Aquí es donde se procesa la lógica final del negocio.
 
@@ -87,11 +87,12 @@ e.dataTransfer.setData("text/plain", objeto.id);
 ```
 
 ### 📤 Extracción con `getData(formato)`
-Este método recupera la información custodiada exclusivamente cuando el flujo alcanza el evento `drop`. Requiere el formato exacto con el que fue registrado inicialmente.
+Este método recupera la información durante `dragstart` (lectura y escritura) o `drop` (solo lectura); en eventos protegidos se pueden consultar los formatos en `types`, pero no la carga útil. Requiere el formato exacto con el que fue registrado inicialmente.
 
 ```javascript
 // Dentro del evento drop de la zona destino
 const idRecuperado = e.dataTransfer.getData("text/plain");
+// Comprobar que pertenece al conjunto permitido antes de utilizarlo.
 const elementoArrastrado = document.getElementById(idRecuperado);
 ```
 
@@ -130,7 +131,7 @@ const elementoArrastrado = document.getElementById(idRecuperado);
    ( Evento dragenter )        ──► Ilumina visualmente la zona receptora
         │
         ▼
-   ( Evento dragmove / dragover ) ──► Ejecuta e.preventDefault() para desbloquear la zona
+   ( Evento dragover ) ──► Ejecuta e.preventDefault() para desbloquear la zona
         │
         ▼
     ¿Se suelta el objeto?
@@ -148,11 +149,11 @@ const elementoArrastrado = document.getElementById(idRecuperado);
 # Buenas prácticas y errores comunes
 
 ### ✅ Buenas Prácticas
-* **Cancela siempre los eventos por defecto en `dragover` / `dragmove`:** Si olvidas invocar `e.preventDefault()`, el puntero del mouse mostrará un icono de bloqueo y el evento `drop` jamás se ejecutará.
+* **Cancela siempre los eventos por defecto en `dragover`:** Si olvidas invocar `e.preventDefault()`, el puntero del mouse mostrará un icono de bloqueo y el evento `drop` jamás se ejecutará.
 * **Utiliza clases CSS para los cambios de estado visual:** Modifica los estilos añadiendo o removiendo clases (`zona.classList.add('highlight')`) en los eventos de zona en lugar de escribir estilos en línea directamente en JavaScript.
 
 ### ❌ Errores Comunes
-* **Intentar leer `getData()` fuera del evento `drop`:** Por motivos estrictos de seguridad del navegador, los datos guardados en `dataTransfer` están protegidos y aislados de la lectura durante los eventos intermediarios como `dragover` o `dragenter`; si intentas leerlos ahí, devolverán una cadena vacía.
+* **Intentar leer `getData()` en una fase protegida:** Por motivos estrictos de seguridad del navegador, los datos guardados en `dataTransfer` están protegidos y aislados de la lectura durante los eventos intermediarios como `dragover` o `dragenter`; si intentas leerlos ahí, devolverán una cadena vacía.
 
 ---
 
@@ -161,67 +162,66 @@ const elementoArrastrado = document.getElementById(idRecuperado);
 A continuación se presenta un desarrollo integrado donde se arrastran miniaturas de texturas hacia un lienzo central para cambiar de forma dinámica su patrón de fondo interactivo:
 
 ```html
-<!-- Estructura HTML -->
-<div class="contenedor-app">
-    <div class="panel-texturas">
-        <div id="textura-madera" class="textura" draggable="true" data-url="url('madera.jpg')">Madera</div>
-        <div id="textura-metal" class="textura" draggable="true" data-url="url('metal.jpg')">Metal</div>
-    </div>
-    
-    <div id="canvas-destino" class="drop-zone">
-        <p>Arrastra una textura aquí para aplicarla al modelo</p>
-    </div>
+<!-- Los botones permiten tanto arrastre nativo como selección sin arrastrar. -->
+<button id="textura-madera" class="textura" draggable="true">Madera</button>
+<button id="textura-metal" class="textura" draggable="true">Metal</button>
+<div id="canvas-destino" class="drop-zone" style="min-height: 100px; border: 1px solid">
+    <p role="status">Arrastra o selecciona una textura</p>
 </div>
 ```
 
 ```javascript
-// Lógica de JavaScript Moderno con Retornos Implícitos y Desestructuración en Parámetros
+// Ejecuta después del HTML; los patrones son fijos y no requieren imágenes remotas.
 const texturas = document.querySelectorAll(".textura");
 const lienzo = document.getElementById("canvas-destino");
+const catalogo = new Map([
+    ["textura-madera", "repeating-linear-gradient(45deg, #78350f 0 12px, #92400e 12px 24px)"],
+    ["textura-metal", "linear-gradient(135deg, #334155, #94a3b8, #1e293b)"]
+]);
 
-// Configurar comportamiento de las texturas (Origen)
-texturas.forEach(textura => {
-    textura.addEventListener("dragstart", ({ dataTransfer, target }) => {
-        // Guardamos el ID del elemento y la url de su atributo de datos personalizado
-        dataTransfer.setData("text/plain", target.id);
-        dataTransfer.setData("text/url-pattern", target.dataset.url);
-        target.classList.add("arrastrando");
-    });
-
-    textura.addEventListener("dragend", ({ target }) => target.classList.remove("arrastrando"));
-});
-
-// Configurar comportamiento del Lienzo (Destino)
-lienzo.addEventListener("dragenter", ({ target }) => target.classList.add("zona-activa"));
-lienzo.addEventListener("dragleave", ({ target }) => target.classList.remove("zona-activa"));
-
-// Habilitar de forma obligatoria la recepción anulando la restricción nativa
-lienzo.addEventListener("dragover", (e) => e.preventDefault());
-
-lienzo.addEventListener("drop", (e) => {
-    e.preventDefault(); // Detiene aperturas colaterales de enlaces o imágenes en el navegador
-    
-    const { dataTransfer, target } = e;
-    const rutaImagen = dataTransfer.getData("text/url-pattern");
-    
-    if (rutaImagen) {
-        // Aplicamos la textura directamente al fondo de la zona receptora
-        target.style.backgroundImage = rutaImagen;
-        target.querySelector("p").innerText = "¡Textura Aplicada Correctamente!";
+// Una sola lógica para teclado, toque, clic y drop: nunca se aplica CSS externo.
+function aplicar(id) {
+    if (!catalogo.has(id)) {
+        lienzo.querySelector("p").textContent = "Textura no admitida.";
+        return;
     }
-    
-    target.classList.remove("zona-activa");
+    lienzo.style.background = catalogo.get(id);
+    lienzo.querySelector("p").textContent = "Textura aplicada: " + id;
+}
+texturas.forEach(textura => {
+    textura.addEventListener("dragstart", ({ dataTransfer, currentTarget }) => {
+        dataTransfer.setData("text/plain", currentTarget.id); // Solo se transfiere el ID.
+        dataTransfer.effectAllowed = "copy"; // No se mueve la miniatura original.
+        currentTarget.classList.add("arrastrando");
+    });
+    textura.addEventListener("dragend", ({currentTarget}) => currentTarget.classList.remove("arrastrando"));
+    textura.addEventListener("click", () => aplicar(textura.id)); // Botón: Enter, Espacio o toque.
+});
+lienzo.addEventListener("dragenter", () => lienzo.classList.add("zona-activa"));
+lienzo.addEventListener("dragleave", e => {
+    if (!lienzo.contains(e.relatedTarget)) lienzo.classList.remove("zona-activa");
+});
+lienzo.addEventListener("dragover", e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+});
+lienzo.addEventListener("drop", e => {
+    e.preventDefault();
+    lienzo.classList.remove("zona-activa");
+    aplicar(e.dataTransfer.getData("text/plain"));
 });
 ```
+
+El ejemplo conserva la selección después de soltar; `currentTarget` identifica al elemento cuyo manejador se ejecuta, aunque el evento nazca en un hijo. Prueba arrastrar texto que no corresponda a un ID: se rechaza sin cambiar el fondo. Si necesitas transportar varios formatos, `setData("text/url-pattern", "...")` es una clave personalizada de ejemplo, pero no debes aplicar directamente CSS o HTML recibido. Si el patrón se obtiene de otro origen, valida el identificador y resuelve el valor en un catálogo propio.
 
 ---
 
 # Resumen técnico
 
-* **El ciclo de vida** del arrastre se divide conceptualmente en dos frentes: el control del objeto emisor (`dragstart`, `drag`, `dragend`) y el control de la zona receptora (`dragenter`, `dragmove`, `dragleave`, `drop`).
+* **El ciclo de vida** del arrastre se divide conceptualmente en dos frentes: el control del objeto emisor (`dragstart`, `drag`, `dragend`) y el control de la zona receptora (`dragenter`, `dragover`, `dragleave`, `drop`).
 * **El atributo `draggable="true"`** es el interruptor de encendido mandatorio en HTML para otorgarle propiedades de arrastre a cualquier nodo de la estructura jerárquica del DOM.
 * **El método `e.preventDefault()`** debe ser invocado de forma mandatoria en los eventos de movimiento intermedios de la zona objetivo para abrir los canales de comunicación y permitir la liberación del objeto.
-* **El objeto `dataTransfer`** garantiza la integridad transaccional de los datos de la interfaz mediante sus métodos acoplados de escritura y lectura remota `setData()` y `getData()`.
+* **El objeto `dataTransfer`** no garantiza autenticidad, integridad ni persistencia del dato; transporta cadenas y archivos mediante los métodos `setData()` y `getData()`.
 
 
 ---
@@ -295,7 +295,8 @@ zonas.forEach((zona) => {
         e.preventDefault();
         zona.classList.remove("sobre-zona");
         const id = e.dataTransfer.getData("text/plain");
-        zona.appendChild(document.getElementById(id));
+        const tarea = document.getElementById(id);
+        if (tarea?.matches('.tarea') && tarea.closest('.columna')) zona.appendChild(tarea);
     });
 });
 ```
@@ -314,7 +315,10 @@ zonas.forEach((zona) => {
 ## Referencias oficiales
 
 - **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — API de Drag & Drop en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
-- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+- **WHATWG HTML Living Standard, Drag and drop:** <https://html.spec.whatwg.org/multipage/dnd.html> (almacén, fases y eventos).
+- **MDN FileReader loadend:** <https://developer.mozilla.org/en-US/docs/Web/API/FileReader/loadend_event>.
+- **MDN FileReader abort:** <https://developer.mozilla.org/en-US/docs/Web/API/FileReader/abort>.
+- **MDN URL.revokeObjectURL:** <https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static>.
 
 ## Práctica de diagnóstico
 
@@ -325,3 +329,23 @@ Arrastra un elemento sobre un destino sin aceptar dragover.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Para habilitar drop cancela el comportamiento predeterminado de dragover.
+
+
+## Laboratorio reproducible: diferencia entre gesto, modelo y archivo local
+
+**Preparación:** abre la presentación de Drag & Drop y la práctica vinculada File Reader. No se necesita un servidor externo. El editor de la presentación trabaja con modelos JavaScript; una llamada manual a un manejador o un `new DataTransfer()` no certifican un gesto nativo ni su modo protegido.
+
+1. Arrastra el círculo hasta el cuadrado; observa `dragstart`, `dragover` y `drop`. Repite saliendo antes de soltar: no hay recepción; el origen recupera su estado en `dragend`. El botón de simulación describe la secuencia, no dispara los mismos eventos del navegador.
+2. Selecciona una textura con Tab y Enter o Espacio. Repite arrastrando esa textura: compara el fondo y el resultado. Arrastra una selección de texto ajena y verifica que no se interprete como HTML o CSS.
+3. Crea un archivo `prueba.txt` con el texto literal `<b>hola</b>`. Selecciónalo y suéltalo en File Reader: ambos caminos entregan el mismo resultado y no crean una etiqueta de negrita.
+4. Elige un archivo vacío o uno de formato no admitido, y después un PNG válido. El progreso representa la lectura de bytes, no la decodificación; un medio dañado puede fallar después.
+5. Elige dos archivos rápidamente y verifica que solo aparezca el último. El lector anterior se aborta y se descartan los callbacks tardíos. La URL temporal de una imagen o vídeo se revoca al sustituirlo o abandonar la página. El límite de 20 MiB pertenece a esta demostración (no es un límite de FileReader).
+
+**Predicción:** durante `dragover` nativo, `types` puede anunciar `text/plain` aunque `getData("text/plain")` sea vacío. Los archivos del explorador se obtienen de `files` al soltar; no dependen de un `dragstart` de nuestro documento.
+
+### Evaluación y solución razonada
+
+- ¿Por qué un evento sintético con un objeto de datos no prueba el modo protegido? **Respuesta:** el modo depende del almacén y las fases gestionadas por el navegador durante un gesto, no del nombre del evento.
+- ¿Por qué validar incluso si la aplicación produce un ID correcto? **Respuesta:** el origen puede ser externo; la validación y las salidas literales evitan interpretar entradas no confiables.
+- ¿Qué diferencia a `load` de `loadend`? **Respuesta:** `load` informa éxito de lectura; `loadend` también se ejecuta tras error o aborto. Ninguno acredita la decodificación de un vídeo.
+- Reto autónomo: diseña un tablero de tareas con una acción equivalente «Mover a…» accesible por teclado. Verifica que un ID desconocido no mueve nodos y que el foco permanece en un control lógico. Alternativa: botones en cada tarjeta o un selector con destino explícito.

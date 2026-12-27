@@ -4,14 +4,14 @@
  * ==============================================================================
  * Archivo: main.js
  * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
- * Ejecución: Directamente en la consola del navegador o en terminal con 'node main.js'
+ * Ejecución: modelo didáctico en consola o con 'node main.js'; no reproduce un gesto nativo.
  * 
  * TEMARIO DEL MÓDULO (DOCUMENTACION/DRAG & DROP.md):
  * 1. Introducción a la API nativa de Drag & Drop vs. cálculo manual de coordenadas
  * 2. Configuración inicial en HTML: El atributo obligatorio 'draggable="true"'
  * 3. Primer contacto práctico: Eventos de '.circulo' (Objeto) y '.cuadrado' (Zona)
  * 4. Eventos del Objeto Emisor: dragstart, drag y dragend
- * 5. Eventos de la Zona Receptora: dragenter, dragover (dragmove), dragleave y drop
+ * 5. Eventos de la Zona Receptora: dragenter, dragover, dragleave y drop
  * 6. El rol crítico de 'e.preventDefault()' en dragover y drop
  * 7. Manipulación de datos con la propiedad 'e.dataTransfer'
  * 8. Inserción con 'setData(formato, valor)' y extracción con 'getData(formato)'
@@ -19,7 +19,7 @@
  * 10. Diagrama de flujo del ciclo de vida de arrastre
  * 11. Buena práctica 1: Cancelar siempre el comportamiento por defecto en dragover
  * 12. Buena práctica 2: Usar clases CSS (classList) en lugar de estilos en línea
- * 13. Error común: Intentar leer getData() fuera del evento drop (aislamiento de seguridad)
+ * 13. Error común: Intentar leer getData() en una fase protegida (aislamiento de seguridad)
  * 14. Proyecto Integrador Paso a Paso: Implementación de un Texturizador Interactivo
  * 15. Resolución de los 3 Retos Prácticos del Módulo (Niveles 1, 2 y 3)
  * 16. Resumen técnico y chuleta maestra
@@ -47,14 +47,16 @@ function imprimirSeparador(numeroBloque, titulo) {
 class DataTransferSimulado { // Define clase
     constructor() {
         // Almacén interno clave-valor para custodiar los formatos MIME durante el viaje
-        this._almacen = {};
+        this._almacen = Object.create(null);
         // Fase actual del ciclo para emular las reglas de seguridad del navegador
         this._faseActual = "dragstart";
     }
 
     // Guarda información durante el evento dragstart
     setData(formato, valor) {
-        this._almacen[String(formato)] = String(valor);
+        // El almacén del gesto nativo solo admite escritura durante dragstart.
+        if (this._faseActual !== "dragstart") return;
+        this._almacen[String(formato).toLowerCase()] = String(valor);
     }
 
     // Extrae la información custodiada (protegida en eventos intermedios como dragover)
@@ -65,8 +67,8 @@ class DataTransferSimulado { // Define clase
             return "";
         }
         // Entrega Object.prototype.hasOwnProperty.call(this._a al invocador.
-        return Object.prototype.hasOwnProperty.call(this._almacen, String(formato))
-            ? this._almacen[String(formato)]
+        return Object.prototype.hasOwnProperty.call(this._almacen, String(formato).toLowerCase())
+            ? this._almacen[String(formato).toLowerCase()]
             : "";
     }
 }
@@ -153,7 +155,7 @@ class NodoDOMSimulado { // Define clase
 imprimirSeparador(1, "INTRODUCCIÓN A LA API NATIVA DE DRAG & DROP");
 
 // La API de Drag & Drop (Arrastrar y Soltar) de HTML5 proporciona soporte nativo
-// para interactuar con elementos mediante gestos del ratón o pantallas táctiles.
+// para interactuar con elementos mediante gestos de arrastre admitidos por el navegador; en tacto el soporte varía.
 // Antes de HTML5 era obligatorio calcular coordenadas ('clientX', 'clientY') con
 // eventos de ratón redundantes; hoy contamos con 7 eventos arquitectónicos y un
 // contenedor de transferencia de datos integrado ('e.dataTransfer').
@@ -193,8 +195,8 @@ const cuadrado = new NodoDOMSimulado("div", "cuadrado", "nodo-cuadrado");
 circulo.addEventListener("dragstart", e => {
     console.log("1. [dragstart] -> Drag Start en .circulo"); // Imprime salida en consola
     // Guardamos la clase del elemento arrastrado dentro de dataTransfer
-    e.dataTransfer.setData("text-plain", e.target.className);
-    console.log("   [setData]   -> Guardado en 'text-plain':", e.dataTransfer.getData("text-plain")); // Imprime salida en consola
+    e.dataTransfer.setData("text/plain", e.target.className);
+    console.log("   [setData]   -> Guardado en 'text/plain':", e.dataTransfer.getData("text/plain")); // Imprime salida en consola
 });
 
 // Escucha el evento "drag" en circulo para actualizar el estado y la vista ante la interacción.
@@ -227,7 +229,7 @@ cuadrado.addEventListener("dragleave", e => {
 // Escucha el evento "drop" en cuadrado para actualizar el estado y la vista ante la interacción.
 cuadrado.addEventListener("drop", e => {
     e.preventDefault();
-    console.log("6. [drop]      -> Drop en .cuadrado | Dato recibido:", e.dataTransfer.getData("text-plain")); // Imprime salida en consola
+    console.log("6. [drop]      -> Drop en .cuadrado | Dato recibido:", e.dataTransfer.getData("text/plain")); // Imprime salida en consola
 });
 
 // Disparamos la secuencia completa para verificar el funcionamiento en consola:
@@ -287,7 +289,7 @@ const resumenEventosZona = [
         uso: "Iluminar o resaltar visualmente la zona receptora (.classList.add)"
     },
     {
-        evento: "dragover (dragmove)",
+        evento: "dragover",
         momento: "Se ejecuta repetidamente mientras el objeto flota sobre la zona",
         uso: "Invocar obligatoriamente e.preventDefault() para permitir el drop"
     },
@@ -428,7 +430,7 @@ console.log(`
    ( Evento dragenter )        ──► Ilumina visualmente la zona receptora
         │
         ▼
-   ( Evento dragmove / dragover ) ──► Ejecuta e.preventDefault() para desbloquear la zona
+   ( Evento dragover ) ──► Ejecuta e.preventDefault() para desbloquear la zona
         │
         ▼
     ¿Se suelta el objeto?
@@ -514,9 +516,8 @@ lienzo.innerText = "Arrastra una textura aquí para aplicarla al modelo";
 texturas.forEach(textura => {
     // Escucha el evento "dragstart" en textura para actualizar el estado y la vista ante la interacción.
     textura.addEventListener("dragstart", ({ dataTransfer, target }) => {
-        // Guardamos el ID del elemento y la URL de su atributo personalizado data-url
+        // Solo transferimos el ID; la URL del catálogo no sale del origen.
         dataTransfer.setData("text/plain", target.id);
-        dataTransfer.setData("text/url-pattern", target.dataset.url);
         // Ejecuta esta operación dentro del flujo interactivo (target.classList.add("arrastrando");).
         target.classList.add("arrastrando");
     });
@@ -539,8 +540,9 @@ lienzo.addEventListener("drop", (e) => {
 
     // Prepara { dataTransfer, target } con el valor derivado de e.
     const { dataTransfer, target } = e;
-    // Prepara rutaImagen con el valor derivado de dataTransfer.getData("text/url-pattern").
-    const rutaImagen = dataTransfer.getData("text/url-pattern");
+    // Consulta la lista local por ID, sin aceptar CSS arbitrario del payload.
+    const id = dataTransfer.getData("text/plain");
+    const rutaImagen = texturas.find(textura => textura.id === id)?.dataset.url;
 
     // Bifurca la lógica cuando se cumple (rutaImagen).
     if (rutaImagen) {
@@ -636,12 +638,12 @@ imprimirSeparador(16, "RESUMEN TÉCNICO DE LA API DE DRAG & DROP");
 console.log(`
 RESUMEN TÉCNICO:
 1. El ciclo de vida del arrastre se divide en dos frentes: el objeto emisor (dragstart, drag, dragend)
-   y la zona receptora (dragenter, dragover/dragmove, dragleave, drop).
+   y la zona receptora (dragenter, dragover, dragleave, drop).
 2. El atributo draggable="true" es obligatorio en HTML para habilitar el arrastre en elementos personalizados.
 3. El método e.preventDefault() debe invocarse obligatoriamente en el evento 'dragover' de la zona destino
    para desbloquear la recepción y permitir que se dispare el evento 'drop'.
-4. El objeto e.dataTransfer garantiza la integridad transaccional mediante setData(formato, valor) en
-   'dragstart' y getData(formato) exclusivamente en el evento 'drop'.
+4. El objeto e.dataTransfer permite escribir durante dragstart y leer durante dragstart o drop.
+   No autentica la carga útil: comprueba identificadores antes de usarla.
 `);
 console.log("=============================================================================="); // Imprime salida en consola
 console.log("🎯 [FIN DEL LABORATORIO]: Módulo de Drag & Drop completado."); // Imprime salida en consola

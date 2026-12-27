@@ -17,7 +17,7 @@ const AppState = {
     // Índice de la diapositiva actualmente visible (inicia en 1: Portada)
     currentSlide: 1,
     // Cantidad total de diapositivas en la presentación (13 diapositivas)
-    totalSlides: 11,
+    totalSlides: 13,
     // Booleano: true para modo diapositivas (slides), false para modo documento continuo
     isPresentationMode: true,
     activeScenario: "prevent",
@@ -46,13 +46,13 @@ const dataTransfer = {
 };
 
 console.log("1. [dragstart] en .circulo -> Cargando clase en dataTransfer...");
-dataTransfer.setData("text-plain", "circulo");
-console.log("   Dato guardado:", dataTransfer.getData("text-plain"));
+dataTransfer.setData("text/plain", "circulo");
+console.log("   Dato guardado:", dataTransfer.getData("text/plain"));
 
 console.log("2. [drag]      en .circulo -> Desplazando objeto en pantalla...");
 console.log("3. [dragenter] en .cuadrado -> El cursor entró a la zona destino");
 console.log("4. [dragover]  en .cuadrado -> e.preventDefault() ejecutado (Zona habilitada ✅)");
-console.log("5. [drop]      en .cuadrado -> ¡Objeto soltado! Clase recibida:", dataTransfer.getData("text-plain"));
+console.log("5. [drop]      en .cuadrado -> ¡Objeto soltado! Clase recibida:", dataTransfer.getData("text/plain"));
 console.log("6. [dragend]   en .circulo -> Fin de la operación de arrastre");`,
 
     // Preset 2: Los 3 Eventos del Objeto (dragstart, drag, dragend)
@@ -189,14 +189,15 @@ const dataTransfer = {
 // 1. Evento dragstart con desestructuración ({ dataTransfer, target })
 (({ dataTransfer, target }) => {
     dataTransfer.setData("text/plain", target.id);
-    dataTransfer.setData("text/url-pattern", target.dataset.url);
+    // En el intercambio real no se confía en CSS recibido; solo enviamos el identificador.
     target.clases.add("arrastrando");
     console.log("1. [dragstart] Textura seleccionada:", target.id);
 })({ dataTransfer, target: miniaturaMadera });
 
 // 2. Evento drop sobre el lienzo receptor
 (({ dataTransfer, target }) => {
-    const rutaImagen = dataTransfer.getData("text/url-pattern");
+    const id = dataTransfer.getData("text/plain");
+    const rutaImagen = id === miniaturaMadera.id ? miniaturaMadera.dataset.url : "";
     if (rutaImagen) {
         target.style.backgroundImage = rutaImagen;
         target.textoInterno = "¡Textura Aplicada Correctamente!";
@@ -285,12 +286,12 @@ const aplicarTexturaPorDragDrop = (texturaElegida) => {
     // Fase 1: dragstart en la textura origen
     (({ dataTransfer, target }) => {
         dataTransfer.setData("text/plain", target.id);
-        dataTransfer.setData("text/url-pattern", target.dataset.url);
     })({ dataTransfer, target: texturaElegida });
 
     // Fase 2: drop en el lienzo destino
     (({ dataTransfer, target }) => {
-        const rutaImagen = dataTransfer.getData("text/url-pattern");
+        const id = dataTransfer.getData("text/plain");
+        const rutaImagen = texturasDOM.find(item => item.id === id)?.dataset.url;
         if (rutaImagen) {
             target.style.backgroundImage = rutaImagen;
             target.mensaje = \`¡Textura '\${dataTransfer.getData("text/plain")}' aplicada!\`;
@@ -313,6 +314,14 @@ class AppController { // Define clase
 
         this.bindEvents();
         this.bindLiveDragArenas();
+        // Solo el marco actual, de origen opaco, puede alimentar la consola.
+        window.addEventListener("message", event => {
+            const data = event.data;
+            if (event.source !== this.playgroundFrame?.contentWindow || event.origin !== "null" ||
+                data?.tipo !== "drag-demo" || data.token !== this.playgroundToken || typeof data.texto !== "string") return;
+            this.printLog(data.clase, data.texto.slice(0, 4000));
+        });
+        window.addEventListener("pagehide", () => this.clearPlayground());
 
         this.loadPlaygroundPreset("preset-drag-1");
     }
@@ -375,91 +384,68 @@ class AppController { // Define clase
     static loadPlaygroundPreset(presetKey) {
         const textarea = document.getElementById("liveCodeEditor"); // Declara e inicializa variable local
         if (!textarea) return; // Evalúa condición lógica
-        const code = CodePresets[presetKey] || "// Código no disponible";
+        const code = Object.hasOwn(CodePresets, presetKey) ? CodePresets[presetKey] : "// Código no disponible";
         textarea.value = code;
 
         const select = document.getElementById("codePresetSelect"); // Declara e inicializa variable local
-        if (select && CodePresets[presetKey]) { // Evalúa condición lógica
+        if (select && Object.hasOwn(CodePresets, presetKey)) { // Evalúa condición lógica
             select.value = presetKey;
         }
     }
 
-    // Ejecuta el código del Playground capturando la consola virtual
+    static clearPlayground() {
+        // Eliminar el marco detiene los temporizadores de la práctica anterior.
+        this.playgroundFrame?.remove();
+        this.playgroundFrame = null;
+        this.playgroundToken = null;
+        document.getElementById("consoleLogsContainer")?.replaceChildren();
+    }
+
+    static printLog(type, text) {
+        const logs = document.getElementById("consoleLogsContainer");
+        if (!logs) return;
+        const line = document.createElement("div");
+        line.className = "log-line " + (["info", "warn", "error"].includes(type) ? type : "info") + "-line";
+        // Los mensajes de práctica se muestran como texto, no HTML.
+        line.textContent = "[" + new Date().toLocaleTimeString() + "] " + text;
+        logs.append(line);
+        while (logs.children.length > 100) logs.firstElementChild.remove();
+        logs.scrollTop = logs.scrollHeight;
+    }
+
     static runPlaygroundCode() {
-        const textarea = document.getElementById("liveCodeEditor"); // Declara e inicializa variable local
-        const logsContainer = document.getElementById("consoleLogsContainer"); // Declara e inicializa variable local
-        if (!textarea || !logsContainer) return; // Evalúa condición lógica
-
-        const codeToRun = textarea.value; // Declara e inicializa variable local
-        logsContainer.innerHTML = ""; // Actualiza contenido en el DOM
-
-        // Función auxiliar para agregar líneas al panel de consola virtual
-        const appendVirtualLog = (type, args) => {
-            const line = document.createElement("div"); // Declara e inicializa variable local
-            line.className = `log-line ${type}-line`;
-            const timeSpan = document.createElement("span"); // Declara e inicializa variable local
-            timeSpan.className = "log-time";
-            timeSpan.textContent = `[${new Date().toLocaleTimeString()}]`; // Actualiza contenido en el DOM
-            line.appendChild(timeSpan);
-
-            // Constante contentText: almacena la función flecha que procesa esta acción en 13. Drag & Drop.
-            const contentText = args.map(arg => {
-                if (typeof arg === "object" && arg !== null) { // Evalúa condición lógica
-                    try { // Inicia bloque protegido contra errores
-                        return JSON.stringify(arg, null, 2); // Retorna el resultado de la función
-                    } catch (e) {
-                        return String(arg); // Retorna el resultado de la función
-                    }
-                }
-                return String(arg); // Retorna el resultado de la función
-            }).join(" ");
-
-            const textNode = document.createTextNode(" " + contentText); // Declara e inicializa variable local
-            line.appendChild(textNode);
-            logsContainer.appendChild(line);
-            logsContainer.scrollTop = logsContainer.scrollHeight;
-        };
-
-        // Guardamos los métodos originales de console
-        const originalLog = console.log; // Declara e inicializa variable local
-        const originalError = console.error; // Declara e inicializa variable local
-        const originalWarn = console.warn; // Declara e inicializa variable local
-        const originalInfo = console.info; // Declara e inicializa variable local
-
-        try { // Inicia bloque protegido contra errores
-            // Sobrescribimos console para interceptar la salida
-            console.log = (...args) => { // Imprime salida en consola
-                originalLog(...args);
-                appendVirtualLog("info", args);
+        const textarea = document.getElementById("liveCodeEditor");
+        if (!textarea) return;
+        this.clearPlayground();
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.title = "Simulación aislada de Drag & Drop";
+        frame.hidden = true;
+        this.playgroundFrame = frame;
+        const token = this.playgroundToken = String(Date.now()) + "-" + Math.random();
+        const serializar = valor => JSON.stringify(valor).replace(/</g, "\\u003c");
+        // Los presets modelan datos y eventos; no generan un gesto nativo de arrastre.
+        frame.srcdoc = `<!doctype html><html lang="es"><meta charset="utf-8">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'">
+            <script>
+            const token = ${serializar(token)};
+            const codigo = ${serializar(textarea.value)};
+            const enviar = (clase,...args) => {
+                const texto = args.map(valor => {
+                    try { return typeof valor === "object" ? JSON.stringify(valor) : String(valor); }
+                    catch { return String(valor); }
+                }).join(" ");
+                parent.postMessage({tipo:"drag-demo", token, clase, texto},"*");
             };
-            console.error = (...args) => { // Imprime salida en consola
-                originalError(...args);
-                appendVirtualLog("error", args);
-            };
-            console.warn = (...args) => { // Imprime salida en consola
-                originalWarn(...args);
-                appendVirtualLog("warn", args);
-            };
-            console.info = (...args) => { // Imprime salida en consola
-                originalInfo(...args);
-                appendVirtualLog("info", args);
-            };
-
-            // Ejecutamos el código con Function para aislar ámbito
-            const runFn = new Function(codeToRun); // Declara e inicializa variable local
-            runFn();
-
-            AppController.showToast("Código ejecutado con éxito");
-        } catch (err) {
-            console.error("Excepción:", err.name, "-", err.message); // Imprime salida en consola
-            AppController.showToast("Error al ejecutar código", true);
-        } finally {
-            // Restauramos los métodos originales de console
-            console.log = originalLog; // Imprime salida en consola
-            console.error = originalError; // Imprime salida en consola
-            console.warn = originalWarn; // Imprime salida en consola
-            console.info = originalInfo; // Imprime salida en consola
-        }
+            for (const [metodo,clase] of Object.entries({log:"info",info:"info",warn:"warn",error:"error"}))
+                console[metodo] = (...args) => enviar(clase,...args);
+            addEventListener("error", e=>enviar("error",e.message));
+            addEventListener("unhandledrejection", e=>enviar("error",String(e.reason)));
+            try { new Function("console",codigo)(console); }
+            catch (error) { enviar("error",error.name + ": " + error.message); }
+            enviar("info","Simulación: para observar eventos nativos, utiliza las arenas de arrastre.");
+            </script></html>`;
+        document.body.append(frame);
     }
 
     // Conecta los eventos nativos de HTML5 Drag & Drop en las arenas interactivas (Slide 2 y Slide 7)
@@ -478,10 +464,10 @@ class AppController { // Define clase
                 dragCounter = 0;
                 // Ejecuta esta operación dentro del flujo interactivo (demoCirculo.classList.add("arrastrando");).
                 demoCirculo.classList.add("arrastrando");
-                e.dataTransfer.setData("text-plain", "circulo");
+                e.dataTransfer.setData("text/plain", "circulo");
                 if (statusIntro) statusIntro.textContent = "Arrastrando .circulo..."; // Evalúa condición lógica
                 consoleOutput1.innerHTML = `
-                    <div class="term-line" style="color: var(--cyan);">&gt; [dragstart] e.dataTransfer.setData("text-plain", "circulo")</div>
+                    <div class="term-line" style="color: var(--cyan);">&gt; [dragstart] e.dataTransfer.setData("text/plain", "circulo")</div>
                 `;
             });
 
@@ -539,19 +525,26 @@ class AppController { // Define clase
 
             demoCuadrado.addEventListener("drop", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
-                const claseTransferida = e.dataTransfer.getData("text-plain") || "circulo"; // Declara e inicializa variable local
+                const claseTransferida = e.dataTransfer.getData("text/plain"); // El texto puede proceder de otra aplicación; no es confiable.
                 // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.remove("zona-activa")).
                 demoCuadrado.classList.remove("zona-activa");
-                // Ejecuta esta operación dentro del flujo interactivo (demoCuadrado.classList.add("zona-completada").
+                // Rechazamos identificadores ajenos, incluido el valor vacío, sin simular éxito.
+                if (claseTransferida !== "circulo") {
+                    demoCuadrado.classList.remove("zona-completada");
+                    if (demoCuadradoStatus) demoCuadradoStatus.textContent = "Dato no admitido: arrastra el círculo.";
+                    if (statusIntro) statusIntro.textContent = "Drop rechazado.";
+                    return;
+                }
+                // El valor validado representa el círculo de esta práctica.
                 demoCuadrado.classList.add("zona-completada");
                 if (demoCuadradoStatus) { // Evalúa condición lógica
-                    demoCuadradoStatus.innerHTML = `✅ <strong>¡Drop exitoso!</strong> Recibido: <code>"${claseTransferida}"</code>`; // Actualiza contenido en el DOM
+                    demoCuadradoStatus.textContent = `✅ ¡Drop exitoso! Recibido: "${claseTransferida}"`; // Actualiza contenido en el DOM
                 }
                 if (statusIntro) statusIntro.textContent = "¡Drop completado!"; // Evalúa condición lógica
                 const line = document.createElement("div"); // Declara e inicializa variable local
                 line.className = "term-line";
                 line.style.color = "var(--emerald)";
-                line.innerHTML = `&gt; [drop] ¡Objeto depositado! getData("text-plain") ➔ "${claseTransferida}" ✅`; // Actualiza contenido en el DOM
+                line.textContent = `> [drop] ¡Objeto depositado! getData("text/plain") ➔ "${claseTransferida}" ✅`; // Actualiza contenido en el DOM
                 consoleOutput1.appendChild(line);
                 consoleOutput1.scrollTop = consoleOutput1.scrollHeight;
                 this.showToast("¡Drop ejecutado con éxito en .cuadrado!");
@@ -565,12 +558,27 @@ class AppController { // Define clase
         const texturizerLiveResult = document.getElementById("texturizerLiveResult"); // Declara e inicializa variable local
 
         if (texturasSwatches.length > 0 && canvasDestino) { // Evalúa condición lógica
+            // La lista de patrones confiables está en el propio DOM, no en el payload.
+            const texturasPorId = new Map(Array.from(texturasSwatches, swatch => [swatch.id, swatch]));
+            const aplicarTextura = (id, origen) => {
+                const swatch = texturasPorId.get(id); // Valida el identificador antes de consultar CSS.
+                if (!swatch) {
+                    if (texturizerLiveResult) texturizerLiveResult.textContent = "Textura no admitida.";
+                    return;
+                }
+                canvasDestino.style.background = swatch.dataset.url; // Patrón definido localmente.
+                const nombre = swatch.dataset.nombre || id;
+                if (canvasDestinoText) canvasDestinoText.textContent = "¡Textura " + nombre + " Aplicada Correctamente!";
+                if (texturizerLiveResult) texturizerLiveResult.textContent = origen + ": " + id + ". Textura activa: " + nombre + ".";
+                this.showToast("Textura " + nombre + " aplicada al lienzo");
+            };
             texturasSwatches.forEach((swatch) => {
+                // Un botón nativo proporciona la misma acción con teclado, toque y clic.
+                swatch.addEventListener("click", () => aplicarTextura(swatch.id, "Selección directa"));
                 swatch.addEventListener("dragstart", (e) => { // Registra escuchador de evento en el DOM
                     const { dataTransfer, currentTarget } = e; // Declara e inicializa variable local
                     dataTransfer.setData("text/plain", currentTarget.id);
-                    dataTransfer.setData("text/url-pattern", currentTarget.dataset.url || "");
-                    dataTransfer.setData("text/nombre", currentTarget.dataset.nombre || currentTarget.id);
+                    dataTransfer.effectAllowed = "copy"; // El catálogo de origen permanece intacto.
                     // Ejecuta esta operación dentro del flujo interactivo (currentTarget.classList.add("arrastrando");).
                     currentTarget.classList.add("arrastrando");
                 });
@@ -603,22 +611,7 @@ class AppController { // Define clase
             canvasDestino.addEventListener("drop", (e) => { // Registra escuchador de evento en el DOM
                 e.preventDefault();
                 const idTextura = e.dataTransfer.getData("text/plain"); // Declara e inicializa variable local
-                const patronCSS = e.dataTransfer.getData("text/url-pattern"); // Declara e inicializa variable local
-                const nombreTextura = e.dataTransfer.getData("text/nombre") || idTextura; // Declara e inicializa variable local
-
-                if (patronCSS) { // Evalúa condición lógica
-                    canvasDestino.style.background = patronCSS;
-                    if (canvasDestinoText) { // Evalúa condición lógica
-                        canvasDestinoText.textContent = `¡Textura "${nombreTextura}" Aplicada Correctamente!`; // Actualiza contenido en el DOM
-                    }
-                    if (texturizerLiveResult) { // Evalúa condición lógica
-                        texturizerLiveResult.innerHTML = `
-                            <code>getData("text/plain") ➔ "${idTextura}"</code><br>
-                            <small style="color: var(--emerald);">Patrón aplicado al lienzo receptor mediante <code>dataTransfer</code> ✅</small>
-                        `;
-                    }
-                    this.showToast(`Textura '${nombreTextura}' aplicada al lienzo`);
-                }
+                aplicarTextura(idTextura, "Drop nativo"); // Ignora cualquier CSS o HTML suministrado desde fuera.
                 // Ejecuta esta operación dentro del flujo interactivo (canvasDestino.classList.remove("zona-activa").
                 canvasDestino.classList.remove("zona-activa");
             });
@@ -659,14 +652,14 @@ class AppController { // Define clase
                     demoCuadradoStatus.innerHTML = `✅ <strong>¡Drop exitoso!</strong> Recibido: <code>"circulo"</code>`; // Actualiza contenido en el DOM
                 }
                 consoleOutput1.innerHTML = `
-                    <div class="term-line" style="color: var(--cyan);">&gt; 1. [dragstart] en .circulo ➔ setData("text-plain", "circulo")</div>
+                    <div class="term-line" style="color: var(--cyan);">&gt; 1. [dragstart] en .circulo ➔ setData("text/plain", "circulo")</div>
                     <div class="term-line" style="color: var(--text-muted);">&gt; 2. [drag]      en .circulo ➔ Desplazando elemento...</div>
                     <div class="term-line" style="color: var(--cyan);">&gt; 3. [dragenter] en .cuadrado ➔ Entra a la zona destino</div>
                     <div class="term-line" style="color: var(--cyan);">&gt; 4. [dragover]  en .cuadrado ➔ e.preventDefault() ejecutado</div>
-                    <div class="term-line" style="color: var(--emerald);">&gt; 5. [drop]      en .cuadrado ➔ getData("text-plain") === "circulo" ✅</div>
+                    <div class="term-line" style="color: var(--emerald);">&gt; 5. [drop]      en .cuadrado ➔ getData("text/plain") === "circulo" ✅</div>
                     <div class="term-line" style="color: var(--amber);">&gt; 6. [dragend]   en .circulo ➔ Fin del arrastre</div>
                 `;
-                this.showToast("Ciclo de 7 eventos simulado en .circulo y .cuadrado");
+                this.showToast("Ruta de éxito de 6 eventos simulada; dragleave corresponde a la salida.");
             });
         }
 
@@ -789,7 +782,7 @@ class AppController { // Define clase
                 }
                 if (texturizerLiveResult) { // Evalúa condición lógica
                     texturizerLiveResult.innerHTML = `
-                        <code>setData("text/plain", "${tex.id}") ➔ getData("text/url-pattern")</code><br>
+                        <code>Modelo: identificador "${tex.id}" ➔ patrón local</code><br>
                         <small style="color: var(--emerald);">Textura activa: <strong>${tex.nombre}</strong> (Pulsa de nuevo para probar la siguiente textura).</small>
                     `;
                 }
@@ -814,6 +807,7 @@ class AppController { // Define clase
         const codePresetSelect = document.getElementById("codePresetSelect"); // Declara e inicializa variable local
         if (codePresetSelect) { // Evalúa condición lógica
             codePresetSelect.addEventListener("change", (e) => { // Registra escuchador de evento en el DOM
+                this.clearPlayground();
                 this.loadPlaygroundPreset(e.target.value);
             });
         }
@@ -823,6 +817,7 @@ class AppController { // Define clase
         if (btnResetCode) { // Evalúa condición lógica
             btnResetCode.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 const currentPreset = codePresetSelect ? codePresetSelect.value : "preset-drag-1"; // Declara e inicializa variable local
+                this.clearPlayground();
                 this.loadPlaygroundPreset(currentPreset);
                 this.showToast("Código restaurado");
             });
@@ -836,12 +831,21 @@ class AppController { // Define clase
             });
         }
 
+        // El atajo anunciado funciona solo dentro del editor, sin quitar el foco.
+        document.getElementById("liveCodeEditor")?.addEventListener("keydown", event => {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                event.preventDefault();
+                this.runPlaygroundCode();
+            }
+        });
+
         // Slide 9: Botón limpiar consola
         const btnClearConsole = document.getElementById("btnClearConsole"); // Declara e inicializa variable local
         const logsContainer = document.getElementById("consoleLogsContainer"); // Declara e inicializa variable local
         if (btnClearConsole && logsContainer) { // Evalúa condición lógica
             btnClearConsole.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                logsContainer.innerHTML = '<div class="log-line info-line"><span class="log-time">[Consola lista]</span> Consola limpiada.</div>'; // Actualiza contenido en el DOM
+                this.clearPlayground();
+                this.printLog("info", "Consola limpiada."); // Actualiza contenido en el DOM
             });
         }
 
@@ -849,6 +853,7 @@ class AppController { // Define clase
         document.querySelectorAll("[data-load-preset]").forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 const presetKey = btn.getAttribute("data-load-preset"); // Declara e inicializa variable local
+                this.clearPlayground();
                 this.loadPlaygroundPreset(presetKey);
                 this.goToSlide(9); // Salta al playground
                 this.showToast("Reto cargado en el Playground");
@@ -945,7 +950,7 @@ class AppController { // Define clase
                 <div class="term-line" style="color: var(--cyan);">&gt; Resultado en drop     ➔ "circulo" (Carga útil recuperada) ✅</div>
             `;
             if (feedbackText) { // Evalúa condición lógica
-                feedbackText.innerHTML = "<strong>Aislamiento de Seguridad:</strong> Los datos guardados en <code>dataTransfer</code> están protegidos durante <code>dragover</code> y <code>dragenter</code>; solo pueden extraerse con <code>getData()</code> en el evento <code>drop</code>."; // Actualiza contenido en el DOM
+                feedbackText.innerHTML = "<strong>Aislamiento de Seguridad:</strong> Los datos guardados en <code>dataTransfer</code> están protegidos durante <code>dragover</code> y <code>dragenter</code>; pueden leerse con <code>getData()</code> durante <code>dragstart</code> o <code>drop</code>."; // Actualiza contenido en el DOM
             }
         } else if (scenarioKey === "draggable") {
             terminalImplicit.innerHTML = `

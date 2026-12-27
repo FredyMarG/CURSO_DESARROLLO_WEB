@@ -1302,3 +1302,50 @@ test('M45: guía offline igual a fuente y 70 entradas',()=>{
     assert.equal(Object.keys(packed).length,70);
     assert.equal(packed['GEOLOCALIZACIÓN.md'].replace(/\r\n/g,'\n'),read('JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACIÓN.md'));
 });
+
+test('M46: simulador reproduce fases de lectura/escritura y rechaza escritura fuera de dragstart',()=>{
+    const source=read('JAVASCRIPT/Avanzado/13. Drag & Drop/main.js');
+    const ctx=vm.createContext({console:{log(){}}});
+    vm.runInContext(source+'\nglobalThis.Dato=DataTransferSimulado;',ctx);
+    const dato=new ctx.Dato();
+    dato.setData('text/plain','ficha');
+    dato._faseActual='dragover';assert.equal(dato.getData('text/plain'),'');
+    dato.setData('text/plain','fuera');dato._faseActual='drop';
+    assert.equal(dato.getData('text/plain'),'ficha');
+    dato.setData('text/plain','fuera');assert.equal(dato.getData('text/plain'),'ficha');
+});
+test('M46: nueve presets ejecutables, consola aislada y guía offline íntegra',()=>{
+    const dir='JAVASCRIPT/Avanzado/13. Drag & Drop/';
+    const elements={liveCodeEditor:{value:''},consoleLogsContainer:{replaceChildren(){}}};
+    const doc={getElementById:id=>elements[id],addEventListener(){},createElement(){return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};},
+        body:{append(frame){this.frame=frame;}}};
+    const ctx=vm.createContext({document:doc,console});
+    vm.runInContext(read(dir+'app.js')+'\nglobalThis.Controller=AppController;globalThis.presets=CodePresets;',ctx);
+    const controller=ctx.Controller;
+    const run=code=>{
+        elements.liveCodeEditor.value=code;controller.runPlaygroundCode();
+        const frame=doc.body.frame;assert.equal(frame.attrs.sandbox,'allow-scripts');
+        assert.match(frame.srcdoc,/connect-src 'none'/);
+        assert.equal((frame.srcdoc.match(/<\/script>/g)||[]).length,1);
+        const messages=[];
+        vm.runInNewContext(frame.srcdoc.match(/<script>([\s\S]*?)<\/script>/)[1],{
+            console:{},parent:{postMessage:data=>messages.push(data)},addEventListener(){}});
+        assert.ok(messages.every(l=>l.token===controller.playgroundToken&&l.tipo==='drag-demo'));
+        controller.clearPlayground();assert.equal(frame.removed,true);
+        return messages;
+    };
+    assert.equal(Object.keys(ctx.presets).length,9);
+    for(const [key,code] of Object.entries(ctx.presets)){
+        const logs=run(code);
+        assert.ok(logs.length>=2,key);assert.ok(!logs.some(l=>l.clase==='error'),key);
+        assert.ok(logs.some(l=>l.texto.includes('Simulación:')),key);
+    }
+    assert.ok(run('console.log("</script><b>literal</b>")').some(l=>l.texto==='</script><b>literal</b>'));
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);
+    assert.equal(packed['DRAG & DROP.md'].replace(/\r\n/g,'\n'),read('JAVASCRIPT/Documentacion/apuntes/Avanzado/DRAG & DROP.md'));
+});
+test('M46: solución publicada del lector coincide exactamente con la práctica',()=>{
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Drag & Drop File Reader/';
+    assert.ok(blocks(read(dir+'index.html')).some(code=>code.trim()===read(dir+'main.js').trim()));
+});
