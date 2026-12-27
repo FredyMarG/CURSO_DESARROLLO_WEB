@@ -809,12 +809,18 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     w.AcademySlides.goToSlide(slideFor('canvas-destino'));
     const canvas=by('canvas-destino'),swatches=[...d.querySelectorAll('.textura-swatch')],result=by('texturizerLiveResult');
     check('JS M46: tres alternativas nativas de teclado y toque',swatches.length===3&&swatches.every(s=>s.tagName==='BUTTON'&&s.draggable));
-    swatches[0].focus();swatches[0].click();const before=canvas.style.background;
-    check('JS M46: seleccionar aplica textura y conserva foco',before.length>0&&d.activeElement===swatches[0]&&result.textContent.includes('Selección directa'));
+    await waitFor('M46 textura visible',()=>swatches[0].getClientRects().length>0&&w.getComputedStyle(swatches[0]).visibility==='visible');
+    swatches[0].focus();
+    check('JS M46: textura alcanzable por foco ('+(d.activeElement?.id||d.activeElement?.tagName)+')',d.activeElement===swatches[0]);
+    swatches[0].click();
+    // Compara la propiedad backgroundImage: el shorthand puede serializarse como vacío si CSS declara subpropiedades.
+    const before=canvas.style.backgroundImage;
+    check('JS M46: seleccionar aplica textura ('+before+'; '+result.textContent+')',before.length>0&&result.textContent.includes('Selección directa'));
+    check('JS M46: selección conserva foco',d.activeElement===swatches[0]);
     dispatch(canvas,'<img id="m46-injected">','url("https://example.invalid/image")');
-    check('JS M46: rechaza CSS e identificador ajenos',canvas.style.background===before&&result.textContent.includes('no admitida')&&!d.querySelector('#m46-injected'));
+    check('JS M46: rechaza CSS e identificador ajenos',canvas.style.backgroundImage===before&&result.textContent.includes('no admitida')&&!d.querySelector('#m46-injected'));
     dispatch(canvas,swatches[1].id,'url("https://example.invalid/image")');
-    check('JS M46: drop resuelve patrón local, no el del payload',canvas.style.background!==before&&!canvas.style.background.includes('example.invalid')&&result.textContent.includes('Drop nativo'));
+    check('JS M46: drop resuelve patrón local, no el del payload',canvas.style.backgroundImage!==before&&!canvas.style.backgroundImage.includes('example.invalid')&&result.textContent.includes('Drop nativo'));
     w.AcademySlides.goToSlide(slideFor('liveCodeEditor'));
     const editor=by('liveCodeEditor'),run=by('btnRunEditorCode'),out=by('consoleLogsContainer'),select=by('codePresetSelect');
     editor.value='console.log("<\\/script><b>literal</b>");try{void parent.document.body}catch(e){console.log("aislado:"+e.name)}';

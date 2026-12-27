@@ -593,7 +593,7 @@ const lienzo = document.getElementById("canvas-destino");
 const catalogo = new Map([...texturas].map(t =&gt; [t.id, t.dataset.url]));
 function aplicar(id) {
   if (!catalogo.has(id)) return; // Rechaza entradas ajenas.
-  lienzo.style.background = catalogo.get(id);
+  lienzo.style.backgroundImage = catalogo.get(id);
 }
 texturas.forEach(textura =&gt; {
   textura.addEventListener("dragstart", ({dataTransfer, currentTarget}) =&gt; {

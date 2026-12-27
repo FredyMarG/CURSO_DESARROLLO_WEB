@@ -566,7 +566,7 @@ class AppController { // Define clase
                     if (texturizerLiveResult) texturizerLiveResult.textContent = "Textura no admitida.";
                     return;
                 }
-                canvasDestino.style.background = swatch.dataset.url; // Patrón definido localmente.
+                canvasDestino.style.backgroundImage = swatch.dataset.url; // Patrón definido localmente.
                 const nombre = swatch.dataset.nombre || id;
                 if (canvasDestinoText) canvasDestinoText.textContent = "¡Textura " + nombre + " Aplicada Correctamente!";
                 if (texturizerLiveResult) texturizerLiveResult.textContent = origen + ": " + id + ". Textura activa: " + nombre + ".";
@@ -776,7 +776,7 @@ class AppController { // Define clase
                 const tex = listaTexturasDemo[AppState.demoTextureIndex % listaTexturasDemo.length]; // Declara e inicializa variable local
                 AppState.demoTextureIndex++;
 
-                canvasDestino.style.background = tex.url;
+                canvasDestino.style.backgroundImage = tex.url;
                 if (canvasDestinoText) { // Evalúa condición lógica
                     canvasDestinoText.textContent = `¡Textura "${tex.nombre}" Aplicada Correctamente!`; // Actualiza contenido en el DOM
                 }
