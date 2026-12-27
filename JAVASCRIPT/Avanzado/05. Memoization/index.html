@@ -8,7 +8,7 @@
                 <div class="hero-badges">
                     <span class="badge badge-purple">Optimización de Algoritmos</span>
                     <span class="badge badge-cyan">Semi Senior → Senior</span>
-                    <span class="badge badge-emerald">Closures &amp; Caché en O(1)</span>
+                    <span class="badge badge-emerald">Closures &amp; Map</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -23,7 +23,7 @@
                 <div class="hero-grid">
                     <div class="hero-card">
                         <div class="hero-card-icon">⚡</div>
-                        <h3>Cache Hit O(1)</h3>
+                        <h3>Cache Hit: evita recomputar</h3>
                         <p>Respuestas instantáneas cuando los argumentos ya fueron calculados previamente.</p>
                     </div>
                     <div class="hero-card">
@@ -65,7 +65,7 @@
                     <div class="col-card glass-card">
                         <div class="card-icon">⚡</div>
                         <h3>Cache Hit (Acierto de Caché)</h3>
-                        <p>Los argumentos ya existen en el diccionario. Se omite todo el cálculo pesado y se devuelve la copia guardada en ~0.00 ms.</p>
+                        <p>Los argumentos ya existen en el diccionario. Se omite todo el cálculo pesado y se devuelve el valor guardado sin repetir el cálculo; el tiempo medido depende del equipo.</p>
                     </div>
                 </div>
             </div>
@@ -140,18 +140,19 @@
                     <span class="slide-badge slide-kicker">Generalización</span>
                     <h2 class="slide-title">4. Memoización con Múltiples Argumentos (`...args`)</h2>
                     <p class="slide-description academy-card-description">
-                        Serializamos el arreglo de parámetros con <code>JSON.stringify(args)</code> para obtener una clave única por combinación y tipo.
+                        En este ejemplo limitamos los argumentos a enteros no negativos seguros (sin −0). Serializamos el arreglo con <code>JSON.stringify(args)</code>; fuera de ese dominio puede haber colisiones. No es un identificador universal.
                     </p>
                 </div>
 
                 <div class="pattern-box glass-card">
                     <div class="pattern-header">
-                        <span class="badge badge-cyan">Soporte Universal de Parámetros</span>
+                        <span class="badge badge-cyan">Ejemplo: enteros no negativos</span>
                         <span class="code-file-label">multi-args.js</span>
                     </div>
                     <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">memoize</span> = (fn) =&gt; {
     <span class="token-keyword">const</span> cache = <span class="token-keyword">new</span> <span class="token-function">Map</span>();
     <span class="token-keyword">return</span> (...args) =&gt; {
+        if (!args.every(n =&gt; Number.isSafeInteger(n) &amp;&amp; n &gt;= 0 &amp;&amp; !Object.is(n, -0))) throw new TypeError('Se requieren enteros no negativos');
         <span class="token-keyword">const</span> clave = <span class="token-variable">JSON</span>.<span class="token-function">stringify</span>(args);
         <span class="token-keyword">if</span> (cache.<span class="token-function">has</span>(clave)) <span class="token-keyword">return</span> cache.<span class="token-function">get</span>(clave);
         <span class="token-keyword">const</span> res = <span class="token-function">fn</span>(...args);
@@ -186,7 +187,7 @@
                     <div class="comp-card card-good glass-card">
                         <div class="comp-badge badge-success">⚡ Con Memoización: O(n)</div>
                         <h3>Crecimiento Lineal Instantáneo</h3>
-                        <p>Para <code>fibonacci(40)</code> realiza exactamente 41 pasos en &lt; 0.1 ms.</p>
+                        <p>Para <code>fibonacci(40)</code> calcula 41 subproblemas distintos (0 a 40) con caché que los conserva; el tiempo depende del equipo y calentamiento.</p>
                         <div class="code-snippet success-snippet code-block">
                             <code>const fib = memoize(n => n <= 1 ? n : fib(n-1) + fib(n-2));</code>
                         </div>
@@ -275,7 +276,7 @@
                     <span class="slide-badge slide-kicker">Benchmark &amp; Caché Visual</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Cache Hit vs Cache Miss</h2>
                     <p class="slide-description academy-card-description">
-                        Calcula Fibonacci con y sin memoización y observa cómo las llamadas repetidas responden en <code>0.00 ms</code> desde el <code>Map</code>.
+                        Calcula Fibonacci con y sin memoización y observa cómo las llamadas repetidas evitan recalcular desde cero gracias al <code>Map</code>. El tiempo medido varía.
                     </p>
                 </div>
 
@@ -284,7 +285,7 @@
                     <div class="mm-status-banner" id="mmStatusBanner">
                         <div>
                             <strong>Última Operación: </strong>
-                            <code id="mmStatusText">Listo para calcular</code>
+                            <code id="mmStatusText" role="status" aria-live="polite">Listo para calcular</code>
                         </div>
                         <span class="badge badge-cyan" id="mmBadgeState">En espera</span>
                     </div>
@@ -317,9 +318,10 @@
                     <!-- Controles -->
                     <div class="mm-controls-bar">
                         <label class="academy-font-mono academy-text-085" for="mmInputN">n =</label>
-                        <input class="mm-input" id="mmInputN" type="number" min="1" max="42" value="36" />
-                        <button class="nav-btn" id="btnCalcMemo">⚡ Calcular CON Memoize</button>
+                        <input class="mm-input" id="mmInputN" type="number" min="0" max="42" step="1" value="24" />
+                        <span>0–42 con caché; 0–32 sin caché para evitar bloquear la interfaz. Compara el mismo n.</span><button class="nav-btn" id="btnCalcMemo">⚡ Calcular CON Memoize</button>
                         <button class="nav-btn" id="btnCalcNoMemo">🐢 Calcular SIN Memoize</button>
+                        <button class="nav-btn" id="runMemoExamples" type="button">Ejecutar ejemplos en consola</button>
                         <button class="nav-btn" id="btnClearCache">🗑️ Limpiar Caché</button>
                         <button class="nav-btn" id="btnClearMmLogs">🧹 Limpiar Logs</button>
                     </div>
@@ -342,7 +344,7 @@
                     <span class="slide-badge slide-kicker">Código de Producción</span>
                     <h2 class="slide-title">9. Proyecto Integrador: `crearMemoizer(fn, options)`</h2>
                     <p class="slide-description academy-card-description">
-                        Implementación completa con soporte multi-argumento, límite máximo de caché (<code>maxSize</code>) y métricas.
+                        Implementación FIFO con enteros no negativos seguros, límite máximo de caché (<code>maxSize</code>) y métricas. No actualiza el orden en cada lectura.
                     </p>
                 </div>
 
@@ -352,9 +354,11 @@
                         <span class="code-file-label">memoizer.js</span>
                     </div>
                     <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">crearMemoizer</span> = (fn, { maxSize = 100 } = {}) =&gt; {
+    if (typeof fn !== "function" || !Number.isSafeInteger(maxSize) || maxSize &lt; 1) throw new TypeError("Configuración inválida");
     <span class="token-keyword">const</span> cache = <span class="token-keyword">new</span> <span class="token-function">Map</span>();
     <span class="token-keyword">const</span> stats = { hits: 0, misses: 0 };
     <span class="token-keyword">const</span> memoized = (...args) =&gt; {
+        if (!args.every(n =&gt; Number.isSafeInteger(n) &amp;&amp; n &gt;= 0 &amp;&amp; !Object.is(n, -0))) throw new TypeError('Se requieren enteros no negativos');
         <span class="token-keyword">const</span> key = <span class="token-variable">JSON</span>.<span class="token-function">stringify</span>(args);
         <span class="token-keyword">if</span> (cache.<span class="token-function">has</span>(key)) { stats.hits++; <span class="token-keyword">return</span> cache.<span class="token-function">get</span>(key); }
         stats.misses++;
@@ -384,11 +388,12 @@
                 <div class="two-col-layout academy-horizontal-grid">
                     <div class="col-card glass-card">
                         <span class="badge badge-cyan">Nivel 1 &amp; Nivel 2</span>
-                        <h3>Cuadrado y Multi-Argumentos</h3>
+                        <h3>Cuadrado y Multi-Argumentos</h3><p>Dominio: enteros no negativos seguros.</p>
                         <div class="code-snippet code-block">
                             <code>const memo = fn => {<br>
                             &nbsp;&nbsp;const c = new Map();<br>
                             &nbsp;&nbsp;return (...a) => {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;if (!a.every(n =&gt; Number.isSafeInteger(n) &amp;&amp; n &gt;= 0 &amp;&amp; !Object.is(n, -0))) throw new TypeError("Entrada inválida");<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;const k = JSON.stringify(a);<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;return c.has(k) ? c.get(k) : (c.set(k, fn(...a)), c.get(k));<br>
                             &nbsp;&nbsp;};<br>
@@ -397,7 +402,7 @@
                     </div>
                     <div class="col-card glass-card">
                         <span class="badge badge-emerald">Nivel 3: Factorial Memoizado</span>
-                        <h3>Recursividad con Tamaño de Caché</h3>
+                        <h3>Recursividad con Memoización</h3>
                         <div class="code-snippet code-block">
                             <code>const fact = memo(n => n <= 1 ? 1 : n * fact(n - 1));<br>
                             console.log(fact(6)); // 720</code>
@@ -422,7 +427,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🔒</div>
                         <h3>Closure + Map</h3>
-                        <p>Encapsula la caché y ofrece lecturas instantáneas O(1) con <code>has/get/set</code>.</p>
+                        <p>Encapsula la caché y ofrece consultas eficientes (sin garantía de tiempo constante) con <code>has/get/set</code>.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">🧪</div>
@@ -473,26 +478,32 @@
                     <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   const cache = new Map();
+  let hits = 0;
   function cuadrado(n) {
-    if (cache.has(n)) return cache.get(n) + ' (cache)';
+    if (cache.has(n)) { hits++; return cache.get(n); }
     const res = n * n;
     cache.set(n, res);
-    return res + ' (calculado)';
+    return res;
   }
-  document.getElementById('out').innerHTML = cuadrado(9) + '&lt;br&gt;' + cuadrado(9);
+  const primero = cuadrado(9);
+  const segundo = cuadrado(9);
+  document.getElementById('out').textContent = primero + ' / ' + segundo + ' | Hits: ' + hits;
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   const cache = new Map();
+  let hits = 0;
   function cuadrado(n) {
-    if (cache.has(n)) return cache.get(n) + ' (cache)';
+    if (cache.has(n)) { hits++; return cache.get(n); }
     const res = n * n;
     cache.set(n, res);
-    return res + ' (calculado)';
+    return res;
   }
-  document.getElementById('out').innerHTML = cuadrado(9) + '&lt;br&gt;' + cuadrado(9);
+  const primero = cuadrado(9);
+  const segundo = cuadrado(9);
+  document.getElementById('out').textContent = primero + ' / ' + segundo + ' | Hits: ' + hits;
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

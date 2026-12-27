@@ -2,8 +2,7 @@
  * ============================================================================
  * JAVASCRIPT (AVANZADO) - MÓDULO: MEMOIZATION (MEMOIZACIÓN)
  * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
+ * CONTROLADOR DEL LABORATORIO DE FIBONACCI (DOM, Map y performance.now)
  * ============================================================================
  */
 
@@ -11,28 +10,7 @@
     // Activamos el modo estricto para garantizar rigor en la ejecución de JavaScript
     'use strict'; // Activa el modo estricto de JavaScript
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    const AppState = {
-        currentSlide: 1,
-        totalSlides: 12,
-        viewMode: 'slides',
-        overviewOpen: false
-    };
-
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
-
-    /* ==========================================================================
-       3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
-       ========================================================================== */
-    // La navegación pertenece al motor compartido slides.js; este archivo conserva solo la simulación.
-
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE MEMOIZATION (MMLabController)
-       ========================================================================== */
+    // Controlador específico del laboratorio; navegación pertenece al motor compartido.
     const MMLabController = {
         // Ejecuta esta operación dentro del flujo interactivo (init() {).
         init() {
@@ -69,9 +47,8 @@
 
         // Fibonacci recursivo CON caché Map O(n)
         fibMemo(n) {
-            if (n <= 1) return n; // Evalúa condición lógica
-            if (this.cache.has(n)) return this.cache.get(n); // Evalúa condición lógica
-            const res = this.fibMemo(n - 1) + this.fibMemo(n - 2); // Declara e inicializa variable local
+            if (this.cache.has(n)) return this.cache.get(n); // Todos los resultados, incluidos 0 y 1, usan el mismo contrato.
+            const res = n <= 1 ? n : this.fibMemo(n - 1) + this.fibMemo(n - 2); // Resuelve una sola vez cada subproblema.
             this.cache.set(n, res);
             return res; // Retorna el resultado de la función
         },
@@ -80,11 +57,11 @@
         renderCachePills() {
             if (!this.cachePillsEl) return; // Evalúa condición lógica
             if (this.cache.size === 0) { // Evalúa condición lógica
-                this.cachePillsEl.innerHTML = '<span style="color: var(--text-dim); font-size: 0.8rem;">Caché vacía (0 entradas)...</span>'; // Actualiza contenido en el DOM
+                this.cachePillsEl.textContent = "Caché vacía (0 entradas)…"; // Actualiza contenido en el DOM
                 return; // Retorna el resultado de la función
             }
 
-            this.cachePillsEl.innerHTML = ''; // Actualiza contenido en el DOM
+            this.cachePillsEl.replaceChildren(); // Actualiza contenido en el DOM
             // Mostramos hasta las últimas 12 claves para mantener limpio el panel
             const entries = Array.from(this.cache.entries()).slice(-12); // Declara e inicializa variable local
             entries.forEach(([k, v]) => {
@@ -95,13 +72,25 @@
             });
         },
 
+        // Mantiene el mismo argumento al comparar; nunca ajusta silenciosamente la entrada.
+        readInput(max) {
+            const text = this.inputN.value.trim(); // Evita convertir vacío en cero.
+            const n = Number(text);
+            if (!text || !Number.isInteger(n) || n < 0 || n > max) {
+                this.inputN.setAttribute('aria-invalid', 'true');
+                this.statusText.textContent = 'Escribe un entero de 0 a ' + max + (max === 32 ? ' para la comparación sin caché' : '') + '. No se calculó.';
+                return null;
+            }
+            this.inputN.removeAttribute('aria-invalid');
+            return n;
+        },
         // Vincula los botones del laboratorio
         bindControls() {
             // Botón para calcular CON memoización
             if (this.btnCalcMemo) { // Evalúa condición lógica
                 this.btnCalcMemo.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    const n = Math.min(Math.max(parseInt(this.inputN.value, 10) || 1, 1), 42); // Declara e inicializa variable local
-                    this.inputN.value = n;
+                    const n = this.readInput(42);
+                    if (n === null) return;
 
                     const wasHit = this.cache.has(n); // Declara e inicializa variable local
                     const t0 = performance.now(); // Declara e inicializa variable local
@@ -139,8 +128,8 @@
             // Botón para calcular SIN memoización (comparativa real de velocidad)
             if (this.btnCalcNoMemo) { // Evalúa condición lógica
                 this.btnCalcNoMemo.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    const n = Math.min(Math.max(parseInt(this.inputN.value, 10) || 1, 1), 39); // Declara e inicializa variable local
-                    this.inputN.value = n;
+                    const n = this.readInput(32); // Acota trabajo exponencial en el hilo de interfaz.
+                    if (n === null) return;
 
                     const t0 = performance.now(); // Declara e inicializa variable local
                     const res = this.fibSlow(n); // Declara e inicializa variable local
@@ -184,7 +173,7 @@
             if (this.btnClearLogs) { // Evalúa condición lógica
                 this.btnClearLogs.addEventListener('click', () => { // Registra escuchador de evento en el DOM
                     if (this.terminal) { // Evalúa condición lógica
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
+                        this.terminal.replaceChildren(); // Actualiza contenido en el DOM
                         this.log('🧹 Terminal limpiado.');
                     }
                 });
@@ -204,10 +193,12 @@
 
             const line = document.createElement('div'); // Declara e inicializa variable local
             line.className = 'mm-log-line';
-            line.innerHTML = `
-                <span class="mm-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
+            const stamp = document.createElement('span');
+            stamp.className = 'mm-log-time';
+            stamp.textContent = '[' + timeStr + ']';
+            const body = document.createElement('span');
+            body.textContent = message; // El registro nunca interpreta HTML.
+            line.append(stamp, body);
 
             this.terminal.appendChild(line);
             this.terminal.scrollTop = this.terminal.scrollHeight;

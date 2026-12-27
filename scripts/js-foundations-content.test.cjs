@@ -985,3 +985,40 @@ test('M40: solución literal y simulador distinguen patrones vigentes de legados
     vm.runInNewContext(lessonInline('19. Codigo Obsoleto'),h.context);assert.match(stage.textContent,/vigente|válido/);assert.match(stage.textContent,/number.*undefined/);
     for(const [v,re] of [['concat',/mismo resultado: true/],['equal',/coerción: true.*tipo: false/],['uri',/Dise%C3%B1o%20%26%20JS/],['slice',/Script/]]){pat.value=v;pat.events.input();assert.match(stage.textContent,re);}
 });
+
+test('M41: guía y lector, benchmark literal por número de cálculos, capacidad FIFO y claves con contrato',()=>{
+    const source=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/MEMOIZATION.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(packed['MEMOIZATION.md'].replace(/\r\n/g,'\n'),source);
+    const bench=fences(source).find(b=>b.includes('function compararFib'));
+    assert.deepEqual(execute(bench).output[0][0],{a:55,b:55,llamadas:177,calculos:11,repetido:55,entradas:11});
+    const fifo=fences(source).find(b=>b.includes('const crearMemoizer'));
+    const res=execute(fifo,'const f=crearMemoizer(n=>1/n,{maxSize:2}); console.log(f(0),f(-0),f.getStats().size,Object.is(f(-0),-Infinity));').output[0];
+    assert.deepEqual(res,[null,null,2,true]); // JSON serializa infinidades como null; el último booleano prueba -Infinity.
+    const context={};vm.runInNewContext(fifo+'\nthis.make=crearMemoizer;',context);
+    assert.throws(()=>context.make(x=>x,{maxSize:0}),/Capacidad inválida/);
+    const m=context.make(x=>x,{maxSize:2});m('A');m('B');m('A');m('C');m('A');
+    assert.equal(m.getStats().misses,4);assert.equal(m.getStats().hits,1);assert.equal(m.getStats().size,2);
+    assert.throws(()=>m(undefined),/Argumento inválido/);
+});
+test('M41: Lab 10 LRU literal limita capacidad, conserva valor, distingue -0 y rechaza claves ambiguas',()=>{
+    const code=blocks(read('JAVASCRIPT/Laboratorios/Avanzado/10-memoizacion-y-rendimiento/index.html')).find(x=>x.includes('function memoizar'));
+    const out={},ctx={document:{querySelector:()=>out},console:{log(){}}};
+    vm.runInNewContext(code+'\nthis.make=memoizar;',ctx);
+    assert.equal(out.textContent,'false, false, true, false, true, false');
+    assert.throws(()=>ctx.make(x=>x,0),/Capacidad inválida/);
+    const m=ctx.make(n=>1/n,2);
+    assert.equal(m(0).valor,Infinity);assert.equal(m(-0).valor,-Infinity);assert.equal(m(-0).hit,true);
+    for(const bad of [undefined,null,NaN,Infinity,'0',{},[]])assert.throws(()=>m(bad),/Argumento inválido/);
+});
+test('M41: controles conservan cero, registran hit base y rechazan comparación no equivalente',()=>{
+    const h=lessonHarness({Date}),input=h.get('mmInputN'),status=h.get('mmStatusText'),result=h.get('mmResult');
+    h.run('JAVASCRIPT/Avanzado/05. Memoization/app.js');
+    input.value='0';h.click('btnCalcMemo');assert.equal(result.textContent,'0');assert.equal(h.get('mmMisses').textContent,'1');
+    h.click('btnCalcMemo');assert.equal(h.get('mmHits').textContent,'1');assert.match(status.textContent,/devuelto desde Map/);
+    input.value='42';h.click('btnCalcNoMemo');assert.match(status.textContent,/No se calculó/);assert.equal(input.value,'42');
+    input.value='1.5';h.click('btnCalcMemo');assert.equal(input.attrs['aria-invalid'],'true');assert.equal(h.get('mmHits').textContent,'1');
+    input.value='10';h.click('btnCalcMemo');assert.equal(result.textContent,'55');assert.equal(input.attrs['aria-invalid'],undefined);
+    h.click('btnCalcNoMemo');assert.equal(result.textContent,'55');assert.equal(input.value,'10');
+    h.click('btnClearCache');assert.equal(h.get('mmHits').textContent,'0');assert.equal(h.get('mmMisses').textContent,'0');
+});

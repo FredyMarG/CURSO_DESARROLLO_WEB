@@ -42,8 +42,9 @@ function memoizar(fn, maxSize = 50) {
     if (!Number.isSafeInteger(maxSize) || maxSize &lt; 1) throw new RangeError("Capacidad inválida");
     const cache = new Map();
     return function (...args) {
-        // JSON.stringify evita colisiones como [1, "2,3"] frente a [1, 2, 3].
-        const clave = JSON.stringify(args);
+        // Contrato: sólo números finitos; permite y distingue -0 de 0.
+        if (!args.every(n =&gt; typeof n === "number" &amp;&amp; Number.isFinite(n))) throw new TypeError("Argumento inválido");
+        const clave = JSON.stringify(args.map(n =&gt; Object.is(n, -0) ? "-0" : n));
         if (cache.has(clave)) {
             const valor = cache.get(clave);
             // Mueve el acierto al final para conservar el orden de uso.
@@ -71,9 +72,9 @@ document.querySelector("#salida").textContent = aciertos.join(", ");</code></pre
             <article class="academy-card-panel">
                 <h2>Comprobaciones, errores frecuentes y reto</h2>
                 <p><strong>Resultado esperado:</strong> Primera llamada: hit: false (calcula 81); segunda llamada con 9: hit: true; la página muestra <code>false, false, true, false, true, false</code>. Al insertar 3 se expulsa 2 porque se acaba de consultar 9. Con FIFO, como en la guía, saldría 9.</p>
-                <p><strong>Errores frecuentes:</strong> Memoizar funciones impuras o usar args.join(",") produciendo colisiones de clave. Usa números finitos en este ejemplo. JSON.stringify puede confundir [null] con [undefined].</p>
+                <p><strong>Errores frecuentes:</strong> Memoizar funciones impuras o usar args.join(",") produciendo colisiones de clave. Se validan números finitos antes de serializar; -0 se codifica aparte. JSON.stringify sin contrato puede confundir [null] con [undefined].</p>
                 <h3>Reto autónomo</h3>
-                <p>Mide con performance.now() un cálculo recursivo de Fibonacci(35) con y sin memoización.</p>
+                <p>Mide con performance.now() un cálculo recursivo de Fibonacci(28) con el mismo argumento e instrumentos; compara resultado antes que tiempos con y sin memoización.</p>
                 <div class="academy-hints-list">
                     <details><summary>Nivel 1 · Orientación</summary><p>La caché solo es segura cuando el mismo argumento produce siempre exactamente el mismo resultado.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>Map</code> (mantiene orden de inserción) y <code>cache.keys().next().value</code> para expulsar la menos usada recientemente tras renovar cada acierto.</p></details>

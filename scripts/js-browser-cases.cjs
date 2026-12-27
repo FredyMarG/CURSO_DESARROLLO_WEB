@@ -511,6 +511,31 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   frame.style.width='1366px';
 
 
+  // M41: comparación del mismo argumento, caché de bases y feedback accesible.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M41 laboratorio',()=>!!w.AcademySlides&&!!by('mmInputN'));
+    const slide=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#mmInputN'));
+    w.AcademySlides.goToSlide(slide+1);
+    const n=by('mmInputN'),memo=by('btnCalcMemo'),slow=by('btnCalcNoMemo'),reset=by('btnClearCache'),status=by('mmStatusText');
+    n.focus();n.value='0';memo.click();memo.click();
+    check('JS M41: cero se cachea y conserva foco',by('mmResult').textContent==='0'&&by('mmHits').textContent==='1'&&by('mmMisses').textContent==='1'&&n.labels.length===1&&d.activeElement===n&&status.getAttribute('role')==='status');
+    n.value='42';slow.click();
+    check('JS M41: ningún ajuste silencioso',n.value==='42'&&n.getAttribute('aria-invalid')==='true'&&status.textContent.includes('No se calculó'));
+    n.value='1.5';memo.click();
+    check('JS M41: rechaza decimales',n.getAttribute('aria-invalid')==='true');
+    n.value='10';memo.click();const first=by('mmResult').textContent;slow.click();
+    check('JS M41: ambas estrategias entregan 55',first==='55'&&by('mmResult').textContent===first&&!n.hasAttribute('aria-invalid'));
+    reset.click();
+    check('JS M41: reinicia caché y métricas',by('mmHits').textContent==='0'&&by('mmMisses').textContent==='0'&&status.textContent.includes('reiniciada'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M41 viewport '+width,()=>w.innerWidth===width);
+      check('JS M41: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+    frame.style.width='1366px';
+  }
   // M39–40: política HTTP local y migraciones equivalentes; foco y siete anchos.
   for (const [label,route] of [['M39','18. Libreria Axios'],['M40','19. Codigo Obsoleto']]) {
     frame.style.width='1366px';

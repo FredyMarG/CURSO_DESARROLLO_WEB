@@ -3,12 +3,13 @@
  * JAVASCRIPT (AVANZADO) - MÓDULO: MEMOIZATION (MEMOIZACIÓN)
  * ARCHIVO: main.js
  * Guía teórica, benchmarks reales de rendimiento, patrones y solucionario
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
  * ============================================================================
  */
 
 // Activamos el modo estricto de ECMAScript para evitar errores silenciosos y variables globales accidentales
 "use strict";
+
+function runMemoExamples() {
 
 /* ==========================================================================
    UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
@@ -32,7 +33,7 @@ imprimirTitulo(1, "¿QUÉ ES LA MEMOIZACIÓN (MEMOIZATION)?");
 // Explicamos el concepto fundamental de Cache Hit y Cache Miss
 console.log("🧠 Memoization = Técnica de optimización que guarda resultados en caché:");
 console.log("   • Cache Miss (Fallo): Primera vez con esos argumentos -> ejecuta cálculo y guarda.");
-console.log("   • Cache Hit (Acierto): Mismos argumentos repetidos -> retorna respuesta en O(1).");
+console.log("   • Cache Hit (Acierto): Mismos argumentos repetidos -> evita recalcular; coste depende de clave y búsqueda.");
 
 /* ==========================================================================
    BLOQUE 2: REQUISITO INDISPENSABLE: FUNCIONES PURAS
@@ -52,8 +53,10 @@ console.log("❌ Funciones Impuras (NO memoizar): Date.now(), Math.random(), fet
 // Imprimimos la cabecera del tercer bloque
 imprimirTitulo(3, "ANATOMÍA INTERNA: CLOSURE + MAP + MÚLTIPLES ARGUMENTOS");
 
-// Función genérica de orden superior que envuelve cualquier función pura para darle memoria caché
+// Función de orden superior para primitivas admitidas; no promete memoizar cualquier función.
 const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
+    if (typeof fn !== "function") throw new TypeError("Se requiere una función");
+    if (!Number.isSafeInteger(maxSize) || maxSize < 1) throw new RangeError("Capacidad inválida");
     // El diccionario Map permanece privado en memoria gracias al Closure
     const cache = new Map();
     // Contadores internos para auditar el rendimiento de la caché
@@ -61,8 +64,11 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 
     // Retornamos la nueva función optimizada que acepta cualquier cantidad de argumentos
     const memoized = (...args) => {
-        // Convertimos todos los argumentos en una clave de texto única
-        const clave = JSON.stringify(args);
+        // Sólo números finitos, cadenas, booleanos y null. Distingue -0, no admite objetos ni undefined.
+        if (!args.every(x => x === null || typeof x === "string" || typeof x === "boolean" || (typeof x === "number" && Number.isFinite(x)))) {
+            throw new TypeError("Argumento fuera del contrato de caché");
+        }
+        const clave = JSON.stringify(args.map(x => Object.is(x, -0) ? ["number", "-0"] : [typeof x, x]));
 
         // 1. Verificamos si el resultado ya existe en caché (Cache Hit)
         if (cache.has(clave)) {
@@ -123,8 +129,8 @@ const fibSinMemo = (n) => (n <= 1 ? n : fibSinMemo(n - 1) + fibSinMemo(n - 2));
 // Versión memoizada: cada subproblema se resuelve una única vez O(n)
 const fibConMemo = crearMemoizer((n) => (n <= 1 ? n : fibConMemo(n - 1) + fibConMemo(n - 2)));
 
-// Medimos el tiempo para n = 34 (suficiente para notar la diferencia sin bloquear segundos largos)
-const nPrueba = 34;
+// Medimos el tiempo para n = 34 (tamaño moderado; la duración depende del dispositivo)
+const nPrueba = 28;
 
 // Cronómetro para la versión lenta sin caché
 const t0 = performance.now();
@@ -170,7 +176,7 @@ const obtenerResumenUsuario = (usuario) => {
 };
 
 // Creamos un objeto usuario de ejemplo
-const user1 = { nombre: "Laura", rol: "Admin" };
+const user1 = Object.freeze({ nombre: "Laura", rol: "Admin" }); // Una clave mutable produciría una respuesta obsoleta.
 console.log("1ra consulta:", obtenerResumenUsuario(user1));
 console.log("2da consulta:", obtenerResumenUsuario(user1));
 
@@ -205,10 +211,20 @@ console.log("📙 Nivel 3 (6!):", factorialMemo(6), "| Tamaño caché:", factori
 // Imprimimos la cabecera del bloque final
 imprimirTitulo(7, "RESUMEN TÉCNICO DE MEMOIZATION");
 
-console.log("1. 🧠 Usa Closures + Map para mantener una caché privada rápida O(1).");
+console.log("1. 🧠 Usa Closures + Map para mantener una caché privada eficiente.");
 console.log("2. 🛡️ Aplica memoización SOLO a funciones puras y computacionalmente costosas.");
-console.log("3. 🧹 Establece un límite maxSize (LRU) o usa WeakMap para evitar fugas de memoria.");
+console.log("3. 🧹 Establece un límite maxSize (FIFO en este ejemplo) o usa WeakMap para evitar fugas de memoria.");
 console.log("4. ⚡ En recursividad, la llamada interna debe invocar a la función memoizada.");
 console.log("=".repeat(78));
-console.log("🎓 ¡Módulo de Memoization completado con éxito al 100%!");
+console.log("🎓 Fin de los ejemplos: comprueba el laboratorio y justifica decisiones antes de evaluar dominio.");
 console.log("=".repeat(78));
+
+}
+
+// Ejecuta una comparación consciente, evitando cálculo pesado en cada visita al módulo.
+if (typeof document === "undefined") {
+    runMemoExamples(); // Archivo ejecutado explícitamente desde un entorno JavaScript sin DOM.
+} else {
+    const memoExamplesButton = document.getElementById("runMemoExamples");
+    if (memoExamplesButton) memoExamplesButton.addEventListener("click", runMemoExamples);
+}

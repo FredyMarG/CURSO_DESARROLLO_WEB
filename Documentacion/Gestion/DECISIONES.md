@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-01 · 2026-12-26
+
+M41: comparar el mismo argumento, informar límites sin alterar entrada, ejecutar benchmarks a demanda y distinguir tiempo observado de garantía. Contrato explícito de claves y dominio de funciones puras; FIFO no equivale a LRU, WeakMap usa identidad. Mantener actividades, plantilla, progreso y contenidos; no ampliar V1.0. Evidencias en AUDITORIAS/TAREAS.
+
 ## JS-INTERMEDIO-CONTENIDO-11 · 2026-12-26
 
 M39: primero criterio HTTP local y Fetch nativo; la biblioteca Axios es complemento, con carga explícita y ejemplos externos optativos. Diferenciar modelo, tráfico real local y tráfico externo; no enviar datos reales. Renderizar cuerpo y errores como texto, no interpretar HTML. M40: refactorizar por contratos y pruebas, distinguir lenguaje/API vigente y deprecated según fuente, no declarar obsoletos var, XHR o concatenación por antigüedad. Mantener auxiliares históricos, progreso y rutas. No se amplía V1.0, no se añaden tecnologías obligatorias; evidencias y alcance en AUDITORIAS y TAREAS.

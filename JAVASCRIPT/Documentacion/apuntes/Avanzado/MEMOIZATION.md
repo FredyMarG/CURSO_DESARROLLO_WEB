@@ -1,6 +1,6 @@
 # GUÍA COMPLETA — Memoización (*Memoization*) en JavaScript
 
-> **Nivel:** Desde intermedio hasta avanzado (Semi Senior → Senior)  
+> **Nivel:** Avanzado · M41  
 > **Objetivo:** Dominar el patrón de optimización **Memoization** en JavaScript combinando *Closures*, diccionarios de caché (`Map`, `WeakMap` u objetos) y funciones puras para evitar recalcular operaciones costosas repetidas y reducir drásticamente los tiempos de ejecución.
 
 ---
@@ -11,7 +11,7 @@ La **memoización** es una técnica de optimización que consiste en **almacenar
 
 Cuando la función vuelve a llamarse más adelante con **exactamente los mismos argumentos**, en lugar de ejecutar todo el cálculo nuevamente, retorna de inmediato el resultado previamente guardado.
 
-* **Cache Hit (Acierto de caché):** El resultado ya existe en memoria y se devuelve en tiempo constante $O(1)$.
+* **Cache Hit (Acierto de caché):** El resultado ya existe en memoria y se evita recalcular; el coste depende de crear la clave y de la implementación de Map.
 * **Cache Miss (Fallo de caché):** Es la primera vez que se solicitan esos argumentos; se ejecuta la función original y se guarda su resultado para futuras llamadas.
 
 ---
@@ -59,15 +59,17 @@ const memoizarSimple = (fn) => {
 
 # Memoización de múltiples argumentos (`...args`)
 
-Cuando una función recibe varios parámetros (ej. `calcular(10, 20, "iva")`), necesitamos convertir la lista de argumentos en una **clave única** para consultarla en el `Map`.
+Cuando una función recibe varios parámetros (ej. `calcular(10, 20, "iva")`), necesitamos convertir la lista de argumentos en una **clave sin colisiones para el contrato admitido** para consultarla en el `Map`.
 
 ```javascript
 const memoize = (fn) => {
     const cache = new Map();
 
     return (...args) => {
-        // Generamos una clave única combinando todos los argumentos
-        const clave = JSON.stringify(args);
+        // Sólo admite null, números finitos, booleanos y cadenas; distingue -0.
+        if (!args.every(x => x === null || typeof x === "string" || typeof x === "boolean" ||
+            (typeof x === "number" && Number.isFinite(x)))) throw new TypeError("Argumento inválido");
+        const clave = JSON.stringify(args.map(x => Object.is(x, -0) ? ["number", "-0"] : [typeof x, x]));
 
         if (cache.has(clave)) {
             return cache.get(clave);
@@ -80,19 +82,19 @@ const memoize = (fn) => {
 };
 ```
 
-> **Nota técnica:** `JSON.stringify(args)` distingue correctamente entre tipos (`"5"` vs `5`), aunque tiene limitaciones si pasas funciones, `undefined` o referencias circulares.
+> **Nota técnica:** JSON.stringify sin validación no distingue elementos como undefined, NaN y null, ni -0 y 0, y falla ante BigInt/ciclos. La clave anterior restringe el dominio y etiqueta tipos, incluido -0. Para objetos define identidad o estructura explícita; Map simple usa SameValueZero, que equipara -0 y 0.
 
 ---
 
 # El ejemplo clásico: Fibonacci Recursivo ($O(2^n)$ vs $O(n)$)
 
-Calcular el término `n` de Fibonacci de forma recursiva tradicional repite millones de veces las mismas sumas, creciendo exponencialmente ($O(2^n)$). Con memoización, cada subproblema se calcula **una sola vez** ($O(n)$):
+Calcular el término `n` de Fibonacci de forma recursiva tradicional repite millones de veces las mismas sumas, creciendo exponencialmente ($O(2^n)$). Con memoización, cada subproblema se calcula **una sola vez** ($O(n)$ con caché suficiente):
 
 ```javascript
-// 🐢 Sin memoización: calcular fibonacci(42) tarda varios segundos
+// Sin memoización: crecimiento exponencial; prueba un n moderado (28).
 const fibLento = (n) => (n <= 1 ? n : fibLento(n - 1) + fibLento(n - 2));
 
-// ⚡ Con memoización: calcular fibonacci(42) tarda ~0.05 milisegundos
+// Con memoización: menos subproblemas; mide sin prometer milisegundos.
 const fibRapido = memoize((n) => {
     if (n <= 1) return n;
     return fibRapido(n - 1) + fibRapido(n - 2);
@@ -115,7 +117,7 @@ if (cache.size >= maxSize) {
 ```
 
 ### 2. `WeakMap` cuando las claves son Objetos
-Si tu función recibe objetos grandes del DOM o modelos de datos como único argumento, usar **`WeakMap`** permite que el *Garbage Collector* libere automáticamente la memoria cuando ese objeto deja de existir en el resto de la aplicación.
+Si tu función recibe objetos grandes del DOM o modelos de datos como único argumento, usar **`WeakMap`** permite recolectar la clave cuando no está alcanzable por referencias fuertes; el momento no es determinista. Si el objeto cambia, la identidad no cambia: invalida o usa datos inmutables. WeakMap no permite enumerar claves ni medir size.
 
 ---
 
@@ -170,15 +172,20 @@ Si tu función recibe objetos grandes del DOM o modelos de datos como único arg
 
 # Proyecto Integrador: `memoize(fn)` Genérica con Métricas
 
-Ejemplo para funciones puras con argumentos serializables sin colisiones y capacidad entera positiva que soporta múltiples argumentos, límite máximo de caché (`maxSize`) y estadísticas de aciertos y fallos:
+Ejemplo FIFO para funciones puras sobre primitivas admitidas y capacidad entera positiva que soporta múltiples argumentos, límite máximo de caché (`maxSize`) y estadísticas de aciertos y fallos:
 
 ```javascript
 const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
+    if (typeof fn !== "function") throw new TypeError("Se requiere una función");
+    if (!Number.isSafeInteger(maxSize) || maxSize < 1) throw new RangeError("Capacidad inválida");
     const cache = new Map();
     const stats = { hits: 0, misses: 0 };
 
     const memoized = (...args) => {
-        const key = JSON.stringify(args);
+        // Sólo admite null, números finitos, booleanos y cadenas; distingue -0.
+        if (!args.every(x => x === null || typeof x === "string" || typeof x === "boolean" ||
+            (typeof x === "number" && Number.isFinite(x)))) throw new TypeError("Argumento inválido");
+        const key = JSON.stringify(args.map(x => Object.is(x, -0) ? ["number", "-0"] : [typeof x, x]));
 
         if (cache.has(key)) {
             stats.hits++;
@@ -216,7 +223,7 @@ const crearMemoizer = (fn, { maxSize = 100 } = {}) => {
 Crea una función memoizada `cuadradoMemo` que calcule `n * n` e imprima `"Calculando..."` únicamente cuando ocurra un *Cache Miss*. Pruébala llamando dos veces con `5` y verifica que la segunda vez no imprime `"Calculando..."`.
 
 ## Nivel 2
-Implementa una función `memoizarSuma` que acepte múltiples argumentos (`a, b, c`) usando `JSON.stringify(args)` como clave dentro de un `Map`.
+Implementa una función `memoizarSuma` que acepte múltiples argumentos numéricos finitos (`a, b, c`) usando una clave validada con JSON.stringify como clave dentro de un `Map`.
 
 ## Nivel 3
 Construye una función `factorialMemo` recursiva utilizando un `Map` externo o *closure* que calcule factoriales eficientemente y devuelva también el tamaño actual de su caché.
@@ -251,7 +258,10 @@ console.log(cuadradoMemo(5)); // Solo imprime 25 (desde caché)
 const memoizarMulti = (fn) => {
     const cache = new Map();
     return (...args) => {
-        const clave = JSON.stringify(args);
+        // Sólo admite null, números finitos, booleanos y cadenas; distingue -0.
+        if (!args.every(x => x === null || typeof x === "string" || typeof x === "boolean" ||
+            (typeof x === "number" && Number.isFinite(x)))) throw new TypeError("Argumento inválido");
+        const clave = JSON.stringify(args.map(x => Object.is(x, -0) ? ["number", "-0"] : [typeof x, x]));
         if (cache.has(clave)) return cache.get(clave);
         const res = fn(...args);
         cache.set(clave, res);
@@ -269,9 +279,9 @@ console.log(sumarTres(10, 20, 30)); // 60 (Hit)
 const crearFactorialMemo = () => {
     const cache = new Map();
     const factorial = (n) => {
-        if (n <= 1) return 1;
+        if (!Number.isInteger(n) || n < 0 || n > 18) throw new RangeError("n fuera de 0–18");
         if (cache.has(n)) return cache.get(n);
-        const res = n * factorial(n - 1);
+        const res = n <= 1 ? 1 : n * factorial(n - 1);
         cache.set(n, res);
         return res;
     };
@@ -290,7 +300,7 @@ console.log("6! =", fact(6), "| Entradas en caché:", fact.cacheSize());
 | Concepto / Estructura | Propósito | Ventaja / Nota |
 | :--- | :--- | :--- |
 | **Closure + `Map`** | Base de toda memoización en JS | Mantiene la caché privada y permite claves de cualquier tipo |
-| **Cache Hit / Miss** | Acierto vs Fallo en caché | Convierte recomputaciones $O(2^n)$ en lecturas $O(1)$ |
+| **Cache Hit / Miss** | Acierto vs Fallo en caché | Evita recomputaciones; la primera llamada y la clave siguen teniendo coste |
 | **Función Pura** | Requisito indispensable | Mismas entradas = misma salida sin efectos secundarios |
 | **`JSON.stringify(args)`** | Clave para múltiples argumentos | Puede confundir [undefined] y [null] |
 | **`maxSize` (FIFO)** | Limita el número de entradas | Elimina la entrada más antigua con `cache.keys().next().value` |
@@ -301,10 +311,58 @@ Referencia sobre orden de inserción en [Map](https://developer.mozilla.org/es/d
 
 ## Práctica de diagnóstico
 
-**Prerrequisitos.** Funciones y Map.
+**Prerrequisitos.** M09–M16 (funciones, flechas, arrays y métodos), M31 (temporizadores/medición) y Map; el cierre léxico se introduce aquí como capacidad de conservar una variable privada y se profundiza en M59.
 
 Con capacidad dos consulta A, B, A, C y vuelve a consultar A.
 
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** FIFO recalcula A. LRU habría expulsado B al insertar C.
+
+
+## Objetivos verificables
+
+- Predecir acierto/fallo y comprobar que ambas versiones producen el mismo valor; distinguir consultas de primer nivel de subproblemas.
+- Definir una clave acorde al contrato, prevenir colisiones, limitar capacidad y explicar FIFO frente a LRU.
+- Medir con performance.now() sin prometer tiempos ni inferir complejidad de una sola medición; distinguir memoria ocupada de fuga.
+
+## Laboratorio reproducible
+
+En M41 compara el mismo n de 0 a 32 con y sin caché (0–42 para la ruta memoizada). Primero limpia la caché, prueba n=0 y repite: miss y luego hit; n=24 con ambas versiones da el mismo resultado. Introducir vacío, decimales o valores fuera del rango no calcula ni altera los contadores. El tiempo observado depende del motor y dispositivo. Abre el Lab 10 para ejecutar LRU y reproducir secuencias con capacidad 2.
+
+## Ayudas progresivas
+
+1. Identifica el contrato de entrada y el valor a reutilizar.
+2. Consulta Map.has/get/set/delete; no uses la verdad del valor para decidir si existe.
+3. Prueba una clave repetida, cero, -0 y una capacidad inválida antes de medir. Cambia orden de aciertos para distinguir políticas.
+4. Soluciones: usa el proyecto FIFO de la guía, el Lab 10 LRU y el siguiente contraste de cálculos.
+
+```javascript
+function compararFib(n) {
+    if (!Number.isInteger(n) || n < 0 || n > 32) throw new RangeError("n inválido");
+    let llamadas = 0;
+    function lento(k) {
+        llamadas++;
+        return k <= 1 ? k : lento(k - 1) + lento(k - 2);
+    }
+    const cache = new Map();
+    let calculos = 0;
+    function rapido(k) {
+        if (cache.has(k)) return cache.get(k);
+        calculos++;
+        const valor = k <= 1 ? k : rapido(k - 1) + rapido(k - 2);
+        cache.set(k, valor);
+        return valor;
+    }
+    const a = lento(n);
+    const b = rapido(n);
+    return { a, b, llamadas, calculos, repetido: rapido(n), entradas:cache.size };
+}
+console.log(compararFib(10)); // ambos 55; 177 llamadas lentas, 11 cálculos distintos.
+```
+
+## Evaluación
+
+Prueba resultado, aciertos, capacidad, invalidación y tipos fuera de contrato. Explica por qué FIFO conserva el orden de inserción, LRU refresca al consultar y WeakMap por identidad no detecta mutaciones. Compara resultados antes de medir tiempos; justifica cuándo no usar caché. La apertura de la actividad no acredita dominio.
+
+Referencias: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [WeakMap](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap), [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify), [performance.now](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now).
