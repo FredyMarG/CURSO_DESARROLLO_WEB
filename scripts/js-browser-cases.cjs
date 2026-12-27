@@ -511,6 +511,17 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   frame.style.width='1366px';
 
 
+  // El reloj virtual de Chrome puede consumir setTimeout antes del siguiente
+  // fotograma. El servidor de pruebas ya ofrece un turno real de 50 ms.
+  // No se emite ningún evento sintético ni se altera el código del laboratorio.
+  async function esperarCambioNativo(label, condition, detail) {
+    for (let turn = 0; turn < 40; turn++) {
+      await fetch('/__render_tick__', {cache:'no-store'});
+      if (condition()) return;
+    }
+    throw new Error(label + ' | estado observado: ' + JSON.stringify(detail()));
+  }
+
   // M42: cambia el ancho real del iframe y contrasta con el modelo independiente.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/09. Matchmedia/index.html');
@@ -524,19 +535,34 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     const first=by('countMqMobile').textContent;mobile.click();
     check('JS M42: modelo repetido no inventa transición, foco y estado accesible',by('badgeMqMobile').textContent==='modelo: true'&&by('countMqMobile').textContent===first&&d.activeElement===mobile&&mobile.getAttribute('aria-pressed')==='true'&&by('mqModeStatus').getAttribute('role')==='status');
     by('btnSimDesktop').click();
+    // Observador independiente: exige eventos del navegador y conserva el valor entregado.
+    const mobileProbe=w.matchMedia('(width < 600px)');
+    const nativeEvents=[];
+    const observeMobile=e=>nativeEvents.push({matches:e.matches,trusted:e.isTrusted});
+    mobileProbe.addEventListener('change',observeMobile);
+    const detail=()=>({width:w.innerWidth,mobile:by('badgeMqMobile').textContent,
+      tablet:by('badgeMqTablet').textContent,count:by('countMqMobile').textContent,probe:mobileProbe.matches,events:nativeEvents});
     frame.style.width='375px';
-    await waitFor('M42 cambio nativo de ancho',()=>w.innerWidth===375&&/ · [1-9][0-9]* reales/.test(by('countMqMobile').textContent));
+    await esperarCambioNativo('M42 cambio nativo de ancho',()=>w.innerWidth===375&&
+      / · 1 reales/.test(by('countMqMobile').textContent)&&nativeEvents.length===1&&
+      nativeEvents[0].matches===true&&nativeEvents[0].trusted,detail);
     check('JS M42: resize real no sobrescribe ancho de modelo',by('mqResWidth').textContent==='1200'&&by('badgeMqMobile').textContent==='modelo: false'&&by('badgeMqDesktop').textContent==='modelo: true');
     by('btnSimReal').click();const nativeCount=by('countMqMobile').textContent;
     check('JS M42: restablece medición sin inventar evento',by('badgeMqMobile').textContent==='matches: true'&&by('mqResWidth').textContent==='375'&&by('btnSimReal').getAttribute('aria-pressed')==='true');
-    frame.style.width='390px';await waitFor('M42 ancho dentro del rango',()=>w.innerWidth===390&&by('mqResWidth').textContent==='390');
-    check('JS M42: resize dentro del rango no es change',by('countMqMobile').textContent===nativeCount);
-    // El resize puede actualizar matches antes de que Chrome entregue los change de cada MediaQueryList.
-    // Espera conjuntamente el estado y la notificación móvil; no confunde la lectura con el evento.
+    frame.style.width='390px';
+    await esperarCambioNativo('M42 ancho dentro del rango',()=>w.innerWidth===390&&by('mqResWidth').textContent==='390',detail);
+    // Da turnos reales adicionales al navegador antes de comprobar la ausencia de cambio.
+    for(let turn=0;turn<3;turn++) await fetch('/__render_tick__',{cache:'no-store'});
+    check('JS M42: resize dentro del rango no es change',by('countMqMobile').textContent===nativeCount&&nativeEvents.length===1);
+    // Exige exactamente un incremento y un change confiable independiente.
     const siguienteConteo=parseInt(nativeCount,10)+1;
     frame.style.width='768px';
-    await waitFor('M42 cruce a tablet y change móvil',()=>w.innerWidth===768&&by('badgeMqTablet').textContent==='matches: true'&&by('badgeMqMobile').textContent==='matches: false'&&parseInt(by('countMqMobile').textContent,10)===siguienteConteo);
+    await esperarCambioNativo('M42 cruce a tablet y change móvil',()=>w.innerWidth===768&&
+      by('badgeMqTablet').textContent==='matches: true'&&by('badgeMqMobile').textContent==='matches: false'&&
+      parseInt(by('countMqMobile').textContent,10)===siguienteConteo&&nativeEvents.length===2&&
+      nativeEvents[1].matches===false&&nativeEvents[1].trusted,detail);
     check('JS M42: evento real al cruzar umbral',by('badgeMqMobile').textContent==='matches: false'&&parseInt(by('countMqMobile').textContent,10)===siguienteConteo);
+    mobileProbe.removeEventListener('change',observeMobile);
     for(const width of [320,375,390,768,1024,1366,1920]){
       frame.style.width=width+'px';await waitFor('M42 viewport '+width,()=>w.innerWidth===width);
       check('JS M42: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
@@ -574,7 +600,14 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     await waitFor('31A sensor inicial',()=>out.textContent.includes('Ancho <=768px: true'));
     btn.focus();btn.click();btn.click();
     check('JS 31A: consulta manual sin transición, foco',out.textContent.includes('ancho 0, movimiento 0, visibilidad 0')&&d.activeElement===btn&&out.getAttribute('role')==='status');
-    frame.style.width='769px';await waitFor('31A cruce real',()=>out.textContent.includes('Ancho <=768px: false')&&out.textContent.includes('ancho 1'));
+    const probe=w.matchMedia('(max-width: 768px)'), events=[];
+    const onChange=e=>events.push({matches:e.matches,trusted:e.isTrusted});
+    probe.addEventListener('change',onChange);
+    frame.style.width='769px';
+    await esperarCambioNativo('31A cruce real',()=>out.textContent.includes('Ancho <=768px: false')&&
+      out.textContent.includes('ancho 1, movimiento 0')&&events.length===1&&events[0].matches===false&&events[0].trusted,
+      ()=>({width:w.innerWidth,output:out.textContent,matches:probe.matches,events}));
+    probe.removeEventListener('change',onChange);
     btn.click();check('JS 31A: cruce real contado una vez',out.textContent.includes('ancho 1, movimiento 0'));
     for(const width of [320,375,390,768,1024,1366,1920]){
       frame.style.width=width+'px';await waitFor('31A viewport '+width,()=>w.innerWidth===width);
