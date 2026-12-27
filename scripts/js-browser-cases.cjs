@@ -531,8 +531,12 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS M42: restablece medición sin inventar evento',by('badgeMqMobile').textContent==='matches: true'&&by('mqResWidth').textContent==='375'&&by('btnSimReal').getAttribute('aria-pressed')==='true');
     frame.style.width='390px';await waitFor('M42 ancho dentro del rango',()=>w.innerWidth===390&&by('mqResWidth').textContent==='390');
     check('JS M42: resize dentro del rango no es change',by('countMqMobile').textContent===nativeCount);
-    frame.style.width='768px';await waitFor('M42 cruce a tablet',()=>w.innerWidth===768&&by('badgeMqTablet').textContent==='matches: true');
-    check('JS M42: evento real al cruzar umbral',by('badgeMqMobile').textContent==='matches: false'&&by('countMqMobile').textContent!==nativeCount);
+    // El resize puede actualizar matches antes de que Chrome entregue los change de cada MediaQueryList.
+    // Espera conjuntamente el estado y la notificación móvil; no confunde la lectura con el evento.
+    const siguienteConteo=parseInt(nativeCount,10)+1;
+    frame.style.width='768px';
+    await waitFor('M42 cruce a tablet y change móvil',()=>w.innerWidth===768&&by('badgeMqTablet').textContent==='matches: true'&&by('badgeMqMobile').textContent==='matches: false'&&parseInt(by('countMqMobile').textContent,10)===siguienteConteo);
+    check('JS M42: evento real al cruzar umbral',by('badgeMqMobile').textContent==='matches: false'&&parseInt(by('countMqMobile').textContent,10)===siguienteConteo);
     for(const width of [320,375,390,768,1024,1366,1920]){
       frame.style.width=width+'px';await waitFor('M42 viewport '+width,()=>w.innerWidth===width);
       check('JS M42: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);

@@ -1,5 +1,13 @@
 # Matriz pedagógica — JavaScript
 
+## JS-AVANZADO-CONTENIDO-02A · Seguimiento CI · 2026-12-26
+
+Base exacta `8630f18e21012fc08cc9dd87bd6a87009552413f`: [CI 52041073112](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52041073112), [Pages 52041073069](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52041073069). Windows y Ubuntu concluyeron con éxito (76/76 pruebas de contenido en ambos, incluidos M42–43/31A), inventario, contrato y pedidos aprobados; Pages desplegó ese SHA. Chrome recorrió las 60 presentaciones y terminó los primeros cinco casos M42, pero **falló** en «evento real al cruzar umbral» (job 160909682180). Git/HTML, accesibilidad HTML y las dos comprobaciones Node concluyeron con éxito. No se atribuye aprobación Chrome a M42–43/31A: el fallo interrumpió sus casos posteriores.
+
+- [x] Corregida la condición de sincronización del caso Chrome: resize puede reflejar matches antes de que se entregue el evento change de la consulta móvil. Se espera cambio de lectura y exactamente un incremento de contador, sin relajar la aserción ni sustituir el evento real. Sintaxis CJS validada localmente.
+- [ ] Confirmar nuevo CI (incluidos los 36 casos añadidos M42–43/31A) y Pages del mismo SHA; no consta certificación ni pull definitivo.
+- [ ] Siguiente hallazgo obligatorio M44/31B: `JAVASCRIPT/Avanzado/11. Historial/app.js` ejecuta el editor mediante new Function en el documento principal y renderiza salida del usuario con innerHTML; `main.js` usa clonación JSON y no comprueba todo origen resuelto antes de modificar la pila. La práctica `JAVASCRIPT/Ejercicios/Avanzado/Historial SPA/` no comprueba replaceState y reconstruye la ruta absoluta con pathname, potencialmente incorrecta bajo file://. Corregir y contrastar simulador aislado, clonación, URL real, estados, foco, solución literal y sincronización de lector. No publicado todavía: no mezclar con la reparación de CI, evitar duplicación con tareas concurrentes.
+
 ## JS-AVANZADO-CONTENIDO-02 · 2026-12-26
 
 Roles: IA pedagógica, técnica, auditora y ejecutora. Base remota exacta `038d43fa1b2d8e43862a996fe9ac84bc3ef059e9`, árbol `8fa9e14ce20811f9bf685a156222a96b4e64e502` (1988 entradas). Recuperados AGENTS, ESTANDARES V1.0, gestión, cobertura, matrices, contrato, catálogos, inventarios, acta humana JS y workflows del SHA. Se conserva 129 módulos/146 guías, JS 60, Node 8/6/3, rutas, claves, plantilla global y lector offline.
