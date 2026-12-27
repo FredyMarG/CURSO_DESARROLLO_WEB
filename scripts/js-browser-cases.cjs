@@ -676,16 +676,29 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       new w.URL(w.location.href).searchParams.get('extra')==='1'&&w.location.hash===originalHash&&
       w.history.state.vista==='resumen'&&out.textContent.includes('Vista activa: resumen')&&
       resumen.getAttribute('aria-pressed')==='true'&&d.activeElement===resumen);
+    // history.length mide la pila conjunta del contexto superior y puede estar saturada
+    // por el recorrido de 60 presentaciones. Las claves nativas permiten identificar las entradas
+    // de este documento sin asumir un incremento de la longitud global.
+    const currentKey=()=>w.navigation?.currentEntry?.key;
+    const resumenKey=currentKey();
     const length=w.history.length;resumen.click();by('ex31b-replace').click();
-    check('JS 31B: repetición y replace sin aumentar longitud',w.history.length===length&&
+    check('JS 31B: repetición y replace conservan entrada y longitud',!!resumenKey&&currentKey()===resumenKey&&w.history.length===length&&
       out.textContent.includes('Entrada reemplazada')&&w.history.state.vista==='resumen');
     detalle.click();
-    check('JS 31B: segunda navegación añade entrada al final',w.history.length===length+1&&w.history.state.vista==='detalle');
+    const detalleKey=currentKey(),entries=w.navigation?.entries()||[];
+    check('JS 31B: segunda navegación crea otra entrada nativa',!!detalleKey&&detalleKey!==resumenKey&&
+      entries.some(e=>e.key===resumenKey)&&entries.some(e=>e.key===detalleKey)&&
+      out.textContent.includes('Entrada añadida')&&w.history.state.vista==='detalle',
+      JSON.stringify({length,actual:w.history.length,resumenKey,detalleKey,entries:entries.map(e=>e.key),output:out.textContent}));
     const events=[];const listener=e=>events.push({trusted:e.isTrusted,state:e.state});
-    w.addEventListener('popstate',listener);w.history.back();
+    w.addEventListener('popstate',listener);
+    // Traversal real a la entrada conocida: evita que una pila conjunta o un iframe de otro
+    // módulo anterior lleven al runner a otra página. No se fabrican eventos.
+    let traversalError='';
+    if(resumenKey&&detalleKey!==resumenKey)w.navigation.traverseTo(resumenKey).finished.catch(e=>{traversalError=String(e);});
     await esperarCambioNativo('31B popstate nativo',()=>events.length===1&&events[0].trusted&&
-      events[0].state?.vista==='resumen'&&out.textContent.includes('Vista activa: resumen'),
-      ()=>({url:w.location.href,output:out.textContent,events}));
+      events[0].state?.vista==='resumen'&&out.textContent.includes('Vista activa: resumen')&&currentKey()===resumenKey,
+      ()=>({url:w.location.href,output:out.textContent,events,current:currentKey(),resumenKey,detalleKey,traversalError}));
     w.removeEventListener('popstate',listener);
     check('JS 31B: restaura vista por URL y anuncia popstate',out.textContent.includes('Navegación restaurada')&&
       resumen.getAttribute('aria-pressed')==='true'&&detalle.getAttribute('aria-pressed')==='false'&&out.getAttribute('role')==='status');
