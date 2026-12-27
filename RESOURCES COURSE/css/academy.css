@@ -14112,7 +14112,7 @@ body[data-tech="js"] .academy-js-simulator .vc-log-time {
 }
 
 /* Simulador 19. Intersection Observer: reglas educativas aisladas. */
-body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup {
+body[data-tech="js"] .io-dashboard-mockup {
     /* Fondo oscuro glassmorphism con 85% de opacidad para alto contraste */
     background: rgba(8, 12, 22, 0.85);
     /* Borde fino translúcido */
@@ -14132,7 +14132,7 @@ body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup {
     /* Sombra de profundidad para efecto elevado */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
-body[data-tech="js"] .academy-js-simulator .io-controls-panel {
+body[data-tech="js"] .io-dashboard-mockup .io-controls-panel {
     /* Fondo oscuro translúcido */
     background: rgba(14, 21, 38, 0.75);
     /* Borde fino sutil */
@@ -14152,7 +14152,7 @@ body[data-tech="js"] .academy-js-simulator .io-controls-panel {
     /* Separación entre grupos */
     gap: 0.75rem;
 }
-body[data-tech="js"] .academy-js-simulator .io-control-group {
+body[data-tech="js"] .io-dashboard-mockup .io-control-group {
     /* Disposición flexible en línea */
     display: flex;
     /* Centrado vertical */
@@ -14162,7 +14162,7 @@ body[data-tech="js"] .academy-js-simulator .io-control-group {
     /* Espacio entre etiqueta y botones */
     gap: 0.5rem;
 }
-body[data-tech="js"] .academy-js-simulator .io-control-label {
+body[data-tech="js"] .io-dashboard-mockup .io-control-label {
     /* Tipografía monoespaciada */
     font-family: var(--font-mono);
     /* Tamaño de texto compacto */
@@ -14172,12 +14172,12 @@ body[data-tech="js"] .academy-js-simulator .io-control-label {
     /* Color cian brillante */
     color: var(--tech-accent);
 }
-body[data-tech="js"] .academy-js-simulator .io-split-view {
+body[data-tech="js"] .io-dashboard-mockup .io-split-view {
     display: grid; /* Organiza el contenido del simulador. */
     grid-template-columns: 1fr; /* Conserva la columna de ancho completo que prevalecía en la cascada. */
     gap: 1rem; /* Separa los bloques del simulador. */
 }
-body[data-tech="js"] .academy-js-simulator .io-scroll-viewport {
+body[data-tech="js"] .io-dashboard-mockup .io-scroll-viewport {
     /* Altura fija de 260px para forzar desplazamiento interno */
     height: 260px;
     /* Scroll vertical habilitado */
@@ -14193,7 +14193,7 @@ body[data-tech="js"] .academy-js-simulator .io-scroll-viewport {
     /* Posición relativa para elementos internos */
     position: relative;
 }
-body[data-tech="js"] .academy-js-simulator .io-spacer {
+body[data-tech="js"] .io-dashboard-mockup .io-spacer {
     /* Altura amplia para separar los objetivos del borde inicial */
     height: 180px;
     /* Disposición flexible centrada */
@@ -14209,7 +14209,7 @@ body[data-tech="js"] .academy-js-simulator .io-spacer {
     /* Estilo itálico */
     font-style: italic;
 }
-body[data-tech="js"] .academy-js-simulator .io-target-card {
+body[data-tech="js"] .io-dashboard-mockup .io-target-card {
     /* Fondo oscuro apagado cuando está fuera de foco */
     background: rgba(14, 21, 38, 0.7);
     /* Borde tenue por defecto */
@@ -14233,7 +14233,7 @@ body[data-tech="js"] .academy-js-simulator .io-target-card {
     /* Solo transiciona la señal visual, no el rectángulo observado. */
     transition: background-color 0.2s, border-color 0.2s;
 }
-body[data-tech="js"] .academy-js-simulator .io-target-card.is-visible {
+body[data-tech="js"] .io-dashboard-mockup .io-target-card.is-visible {
     /* Opacidad completa */
     opacity: 1;
     /* Conserva el mismo rectángulo al intersecar. */
@@ -14245,7 +14245,7 @@ body[data-tech="js"] .academy-js-simulator .io-target-card.is-visible {
     /* Resplandor neón */
     box-shadow: 0 0 20px var(--emerald-glow);
 }
-body[data-tech="js"] .academy-js-simulator .io-metrics-panel {
+body[data-tech="js"] .io-dashboard-mockup .io-metrics-panel {
     /* Disposición flexible vertical */
     display: flex;
     /* Orientación en columna */
@@ -14253,7 +14253,7 @@ body[data-tech="js"] .academy-js-simulator .io-metrics-panel {
     /* Separación entre tarjetas de métricas */
     gap: 0.65rem;
 }
-body[data-tech="js"] .academy-js-simulator .io-status-card {
+body[data-tech="js"] .io-dashboard-mockup .io-status-card {
     /* Fondo oscuro de tarjeta */
     background: rgba(14, 21, 38, 0.65);
     /* Borde fino sutil */
@@ -14269,7 +14269,7 @@ body[data-tech="js"] .academy-js-simulator .io-status-card {
     /* Separación interna */
     gap: 0.45rem;
 }
-body[data-tech="js"] .academy-js-simulator .io-status-header {
+body[data-tech="js"] .io-dashboard-mockup .io-status-header {
     /* Contenedor flexible horizontal */
     display: flex;
     /* Distribución justificada */
@@ -14277,7 +14277,7 @@ body[data-tech="js"] .academy-js-simulator .io-status-header {
     /* Centrado vertical */
     align-items: center;
 }
-body[data-tech="js"] .academy-js-simulator .io-badge-state {
+body[data-tech="js"] .io-dashboard-mockup .io-badge-state {
     /* Tipografía monoespaciada */
     font-family: var(--font-mono);
     /* Tamaño compacto */
@@ -14291,7 +14291,7 @@ body[data-tech="js"] .academy-js-simulator .io-badge-state {
     /* Letras en mayúsculas */
     text-transform: uppercase;
 }
-body[data-tech="js"] .academy-js-simulator .io-badge-state.is-true {
+body[data-tech="js"] .io-dashboard-mockup .io-badge-state.is-true {
     /* Fondo verde translúcido */
     background: rgba(16, 185, 129, 0.2);
     /* Texto verde esmeralda */
@@ -14299,7 +14299,7 @@ body[data-tech="js"] .academy-js-simulator .io-badge-state.is-true {
     /* Borde verde */
     border: 1px solid rgba(16, 185, 129, 0.4);
 }
-body[data-tech="js"] .academy-js-simulator .io-badge-state.is-false {
+body[data-tech="js"] .io-dashboard-mockup .io-badge-state.is-false {
     /* Fondo rojo atenuado */
     background: rgba(244, 63, 94, 0.12);
     /* Texto carmesí */
@@ -14307,7 +14307,7 @@ body[data-tech="js"] .academy-js-simulator .io-badge-state.is-false {
     /* Borde rojo */
     border: 1px solid rgba(244, 63, 94, 0.25);
 }
-body[data-tech="js"] .academy-js-simulator .io-ratio-bar {
+body[data-tech="js"] .io-dashboard-mockup .io-ratio-bar {
     /* Ancho completo */
     width: 100%;
     /* Altura de 6 píxeles */
@@ -14319,7 +14319,7 @@ body[data-tech="js"] .academy-js-simulator .io-ratio-bar {
     /* Oculta excedentes */
     overflow: hidden;
 }
-body[data-tech="js"] .academy-js-simulator .io-ratio-fill {
+body[data-tech="js"] .io-dashboard-mockup .io-ratio-fill {
     /* Altura completa */
     height: 100%;
     /* Ancho inicial en 0% */
@@ -14329,7 +14329,7 @@ body[data-tech="js"] .academy-js-simulator .io-ratio-fill {
     /* Transición rápida para suavidad visual */
     transition: width 0.18s ease-out;
 }
-body[data-tech="js"] .academy-js-simulator .io-log-terminal {
+body[data-tech="js"] .io-dashboard-mockup .io-log-terminal {
     /* Fondo negro azabache */
     background: #050811;
     /* Borde fino sutil */
@@ -14351,13 +14351,13 @@ body[data-tech="js"] .academy-js-simulator .io-log-terminal {
     /* Color verde consola */
     color: var(--emerald);
 }
-body[data-tech="js"] .academy-js-simulator .io-log-line {
+body[data-tech="js"] .io-dashboard-mockup .io-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
     /* Quiebre de línea */
     word-break: break-all;
 }
-body[data-tech="js"] .academy-js-simulator .io-log-time {
+body[data-tech="js"] .io-dashboard-mockup .io-log-time {
     /* Color atenuado */
     color: var(--text-dim);
     /* Espacio derecho */
@@ -33247,27 +33247,27 @@ html:root:root body .academy-assessment-tracker progress {
 }
 
 /* M52: controles del observador real y del ejercicio, sin efectos sobre otras vistas. */
-html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup,
-html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup :is(.io-control-group,.io-controls-panel,.io-split-view,.io-scroll-viewport,.io-status-card,.io-log-terminal) {
+html:root:root body[data-tech="js"] .io-dashboard-mockup,
+html:root:root body[data-tech="js"] .io-dashboard-mockup :is(.io-control-group,.io-controls-panel,.io-split-view,.io-scroll-viewport,.io-status-card,.io-log-terminal) {
     min-width: 0; /* Permite que los elementos se reduzcan dentro de la diapositiva. */
     max-width: 100%; /* Evita ocupar más ancho del disponible. */
     overflow-wrap: anywhere; /* Permite ajustar textos de ratios y opciones. */
     box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
 }
-html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup .io-status-header {
+html:root:root body[data-tech="js"] .io-dashboard-mockup .io-status-header {
     flex-wrap: wrap; /* Separa título y estado si no caben juntos. */
     gap: 6px; /* Conserva una distancia perceptible entre ambos. */
 }
-html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup button {
+html:root:root body[data-tech="js"] .io-dashboard-mockup button {
     white-space: normal; /* Deja que las opciones largas se ajusten. */
     max-width: 100%; /* No sobrepasa el panel. */
     min-height: 44px; /* Mantiene un área de interacción cómoda. */
 }
-html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup button[aria-pressed="true"] {
+html:root:root body[data-tech="js"] .io-dashboard-mockup button[aria-pressed="true"] {
     border-color: var(--tech-accent); /* Señala la configuración activa. */
     background: #44371b; /* Contraste con el texto del tema JavaScript. */
 }
-html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup :focus-visible,
+html:root:root body[data-tech="js"] .io-dashboard-mockup :focus-visible,
 html:root:root body [data-js-demo="lazyload"] :focus-visible {
     outline: 3px solid #fde68a; /* Señal de foco visible también en superficies oscuras. */
     outline-offset: 2px; /* Separa el contorno del control. */
@@ -33313,7 +33313,19 @@ html:root:root body [data-js-demo="lazyload"] .comentarios-locales {
     html:root:root body [data-js-demo="lazyload"] .publicacion.visible {
         animation: none; /* Respeta la preferencia de movimiento reducido. */
     }
-    html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup .io-target-card {
+    html:root:root body[data-tech="js"] .io-dashboard-mockup .io-target-card {
         transition: none; /* La medición y su señal textual permanecen disponibles. */
     }
+}
+
+/* M52: el motor común reconstruye el laboratorio en jr-card; el ID de la raíz permanece.
+   La medida pertenece al marco y no al antiguo contenedor de diapositiva. */
+html:root:root body[data-tech="js"] #ioScrollViewport {
+    block-size: 260px; /* Mantiene una raíz de altura finita aunque la presentación se reconstruya. */
+    max-block-size: 260px; /* El contenido debe desplazarse dentro de este marco. */
+    overflow: auto; /* Permite desplazamiento vertical real y conserva reflujo. */
+    box-sizing: border-box; /* Incluye borde y relleno en la altura medida. */
+}
+html:root:root body[data-tech="js"] #ioScrollViewport .io-spacer {
+    min-block-size: 180px; /* Separa al tercer destino del marco inicial a cualquier ancho. */
 }

@@ -1402,8 +1402,9 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
     await waitFor('M52 marco disponible',()=>root.getClientRects().length>0);
     root.scrollIntoView({block:'center'});root.scrollTop=0;
+    check('JS M52: raíz de altura finita y desplazamiento real',root.clientHeight>0&&root.scrollHeight>root.clientHeight);
     by('btnThresh05').focus();by('btnThresh05').click();
-    await esperarCambioNativo('M52 muestra inicial',()=>by('ioLogTerminal').textContent.includes('MUESTRA INICIAL · Objetivo #3')&&by('badgeIo3').textContent==='isIntersecting: false',()=>({log:by('ioLogTerminal').textContent,root:root.scrollTop}));
+    await esperarCambioNativo('M52 muestra inicial',()=>by('ioLogTerminal').textContent.includes('MUESTRA INICIAL · Objetivo #3')&&by('badgeIo3').textContent==='isIntersecting: false',()=>({log:by('ioLogTerminal').textContent,root:root.scrollTop,clientHeight:root.clientHeight,scrollHeight:root.scrollHeight,overflow:w.getComputedStyle(root).overflowY,rect:root.getBoundingClientRect().toJSON(),target:target.getBoundingClientRect().toJSON()}));
     check('JS M52: muestra inicial no es salida, selección y foco',by('btnThresh05').getAttribute('aria-pressed')==='true'&&by('btnThreshArray').getAttribute('aria-pressed')==='false'&&d.activeElement===by('btnThresh05')&&root.tabIndex===0);
     let probeValue=null;
     const probe=new w.IntersectionObserver(es=>{for(const e of es)if(e.target===target)probeValue=e.isIntersecting;},{root,threshold:[0,0.5,1]});

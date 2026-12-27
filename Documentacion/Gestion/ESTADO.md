@@ -1,5 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## JS-AVANZADO-CONTENIDO-11B · 2026-12-27
+
+Roles: IA técnica, auditora y ejecutora. Base `9e461e4fa009a756acd9b7188953e520f5510ba6`. [CI 52162514569](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52162514569) falló solo en el nuevo recorrido funcional de M52; [Pages 52162514551](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52162514551) exitosa del mismo SHA. Windows y Ubuntu aprobaron 104/104 pruebas JS, incluidas las cuatro M52; catálogo, sintaxis, contrato y enlaces Node correctos según el flujo. Chrome 161298515495: Git 2893, HTML 5597, homologación 7852, compatibilidad Node 524 y gestor 19 correctas. En JS: 729 correctas/1 fallida, cero errores de navegador y recursos faltantes; M52 muestra inicial registró los tres objetivos al 100% con scroll 0. No se ejecutaron las comprobaciones funcionales M52 posteriores ni el resto del recorrido tras el fallo.
+
+- Causa probable concreta: el laboratorio reconstruido por la plantilla común pierde el ancestro de diapositiva `.academy-js-simulator` requerido por los selectores originales; sin altura finita la raíz abarca todos los objetivos. Se acotan estilos de Intersection al propio bloque `.io-dashboard-mockup` (clase del contenido preservado), con tamaño finito y overflow auto en `#ioScrollViewport` y separadores de altura mínima. No se cambia el observador ni se oculta el fallo.
+- El recorrido Chrome verifica primero que la raíz tenga altura y desplazamiento real y amplía el diagnóstico geométrico si la muestra no coincide. Mantiene verificación por observador independiente, foco, siete anchos y los casos del ejercicio.
+- Sintaxis del runner comprobada localmente; no se acredita la geometría antes de CI. Conservar 17 módulos Node, 60 JS, actas humanas y cierres previos. Confirmar nuevo SHA. No certifica V1.0 ni pull definitivo.
+
+
 ## JS-AVANZADO-CONTENIDO-11 · M52 · 2026-12-27
 
 Roles: IA ejecutora, técnica, pedagógica, auditora y de experiencia de usuario. Base exacta `633eb5e2a7c0813d003f3468327f97c23de9f4fb`, árbol `bca55246662279343bd40bb7be5e43506d18b36f`; [CI 52159535116](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52159535116) y [Pages 52159535060](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52159535060) exitosas para esa base. Confirmadas las pruebas de contenido JS 101/101 en Ubuntu (161288970113) y Windows (161288970304); Chrome (161288969798) 1124/1124 JS, 2893/2893 Git, 5597/5597 HTML, 7852/7852 homologación y 524/524 compatibilidad Node, 19/19 gestor nativo. Cero fallos, errores de navegador y recursos locales faltantes en los recorridos que informan esas métricas. Se concilia la regresión M51 (consulta y edición de nombre largo en 320/375/390/768/1024/1366/1920, cancelación y foco) y se confirma el ejercicio M52 previo de lotes exactos; se conserva el cambio concurrente UI-SELECT-1227 y no se reabren cursos cerrados.
