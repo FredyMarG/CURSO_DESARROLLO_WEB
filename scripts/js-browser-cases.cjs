@@ -794,19 +794,40 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   {
     const d=page(),w=browser(),by=id=>d.getElementById(id);
     await waitFor('M46 motor y editor',()=>!!w.AcademySlides&&!!by('liveCodeEditor'));
-    const slideFor=id=>[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#'+id))+1;
+    // Usa el carrusel reconstruido que realmente ve el estudiante. AcademySlides conserva
+    // secciones históricas vacías y no puede activar los paneles .jr-doc-slide.
+    const showControl=async id=>{
+      const target=by(id),pane=target?.closest('.jr-doc-slide');
+      if(pane){
+        const box=pane.closest('.jr-doc-slides');
+        const position=[...box.querySelectorAll('#jrSlidesBody > .jr-doc-slide')].indexOf(pane);
+        const index=box.querySelector('.jr-slides-btns [aria-haspopup="dialog"]');
+        const dialog=box.querySelector('.jr-slide-index');
+        if(position<0||!index||!dialog)throw new Error('M46: índice ausente para '+id);
+        index.click();
+        await waitFor('M46 índice abierto '+id,()=>dialog.open);
+        dialog.querySelectorAll('li button')[position].click();
+        await waitFor('M46 lámina activa '+id,()=>pane.classList.contains('active')&&!pane.inert&&pane.getAttribute('aria-hidden')==='false'&&!dialog.open);
+        check('JS M46: índice visible selecciona '+id,pane.classList.contains('active')&&!pane.inert);
+      }else if(!target?.closest('.jr-card')){
+        const position=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.contains(target));
+        if(position<0)throw new Error('M46: control sin región '+id);
+        w.AcademySlides.goToSlide(position+1);
+      }
+      await esperarCambioNativo('M46 control visible '+id,()=>target.getClientRects().length>0&&w.getComputedStyle(target).visibility==='visible'&&!target.closest('[inert]'),()=>({id,paneClass:pane?.className,aria:pane?.getAttribute('aria-hidden'),rects:target?.getClientRects().length,visibility:target&&w.getComputedStyle(target).visibility}));
+    };
     const dispatch=(target,id,css='')=>{
       const dt=new w.DataTransfer();
       dt.setData('text/plain',id);dt.setData('text/url-pattern',css);
       target.dispatchEvent(new w.DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));
     };
-    w.AcademySlides.goToSlide(slideFor('demoCuadrado'));
+    await showControl('demoCuadrado');
     const zone=by('demoCuadrado'),status=by('demoCuadradoStatus');
     dispatch(zone,'<img id="m46-injected">');
     check('JS M46: drop ajeno no crea HTML ni marca éxito',status.textContent.includes('no admitido')&&!d.querySelector('#m46-injected')&&!zone.classList.contains('zona-completada'));
     dispatch(zone,'circulo');
     check('JS M46: receptor admite ID previsto',zone.classList.contains('zona-completada')&&status.textContent.includes('circulo'));
-    w.AcademySlides.goToSlide(slideFor('canvas-destino'));
+    await showControl('canvas-destino');
     const canvas=by('canvas-destino'),swatches=[...d.querySelectorAll('.textura-swatch')],result=by('texturizerLiveResult');
     check('JS M46: tres alternativas nativas de teclado y toque',swatches.length===3&&swatches.every(s=>s.tagName==='BUTTON'&&s.draggable));
     await waitFor('M46 textura visible',()=>swatches[0].getClientRects().length>0&&w.getComputedStyle(swatches[0]).visibility==='visible');
@@ -821,7 +842,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS M46: rechaza CSS e identificador ajenos',canvas.style.backgroundImage===before&&result.textContent.includes('no admitida')&&!d.querySelector('#m46-injected'));
     dispatch(canvas,swatches[1].id,'url("https://example.invalid/image")');
     check('JS M46: drop resuelve patrón local, no el del payload',canvas.style.backgroundImage!==before&&!canvas.style.backgroundImage.includes('example.invalid')&&result.textContent.includes('Drop nativo'));
-    w.AcademySlides.goToSlide(slideFor('liveCodeEditor'));
+    await showControl('liveCodeEditor');
     const editor=by('liveCodeEditor'),run=by('btnRunEditorCode'),out=by('consoleLogsContainer'),select=by('codePresetSelect');
     editor.value='console.log("<\\/script><b>literal</b>");try{void parent.document.body}catch(e){console.log("aislado:"+e.name)}';
     run.click();
