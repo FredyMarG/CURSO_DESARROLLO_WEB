@@ -13,10 +13,9 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
+    <!-- Axios es opcional: se solicita solo al pulsar el botón específico. -->
     <script src="main.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg" />
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
 <body class="mode-presentation" data-tech="js" data-course-id="js">
@@ -63,10 +62,10 @@
             <div class="glass-card"><p class="http-util-axios-editor-1"><strong>Axios</strong> es un cliente HTTP basado en Promesas que simplifica la comunicación con APIs REST respecto a <code>fetch()</code>:</p>
       <ul class="styled-list">
         <li><strong>Parseo automático:</strong> los datos JSON ya vienen listos en <code>response.data</code>.</li>
-        <li><strong>Catch automático:</strong> cualquier estado fuera de <code>2xx</code> (404, 500) rechaza la promesa automáticamente.</li>
+        <li><strong>Catch automático:</strong> por defecto, un estado fuera de <code>2xx</code> (404, 500) rechaza la promesa; validateStatus permite otra política.</li>
         <li><strong><code>axios.create()</code>:</strong> centraliza <code>baseURL</code>, <code>timeout</code> y cabeceras en una instancia.</li>
       </ul></div>
-            <div class="callout callout-analogy http-util-axios-editor-2"><strong>🤵 Analogía del Asistente VIP:</strong> Mientras con Fetch tú empacas el JSON y verificas <code>res.ok</code>, Axios hace todo por ti y te entrega <code>response.data</code> listo.</div>
+            <div class="callout callout-analogy http-util-axios-editor-2"><strong>🤵 Analogía del Asistente VIP:</strong> Mientras con Fetch tú empacas el JSON y verificas <code>res.ok</code>, Axios automatiza algunas tareas y te entrega <code>response.data</code> listo.</div>
         </section>
 
         <section class="slide" data-slide="3" data-title="Sintaxis Shorthand y axios.create()">
@@ -82,7 +81,7 @@ try {
             <div class="glass-card http-util-axios-editor-2">
                 <table class="compare-table">
                     <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
-                    <tbody><tr><td><code>response.data</code></td><td>Cuerpo JSON ya parseado automáticamente</td></tr><tr><td><code>axios.create(cfg)</code></td><td>Crea una instancia reutilizable con <code>baseURL</code> y <code>timeout</code></td></tr><tr><td><code>params: { ... }</code></td><td>Serializa query params en la URL automáticamente</td></tr><tr><td><code>error.response</code></td><td>Contiene código HTTP y mensaje del servidor cuando falla</td></tr></tbody>
+                    <tbody><tr><td><code>response.data</code></td><td>Cuerpo transformado según respuesta y configuración</td></tr><tr><td><code>axios.create(cfg)</code></td><td>Crea una instancia reutilizable con <code>baseURL</code> y <code>timeout</code></td></tr><tr><td><code>params: { ... }</code></td><td>Serializa query params en la URL automáticamente</td></tr><tr><td><code>error.response</code></td><td>Contiene código HTTP y mensaje del servidor cuando falla</td></tr></tbody>
                 </table>
             </div>
         </section>
@@ -103,7 +102,7 @@ try {
       <p>Axios simplifica tareas repetitivas que en <code>fetch()</code> requieren código manual en cada llamada:</p>
       <ul class="bullet-list http-util-axios-editor-4">
         <li>Serializa y parsea JSON automáticamente en <code>res.data</code>.</li>
-        <li>Rechaza la promesa automáticamente en códigos HTTP <code>4xx</code> y <code>5xx</code>.</li>
+        <li>Por defecto rechaza la promesa en códigos HTTP <code>4xx</code> y <code>5xx</code>.</li>
         <li>Soporta interceptores globales, <code>timeout</code> nativo y cancelación sencilla.</li>
       </ul>
     </section>
@@ -141,10 +140,9 @@ await axios.post('/users', { name: 'Lucía', role: 'admin' });</pre>
         <span class="eyebrow">Middleware en el cliente</span>
         <h2>Interceptores de Request y Response</h2>
       </div>
-      <p>Los interceptores permiten inyectar el token JWT antes de cada petición y centralizar el manejo de errores <code>401</code> al recibir respuestas:</p>
+      <p>Los interceptores permiten configurar cabeceras para una API autorizada y centralizar errores como 401. No adjuntes credenciales a cualquier URL; el ejemplo no usa tokens:</p>
       <pre class="code-box">api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  config.headers.Accept = "application/json";
   return config;
 });</pre>
     </section>
@@ -159,7 +157,7 @@ await axios.post('/users', { name: 'Lucía', role: 'admin' });</pre>
       <ul class="bullet-list http-util-axios-editor-4">
         <li><strong><code>err.response</code>:</strong> El servidor respondió con error (400, 404, 500) y trae <code>status</code> y <code>data</code>.</li>
         <li><strong><code>err.request</code>:</strong> Se envió la petición pero no hubo respuesta (timeout o servidor caído).</li>
-        <li><strong><code>err.message</code>:</strong> Fallo al construir la petición en el cliente.</li>
+        <li><strong><code>err.message</code>:</strong> Mensaje de diagnóstico, no una categoría por sí solo. Si no hay response ni request, revisa configuración.</li>
       </ul>
     </section>
 
@@ -171,7 +169,9 @@ await axios.post('/users', { name: 'Lucía', role: 'admin' });</pre>
       </div>
       <p>En buscadores en vivo, cancela la petición anterior antes de lanzar la nueva usando <code>AbortController</code>:</p>
       <pre class="code-box">const controller = new AbortController();
-axios.get('/buscar?q=js', { signal: controller.signal });
+axios.get('/buscar?q=js', { signal: controller.signal }).catch(error => {
+  if (!axios.isCancel(error)) console.error(error.message);
+});
 // Si el usuario sigue escribiendo:
 controller.abort();</pre>
     </section>
@@ -191,6 +191,7 @@ controller.abort();</pre>
         <section class="info-card"> <!-- Contenedor de cristal esmerilado que envuelve todo el laboratorio -->
             <div class="status-badge badge-axios">&#128309; Laboratorio Axios</div> <!-- Identifica la práctica sin asegurar una conexión inexistente. -->
             <p id="axiosConnectionStatus" role="status" aria-live="polite">Las peticiones reales requieren conexión a internet y la biblioteca Axios.</p>
+            <button type="button" class="btn btn-axios" id="loadAxiosOptional">Cargar Axios (opcional, conexión externa)</button>
             <button type="button" class="btn btn-axios" id="runAxiosConsole">Ejecutar cinco ejemplos en consola</button>
 
             <!-- Etiqueta Informativa de Servidor Local XAMPP -->
@@ -260,7 +261,7 @@ controller.abort();</pre>
                             </tbody> <!-- Cierre del cuerpo de la tabla -->
                         </table> <!-- Cierre de la tabla de endpoints -->
                     </div> <!-- Cierre del contenedor de la tabla -->
-                    <span class="table-hint">&#128070; Haz clic en cualquier fila para seleccionarla automaticamente en el panel interactivo</span> <!-- Pista didactica para interactuar con la tabla -->
+                    <span class="table-hint">&#128070; Selecciona el endpoint con el control etiquetado; las filas permiten también selección por ratón</span> <!-- Pista didactica para interactuar con la tabla -->
                 </div> <!-- Cierre de la seccion de endpoints -->
 
                 <!-- Panel de Demostracion Interactiva con Axios Shorthand -->
@@ -278,7 +279,7 @@ controller.abort();</pre>
                         </div> <!-- Cierre del grupo de control de metodo -->
 
                         <div class="control-group"> <!-- Grupo de control para configurar la latencia de red simulada -->
-                            <label for="axiosDelaySelect">Latencia de Red Simulada</label> <!-- Etiqueta del selector de latencia -->
+                            <label for="axiosDelaySelect">Pausa didáctica previa al envío</label> <!-- Etiqueta del selector de latencia -->
                             <select id="axiosDelaySelect" class="form-select"> <!-- Lista desplegable de latencias simuladas -->
                                 <option value="400">400 ms (Conexion Rapida / Fibra)</option> <!-- Opcion de latencia rapida -->
                                 <option value="1200" selected>1200 ms (Conexion Estandar 4G)</option> <!-- Opcion de latencia estandar seleccionada por defecto -->
@@ -295,7 +296,7 @@ controller.abort();</pre>
                         <div class="visualizer-header">Monitor de Peticion Axios &mdash; Flujo en Una Sola Fase (vs. Dos de Fetch)</div> <!-- Cabecera del monitor -->
                         <div class="promise-status-row"> <!-- Fila que alinea el indicador circular con el texto del estado -->
                             <div id="axiosIndicator" class="promise-indicator state-idle"></div> <!-- Circulo indicador que cambia de color segun el estado de la peticion -->
-                            <span id="axiosStateText" class="state-idle-text">En espera de invocar el metodo axios()...</span> <!-- Texto explicativo del estado actual -->
+                            <span id="axiosStateText" role="status" class="state-idle-text">En espera de invocar el metodo axios()...</span> <!-- Texto explicativo del estado actual -->
                         </div> <!-- Cierre de la fila de estado -->
                         <div class="progress-bar-container"> <!-- Carril de fondo para la barra de progreso animada -->
                             <div id="axiosProgressBar" class="progress-bar progress-bar-axios"></div> <!-- Barra animada de progreso con degradado de Axios -->
@@ -371,7 +372,7 @@ controller.abort();</pre>
                         </div> <!-- Cierre de las acciones de la terminal -->
                     </div> <!-- Cierre de la cabecera de la terminal -->
                     <div class="terminal-body" id="axiosTerminal"> <!-- Cuerpo desplazable de la terminal donde se insertan los logs -->
-                        <div class="terminal-line info"><span class="terminal-prompt">&#9658;</span> Libreria Axios cargada correctamente desde CDN oficial de jsDelivr.</div> <!-- Log inicial de confirmacion de carga de Axios -->
+                        <div class="terminal-line info"><span class="terminal-prompt">&#9658;</span> La biblioteca no se solicita hasta pulsar Cargar Axios; las respuestas se registrarán cuando ejecutes la práctica.</div> <!-- Log inicial de confirmacion de carga de Axios -->
                         <div class="terminal-line log"><span class="terminal-prompt">&#9658;</span> Selecciona un metodo HTTP y presiona el boton para ejecutar la peticion en tiempo real...</div> <!-- Log con instrucciones de uso para el estudiante -->
                     </div> <!-- Cierre del cuerpo de la terminal -->
                 </div> <!-- Cierre de la terminal virtual -->
@@ -390,7 +391,7 @@ controller.abort();</pre>
                     <div class="alert-icon">&#128680;</div> <!-- Icono de sirena de emergencia para llamar la atencion sobre este concepto clave -->
                     <div class="alert-content"> <!-- Contenedor del texto informativo de la alerta -->
                         <h4>Diferencia Critica en Manejo de Errores: Fetch vs. Axios</h4> <!-- Titulo de la advertencia didactica -->
-                        <p>En la API <strong>Fetch nativa</strong>, una respuesta con codigo <code>404</code> o <code>500</code> <strong>NO va al bloque catch</strong> porque la peticion HTTP se completo; Fetch solo rechaza ante fallos de red fisico. En <strong>Axios</strong>, cualquier codigo fuera de <code>2xx</code> salta <em>automaticamente</em> al <code>catch(error)</code> y nos entrega los detalles en <code>error.response</code>.</p> <!-- Explicacion comparativa concisa y precisa -->
+                        <p>En la API <strong>Fetch nativa</strong>, una respuesta con codigo <code>404</code> o <code>500</code> <strong>NO va al bloque catch</strong> porque la peticion HTTP se completo; Fetch puede rechazar por transporte, CORS, cancelación o configuración; leer el cuerpo también puede fallar. En <strong>Axios</strong>, por defecto, un codigo fuera de <code>2xx</code> salta <em>automaticamente</em> al <code>catch(error)</code> y nos entrega los detalles en <code>error.response</code>.</p> <!-- Explicacion comparativa concisa y precisa -->
                     </div> <!-- Cierre del contenido de la alerta -->
                 </div> <!-- Cierre de la caja de alerta -->
 
@@ -404,7 +405,7 @@ controller.abort();</pre>
                                 <option value="404">GET /recurso-invalido &mdash; Error 404 (Catch Automatico)</option> <!-- Escenario para demostrar el rechazo automatico en 404 -->
                                 <option value="create">POST /posts &mdash; Crear Recurso con Instancia (HTTP 201)</option> <!-- Escenario de creacion con codigo 201 -->
                                 <option value="params">GET /posts?userId=1 &mdash; Query Params Limpios</option> <!-- Escenario para demostrar la propiedad params -->
-                                <option value="timeout">Timeout Simulado (Instancia aborta peticion lenta)</option> <!-- Escenario para demostrar el timeout automatico -->
+                                <option value="timeout">Prueba real con límite de 1 ms (puede vencer)</option> <!-- Escenario para demostrar el timeout automatico -->
                             </select> <!-- Cierre del selector de escenario -->
                         </div> <!-- Cierre del grupo de escenario -->
 
@@ -426,7 +427,7 @@ controller.abort();</pre>
                         <div class="visualizer-header">Monitor de Instancia: axios.create({ baseURL, timeout, headers })</div> <!-- Cabecera descriptiva del monitor -->
                         <div class="promise-status-row"> <!-- Fila que alinea el indicador circular con el texto -->
                             <div id="configIndicator" class="promise-indicator state-idle"></div> <!-- Indicador circular para la segunda pestana -->
-                            <span id="configStateText" class="state-idle-text">Instancia de Axios lista para ser creada e invocada...</span> <!-- Texto descriptivo del estado -->
+                            <span id="configStateText" role="status" class="state-idle-text">Instancia de Axios lista para ser creada e invocada...</span> <!-- Texto descriptivo del estado -->
                         </div> <!-- Cierre de la fila de estado -->
                         <div class="progress-bar-container"> <!-- Carril de la barra de progreso -->
                             <div id="configProgressBar" class="progress-bar progress-bar-config"></div> <!-- Barra animada con degradado especifico de configuracion -->
@@ -570,7 +571,7 @@ controller.abort();</pre>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 2 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
                 
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: Axios rechaza automáticamente cualquier código fuera de 2xx." data-err="Axios rechaza la promesa en 4xx/5xx para ir directo al catch().">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: con validateStatus por defecto, Axios rechaza códigos fuera de 2xx." data-err="Axios rechaza la promesa en 4xx/5xx por defecto; puede configurarse.">
                     <div class="quiz-q-title">1. ¿Qué hace Axios cuando el servidor responde con código 404?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Resuelve la promesa con res.ok = false</button>
@@ -601,13 +602,13 @@ controller.abort();</pre>
 &lt;/script&gt;">Ejemplo en Vivo</button></div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const cfg = { baseURL: &#x27;https://api.ejemplo.com&#x27;, timeout: 4000, params: { page: 2 } };
   document.getElementById(&#x27;out&#x27;).textContent = &#x27;Configuración Axios: &#x27; + JSON.stringify(cfg);
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>

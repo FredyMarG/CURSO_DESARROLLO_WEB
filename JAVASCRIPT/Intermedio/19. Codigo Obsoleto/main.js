@@ -1,4 +1,4 @@
-// Guía Interactiva — Código Obsoleto vs Estándar Moderno
+// Histórico de la guía interactiva anterior (no cargado por el índice canónico). Depende de sus controles antiguos, se conserva para consulta.
 
 // Constante temas: construye el objeto de configuración o estado para 19. Codigo Obsoleto.
 const temas = {
@@ -11,7 +11,7 @@ const temas = {
     setTimeout(() => console.log(i), 10);
 }
 // Imprime: 0, 1, 2 (scope de bloque)`,
-        note: "Usa const por defecto y let cuando necesites reasignar. Evita var."
+        note: "Usa const por defecto y let cuando necesites reasignar. var sigue vigente; verifica alcance antes de cambiarlo."
     },
     substr: {
         old: `const texto = "JavaScript";
@@ -34,7 +34,7 @@ const bien = encodeURIComponent("Diseño & JS 🚀");`,
 const copia = JSON.parse(JSON.stringify(obj));`,
         modern: `// Copia profunda nativa moderna
 const copia = structuredClone(obj);`,
-        note: "structuredClone() preserva Date, Map, Set, RegExp y referencias circulares."
+        note: "structuredClone() preserva Date, Map, Set, RegExp y ciclos, pero no funciones o nodos DOM."
     }
 };
 
@@ -78,7 +78,9 @@ function updateUriDemo() {
     // Captura el valor actual ingresado en el control para procesarlo en val.
     const val = uriInput.value;
     // Prepara moderno con el valor derivado de encodeURIComponent(val).
-    const moderno = encodeURIComponent(val);
+    let moderno;
+    try { moderno = encodeURIComponent(val); }
+    catch (error) { uriOutput.textContent = "Texto Unicode inválido: " + error.name; return; }
     uriOutput.textContent = `encodeURIComponent("${val}") → "${moderno}"`; // Actualiza contenido en el DOM
 }
 

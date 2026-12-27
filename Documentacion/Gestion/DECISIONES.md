@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-INTERMEDIO-CONTENIDO-11 · 2026-12-26
+
+M39: primero criterio HTTP local y Fetch nativo; la biblioteca Axios es complemento, con carga explícita y ejemplos externos optativos. Diferenciar modelo, tráfico real local y tráfico externo; no enviar datos reales. Renderizar cuerpo y errores como texto, no interpretar HTML. M40: refactorizar por contratos y pruebas, distinguir lenguaje/API vigente y deprecated según fuente, no declarar obsoletos var, XHR o concatenación por antigüedad. Mantener auxiliares históricos, progreso y rutas. No se amplía V1.0, no se añaden tecnologías obligatorias; evidencias y alcance en AUDITORIAS y TAREAS.
+
 ## JS-INTERMEDIO-CONTENIDO-10 · 2026-12-26
 
 M36–38: separar modelo HTTP de tráfico real, Response local de fetch real, estados XHR de códigos HTTP. GET local real en Ajax Editor, FormData sin transmisión externa y datos literales en DOM; el POST externo es opcional. Lab 08 conserva XHR y Fetch comparables después de M40. Axios se mantiene ampliación M39; no se exige para aprender Fetch. Se preserva estándar V1.0 y anteriores aprobaciones; revisión específica y evidencia en AUDITORIAS/TAREAS.

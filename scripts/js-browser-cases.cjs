@@ -511,6 +511,81 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   frame.style.width='1366px';
 
 
+  // M39–40: política HTTP local y migraciones equivalentes; foco y siete anchos.
+  for (const [label,route] of [['M39','18. Libreria Axios'],['M40','19. Codigo Obsoleto']]) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Intermedio/'+route+'/index.html');
+    await waitFor(label+' motor y laboratorio',()=>!!browser().AcademySlides&&!!page().querySelector('[data-lab="true"]'));
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.lab==='true');
+    w.AcademySlides.goToSlide(lab+1);
+    const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    const stage=by('simStage');
+    if(label==='M39'){
+      const method=by('axMeth'),status=by('axSt'),policy=by('axPolicy');method.focus();
+      input(method,'get');
+      for(const [s,p,expected] of [['404','default','error.response.status = 404'],['404','below500','no convierte el error HTTP en éxito'],['204','default','sin cuerpo'],['500','below500','error.response.status = 500'],['network','default','Sin respuesta HTTP'],['cancel','default','Cancelación esperada']]){
+        input(status,s);input(policy,p);
+        await waitFor('M39 '+s+' '+p,()=>stage.textContent.includes(expected));
+        check('JS M39: '+s+' '+p,method.labels.length===1&&status.labels.length===1&&policy.labels.length===1&&d.activeElement===method&&stage.getAttribute('role')==='status');
+      }
+    }else{
+      const pattern=by('obPat');pattern.focus();
+      for(const [v,expected] of [['var','number / undefined'],['write','nodos hijos HTML: 0'],['concat','mismo resultado: true'],['equal','coerción: true · === exige mismo tipo: false'],['uri','Dise%C3%B1o%20%26%20JS'],['slice','Script']]){
+        input(pattern,v);
+        check('JS M40: '+v,stage.textContent.includes(expected)&&pattern.labels.length===1&&d.activeElement===pattern&&stage.getAttribute('role')==='status');
+      }
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check('JS '+label+': laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  // Una prueba de interfaz con un cliente de respuesta controlada, no tráfico externo ni prueba de Axios real.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M39 editor',()=>!!w.AcademySlides&&!!by('runAxiosBtn'));
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.jsHttpDemo==='axios-editor');
+    if(lab>=0)w.AcademySlides.goToSlide(lab+1);
+    check('JS M39 Editor: CDN no solicitado automáticamente',!d.querySelector('script[src*="jsdelivr.net/npm/axios"]')&&typeof w.axios==='undefined');
+    const button=by('runAxiosBtn');button.click();
+    check('JS M39 Editor: sin biblioteca anuncia requisito y mantiene control',by('axiosConnectionStatus').textContent.includes('no está disponible')&&!button.disabled);
+    const literal='<b>literal</b>';let fail=false;
+    const reply=async()=>{if(fail){throw Object.assign(new w.Error(literal),{response:{status:403,data:literal}});}return {data:{name:literal,email:'ana@example.test'},status:200,statusText:'',headers:{},config:{method:'get',url:'/local'}};};
+    w.axios={get:reply,create:()=>({get:reply}),isCancel:()=>false};
+    by('axiosMethodSelect').value='get-user';by('axiosDelaySelect').value='400';button.click();
+    await waitFor('M39 Editor datos controlados',()=>!button.disabled&&by('axiosResult').textContent.includes(literal));
+    check('JS M39 Editor: respuesta y encabezado no interpretan marcado ni inventan metadatos',!by('axiosResult').querySelector('b')&&!by('axiosTerminal').querySelector('b')&&by('livePropStatusText').textContent==='No informado');
+    fail=true;button.click();
+    await waitFor('M39 Editor error controlado',()=>!button.disabled&&by('axiosResult').textContent.includes('HTTP 403'));
+    check('JS M39 Editor: error literal sin marcado',by('axiosResult').textContent.includes(literal)&&!by('axiosResult').querySelector('b')&&!by('axiosTerminal').querySelector('b'));
+    by('tabConfig').click();by('runConfigBtn').click();
+    await waitFor('M39 Editor instancia error controlado',()=>!by('runConfigBtn').disabled&&by('configResult').textContent.includes('HTTP 403'));
+    check('JS M39 Editor: instancia restaura control y conserva error literal',by('configResult').textContent.includes(literal)&&!by('configResult').querySelector('b')&&!by('configTerminal').querySelector('b'));
+  }
+  await go('JAVASCRIPT/Intermedio/18. Libreria Axios/Axios-Fetch-Htdocs/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M39 comparador',()=>!!w.AcademySlides&&!!by('submit-button'));
+    const lab=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.dataset.jsHttpDemo==='axios-fetch');
+    if(lab>=0)w.AcademySlides.goToSlide(lab+1);
+    const literal='<b>literal</b>',output=by('response-output'),button=by('submit-button');
+    by('name').value='   ';button.click();
+    check('JS M39 comparador: blanco rechazado sin envío',by('status-message').textContent.includes('ficticios'));
+    by('name').value=literal;
+    let calls=0;const originalFetch=w.fetch;w.fetch=(...args)=>{calls++;return originalFetch(...args);};
+    try {
+      for(const client of ['fetch','axios']){
+        d.querySelector('[data-client="'+client+'"]').click();button.click();
+        check('JS M39 comparador: modo local '+client+' no transmite',by('status-message').textContent.includes('201 hipotético')&&output.textContent.includes(literal)&&!output.querySelector('b')&&calls===0&&!button.disabled);
+      }
+      by('nombre').click();await waitFor('M39 archivo local',()=>!by('nombre').disabled&&d.querySelector('.nombre').textContent==='Pedro');
+      check('JS M39 comparador: GET HTTP local real',calls===1);
+    } finally {w.fetch=originalFetch;}
+  }
+
   // M36–38: semántica HTTP, Response local real y estados XHR manuales.
   for (const [label,route] of [['M36','15. Peticiones HTTP'],['M37','17. Fetch'],['M38','16. Ajax']]) {
     frame.style.width='1366px';

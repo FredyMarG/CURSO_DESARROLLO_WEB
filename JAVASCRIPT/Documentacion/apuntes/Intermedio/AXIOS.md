@@ -1,13 +1,13 @@
 # GUÍA — Librería Axios
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
+> **Nivel:** Intermedio · M39, complemento del cliente HTTP nativo.
 > **Objetivo:** Comprender en profundidad el funcionamiento de la librería Axios, su instalación, su arquitectura basada en promesas, la manipulación de los métodos `get()` y `post()`, y las diversas formas profesionales de enviar datos al servidor.
 
 ---
 
 # ¿Qué es Axios?
 
-Axios es un **cliente HTTP basado en promesas** muy popular en el ecosistema de JavaScript. Funciona de manera idéntica tanto en el navegador web como en el entorno de servidor (Node.js), lo que la convierte en una herramienta "isomórfica" o universal.
+Axios es un **cliente HTTP basado en promesas** muy popular en el ecosistema de JavaScript. Ofrece una interfaz similar en navegador y Node.js, con adaptadores, restricciones y detalles de transporte diferentes, lo que la convierte en una herramienta "isomórfica" o universal.
 
 A diferencia de la API Fetch nativa, Axios actúa como un envoltorio inteligente (wrapper) que simplifica drásticamente la sintaxis y automatiza las tareas más repetitivas del manejo de peticiones de red.
 
@@ -15,7 +15,7 @@ A diferencia de la API Fetch nativa, Axios actúa como un envoltorio inteligente
 
 # Introducción e instalación
 
-Para poder utilizar Axios en tu proyecto, primero debes incluir la librería dentro de tu entorno de desarrollo. Tienes tres formas principales de hacerlo:
+Para poder utilizar Axios en tu proyecto, primero debes incluir la librería dentro de tu entorno de desarrollo. Se conservan dos vías habituales. En JavaScript del navegador basta cargar una copia aprobada para la práctica opcional; npm/gestores y empaquetadores se estudian después.
 
 ### 1. Usando un Gestor de Paquetes (Recomendado para Node.js / React / Vue)
 Si estás construyendo una aplicación moderna con un empaquetador de módulos, ejecútala en tu terminal:
@@ -37,7 +37,7 @@ import axios from 'axios';
 Si estás trabajando en un proyecto frontend clásico sin empaquetadores, agrega esta etiqueta `<script>` en el `<head>` o al final del `<body>` de tu archivo HTML:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
 ```
 
 ---
@@ -52,16 +52,16 @@ A diferencia de Fetch, que te obliga a realizar un proceso en dos fases (esperar
 ```javascript
 async function obtenerRespuesta() {
     try {
-        const respuesta = await axios.get("https://api.ejemplo.com/datos");
+        const respuesta = await axios.get("./informacion.txt", { responseType: "json", timeout: 4000 });
         
-        // Axios ya parseó el JSON por ti y lo colocó en la propiedad 'data'
+        // Si el cuerpo es JSON válido y la transformación lo analiza, lo encuentras en la propiedad 'data'
         console.log(respuesta.data); 
         
         // También tienes acceso directo a otros metadatos útiles:
         console.log(respuesta.status);     // Código de estado HTTP (ej. 200)
-        console.log(respuesta.statusText); // Mensaje de estado (ej. "OK")
+        console.log(respuesta.statusText); // Puede estar vacío, por ejemplo HTTP/2
         console.log(respuesta.headers);    // Cabeceras enviadas por el servidor
-        console.log(respuesta.config);     // Configuración interna de la petición
+        console.log(respuesta.config.method); // No vuelques cabeceras con credenciales
     } catch (error) {
         console.error("Error en la petición");
     }
@@ -72,14 +72,14 @@ async function obtenerRespuesta() {
 
 # El Objeto global `axios`
 
-Cuando importas la librería o la cargas mediante un CDN, se expone un objeto global llamado `axios`. Este objeto puede invocarse directamente como una función pasando un objeto de configuración general:
+Cuando cargas el script clásico mediante CDN suele exponerse un objeto global llamado `axios`. Un import ESM declara un enlace local, no un global. El cliente puede invocarse directamente como una función pasando un objeto de configuración general:
 
 ```javascript
 // Método de configuración genérica
 axios({
     method: 'get',
     url: 'https://api.ejemplo.com/usuarios/1',
-    timeout: 4000 // Cancela automáticamente la petición si tarda más de 4 segundos
+    timeout: 4000 // Límite de espera según adaptador; combina signal para cancelación explícita
 })
 .then(response => console.log(response.data));
 ```
@@ -199,17 +199,14 @@ const api = axios.create({
 ```
 
 ### 2. Interceptores de Request y Response
-* **Interceptor de Request:** Se ejecuta *antes* de enviar cualquier petición. Ideal para inyectar el token JWT automáticamente.
+* **Interceptor de Request:** Se ejecuta *antes* de enviar cualquier petición. Útil para añadir cabeceras de diagnóstico de una API confiable; autenticación requiere diseño específico.
 * **Interceptor de Response:** Se ejecuta *al recibir* la respuesta o el error. Ideal para manejar `401 Unauthorized` o formatear errores globales.
 
 ```javascript
-// Inyectar token en cada petición saliente
+// Ejemplo didáctico sin credenciales, solo para rutas relativas del propio origen
 api.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem("access_token");
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
+        config.headers.Accept = "application/json"; // No guarda ni envía credenciales.
         return config;
     },
     (error) => Promise.reject(error)
@@ -220,7 +217,7 @@ api.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response?.status === 401) {
-            console.warn("Sesión expirada. Redirigiendo a login...");
+            console.warn("401: autenticación requerida o inválida; decide según el contrato.");
         }
         return Promise.reject(error);
     }
@@ -231,16 +228,15 @@ api.interceptors.response.use(
 
 # Cancelación con `AbortController` (reemplazo de `CancelToken`)
 
-> ⚠️ **Nota de actualización:** En versiones antiguas de Axios se usaba `axios.CancelToken`, pero **está obsoleto (deprecated)** desde Axios v0.22+. El estándar actual es usar la Web API nativa **`AbortController`**, exactamente igual que en `fetch()`.
+> ⚠️ **Nota de actualización:** En versiones antiguas de Axios se usaba `axios.CancelToken`, pero **está obsoleto (deprecated)** desde Axios v0.22+. La alternativa admitida a partir de esa versión es usar la Web API nativa **`AbortController`**, exactamente igual que en `fetch()`.
 
 ```javascript
-const controller = new AbortController();
-
-async function buscarProductos(termino) {
+// Una señal abortada no se reutiliza; recibe una por cada búsqueda.
+async function buscarProductos(termino, signal) {
     try {
         const res = await api.get("/productos", {
             params: { q: termino },
-            signal: controller.signal // Conectamos la señal de cancelación
+            signal // Conectamos la señal de la búsqueda vigente
         });
         return res.data;
     } catch (error) {
@@ -252,8 +248,9 @@ async function buscarProductos(termino) {
     }
 }
 
-// Para abortar la petición en curso:
-controller.abort();
+// Ejemplo de llamada en contexto async: const controller = new AbortController();
+// const pendiente = buscarProductos("libro", controller.signal);
+// controller.abort(); await pendiente; // absorbe sólo cancelación intencional.
 ```
 
 ---
@@ -293,11 +290,11 @@ try {
 
 | Característica | API Fetch Nativa | Librería Axios |
 | :--- | :--- | :--- |
-| **Transformación de datos** | Requiere conversión manual (`res.json()`). | **Automatizada.** Retorna el JSON listo en `.data`. |
-| **Manejo de errores HTTP** | No rechaza códigos `4xx` o `5xx` en el `catch`. | **Automático.** Envía códigos de error directo al `catch`. |
-| **Soporte para navegadores** | No soporta navegadores obsoletos sin polyfills. | Soporte amplio y robusto incorporado de fábrica. |
-| **Protección CSRF** | Requiere configuración e implementación manual. | **Seguridad pasiva.** Soporte automático incorporado. |
-| **Cancelación de peticiones** | Requiere implementar el complejo `AbortController`. | Permite cancelaciones simples por configuración o tiempos límite (`timeout`). |
+| **Transformación de datos** | Requiere conversión manual (`res.json()`). | **Automatizada.** Retorna el cuerpo en `.data`, transformado según configuración; comprueba formato. |
+| **Manejo de errores HTTP** | Un estado 4xx/5xx por sí solo no rechaza Fetch; el parseo o transporte sí pueden fallar. | **Automático.** Por defecto rechaza fuera de 2xx; `validateStatus` lo cambia. |
+| **Soporte para navegadores** | No soporta navegadores obsoletos sin polyfills. | Consulta compatibilidad de la versión y adaptador. |
+| **Protección CSRF** | Requiere configuración e implementación manual. | Puede ayudar a enviar una cabecera XSRF con configuración y cookies adecuadas; no sustituye validación del servidor. |
+| **Cancelación de peticiones** | Acepta `AbortController.signal`. | Acepta `signal` y timeout; distingue ambas causas. |
 
 ---
 
@@ -336,7 +333,7 @@ Tienes un asistente VIP privado. Solo le das el objeto en las manos ("Toma estas
 
 # Buenas prácticas
 
-✅ **Aprovecha el interceptor de errores en el `catch`:** Al capturar un error en Axios, evalúa si `error.response` está presente. Esto te permite separar un error real del servidor (como un código 404) de un error donde el servidor nunca contestó (problemas de internet del usuario).
+✅ **Clasifica los errores en el `catch`:** Al capturar un error en Axios, evalúa si `error.response` está presente. Esto te permite separar un error real del servidor (como un código 404) de un error donde el servidor nunca contestó (cancelación, timeout, CORS u otra causa todavía no determinada).
 
 ✅ **Define una URL base reutilizable:** Si todas tus peticiones van al mismo servidor, evita reescribir todo el dominio. Puedes crear una instancia personalizada:
 ```javascript
@@ -389,7 +386,7 @@ Desarrolla una función de búsqueda avanzada que reciba dos argumentos de texto
 *   Automatiza la **serialización y deserialización** de datos, abstrayendo al desarrollador del uso de procesos manuales como `JSON.stringify()` o `.json()`.
 *   El método **`get()`** acepta la propiedad `params` para formatear de manera segura parámetros de búsqueda en la URL.
 *   El método **`post()`** inyecta objetos complejos directamente como segundo parámetro para ser transmitidos en el cuerpo del mensaje.
-*   Posee un **sistema automático de control de errores** que desvía de forma inmediata cualquier respuesta de estado HTTP fuera del rango exitoso (`2xx`) hacia el bloque `catch`.
+*   El criterio predeterminado de éxito HTTP es 2xx; puede cambiarse con `validateStatus`. Un 2xx no garantiza un cuerpo JSON válido ni éxito de negocio.
 
 ---
 
@@ -415,10 +412,108 @@ Desarrolla una función de búsqueda avanzada que reciba dos argumentos de texto
 
 ## Práctica de diagnóstico
 
-**Prerrequisitos.** HTTP y promesas.
+**Prerrequisitos.** M33–38: Promesas, async/await, JSON, HTTP, Fetch y XHR.
 
 Compara un 404 y una desconexión con Axios por defecto.
 
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** El primero incluye error.response. La desconexión puede dejarlo ausente.
+
+
+## Objetivos verificables y límites
+
+1. Distinguir Fetch/XHR nativos de Axios, una dependencia opcional que no reemplaza HTTP ni sortea CORS.
+2. Predecir el resultado de validateStatus, diferenciar error HTTP, timeout, cancelación, configuración y formato.
+3. Interpretar status, data y headers sin presumir que el cuerpo es un objeto; decidir cuándo usar una instancia y retirar interceptores (eject(id)) al desactivar la función.
+4. Conservar la interfaz estable al cambiar de cliente y procesar datos externos como texto, no HTML.
+
+## Laboratorio reproducible — modelo local antes de instalar
+
+Desde el módulo M39 abre el simulador con red externa bloqueada. Elige GET, 404 de texto y criterio 2xx; después el criterio menor que 500. Cambia 204, 500 y sin respuesta. Predice el estado y verifica el mensaje. Guarda el siguiente código como modelo.js y ejecútalo en la consola del navegador (no necesita Axios). Es un modelo de política, no un adaptador de Axios ni una petición real.
+
+```javascript
+// Modelo M39: respuesta de prueba y criterio de aceptación explícito.
+async function resolverModelo(status, data, validateStatus = n => n >= 200 && n < 300) {
+    if (status === null) throw new Error("Sin respuesta HTTP");
+    const response = { status, data }; // Conserva cuerpo y código por separado.
+    if (!validateStatus(status)) {
+        throw Object.assign(new Error("HTTP " + status), { response });
+    }
+    return response;
+}
+async function probarModelo() {
+    for (const [status, data, relaxed] of [[200, {id:1}, false], [204, "", false],
+        [404, "No encontrado", false], [404, "No encontrado", true], [500, {}, true], [null, "", false]]) {
+        try {
+            const res = await resolverModelo(status, data, relaxed ? n => n < 500 : undefined);
+            console.log("resuelta", res.status, typeof res.data);
+        } catch (error) {
+            console.log("rechazada", error.response?.status ?? "sin estado");
+        }
+    }
+}
+```
+
+Ejecuta probarModelo(). Esperado, en orden: resuelta 200 object; resuelta 204 string; rechazada 404; resuelta 404 string (no es éxito HTTP); rechazada 500; rechazada sin estado.
+
+## Práctica complementaria con biblioteca real
+
+En la academia servida por HTTP local abre Axios Editor y pulsa Cargar Axios (requiere conexión CDN); la biblioteca se ejecuta en ese origen como cualquier script de terceros. Si practicas con una instalación propia, fija una versión revisada y conserva lockfile; para la página HTML clásica usa una copia local del build de esa versión. No insertes scripts de terceros en una aplicación con datos sensibles sin revisarlos. El servidor de demostración JSONPlaceholder no persiste creaciones ni garantiza disponibilidad.
+
+En Axios-Fetch-Htdocs, por defecto el formulario usa un modelo local sin transmisión, con nombre y ocupación ficticios; la lectura de informacion.txt sí realiza un GET HTTP local. Selecciona POST externo sólo para datos ficticios y sólo si quieres comparar servicios reales. El modo Fetch no necesita Axios. No necesitas XAMPP: sirve la carpeta por HTTP local.
+
+## Ayudas progresivas
+
+- Conceptual: ¿una promesa resuelta indica siempre éxito HTTP? ¿qué significa error.response ausente?
+- API: consulta validateStatus, responseType, signal, URLSearchParams y textContent.
+- Procedimiento: separa construcción de solicitud, estado, tipo de cuerpo y vista; prueba una respuesta sin cuerpo, una no aceptada y otra sin respuesta.
+- Solución: contrasta el modelo anterior y las soluciones separadas de los ejercicios. No marques como tráfico lo que sólo son datos locales.
+
+## Soluciones razonadas de los ejercicios
+
+**Nivel 1:** con la biblioteca ya cargada en la página Axios-Fetch-Htdocs servida por HTTP local, ejecuta el siguiente bloque en una función async (o consola que soporte await). Usa el archivo real de esa carpeta, no una URL inventada.
+
+```javascript
+async function leerLocal(cliente, salida) {
+    const res = await cliente.get("./informacion.txt", {responseType:"json", timeout:4000});
+    if (!res.data || typeof res.data.Nombre !== "string") throw new Error("Contrato inválido");
+    salida.textContent = res.data.Nombre;
+    return res.status;
+}
+// En una página de prueba, con salida de texto y Axios disponible:
+// await leerLocal(axios, document.querySelector("#salida")); // 200 y Pedro
+```
+
+**Nivel 2 (opcional externo):** POST con objeto ficticio, verifica status 201 sin asumir persistencia; maneja un fallo de red sin inventar respuesta.
+
+```javascript
+async function crearDemo(cliente) {
+    try {
+        const res = await cliente.post("https://jsonplaceholder.typicode.com/posts",
+            {title:"Prueba", body:"Dato ficticio", userId:1}, {timeout:4000});
+        return {creado:res.status === 201, estado:res.status, data:res.data};
+    } catch (error) {
+        return {creado:false, estado:error.response?.status ?? null, mensaje:error.message};
+    }
+}
+```
+
+**Nivel 3:** aplica una búsqueda a una API que documente género y año; para probar sin servicio inyecta una función GET local con el mismo contrato. No exige una API inexistente.
+
+```javascript
+async function buscarPelicula(cliente, genero, anio, signal) {
+    if (!genero.trim() || !/^\d{4}$/.test(anio)) throw new Error("Filtros inválidos");
+    const res = await cliente.get("/peliculas", {params:{genero:genero.trim(), anio}, signal});
+    if (!Array.isArray(res.data)) throw new Error("Contrato inválido");
+    return res.data;
+}
+// Prueba local explícita, no implementación de Axios:
+const clientePrueba = {get: async (ruta, config) => ({status:200, data:[{ruta, ...config.params}]})};
+```
+
+## Evaluación y diagnóstico
+
+Explica la diferencia entre 404 resuelto bajo una política personalizada, 204 sin cuerpo, rechazo sin respuesta y error de contrato posterior. Ejecuta el nivel 1 o su equivalente Fetch y el modelo local, presenta la tabla de resultados esperados/observados, justifica la elección del cliente, comprueba teclado y foco y no registres credenciales. La práctica externa es complemento, no condición para estudiar Node nativo ni para dominar Fetch.
+
+Referencias: [Axios errores](https://axios-http.com/docs/handling_errors), [configuración](https://axios-http.com/docs/req_config), [cancelación](https://axios-http.com/docs/cancellation), [interceptores](https://axios-http.com/docs/interceptors) y [Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).

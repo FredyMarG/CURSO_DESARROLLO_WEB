@@ -937,3 +937,51 @@ test('M36–M38: Lab 08 solución literal consulta HTTP real local, 204, 404, si
         await assert.rejects(pending,{name:'AbortError'});
     } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('M39–M40: guías completas, referencias específicas y 70 entradas offline idénticas en las dos guías',()=>{
+    const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length,70);
+    for(const name of ['AXIOS','CODIGO OBSOLETO']){
+        const source=asyncGuide(name);assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'),source);
+        for(const token of ['Prerrequisitos','objetivos','Laboratorio reproducible','Ayudas progresivas','Soluciones razonadas','Referencias:']) assert.ok(source.toLowerCase().includes(token.toLowerCase()),name+' '+token);
+        assert.ok(render(source).html.length>1000);
+    }
+});
+test('M39: simulador local ejecuta política predeterminada/personalizada, formato, cancelación, sin red y revisión vigente',async ()=>{
+    const h=lessonHarness({URLSearchParams}),m=h.get('axMeth'),s=h.get('axSt'),policy=h.get('axPolicy'),stage=h.get('simStage'),code=h.get('simCode');
+    m.value='get';s.value='200';policy.value='default';vm.runInNewContext(lessonInline('18. Libreria Axios'),h.context);await settle();
+    assert.match(stage.textContent,/resuelta.*200.*object/);assert.match(code.textContent,/Dise%C3%B1o\+%26\+JS/);
+    for(const [state,p,expected] of [['404','default',/rechazada.*error.response.status = 404/],['404','below500',/resuelta.*404.*no convierte.*string/],['204','default',/resuelta.*204.*sin cuerpo/],['500','below500',/rechazada.*500/],['network','default',/Sin respuesta HTTP.*sin error.response/],['cancel','default',/Cancelación esperada.*sin error.response/]]){
+        s.value=state;policy.value=p;s.events.input();await settle();assert.match(stage.textContent,expected);
+    }
+    s.value='404';s.events.input();s.value='201';m.value='post';m.events.input();await settle();
+    assert.match(stage.textContent,/resuelta.*201/);assert.match(code.textContent,/axios.post/);
+});
+test('M39: soluciones publicadas prueban status, cuerpo, política y contrato de filtros sin dependencia externa',async ()=>{
+    const source=fences(asyncGuide('AXIOS')).find(x=>x.includes('async function resolverModelo'));
+    const out=[];await vm.runInNewContext(source+'\nprobarModelo();',{console:{log:(...v)=>out.push(v)}});
+    assert.deepEqual(out,[['resuelta',200,'object'],['resuelta',204,'string'],['rechazada',404],['resuelta',404,'string'],['rechazada',500],['rechazada','sin estado']]);
+    const buscar=fences(asyncGuide('AXIOS')).find(x=>x.includes('async function buscarPelicula'));
+    const res=await vm.runInNewContext(buscar+'\nbuscarPelicula(clientePrueba," drama ","2024");',{});
+    assert.equal(res[0].genero,'drama');assert.equal(res[0].anio,'2024');
+    await assert.rejects(vm.runInNewContext(buscar+'\nbuscarPelicula(clientePrueba," ","xxxx");',{}),/Filtros inválidos/);
+});
+test('M39: funciones del editor conservan respuesta y error literales y no inventan códigos',()=>{
+    const source=read('JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/main.js');
+    assert.doesNotMatch(source,/\.innerHTML\s*=|insertAdjacentHTML/);
+    const document={createElement:()=>({textContent:''}),addEventListener(){}},ctx={document,window:{axios:{isCancel:e=>e.code==='ERR_CANCELED'}}};
+    vm.runInNewContext(source+'\nthis.render=renderResult;this.describe=describeAxiosError;',ctx);
+    const container={replaceChildren(...c){this.children=c;}};
+    ctx.render(container,'Respuesta','<b>literal</b>');assert.equal(container.children[1].textContent,'<b>literal</b>');
+    assert.match(ctx.describe({response:{status:403},message:'<b>literal</b>'}),/HTTP 403.*<b>literal<\/b>/);
+    assert.match(ctx.describe({code:'ERR_CANCELED',message:'cancelada'}),/Cancelación/);
+    assert.match(ctx.describe({code:'ETIMEDOUT',message:'timeout'}),/Tiempo agotado/);
+    assert.match(ctx.describe({message:'configuración'}),/configuración/);
+});
+test('M40: solución literal y simulador distinguen patrones vigentes de legados, coerción y alcance',()=>{
+    const guide=fences(asyncGuide('CODIGO OBSOLETO')).find(x=>x.includes('function compararMigracion'));
+    const out=execute(guide).output[0][0];assert.deepEqual(out,{alcance:['number','undefined'],igualdad:[true,false],concatenacion:true,segmento:'Script',uri:'Diseño & JS 🚀'});
+    const h=lessonHarness({URLSearchParams}),pat=h.get('obPat'),stage=h.get('simStage');pat.value='var';
+    vm.runInNewContext(lessonInline('19. Codigo Obsoleto'),h.context);assert.match(stage.textContent,/vigente|válido/);assert.match(stage.textContent,/number.*undefined/);
+    for(const [v,re] of [['concat',/mismo resultado: true/],['equal',/coerción: true.*tipo: false/],['uri',/Dise%C3%B1o%20%26%20JS/],['slice',/Script/]]){pat.value=v;pat.events.input();assert.match(stage.textContent,re);}
+});

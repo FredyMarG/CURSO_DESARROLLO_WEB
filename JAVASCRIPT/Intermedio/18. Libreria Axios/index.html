@@ -6,7 +6,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">axios.get / post</span><span class="badge badge-purple">res.data directo</span><span class="badge badge-emerald">Interceptores</span></div>
                 <h1 class="hero-title">Intermedio · 39<br /><span class="gradient-text">Librería Axios</span></h1>
-                <p class="hero-subtitle">Simplifica peticiones HTTP con parseo automático a JSON, manejo automático de errores 4xx/5xx e interceptores.</p>
+                <p>Prerrequisitos: M33–38 · Promesas, async/await, JSON, HTTP, Fetch y XHR. Objetivos: comparar clientes, explicar response.data/validateStatus y decidir cuándo instalar la biblioteca. Fetch sigue siendo suficiente para el núcleo.</p><p class="hero-subtitle">Simplifica peticiones HTTP con transformación de cuerpos según configuración, rechazo HTTP fuera de 2xx por defecto e interceptores (biblioteca opcional).</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Concepto y Analogía</h3><p>Entiende el propósito real en aplicaciones web.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">💻</div><h3>2. Sintaxis y Ejemplos</h3><p>Código listo para copiar y probar.</p></div>
@@ -16,20 +16,21 @@
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Librería Axios">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Librería Axios?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Simplifica peticiones HTTP con parseo automático a JSON, manejo automático de errores 4xx/5xx e interceptores.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Axios envuelve las peticiones en una interfaz cómoda: entrega los datos directamente en <code>response.data</code>.</div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Simplifica peticiones HTTP con transformación de cuerpos según configuración, rechazo HTTP fuera de 2xx por defecto e interceptores (biblioteca opcional).</p></div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Axios es una biblioteca, no una API nativa, un servidor ni un framework. Entrega el cuerpo en <code>response.data</code>; puede ser texto, binario o JSON transformado. El navegador sigue imponiendo CORS.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Fetch vs Axios">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Fetch vs Axios</h2></div>
-            <div class="glass-card"><pre class="code-block"><code>const res = await axios.get("https://api.ejemplo.com/users");
-console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
+            <div class="glass-card"><pre class="code-block"><code>// Con Axios instalado o cargado, desde HTTP local:
+const res = await axios.get("./Axios-Fetch-Htdocs/informacion.txt", { responseType: "json" });
+console.log(res.status, res.data); // Comprueba formato y contrato (Nombre y Edad).</code></pre></div>
         </section>
         <section class="slide" data-slide="4" data-doc-slide="true" data-title="Nivel 1">
             <div class="slide-header">
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · AXIOS.md</span>
                 <h2 class="slide-title">Nivel 1</h2>
             </div>
-            <div class="glass-card"><p>Instala o carga Axios mediante CDN en un archivo HTML de prueba. Realiza una petición <code>GET</code> hacia una API pública (como <code>https://jsonplaceholder.typicode.com/todos/1</code>) e imprime el título de la tarea directamente en el cuerpo de tu página web utilizando <code>async/await</code>.</p></div>
+            <div class="glass-card"><p>Práctica complementaria con conexión: instala o carga Axios mediante CDN en un archivo HTML de prueba. Realiza una petición <code>GET</code> hacia una API pública (como <code>https://jsonplaceholder.typicode.com/todos/1</code>) e imprime el título de la tarea directamente en el cuerpo de tu página web utilizando <code>async/await</code>.</p></div>
         </section>
         <section class="slide" data-slide="5" data-doc-slide="true" data-title="Nivel 2">
             <div class="slide-header">
@@ -50,7 +51,7 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
 <li>*   Automatiza la <strong>serialización y deserialización</strong> de datos, abstrayendo al desarrollador del uso de procesos manuales como <code>JSON.stringify()</code> o <code>.json()</code>.</li>
 <li>*   El método <strong><code>get()</code></strong> acepta la propiedad <code>params</code> para formatear de manera segura parámetros de búsqueda en la URL.</li>
 <li>*   El método <strong><code>post()</code></strong> inyecta objetos complejos directamente como segundo parámetro para ser transmitidos en el cuerpo del mensaje.</li>
-<li>*   Posee un <strong>sistema automático de control de errores</strong> que desvía de forma inmediata cualquier respuesta de estado HTTP fuera del rango exitoso (<code>2xx</code>) hacia el bloque <code>catch</code>.</li>
+<li>*   Con el <code>validateStatus</code> predeterminado se rechazan las respuestas fuera de 2xx; puede configurarse. No implica éxito funcional ni valida esquemas.</li>
 </ul>
 <h3 class="academy-text-accent">Hoja de Trucos (Cheatsheet)</h3>
 <table class="compare-table"><thead><tr><th>API / Patrón</th><th>Propósito</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>axios.create(config)</code></td><td>Crea una instancia aislada con <code>baseURL</code>, <code>timeout</code> y <code>headers</code>.</td><td><code>const api = axios.create({ baseURL: &quot;/api&quot; })</code></td></tr><tr><td><code>api.get(url, { params })</code></td><td>Envía <code>GET</code> con query params serializados automáticamente.</td><td><code>await api.get(&quot;/users&quot;, { params: { page: 2 } })</code></td></tr><tr><td><code>api.post(url, data)</code></td><td>Envía <code>POST</code> serializando <code>data</code> a JSON automáticamente.</td><td><code>await api.post(&quot;/users&quot;, { name: &quot;Ana&quot; })</code></td></tr><tr><td><code>api.put</code> / <code>patch</code> / <code>delete</code></td><td>Métodos abreviados para actualizar o eliminar recursos.</td><td><code>await api.delete(&quot;/users/5&quot;)</code></td></tr><tr><td><code>interceptors.request.use</code></td><td>Intercepta peticiones antes de salir (ej. inyectar JWT).</td><td><code>api.interceptors.request.use(cfg =&gt; ...)</code></td></tr><tr><td><code>interceptors.response.use</code></td><td>Intercepta respuestas/errores globales (ej. <code>401</code>).</td><td><code>api.interceptors.response.use(res =&gt; res, err =&gt; ...)</code></td></tr><tr><td><code>signal: controller.signal</code></td><td>Cancela peticiones con <code>AbortController</code> (estándar actual).</td><td><code>api.get(&quot;/search&quot;, { signal: controller.signal })</code></td></tr><tr><td><code>axios.isAxiosError(err)</code></td><td>Verifica de forma segura si el error proviene de Axios.</td><td><code>if (axios.isAxiosError(err)) { ... }</code></td></tr><tr><td><code>axios.isCancel(err)</code></td><td>Comprueba si el error se debe a una cancelación con <code>AbortController</code>.</td><td><code>if (axios.isCancel(err)) return;</code></td></tr><tr><td><code>err.response</code> / <code>err.request</code></td><td>Distingue error HTTP del servidor vs. fallo de red sin respuesta.</td><td><code>err.response?.status</code></td></tr></tbody></table>
@@ -58,41 +59,70 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
         </section>
         <section class="slide" data-slide="7" data-title="Buenas Prácticas">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
-            <div class="callout callout-tip"><strong>✅ Ventaja:</strong> Axios rechaza automáticamente la promesa cuando el servidor responde con 404 o 500 y entrega el cuerpo ya analizado en <code>response.data</code>.</div>
+            <div class="callout callout-tip"><strong>✅ Ventaja:</strong> Por defecto Axios rechaza ante 404 o 500 y entrega el cuerpo transformado según configuración en <code>response.data</code>.</div>
             <div class="glass-card">
                 <h3>Diagnóstico de errores en Axios y dependencia externa</h3>
                 <pre class="code-block"><code>try {
   const res = await axios.get("/api/cursos", { params: { nivel: "intermedio" } });
-  console.log(res.data); // Ya viene convertido desde JSON.
+  console.log(res.data); // Cuerpo transformado; comprueba su tipo y estructura.
 } catch (err) {
-  // err.response existe cuando el servidor respondió 4xx/5xx; sin él, hubo fallo de red.
-  const estado = err.response ? `HTTP ${err.response.status}` : "Sin conexión o CORS";
+  // Sin response puede haber también cancelación, timeout o configuración inválida.
+  const estado = err.response ? `HTTP ${err.response.status}` : (axios.isCancel(err) ? "Cancelada" : "Sin respuesta HTTP: " + err.message);
   console.error(estado);
 }
 // Recuerda: Axios es una dependencia externa; sin CDN/paquete local no funcionará offline.</code></pre>
             </div>
         </section>
                 <section class="slide" data-slide="8" data-lab="true" data-title="Simulador de Axios">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · AXIOS VS FETCH</span><h2 class="slide-title">🎛️ Simulador de Petición con <code>axios</code></h2><p class="slide-lead">Observa cómo Axios serializa <code>params</code>, entrega <code>res.data</code> y rechaza automáticamente errores 4xx/5xx.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · AXIOS VS FETCH</span><h2 class="slide-title">🎛️ Simulador de Petición con <code>axios</code></h2><p class="slide-lead">Modelo local didáctico: no ejecuta Axios ni simula una conexión real. Ejecuta una promesa y una política de estado comparables; contrasta con Fetch y los ejemplos reales opcionales.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Método</label><select id="axMeth"><option value="get">axios.get</option><option value="post">axios.post</option></select></div>
-      <div class="sim-control"><label>Estado del servidor</label><select id="axSt"><option value="200">200 OK</option><option value="403">403 Forbidden</option></select></div>
+      <div class="sim-control"><label for="axMeth">Método</label><select id="axMeth"><option value="get">axios.get</option><option value="post">axios.post</option></select></div>
+      <div class="sim-control"><label for="axSt">Respuesta hipotética</label><select id="axSt"><option value="200">200 · JSON</option><option value="201">201 · JSON</option><option value="204">204 · Sin cuerpo</option><option value="403">403 · JSON</option><option value="404">404 · Texto</option><option value="500">500 · JSON</option><option value="network">Sin respuesta</option><option value="cancel">Cancelación</option></select></div>
+      <div class="sim-control"><label for="axPolicy">validateStatus</label><select id="axPolicy"><option value="default">Predeterminado: 2xx</option><option value="below500">Ejemplo: estado menor que 500</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage" role="status" aria-live="polite"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
         </section>
         <section class="slide" data-slide="9" data-title="Quiz: Librería Axios">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 9 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
-            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Axios entrega el JSON ya convertido dentro de response.data." data-err="fetch usa await res.json(); Axios entrega directamente response.data."><div class="quiz-q-title">1. ¿En qué propiedad devuelve Axios el cuerpo de la respuesta ya parseado?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">response.data</button><button class="quiz-option" data-opt="b">response.json()</button><button class="quiz-option" data-opt="c">response.body</button></div><div class="quiz-feedback"></div></div></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="response.data contiene el cuerpo; puede ser JSON transformado, texto u otro formato." data-err="fetch usa await res.json(); Axios entrega directamente response.data."><div class="quiz-q-title">1. ¿En qué propiedad devuelve Axios el cuerpo de la respuesta?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">response.data</button><button class="quiz-option" data-opt="b">response.json()</button><button class="quiz-option" data-opt="c">response.body</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Librería Axios">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 10 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
-            <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;code&gt;axios.get(url)&lt;/code&gt; → devuelve &lt;b&gt;res.data&lt;/b&gt; sin necesitar &lt;code&gt;res.json()&lt;/code&gt;.&lt;/div&gt;">Comparativa Axios vs Fetch</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;code&gt;axios.get(url)&lt;/code&gt; → devuelve &lt;b&gt;res.data&lt;/b&gt; sin necesitar &lt;code&gt;res.json()&lt;/code&gt;.&lt;/div&gt;</textarea><!-- title describe el iframe para accesibilidad -->
+            <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+  // Modelo de política, no se usa Axios ni red.
+  async function probar() {
+    const res = { status: 404, data: &quot;No encontrado&quot; };
+    const acepta = n =&gt; n &gt;= 200 &amp;&amp; n &lt; 300;
+    try {
+      if (!acepta(res.status)) throw new Error(&quot;HTTP &quot; + res.status);
+      document.querySelector(&quot;#out&quot;).textContent = res.data;
+    } catch (error) {
+      document.querySelector(&quot;#out&quot;).textContent = &quot;Rechazo del modelo: &quot; + error.message;
+    }
+  }
+  probar();
+&lt;/script&gt;">Comparativa Axios vs Fetch</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+  // Modelo de política, no se usa Axios ni red.
+  async function probar() {
+    const res = { status: 404, data: &quot;No encontrado&quot; };
+    const acepta = n =&gt; n &gt;= 200 &amp;&amp; n &lt; 300;
+    try {
+      if (!acepta(res.status)) throw new Error(&quot;HTTP &quot; + res.status);
+      document.querySelector(&quot;#out&quot;).textContent = res.data;
+    } catch (error) {
+      document.querySelector(&quot;#out&quot;).textContent = &quot;Rechazo del modelo: &quot; + error.message;
+    }
+  }
+  probar();
+&lt;/script&gt;</textarea><!-- title describe el iframe para accesibilidad -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
         </section>
         <section class="slide" data-slide="11" data-title="Prácticas de la Carpeta">
@@ -105,17 +135,50 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../16.%20Ajax/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=AXIOS.md">Apuntes</a> <a class="nav-btn" href="../19.%20Codigo%20Obsoleto/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
         (function () {
-      const m = document.getElementById('axMeth'), s = document.getElementById('axSt');
-      const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      function upd() {
-        const ok = s.value === '200';
-        st.innerHTML = ok
-          ? '<div style="color:#00ff88;font-weight:700;">✅ res.data listo sin res.json(): { "ok": true, "metodo": "' + m.value.toUpperCase() + '" }</div>'
-          : '<div style="color:#ff3358;font-weight:700;">❌ Axios rechazó la promesa automáticamente (err.response.status === 403)</div>';
-        cd.textContent = m.value === 'get'
-          ? `const { data } = await axios.get("/api/users", { params: { page: 1 } });`
-          : `const { data } = await axios.post("/api/users", { nombre: "Ana" });`;
-      }
-      [m, s].forEach(e => e.addEventListener('input', upd)); upd();
+            // Modelo aislado del criterio de resolución; no usa red ni la biblioteca.
+            const m = document.getElementById('axMeth');
+            const s = document.getElementById('axSt');
+            const policy = document.getElementById('axPolicy');
+            const st = document.getElementById('simStage');
+            const cd = document.getElementById('simCode');
+            let revision = 0; // Solo la selección vigente puede actualizar la salida.
+            function fixture(kind, resolveStatus, method) {
+                // Una promesa rechazada sin response no equivale a un estado HTTP.
+                if (kind === 'network' || kind === 'cancel') {
+                    return Promise.reject(new Error(kind === 'cancel' ? 'Cancelación esperada' : 'Sin respuesta HTTP (causa no determinada)'));
+                }
+                const status = Number(kind);
+                // 204 no tiene cuerpo; 404 puede entregar texto, no solamente JSON.
+                const data = status === 204 ? '' : status === 404 ? 'No encontrado' : { metodo: method.toUpperCase(), status };
+                const response = {status, data};
+                if (!resolveStatus(status)) {
+                    return Promise.reject(Object.assign(new Error('HTTP ' + status), {response}));
+                }
+                return Promise.resolve(response);
+            }
+            async function upd() {
+                const own = ++revision;
+                const kind = s.value;
+                const method = m.value;
+                const relaxed = policy.value === 'below500';
+                const validate = status => relaxed ? status < 500 : status >= 200 && status < 300;
+                const configuration = relaxed ? ', validateStatus: status => status < 500' : '';
+                // URLSearchParams serializa el parámetro real del ejemplo sin concatenar texto sin escapar.
+                const query = new URLSearchParams({q:'Diseño & JS'}).toString();
+                cd.textContent = method === 'get'
+                    ? 'const res = await axios.get("/api/users", { params: { q: "Diseño & JS" }' + configuration + ' });\n// Query: ' + query
+                    : 'const res = await axios.post("/api/users", { nombre: "Ana" }' + (relaxed ? ', { validateStatus: status => status < 500 }' : '') + ');';
+                try {
+                    const res = await fixture(kind, validate, method);
+                    if (own !== revision) return;
+                    st.textContent = 'Promesa resuelta · HTTP ' + res.status + (res.status >= 400 ? ' · no convierte el error HTTP en éxito' : '') + ' · ' +
+                        (res.status === 204 ? 'sin cuerpo' : 'response.data (' + typeof res.data + '): ' + JSON.stringify(res.data));
+                } catch (error) {
+                    if (own !== revision) return;
+                    st.textContent = 'Promesa rechazada · ' + (error.response ? 'error.response.status = ' + error.response.status : error.message + ' · sin error.response');
+                }
+            }
+            [m,s,policy].forEach(el => el.addEventListener('input', upd));
+            upd();
         })();
     </script></body></html>

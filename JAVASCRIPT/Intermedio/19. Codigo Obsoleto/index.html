@@ -6,7 +6,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">var vs let/const</span><span class="badge badge-purple">document.write</span><span class="badge badge-emerald">ES6+</span></div>
                 <h1 class="hero-title">Intermedio · 40<br /><span class="gradient-text">Código Obsoleto JS</span></h1>
-                <p class="hero-subtitle">Identifica prácticas antiguas de JavaScript que generan bugs y reemplázalas por estándares ES6+.</p>
+                <p>Prerrequisitos: M01–02, M18–19 y M36–38. Objetivos: identificar la categoría, reproducir el fallo y justificar una migración con pruebas de equivalencia.</p><p class="hero-subtitle">Distingue desaprobación formal, APIs vigentes con alternativas y errores de implementación. Refactoriza sin cambiar el contrato.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Concepto y Analogía</h3><p>Entiende el propósito real en aplicaciones web.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">💻</div><h3>2. Sintaxis y Ejemplos</h3><p>Código listo para copiar y probar.</p></div>
@@ -16,12 +16,12 @@
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Código Obsoleto JS">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Código Obsoleto JS?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Identifica prácticas antiguas de JavaScript que generan bugs y reemplázalas por estándares ES6+.</p></div>
-            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Así como HTML5 dejó atrás <code>&lt;font&gt;</code>, JavaScript moderno reemplazó <code>var</code> y <code>document.write()</code> por alternativas seguras.</div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Distingue desaprobación formal, APIs vigentes con alternativas y errores de implementación. Refactoriza sin cambiar el contrato.</p></div>
+            <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Una herramienta antigua no está necesariamente retirada: var, ==, concatenación y XHR siguen vigentes. document.write() está desaconsejado y puede interpretar HTML y borrar el documento; los métodos String HTML y escape() son legados.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Reemplazos modernos">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Reemplazos modernos</h2></div>
-            <table class="compare-table"><thead><tr><th>Obsoleto</th><th>Moderno (ES6+)</th></tr></thead><tbody><tr><td><code>var</code></td><td><code>const</code> / <code>let</code></td></tr><tr><td><code>document.write()</code></td><td><code>createElement()</code> / <code>textContent</code></td></tr><tr><td><code>==</code></td><td><code>===</code> (igualdad estricta)</td></tr></tbody></table>
+            <table class="compare-table"><thead><tr><th>Patrón existente</th><th>Alternativa y condición</th></tr></thead><tbody><tr><td><code>var</code></td><td><code>const</code> / <code>let</code> si se verifica el alcance y reasignación</td></tr><tr><td><code>document.write()</code></td><td><code>createElement()</code> / <code>textContent</code></td></tr><tr><td><code>==</code></td><td><code>===</code> si el contrato requiere mismo valor y tipo</td></tr></tbody></table>
         </section>
         <section class="slide" data-slide="4" data-doc-slide="true" data-title="Analogía del mundo real">
             <div class="slide-header">
@@ -42,7 +42,7 @@
 </ul>
 <p>Lo mismo ocurre en programación.</p>
 <h3 class="academy-text-accent">3. ¿Cuándo algo se vuelve obsoleto?</h3>
-<p>Una tecnología se vuelve obsoleta cuando cumple una o varias de estas condiciones.</p></div>
+<p>Evalúa estas condiciones; una alternativa no prueba que la anterior esté desaprobada formalmente.</p></div>
         </section>
         <section class="slide" data-slide="5" data-doc-slide="true" data-title="Existen alternativas mejores">
             <div class="slide-header">
@@ -62,7 +62,7 @@
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · CODIGO OBSOLETO.md</span>
                 <h2 class="slide-title">Consume demasiados recursos</h2>
             </div>
-            <div class="glass-card"><p>Puede consumir:</p>
+            <div class="glass-card"><p>No se deduce el consumo por antigüedad; mide en DevTools si el bloque realmente consume:</p>
 <ul class="styled-list">
 <li>* CPU.</li>
 <li>* RAM.</li>
@@ -81,20 +81,20 @@
             <div class="callout callout-tip"><strong>✅ Regla:</strong> Usa <code>const</code> por defecto y <code>let</code> solo cuando la variable deba reasignarse.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador Código Obsoleto vs Moderno">
-            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · REFACTORIZACIÓN ES6+</span><h2 class="slide-title">🎛️ Comparador: Obsoleto vs Moderno</h2><p class="slide-lead">Elige un patrón antiguo para ver su reemplazo recomendado en JavaScript moderno.</p></div>
+            <div class="slide-header"><span class="slide-kicker">SIMULADOR INTERACTIVO · REFACTORIZACIÓN ES6+</span><h2 class="slide-title">🎛️ Comparador: Obsoleto vs Moderno</h2><p class="slide-lead">Ejecuta comparaciones locales. Una diferencia de resultados exige revisar el contrato, no reemplazar a ciegas.</p></div>
             <div class="sim-panel">
                 <div class="sim-controls">
-      <div class="sim-control"><label>Patrón a comparar</label><select id="obPat"><option value="var">var ➔ const / let</option><option value="write">document.write() ➔ textContent</option><option value="concat">Concatenación + ➔ Template Literals</option></select></div>
+      <div class="sim-control"><label for="obPat">Patrón a comparar</label><select id="obPat"><option value="var">var ➔ const / let</option><option value="write">document.write() ➔ textContent</option><option value="concat">Concatenación + y template literals</option><option value="equal">Igualdad con y sin coerción</option><option value="uri">escape y encodeURIComponent</option><option value="slice">substr y slice (inicio positivo)</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-10" id="simStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10" id="simStage" role="status" aria-live="polite"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
         </section>
         <section class="slide" data-slide="10" data-title="Quiz: Código Obsoleto JS">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 10 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
-            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="let y const tienen alcance de bloque ({}) mucho más predecible." data-err="var ignora los bloques if/for y puede sobrescribirse accidentalmente."><div class="quiz-q-title">1. ¿Por qué se evita <code>var</code> en JavaScript moderno?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Tiene alcance de función (function scope) y hoisting confuso</button><button class="quiz-option" data-opt="b">No acepta números</button><button class="quiz-option" data-opt="c">Solo funciona en Node</button></div><div class="quiz-feedback"></div></div></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="var es válido; let y const tienen ámbito de bloque y reglas diferentes de inicialización." data-err="var ignora los bloques if/for y puede sobrescribirse accidentalmente."><div class="quiz-q-title">1. ¿Por qué se evita <code>var</code> en JavaScript moderno?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Tiene alcance de función (function scope) y hoisting confuso</button><button class="quiz-option" data-opt="b">No acepta números</button><button class="quiz-option" data-opt="c">Solo funciona en Node</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="11" data-lab="true" data-title="Laboratorio: Código Obsoleto JS">
             <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
@@ -121,17 +121,44 @@
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../18.%20Libreria%20Axios/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=CODIGO%20OBSOLETO.md">Apuntes</a> <a class="nav-btn" href="../../Avanzado/05.%20Memoization/index.html">Siguiente módulo</a></div></section>
     </main><div data-academy-slide-controls="dots"></div><script>
         (function () {
-      const pat = document.getElementById('obPat'), st = document.getElementById('simStage'), cd = document.getElementById('simCode');
-      const map = {
-        var: { bad: 'var x = 10; // fuga de ámbito (hoisting)', good: 'const x = 10; // ámbito de bloque seguro' },
-        write: { bad: 'document.write("Hola"); // sobrescribe el DOM', good: 'el.textContent = "Hola"; // seguro y rápido' },
-        concat: { bad: '"Hola " + nombre + "!"', good: '`Hola ${nombre}!`' }
-      };
-      function upd() {
-        const d = map[pat.value];
-        st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(255,51,88,0.12);border:1px solid #ff3358;color:#ff3358;">❌ Obsoleto: ${d.bad}</div><div style="padding:10px;border-radius:8px;background:rgba(0,255,136,0.12);border:1px solid #00ff88;color:#00ff88;">✅ Moderno: ${d.good}</div>`;
-        cd.textContent = d.good;
-      }
-      pat.addEventListener('input', upd); upd();
+            const pat = document.getElementById('obPat'); // Selección del patrón a contrastar.
+            const st = document.getElementById('simStage'); // Salida accesible de texto.
+            const cd = document.getElementById('simCode'); // Código equivalente al resultado.
+            function compare(key) {
+                if (key === 'var') {
+                    // var conserva la variable del bloque; let queda limitado al bloque.
+                    function antiguo() { if (true) { var x = 10; } return typeof x; }
+                    function moderno() { if (true) { let x = 10; } return typeof x; }
+                    return ['var es válido · typeof x fuera del bloque: ' + antiguo() + ' / ' + moderno(), 'if (true) { let x = 10; } // Cambia el alcance'];
+                }
+                if (key === 'write') {
+                    // No ejecutamos document.write sobre el documento del curso.
+                    const el = document.createElement('span');
+                    el.textContent = '<b>Hola</b>';
+                    return ['document.write puede interpretar HTML; textContent muestra literal: ' + el.textContent + ' · nodos hijos HTML: ' + el.children.length, 'el.textContent = "<b>Hola</b>";'];
+                }
+                if (key === 'concat') {
+                    const nombre = 'Ana';
+                    const a = 'Hola ' + nombre + '!';
+                    const b = `Hola ${nombre}!`;
+                    return ['Ambas vigentes · mismo resultado: ' + (a === b) + ' · ' + b, '"Hola " + nombre + "!" / template literal'];
+                }
+                if (key === 'equal') {
+                    return ['== permite coerción: ' + ('5' == 5) + ' · === exige mismo tipo: ' + ('5' === 5), '"5" == 5 // true; "5" === 5 // false'];
+                }
+                if (key === 'uri') {
+                    const value = 'Diseño & JS 🚀';
+                    return ['URI componente UTF-8: ' + encodeURIComponent(value) + ' · escape es legado', 'encodeURIComponent("Diseño & JS 🚀")'];
+                }
+                const text = 'JavaScript';
+                return ['substr es legado; slice(4, 10): ' + text.slice(4, 10) + ' · verifica índices negativos por separado', 'text.substr(4, 6) → text.slice(4, 10)'];
+            }
+            function upd() {
+                const [message, code] = compare(pat.value);
+                st.textContent = message;
+                cd.textContent = code;
+            }
+            pat.addEventListener('input', upd);
+            upd();
         })();
     </script></body></html>

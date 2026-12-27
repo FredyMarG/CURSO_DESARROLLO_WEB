@@ -12,7 +12,7 @@
 const API_BASE = 'https://jsonplaceholder.typicode.com'; // Servidor REST publico y gratuito para simulaciones de desarrollo
 
 // -------------------------------------------------------------------
-// DEMOSTRACIONES DIDACTICAS EN CONSOLA (Se ejecutan al cargar el archivo)
+// DEMOSTRACIONES DIDÁCTICAS EN CONSOLA (solo por acción del estudiante)
 // Muestran el comportamiento real de Axios en la consola del desarrollador (F12)
 // -------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ const demoAxiosGet = async () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Axios Editor.
     try {
         // Ejecutamos axios.get pasando la ruta del recurso; Axios resuelve una promesa enriquecida
-        const respuesta = await axios.get(`${API_BASE}/posts/1`); // Peticion HTTP GET al post con ID 1
+        const respuesta = await axios.get(`${API_BASE}/posts/1`, {timeout: 10000}); // Peticion HTTP GET al post con ID 1
         // Imprimimos los datos recibidos directamente en response.data sin llamar a .json()
         console.log('%c[AXIOS GET] response.data (Objeto JS ya parseado):', 'color:#34d399; font-weight:bold;', respuesta.data);
         // Imprimimos el codigo numerico de estado devuelto por el servidor
@@ -51,7 +51,7 @@ const demoAxiosPost = async () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Axios Editor.
     try {
         // Invocamos axios.post pasando la URL y el objeto directamente como segundo argumento
-        const respuesta = await axios.post(`${API_BASE}/posts`, nuevoArticulo); // Axios serializa a JSON en segundo plano
+        const respuesta = await axios.post(`${API_BASE}/posts`, nuevoArticulo, {timeout: 10000}); // Axios serializa a JSON en segundo plano
         // Imprimimos el recurso creado con el ID asignado por el servidor
         console.log('%c[AXIOS POST] Recurso creado exitosamente (HTTP 201):', 'color:#34d399; font-weight:bold;', respuesta.data);
         // Imprimimos el codigo de estado devuelto
@@ -77,7 +77,7 @@ const demoAxiosPut = async () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Axios Editor.
     try {
         // Invocamos axios.put pasando el endpoint del recurso y los nuevos datos
-        const respuesta = await axios.put(`${API_BASE}/posts/1`, articuloModificado); // Ejecuta peticion HTTP PUT
+        const respuesta = await axios.put(`${API_BASE}/posts/1`, articuloModificado, {timeout: 10000}); // Ejecuta peticion HTTP PUT
         // Mostramos el resultado de la actualizacion
         console.log('%c[AXIOS PUT] Recurso actualizado (HTTP 200):', 'color:#34d399; font-weight:bold;', respuesta.data);
     } catch (error) {
@@ -94,7 +94,7 @@ const demoAxiosDelete = async () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Axios Editor.
     try {
         // Invocamos axios.delete pasando el endpoint especifico del recurso a eliminar
-        const respuesta = await axios.delete(`${API_BASE}/posts/1`); // Ejecuta peticion HTTP DELETE
+        const respuesta = await axios.delete(`${API_BASE}/posts/1`, {timeout: 10000}); // Ejecuta peticion HTTP DELETE
         // Mostramos la confirmacion de eliminacion
         console.log('%c[AXIOS DELETE] Recurso eliminado correctamente (HTTP 200):', 'color:#34d399; font-weight:bold;', respuesta.status, respuesta.statusText);
     } catch (error) {
@@ -111,7 +111,7 @@ const demoAxiosErrorCatch = async () => {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Axios Editor.
     try {
         // Solicitamos deliberadamente un recurso inexistente para provocar un codigo 404
-        await axios.get(`${API_BASE}/ruta-que-no-existe-en-el-servidor`); // Servidor responde 404 Not Found
+        await axios.get(`${API_BASE}/ruta-que-no-existe-en-el-servidor`, {timeout: 10000}); // Servidor responde 404 Not Found
         // Esta linea NUNCA se ejecuta porque Axios rechaza automaticamente codigos fuera de 2xx
         console.log('Esta linea nunca se ejecutara porque Axios salta directo al catch()'); // Nota pedagogica
     } catch (error) {
@@ -120,12 +120,28 @@ const demoAxiosErrorCatch = async () => {
         // Imprimimos el mensaje del error devuelto por Axios
         console.log('%c[AXIOS ERROR] error.message:', 'color:#fbbf24;', error.message);
         // Explicamos pedagogicamente la ventaja en la consola
-        console.log('%c[AXIOS ERROR] NOTA: En Fetch, este 404 NO habria llegado al catch. Con Axios, SI.', 'color:#a78bfa; font-style:italic;');
+        console.log('%c[AXIOS ERROR] NOTA: el estado 404 por sí solo no rechaza Fetch; Axios lo rechaza por defecto. Otros errores también pueden llegar al catch.', 'color:#a78bfa; font-style:italic;');
     }
 }; // Fin de la funcion demoAxiosErrorCatch
 
 // Las cinco demostraciones se ejecutan por decisión del estudiante, no al abrir la teoría.
-const axiosUnavailable = 'Axios no está disponible. Conecta a internet y recarga para realizar peticiones reales; la teoría sigue disponible.';
+const axiosUnavailable = 'Axios no está disponible. La teoría y el simulador del módulo funcionan sin biblioteca. Carga Axios explícitamente para la práctica externa.';
+// Renderiza títulos y cuerpos como texto, incluidos mensajes y datos remotos.
+function renderResult(container, title, body) {
+    const heading = document.createElement('strong'); // Separa encabezado sin HTML dinámico.
+    heading.textContent = title;
+    const pre = document.createElement('pre'); // Conserva la estructura de JSON o error.
+    pre.textContent = body ?? 'Sin cuerpo';
+    container.replaceChildren(heading, pre);
+}
+// No inventa estado HTTP ni diagnostica una causa de red no observable.
+function describeAxiosError(error) {
+    if (window.axios?.isCancel?.(error)) return 'Cancelación esperada: ' + error.message;
+    if (error.response) return 'HTTP ' + error.response.status + ' · ' + error.message;
+    if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') return 'Tiempo agotado: ' + error.message;
+    if (error.request) return 'Sin respuesta HTTP: ' + error.message;
+    return 'Error de configuración o ejecución: ' + error.message;
+}
 const hasAxios = () => typeof window.axios !== 'undefined' && typeof window.axios.create === 'function'; // Comprueba la biblioteca antes de usarla.
 
 // ===================================================================
@@ -142,7 +158,28 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
         // Entrega false al invocador.
         return false;
     };
-    available(); // Informa también al entrar sin conexión.
+    available(); // Informa también al entrar sin biblioteca.
+    const loadButton = document.getElementById('loadAxiosOptional');
+    loadButton.addEventListener('click', () => {
+        if (hasAxios()) { connectionStatus.textContent = 'Axios disponible. Prácticas externas opcionales.'; return; }
+        loadButton.disabled = true;
+        connectionStatus.textContent = 'Solicitando biblioteca externa…';
+        const script = document.createElement('script'); // No solicita CDN al abrir la teoría.
+        script.src = 'https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js';
+        let done = false;
+        const finish = ok => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            loadButton.disabled = false;
+            if (!ok) script.remove();
+            connectionStatus.textContent = ok ? 'Axios disponible. Prácticas externas opcionales.' : axiosUnavailable;
+        };
+        const timer = setTimeout(() => finish(false), 10000);
+        script.addEventListener('load', () => finish(hasAxios()), {once:true});
+        script.addEventListener('error', () => finish(false), {once:true});
+        document.head.append(script);
+    });
     consoleDemo.addEventListener('click', async () => { // Ejecuta las demostraciones solo bajo solicitud.
         // Corta la ejecución temprana si falta available( para evitar referencias nulas.
         if (!available()) return;
@@ -202,7 +239,12 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
         const line = document.createElement('div'); // Crea un nuevo div para la linea de log
         line.className = `terminal-line ${type}`; // Aplica la clase de color segun el tipo (success, error, warning, info)
         // Inyecta el caracter del prompt y el mensaje de log formateado
-        line.innerHTML = `<span class="terminal-prompt">&#9658;</span> ${message}`; // Inserta el prompt y el texto
+        const prompt = document.createElement('span'); // El icono es fijo.
+        prompt.className = 'terminal-prompt';
+        prompt.textContent = '▸';
+        const content = document.createElement('span');
+        content.textContent = message; // Datos y errores remotos no se interpretan como HTML.
+        line.append(prompt, content);
         terminal.appendChild(line); // Agrega la linea al final del cuerpo de la terminal
         terminal.scrollTop = terminal.scrollHeight; // Realiza desplazamiento automatico hacia la linea mas reciente
     }; // Fin de la funcion logToTerminal
@@ -246,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
         if (liveData) { // Si existe la tarjeta de datos
             // Determinamos si los datos son un arreglo o un objeto individual
             const isArr = Array.isArray(respuesta.data); // Booleano si es un array
-            liveData.textContent = isArr ? `Array [${respuesta.data.length} elementos]` : `Objeto {${Object.keys(respuesta.data).join(', ')}}`; // Texto descriptivo
+            liveData.textContent = isArr ? 'Array [' + respuesta.data.length + ' elementos]' : respuesta.data === null || respuesta.data === '' || respuesta.data === undefined ? 'Sin cuerpo o nulo' : typeof respuesta.data === 'object' ? 'Objeto {' + Object.keys(respuesta.data).join(', ') + '}' : typeof respuesta.data; // Texto descriptivo
             liveData.style.color = '#34d399'; // Verde brillante de datos listos
         } // Fin de datos
 
@@ -256,18 +298,18 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
         } // Fin de status
 
         if (liveStatusText) { // Si existe la tarjeta de statusText
-            liveStatusText.textContent = respuesta.statusText || 'OK'; // Inyecta el texto del status
+            liveStatusText.textContent = respuesta.statusText || 'No informado'; // Inyecta el texto del status
             liveStatusText.style.color = '#38bdf8'; // Azul cian
         } // Fin de statusText
 
         if (liveHeaders) { // Si existe la tarjeta de cabeceras
-            const cType = respuesta.headers['content-type'] || 'application/json'; // Obtiene el content-type
+            const cType = respuesta.headers?.['content-type'] || 'No informado'; // Obtiene el content-type
             liveHeaders.textContent = cType.split(';')[0]; // Muestra el tipo MIME principal
             liveHeaders.style.color = '#c4b5fd'; // Lavanda
         } // Fin de headers
 
         if (liveConfig) { // Si existe la tarjeta de configuracion interna
-            liveConfig.textContent = `${(respuesta.config.method || 'get').toUpperCase()} ${respuesta.config.url}`; // Muestra verbo y URL solicitada
+            liveConfig.textContent = `${(respuesta.config?.method || 'no informado').toUpperCase()} ${respuesta.config?.url || ''}`; // Muestra verbo y URL solicitada
             liveConfig.style.color = '#a78bfa'; // Violeta claro
         } // Fin de config
     }; // Fin de la funcion updateResponseInspector
@@ -340,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
             // Cambiamos el monitor visual al estado pendiente (amarillo pulsante)
             axiosIndicator.className = 'promise-indicator state-pending'; // Clase de estado pendiente
             axiosStateText.className = 'state-pending-text'; // Texto en color ambar
-            axiosStateText.textContent = 'axios() enviando solicitud y esperando respuesta...'; // Mensaje de estado
+            axiosStateText.textContent = 'Espera didáctica previa al envío; no es medición de red.'; // Mensaje de estado
 
             // Reiniciamos los valores del inspector de respuesta en vivo
             resetResponseInspector(); // Pone los campos en estado de procesamiento
@@ -363,27 +405,28 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
             await new Promise(r => setTimeout(r, delay)); // Espera simulada
 
             try { // Bloque try para ejecutar la llamada con la libreria Axios
+                axiosStateText.textContent = 'Solicitud HTTP real en curso…';
                 let respuesta; // Variable para almacenar el objeto response devuelto por Axios
                 let codigoGenerado = ''; // Variable para almacenar el fragmento de codigo correspondiente
 
                 // Ejecutamos la peticion segun el metodo seleccionado por el estudiante
                 if (metodo === 'get-posts') { // Opcion: GET /posts
-                    respuesta = await axios.get(`${API_BASE}/posts`); // Llamada a axios.get()
-                    codigoGenerado = `// 1. axios.get() — Lectura de datos con JSON parseado automaticamente\nconst respuesta = await axios.get('${API_BASE}/posts');\n\nconsole.log(respuesta.data);       // Array con 100 publicaciones — SIN llamar a .json()\nconsole.log(respuesta.status);     // 200 (OK)\nconsole.log(respuesta.statusText); // "OK"\nconsole.log(respuesta.headers);    // Cabeceras enviadas por el servidor`; // Codigo didactico
+                    respuesta = await axios.get(`${API_BASE}/posts`, {timeout: 10000}); // Llamada a axios.get()
+                    codigoGenerado = `// 1. axios.get() — Lectura de datos con JSON parseado automaticamente\nconst respuesta = await axios.get('${API_BASE}/posts', {timeout: 10000});\n\nconsole.log(respuesta.data);       // Array con 100 publicaciones — SIN llamar a .json()\nconsole.log(respuesta.status);     // 200 (OK)\nconsole.log(respuesta.statusText); // "OK"\nconsole.log(respuesta.headers);    // Cabeceras enviadas por el servidor`; // Codigo didactico
                 } else if (metodo === 'get-user') { // Opcion: GET /users/1
-                    respuesta = await axios.get(`${API_BASE}/users/1`); // Llamada a axios.get() de usuario
-                    codigoGenerado = `// 2. axios.get() — Objeto individual directamente utilizable\nconst respuesta = await axios.get('${API_BASE}/users/1');\n\n// Acceso directo a propiedades del objeto devuelto en response.data\nconsole.log(respuesta.data.name);  // "${respuesta.data.name}"\nconsole.log(respuesta.data.email); // "${respuesta.data.email}"\nconsole.log(respuesta.status);     // 200`; // Codigo didactico
+                    respuesta = await axios.get(`${API_BASE}/users/1`, {timeout: 10000}); // Llamada a axios.get() de usuario
+                    codigoGenerado = `// 2. axios.get() — Objeto individual directamente utilizable\nconst respuesta = await axios.get('${API_BASE}/users/1', {timeout: 10000});\n\n// Acceso directo a propiedades del objeto devuelto en response.data\nconsole.log(respuesta.data.name);  // "${respuesta.data?.name ?? "no informado"}"\nconsole.log(respuesta.data.email); // "${respuesta.data?.email ?? "no informado"}"\nconsole.log(respuesta.status);     // 200`; // Codigo didactico
                 } else if (metodo === 'post-article') { // Opcion: POST /posts
                     const nuevoArticulo = { title: 'Articulo Nuevo con Axios', body: 'Serializado transparentemente', userId: 1 }; // Objeto literal de datos
-                    respuesta = await axios.post(`${API_BASE}/posts`, nuevoArticulo); // Llamada a axios.post() pasando objeto directo
-                    codigoGenerado = `// 3. axios.post() — Envio de datos con serializacion automatica a JSON\nconst nuevoArticulo = {\n    title: 'Articulo Nuevo con Axios',\n    body: 'Serializado transparentemente',\n    userId: 1\n};\n\n// Axios serializa el objeto y agrega la cabecera Content-Type: application/json\nconst respuesta = await axios.post('${API_BASE}/posts', nuevoArticulo);\nconsole.log(respuesta.status); // 201 (Created)\nconsole.log(respuesta.data);   // Recurso con nuevo ID: ${respuesta.data.id || 101}`; // Codigo didactico
+                    respuesta = await axios.post(`${API_BASE}/posts`, nuevoArticulo, {timeout: 10000}); // Llamada a axios.post() pasando objeto directo
+                    codigoGenerado = `// 3. axios.post() — Envio de datos con serializacion automatica a JSON\nconst nuevoArticulo = {\n    title: 'Articulo Nuevo con Axios',\n    body: 'Serializado transparentemente',\n    userId: 1\n};\n\n// Axios serializa el objeto y agrega la cabecera Content-Type: application/json\nconst respuesta = await axios.post('${API_BASE}/posts', nuevoArticulo, {timeout: 10000});\nconsole.log(respuesta.status); // 201 (Created)\nconsole.log(respuesta.data);   // Recurso con nuevo ID: ${respuesta.data?.id ?? "no informado"}`; // Codigo didactico
                 } else if (metodo === 'put-article') { // Opcion: PUT /posts/1
                     const datosActualizados = { id: 1, title: 'Articulo Actualizado', body: 'Contenido modificado con PUT', userId: 1 }; // Datos de reemplazo
-                    respuesta = await axios.put(`${API_BASE}/posts/1`, datosActualizados); // Llamada a axios.put()
-                    codigoGenerado = `// 4. axios.put() — Actualizacion completa de recursos existentes\nconst datos = { id: 1, title: 'Articulo Actualizado', body: '...', userId: 1 };\nconst respuesta = await axios.put('${API_BASE}/posts/1', datos);\n\nconsole.log(respuesta.status); // 200 (OK)\nconsole.log(respuesta.data);   // Recurso modificado reflejado`; // Codigo didactico
+                    respuesta = await axios.put(`${API_BASE}/posts/1`, datosActualizados, {timeout: 10000}); // Llamada a axios.put()
+                    codigoGenerado = `// 4. axios.put() — Actualizacion completa de recursos existentes\nconst datos = { id: 1, title: 'Articulo Actualizado', body: '...', userId: 1 };\nconst respuesta = await axios.put('${API_BASE}/posts/1', datos, {timeout: 10000});\n\nconsole.log(respuesta.status); // 200 (OK)\nconsole.log(respuesta.data);   // Recurso modificado reflejado`; // Codigo didactico
                 } else if (metodo === 'delete-article') { // Opcion: DELETE /posts/1
-                    respuesta = await axios.delete(`${API_BASE}/posts/1`); // Llamada a axios.delete()
-                    codigoGenerado = `// 5. axios.delete() — Eliminacion de recursos por su endpoint\nconst respuesta = await axios.delete('${API_BASE}/posts/1');\n\nconsole.log(respuesta.status);     // 200 (OK)\nconsole.log(respuesta.statusText); // "OK"`; // Codigo didactico
+                    respuesta = await axios.delete(`${API_BASE}/posts/1`, {timeout: 10000}); // Llamada a axios.delete()
+                    codigoGenerado = `// 5. axios.delete() — Eliminacion de recursos por su endpoint\nconst respuesta = await axios.delete('${API_BASE}/posts/1', {timeout: 10000});\n\nconsole.log(respuesta.status);     // 200 (OK)\nconsole.log(respuesta.statusText); // "OK"`; // Codigo didactico
                 } // Fin de la seleccion de metodo
 
                 // Marcamos el monitor visual como completado exitosamente (verde esmeralda)
@@ -399,22 +442,10 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
                 ); // Fin de la serializacion
 
                 // Inyectamos el resultado en la caja de resultados
-                axiosResult.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
-                        <span style="color:#34d399; font-weight:700;">&#10004; response.data (JSON ya parseado):</span>
-                        <span style="color:#64748b; font-size:0.8rem;">${Array.isArray(respuesta.data) ? respuesta.data.length + ' elementos totales' : 'Objeto unico'}</span>
-                    </div>
-                    <pre style="color:#c4b5fd; font-size:0.82rem; margin:0; background:rgba(0,0,0,0.3); padding:0.8rem; border-radius:10px; border:1px solid rgba(255,255,255,0.05);">${dataPreview}${Array.isArray(respuesta.data) && respuesta.data.length > 3 ? '\n  ... (mostrando 3 de ' + respuesta.data.length + ')' : ''}</pre>
-                `; // Inserta el bloque de JSON formateado
+                renderResult(axiosResult, 'response.data (cuerpo transformado)', (dataPreview ?? 'Sin cuerpo') + (Array.isArray(respuesta.data) && respuesta.data.length > 3 ? '\n… (mostrando 3 de ' + respuesta.data.length + ')' : ''));
 
                 // Inyectamos una nota explicativa sobre el estado HTTP y la ventaja de Axios
-                axiosNote.innerHTML = `
-                    <span style="color:#94a3b8; font-size:0.85rem;">
-                        Estado HTTP: <strong style="color:#38bdf8;">${respuesta.status} ${respuesta.statusText}</strong> &bull;
-                        Metodo: <code style="color:#a78bfa;">${metodo.toUpperCase().split('-')[0]}</code> &bull;
-                        <em style="color:#34d399;">Datos entregados directamente en response.data sin fase intermedia .json()</em>
-                    </span>
-                `; // Inserta la nota explicativa
+                axiosNote.textContent = 'HTTP ' + respuesta.status + ' · Método ' + metodo.toUpperCase().split('-')[0] + ' · response.data no requiere .json(); comprueba el formato.';
 
                 // Actualizamos el bloque de codigo generado con el ejemplo JavaScript real
                 axiosCodePreview.textContent = codigoGenerado; // Despliega el codigo en el bloque pre
@@ -424,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
 
                 // Registramos los logs de exito en la terminal virtual
                 logToTerminal('axiosTerminal', `HTTP ${respuesta.status} ${respuesta.statusText} recibido del servidor`, 'success'); // Log de status
-                logToTerminal('axiosTerminal', `response.data entregado y parseado automaticamente por Axios`, 'success'); // Log de datos
+                logToTerminal('axiosTerminal', `response.data recibido; formato depende de la respuesta y configuración`, 'success'); // Log de datos
 
             } catch (error) { // Capturamos cualquier error ocurrido
                 // Marcamos el monitor visual como fallido (rojo)
@@ -433,8 +464,8 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
                 axiosStateText.textContent = `Error en peticion: ${error.message}`; // Mensaje de fallo
 
                 // Inyectamos el error en la caja de resultados
-                axiosResult.innerHTML = `<span style="color:#f87171; font-weight:700;">&#10008; Error capturado:</span> <span style="color:#cbd5e1;">${error.message}</span>`; // Muestra el mensaje
-                axiosNote.innerHTML = `<span style="color:#64748b; font-size:0.85rem;">Revisa la conexion de red o la consola de desarrollo (F12) para ver la traza completa.</span>`; // Nota
+                renderResult(axiosResult, 'Error capturado', describeAxiosError(error));
+                axiosNote.textContent = 'Comprueba estado HTTP, timeout, cancelación o configuración. No supongas que todo error es de red.';
 
                 // Registramos el error en la terminal virtual
                 logToTerminal('axiosTerminal', `ERROR: ${error.message}`, 'error'); // Log de error
@@ -507,7 +538,9 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
             logToTerminal('configTerminal', `Disparando peticion de escenario: "${escenario}" (timeout limite: ${timeout}ms)`, 'warning'); // Log
             await new Promise(r => setTimeout(r, 1000)); // Espera la finalizacion de la animacion
 
-            // Instanciamos el cliente Axios personalizado con la configuracion elegida
+            let codigoEscenario = ''; // Conserva el ejemplo incluso si la petición falla.
+            try {
+            // Instanciamos dentro de try para restaurar el botón ante errores de configuración.
             const api = axios.create({ // Crea la instancia reutilizable
                 baseURL: API_BASE, // URL raiz de la API que se concatenara a todas las rutas relativas
                 timeout: timeout, // Tiempo maximo de espera en milisegundos antes de abortar la peticion
@@ -517,9 +550,6 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
                 } // Fin de cabeceras
             }); // Fin de la creacion de la instancia
 
-            let codigoEscenario = ''; // Variable para almacenar el codigo de ejemplo a desplegar
-
-            try { // Bloque try para comprobar el comportamiento de resolucion o rechazo de Axios
                 let respuesta; // Almacenara el objeto de respuesta exitosa
 
                 if (escenario === 'ok') { // Escenario 1: Peticion exitosa GET /posts/1
@@ -528,7 +558,7 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
                 } else if (escenario === '404') { // Escenario 2: Error 404 (catch automatico)
                     // Solicitamos una ruta deliberadamente invalida para forzar un error HTTP 404
                     respuesta = await api.get('/recurso-inexistente-para-demostrar-el-catch-404'); // Ruta no existente
-                    codigoEscenario = `// 2. Catch automatico en Axios (Diferencia clave frente a Fetch)\nconst api = axios.create({ baseURL: '${API_BASE}' });\n\ntry {\n    // El servidor respondera con un 404 Not Found\n    const respuesta = await api.get('/ruta-que-no-existe');\n} catch (error) {\n    // Axios salta DIRECTAMENTE aqui sin chequear res.ok\n    console.log(error.response.status); // 404\n    console.log(error.message);         // "Request failed with status code 404"\n}`; // Codigo didactico
+                    codigoEscenario = `// 2. Catch automatico en Axios (Diferencia clave frente a Fetch)\nconst api = axios.create({ baseURL: '${API_BASE}' });\n\ntry {\n    // El servidor respondera con un 404 Not Found\n    const respuesta = await api.get('/ruta-que-no-existe');\n} catch (error) {\n    // Axios salta DIRECTAMENTE aqui sin chequear res.ok\n    console.log(error.response?.status); // 404 si el servidor responde\n    console.log(error.message);         // "Request failed with status code 404"\n}`; // Codigo didactico
                 } else if (escenario === 'create') { // Escenario 3: Creacion con POST (HTTP 201)
                     const payload = { title: 'Creado con axios.create()', body: 'Instancia personalizada', userId: 1 }; // Datos
                     respuesta = await api.post('/posts', payload); // Disparo de POST con la instancia
@@ -539,8 +569,8 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
                 } else if (escenario === 'timeout') { // Escenario 5: Timeout simulado
                     // Creamos una instancia con timeout ultra estricto de 1ms para forzar la expiracion
                     const apiTimeout = axios.create({ baseURL: API_BASE, timeout: 1 }); // Timeout de 1 milisegundo
-                    respuesta = await apiTimeout.get('/posts/1'); // Se abortara de inmediato
-                    codigoEscenario = `// 5. Control de tiempo limite (timeout) en axios.create()\nconst api = axios.create({\n    baseURL: '${API_BASE}',\n    timeout: 1 // 1ms provocara la cancelacion automatica de la peticion\n});\n\ntry {\n    await api.get('/posts/1');\n} catch (error) {\n    // Axios aborta la conexion y entrega un error de timeout\n    console.log(error.code);    // "ECONNABORTED"\n    console.log(error.message); // "timeout of 1ms exceeded"\n}`; // Codigo didactico
+                    respuesta = await apiTimeout.get('/posts/1'); // Puede vencer si el transporte supera el tiempo configurado
+                    codigoEscenario = `// 5. Control de tiempo limite (timeout) en axios.create()\nconst api = axios.create({\n    baseURL: '${API_BASE}',\n    timeout: 1 // 1ms puede producir timeout, no lo garantiza\n});\n\ntry {\n    await api.get('/posts/1');\n} catch (error) {\n    // Axios aborta la conexion y entrega un error de timeout\n    console.log(error.code);    // "ECONNABORTED"\n    console.log(error.message); // "timeout of 1ms exceeded"\n}`; // Codigo didactico
                 } // Fin de escenarios
 
                 // Si no salto al catch, la peticion fue exitosa (codigos 2xx)
@@ -553,11 +583,8 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
 
                 // Desplegamos el resultado
                 const dataPreview = JSON.stringify(Array.isArray(respuesta.data) ? respuesta.data.slice(0, 2) : respuesta.data, null, 2); // Vista previa
-                configResult.innerHTML = `
-                    <div style="color:#34d399; font-weight:700; margin-bottom:0.4rem;">&#10004; Respuesta exitosa de la instancia:</div>
-                    <pre style="color:#c4b5fd; font-size:0.82rem; margin:0; background:rgba(0,0,0,0.3); padding:0.8rem; border-radius:10px;">${dataPreview}</pre>
-                `; // Inserta resultado
-                configNote.innerHTML = `<span style="color:#94a3b8; font-size:0.85rem;">Instancia de Axios gestiono la URL base <code>${API_BASE}</code> y entrego los datos listos.</span>`; // Nota informativa
+                renderResult(configResult, 'Respuesta de la instancia', dataPreview);
+                configNote.textContent = 'Instancia con URL base ' + API_BASE + ' · Comprueba el tipo de response.data.';
 
                 configCodePreview.textContent = codigoEscenario; // Despliega el codigo fuente generado
                 logToTerminal('configTerminal', `Respuesta exitosa recibida: HTTP ${respuesta.status} ${respuesta.statusText}`, 'success'); // Log en terminal
@@ -572,23 +599,12 @@ document.addEventListener('DOMContentLoaded', () => { // Callback ejecutado cuan
                 configStateText.textContent = `Axios rechazo la promesa y salto al catch() — ${error.response ? 'HTTP ' + error.response.status : error.message}`; // Mensaje
 
                 // Desplegamos los detalles del error capturado automaticamente
-                configResult.innerHTML = `
-                    <div style="color:#f87171; font-weight:700; margin-bottom:0.4rem;">&#128680; Error capturado automaticamente en el catch():</div>
-                    <pre style="color:#f87171; font-size:0.82rem; margin:0; background:rgba(239,68,68,0.1); padding:0.8rem; border-radius:10px; border:1px solid rgba(239,68,68,0.25);">
-Mensaje: ${error.message}
-Codigo de estado: ${error.response ? error.response.status + ' (' + (error.response.statusText || 'Error HTTP') + ')' : 'Sin respuesta del servidor (Error de red / Timeout)'}
-Ruta solicitada: ${error.config ? error.config.baseURL + error.config.url : 'No disponible'}
-                    </pre>
-                `; // Muestra el detalle del error
+                renderResult(configResult, 'Error capturado', describeAxiosError(error) + (error.response ? '\nCuerpo: ' + JSON.stringify(error.response.data) : ''));
 
-                configNote.innerHTML = `
-                    <span style="color:#fbbf24; font-size:0.85rem;">
-                        &#128161; <strong>Diferencia con Fetch:</strong> En Fetch un 404 NO entra al catch; tendrias que escribir <code>if (!res.ok) throw new Error()</code>. En Axios, cualquier codigo no-2xx es rechazado por defecto.
-                    </span>
-                `; // Inserta la leccion didactica
+                configNote.textContent = 'Fetch no rechaza únicamente por 404; comprueba res.ok. Axios rechaza fuera de 2xx con validateStatus por defecto.';
 
                 // Asignamos el codigo de ejemplo representativo si no habia sido asignado
-                configCodePreview.textContent = codigoEscenario || `// Manejo automatico de errores en Axios\ntry {\n    const api = axios.create({ baseURL: '${API_BASE}' });\n    await api.get('/ruta-invalida');\n} catch (error) {\n    // Axios entrega los detalles del error en el objeto error.response\n    console.error('Codigo HTTP:', error.response.status); // 404\n    console.error('Mensaje:', error.message);\n}`; // Codigo de ejemplo
+                configCodePreview.textContent = codigoEscenario || `// Manejo automatico de errores en Axios\ntry {\n    const api = axios.create({ baseURL: '${API_BASE}' });\n    await api.get('/ruta-invalida');\n} catch (error) {\n    // Axios entrega los detalles del error en el objeto error.response\n    console.error('Codigo HTTP:', error.response?.status); // 404 si el servidor responde\n    console.error('Mensaje:', error.message);\n}`; // Codigo de ejemplo
 
                 // Registramos los logs de error en la terminal
                 logToTerminal('configTerminal', `CATCH AUTOMATICO DISPARADO: ${error.message}`, 'error'); // Log de error

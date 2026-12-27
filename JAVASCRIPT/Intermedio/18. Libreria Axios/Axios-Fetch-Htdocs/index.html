@@ -13,10 +13,9 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js" defer></script>
+    <!-- Axios es opcional: se solicita solo al pulsar el botón específico. -->
     <script src="main.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg" />
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
 <body class="mode-presentation" data-tech="js" data-course-id="js">
@@ -116,7 +115,7 @@ const { data: dataAxios } = await axios.post(url, datos);</code></pre></div>
         <span class="eyebrow">Trampa frecuente</span>
         <h2>El error clásico de fetch con 404 y 500</h2>
       </div>
-      <p><code>fetch()</code> <strong>no</strong> rechaza su promesa ante un 404 o 500; solo falla si no hay red. Debes validar <code>res.ok</code> manualmente:</p>
+      <p><code>fetch()</code> <strong>no</strong> rechaza su promesa ante un 404 o 500; puede fallar por transporte, CORS, cancelación o configuración; la lectura del cuerpo también puede fallar. Debes validar <code>res.ok</code> manualmente:</p>
       <pre class="code-box">const res = await fetch('/api/perfil');
 if (!res.ok) throw new Error(`HTTP ${res.status}`);
 const data = await res.json();</pre>
@@ -129,7 +128,7 @@ const data = await res.json();</pre>
         <h2>Transformando respuestas en Axios vs Fetch</h2>
       </div>
       <p>Con Axios obtienes directamente el cuerpo parseado mediante desestructuración <code>const { data, status } = await axios.get(...)</code>.</p>
-      <p class="http-util-axios-fetch-4">Si la API responde texto plano o un Blob (PDF/imagen), configura <code>responseType: 'blob'</code> en Axios o usa <code>await res.blob()</code> en Fetch.</p>
+      <p class="http-util-axios-fetch-4">Para texto usa responseType: text o res.text(); para PDF/imagen como Blob usa responseType: blob (navegador) o res.blob().</p>
     </section>
 
     <!-- Diapositiva 8: Peticiones concurrentes con Promise.all -->
@@ -138,7 +137,7 @@ const data = await res.json();</pre>
         <span class="eyebrow">Paralelismo</span>
         <h2>Peticiones concurrentes con Promise.all</h2>
       </div>
-      <p>Cuando dos endpoints no dependen entre sí, lánzalos en paralelo para reducir el tiempo total a la mitad:</p>
+      <p>Cuando dos endpoints no dependen entre sí, puedes solapar sus esperas; mide el tiempo total, no se garantiza reducirlo a la mitad:</p>
       <pre class="code-box">const [perfil, notificaciones] = await Promise.all([
   axios.get('/api/perfil'),
   axios.get('/api/notificaciones')
@@ -151,7 +150,7 @@ const data = await res.json();</pre>
         <span class="eyebrow">Entorno de laboratorio</span>
         <h2>Servir endpoints locales con htdocs / JSON</h2>
       </div>
-      <p>Al probar Axios y Fetch contra archivos locales en <code>htdocs</code>, recuerda usar rutas relativas (<code>./data.json</code>) y verificar en la pestaña <strong>Network</strong> que el MIME type sea <code>application/json</code>.</p>
+      <p>Al probar Axios y Fetch contra archivos locales desde un servidor HTTP (htdocs es una opción), recuerda usar rutas relativas (<code>./data.json</code>) y verificar en la pestaña <strong>Network</strong> que el MIME type sea <code>application/json</code>.</p>
     </section>
 
     <!-- Diapositiva 10: Cuándo elegir Fetch y cuándo Axios -->
@@ -162,7 +161,7 @@ const data = await res.json();</pre>
       </div>
       <ul class="bullet-list">
         <li>Elige <strong>Fetch</strong> en widgets ligeros, Edge Functions o proyectos donde quieras cero dependencias externas.</li>
-        <li>Elige <strong>Axios</strong> en SPAs grandes que necesiten interceptores de autenticación, refresh tokens automáticos y progreso de subida.</li>
+        <li>Elige <strong>Axios</strong> en SPAs grandes que necesiten interceptores configurados por tu aplicación y progreso de subida cuando el adaptador lo admita; no renueva tokens automáticamente.</li>
       </ul>
     </section>
 
@@ -171,9 +170,7 @@ const data = await res.json();</pre>
             <aside class="hosting-notice" role="note" aria-label="Instrucciones para visualizar la información">
             <span class="hosting-notice-icon" aria-hidden="true">i</span>
             <p>
-                <strong>Para visualizar la información:</strong> guarda esta carpeta dentro de
-                <code>htdocs</code> y abre el proyecto desde
-                <code>http://localhost/Axios-Fetch/</code>.
+                <strong>Para visualizar la información:</strong> sirve la academia por HTTP local (por ejemplo Live Server). XAMPP/htdocs es una alternativa, no un requisito.
             </p>
         </aside>
 
@@ -196,8 +193,7 @@ const data = await res.json();</pre>
                     <span class="method-badge">POST</span>
                 </div>
                 <p class="panel-copy">
-                    Selecciona el cliente HTTP y envía estos datos como JSON a
-                    JSONPlaceholder.
+                    Selecciona el cliente. El modo local modela la creación sin enviar datos; la práctica externa opcional envía únicamente datos ficticios a JSONPlaceholder.
                 </p>
 
                 <div class="client-picker" role="group" aria-label="Seleccionar cliente HTTP">
@@ -223,7 +219,11 @@ const data = await res.json();</pre>
                     manualmente si la respuesta HTTP fue exitosa.
                 </p>
 
+                <button type="button" class="secondary-button" id="loadAxiosOptional">Cargar Axios (opcional, conexión externa)</button>
+                <p id="axiosDependencyStatus" role="status">El modo local no necesita biblioteca.</p>
                 <form id="user-form">
+                    <label for="request-mode">Modo de práctica</label>
+                    <select id="request-mode" name="mode"><option value="local">Modelo local (sin transmisión)</option><option value="external">POST externo real (solo datos ficticios)</option></select>
                     <label for="name">Nombre</label>
                     <input
                         id="name"
@@ -232,7 +232,7 @@ const data = await res.json();</pre>
                         value="Ada Lovelace"
                         required
                         maxlength="60"
-                        autocomplete="name"
+                        autocomplete="off"
                     >
 
                     <label for="job">Ocupación</label>
@@ -266,7 +266,7 @@ const data = await res.json();</pre>
                     <span class="response-icon" aria-hidden="true">{ }</span>
                 </div>
                 <p class="panel-copy">
-                    La respuesta JSON y el estado HTTP se mostrarán aquí.
+                    El resultado identifica explícitamente el modelo local o el estado HTTP observado.
                 </p>
                 <pre
                     id="response-output"
@@ -275,7 +275,7 @@ const data = await res.json();</pre>
                 ><code>Esperando una petición...</code></pre>
                 <p class="response-note">
                     <span aria-hidden="true">↳</span>
-                    JSONPlaceholder simula la creación y devuelve los datos enviados.
+                    JSONPlaceholder simula la creación y devuelve datos cuando se elige el POST externo; el modo local no transmite.
                 </p>
                 <div class="user-actions" aria-label="Consultar datos del usuario">
                     <button id="nombre" class="secondary-button" type="button">
@@ -380,13 +380,13 @@ const data = await res.json();</pre>
 &lt;/script&gt;">Ejemplo en Vivo</button></div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const fake = new Response(JSON.stringify({ cliente: &#x27;Fetch&#x27;, ok: true }));
   fake.json().then(d =&gt; document.getElementById(&#x27;out&#x27;).textContent = &#x27;Fetch parsed: &#x27; + JSON.stringify(d));
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>

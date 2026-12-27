@@ -1,3 +1,4 @@
+// Práctica M39: compara el modelo local con POST real opcional y GET del archivo local. Depende del DOM, Fetch nativo y Axios solo si se carga expresamente.
 // Busca el formulario usado para enviar los datos del usuario.
 const formulario = document.querySelector("#user-form");
 // Busca el botón que envía el formulario con el cliente seleccionado.
@@ -28,11 +29,35 @@ const descripcionesCliente = {
     // Describe Fetch, que ya está incluido en los navegadores modernos.
     fetch: "Fetch viene integrado en el navegador; hay que comprobar manualmente si la respuesta HTTP fue exitosa.",
     // Describe Axios y su manejo automático de JSON y errores HTTP.
-    axios: "Axios es una biblioteca externa; transforma el JSON y gestiona los estados HTTP de error automáticamente."
+    axios: "Axios es una biblioteca externa; transforma el cuerpo según configuración y rechaza estados fuera de 2xx por defecto."
 }; // Termina el objeto con las descripciones de los clientes.
 
 // Selecciona Fetch como cliente inicial de la demostración.
 let clienteSeleccionado = "fetch";
+const modo = document.querySelector("#request-mode"); // Distingue modelo y petición verdadera.
+const loadButton = document.querySelector("#loadAxiosOptional");
+const dependencyStatus = document.querySelector("#axiosDependencyStatus");
+// Se pide la biblioteca sólo bajo acción explícita; no es requisito del modo local.
+loadButton.addEventListener("click", () => {
+    if (typeof window.axios !== "undefined") { dependencyStatus.textContent = "Axios disponible."; return; }
+    loadButton.disabled = true;
+    dependencyStatus.textContent = "Cargando biblioteca externa…";
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js";
+    let done = false;
+    const finish = ok => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        loadButton.disabled = false;
+        if (!ok) script.remove();
+        dependencyStatus.textContent = ok ? "Axios disponible." : "Axios no disponible; utiliza el modo local o Fetch.";
+    };
+    const timer = setTimeout(() => finish(false), 10000);
+    script.addEventListener("load", () => finish(typeof window.axios !== "undefined"), {once:true});
+    script.addEventListener("error", () => finish(false), {once:true});
+    document.head.append(script);
+});
 
 // Recorre cada opción para registrar su interacción de clic.
 opcionesCliente.forEach((opcion) => { // Inicia el registro de opciones.
@@ -62,6 +87,8 @@ opcionesCliente.forEach((opcion) => { // Inicia el registro de opciones.
 formulario.addEventListener("submit", async (evento) => { // Inicia el controlador asíncrono del formulario.
     // Evita que el navegador recargue la página al enviar el formulario.
     evento.preventDefault();
+    if (botonEnviar.disabled) return; // Bloquea reenvíos por teclado o eventos programáticos.
+    const externo = modo.value === "external"; // Captura la opción para toda la operación.
 
     // Lee los campos del formulario como pares nombre y valor.
     const datosFormulario = new FormData(formulario);
@@ -73,10 +100,22 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
         job: datosFormulario.get("job").trim()
     }; // Termina el objeto de datos del usuario.
 
+    if (!usuario.name || !usuario.job) {
+        actualizarEstado("error", "Escribe nombre y ocupación ficticios, no sólo espacios.");
+        salidaRespuesta.textContent = "No se envió ningún dato.";
+        return;
+    }
+    // El modelo local no usa Axios ni presupone un servidor de escritura.
+    if (!externo) {
+        salidaRespuesta.textContent = JSON.stringify({ ...usuario, id: 1 }, null, 2);
+        actualizarEstado("success", "Modelo local · 201 hipotético, sin transmisión ni creación real.");
+        return;
+    }
     // Comunica qué cliente está enviando la petición.
     actualizarEstado("loading", `Enviando datos con ${clienteSeleccionado === "axios" ? "Axios" : "Fetch"}...`);
     // Deshabilita el botón mientras se procesa el envío.
     botonEnviar.disabled = true;
+    modo.disabled = true; // No permite cambiar el alcance de una petición en curso.
     // Deshabilita las opciones para no cambiar el cliente durante la petición.
     opcionesCliente.forEach((opcion) => { // Inicia el bloqueo de las opciones.
         // Impide que se pulse esta opción mientras se envían los datos.
@@ -85,6 +124,8 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
     // Indica en el panel de respuesta que la petición está en curso.
     salidaRespuesta.textContent = "Procesando petición...";
 
+    const controller = new AbortController();
+    const plazo = setTimeout(() => controller.abort(new DOMException("Tiempo agotado", "TimeoutError")), 10000);
     // Inicia el bloque que gestiona el resultado y los posibles errores.
     try { // Comienza la operación de red.
         // Ejecuta esta operación dentro del flujo interactivo (let respuesta;).
@@ -95,7 +136,7 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
             // Compara valor y tipo sin coerción implícita (typeof axios === "undefined").
             if (typeof axios === "undefined") { // Inicia la comprobación de Axios.
                 // Informa de forma explícita que no se pudo cargar Axios.
-                throw new Error("No se pudo cargar Axios. Comprueba tu conexión e inténtalo de nuevo.");
+                throw new Error("Axios no disponible. Carga la biblioteca explícitamente o elige Fetch.");
             } // Termina la comprobación de disponibilidad de Axios.
 
             // Envía los datos con Axios y limita la espera a diez segundos.
@@ -103,7 +144,8 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
                 // Ejecuta esta operación dentro del flujo interactivo (headers: { "Content-Type": "application/json).
                 headers: { "Content-Type": "application/json" },
                 // Cancela la petición si tarda más de diez segundos.
-                timeout: 10000
+                timeout: 10000,
+                signal: controller.signal
             }); // Termina la petición POST realizada con Axios.
             // Conserva el estado HTTP y los datos de la respuesta de Axios.
             respuesta = { status: resultado.status, data: resultado.data };
@@ -115,20 +157,16 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
                 // Ejecuta esta operación dentro del flujo interactivo (headers: { "Content-Type": "application/json).
                 headers: { "Content-Type": "application/json" },
                 // Convierte el objeto del usuario a texto JSON para enviarlo.
-                body: JSON.stringify(usuario)
+                body: JSON.stringify(usuario),
+                signal: controller.signal
             }); // Termina la petición POST realizada con Fetch.
-            // Convierte el cuerpo JSON de la respuesta en un objeto JavaScript.
-            const datos = await resultado.json();
-            // Conserva el estado HTTP y el objeto de respuesta de Fetch.
+            // Conserva el estado HTTP aunque el error tenga HTML o no tenga cuerpo.
+            if (!resultado.ok) {
+                salidaRespuesta.textContent = await resultado.text();
+                throw new Error("La solicitud falló con el estado HTTP " + resultado.status + ".");
+            }
+            const datos = resultado.status === 204 || resultado.status === 205 ? null : await resultado.json();
             respuesta = { status: resultado.status, data: datos };
-
-            // Fetch no rechaza automáticamente la promesa ante errores HTTP.
-            if (!resultado.ok) { // Inicia la comprobación del estado HTTP.
-                // Muestra cualquier detalle JSON proporcionado por el servidor.
-                salidaRespuesta.textContent = JSON.stringify(datos, null, 2);
-                // Lanza un error para mostrar el estado HTTP como fallo.
-                throw new Error(`La solicitud falló con el estado HTTP ${resultado.status}.`);
-            } // Termina la comprobación del estado HTTP.
         } // Termina la selección entre Axios y Fetch.
 
         // Muestra los datos recibidos como JSON con sangría legible.
@@ -152,6 +190,8 @@ formulario.addEventListener("submit", async (evento) => { // Inicia el controlad
             actualizarEstado("error", error.message || "No fue posible completar la petición.");
         } // Termina el manejo alternativo de errores.
     } finally { // Esta sección se ejecuta tanto si hay éxito como si hay error.
+        clearTimeout(plazo); // Evita un timeout tardío después de terminar.
+        modo.disabled = false;
         // Reactiva el botón principal cuando termina la petición.
         botonEnviar.disabled = false;
         // Reactiva las opciones para permitir elegir el cliente otra vez.
@@ -180,7 +220,7 @@ async function cargarDato(propiedad, salida, boton) { // Declara el cargador com
     // Inicia la lectura del archivo y el manejo de posibles errores.
     try { // Comienza la petición del archivo de información.
         // Solicita el archivo local que contiene el nombre y la edad.
-        const respuesta = await fetch("informacion.txt");
+        const respuesta = await fetch("informacion.txt", {signal: AbortSignal.timeout(5000)});
         // Corta la ejecución temprana si falta respuesta.ok para evitar referencias nulas.
         if (!respuesta.ok) { // Inicia la validación de la respuesta.
             // Informa del código HTTP si no se pudo leer el archivo.
@@ -190,7 +230,7 @@ async function cargarDato(propiedad, salida, boton) { // Declara el cargador com
         // Convierte el JSON del archivo en un objeto JavaScript.
         const informacion = await respuesta.json();
         // Corta la ejecución temprana si falta (propiedad in informacion para evitar referencias nulas.
-        if (!(propiedad in informacion)) { // Inicia la validación del campo solicitado.
+        if (!informacion || typeof informacion !== "object" || !Object.hasOwn(informacion, propiedad)) { // Inicia la validación del campo solicitado.
             // Informa qué propiedad falta en el archivo de datos.
             throw new Error(`No se encontró el campo "${propiedad}" en informacion.txt.`);
         } // Termina la validación del campo solicitado.
