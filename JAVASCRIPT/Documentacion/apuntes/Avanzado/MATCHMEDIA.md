@@ -1,6 +1,8 @@
 # GUÍA — `window.matchMedia()` en JavaScript (Media Queries Dinámicas)
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
+> **Nivel:** Avanzado · M42
+> **Prerrequisitos:** M19 eventos, M30 tamaño del viewport y media queries del curso CSS. M41 aporta criterio de rendimiento.
+> **Objetivos:** interpretar matches/media, configurar una lectura inicial, suscribir y retirar listeners, comparar resize y CSS y distinguir sensor real de simulación.
 > **Objetivo:** Comprender cómo evaluar consultas de medios (*Media Queries*) de CSS directamente desde JavaScript, dominar la propiedad `matches` y el evento `change` (`onchange`), y aprender cuándo utilizar `matchMedia()` frente al evento `resize` tradicional para crear interfaces adaptativas y eficientes.
 
 ---
@@ -15,10 +17,11 @@ A diferencia de las *Media Queries* tradicionales en hojas de estilo CSS —que 
 
 # Sintaxis básica y anatomía de una consulta
 
-La sintaxis moderna en JavaScript consiste en pasar una cadena de texto con una regla *Media Query* válida (entre paréntesis) al método `window.matchMedia()`:
+La sintaxis moderna en JavaScript consiste en pasar una cadena de texto con una consulta CSS válida (características entre paréntesis; tipos como screen o print sin ellos) al método `window.matchMedia()`:
 
 ```javascript
-const mediaQueryList = window.matchMedia("(condicion-css)");
+const mediaQueryList = window.matchMedia("(max-width: 768px)");
+console.log(mediaQueryList.matches, mediaQueryList.media);
 ```
 
 ### 🔍 Desglose de los elementos clave:
@@ -26,7 +29,7 @@ const mediaQueryList = window.matchMedia("(condicion-css)");
 2. **Objeto `MediaQueryList`:** El valor que retorna `matchMedia()`. Contiene el estado actual de la consulta y permite suscribirse a sus cambios.
 3. **Propiedad `matches` (Booleano):** Devuelve `true` si el documento cumple actualmente con la *Media Query* especificada, o `false` en caso contrario.
 4. **Propiedad `media` (String):** Devuelve la cadena de la consulta serializada que se está evaluando.
-5. **Evento `change` / propiedad `onchange`:** Se dispara **exclusivamente en el instante en que el resultado de `matches` cambia** de `true` a `false` o de `false` a `true`.
+5. **Evento `change` / propiedad `onchange`:** Se dispara cuando el navegador notifica una transición del resultado de `matches` de `true` a `false` o de `false` a `true`.
 
 ---
 
@@ -62,7 +65,7 @@ Para entender por qué `matchMedia()` es el estándar recomendado para lógica *
 
 ### Estructura tradicional (`window.resize` + `innerWidth`)
 ```javascript
-// ⚠️ Se dispara decenas o cientos de veces por segundo al arrastrar la ventana
+// Puede ejecutarse con frecuencia durante un redimensionamiento.
 window.addEventListener("resize", () => {
     if (window.innerWidth <= 768) {
         console.log("Estás en móvil");
@@ -74,12 +77,12 @@ window.addEventListener("resize", () => {
 
 ### Estructura moderna (`window.matchMedia`)
 ```javascript
-// ✅ Se dispara UNA sola vez justo cuando se cruza el límite de 768px
+// Notifica cambios en la coincidencia; no mide con precisión el instante del cruce.
 const mqMovil = window.matchMedia("(max-width: 768px)");
 
-mqMovil.onchange = (e) => {
-    console.log(e.matches ? "Estás en móvil" : "Estás en escritorio");
-};
+const mostrar = e => console.log(e.matches ? "Ancho <= 768px" : "Ancho > 768px");
+mostrar(mqMovil);
+mqMovil.onchange = mostrar;
 ```
 
 ---
@@ -120,7 +123,7 @@ Imagina cómo funciona el sistema de climatización de una oficina:
                         ¿Se cruzó el punto de quiebre?
                           ┌──────────┴──────────┐
                           ▼ No                  ▼ Sí
-               [ No hacer nada (0 CPU) ] [ Disparar callback con e.matches ]
+               [ Sin callback de change ] [ Disparar callback con e.matches ]
 ```
 
 ---
@@ -132,7 +135,7 @@ Debes utilizar `window.matchMedia()` siempre que necesites **sincronizar el comp
 * **Alterar la estructura del DOM:** Cuando en móvil necesitas mover un elemento de lugar (por ejemplo, pasar un buscador del encabezado al menú lateral) en lugar de duplicarlo y ocultarlo con `display: none`.
 * **Activar o destruir librerías de terceros:** Inicializar un carrusel táctil (*Swiper*), un mapa interactivo o una gráfica pesada únicamente en pantallas grandes o pequeñas.
 * **Detectar preferencias del sistema operativo:** Adaptar la lógica de tu aplicación al tema oscuro (`(prefers-color-scheme: dark)`), reducción de movimiento (`(prefers-reduced-motion: reduce)`) o alto contraste.
-* **Cambios de orientación o dispositivo de puntero:** Detectar si el usuario navega con un dedo táctil (`(pointer: coarse)`) o con un ratón preciso (`(pointer: fine)`).
+* **Cambios de orientación o dispositivo de puntero:** Detectar precisión del puntero principal (`coarse`, `fine`, `none`) y relación ancho/alto del viewport (`orientation`). No identifica un dispositivo ni excluye teclado u otros punteros.
 
 > **💡 Regla de oro:** Si el cambio es **puramente visual** (colores, tamaños de fuente, columnas de Grid o márgenes), usa **solo CSS (`@media`)**. Si el cambio requiere **ejecutar código, cargar datos o modificar eventos**, usa **`window.matchMedia()`**.
 
@@ -140,7 +143,7 @@ Debes utilizar `window.matchMedia()` siempre que necesites **sincronizar el comp
 
 # Buenas prácticas
 
-✅ **Usa paréntesis en la consulta:** Escribe siempre la condición encerrada entre paréntesis, tal como lo harías en una hoja de estilos: `"(max-width: 600px)"`.
+✅ **Usa paréntesis en la consulta:** Encierra las características de medios entre paréntesis; los tipos como screen o print y operadores no los requieren. Por ejemplo, tal como lo harías en una hoja de estilos: `"(max-width: 600px)"`.
 
 ✅ **Prefiere `addEventListener("change", fn)` sobre `onchange` en aplicaciones grandes:** Mientras que `mq.onchange = fn` sobrescribe cualquier manejador previo si otro módulo usa la misma referencia, `addEventListener` permite múltiples suscripciones limpias y facilita su eliminación con `removeEventListener`.
 
@@ -167,14 +170,16 @@ En versiones antiguas de Safari e Internet Explorer se utilizaba `mq.addListener
 ```javascript
 // ❌ EVITAR ESTO: Método obsoleto
 const mq = window.matchMedia("(min-width: 800px)");
-mq.addListener((e) => console.log(e.matches));
-
-// ✅ CORRECTO: Estándar moderno
-mq.addEventListener("change", (e) => console.log(e.matches));
+// Histórico; no registrar los dos a la vez.
+// mq.addListener((e) => console.log(e.matches));
+const registrar = e => console.log(e.matches);
+mq.addEventListener("change", registrar);
+// Al desmontar el componente:
+// mq.removeEventListener("change", registrar);
 ```
 
 ### ❌ Olvidar los paréntesis en la Media Query
-Si pasas la condición sin paréntesis, el navegador no podrá interpretar la regla correctamente y `matches` devolverá siempre `false` sin lanzar un error evidente.
+Si pasas una característica como max-width sin paréntesis, el navegador no podrá interpretar la regla correctamente y `matches` devolverá siempre `false` sin lanzar un error evidente.
 
 ```javascript
 // ❌ INCORRECTO: Falta de paréntesis, siempre evaluará a false
@@ -270,10 +275,12 @@ const configurarNavegacionAdaptativa = () => {
 
     // 4. Suscripción eficiente a futuros cruces del breakpoint
     consultaEscritorio.addEventListener("change", actualizarInterfaz);
+    // Conservamos la misma referencia de función para desmontar el componente.
+    return () => consultaEscritorio.removeEventListener("change", actualizarInterfaz);
 };
 
 // Inicializamos la configuración
-configurarNavegacionAdaptativa();
+const desmontar = configurarNavegacionAdaptativa();
 ```
 
 > **💡 Nota clave:** Observa que tanto el objeto `MediaQueryList` inicial como el objeto `MediaQueryListEvent` que recibe el *callback* poseen la propiedad `.matches`, lo que permite reutilizar exactamente la misma función `actualizarInterfaz` en ambos pasos.
@@ -284,7 +291,7 @@ configurarNavegacionAdaptativa();
 
 * **`window.matchMedia()`** permite evaluar reglas *Media Query* de CSS directamente desde JavaScript devolviendo un objeto `MediaQueryList`.
 * **La propiedad `matches`** indica con un booleano (`true`/`false`) si la condición se cumple en ese instante, mientras que **`change` (`onchange`)** dispara una notificación únicamente cuando ese estado cambia.
-* **Es mucho más eficiente que `window.resize`** porque evita ejecuciones innecesarias en cada píxel de movimiento, siendo la herramienta ideal para controlar lógica del DOM, librerías y preferencias del sistema.
+* **Evita callbacks innecesarios frente a `window.resize` cuando solo interesa la coincidencia**; ambos tienen coste y resize sigue siendo útil para medidas continuas, siendo la herramienta ideal para controlar lógica del DOM, librerías y preferencias del sistema.
 
 
 ---
@@ -307,10 +314,10 @@ const modoLigero = window.matchMedia("(max-width: 599px), (prefers-reduced-motio
 
 | Elemento | Tipo | Descripción |
 | :--- | :--- | :--- |
-| `window.matchMedia("(regla)")` | Método | Evalúa una Media Query CSS (paréntesis obligatorios) |
+| `window.matchMedia("(regla)")` | Método | Evalúa una consulta CSS (características entre paréntesis) |
 | `mql.matches` | Boolean | `true` si la condición se cumple actualmente |
 | `mql.media` | String | Cadena serializada de la consulta |
-| `mql.addEventListener("change", fn)` | Evento | Se dispara solo al cruzar el punto de quiebre |
+| `mql.addEventListener("change", fn)` | Evento | Notifica un cambio del booleano, incluidas preferencias sin redimensionar |
 | `mql.addListener()` ❌ | Obsoleto | Deprecado; usar siempre `addEventListener("change")` |
 
 ## Práctica de diagnóstico
@@ -322,3 +329,41 @@ Carga la vista ya por debajo del umbral de una media query.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Lee matches al iniciar. Esperar solo change deja la vista inicial sin configurar.
+
+
+## Laboratorio paso a paso y evaluación
+
+1. Abre el laboratorio M42, en modo real. Predice el valor de la consulta `(width < 600px)` antes de ver la tarjeta. El valor inicial es obtenido sin esperar eventos.
+2. Selecciona el modelo 375, luego 375 otra vez: el segundo clic no suma cambios a ninguna consulta. Cambia a 768: móvil y tablet cambian; escritorio no.
+3. Redimensiona la ventana real sin salir del modelo: el contador real puede aumentar, pero el ancho modelado permanece fijo. Las preferencias y orientación se leen del navegador, no del modelo.
+4. Restaura medición real; no debe inventarse un evento nativo. Prueba el editor de la última lámina: el resultado corresponde al viewport del iframe, no al documento superior.
+5. Ejecuta en Git Bash `node main.js` desde la carpeta del módulo, o pulsa el botón de consola. Es un modelo limitado (1024 px, preferencias fijadas), no una implementación de CSS ni un sustituto del navegador.
+
+### Reto y pistas graduadas
+
+- **Conceptual:** predice por qué dos lecturas consecutivas no constituyen dos eventos.
+- **Herramienta:** `matches` para fotografía inicial, `change` para transición y `removeEventListener` para desmontaje.
+- **Procedimiento:** en una página de prueba, compara un ancho inferior a 600, uno entre 600 y 1024 y uno mayor o igual a 1024; registra las tres coincidencias. Usa rangos sin huecos: `(width < 600px)`, `(600px <= width < 1024px)` y `(width >= 1024px)`.
+- **Solución razonada:** el siguiente observador registra estado inicial y solo las transiciones de la consulta; devuelve una limpieza que conserva la identidad del handler.
+
+```javascript
+function observarConsulta(mql, pintar) {
+    pintar(mql.matches); // Sin esperar el primer cambio.
+    const cambiar = evento => pintar(evento.matches);
+    mql.addEventListener("change", cambiar);
+    return () => mql.removeEventListener("change", cambiar);
+}
+```
+
+En una página de prueba: `const parar = observarConsulta(window.matchMedia("(width < 600px)"), console.log)`. Cruza el umbral en ambos sentidos y llama a `parar()`; después de parar no debe aparecer otro registro. Para estilos basta CSS. La prueba mide el contrato del evento, no CPU ni dominio. Completa también [Medios y Visibilidad](../../../Ejercicios/Avanzado/Medios%20y%20Visibilidad/index.html) después de M43.
+
+### Criterios de evaluación
+
+Explica los dos tipos de estado, predice dos transiciones y una ausencia de cambio, justifica cuándo usar CSS/resize/matchMedia, corrige la falta de lectura inicial y verifica retirada del listener. No supongas tipo de dispositivo ni cuantifiques CPU sin medición.
+
+## Referencias oficiales específicas
+
+- [CSSOM View — MediaQueryList](https://drafts.csswg.org/cssom-view/#the-mediaquerylist-interface).
+- [MDN — Window.matchMedia](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia).
+- [MDN — MediaQueryList change](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event).
+- [MDN — pointer](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer).

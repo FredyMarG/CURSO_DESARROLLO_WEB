@@ -27,7 +27,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">⚡</div>
                         <h3>Alto Rendimiento</h3>
-                        <p>Cero sobrecarga de CPU. Solo se notifica a JavaScript en el instante exacto en que se cruza el umbral de pantalla.</p>
+                        <p>El evento <code>change</code> avisa cuando cambia el booleano de la consulta; evita callbacks por cada cambio de tamaño, sin prometer costo cero.</p>
                     </div>
 
                     <div class="hero-card">
@@ -68,7 +68,7 @@
                     <div class="col-card glass-card">
                         <div class="card-icon">🔍</div>
                         <h3>Sintaxis Básica</h3>
-                        <p>Debes pasar siempre una regla de Media Query válida <strong>entre paréntesis obligatorios</strong>:</p>
+                        <p>Pasa una consulta CSS válida; encierra las características de medios entre paréntesis (los tipos <code>screen</code> o <code>print</code> no los requieren):</p>
                         <div class="code-snippet code-block">
                             <code>const mql = window.matchMedia("(max-width: 768px)");<br>
                             console.log(mql); // Retorna MediaQueryList</code>
@@ -181,9 +181,9 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
                     <div class="comp-card card-good glass-card">
                         <div class="comp-badge badge-success">✅ Moderno: window.matchMedia()</div>
                         <h3>Monitoreo Puntual a Nivel de Motor</h3>
-                        <p>Se dispara <strong>una única vez</strong> exclusivamente en el instante exacto en que se cruza el umbral definido.</p>
+                        <p>Se notifica cuando cambia el resultado de la consulta, no por cada píxel ni como cronómetro de alta precisión.</p>
                         <ul class="comp-list">
-                            <li>✔️ 0% de sobrecarga de CPU mientras la ventana cambia dentro del mismo rango.</li>
+                            <li>✔️ No hay callback de <code>change</code> mientras el resultado siga igual. El navegador aún evalúa estilos y consultas.</li>
                             <li>✔️ No requiere temporizadores, debouncing ni librerías externas.</li>
                             <li>✔️ Sincronizado a nivel nativo con el motor de renderizado CSS del navegador.</li>
                         </ul>
@@ -229,14 +229,14 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
                         <div class="feat-icon">🔄</div>
                         <h4>Orientación del Dispositivo</h4>
                         <div class="feat-code"><code>(orientation: landscape)</code></div>
-                        <p>Detecta si el dispositivo se encuentra en orientación horizontal o vertical, adaptando controles táctiles o layouts.</p>
+                        <p>Describe la relación entre ancho y alto del viewport, no necesariamente la orientación física del dispositivo.</p>
                     </div>
 
                     <div class="feature-card">
                         <div class="feat-icon">👆</div>
                         <h4>Tipo de Puntero</h4>
                         <div class="feat-code"><code>(pointer: coarse)</code></div>
-                        <p>Distingue entre interacción táctil (dedo grueso = <code>coarse</code>) y periféricos de alta precisión (ratón = <code>fine</code>).</p>
+                        <p>Describe precisión del puntero principal (coarse, fine o none); no identifica hardware ni excluye teclado y otros punteros.</p>
                     </div>
                 </div>
             </div>
@@ -411,17 +411,18 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
                     <span class="slide-badge slide-kicker">Simulador en Vivo</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Monitor Reactivo de Media Queries</h2>
                     <p class="slide-description academy-card-description">
-                        Observa en tiempo real cómo las instancias de <code>MediaQueryList</code> evalúan el viewport y registran disparos exactos de <code>change</code>.
+                        El sensor real cuenta eventos de MediaQueryList. Los botones solo modelan el ancho: no redimensionan la ventana, ni emiten eventos nativos. Compara dos veces el mismo botón y luego cruza un umbral.
                     </p>
                 </div>
 
+                <p>Prerrequisitos: M19 eventos, M30 tamaño de ventana y media queries de CSS. Objetivo: predecir la lectura inicial, distinguir un evento real de una transición modelada y justificar CSS frente a JS. La consola usa un modelo acotado, no el viewport.</p>
                 <!-- Dashboard Mockup de MatchMedia -->
                 <div class="mq-dashboard-mockup">
                     <!-- Panel superior: Medidor de Viewport en Tiempo Real -->
                     <div class="mq-viewport-meter" id="mqViewportMeter">
                         <div class="mq-meter-header">
-                            <div class="mq-resolution-text">
-                                <span>📐 Viewport Activo:</span>
+                            <div class="mq-resolution-text academy-flex-wrap">
+                                <span>📐 Ancho seleccionado × altura real:</span>
                                 <span id="mqResWidth">0</span>px × <span id="mqResHeight">0</span>px
                             </div>
                             <span class="badge badge-cyan" id="mqDeviceLabel">Escritorio</span>
@@ -432,14 +433,15 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
                     </div>
 
                     <!-- Rejilla de Tarjetas Reactivas de Breakpoints -->
-                    <div class="mq-breakpoints-grid" id="mqBreakpointsGrid">
+                    <p id="mqModeStatus" role="status" aria-live="polite">Modo real</p>
+                    <div class="mq-breakpoints-grid academy-grid-min-240" id="mqBreakpointsGrid">
                         <!-- Tarjeta 1: Móvil -->
                         <div class="mq-card" id="cardMqMobile">
-                            <div class="mq-card-top">
+                            <div class="mq-card-top academy-flex-wrap">
                                 <span class="mq-card-title">📱 Móvil Estrecho</span>
-                                <span class="mq-card-code">(max-width: 599px)</span>
+                                <span class="mq-card-code">(width &lt; 600px)</span>
                             </div>
-                            <div class="mq-card-footer">
+                            <div class="mq-card-footer academy-flex-wrap">
                                 <span class="mq-badge-match is-false" id="badgeMqMobile">matches: false</span>
                                 <span class="mq-change-count" id="countMqMobile">0 eventos</span>
                             </div>
@@ -447,11 +449,11 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
 
                         <!-- Tarjeta 2: Tablet -->
                         <div class="mq-card" id="cardMqTablet">
-                            <div class="mq-card-top">
+                            <div class="mq-card-top academy-flex-wrap">
                                 <span class="mq-card-title">💻 Tablet / Portátil</span>
-                                <span class="mq-card-code">(600px - 1023px)</span>
+                                <span class="mq-card-code">(600px &lt;= width &lt; 1024px)</span>
                             </div>
-                            <div class="mq-card-footer">
+                            <div class="mq-card-footer academy-flex-wrap">
                                 <span class="mq-badge-match is-false" id="badgeMqTablet">matches: false</span>
                                 <span class="mq-change-count" id="countMqTablet">0 eventos</span>
                             </div>
@@ -459,11 +461,11 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
 
                         <!-- Tarjeta 3: Escritorio -->
                         <div class="mq-card" id="cardMqDesktop">
-                            <div class="mq-card-top">
+                            <div class="mq-card-top academy-flex-wrap">
                                 <span class="mq-card-title">🖥️ Escritorio Amplio</span>
                                 <span class="mq-card-code">(min-width: 1024px)</span>
                             </div>
-                            <div class="mq-card-footer">
+                            <div class="mq-card-footer academy-flex-wrap">
                                 <span class="mq-badge-match is-false" id="badgeMqDesktop">matches: false</span>
                                 <span class="mq-change-count" id="countMqDesktop">0 eventos</span>
                             </div>
@@ -471,11 +473,11 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
 
                         <!-- Tarjeta 4: Modo Oscuro -->
                         <div class="mq-card" id="cardMqDark">
-                            <div class="mq-card-top">
+                            <div class="mq-card-top academy-flex-wrap">
                                 <span class="mq-card-title">🌙 Modo Oscuro SO</span>
                                 <span class="mq-card-code">(prefers-color-scheme: dark)</span>
                             </div>
-                            <div class="mq-card-footer">
+                            <div class="mq-card-footer academy-flex-wrap">
                                 <span class="mq-badge-match is-false" id="badgeMqDark">matches: false</span>
                                 <span class="mq-change-count" id="countMqDark">0 eventos</span>
                             </div>
@@ -483,11 +485,11 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
 
                         <!-- Tarjeta 5: Orientación -->
                         <div class="mq-card" id="cardMqLandscape">
-                            <div class="mq-card-top">
+                            <div class="mq-card-top academy-flex-wrap">
                                 <span class="mq-card-title">🔄 Orientación Horizontal</span>
                                 <span class="mq-card-code">(orientation: landscape)</span>
                             </div>
-                            <div class="mq-card-footer">
+                            <div class="mq-card-footer academy-flex-wrap">
                                 <span class="mq-badge-match is-false" id="badgeMqLandscape">matches: false</span>
                                 <span class="mq-change-count" id="countMqLandscape">0 eventos</span>
                             </div>
@@ -495,11 +497,11 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
 
                         <!-- Tarjeta 6: Puntero Preciso -->
                         <div class="mq-card" id="cardMqPointer">
-                            <div class="mq-card-top">
-                                <span class="mq-card-title">🖱️ Ratón Preciso</span>
+                            <div class="mq-card-top academy-flex-wrap">
+                                <span class="mq-card-title">🖱️ Puntero principal preciso</span>
                                 <span class="mq-card-code">(pointer: fine)</span>
                             </div>
-                            <div class="mq-card-footer">
+                            <div class="mq-card-footer academy-flex-wrap">
                                 <span class="mq-badge-match is-false" id="badgeMqPointer">matches: false</span>
                                 <span class="mq-change-count" id="countMqPointer">0 eventos</span>
                             </div>
@@ -508,15 +510,16 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
 
                     <!-- Controles Rápidos de Emulación -->
                     <div class="mq-simulator-controls" id="mqSimulatorControls">
-                        <button class="nav-btn" id="btnSimMobile">📱 Simular Móvil (375px)</button>
-                        <button class="nav-btn" id="btnSimTablet">💻 Simular Tablet (768px)</button>
-                        <button class="nav-btn" id="btnSimDesktop">🖥️ Simular Escritorio (1200px)</button>
-                        <button class="nav-btn" id="btnSimReal">🔄 Restablecer Medición Real</button>
-                        <button class="nav-btn" id="btnClearMqLogs">🧹 Limpiar Terminal</button>
+                        <button type="button" class="nav-btn" id="btnSimMobile" aria-pressed="false">📱 Simular Móvil (375px)</button>
+                        <button type="button" class="nav-btn" id="btnSimTablet" aria-pressed="false">💻 Simular Tablet (768px)</button>
+                        <button type="button" class="nav-btn" id="btnSimDesktop" aria-pressed="false">🖥️ Simular Escritorio (1200px)</button>
+                        <button type="button" class="nav-btn" id="btnSimReal" aria-pressed="true">🔄 Restablecer Medición Real</button>
+                        <button type="button" class="nav-btn" id="runMatchMediaExamples">Ejecutar modelo de consola</button>
+                        <button type="button" class="nav-btn" id="btnClearMqLogs">🧹 Limpiar Terminal</button>
                     </div>
 
                     <!-- Terminal de Registro en Vivo de Eventos -->
-                    <div class="mq-log-terminal" id="mqLogTerminal">
+                    <div class="mq-log-terminal" id="mqLogTerminal" role="log" aria-label="Registro de cambios de consultas">
                         <div class="mq-log-line">
                             <span class="mq-log-time">[00:00:00]</span>
                             <span>Inicializando listeners reactivos de window.matchMedia()...</span>
@@ -595,7 +598,7 @@ mqEscritorio.<span class="token-function">addEventListener</span>(<span class="t
                     <div class="hero-card">
                         <div class="hero-card-icon">⚡</div>
                         <h3>Rendimiento Óptimo</h3>
-                        <p>Reemplaza <code>window.addEventListener("resize")</code> por <code>matchMedia()</code> para liberar la CPU de llamadas continuas.</p>
+                        <p>Usa <code>matchMedia()</code> para decisiones por condiciones; conserva resize si necesitas medidas continuas y limita trabajo costoso.</p>
                     </div>
 
                     <div class="hero-card">
@@ -689,20 +692,25 @@ mq.addEventListener('change', fn)
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Matchmedia</h2>
+                <p>Este ejemplo observa el ancho de la vista previa (iframe), no el ancho de la ventana superior. Ajusta su tamaño para comprobar el evento.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
                     <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  document.getElementById('out').textContent = 'Prefiere modo oscuro: ' + mq.matches;
+  const mq = window.matchMedia('(width &lt;= 400px)');
+  const pintar = e =&gt; document.getElementById('out').textContent = 'Ancho del iframe &lt;= 400px: ' + e.matches;
+  pintar(mq);
+  mq.addEventListener('change', pintar);
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  document.getElementById('out').textContent = 'Prefiere modo oscuro: ' + mq.matches;
+  const mq = window.matchMedia('(width &lt;= 400px)');
+  const pintar = e =&gt; document.getElementById('out').textContent = 'Ancho del iframe &lt;= 400px: ' + e.matches;
+  pintar(mq);
+  mq.addEventListener('change', pintar);
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

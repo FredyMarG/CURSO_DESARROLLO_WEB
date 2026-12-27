@@ -3,8 +3,8 @@
  * 📱 JAVASCRIPT (AVANZADO): MÓDULO COMPLETO DE WINDOW.MATCHMEDIA()
  * ==============================================================================
  * Archivo: main.js
- * Propósito: Guía práctica ejecutable, comentada y explicada línea por línea al 100%
- * Ejecución: En consola del navegador o directamente en terminal con 'node main.js'
+ * Propósito: Guía de consola: modelo acotado a consultas del temario, sin modificar el navegador
+ * Ejecución: botón de la presentación o terminal Git Bash con 'node main.js' desde este directorio
  * 
  * TEMARIO DEL MÓDULO (DOCUMENTACION/apuntes/MATCHMEDIA.md):
  * 1. ¿Qué es window.matchMedia()? Media queries dinámicas evaluadas desde JavaScript
@@ -14,8 +14,8 @@
  * 5. Detección de preferencias del sistema:
  *    - Tema claro / oscuro: "(prefers-color-scheme: dark)"
  *    - Reducción de movimiento: "(prefers-reduced-motion: reduce)"
- *    - Orientación del dispositivo: "(orientation: landscape)" vs "(orientation: portrait)"
- *    - Tipo de puntero de entrada: "(pointer: coarse)" (táctil) vs "(pointer: fine)" (ratón)
+ *    - Orientación del viewport: "(orientation: landscape)" vs "(orientation: portrait)"
+ *    - Precisión del puntero principal: "(pointer: coarse)" vs "(pointer: fine)"
  * 6. Analogía del mundo real: El Termostato Inteligente 🌡️ frente al termómetro manual
  * 7. Diagrama de flujo de decisión: ¿Cuándo usar CSS puro (@media) vs matchMedia() en JS?
  * 8. Buenas prácticas: Paréntesis obligatorios en consultas y uso de addEventListener
@@ -30,6 +30,9 @@
 // Activamos el modo estricto de ECMAScript para asegurar código limpio y sin variables globales accidentales
 "use strict";
 
+function runMatchMediaExamples() {
+console.log("[MODELO DIDÁCTICO] viewport fijo 1024 px; no es window.matchMedia del navegador.");
+
 // Definimos una función auxiliar para imprimir encabezados visuales y separadores en la consola
 function imprimirSeparador(numeroBloque, titulo) {
     // Imprime un salto de línea inicial seguido de 78 caracteres de signo igual como borde superior
@@ -43,97 +46,36 @@ function imprimirSeparador(numeroBloque, titulo) {
 // ==============================================================================
 // 0. COMPATIBILIDAD UNIVERSAL: NAVEGADOR NATIVO + SIMULADOR PARA NODE.JS
 // ==============================================================================
-// En el navegador web existe 'window.matchMedia' de forma nativa. Para que este archivo
-// pueda ejecutarse también en la terminal mediante 'node main.js' con fines educativos,
-// creamos una implementación fidedigna que emula la API W3C de MediaQueryList:
-
-// Evaluamos si el objeto nativo matchMedia se encuentra ausente en el entorno de ejecución
-if (typeof matchMedia === "undefined") {
-    // Definimos el ancho y alto simulados del viewport para la terminal de Node.js
-    let simulatedWidth = 1024;
-    // Definimos la orientación simulada del sistema
-    let simulatedDarkMode = true;
-
-    // Asignamos una función simuladora al entorno global de Node.js
-    globalThis.matchMedia = (mediaQueryString) => {
-        // Función interna que evalúa si la consulta se cumple según las variables simuladas
-        const evaluarMatches = () => {
-            // Evaluamos max-width
-            const matchMaxWidth = mediaQueryString.match(/\(max-width:\s*(\d+)px\)/);
-            // Bifurca la lógica cuando se cumple (matchMaxWidth).
-            if (matchMaxWidth) {
-                // Entrega simulatedWidth <= parseInt(matchMaxWidth[1], al invocador.
-                return simulatedWidth <= parseInt(matchMaxWidth[1], 10);
-            }
-            // Evaluamos min-width
-            const matchMinWidth = mediaQueryString.match(/\(min-width:\s*(\d+)px\)/);
-            // Bifurca la lógica cuando se cumple (matchMinWidth).
-            if (matchMinWidth) {
-                // Entrega simulatedWidth >= parseInt(matchMinWidth[1], al invocador.
-                return simulatedWidth >= parseInt(matchMinWidth[1], 10);
-            }
-            // Evaluamos prefers-color-scheme: dark
-            if (mediaQueryString.includes("prefers-color-scheme: dark")) {
-                // Entrega simulatedDarkMode al invocador.
-                return simulatedDarkMode;
-            }
-            // Evaluamos orientation: landscape
-            if (mediaQueryString.includes("orientation: landscape")) {
-                // Entrega true al invocador.
-                return true;
-            }
-            // Por defecto retornamos falso si no coincide con las reglas emuladas
-            return false;
-        };
-
-        // Objeto MediaQueryList con sus propiedades y métodos estándar
-        const mql = {
-            // Cadena de texto de la consulta serializada
-            media: mediaQueryString,
-            // Estado booleano actual de coincidencia
-            matches: evaluarMatches(),
-            // Manejador clásico onchange
-            onchange: null,
-            // Registro de escuchadores múltiples
-            _listeners: [],
-            // Método estándar para registrar escuchadores del evento 'change'
-            addEventListener(evento, callback) {
-                // Compara valor y tipo sin coerción implícita (evento === "change").
-                if (evento === "change") {
-                    this._listeners.push(callback);
-                }
-            },
-            // Método estándar para remover escuchadores
-            removeEventListener(evento, callback) {
-                // Compara valor y tipo sin coerción implícita (evento === "change").
-                if (evento === "change") {
-                    this._listeners = this._listeners.filter(cb => cb !== callback);
-                }
-            },
-            // Método deprecado conservado únicamente por retrocompatibilidad
-            addListener(callback) {
-                // Escucha el evento "change" en this para actualizar el estado y la vista ante la interacción.
-                this.addEventListener("change", callback);
-            },
-            // Método deprecado de remoción
-            removeListener(callback) {
-                this.removeEventListener("change", callback);
-            },
-            // Método auxiliar del simulador para emular un cambio de pantalla o tema
-            _triggerChange(nuevoEstadoMatches) {
-                this.matches = nuevoEstadoMatches;
-                // Constante eventObj: construye el objeto de configuración o estado para 09. Matchmedia.
-                const eventObj = { matches: nuevoEstadoMatches, media: this.media };
-                // Compara valor y tipo sin coerción implícita (typeof this.onchange === "function").
-                if (typeof this.onchange === "function") {
-                    this.onchange(eventObj);
-                }
-                this._listeners.forEach(cb => cb(eventObj));
-            }
-        };
-
-        // Retornamos el objeto MediaQueryList construido
-        return mql;
+// El modelo local solo entiende las consultas usadas abajo; no pretende ser un parser CSS.
+const width = 1024;
+const simulatedPreferences = new Map([
+    ["(prefers-color-scheme: dark)", true],
+    ["(prefers-reduced-motion: reduce)", false],
+    ["(orientation: landscape)", true],
+    ["(pointer: coarse)", false]
+]);
+function matchMedia(query) {
+    // Evalúa cada condición de una conjunción, no la primera coincidencia únicamente.
+    const matches = query.split(" and ").every(part => {
+        if (simulatedPreferences.has(part)) return simulatedPreferences.get(part);
+        const limit = /^\((min|max)-width: (\d+)px\)$/.exec(part);
+        if (!limit) throw new Error("Consulta fuera del modelo: " + part);
+        return limit[1] === "min" ? width >= Number(limit[2]) : width <= Number(limit[2]);
+    });
+    const listeners = new Set();
+    // .matches es modificable solo dentro de este modelo; en la API real es de lectura.
+    return {
+        media: query, matches, onchange: null,
+        addEventListener(type, fn) { if (type === "change") listeners.add(fn); },
+        removeEventListener(type, fn) { if (type === "change") listeners.delete(fn); },
+        // Método auxiliar exclusivo del modelo, nunca disponible en MediaQueryList real.
+        _triggerChange(next) {
+            if (this.matches === next) return; // Una lectura idéntica no es una transición.
+            this.matches = next;
+            const event = {matches:next, media:query};
+            if (typeof this.onchange === "function") this.onchange(event);
+            for (const listener of listeners) listener(event);
+        }
     };
 }
 
@@ -179,7 +121,11 @@ manejarCambioDeDispositivo(consultaEscritorio);
 
 // PASO 2: Suscripción al evento 'change' para reaccionar a futuros cruces de la barrera de 1024px
 consultaEscritorio.addEventListener("change", manejarCambioDeDispositivo);
-console.log("Paso 2: Oyente registrado exitosamente mediante addEventListener('change', ...).");
+console.log("Paso 2: Oyente registrado en el modelo.");
+// Dos valores iguales consecutivos solo producen una transición; volver a true produce otra.
+consultaEscritorio._triggerChange(false);
+consultaEscritorio._triggerChange(false);
+consultaEscritorio._triggerChange(true);
 
 // ==============================================================================
 // 3. COMPARATIVA DE RENDIMIENTO: resize TRADICIONAL VS matchMedia MODERNO
@@ -188,15 +134,15 @@ imprimirSeparador(3, "RENDIMIENTO: window.resize TRADICIONAL VS. matchMedia() MO
 
 // Explicamos la sobrecarga del evento resize
 console.log("⚠️ window.addEventListener('resize'):");
-console.log("   - Se ejecuta decenas de veces POR SEGUNDO mientras el usuario arrastra la ventana.");
-console.log("   - Provoca saturación del hilo principal de JavaScript y tirones visuales (jank).");
-console.log("   - Obliga a implementar 'debouncing' o 'throttling' manual para no colapsar la CPU.\n");
+console.log("   - Puede ejecutarse muchas veces al redimensionar; la frecuencia depende del navegador.");
+console.log("   - Un callback costoso y frecuente puede causar tirones visuales.");
+console.log("   - Si el cálculo es costoso, considera reducir la frecuencia de ejecución.\n");
 
 // Explicamos la eficiencia de matchMedia
 console.log("✅ window.matchMedia():");
-console.log("   - Es gestionado internamente por el motor de renderizado del navegador a nivel de C++.");
-console.log("   - Consume CERO ciclos de CPU mientras la ventana se redimensiona dentro del mismo rango.");
-console.log("   - Dispara el evento 'change' EXACTAMENTE UNA VEZ cuando se cruza el punto de quiebre.");
+console.log("   - El navegador evalúa la consulta CSS y notifica cambios en su coincidencia.");
+console.log("   - Evita ejecutar este callback si la consulta conserva su valor; no garantiza CPU cero.");
+console.log("   - Notifica transiciones del booleano de la consulta; no es un cronómetro.");
 
 // ==============================================================================
 // 4. DETECCIÓN DE PREFERENCIAS DEL SISTEMA OPERATIVO Y ACCESIBILIDAD
@@ -205,7 +151,7 @@ imprimirSeparador(4, "CONSULTAS AVANZADAS: MODO OSCURO, ACCESIBILIDAD Y ORIENTAC
 
 // 1. Detección del esquema de color preferido por el usuario en su sistema operativo
 const consultaTemaOscuro = matchMedia("(prefers-color-scheme: dark)");
-console.log("🌙 ¿El sistema del usuario tiene activado el Tema Oscuro?:", consultaTemaOscuro.matches);
+console.log("🌙 ¿Preferencia de esquema oscuro en el modelo?:", consultaTemaOscuro.matches);
 
 // 2. Detección de preferencia de reducción de movimiento por accesibilidad (vestibular)
 const consultaMovimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
@@ -213,11 +159,11 @@ console.log("🏃 ¿El usuario solicitó reducir animaciones mareantes?:", consu
 
 // 3. Detección de la orientación de pantalla (landscape horizontal vs portrait vertical)
 const consultaOrientacionHorizontal = matchMedia("(orientation: landscape)");
-console.log("🔄 ¿Pantalla en orientación horizontal (Landscape)?:", consultaOrientacionHorizontal.matches);
+console.log("🔄 ¿Viewport en orientación horizontal según el modelo?:", consultaOrientacionHorizontal.matches);
 
 // 4. Detección del tipo de puntero de entrada (táctil vs ratón)
 const consultaPunteroTactil = matchMedia("(pointer: coarse)");
-console.log("👆 ¿El dispositivo de entrada principal es táctil (Dedo)?:", consultaPunteroTactil.matches);
+console.log("👆 ¿El puntero principal es de precisión gruesa según el modelo?:", consultaPunteroTactil.matches);
 
 // ==============================================================================
 // 5. ANALOGÍA DEL MUNDO REAL: EL TERMOSTATO INTELIGENTE 🌡️
@@ -282,6 +228,7 @@ console.log("\n📙 [SOLUCIÓN EJERCICIO NIVEL 3] Función configurarNavegacionA
 
 // Definimos la función completa solicitada en el temario
 const configurarNavegacionAdaptativa = () => {
+    const clases = new Set(); // Representa classList sin modificar document.body de la academia.
     // 1. Instanciamos la consulta con el punto de quiebre de 992px
     const consultaEscritorioNivel3 = matchMedia("(min-width: 992px)");
 
@@ -289,18 +236,12 @@ const configurarNavegacionAdaptativa = () => {
     const actualizarInterfaz = (evento) => {
         // Evaluamos si el viewport tiene al menos 992px de ancho
         if (evento.matches) {
-            // Si nos encontramos en navegador con DOM real
-            if (typeof document !== "undefined") {
-                // Ejecuta esta operación dentro del flujo interactivo (document.body.classList.add("desktop-nav");).
-                document.body.classList.add("desktop-nav");
-            }
+            // El modelo reproduce la intención de classList.add sin tocar la vista real.
+            clases.add("desktop-nav");
             console.log("  ↳ [Nivel 3]: Ancho >= 992px detectado. Clase 'desktop-nav' aplicada.");
         } else {
-            // Si es menor a 992px
-            if (typeof document !== "undefined") {
-                // Ejecuta esta operación dentro del flujo interactivo (document.body.classList.remove("desktop-nav").
-                document.body.classList.remove("desktop-nav");
-            }
+            // El modelo reproduce la intención de classList.remove.
+            clases.delete("desktop-nav");
             console.log("  ↳ [Nivel 3]: Ancho < 992px detectado. Clase 'desktop-nav' removida.");
         }
     };
@@ -330,11 +271,11 @@ const breakpoints = {
 // Función que inspecciona y determina la categoría de pantalla actual
 const diagnosticarPantalla = () => {
     // Bifurca la lógica cuando se cumple (breakpoints.movil.matches) return "📱 Dispos).
-    if (breakpoints.movil.matches) return "📱 Dispositivo Móvil (Smartphone)";
+    if (breakpoints.movil.matches) return "📱 Categoría de ancho móvil";
     // Bifurca la lógica cuando se cumple (breakpoints.tablet.matches).
-    if (breakpoints.tablet.matches) return "📟 Tablet / Pantalla Intermedia";
+    if (breakpoints.tablet.matches) return "📟 Categoría de ancho intermedio";
     // Bifurca la lógica cuando se cumple (breakpoints.escritorio.matches).
-    if (breakpoints.escritorio.matches) return "💻 Pantalla Grande de Escritorio";
+    if (breakpoints.escritorio.matches) return "💻 Categoría de ancho escritorio";
     // Entrega "🌐 Desconocido" al invocador.
     return "🌐 Desconocido";
 };
@@ -349,9 +290,15 @@ imprimirSeparador(8, "RESUMEN MAESTRO DEL MÓDULO MATCHMEDIA");
 
 console.log("1. 🎯 Propósito: window.matchMedia() une la potencia de CSS Media Queries con la lógica de JS.");
 console.log("2. 🔍 Propiedad .matches: Booleano inmediato (true / false) para tomar decisiones condicionales.");
-console.log("3. ⚡ Evento 'change': Se dispara con cero desperdicio de CPU solo al cruzar el breakpoint.");
+console.log("3. ⚡ Evento 'change': Notifica cambios de coincidencia; no se mide el consumo de CPU.");
 console.log("4. 🛡️ Buenas prácticas: Ejecutar siempre la función al inicio Y registrar addEventListener('change').");
 console.log("5. 🎨 Regla de Oro: Si el cambio es solo visual, usa @media en CSS. Si requiere lógica, usa matchMedia().");
 console.log("=".repeat(78));
-console.log("🎓 ¡Módulo de window.matchMedia() completado con éxito al 100%!");
+console.log("🎓 Fin de los ejemplos; contrasta el modelo con MediaQueryList real y resuelve los retos.");
 console.log("=".repeat(78) + "\n");
+
+}
+
+// Solo ejecuta el ejemplo al solicitarlo, o directamente desde la terminal.
+if (typeof window === "undefined") runMatchMediaExamples();
+else document.getElementById("runMatchMediaExamples")?.addEventListener("click", runMatchMediaExamples);

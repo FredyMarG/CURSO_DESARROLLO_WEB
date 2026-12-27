@@ -23,11 +23,11 @@
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
                 <p><strong>Competencias:</strong> M42 · matchMedia y M43 · Visibility Change para interfaces adaptables y eficientes.</p>
-                <p><strong>Prerrequisitos:</strong> M19 · Eventos, M24 · Window.</p>
-                <p><strong>Enunciado:</strong> Consulta en tiempo real window.matchMedia("(max-width: 768px)"), prefers-reduced-motion y document.visibilityState, registrando transiciones sin consumir recursos cuando la pestaña está oculta.</p>
+                <p><strong>Prerrequisitos:</strong> M19 · Eventos, M30 · Resize y M42–43 · MediaQueryList y Page Visibility.</p>
+                <p><strong>Enunciado:</strong> Consulta en tiempo real window.matchMedia("(max-width: 768px)"), prefers-reduced-motion y document.visibilityState, registrando transiciones observadas sin sondeo periódico. Una lectura manual no es un cambio. El sensor no mide atención ni identifica hardware.</p>
                 <p><strong>Datos de ejemplo:</strong> Consulta actual -> Estado de viewport, preferencia de animación y estado visible/hidden.</p>
                 <h3>Criterios de aceptación</h3>
-                <ul><li>Consulta matchMedia correctamente</li><li>Escucha visibilitychange en document</li><li>No falla si solo se consulta manualmente.</li></ul>
+                <ul><li>Lee matches y visibilityState al iniciar.</li><li>Escucha change en cada MediaQueryList y visibilitychange en document.</li><li>Diferencia consultas manuales y transiciones; no incrementa por repetir una consulta.</li><li>Predice el resultado antes y después de 768 px; distingue movimiento reducido de ancho y foco de visibilidad.</li></ul>
                             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -46,41 +46,62 @@
             <h2>Ayudas progresivas (31A. Medios y Visibilidad)</h2>
                 <details><summary>Pista 1 · Orientación conceptual</summary><p><code>window.matchMedia(consulta)</code> devuelve un objeto <code>MediaQueryList</code> cuya propiedad <code>.matches</code> es booleana.</p></details>
                 <details><summary>Pista 2 · Herramientas y APIs aplicadas</summary><p>Escucha el evento <code>change</code> sobre <code>MediaQueryList</code> y <code>visibilitychange</code> sobre <code>document</code>.</p></details>
-                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Crea las consultas de medios. 2) Lee <code>.matches</code> y <code>document.visibilityState</code>. 3) Reacciona solo cuando cambie el estado.</p></details>
+                <details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Crea las consultas de medios. 2) Lee <code>.matches</code> y <code>document.visibilityState</code>. 3) Guarda la lectura anterior y compara booleanos/estado; no cuentes consultas manuales como eventos.</p></details>
                 <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>matchMedia permite consultar condiciones CSS desde JavaScript. Los eventos change y visibilitychange actualizan el resultado sin sondeo periódico.</p>
-            <h3>Casos de prueba</h3><p>Ancho 768 px: móvil true; 769 px: false; activar movimiento reducido: true; ocultar pestaña: hidden; volver: visible; pulsar consulta manual: muestra estado actual.</p>
+            <h3>Casos de prueba</h3><p>Ancho 768 px: true; 769 px: false; activar movimiento reducido: true; ocultar pestaña: hidden; volver: visible. Dos consultas manuales no suman cambios. Cruza una vez el umbral y verifica que el contador de ancho sube solo por la transición observada. No se necesita temporizador.</p>
             <p><strong>Alternativa válida:</strong> Unificar las tres fuentes de eventos en una función que lea y represente las condiciones vigentes.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
- * Inspecciona MediaQueryList y Page Visibility API de forma reactiva.
+ * Práctica 31A · Inspecciona MediaQueryList y Page Visibility sin sondeo.
+ * Depende de dos controles del HTML y de las APIs nativas del navegador.
  */
 (function () {
-    const btn = document.getElementById("ex31a-check");
-    const salida = document.getElementById("ex31a-out");
+    'use strict';
+    const btn = document.getElementById('ex31a-check'); // Permite una lectura voluntaria.
+    const salida = document.getElementById('ex31a-out'); // Región de estado accesible.
     if (!btn || !salida) return;
 
-    const mqMobile = window.matchMedia("(max-width: 768px)");
-    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Conservamos las instancias para usar tanto la lectura inicial como sus eventos.
+    const mqMobile = window.matchMedia('(max-width: 768px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const read = () =&gt; ({
+        ancho: mqMobile.matches,
+        movimiento: mqReduced.matches,
+        visibilidad: document.visibilityState
+    });
+    let anterior = read(); // Una primera lectura no constituye una transición.
+    const cambios = {ancho:0,movimiento:0,visibilidad:0};
 
-    function actualizarEstado(origen) {
-        const estado = [
-            `Origen: ${origen}`,
-            `Móvil (&lt;=768px): ${mqMobile.matches}`,
-            `Movimiento reducido: ${mqReduced.matches}`,
-            `Visibilidad: ${document.visibilityState}`
-        ].join(" | ");
-        salida.className = "output academy-feedback-result academy-feedback-success"; // Identifica el estado de la práctica con la plantilla global.
-        salida.textContent = estado;
+    function actualizarEstado(origen, contar) {
+        const actual = read();
+        // Una consulta manual informa, pero no incrementa contadores de eventos.
+        if (contar) {
+            for (const clave of Object.keys(cambios)) {
+                if (anterior[clave] !== actual[clave]) cambios[clave]++;
+            }
+            anterior = actual;
+        }
+        // Se muestra el valor del sensor y cuántas transiciones observó el manejador.
+        salida.className = 'output academy-feedback-result academy-feedback-success';
+        salida.textContent = [
+            'Origen: ' + origen,
+            'Ancho &lt;=768px: ' + actual.ancho,
+            'Movimiento reducido: ' + actual.movimiento,
+            'Visibilidad: ' + actual.visibilidad,
+            'Cambios observados: ancho ' + cambios.ancho +
+                ', movimiento ' + cambios.movimiento + ', visibilidad ' + cambios.visibilidad
+        ].join(' | ');
     }
 
-    btn.addEventListener("click", () =&gt; actualizarEstado("consulta manual"));
-    mqMobile.addEventListener("change", () =&gt; actualizarEstado("cambio de viewport"));
-    mqReduced.addEventListener("change", () =&gt; actualizarEstado("cambio de movimiento reducido"));
-    actualizarEstado("inicio");
-    document.addEventListener("visibilitychange", () =&gt; actualizarEstado("visibilitychange"));
+    // Las suscripciones observan el estado sin crear intervalos ni interpretar HTML.
+    btn.addEventListener('click', () =&gt; actualizarEstado('consulta manual',false));
+    mqMobile.addEventListener('change', () =&gt; actualizarEstado('cambio de viewport',true));
+    mqReduced.addEventListener('change', () =&gt; actualizarEstado('cambio de movimiento reducido',true));
+    document.addEventListener('visibilitychange', () =&gt; actualizarEstado('visibilitychange',true));
+    actualizarEstado('inicio',false); // Sincroniza antes de que se produzca el primer evento.
 })();</code></pre>
         </details>
             </section>

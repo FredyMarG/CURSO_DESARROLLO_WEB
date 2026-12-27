@@ -1,6 +1,8 @@
 # GUÍA COMPLETA — Page Visibility API (`visibilitychange`) en JavaScript
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)  
+> **Nivel:** Avanzado · M43
+> **Prerrequisitos:** M19 eventos, M31 temporizadores, M34 promesas y M42 sensores reactivos.
+> **Objetivos:** leer visibilidad inicial, reaccionar a transiciones, separar foco y atención, medir tiempo por tramos y detener/reanudar trabajo con intención explícita.  
 > **Objetivo:** Dominar la API nativa de Visibilidad de Página (*Page Visibility API*) en JavaScript para detectar cuándo el usuario cambia de pestaña, minimiza el navegador o bloquea la pantalla, optimizando así el consumo de batería, red y recursos del sistema.
 
 ---
@@ -11,7 +13,7 @@ La **Page Visibility API** proporciona una forma nativa y estandarizada de saber
 
 Anteriormente, los desarrolladores intentaban adivinar este comportamiento escuchando los eventos `focus` y `blur` del objeto `window`. Sin embargo, esos eventos fallaban con frecuencia: por ejemplo, si el usuario hacía clic en la barra de direcciones o abría las herramientas de desarrollo (*DevTools*), `window.blur` se disparaba aunque la página siguiera perfectamente visible en pantalla.
 
-Hoy en día, el evento **`visibilitychange`** resuelve este problema informando con precisión si la pestaña está realmente activa a la vista o en segundo plano.
+Hoy en día, el evento **`visibilitychange`** resuelve este problema informando el estado de visibilidad que comunica el navegador; no mide foco, atención ni visibilidad de cada región del DOM.
 
 ---
 
@@ -19,7 +21,7 @@ Hoy en día, el evento **`visibilitychange`** resuelve este problema informando 
 
 El evento **`visibilitychange`** se dispara directamente sobre el objeto **`document`** cada vez que el estado de visibilidad de la pestaña cambia (al pasar de visible a oculta, o viceversa).
 
-* **Objetivo de escucha:** Siempre se registra en `document.addEventListener("visibilitychange", ...)` (no en `window`).
+* **Objetivo de escucha:** El destino del evento es document; registra allí el manejador de forma explícita.
 * **Parámetro del evento:** El objeto del evento (`e`) no contiene directamente el nuevo estado; este debe consultarse leyendo las propiedades del `document` dentro del *callback*.
 
 ```javascript
@@ -75,10 +77,10 @@ Controlar la visibilidad de la pestaña permite construir aplicaciones web mucho
 * Detener motores de renderizado, bucles de juego o carruseles automáticos cuando nadie está mirando la pantalla, reduciendo el uso de CPU/GPU y ahorrando batería.
 
 ### 4. Analítica web y métricas reales de lectura 📊
-* Medir con exactitud cuánto tiempo real pasó un usuario leyendo un artículo, descartando las horas en las que dejó la pestaña abierta en segundo plano sin mirarla.
+* Estimar cuánto tiempo la página fue visible, sin confundirlo con lectura o atención real. Los intervalos se limitan en segundo plano; para duración usa diferencias de tiempo y transiciones.
 
 ### 5. Gestión de sesiones y seguridad 🔒
-* Iniciar cuentas regresivas de cierre de sesión por inactividad o difuminar información bancaria sensible cuando la aplicación pasa a segundo plano.
+* Difuminar información sensible en la vista puede mejorar privacidad visual. No es una barrera de seguridad, no acredita inactividad ni sustituye expiración de sesión y autorización en el servidor.
 
 ---
 
@@ -146,54 +148,59 @@ Controlar la visibilidad de la pestaña permite construir aplicaciones web mucho
 
 # Proyecto Integrador: Reproductor de Video Inteligente
 
-A continuación se presenta una implementación completa de un reproductor de video que se pausa automáticamente cuando el usuario abandona la pestaña y se reanuda al volver, respetando si el usuario lo había pausado manualmente:
+Práctica avanzada opcional con un archivo de video local propio llamado tutorial-javascript.mp4 junto al HTML (no se incluye ese video). El laboratorio de la presentación funciona sin archivo y modela la política. Los botones propios conservan la intención manual, y se controla el posible rechazo de play().
 
 ```html
 <!-- Estructura HTML -->
 <div class="contenedor-video">
-    <video id="video-principal" width="640" controls>
+    <video id="video-principal" width="640">
         <source src="tutorial-javascript.mp4" type="video/mp4">
         Tu navegador no soporta la etiqueta de video.
     </video>
-    <p id="estado-reproductor">Estado: Listo para reproducir</p>
+    <button type="button" id="reproducir">Reproducir</button>
+    <button type="button" id="pausar">Pausar</button>
+    <p id="estado-reproductor" role="status">Estado: Listo para reproducir</p>
 </div>
 ```
 
 ```javascript
-// Lógica de JavaScript Moderno
 const video = document.getElementById("video-principal");
-const textoEstado = document.getElementById("estado-reproductor");
+const estado = document.getElementById("estado-reproductor");
+let quiereReproducir = false;
+let revision = 0;
 
-// Bandera para recordar si el video se pausó por cambio de pestaña
-let pausadoAutomaticamente = false;
-
-document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") {
-        // Solo pausamos si el video estaba reproduciéndose activamente
-        if (!video.paused) {
-            video.pause();
-            pausadoAutomaticamente = true;
-            document.title = "⏸️ Video en pausa - Vuelve pronto";
-        }
-    } else if (document.visibilityState === "visible") {
-        // Solo reanudamos si fue pausado por el sistema al ocultar la pestaña
-        if (pausadoAutomaticamente) {
-            video.play();
-            pausadoAutomaticamente = false;
-            document.title = "▶️ Reproduciendo tutorial";
-            textoEstado.innerText = "Estado: Reproducción reanudada automáticamente";
-        }
+async function sincronizar() {
+    const actual = ++revision; // Solo la solicitud reciente actualiza el estado.
+    if (document.hidden || !quiereReproducir) {
+        video.pause();
+        estado.textContent = "Pausa";
+        return;
     }
-});
-
-// Si el usuario pausa manualmente, reiniciamos la bandera de control
-video.addEventListener("pause", () => {
-    if (document.visibilityState === "visible") {
-        pausadoAutomaticamente = false;
-        textoEstado.innerText = "Estado: Pausado manualmente por el usuario";
+    try {
+        await video.play();
+        // Puede haberse ocultado la página durante la promesa.
+        if (document.hidden || !quiereReproducir) video.pause();
+        if (actual === revision) estado.textContent = video.paused ? "Pausa" : "Reproduciendo";
+    } catch {
+        if (actual !== revision) return;
+        estado.textContent = document.hidden || !quiereReproducir
+            ? "Pausa" : "No se pudo reproducir: comprueba el archivo y reintenta.";
     }
+}
+document.getElementById("reproducir").addEventListener("click", () => {
+    quiereReproducir = true;
+    sincronizar();
 });
+document.getElementById("pausar").addEventListener("click", () => {
+    quiereReproducir = false;
+    sincronizar();
+});
+document.addEventListener("visibilitychange", sincronizar);
+sincronizar();
 ```
+
+
+Una variante con controles nativos guarda una bandera de pausa automática solo cuando estaba reproduciendo y la borra ante una pausa manual; hay que distinguir también eventos de pausa iniciados por el programa. Con los dos botones propios, la intención manual simplifica ese contrato. Para uso real incluye controles de volumen, subtítulos y alternativas de acceso adecuados al contenido.
 
 ---
 
@@ -201,8 +208,8 @@ video.addEventListener("pause", () => {
 
 * **La Page Visibility API** permite detectar con precisión cuándo una pestaña pasa a primer o segundo plano mediante el evento **`visibilitychange`** en el objeto `document`.
 * **La propiedad `document.visibilityState`** devuelve `"visible"` o `"hidden"` (mientras que `document.hidden` devuelve un booleano `true` o `false`).
-* **Sus principales usos** incluyen pausar contenido multimedia, detener peticiones periódicas a APIs (*polling*), ahorrar batería en animaciones y medir tiempos reales de lectura.
-* **A diferencia de `window.blur`**, esta API no genera falsos positivos cuando el usuario interactúa con la interfaz del navegador o ventanas divididas.
+* **Sus principales usos** incluyen pausar contenido multimedia, detener peticiones periódicas a APIs (*polling*), ahorrar batería en animaciones y estimar tiempo visible.
+* **A diferencia de `window.blur`**, esta API informa visibilidad del documento, no pérdida de foco. Tampoco demuestra que el usuario lo esté mirando.
 
 
 ---
@@ -214,23 +221,19 @@ video.addEventListener("pause", () => {
 * `pagehide` y `pageshow` detectan cuando el usuario navega hacia otra URL o vuelve con los botones Atrás/Adelante del navegador (donde entra en juego la caché *bfcache*).
 
 ### 2. Patrón de Polling Inteligente
-Detener peticiones periódicas al servidor cuando la pestaña está oculta ahorra ancho de banda y recursos de backend:
+El siguiente modelo usa consola, no HTTP real: inicia una vez si visible y cancela si oculto. Con HTTP real evita peticiones superpuestas, distingue peticiones en curso y usa AbortController si necesitas cancelarlas.
 ```javascript
-let intervaloId = null;
-
-const iniciarPolling = () => {
-    if (intervaloId) return;
-    intervaloId = setInterval(() => console.log("Consultando API..."), 5000);
-};
-
-const detenerPolling = () => {
-    clearInterval(intervaloId);
-    intervaloId = null;
-};
-
-document.addEventListener("visibilitychange", () => {
-    document.hidden ? detenerPolling() : iniciarPolling();
-});
+let id = null;
+function actualizar() { console.log('Tick de ejemplo'); }
+function sincronizar() {
+  if (document.hidden) {
+    clearInterval(id); id = null;
+  } else if (id === null) {
+    actualizar(); id = setInterval(actualizar, 5000);
+  }
+}
+document.addEventListener('visibilitychange', sincronizar);
+sincronizar();
 ```
 
 ---
@@ -241,7 +244,7 @@ document.addEventListener("visibilitychange", () => {
 Escucha el evento `visibilitychange` en `document` y cambia `document.title` a `"¡Vuelve pronto!"` cuando `document.hidden` sea `true`, y a `"Bienvenido de nuevo"` cuando sea `false`.
 
 ## Nivel 2
-Implementa un contador de segundos que solo sume `+1` cada segundo mientras `document.visibilityState === "visible"`, pausándose automáticamente cuando el usuario cambie de pestaña.
+Implementa una métrica de segundos transcurridos en estado visible (no número de ticks), conciliando tramos cuando cambia el estado. Pausa el refresco mientras el documento real está oculto.
 
 ## Nivel 3
 Crea un controlador de temporizador para una API (`iniciarSincronizacion` / `pausarSincronizacion`) que ejecute una función de actualización inmediatamente cuando el usuario regrese a la pestaña tras haber estado oculta.
@@ -252,20 +255,37 @@ Crea un controlador de temporizador para una API (`iniciarSincronizacion` / `pau
 
 ## Solución Nivel 1
 ```javascript
-document.addEventListener("visibilitychange", () => {
+const actualizarTitulo = () => {
     document.title = document.hidden ? "¡Vuelve pronto!" : "Bienvenido de nuevo";
-});
+};
+actualizarTitulo();
+document.addEventListener("visibilitychange", actualizarTitulo);
 ```
 
 ## Solución Nivel 2
 ```javascript
-let segundosActivos = 0;
-setInterval(() => {
-    if (document.visibilityState === "visible") {
-        segundosActivos++;
-        console.log(`Tiempo real de lectura: ${segundosActivos}s`);
+function crearMedidor(ahora, inicial) {
+    let estado = inicial;
+    let anterior = ahora();
+    const acumulado = {visible:0, hidden:0};
+    function cambio(siguiente) {
+        const t = ahora();
+        acumulado[estado] += Math.max(0, t - anterior);
+        anterior = t;
+        estado = siguiente;
     }
-}, 1000);
+    return {
+        cambio,
+        leer() { cambio(estado); return {...acumulado}; }
+    };
+}
+
+// Ejemplo de uso en una página: no hay reloj de refresco en segundo plano.
+const medidor = crearMedidor(() => performance.now(), document.visibilityState);
+document.addEventListener("visibilitychange", () => {
+    medidor.cambio(document.visibilityState);
+    console.log(medidor.leer()); // milisegundos de cada estado observado
+});
 ```
 
 ## Solución Nivel 3
@@ -275,8 +295,10 @@ const sincronizar = () => console.log("🔄 Datos sincronizados:", new Date().to
 
 const gestionarVisibilidad = () => {
     if (document.visibilityState === "visible") {
-        sincronizar();
-        if (!timer) timer = setInterval(sincronizar, 10000);
+        if (timer === null) {
+            sincronizar();
+            timer = setInterval(sincronizar, 10000);
+        }
     } else {
         clearInterval(timer);
         timer = null;
@@ -300,8 +322,10 @@ document.addEventListener("visibilitychange", gestionarVisibilidad);
 
 ## Referencias oficiales
 
-- **MDN Web Docs — JavaScript / Web APIs:** documentación oficial de referencia para GUÍA COMPLETA — Page Visibility API (`visibilitychange`) en JavaScript (<https://developer.mozilla.org/es/docs/Web/JavaScript> y <https://developer.mozilla.org/es/docs/Web/API>).
-- **Especificación ECMAScript / WHATWG:** comportamiento estándar del lenguaje y APIs del navegador.
+- [WHATWG HTML — Page visibility](https://html.spec.whatwg.org/multipage/interaction.html#page-visibility).
+- [MDN — visibilitychange](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event).
+- [MDN — Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API).
+- [MDN — HTMLMediaElement.play](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play).
 
 ## Práctica de diagnóstico
 
@@ -312,3 +336,23 @@ Oculta y vuelve a mostrar tres veces una pestaña con un reloj.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Al volver debe quedar un único intervalo. Cancela el anterior al ocultar.
+
+
+## Laboratorio paso a paso, reto y evaluación
+
+1. Abre M43 y verifica la lectura inicial. En modo real cambia de pestaña durante varios segundos y regresa; se reconcilia el tiempo transcurrido, no una cantidad de callbacks. El refresco se cancela durante ocultación real. Los tiempos son aproximaciones de estado, no de atención.
+2. Pulsa Simular Ocultar dos veces: solo la primera transición de visible a hidden suma una. Pulsa pausa manual mientras el modelo está oculto y después Simular Regresar; el reproductor permanece pausado. Solicita reproducción y repite: solo el modelo visible representa reproducción.
+3. En modo modelo, cambia de pestaña real y vuelve: el estado del modelo no cambia por el sensor. Restablece sensor real: se reinician métricas para no mezclar fuentes.
+4. Ejecuta el ejemplo del editor y cambia de pestaña real; un iframe oculto con CSS no necesariamente cambia su Page Visibility.
+5. Desde la carpeta del módulo, `node main.js` en Git Bash o el botón de consola ejecuta el modelo local; no se altera document.title real. Prueba opcionalmente un video propio con los controles de la guía (no se requiere para el laboratorio). Si play falla, informa y vuelve a solicitar reproducción; nunca marques éxito antes de resolver.
+
+### Pistas graduadas
+
+- **Conceptual:** foco no equivale a visibilidad; un estado repetido no es una transición.
+- **Herramienta:** lee document.hidden/visibilityState al inicio y en el evento; mide intervalos con performance.now, cancela el refresco si oculto.
+- **Procedimiento:** predice el tiempo visible si entras en hidden a los 1500 ms, regresas a los 5000 ms y consultas a los 6200 ms.
+- **Solución razonada:** 2700 ms visibles y 3500 ms ocultos; suma el lapso al estado anterior antes de actualizarlo. Un callback retrasado no pierde tiempo. La variante del Nivel 2 permite comprobarlo con un reloj controlado. Una sola ejecución inmediata al volver y un solo intervalo evitan solapamientos de la tarea modelada.
+
+### Criterios de evaluación
+
+Explica qué mide el sensor y qué no; reproduce y predice cambios reales y de modelo; demuestra pausa manual persistente, cancelación de intervalo y estado inicial oculto. Corrige un ejemplo que cuente ticks como segundos o presuponga que play siempre se resuelve. Completa [Medios y Visibilidad](../../../Ejercicios/Avanzado/Medios%20y%20Visibilidad/index.html) para contrastar ambas APIs. Estos criterios requieren una explicación y evidencia propia, no se aprueban por navegar.

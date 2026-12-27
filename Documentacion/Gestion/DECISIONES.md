@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-02 · 2026-12-26
+
+M42: separar coincidencia real y modelo de ancho, contar transiciones y no inventar resize/change; consulta CSS no acredita dispositivo ni rendimiento nulo. M43: distinguir visibilidad, atención y foco, medir tramos y separar sensor de simulación; intención manual y promesa de play controlada. Ejemplos de consola no modifican el navegador; práctica conjunta sin sondeo, preservar rutas y plantilla. No ampliar V1.0; evidencia en AUDITORIAS/TAREAS.
+
 ## JS-AVANZADO-CONTENIDO-01 · 2026-12-26
 
 M41: comparar el mismo argumento, informar límites sin alterar entrada, ejecutar benchmarks a demanda y distinguir tiempo observado de garantía. Contrato explícito de claves y dominio de funciones puras; FIFO no equivale a LRU, WeakMap usa identidad. Mantener actividades, plantilla, progreso y contenidos; no ampliar V1.0. Evidencias en AUDITORIAS/TAREAS.

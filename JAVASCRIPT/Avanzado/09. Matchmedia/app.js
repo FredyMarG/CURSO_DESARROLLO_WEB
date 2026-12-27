@@ -1,385 +1,119 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: WINDOW.MATCHMEDIA()
- * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO RESPONSIVE Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * M42 · Monitor de consultas de medios. Usa MediaQueryList del navegador real
+ * y un modelo independiente de anchos enteros de ejemplo. Depende del HTML
+ * del laboratorio; la navegación y el tema pertenecen a la plantilla global.
  */
-
 (function () {
-    // Activamos el modo estricto de ECMAScript para asegurar buenas prácticas y evitar variables globales no declaradas
-    'use strict'; // Activa el modo estricto de JavaScript
+    'use strict';
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    // Objeto centralizado que administra el estado reactivo del visor y del laboratorio interactivo
-    const AppState = {
-        // Índice de la diapositiva actualmente mostrada (del 1 al 11)
-        currentSlide: 1,
-        // Número total de diapositivas interactivas definidas en el documento
-        totalSlides: 12,
-        // Modo de visualización actual: 'slides' para presentación o 'guide' para lectura continua
-        viewMode: 'slides',
-        overviewOpen: false,
+    // Las tres categorías cubren todos los anchos, incluidos los fraccionarios.
+    const rules = [
+        ['Mobile', '(width < 600px)', width => width < 600],
+        ['Tablet', '(600px <= width < 1024px)', width => width >= 600 && width < 1024],
+        ['Desktop', '(width >= 1024px)', width => width >= 1024],
+        ['Dark', '(prefers-color-scheme: dark)', null],
+        ['Landscape', '(orientation: landscape)', null],
+        ['Pointer', '(pointer: fine)', null]
+    ];
 
-        // Estado del laboratorio de Media Queries interactivas
-        mqLab: {
-            // Modo de emulación activo: false para ventana real o número de píxeles emulados
-            emulatedWidth: null,
-            // Registro de contadores de eventos 'change' disparados por cada consulta
-            counts: {
-                // Contador para la consulta de móviles
-                mobile: 0,
-                // Contador para la consulta de tabletas
-                tablet: 0,
-                // Contador para la consulta de computadoras de escritorio
-                desktop: 0,
-                // Contador para la consulta de modo oscuro del sistema
-                dark: 0,
-                // Contador para la consulta de orientación horizontal
-                landscape: 0,
-                // Contador para la consulta de puntero fino de ratón
-                pointer: 0
-            }
-        }
-    };
+    function init() {
+        // La función de consulta conserva las referencias por ID de la vista.
+        const by = id => document.getElementById(id);
+        if (!by('mqViewportMeter')) return; // No instalar sensores en otro documento.
+        const terminal = by('mqLogTerminal');
+        const mode = by('mqModeStatus');
+        let modelWidth = null; // null identifica el sensor real, no un ancho cero.
 
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
-    // Generador de audio sin dependencias externas mediante síntesis de ondas
+        // Cada consulta posee su propia lectura nativa y dos contadores separados.
+        const queries = rules.map(([key, rule, model]) => ({
+            key, rule, model, mql: window.matchMedia(rule), nativeCount: 0, modelCount: 0
+        }));
 
-    /* ==========================================================================
-       3. CONTROLADOR DE DIAPOSITIVAS Y NAVEGACIÓN (SlideNavigation)
-       ========================================================================== */
-    // Objeto encargado de orquestar la paginación, teclado, pantalla completa e indicadores
-    // La navegación pertenece al motor compartido slides.js; este archivo conserva solo la simulación.
-
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE MATCHMEDIA (MQLabController)
-       ========================================================================== */
-    // Gestiona los monitores en tiempo real, eventos 'change', tarjetas y simulador de anchos
-    const MQLabController = {
-        // Ejecuta esta operación dentro del flujo interactivo (init() {).
-        init() {
-            // Referencias del panel del medidor de resolución
-            this.resWidth = document.getElementById('mqResWidth');
-            this.resHeight = document.getElementById('mqResHeight');
-            this.deviceLabel = document.getElementById('mqDeviceLabel');
-            this.barFill = document.getElementById('mqViewportBarFill');
-
-            // Terminal de registro de eventos
-            this.terminal = document.getElementById('mqLogTerminal');
-
-            // Botones de controles de simulación
-            this.btnSimMobile = document.getElementById('btnSimMobile');
-            this.btnSimTablet = document.getElementById('btnSimTablet');
-            this.btnSimDesktop = document.getElementById('btnSimDesktop');
-            this.btnSimReal = document.getElementById('btnSimReal');
-            this.btnClearLogs = document.getElementById('btnClearMqLogs');
-
-            // Definimos la configuración de las 6 Media Queries que serán monitoreadas
-            this.queries = [
-                {
-                    key: 'mobile',
-                    cardId: 'cardMqMobile',
-                    badgeId: 'badgeMqMobile',
-                    countId: 'countMqMobile',
-                    rule: '(max-width: 599px)',
-                    name: 'Móvil Estrecho',
-                    mql: window.matchMedia('(max-width: 599px)')
-                },
-                {
-                    key: 'tablet',
-                    cardId: 'cardMqTablet',
-                    badgeId: 'badgeMqTablet',
-                    countId: 'countMqTablet',
-                    rule: '(min-width: 600px) and (max-width: 1023px)',
-                    name: 'Tablet / Portátil',
-                    mql: window.matchMedia('(min-width: 600px) and (max-width: 1023px)')
-                },
-                {
-                    key: 'desktop',
-                    cardId: 'cardMqDesktop',
-                    badgeId: 'badgeMqDesktop',
-                    countId: 'countMqDesktop',
-                    rule: '(min-width: 1024px)',
-                    name: 'Escritorio Amplio',
-                    mql: window.matchMedia('(min-width: 1024px)')
-                },
-                {
-                    key: 'dark',
-                    cardId: 'cardMqDark',
-                    badgeId: 'badgeMqDark',
-                    countId: 'countMqDark',
-                    rule: '(prefers-color-scheme: dark)',
-                    name: 'Tema Oscuro del Sistema',
-                    mql: window.matchMedia('(prefers-color-scheme: dark)')
-                },
-                {
-                    key: 'landscape',
-                    cardId: 'cardMqLandscape',
-                    badgeId: 'badgeMqLandscape',
-                    countId: 'countMqLandscape',
-                    rule: '(orientation: landscape)',
-                    name: 'Orientación Horizontal',
-                    mql: window.matchMedia('(orientation: landscape)')
-                },
-                {
-                    key: 'pointer',
-                    cardId: 'cardMqPointer',
-                    badgeId: 'badgeMqPointer',
-                    countId: 'countMqPointer',
-                    rule: '(pointer: fine)',
-                    name: 'Ratón Preciso (Fine Pointer)',
-                    mql: window.matchMedia('(pointer: fine)')
-                }
-            ];
-
-            // Suscribimos cada Media Query y realizamos su evaluación inicial obligatoria
-            this.setupMediaQueries();
-            // Vinculamos la actualización continua del visor del viewport
-            this.bindViewportMeter();
-            // Vinculamos los botones de emulación y limpieza
-            this.bindControls();
-            // Log de bienvenida inicial en el terminal del laboratorio
-            this.log('Sistema de monitoreo reactivo listo. Redimensiona tu ventana para ver eventos en vivo.');
-        },
-
-        // Configura los oyentes y ejecuta la evaluación inicial para cada consulta
-        setupMediaQueries() {
-            // Iteramos sobre las consultas definidas
-            this.queries.forEach(item => {
-                // Evaluamos el estado inicial de inmediato usando .matches
-                this.updateCardUI(item, item.mql.matches, false);
-
-                // Registramos el manejador oficial de eventos mediante addEventListener("change")
-                item.mql.addEventListener('change', (e) => {
-                    // Incrementamos el contador de disparos para esta regla
-                    AppState.mqLab.counts[item.key]++;
-                    // Actualizamos la tarjeta con el nuevo estado booleano
-                    this.updateCardUI(item, e.matches, true);
-                    // Disparamos sonido armónico de detección de cambio
-                    const statusText = e.matches ? 'CUMPLE (matches: true)' : 'DEJÓ DE CUMPLIR (matches: false)';
-                    this.log(`⚡ [Evento 'change'] ${item.name}: ${statusText}`);
-                });
-            });
-        },
-
-        // Actualiza el aspecto de una tarjeta de consulta según su estado booleano
-        updateCardUI(item, matches, isEvent) {
-            // Buscamos los elementos del DOM de la tarjeta
-            const cardEl = document.getElementById(item.cardId);
-            // Referencia el nodo item.badgeId en badgeEl para leer entradas o reflejar cambios en pantalla.
-            const badgeEl = document.getElementById(item.badgeId);
-            // Referencia el nodo item.countId en countEl para leer entradas o reflejar cambios en pantalla.
-            const countEl = document.getElementById(item.countId);
-
-            // Si los elementos existen en el DOM
-            if (cardEl && badgeEl) {
-                // Si la consulta coincide actualmente
-                if (matches) {
-                    // Marca visualmente este control como activo tras la selección.
-                    cardEl.classList.add('active');
-                    badgeEl.className = 'mq-badge-match is-true';
-                    badgeEl.textContent = 'matches: true'; // Actualiza contenido en el DOM
-                } else {
-                    // Limpia la selección visual previa antes de resaltar el elemento activo.
-                    cardEl.classList.remove('active');
-                    badgeEl.className = 'mq-badge-match is-false';
-                    badgeEl.textContent = 'matches: false'; // Actualiza contenido en el DOM
-                }
-            }
-
-            // Actualizamos el contador de eventos si corresponde
-            if (countEl) {
-                // Prepara count con el valor derivado de AppState.mqLab.counts[item.key] || 0.
-                const count = AppState.mqLab.counts[item.key] || 0;
-                countEl.textContent = `${count} ${count === 1 ? 'evento' : 'eventos'}`; // Actualiza contenido en el DOM
-            }
-        },
-
-        // Mantiene actualizado el indicador numérico de dimensiones y la barra de ancho
-        bindViewportMeter() {
-            // Función interna para refrescar métricas
-            const refreshMeter = () => {
-                // Leemos las dimensiones reales del viewport
-                const width = AppState.mqLab.emulatedWidth || window.innerWidth;
-                // Prepara height con el valor derivado de window.innerHeight.
-                const height = window.innerHeight;
-
-                // Actualizamos los textos de ancho y alto
-                if (this.resWidth) this.resWidth.textContent = width;
-                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-                if (this.resHeight) this.resHeight.textContent = height;
-
-                // Calculamos el porcentaje visual para la barra de 0 a 1600px
-                const barPercent = Math.min(Math.max((width / 1600) * 100, 10), 100);
-                // Bifurca la lógica cuando se cumple (this.barFill).
-                if (this.barFill) {
-                    this.barFill.style.width = `${barPercent}%`;
-                }
-
-                // Determinamos la etiqueta de categoría de dispositivo
-                if (this.deviceLabel) {
-                    // Bifurca la lógica cuando se cumple (width < 600).
-                    if (width < 600) {
-                        this.deviceLabel.textContent = '📱 Móvil'; // Actualiza contenido en el DOM
-                        this.deviceLabel.className = 'badge badge-purple';
-                    } else if (width < 1024) {
-                        this.deviceLabel.textContent = '💻 Tablet'; // Actualiza contenido en el DOM
-                        this.deviceLabel.className = 'badge badge-cyan';
-                    } else {
-                        this.deviceLabel.textContent = '🖥️ Escritorio'; // Actualiza contenido en el DOM
-                        this.deviceLabel.className = 'badge badge-emerald';
-                    }
-                }
-            };
-
-            // Ejecutamos inmediatamente
-            refreshMeter();
-            // Escuchamos redimensionamiento para actualizar únicamente el medidor visual
-            window.addEventListener('resize', refreshMeter);
-        },
-
-        // Vincula los botones de control interactivo del laboratorio
-        bindControls() {
-            // Botón para simular resolución móvil de 375px
-            if (this.btnSimMobile) {
-                // Escucha el evento "click" en this.btnSimMobile para actualizar el estado y la vista ante la interacción.
-                this.btnSimMobile.addEventListener('click', () => {
-                    this.simulateWidth(375, 'Móvil (375px)');
-                });
-            }
-
-            // Botón para simular resolución tablet de 768px
-            if (this.btnSimTablet) {
-                // Escucha el evento "click" en this.btnSimTablet para actualizar el estado y la vista ante la interacción.
-                this.btnSimTablet.addEventListener('click', () => {
-                    this.simulateWidth(768, 'Tablet (768px)');
-                });
-            }
-
-            // Botón para simular resolución de escritorio de 1200px
-            if (this.btnSimDesktop) {
-                // Escucha el evento "click" en this.btnSimDesktop para actualizar el estado y la vista ante la interacción.
-                this.btnSimDesktop.addEventListener('click', () => {
-                    this.simulateWidth(1200, 'Escritorio (1200px)');
-                });
-            }
-
-            // Botón para restablecer la medición real del viewport físico
-            if (this.btnSimReal) {
-                // Escucha el evento "click" en this.btnSimReal para actualizar el estado y la vista ante la interacción.
-                this.btnSimReal.addEventListener('click', () => {
-                    AppState.mqLab.emulatedWidth = null;
-                    // Reevaluamos tarjetas con las instancias reales
-                    this.queries.forEach(item => {
-                        this.updateCardUI(item, item.mql.matches, false);
-                    });
-                    this.log('🔄 Modo de medición restablecido al ancho real del navegador.');
-                    // Disparamos actualización del medidor
-                    window.dispatchEvent(new Event('resize'));
-                });
-            }
-
-            // Botón para limpiar los mensajes del terminal
-            if (this.btnClearLogs) {
-                // Escucha el evento "click" en this.btnClearLogs para actualizar el estado y la vista ante la interacción.
-                this.btnClearLogs.addEventListener('click', () => {
-                    // Bifurca la lógica cuando se cumple (this.terminal).
-                    if (this.terminal) {
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
-                        this.log('🧹 Terminal de eventos limpiado.');
-                    }
-                });
-            }
-        },
-
-        // Simula visualmente el comportamiento de las tarjetas ante un ancho específico
-        simulateWidth(targetWidth, labelName) {
-            // Guardamos el ancho simulado en el estado
-            AppState.mqLab.emulatedWidth = targetWidth;
-
-            // Evaluamos lógicamente cada regla según el ancho simulado
-            this.queries.forEach(item => {
-                // Bandera booleana simulatedMatch (false) que controla el estado activo de esta operación.
-                let simulatedMatch = false;
-
-                // Compara valor y tipo sin coerción implícita (item.key === 'mobile').
-                if (item.key === 'mobile') {
-                    simulatedMatch = targetWidth <= 599;
-                } else if (item.key === 'tablet') {
-                    simulatedMatch = targetWidth >= 600 && targetWidth <= 1023;
-                } else if (item.key === 'desktop') {
-                    simulatedMatch = targetWidth >= 1024;
-                } else {
-                    // Para preferencias de hardware o sistema mantenemos la lectura nativa
-                    simulatedMatch = item.mql.matches;
-                }
-
-                // Incrementamos contador
-                AppState.mqLab.counts[item.key]++;
-                // Actualizamos tarjeta
-                this.updateCardUI(item, simulatedMatch, true);
-            });
-
-            // Emitimos sonido de evento
-            this.log(`🎯 [Simulador] Ancho fijado a ${labelName}. Evaluadas consultas dinámicas.`);
-            // Disparamos evento de resize para actualizar la barra y la etiqueta
-            window.dispatchEvent(new Event('resize'));
-        },
-
-        // Registra una línea con marca de tiempo en el terminal visual del laboratorio
-        log(message) {
-            // Si el terminal no existe en el DOM, salimos
-            if (!this.terminal) return;
-
-            // Obtenemos la hora, minutos y segundos actuales con formato de dos dígitos
-            const now = new Date();
-            // Constante timeStr: inicializa el arreglo de elementos ([).
-            const timeStr = [
-                String(now.getHours()).padStart(2, '0'),
-                String(now.getMinutes()).padStart(2, '0'),
-                String(now.getSeconds()).padStart(2, '0')
-            ].join(':');
-
-            // Creamos el contenedor de la línea
+        function log(message) {
+            // Construimos nodos de texto; el nombre de una consulta nunca se interpreta como HTML.
             const line = document.createElement('div');
             line.className = 'mq-log-line';
-
-            // Marcado con marca de tiempo atenuada y texto del evento
-            line.innerHTML = `
-                <span class="mq-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
-
-            // Incorporamos la línea al terminal
-            this.terminal.appendChild(line);
-            // Hacemos scroll automático hacia el final del terminal
-            this.terminal.scrollTop = this.terminal.scrollHeight;
+            const stamp = document.createElement('span');
+            stamp.className = 'mq-log-time';
+            stamp.textContent = '[' + new Date().toLocaleTimeString('es-CO') + ']';
+            const body = document.createElement('span');
+            body.textContent = message;
+            line.append(stamp, body);
+            terminal.append(line);
+            // Acotamos el historial para que una sesión larga no acumule nodos indefinidamente.
+            while (terminal.childElementCount > 100) terminal.firstElementChild.remove();
+            terminal.scrollTop = terminal.scrollHeight;
         }
-    };
 
-    /* ==========================================================================
-       5. ARRANQUE AUTOMÁTICO DE LA APLICACIÓN (DOM READY)
-       ========================================================================== */
-    // Función de inicialización invocada cuando el documento HTML está completamente parseado
-    function startApplication() {
-        // Inicializamos el controlador de navegación de diapositivas
-        // El motor común ya controla las diapositivas.
-        // Inicializamos el controlador del laboratorio interactivo de matchMedia
-        MQLabController.init();
+        function render() {
+            // Solo las tres consultas de ancho usan el modelo; preferencias y orientación son reales.
+            for (const item of queries) {
+                const simulated = modelWidth !== null && item.model !== null;
+                const matches = simulated ? item.model(modelWidth) : item.mql.matches;
+                const badge = by('badgeMq' + item.key);
+                by('cardMq' + item.key).classList.toggle('active', matches);
+                badge.className = 'mq-badge-match ' + (matches ? 'is-true' : 'is-false');
+                badge.textContent = (simulated ? 'modelo: ' : 'matches: ') + matches;
+                by('countMq' + item.key).textContent = simulated
+                    ? item.modelCount + ' cambios modelo · ' + item.nativeCount + ' reales'
+                    : item.nativeCount + ' eventos reales';
+            }
+
+            // La barra representa el ancho seleccionado, mientras la altura se etiqueta siempre real.
+            const width = modelWidth ?? window.innerWidth;
+            by('mqResWidth').textContent = width;
+            by('mqResHeight').textContent = window.innerHeight;
+            by('mqViewportBarFill').style.width = Math.min(100, width / 1600 * 100) + '%';
+            const device = by('mqDeviceLabel');
+            // En modo real, la consulta CSS es la fuente de verdad para clasificar el viewport.
+            const mobile = modelWidth === null ? queries[0].mql.matches : width < 600;
+            const tablet = modelWidth === null ? queries[1].mql.matches : width >= 600 && width < 1024;
+            device.textContent = mobile ? 'Móvil por ancho' : tablet ? 'Tablet por ancho' : 'Escritorio por ancho';
+            device.className = 'badge ' + (mobile ? 'badge-purple' : tablet ? 'badge-cyan' : 'badge-emerald');
+        }
+
+        function setMode(width) {
+            // La entrada a simulación compara el ejemplo con la lectura real actual.
+            // Los clics posteriores solo incrementan si cambia el booleano del modelo.
+            if (width !== null) {
+                for (const item of queries.filter(q => q.model)) {
+                    const previous = modelWidth === null ? item.mql.matches : item.model(modelWidth);
+                    if (previous !== item.model(width)) item.modelCount++;
+                }
+            }
+            modelWidth = width;
+            mode.textContent = width === null
+                ? 'Modo real: coincidencias del navegador.'
+                : 'Modelo de ancho: ' + width + ' px; altura, preferencias y orientación reales.';
+            for (const [id, target] of [['btnSimMobile',375],['btnSimTablet',768],['btnSimDesktop',1200],['btnSimReal',null]]) {
+                by(id).setAttribute('aria-pressed', String(width === target));
+            }
+            render(); // No disparamos resize ni change artificiales en la página.
+            log(width === null ? 'Medición real restaurada; no se generó un evento de ancho.'
+                : '[Modelo] ancho ' + width + ' px; se cuentan únicamente transiciones booleanas.');
+        }
+
+        for (const item of queries) {
+            // El navegador avisa cuando cambia el resultado; no es una notificación por píxel.
+            item.mql.addEventListener('change', event => {
+                item.nativeCount++;
+                log('[Real] ' + item.rule + ': ' + event.matches);
+                render(); // El evento real no reemplaza el ancho elegido en el modelo.
+            });
+        }
+        // El medidor de dimensiones sí necesita resize, pero no suma eventos de media query.
+        window.addEventListener('resize', render);
+        for (const [id, width] of [['btnSimMobile',375],['btnSimTablet',768],['btnSimDesktop',1200],['btnSimReal',null]]) {
+            by(id).addEventListener('click', () => setMode(width));
+        }
+        by('btnClearMqLogs').addEventListener('click', () => {
+            terminal.replaceChildren(); // Limpiar el historial no cambia los contadores.
+            log('Terminal limpiado; contadores conservados.');
+        });
+        setMode(null); // Presenta .matches desde el inicio, antes del primer evento.
     }
 
-    // Comprobamos si el DOM ya ha sido cargado o esperamos el evento DOMContentLoaded
-    if (document.readyState === 'loading') {
-        // Esperamos a que finalice el parseo del DOM
-        document.addEventListener('DOMContentLoaded', startApplication);
-    } else {
-        // Si ya está listo, arrancamos inmediatamente
-        startApplication();
-    }
+    // Los scripts defer normalmente encuentran el DOM listo; admite también inclusión temprana.
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+    else init();
 })();

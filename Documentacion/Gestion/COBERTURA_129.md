@@ -1,5 +1,7 @@
 # Cobertura de los cinco cursos · 17 de diciembre de 2026
 
+Actualización 26 de diciembre (M42–43): guías, presentaciones y ejercicio 31A Medios y Visibilidad con prerrequisitos, sensor/modelo, laboratorio, ayudas y solución, referencias específicas y pruebas de contenido. Ver JS-AVANZADO-CONTENIDO-02 en [matriz JS](MATRIZ_PEDAGOGICA_JS.md). Localiza evidencia, no certifica dominio.
+
 Actualización 26 de diciembre (avance M41): guía y presentación Memoización, laboratorio LRU, objetivos/prerrequisitos, prácticas, soluciones y referencias específicos; ver JS-AVANZADO-CONTENIDO-01. Localiza evidencia, no certifica dominio.
 
 Actualización 26 de diciembre (bloque 11): M39–M40 con prerrequisitos, objetivos, laboratorio ejecutable, ayudas y soluciones, fuentes específicas, dependencia opcional y migración verificada. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md), JS-INTERMEDIO-CONTENIDO-11. Localiza evidencia, no certifica dominio.
@@ -134,8 +136,8 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [39. Librería Axios](../../JAVASCRIPT/Intermedio/18.%20Libreria%20Axios/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/AXIOS.md) | Sí | Sí | Sí | Sí | Sí |
 | [40. Código obsoleto](../../JAVASCRIPT/Intermedio/19.%20Codigo%20Obsoleto/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/CODIGO%20OBSOLETO.md) | Sí | Sí | Sí | Sí | Sí |
 | [41. Memoización](../../JAVASCRIPT/Avanzado/05.%20Memoization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MEMOIZATION.md) | Sí | Sí | Sí | Sí | Sí |
-| [42. matchMedia](../../JAVASCRIPT/Avanzado/09.%20Matchmedia/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MATCHMEDIA.md) | Revisar | Sí | Sí | Sí | Revisar |
-| [43. Visibility Change](../../JAVASCRIPT/Avanzado/10.%20Visibility%20Change/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/VISIBILITY%20CHANGE.md) | Revisar | Sí | Sí | Sí | Sí |
+| [42. matchMedia](../../JAVASCRIPT/Avanzado/09.%20Matchmedia/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MATCHMEDIA.md) | Sí | Sí | Sí | Sí | Sí |
+| [43. Visibility Change](../../JAVASCRIPT/Avanzado/10.%20Visibility%20Change/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/VISIBILITY%20CHANGE.md) | Sí | Sí | Sí | Sí | Sí |
 | [44. Historial](../../JAVASCRIPT/Avanzado/11.%20Historial/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md) | Revisar | Sí | Sí | Sí | Sí |
 | [45. Geolocalización](../../JAVASCRIPT/Avanzado/12.%20Geolocalization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACI%C3%93N.md) | Revisar | Sí | Sí | Sí | Sí |
 | [46. Drag & Drop](../../JAVASCRIPT/Avanzado/13.%20Drag%20%26%20Drop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/DRAG%20%26%20DROP.md) | Revisar | Sí | Sí | Sí | Sí |

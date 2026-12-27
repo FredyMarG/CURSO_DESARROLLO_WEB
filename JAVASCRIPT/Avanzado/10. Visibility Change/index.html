@@ -44,7 +44,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">📊</div>
                         <h3>Analítica Precisa</h3>
-                        <p>Mide el tiempo real de lectura descartando las horas que la pestaña quedó en segundo plano.</p>
+                        <p>Estima el tiempo en que la página estuvo visible; no demuestra que la persona estuviera leyendo.</p>
                     </div>
                 </div>
             </div>
@@ -80,7 +80,7 @@
                         <h3>Estado Real de Visibilidad</h3>
                         <p>Consulta directamente al motor del navegador si la pestaña está pintándose en primer plano o en segundo plano.</p>
                         <ul class="comp-list">
-                            <li>✔️ Cero falsos positivos con DevTools o ventanas divididas.</li>
+                            <li>✔️ Distingue visibilidad de foco; no detecta atención humana ni oclusión con fiabilidad absoluta.</li>
                             <li>✔️ Detecta cambio de pestaña, minimización y bloqueo de pantalla móvil.</li>
                             <li>✔️ Estándar W3C soportado por todos los navegadores modernos.</li>
                         </ul>
@@ -200,7 +200,7 @@
                     <div class="feature-card">
                         <div class="feat-icon">🔒</div>
                         <h4>Seguridad y Analítica</h4>
-                        <p>Difumina datos bancarios en segundo plano y mide el tiempo real de lectura.</p>
+                        <p>Puedes ocultar información en la interfaz como mejora de privacidad y estimar tiempo visible. No reemplaza autorización, expiración de sesión ni controles del servidor.</p>
                     </div>
                 </div>
             </div>
@@ -325,7 +325,7 @@
                             <div class="diff-line diff-bad">❌ window.onvisibilitychange (Inconsistente)</div>
                             <div class="diff-line diff-good">✔️ document.addEventListener("visibilitychange", fn)</div>
                         </div>
-                        <p>Garantiza compatibilidad completa tanto en navegadores de escritorio como en dispositivos móviles.</p>
+                        <p>Escucha en document para reaccionar al estado expuesto por la API.</p>
                     </div>
 
                     <div class="mistake-card">
@@ -349,7 +349,7 @@
                             <div class="diff-line diff-bad">❌ video.play() en pestaña abierta en segundo plano</div>
                             <div class="diff-line diff-good">✔️ Usar .catch() o esperar interacción previa</div>
                         </div>
-                        <p>Los navegadores bloquean el sonido automático si la página cargó en segundo plano sin clic previo.</p>
+                        <p>El navegador puede impedir la reproducción automática; <code>play()</code> devuelve una promesa y puede rechazarla incluso al volver. Informa el fallo y permite reintentar.</p>
                     </div>
                 </div>
             </div>
@@ -364,32 +364,34 @@
                     <span class="slide-badge slide-kicker">Simulador &amp; Sensor Real</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Monitor de Visibilidad en Vivo</h2>
                     <p class="slide-description academy-card-description">
-                        Cambia de pestaña real en tu navegador (o usa los botones de simulación) para ver cómo reacciona <code>visibilitychange</code> y el reproductor inteligente.
+                        Modo real: cambia de pestaña y observa el tiempo y estado. Modo modelo: los botones no cambian document.hidden. El reproductor representa una política de reproducción, sin audio ni video. Al cambiar de modo se reinician las métricas.
                     </p>
                 </div>
 
+                <p>Prerrequisitos: M19 eventos, M31 temporizadores y M34 promesas. Predice si al solicitar reproducción estando oculto se reproduce; luego cambia a visible. Los milisegundos se reconcilian por tramo aunque el navegador limite los intervalos en segundo plano.</p>
                 <div class="vc-dashboard-mockup">
                     <!-- Banner superior de estado actual -->
                     <div class="vc-status-banner is-visible" id="vcStatusBanner">
                         <div>
                             <strong>Estado Actual: </strong>
-                            <code id="vcStateText">document.visibilityState === "visible"</code>
+                            <code id="vcStateText" role="status" aria-live="polite">document.visibilityState === "visible"</code>
                         </div>
                         <span class="badge badge-emerald" id="vcHiddenBadge">document.hidden: false</span>
                     </div>
 
+                    <p id="vcModeStatus">Sensor real.</p>
                     <!-- Rejilla de métricas en vivo -->
                     <div class="vc-metrics-grid">
                         <div class="vc-metric-card">
-                            <span class="vc-metric-label">⏱️ Tiempo Activo (visible)</span>
+                            <span class="vc-metric-label">⏱️ Tiempo visible (estado)</span>
                             <span class="vc-metric-value" id="vcActiveSeconds">0s</span>
                         </div>
                         <div class="vc-metric-card">
-                            <span class="vc-metric-label">🌙 Tiempo en 2do Plano (hidden)</span>
+                            <span class="vc-metric-label">🌙 Tiempo oculto (estado)</span>
                             <span class="vc-metric-value" id="vcHiddenSeconds">0s</span>
                         </div>
                         <div class="vc-metric-card">
-                            <span class="vc-metric-label">🔄 Cambios de Pestaña Detectados</span>
+                            <span class="vc-metric-label">🔄 Transiciones del estado</span>
                             <span class="vc-metric-value" id="vcSwitchCount">0</span>
                         </div>
                     </div>
@@ -397,23 +399,25 @@
                     <!-- Simulador de Reproductor Inteligente -->
                     <div class="vc-player-mockup">
                         <div>
-                            <strong id="vcPlayerTitle">▶️ Reproductor Inteligente: Reproduciendo</strong>
+                            <strong id="vcPlayerTitle" role="status">▶️ Reproductor Inteligente: Reproduciendo</strong>
                             <div class="academy-text-080 academy-text-dim" id="vcPlayerSub">
                                 Se pausará automáticamente si ocultas la pestaña.
                             </div>
                         </div>
-                        <button class="nav-btn" id="btnTogglePlayer">⏸️ Pausar Manual</button>
+                        <button type="button" class="nav-btn" id="btnTogglePlayer">⏸️ Pausar Manual</button>
                     </div>
 
                     <!-- Controles de simulación rápida -->
                     <div class="vc-controls-bar">
-                        <button class="nav-btn" id="btnSimHide">🙈 Simular Ocultar (hidden)</button>
-                        <button class="nav-btn" id="btnSimShow">👁️ Simular Regresar (visible)</button>
-                        <button class="nav-btn" id="btnClearVcLogs">🧹 Limpiar Logs</button>
+                        <button type="button" class="nav-btn" id="btnSimHide">🙈 Simular Ocultar (hidden)</button>
+                        <button type="button" class="nav-btn" id="btnSimShow">👁️ Simular Regresar (visible)</button>
+                        <button type="button" class="nav-btn" id="btnSimReal" aria-pressed="true">Restablecer sensor real</button>
+                        <button type="button" class="nav-btn" id="runVisibilityExamples">Ejecutar modelo de consola</button>
+                        <button type="button" class="nav-btn" id="btnClearVcLogs">🧹 Limpiar Logs</button>
                     </div>
 
                     <!-- Terminal de eventos -->
-                    <div class="vc-log-terminal" id="vcLogTerminal">
+                    <div class="vc-log-terminal" id="vcLogTerminal" role="log" aria-label="Registro del laboratorio de visibilidad">
                         <div class="vc-log-line">
                             <span class="vc-log-time">[00:00:00]</span>
                             <span>Escuchando document.addEventListener("visibilitychange")... ¡Cambia de pestaña para probar!</span>
@@ -432,7 +436,7 @@
                     <span class="slide-badge slide-kicker">Caso de Uso Real</span>
                     <h2 class="slide-title">9. Proyecto Integrador: Reproductor de Video Inteligente</h2>
                     <p class="slide-description academy-card-description">
-                        Implementación completa que pausa al ocultar la pestaña y reanuda al volver usando la bandera <code>pausadoAutomaticamente</code>.
+                        Implementación para controles propios que respeta la intención manual, pausa al ocultar y solicita reanudación al volver. El navegador puede rechazar <code>play()</code>.
                     </p>
                 </div>
 
@@ -441,20 +445,39 @@
                         <span class="badge badge-cyan">Reproductor con Control de Estado</span>
                         <span class="code-file-label">player.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-keyword">const</span> video = <span class="token-variable">document</span>.<span class="token-function">getElementById</span>(<span class="token-string">"video-principal"</span>);
-<span class="token-keyword">let</span> pausadoAutomaticamente = <span class="token-keyword">false</span>;
+                    <p>Práctica opcional: en tu propio HTML coloca un video con id <code>video-principal</code>, dos botones <code>reproducir</code> y <code>pausar</code>, y un estado <code>estado-reproductor</code>. Usa un archivo local propio. La intención manual sustituye una bandera de pausa automática y el rechazo de play se informa; el modelo anterior no necesita archivo.</p><pre class="code-block"><code>const video = document.getElementById("video-principal");
+const estado = document.getElementById("estado-reproductor");
+let quiereReproducir = false;
+let revision = 0;
 
-<span class="token-variable">document</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"visibilitychange"</span>, () =&gt; {
-    <span class="token-keyword">if</span> (<span class="token-variable">document</span>.<span class="token-variable">visibilityState</span> === <span class="token-string">"hidden"</span> &amp;&amp; !video.<span class="token-variable">paused</span>) {
-        video.<span class="token-function">pause</span>();
-        pausadoAutomaticamente = <span class="token-keyword">true</span>;
-        <span class="token-variable">document</span>.<span class="token-variable">title</span> = <span class="token-string">"⏸️ Video en pausa - Vuelve pronto"</span>;
-    } <span class="token-keyword">else if</span> (<span class="token-variable">document</span>.<span class="token-variable">visibilityState</span> === <span class="token-string">"visible"</span> &amp;&amp; pausadoAutomaticamente) {
-        video.<span class="token-function">play</span>();
-        pausadoAutomaticamente = <span class="token-keyword">false</span>;
-        <span class="token-variable">document</span>.<span class="token-variable">title</span> = <span class="token-string">"▶️ Reproduciendo tutorial"</span>;
+async function sincronizar() {
+    const actual = ++revision; // Solo la solicitud reciente actualiza el estado.
+    if (document.hidden || !quiereReproducir) {
+        video.pause();
+        estado.textContent = "Pausa";
+        return;
     }
-});</code></pre>
+    try {
+        await video.play();
+        // Puede haberse ocultado la página durante la promesa.
+        if (document.hidden || !quiereReproducir) video.pause();
+        if (actual === revision) estado.textContent = video.paused ? "Pausa" : "Reproduciendo";
+    } catch {
+        if (actual !== revision) return;
+        estado.textContent = document.hidden || !quiereReproducir
+            ? "Pausa" : "No se pudo reproducir: comprueba el archivo y reintenta.";
+    }
+}
+document.getElementById("reproducir").addEventListener("click", () =&gt; {
+    quiereReproducir = true;
+    sincronizar();
+});
+document.getElementById("pausar").addEventListener("click", () =&gt; {
+    quiereReproducir = false;
+    sincronizar();
+});
+document.addEventListener("visibilitychange", sincronizar);
+sincronizar();</code></pre>
                 </div>
             </div>
         </section>
@@ -487,8 +510,8 @@
 
                     <div class="hero-card">
                         <div class="hero-card-icon">⚡</div>
-                        <h3>Cero Falsos Positivos</h3>
-                        <p>No se confunde con clics en DevTools o ventanas divididas como ocurría con <code>window.onblur</code>.</p>
+                        <h3>Visibilidad distinta del foco</h3>
+                        <p>La pérdida de foco puede ocurrir mientras la página sigue visible. El navegador informa su estado, no la mirada del usuario.</p>
                     </div>
 
                     <div class="hero-card">
@@ -499,7 +522,7 @@
                 </div>
 
                 <div class="note-box alert-note academy-mt-15rem academy-text-center">
-                    <strong>🎓 ¡Excelente trabajo!</strong> Has completado el módulo de <strong>Page Visibility API (visibilitychange) en JavaScript Master Level</strong>.
+                    <strong>Comprueba tu aprendizaje:</strong> predice el estado inicial, verifica una pausa manual seguida de dos cambios, y explica por qué contar ticks no mide duración ni atención.
                 </div>
             </div>
         </section>
@@ -528,10 +551,18 @@
                     <div class="col-card glass-card academy-example-card">
                         <div class="academy-example-symbol">🌐</div>
                         <h3 class="academy-example-title">Polling Pausable</h3>
-                        <pre class="academy-example-code"><code>document.addEventListener('visibilitychange', () => {
-  document.hidden ? clearInterval(id) : iniciar();
-});</code></pre>
-                        <p class="academy-example-note">Evita peticiones HTTP innecesarias cuando la pestaña está en segundo plano.</p>
+                        <pre class="academy-example-code"><code>let id = null;
+function actualizar() { console.log('Tick de ejemplo'); }
+function sincronizar() {
+  if (document.hidden) {
+    clearInterval(id); id = null;
+  } else if (id === null) {
+    actualizar(); id = setInterval(actualizar, 5000);
+  }
+}
+document.addEventListener('visibilitychange', sincronizar);
+sincronizar();</code></pre>
+                        <p class="academy-example-note">Modelo sin HTTP: inicia al cargar si visible, conserva un solo intervalo y lo cancela al ocultar. Con fetch real evita solapamientos y decide si cancelar la petición activa.</p>
                     </div>
 
                     <div class="col-card glass-card academy-example-card">
@@ -570,18 +601,23 @@ document.hidden (true | false)</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Visibility Change</h2>
+                <p>Ocultar un iframe con CSS no equivale a ocultar su documento vía Page Visibility. Prueba cambiando de pestaña real; los botones del otro laboratorio son solo modelo.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
                     <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Estado actual: ' + document.visibilityState;
+  const pintar = () =&gt; document.getElementById('out').textContent = 'Estado comunicado por el navegador: ' + document.visibilityState;
+  pintar();
+  document.addEventListener('visibilitychange', pintar);
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
                     <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Estado actual: ' + document.visibilityState;
+  const pintar = () =&gt; document.getElementById('out').textContent = 'Estado comunicado por el navegador: ' + document.visibilityState;
+  pintar();
+  document.addEventListener('visibilitychange', pintar);
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

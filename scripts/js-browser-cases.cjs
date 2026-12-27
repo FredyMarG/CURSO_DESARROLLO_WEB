@@ -511,6 +511,73 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   frame.style.width='1366px';
 
 
+  // M42: cambia el ancho real del iframe y contrasta con el modelo independiente.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/09. Matchmedia/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M42 motor y sensor inicial',()=>!!w.AcademySlides&&by('mqModeStatus')?.textContent.includes('Modo real:'));
+    const slide=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#mqViewportMeter'));
+    w.AcademySlides.goToSlide(slide+1);
+    check('JS M42: sensor real inicial',by('badgeMqMobile').textContent==='matches: false'&&by('badgeMqDesktop').textContent==='matches: true');
+    const mobile=by('btnSimMobile');mobile.focus();mobile.click();
+    const first=by('countMqMobile').textContent;mobile.click();
+    check('JS M42: modelo repetido no inventa transición, foco y estado accesible',by('badgeMqMobile').textContent==='modelo: true'&&by('countMqMobile').textContent===first&&d.activeElement===mobile&&mobile.getAttribute('aria-pressed')==='true'&&by('mqModeStatus').getAttribute('role')==='status');
+    by('btnSimDesktop').click();
+    frame.style.width='375px';
+    await waitFor('M42 cambio nativo de ancho',()=>w.innerWidth===375&&/ · [1-9][0-9]* reales/.test(by('countMqMobile').textContent));
+    check('JS M42: resize real no sobrescribe ancho de modelo',by('mqResWidth').textContent==='1200'&&by('badgeMqMobile').textContent==='modelo: false'&&by('badgeMqDesktop').textContent==='modelo: true');
+    by('btnSimReal').click();const nativeCount=by('countMqMobile').textContent;
+    check('JS M42: restablece medición sin inventar evento',by('badgeMqMobile').textContent==='matches: true'&&by('mqResWidth').textContent==='375'&&by('btnSimReal').getAttribute('aria-pressed')==='true');
+    frame.style.width='390px';await waitFor('M42 ancho dentro del rango',()=>w.innerWidth===390&&by('mqResWidth').textContent==='390');
+    check('JS M42: resize dentro del rango no es change',by('countMqMobile').textContent===nativeCount);
+    frame.style.width='768px';await waitFor('M42 cruce a tablet',()=>w.innerWidth===768&&by('badgeMqTablet').textContent==='matches: true');
+    check('JS M42: evento real al cruzar umbral',by('badgeMqMobile').textContent==='matches: false'&&by('countMqMobile').textContent!==nativeCount);
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M42 viewport '+width,()=>w.innerWidth===width);
+      check('JS M42: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  // M43: sensor inicial de Chrome y modelo explícito (no simula un cambio de pestaña real).
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/10. Visibility Change/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M43 motor y sensor',()=>!!w.AcademySlides&&by('vcStateText')?.textContent.startsWith('document.visibilityState:'));
+    const slide=[...d.querySelectorAll('.presentation-wrapper .slide')].findIndex(s=>s.querySelector('#vcStatusBanner'));
+    w.AcademySlides.goToSlide(slide+1);
+    const title=d.title,hide=by('btnSimHide'),show=by('btnSimShow'),toggle=by('btnTogglePlayer');
+    check('JS M43: lectura inicial del navegador',by('vcStateText').textContent==='document.visibilityState: '+d.visibilityState);
+    show.click();const before=Number(by('vcSwitchCount').textContent);
+    hide.focus();hide.click();hide.click();
+    check('JS M43: repetición no suma evento y conserva foco',by('vcStateText').textContent==='Modelo: hidden'&&Number(by('vcSwitchCount').textContent)===before+1&&d.activeElement===hide&&by('vcStateText').getAttribute('role')==='status');
+    check('JS M43: modelo sin cambiar el título ni el sensor',d.title===title&&by('vcModeStatus').textContent.includes('Sensor real: '+d.visibilityState));
+    toggle.click();show.click();
+    check('JS M43: pausa manual persiste al volver',by('vcPlayerTitle').textContent.includes('pausa manual'));
+    toggle.click();hide.click();
+    check('JS M43: solicitud no reproduce mientras oculto',by('vcPlayerTitle').textContent.includes('pausa automática'));
+    show.click();check('JS M43: reanuda únicamente intención vigente',by('vcPlayerTitle').textContent.includes('reproduciendo'));
+    by('btnSimReal').click();check('JS M43: vuelve al sensor y reinicia métrica',by('vcStateText').textContent==='document.visibilityState: '+d.visibilityState&&by('vcSwitchCount').textContent==='0'&&by('btnSimReal').getAttribute('aria-pressed')==='true');
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M43 viewport '+width,()=>w.innerWidth===width);
+      check('JS M43: laboratorio sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  // 31A: un cruce real de media query en Chrome, consulta manual sin incrementar.
+  frame.style.width='768px';await go('JAVASCRIPT/Ejercicios/Avanzado/Medios y Visibilidad/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),btn=by('ex31a-check'),out=by('ex31a-out');
+    await waitFor('31A sensor inicial',()=>out.textContent.includes('Ancho <=768px: true'));
+    btn.focus();btn.click();btn.click();
+    check('JS 31A: consulta manual sin transición, foco',out.textContent.includes('ancho 0, movimiento 0, visibilidad 0')&&d.activeElement===btn&&out.getAttribute('role')==='status');
+    frame.style.width='769px';await waitFor('31A cruce real',()=>out.textContent.includes('Ancho <=768px: false')&&out.textContent.includes('ancho 1'));
+    btn.click();check('JS 31A: cruce real contado una vez',out.textContent.includes('ancho 1, movimiento 0'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('31A viewport '+width,()=>w.innerWidth===width);
+      check('JS 31A: práctica sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

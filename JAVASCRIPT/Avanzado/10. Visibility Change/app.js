@@ -1,289 +1,152 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: PAGE VISIBILITY API (visibilitychange)
- * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * M43 · Laboratorio de Page Visibility. Separa sensor real y modelo manual.
+ * Mide intervalos transcurridos con performance.now, sin contar ticks como
+ * segundos. El reproductor es un estado didáctico, no un video real.
  */
-
 (function () {
-    // Activamos el modo estricto para garantizar rigor en la ejecución de JavaScript
-    'use strict'; // Activa el modo estricto de JavaScript
+    'use strict';
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    // Objeto centralizado que almacena el estado reactivo de la presentación y el laboratorio
-    const AppState = {
-        // Índice de la diapositiva actualmente visible (1 a 11)
-        currentSlide: 1,
-        // Cantidad total de diapositivas interactivas
-        totalSlides: 12,
-        // Modo de visualización activo: 'slides' (diapositivas) o 'guide' (documento continuo)
-        viewMode: 'slides',
-        overviewOpen: false,
+    function init() {
+        const by = id => document.getElementById(id); // Vincula la vista del laboratorio.
+        if (!by('vcStatusBanner')) return;
+        const terminal = by('vcLogTerminal');
+        const lab = by('vcStatusBanner').closest('.slide');
+        // El motor común puede mostrar toda la guía o solo una diapositiva.
+        const labShown = () => !lab || lab.classList.contains('active') || document.body?.classList.contains('mode-guide');
+        const setText = (id, value) => { if (by(id).textContent !== value) by(id).textContent = value; };
+        // El documento puede estar oculto al abrirlo en otra pestaña.
+        const actualState = () => document.hidden ? 'hidden' : 'visible';
+        let mode = 'real';
+        let state = actualState();
+        let previous = performance.now(); // Instante inicial de la medición monotónica.
+        let totals = {visible:0, hidden:0}; // Duración en milisegundos por estado.
+        let switches = 0;
+        let wantsPlay = true; // Intención manual; una pausa automática no la modifica.
+        let timer = null; // Identificador del único intervalo de refresco, si existe.
+        let pageActive = true;
 
-        // Estado del laboratorio interactivo de Page Visibility API
-        vcLab: {
-            // Estado lógico actual ("visible" o "hidden")
-            currentState: 'visible',
-            // Contador de segundos transcurridos con la pestaña visible
-            activeSeconds: 0,
-            // Contador de segundos transcurridos con la pestaña oculta
-            hiddenSeconds: 0,
-            // Contador total de cambios de visibilidad detectados
-            switchCount: 0,
-            // Estado del reproductor inteligente: reproduciendo o pausado
-            isPlaying: true,
-            // Bandera para recordar si fue pausado automáticamente al ocultar la pestaña
-            pausedBySystem: false,
-            // Título original de la pestaña para restaurarlo al volver
-            originalTitle: document.title
+        function log(message) {
+            const row = document.createElement('div');
+            row.className = 'vc-log-line';
+            const stamp = document.createElement('span');
+            stamp.className = 'vc-log-time';
+            stamp.textContent = '[' + new Date().toLocaleTimeString('es-CO') + ']';
+            const text = document.createElement('span');
+            text.textContent = message; // No se analiza marcado procedente del registro.
+            row.append(stamp,text);
+            terminal.append(row);
+            while (terminal.childElementCount > 100) terminal.firstElementChild.remove();
+            terminal.scrollTop = terminal.scrollHeight;
         }
-    };
 
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
-
-    /* ==========================================================================
-       3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
-       ========================================================================== */
-    // Orquesta la paginación, barra de progreso, teclado, modo guía y modal de índice
-    // La navegación pertenece al motor compartido slides.js; conserva la simulación.
-
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE VISIBILITYCHANGE
-       ========================================================================== */
-    // Escucha el evento real document.visibilitychange y simula el reproductor inteligente
-    const VCLabController = {
-        // Ejecuta esta operación dentro del flujo interactivo (init() {).
-        init() {
-            // Referencias del banner de estado
-            this.banner = document.getElementById('vcStatusBanner');
-            this.stateText = document.getElementById('vcStateText');
-            this.hiddenBadge = document.getElementById('vcHiddenBadge');
-
-            // Referencias de tarjetas de métricas
-            this.activeSecondsEl = document.getElementById('vcActiveSeconds');
-            this.hiddenSecondsEl = document.getElementById('vcHiddenSeconds');
-            this.switchCountEl = document.getElementById('vcSwitchCount');
-
-            // Referencias del reproductor inteligente
-            this.playerTitle = document.getElementById('vcPlayerTitle');
-            this.playerSub = document.getElementById('vcPlayerSub');
-            this.btnTogglePlayer = document.getElementById('btnTogglePlayer');
-
-            // Botones de simulación y terminal
-            this.btnSimHide = document.getElementById('btnSimHide');
-            this.btnSimShow = document.getElementById('btnSimShow');
-            this.btnClearLogs = document.getElementById('btnClearVcLogs');
-            this.terminal = document.getElementById('vcLogTerminal');
-
-            // Vinculamos el evento real visibilitychange sobre document
-            this.bindVisibilityEvent();
-            // Vinculamos botones del laboratorio
-            this.bindControls();
-            // Iniciamos el cronómetro de tiempo activo vs oculto (1 segundo)
-            this.startMetricsTimer();
-            // Sincronizamos el estado inicial en la UI
-            this.updateUI();
-        },
-
-        // Registra el escuchador nativo del navegador sobre document
-        bindVisibilityEvent() {
-            // Escucha el evento "visibilitychange" en document para actualizar el estado y la vista ante la interacción.
-            document.addEventListener('visibilitychange', () => {
-                // Delegamos el manejo al método común pasando el estado real del navegador
-                this.handleVisibilityChange(document.visibilityState, false);
-            });
-        },
-
-        // Procesa una transición de estado (real o simulada)
-        handleVisibilityChange(newState, isSimulated) {
-            // Actualizamos el estado guardado
-            AppState.vcLab.currentState = newState;
-            // Incrementamos el contador de cambios detectados
-            AppState.vcLab.switchCount++;
-
-            // Evaluamos si pasó a segundo plano ("hidden") o regresó a primer plano ("visible")
-            if (newState === 'hidden') {
-                // Si el reproductor estaba activo, lo pausamos automáticamente
-                if (AppState.vcLab.isPlaying) {
-                    AppState.vcLab.isPlaying = false;
-                    AppState.vcLab.pausedBySystem = true;
-                    document.title = '⏸️ En pausa - Vuelve pronto';
-                }
-                // Prepara prefix con el valor derivado de isSimulated ? '[Simulación]' : '[Evento Real….
-                const prefix = isSimulated ? '[Simulación]' : '[Evento Real]';
-                this.log(`🙈 ${prefix} visibilityState === "hidden" (hidden: true). Procesos pausados.`);
-            } else {
-                // Si fue pausado por el sistema al ocultarse, reanudamos automáticamente
-                if (AppState.vcLab.pausedBySystem) {
-                    AppState.vcLab.isPlaying = true;
-                    AppState.vcLab.pausedBySystem = false;
-                }
-                // Restauramos el título original de la pestaña
-                document.title = AppState.vcLab.originalTitle;
-                // Emitimos sonido sutil al regresar
-                const prefix = isSimulated ? '[Simulación]' : '[Evento Real]';
-                this.log(`👁️ ${prefix} visibilityState === "visible" (hidden: false). Pestaña activa.`);
-            }
-
-            // Refrescamos todas las tarjetas y badges visuales
-            this.updateUI();
-        },
-
-        // Vincula los botones interactivos de simulación y control manual
-        bindControls() {
-            // Botón para pausar o reproducir manualmente el reproductor inteligente
-            if (this.btnTogglePlayer) {
-                // Escucha el evento "click" en this.btnTogglePlayer para actualizar el estado y la vista ante la interacción.
-                this.btnTogglePlayer.addEventListener('click', () => {
-                    AppState.vcLab.isPlaying = !AppState.vcLab.isPlaying;
-                    // Al ser acción manual del usuario, limpiamos la bandera automática
-                    AppState.vcLab.pausedBySystem = false;
-                    // Prepara msg con el valor derivado de AppState.vcLab.isPlaying.
-                    const msg = AppState.vcLab.isPlaying
-                        ? '▶️ Reproducción iniciada manualmente por el usuario.'
-                        : '⏸️ Pausado manualmente (no se reanudará solo al volver).';
-                    this.log(msg);
-                    this.updateUI();
-                });
-            }
-
-            // Botón para simular ocultar la pestaña ("hidden")
-            if (this.btnSimHide) {
-                // Escucha el evento "click" en this.btnSimHide para actualizar el estado y la vista ante la interacción.
-                this.btnSimHide.addEventListener('click', () => {
-                    this.handleVisibilityChange('hidden', true);
-                });
-            }
-
-            // Botón para simular regresar a la pestaña ("visible")
-            if (this.btnSimShow) {
-                // Escucha el evento "click" en this.btnSimShow para actualizar el estado y la vista ante la interacción.
-                this.btnSimShow.addEventListener('click', () => {
-                    this.handleVisibilityChange('visible', true);
-                });
-            }
-
-            // Botón para limpiar los registros del terminal
-            if (this.btnClearLogs) {
-                // Escucha el evento "click" en this.btnClearLogs para actualizar el estado y la vista ante la interacción.
-                this.btnClearLogs.addEventListener('click', () => {
-                    // Bifurca la lógica cuando se cumple (this.terminal).
-                    if (this.terminal) {
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
-                        this.log('🧹 Terminal de eventos limpiado.');
-                    }
-                });
-            }
-        },
-
-        // Inicia un intervalo de 1 segundo para contabilizar tiempo visible vs oculto
-        startMetricsTimer() {
-            setInterval(() => {
-                // Incrementamos el contador correspondiente según el estado actual
-                if (AppState.vcLab.currentState === 'visible') {
-                    AppState.vcLab.activeSeconds++;
-                } else {
-                    AppState.vcLab.hiddenSeconds++;
-                }
-                // Actualizamos los contadores numéricos en pantalla
-                if (this.activeSecondsEl) this.activeSecondsEl.textContent = `${AppState.vcLab.activeSeconds}s`;
-                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-                if (this.hiddenSecondsEl) this.hiddenSecondsEl.textContent = `${AppState.vcLab.hiddenSeconds}s`;
-            }, 1000);
-        },
-
-        // Sincroniza los elementos visuales del laboratorio con el estado actual
-        updateUI() {
-            // Prepara isVisible con el valor derivado de AppState.vcLab.currentState === 'visible'.
-            const isVisible = AppState.vcLab.currentState === 'visible';
-
-            // Actualizamos banner y badges de estado
-            if (this.banner) {
-                this.banner.className = isVisible ? 'vc-status-banner is-visible' : 'vc-status-banner is-hidden';
-            }
-            // Bifurca la lógica cuando se cumple (this.stateText).
-            if (this.stateText) {
-                this.stateText.textContent = `document.visibilityState === "${AppState.vcLab.currentState}"`; // Actualiza contenido en el DOM
-            }
-            // Bifurca la lógica cuando se cumple (this.hiddenBadge).
-            if (this.hiddenBadge) {
-                this.hiddenBadge.textContent = `document.hidden: ${!isVisible}`; // Actualiza contenido en el DOM
-                this.hiddenBadge.className = isVisible ? 'badge badge-emerald' : 'badge badge-purple';
-            }
-
-            // Actualizamos contador de cambios de pestaña
-            if (this.switchCountEl) {
-                this.switchCountEl.textContent = AppState.vcLab.switchCount; // Actualiza contenido en el DOM
-            }
-
-            // Actualizamos interfaz del reproductor inteligente
-            if (this.playerTitle && this.playerSub && this.btnTogglePlayer) {
-                // Bifurca la lógica cuando se cumple (AppState.vcLab.isPlaying).
-                if (AppState.vcLab.isPlaying) {
-                    this.playerTitle.textContent = '▶️ Reproductor Inteligente: Reproduciendo'; // Actualiza contenido en el DOM
-                    this.playerSub.textContent = 'Se pausará automáticamente si ocultas la pestaña.'; // Actualiza contenido en el DOM
-                    this.btnTogglePlayer.textContent = '⏸️ Pausar Manual'; // Actualiza contenido en el DOM
-                } else if (AppState.vcLab.pausedBySystem) {
-                    this.playerTitle.textContent = '⏸️ Reproductor Inteligente: Pausado por Sistema'; // Actualiza contenido en el DOM
-                    this.playerSub.textContent = 'Se reanudará automáticamente cuando la pestaña vuelva a estar visible.'; // Actualiza contenido en el DOM
-                    this.btnTogglePlayer.textContent = '▶️ Reanudar'; // Actualiza contenido en el DOM
-                } else {
-                    this.playerTitle.textContent = '⏹️ Reproductor Inteligente: Pausado Manualmente'; // Actualiza contenido en el DOM
-                    this.playerSub.textContent = 'Respetando pausa manual del usuario (no se reanudará solo).'; // Actualiza contenido en el DOM
-                    this.btnTogglePlayer.textContent = '▶️ Reanudar'; // Actualiza contenido en el DOM
-                }
-            }
-        },
-
-        // Registra un evento con marca temporal en el terminal del laboratorio
-        log(message) {
-            // Corta la ejecución temprana si falta this.terminal para evitar referencias nulas.
-            if (!this.terminal) return;
-
-            // Obtiene la marca temporal actual en now para formatear o medir el instante.
-            const now = new Date();
-            // Constante timeStr: inicializa el arreglo de elementos ([).
-            const timeStr = [
-                String(now.getHours()).padStart(2, '0'),
-                String(now.getMinutes()).padStart(2, '0'),
-                String(now.getSeconds()).padStart(2, '0')
-            ].join(':');
-
-            // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
-            const line = document.createElement('div');
-            line.className = 'vc-log-line';
-            line.innerHTML = `
-                <span class="vc-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
-
-            this.terminal.appendChild(line);
-            this.terminal.scrollTop = this.terminal.scrollHeight;
+        function accrue() {
+            // Una transición o un refresco acredita el lapso al estado anterior.
+            const now = performance.now();
+            if (pageActive) totals[state] += Math.max(0, now - previous);
+            previous = now;
         }
-    };
 
-    /* ==========================================================================
-       5. ARRANQUE DE LA APLICACIÓN (DOM READY)
-       ========================================================================== */
-    // Función de inicialización general al cargar el documento
-    function startApplication() {
-        // Iniciamos navegación de diapositivas
-        // El motor común ya controla las diapositivas.
-        // Iniciamos el laboratorio interactivo de visibilitychange
-        VCLabController.init();
+        function metrics() {
+            // Redondeo solo al mostrar: los milisegundos fraccionarios no se pierden.
+            by('vcActiveSeconds').textContent = Math.floor(totals.visible / 1000) + 's';
+            by('vcHiddenSeconds').textContent = Math.floor(totals.hidden / 1000) + 's';
+            by('vcSwitchCount').textContent = String(switches);
+        }
+
+        function render() {
+            const visible = state === 'visible';
+            const simulated = mode === 'modelo';
+            by('vcStatusBanner').className = 'vc-status-banner ' + (visible ? 'is-visible' : 'is-hidden');
+            setText('vcStateText', simulated ? 'Modelo: ' + state : 'document.visibilityState: ' + state);
+            by('vcHiddenBadge').textContent = (simulated ? 'Oculto en modelo: ' : 'document.hidden: ') + !visible;
+            by('vcHiddenBadge').className = 'badge ' + (visible ? 'badge-emerald' : 'badge-purple');
+            by('vcModeStatus').textContent = simulated
+                ? 'Simulación manual. Sensor real: ' + actualState() + '.'
+                : 'Sensor real. Los tiempos no miden atención ni lectura.';
+            by('btnSimReal').setAttribute('aria-pressed', String(!simulated));
+            const button = by('btnTogglePlayer');
+            // La intención puede cancelarse aun oculto, sin iniciar una reproducción invisible.
+            button.textContent = wantsPlay ? 'Pausar manualmente' : 'Solicitar reproducción';
+            setText('vcPlayerTitle', !wantsPlay ? 'Reproductor: pausa manual'
+                : visible ? 'Reproductor: reproduciendo (modelo)' : 'Reproductor: pausa automática');
+            by('vcPlayerSub').textContent = !wantsPlay ? 'No se reanudará sin solicitud manual.'
+                : visible ? 'Se pausará si el estado pasa a oculto.'
+                : 'Se reanudará en el modelo al volver a visible, si no cancelas la solicitud.';
+            metrics();
+        }
+
+        function transition(next) {
+            accrue(); // Cierra el tramo antes de cambiar de categoría.
+            if (state !== next) {
+                switches++;
+                state = next;
+                log('[' + mode + '] transición a ' + state);
+            }
+            render(); // Un clic repetido no representa otra transición.
+        }
+
+        function switchMode(nextMode, nextState) {
+            if (mode !== nextMode) {
+                // Reiniciar al cambiar de fuente evita sumar tiempos observados y simulados.
+                mode = nextMode;
+                state = actualState();
+                totals = {visible:0, hidden:0};
+                switches = 0;
+                previous = performance.now();
+                log('Cambio de modo: ' + mode + '; métricas reiniciadas.');
+            }
+            transition(nextState);
+        }
+
+        function syncTimer() {
+            // No se ejecuta el refresco en una pestaña realmente oculta.
+            if (!pageActive || document.hidden || !labShown()) {
+                if (timer !== null) clearInterval(timer);
+                timer = null;
+            } else if (timer === null) {
+                accrue(); metrics(); // Ponte al día al entrar, aunque el visor estuviera cerrado.
+                timer = setInterval(() => { accrue(); metrics(); }, 1000);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            // No se mezcla un evento del navegador con el escenario elegido manualmente.
+            if (mode === 'real') transition(actualState());
+            else { accrue(); render(); }
+            syncTimer();
+        });
+        by('btnSimHide').addEventListener('click', () => switchMode('modelo','hidden'));
+        by('btnSimShow').addEventListener('click', () => switchMode('modelo','visible'));
+        by('btnSimReal').addEventListener('click', () => switchMode('real',actualState()));
+        by('btnTogglePlayer').addEventListener('click', () => {
+            wantsPlay = !wantsPlay;
+            log(wantsPlay ? 'Solicitud manual de reproducción.' : 'Pausa solicitada manualmente.');
+            render();
+        });
+        by('btnClearVcLogs').addEventListener('click', () => terminal.replaceChildren());
+        window.addEventListener('pagehide', () => {
+            // Cierra el tramo y cancela el refresco incluso si la página entra en bfcache.
+            accrue();
+            pageActive = false;
+            syncTimer();
+        });
+        window.addEventListener('pageshow', () => {
+            if (!pageActive) previous = performance.now(); // No atribuye la ausencia a lectura.
+            pageActive = true;
+            if (mode === 'real') transition(actualState());
+            else render();
+            syncTimer();
+        });
+        // Al salir de la lámina, detenemos solo el refresco; el sensor sigue midiendo tramos.
+        if (lab && typeof MutationObserver === 'function') {
+            const observer = new MutationObserver(syncTimer);
+            observer.observe(lab, {attributes:true, attributeFilter:['class']});
+            if (document.body) observer.observe(document.body, {attributes:true, attributeFilter:['class']});
+        }
+        render(); // Sin esperar a un primer cambio de visibilidad.
+        syncTimer();
     }
 
-    // Esperamos a que el DOM esté listo si aún se encuentra cargando
-    if (document.readyState === 'loading') {
-        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
-        document.addEventListener('DOMContentLoaded', startApplication);
-    } else {
-        startApplication();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+    else init();
 })();

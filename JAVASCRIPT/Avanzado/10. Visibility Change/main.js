@@ -3,20 +3,20 @@
  * JAVASCRIPT (AVANZADO) - MÓDULO: PAGE VISIBILITY API (visibilitychange)
  * ARCHIVO: main.js
  * Guía teórica, preservación del código inicial, simulador en Node.js y ejemplos
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
+ * Modelo de consola, independiente de document real y del título de la academia
  * ============================================================================
  */
 
 // Activamos el modo estricto de ECMAScript para evitar errores silenciosos y variables globales accidentales
 "use strict";
 
+function runVisibilityExamples() {
+console.log("[MODELO DIDÁCTICO] sin cambiar la pestaña real ni reproducir video.");
+
 /* ==========================================================================
    0. ADAPTADOR UNIVERSAL PARA EJECUCIÓN EN NAVEGADOR Y NODE.JS
    ========================================================================== */
-// Detectamos si el script se está ejecutando en un navegador web real (donde existe document y addEventListener)
-const esEntornoNavegador = typeof window !== "undefined" && typeof document !== "undefined";
-
-// Creamos un simulador ligero del objeto document para poder ejecutar toda la guía en Node.js sin errores
+// Objeto local que modela las propiedades relevantes de document; no sustituye la API real.
 const docSimulado = {
     // Estado inicial de visibilidad en texto ("visible" o "hidden")
     visibilityState: "visible",
@@ -36,7 +36,8 @@ const docSimulado = {
     },
     // Método auxiliar del simulador para emular un cambio real de pestaña en Node.js
     _simularCambio(nuevoEstado) {
-        // Actualizamos la cadena visibilityState ("visible" o "hidden")
+        // Un estado idéntico no constituye un cambio; no emite callbacks.
+        if (nuevoEstado === this.visibilityState) return;
         this.visibilityState = nuevoEstado;
         // Actualizamos el booleano hidden acorde al nuevo estado
         this.hidden = nuevoEstado === "hidden";
@@ -45,26 +46,11 @@ const docSimulado = {
     }
 };
 
-// Seleccionamos el objeto document real en el navegador o el simulador en Node.js
-const docRef = esEntornoNavegador ? document : docSimulado;
-
-/* ==========================================================================
-   PRIMER CONTACTO ORIGINAL DEL USUARIO (PRESERVADO Y COMPATIBLE)
-   ========================================================================== */
-// Si estamos en el navegador registramos directamente con addEventListener global; en Node.js usamos docRef
-if (esEntornoNavegador) {
-    // Código base del usuario: escucha el cambio de visibilidad en la pestaña actual
-    addEventListener("visibilitychange", () => {
-        // Imprime un mensaje en consola cada vez que el usuario cambia de pestaña
-        console.log("Se cambio de pestaña");
-    });
-} else {
-    // En Node.js registramos el mismo mensaje dentro del simulador para demostrar su ejecución
-    docRef.addEventListener("visibilitychange", () => {
-        // Imprime en consola al simular el cambio de pestaña
-        console.log("Se cambio de pestaña");
-    });
-}
+// El código original de escucha se preserva como ejemplo del modelo sin oyentes globales.
+const docRef = docSimulado;
+docRef.addEventListener("visibilitychange", () => {
+    console.log("Se simuló un cambio de visibilidad");
+});
 
 /* ==========================================================================
    UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
@@ -90,7 +76,7 @@ console.log("⚠️ Enfoque Antiguo (window.onblur / window.onfocus):");
 console.log("   - Falsos positivos: se disparaba al abrir DevTools o hacer clic en la barra de URL.");
 console.log("   - En pantallas divididas (Split Screen) pausaba la app aunque siguiera visible.");
 console.log("\n✅ Enfoque Moderno (document + visibilitychange):");
-console.log("   - Informa con precisión si la pestaña está realmente visible o en segundo plano.");
+console.log("   - Informa el estado de visibilidad comunicado por el navegador, no la atención del usuario.");
 console.log("   - Detecta cambio de pestaña, minimización del navegador o bloqueo del celular.");
 
 /* ==========================================================================
@@ -112,7 +98,7 @@ docRef.addEventListener("visibilitychange", () => {
 });
 
 // En Node.js simulamos un ciclo completo: ocultar pestaña y regresar a ella
-if (!esEntornoNavegador) {
+{ // Ejecuta la secuencia de cambios del modelo.
     // Mostramos el estado inicial antes de simular cambios
     console.log(`Estado inicial -> visibilityState: "${docRef.visibilityState}" | hidden: ${docRef.hidden}`);
     // Simulamos que el usuario cambia a otra pestaña
@@ -131,8 +117,8 @@ imprimirTitulo(3, "PRINCIPALES USOS: MULTIMEDIA, POLLING, ANIMACIONES Y ANALÍTI
 console.log("1. 🎬 Multimedia: Pausar videos/podcasts al ocultar la pestaña y reanudar al volver.");
 console.log("2. 🌐 Ahorro de Red: Detener setInterval() de consultas a APIs cuando nadie mira.");
 console.log("3. 🎮 Videojuegos/Canvas: Pausar el bucle de renderizado para ahorrar CPU y batería.");
-console.log("4. 📊 Analítica Real: Medir el tiempo efectivo de lectura excluyendo pestañas inactivas.");
-console.log("5. 🔒 Seguridad: Difuminar datos bancarios o iniciar cierre de sesión en segundo plano.");
+console.log("4. 📊 Analítica Real: Estimar tiempo visible; no mide atención ni lectura.");
+console.log("5. 🔒 Privacidad visual: ocultar información en la vista; no sustituye seguridad o expiración del servidor.");
 
 /* ==========================================================================
    BLOQUE 4: ANALOGÍAS DEL MUNDO REAL
@@ -220,7 +206,7 @@ const controlarVideoPorVisibilidad = () => {
 docRef.addEventListener("visibilitychange", controlarVideoPorVisibilidad);
 
 // En Node.js demostramos el flujo completo del reproductor inteligente
-if (!esEntornoNavegador) {
+{ // Ejecuta la secuencia de cambios del modelo.
     // 1. El usuario está viendo el video y cambia de pestaña
     console.log("Escenario A: Video reproduciéndose -> usuario cambia de pestaña:");
     docRef._simularCambio("hidden");
@@ -239,7 +225,13 @@ imprimirTitulo(7, "RESUMEN TÉCNICO DE PAGE VISIBILITY API");
 console.log("1. 🎯 Evento: document.addEventListener('visibilitychange', callback).");
 console.log("2. 🔍 Estado en texto: document.visibilityState ('visible' | 'hidden').");
 console.log("3. ⚡ Estado booleano: document.hidden (true | false).");
-console.log("4. 🛡️ Ventaja clave: Cero falsos positivos frente a window.blur/focus.");
+console.log("4. 🛡️ Ventaja clave: Distingue estado de visibilidad y foco, no detecta si el usuario está mirando.");
 console.log("=".repeat(78));
-console.log("🎓 ¡Módulo de Page Visibility API (visibilitychange) completado al 100%!");
+console.log("🎓 Fin del modelo: verifica sensor real, medición por tramos y pausa manual.");
 console.log("=".repeat(78));
+
+}
+
+// La página no registra oyentes del ejemplo al abrirse; el laboratorio tiene sus propios sensores.
+if (typeof window === "undefined") runVisibilityExamples();
+else document.getElementById("runVisibilityExamples")?.addEventListener("click", runVisibilityExamples);

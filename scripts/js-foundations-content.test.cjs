@@ -1022,3 +1022,123 @@ test('M41: controles conservan cero, registran hit base y rechazan comparación 
     h.click('btnCalcNoMemo');assert.equal(result.textContent,'55');assert.equal(input.value,'10');
     h.click('btnClearCache');assert.equal(h.get('mmHits').textContent,'0');assert.equal(h.get('mmMisses').textContent,'0');
 });
+
+// M42–43: sensores nativos contrastados con escenarios deterministas, sin confundirlos con el navegador.
+test('M42: transición modelada, contadores nativos independientes y regreso a lectura real',()=>{
+    const h=lessonHarness(),queries=[];
+    h.context.window.matchMedia=rule=>{
+        const q={rule,matches:rule.includes('width < 600px'),addEventListener(k,fn){this.change=fn;}};
+        queries.push(q);return q;
+    };
+    // Añade operaciones DOM usadas por el monitor sin afirmar que sea un navegador.
+    const get=h.context.document.getElementById;
+    h.context.document.getElementById=id=>{
+        const node=get(id);node.style??={};node.classList.toggle??=()=>{};return node;
+    };
+    h.run('JAVASCRIPT/Avanzado/09. Matchmedia/app.js');
+    assert.equal(h.get('badgeMqMobile').textContent,'matches: true');
+    h.click('btnSimTablet');
+    assert.equal(h.get('badgeMqMobile').textContent,'modelo: false');
+    assert.match(h.get('countMqMobile').textContent,/1 cambios modelo · 0 reales/);
+    h.click('btnSimTablet');assert.match(h.get('countMqMobile').textContent,/1 cambios modelo/);
+    h.click('btnSimDesktop');assert.match(h.get('countMqTablet').textContent,/2 cambios modelo/);
+    queries[0].matches=false;queries[0].change({matches:false});
+    assert.match(h.get('countMqMobile').textContent,/1 cambios modelo · 1 reales/);
+    queries[0].matches=true;queries[0].change({matches:true});
+    assert.equal(h.get('badgeMqMobile').textContent,'modelo: false');
+    assert.match(h.get('countMqMobile').textContent,/1 cambios modelo · 2 reales/);
+    h.click('btnSimReal');
+    assert.equal(h.get('badgeMqMobile').textContent,'matches: true');
+    assert.match(h.get('countMqMobile').textContent,/2 eventos reales/);
+    assert.equal(h.get('btnSimReal').attrs['aria-pressed'],'true');
+    assert.equal(h.get('mqResWidth').textContent,'375');
+    assert.doesNotMatch(read('JAVASCRIPT/Avanzado/09. Matchmedia/app.js'),/dispatchEvent\(|\.innerHTML\s*=/);
+});
+test('M43: reloj por tramos, estado inicial oculto, modo independiente y pausa manual',()=>{
+    const h=lessonHarness();
+    h.run('JAVASCRIPT/Avanzado/10. Visibility Change/app.js');
+    assert.equal(h.pending.size,1);assert.match(h.get('vcStateText').textContent,/visible/);
+    h.time(1500);h.context.document.hidden=true;h.events.visibilitychange();
+    assert.equal(h.pending.size,0);assert.equal(h.get('vcActiveSeconds').textContent,'1s');
+    h.time(5000);h.context.document.hidden=false;h.events.visibilitychange();
+    assert.equal(h.pending.size,1);assert.equal(h.get('vcHiddenSeconds').textContent,'3s');
+    h.time(6200);h.fire([...h.pending.keys()][0]);assert.equal(h.get('vcActiveSeconds').textContent,'2s');
+    h.click('btnSimHide');assert.equal(h.get('vcSwitchCount').textContent,'1');
+    h.click('btnSimHide');assert.equal(h.get('vcSwitchCount').textContent,'1');
+    h.click('btnTogglePlayer');assert.match(h.get('vcPlayerTitle').textContent,/pausa manual/);
+    h.context.document.hidden=true;h.events.visibilitychange();assert.equal(h.pending.size,0);
+    h.context.document.hidden=false;h.events.visibilitychange();assert.equal(h.pending.size,1);
+    assert.equal(h.get('vcStateText').textContent,'Modelo: hidden');
+    h.click('btnSimShow');assert.match(h.get('vcPlayerTitle').textContent,/pausa manual/);
+    h.click('btnTogglePlayer');assert.match(h.get('vcPlayerTitle').textContent,/reproduciendo/);
+    h.click('btnSimReal');assert.match(h.get('vcModeStatus').textContent,/Sensor real/);
+    assert.equal(h.get('vcSwitchCount').textContent,'0');assert.equal(h.pending.size,1);
+    h.events.pagehide();assert.equal(h.pending.size,0);
+    h.events.pageshow();h.events.pageshow();assert.equal(h.pending.size,1);
+    const hidden=lessonHarness();hidden.context.document.hidden=true;
+    hidden.run('JAVASCRIPT/Avanzado/10. Visibility Change/app.js');
+    assert.equal(hidden.pending.size,0);assert.match(hidden.get('vcPlayerTitle').textContent,/pausa automática/);
+    let shown=false,observe;
+    const slideHarness=lessonHarness({MutationObserver:function(fn){observe=fn;this.observe=()=>{};}});
+    slideHarness.get('vcStatusBanner').closest=()=>({classList:{contains:()=>shown}});
+    slideHarness.run('JAVASCRIPT/Avanzado/10. Visibility Change/app.js');
+    assert.equal(slideHarness.pending.size,0);
+    shown=true;observe();assert.equal(slideHarness.pending.size,1);
+    shown=false;observe();assert.equal(slideHarness.pending.size,0);
+});
+test('M42–43: guías offline, solución literal de escucha/limpieza y medición de tramos',()=>{
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    const names=['MATCHMEDIA.md','VISIBILITY CHANGE.md'];
+    for(const name of names){
+        const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/'+name);
+        assert.equal(packed[name].replace(/\r\n/g,'\n'),guide);
+        assert.match(guide,/\*\*Prerrequisitos:/);assert.match(guide,/Laboratorio paso a paso/);assert.match(guide,/Referencias oficiales/);
+    }
+    const observer=fences(packed[names[0]]).find(b=>b.includes('function observarConsulta'));
+    const values=execute(observer,`
+        const q={matches:true, addEventListener(k,f){this.f=f;},removeEventListener(k,f){if(this.f===f)this.f=null;}};
+        const cancelar=observarConsulta(q,v=>console.log(v));
+        q.f({matches:false});cancelar();console.log(q.f===null);`).output;
+    assert.deepEqual(values,[[true],[false],[true]]);
+    const meter=fences(packed[names[1]]).find(b=>b.includes('function crearMedidor')).split('// Ejemplo de uso')[0];
+    const time=execute(meter,`
+        let now=0;const m=crearMedidor(()=>now,"visible");now=1500;m.cambio("hidden");
+        now=5000;m.cambio("visible");now=6200;console.log(m.leer());`).output;
+    assert.deepEqual(time,[[{visible:2700,hidden:3500}]]);
+    const demo=execute(read('JAVASCRIPT/Avanzado/09. Matchmedia/main.js'));
+    assert.match(demo.output[0][0],/MODELO DIDÁCTICO/);
+    const vis=execute(read('JAVASCRIPT/Avanzado/10. Visibility Change/main.js'));
+    assert.match(vis.output[0][0],/MODELO DIDÁCTICO/);
+});
+test('M43: solución de video literal respeta pausa manual y rechazo de play',async()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/VISIBILITY CHANGE.md');
+    const code=fences(guide).find(b=>b.includes('let quiereReproducir'));
+    const html=read('JAVASCRIPT/Avanzado/10. Visibility Change/index.html');
+    assert.ok(blocks(html).includes(code.trim()));
+    const h=lessonHarness(),video=h.get('video-principal');
+    let attempts=0;
+    video.pause=()=>{video.paused=true;};
+    video.play=()=>{attempts++;return Promise.reject(new Error('bloqueado'));};
+    vm.runInNewContext(code,h.context);
+    await h.click('reproducir');await Promise.resolve();await Promise.resolve();
+    assert.match(h.get('estado-reproductor').textContent,/No se pudo reproducir/);
+    assert.equal(attempts,1);
+    h.click('pausar');h.context.document.hidden=true;h.events.visibilitychange();
+    h.context.document.hidden=false;h.events.visibilitychange();
+    assert.equal(attempts,1);assert.equal(h.get('estado-reproductor').textContent,'Pausa');
+});
+test('31A Medios y Visibilidad: el código de práctica y solución literal separan consulta y transición',()=>{
+    const path='JAVASCRIPT/Ejercicios/Avanzado/Medios y Visibilidad/';
+    const code=read(path+'app.js');
+    assert.ok(blocks(read(path+'index.html')).includes(code.trim()));
+    const h=lessonHarness(),q=[];
+    h.context.document.visibilityState='visible';
+    h.context.window.matchMedia=()=>{const item={matches:false,addEventListener(k,f){this.change=f;}};q.push(item);return item;};
+    h.run(path+'app.js');h.click('ex31a-check');h.click('ex31a-check');
+    assert.match(h.get('ex31a-out').textContent,/ancho 0, movimiento 0, visibilidad 0/);
+    q[0].matches=true;q[0].change();q[0].change();
+    assert.match(h.get('ex31a-out').textContent,/ancho 1, movimiento 0, visibilidad 0/);
+    h.context.document.visibilityState='hidden';h.events.visibilitychange();h.click('ex31a-check');
+    assert.match(h.get('ex31a-out').textContent,/Visibilidad: hidden.*ancho 1, movimiento 0, visibilidad 1/);
+    assert.equal(h.pending.size,0);
+});
