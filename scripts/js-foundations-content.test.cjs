@@ -1527,3 +1527,88 @@ test('M49: solucionario del ejercicio 27 y laboratorio 09 mantienen claves y err
     events['#borrar']();assert.match(output.textContent,/No eliminado/);
     deny=false;events['#borrar']();events['#cargar']();assert.equal(output.textContent,'Sin tareas');assert.equal(map.get('ajena'),'conservar');
 });
+
+test('M50: modelo de cookies con caducidad, codificación, atributos, errores y clave ajena',()=>{
+    const {crearLaboratorioCookies}=require('../JAVASCRIPT/Avanzado/17. Cookies/app.js');
+    let now=1000,acceso=0;
+    const fake={get cookie(){acceso++;throw new Error('no debe acceder');}};
+    const modelo=crearLaboratorioCookies(fake,{protocol:'file:',pathname:'/curso/index.html'},()=>now);
+    assert.equal(modelo.modo,'modelo');
+    assert.equal(modelo.escribir('perfil','María; demo=x',5,'Lax',false,false).ok,false);
+    assert.equal(modelo.escribir('a;b','valor',5,'Lax',false,true).ok,false);
+    assert.equal(modelo.escribir('perfil','María; demo=x',5,'Lax',false,true).ok,true);
+    assert.equal(modelo.leer('perfil',true).valor,'María; demo=x');
+    assert.equal(modelo.escribir('tema','claro',5,'None',false,true).ok,false);
+    assert.equal(modelo.escribir('tema','claro','1.5','Lax',false,true).ok,false);
+    assert.equal(modelo.escribir('tema','',5,'Strict',false,true).ok,true);
+    assert.equal(modelo.leer('tema',true).valor,'');
+    now+=5000;assert.equal(modelo.leer('tema',true).valor,null);assert.equal(acceso,0);
+    const real={get cookie(){return 'otra=privada';},set cookie(_){}};
+    const nativo=crearLaboratorioCookies(real,{protocol:'http:',pathname:'/curso/index.html'});
+    assert.equal(nativo.escribir('tema','claro',5,'Lax',false,true).ok,false);
+    assert.doesNotMatch(nativo.listar(),/privada/);
+    const main=read('JAVASCRIPT/Avanzado/17. Cookies/main.js');
+    vm.runInNewContext(main,{window:{},document:fake,console});assert.equal(acceso,0);
+});
+test('M50: guía offline, lector puro y solucionario de la demo de consentimiento',()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/COOKIES.md');
+    const snippet=fences(guide).find(x=>x.includes('function leerCookieDeTexto'));
+    const leer=vm.runInNewContext(snippet+'\nleerCookieDeTexto;');
+    assert.equal(leer('a=1; b=x=y; c=','b').valor,'x=y');assert.equal(leer('c=','c').valor,'');
+    assert.equal(leer('c=','d').estado,'ausente');assert.equal(leer('c=%ZZ','c').estado,'codificación inválida');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(packed['COOKIES.md'].replace(/\r\n/g,'\n'),guide);assert.equal(Object.keys(packed).length,70);
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Uso de Cookies/';
+    assert.ok(blocks(read(dir+'index.html')).some(code=>code.trim()===read(dir+'main.js').trim()));
+});
+
+test('M50 ejercicio 30: lectura de retorno, rechazo de escritura y respaldo file:// conservan claves ajenas',()=>{
+    const code=read('JAVASCRIPT/Ejercicios/Avanzado/Uso de Cookies/main.js');
+    function entorno(protocol){
+        const map=new Map([['ajena','conservar']]),storage=new Map([['otro','conservar']]);
+        const controls={};let denied=false,readDenied=false,fileDenied=false,writes=0;
+        const document={
+            activeElement:null,
+            get cookie(){if(readDenied)throw new Error('lectura denegada');return [...map].map(([k,v])=>k+'='+v).join('; ');},
+            set cookie(c){
+                writes++;
+                const [pair,...attrs]=c.split(';').map(x=>x.trim()),sep=pair.indexOf('='),k=pair.slice(0,sep);
+                if(denied&&k==='acceptedCookies')return;
+                if(attrs.includes('Max-Age=0'))map.delete(k);else map.set(k,pair.slice(sep+1));
+            },
+            getElementById(id){
+                if(!controls[id]) controls[id]={dataset:{},handlers:{},textContent:'',checked:false,
+                    addEventListener(event,cb){this.handlers[event]=cb;},removeAttribute(){this.inert=false;},setAttribute(){this.inert=true;},
+                    focus(){document.activeElement=this;},querySelectorAll(){return [controls.chkAnalytics,controls.chkPrefs,controls.accept,controls.deny];}};
+                return controls[id];
+            }
+        };
+        const localStorage={getItem:k=>{if(fileDenied)throw new Error('bloqueado');return storage.get(k)??null;},
+            setItem(k,v){if(fileDenied)throw new Error('cuota');storage.set(k,v);},removeItem(k){if(fileDenied)throw new Error('denegado');storage.delete(k);}};
+        const timers=[];
+        const context=vm.createContext({document,location:{protocol},localStorage,console,
+            setTimeout(fn){timers.push(fn);return timers.length;},clearTimeout(){}});
+        vm.runInContext(code+'\nglobalThis.readPreference=leerPreferencia;',context);
+        return {document,controls,map,storage,timers,context,denyWrite(){denied=true;},denyRead(){readDenied=true;},denyFile(){fileDenied=true;},writes:()=>writes};
+    }
+    const native=entorno('http:');
+    assert.equal(native.writes(),0);assert.doesNotMatch(native.controls.cookieRaw.textContent,/conservar/);
+    native.timers[0]();assert.equal(native.document.activeElement,native.controls.accept);
+    native.controls.chkPrefs.checked=true;native.controls.accept.handlers.click();
+    assert.equal(native.map.get('acceptedCookies'),'si');assert.equal(native.map.get('cookiePrefs'),'1');assert.equal(native.map.get('cookieAnalytics'),'0');
+    assert.match(native.controls.cookieStatus.textContent,/aceptadas/);
+    native.controls.btnReopenModal.handlers.click();assert.equal(native.controls.chkPrefs.checked,true);
+    native.controls.deny.handlers.click();assert.equal(native.map.get('acceptedCookies'),'no');assert.equal(native.map.get('cookiePrefs'),'0');
+    native.denyWrite();native.controls.accept.handlers.click();
+    assert.match(native.controls.cookieStatus.textContent,/No se confirmó/);assert.equal(native.map.get('acceptedCookies'),'no');
+    native.map.set('acceptedCookies','%ZZ');
+    assert.equal(native.context.readPreference('acceptedCookies').disponible,false);
+    native.denyRead();assert.equal(native.context.readPreference('acceptedCookies').disponible,false);
+    const offline=entorno('file:');offline.controls.accept.handlers.click();
+    assert.equal(offline.writes(),0);assert.equal(JSON.parse(offline.storage.get('cookie_demo_acceptedCookies')).valor,'si');
+    assert.match(offline.controls.cookieRaw.textContent,/Respaldo local \(no cookie\)/);
+    offline.controls.btnClearCookie.handlers.click();
+    assert.equal(offline.storage.has('cookie_demo_acceptedCookies'),false);assert.equal(offline.storage.get('otro'),'conservar');
+    offline.denyFile();offline.controls.accept.handlers.click();assert.match(offline.controls.cookieStatus.textContent,/No se confirmó/);
+    assert.equal(native.map.get('ajena'),'conservar');
+});

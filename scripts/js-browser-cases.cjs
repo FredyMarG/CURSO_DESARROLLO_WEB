@@ -1168,6 +1168,112 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // M50: cookies reales en el host desechable del runner; la cabecera del editor es solo un ejemplo.
+  frame.style.width='1366px';
+  {
+    const moduleRoute='JAVASCRIPT/Avanzado/17. Cookies/index.html';
+    const exerciseRoute='JAVASCRIPT/Ejercicios/Avanzado/Uso de Cookies/index.html';
+    const foreign='academy_test_ajena_m50';
+    const pairs=doc=>Object.fromEntries(doc.cookie.split(';').map(p=>p.trim()).filter(p=>p.includes('=')).map(p=>[p.slice(0,p.indexOf('=')),p.slice(p.indexOf('=')+1)]));
+    const set=(doc,k,v,path='/')=>{doc.cookie=k+'='+v+'; Max-Age=300; Path='+path+'; SameSite=Lax';};
+    const del=(doc,k,path='/')=>{doc.cookie=k+'=; Max-Age=0; Path='+path+'; SameSite=Lax';};
+    // El perfil del runner es temporal. Se conservan los valores observables de las claves de prueba.
+    const keys=[foreign,'perfil','usuario','acceptedCookies','cookieAnalytics','cookiePrefs'];
+    const old=Object.fromEntries(keys.map(k=>[k,pairs(page())[k]]));
+    set(page(),foreign,'ajenaM50');set(page(),'perfil','perfil_original_M50');set(page(),'usuario','usuario_original_M50');
+    try{
+      await go(moduleRoute);
+      const d=page(),w=browser(),by=id=>d.getElementById(id),out=by('ckConsole');
+      await waitFor('M50 inspector en práctica visible',()=>!!by('ckConsole')?.closest('.jr-card')&&!!by('jrSlideInd')&&by('ckConsole').getClientRects().length>0);
+      const path=w.location.pathname.slice(0,w.location.pathname.lastIndexOf('/')+1);
+      try{
+        check('JS M50: abrir no altera las cookies genéricas ni muestra ajenas',
+          pairs(d).perfil==='perfil_original_M50'&&pairs(d).usuario==='usuario_original_M50'&&pairs(d)[foreign]==='ajenaM50'&&
+          !out.textContent.includes('ajenaM50')&&!out.textContent.includes('perfil_original_M50')&&out.textContent.includes('API nativa'));
+        const special=by('presetEspecial'),get=by('btnGetCookie'),write=by('btnSetCookie'),remove=by('btnDelCookie');
+        special.focus();special.click();
+        check('JS M50: codificación nativa y foco',pairs(d).academy_m50_perfil===encodeURIComponent('María José; rol=admin')&&
+          out.textContent.includes('Valor observable')&&d.activeElement===special&&out.getAttribute('role')==='status');
+        get.click();
+        check('JS M50: lectura decodificada conserva punto y coma e igual',out.textContent.includes('Valor leído: María José; rol=admin'));
+        by('ckEncode').checked=false;write.click();
+        check('JS M50: rechaza caracteres sin codificar, conserva cookie anterior',out.textContent.includes('Valor sin codificar inválido')&&pairs(d).academy_m50_perfil===encodeURIComponent('María José; rol=admin'));
+        by('ckEncode').checked=true;by('ckSameSite').value='None';by('ckSecure').checked=false;write.click();
+        check('JS M50: SameSite=None sin Secure no anuncia escritura exitosa',out.textContent.includes('SameSite=None requiere Secure'));
+        by('ckSameSite').value='Lax';by('ckName').value='tema';by('ckValue').value='';by('ckMaxAge').value='100';write.click();get.click();
+        check('JS M50: distingue valor vacío y nombre ausente',pairs(d).academy_m50_tema===''&&out.textContent.includes('Valor leído:')&&!out.textContent.includes('No existe esa clave'));
+        by('ckName').value='inexistente';get.click();
+        check('JS M50: clave ausente',out.textContent.includes('No existe esa clave'));
+        // Un setter silenciosamente bloqueado debe producir un resultado no confirmado.
+        const descriptor=Object.getOwnPropertyDescriptor(w.Document.prototype,'cookie');
+        if (!descriptor?.get || !descriptor?.set) throw new Error('M50: no se encontró el descriptor de cookie.');
+        try{
+          Object.defineProperty(d,'cookie',{configurable:true,get(){return descriptor.get.call(this);},set(v){if(!v.startsWith('academy_m50_bloqueo='))descriptor.set.call(this,v);}});
+          by('ckName').value='bloqueo';by('ckValue').value='no guardar';write.click();
+          check('JS M50: setter bloqueado no finge persistencia',out.textContent.includes('No se verificó')&&pairs(d).academy_m50_bloqueo===undefined);
+        }finally{delete d.cookie;}
+        by('ckName').value='perfil';by('ckMaxAge').value='0';write.click();
+        check('JS M50: Max-Age=0 elimina solo la identidad propia',pairs(d).academy_m50_perfil===undefined&&pairs(d).perfil==='perfil_original_M50'&&pairs(d).academy_m50_tema==='');
+        by('ckName').value='tema';remove.click();
+        check('JS M50: botón elimina y mantiene las cookies ajenas',pairs(d).academy_m50_tema===undefined&&pairs(d)[foreign]==='ajenaM50');
+        by('presetTema').click();by('presetEspecial').click();by('presetBorrar').click();
+        check('JS M50: limpieza de presets no toca claves ajenas',!('academy_m50_tema' in pairs(d))&&!('academy_m50_perfil' in pairs(d))&&pairs(d).usuario==='usuario_original_M50');
+        check('JS M50: editor en vista aislada no es una cookie',by('labPreview').getAttribute('sandbox')==='allow-scripts'&&by('labEditor').value.includes('Cabecera simulada'));
+        for(const width of [320,375,390,768,1024,1366,1920]){
+          frame.style.width=width+'px';await waitFor('M50 viewport '+width,()=>w.innerWidth===width);
+          check('JS M50: inspector sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1&&by('ckConsole').getBoundingClientRect().width<=width);
+        }
+        // Deja una cookie de ruta para verificar que el ejercicio no la recibe.
+        by('presetTema').click();
+        frame.style.width='1366px';
+        // Limpiar exclusivamente las tres claves de la actividad antes de iniciar esta prueba.
+        for(const k of ['acceptedCookies','cookieAnalytics','cookiePrefs'])del(d,k);
+        await go(exerciseRoute);
+        const e=page(),ew=browser(),eb=id=>e.getElementById(id);
+        const modal=eb('cookieModalBg'),accept=eb('accept'),deny=eb('deny'),raw=eb('cookieRaw'),status=eb('cookieStatus');
+        await waitFor('M50 ejercicio 30 diálogo',()=>modal.dataset.modalState==='open');
+        check('JS M50 ejercicio: ruta, opciones ficticias sin preselección y foco interno',
+          pairs(e).academy_m50_tema===undefined&&!eb('chkAnalytics').checked&&!eb('chkPrefs').checked&&
+          e.activeElement===accept&&!raw.textContent.includes('ajenaM50')&&modal.getAttribute('role')==='dialog');
+        deny.focus();deny.dispatchEvent(new ew.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));
+        check('JS M50 ejercicio: tabulador vuelve a primera opción',e.activeElement===eb('chkAnalytics'));
+        eb('chkPrefs').checked=true;accept.click();
+        check('JS M50 ejercicio: elección confirmada y foco devuelto',pairs(e).acceptedCookies==='si'&&pairs(e).cookieAnalytics==='0'&&pairs(e).cookiePrefs==='1'&&
+          status.textContent.includes('aceptadas')&&e.activeElement===eb('btnReopenModal')&&modal.inert);
+        await go(exerciseRoute);
+        const e2=page(),w2=browser(),b2=id=>e2.getElementById(id),m2=b2('cookieModalBg');
+        await waitFor('M50 ejercicio recupera preferencia',()=>b2('cookieStatus').textContent.includes('aceptadas'));
+        check('JS M50 ejercicio: recarga preserva decisión y no abre diálogo',m2.inert&&pairs(e2).cookiePrefs==='1');
+        b2('btnReopenModal').click();
+        check('JS M50 ejercicio: opciones previamente guardadas',!b2('chkAnalytics').checked&&b2('chkPrefs').checked);
+        b2('deny').click();
+        check('JS M50 ejercicio: rechazar elimina categorías opcionales',pairs(e2).acceptedCookies==='no'&&pairs(e2).cookieAnalytics==='0'&&pairs(e2).cookiePrefs==='0'&&b2('cookieStatus').textContent.includes('rechazadas'));
+        b2('btnReopenModal').click();
+        b2('accept').dispatchEvent(new w2.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+        check('JS M50 ejercicio: Escape no modifica preferencia',m2.inert&&pairs(e2).acceptedCookies==='no'&&e2.activeElement===b2('btnReopenModal'));
+        const cookieDescriptor=Object.getOwnPropertyDescriptor(w2.Document.prototype,'cookie');
+        try {
+          Object.defineProperty(e2,'cookie',{configurable:true,get(){return cookieDescriptor.get.call(this);},set(v){if(!v.startsWith('acceptedCookies='))cookieDescriptor.set.call(this,v);}});
+          b2('btnReopenModal').click();b2('accept').click();
+          check('JS M50 ejercicio: fallo de escritura no se anuncia éxito',b2('cookieStatus').textContent.includes('No se confirmó')&&pairs(e2).acceptedCookies==='no');
+        } finally {delete e2.cookie;}
+        b2('btnClearCookie').click();
+        check('JS M50 ejercicio: borrar selectivo y reabrir',keys.slice(3).every(k=>pairs(e2)[k]===undefined)&&pairs(e2)[foreign]==='ajenaM50'&&m2.dataset.modalState==='open');
+        for(const width of [320,375,390,768,1024,1366,1920]){
+          frame.style.width=width+'px';await waitFor('M50 ejercicio viewport '+width,()=>w2.innerWidth===width);
+          check('JS M50 ejercicio: diálogo sin desbordamiento a '+width,e2.documentElement.scrollWidth<=width+1&&m2.querySelector('.modal').getBoundingClientRect().width<=width);
+        }
+      } finally {
+        // Reingreso a la ruta permite eliminar solo las cookies de prueba con Path del módulo.
+        await go(moduleRoute);
+        for(const k of ['academy_m50_tema','academy_m50_perfil','academy_m50_bloqueo'])del(page(),k,path);
+      }
+    }finally{
+      for(const k of keys){del(page(),k);if(old[k]!==undefined)set(page(),k,old[k]);}
+      frame.style.width='1366px';
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

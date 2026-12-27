@@ -4587,7 +4587,9 @@
       "Cookies"
     ],
     "prerequisites": [
-      "js-doc-36"
+      "js-doc-36",
+      "js-doc-49",
+      "js-doc-21"
     ],
     "difficulty": "Avanzado",
     "duration": "30 min",

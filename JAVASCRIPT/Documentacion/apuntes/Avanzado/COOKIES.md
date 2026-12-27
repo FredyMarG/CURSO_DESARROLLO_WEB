@@ -1,12 +1,18 @@
 # Guía Completa sobre Cookies en JavaScript
 
+**Nivel:** Avanzado · M50. **Prerrequisitos:** HTTP, Document, Window, fechas, cadenas, codificación de URI y manejo de errores.
+
+**Objetivos:** distinguir Cookie/Set-Cookie y document.cookie; explicar alcance, duración y atributos; crear, leer y eliminar una cookie propia con validación; distinguir cookies de Storage y privacidad.
+
+**Entorno:** ejecuta fragmentos con path=/ únicamente en un origen de prueba HTTP local, nunca en la academia. Las cookies no se aíslan por puerto como localStorage; utiliza un host de prueba y nombre único. Los botones del módulo delimitan el prefijo academy_m50_ y la ruta de la lección; no inspeccionan otras cookies. En file:// el laboratorio usa un modelo efímero, no HTTP. El main.js de consola usa solo memoria. El ejercicio 30 mantiene sus claves históricas y, en file://, el respaldo local identificado. No hay analítica real ni datos personales.
+
 Las **cookies** son pequeños fragmentos de datos (en formato texto) que un sitio web envía al navegador del usuario y que este almacena localmente en su dispositivo. Su objetivo principal es permitir que el servidor recuerde información sobre la visita del usuario.
 
 ---
 
 ## 1. Definición y usos comunes
 
-Dado que el protocolo **HTTP es sin estado** (*stateless*), el servidor no recuerda quién hizo una petición anterior. Las cookies resuelven este problema mediante los siguientes usos principales:
+Dado que el protocolo **HTTP es sin estado** (*stateless*), HTTP no vincula peticiones consecutivas por sí mismo; el servidor puede conservar estado y asociarlo a una clave. Las cookies resuelven este problema mediante los siguientes usos principales:
 
 * **Gestión de sesiones y diferenciación de usuarios:** Mantener la sesión iniciada, recordar los productos añadidos a un carrito de compras o identificar si un usuario es nuevo o recurrente.
 * **Personalización y experiencia de usuario (UX):** Guardar preferencias locales como el idioma seleccionado, el tema visual (modo oscuro/claro) o la región geográfica.
@@ -19,12 +25,12 @@ Dado que el protocolo **HTTP es sin estado** (*stateless*), el servidor no recue
 Las cookies pueden agruparse bajo distintos criterios técnicos y funcionales:
 
 ### Según su tiempo de vida (Duración)
-* **Cookies de sesión:** Se almacenan temporalmente en la memoria del navegador y se eliminan automáticamente al cerrar la pestaña o el navegador. No tienen fecha de expiración (`expires` o `max-age`).
-* **Cookies persistentes:** Permanecen almacenadas en el dispositivo durante un tiempo determinado (definido mediante `expires` o `max-age`), incluso después de cerrar el navegador.
+* **Cookies de sesión:** No tienen vencimiento explícito; el navegador define cuándo termina una sesión y puede restaurarlas. No se limitan a una pestaña. No tienen fecha de expiración (`expires` o `max-age`).
+* **Cookies persistentes:** Solicitan conservarse durante un tiempo determinado (pueden borrarse, desalojarse o rechazarse) (definido mediante `expires` o `max-age`), incluso después de cerrar el navegador.
 
 ### Según su procedencia (Dominio)
-* **Cookies propias (*First-party*):** Son creadas y gestionadas directamente por el dominio que el usuario está visitando.
-* **Cookies de terceros (*Third-party*):** Son generadas por dominios externos al sitio visitado (por ejemplo, redes publicitarias, mapas incrustados o herramientas de analítica).
+* **Cookies propias (*First-party*):** Se usan en el contexto del sitio visitado.
+* **Cookies de terceros (*Third-party*):** Se corresponden con un contexto entre sitios; su disponibilidad depende de los atributos y de la política de privacidad del navegador (por ejemplo, redes publicitarias, mapas incrustados o herramientas de analítica).
 
 ### Según su finalidad
 * **Técnicas o necesarias:** Imprescindibles para el funcionamiento básico y la seguridad de la web.
@@ -49,18 +55,18 @@ document.cookie = "tema=oscuro; max-age=86400; path=/; Secure; SameSite=Lax";
 ### Atributos principales
 * `expires=FECHA_UTC`: Fecha exacta de caducidad en formato UTC (ej. `Thu, 31 Dec 2026 23:59:59 GMT`).
 * `max-age=SEGUNDOS`: Tiempo de vida en segundos desde su creación (ej. `3600` para 1 hora). Tiene prioridad sobre `expires`.
-* `path=RUTA`: Indica en qué rutas del dominio es accesible la cookie (por defecto es la ruta actual; `/` la hace accesible en todo el sitio).
-* `domain=DOMINIO`: Especifica los subdominios que pueden acceder a la cookie.
-* `Secure`: Garantiza que la cookie solo se transmita a través de conexiones cifradas (`HTTPS`).
-* `SameSite=Strict | Lax | None`: Controla el envío de cookies en peticiones entre sitios para mitigar ataques CSRF.
+* `path=RUTA`: Indica en qué rutas del dominio es accesible la cookie (por defecto es el directorio de la URL; `/` la hace accesible en todo el sitio).
+* `domain=DOMINIO`: Si se omite, la cookie se restringe al host emisor; un dominio válido amplía a sus subdominios. El puerto no aísla cookies.
+* `Secure`: Restringe el envío a conexiones seguras (hay un tratamiento especial de localhost); no cifra el valor almacenado.
+* `SameSite=Strict | Lax | None`: Controla envío entre sitios y reduce algunos CSRF; no sustituye autorización ni tokens/origen de petición.
 
 ---
 
 ## 4. Métodos `encodeURIComponent()` y `decodeURIComponent()`
 
-Los valores de las cookies no pueden contener ciertos caracteres reservados como punto y coma (`;`), comas (`,`), espacios en blanco o signos igual (`=`), ya que romperían la estructura del encabezado HTTP.
+Los valores sin codificar tienen un repertorio acotado: punto y coma, comas, espacios, controles, comillas y barra inversa no son válidos. Otros signos igual sí pueden formar parte del valor; separa el par solo por el primer igual.
 
-* **`encodeURIComponent(valor)`:** Codifica caracteres especiales reemplazándolos por secuencias de escape UTF-8 (por ejemplo, un espacio pasa a ser `%20`). Debe usarse siempre antes de guardar el nombre o el valor de una cookie.
+* **`encodeURIComponent(valor)`:** Codifica caracteres especiales reemplazándolos por secuencias de escape UTF-8 (por ejemplo, un espacio pasa a ser `%20`). Es una convención para representar caracteres especiales en valores; usa nombres de token válidos y controla la decodificación. No es cifrado ni una defensa XSS.
 * **`decodeURIComponent(valorCodificado)`:** Realiza el proceso inverso, restaurando el texto original legible al leer la cookie.
 
 ```javascript
@@ -78,7 +84,7 @@ console.log(decodeURIComponent(valorSeguro)); // "María José; Admin"
 
 ## 5. Leer una cookie
 
-Al consultar `document.cookie`, JavaScript devuelve una única cadena de texto con **todas** las cookies accesibles separadas por `; ` (punto y coma seguido de un espacio):
+Al consultar `document.cookie`, JavaScript devuelve una única cadena de texto con las cookies accesibles para la ruta y dominio del documento (no incluye HttpOnly ni atributos), separadas por punto y coma; recorta espacios:
 
 ```text
 "usuario=JuanPerez; tema=oscuro; idioma=es"
@@ -89,12 +95,12 @@ Para obtener el valor de una cookie específica, es necesario dividir y buscar d
 ```javascript
 function obtenerCookie(nombre) {
   const nombreBuscado = encodeURIComponent(nombre) + "=";
-  const cookies = document.cookie.split("; ");
+  const cookies = document.cookie.split(";").map(par => par.trim());
 
   for (let cookie of cookies) {
     if (cookie.startsWith(nombreBuscado)) {
       const valor = cookie.substring(nombreBuscado.length);
-      return decodeURIComponent(valor);
+      try { return decodeURIComponent(valor); } catch { return null; } // Codificación inesperada.
     }
   }
   return null;
@@ -118,7 +124,7 @@ document.cookie = "tema=oscuro; max-age=86400; path=/";
 document.cookie = "tema=claro; max-age=86400; path=/";
 ```
 
-> **Nota:** Si se cambia el `path` o el `domain` al intentar modificarla, el navegador creará una cookie duplicada en lugar de actualizar la existente.
+> **Nota:** Si se cambia el `path` o el `domain` al intentar modificarla, el navegador puede crear otra cookie con el mismo nombre en lugar de actualizar la existente.
 
 ---
 
@@ -142,9 +148,9 @@ document.cookie = "usuario=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
 | Atributo | Función | Recomendación |
 | :--- | :--- | :--- |
 | `Secure` | Solo se envía por HTTPS | Obligatorio en producción |
-| `HttpOnly` | Inaccesible desde `document.cookie` (JS) | Obligatorio para tokens de sesión (previene XSS) |
-| `SameSite=Lax` | Se envía en navegación normal, bloquea CSRF en POST externos | Valor recomendado por defecto |
-| `SameSite=Strict` | Nunca se envía desde enlaces externos | Ideal para banca / acciones sensibles |
+| `HttpOnly` | Inaccesible desde `document.cookie` (JS) | Reduce lectura directa de secretos; un XSS aún puede enviar peticiones autenticadas |
+| `SameSite=Lax` | Permite navegación entre sitios de nivel superior con métodos seguros; reduce algunos CSRF; no sustituye otras defensas | Valor recomendado por defecto |
+| `SameSite=Strict` | Restringe el envío a contextos same-site | Puede afectar flujos de entrada desde otro sitio |
 | `Path=/` | Rutas donde aplica la cookie | Usar `/` si aplica a toda la app |
 | `Max-Age=3600` | Vida en segundos (preferible a `Expires`) | Define expiración explícita |
 
@@ -152,14 +158,18 @@ document.cookie = "usuario=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
 
 ## API Moderna Asíncrona (`cookieStore`)
 
-Los navegadores basados en Chromium ofrecen `cookieStore` como alternativa limpia con Promesas (evita parsear strings manualmente):
+Algunos navegadores ofrecen `cookieStore` en contextos seguros; comprueba disponibilidad como alternativa limpia con Promesas (evita parsear strings manualmente):
 
 ```js
-if ('cookieStore' in window) {
-  await cookieStore.set({ name: 'tema', value: 'oscuro', path: '/' });
-  const cookie = await cookieStore.get('tema');
-  console.log(cookie?.value);
+async function probarCookieStore() {
+  if (!('cookieStore' in window)) return;
+  try {
+    await cookieStore.set({ name: 'tema', value: 'oscuro', path: '/' });
+    const cookie = await cookieStore.get('tema');
+    console.log(cookie?.value);
+  } catch (error) { console.log(error.name); }
 }
+probarCookieStore();
 ```
 
 ---
@@ -167,17 +177,17 @@ if ('cookieStore' in window) {
 ## ❌ Errores Comunes con Cookies
 
 1. **Guardar JWT o sesiones sensibles sin `HttpOnly`:** Cualquier script inyectado (XSS) podría leer `document.cookie` y robar la sesión.
-2. **Olvidar `encodeURIComponent()` / `decodeURIComponent()`:** Caracteres como `;`, `=` o espacios corrompen el formato de `document.cookie`.
-3. **Almacenar datos grandes en cookies:** El límite es ~4 KB por cookie y se envían automáticamente en **cada petición HTTP**, ralentizando la red. Para estado local grande usa `localStorage` o `IndexedDB`.
+2. **Olvidar `encodeURIComponent()` / `decodeURIComponent()`:** Caracteres como `;` o espacios pueden romper el formato de `document.cookie`.
+3. **Almacenar datos grandes en cookies:** El límite es ~4 KB por cookie y las cookies aplicables se adjuntan a las peticiones HTTP según atributos, sitio y política, ralentizando la red. Para estado local grande usa `localStorage` o `IndexedDB`.
 4. **Usar `SameSite=None` sin `Secure`:** Los navegadores modernos rechazan cookies `SameSite=None` si no llevan `Secure` sobre HTTPS.
 
 ---
 
 ## ✅ Buenas Prácticas
 
-- Reserva las cookies para **sesión/autenticación** (`HttpOnly; Secure; SameSite=Lax`) emitidas desde el servidor (`Set-Cookie`).
+- Para sesión/autenticación, usa cookies emitidas por servidor con atributos apropiados (`HttpOnly; Secure`, SameSite según flujo), renovación, revocación y defensas CSRF. No las emitas desde JavaScript ni guardes contraseñas.
 - Para preferencias de interfaz (tema, idioma, carrito local), prefiere `localStorage`.
-- Incluye siempre `path=/` al escribir o borrar una cookie desde JS para evitar duplicados por subruta.
+- Elige una ruta adecuada y reutiliza nombre, dominio y ruta al eliminar. Path reduce en qué solicitudes se envía; no es una frontera que aísle scripts del mismo origen.
 
 ---
 
@@ -187,8 +197,8 @@ if ('cookieStore' in window) {
 | :--- | :--- |
 | Crear / Actualizar | `document.cookie = "tema=dark; max-age=86400; path=/; SameSite=Lax"` |
 | Borrar cookie | `document.cookie = "tema=; max-age=0; path=/"` |
-| Leer cookie por nombre | `document.cookie.split('; ').find(c => c.startsWith('tema='))?.split('=')[1]` |
-| Límite aproximado | ~4 KB por cookie (se envía en cada request HTTP al mismo dominio) |
+| Leer cookie por nombre | `leerCookieDeTexto(document.cookie, 'tema')` (función más abajo) |
+| Límite aproximado | Tamaño aproximado de ~4 KiB, sujeto a implementación y políticas; se envía solo cuando corresponde. |
 
 ## Práctica de diagnóstico
 
@@ -199,3 +209,56 @@ Expira una cookie creada en /curso usando primero otra ruta.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Puede persistir la original. Usa el mismo nombre, dominio y ruta.
+
+
+## Laboratorio real paso a paso
+
+Usa una carpeta temporal con una página HTML sin credenciales, fuera del repositorio. Si ya dispones de un servidor local, úsalo en un host de práctica. Como herramienta auxiliar opcional (no requisito de Node), desde Git Bash puedes crear `mktemp -d`, entrar con `cd` y escribir un index.html; si Python está instalado, `python -m http.server 8765 --bind 127.0.0.1`. Abre http://127.0.0.1:8765 y detén con Ctrl+C. No uses el mismo host de la academia; cambiar solo el puerto no aísla cookies. utiliza un host de práctica separado y nombres con prefijo propio. DevTools → Application/Storage → Cookies permite observar atributos; Network muestra el encabezado Cookie de una solicitud aplicable. En el editor de la academia la cabecera es ilustrativa; no atribuye tráfico real.
+
+1. Crea `document.cookie = "curso_m50_tema=claro; Max-Age=300; Path=/; SameSite=Lax"`. Lee la cookie por nombre; refresca y observa el valor.
+2. Cambia a oscuro con el mismo nombre/ruta. Crea un valor de prueba con `encodeURIComponent("María; rol=demo")` y verifica la decodificación.
+3. Expira la cookie de tema con el mismo nombre, dominio y ruta, Max-Age=0. Comprueba que una segunda cookie ficticia se mantiene.
+4. En el laboratorio de la presentación desactiva la codificación e intenta un valor con punto y coma: debe rechazarlo; actívala y verifica la lectura. Selecciona SameSite=None sin Secure: el laboratorio debe avisar, no reportar escritura exitosa.
+5. Recarga la prueba y contrasta duración. Si una política bloquea cookies o el contexto es file://, no infieras éxito de una asignación: lee de vuelta. El modelo en memoria solo simula pares y vencimiento, no envío, HttpOnly, Secure ni política de SameSite.
+
+**Diagrama:** respuesta Set-Cookie → almacén del navegador (dominio/ruta/atributos) → solicitud aplicable con Cookie → servidor. `document.cookie` es un acceso síncrono limitado a cookies que JavaScript puede ver; no lee Set-Cookie ni HttpOnly. Cookie no equivale a sesión de servidor.
+
+## Ejercicios y reto
+
+- Nivel 1: dado un string con `a=1; b=x=y; c=`, predice la lectura de b, c y una clave ausente.
+- Nivel 2: compara expiración por ruta correcta e incorrecta; explica por qué `delete document.cookie` no elimina cookies.
+- Nivel 3: reconstruye un sistema de preferencia ficticia (aceptar/rechazar, leer de vuelta, borrar solo clave propia), sin rastreadores ni datos reales. Explica qué cambia si Storage bloquea cookies.
+
+**Ayudas graduales:** 1) separa nombre y valor por el primer igual; 2) split(";"), trim, startsWith, slice, decodeURIComponent con try/catch; 3) valida nombre y protocolo, escribe con atributos, verifica lectura; 4) solución razonada del lector puro:
+
+```javascript
+function leerCookieDeTexto(texto, nombre) {
+    // Solo nombres de token acotados en esta práctica.
+    if (!/^[A-Za-z0-9_-]+$/.test(nombre)) return { estado: "nombre inválido" };
+    const par = texto.split(";").map(p => p.trim()).find(p => p.startsWith(nombre + "="));
+    if (par === undefined) return { estado: "ausente" };
+    try {
+        // Conserva los otros '=' del valor, y distingue cadena vacía de ausente.
+        return { estado: "encontrado", valor: decodeURIComponent(par.slice(nombre.length + 1)) };
+    } catch {
+        return { estado: "codificación inválida" };
+    }
+}
+```
+
+La función anterior no crea cookies; para actividad real lee `document.cookie` dentro de try/catch y prueba cada caso con el host de práctica. Si coinciden varios nombres de distintas rutas, el getter no incluye atributos: reduce duplicados definiendo una identidad y ruta propias. La alternativa moderna Cookie Store API es complementaria y exige detección de soporte.
+
+## Evaluación y criterio de dominio
+
+Predice cuándo una cookie será adjuntada a una solicitud distinta de origen pero same-site, explica SameSite y la diferencia entre origen y sitio; contrasta HttpOnly y Secure con JS/HTTPS, demuestra expiración, codificación, valor vacío, rechazo y eliminación selectiva. Justifica cuándo una preferencia puede vivir en Storage, cuándo usar una cookie emitida por servidor y por qué el consentimiento de esta demo no constituye una implementación legal/real. Reconstruye el reto sin copiar y documenta resultados de navegador y errores reproducibles.
+
+## Resumen
+
+Cookie permite asociar peticiones con estado, no autentica por sí sola. El getter sin atributos permite leer pares observables; el setter solicita una escritura. Verifica en navegador identidad, valores, expiración y política; no confundas un modelo con HTTP ni Path con seguridad.
+
+## Referencias oficiales
+
+- [MDN · Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
+- [MDN · Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+- [MDN · Document.cookie](https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie)
+- [MDN · Cookie Store API](https://developer.mozilla.org/en-US/docs/Web/API/Cookie_Store_API)

@@ -1,5 +1,10 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-09 · 2026-12-27
+
+M50: separar composición y modelo de terminal, editor de cabecera y API de cookies real por prefijo/ruta. No mostrar ni eliminar claves ajenas; leer de vuelta y diferenciar fallo, ausencia y valor observable. Conservar claves de ejercicio 30 y respaldo histórico file://; la demo no instala rastreadores ni acredita consentimiento real. Cookie Store es ampliación opcional, no requisito. Actualizar referencias de cobertura y prerrequisitos sin cambiar rutas o V1.0.
+
+
 ## JS-AVANZADO-CONTENIDO-08 · 2026-12-27
 
 M49: no ejecutar demostraciones de terminal sobre el Storage nativo al visitar una lección; separar modelo de editor opaco de API real por prefijo de práctica. Nunca ejecutar clear sobre el origen compartido de la academia. Conservar clave histórica `idioma` del ejercicio 27 y `academia_lab06_tareas` del Lab 09; no limpiar antiguas claves genéricas sin comprobar sus consumidores. Aislar el idioma del fragmento que se traduce, reconocer persistencia denegada y mantener la plantilla central. No ampliar V1.0; evidencias en AUDITORIAS/TAREAS.

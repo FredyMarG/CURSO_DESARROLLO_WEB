@@ -21,6 +21,7 @@
                     Comprende cómo el navegador y el servidor mantienen estado sobre HTTP mediante pequeños pares <code>clave=valor</code>, aprende a crear, leer, modificar, codificar y eliminar cookies de forma segura.
                 </p>
 
+                <p>Prerrequisitos: HTTP, M49 Web Storage, cadenas, fechas y excepciones. Objetivos: predecir envío y caducidad, leer/crear/eliminar valores de práctica y distinguir seguridad, alcance y persistencia.</p>
                 <div class="hero-grid">
                     <div class="hero-card">
                         <div class="hero-card-icon">🌐</div>
@@ -40,7 +41,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🛡️</div>
                         <h3>Seguridad Moderna</h3>
-                        <p>Protege peticiones con <code>Secure</code>, <code>SameSite</code> y conoce el rol de <code>HttpOnly</code>.</p>
+                        <p>Distingue restricción HTTPS, envío entre sitios y acceso JS; ninguna bandera por sí sola evita XSS o CSRF.</p>
                     </div>
                 </div>
             </div>
@@ -55,7 +56,7 @@
                 </div>
 
                 <p class="lead-text">
-                    El protocolo <strong>HTTP es sin estado (stateless)</strong>: cada petición es independiente y el servidor olvida al usuario inmediatamente después de responder. Las cookies son pequeños archivos de texto (~4 KB) que el navegador guarda y reenvía automáticamente en cada petición al mismo dominio.
+                    <strong>HTTP es sin estado (stateless)</strong>: el protocolo no vincula automáticamente peticiones consecutivas. El servidor puede mantener estado propio; la cookie permite asociar una petición con ese estado. El navegador administra pares pequeños (~4 KiB de referencia, no garantía) y los adjunta solo en solicitudes aplicables por dominio, ruta, atributos y política.
                 </p>
 
                 <div class="comparison-grid academy-horizontal-grid">
@@ -64,7 +65,7 @@
                         <ul class="styled-list">
                             <li><strong>1. Respuesta inicial:</strong> el servidor envía la cabecera <code>Set-Cookie: tema=oscuro</code> (o JS escribe en <code>document.cookie</code>).</li>
                             <li><strong>2. Almacenamiento local:</strong> el navegador guarda la cookie asociada al dominio y ruta.</li>
-                            <li><strong>3. Peticiones futuras:</strong> en cada nuevo request HTTP al dominio, el navegador adjunta automáticamente <code>Cookie: tema=oscuro</code>.</li>
+                            <li><strong>3. Peticiones futuras:</strong> en solicitudes HTTP que cumplan los atributos y políticas, el navegador puede adjuntar <code>Cookie: tema=oscuro</code>.</li>
                         </ul>
                     </div>
                     <div class="glass-card border-purple">
@@ -91,15 +92,15 @@
                     <div class="glass-card">
                         <h3>⏱️ Por Duración</h3>
                         <ul class="styled-list">
-                            <li><strong>De Sesión:</strong> sin <code>max-age</code> ni <code>expires</code>; mueren al cerrar el navegador.</li>
-                            <li><strong>Persistentes:</strong> permanecen en disco hasta la fecha o segundos configurados.</li>
+                            <li><strong>De Sesión:</strong> sin <code>max-age</code> ni <code>expires</code>; el navegador define el fin de sesión y puede restaurarlas.</li>
+                            <li><strong>Persistentes:</strong> solicitan durar hasta la fecha o segundos configurados; pueden borrarse, rechazarse o desalojarse antes.</li>
                         </ul>
                     </div>
                     <div class="glass-card">
                         <h3>🌍 Por Procedencia</h3>
                         <ul class="styled-list">
-                            <li><strong>First-Party (Propias):</strong> creadas por el dominio que visitas directamente.</li>
-                            <li><strong>Third-Party (Terceros):</strong> creadas por scripts externos (embeds, ads, analítica).</li>
+                            <li><strong>First-Party (Propias):</strong> en contexto del sitio visitado.</li>
+                            <li><strong>Third-Party (Terceros):</strong> en contexto entre sitios (p. ej. un iframe externo). Un script externo ejecutado en tu documento actúa en su origen.</li>
                         </ul>
                     </div>
                     <div class="glass-card">
@@ -128,7 +129,7 @@
 
                 <div class="code-card">
                     <div class="code-header"><span>crear_modificar.js</span></div>
-                    <pre><code>// 1. Cookie básica de sesión (muere al cerrar el navegador)
+                    <pre><code>// 1. Cookie de sesión (sin caducidad explícita). Solo en host de prueba.
 document.cookie = "usuario=JuanPerez";
 
 // 2. Cookie persistente con atributos recomendados (1 día = 86400s)
@@ -143,8 +144,9 @@ document.cookie = "tema=claro; max-age=86400; path=/; Secure; SameSite=Lax";</co
                     <ul class="styled-list">
                         <li><code>max-age=SEGUNDOS</code>: duración relativa (tiene prioridad sobre <code>expires</code>).</li>
                         <li><code>expires=FECHA_UTC</code>: fecha exacta en formato UTC (<code>new Date(...).toUTCString()</code>).</li>
-                        <li><code>path=/</code>: hace accesible la cookie en todo el sitio (por defecto solo en la ruta actual).</li>
-                        <li><code>Secure</code> y <code>SameSite=Strict | Lax | None</code>: cifrado HTTPS y protección contra CSRF.</li>
+                        <li><code>path=/</code>: aplica a todas las rutas del host; por defecto es el directorio de la URL. No aísla scripts.</li>
+                        <li><code>Domain</code>: si falta, solo host emisor; un dominio válido permite subdominios. Las cookies no se aíslan por puerto como Web Storage.</li>
+                        <li><code>Secure</code>: limita el envío a conexiones seguras; <code>SameSite</code>: limita envío entre sitios, reduce algunos CSRF. No sustituye HTTPS ni defensas del servidor. <code>SameSite=None</code> exige <code>Secure</code>. <code>HttpOnly</code> se emite desde el servidor y no se crea con JavaScript.</li>
                     </ul>
                 </div>
             </div>
@@ -159,7 +161,7 @@ document.cookie = "tema=claro; max-age=86400; path=/; Secure; SameSite=Lax";</co
                 </div>
 
                 <p class="lead-text">
-                    El formato de cookies usa <code>;</code>, <code>=</code> y espacios como separadores. Si guardas texto con esos caracteres sin codificar, el valor se cortará o romperá la cookie.
+                    El punto y coma separa pares o atributos; el primer igual separa nombre y valor. Un valor puede contener otros iguales, pero no espacios, punto y coma, comas o controles sin una representación válida. Usa codificación para transportar texto, no para cifrarlo.
                 </p>
 
                 <div class="comparison-grid academy-horizontal-grid">
@@ -170,7 +172,7 @@ document.cookie = "perfil=Admin; Nivel=5";
 // El navegador guarda solo "perfil=Admin"!</code></pre>
                     </div>
                     <div class="glass-card border-emerald">
-                        <h3>✅ Codificado (100% Seguro)</h3>
+                        <h3>✅ Codificado (representación, no cifrado)</h3>
                         <pre class="code-block-mini"><code>const val = encodeURIComponent("María; Admin=1");
 document.cookie = `perfil=${val}; path=/`;
 
@@ -190,7 +192,7 @@ decodeURIComponent(val); // "María; Admin=1"</code></pre>
                 </div>
 
                 <p class="lead-text">
-                    Al leer <code>document.cookie</code> recibes un único string con todas las cookies separadas por <code>"; "</code>. Para borrar una cookie, se sobrescribe con <code>max-age=0</code> y el mismo <code>path</code>.
+                    Al leer <code>document.cookie</code> recibes un único string con cookies accesibles para este documento; no incluye HttpOnly ni atributos, separa por ; y recorta espacios. Para borrar una cookie, se sobrescribe con <code>max-age=0</code> y el mismo nombre, dominio y ruta (identidad aplicable).
                 </p>
 
                 <div class="code-card">
@@ -198,10 +200,11 @@ decodeURIComponent(val); // "María; Admin=1"</code></pre>
                     <pre><code>// Leer una cookie por nombre de forma segura
 function obtenerCookie(nombre) {
     const clave = encodeURIComponent(nombre) + "=";
-    const lista = document.cookie.split("; ");
+    const lista = document.cookie.split(";").map(p =&gt; p.trim());
     for (const item of lista) {
         if (item.startsWith(clave)) {
-            return decodeURIComponent(item.slice(clave.length));
+            try { return decodeURIComponent(item.slice(clave.length)); }
+            catch { return null; } // Codificación inesperada.
         }
     }
     return null;
@@ -235,15 +238,15 @@ function eliminarCookie(nombre, path = "/") {
                         </thead>
                         <tbody>
                             <tr><td><strong>Capacidad</strong></td><td>~4 KB por cookie</td><td>~5–10 MB</td><td>~5 MB</td></tr>
-                            <tr><td><strong>Se envía al servidor</strong></td><td>Sí (en cada petición HTTP)</td><td>No (solo cliente)</td><td>No (solo cliente)</td></tr>
-                            <tr><td><strong>Expiración</strong></td><td>Manual (<code>max-age</code> / sesión)</td><td>No expira</td><td>Al cerrar la pestaña</td></tr>
+                            <tr><td><strong>Se envía al servidor</strong></td><td>En solicitudes aplicables</td><td>No (solo cliente)</td><td>No (solo cliente)</td></tr>
+                            <tr><td><strong>Expiración</strong></td><td>Manual (<code>max-age</code> / sesión)</td><td>Sin vencimiento explícito; puede borrarse</td><td>Fin de la sesión de página</td></tr>
                             <tr><td><strong>Seguridad XSS</strong></td><td>Protegible con <code>HttpOnly</code></td><td>Accesible vía JS</td><td>Accesible vía JS</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="callout-box academy-mt-16">
-                    <strong>Nota de seguridad:</strong> Las cookies creadas desde el servidor con el flag <code>HttpOnly</code> son invisibles para <code>document.cookie</code>, protegiendo tokens de sesión contra ataques XSS.
+                    <strong>Nota de seguridad:</strong> Las cookies creadas desde el servidor con el flag <code>HttpOnly</code> son invisibles para <code>document.cookie</code>, reduciendo el robo directo del valor por scripts. Un XSS aún puede realizar peticiones autenticadas.
                 </div>
             </div>
         </section>
@@ -260,7 +263,7 @@ function eliminarCookie(nombre, path = "/") {
                     <div class="glass-card border-rose">
                         <h3>⚠️ Errores comunes</h3>
                         <ul class="styled-list">
-                            <li>Olvidar <code>path=/</code> al modificar o eliminar y generar cookies duplicadas.</li>
+                            <li>Cambiar el dominio o la ruta al actualizar o eliminar: puede quedar otra cookie con el mismo nombre.</li>
                             <li>Guardar objetos grandes (&gt;4 KB) en cookies en vez de <code>localStorage</code> o <code>IndexedDB</code>.</li>
                             <li>Almacenar contraseñas o JWT sensibles en cookies accesibles por JS sin <code>HttpOnly</code>.</li>
                         </ul>
@@ -268,9 +271,9 @@ function eliminarCookie(nombre, path = "/") {
                     <div class="glass-card border-emerald">
                         <h3>✅ Buenas prácticas</h3>
                         <ul class="styled-list">
-                            <li>Codifica siempre claves y valores con <code>encodeURIComponent()</code>.</li>
+                            <li>Valida nombres de token, codifica valores de texto y controla errores de decodificación.</li>
                             <li>Usa <code>SameSite=Lax</code> o <code>Strict</code> y <code>Secure</code> en HTTPS.</li>
-                            <li>Mantén las cookies ligeras para no ralentizar cada petición HTTP.</li>
+                            <li>Mantén las cookies ligeras: añaden bytes a cada solicitud aplicable.</li>
                         </ul>
                     </div>
                 </div>
@@ -278,19 +281,26 @@ function eliminarCookie(nombre, path = "/") {
         
             <div class="glass-card academy-mt-14">
                 <h3>⚡ API Moderna Asíncrona: <code>cookieStore</code></h3>
-                <pre class="code-box">if ('cookieStore' in window) {
-  await cookieStore.set({ name: 'tema', value: 'oscuro', path: '/' });
-  const c = await cookieStore.get('tema');
-}</pre>
+                <p>Ampliación opcional en contexto seguro: comprueba soporte y maneja rechazo. No usar el fragmento sobre la academia; elige un host de prueba.</p>
+                <pre class="code-box">async function probarCookieStore() {
+  if (!('cookieStore' in window)) return;
+  try {
+    await cookieStore.set({ name: 'tema', value: 'oscuro', path: '/' });
+    const c = await cookieStore.get('tema');
+    console.log(c?.value);
+  } catch (error) { console.log(error.name); }
+}
+probarCookieStore();</pre>
             </div>
         </section>
 
-        <!-- SLIDE 9: LABORATORIO INTERACTIVO -->
+        <!-- SLIDE 9: laboratorio distingue el modelo de cabecera y el inspector nativo; no son el mismo entorno. -->
         <section class="slide academy-js-simulator" id="slide-9" data-slide="9" data-lab="true" data-title="Laboratorio de Cookies">
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-tag">08 / LABORATORIO EN VIVO</span>
                     <h2>🧪 Laboratorio Interactivo de Cookies</h2>
+                    <p class="academy-card-description">El inspector usa solo cookies de práctica con prefijo y ruta de este módulo. En file:// usa un modelo explícito en memoria. El editor de cabecera muestra texto en una vista aislada, no crea una cookie real. Los fragmentos de teoría con path=/ son para un origen HTTP desechable, no para la academia.</p>
                 </div>
             <div class="glass-card"><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;line-height:1.6&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -310,16 +320,16 @@ function eliminarCookie(nombre, path = "/") {
                     <div class="lab-presets academy-display-flex academy-gap-8 academy-flex-wrap academy-mb-14">
                         <button type="button" class="nav-btn" id="presetTema">🎨 Preset: Tema Oscuro</button>
                         <button type="button" class="nav-btn" id="presetEspecial">🔐 Preset: Valor con ; y =</button>
-                        <button type="button" class="nav-btn" id="presetBorrar">🗑️ Limpiar Cookies Demo</button>
+                        <button type="button" class="nav-btn" id="presetBorrar">🗑️ Limpiar los dos presets</button>
                     </div>
 
                     <div class="comparison-grid academy-horizontal-grid">
                         <div>
                             <div class="academy-display-grid academy-gap-10">
-                                <label>Nombre: <input class="academy-simulator-field" type="text" id="ckName" value="tema"></label>
+                                <label>Nombre: <input class="academy-simulator-field" type="text" id="ckName" value="tema" maxlength="48" pattern="[A-Za-z0-9_\-]{1,48}"></label>
                                 <label>Valor: <input class="academy-simulator-field" type="text" id="ckValue" value="oscuro"></label>
                                 <div class="academy-grid-pair academy-gap-8">
-                                    <label>Max-Age (seg): <input class="academy-simulator-field" type="number" id="ckMaxAge" value="3600" min="0"></label>
+                                    <label>Max-Age (seg): <input class="academy-simulator-field" type="number" id="ckMaxAge" value="3600" min="0" step="1"></label>
                                     <label>SameSite:
                                         <select class="academy-simulator-field" id="ckSameSite">
                                             <option value="Lax">Lax</option>
@@ -331,6 +341,7 @@ function eliminarCookie(nombre, path = "/") {
                                 <label class="academy-display-flex academy-align-cross-center academy-gap-8 academy-pointer">
                                     <input type="checkbox" id="ckEncode" checked> Usar <code>encodeURIComponent()</code>
                                 </label>
+                                <label><input type="checkbox" id="ckSecure"> Secure (conexión segura; SameSite=None lo exige)</label>
                                 <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-4">
                                     <button type="button" class="nav-btn" id="btnSetCookie">💾 Crear / Actualizar</button>
                                     <button type="button" class="nav-btn" id="btnGetCookie">🔍 Leer por Nombre</button>
@@ -340,8 +351,8 @@ function eliminarCookie(nombre, path = "/") {
                         </div>
 
                         <div>
-                            <h3 class="academy-mb-8">📦 Inspector en Tiempo Real</h3>
-                            <pre id="ckConsole" class="code-block-mini academy-demo-console"></pre>
+                            <h3 class="academy-mb-8">📦 Inspector de claves de práctica</h3>
+                            <pre id="ckConsole" role="status" aria-live="polite" class="code-block-mini academy-demo-console"></pre>
                         </div>
                     </div>
                 </div>
@@ -363,7 +374,7 @@ function eliminarCookie(nombre, path = "/") {
                         <p><strong>1. ¿Cómo se elimina una cookie desde JavaScript?</strong></p>
                         <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
                             <button type="button" class="quiz-option" data-opt="a">delete document.cookie["tema"]</button>
-                            <button type="button" class="quiz-option" data-opt="b">Sobrescribirla con max-age=0 y el mismo path</button>
+                            <button type="button" class="quiz-option" data-opt="b">Sobrescribirla con max-age=0 y el mismo nombre, dominio y ruta</button>
                             <button type="button" class="quiz-option" data-opt="c">document.cookie.clear()</button>
                         </div>
                         <p class="quiz-feedback" role="status"></p>
@@ -372,7 +383,7 @@ function eliminarCookie(nombre, path = "/") {
                     <div class="quiz-question" data-answer="a">
                         <p><strong>2. ¿Para qué sirve <code>encodeURIComponent()</code> al guardar cookies?</strong></p>
                         <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
-                            <button type="button" class="quiz-option" data-opt="a">Escapar caracteres reservados como ';', '=' y espacios</button>
+                            <button type="button" class="quiz-option" data-opt="a">Representar texto con caracteres especiales; no cifra</button>
                             <button type="button" class="quiz-option" data-opt="b">Encriptar contraseñas con AES-256</button>
                             <button type="button" class="quiz-option" data-opt="c">Aumentar el límite de 4 KB a 5 MB</button>
                         </div>
@@ -411,6 +422,7 @@ function eliminarCookie(nombre, path = "/") {
                     </div>
                 </div>
             </div>
+        <div class="glass-card"><h3>Reto: preferencia ficticia</h3><p>En el host de prueba crea y recupera <code>tema</code>, intenta valor con punto y coma sin codificar, corrige, expira por la ruta original y comprueba que otra clave permanece. Predice la diferencia al usar una ruta incorrecta.</p><ol><li>Identifica el primer igual y la ruta.</li><li>Usa split, trim, slice y decodeURIComponent con control de errores.</li><li>Verifica la lectura antes de afirmar éxito.</li><li>Contrasta con la solución razonada del apunte y el <a href="../../Ejercicios/Avanzado/Uso%20de%20Cookies/index.html">ejercicio 30</a>; reconstruye sin copiar y explica por qué esto no autoriza rastreo real.</li></ol></div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../16.%20Local%20Storage/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=COOKIES.md">Apuntes</a> <a class="nav-btn" href="../18.%20IndexedDB/index.html">Siguiente módulo</a></div></section>
 
     </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

@@ -1,92 +1,142 @@
-/** Simulador educativo: el motor común gestiona la navegación y evaluación. */
+/**
+ * M50 · Laboratorio de cookies. La plantilla común conserva ruta, progreso, quiz y navegación.
+ * Los únicos datos nativos son cookies de práctica con prefijo y ruta de este módulo.
+ * En file:// se selecciona explícitamente un modelo efímero; no se simula éxito HTTP.
+ */
 (function () {
-    'use strict';
-    // LABORATORIO INTERACTIVO DE COOKIES (document.cookie + respaldo file://)
-    // =========================================================================
-    const ckName = document.getElementById('ckName'); // Declara e inicializa variable local
-    const ckValue = document.getElementById('ckValue'); // Declara e inicializa variable local
-    const ckMaxAge = document.getElementById('ckMaxAge'); // Declara e inicializa variable local
-    const ckSameSite = document.getElementById('ckSameSite'); // Declara e inicializa variable local
-    const ckEncode = document.getElementById('ckEncode'); // Declara e inicializa variable local
-    const ckConsole = document.getElementById('ckConsole'); // Declara e inicializa variable local
+    "use strict";
 
-    // Almacén espejo en memoria por si el navegador bloquea document.cookie en protocolo file://
-    const memoryCookies = new Map(); // Declara e inicializa variable local
+    // La función se prueba con un documento controlado y con la API real en Chrome.
+    function crearLaboratorioCookies(documento, ubicacion, ahora = Date.now) {
+        const prefijo = "academy_m50_";
+        // Limita el envío normal de las cookies al directorio educativo. Path no es una frontera de seguridad.
+        const ruta = ubicacion.pathname.slice(0, ubicacion.pathname.lastIndexOf("/") + 1).replace(/;/g, "%3B") || "/";
+        // file:// no ofrece un entorno HTTP reproducible; nunca afirmar que el modelo escribió una cookie.
+        const modo = ubicacion.protocol === "file:" ? "modelo" : "nativo";
+        const modelo = new Map(); // Pares y vencimiento independientes del documento real.
 
-    function escribirCookie(nombre, valor, maxAge, sameSite, usarEncode) { // Define función reutilizable
-        const k = usarEncode ? encodeURIComponent(nombre) : nombre; // Declara e inicializa variable local
-        const v = usarEncode ? encodeURIComponent(valor) : valor; // Declara e inicializa variable local
-        const cadena = `${k}=${v}; max-age=${maxAge}; path=/; SameSite=${sameSite}`; // Declara e inicializa variable local
-        document.cookie = cadena;
-
-        if (Number(maxAge) <= 0) memoryCookies.delete(k); // Evalúa condición lógica
-        else memoryCookies.set(k, v); // Rama alternativa
-        return cadena; // Retorna el resultado de la función
-    }
-
-    function leerCookiesActuales() { // Define función reutilizable
-        const nativas = document.cookie ? document.cookie.split('; ').filter(Boolean) : []; // Declara e inicializa variable local
-        if (nativas.length > 0) return nativas.join('; '); // Evalúa condición lógica
-        // Si file:// bloquea document.cookie, muestra las del almacén espejo
-        return Array.from(memoryCookies.entries()).map(([k, v]) => `${k}=${v}`).join('; '); // Retorna el resultado de la función
-    }
-
-    function obtenerPorNombre(nombre) { // Define función reutilizable
-        const clave = encodeURIComponent(nombre) + '='; // Declara e inicializa variable local
-        const raw = leerCookiesActuales(); // Declara e inicializa variable local
-        for (const item of raw.split('; ')) { // Itera sobre elementos o rango
-            if (item.startsWith(clave)) return decodeURIComponent(item.slice(clave.length)); // Evalúa condición lógica
-            if (item.startsWith(nombre + '=')) return item.slice(nombre.length + 1); // Evalúa condición lógica
+        function propias() {
+            if (modo === "modelo") {
+                // La práctica en memoria modela Max-Age y olvida todo al recargar.
+                for (const [clave, dato] of modelo) if (dato.vence <= ahora()) modelo.delete(clave);
+                return [...modelo].map(([clave, dato]) => [clave, dato.valor]);
+            }
+            // No mostrar ni exportar otras cookies visibles en el origen.
+            return documento.cookie.split(";").map(par => par.trim())
+                .filter(par => par.startsWith(prefijo) && par.indexOf("=") > prefijo.length)
+                .map(par => [par.slice(0, par.indexOf("=")), par.slice(par.indexOf("=") + 1)]);
         }
-        return null; // Retorna el resultado de la función
+
+        function clave(nombre) {
+            // Un token ASCII acotado evita introducir separadores o atributos en el nombre.
+            if (!/^[A-Za-z0-9_-]{1,48}$/.test(nombre)) throw new TypeError("Nombre: usa 1–48 letras ASCII, números, _ o -.");
+            return prefijo + nombre;
+        }
+
+        function leer(nombre, codificar) {
+            try {
+                const k = clave(nombre);
+                // El getter no informa ruta/dominio. No elegir arbitrariamente si hay varias coincidencias.
+                const coincidencias = propias().filter(([key]) => key === k);
+                if (coincidencias.length > 1) return { ok: false, mensaje: "Nombre ambiguo: comprueba las rutas en DevTools." };
+                const par = coincidencias[0];
+                if (!par) return { ok: true, valor: null };
+                if (!codificar) return { ok: true, valor: par[1] };
+                // El porcentaje mal formado puede lanzar URIError y no debe romper la página.
+                return { ok: true, valor: decodeURIComponent(par[1]) };
+            } catch (error) {
+                return { ok: false, mensaje: error.message };
+            }
+        }
+
+        function escribir(nombre, valor, edad, sameSite, secure, codificar) {
+            try {
+                const k = clave(nombre);
+                // Convierte explícitamente la edad; un campo vacío o fraccionario no es válido.
+                if (String(edad).trim() === "" || !Number.isSafeInteger(Number(edad)) || Number(edad) < 0)
+                    throw new RangeError("Max-Age debe ser un entero no negativo.");
+                const segundos = Number(edad);
+                if (!["Lax", "Strict", "None"].includes(sameSite)) throw new TypeError("SameSite no válido.");
+                if (sameSite === "None" && !secure) throw new Error("SameSite=None requiere Secure.");
+                const v = codificar ? encodeURIComponent(valor) : String(valor); // Representación, no cifrado.
+                // cookie-octet excluye controles, espacios, comas, comillas, punto y coma y barra inversa.
+                if (!/^[\x21\x23-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]*$/.test(v))
+                    throw new TypeError("Valor sin codificar inválido: activa encodeURIComponent.");
+                const cadena = k + "=" + v + "; Max-Age=" + segundos + "; Path=" + ruta + "; SameSite=" + sameSite + (secure ? "; Secure" : "");
+                if (modo === "modelo") {
+                    if (segundos === 0) modelo.delete(k);
+                    else modelo.set(k, { valor: v, vence: ahora() + segundos * 1000 });
+                } else {
+                    documento.cookie = cadena;
+                }
+                // El setter puede no lanzar aunque el navegador rechace la escritura.
+                // Leer de vuelta acredita el valor observable, no la renovación del vencimiento.
+                const observables = propias().filter(([key]) => key === k);
+                const ok = segundos === 0 ? observables.length === 0 : observables.length === 1 && observables[0][1] === v;
+                return { ok, cadena, mensaje: ok ? (segundos === 0 ? "Eliminación observable" : "Valor observable") :
+                    "No se verificó la escritura/eliminación: revisa política, HTTPS, atributos y cuota." };
+            } catch (error) {
+                return { ok: false, mensaje: error.message };
+            }
+        }
+
+        return {
+            modo, prefijo,
+            leer, escribir,
+            listar() {
+                try { return propias().map(([k, v]) => k + "=" + v).join("; ") || "(ninguna clave de práctica)"; }
+                catch (error) { return "No se pudo leer el área de cookies: " + error.name; }
+            }
+        };
     }
 
-    function logLab(accion) { // Define función reutilizable
-        if (!ckConsole) return; // Evalúa condición lógica
-        const actuales = leerCookiesActuales() || '(sin cookies activas)'; // Declara e inicializa variable local
-        ckConsole.textContent = `${accion}\n\n📌 document.cookie actual:\n${actuales}`; // Actualiza contenido en el DOM
+    // Exporta solo la fábrica educativa, no un objeto con datos del navegador.
+    if (typeof module !== "undefined" && module.exports) {
+        module.exports = { crearLaboratorioCookies };
+        return;
     }
+    // Los nodos se trasladan a la plantilla visible conservando sus listeners.
+    const by = id => document.getElementById(id);
+    const nombre = by("ckName"), valor = by("ckValue"), edad = by("ckMaxAge");
+    const sameSite = by("ckSameSite"), secure = by("ckSecure"), codificar = by("ckEncode");
+    const salida = by("ckConsole"), laboratorio = crearLaboratorioCookies(document, location);
 
-    document.getElementById('btnSetCookie')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        const n = (ckName.value || '').trim(); // Declara e inicializa variable local
-        if (!n) return logLab('⚠️ Ingresa un nombre de cookie.'); // Evalúa condición lógica
-        const cadena = escribirCookie(n, ckValue.value, ckMaxAge.value || 3600, ckSameSite.value, ckEncode.checked); // Declara e inicializa variable local
-        logLab(`✅ Cookie guardada:\ndocument.cookie = "${cadena}"`);
+    function mostrar(texto) {
+        salida.textContent = (laboratorio.modo === "modelo" ?
+            "MODELO file:// (memoria, sin HTTP y se pierde al recargar)" :
+            "API nativa · solo claves de práctica · resultado observable") +
+            "\n" + texto + "\n\nCookies de práctica:\n" + laboratorio.listar();
+    }
+    function escribir(borrar = false) {
+        // La identidad de borrado no depende de la opción SameSite seleccionada en el formulario.
+        const resultado = laboratorio.escribir(nombre.value.trim(), borrar ? "" : valor.value,
+            borrar ? 0 : edad.value, borrar ? "Lax" : sameSite.value, secure.checked, codificar.checked);
+        mostrar((resultado.ok ? "Correcto: " : "No confirmado: ") + resultado.mensaje +
+            (resultado.cadena ? "\nExpresión: document.cookie = " + JSON.stringify(resultado.cadena) : ""));
+    }
+    by("btnSetCookie").addEventListener("click", () => escribir());
+    by("btnGetCookie").addEventListener("click", () => {
+        const resultado = laboratorio.leer(nombre.value.trim(), codificar.checked);
+        mostrar(resultado.ok ? (resultado.valor === null ? "No existe esa clave de práctica." : "Valor leído: " + resultado.valor) : "Error de lectura: " + resultado.mensaje);
     });
-
-    document.getElementById('btnGetCookie')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        const n = (ckName.value || '').trim(); // Declara e inicializa variable local
-        const val = obtenerPorNombre(n); // Declara e inicializa variable local
-        logLab(val !== null ? `🔍 obtenerCookie("${n}") => "${val}"` : `❌ La cookie "${n}" no existe.`);
+    by("btnDelCookie").addEventListener("click", () => escribir(true));
+    by("presetTema").addEventListener("click", () => {
+        nombre.value = "tema"; valor.value = "oscuro-neon"; edad.value = "86400";
+        sameSite.value = "Lax"; secure.checked = false; codificar.checked = true; escribir();
     });
-
-    document.getElementById('btnDelCookie')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        const n = (ckName.value || '').trim(); // Declara e inicializa variable local
-        if (!n) return; // Evalúa condición lógica
-        const cadena = escribirCookie(n, '', 0, ckSameSite.value, true); // Declara e inicializa variable local
-        logLab(`🗑️ Cookie eliminada:\ndocument.cookie = "${cadena}"`);
+    by("presetEspecial").addEventListener("click", () => {
+        nombre.value = "perfil"; valor.value = "María José; rol=admin"; edad.value = "3600";
+        sameSite.value = "Lax"; secure.checked = false; codificar.checked = true; escribir();
     });
-
-    document.getElementById('presetTema')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        ckName.value = 'tema';
-        ckValue.value = 'oscuro-neon';
-        ckMaxAge.value = '86400';
-        ckEncode.checked = true;
-        document.getElementById('btnSetCookie').click(); // Obtiene referencia al elemento del DOM
+    by("presetBorrar").addEventListener("click", () => {
+        const resultados = ["tema", "perfil"].map(n => laboratorio.escribir(n, "", 0, "Lax", false, true));
+        mostrar(resultados.every(r => r.ok) ? "Presets eliminados del área de práctica." : "No se pudo confirmar la limpieza de los presets.");
     });
+    mostrar("Listo. Las acciones solo afectan al prefijo " + laboratorio.prefijo + ".");
 
-    document.getElementById('presetEspecial')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        ckName.value = 'perfil';
-        ckValue.value = 'María José; rol=admin';
-        ckMaxAge.value = '3600';
-        ckEncode.checked = true;
-        document.getElementById('btnSetCookie').click(); // Obtiene referencia al elemento del DOM
+    // La plantilla mueve los nodos; restituye únicamente las clases de ámbito ya existentes.
+    document.addEventListener("DOMContentLoaded", () => {
+        salida.closest(".jr-card")?.classList.add("academy-js-module-content", "academy-js-simulator");
+        document.querySelector(".jr-doc-slides")?.classList.add("academy-js-module-content");
     });
-
-    document.getElementById('presetBorrar')?.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        ['tema', 'perfil'].forEach(n => escribirCookie(n, '', 0, 'Lax', true));
-        logLab('🧹 Cookies de demostración eliminadas.');
-    });
-
-    logLab('💡 Listo para probar document.cookie en tiempo real.');
 })();
