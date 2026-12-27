@@ -33225,3 +33225,23 @@ html:root:root body .academy-assessment-tracker progress {
     height: 10px; /* Permite leer el avance sin competir con las preguntas. */
     accent-color: var(--academy-accent); /* Usa la identidad del curso, no un color de aprobación. */
 }
+
+/* Menús nativos de la academia. El sistema conserva el control en alto contraste. */
+@media (forced-colors: none) {
+    html[data-academy-view] select {
+        color-scheme: dark; /* Solicita un menú oscuro incluso con el sistema en modo claro. */
+    }
+    html[data-academy-view] select :is(option, optgroup) {
+        background-color: #111827; /* Evita que el menú herede un fondo translúcido. */
+        color: #f8fafc; /* Mantiene legibles las etiquetas sobre el panel oscuro. */
+    }
+    @supports (color: color-mix(in srgb, red, white)) {
+    html[data-academy-view] select option:enabled:is(:checked, :hover) {
+        background-color: color-mix(in srgb, var(--tech-accent, #38bdf8) 80%, white); /* Aclara el acento para contrastar con tinta oscura. */
+        color: #080d16; /* Distingue el texto de la opción activa. */
+    }
+    }
+    html[data-academy-view] select :is(option, optgroup):disabled {
+        color: #a1aec2; /* Diferencia las opciones inactivas sin ocultarlas. */
+    }
+}
