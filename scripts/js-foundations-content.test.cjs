@@ -1408,3 +1408,25 @@ test('M47: la solución autónoma no permite que una promesa anterior sustituya 
     assert.match(html,/id="multiFilePreviewBox"[^>]* hidden/);
     assert.match(html,/id="galleryCountStatus" role="status"/);
 });
+
+test('M48: mapeo CSS a bitmap, bordes, límites y dimensiones ocultas',()=>{
+    const source=read('JAVASCRIPT/Avanzado/15. Canvas/main.js');
+    const code=source.slice(source.indexOf('    function bitmapPoint'),source.indexOf('    function obtenerCoords'));
+    const point=vm.runInNewContext(code+'\nbitmapPoint;');
+    const rect={left:10,top:20,width:382,height:142},inset={left:1,right:1,top:1,bottom:1};
+    const norm=p=>p&&JSON.parse(JSON.stringify(p));
+    assert.deepEqual(norm(point(201,91,rect,inset,760,280)),{x:380,y:140});
+    assert.deepEqual(norm(point(-20,999,rect,inset,760,280)),{x:0,y:279});
+    assert.equal(point(0,0,{left:0,top:0,width:0,height:0},inset,760,280),null);
+});
+test('M48: ejemplo de animación del apunte mantiene velocidad y copia offline',()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/CANVAS.md');
+    const runnable=fences(guide).find(code=>code.includes('function avanzar('));
+    assert.ok(runnable);
+    const advance=vm.runInNewContext(runnable+'\navanzar;');
+    assert.equal(advance(30,180,1/60,760),advance(advance(30,180,1/120,760),180,1/120,760));
+    assert.equal(advance(759,180,1/60,760),2);
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);
+    assert.equal(packed['CANVAS.md'].replace(/\r\n/g,'\n'),guide);
+});

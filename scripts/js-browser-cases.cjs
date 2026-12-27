@@ -1018,6 +1018,45 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // M48: prueba de píxeles reales; eventos de puntero sintéticos no certifican captura física.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/15. Canvas/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M48 lienzo en tarjeta visible',()=>!!by('canvasLab')?.closest('.jr-card')&&by('canvasLab').getClientRects().length>0);
+    const canvas=by('canvasLab'),ctx=canvas.getContext('2d'),color=by('cvColor'),width=by('cvWidth'),status=by('cvActionStatus');
+    const rgba=(x,y)=>Array.from(ctx.getImageData(x,y,1,1).data);
+    const red=p=>p[0]>240&&p[1]<20&&p[2]<20&&p[3]>200;
+    const green=p=>p[0]<20&&p[1]>240&&p[2]<20&&p[3]>200;
+    by('btnClearCanvas').click();
+    check('JS M48: limpiar borra píxeles, status visible',rgba(90,50)[3]===0&&status.textContent.includes('limpiado')&&status.getAttribute('role')==='status');
+    color.value='#ff0000';width.value='6';
+    const submit=by('btnDrawSegment');submit.focus();submit.click();
+    check('JS M48: segmento por formulario nativo, píxel y foco',red(rgba(90,50))&&d.activeElement===submit&&status.textContent.includes('(160, 80)'));
+    by('cvX2').value='760';check('JS M48: coordenada fuera del bitmap no es válida',!by('cvLineForm').checkValidity());by('cvX2').value='160';
+    by('btnClearCanvas').click();
+    const dispatch=(type,x,y,id=11,primary=true,target=canvas)=>{
+      const r=canvas.getBoundingClientRect(),style=w.getComputedStyle(canvas);
+      const l=parseFloat(style.borderLeftWidth)||0,t=parseFloat(style.borderTopWidth)||0;
+      const rw=r.width-l-(parseFloat(style.borderRightWidth)||0),rh=r.height-t-(parseFloat(style.borderBottomWidth)||0);
+      target.dispatchEvent(new w.PointerEvent(type,{bubbles:true,cancelable:true,pointerId:id,isPrimary:primary,button:0,clientX:r.left+l+x*rw/canvas.width,clientY:r.top+t+y*rh/canvas.height}));
+    };
+    dispatch('pointerdown',60,100);dispatch('pointermove',160,100);
+    color.value='#00ff00';dispatch('pointermove',260,100);
+    check('JS M48: segmentos nuevos no repintan el anterior',red(rgba(100,100))&&green(rgba(200,100)));
+    dispatch('pointerdown',300,200,22,false);dispatch('pointermove',400,200,22,false);
+    check('JS M48: ignora puntero secundario',rgba(350,200)[3]===0);
+    dispatch('pointercancel',260,100,11,true,w);dispatch('pointermove',360,100);
+    check('JS M48: cancelar impide prolongar trazo',rgba(330,100)[3]===0&&status.textContent.includes('Trazo terminado'));
+    dispatch('pointerdown',60,150);by('btnClearCanvas').click();dispatch('pointermove',160,150);
+    check('JS M48: limpiar también invalida puntero anterior',rgba(100,150)[3]===0&&rgba(100,100)[3]===0);
+    by('btnDrawRect').click();check('JS M48: botón figura genera píxeles y describe acción',status.textContent.includes('fillRect')&&ctx.getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>0));
+    for(const viewWidth of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=viewWidth+'px';await waitFor('M48 viewport '+viewWidth,()=>w.innerWidth===viewWidth);
+      check('JS M48: lienzo y controles adaptables a '+viewWidth,d.documentElement.scrollWidth<=viewWidth+1&&canvas.getBoundingClientRect().width<=viewWidth&&w.getComputedStyle(canvas).touchAction==='none');
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

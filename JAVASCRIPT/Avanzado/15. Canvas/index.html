@@ -8,7 +8,7 @@
                 <div class="hero-badges">
                     <span class="badge badge-cyan">CanvasRenderingContext2D</span>
                     <span class="badge badge-purple">Rutas &amp; Figuras 2D</span>
-                    <span class="badge badge-emerald">Animación 60 FPS</span>
+                    <span class="badge badge-emerald">Animación según refresco</span>
                 </div>
                 <h1 class="hero-title">Gráficos 2D en Tiempo Real:<br /><span class="gradient-text">HTML5 Canvas API</span></h1>
                 <p class="hero-subtitle">Aprende a obtener el contexto <code>2d</code>, dibujar rectángulos, construir rutas personalizadas con <code>beginPath()</code>, animar fotogramas y crear un lienzo interactivo.</p>
@@ -16,7 +16,7 @@
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">📐</div>
                         <h3>Contexto 2D &amp; Ejes</h3>
-                        <p>Origen en <code>(0, 0)</code> superior izquierdo y píxeles en mapa de bits.</p>
+                        <p>Origen inicial en <code>(0, 0)</code> superior izquierdo y píxeles en mapa de bits.</p>
                     </div>
                     <div class="hero-card" data-jump="4">
                         <div class="hero-card-icon">✏️</div>
@@ -175,7 +175,7 @@ ctx.scale(dpr, dpr);</code></pre>
         </section>
 
         <!-- SLIDE 7: ANIMACIONES CON REQUESTANIMATIONFRAME -->
-        <section class="slide" data-slide="7" data-title="Animaciones a 60 FPS">
+        <section class="slide" data-slide="7" data-title="Animaciones por tiempo transcurrido">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 7 · BUCLE DE JUEGO</span>
                 <h2 class="slide-title">Animación Fluida con <code>requestAnimationFrame</code></h2>
@@ -185,23 +185,28 @@ ctx.scale(dpr, dpr);</code></pre>
                     <h3>Ciclo de cada fotograma</h3>
                     <ul class="styled-list">
                         <li><strong>1. Limpiar:</strong> <code>ctx.clearRect(0, 0, canvas.width, canvas.height)</code>.</li>
-                        <li><strong>2. Actualizar estado:</strong> mover coordenadas <code>x += vx</code>, detectar colisiones.</li>
+                        <li><strong>2. Actualizar estado:</strong> mover coordenadas según el tiempo entre cuadros, detectar colisiones.</li>
                         <li><strong>3. Dibujar:</strong> renderizar las figuras en su nueva posición.</li>
                         <li><strong>4. Repetir:</strong> programar el siguiente cuadro con <code>requestAnimationFrame(loop)</code>.</li>
                     </ul>
                 </div>
                 <div class="glass-card border-emerald">
-                    <h3>Bucle clásico</h3>
-                    <pre class="code-block"><code>let x = 30;
-function animar() {
+                    <h3>Bucle por tiempo, no por cantidad de cuadros</h3>
+                    <pre class="code-block"><code>let x = 30, anterior;
+let frame;
+function animar(t) {
+  const dt = anterior === undefined ? 0 :
+    Math.min((t - anterior) / 1000, 0.1);
+  anterior = t;
+  x = (x + 180 * dt) % canvas.width;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.beginPath();
   ctx.arc(x, 120, 20, 0, Math.PI * 2);
   ctx.fill();
-  x = (x + 3) % canvas.width;
-  requestAnimationFrame(animar);
+  frame = requestAnimationFrame(animar);
 }
-requestAnimationFrame(animar);</code></pre>
+frame = requestAnimationFrame(animar);
+// Al detener la práctica: cancelAnimationFrame(frame);</code></pre>
                 </div>
             </div>
         </section>
@@ -218,11 +223,11 @@ requestAnimationFrame(animar);</code></pre>
                         <tr><th>Método / Propiedad</th><th>Descripción rápida</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>canvas.getContext("2d")</code></td><td>Devuelve la interfaz <code>CanvasRenderingContext2D</code>.</td></tr>
+                        <tr><td><code>canvas.getContext("2d")</code></td><td>Obtiene <code>CanvasRenderingContext2D</code> si se encuentra disponible; si no, devuelve <code>null</code>.</td></tr>
                         <tr><td><code>fillStyle</code> / <code>strokeStyle</code></td><td>Color CSS, gradiente o patrón de relleno y borde.</td></tr>
-                        <tr><td><code>lineWidth</code> / <code>lineCap</code></td><td>Grosor en píxeles y terminación (<code>"round"</code>, <code>"square"</code>).</td></tr>
+                        <tr><td><code>lineWidth</code> / <code>lineCap</code></td><td>Grosor en unidades del contexto y terminación (<code>"round"</code>, <code>"square"</code>).</td></tr>
                         <tr><td><code>fillText(txt, x, y)</code></td><td>Dibuja texto relleno respetando <code>ctx.font</code>.</td></tr>
-                        <tr><td><code>save()</code> / <code>restore()</code></td><td>Guarda y restaura el estado de estilos y transformaciones.</td></tr>
+                        <tr><td><code>save()</code> / <code>restore()</code></td><td>Guarda y restaura el estado de estilos y transformaciones, no los píxeles ni la ruta actual.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -234,7 +239,8 @@ requestAnimationFrame(animar);</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · PRÁCTICA EN VIVO</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo HTML5 Canvas</h2>
             </div>
-            <div class="glass-card">
+            <div class="glass-card academy-js-module-content">
+                <!-- El ámbito de estilos acompaña a los controles movidos a la tarjeta común. -->
                 <div class="canvas-toolbar">
                     <label>Color: <input type="color" id="cvColor" value="#00f0ff" /></label>
                     <label>Grosor: <input type="range" id="cvWidth" min="1" max="16" value="4" /> <span id="cvWidthVal">4px</span></label>
@@ -244,11 +250,20 @@ requestAnimationFrame(animar);</code></pre>
                     <button type="button" class="nav-btn" id="btnDrawGrid">🕸️ Rejilla</button>
                     <button type="button" class="nav-btn" id="btnClearCanvas">🧹 Limpiar</button>
                 </div>
+                <p id="cvLineHelp">Para dibujar sin arrastrar, introduce las coordenadas del segmento. El origen es la esquina superior izquierda; X: 0–759, Y: 0–279.</p>
+                <form id="cvLineForm" class="canvas-toolbar" aria-describedby="cvLineHelp">
+                    <label>X inicial <input id="cvX1" type="number" min="0" max="759" step="1" required value="20"></label>
+                    <label>Y inicial <input id="cvY1" type="number" min="0" max="279" step="1" required value="20"></label>
+                    <label>X final <input id="cvX2" type="number" min="0" max="759" step="1" required value="160"></label>
+                    <label>Y final <input id="cvY2" type="number" min="0" max="279" step="1" required value="80"></label>
+                    <button type="submit" class="nav-btn" id="btnDrawSegment">Dibujar segmento</button>
+                </form>
                 <div class="canvas-stage-wrap">
-                    <canvas aria-label="Lienzo de dibujo; usa los botones para crear figuras con teclado" id="canvasLab" width="760" height="280"></canvas>
+                    <canvas aria-label="Lienzo de dibujo; usa los botones y el formulario de coordenadas como alternativa al arrastre" id="canvasLab" width="760" height="280">El dibujo requiere contexto Canvas 2D; los controles describen las operaciones mediante texto.</canvas>
                 </div>
                 <div class="canvas-status-bar">
-                    <span id="cvCoords">Cursor: (x: 0, y: 0) — Arrastra sobre el lienzo para dibujar libremente</span>
+                    <span id="cvCoords">Cursor: (x: 0, y: 0) — Arrastra sobre el lienzo para dibujar libremente.</span>
+                    <p id="cvActionStatus" role="status">Listo: dibuja una figura o segmento.</p>
                 </div>
             </div>
         </section>
@@ -261,7 +276,7 @@ requestAnimationFrame(animar);</code></pre>
             </div>
             <div class="quiz-container" id="canvasQuiz"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
                 <div class="quiz-question" data-answer="b">
-                    <p><strong>1. ¿Dónde se ubica la coordenada de origen <code>(0, 0)</code> en un Canvas 2D?</strong></p>
+                    <p><strong>1. ¿Dónde se ubica la coordenada de origen inicial <code>(0, 0)</code>, antes de transformar el contexto?</strong></p>
                     <div class="quiz-options">
                         <button type="button" class="quiz-option" data-opt="a">En el centro exacto del lienzo</button>
                         <button type="button" class="quiz-option" data-opt="b">En la esquina superior izquierda</button>
@@ -299,7 +314,7 @@ requestAnimationFrame(animar);</code></pre>
                     <li>Solicita el contexto con <code>canvas.getContext("2d")</code>.</li>
                     <li>Usa <code>fillRect</code> / <code>strokeRect</code> / <code>clearRect</code> para rectángulos directos.</li>
                     <li>Aísla cada figura personalizada con <code>beginPath()</code>, traza con <code>moveTo</code> / <code>lineTo</code> / <code>arc</code> y renderiza con <code>fill()</code> o <code>stroke()</code>.</li>
-                    <li>Anima a 60 FPS limpiando el lienzo en cada cuadro de <code>requestAnimationFrame</code>.</li>
+                    <li>Anima según el tiempo transcurrido entre cuadros de <code>requestAnimationFrame</code>. La tasa de refresco no garantiza 60 FPS.</li>
                 </ul>
             </div>
         </section>

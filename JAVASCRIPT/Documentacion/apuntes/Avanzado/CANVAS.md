@@ -1,6 +1,6 @@
 # GUÍA — Gráficos 2D en el Desarrollo Web (HTML5 Canvas)
 
-> **Nivel:** Desde principiante hasta avanzado (Junior → Semi Senior)
+> **Nivel:** Avanzado · Canvas 2D del navegador
 > **Objetivo:** Comprender el funcionamiento de la API de HTML5 Canvas y su contexto de renderizado 2D, dominar el dibujo de rectángulos, estilos de trazo y relleno, y construir rutas (*paths*) personalizadas de forma limpia y estructurada.
 
 ---
@@ -9,7 +9,7 @@
 
 La etiqueta **`<canvas>`** de HTML5 es un contenedor gráfico que permite dibujar formas, gráficos, animaciones y videojuegos directamente en el navegador utilizando **JavaScript**. A diferencia de los elementos HTML tradicionales o los gráficos vectoriales (SVG), Canvas funciona como un **mapa de bits (píxeles)**: una vez que dibujas algo en el lienzo, el navegador "olvida" el objeto y solo recuerda los píxeles pintados.
 
-Para interactuar con este lienzo, primero debemos obtener su **Contexto de Renderizado 2D** (`CanvasRenderingContext2D`), el cual actúa como nuestra caja de herramientas (pinceles, colores, reglas y coordenadas) donde el origen `(0, 0)` siempre se ubica en la **esquina superior izquierda**.
+Para interactuar con este lienzo, primero debemos obtener su **Contexto de Renderizado 2D** (`CanvasRenderingContext2D`), el cual actúa como nuestra caja de herramientas (pinceles, colores, reglas y coordenadas) donde el origen `(0, 0)` inicial se ubica en la **esquina superior izquierda**.
 
 ---
 
@@ -33,19 +33,19 @@ const ctx = canvas.getContext("2d");
 1. **`Canvas`:** El elemento HTML que define el área rectangular de dibujo con sus atributos `width` y `height`.
 2. **`fillStyle`:** Propiedad que define el color, degradado o patrón de **relleno** interior de las figuras.
 3. **`strokeStyle`:** Propiedad que define el color, degradado o patrón del **borde o contorno** (trazo).
-4. **`lineWidth`:** Propiedad numérica que establece el **grosor de la línea** en píxeles (por defecto es `1`).
+4. **`lineWidth`:** Propiedad numérica que establece el **grosor de la línea** en unidades del contexto (por defecto `1`); las transformaciones y el escalado CSS pueden afectar su tamaño visible.
 5. **`fillRect(x, y, ancho, alto)`:** Dibuja inmediatamente un rectángulo **relleno** en las coordenadas `(x, y)`.
 6. **`strokeRect(x, y, ancho, alto)`:** Dibuja inmediatamente el **contorno** de un rectángulo sin relleno interior.
 7. **`beginPath()`:** Inicia una nueva ruta o lista de sub-trazos, reiniciando cualquier trazado anterior.
 8. **`moveTo(x, y)`:** Levanta el "lápiz" virtual y lo mueve a las coordenadas `(x, y)` sin dejar marca.
-9. **`lineTo(x, y)`:** Traza una línea recta desde la posición actual del lápiz hasta el nuevo punto `(x, y)`.
-10. **`closePath()`:** Cierra automáticamente la figura dibujando una línea recta desde el punto actual hasta el punto inicial del trazo.
+9. **`lineTo(x, y)`:** Añade un segmento recto a la ruta desde la posición actual hasta `(x, y)`; solo se rasteriza al pintar.
+10. **`closePath()`:** Cierra la subruta con un segmento entre el punto actual y el inicial; no pinta por sí mismo.
 
 ---
 
 # Rectángulos y estilos (`fillStyle`, `strokeStyle`, `lineWidth`, `fillRect`, `strokeRect`)
 
-Los rectángulos son las únicas figuras primitivas que Canvas puede dibujar directamente sin necesidad de crear una ruta previa. Es fundamental configurar los estilos **antes** de ejecutar la orden de dibujo.
+Los métodos de rectángulo pintan o limpian directamente, sin modificar la ruta actual; otros métodos directos, como `fillText` o `drawImage`, también existen. Es fundamental configurar los estilos **antes** de ejecutar la orden de dibujo.
 
 ```javascript
 const canvas = document.getElementById("miLienzo");
@@ -262,7 +262,7 @@ ctx.lineWidth = 4;
 ctx.strokeRect(30, 150, 150, 90);
 ```
 
-> **💡 Nota clave:** El grosor `lineWidth = 4` se expande 2 píxeles hacia adentro y 2 píxeles hacia afuera del borde matemático del rectángulo.
+> **💡 Nota clave:** Con transformación identidad, `lineWidth = 4` centra el trazo: dos unidades a cada lado del borde matemático. La escala y el suavizado afectan los píxeles visibles.
 
 ## Solución Nivel 2: Aislamiento de trazados con `beginPath()`
 
@@ -332,7 +332,7 @@ dibujarCasa(ctx);
 
 # Resumen
 
-* **HTML5 `<canvas>` y `getContext("2d")`** proporcionan un lienzo basado en píxeles con origen `(0, 0)` en la esquina superior izquierda.
+* **HTML5 `<canvas>` y `getContext("2d")`** proporcionan un lienzo basado en píxeles con origen inicial `(0, 0)` en la esquina superior izquierda; se puede transformar.
 * **`fillRect` y `strokeRect`** dibujan rectángulos de forma inmediata utilizando los valores actuales de `fillStyle`, `strokeStyle` y `lineWidth`.
 * **Las rutas (`beginPath`, `moveTo`, `lineTo`, `closePath`)** permiten construir cualquier forma personalizada en memoria, haciéndose visibles únicamente al llamar a `.fill()` o `.stroke()`.
 
@@ -394,3 +394,57 @@ Dibuja y vuelve a asignar el ancho del lienzo incluso al mismo valor.
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** El búfer se limpia. Conserva los datos necesarios para redibujar.
+
+## Prerrequisitos, objetivos y estrategia
+
+Dominar DOM, eventos, funciones, coordenadas, estado, asincronía y medidas CSS (módulos anteriores). Al terminar deberías poder distinguir bitmap, ruta y estado de dibujo; predecir qué píxeles se modifican; escalar coordenadas, coordinar eventos y decidir cuándo conviene SVG o HTML semántico en lugar de Canvas. El laboratorio usa APIs reales del navegador, no representa un simulador de OpenGL.
+
+**Analogía:** Canvas es como una pizarra y el contexto es una caja de herramientas. Una ruta es una lista de instrucciones para dibujar, pero lo pintado ya no es esa lista: es un conjunto de píxeles. Si quieres mover una figura, conserva su modelo y vuelve a dibujarla.
+
+```text
+Modelo (objetos, coordenadas) → instrucciones del contexto 2D → bitmap
+         ↑                                                       ↓
+         └── Cambios por eventos / tiempo ─────────── borra/redibuja
+```
+
+El atributo width/height define el tamaño del bitmap; CSS puede mostrarlo a otro tamaño. Asignar width o height, incluso con el mismo valor, reinicia el contexto y borra el contenido. `save()` y `restore()` gestionan una pila de estado (transformación, estilos, recorte, etc.), no restauran píxeles ni la ruta actual. `clearRect` tampoco reinicia la ruta. `getContext("2d")` puede devolver null; compruébalo antes de usarlo. Canvas no ofrece por sí solo nombres y controles semánticos de cada figura: para acciones necesarias, ofrece controles HTML etiquetados y texto que explique el resultado.
+
+### Animación: velocidad por tiempo transcurrido
+
+La pantalla no garantiza 60 cuadros por segundo. Usar píxeles por cuadro cambia la velocidad según la frecuencia efectiva. El sello temporal del callback permite usar unidades por segundo; acotamos aquí una pausa larga como decisión didáctica para que el objeto no salte demasiado al regresar de otra pestaña.
+
+```javascript
+function avanzar(x, unidadesPorSegundo, dt, ancho) {
+    return (x + unidadesPorSegundo * dt) % ancho;
+}
+function iniciarAnimacion(canvas) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return () => {};
+    let x = 30, anterior, frame;
+    function pintar(t) {
+        const dt = anterior === undefined ? 0 : Math.min((t-anterior)/1000, 0.1);
+        anterior = t;
+        x = avanzar(x,180,dt,canvas.width);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.beginPath();
+        ctx.arc(x,canvas.height/2,20,0,Math.PI*2);
+        ctx.fill();
+        frame = requestAnimationFrame(pintar);
+    }
+    frame = requestAnimationFrame(pintar);
+    return () => cancelAnimationFrame(frame); // La práctica se inicia por decisión y puede detenerse.
+}
+```
+
+En el laboratorio, añade `const detener = iniciarAnimacion(document.querySelector("canvas"));` tras crear un lienzo y llama a `detener()` al acabar (o desde un botón). No se requieren animaciones automáticas para comprender las figuras. Si el estudiante prefiere movimiento reducido, puede limitarse a la práctica estática.
+
+## Laboratorio de diagnóstico y reto autónomo
+
+1. En la práctica Canvas, limpia el bitmap y, sin ratón, dibuja con los campos de coordenadas un segmento de (20,20) a (160,80). Comprueba el mensaje de resultado; cambia el color y dibuja un segmento adicional. 
+2. Dibuja a mano en el lienzo y cambia el grosor. Lo ya pintado conserva color y grosor. Observa la escala cuando reduces el ancho de la ventana. El lienzo no cambia su resolución interna al reducirse por CSS.
+3. Inicia el ejemplo de animación con un lienzo local. Detén la práctica. Predice cuánto avanza el modelo en 1/60 y 1/120 s; tras dos intervalos de 1/120 debe coincidir con uno de 1/60.
+4. Reto: crea un editor de segmentos por coordenadas y un botón para limpiar, conservando modelo y píxeles como responsabilidades independientes. **Evaluación:** justifica por qué una segunda llamada a `stroke()` sin `beginPath()` puede repintar rutas previas, cómo se mapea la posición CSS al bitmap, y cómo verificas la alternativa por teclado.
+
+**Pistas graduadas:** (1) El tamaño CSS no es el bitmap; la ruta actual no es el dibujo. (2) Usa `getBoundingClientRect()`, `beginPath()`, `moveTo()`, `lineTo()` y `stroke()`. (3) Resta bordes y escala por las dimensiones de contenido; conserva el último punto del puntero vigente y pinta un segmento nuevo; tras limpiar, invalida el gesto en curso. (4) Contrasta con el laboratorio y su código: el método de dibujo está separado del origen de datos (puntero/teclado). En el ejemplo de animación, usa `avanzar(30,180,1/60,760)` y dos llamadas sucesivas con `1/120` para comparar el resultado. Alternativa para gráficos con elementos individuales interactivos: SVG o controles HTML según el caso; no conviertas un formulario o una tabla accesible en un bitmap.
+
+Referencias específicas: [HTML Canvas 2D](https://html.spec.whatwg.org/multipage/canvas.html), [MDN beginPath](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/beginPath), [restore](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/restore), [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame), [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events).

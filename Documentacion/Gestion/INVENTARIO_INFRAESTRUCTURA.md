@@ -1,5 +1,9 @@
 # Inventario de infraestructura — línea base inmutable
 
+## Clasificación puntual M48 Canvas · 2026-12-27
+
+Base exacta `8c779008105bdbc871f7d956d396bfd443dc0b46`. `JAVASCRIPT/Avanzado/15. Canvas/app.js` (blob 9846d57777de5e2eb2fb4c9e9174135d7df62687) se conserva como histórico no cargado por su presentación; contiene controlador antiguo de Screen y navegación. La vista activa usa `main.js` más el motor central. La búsqueda de la ruta textual exacta recuperó el inventario histórico; no prueba inexistencia de consumidores indirectos. No eliminar sin análisis de dependencias autorizado. No alterar las filas históricas del inventario.
+
 Base: `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`. Árbol: `c04c2752089b30f040f124ece8816010e1621283`. Fuente: árbol Git recursivo, sin truncamiento. 1124 archivos versionados. No equivale a revisión de contenido ni a autorización para eliminar archivos. Los 492 HTML incluyen ejemplos, rutas históricas y plantillas, además de las 339 rutas auditadas.
 
 Clasificación por extensión: HTML 492; CSS 49; JS/CJS/MJS 220. Otros 363. Cada ruta se conserva hasta resolver su función y dependencias. El inventario reproducible de contenido se ejecuta con `node scripts/audit-infrastructure.cjs`.

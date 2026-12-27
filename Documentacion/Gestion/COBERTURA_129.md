@@ -1,5 +1,7 @@
 # Cobertura de los cinco cursos · 17 de diciembre de 2026
 
+Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-07): M47 validado individualmente (28/28) y 60/60 carruseles/532 láminas reconstruidas por Chrome en `8c779008105bdbc871f7d956d396bfd443dc0b46`. M48 Canvas contrastado localmente: coordenadas, rutas y segmentos, alternativa por teclado, animación por tiempo y guía/lector. CI/Pages del SHA nuevo pendientes; ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). No acredita dominio.
+
 Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-06): M46 y su lector con evidencia CI/Pages del SHA `8e4ae1f7a21743d7d4a4bea8843c3d1837924102`; M47 FileReader con estado, errores, lectura real y simulada, seguridad, teclado y guía/solución contrastadas localmente. Las pruebas del carrusel visible de 60 módulos y M47 se ejecutarán en CI del SHA nuevo. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md); no acredita dominio.
 
 Actualización 26 de diciembre (JS-AVANZADO-CONTENIDO-04): M45 Geolocalización con práctica simulada aislada, alternativas de permiso, rastreo controlado, guía y fuentes específicas; CI/Pages del SHA nuevo pendientes. M44/31B validados individualmente en Chrome sobre la base indicada en la matriz JS. No acredita dominio ni amplía estándar.
