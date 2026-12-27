@@ -13,6 +13,8 @@ const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
 const htmlChecks = process.argv.includes('--html') ? require('./html-browser-cases.cjs') : null;
 const cssChecks = process.argv.includes('--css');
+// Solo el recorrido JS completo exige los eventos nativos de MediaQueryList.
+const jsRealClock = process.argv.includes('--js') && !process.argv.includes('--compatibility');
 const jsChecks = process.argv.includes('--compatibility') ? require('./legacy-browser-cases.cjs') : process.argv.includes('--js') ? require('./js-browser-cases.cjs') : null;
 // Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
 const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
@@ -1526,7 +1528,9 @@ async function main() {
       server.listen(0, '127.0.0.1', resolve);
     });
     const url = 'http://127.0.0.1:' + server.address().port + HARNESS;
-    const { output, stderr } = firefox ? await runFirefox(firefox, url) : await runBrowser(browser, profile, url);
+    const { output, stderr } = firefox ? await runFirefox(firefox, url)
+      : jsRealClock ? await require('./chrome-real-clock.cjs').runBrowserRealClock(browser, profile, url)
+        : await runBrowser(browser, profile, url);
     const payload = output.match(/<pre id="report">([^<]+)<\/pre>/)?.[1];
     if (!payload) throw new Error('El navegador terminó sin entregar los resultados del recorrido.');
     const report = JSON.parse(decodeURIComponent(payload));

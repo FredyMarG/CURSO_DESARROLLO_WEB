@@ -141,6 +141,8 @@ jobs:
           BROWSER_REPORT: ${{ runner.temp }}/homologacion-browser-report.json
       - name: Pruebas locales y accesibilidad HTML5 en Chrome
         run: node --test scripts/html-labs.test.cjs
+      - name: Transporte DevTools del recorrido JavaScript
+        run: node --test scripts/chrome-real-clock.test.cjs
       - name: Recorrido Chrome de las 60 presentaciones JavaScript
         if: always()
         run: node scripts/browser-smoke.cjs --js
