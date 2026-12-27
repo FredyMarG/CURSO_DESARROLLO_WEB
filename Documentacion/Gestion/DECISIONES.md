@@ -252,3 +252,8 @@ Se conserva el orden local de etiquetas y tarjetas donde afecta al portal y al l
 ## 2026-12-03 · Agrupación curricular del portal
 
 Se mantiene Git y GitHub como herramienta transversal y se agrupan HTML y CSS bajo Frontend en el registro y menú lateral. Backend queda reservado para cursos efectivamente publicados; no se agregan rutas ni tarjetas ficticias. Se conservan filtros, claves y rutas existentes. Pendiente validar CI y comportamiento responsivo.
+
+
+### M52 · Intersección y carga por lotes (2026-12-27)
+
+El modelo de terminal no sustituye a la geometría del navegador. El ejercicio 26 emplea catálogo local íntegro, render progresivo y alternativa manual; comentarios únicamente de la vista. Preservadas rutas y claves. La dependencia M37 Fetch precede M52 y no se exige Node ni una API remota para estudiar Intersection Observer. No es requisito nuevo ni certificación. Evidencias: JS-AVANZADO-CONTENIDO-11 en AUDITORIAS.md.

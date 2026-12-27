@@ -19,7 +19,7 @@
                 </h1>
 
                 <p class="hero-subtitle">
-                    Detecta de forma asíncrona y sin bloquear el hilo principal cuándo un elemento entra o sale del
+                    Recibe notificaciones asíncronas del navegador sobre la intersección geométrica de un elemento con el
                     <em>viewport</em>, optimizando el rendimiento web para crear carga diferida, animaciones al scroll y reproducción inteligente.
                 </p>
 
@@ -52,7 +52,7 @@
         </section>
 
         <!-- ==============================================
-             SLIDE 2: ¿QUÉ ES Y POR QUÉ REEMPLAZA A SCROLL?
+             SLIDE 2: ¿QUÉ ES Y CUÁNDO COMPLEMENTA A SCROLL?
              ============================================== -->
         <section class="slide" id="slide-2" data-slide="2" data-title="Rendimiento: scroll vs Observer">
             <div class="slide-content">
@@ -84,10 +84,10 @@
                     <div class="comp-card card-good glass-card">
                         <div class="comp-badge badge-success">✅ Moderno: IntersectionObserver</div>
                         <h3>Vigilancia Asíncrona en el Motor del Navegador</h3>
-                        <p>Delega el seguimiento geométrico al navegador fuera del hilo principal y ejecuta el <em>callback</em> solo al cruzar el umbral.</p>
+                        <p>El navegador programa la medición y las notificaciones sin medir manualmente en cada scroll. El <em>callback</em> de JavaScript se ejecuta en el hilo principal; mantenlo breve. Recibe una muestra inicial y cambios de intervalo o intersección.</p>
                         <ul class="comp-list">
-                            <li>✔️ 0% de carga de CPU mientras no se crucen los límites configurados.</li>
-                            <li>✔️ Entrega métricas ya calculadas sin forzar <em>reflow</em>.</li>
+                            <li>✔️ Evita medir manualmente cada evento de desplazamiento; no promete consumo cero de CPU.</li>
+                            <li>✔️ Entrega métricas geométricas ya calculadas; evita consultas repetidas del layout en el callback.</li>
                             <li>✔️ Soporta múltiples objetivos con una sola instancia ligera.</li>
                         </ul>
                         <div class="code-snippet success-snippet code-block">
@@ -149,7 +149,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <span class="slide-badge slide-kicker">Anatomía de la Respuesta</span>
                     <h2 class="slide-title">3. Parámetros del `callback`: `entries` e `isIntersecting`</h2>
                     <p class="slide-description academy-card-description">
-                        Cada vez que un elemento observado cruza un umbral, el <em>callback</em> recibe un arreglo de objetos <code>IntersectionObserverEntry</code>.
+                        En la muestra inicial, al cruzar umbrales o cambiar el estado de intersección, el <em>callback</em> recibe un arreglo de objetos <code>IntersectionObserverEntry</code>.
                     </p>
                 </div>
 
@@ -172,7 +172,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             </div>
                             <div class="prop-row">
                                 <span class="prop-name">.boundingClientRect</span>
-                                <span class="prop-desc">Coordenadas calculadas sin provocar <em>reflow</em> en el hilo principal.</span>
+                                <span class="prop-desc">Rectángulo de intersección calculado por el motor; no es equivalente a visibilidad perceptual.</span>
                             </div>
                         </div>
                     </div>
@@ -180,7 +180,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <div class="col-card glass-card">
                         <div class="card-icon">🎯</div>
                         <h3>Validación Obligatoria</h3>
-                        <p>El <em>callback</em> se dispara tanto al <strong>entrar</strong> como al <strong>salir</strong> de pantalla. Usa siempre <code>entry.isIntersecting</code>:</p>
+                        <p>El <em>callback</em> entrega el estado inicial y posteriores cruces o cambios de intersección. Puede recibir varias entradas. <code>isIntersecting</code> no implica que se alcance el umbral; incluso el contacto de bordes puede tener ratio 0.</p>
                         <div class="code-snippet code-block">
                             <code>const callback = (entries) => {<br>
                             &nbsp;&nbsp;entries.forEach(entry => {<br>
@@ -229,7 +229,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         <div class="feat-icon">📊</div>
                         <h4>3. threshold (Umbral)</h4>
                         <div class="feat-code"><code>threshold: [0, 0.5, 1.0]</code></div>
-                        <p>Porcentaje visible requerido (<code>0.0</code> a <code>1.0</code>). Un valor de <code>0</code> dispara apenas asoma 1px; un arreglo dispara múltiples veces al cruzar cada hito.</p>
+                        <p>Hitos de proporción (<code>0.0</code> a <code>1.0</code>). El umbral cero incluye el contacto de bordes. Un arreglo notifica cambios de intervalo, sin garantizar una entrada por cada valor saltado. Comprueba también <code>intersectionRatio</code> para exigir una proporción mínima.</p>
                     </div>
                 </div>
 
@@ -307,7 +307,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         <p>
                             El <code>root</code> es el marco físico de madera. La propiedad <code>isIntersecting</code> se vuelve <code>true</code>
                             en el instante en que deslizas una fotografía detrás del marco y parte de ella asoma por el cristal.
-                            Si configuras <code>threshold: 1.0</code>, la foto solo cuenta como "colocada" cuando encaja al 100% dentro del marco.
+                            Si quieres que la foto esté totalmente dentro, exige <code>entry.isIntersecting &amp;&amp; entry.intersectionRatio &gt;= 1</code>. <code>threshold: 1</code> es un hito, no la condición de isIntersecting.
                         </p>
                     </div>
                 </div>
@@ -361,7 +361,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             <div class="diff-line diff-bad">❌ Cargar imagen sin comprobar if (!entry.isIntersecting)</div>
                             <div class="diff-line diff-good">✔️ if (!entry.isIntersecting) return;</div>
                         </div>
-                        <p>El callback se dispara al entrar Y al salir. Sin esta comprobación, tu lógica se ejecutará dos veces.</p>
+                        <p>Hay notificación inicial y posibles entradas repetidas; prueba el booleano y, si la acción es única, usa unobserve o un estado explícito.</p>
                     </div>
 
                     <div class="mistake-card">
@@ -373,7 +373,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             <div class="diff-line diff-bad">❌ Elemento de 1200px en pantalla de 800px con threshold: 1</div>
                             <div class="diff-line diff-good">✔️ Usar threshold: 0.1 o 0.25 para secciones altas</div>
                         </div>
-                        <p>Si el elemento no cabe entero en la pantalla, nunca alcanzará el 100% visible y el callback jamás se disparará.</p>
+                        <p>Un elemento que no cabe entero quizá no alcance ratio 1; aun así recibe la muestra inicial y puede cambiar isIntersecting.</p>
                     </div>
                 </div>
             </div>
@@ -393,6 +393,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                 </div>
 
                 <div class="io-dashboard-mockup">
+                    <p id="ioObserverStatus" role="status" aria-live="polite">Esperando observador nativo.</p>
                     <!-- Barra superior de configuración dinámica de options -->
                     <div class="io-controls-panel">
                         <div class="io-control-group">
@@ -419,7 +420,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <!-- Vista dividida: Contenedor scrolleable a la izquierda y métricas en vivo a la derecha -->
                     <div class="io-split-view">
                         <!-- Contenedor Scrollable que actúa como ROOT real -->
-                        <div class="io-scroll-viewport" id="ioScrollViewport">
+                        <div class="io-scroll-viewport" id="ioScrollViewport" tabindex="0" role="region" aria-label="Contenedor desplazable para medir intersecciones. Usa las flechas o avance de página.">
                             <div class="io-spacer">⬇️ Haz scroll hacia abajo dentro de esta caja... ⬇️</div>
 
                             <div class="io-target-card" id="ioTarget1" data-name="Objetivo #1">
@@ -431,14 +432,14 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
 
                             <div class="io-target-card" id="ioTarget2" data-name="Objetivo #2">
                                 <strong>🖼️ Objetivo #2 (Imagen Lazy Load)</strong>
-                                <span>Se ilumina cuando cruza el threshold configurado.</span>
+                                <span>Se ilumina si intersecta; el ratio y los hitos se observan por separado.</span>
                             </div>
 
                             <div class="io-spacer">⬇️ Sigue bajando hacia el Objetivo #3 ⬇️</div>
 
                             <div class="io-target-card" id="ioTarget3" data-name="Objetivo #3">
                                 <strong>♾️ Objetivo #3 (Centinela Scroll Infinito)</strong>
-                                <span>Dispara la carga de más elementos al final de la lista.</span>
+                                <span>Representa un centinela; este panel muestra medidas, el ejercicio 26 carga las publicaciones.</span>
                             </div>
 
                             <div class="io-spacer">🏁 Fin del contenedor scrollable</div>
@@ -450,10 +451,10 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             <div class="io-status-card">
                                 <div class="io-status-header">
                                     <strong>🎯 Objetivo #1</strong>
-                                    <span class="io-badge-state is-false" id="badgeIo1">isIntersecting: false</span>
+                                    <span class="io-badge-state is-false" id="badgeIo1">Pendiente de muestra</span>
                                 </div>
                                 <div class="academy-text-078 academy-text-dim">
-                                    Visibilidad (<code>intersectionRatio</code>): <strong id="ratioText1">0%</strong>
+                                    Proporción de área (<code>intersectionRatio</code>): <strong id="ratioText1">—</strong>
                                 </div>
                                 <div class="io-ratio-bar">
                                     <div class="io-ratio-fill" id="ratioBar1"></div>
@@ -464,10 +465,10 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             <div class="io-status-card">
                                 <div class="io-status-header">
                                     <strong>🖼️ Objetivo #2</strong>
-                                    <span class="io-badge-state is-false" id="badgeIo2">isIntersecting: false</span>
+                                    <span class="io-badge-state is-false" id="badgeIo2">Pendiente de muestra</span>
                                 </div>
                                 <div class="academy-text-078 academy-text-dim">
-                                    Visibilidad (<code>intersectionRatio</code>): <strong id="ratioText2">0%</strong>
+                                    Proporción de área (<code>intersectionRatio</code>): <strong id="ratioText2">—</strong>
                                 </div>
                                 <div class="io-ratio-bar">
                                     <div class="io-ratio-fill" id="ratioBar2"></div>
@@ -478,10 +479,10 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             <div class="io-status-card">
                                 <div class="io-status-header">
                                     <strong>♾️ Objetivo #3</strong>
-                                    <span class="io-badge-state is-false" id="badgeIo3">isIntersecting: false</span>
+                                    <span class="io-badge-state is-false" id="badgeIo3">Pendiente de muestra</span>
                                 </div>
                                 <div class="academy-text-078 academy-text-dim">
-                                    Visibilidad (<code>intersectionRatio</code>): <strong id="ratioText3">0%</strong>
+                                    Proporción de área (<code>intersectionRatio</code>): <strong id="ratioText3">—</strong>
                                 </div>
                                 <div class="io-ratio-bar">
                                     <div class="io-ratio-fill" id="ratioBar3"></div>
@@ -491,10 +492,10 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     </div>
 
                     <!-- Terminal de eventos del observador -->
-                    <div class="io-log-terminal" id="ioLogTerminal">
+                    <div class="io-log-terminal" id="ioLogTerminal" tabindex="0" role="region" aria-label="Últimas notificaciones de intersección">
                         <div class="io-log-line">
                             <span class="io-log-time">[00:00:00]</span>
-                            <span>IntersectionObserver inicializado con threshold: [0, 0.25, 0.5, 0.75, 1] y rootMargin: 0px</span>
+                            <span>Esperando la primera muestra de cada objetivo.</span>
                         </div>
                     </div>
                 </div>
@@ -510,7 +511,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <span class="slide-badge slide-kicker">Caso de Uso Real</span>
                     <h2 class="slide-title">9. Proyecto Práctico: Lazy Loading de Imágenes</h2>
                     <p class="slide-description academy-card-description">
-                        Implementación profesional donde las imágenes guardan su URL real en <code>data-src</code> y solo se descargan cuando el usuario está a <code>150px</code> de verlas.
+                        Las imágenes guardan su URL en <code>data-src</code>. Un margen inferior de <code>150px</code> amplía la zona de observación; el ratio mide dentro de esa zona y no garantiza que la descarga termine antes de verse.
                     </p>
                 </div>
 
@@ -518,7 +519,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <div class="col-card glass-card">
                         <span class="badge badge-cyan">HTML Declarativo</span>
                         <h3>Atributo `data-src`</h3>
-                        <p>Mantenemos <code>src</code> vacío o con un placeholder ligero para no saturar la red al cargar la página.</p>
+                        <p>Diferimos la URL real en <code>data-src</code>. Prepara las tres imágenes locales con estos nombres; usa un placeholder válido y dimensiones reservadas si hacen falta.</p>
                         <div class="code-snippet code-block">
                             <code>&lt;div class="galeria"&gt;<br>
                             &nbsp;&nbsp;&lt;img class="lazy-img" data-src="foto-hd-1.jpg" alt="Paisaje 1"&gt;<br>
@@ -536,7 +537,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                             <code>const opciones = { rootMargin: "0px 0px 150px 0px", threshold: 0.1 };<br>
                             const cargarImagen = (entries, observer) =&gt; {<br>
                             &nbsp;&nbsp;entries.forEach(entry =&gt; {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;if (!entry.isIntersecting) return;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;if (!entry.isIntersecting || entry.intersectionRatio &lt; 0.1) return;<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;entry.target.src = entry.target.dataset.src;<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;observer.unobserve(entry.target);<br>
                             &nbsp;&nbsp;});<br>
@@ -566,13 +567,13 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <div class="hero-card">
                         <div class="hero-card-icon">🚀</div>
                         <h3>Asíncrono y Eficiente</h3>
-                        <p>Reemplaza los escuchadores de <code>scroll</code> delegando los cálculos geométricos al motor del navegador.</p>
+                        <p>Complementa a <code>scroll</code> cuando importa cruzar umbrales; delega el cálculo de intersección al navegador.</p>
                     </div>
 
                     <div class="hero-card">
                         <div class="hero-card-icon">⚙️</div>
                         <h3>Options Flexibles</h3>
-                        <p>Combina <code>root</code>, <code>rootMargin</code> y <code>threshold</code> para controlar el momento exacto de disparo.</p>
+                        <p>Combina <code>root</code>, <code>rootMargin</code> y <code>threshold</code> para definir qué cambios pueden notificarse; el callback no tiene una latencia exacta garantizada.</p>
                     </div>
 
                     <div class="hero-card">
@@ -610,7 +611,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         <div class="academy-example-symbol">♾️</div>
                         <h3 class="academy-example-title">Scroll Infinito con Centinela</h3>
                         <pre class="academy-example-code"><code>const io = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting) cargarMas();
+  if (entries.some(e =&gt; e.isIntersecting) &amp;&amp; !cargando) cargarMas(); // La función mantiene el bloqueo hasta finalizar.
 }, { rootMargin: '200px' });</code></pre>
                         <p class="academy-example-note">Observa un div vacío al final de la lista para precargar antes de llegar al fondo.</p>
                     </div>
@@ -618,7 +619,10 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <div class="col-card glass-card academy-example-card">
                         <div class="academy-example-symbol">🎬</div>
                         <h3 class="academy-example-title">Auto-Pausa de Video</h3>
-                        <pre class="academy-example-code"><code>entries.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause());</code></pre>
+                        <pre class="academy-example-code"><code>entries.forEach(e =&gt; {
+  if (!e.isIntersecting || e.intersectionRatio &lt; 0.6) e.target.pause();
+  // No reanudes sin respetar decisión del usuario y políticas de reproducción.
+});</code></pre>
                         <p class="academy-example-note">Ahorra ancho de banda y batería pausando videos cuando salen del viewport.</p>
                     </div>
 
@@ -641,7 +645,7 @@ threshold: 0..1 | [0, 0.5, 1]</code></pre>
                 <h2 class="slide-title">🧠 Quiz Rápido: Intersection Observer</h2>
             </div>
             <div class="quiz-container">
-                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 3 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
                 <div class="quiz-question" data-answer="b" data-ok="IntersectionObserver observa visibilidad en el viewport de forma asíncrona (lazy loading, scroll infinito)." data-err="Revisa la teoría de Intersection Observer e inténtalo de nuevo.">
                     <div class="quiz-q-title">1. ¿Para qué se usa principalmente `IntersectionObserver`?</div>
                     <div class="quiz-options">
@@ -650,6 +654,22 @@ threshold: 0..1 | [0, 0.5, 1]</code></pre>
                         <button class="quiz-option" data-opt="c">Para validar formularios</button>
                     </div>
                     <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="El estado inicial se entrega aunque el target esté fuera; el umbral no impone isIntersecting." data-err="Distingue primera notificación de un cruce posterior.">
+                    <div class="quiz-q-title">2. Con threshold 1, el objetivo comienza fuera del marco. ¿Qué puede ocurrir?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">No habrá ninguna notificación hasta el 100%</button>
+                        <button class="quiz-option" data-opt="b">isIntersecting siempre será true</button>
+                        <button class="quiz-option" data-opt="c">Llega una muestra inicial con isIntersecting false</button>
+                    </div><div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Comprueba ambos campos y deja de observar si la acción es única." data-err="El booleano no exige un porcentaje mínimo.">
+                    <div class="quiz-q-title">3. Si necesitas al menos 20% antes de activar una animación, ¿qué condición usas?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">isIntersecting y ratio mayor o igual a 0.2</button>
+                        <button class="quiz-option" data-opt="b">Solo isIntersecting</button>
+                        <button class="quiz-option" data-opt="c">Solo threshold: 1</button>
+                    </div><div class="quiz-feedback"></div>
                 </div>
             </div>
         </section>
@@ -661,15 +681,45 @@ threshold: 0..1 | [0, 0.5, 1]</code></pre>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;p&gt;Predice la primera muestra y baja hasta la tarjeta.&lt;/p&gt;
+&lt;div id='root' tabindex='0' aria-label='Marco desplazable' style='height:120px;overflow:auto;border:1px solid'&gt;
+  &lt;div style='height:160px'&gt;Desplaza este marco.&lt;/div&gt;
+  &lt;p id='target' style='height:80px'&gt;Objetivo&lt;/p&gt;
+  &lt;div style='height:160px'&gt;Fin&lt;/div&gt;
+&lt;/div&gt;
+&lt;output id='out'&gt;Esperando muestra&lt;/output&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'IntersectionObserver disponible: ' + ('IntersectionObserver' in window);
-&lt;/script&gt;">Ejemplo Base</button>
+  const root=document.getElementById('root');
+  const target=document.getElementById('target');
+  const out=document.getElementById('out');
+  if ('IntersectionObserver' in window) {
+    const io=new IntersectionObserver(entries =&gt; {
+      for(const e of entries) out.textContent='intersecta: '+e.isIntersecting+'; ratio: '+e.intersectionRatio.toFixed(2);
+    },{root, threshold:[0,0.5,1]});
+    io.observe(target);
+    addEventListener('pagehide',()=&gt;io.disconnect(),{once:true});
+  } else out.textContent='API no disponible';
+&lt;/script&gt;">Geometría real</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;p&gt;Predice la primera muestra y baja hasta la tarjeta.&lt;/p&gt;
+&lt;div id='root' tabindex='0' aria-label='Marco desplazable' style='height:120px;overflow:auto;border:1px solid'&gt;
+  &lt;div style='height:160px'&gt;Desplaza este marco.&lt;/div&gt;
+  &lt;p id='target' style='height:80px'&gt;Objetivo&lt;/p&gt;
+  &lt;div style='height:160px'&gt;Fin&lt;/div&gt;
+&lt;/div&gt;
+&lt;output id='out'&gt;Esperando muestra&lt;/output&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'IntersectionObserver disponible: ' + ('IntersectionObserver' in window);
+  const root=document.getElementById('root');
+  const target=document.getElementById('target');
+  const out=document.getElementById('out');
+  if ('IntersectionObserver' in window) {
+    const io=new IntersectionObserver(entries =&gt; {
+      for(const e of entries) out.textContent='intersecta: '+e.isIntersecting+'; ratio: '+e.intersectionRatio.toFixed(2);
+    },{root, threshold:[0,0.5,1]});
+    io.observe(target);
+    addEventListener('pagehide',()=&gt;io.disconnect(),{once:true});
+  } else out.textContent='API no disponible';
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>

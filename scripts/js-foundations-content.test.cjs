@@ -1659,40 +1659,126 @@ test('M51: terminal no accede a DB del ejercicio al visitar, guía offline y sol
     assert.doesNotMatch(read(dir+'app.js'),/innerHTML/);assert.doesNotMatch(read(ex+'main.js'),/innerHTML\s*=/);
 });
 
-test('M52: lotes reales, centinela único y final inmediato incluso con catálogo exacto',async()=>{
+test('M52: modelo distingue contacto, umbral, inicio, salida y retirada', () => {
+    const {IntersectionObserverSimulado}=require('../JAVASCRIPT/Avanzado/19. Intersection Observer/main.js');
+    const entradas=[], objetivo={_simVisible:false};
+    const io=new IntersectionObserverSimulado(e=>entradas.push([e[0].isIntersecting,e[0].intersectionRatio]),{threshold:[1,0.5,0]});
+    assert.deepEqual(io.thresholds,[0,0.5,1]);
+    io.observe(objetivo);io.observe(objetivo);
+    io._simularCruce(objetivo,true,0);io._simularCruce(objetivo,true,0.2);
+    io._simularCruce(objetivo,true,0.7);io._simularCruce(objetivo,true,1);
+    io._simularCruce(objetivo,false,0);
+    assert.deepEqual(entradas,[[false,0],[true,0],[true,0.7],[true,1],[false,0]]);
+    io.unobserve(objetivo);io._simularCruce(objetivo,true,1);assert.equal(entradas.length,5);
+    io.observe(objetivo);io.disconnect();io._simularCruce(objetivo,true,1);assert.equal(entradas.length,6);
+    assert.throws(()=>new IntersectionObserverSimulado(()=>{},{threshold:1.1}),RangeError);
+    let accesos=0;const ctx={console};
+    Object.defineProperty(ctx,'window',{get(){accesos++;throw Error('no acceder');}});
+    vm.runInNewContext(read('JAVASCRIPT/Avanzado/19. Intersection Observer/main.js'),ctx);
+    assert.equal(accesos,0);
+});
+
+test('M52: lotes exactos y paridad del lector y solucionario del ejercicio 26',()=>{
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/';
+    const {siguienteLote}=require('../'+dir+'main.js');
+    const datos=JSON.parse(read(dir+'informacion.txt')).content;
+    let resultado=siguienteLote(datos,0,5), total=[...resultado.registros], bloques=1;
+    while(!resultado.fin){resultado=siguienteLote(datos,resultado.siguiente,4);total.push(...resultado.registros);bloques++;}
+    assert.deepEqual(total,datos);assert.equal(resultado.siguiente,45);assert.equal(bloques,11);
+    assert.deepEqual(siguienteLote([],0,5),{registros:[],siguiente:0,fin:true});
+    assert.throws(()=>siguienteLote(datos,-1,4),TypeError);
+    assert.throws(()=>siguienteLote(datos,0,0),TypeError);
+    assert.ok(blocks(read(dir+'index.html')).some(code=>code.trim()===read(dir+'main.js').trim()));
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/INTERSECTION OBSERVER.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packed).length,70);assert.equal(packed['INTERSECTION OBSERVER.md'],guide);
+    assert.match(guide,/intersectionRatio < 0\.2/);
+    const app=read('JAVASCRIPT/Avanzado/19. Intersection Observer/app.js');
+    assert.match(app,/MUESTRA INICIAL/);assert.doesNotMatch(app,/innerHTML/);
+});
+
+test('M52 ejercicio 26: fallback sin observador, fallo y reintento sin duplicar petición',async()=>{
+    const dir='JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/';
+    const datos=JSON.parse(read(dir+'informacion.txt')).content;
+    const handlers={};
+    function el(tag){
+        return {tag,children:[],handlers:{},classList:{toggle(){}},textContent:'',checked:false,disabled:false,
+            append(...nodes){for(const n of nodes)if(n.tag==='fragment')this.children.push(...n.children);else this.children.push(n);},
+            addEventListener(ev,cb){this.handlers[ev]=cb;},setAttribute(){},removeAttribute(){},focus(){}};
+    }
+    const lista=el('lista'),hud=el('hud'),btn=el('button'),auto=el('checkbox');auto.checked=true;
+    const document={querySelector(){return lista;},getElementById(id){return {lazyHud:hud,lazyLoadMore:btn,lazyAuto:auto}[id];},
+        createElement:el,createDocumentFragment(){return el('fragment');}};
+    let requests=0,resolver;
+    const window={addEventListener(ev,cb){handlers[ev]=cb;}};
+    function fetch(){
+        requests++;
+        if(requests===1)return Promise.resolve({ok:false,status:503});
+        return new Promise(resolve=>{resolver=resolve;});
+    }
+    vm.runInNewContext(read(dir+'main.js'),{document,window,fetch,location:{protocol:'http:'}});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(auto.disabled,true);assert.equal(auto.checked,false);
+    assert.match(hud.textContent,/No se pudo cargar: HTTP 503.*Lotes: 0.*Publicaciones: 0/);
+    assert.equal(btn.disabled,false);btn.handlers.click();btn.handlers.click();
+    assert.equal(requests,2);
+    resolver({ok:true,json:async()=>({content:datos})});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.match(hud.textContent,/Carga manual.*Lotes: 1.*Publicaciones: 5/);
+    assert.equal(lista.children.length,5);
+    btn.handlers.click();
+    assert.equal(requests,2);assert.equal(lista.children.length,9);
+    assert.match(hud.textContent,/Lotes: 2.*Publicaciones: 9/);
+    for(let i=0;i<9;i++)btn.handlers.click();
+    assert.equal(lista.children.filter(x=>x.tag==='article').length,45);
+    assert.equal(lista.children.filter(x=>x.textContent==='No hay más publicaciones').length,1);
+    assert.equal(btn.disabled,true);assert.match(hud.textContent,/Lotes: 11.*Publicaciones: 45/);
+});
+
+
+
+test('M52 ejercicio 26: tamaños de frontera, centinela único y fin inmediato con observador',async()=>{
     const dir='JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/';
     const source=read(dir+'main.js');
-    const solution=read(dir+'index.html').split('<pre class="code-block"><code>')[1].split('</code></pre>')[0];
-    assert.equal(solution.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),source.trim());
     for(const size of [0,1,5,6,9,12,13]){
         const observers=[];
-        // Cada observador conserva sus propios destinos, como en el navegador.
         class IntersectionObserver {
             constructor(callback){this.callback=callback;this.targets=new Set();observers.push(this);}
             observe(node){this.targets.add(node);}
             unobserve(node){this.targets.delete(node);}
             disconnect(){this.targets.clear();}
         }
-        const element=()=>({classList:{add(){}},setAttribute(){},addEventListener(){},children:[],appendChild(n){this.children.push(n);}});
-        const feed=element();
-        let hud,requests=0;
-        feed.parentNode={insertBefore(node){hud=node;}};
-        const document={querySelector:()=>feed,createElement:element,createDocumentFragment:element};
-        const fetch=async()=>{requests++;return {ok:true,json:async()=>({content:Array(size).fill({nombre:'A',contenido:'B'})})};};
-        await vm.runInNewContext(source,{IntersectionObserver,document,fetch});
+        function el(tag){
+            return {tag,children:[],handlers:{},classList:{toggle(){},add(){}},textContent:'',checked:false,disabled:false,
+                append(...nodes){for(const n of nodes)if(n.tag==='fragment')this.children.push(...n.children);else this.children.push(n);},
+                addEventListener(ev,cb){this.handlers[ev]=cb;},setAttribute(){},removeAttribute(){},focus(){}};
+        }
+        const lista=el('lista'),hud=el('hud'),btn=el('button'),auto=el('checkbox');auto.checked=true;
+        const document={querySelector(){return lista;},getElementById(id){return {lazyHud:hud,lazyLoadMore:btn,lazyAuto:auto}[id];},
+            createElement:el,createDocumentFragment(){return el('fragment');}};
+        const window={IntersectionObserver,addEventListener(){}};
+        let requests=0;
+        const fetch=async()=>{requests++;return {ok:true,json:async()=>({content:Array.from({length:size},(_,i)=>({nombre:'A'+i,contenido:'B'}))})};};
+        vm.runInNewContext(source,{document,window,IntersectionObserver,fetch,location:{protocol:'http:'}});
+        await new Promise(resolve=>setImmediate(resolve));
         const [loader]=observers;
         for(let total=Math.min(5,size),batch=size?1:0;;total=Math.min(total+4,size),batch++){
-            assert.equal(hud.textContent,'Lotes: '+batch+' · Publicaciones: '+total);
-            const nodes=feed.children.flatMap(fragment=>fragment.children);
+            assert.match(hud.textContent,new RegExp('Lotes: '+batch+' · Publicaciones: '+total+'$'));
+            const cards=lista.children.filter(n=>n.tag==='article');
+            assert.equal(cards.length,total);
+            assert.deepEqual(cards.map(n=>n.children[0].textContent),Array.from({length:total},(_,i)=>'A'+i));
             if(total===size){
-                assert.equal(nodes.length,size+1);
-                assert.equal(nodes.at(-1).textContent,'No hay más publicaciones');
-                assert.equal(loader.targets.size,0);
+                assert.equal(lista.children.filter(x=>x.textContent==='No hay más publicaciones').length,1);
+                assert.equal(loader.targets.size,0);assert.equal(btn.disabled,true);
                 break;
             }
-            assert.equal(nodes.length,total);
-            assert.deepEqual([...loader.targets],[nodes.at(-1)]);
-            for(const isIntersecting of [false,true]) loader.callback([{target:nodes.at(-1),isIntersecting}],loader);
+            assert.deepEqual([...loader.targets],[cards.at(-1)]);
+            loader.callback([{target:cards.at(-1),isIntersecting:false}],loader);
+            assert.equal(lista.children.length,total);
+            loader.callback([{target:cards.at(-1),isIntersecting:true}],loader);
+            // Entrega tardía del centinela retirado: no puede sumar otro lote.
+            loader.callback([{target:cards.at(-1),isIntersecting:true}],loader);
+            assert.equal(lista.children.filter(n=>n.tag==='article').length,Math.min(total+4,size));
         }
         assert.equal(requests,1);
     }

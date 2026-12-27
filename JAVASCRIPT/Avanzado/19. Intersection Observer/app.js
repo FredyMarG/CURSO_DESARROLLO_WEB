@@ -1,285 +1,97 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: INTERSECTION OBSERVER API
- * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * M52 · Panel REAL de IntersectionObserver sobre un contenedor con scroll.
+ * Depende del DOM de la presentación; navegación y estilos pertenecen a la plantilla.
+ * El editor y modelo de consola tienen propósito distinto y no alteran esta observación.
  */
-
 (function () {
-    // Activamos el modo estricto para garantizar rigor en la ejecución de JavaScript
-    'use strict'; // Activa el modo estricto de JavaScript
+    "use strict";
+    function iniciar() {
+        const by = id => document.getElementById(id); // Resuelve una referencia única a cada control.
+        const root = by("ioScrollViewport"), terminal = by("ioLogTerminal"); // Raíz geométrica y salida de notificaciones.
+        const status = by("ioObserverStatus"); // Anuncia opciones y disponibilidad sin mover el foco.
+        if (!root || !terminal || !status) return; // El script no interviene en otras vistas.
+        const objetivos = [1, 2, 3].map(n => ({ // Vincula cada destino con sus métricas independientes.
+            el: by("ioTarget" + n), badge: by("badgeIo" + n),
+            ratio: by("ratioText" + n), bar: by("ratioBar" + n),
+            name: "Objetivo #" + n
+        }));
+        const thresholds = [ // Cada botón conserva el valor de threshold que construirá la instancia.
+            [by("btnThresh0"), 0], [by("btnThresh05"), 0.5], [by("btnThresh1"), 1],
+            [by("btnThreshArray"), [0, 0.25, 0.5, 0.75, 1]]
+        ];
+        const margins = [[by("btnMargin0"),"0px"], [by("btnMarginPos"),"40px"], [by("btnMarginNeg"),"-40px"]]; // Valores de expansión o contracción en todos los lados.
+        let activeThreshold = thresholds[3][1], activeMargin = "0px", observer = null; // Inicia con cinco hitos y sin ampliar la raíz.
+        const anteriores = new Map(); // Separa muestra inicial y cambios reales de estado.
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    // Objeto centralizado que almacena el estado reactivo de la presentación y del laboratorio
-    const AppState = {
-        // Índice de la diapositiva actualmente visible (1 a 11)
-        currentSlide: 1,
-        // Cantidad total de diapositivas interactivas
-        totalSlides: 12,
-        // Modo de visualización: 'slides' (presentación) o 'guide' (documento continuo)
-        viewMode: 'slides',
-        overviewOpen: false,
-
-        // Estado del laboratorio interactivo de Intersection Observer
-        ioLab: {
-            // Umbral o arreglo de umbrales activo en el observador real
-            threshold: [0, 0.25, 0.5, 0.75, 1],
-            // Margen de raíz activo para expandir o contraer el marco de detección
-            rootMargin: '0px',
-            // Referencia a la instancia activa de IntersectionObserver
-            observer: null
+        function log(message) {
+            const line = document.createElement("div"), stamp = document.createElement("span"), msg = document.createElement("span");
+            line.className = "io-log-line";stamp.className = "io-log-time";
+            stamp.textContent = "[" + new Date().toLocaleTimeString("es", {hour12:false}) + "]";
+            msg.textContent = message; // Los mensajes son datos, no marcado.
+            line.append(stamp,msg);terminal.append(line); // Inserta las partes del evento en orden de lectura.
+            while (terminal.childElementCount > 80) terminal.firstElementChild.remove(); // Acota el historial visible.
+            terminal.scrollTop = terminal.scrollHeight; // Muestra el evento más reciente sin mover el foco.
         }
-    };
-
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
-
-    /* ==========================================================================
-       3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
-       ========================================================================== */
-    // Orquesta la paginación, barra de progreso, atajos de teclado y modal de índice
-    // La navegación pertenece al motor compartido slides.js; conserva la simulación.
-
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE INTERSECTION OBSERVER
-       ========================================================================== */
-    // Implementa un IntersectionObserver REAL sobre un contenedor scrolleable del DOM
-    const IOLabController = {
-        // Ejecuta esta operación dentro del flujo interactivo (init() {).
-        init() {
-            // Contenedor scrollable que actúa como root del observador
-            this.scrollViewport = document.getElementById('ioScrollViewport');
-            // Terminal de logs del laboratorio
-            this.terminal = document.getElementById('ioLogTerminal');
-
-            // Mapa de los 3 elementos objetivo vigilados y sus elementos de métricas
-            this.targets = [
-                {
-                    el: document.getElementById('ioTarget1'),
-                    badge: document.getElementById('badgeIo1'),
-                    ratioText: document.getElementById('ratioText1'),
-                    ratioBar: document.getElementById('ratioBar1'),
-                    name: 'Objetivo #1'
-                },
-                {
-                    el: document.getElementById('ioTarget2'),
-                    badge: document.getElementById('badgeIo2'),
-                    ratioText: document.getElementById('ratioText2'),
-                    ratioBar: document.getElementById('ratioBar2'),
-                    name: 'Objetivo #2'
-                },
-                {
-                    el: document.getElementById('ioTarget3'),
-                    badge: document.getElementById('badgeIo3'),
-                    ratioText: document.getElementById('ratioText3'),
-                    ratioBar: document.getElementById('ratioBar3'),
-                    name: 'Objetivo #3'
-                }
-            ];
-
-            // Referencias de botones de configuración de threshold
-            this.btnThresh0 = document.getElementById('btnThresh0');
-            this.btnThresh05 = document.getElementById('btnThresh05');
-            this.btnThresh1 = document.getElementById('btnThresh1');
-            this.btnThreshArray = document.getElementById('btnThreshArray');
-
-            // Referencias de botones de configuración de rootMargin
-            this.btnMargin0 = document.getElementById('btnMargin0');
-            this.btnMarginPos = document.getElementById('btnMarginPos');
-            this.btnMarginNeg = document.getElementById('btnMarginNeg');
-
-            // Referencias de botones de utilidad
-            this.btnResetScroll = document.getElementById('btnResetScroll');
-            this.btnClearLogs = document.getElementById('btnClearIoLogs');
-
-            // Vinculamos los clics de todos los botones del panel
-            this.bindControls();
-            // Creamos y arrancamos la primera instancia de IntersectionObserver
-            this.createObserver();
-        },
-
-        // Destruye cualquier observador previo y crea uno nuevo con las opciones activas
-        createObserver() {
-            // Si ya existe un observador activo, lo desconectamos limpiamente para evitar fugas
-            if (AppState.ioLab.observer) {
-                AppState.ioLab.observer.disconnect();
-            }
-
-            // Validamos que el contenedor root exista en el DOM
-            if (!this.scrollViewport || typeof window.IntersectionObserver === 'undefined') return;
-
-            // Construimos el objeto options con el root personalizado y los valores actuales
-            const options = {
-                // El marco de vigilancia es nuestra caja scrolleable en lugar de toda la ventana
-                root: this.scrollViewport,
-                // Margen de expansión o contracción configurado por el usuario
-                rootMargin: AppState.ioLab.rootMargin,
-                // Umbral o arreglo de umbrales configurado por el usuario
-                threshold: AppState.ioLab.threshold
-            };
-
-            // Instanciamos el IntersectionObserver nativo del navegador
-            const observer = new IntersectionObserver((entries) => {
-                // Recorremos cada entrada reportada por el motor del navegador
-                entries.forEach((entry) => {
-                    // Buscamos la metadata visual asociada a este target
-                    const item = this.targets.find(t => t.el === entry.target);
-                    // Si no se encuentra, continuamos
-                    if (!item) return;
-
-                    // Calculamos el porcentaje redondeado de intersección
-                    const pct = Math.round(entry.intersectionRatio * 100);
-
-                    // Aplicamos o removemos la clase visual luminosa en la tarjeta objetivo
-                    if (entry.isIntersecting) {
-                        // Ejecuta esta operación dentro del flujo interactivo (item.el.classList.add('is-visible');).
-                        item.el.classList.add('is-visible');
-                        // Reproducimos un sonido sutil de confirmación al entrar
-                    } else {
-                        // Ejecuta esta operación dentro del flujo interactivo (item.el.classList.remove('is-visible');).
-                        item.el.classList.remove('is-visible');
-                    }
-
-                    // Actualizamos el badge booleano de isIntersecting
-                    if (item.badge) {
-                        item.badge.textContent = `isIntersecting: ${entry.isIntersecting}`; // Actualiza contenido en el DOM
-                        item.badge.className = entry.isIntersecting
-                            ? 'io-badge-state is-true'
-                            : 'io-badge-state is-false';
-                    }
-
-                    // Actualizamos el texto y la barra de progreso de intersectionRatio
-                    if (item.ratioText) item.ratioText.textContent = `${pct}%`;
-                    // Bifurca la lógica cuando se cumple (item.ratioBar).
-                    if (item.ratioBar) item.ratioBar.style.width = `${pct}%`;
-
-                    // Registramos la transición en el terminal de eventos
-                    const estado = entry.isIntersecting ? 'ENTRÓ 🟢' : 'SALIÓ 🔴';
-                    this.log(`${estado} ${item.name} -> ratio: ${pct}% (isIntersecting: ${entry.isIntersecting})`);
-                });
-            }, options);
-
-            // Guardamos la instancia activa en el estado global
-            AppState.ioLab.observer = observer;
-
-            // Ponemos bajo vigilancia a cada uno de los 3 elementos objetivo
-            this.targets.forEach((item) => {
-                // Bifurca la lógica cuando se cumple (item.el).
-                if (item.el) {
-                    observer.observe(item.el);
-                }
+        function actualizarOpciones() {
+            // El estado seleccionado es accesible además de visible en el rótulo.
+            thresholds.forEach(([btn,value]) => btn.setAttribute("aria-pressed", String(value === activeThreshold)));
+            margins.forEach(([btn,value]) => btn.setAttribute("aria-pressed", String(value === activeMargin)));
+        }
+        function detener() {
+            if (observer) observer.disconnect(); // Desregistra todos los targets.
+            observer = null; anteriores.clear(); // La siguiente instancia empieza sin muestras previas.
+        }
+        function crear() {
+            detener();actualizarOpciones(); // Retira la instancia previa y publica las nuevas opciones.
+            objetivos.forEach(item => {
+                item.badge.textContent = "Pendiente de muestra"; // Evita presentar una medición antigua al cambiar opciones.
+                item.badge.className = "io-badge-state is-false";
+                item.ratio.textContent = "—";item.bar.style.width = "0%"; // La barra es solo una representación, el texto será el dato.
+                item.el.classList.remove("is-visible");
             });
-        },
-
-        // Vincula los botones interactivos para cambiar options y controlar el scroll
-        bindControls() {
-            // Función auxiliar para actualizar threshold y reconstruir el observador
-            const setThreshold = (value, label) => {
-                AppState.ioLab.threshold = value;
-                this.log(`⚙️ Nuevo threshold aplicado: ${label}`);
-                this.createObserver();
-            };
-
-            // Función auxiliar para actualizar rootMargin y reconstruir el observador
-            const setRootMargin = (value) => {
-                AppState.ioLab.rootMargin = value;
-                this.log(`📏 Nuevo rootMargin aplicado: "${value}"`);
-                this.createObserver();
-            };
-
-            // Botones de threshold
-            if (this.btnThresh0) this.btnThresh0.addEventListener('click', () => setThreshold(0, '0'));
-            // Bifurca la lógica cuando se cumple (this.btnThresh05) this.btnThresh05.addEventL).
-            if (this.btnThresh05) this.btnThresh05.addEventListener('click', () => setThreshold(0.5, '0.5'));
-            // Bifurca la lógica cuando se cumple (this.btnThresh1) this.btnThresh1.addEventLis).
-            if (this.btnThresh1) this.btnThresh1.addEventListener('click', () => setThreshold(1.0, '1.0'));
-            // Bifurca la lógica cuando se cumple (this.btnThreshArray) this.btnThreshArray.add).
-            if (this.btnThreshArray) this.btnThreshArray.addEventListener('click', () => setThreshold([0, 0.25, 0.5, 0.75, 1], '[0, 0.25, 0.5, 0.75, 1]'));
-
-            // Botones de rootMargin
-            if (this.btnMargin0) this.btnMargin0.addEventListener('click', () => setRootMargin('0px'));
-            // Bifurca la lógica cuando se cumple (this.btnMarginPos) this.btnMarginPos.addEven).
-            if (this.btnMarginPos) this.btnMarginPos.addEventListener('click', () => setRootMargin('40px'));
-            // Bifurca la lógica cuando se cumple (this.btnMarginNeg) this.btnMarginNeg.addEven).
-            if (this.btnMarginNeg) this.btnMarginNeg.addEventListener('click', () => setRootMargin('-40px'));
-
-            // Botón para devolver la caja scrolleable al tope superior
-            if (this.btnResetScroll) {
-                // Escucha el evento "click" en this.btnResetScroll para actualizar el estado y la vista ante la interacción.
-                this.btnResetScroll.addEventListener('click', () => {
-                    // Bifurca la lógica cuando se cumple (this.scrollViewport).
-                    if (this.scrollViewport) {
-                        this.scrollViewport.scrollTo({ top: 0, behavior: 'smooth' });
-                        this.log('⬆️ Scroll restablecido al inicio.');
-                    }
-                });
+            if (typeof window.IntersectionObserver !== "function") {
+                status.textContent = "IntersectionObserver no disponible; no se inventan mediciones.";
+                thresholds.concat(margins).forEach(([btn]) => {btn.disabled = true;});
+                return;
             }
-
-            // Botón para limpiar los registros del terminal
-            if (this.btnClearLogs) {
-                // Escucha el evento "click" en this.btnClearLogs para actualizar el estado y la vista ante la interacción.
-                this.btnClearLogs.addEventListener('click', () => {
-                    // Bifurca la lógica cuando se cumple (this.terminal).
-                    if (this.terminal) {
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
-                        this.log('🧹 Terminal de eventos limpiado.');
-                    }
+            status.textContent = "Observación nativa · threshold: " + JSON.stringify(activeThreshold) + " · rootMargin: " + activeMargin;
+            const instance = new IntersectionObserver(entries => {
+                if (observer !== instance) return; // Descarta entregas pendientes de una instancia sustituida.
+                entries.forEach(entry => {
+                    const item = objetivos.find(t => t.el === entry.target); // Encuentra el destino concreto de la notificación.
+                    if (!item) return;
+                    const previo = anteriores.get(item.el); // Consulta si ya hubo muestra para ese mismo destino.
+                    const estado = !previo ? "MUESTRA INICIAL" :
+                        previo.isIntersecting !== entry.isIntersecting ? (entry.isIntersecting ? "ENTRA" : "SALE") : "CAMBIA PROPORCIÓN";
+                    anteriores.set(item.el, {isIntersecting:entry.isIntersecting,ratio:entry.intersectionRatio}); // Guarda solo la muestra entregada por el navegador.
+                    // La clase representa intersección geométrica, no cumplimiento de threshold.
+                    item.el.classList.toggle("is-visible",entry.isIntersecting);
+                    item.badge.textContent = "isIntersecting: " + entry.isIntersecting;
+                    item.badge.className = "io-badge-state " + (entry.isIntersecting ? "is-true" : "is-false");
+                    const pct = Math.round(entry.intersectionRatio * 100); // Expresa la fracción de área como porcentaje redondeado.
+                    item.ratio.textContent = pct + "%";item.bar.style.width = pct + "%";
+                    log(estado + " · " + item.name + " · ratio: " + pct + "% · intersecta: " + entry.isIntersecting);
                 });
-            }
-        },
-
-        // Añade una línea con marca temporal al terminal del laboratorio
-        log(message) {
-            // Si no existe terminal en el DOM, salimos
-            if (!this.terminal) return;
-
-            // Generamos la hora actual en formato HH:MM:SS
-            const now = new Date();
-            // Constante timeStr: inicializa el arreglo de elementos ([).
-            const timeStr = [
-                String(now.getHours()).padStart(2, '0'),
-                String(now.getMinutes()).padStart(2, '0'),
-                String(now.getSeconds()).padStart(2, '0')
-            ].join(':');
-
-            // Creamos el elemento div de la línea
-            const line = document.createElement('div');
-            line.className = 'io-log-line';
-
-            // Rellenamos con la marca temporal y el mensaje
-            line.innerHTML = `
-                <span class="io-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
-
-            // Insertamos al final del terminal
-            this.terminal.appendChild(line);
-            // Desplazamos el scroll del terminal automáticamente al último mensaje
-            this.terminal.scrollTop = this.terminal.scrollHeight;
+            }, {root,rootMargin:activeMargin,threshold:activeThreshold});
+            observer = instance; // Identifica la única instancia activa.
+            objetivos.forEach(item => instance.observe(item.el)); // Solicita las muestras iniciales de los tres destinos.
         }
-    };
-
-    /* ==========================================================================
-       5. ARRANQUE DE LA APLICACIÓN (DOM READY)
-       ========================================================================== */
-    // Función de inicialización general
-    function startApplication() {
-        // Iniciamos navegación de diapositivas
-        // El motor común ya controla las diapositivas.
-        // Iniciamos el laboratorio interactivo de Intersection Observer
-        IOLabController.init();
+        thresholds.forEach(([btn,value]) => btn.addEventListener("click", () => {
+            activeThreshold = value;crear(); // Las opciones son inmutables en una instancia; se sustituye.
+        }));
+        margins.forEach(([btn,value]) => btn.addEventListener("click", () => {
+            activeMargin = value;crear();
+        }));
+        by("btnResetScroll").addEventListener("click", () => {
+            root.scrollTo({top:0,behavior:"auto"});root.focus(); // Recupera el área desplazable desde teclado.
+        });
+        by("btnClearIoLogs").addEventListener("click", () => {
+            terminal.replaceChildren();status.textContent = "Registro limpiado; observación continúa con las opciones activas.";
+        });
+        window.addEventListener("pagehide", detener); // Libera la instancia al salir de la página.
+        window.addEventListener("pageshow", event => {if(event.persisted) crear();}); // Restablece al volver desde BFCache.
+        crear();
     }
-
-    // Verificamos si el DOM ya terminó de cargarse
-    if (document.readyState === 'loading') {
-        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
-        document.addEventListener('DOMContentLoaded', startApplication);
-    } else {
-        startApplication();
-    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",iniciar,{once:true});
+    else iniciar();
 })();

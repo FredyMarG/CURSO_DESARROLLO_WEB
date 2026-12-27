@@ -14226,18 +14226,18 @@ body[data-tech="js"] .academy-js-simulator .io-target-card {
     flex-direction: column;
     /* Separación entre título y subtítulo */
     gap: 0.4rem;
-    /* Opacidad atenuada mientras no intersecta */
-    opacity: 0.45;
-    /* Ligera reducción de escala inicial */
-    transform: scale(0.96);
-    /* Transición suave para animar entrada y salida */
-    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Texto legible incluso cuando el objetivo no intersecta. */
+    opacity: 1;
+    /* La geometría medida no debe variar por el cambio de estado. */
+    transform: none;
+    /* Solo transiciona la señal visual, no el rectángulo observado. */
+    transition: background-color 0.2s, border-color 0.2s;
 }
 body[data-tech="js"] .academy-js-simulator .io-target-card.is-visible {
     /* Opacidad completa */
     opacity: 1;
-    /* Escala normal restaurada */
-    transform: scale(1);
+    /* Conserva el mismo rectángulo al intersecar. */
+    transform: none;
     /* Borde brillante verde esmeralda */
     border-color: var(--emerald);
     /* Fondo con tinte esmeralda translúcido */
@@ -25079,8 +25079,8 @@ html:root:root body [data-js-demo="lazyload"] {
     font-family: 'Outfit', system-ui, sans-serif;
     /* Altura mínima igual al alto completo de la ventana */
     min-height: 0;
-    /* Evita desplazamiento horizontal por luces ambientales */
-    overflow-x: hidden;
+    /* No ocultar desbordamientos: los controles se adaptan a su ancho disponible. */
+    overflow-x: visible;
     /* Posición relativa para capas de fondo */
     position: relative;
 }
@@ -25249,10 +25249,10 @@ html:root:root body [data-js-demo="lazyload"] {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     /* Alineación de texto a la izquierda */
     text-align: left;
-    /* Opacidad inicial en 0 antes de entrar al viewport */
-    opacity: 0;
-    /* Desplazamiento inicial hacia abajo antes de animarse */
-    transform: translateY(30px) scale(0.98);
+    /* El texto y controles deben estar visibles también sin observador. */
+    opacity: 1;
+    /* Evita alterar el rectángulo del centinela al observarlo. */
+    transform: none;
 }
 
 /* Estado visible activado por IntersectionObserver al entrar en pantalla */
@@ -25394,19 +25394,19 @@ html:root:root body [data-js-demo="lazyload"] {
 
 }
 @keyframes academy-js-lazyload-aparecer {
-    /* Estado inicial oculto */
+    /* Señal leve de entrada; no oculta texto ni cambia geometría. */
     from {
-        /* Invisible */
-        opacity: 0;
-        /* Desplazada hacia abajo y ligeramente reducida */
-        transform: translateY(30px) scale(0.98);
+        /* Conserva la legibilidad durante la animación. */
+        opacity: 0.9;
+        /* No modifica el área que mide el observador. */
+        transform: none;
     }
     /* Estado final visible */
     to {
         /* Totalmente visible */
         opacity: 1;
-        /* Posición y tamaño natural */
-        transform: translateY(0) scale(1);
+        /* Mantiene el mismo rectángulo del objetivo. */
+        transform: none;
     }
 }
 
@@ -33243,5 +33243,77 @@ html:root:root body .academy-assessment-tracker progress {
     }
     html[data-academy-view] select :is(option, optgroup):disabled {
         color: #a1aec2; /* Diferencia las opciones inactivas sin ocultarlas. */
+    }
+}
+
+/* M52: controles del observador real y del ejercicio, sin efectos sobre otras vistas. */
+html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup,
+html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup :is(.io-control-group,.io-controls-panel,.io-split-view,.io-scroll-viewport,.io-status-card,.io-log-terminal) {
+    min-width: 0; /* Permite que los elementos se reduzcan dentro de la diapositiva. */
+    max-width: 100%; /* Evita ocupar más ancho del disponible. */
+    overflow-wrap: anywhere; /* Permite ajustar textos de ratios y opciones. */
+    box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
+}
+html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup .io-status-header {
+    flex-wrap: wrap; /* Separa título y estado si no caben juntos. */
+    gap: 6px; /* Conserva una distancia perceptible entre ambos. */
+}
+html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup button {
+    white-space: normal; /* Deja que las opciones largas se ajusten. */
+    max-width: 100%; /* No sobrepasa el panel. */
+    min-height: 44px; /* Mantiene un área de interacción cómoda. */
+}
+html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup button[aria-pressed="true"] {
+    border-color: var(--tech-accent); /* Señala la configuración activa. */
+    background: #44371b; /* Contraste con el texto del tema JavaScript. */
+}
+html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup :focus-visible,
+html:root:root body [data-js-demo="lazyload"] :focus-visible {
+    outline: 3px solid #fde68a; /* Señal de foco visible también en superficies oscuras. */
+    outline-offset: 2px; /* Separa el contorno del control. */
+}
+html:root:root body [data-js-demo="lazyload"] :is(.contenedor-app,.publicaciones,.publicacion,.comentarios,.comentarios-locales) {
+    min-width: 0; /* Impide que el tamaño intrínseco de entradas y textos imponga un mínimo. */
+    max-width: 100%; /* Contiene los elementos dentro de su tarjeta. */
+    overflow-wrap: anywhere; /* Ajusta comentarios largos sin recortar información. */
+}
+html:root:root body [data-js-demo="lazyload"] .contenedor-app {
+    padding-inline: clamp(6px, 2vw, 20px); /* Reserva espacio útil para la práctica en móvil. */
+}
+html:root:root body [data-js-demo="lazyload"] .publicacion {
+    padding-inline: clamp(8px, 2vw, 24px); /* Conserva espacio interior para el formulario. */
+}
+html:root:root body [data-js-demo="lazyload"] .comentarios {
+    flex-wrap: wrap; /* Admite el botón en la siguiente fila en pantallas pequeñas. */
+    gap: 6px; /* Separa ambos controles para interacción táctil. */
+}
+html:root:root body [data-js-demo="lazyload"] .comentarios .comentario {
+    flex: 1 1 12rem; /* Crece en escritorio y se ajusta en móvil. */
+    min-width: 0; /* Anula el mínimo intrínseco de un input. */
+    max-width: 100%; /* Conserva los bordes dentro de la tarjeta. */
+    border-radius: 8px; /* Bordes completos cuando el botón pasa de fila. */
+    min-height: 44px; /* Área suficiente para teclado y puntero. */
+}
+html:root:root body [data-js-demo="lazyload"] :is(.comentarios .enviar,#lazyLoadMore) {
+    min-height: 44px; /* Superficie accesible para interacción. */
+    max-width: 100%; /* Evita rebasar los límites de la tarjeta. */
+    padding: 8px 14px; /* Separa el texto de su borde. */
+    border-radius: 8px; /* Geometría coherente con el campo de texto. */
+    color: #fff; /* Contrasta con el fondo oscuro. */
+    background: #554014; /* Fondo uniforme que no depende de una transición de color. */
+    border: 1px solid #facc15; /* Delimita la acción en el tema JavaScript. */
+}
+html:root:root body [data-js-demo="lazyload"] :is(#lazyHud,#lazyLoadMore,label[for="lazyAuto"]) {
+    margin-block: 8px; /* Diferencia estado, preferencia y acción de las publicaciones. */
+}
+html:root:root body [data-js-demo="lazyload"] .comentarios-locales {
+    padding-inline-start: 20px; /* Mantiene visible el marcador y el texto local. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root:root body [data-js-demo="lazyload"] .publicacion.visible {
+        animation: none; /* Respeta la preferencia de movimiento reducido. */
+    }
+    html:root:root body[data-tech="js"] .academy-js-simulator .io-dashboard-mockup .io-target-card {
+        transition: none; /* La medición y su señal textual permanecen disponibles. */
     }
 }

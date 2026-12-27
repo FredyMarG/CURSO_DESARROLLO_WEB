@@ -261,3 +261,8 @@ La ausencia de un encabezado en la guía no implica falta de ruta. El catálogo 
 | 58. Actualización inmutable de objetos | 16. Programación orientada a objetos |
 | 59. Módulos ES y cierres léxicos | 40. Código obsoleto |
 | 60. Pruebas de comportamiento y dependencias | 40. Código obsoleto |
+
+
+### Contraste individual JS · M52 (2026-12-27)
+
+M52: presentación, guía fuente/offline, ejemplo de consola, panel nativo y ejercicio 26 revisados sustantivamente; 6/6 pruebas dirigidas M51–M52 locales, CI/Pages del cambio pendientes. Cierre técnico del bloque condicionado al nuevo SHA. Se conservan 129 módulos (JS 60 y Node 8/6/3), 146 guías y las confirmaciones humanas existentes. Resto M53–60 y actividades siguen abiertos. Ver JS-AVANZADO-CONTENIDO-11.

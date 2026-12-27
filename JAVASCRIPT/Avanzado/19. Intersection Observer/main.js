@@ -2,7 +2,7 @@
  * ============================================================================
  * JAVASCRIPT (AVANZADO) - MÓDULO: INTERSECTION OBSERVER API
  * ARCHIVO: main.js
- * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
+ * Guía y modelo de consola para Node.js; el observador nativo se practica en app.js.
  * Documentación pedagógica LÍNEA POR LÍNEA al 100%
  * ============================================================================
  */
@@ -11,82 +11,52 @@
 "use strict";
 
 /* ==========================================================================
-   0. ADAPTADOR / SIMULADOR UNIVERSAL PARA NODE.JS Y NAVEGADORES
+   0. MODELO DIDÁCTICO CON MUESTRAS EXPLÍCITAS (NO ES UN POLYFILL)
    ========================================================================== */
-// Detectamos si nos encontramos en Node.js (donde no existe window ni IntersectionObserver nativo)
-const esEntornoNavegador = typeof window !== "undefined" && typeof window.IntersectionObserver !== "undefined";
-
-// Definimos la clase simulada de IntersectionObserver para poder ejecutar la guía en Node.js sin errores
+// Este modelo recibe proporciones inventadas; no calcula geometría ni usa un navegador.
+// Las entregas son síncronas y separadas por target para facilitar la predicción.
 class IntersectionObserverSimulado {
-    // El constructor recibe obligatoriamente el callback y opcionalmente el objeto options
     constructor(callback, options = {}) {
-        // Guardamos la función callback que se invocará cuando cambie la intersección
-        this.callback = callback;
-        // Guardamos el elemento raíz (por defecto null, que representa el viewport completo)
-        this.root = options.root || null;
-        // Guardamos el margen de expansión o contracción alrededor del root
-        this.rootMargin = options.rootMargin || "0px";
-        // Guardamos el umbral o arreglo de umbrales de visibilidad (por defecto 0)
-        this.threshold = options.threshold !== undefined ? options.threshold : 0;
-        // Lista interna de elementos del DOM simulados actualmente bajo vigilancia
-        this._observados = new Set();
+        if (typeof callback !== "function") throw new TypeError("Se requiere callback");
+        this.callback = callback; // Recibe entradas calculadas por el modelo y esta instancia.
+        this.root = options.root ?? null; // Se conserva la opción; no se calcula su geometría.
+        this.rootMargin = options.rootMargin ?? "0px"; // Dato descriptivo, no interpreta CSS.
+        const valores = Array.isArray(options.threshold) ? options.threshold : [options.threshold ?? 0];
+        if (valores.some(v => typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 1)) throw new RangeError("Umbral fuera de [0,1]");
+        this.thresholds = (valores.length ? [...valores] : [0]).sort((a, b) => a - b); // Hitos ordenados.
+        this._observados = new Map(); // Guarda el último intervalo y booleano de cada objetivo.
     }
-
-    // Método para añadir un elemento objetivo a la lista de vigilancia del observador
+    _notificar(target, isIntersecting, intersectionRatio) {
+        // El primer umbral estrictamente mayor ubica la proporción en un intervalo.
+        const mayor = this.thresholds.findIndex(t => t > intersectionRatio);
+        const index = mayor === -1 ? this.thresholds.length : mayor;
+        const anterior = this._observados.get(target);
+        // Una primera muestra, cambio de intervalo o cambio de intersección genera una entrada.
+        if (anterior && anterior.index === index && anterior.isIntersecting === isIntersecting) return;
+        this._observados.set(target, { index, isIntersecting });
+        this.callback([{ target, isIntersecting, intersectionRatio, time: Date.now() }], this);
+    }
     observe(target) {
-        // Añadimos el elemento al conjunto de elementos vigilados
-        this._observados.add(target);
-        // Simulamos la evaluación inicial obligatoria que realiza el navegador al empezar a observar
-        const entradaInicial = {
-            // Referencia al elemento observado
-            target: target,
-            // Estado booleano inicial de intersección simulado desde la propiedad del objeto
-            isIntersecting: Boolean(target._simVisible),
-            // Porcentaje numérico de visibilidad entre 0.0 y 1.0
-            intersectionRatio: target._simVisible ? 1.0 : 0.0,
-            // Marca de tiempo simulada del momento de la medición
-            time: Date.now()
-        };
-        // Invocamos el callback entregando el arreglo de entradas y la referencia a este observador
-        this.callback([entradaInicial], this);
+        if (this._observados.has(target)) return; // Observar dos veces no duplica la suscripción.
+        this._notificar(target, Boolean(target._simVisible), target._simVisible ? 1 : 0);
     }
-
-    // Método para detener la vigilancia sobre un elemento específico y liberar recursos
     unobserve(target) {
-        // Eliminamos el elemento del conjunto de elementos observados
-        this._observados.delete(target);
+        this._observados.delete(target); // Deja de conservar métricas de ese objetivo.
     }
-
-    // Método para detener por completo la vigilancia sobre TODOS los elementos asociados
     disconnect() {
-        // Vaciamos por completo el conjunto de elementos observados
-        this._observados.clear();
+        this._observados.clear(); // Retira todos los objetivos de este modelo.
     }
-
-    // Método auxiliar exclusivo del simulador para emular que un elemento entra o sale de pantalla
-    _simularCruce(target, estaVisible, ratio = 1.0) {
-        // Si el elemento ya no está siendo observado (por unobserve o disconnect), no disparamos nada
-        if (!this._observados.has(target)) return;
-        // Actualizamos el estado simulado del elemento
-        target._simVisible = estaVisible;
-        // Construimos el objeto IntersectionObserverEntry sintético
-        const entry = {
-            // Elemento que cruzó el umbral
-            target: target,
-            // Booleano indicando si está entrando (true) o saliendo (false)
-            isIntersecting: estaVisible,
-            // Proporción visible del elemento
-            intersectionRatio: estaVisible ? ratio : 0.0,
-            // Marca de tiempo
-            time: Date.now()
-        };
-        // Disparamos el callback del usuario exactamente como lo hace el motor C++ del navegador
-        this.callback([entry], this);
+    _simularCruce(target, estaVisible, ratio = 1) {
+        if (!this._observados.has(target)) return; // No entrega después de unobserve/disconnect.
+        if (typeof ratio !== "number" || !Number.isFinite(ratio) || ratio < 0 || ratio > 1) throw new RangeError("Proporción fuera de [0,1]");
+        target._simVisible = Boolean(estaVisible);
+        this._notificar(target, Boolean(estaVisible), estaVisible ? ratio : 0);
     }
 }
 
-// Seleccionamos la implementación nativa si estamos en el navegador, o el simulador si estamos en Node.js
-const IOClass = esEntornoNavegador ? window.IntersectionObserver : IntersectionObserverSimulado;
+// Los ejemplos de consola se ejecutan deliberadamente en Node; no abren observadores ni imágenes al visitar la lección.
+function ejecutarModelo() {
+const IOClass = IntersectionObserverSimulado;
 
 /* ==========================================================================
    UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
@@ -105,16 +75,16 @@ function imprimirTitulo(numero, titulo) {
    BLOQUE 1: ¿QUÉ ES Y PARA QUÉ SIRVE INTERSECTION OBSERVER?
    ========================================================================== */
 // Imprimimos la cabecera del primer bloque temático
-imprimirTitulo(1, "¿QUÉ ES Y POR QUÉ REEMPLAZA AL EVENTO 'scroll'?");
+imprimirTitulo(1, "¿QUÉ ES Y CUÁNDO COMPLEMENTA AL EVENTO 'scroll'?");
 
 // Explicamos en consola la diferencia arquitectónica respecto al enfoque tradicional
 console.log("⚠️ Enfoque Antiguo (window.addEventListener('scroll')):");
 console.log("   - Se dispara decenas de veces por segundo al mover la rueda del ratón.");
-console.log("   - Exige llamar a el.getBoundingClientRect(), forzando recálculos de Layout (Reflow).");
-console.log("   - Bloquea el hilo principal de JavaScript y provoca saltos visuales (jank).");
+console.log("   - Medir geometría repetidamente tras escrituras de DOM puede forzar recálculos de layout.");
+console.log("   - El trabajo excesivo en el controlador puede causar saltos visuales (jank).");
 console.log("\n✅ Enfoque Moderno (IntersectionObserver API):");
-console.log("   - Es 100% asíncrono: el navegador vigila las intersecciones fuera del hilo principal.");
-console.log("   - No consume CPU entre desplazamientos; solo notifica al cruzar el umbral.");
+console.log("   - El navegador programa notificaciones asíncronas; el callback JS corre en el hilo principal.");
+console.log("   - Puede reducir mediciones manuales; también notifica estado inicial y cambios de intersección.");
 console.log("   - Ideal para Lazy Loading, Scroll Infinito, Animaciones y Control de Video.");
 
 /* ==========================================================================
@@ -123,10 +93,8 @@ console.log("   - Ideal para Lazy Loading, Scroll Infinito, Animaciones y Contro
 // Imprimimos la cabecera del segundo bloque
 imprimirTitulo(2, "EL CONSTRUCTOR new IntersectionObserver() Y .observe()");
 
-// Creamos un elemento real del DOM en el navegador o un objeto simulado en Node.js
-const elementoDemo = esEntornoNavegador
-    ? Object.assign(document.createElement("div"), { id: "caja-objetivo" })
-    : { id: "caja-objetivo", tagName: "DIV", _simVisible: false, classList: new Set() };
+// Creamos un objetivo de datos para el modelo.
+const elementoDemo = { id: "caja-objetivo", tagName: "DIV", _simVisible: false, classList: new Set() };
 
 // Definimos una función callback sencilla que recibe las entradas y la instancia del observador
 const callbackBasico = (entries, observer) => {
@@ -143,8 +111,8 @@ const observadorBasico = new IOClass(callbackBasico, {});
 // Indicamos al observador que comience a vigilar nuestro elemento objetivo
 observadorBasico.observe(elementoDemo);
 
-// Si estamos en el simulador de Node.js, emulamos que el usuario hace scroll y el elemento entra en pantalla
-if (!esEntornoNavegador) {
+// Entregamos una muestra explícita de intersección.
+{
     // Simulamos la entrada del elemento al viewport con 100% de visibilidad
     observadorBasico._simularCruce(elementoDemo, true, 1.0);
 }
@@ -157,15 +125,13 @@ imprimirTitulo(3, "ANATOMÍA DE 'IntersectionObserverEntry' Y 'isIntersecting'")
 
 // Explicamos las propiedades más importantes de cada objeto entry recibido en el callback
 console.log("🔍 Propiedades clave dentro de cada 'entry':");
-console.log("   1. entry.isIntersecting (Boolean): true si está dentro de la zona vigilada, false si salió.");
-console.log("   2. entry.intersectionRatio (Number): porcentaje visible entre 0.0 (0%) y 1.0 (100%).");
-console.log("   3. entry.target (Element): referencia directa al nodo HTML que cruzó el umbral.");
+console.log("   1. entry.isIntersecting (Boolean): true si intersecta la raíz, incluso en contacto de bordes; no significa superar el umbral.");
+console.log("   2. entry.intersectionRatio (Number): proporción de área intersectada (0..1), no percepción visual real.");
+console.log("   3. entry.target (Element): referencia al objetivo de la muestra.");
 console.log("   4. observer (2do parámetro): referencia a la propia instancia para llamar a .unobserve().");
 
-// Creamos un elemento real del DOM en navegador o simulado en Node.js para alternar su visibilidad
-const targetTarjeta = esEntornoNavegador
-    ? Object.assign(document.createElement("article"), { id: "tarjeta-animada" })
-    : { id: "tarjeta-animada", _simVisible: false, visible: false };
+// Creamos un objetivo de datos para alternar su estado de intersección.
+const targetTarjeta = { id: "tarjeta-animada", _simVisible: false, visible: false };
 
 // Callback que reacciona tanto a la entrada como a la salida del área visible
 const callbackVisibilidad = (entries) => {
@@ -174,14 +140,14 @@ const callbackVisibilidad = (entries) => {
         // Comprobamos obligatoriamente la propiedad booleana isIntersecting
         if (entry.isIntersecting) {
             // Marcamos el elemento como visible
-            if (!esEntornoNavegador) entry.target.visible = true;
+            entry.target.visible = true;
             // Informamos en consola la entrada
-            console.log(`   ✨ [ENTRÓ] '${entry.target.id}' es visible (${Math.round(entry.intersectionRatio * 100)}%).`);
+            console.log(`   ✨ [INTERSECTA] '${entry.target.id}' es visible (${Math.round(entry.intersectionRatio * 100)}%).`);
         } else {
             // Marcamos el elemento como oculto fuera del viewport
-            if (!esEntornoNavegador) entry.target.visible = false;
+            entry.target.visible = false;
             // Informamos en consola la salida
-            console.log(`   🌑 [SALIÓ] '${entry.target.id}' dejó de ser visible.`);
+            console.log(`   🌑 [NO INTERSECTA] '${entry.target.id}' dejó de ser visible.`);
         }
     });
 };
@@ -192,7 +158,7 @@ const observadorTarjeta = new IOClass(callbackVisibilidad);
 observadorTarjeta.observe(targetTarjeta);
 
 // En Node.js simulamos entrada y luego salida de la tarjeta
-if (!esEntornoNavegador) {
+{
     // El usuario baja el scroll y la tarjeta entra al 75%
     observadorTarjeta._simularCruce(targetTarjeta, true, 0.75);
     // El usuario sigue bajando y la tarjeta sale por arriba
@@ -219,7 +185,7 @@ const opcionesAvanzadas = {
 console.log("⚙️ Objeto de configuración avanzado:", opcionesAvanzadas);
 console.log("   • root: Elemento contenedor padre con scroll o null para todo el viewport.");
 console.log("   • rootMargin: Margen estilo CSS; positivo (+) anticipa la carga, negativo (-) la retrasa.");
-console.log("   • threshold: 0 = apenas 1px entra | 0.5 = mitad visible | 1.0 = 100% visible.");
+console.log("   • threshold define hitos 0, 0.5, 1; compara también isIntersecting e intersectionRatio.");
 
 /* ==========================================================================
    BLOQUE 5: MÉTODOS DE CONTROL DEL CICLO DE VIDA (unobserve y disconnect)
@@ -227,10 +193,8 @@ console.log("   • threshold: 0 = apenas 1px entra | 0.5 = mitad visible | 1.0 
 // Imprimimos la cabecera del quinto bloque
 imprimirTitulo(5, "MÉTODOS DE CONTROL: observe(), unobserve() y disconnect()");
 
-// Creamos un elemento real del DOM en el navegador (o simulado en Node.js) para demostrar unobserve()
-const bannerUnico = esEntornoNavegador
-    ? Object.assign(document.createElement("div"), { id: "banner-promocional" })
-    : { id: "banner-promocional", _simVisible: false };
+// Creamos un objetivo de datos para demostrar unobserve().
+const bannerUnico = { id: "banner-promocional", _simVisible: false };
 
 // Creamos un observador de un solo disparo (One-shot Observer)
 const observadorUnico = new IOClass((entries, observer) => {
@@ -243,7 +207,7 @@ const observadorUnico = new IOClass((entries, observer) => {
         // Dejamos de observar este elemento inmediatamente para ahorrar memoria y CPU
         observer.unobserve(entry.target);
         // Confirmamos en consola la liberación del recurso
-        console.log(`   🧹 [MEMORIA LIBERADA] observer.unobserve('${entry.target.id}') ejecutado.`);
+        console.log(`   🧹 [OBSERVACIÓN RETIRADA] observer.unobserve('${entry.target.id}') ejecutado.`);
     });
 });
 
@@ -251,7 +215,7 @@ const observadorUnico = new IOClass((entries, observer) => {
 observadorUnico.observe(bannerUnico);
 
 // En Node.js simulamos dos cruces para demostrar que el segundo ya NO se dispara tras unobserve()
-if (!esEntornoNavegador) {
+{
     // Primer cruce: dispara la acción y ejecuta unobserve()
     observadorUnico._simularCruce(bannerUnico, true, 1.0);
     // Segundo cruce: no produce salida porque el observador ya dejó de vigilarlo
@@ -270,11 +234,11 @@ imprimirTitulo(6, "ANALOGÍAS DEL MUNDO REAL: SENSOR DE PUERTA Y MARCO DE FOTO")
 
 // Describimos las dos analogías pedagógicas de la guía
 console.log("🚪 1. El Sensor Infrarrojo de una Puerta Automática:");
-console.log("   - El sensor (IntersectionObserver) permanece en reposo hasta que alguien entra en su zona.");
+console.log("   - El sensor es una analogía: el navegador puede notificar cambios sin escuchar cada scroll.");
 console.log("   - El 'rootMargin' positivo es el alcance previo para abrir la puerta antes de chocar.");
 console.log("\n🖼️ 2. El Marco de una Fotografía:");
 console.log("   - 'root' es el marco físico; 'isIntersecting' es true cuando la foto asoma por el cristal.");
-console.log("   - 'threshold: 1.0' exige que la foto encaje al 100% dentro del marco para contar como visible.");
+console.log("   - 'threshold: 1.0' es un hito de notificación; verifica ratio >= 1 si necesitas todo el marco.");
 
 /* ==========================================================================
    BLOQUE 7: PROYECTO INTEGRADOR: LAZY LOADING DE IMÁGENES
@@ -282,18 +246,9 @@ console.log("   - 'threshold: 1.0' exige que la foto encaje al 100% dentro del m
 // Imprimimos la cabecera del séptimo bloque
 imprimirTitulo(7, "PROYECTO INTEGRADOR: LAZY LOADING DE IMÁGENES DE ALTA CALIDAD");
 
-// Función auxiliar para construir cada elemento de imagen compatible tanto con el DOM del navegador como con Node.js
+// Función auxiliar para construir los datos de cada imagen del modelo.
 const crearImagenLazy = (id, urlReal) => {
-    // Si estamos en el navegador, creamos un nodo <img> real del DOM para que observe() sea válido
-    if (esEntornoNavegador) {
-        // Prepara img con el valor derivado de document.createElement("img").
-        const img = document.createElement("img");
-        img.id = id;
-        img.dataset.src = urlReal;
-        // Entrega img al invocador.
-        return img;
-    }
-    // En Node.js retornamos un objeto plano simulado equivalente
+    // Objeto de datos: no crea una imagen ni solicita la URL.
     return { id, src: "placeholder.jpg", dataset: { src: urlReal }, _simVisible: false };
 };
 
@@ -304,13 +259,13 @@ const galeriaSimulada = [
     crearImagenLazy("img-3", "https://cdn.ejemplo.com/paisaje-hd-3.jpg")
 ];
 
-// 1. Configuramos el observador para precargar la imagen 150px antes de que entre al viewport
+// 1. Configuramos el observador para ampliar 150px el marco inferior de observación (solo se conserva como dato en el modelo)
 const opcionesLazy = {
     // Usamos el viewport del navegador como raíz
     root: null,
     // Margen inferior positivo de 150px para anticipar la descarga de red
     rootMargin: "0px 0px 150px 0px",
-    // Con que el 10% (0.1) asome en la zona ampliada, disparamos la carga
+    // Hito de 0.1: valida también el ratio en el callback.
     threshold: 0.1
 };
 
@@ -319,14 +274,14 @@ const cargarImagenDiferida = (entries, observer) => {
     // Recorremos cada imagen que haya cambiado de estado
     entries.forEach((entry) => {
         // Regla de oro: ignoramos el evento si la imagen está saliendo o aún no entra
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.1) return;
 
-        // Obtenemos la referencia a la etiqueta <img>
+        // En el modelo solo cambia src; no se descarga ningún recurso.
         const img = entry.target;
         // Transferimos la URL real de alta resolución desde data-src hacia src
         img.src = img.dataset.src;
         // Notificamos en consola la descarga bajo demanda
-        console.log(`   🖼️ [LAZY LOAD] '${img.id}' cargada bajo demanda -> ${img.src}`);
+        console.log(`   🖼️ [LAZY LOAD] '${img.id}' src asignado (modelo, sin descarga) -> ${img.src}`);
         // Detenemos la vigilancia de esta imagen ya que no necesita volver a cargarse
         observer.unobserve(img);
     });
@@ -339,7 +294,7 @@ const observadorLazy = new IOClass(cargarImagenDiferida, opcionesLazy);
 galeriaSimulada.forEach((imagen) => observadorLazy.observe(imagen));
 
 // En Node.js simulamos que el usuario hace scroll progresivamente descubriendo las 2 primeras fotos
-if (!esEntornoNavegador) {
+{
     // El usuario baja hasta la imagen 1
     observadorLazy._simularCruce(galeriaSimulada[0], true, 0.25);
     // El usuario baja hasta la imagen 2 (la imagen 3 sigue sin descargarse ahorrando datos)
@@ -356,9 +311,16 @@ imprimirTitulo(8, "RESUMEN TÉCNICO Y RECOMENDACIONES DE PRODUCCIÓN");
 
 // Listamos los puntos esenciales del módulo
 console.log("1. 🎯 Reutiliza una sola instancia de IntersectionObserver para observar múltiples tarjetas.");
-console.log("2. 🛡️ Valida siempre 'if (entry.isIntersecting)' para evitar ejecuciones dobles al salir.");
+console.log("2. 🛡️ Valida isIntersecting y la proporción si tu regla exige un mínimo; puede haber varias entradas.");
 console.log("3. 🧹 Llama a 'observer.unobserve(entry.target)' en tareas de un solo disparo (Lazy Load).");
-console.log("4. ⚠️ Evita 'threshold: 1.0' en elementos más altos que la pantalla o nunca se dispararán.");
+console.log("4. ⚠️ Un objetivo mayor que la raíz puede no alcanzar ratio 1, aunque reciba la notificación inicial.");
 console.log("=".repeat(78));
-console.log("🎓 ¡Módulo de Intersection Observer API completado con éxito al 100%!");
+console.log("Modelo ejecutado. Contrasta con geometría real en el panel del navegador; no acredita dominio.");
 console.log("=".repeat(78));
+
+// Los modelos no son requisitos de runtime ni scripts activos de la presentación.
+}
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { IntersectionObserverSimulado, ejecutarModelo };
+    if (require.main === module) ejecutarModelo();
+}

@@ -1388,6 +1388,66 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // M52: observador real con raíz explícita, reglas accesibles y ejercicio con catálogo local.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/19. Intersection Observer/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M52 estado inicial',()=>by('ioObserverStatus')?.textContent.includes('Observación nativa'));
+    const root=by('ioScrollViewport'),target=by('ioTarget3');
+    if(!root.getClientRects().length){
+      const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+      const indice=panes.findIndex(p=>p.contains(root));
+      if(indice>=0) for(let i=0;i<indice;i++)by('jrNextBtn').click();
+    }
+    await waitFor('M52 marco disponible',()=>root.getClientRects().length>0);
+    root.scrollIntoView({block:'center'});root.scrollTop=0;
+    by('btnThresh05').focus();by('btnThresh05').click();
+    await esperarCambioNativo('M52 muestra inicial',()=>by('ioLogTerminal').textContent.includes('MUESTRA INICIAL · Objetivo #3')&&by('badgeIo3').textContent==='isIntersecting: false',()=>({log:by('ioLogTerminal').textContent,root:root.scrollTop}));
+    check('JS M52: muestra inicial no es salida, selección y foco',by('btnThresh05').getAttribute('aria-pressed')==='true'&&by('btnThreshArray').getAttribute('aria-pressed')==='false'&&d.activeElement===by('btnThresh05')&&root.tabIndex===0);
+    let probeValue=null;
+    const probe=new w.IntersectionObserver(es=>{for(const e of es)if(e.target===target)probeValue=e.isIntersecting;},{root,threshold:[0,0.5,1]});
+    try{
+      probe.observe(target);
+      root.scrollTop+=target.getBoundingClientRect().top-root.getBoundingClientRect().top-15;
+      await esperarCambioNativo('M52 intersección',()=>probeValue===true&&by('badgeIo3').textContent==='isIntersecting: true',()=>({probeValue,log:by('ioLogTerminal').textContent,scroll:root.scrollTop}));
+      check('JS M52: cambio geométrico nativo, no simulado',target.classList.contains('is-visible')&&parseInt(by('ratioText3').textContent,10)>0);
+      by('btnResetScroll').click();
+      await esperarCambioNativo('M52 salida',()=>probeValue===false&&by('badgeIo3').textContent==='isIntersecting: false',()=>({probeValue,log:by('ioLogTerminal').textContent}));
+      check('JS M52: vuelve al inicio y recupera foco',root.scrollTop===0&&d.activeElement===root&&!target.classList.contains('is-visible'));
+      by('btnMarginPos').click();check('JS M52: opción de margen y estado',by('btnMarginPos').getAttribute('aria-pressed')==='true'&&by('ioObserverStatus').textContent.includes('40px'));
+    }finally{probe.disconnect();}
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M52 viewport '+width,()=>w.innerWidth===width);
+      check('JS M52: presentación sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),cards=()=>d.querySelectorAll('.publicaciones .publicacion');
+    await esperarCambioNativo('M52 catálogo inicial',()=>cards().length>=5&&!by('lazyLoadMore').disabled,()=>({hud:by('lazyHud').textContent}));
+    const initial=cards().length;
+    cards()[initial-1].scrollIntoView({block:'center'});
+    await esperarCambioNativo('M52 siguiente lote nativo',()=>cards().length>initial,()=>({hud:by('lazyHud').textContent,initial,visible:cards().length}));
+    check('JS M52 ejercicio: centinela y contadores reales',by('lazyHud').textContent.includes('Publicaciones: '+cards().length)&&cards().length<=45);
+    by('lazyAuto').checked=false;by('lazyAuto').dispatchEvent(new w.Event('change',{bubbles:true}));
+    const before=cards().length;by('lazyLoadMore').click();
+    await esperarCambioNativo('M52 manual',()=>cards().length===Math.min(45,before+4),()=>({hud:by('lazyHud').textContent}));
+    check('JS M52 ejercicio: carga manual acotada',cards().length===Math.min(45,before+4));
+    const first=cards()[0],input=first.querySelector('input');
+    input.value='<b>literal</b>';first.querySelector('button').click();
+    check('JS M52 ejercicio: comentario local literal y foco',first.querySelector('li').textContent==='<b>literal</b>'&&!first.querySelector('li b')&&first.textContent.includes('no se envía')&&d.activeElement===input);
+    for(let i=0;i<12&&!by('lazyLoadMore').disabled;i++)by('lazyLoadMore').click();
+    check('JS M52 ejercicio: fin exacto sin duplicar lotes',cards().length===45&&d.querySelectorAll('.sin-mas').length===1&&by('lazyLoadMore').disabled&&by('lazyHud').textContent.includes('Lotes: 11'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M52 ejercicio viewport '+width,()=>w.innerWidth===width);
+      const r=first.getBoundingClientRect();
+      const dentro=[...first.querySelectorAll('input,button')].every(el=>{const b=el.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&b.width>0;});
+      check('JS M52 ejercicio: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1&&dentro);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');
