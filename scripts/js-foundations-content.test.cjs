@@ -2062,3 +2062,99 @@ test('M56: Lab 12 no enseña eliminación global de versiones ajenas',()=>{
     assert.deepEqual([...selection(['ajena'],'app-v2',[])],[]);
     assert.deepEqual([...selection(['app-v1'],'app-v2',null)],[]);
 });
+
+test('M57: worker real, precarga y control vinculados a waitUntil, alcance y caché exactos',async()=>{
+    const scope='https://m57.invalid/repo/JAVASCRIPT/Avanzado/24.%20Service%20Workers/';
+    const name='curso-desarrollo-web-js-m57-v1', probe=scope+'__m57_probe__';
+    const events={},stores=new Map(),fetches=[];let claims=0,failInstall=false,failNetwork=false;
+    const self={registration:{scope},clients:{async claim(){claims++;}},addEventListener(type,fn){events[type]=fn;}};
+    const store=new Map();
+    const caches={
+        async open(key){assert.equal(key,name);stores.set(key,store);return {
+            async addAll(urls){if(failInstall)throw Error('recurso ausente');for(const url of urls)store.set(url,new Response('precargado'));},
+            async put(url,response){store.set(url,response);}
+        };},
+        async match(request,options){assert.equal(options.cacheName,name);return stores.get(name)?.get(request.url||request)?.clone();}
+    };
+    const fetch=async(request)=>{fetches.push(request.url);if(failNetwork)throw Error('sin red');return new Response('red',{status:404});};
+    vm.runInNewContext(read('JAVASCRIPT/Avanzado/24. Service Workers/sw.js'),{self,caches,fetch,URL,Response});
+    let pending;const waitUntil=p=>{pending=p;};
+    failInstall=true;events.install({waitUntil});await assert.rejects(pending,/recurso ausente/);
+    failInstall=false;events.install({waitUntil});await pending;
+    assert.equal(await store.get(probe).clone().text(),'Sonda M57 desde CacheStorage');
+    assert.ok(store.has(scope+'index.html'));assert.ok([...store.keys()].every(v=>v.startsWith('https://m57.invalid/repo/')));
+    events.activate({waitUntil});await pending;assert.equal(claims,1);
+    const ask=(url,method='GET',mode='cors')=>{
+        let response;
+        events.fetch({request:{url,method,mode},respondWith(p){response=p;}});
+        return response;
+    };
+    assert.equal(ask(probe,'POST'),undefined);
+    assert.equal(ask('https://other.invalid/index.html'),undefined);
+    assert.equal(ask(scope+'api/private'),undefined);
+    assert.equal(ask(scope+'index.html?different=1'),undefined);
+    const found=await ask(probe);assert.equal(found.headers.get('X-Academy-Cache'),name);assert.equal(fetches.length,0);
+    store.delete(probe);assert.equal((await ask(probe)).status,503);assert.equal(fetches.length,0);
+    assert.equal((await ask(scope+'index.html')).status,404);assert.equal(fetches.length,1);
+    failNetwork=true;assert.equal(await (await ask(scope+'index.html','GET','navigate')).text(),'precargado');
+    assert.equal((await ask(scope+'ausente','GET','navigate')).status,503);
+    assert.equal(ask('https://m57.invalid/otro/','GET','navigate'),undefined);
+    let message;const port={postMessage(v){message=v;}};
+    events.message({data:{tipo:'OTRO'},ports:[port]});assert.equal(message,undefined);
+    events.message({data:{tipo:'PING'},ports:[port]});assert.equal(message.respuesta,'PONG');assert.equal(message.version,name);
+});
+
+test('M57: controlador no registra al visitar, distingue control, errores y modelo explícito',async()=>{
+    const dir='JAVASCRIPT/Avanzado/24. Service Workers/';
+    const scope='https://m57.invalid/leccion/',script=scope+'sw.js';
+    const elements=new Map();let focus,reads=0,registraciones=0,borrados=0,unregistered=0;
+    let reg=null,controller=null;
+    function element(){
+        return {events:{},children:[],textContent:'',disabled:false,value:'',classList:{toggle(){}},
+            addEventListener(k,f){this.events[k]=f;},append(...nodes){this.children.push(...nodes);},
+            replaceChildren(){this.children=[];},focus(){focus=this;}};
+    }
+    const by=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+    const container={
+        async getRegistration(){return reg;},
+        async register(){registraciones++;throw Error('<b>rechazado</b>');},
+        get controller(){return controller;}
+    };
+    const navigator={get serviceWorker(){reads++;return container;}};
+    const window={isSecureContext:true,location:{protocol:'https:',href:scope+'index.html'},
+        caches:{async delete(key){assert.equal(key,'curso-desarrollo-web-js-m57-v1');borrados++;return true;}}};
+    const document={readyState:'complete',getElementById:by,createElement:element,get activeElement(){return focus;},body:{}};
+    vm.runInNewContext(read(dir+'main.js')+'\n'+read(dir+'app.js'),{window,document,navigator,URL,console,setTimeout,clearTimeout});
+    assert.equal(reads,0);assert.equal(registraciones,0);
+    const click=id=>by(id).events.click();
+    by('btnSwRegister').focus();await click('btnSwRegister');
+    assert.equal(registraciones,1);assert.equal(focus,by('btnSwRegister'));
+    assert.match(by('swStateText').textContent,/<b>rechazado<\/b>/);
+    assert.equal(by('swLogTerminal').children.at(-1).children.at(-1).innerHTML,undefined);
+    reg={scope:'https://m57.invalid/',active:{scriptURL:'https://m57.invalid/sw.js'}};
+    await click('btnSwUnregister');assert.equal(borrados,0);
+    assert.match(by('swStateText').textContent,/alcance superior/);
+    reg={scope,active:{scriptURL:script,state:'activated'},async unregister(){unregistered++;reg=null;return true;}};
+    await click('btnSwStatus');assert.match(by('swStateText').textContent,/controlador de esta página: no/);
+    controller={scriptURL:script,state:'activated'};
+    await click('btnSwStatus');assert.match(by('swStateText').textContent,/controlador de esta página: sí/);
+    await click('btnSwUnregister');assert.equal(unregistered,1);assert.equal(borrados,1);
+    const antes=reads;
+    by('swModeSelect').value='model';by('swModeSelect').events.change();
+    await click('btnSwMessage');assert.match(by('swStateText').textContent,/registra primero/);
+    await click('btnSwRegister');await click('btnSwMessage');assert.match(by('swStateText').textContent,/PONG \(simulado\)/);
+    await click('btnSwFetch');assert.match(by('swStateText').textContent,/HIT \(simulado\)/);
+    await click('btnSwUnregister');assert.equal(reads,antes);assert.equal(borrados,1);
+});
+
+test('M57: guía literal y lector offline, proyecto acotado y diagnóstico de estados',()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/SERVICE WORKERS.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['SERVICE WORKERS.md'],guide);assert.equal(Object.keys(packed).length,70);
+    const code=fences(guide).find(c=>c.includes('function diagnosticar('));
+    assert.deepEqual(execute(code).output,[['sin registro'],['registrado sin control'],['control sin HIT'],['control + HIT']]);
+    const source=read('JAVASCRIPT/Avanzado/24. Service Workers/index.html');
+    assert.doesNotMatch(source,/k !== .*caches\.|caches\.match\(event\.request\)\.then/);
+    assert.match(guide,/propiasAntiguas\.map\(n => caches\.delete\(n\)\)/);
+    assert.match(source,/<script src="main.js" defer><\/script><script src="app.js" defer>/);
+});

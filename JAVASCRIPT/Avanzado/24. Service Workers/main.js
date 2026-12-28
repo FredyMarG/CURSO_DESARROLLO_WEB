@@ -1,88 +1,43 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: SERVICE WORKERS
- * ARCHIVO: main.js
- * Guía teórica, simulador universal en Node.js y ejemplos prácticos paso a paso
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * M57 — guía de consola y modelo puro de ciclo de vida. No registra un
+ * Service Worker ni abre CacheStorage, en Node ni al cargar el navegador.
  */
+'use strict';
 
-// Activamos el modo estricto de ECMAScript para evitar errores silenciosos y variables globales accidentales
-"use strict"; // Activa el modo estricto de JavaScript
-
-/* ==========================================================================
-   0. ADAPTADOR UNIVERSAL PARA EJECUCIÓN EN NAVEGADOR Y NODE.JS
-   ========================================================================== */
-// Detectamos si nos encontramos en un navegador web real con soporte para navigator.serviceWorker
-const esEntornoNavegador = typeof window !== "undefined" && "serviceWorker" in navigator;
-
-// Creamos un simulador del ciclo de vida de ServiceWorker para ejecutar la guía en Node.js sin errores
-const serviceWorkerSimulado = {
-    state: "parsed",
-    scope: "/",
-    controller: {
-        postMessage(msg) {
-            console.log("   📤 [Página -> SW] postMessage:", msg); // Imprime salida en consola
-        }
-    },
-    async register(url, options = {}) {
-        this.scope = options.scope || "/";
-        this.state = "installing";
-        console.log(`   📦 [register('${url}')] Estado: "${this.state}" -> ejecutando event.waitUntil(cache.addAll(...))`); // Imprime salida en consola
-        this.state = "activated";
-        console.log(`   ✅ [activate] Estado: "${this.state}" | Alcance (scope): "${this.scope}"`); // Imprime salida en consola
-        // Entrega { scope: this.scope, active: { state: this.s al invocador.
-        return { scope: this.scope, active: { state: this.state } };
-    }
-};
-
-/* ==========================================================================
-   UTILIDAD DE IMPRESIÓN PEDAGÓGICA EN CONSOLA
-   ========================================================================== */
-function imprimirTitulo(numero, titulo) {
-    console.log("\n" + "=".repeat(78)); // Imprime salida en consola
-    console.log(`📌 BLOQUE ${numero}: ${titulo}`); // Imprime salida en consola
-    console.log("=".repeat(78)); // Imprime salida en consola
+// El modelo permite predecir estados sin introducir una API falsa en navigator.
+function crearModeloM57() {
+    let registrado = false; // Estado lógico local, no persistente.
+    return {
+        registrar() { registrado = true; return 'Modelo: registrado, instalado y controlando (simulado)'; },
+        estado() { return registrado; }, // La existencia es verdadera únicamente dentro del modelo.
+        mensaje() { return registrado ? 'Modelo: PONG (simulado)' : 'Modelo: registra primero'; },
+        sonda() { return registrado ? 'Modelo: HIT (simulado)' : 'Modelo: registra primero'; },
+        retirar() { registrado = false; return 'Modelo: retirado (sin efectos nativos)'; }
+    };
 }
 
-/* ==========================================================================
-   FLUJO PEDAGÓGICO COMPLETO DE SERVICE WORKERS
-   ========================================================================== */
-async function ejecutarGuiaServiceWorkers() {
-    // --- BLOQUE 1: DEFINICIÓN Y CARACTERÍSTICAS ---
-    imprimirTitulo(1, "¿QUÉ ES UN SERVICE WORKER Y LA INTERFAZ ServiceWorker?");
-    console.log("🛡️ Proxy programable de red entre la página, el navegador e internet:"); // Imprime salida en consola
-    console.log("   • Corre en un hilo secundario sin acceso al DOM ni a localStorage."); // Imprime salida en consola
-    console.log("   • Orientado a eventos: install, activate, fetch, message, push, sync."); // Imprime salida en consola
-    console.log("   • Requiere HTTPS o localhost y persiste aunque cierres la pestaña."); // Imprime salida en consola
-
-    // --- BLOQUE 2: CICLO DE VIDA Y REGISTRO ---
-    imprimirTitulo(2, "CICLO DE VIDA Y REGISTRO: navigator.serviceWorker.register()");
-    // Corta la ejecución temprana si falta esEntornoNavegador para evitar referencias nulas.
-    if (!esEntornoNavegador) {
-        // Aguarda la resolución de la promesa (serviceWorkerSimulado.register("./sw.js", { s) antes de procesar el resultado.
-        await serviceWorkerSimulado.register("./sw.js", { scope: "./" });
-        serviceWorkerSimulado.controller.postMessage({ tipo: "OBTENER_VERSION" });
-    } else {
-        console.log("ℹ️ En el navegador, abre el Laboratorio de la Diapositiva 9 para probar el ciclo de vida."); // Imprime salida en consola
-    }
-
-    // --- BLOQUE 3: INTERCEPTACIÓN FETCH Y ESTRATEGIA OFFLINE ---
-    imprimirTitulo(3, "INTERCEPTACIÓN DE RED (fetch) Y SOPORTE OFFLINE");
-    console.log("1. install  -> Abre caché versionada y precarga archivos (event.waitUntil)."); // Imprime salida en consola
-    console.log("2. activate -> Elimina cachés antiguas (caches.delete) y llama clients.claim()."); // Imprime salida en consola
-    console.log("3. fetch    -> Intercepta peticiones GET con event.respondWith(caches.match || fetch)."); // Imprime salida en consola
-
-    // --- BLOQUE 4: ANALOGÍAS, BUENAS PRÁCTICAS Y RESUMEN ---
-    imprimirTitulo(4, "ANALOGÍAS, BUENAS PRÁCTICAS Y RESUMEN TÉCNICO");
-    console.log("🛎️ Recepcionista de Hotel: Revisa primero su armario (Caché) antes de llamar afuera."); // Imprime salida en consola
-    console.log("🔄 Relevo de Guardia: Espera su turno (installed -> activated) o usa skipWaiting()."); // Imprime salida en consola
-    console.log("✅ Versiona siempre el caché ('v1', 'v2') y NO guardes el propio archivo sw.js en caché."); // Imprime salida en consola
-    console.log("❌ Nunca uses document, window ni localStorage dentro de sw.js."); // Imprime salida en consola
-    console.log("=".repeat(78)); // Imprime salida en consola
-    console.log("🎓 ¡Módulo de Service Workers completado con éxito al 100%!"); // Imprime salida en consola
-    console.log("=".repeat(78)); // Imprime salida en consola
+// En terminal se ejecuta la secuencia de estados, con resultados explícitamente simulados.
+function ejecutarGuiaServiceWorkers() {
+    console.log('1. Intermediario de red: sin DOM ni localStorage; el proceso puede terminar y reiniciarse.');
+    console.log('2. Registro bajo HTTPS/localhost; install espera la precarga; activate puede esperar.');
+    const modelo = crearModeloM57(); // Instancia nueva, independiente de cualquier navegador.
+    console.log('M57 — MODELO de consola; no es un Service Worker real.');
+    console.log(modelo.mensaje()); // Antes de registrar no hay destinatario.
+    console.log(modelo.registrar()); // Representación de install y activate, no observación real.
+    console.log(modelo.mensaje()); // Protocolo PING/PONG modelado.
+    console.log('3. fetch + respondWith: CacheStorage de nombre propio, no todas las cachés del origen.');
+    console.log(modelo.sonda()); // Respuesta sintética modelada de CacheStorage.
+    console.log('Network-first para recursos frescos; cache-first para la sonda. Un 404 no es un fallo de red.');
+    console.log(modelo.retirar()); // No elimina datos del origen.
+    console.log(modelo.sonda()); // Predice que ya no existe el controlador del modelo.
+    console.log('4. Analogía: recepcionista (revisa su armario) y relevo de guardia (no mezclar versiones).');
+    console.log('Versiona la caché, evita precargar sw.js, reclama clientes mediante waitUntil(clients.claim()).');
+    console.log('Push y sync son ampliaciones sujetas a soporte; no son requisitos del módulo.');
+    console.log('Práctica real: HTTPS/localhost, diapositiva 9; comprueba controller, HIT y retirada.');
 }
 
-// Ejecutamos la guía práctica
-ejecutarGuiaServiceWorkers();
+// CommonJS solo exporta el modelo para probar el comportamiento y permite ejecución literal.
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { crearModeloM57 };
+    if (require.main === module) ejecutarGuiaServiceWorkers();
+}

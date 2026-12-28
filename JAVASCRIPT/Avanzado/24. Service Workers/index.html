@@ -12,12 +12,12 @@
                 </div>
 
                 <h1 class="hero-title">
-                    Control Total de Red:<br />
+                    Control programable de red:<br />
                     <span class="gradient-text">Service Workers</span>
                 </h1>
 
                 <p class="hero-subtitle">
-                    Intercepta peticiones de red en segundo plano, gestiona cachés versionadas, comunica pestañas con <code>postMessage()</code> y construye aplicaciones funcionales sin conexión.
+                    Después de Web Workers y Cache, aprende registro, control, mensajería, respuesta de red/caché y retirada propia. Prueba las diferencias mediante un caso real o un modelo declarado.
                 </p>
 
                 <div class="hero-grid">
@@ -29,17 +29,17 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🌐</div>
                         <h3>Intercepta `fetch`</h3>
-                        <p>Responde al instante desde Cache API con <code>event.respondWith()</code>.</p>
+                        <p>Responde desde una caché propia con <code>event.respondWith()</code>.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">📬</div>
                         <h3>postMessage()</h3>
-                        <p>Comunicación bidireccional segura entre tus pestañas abiertas y <code>sw.js</code>.</p>
+                        <p>Comunicación bidireccional estructurada entre tus pestañas abiertas y <code>sw.js</code>.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">📴</div>
                         <h3>Soporte Offline</h3>
-                        <p>Entrega páginas de respaldo (<code>offline.html</code>) cuando el usuario pierde internet.</p>
+                        <p>Entrega recursos precargados o una respuesta 503 cuando faltan; no garantiza toda la aplicación offline.</p>
                     </div>
                 </div>
             </div>
@@ -65,17 +65,17 @@
                     <div class="feature-card">
                         <div class="feat-icon">⚡</div>
                         <h4>Orientado a Eventos</h4>
-                        <p>Duerme para ahorrar RAM y despierta ante <code>install</code>, <code>activate</code>, <code>fetch</code>, <code>message</code> y <code>push</code>.</p>
+                        <p>El navegador puede terminar su ejecución cuando está inactivo y volver a iniciarlo ante <code>install</code>, <code>activate</code>, <code>fetch</code>, <code>message</code> y <code>push</code>.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">🔒</div>
                         <h4>HTTPS Obligatorio</h4>
-                        <p>Por seguridad solo funciona bajo HTTPS o en <code>localhost</code> / <code>127.0.0.1</code>.</p>
+                        <p>Requiere contexto seguro; los casos habituales son HTTPS y <code>localhost</code> / <code>127.0.0.1</code>. <code>file://</code> usa el modelo.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">♾️</div>
                         <h4>Persistencia</h4>
-                        <p>Sigue registrado en el navegador incluso después de cerrar la pestaña.</p>
+                        <p>El registro puede persistir al cerrar la pestaña; el proceso no permanece ejecutándose siempre.</p>
                     </div>
                 </div>
             </div>
@@ -88,7 +88,7 @@
                     <span class="slide-badge slide-kicker">Service Worker Lifecycle</span>
                     <h2 class="slide-title">2. Ciclo de Vida: Registro → Instalación → Activación</h2>
                     <p class="slide-description academy-card-description">
-                        Estados internos: <code>"parsed"</code> → <code>"installing"</code> → <code>"installed"</code> → <code>"activating"</code> → <code>"activated"</code>.
+                        Estados internos: <code>"parsed"</code> → <code>"installing"</code> → <code>"installed"</code> → <code>"activating"</code> → <code>"activated"</code>. <code>"redundant"</code> indica que ya no se usa.
                     </p>
                 </div>
 
@@ -96,17 +96,17 @@
                     <div class="feature-card">
                         <div class="feat-icon">1️⃣</div>
                         <h4>Registro (register)</h4>
-                        <p><code>main.js</code> indica la ruta de <code>sw.js</code>. El navegador lo descarga y analiza en segundo plano.</p>
+                        <p><code>app.js</code> registra <code>sw.js</code> al pulsar el botón. La promesa de registro no acredita instalación ni control.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">2️⃣</div>
                         <h4>Instalación (install)</h4>
-                        <p>Se dispara una vez (o si <code>sw.js</code> cambia 1 byte). Usa <code>event.waitUntil()</code> para precargar el <em>App Shell</em>.</p>
+                        <p>Se dispara para un worker nuevo o actualizado. Usa <code>event.waitUntil()</code> para precargar el <em>App Shell</em>.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">3️⃣</div>
                         <h4>Activación (activate)</h4>
-                        <p>Elimina cachés de versiones anteriores (<code>caches.delete()</code>) y toma el control con <code>clients.claim()</code>.</p>
+                        <p>El worker puede esperar mientras la versión anterior controle clientes. En <code>activate</code>, <code>waitUntil(clients.claim())</code> permite controlar clientes del alcance; observa <code>controller</code>.</p>
                     </div>
                 </div>
             </div>
@@ -125,14 +125,17 @@
 
                 <div class="pattern-box glass-card">
                     <div class="pattern-header">
-                        <span class="badge badge-emerald">Registro Seguro en main.js</span>
+                        <span class="badge badge-emerald">Registro a demanda en app.js</span>
                         <span class="code-file-label">main.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-keyword">if</span> (<span class="token-string">"serviceWorker"</span> <span class="token-keyword">in</span> <span class="token-variable">navigator</span>) {
-    <span class="token-variable">window</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"load"</span>, <span class="token-keyword">async</span> () =&gt; {
-        <span class="token-keyword">const</span> registro = <span class="token-keyword">await</span> <span class="token-variable">navigator</span>.<span class="token-variable">serviceWorker</span>.<span class="token-function">register</span>(<span class="token-string">"./sw.js"</span>, { scope: <span class="token-string">"./"</span> });
-        <span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"SW registrado. Scope:"</span>, registro.scope);
-    });
+                    <pre class="code-block"><code>// Ejecuta desde una acción de la página, no al cargar la lección.
+async function registrar() {
+  if (!isSecureContext || !(&quot;serviceWorker&quot; in navigator)) return;
+  try {
+    const reg = await navigator.serviceWorker.register(&quot;./sw.js&quot;, {scope:&quot;./&quot;});
+    console.log(reg.scope, reg.installing?.state, reg.active?.state);
+    console.log(&quot;Controlador:&quot;, navigator.serviceWorker.controller?.scriptURL);
+  } catch (error) { console.log(&quot;Registro rechazado:&quot;, error.message); }
 }</code></pre>
                 </div>
             </div>
@@ -154,10 +157,10 @@
                         <span class="badge badge-cyan">Desde la Página (main.js)</span>
                         <h3>Enviar y Escuchar</h3>
                         <div class="code-snippet code-block">
-                            <code>navigator.serviceWorker.controller?.postMessage({ tipo: "OBTENER_VERSION" });<br>
-                            navigator.serviceWorker.addEventListener("message", e =&gt; {<br>
+                            <code>navigator.serviceWorker.addEventListener("message", e =&gt; {<br>
                             &nbsp;&nbsp;console.log("Del SW:", e.data);<br>
-                            });</code>
+                            });<br>
+                            navigator.serviceWorker.controller?.postMessage({ tipo: "PING" });</code>
                         </div>
                     </div>
                     <div class="col-card glass-card">
@@ -165,7 +168,8 @@
                         <h3>Responder con event.source</h3>
                         <div class="code-snippet code-block">
                             <code>self.addEventListener("message", (event) =&gt; {<br>
-                            &nbsp;&nbsp;event.source.postMessage({ version: "v1" });<br>
+                            &nbsp;&nbsp;if (event.data?.tipo === "PING")<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;event.source?.postMessage({ respuesta: "PONG" });<br>
                             });</code>
                         </div>
                     </div>
@@ -180,20 +184,25 @@
                     <span class="slide-badge slide-kicker">Proxy de Red</span>
                     <h2 class="slide-title">5. Interceptación `fetch` y Soporte *Offline*</h2>
                     <p class="slide-description academy-card-description">
-                        Usa <code>event.respondWith()</code> para servir recursos desde caché y mostrar <code>offline.html</code> si falla la red.
+                        Usa <code>respondWith()</code> para escoger una respuesta. La sonda local aplica cache-first; los recursos de la lección usan network-first y respaldo de la instantánea.
                     </p>
                 </div>
 
                 <div class="pattern-box glass-card">
                     <div class="pattern-header">
-                        <span class="badge badge-cyan">Estrategia Cache-First en sw.js</span>
+                        <span class="badge badge-cyan">Cache-first aislado: sonda sintética</span>
                         <span class="code-file-label">sw.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-variable">self</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"fetch"</span>, (event) =&gt; {
-    <span class="token-keyword">if</span> (event.request.method !== <span class="token-string">"GET"</span>) <span class="token-keyword">return</span>;
-    event.<span class="token-function">respondWith</span>(
-        <span class="token-variable">caches</span>.<span class="token-function">match</span>(event.request).<span class="token-function">then</span>((res) =&gt; res || <span class="token-function">fetch</span>(event.request))
-    );
+                    <pre class="code-block"><code>// En sw.js: usa el nombre de esta práctica y la URL exacta precargada.
+const CACHE = "curso-desarrollo-web-js-m57-v1";
+const SONDA = new URL("./__m57_probe__", self.registration.scope).href;
+self.addEventListener(&quot;fetch&quot;, event =&gt; {
+  const request = event.request;
+  if (request.method !== &quot;GET&quot; || request.url !== SONDA) return;
+  event.respondWith(
+    caches.match(SONDA, { cacheName: CACHE }).then(hit =&gt;
+      hit || new Response(&quot;Sonda ausente&quot;, {status:503}))
+  );
 });</code></pre>
                 </div>
             </div>
@@ -206,7 +215,7 @@
                     <span class="slide-badge slide-kicker">Control Avanzado</span>
                     <h2 class="slide-title">6. Actualización Inmediata y Eventos en Segundo Plano</h2>
                     <p class="slide-description academy-card-description">
-                        Acelera el relevo de versiones y habilita capacidades nativas de PWA.
+                        La actualización requiere compatibilidad entre las versiones. Push y sync son ampliaciones dependientes del navegador.
                     </p>
                 </div>
 
@@ -214,12 +223,12 @@
                     <div class="col-card glass-card">
                         <div class="card-icon">⚡</div>
                         <h3>`skipWaiting()` y `clients.claim()`</h3>
-                        <p><code>self.skipWaiting()</code> salta la fase de espera al instalar; <code>self.clients.claim()</code> toma el control inmediato de pestañas abiertas.</p>
+                        <p><code>self.skipWaiting()</code> permite saltar la espera, pero puede mezclar versiones en clientes antiguos. <code>event.waitUntil(self.clients.claim())</code> reclama clientes dentro del alcance cuando se activa.</p>
                     </div>
                     <div class="col-card glass-card">
                         <div class="card-icon">📲</div>
                         <h3>Eventos `push` y `sync`</h3>
-                        <p><code>push</code> recibe notificaciones con la web cerrada; <code>sync</code> reintenta envíos pendientes cuando vuelve el internet.</p>
+                        <p><code>push</code> requiere suscripción, permisos y servidor; <code>sync</code> puede diferir tareas según soporte y política del navegador. No se necesitan para practicar M57.</p>
                     </div>
                 </div>
             </div>
@@ -248,7 +257,7 @@
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Reglas de Oro</h3>
                         <p>
-                            Versiona la caché (<code>v1</code>, <code>v2</code>), envuelve todo en <code>event.waitUntil()</code>, NO caches <code>sw.js</code> y nunca uses <code>localStorage</code> o <code>document</code> dentro del SW.
+                            Versiona la caché (<code>v1</code>, <code>v2</code>), usa <code>waitUntil()</code> en tareas de install/activate, no borres otros almacenes, evita precargar <code>sw.js</code> en el App Shell y nunca uses <code>localStorage</code> o <code>document</code> dentro del SW.
                         </p>
                     </div>
                 </div>
@@ -262,15 +271,15 @@
                     <span class="slide-badge slide-kicker">Simulador &amp; Registro Real</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Ciclo de Vida y `postMessage()`</h2>
                     <p class="slide-description academy-card-description">
-                        Prueba el registro de <code>./sw.js</code>, visualiza sus fases, envía mensajes y simula la interceptación <code>fetch</code>.
+                        Selecciona modo real (HTTPS/localhost) o modelo. Registra, consulta el controlador, envía PING, verifica la sonda HIT y retira solo esta práctica. Recarga tras retirar; no se modifica el resto del origen.
                     </p>
                 </div>
 
                 <div class="sw-dashboard-mockup">
-                    <div class="sw-status-banner" id="swStatusBanner">
+                    <div class="sw-status-banner" id="swStatusBanner" role="status" aria-live="polite">
                         <div>
                             <strong>Estado del Service Worker: </strong>
-                            <code id="swStateText">Sin registrar</code>
+                            <span id="swStateText">Sin consultar</span>
                         </div>
                         <span class="badge badge-cyan" id="swModeBadge">Verificando...</span>
                     </div>
@@ -282,17 +291,21 @@
                         <span class="sw-step-pill" id="stepFetch">4. fetch activo</span>
                     </div>
 
+                    <label for="swModeSelect">Modo del laboratorio</label>
+                    <select id="swModeSelect" class="nav-btn"><option value="native">Real (HTTPS/localhost)</option><option value="model">Modelo sin registro real</option></select>
                     <div class="sw-controls-bar">
-                        <button class="nav-btn" id="btnSwRegister">🚀 Registrar / Simular SW</button>
-                        <button class="nav-btn" id="btnSwMessage">📬 Enviar postMessage()</button>
-                        <button class="nav-btn" id="btnSwFetch">🌐 Simular Interceptación fetch</button>
-                        <button class="nav-btn" id="btnClearSwLogs">🧹 Limpiar Logs</button>
+                        <button type="button" class="nav-btn" id="btnSwRegister">Registrar</button>
+                        <button type="button" class="nav-btn" id="btnSwStatus">Consultar estado</button>
+                        <button type="button" class="nav-btn" id="btnSwMessage">Enviar PING</button>
+                        <button type="button" class="nav-btn" id="btnSwFetch">Probar sonda HIT</button>
+                        <button type="button" class="nav-btn" id="btnSwUnregister">Retirar práctica</button>
+                        <button type="button" class="nav-btn" id="btnClearSwLogs">Limpiar registro visual</button>
                     </div>
 
-                    <div class="sw-log-terminal" id="swLogTerminal">
+                    <div class="sw-log-terminal" id="swLogTerminal" role="region" aria-label="Registro del laboratorio" tabindex="0">
                         <div class="sw-log-line">
                             <span class="sw-log-time">[00:00:00]</span>
-                            <span>Laboratorio de Service Workers listo. Pulsa "Registrar / Simular SW" para iniciar el ciclo.</span>
+                            <span>Laboratorio listo. Elige modo y pulsa Registrar.</span>
                         </div>
                     </div>
                 </div>
@@ -306,7 +319,7 @@
                     <span class="slide-badge slide-kicker">Arquitectura PWA</span>
                     <h2 class="slide-title">9. Proyecto Integrador: Sitio Web con Soporte *Offline*</h2>
                     <p class="slide-description academy-card-description">
-                        Combinación completa de <code>install</code>, <code>activate</code> y <code>fetch</code> con respaldo HTML.
+                        Proyecto guiado: usa la lámina 9 y la guía para crear una instantánea independiente. Semiguiado: añade una página local a la lista; autónomo: justifica estrategia y prueba ausencia. No elimines cachés de otras apps.
                     </p>
                 </div>
 
@@ -315,8 +328,16 @@
                         <span class="badge badge-cyan">Ciclo Completo en sw.js</span>
                         <span class="code-file-label">sw.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-variable">self</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"install"</span>, e =&gt; e.<span class="token-function">waitUntil</span>(caches.<span class="token-function">open</span>(<span class="token-string">"v1"</span>).<span class="token-function">then</span>(c =&gt; c.<span class="token-function">addAll</span>([<span class="token-string">"./"</span>, <span class="token-string">"./index.html"</span>]))));
-<span class="token-variable">self</span>.<span class="token-function">addEventListener</span>(<span class="token-string">"activate"</span>, e =&gt; e.<span class="token-function">waitUntil</span>(caches.<span class="token-function">keys</span>().<span class="token-function">then</span>(ks =&gt; Promise.<span class="token-function">all</span>(ks.<span class="token-function">map</span>(k =&gt; k !== <span class="token-string">"v1"</span> ? caches.<span class="token-function">delete</span>(k) : <span class="token-keyword">null</span>)))));</code></pre>
+                    <pre class="code-block"><code>// Ejemplo de versión propia (la carpeta contiene index.html).
+const CACHE = &quot;mi-practica-m57-v2&quot;;
+const ANTIGUAS = [&quot;mi-practica-m57-v1&quot;]; // Lista exacta propia.
+self.addEventListener(&quot;install&quot;, e =&gt; {
+  e.waitUntil(caches.open(CACHE).then(c =&gt; c.addAll([&quot;./index.html&quot;])));
+});
+self.addEventListener(&quot;activate&quot;, e =&gt; {
+  e.waitUntil(Promise.all(ANTIGUAS.map(n =&gt; caches.delete(n))));
+});
+// Solo tras verificar consumidores anteriores; nunca borrar todo el origen.</code></pre>
                 </div>
             </div>
         </section>
@@ -337,9 +358,9 @@
                         <span class="badge badge-cyan">Nivel 1 &amp; Nivel 2</span>
                         <h3>Registro y Precarga</h3>
                         <div class="code-snippet code-block">
-                            <code>navigator.serviceWorker.register("./sw.js");<br>
+                            <code>// Usa registrar() de la lámina 4 y observa controller.<br>
                             self.addEventListener("install", e =&gt; {<br>
-                            &nbsp;&nbsp;e.waitUntil(caches.open("v1").then(c =&gt; c.addAll(["./"])));<br>
+                            &nbsp;&nbsp;e.waitUntil(caches.open("mi-practica-m57-v1").then(c =&gt; c.addAll(["./index.html"])));<br>
                             });</code>
                         </div>
                     </div>
@@ -348,7 +369,7 @@
                         <h3>Comunicación con event.source</h3>
                         <div class="code-snippet code-block">
                             <code>self.addEventListener("message", e =&gt; {<br>
-                            &nbsp;&nbsp;if (e.data?.tipo === "PING") e.source.postMessage({ respuesta: "PONG" });<br>
+                            &nbsp;&nbsp;if (e.data?.tipo === "PING") e.source?.postMessage({ respuesta: "PONG" });<br>
                             });</code>
                         </div>
                     </div>
@@ -381,12 +402,12 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🧹</div>
                         <h3>activate + delete()</h3>
-                        <p>Borra versiones antiguas y toma el control con <code>clients.claim()</code>.</p>
+                        <p>Retira únicamente versiones antiguas propias si procede; <code>clients.claim()</code> devuelve una promesa.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">🌐</div>
                         <h3>fetch + respondWith()</h3>
-                        <p>Sirve caché al instante y habilita funcionamiento sin internet.</p>
+                        <p>Elige respuesta de red, caché propia o respaldo; la cobertura depende de lo precargado.</p>
                     </div>
                 </div>
             </div>
@@ -399,15 +420,31 @@
                 <h2 class="slide-title">🧠 Quiz Rápido: Service Workers</h2>
             </div>
             <div class="quiz-container">
-                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 3 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
                 <div class="quiz-question" data-answer="b" data-ok="El Service Worker actúa como proxy programable entre la app y la red." data-err="Revisa la teoría de Service Workers e inténtalo de nuevo.">
                     <div class="quiz-q-title">1. ¿Qué capacidad clave habilita un Service Worker en una PWA?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Modificar el CSS en vivo</button>
-                        <button class="quiz-option" data-opt="b">Interceptar peticiones de red (fetch) y trabajar offline</button>
+                        <button class="quiz-option" data-opt="b">Interceptar solicitudes de clientes controlados y servir recursos precargados</button>
                         <button class="quiz-option" data-opt="c">Leer archivos arbitrarios del disco</button>
                     </div>
                     <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="La promesa de registro no acredita control; observa controller." data-err="Distingue registro, activación y control.">
+                    <div class="quiz-q-title">2. register() se resuelve y controller es null. ¿Qué concluyes?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Toda la página está disponible sin red</button>
+                        <button class="quiz-option" data-opt="b">El registro falló necesariamente</button>
+                        <button class="quiz-option" data-opt="c">Hay registro, pero no control acreditado de esta página</button>
+                    </div><div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="La caché es del origen: usa nombres exactos propios y verifica consumidores." data-err="No elimines por descarte global.">
+                    <div class="quiz-q-title">3. Una caché ajena tiene la misma URL. ¿Qué estrategia protege sus datos?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Buscar con cacheName y borrar solo versiones propias verificadas</button>
+                        <button class="quiz-option" data-opt="b">Borrar todas menos la última</button>
+                        <button class="quiz-option" data-opt="c">Buscar en todo CacheStorage</button>
+                    </div><div class="quiz-feedback"></div>
                 </div>
             </div>
         </section>
@@ -415,22 +452,38 @@
         <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 24. Service Workers">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio en Vivo: Service Workers</h2>
+                <h2 class="slide-title">🧪 Laboratorio del editor: modelo de estados</h2>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Service Worker soportado: ' + ('serviceWorker' in navigator);
+  // Modelo de diagnóstico: registro no equivale a controlador.
+  const casos = [
+    {registro:false, controlador:false},
+    {registro:true, controlador:false},
+    {registro:true, controlador:true}
+  ];
+  document.getElementById(&#x27;out&#x27;).textContent = casos.map(c =&gt;
+    c.controlador ? &#x27;Control comprobado&#x27; : c.registro ? &#x27;Registrado sin control&#x27; : &#x27;Sin registro&#x27;
+  ).join(&#x27; | &#x27;);
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Service Worker soportado: ' + ('serviceWorker' in navigator);
+  // Modelo de diagnóstico: registro no equivale a controlador.
+  const casos = [
+    {registro:false, controlador:false},
+    {registro:true, controlador:false},
+    {registro:true, controlador:true}
+  ];
+  document.getElementById(&#x27;out&#x27;).textContent = casos.map(c =&gt;
+    c.controlador ? &#x27;Control comprobado&#x27; : c.registro ? &#x27;Registrado sin control&#x27; : &#x27;Sin registro&#x27;
+  ).join(&#x27; | &#x27;);
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../21.%20Cache/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=SERVICE%20WORKERS.md">Apuntes</a> <a class="nav-btn" href="../58.%20Copias%20y%20referencias/index.html">Módulo siguiente</a></div></section>
-    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
+    </main><div data-academy-slide-controls="dots"></div><script src="main.js" defer></script><script src="app.js" defer></script></body></html>

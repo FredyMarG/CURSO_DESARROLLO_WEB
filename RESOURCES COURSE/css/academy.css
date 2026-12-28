@@ -15033,6 +15033,42 @@ body[data-tech="js"] .academy-js-simulator .sw-log-time {
     margin-right: 0.4rem;
 }
 
+/* M57: el carrusel reconstruido conserva los controles del panel dentro de la hoja central. */
+body[data-tech="js"] .academy-js-simulator .sw-dashboard-mockup,
+body[data-tech="js"] .sw-dashboard-mockup {
+    /* Permite que los hijos flex cedan espacio en anchos pequeños. */
+    min-width: 0;
+    /* Las URL largas y diagnósticos se parten sin perder caracteres. */
+    overflow-wrap: anywhere;
+}
+body[data-tech="js"] .sw-status-banner > *,
+body[data-tech="js"] .sw-controls-bar > *,
+body[data-tech="js"] .sw-log-line > * {
+    /* El tamaño intrínseco no empuja horizontalmente la presentación. */
+    min-width: 0;
+    /* Nunca excede el ancho del panel. */
+    max-width: 100%;
+    /* Mantiene legibles las etiquetas largas y el texto recibido. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+body[data-tech="js"] .sw-dashboard-mockup #swModeSelect {
+    /* El selector se adapta al contenedor sin corte lateral. */
+    max-width: 100%;
+    /* Alinea el selector con sus controles, sin estirarlo innecesariamente. */
+    align-self: flex-start;
+    /* Conserva el contraste del texto y las opciones del selector. */
+    background-color: var(--bg-card, #111827);
+    color: var(--text-main, #f8fafc);
+}
+body[data-tech="js"] .sw-dashboard-mockup :is(button, select, .sw-log-terminal):focus-visible {
+    /* Hace perceptible el foco de teclado en los controles y el registro desplazable. */
+    outline: 2px solid var(--tech-accent);
+    /* Separa el contorno del borde para no confundirlo con el estado del botón. */
+    outline-offset: 2px;
+}
+
+
 
 /* JavaScript: componentes de simulación reutilizados, sin navegación ni estructura paralela. */
 body[data-tech="js"] .academy-js-module-content {

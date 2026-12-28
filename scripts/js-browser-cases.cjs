@@ -1657,6 +1657,68 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }finally{await native.delete(name);await native.delete(otherName);}
   }
 
+  // M57: Service Worker real, ámbito propio, PING correlacionado y sonda frente a caché ajena.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/24. Service Workers/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const mode=by('swModeSelect'),status=by('swStateText'),register=by('btnSwRegister'),log=by('swLogTerminal');
+    await waitFor('M57 controles',()=>mode?.value==='native');
+    const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+    const index=panes.findIndex(p=>p.contains(register));
+    if(!register.getClientRects().length&&index>=0)for(let i=0;i<index;i++)by('jrNextBtn').click();
+    await waitFor('M57 laboratorio visible',()=>register.getClientRects().length>0);
+    const scope=new w.URL('./',w.location.href).href,script=new w.URL('./sw.js',scope).href;
+    const probe=new w.URL('./__m57_probe__',scope).href;
+    const name='curso-desarrollo-web-js-m57-v1',otherName='curso-desarrollo-web-js-m57-test-ajena';
+    const container=w.navigator.serviceWorker,native=w.caches;
+    check('JS M57: visita sin registro ni almacén',!(await container.getRegistration(scope))&&!(await native.has(name)));
+    const other=await native.open(otherName);
+    await other.put(probe,new w.Response('Ajena'));
+    async function action(id){
+      by(id).click();await esperarCambioNativo('M57 '+id,()=>!register.disabled,()=>({status:status.textContent,log:log.textContent}));
+    }
+    try{
+      await action('btnSwStatus');check('JS M57: consulta sin registro',status.textContent.includes('Sin registro propio'));
+      await action('btnSwFetch');check('JS M57: sin controlador no solicita sonda',status.textContent.includes('No hay controlador propio'));
+      register.focus();await action('btnSwRegister');
+      await esperarCambioNativo('M57 controlador propio',()=>container.controller?.scriptURL===script&&container.controller.state==='activated',()=>({status:status.textContent,controller:container.controller?.state}));
+      const reg=await container.getRegistration(scope);
+      check('JS M57: registro y controlador real en alcance exacto',reg?.scope===scope&&reg.active?.scriptURL===script&&d.activeElement===register&&await native.has(name));
+      await action('btnSwStatus');check('JS M57: control acreditado por estado',status.textContent.includes('controlador de esta página: sí'));
+      await action('btnSwMessage');check('JS M57: PONG correlacionado real',status.textContent.includes('PONG real: '+name));
+      await action('btnSwFetch');check('JS M57: HIT con respuesta propia y caché ajena intacta',status.textContent.includes('HIT real: Sonda M57 desde CacheStorage')&&await (await other.match(probe)).text()==='Ajena');
+      await action('btnSwUnregister');
+      check('JS M57: retirada exacta y aviso de recarga',status.textContent.includes('Solicitud de retirada aceptada: true')&&status.textContent.includes('Recarga')&&!(await native.has(name))&&await native.has(otherName));
+      mode.value='model';mode.dispatchEvent(new w.Event('change',{bubbles:true}));
+      await action('btnSwRegister');await action('btnSwMessage');
+      check('JS M57: modelo no registra ni atribuye PONG real',status.textContent.includes('PONG (simulado)')&&!(await native.has(name)));
+      await action('btnSwFetch');check('JS M57: HIT modelado',status.textContent.includes('HIT (simulado)'));
+      await action('btnSwUnregister');await action('btnSwStatus');
+      check('JS M57: modelo retirado y estado accesible',status.textContent.includes('sin registro')&&mode.labels.length===1&&by('swStatusBanner').getAttribute('role')==='status');
+      by('btnClearSwLogs').click();check('JS M57: limpieza visual conserva otra caché',await native.has(otherName)&&log.children.length===1);
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('M57 viewport '+width,()=>w.innerWidth===width);
+        check('JS M57: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+      }
+    }finally{
+      const reg=await container.getRegistration(scope);
+      if(reg?.scope===scope&&reg.active?.scriptURL===script)await reg.unregister();
+      await native.delete(name);await native.delete(otherName);
+    }
+  }
+
+  // Al salir del ámbito del worker, confirma la retirada efectiva sin confundirla con unregister() resuelto.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/index.html');
+  {
+    const w=browser();
+    const full=new w.URL('./Avanzado/24. Service Workers/',w.location.href).href;
+    const container=w.navigator.serviceWorker;
+    await esperarCambioNativo('M57 salida del ámbito',()=>!w.navigator.serviceWorker.controller,()=>({controller:w.navigator.serviceWorker.controller?.scriptURL}));
+    check('JS M57: registro propio ausente al salir del ámbito',!(await container.getRegistration(full)));
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

@@ -1,75 +1,89 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: SERVICE WORKERS
- * ARCHIVO: sw.js (Service Worker Real en Segundo Plano)
- * Gestiona ciclo de vida (install, activate), caché offline y mensajería
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * M57 — Service Worker real. Depende únicamente de APIs del navegador y de
+ * los recursos locales enumerados; nunca del DOM ni del controlador del panel.
+ * El registro abarca esta carpeta, no la academia completa.
  */
+'use strict';
 
-// Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
-const CACHE_PREFIX = "sw-master-level-";
-// Prepara NOMBRE_CACHE con el valor derivado de `${CACHE_PREFIX}v3`.
-const NOMBRE_CACHE = `${CACHE_PREFIX}v3`;
-
-// Listamos los recursos mínimos del App Shell a precargar en la instalación
+// Nombre exclusivo; una versión futura debe acordar explícitamente su retirada.
+const NOMBRE_CACHE = 'curso-desarrollo-web-js-m57-v1';
+// La URL del registro respeta tanto localhost como el prefijo de GitHub Pages.
+const ALCANCE = self.registration.scope;
+// Las claves absolutas evitan resolver rutas contra la página que envía un mensaje.
+const SONDA = new URL('./__m57_probe__', ALCANCE).href;
+// Solo estos recursos forman la instantánea local; no se cachean API ni datos de usuario.
 const RECURSOS_BASE = [
-    "./", "./index.html", "./app.js", "./main.js", // Contenido y demostraciones del módulo.
-    "../../../RESOURCES%20COURSE/css/academy.css", // Plantilla visual única.
-    "../../../RESOURCES%20COURSE/config/courses.js", // Registro del itinerario.
-    "../../../RESOURCES%20COURSE/js/slides.js", // Motor compartido de diapositivas.
-    "../../../RESOURCES%20COURSE/js/markdown.js", // Lectura de apuntes.
-    "../../../RESOURCES%20COURSE/js/academy.js", // Controles y componentes comunes.
-    "../../../RESOURCES%20COURSE/assets/fonts/outfit-latin.woff2", // Fuente local utilizada por la plantilla.
-    "../../../RESOURCES%20COURSE/assets/icons/js.svg", // Identidad visual de JavaScript.
-    "../../Documentacion/docs-data.js" // Apuntes disponibles sin conexión.
-];
+    './', './index.html', './app.js', './main.js',
+    '../../../RESOURCES%20COURSE/css/academy.css',
+    '../../../RESOURCES%20COURSE/config/courses.js',
+    '../../../RESOURCES%20COURSE/js/slides.js',
+    '../../../RESOURCES%20COURSE/js/markdown.js',
+    '../../../RESOURCES%20COURSE/js/academy.js',
+    '../../../RESOURCES%20COURSE/assets/fonts/outfit-latin.woff2',
+    '../../../RESOURCES%20COURSE/assets/icons/js.svg',
+    '../../Documentacion/docs-data.js'
+].map(ruta => new URL(ruta, ALCANCE).href);
 
-// 1. EVENTO INSTALL: Se dispara al registrar por primera vez o actualizar sw.js
-self.addEventListener("install", (event) => {
-    // Mantenemos el estado 'installing' hasta que todos los archivos se guarden en caché
-    event.waitUntil(
-        caches.open(NOMBRE_CACHE).then((cache) => cache.addAll(RECURSOS_BASE))
-    );
-    // Forzamos la activación inmediata sin esperar a cerrar pestañas abiertas
-    self.skipWaiting();
+// Una instalación fallida no debe anunciar una aplicación lista.
+self.addEventListener('install', event => {
+    // waitUntil prolonga install; si falla la precarga, la instalación no culmina.
+    event.waitUntil((async () => {
+        // Abrimos únicamente nuestro almacén durante la instalación explícita.
+        const cache = await caches.open(NOMBRE_CACHE);
+        // addAll rechaza si un recurso esencial no es recuperable.
+        await cache.addAll(RECURSOS_BASE);
+        // La sonda sintética permite demostrar un HIT sin pedir una ruta inexistente al servidor.
+        await cache.put(SONDA, new Response('Sonda M57 desde CacheStorage', {
+            headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Academy-Cache': NOMBRE_CACHE }
+        }));
+    })());
+    // No forzamos skipWaiting: el relevo de una versión puede esperar a cerrar clientes previos.
 });
 
-// 2. EVENTO ACTIVATE: Se dispara cuando el Service Worker toma el control
-self.addEventListener("activate", (event) => {
-    // Limpiamos únicamente versiones anteriores de esta aplicación sin borrar cachés ajenas
-    event.waitUntil(
-        caches.keys().then((nombres) =>
-            Promise.all(
-                nombres
-                    .filter((nombre) => nombre.startsWith(CACHE_PREFIX) && nombre !== NOMBRE_CACHE)
-                    .map((nombre) => caches.delete(nombre))
-            )
-        )
-    );
-    // Reclamamos el control inmediato de los clientes activos
-    self.clients.claim();
+// claim permite a la primera página dentro de este alcance observar el controlador.
+self.addEventListener('activate', event => {
+    // No se eliminan versiones ajenas; se espera también la promesa de claim.
+    event.waitUntil(self.clients.claim());
 });
 
-// 3. EVENTO FETCH: Intercepta peticiones GET para aplicar estrategia Cache-First
-self.addEventListener("fetch", (event) => {
-    // Ignoramos peticiones que no sean GET
-    if (event.request.method !== "GET") return;
+// Fetch se invoca para solicitudes de clientes controlados, incluso subrecursos fuera del scope.
+self.addEventListener('fetch', event => {
+    const request = event.request; // Una Request describe método, URL y modo.
+    if (request.method !== 'GET') return; // Mutaciones y sus efectos pertenecen a la red.
+    const url = new URL(request.url); // Compara URL normalizada, sin coincidencias parciales de origen.
+    if (url.origin !== new URL(ALCANCE).origin) return; // No tocamos servicios externos.
+    const esNavegacion = request.mode === 'navigate' && url.href.startsWith(ALCANCE);
+    // URL exacta para recursos conocidos y sonda; otras solicitudes se dejan al navegador.
+    if (!esNavegacion && !RECURSOS_BASE.includes(url.href) && url.href !== SONDA) return;
 
-    // Respondemos desde caché si existe; de lo contrario consultamos la red
-    event.respondWith(
-        caches.open(NOMBRE_CACHE).then((cache) => cache.match(event.request)).then((respuestaCache) => respuestaCache || fetch(event.request))
-    );
+    event.respondWith((async () => {
+        if (url.href === SONDA) {
+            // Búsqueda restringida: ni crea un almacén ausente ni lee cachés ajenas.
+            const guardada = await caches.match(SONDA, { cacheName: NOMBRE_CACHE });
+            // La sonda jamás cae a una petición de red; 503 distingue MISS de HIT.
+            return guardada || new Response('Sonda no disponible', { status: 503 });
+        }
+        try {
+            // Network-first evita servir indefinidamente una plantilla antigua si hay conexión.
+            return await fetch(request);
+        } catch {
+            // fetch rechaza por error de red, no por un HTTP 404/500 recibido.
+            const guardada = await caches.match(request, { cacheName: NOMBRE_CACHE });
+            if (guardada) return guardada; // La instantánea se usa solo si existe la clave exacta.
+            // Una navegación ausente obtiene una respuesta explícita; no se inventa offline.html.
+            return new Response('Recurso no disponible sin conexión', {
+                status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            });
+        }
+    })());
 });
 
-// 4. EVENTO MESSAGE: Escucha mensajes enviados desde la página con postMessage()
-self.addEventListener("message", (event) => {
-    // Si la página solicita la versión activa del Service Worker
-    if (event.data && event.data.tipo === "OBTENER_VERSION") {
-        // Respondemos directamente al cliente emisor usando event.source
-        event.source.postMessage({
-            version: NOMBRE_CACHE,
-            estado: "Service Worker activo y controlando la página"
-        });
-    }
+// El panel espera una respuesta correlacionada mediante un MessageChannel.
+self.addEventListener('message', event => {
+    // Un comando desconocido no produce una confirmación de éxito ficticia.
+    if (event.data?.tipo !== 'PING' && event.data?.tipo !== 'OBTENER_VERSION') return;
+    // Si no hay puerto, el ejemplo clásico responde solo al cliente emisor.
+    const destino = event.ports?.[0] || event.source;
+    // El mensaje acredita que este worker respondió; no que todos los clientes lo controlan.
+    destino?.postMessage({ respuesta: 'PONG', version: NOMBRE_CACHE });
 });

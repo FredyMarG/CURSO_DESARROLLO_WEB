@@ -1,189 +1,201 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: SERVICE WORKERS
- * ARCHIVO: app.js
- * CONTROLADOR PRINCIPAL DE DIAPOSITIVAS, LABORATORIO EN VIVO Y SONIDO
- * Documentación pedagógica LÍNEA POR LÍNEA al 100%
- * ============================================================================
+ * M57 — controlador de la demostración, independiente del motor de diapositivas.
+ * Depende del DOM de la lámina 9, del modelo main.js y, bajo petición, de
+ * ServiceWorkerContainer, MessageChannel y CacheStorage del navegador.
  */
-
 (function () {
-    // Activamos el modo estricto para garantizar rigor en la ejecución de JavaScript
-    'use strict'; // Activa el modo estricto de JavaScript
+    'use strict';
 
-    /* ==========================================================================
-       1. ESTADO GLOBAL DE LA APLICACIÓN (AppState)
-       ========================================================================== */
-    const AppState = {
-        currentSlide: 1,
-        totalSlides: 12,
-        viewMode: 'slides',
-        overviewOpen: false
-    };
+    function iniciar() {
+        const by = id => document.getElementById(id); // Los ID históricos se mantienen para el carrusel.
+        const mode = by('swModeSelect'), status = by('swStateText'), log = by('swLogTerminal');
+        if (!mode || !status || !log) return; // Evita inicializar en una vista sin el panel.
+        const badge = by('swModeBadge'), banner = by('swStatusBanner');
+        const nombresPaso = ['Registro', 'Instalación', 'Controlador', 'Sonda HIT'];
+        const pasos = ['stepRegister','stepInstall','stepActivate','stepFetch'].map(by);
+        const ids = ['btnSwRegister','btnSwStatus','btnSwMessage','btnSwFetch','btnSwUnregister','btnClearSwLogs'];
+        const botones = ids.map(by); // Todos los mandos se bloquean mientras hay una operación pendiente.
+        const scope = new URL('./', window.location.href).href; // Conserva prefijo y carpeta histórica.
+        const script = new URL('./sw.js', scope).href;
+        const cacheName = 'curso-desarrollo-web-js-m57-v1'; // Único almacén que el panel puede borrar.
+        const sonda = new URL('./__m57_probe__', scope).href;
+        const modelo = crearModeloM57(); // El modelo es local y nunca llama a APIs nativas.
+        let ocupado = false; // Evita operaciones concurrentes de registro y retirada.
+        let sondaOk = false; // Un HIT se acredita solo tras leer encabezado y cuerpo.
 
-    /* ==========================================================================
-       2. MÓDULO DE AUDIO: SINTETIZADOR PROCEDURAL (Web Audio API)
-       ========================================================================== */
-
-    /* ==========================================================================
-       3. CONTROLADOR DE NAVEGACIÓN DE DIAPOSITIVAS (SlideNavigation)
-       ========================================================================== */
-    // La navegación pertenece al motor compartido slides.js; conserva la simulación.
-
-    /* ==========================================================================
-       4. CONTROLADOR DEL LABORATORIO INTERACTIVO DE SERVICE WORKERS (SWLabController)
-       ========================================================================== */
-    const SWLabController = {
-        init() {
-            this.useNative = 'serviceWorker' in navigator && window.location.protocol !== 'file:';
-            this.isRegistered = false;
-
-            this.banner = document.getElementById('swStatusBanner'); // Obtiene referencia al elemento del DOM
-            this.stateText = document.getElementById('swStateText'); // Obtiene referencia al elemento del DOM
-            this.modeBadge = document.getElementById('swModeBadge'); // Obtiene referencia al elemento del DOM
-
-            this.stepRegister = document.getElementById('stepRegister'); // Obtiene referencia al elemento del DOM
-            this.stepInstall = document.getElementById('stepInstall'); // Obtiene referencia al elemento del DOM
-            this.stepActivate = document.getElementById('stepActivate'); // Obtiene referencia al elemento del DOM
-            this.stepFetch = document.getElementById('stepFetch'); // Obtiene referencia al elemento del DOM
-
-            this.btnRegister = document.getElementById('btnSwRegister'); // Obtiene referencia al elemento del DOM
-            this.btnMessage = document.getElementById('btnSwMessage'); // Obtiene referencia al elemento del DOM
-            this.btnFetch = document.getElementById('btnSwFetch'); // Obtiene referencia al elemento del DOM
-            this.btnClear = document.getElementById('btnClearSwLogs'); // Obtiene referencia al elemento del DOM
-            this.terminal = document.getElementById('swLogTerminal'); // Obtiene referencia al elemento del DOM
-
-            if (this.modeBadge) { // Evalúa condición lógica
-                // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-                this.modeBadge.textContent = this.useNative
-                    ? 'Entorno HTTPS/localhost (SW Real) ✅'
-                    : 'Simulador Local (Protocolo file://)';
-            }
-
-            this.bindNativeMessages();
-            this.bindControls();
-        },
-
-        bindNativeMessages() {
-            if (!this.useNative) return; // Evalúa condición lógica
-            navigator.serviceWorker.addEventListener('message', (e) => { // Registra escuchador de evento en el DOM
-                this.log(`📥 [Mensaje del SW]: ${JSON.stringify(e.data)}`);
-            });
-        },
-
-        markStep(stepEl) {
-            if (stepEl) stepEl.classList.add('is-done'); // Evalúa condición lógica
-        },
-
-        bindControls() {
-            // 1. Registrar / Simular ciclo de vida
-            if (this.btnRegister) { // Evalúa condición lógica
-                this.btnRegister.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
-                    if (this.useNative) { // Evalúa condición lógica
-                        try { // Inicia bloque protegido contra errores
-                            const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' }); // Declara e inicializa variable local
-                            this.isRegistered = true;
-                            this.markStep(this.stepRegister);
-                            this.markStep(this.stepInstall);
-                            this.markStep(this.stepActivate);
-                            if (this.banner) this.banner.className = 'sw-status-banner is-active'; // Evalúa condición lógica
-                            if (this.stateText) this.stateText.textContent = `Activo (scope: ${reg.scope})`; // Evalúa condición lógica
-                            this.log(`🚀 [register] Service Worker real registrado en scope: ${reg.scope}`);
-                        } catch (err) {
-                            this.log(`❌ Error al registrar SW: ${err.message}`);
-                        }
-                    } else {
-                        this.isRegistered = true;
-                        this.markStep(this.stepRegister);
-                        this.log('1️⃣ [register("./sw.js")] Descargando y analizando archivo...');
-                        setTimeout(() => {
-                            this.markStep(this.stepInstall);
-                            this.log('2️⃣ [install] caches.open("sw-master-level-v1") -> App Shell guardado.');
-                        }, 250);
-                        setTimeout(() => {
-                            this.markStep(this.stepActivate);
-                            if (this.banner) this.banner.className = 'sw-status-banner is-active'; // Evalúa condición lógica
-                            if (this.stateText) this.stateText.textContent = 'activated (controlando pestaña)'; // Evalúa condición lógica
-                            this.log('3️⃣ [activate] Cachés antiguas limpiadas. clients.claim() ejecutado.');
-                        }, 550);
-                    }
-                });
-            }
-
-            // 2. Enviar postMessage() al Service Worker
-            if (this.btnMessage) { // Evalúa condición lógica
-                this.btnMessage.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (this.useNative && navigator.serviceWorker.controller) { // Evalúa condición lógica
-                        navigator.serviceWorker.controller.postMessage({ tipo: 'OBTENER_VERSION' });
-                        this.log('📤 [Página -> SW] postMessage({ tipo: "OBTENER_VERSION" }) enviado.');
-                    } else if (this.isRegistered) {
-                        this.log('📤 [Página -> SW] postMessage({ tipo: "OBTENER_VERSION" })');
-                        this.log('📥 [SW -> Página] { version: "sw-master-level-v1", estado: "Activo y listo" }');
-                    } else {
-                        this.log('⚠️ Registra el Service Worker primero antes de enviar mensajes.');
-                    }
-                });
-            }
-
-            // 3. Simular interceptación de red (evento fetch)
-            if (this.btnFetch) { // Evalúa condición lógica
-                this.btnFetch.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (!this.isRegistered) { // Evalúa condición lógica
-                        this.log('⚠️ Registra el Service Worker primero para activar el interceptor fetch.');
-                        return; // Retorna el resultado de la función
-                    }
-                    this.markStep(this.stepFetch);
-                    this.log('🌐 [Evento fetch] Interceptado GET /index.html -> event.respondWith(caches.match) ⚡ Servido desde Caché.');
-                });
-            }
-
-            // 4. Limpiar terminal
-            if (this.btnClear) { // Evalúa condición lógica
-                this.btnClear.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    if (this.terminal) { // Evalúa condición lógica
-                        this.terminal.innerHTML = ''; // Actualiza contenido en el DOM
-                        this.log('🧹 Terminal limpiado.');
-                    }
-                });
-            }
-        },
-
-        log(message) {
-            if (!this.terminal) return; // Evalúa condición lógica
-
-            const now = new Date(); // Declara e inicializa variable local
-            // Constante timeStr: inicializa el arreglo de elementos ([).
-            const timeStr = [
-                String(now.getHours()).padStart(2, '0'),
-                String(now.getMinutes()).padStart(2, '0'),
-                String(now.getSeconds()).padStart(2, '0')
-            ].join(':');
-
-            const line = document.createElement('div'); // Declara e inicializa variable local
-            line.className = 'sw-log-line';
-            line.innerHTML = `
-                <span class="sw-log-time">[${timeStr}]</span>
-                <span>${message}</span>
-            `;
-
-            this.terminal.appendChild(line);
-            this.terminal.scrollTop = this.terminal.scrollHeight;
+        function registrarLinea(message) {
+            const linea = document.createElement('div'); // Construye nodos en lugar de interpretar HTML.
+            linea.className = 'sw-log-line';
+            const hora = document.createElement('span');
+            hora.className = 'sw-log-time';
+            hora.textContent = '[' + new Date().toLocaleTimeString('es-CO') + ']';
+            const texto = document.createElement('span');
+            texto.textContent = message; // Un error recibido no puede insertar marcado ejecutable.
+            linea.append(hora, texto);
+            log.append(linea);
+            // Acota el historial en sesiones largas para no crecer indefinidamente.
+            while (log.children.length > 100) log.firstElementChild.remove();
+            log.scrollTop = log.scrollHeight;
         }
-    };
 
-    /* ==========================================================================
-       5. ARRANQUE DE LA APLICACIÓN (DOM READY)
-       ========================================================================== */
-    function startApplication() { // Define función reutilizable
-        // El motor común ya controla las diapositivas.
-        SWLabController.init();
+        function informar(message) {
+            status.textContent = message; // aria-live anuncia el resultado sin mover el foco.
+            registrarLinea(message);
+        }
+
+        function marcar(flags) {
+            pasos.forEach((paso, i) => {
+                paso.classList.toggle('is-done', !!flags[i]); // Color secundario, nunca la única señal.
+                paso.textContent = (i+1) + '. ' + nombresPaso[i] + ': ' + (flags[i] ? 'sí' : 'no acreditado');
+            });
+            banner.classList.toggle('is-active', !!flags[2]);
+        }
+
+        function api() {
+            // La comprobación se hace a demanda: file:// o una política restrictiva no accede al registro.
+            if (!window.isSecureContext || window.location.protocol === 'file:' || !('serviceWorker' in navigator)) {
+                throw new Error('Modo real no disponible: usa HTTPS/localhost o selecciona el modelo.');
+            }
+            return navigator.serviceWorker;
+        }
+
+        function trabajadorPropio(worker) {
+            return !!worker && worker.scriptURL === script; // Nunca usar el controlador de otro módulo.
+        }
+
+        async function registroPropio(container) {
+            const registro = await container.getRegistration(scope); // Puede devolver un registro padre.
+            if (!registro) return null;
+            const workers = [registro.installing, registro.waiting, registro.active].filter(Boolean);
+            if (registro.scope !== scope || !workers.length || !workers.every(trabajadorPropio)) {
+                throw new Error('Existe un registro distinto o de alcance superior; no se modifica.');
+            }
+            return registro;
+        }
+
+        function controladorPropio(container) {
+            // active no equivale a control de la página. Se observa el objeto controller real.
+            const controlador = container.controller;
+            return trabajadorPropio(controlador) && controlador.state === 'activated' ? controlador : null;
+        }
+
+        async function observar(container) {
+            const reg = await registroPropio(container); // No registra ni abre caché.
+            const controlled = !!reg && !!controladorPropio(container);
+            if (!controlled) sondaOk = false; // Una prueba anterior no acredita un controlador ausente.
+            marcar([!!reg, !!reg && !!(reg.waiting || reg.active), controlled, controlled && sondaOk]);
+            if (!reg) return 'Sin registro propio. Un controlador anterior puede durar hasta recargar.';
+            const estado = reg.installing?.state || reg.waiting?.state || reg.active?.state || 'desconocido';
+            return 'Registro propio: ' + estado + '; controlador de esta página: ' + (controlled ? 'sí' : 'no') +
+                (reg.waiting ? '; existe una versión en espera' : '') + '.';
+        }
+
+        async function registrar(container) {
+            await registroPropio(container); // Rechaza el alcance ajeno antes de escribir.
+            await container.register(script, { scope }); // La promesa no acredita activación.
+            // Espera acotada al controlador; una actualización puede quedar legítimamente en espera.
+            for (let i=0; i<40 && !controladorPropio(container); i++) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            return await observar(container);
+        }
+
+        async function mensaje(container) {
+            if (!(await registroPropio(container))) throw new Error('Registra primero.');
+            const controller = controladorPropio(container);
+            if (!controller) throw new Error('No hay controlador propio activo; revisa el estado o recarga.');
+            const channel = new MessageChannel(); // El puerto delimita la respuesta de esta solicitud.
+            try {
+                return await new Promise((resolve, reject) => {
+                    const timer = setTimeout(() => reject(new Error('Tiempo de espera de PONG agotado.')), 3500);
+                    channel.port1.onmessage = event => {
+                        clearTimeout(timer);
+                        const data = event.data;
+                        if (data?.respuesta === 'PONG' && data.version === cacheName) resolve('PONG real: ' + data.version);
+                        else reject(new Error('Respuesta inesperada del worker.'));
+                    };
+                    channel.port1.onmessageerror = () => { clearTimeout(timer); reject(new Error('Mensaje no deserializable.')); };
+                    try { controller.postMessage({tipo:'PING'}, [channel.port2]); }
+                    catch (error) { clearTimeout(timer); reject(error); }
+                });
+            } finally { channel.port1.close(); channel.port2.close(); } // Libera puertos tras éxito o fallo.
+        }
+
+        async function probar(container) {
+            if (!(await registroPropio(container)) || !controladorPropio(container)) {
+                throw new Error('No hay controlador propio; no se solicita una URL inexistente a la red.');
+            }
+            sondaOk = false;
+            const response = await fetch(sonda); // El worker responde la URL sintética desde su caché.
+            const body = await response.text();
+            sondaOk = response.ok && response.headers.get('X-Academy-Cache') === cacheName &&
+                body === 'Sonda M57 desde CacheStorage';
+            await observar(container);
+            if (!sondaOk) throw new Error('Sonda sin HIT comprobado (HTTP ' + response.status + ').');
+            return 'HIT real: ' + body;
+        }
+
+        async function retirar(container) {
+            const reg = await registroPropio(container); // No toca otros registros, incluso los antiguos de raíz.
+            const retirado = reg ? await reg.unregister() : false;
+            // Borra solo el nombre exacto del módulo, tras una acción explícita.
+            const borrado = await window.caches.delete(cacheName);
+            sondaOk = false;
+            marcar([]);
+            return 'Solicitud de retirada aceptada: ' + retirado + '; caché propia eliminada: ' + borrado +
+                '. Recarga o cierra esta pestaña para dejar de estar controlada.';
+        }
+
+        async function operar(id) {
+            if (ocupado) return;
+            ocupado = true;
+            const foco = document.activeElement === by(id);
+            botones.forEach(b => { b.disabled = true; });
+            mode.disabled = true;
+            try {
+                let result;
+                if (mode.value === 'model') {
+                    const acciones = {btnSwRegister:modelo.registrar,btnSwStatus:()=>modelo.estado()?'Modelo: registrado (simulado)':'Modelo: sin registro',
+                        btnSwMessage:modelo.mensaje,btnSwFetch:modelo.sonda,btnSwUnregister:modelo.retirar};
+                    result = acciones[id]();
+                    if (id === 'btnSwFetch') sondaOk = modelo.estado();
+                    if (!modelo.estado()) sondaOk = false;
+                    marcar([modelo.estado(), modelo.estado(), modelo.estado(), sondaOk]);
+                } else {
+                    const container = api();
+                    const acciones = {btnSwRegister:registrar,btnSwStatus:observar,btnSwMessage:mensaje,
+                        btnSwFetch:probar,btnSwUnregister:retirar};
+                    result = await acciones[id](container); // Las operaciones reales notifican sus errores.
+                }
+                informar(result);
+            } catch (error) {
+                // Conserva el modo seleccionado: un fallo no se transforma en éxito simulado.
+                if (mode.value === 'native') { sondaOk = false; marcar([]); }
+                informar('No completado: ' + (error?.message || String(error)));
+            } finally {
+                ocupado = false;
+                botones.forEach(b => { b.disabled = false; });
+                mode.disabled = false;
+                if (foco) by(id).focus(); // La acción que inició la operación vuelve a estar disponible.
+            }
+        }
+
+        // No consulta el registro, no instala ni borra al visitar la presentación.
+        mode.value = window.isSecureContext && window.location.protocol !== 'file:' && 'serviceWorker' in navigator ? 'native' : 'model';
+        function cambiarModo() {
+            sondaOk = false;
+            badge.textContent = mode.value === 'native' ? 'Real (a demanda)' : 'Modelo en memoria';
+            marcar([]);
+            informar(mode.value === 'native' ? 'Modo real: consulta el estado o registra explícitamente.' :
+                'Modo modelo: las fases y respuestas son simuladas, sin persistencia.');
+        }
+        mode.addEventListener('change', cambiarModo);
+        ids.slice(0,-1).forEach(id => by(id).addEventListener('click', () => operar(id)));
+        by('btnClearSwLogs').addEventListener('click',()=>{ log.replaceChildren(); registrarLinea('Registro visual limpiado; sin efectos nativos.'); });
+        cambiarModo();
     }
 
-    if (document.readyState === 'loading') { // Evalúa condición lógica
-        // Escucha el evento "DOMContentLoaded" en document para actualizar el estado y la vista ante la interacción.
-        document.addEventListener('DOMContentLoaded', startApplication);
-    } else {
-        startApplication();
-    }
+    // main.js (modelo) se carga antes que app.js; los controles existen tras analizar el DOM.
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+    else iniciar();
 })();
-

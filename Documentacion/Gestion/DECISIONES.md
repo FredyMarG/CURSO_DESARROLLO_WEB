@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-16 · 2026-12-27
+
+M57: no confundir register, instalación, activación y control. Registro voluntario de ámbito relativo exacto, sin borrar registros ajenos. Worker: waitUntil, espera normal, caché propia y sonda sintética, network-first para recursos conocidos y fallback explícito; nada de limpieza global. PING/PONG real correlacionado y modo modelo separado, retirar solo la práctica propia y explicar recarga. No asumir dominio ni extender V1.0. Evidencia en AUDITORIAS, matriz JS y TAREAS; conserva rutas y claves.
+
 ## JS-AVANZADO-CONTENIDO-15 · 2026-12-27
 
 M56: no abrir ni borrar cachés de origen al visitar una lección. La práctica real usa un nombre exclusivo y solo URLs sintéticas propias; el modelo en memoria se selecciona explícitamente; la demostración de consola no toca CacheStorage. No se migra ni elimina `archivos.estaticos` sin comprobar consumidores. Ejemplos de versionado eliminan únicamente nombres propios exactos; match restringido y resultado/errores observables. M57 enseñará la estrategia offline, no se confunde almacenamiento con interceptación. Evidencia y pendientes en AUDITORIAS/matriz JS; conserva rutas, claves, catálogo, actas y V1.0.
