@@ -430,12 +430,23 @@ test('JavaScript: CSS retirado y recursos offline del Service Worker válidos', 
     for (const file of retired) assert.equal(fs.existsSync(path.join(root,file)),false,file);
     const workerPath=path.join(root,"JAVASCRIPT/Avanzado/24. Service Workers/sw.js");
     const source=read(workerPath);
-    const resources=vm.runInNewContext(source+'\nRECURSOS_BASE;', {self:{addEventListener(){}}});
+    // M57 resuelve cada URL de precarga respecto del scope real, incluido el prefijo de Pages.
+    const prefix='https://academia.invalid/curso-pruebas/';
+    const scope=new URL('JAVASCRIPT/Avanzado/24.%20Service%20Workers/',prefix).href;
+    const resources=vm.runInNewContext(source+'\nRECURSOS_BASE;', {
+        self:{registration:{scope},addEventListener(){}}, URL
+    });
     assert.ok(resources.some(resource=>resource.endsWith('/css/academy.css')));
-    assert.ok(!resources.includes('./style.css'));
+    assert.ok(!resources.some(resource=>resource.endsWith('/style.css')));
+    assert.equal(new Set(resources).size,resources.length,'Sin recursos de precarga duplicados');
     for (const resource of resources) {
-        const target=path.resolve(path.dirname(workerPath),decodeURIComponent(resource));
+        assert.ok(resource.startsWith(prefix),'Recurso offline fuera de publicación: '+resource);
+        const relative=decodeURIComponent(resource.slice(prefix.length));
+        const target=path.resolve(root,relative);
         assert.ok(fs.existsSync(target), 'Recurso offline inexistente: '+resource);
+        if (fs.statSync(target).isDirectory()) {
+            assert.ok(fs.existsSync(path.join(target,'index.html')), 'Falta index de la URL de directorio: '+resource);
+        }
     }
 });
 

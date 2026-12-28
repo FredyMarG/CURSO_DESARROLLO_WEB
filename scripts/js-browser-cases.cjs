@@ -1675,14 +1675,23 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS M57: visita sin registro ni almacén',!(await container.getRegistration(scope))&&!(await native.has(name)));
     const other=await native.open(otherName);
     await other.put(probe,new w.Response('Ajena'));
+    // La instalación precarga recursos de varios MB y el panel espera hasta 4 s al controlador.
+    // Usa reloj real del servidor, sin reducir las comprobaciones ni convertir fallos en simulación.
+    async function esperarM57(label,condition){
+      for(let turn=0;turn<180;turn++){
+        await fetch('/__render_tick__',{cache:'no-store'});
+        if(condition())return;
+      }
+      throw new Error(label+' | '+status.textContent+' | '+log.textContent);
+    }
     async function action(id){
-      by(id).click();await esperarCambioNativo('M57 '+id,()=>!register.disabled,()=>({status:status.textContent,log:log.textContent}));
+      by(id).click();await esperarM57('M57 '+id,()=>!register.disabled);
     }
     try{
       await action('btnSwStatus');check('JS M57: consulta sin registro',status.textContent.includes('Sin registro propio'));
       await action('btnSwFetch');check('JS M57: sin controlador no solicita sonda',status.textContent.includes('No hay controlador propio'));
       register.focus();await action('btnSwRegister');
-      await esperarCambioNativo('M57 controlador propio',()=>container.controller?.scriptURL===script&&container.controller.state==='activated',()=>({status:status.textContent,controller:container.controller?.state}));
+      await esperarM57('M57 controlador propio',()=>container.controller?.scriptURL===script&&container.controller.state==='activated');
       const reg=await container.getRegistration(scope);
       check('JS M57: registro y controlador real en alcance exacto',reg?.scope===scope&&reg.active?.scriptURL===script&&d.activeElement===register&&await native.has(name));
       await action('btnSwStatus');check('JS M57: control acreditado por estado',status.textContent.includes('controlador de esta página: sí'));
