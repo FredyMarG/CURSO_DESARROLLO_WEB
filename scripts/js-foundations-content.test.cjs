@@ -2238,3 +2238,80 @@ test('Chrome: recorrido JS serializable dentro del script HTML sin cierre premat
     assert.doesNotMatch(source,/<\/script\s*>/i);
     assert.doesNotThrow(()=>new vm.Script(source));
 });
+
+test('Lab 12: worker literal precarga, espera y sirve solo su caché y rutas exactas',async()=>{
+    const dir='JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/';
+    const scope='https://lab12.invalid/curso/'+dir;
+    const name='curso-desarrollo-web-js-lab12-v1',probe=scope+'__lab12_probe__';
+    const events={},store=new Map(),net=[];let claimed=0,shouldFail=false;
+    const self={registration:{scope},clients:{async claim(){claimed++;}},addEventListener(type,fn){events[type]=fn;}};
+    const caches={
+      async open(key){assert.equal(key,name);return {
+        async addAll(urls){if(shouldFail)throw Error('ausente');for(const url of urls)store.set(url,new Response('precarga'));},
+        async put(url,value){store.set(url,value);}
+      };},
+      async match(req,opts){assert.equal(opts.cacheName,name);return store.get(req.url)?.clone();}
+    };
+    const fetch=async req=>{net.push(req.url);throw Error('sin red');};
+    vm.runInNewContext(read(dir+'sw.js'),{URL,Response,self,caches,fetch});
+    let pending;const waitUntil=p=>{pending=p;};
+    shouldFail=true;events.install({waitUntil});await assert.rejects(pending,/ausente/);
+    shouldFail=false;events.install({waitUntil});await pending;
+    assert.equal(await store.get(probe).clone().text(),'Lab 12 desde caché propia');
+    const rootURL='https://lab12.invalid/curso/';
+    for(const uri of store.keys()){
+      assert.ok(uri.startsWith(rootURL));
+      if(uri===probe)continue;
+      let relative=decodeURIComponent(uri.slice(rootURL.length));if(relative.endsWith('/'))relative+='index.html';
+      assert.ok(fs.existsSync(path.join(root,relative)),uri);
+    }
+    events.activate({waitUntil});await pending;assert.equal(claimed,1);
+    const ask=(url,method='GET')=>{let pending;events.fetch({request:{url,method},respondWith(p){pending=p;}});return pending;};
+    assert.equal(ask(probe,'POST'),undefined);assert.equal(ask(scope+'arbitrario'),undefined);
+    assert.equal(ask('https://ajena.invalid/index.html'),undefined);
+    assert.equal((await ask(probe)).headers.get('X-Lab12-Cache'),name);
+    assert.equal(await (await ask(scope+'index.html')).text(),'precarga');assert.equal(net.length,0);
+    store.delete(probe);assert.equal((await ask(probe)).status,503);assert.equal(net.length,0);
+    store.delete(scope+'index.html');assert.equal((await ask(scope+'index.html')).status,503);assert.equal(net.length,1);
+});
+
+test('Lab 12: controlador espera commit, protege alcance y usa feedback literal',async()=>{
+    const dir='JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/';
+    const scope='https://lab12.invalid/curso/'+dir,script=scope+'sw.js';
+    const elements=new Map(),actions=['guardar','leer','borrar','registrar','consultar','sonda','retirar'];let focus,opens=0,reads=0,reg,regCalls=0,deletes=0,close=0,tx,record,req;
+    function element(){return {events:{},dataset:{},value:'',textContent:'',disabled:false,addEventListener(k,f){this.events[k]=f;},focus(){focus=this;}};}
+    const by=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+    const buttons=actions.map(a=>{const b=by(a);b.dataset.lab12Action=a;return b;});
+    const db={createObjectStore(){},close(){close++;},transaction(store,mode){
+      assert.equal(store,'notas');
+      tx={objectStore(){return {
+        put(v,k){assert.equal(mode,'readwrite');assert.equal(k,'nota');record=v;return req={result:k};},
+        get(k){assert.equal(mode,'readonly');assert.equal(k,'nota');return req={result:record};},
+        delete(k){assert.equal(k,'nota');record=undefined;return req={};}
+      };}};return tx;
+    }};
+    const indexedDB={open(name,version){opens++;assert.equal(name,'curso-desarrollo-web-js-lab12-v1');assert.equal(version,1);const r={result:db};queueMicrotask(()=>r.onsuccess());return r;}};
+    const sw={async getRegistration(){return reg;},async register(){regCalls++;return {scope,active:{scriptURL:script}};},get controller(){return null;}};
+    const navigator={get serviceWorker(){reads++;return sw;}};
+    const caches={async has(){return false;},async delete(key){assert.equal(key,'curso-desarrollo-web-js-lab12-v1');deletes++;return true;}};
+    const document={getElementById:by,querySelectorAll(){return buttons;}};
+    vm.runInNewContext(read(dir+'lab12.js'),{document,navigator,indexedDB,caches,window:{isSecureContext:true},location:{href:scope+'index.html'},URL});
+    assert.equal(opens,0);assert.equal(reads,0);
+    const click=id=>by(id).events.click();
+    await click('guardar');assert.match(by('lab12Status').textContent,/1 a 120/);assert.equal(opens,0);
+    by('lab12Nota').value='<b>literal</b>';let done=click('guardar');
+    // La solicitud de escritura se ha creado pero la transacción todavía no finaliza.
+    await new Promise(resolve=>setImmediate(resolve));assert.ok(tx);assert.match(by('lab12Status').textContent,/curso/);
+    assert.ok(buttons.every(b=>b.disabled));tx.oncomplete();await done;
+    assert.match(by('lab12Status').textContent,/guardada/);assert.equal(close,1);assert.equal(focus,by('guardar'));
+    done=click('leer');await new Promise(resolve=>setImmediate(resolve));tx.oncomplete();await done;
+    assert.equal(by('lab12Status').textContent,'Nota: <b>literal</b>');assert.equal(by('lab12Status').innerHTML,undefined);
+    done=click('borrar');await new Promise(resolve=>setImmediate(resolve));tx.oncomplete();await done;assert.equal(record,undefined);
+    await click('sonda');assert.match(by('lab12Status').textContent,/Sin controlador propio/);
+    reg={scope:'https://lab12.invalid/',active:{scriptURL:'https://lab12.invalid/sw.js'}};
+    await click('retirar');assert.equal(deletes,0);assert.match(by('lab12Status').textContent,/registro superior/);
+    reg={scope,installing:{scriptURL:script}};
+    await click('retirar');assert.equal(deletes,0);assert.match(by('lab12Status').textContent,/termine la instalación/);
+    reg=undefined;await click('registrar');assert.equal(regCalls,1);assert.match(by('lab12Status').textContent,/espera activación/);
+    await click('retirar');assert.equal(deletes,1);assert.ok(buttons.every(b=>!b.disabled));
+});

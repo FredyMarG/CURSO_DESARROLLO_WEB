@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-ACTIVIDADES-01 · Lab 12 · 2026-12-27
+
+Mantener el modelo anterior como preparación, sin confundirlo con el uso de API nativa. IndexedDB conserva solo la nota, CacheStorage conserva respuestas HTTP y el worker controla solicitudes tras activarse. No force-activate ni limpieza global; registrar/retirar voluntariamente, proteger alcance/script y evitar retirada durante instalación. La lista exacta de precarga conserva los recursos esenciales propios y compartidos. El usuario comprueba la desconexión total por separado; un HIT no la acredita. Sin ampliar V1.0 ni catálogo. Evidencia diferenciada en AUDITORIAS.
+
 ## JS-AVANZADO-CONTENIDO-17 · 2026-12-27
 
 M58: copia selectiva de ramas, no inmutabilidad profunda ni clon universal; M59: separar instancia de módulo de entorno por llamada, URL data fija solo para editor, importación real local y Node como alternativa opcional; M60: contrato explícito de enteros seguros no negativos y proveedor síncrono, error intacto y prueba unitaria separada de integración. Mantener archivos de guía compartidos, no nuevos cursos ni tecnologías, preservar plantilla, rutas, progreso, actas y estándar. Las soluciones y pruebas son verificables, no acreditación automática de dominio. Evidencias y pendientes en AUDITORIAS, TAREAS y matriz JS.

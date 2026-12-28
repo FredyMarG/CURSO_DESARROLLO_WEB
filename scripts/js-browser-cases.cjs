@@ -2678,8 +2678,60 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     const s = labSnippets['Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html'];
     const r = await runLabInFrame(s.html, s.js);
     const parsed = JSON.parse(r.d.querySelector('#salida').textContent);
-    check('JS Lab 12 ejecución real: detecta cachés obsoletas para limpieza en activate', Array.isArray(parsed.obsoletas) && parsed.obsoletas[0] === 'app-v1');
+    check('JS Lab 12 modelo ejecutado: detecta cachés obsoletas para limpieza en activate', Array.isArray(parsed.obsoletas) && parsed.obsoletas[0] === 'app-v1');
     r.cleanup();
+  }
+
+  // Lab 12: transacciones IndexedDB, CacheStorage y control real; no se confunde con el modelo anterior.
+  {
+    const route='JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html';
+    frame.style.width='1366px';await go(route);
+    let d=page(),w=browser();
+    const name='curso-desarrollo-web-js-lab12-v1',otherName=name+'-ajena';
+    const scope=new w.URL('./',w.location.href).href,script=new w.URL('./sw.js',scope).href;
+    const probe=new w.URL('./__lab12_probe__',scope).href;
+    let sw=w.navigator.serviceWorker,native=w.caches;
+    const by=id=>d.getElementById(id),button=id=>d.querySelector('[data-lab12-action="'+id+'"]');
+    async function tick(label,condition){
+      for(let turn=0;turn<180;turn++){await fetch('/__render_tick__',{cache:'no-store'});if(condition())return;}
+      throw new Error('Lab 12 '+label+' | '+by('lab12Status').textContent);
+    }
+    async function action(id){
+      const b=button(id);b.focus();b.click();await tick(id,()=>!b.disabled);
+      check('JS Lab12 foco '+id,d.activeElement===b);
+      return by('lab12Status').textContent;
+    }
+    check('JS Lab12 visita sin almacenamiento o registro',!(await native.has(name))&&!(await sw.getRegistration(scope))&&!(await w.indexedDB.databases()).some(db=>db.name===name));
+    const other=await native.open(otherName);await other.put(probe,new w.Response('Ajena'));
+    try{
+      check('JS Lab12 nota vacía rechazada',(await action('guardar')).includes('1 a 120'));
+      by('lab12Nota').value='<b>nota literal</b>';
+      check('JS Lab12 escritura confirmada por commit',(await action('guardar')).includes('guardada'));
+      check('JS Lab12 lectura literal',(await action('leer'))==='Nota: <b>nota literal</b>'&&!by('lab12Status').querySelector('b'));
+      await go(route);d=page();w=browser();sw=w.navigator.serviceWorker;native=w.caches;
+      check('JS Lab12 nota persistida tras recarga',(await action('leer'))==='Nota: <b>nota literal</b>');
+      check('JS Lab12 sonda sin controlador rechazada',(await action('sonda')).includes('Sin controlador propio'));
+      await action('registrar');
+      await tick('controlador real',()=>w.navigator.serviceWorker.controller?.scriptURL===script&&w.navigator.serviceWorker.controller.state==='activated');
+      check('JS Lab12 controla el alcance y consulta caché',(await action('consultar')).includes('controlador: sí; caché propia: sí'));
+      check('JS Lab12 HIT no lee de caché ajena',(await action('sonda'))==='HIT: Lab 12 desde caché propia'&&await (await (await native.open(otherName)).match(probe)).text()==='Ajena');
+      const own=await native.open(name);
+      check('JS Lab12 precarga HTML y CSS compartido',!!(await own.match(scope+'index.html'))&&!!(await own.match(new w.URL('../../../../RESOURCES%20COURSE/css/academy.css',scope).href)));
+      await go(route);d=page();w=browser();sw=w.navigator.serviceWorker;native=w.caches;
+      check('JS Lab12 recarga controlada y nota conservada',w.navigator.serviceWorker.controller?.scriptURL===script&&(await action('leer'))==='Nota: <b>nota literal</b>');
+      await action('borrar');check('JS Lab12 nota ausente tras borrar',(await action('leer'))==='Sin nota guardada.');
+      await action('retirar');check('JS Lab12 retirada propia conserva caché ajena',!(await native.has(name))&&await native.has(otherName));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('Lab12 viewport '+width,()=>w.innerWidth===width);
+        check('JS Lab12 sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+      }
+    }finally{
+      const reg=await w.navigator.serviceWorker.getRegistration(scope);
+      if(reg?.scope===scope&&reg.active?.scriptURL===script)await reg.unregister();
+      await native.delete(name);await native.delete(otherName);
+      await go('JAVASCRIPT/index.html');
+    }
+    check('JS Lab12 sin registro propio al salir',!(await browser().navigator.serviceWorker.getRegistration(scope)));
   }
 
   const evalConfigs = [

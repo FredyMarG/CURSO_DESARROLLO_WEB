@@ -1,5 +1,9 @@
 # Inventario de infraestructura — línea base inmutable
 
+## Clasificación puntual Lab 12 JavaScript · 2026-12-27
+
+Base exacta `576e6868d7cb81c2fc72ecfe9d503cc838dc520d`. Se incorporan `JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/lab12.js` (controlador didáctico nativo solicitado por el laboratorio) y `sw.js` (worker local de la misma práctica). Ambos son activos, no históricos ni nuevos recursos de catálogo; el HTML conserva su ruta y dependencias visuales centralizadas. No alteran los registros de la línea base del inventario. Las pruebas verifican aislamiento de alcance y caché.
+
 ## Clasificación puntual M48 Canvas · 2026-12-27
 
 Base exacta `8c779008105bdbc871f7d956d396bfd443dc0b46`. `JAVASCRIPT/Avanzado/15. Canvas/app.js` (blob 9846d57777de5e2eb2fb4c9e9174135d7df62687) se conserva como histórico no cargado por su presentación; contiene controlador antiguo de Screen y navegación. La vista activa usa `main.js` más el motor central. La búsqueda de la ruta textual exacta recuperó el inventario histórico; no prueba inexistencia de consumidores indirectos. No eliminar sin análisis de dependencias autorizado. No alterar las filas históricas del inventario.

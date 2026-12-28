@@ -1,26 +1,27 @@
 <!doctype html>
-<!-- Modelo de selección de versiones; el reto posterior requiere un Service Worker real. -->
+<!-- Modelo de selección de versiones y práctica con las tres API nativas, sin registro automático. -->
 <html lang="es" data-academy-view="ejercicio-template">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Lab 12 · Caché y Service Worker | JavaScript</title>
+    <title>Lab 12 · IndexedDB, Caché y Service Worker | JavaScript</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="lab12.js" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html">
     <main class="academy-practice">
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 12 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <h1>Lab 12 · Caché y Service Worker</h1>
-            <p class="academy-practice-description">Prerrequisitos: M51 · IndexedDB, M56 · Cache, M57 · Service Workers. Gestiona versionado de caché estática (caches.open / caches.delete) y registro seguro con scope.</p>
+            <h1>Lab 12 · IndexedDB, caché y Service Worker</h1>
+            <p class="academy-practice-description">Prerrequisitos: M51 · IndexedDB, M56 · Cache, M57 · Service Workers. Distingue una nota persistida por transacción IndexedDB de una respuesta HTTP almacenada en CacheStorage y del control de solicitudes por Service Worker.</p>
         </header>
         <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
             <article class="academy-card-panel">
-                <h2>Preparación en Git Bash y código real</h2>
+                <h2>Modelo reproducible en Git Bash</h2>
                 <p><strong>Requisitos de conexión:</strong> Requiere servidor HTTP local (localhost) o HTTPS para Service Workers y Cache API.</p>
                 <pre class="code-block"><code>mkdir lab-06c-pwa-offline && cd lab-06c-pwa-offline
 touch index.html app.js</code></pre>
@@ -43,7 +44,7 @@ function cachésObsoletas(nombresExistentes, versionActual, propiasAntiguas) {
     if (!Array.isArray(nombresExistentes) || !Array.isArray(propiasAntiguas) || !versionActual) return [];
     return nombresExistentes.filter(nombre =&gt; propiasAntiguas.includes(nombre) &amp;&amp; nombre !== versionActual);
 }
-// Verifica disponibilidad de APIs antes de registrar Service Worker con scope local.
+// Comprueba la presencia de las API; no las ejecuta ni registra un Service Worker.
 const soporte = {
     indexedDB: "indexedDB" in window,
     caches: "caches" in window,
@@ -57,16 +58,54 @@ document.querySelector("#salida").textContent = JSON.stringify({ soporte, obsole
                 <p><strong>Resultado esperado:</strong> obsoletas devuelve ["app-v1"] conservando "app-v2" y "ajena"; soporte indica presencia de APIs, no acceso efectivo. Este código selecciona nombres en memoria: no abre cachés ni instala un Service Worker.</p>
                 <p><strong>Errores frecuentes:</strong> Borrar cachés ajenas durante activate, eliminar una versión aún necesaria o registrar el SW sin comprobar "serviceWorker" in navigator.</p>
                 <h3>Reto autónomo</h3>
-                <p>Crea sw.js en la misma carpeta aplicando estrategia Cache-First para index.html y app.js.</p>
+                <p>Antes de consultar la solución nativa, diseña un sw.js Cache-First, un registro IndexedDB que sobreviva la recarga y una comprobación de control y recuperación offline. Predice qué almacén conserva cada dato.</p>
                 <div class="academy-hints-list">
                     <details><summary>Nivel 1 · Orientación</summary><p>Cada versión nueva de la app debe cambiar el nombre de la caché (ej. <code>app-v2</code>) y limpiar exclusivamente versiones propias obsoletas en <code>activate</code> cuando ya no se usen.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Comprueba <code>"caches" in window</code> y <code>"serviceWorker" in navigator</code> antes de invocarlas.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Contrasta claves con una lista explícita de versiones propias antiguas y excluye la versión actual. 2) Elimina solo las candidatas verificadas con <code>caches.delete(clave)</code>.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>cachésObsoletas(["app-v1", "app-v2", "ajena"], "app-v2", ["app-v1"])</code> devuelve <code>["app-v1"]</code>.</p></details>
+                    <details><summary>Nivel 4 · Solución del modelo y verificación</summary><p><code>cachésObsoletas(["app-v1", "app-v2", "ajena"], "app-v2", ["app-v1"])</code> devuelve <code>["app-v1"]</code>.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
             </article>
+        </section>
+        <!-- Práctica nativa; no registra un worker ni abre almacenamiento al cargar la página. -->
+        <section class="academy-card-panel" aria-labelledby="lab12RealTitle">
+            <h2 id="lab12RealTitle">Recorrido nativo: persistencia, precarga y control</h2>
+            <p>El modelo anterior solo selecciona nombres. En HTTPS o localhost, ejecuta la práctica real con los controles siguientes. En file:// puedes leer el modelo y reproducirlo en los archivos anteriores; las API nativas pueden no estar habilitadas.</p>
+            <ol>
+                <li>Escribe una nota, guarda y consulta. Recarga y vuelve a consultar: la lectura debe conservar el texto.</li>
+                <li>Registra el worker; consulta hasta observar controlador: sí y caché propia: sí. Registrar no equivale a controlar. Si queda esperando, cierra otras pestañas de esta práctica y recarga.</li>
+                <li>Solicita la sonda: espera HIT con el texto desde caché propia. En DevTools, activa Offline, recarga y repite; restaura la conexión después.</li>
+                <li>Espera a que termine la instalación antes de retirar el registro y caché del laboratorio; recarga y verifica ausencia. Borra la nota por separado: no se borra ninguna base ajena.</li>
+            </ol>
+            <div class="academy-horizontal-grid">
+                <article class="academy-card-panel">
+                    <h3>IndexedDB: registro propio</h3>
+                    <label for="lab12Nota">Nota (1 a 120 caracteres)</label>
+                    <input id="lab12Nota" type="text" maxlength="120">
+                    <button class="academy-btn" type="button" data-lab12-action="guardar">Guardar nota</button>
+                    <button class="academy-btn" type="button" data-lab12-action="leer">Leer nota</button>
+                    <button class="academy-btn" type="button" data-lab12-action="borrar">Borrar nota</button>
+                </article>
+                <article class="academy-card-panel">
+                    <h3>Cache API y Service Worker</h3>
+                    <button class="academy-btn" type="button" data-lab12-action="registrar">Registrar worker</button>
+                    <button class="academy-btn" type="button" data-lab12-action="consultar">Consultar estado</button>
+                    <button class="academy-btn" type="button" data-lab12-action="sonda">Consultar sonda</button>
+                    <button class="academy-btn" type="button" data-lab12-action="retirar">Retirar registro y caché</button>
+                </article>
+            </div>
+            <p id="lab12Status" role="status" aria-live="polite">Sin operaciones ejecutadas.</p>
+            <h3>Solución y verificación</h3>
+            <details><summary>Solucionario razonado completo</summary>
+                <p>Consulta los archivos de la propia práctica: <a href="lab12.js">lab12.js</a> y <a href="sw.js">sw.js</a>. Crea una carpeta temporal con Git Bash y reproduce la estructura relativa de recursos del curso; los archivos reales ya funcionan en el servidor local de la academia. IndexedDB abre el almacén notas de una base exclusiva y espera al evento complete. El SW precarga recursos y una sonda sintética con waitUntil, solo responde GET de URLs propias exactas y consulta un único nombre de caché. Cache-First sirve una instantánea: cambia la versión para actualizar los recursos, y retira versiones conocidas mediante una acción explícita. No borra por prefijo ni fuerza activación.</p>
+                <p>Varía el texto vacío (error), caracteres especiales (texto literal), nota ausente, sonda sin controlador (error), recarga tras guardado (persistencia) y nota retirada (ausencia). Si un recurso no se puede precargar, revisa Red y consola: no declares la instalación completada. Un HIT no demuestra por sí solo toda la aplicación offline; verifica la recarga desconectada y los recursos.</p>
+                <p>Alternativa válida: estrategia Network-First para recursos cambiantes con fallback explícito; explica cuál conviene y conserva la misma separación de responsabilidades. En Application, identifica únicamente la base y caché curso-desarrollo-web-js-lab12-v1. Verifica que almacenes ajenos conservan sus datos.</p>
+            </details>
+            <p>Referencias técnicas (consulta opcional en línea): <a href="https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event">commit de una transacción (MDN)</a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/ExtendableEvent/waitUntil">ciclo de vida con waitUntil (MDN)</a>.</p>
+            <h3>Criterios observables</h3>
+            <ul><li>Transacción real, lectura después de recargar y ausencia tras borrar.</li><li>Registro y controlador distinguidos, sonda real con HIT; recarga offline verificada por separado.</li><li>Error visible, foco recuperado, sin limpieza global ni ejecución automática.</li></ul>
         </section>
         <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav>
     </main>
