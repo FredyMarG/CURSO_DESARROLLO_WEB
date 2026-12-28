@@ -33612,3 +33612,36 @@ html:root:root body [data-project-demo="data-analytics-studio"] .csv-navigation 
     gap: .5rem; /* Separa acciones adyacentes. */
     align-items: center; /* Alinea texto de rango y botones. */
 }
+
+
+/* Proyectos 13/14: reflujo de datos locales y controles de teclado. */
+html:root:root body [data-project-demo="tablero-kanban"] .kanban-task-text {
+    margin: 0; /* Retira margen de párrafo dentro de tarjeta compacta. */
+    overflow-wrap: anywhere; /* Parte tareas largas aunque carezcan de espacios. */
+}
+html:root:root body [data-project-demo="tablero-kanban"] #kanban-status,
+html:root:root body [data-project-demo="tablero-kanban"] #kanban-storage,
+html:root:root body [data-project-demo="notes-workspace"] #noteStorage {
+    overflow-wrap: anywhere; /* Evita ampliar el panel por mensajes de datos. */
+}
+html:root:root body [data-project-demo="notes-workspace"] button.note-item {
+    color: inherit; /* Mantiene contraste del texto de academia. */
+    width: 100%; /* Presenta cada nota como fila seleccionable. */
+    text-align: start; /* Alinea título y etiqueta al inicio. */
+    overflow-wrap: anywhere; /* Permite títulos y etiquetas sin espacios. */
+}
+html:root:root body [data-project-demo="notes-workspace"] .note-tag {
+    display: block; /* Sitúa la etiqueta bajo el título de nota. */
+    font-size: .78rem; /* Distingue jerarquía de metadatos y título. */
+    color: #cbd5e1; /* Mantiene contraste suficiente sobre panel oscuro. */
+}
+html:root:root body [data-project-demo="notes-workspace"] .preview {
+    overflow-wrap: anywhere; /* Conserva texto literal sin desbordamiento horizontal. */
+}
+html:root:root body [data-project-demo="notes-workspace"] button[aria-disabled="true"] {
+    opacity: .65; /* Indica operación no disponible sin quitar foco. */
+    cursor: not-allowed; /* Comunica que el manejador ignora activación. */
+}
+html:root:root body [data-project-demo="notes-workspace"] #btnExportBackup[hidden] {
+    display: none; /* Respeta hidden aun si el estilo de botón fija display. */
+}

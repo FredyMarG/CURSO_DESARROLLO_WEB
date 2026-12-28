@@ -2915,6 +2915,91 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }finally{delete file.files;frame.style.width='1366px';}
   }
 
+
+  // Proyectos 13/14: identidades, movimiento/selección por teclado y persistencia de datos.
+  {
+    const route='JAVASCRIPT/Proyectos/Tablero Kanban/index.html',key='kanban_estado';
+    await go(route);const old=browser().localStorage.getItem(key);
+    try{
+      const raw=JSON.stringify({pendiente:[null,{id:'1',texto:'TareaCI'+'X'.repeat(150),prioridad:'alta'}],progreso:[{id:'1',texto:'DuplicadoCI'},{id:'2',texto:'Válida',prioridad:'baja'}],completado:[]});
+      browser().localStorage.setItem(key,raw);await go(route);
+      let d=page(),w=browser(),b=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="tablero-kanban"]');
+      const card=id=>[...root.querySelectorAll('.tarjeta')].find(el=>el.dataset.id===id);
+      const action=(id,a)=>card(id).querySelector('[data-action="'+a+'"]');
+      check('JS Kanban recuperación parcial y original',root.querySelectorAll('.tarjeta').length===2&&!root.textContent.includes('DuplicadoCI')&&w.localStorage.getItem(key)===raw&&b('kanban-storage').textContent.includes('solo en esta sesión'));
+      action('1','next').focus();action('1','next').click();
+      check('JS Kanban mueve con botón y restaura foco',card('1').closest('.columna').dataset.columna==='progreso'&&d.activeElement===action('1','next')&&w.localStorage.getItem(key)===raw);
+      action('1','next').focus();action('1','next').click();
+      check('JS Kanban extremo conserva foco en control de tarjeta',card('1').closest('.columna').dataset.columna==='completado'&&card('1').contains(d.activeElement));
+      b('filtro-prioridad').value='alta';b('filtro-prioridad').dispatchEvent(new w.Event('change',{bubbles:true}));
+      check('JS Kanban filtro solo cambia vista',root.querySelectorAll('.tarjeta').length===1&&w.localStorage.getItem(key)===raw);
+      b('filtro-prioridad').value='todas';b('filtro-prioridad').dispatchEvent(new w.Event('change',{bubbles:true}));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Kanban reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+      frame.style.width='1366px';w.localStorage.setItem(key,JSON.stringify({pendiente:[],progreso:[],completado:[]}));await go(route);d=page();w=browser();root=d.querySelector('[data-project-demo="tablero-kanban"]');
+      const prior=w.Date.now;try{
+        w.Date.now=()=>123;
+        for(const value of ['Primera CI','Segunda CI']){b('texto-tarea').value=value;b('form-tarea').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));}
+      }finally{w.Date.now=prior;}
+      check('JS Kanban dos altas misma marca temporal conservan IDs',JSON.parse(w.localStorage.getItem(key)).pendiente.map(n=>n.id).join(',')==='123,123-1');
+      const transfer=new w.DataTransfer();transfer.setData('text/plain',JSON.stringify({id:'123',origen:'pendiente'}));
+      root.querySelector('[data-columna="progreso"] .contenedor-tarjetas').dispatchEvent(new w.DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer}));
+      check('JS Kanban arrastre actualiza estado persistido',card('123').closest('.columna').dataset.columna==='progreso'&&JSON.parse(w.localStorage.getItem(key)).progreso[0].id==='123');
+      await go(route);d=page();w=browser();root=d.querySelector('[data-project-demo="tablero-kanban"]');
+      check('JS Kanban recarga mantiene movimiento',card('123').closest('.columna').dataset.columna==='progreso');
+      action('123','delete').focus();action('123','delete').click();
+      check('JS Kanban eliminación persistida y foco predecible',!card('123')&&JSON.parse(w.localStorage.getItem(key)).progreso.length===0&&d.activeElement===b('texto-tarea'));
+    }finally{frame.style.width='1366px';if(old===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,old);}
+  }
+  {
+    const route='JAVASCRIPT/Proyectos/Notes Workspace/index.html';
+    await go(route);
+    let d=page(),w=browser(),b=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="notes-workspace"]');
+    const ready=()=>b('btnNewNote').getAttribute('aria-disabled')==='false';
+    await waitFor('Notes inicialización real',ready);
+    check('JS Notes origen persistente y etiquetas',b('noteStorage').textContent.includes('IndexedDB')&&!!d.querySelector('label[for="noteTitle"]')&&!!d.querySelector('label[for="noteBody"]'));
+    const edit=(id,value)=>{b(id).value=value;b(id).dispatchEvent(new w.Event('input',{bubbles:true}));};
+    let createdId=null;
+    const noteBtn=()=>[...b('notesList').querySelectorAll('button')].find(x=>x.dataset.id===createdId);
+    try{
+      b('btnNewNote').click();await waitFor('Notes alta y transacción',()=>ready()&&b('noteTitle').value==='Nueva nota');createdId=b('notesList').querySelector('button[aria-pressed="true"]').dataset.id;
+      check('JS Notes nueva nota con foco',d.activeElement===b('noteTitle')&&b('noteStatus').textContent.includes('IndexedDB'));
+      edit('noteTitle','Nota CI '+'X'.repeat(160));edit('noteTag','ci-tag');edit('noteBody','<img src=x onerror=alert(1)> '+'B'.repeat(200));
+      check('JS Notes texto externo literal y edición pendiente',b('notePreview').textContent.includes('<img src=x')&&!b('notePreview').querySelector('img')&&b('btnDiscardNote').getAttribute('aria-disabled')==='false');
+      b('btnNewNote').click();check('JS Notes impide pérdida por nueva nota',b('noteTitle').value.includes('Nota CI')&&b('noteStatus').textContent.includes('Guarda o descarta'));
+      b('btnSaveNote').click();await waitFor('Notes guardar transacción real',()=>ready()&&!!noteBtn());
+      check('JS Notes guardado anunciado por medio real',b('noteStatus').textContent.includes('IndexedDB')&&b('btnDiscardNote').getAttribute('aria-disabled')==='true');
+      b('btnFavNote').click();await waitFor('Notes favorito persistido',()=>ready()&&b('btnFavNote').getAttribute('aria-pressed')==='true');
+      check('JS Notes favorito identificado',noteBtn().textContent.includes('⭐'));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Notes reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+      frame.style.width='1366px';await go(route);d=page();w=browser();root=d.querySelector('[data-project-demo="notes-workspace"]');
+      await waitFor('Notes recarga y nota persistida',()=>ready()&&!!noteBtn());
+      if(noteBtn().getAttribute('aria-pressed')!=='true'){noteBtn().focus();noteBtn().click();}
+      check('JS Notes recarga conserva cuerpo y favorito',b('noteBody').value.includes('<img src=x')&&b('btnFavNote').getAttribute('aria-pressed')==='true');
+      edit('noteSearch','ci-tag');check('JS Notes filtra por etiqueta',b('notesList').querySelectorAll('button').length>=1&&!!noteBtn());
+      edit('noteBody','texto no guardado');b('btnDiscardNote').click();
+      check('JS Notes descartar vuelve a versión guardada',b('noteBody').value.includes('<img src=x'));
+      edit('noteSearch','');b('btnDelNote').click();await waitFor('Notes eliminación confirmada',()=>ready()&&!noteBtn());
+      await go(route);d=page();w=browser();await waitFor('Notes recarga tras eliminar',ready);
+      check('JS Notes borrado persistido en IndexedDB',!noteBtn());createdId=null;
+    }finally{
+      frame.style.width='1366px';
+      if(createdId){
+        edit('noteSearch','');
+        if(noteBtn()){
+          if(b('btnDiscardNote').getAttribute('aria-disabled')==='false')b('btnDiscardNote').click();
+          if(noteBtn().getAttribute('aria-pressed')!=='true')noteBtn().click();
+          b('btnDelNote').click();await waitFor('Notes limpia fixture',ready);
+        }
+      }
+    }
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

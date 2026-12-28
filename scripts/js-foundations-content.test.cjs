@@ -2758,3 +2758,77 @@ test('Proyectos 11/12: ejemplos literales reproducibles',()=>{
   const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
  }
 });
+
+
+// Proyectos 13/14: regresión de persistencia, identidad y edición.
+const project13and14Json=x=>JSON.parse(JSON.stringify(x));
+function project13Fixture(raw,blocked=false){
+ let saved=raw,writes=0,active=null;
+ const nodes=new Map();
+ function el(id=''){return {id,value:'',textContent:'',dataset:{},children:[],classList:{add(){},remove(){}},addEventListener(type,fn){this[type]=fn},setAttribute(){},querySelectorAll(){return[]},focus(){active=this}};}
+ const get=id=>{if(!nodes.has(id))nodes.set(id,el(id));return nodes.get(id)};
+ const board=el();
+ const ctx={structuredClone,Date:{now:()=>123},document:{getElementById:get,querySelector:()=>board,get activeElement(){return active}},localStorage:{getItem:()=>saved,setItem(k,v){if(blocked)throw Error('denegado');saved=v;writes++;}}};
+ let code=read('JAVASCRIPT/Proyectos/Tablero Kanban/app.js')+'\nglobalThis.inspect={recoverBoard,moverTarea,eliminarTarea,uniqueId,get:()=>estadoKanban,writable:()=>storageWritable};';
+ vm.runInNewContext(code,ctx);return {api:ctx.inspect,get,stored:()=>saved,writes:()=>writes};
+}
+test('Kanban protege copia parcial, recupera identidad única, mueve sin perder datos',()=>{
+ const raw=JSON.stringify({pendiente:[null,{id:'1',texto:'A',prioridad:'alta'},{id:'2',texto:55}],progreso:[{id:'1',texto:'Duplicado'},{id:'3',texto:'B',prioridad:'x'}],completado:[]});
+ const f=project13Fixture(raw);assert.deepEqual(project13and14Json(f.api.get()),{pendiente:[{id:'1',texto:'A',prioridad:'alta'}],progreso:[{id:'3',texto:'B',prioridad:'media'}],completado:[]});
+ assert.equal(f.api.writable(),false);assert.equal(f.api.moverTarea('1','pendiente','progreso'),true);assert.equal(f.api.moverTarea('1','pendiente','completado'),false);
+ assert.equal(f.api.get().progreso[1].id,'1');assert.equal(f.stored(),raw);assert.equal(f.writes(),0);
+ assert.equal(f.api.moverTarea('1','__proto__','progreso'),false);
+});
+test('Kanban IDs tiempo repetido, persistencia sana y edición denegada',()=>{
+ const f=project13Fixture(null);assert.equal(f.writes(),0);
+ f.get('texto-tarea').value='Una';f.get('form-tarea').submit({preventDefault(){}});
+ f.get('texto-tarea').value='Dos';f.get('form-tarea').submit({preventDefault(){}});
+ assert.deepEqual(project13and14Json(f.api.get().pendiente.map(n=>n.id)),['1','123','123-1']);assert.equal(f.writes(),2);
+ f.api.eliminarTarea('123','pendiente');assert.equal(JSON.parse(f.stored()).pendiente.length,2);
+ const broken=project13Fixture('null');assert.equal(broken.api.writable(),false);assert.equal(broken.stored(),'null');
+ const denied=project13Fixture(null,true);denied.get('texto-tarea').value='Sesión';denied.get('form-tarea').submit({preventDefault(){}});
+ assert.equal(denied.api.get().pendiente.at(-1).texto,'Sesión');assert.match(denied.get('kanban-storage').textContent,/solo en esta sesión/);
+});
+function project14Fixture({raw=null,idb=false,rows=[],existing=true,denyWrite=false}={}){
+ let saved=raw,writes=0,active,dbRows=new Map(rows.map(x=>[x.id,x])),aborts=false;
+ const nodes=new Map();
+ function el(id=''){return {id,value:'',textContent:'',children:[],dataset:{},attrs:{},hidden:false,disabled:false,addEventListener(type,fn){this[type]=fn},setAttribute(k,v){this.attrs[k]=v},append(...x){this.children.push(...x)},appendChild(x){this.children.push(x)},replaceChildren(...x){this.children=x},querySelectorAll(){return this.children.filter(x=>x.dataset?.id)},focus(){active=this}};}
+ const get=id=>{if(!nodes.has(id))nodes.set(id,el(id));return nodes.get(id)};
+ const connection={objectStoreNames:{contains:()=>existing},createObjectStore(){},close(){},transaction(store,mode){
+  let tx={objectStore(){return {getAll(){return op(()=>[...dbRows.values()])},put(v){return op(()=>{dbRows.set(v.id,project13and14Json(v));return v.id})},delete(id){return op(()=>dbRows.delete(id))}}}};
+  function op(fn){const req={};queueMicrotask(()=>{if(aborts&&mode==='readwrite'){tx.error=Error('abortado');tx.onabort?.();return;}req.result=fn();tx.oncomplete?.();});return req;}
+  return tx;
+ }};
+ const indexedDB={open(){if(!idb)throw Error('bloqueado');let req={result:connection};queueMicrotask(()=>{if(!existing)req.onupgradeneeded?.({oldVersion:0});req.onsuccess?.();});return req;}};
+ const context={document:{getElementById:get,createElement:el,get activeElement(){return active}},localStorage:{getItem:()=>saved,setItem(k,v){if(denyWrite)throw Error('denegado');saved=v;writes++;}},indexedDB,Date};
+ const code=read('JAVASCRIPT/Proyectos/Notes Workspace/app.js').replace('setBusy(true);initialize();','setBusy(true);globalThis.ready=initialize();globalThis.inspect={get:()=>({notes,activeId,backend,dirty,busy}),normalize};');
+ vm.runInNewContext(code,context);
+ return {api:context.inspect,get,ready:context.ready,stored:()=>saved,writes:()=>writes,dbRows,abortWrites:()=>{aborts=true}};
+}
+const project14Note={id:'base',title:'Base',tag:'guia',body:'Contenido',fav:false,updatedAt:'2026-01-01T00:00:00.000Z'};
+test('Notes fallback guarda, elimina y preserva vacío al recargar',async()=>{
+ const f=project14Fixture({raw:JSON.stringify([project14Note])});await f.ready;
+ assert.equal(f.api.get().backend,'localStorage');assert.equal(f.get('noteTitle').value,'Base');
+ f.get('noteTitle').value='Editada';f.get('noteTitle').input();await f.get('btnNewNote').click();assert.equal(f.api.get().notes.length,1);assert.match(f.get('noteStatus').textContent,/Guarda o descarta/);
+ await f.get('btnSaveNote').click();assert.equal(JSON.parse(f.stored())[0].title,'Editada');assert.match(f.get('noteStatus').textContent,/localStorage/);
+ await f.get('btnDelNote').click();assert.equal(f.stored(),'[]');assert.equal(f.api.get().notes.length,0);
+ const again=project14Fixture({raw:f.stored()});await again.ready;assert.equal(again.api.get().notes.length,0);
+});
+test('Notes respaldo dañado protegido y escritura fallida no promete persistencia',async()=>{
+ const raw=JSON.stringify([null,project14Note]);const f=project14Fixture({raw});await f.ready;assert.equal(f.api.get().backend,'memoria');assert.equal(f.api.get().notes.length,1);await f.get('btnDelNote').click();assert.equal(f.stored(),raw);assert.equal(f.writes(),0);
+ const denied=project14Fixture({raw:JSON.stringify([project14Note]),denyWrite:true});await denied.ready;await denied.get('btnFavNote').click();assert.equal(denied.api.get().backend,'memoria');assert.match(denied.get('noteStatus').textContent,/memoria/);assert.equal(JSON.parse(denied.stored())[0].fav,false);
+});
+test('Notes doble IndexedDB: no recrea vacía existente; si aborta, modo sesión explícito',async()=>{
+ const empty=project14Fixture({idb:true});await empty.ready;assert.equal(empty.api.get().notes.length,0);
+ const fresh=project14Fixture({idb:true,existing:false});await fresh.ready;assert.equal(fresh.dbRows.has('welcome'),true);
+ const f=project14Fixture({idb:true,rows:[project14Note]});await f.ready;assert.equal(f.api.get().backend,'IndexedDB');f.abortWrites();await f.get('btnDelNote').click();
+ assert.equal(f.dbRows.has('base'),true);assert.equal(f.api.get().notes.length,0);assert.equal(f.api.get().backend,'memoria');assert.match(f.get('noteStorage').textContent,/solo en esta sesión/);
+});
+
+test('Proyectos 13/14: ejemplos literales reproducibles',()=>{
+ for(const [dir,expected] of [['Tablero Kanban',['0 1 1','0 1']],['Notes Workspace',['Inicial Editada','[]']]]){
+  const out=[],ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+  const guide=read('JAVASCRIPT/Proyectos/'+dir+'/documentacion/01-guia-construccion.md');
+  const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
+ }
+});

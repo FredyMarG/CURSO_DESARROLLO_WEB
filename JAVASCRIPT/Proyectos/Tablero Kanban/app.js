@@ -1,273 +1,185 @@
 /**
- * ============================================================================
- * LÓGICA DE TABLERO KANBAN — DRAG & DROP, PRIORIDADES, FILTROS Y ACCESIBILIDAD
- * Incluye movimiento por teclado (⬅/➡), contadores, eliminación segura y
- * persistencia en localStorage con recuperación ante JSON inválido.
- * ============================================================================
+ * Tablero Kanban: conserva tareas por columna, prioridad, filtros,
+ * botones de movimiento y Drag & Drop, con recuperación de almacenamiento.
+ * Depende de index.html y CSS centralizado; datos offline, sin servidor.
  */
 "use strict";
-
-// Constante COLUMNS: inicializa el arreglo de elementos (["pendiente", "progreso", "completado"]).
-const COLUMNS = ["pendiente", "progreso", "completado"];
-// Constante DEFAULT_STATE: construye el objeto de configuración o estado para Tablero Kanban.
+const COLUMNS = ["pendiente", "progreso", "completado"]; // Orden de movimientos adyacentes.
+const NAMES = {pendiente:"Por hacer", progreso:"En progreso", completado:"Completado"};
+const PRIORITIES = ["alta","media","baja"];
+const STORAGE_KEY = "kanban_estado"; // Clave histórica: no migrar ni borrar datos.
 const DEFAULT_STATE = {
-  pendiente: [{ id: "1", texto: "Aprender HTML & CSS", prioridad: "alta" }],
-  progreso: [{ id: "2", texto: "Aprender JavaScript", prioridad: "media" }],
-  completado: []
+  pendiente:[{id:"1",texto:"Aprender HTML & CSS",prioridad:"alta"}],
+  progreso:[{id:"2",texto:"Aprender JavaScript",prioridad:"media"}],
+  completado:[]
 };
+const emptyBoard = () => ({pendiente:[],progreso:[],completado:[]});
+const by = id => document.getElementById(id);
+const inputTarea = by("texto-tarea"), prioridadSelect = by("prioridad-tarea");
+const buscarInput = by("buscar-kanban"), filtroPrioridad = by("filtro-prioridad");
+const status = by("kanban-status"), storageStatus = by("kanban-storage");
+const board = document.querySelector('[data-project-demo="tablero-kanban"]');
+let storageWritable = true;
 
-// Función cargarEstado (sin parámetros): encapsula esta lógica de Tablero Kanban.
-function cargarEstado() {
-  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
-  try {
-    // Recupera datos persistidos en localStorage para inicializar raw.
-    const raw = localStorage.getItem("kanban_estado");
-    // Corta la ejecución temprana si falta raw) return structuredClone(DEFAULT_STA para evitar referencias nulas.
-    if (!raw) return structuredClone(DEFAULT_STATE);
-    // Convierte la cadena JSON en estructura JavaScript accesible dentro de parsed.
-    const parsed = JSON.parse(raw);
-    // Entrega { al invocador.
-    return {
-      pendiente: Array.isArray(parsed.pendiente) ? parsed.pendiente : [],
-      progreso: Array.isArray(parsed.progreso) ? parsed.progreso : [],
-      completado: Array.isArray(parsed.completado) ? parsed.completado : []
-    };
-  } catch {
-    // Entrega structuredClone(DEFAULT_STATE) al invocador.
-    return structuredClone(DEFAULT_STATE);
-  }
+// Una copia incompatible se conserva intacta; se trabaja en memoria con filas recuperables.
+function protectStorage(message){
+  storageWritable = false;
+  storageStatus.textContent = message+" Cambios solo en esta sesión.";
 }
-
-// Prepara estadoKanban con el valor derivado de cargarEstado().
-let estadoKanban = cargarEstado();
-
-// Función guardarEstado (sin parámetros): encapsula esta lógica de Tablero Kanban.
-function guardarEstado() {
-  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
-  try {
-    // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
-    localStorage.setItem("kanban_estado", JSON.stringify(estadoKanban));
-  } catch {
-    // Ignora errores de almacenamiento en modo privado
-  }
-}
-
-// Referencia el nodo "form-tarea" en formTarea para leer entradas o reflejar cambios en pantalla.
-const formTarea = document.getElementById("form-tarea");
-// Referencia el nodo "texto-tarea" en inputTarea para leer entradas o reflejar cambios en pantalla.
-const inputTarea = document.getElementById("texto-tarea");
-// Referencia el nodo "prioridad-tarea" en prioridadSelect para leer entradas o reflejar cambios en pantalla.
-const prioridadSelect = document.getElementById("prioridad-tarea");
-// Referencia el nodo "buscar-kanban" en buscarInput para leer entradas o reflejar cambios en pantalla.
-const buscarInput = document.getElementById("buscar-kanban");
-// Referencia el nodo "filtro-prioridad" en filtroPrioridad para leer entradas o reflejar cambios en pantalla.
-const filtroPrioridad = document.getElementById("filtro-prioridad");
-
-// Función moverTarea (recibiendo (id, origen, destino)): encapsula esta lógica de Tablero Kanban.
-function moverTarea(id, origen, destino) {
-  // Corta la ejecución temprana si falta estadoKanban[origen] || !estadoKanban[d para evitar referencias nulas.
-  if (!estadoKanban[origen] || !estadoKanban[destino] || origen === destino) return;
-  // Constante indice: almacena la función flecha que procesa esta acción en Tablero Kanban.
-  const indice = estadoKanban[origen].findIndex((t) => t.id === id);
-  // Compara valor y tipo sin coerción implícita (indice === -1).
-  if (indice === -1) return;
-  // Prepara [tareaMovida] con el valor derivado de estadoKanban[origen].splice(indice, 1).
-  const [tareaMovida] = estadoKanban[origen].splice(indice, 1);
-  estadoKanban[destino].push(tareaMovida);
-  guardarEstado();
-  renderizarTablero();
-}
-
-// Función eliminarTarea (recibiendo (id, origen)): encapsula esta lógica de Tablero Kanban.
-function eliminarTarea(id, origen) {
-  // Corta la ejecución temprana si falta estadoKanban[origen] para evitar referencias nulas.
-  if (!estadoKanban[origen]) return;
-  estadoKanban[origen] = estadoKanban[origen].filter((t) => t.id !== id);
-  guardarEstado();
-  renderizarTablero();
-}
-
-// Función renderizarTablero (sin parámetros): encapsula esta lógica de Tablero Kanban.
-function renderizarTablero() {
-  // Captura el valor actual ingresado en el control para procesarlo en query.
-  const query = (buscarInput ? buscarInput.value : "").trim().toLowerCase();
-  // Captura el valor actual ingresado en el control para procesarlo en prioFilter.
-  const prioFilter = filtroPrioridad ? filtroPrioridad.value : "todas";
-
-  document.querySelectorAll(".columna").forEach((columnaEl) => {
-    // Lee el metadato HTML data-* asociado en claveColumna para decidir la variante a ejecutar.
-    const claveColumna = columnaEl.dataset.columna;
-    // Prepara colIndex con el valor derivado de COLUMNS.indexOf(claveColumna).
-    const colIndex = COLUMNS.indexOf(claveColumna);
-    // Prepara contenedor con el valor derivado de columnaEl.querySelector(".contenedor-tarjeta….
-    const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
-    // Prepara countEl con el valor derivado de columnaEl.querySelector(`[data-count="${clav….
-    const countEl = columnaEl.querySelector(`[data-count="${claveColumna}"]`);
-    contenedor.innerHTML = "";
-
-    // Prepara todas con el valor derivado de estadoKanban[claveColumna] || [].
-    const todas = estadoKanban[claveColumna] || [];
-    // Constante visibles: almacena la función flecha que procesa esta acción en Tablero Kanban.
-    const visibles = todas.filter((t) => {
-      // Prepara prio con el valor derivado de t.prioridad || "media".
-      const prio = t.prioridad || "media";
-      // Prepara matchTexto con el valor derivado de !query || t.texto.toLowerCase().includes(que….
-      const matchTexto = !query || t.texto.toLowerCase().includes(query);
-      // Prepara matchPrio con el valor derivado de prioFilter === "todas" || prio === prioFilte….
-      const matchPrio = prioFilter === "todas" || prio === prioFilter;
-      // Entrega matchTexto && matchPrio al invocador.
-      return matchTexto && matchPrio;
-    });
-
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    if (countEl) countEl.textContent = String(visibles.length);
-
-    visibles.forEach((tarea) => {
-      // Prepara prio con el valor derivado de tarea.prioridad || "media".
-      const prio = tarea.prioridad || "media";
-      // Prepara tarjeta con el valor derivado de document.createElement("article").
-      const tarjeta = document.createElement("article");
-      tarjeta.className = "tarjeta";
-      tarjeta.draggable = true;
-      tarjeta.dataset.id = tarea.id;
-
-      // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
-      const top = document.createElement("div");
-      top.className = "tarjeta-top";
-
-      // Construye un nodo <span> en memoria para renderizar el resultado sin usar innerHTML.
-      const badge = document.createElement("span");
-      badge.className = `prio-badge prio-${prio}`;
-      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-      badge.textContent = prio;
-
-      // Construye un nodo <div> en memoria para renderizar el resultado sin usar innerHTML.
-      const actions = document.createElement("div");
-      actions.className = "tarjeta-actions";
-
-      // Bifurca la lógica cuando se cumple (colIndex > 0).
-      if (colIndex > 0) {
-        // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
-        const btnPrev = document.createElement("button");
-        btnPrev.type = "button";
-        btnPrev.className = "tarjeta-btn";
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        btnPrev.textContent = "⬅";
-        btnPrev.title = "Mover a la columna anterior";
-        btnPrev.setAttribute("aria-label", `Mover "${tarea.texto}" a la columna anterior`);
-        // Escucha el evento "click" en btnPrev para actualizar el estado y la vista ante la interacción.
-        btnPrev.addEventListener("click", () => moverTarea(tarea.id, claveColumna, COLUMNS[colIndex - 1]));
-        actions.appendChild(btnPrev);
+function recoverBoard(parsed){
+  const state = emptyBoard();
+  let rejected = false;
+  const ids = new Set(); // Evita que la misma identidad pertenezca a varias columnas.
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new TypeError("Se esperaba un tablero");
+  for(const column of COLUMNS){
+    if(!Array.isArray(parsed[column])){ rejected=true;continue; }
+    for(const task of parsed[column]){
+      // Los identificadores son cadenas históricas; no se convierten valores arbitrarios.
+      if(!task || typeof task.id!=="string" || !task.id.trim() || ids.has(task.id) ||
+         typeof task.texto!=="string" || !task.texto.trim()){
+        rejected=true;continue;
       }
-
-      // Bifurca la lógica cuando se cumple (colIndex < COLUMNS.length - 1).
-      if (colIndex < COLUMNS.length - 1) {
-        // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
-        const btnNext = document.createElement("button");
-        btnNext.type = "button";
-        btnNext.className = "tarjeta-btn";
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        btnNext.textContent = "➡";
-        btnNext.title = "Mover a la siguiente columna";
-        btnNext.setAttribute("aria-label", `Mover "${tarea.texto}" a la siguiente columna`);
-        // Escucha el evento "click" en btnNext para actualizar el estado y la vista ante la interacción.
-        btnNext.addEventListener("click", () => moverTarea(tarea.id, claveColumna, COLUMNS[colIndex + 1]));
-        actions.appendChild(btnNext);
-      }
-
-      // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
-      const btnDel = document.createElement("button");
-      btnDel.type = "button";
-      btnDel.className = "tarjeta-btn";
-      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-      btnDel.textContent = "✕";
-      btnDel.title = "Eliminar tarea";
-      btnDel.setAttribute("aria-label", `Eliminar "${tarea.texto}"`);
-      // Escucha el evento "click" en btnDel para actualizar el estado y la vista ante la interacción.
-      btnDel.addEventListener("click", () => eliminarTarea(tarea.id, claveColumna));
-      actions.appendChild(btnDel);
-
-      top.append(badge, actions);
-
-      // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
-      const textoEl = document.createElement("p");
-      textoEl.style.margin = "0";
-      // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-      textoEl.textContent = tarea.texto;
-
-      tarjeta.append(top, textoEl);
-
-      // Escucha el evento "dragstart" en tarjeta para actualizar el estado y la vista ante la interacción.
-      tarjeta.addEventListener("dragstart", (evento) => {
-        evento.dataTransfer.setData("text/plain", JSON.stringify({
-          id: tarea.id,
-          origen: claveColumna
-        }));
-      });
-
-      contenedor.appendChild(tarjeta);
-    });
-  });
-}
-
-// Configuración de zonas de suelta (Dropzones)
-document.querySelectorAll(".columna").forEach((columnaEl) => {
-  // Prepara contenedor con el valor derivado de columnaEl.querySelector(".contenedor-tarjeta….
-  const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
-
-  // Escucha el evento "dragover" en contenedor para actualizar el estado y la vista ante la interacción.
-  contenedor.addEventListener("dragover", (evento) => {
-    evento.preventDefault();
-    // Ejecuta esta operación dentro del flujo interactivo (columnaEl.classList.add("drag-over");).
-    columnaEl.classList.add("drag-over");
-  });
-
-  // Escucha el evento "dragleave" en contenedor para actualizar el estado y la vista ante la interacción.
-  contenedor.addEventListener("dragleave", () => {
-    // Ejecuta esta operación dentro del flujo interactivo (columnaEl.classList.remove("drag-over");).
-    columnaEl.classList.remove("drag-over");
-  });
-
-  // Escucha el evento "drop" en contenedor para actualizar el estado y la vista ante la interacción.
-  contenedor.addEventListener("drop", (evento) => {
-    evento.preventDefault();
-    // Ejecuta esta operación dentro del flujo interactivo (columnaEl.classList.remove("drag-over");).
-    columnaEl.classList.remove("drag-over");
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Tablero Kanban.
-    try {
-      // Convierte la cadena JSON en estructura JavaScript accesible dentro de datosArrastre.
-      const datosArrastre = JSON.parse(evento.dataTransfer.getData("text/plain"));
-      moverTarea(datosArrastre.id, datosArrastre.origen, columnaEl.dataset.columna);
-    } catch {
-      // Ignora drops con payload no válido
+      const prioridad = PRIORITIES.includes(task.prioridad)?task.prioridad:"media";
+      // Una fila histórica sin prioridad tiene un valor predeterminado documentado.
+      if(task.prioridad!=null && !PRIORITIES.includes(task.prioridad)) rejected=true;
+      ids.add(task.id);
+      state[column].push({id:task.id,texto:task.texto,prioridad});
     }
+  }
+  return {state,rejected};
+}
+function cargarEstado(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    // Solo ausencia real permite cargar la muestra; JSON null es dato incompatible.
+    if(raw===null)return structuredClone(DEFAULT_STATE);
+    const {state,rejected}=recoverBoard(JSON.parse(raw));
+    if(rejected)protectStorage("Se recuperaron tareas válidas; se conserva la copia original.");
+    return state;
+  }catch{
+    protectStorage("No se pudo leer el tablero. No se sobrescribe la copia guardada.");
+    return emptyBoard();
+  }
+}
+let estadoKanban = cargarEstado();
+function guardarEstado(){
+  if(!storageWritable)return;
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(estadoKanban));}
+  catch{protectStorage("No se pudo guardar el tablero.");}
+}
+function tasks(){
+  return COLUMNS.flatMap(column=>estadoKanban[column]);
+}
+// Date.now es una marca temporal, no garantiza unicidad; añade sufijo ante colisiones.
+function uniqueId(){
+  const base=String(Date.now()),ids=new Set(tasks().map(task=>task.id));
+  let id=base,suffix=0;
+  while(ids.has(id))id=base+"-"+(++suffix);
+  return id;
+}
+function focusTask(id,action){
+  // Compara datos, no construye selectores CSS con IDs de origen no confiable.
+  const card=[...board.querySelectorAll(".tarjeta")].find(el=>el.dataset.id===id);
+  const control=card && ([...card.querySelectorAll("button")].find(el=>el.dataset.action===action) || card.querySelector("button"));
+  (control || inputTarea).focus();
+}
+function moverTarea(id,origen,destino,focusAction=null){
+  // Verifica columnas de la lista cerrada; evita propiedades heredadas y payload externo.
+  if(!COLUMNS.includes(origen)||!COLUMNS.includes(destino)||origen===destino)return false;
+  const i=estadoKanban[origen].findIndex(t=>t.id===id);
+  if(i<0)return false;
+  // Elimina una fila de origen y añade la misma identidad al destino.
+  const [task]=estadoKanban[origen].splice(i,1);
+  estadoKanban[destino].push(task);
+  guardarEstado();
+  renderizarTablero();
+  status.textContent=task.texto+" movida a "+NAMES[destino]+".";
+  if(focusAction)focusTask(id,focusAction);
+  return true;
+}
+function eliminarTarea(id,origen,restoreFocus=false){
+  if(!COLUMNS.includes(origen))return false;
+  const i=estadoKanban[origen].findIndex(t=>t.id===id);
+  if(i<0)return false; // No guarda ante una operación que no cambió nada.
+  const [task]=estadoKanban[origen].splice(i,1);
+  const neighbor=estadoKanban[origen][i] || estadoKanban[origen][i-1];
+  guardarEstado();
+  renderizarTablero();
+  status.textContent=task.texto+" eliminada.";
+  if(restoreFocus)focusTask(neighbor?.id,"delete");
+  return true;
+}
+function renderizarTablero(){
+  const query=buscarInput.value.trim().toLowerCase();
+  const priority=filtroPrioridad.value;
+  for(const section of board.querySelectorAll(".columna")){
+    const column=section.dataset.columna,index=COLUMNS.indexOf(column);
+    const container=section.querySelector(".contenedor-tarjetas");
+    const count=section.querySelector("[data-count]");
+    const all=estadoKanban[column];
+    // Los filtros proyectan una vista, no eliminan datos del tablero.
+    const visible=all.filter(t=>(!query||t.texto.toLowerCase().includes(query))&&
+      (priority==="todas"||t.prioridad===priority));
+    container.replaceChildren();
+    count.textContent=String(visible.length);
+    count.setAttribute("aria-label",visible.length+" visibles de "+all.length+" tareas");
+    for(const task of visible){
+      const card=document.createElement("article");
+      card.className="tarjeta";card.draggable=true;card.dataset.id=task.id;
+      const top=document.createElement("div");top.className="tarjeta-top";
+      const badge=document.createElement("span");badge.className="prio-badge prio-"+task.prioridad;
+      badge.textContent=task.prioridad;
+      const actions=document.createElement("div");actions.className="tarjeta-actions";
+      // Todos los movimientos y eliminación disponen de botones nativos accesibles.
+      function addButton(action,label,symbol,handler){
+        const button=document.createElement("button");
+        button.type="button";button.className="tarjeta-btn";button.dataset.action=action;
+        button.textContent=symbol;button.title=label;button.setAttribute("aria-label",label+" "+task.texto);
+        button.addEventListener("click",()=>handler(document.activeElement===button));
+        actions.appendChild(button);
+      }
+      if(index>0)addButton("prev","Mover a "+NAMES[COLUMNS[index-1]],"⬅",focused=>moverTarea(task.id,column,COLUMNS[index-1],focused?"prev":null));
+      if(index<COLUMNS.length-1)addButton("next","Mover a "+NAMES[COLUMNS[index+1]],"➡",focused=>moverTarea(task.id,column,COLUMNS[index+1],focused?"next":null));
+      addButton("delete","Eliminar","✕",focused=>eliminarTarea(task.id,column,focused));
+      top.append(badge,actions);
+      const description=document.createElement("p");description.className="kanban-task-text";
+      description.textContent=task.texto; // Nunca interpreta contenido almacenado como HTML.
+      card.append(top,description);
+      card.addEventListener("dragstart",event=>{
+        event.dataTransfer.effectAllowed="move";
+        event.dataTransfer.setData("text/plain",JSON.stringify({id:task.id,origen:column}));
+      });
+      container.appendChild(card);
+    }
+  }
+}
+for(const section of board.querySelectorAll(".columna")){
+  const container=section.querySelector(".contenedor-tarjetas");
+  container.addEventListener("dragover",event=>{
+    event.preventDefault();event.dataTransfer.dropEffect="move";section.classList.add("drag-over");
   });
-});
-
-// Bifurca la lógica cuando se cumple (formTarea).
-if (formTarea) {
-  // Escucha el evento "submit" en formTarea para actualizar el estado y la vista ante la interacción.
-  formTarea.addEventListener("submit", (e) => {
-    e.preventDefault();
-    // Captura el valor actual ingresado en el control para procesarlo en textoLimpio.
-    const textoLimpio = inputTarea.value.trim();
-    // Corta la ejecución temprana si falta textoLimpio para evitar referencias nulas.
-    if (!textoLimpio) return;
-
-    estadoKanban.pendiente.push({
-      id: Date.now().toString(),
-      texto: textoLimpio,
-      prioridad: prioridadSelect ? prioridadSelect.value : "media"
-    });
-    inputTarea.value = "";
-    guardarEstado();
-    renderizarTablero();
+  container.addEventListener("dragleave",()=>section.classList.remove("drag-over"));
+  container.addEventListener("drop",event=>{
+    event.preventDefault();section.classList.remove("drag-over");
+    try{
+      const data=JSON.parse(event.dataTransfer.getData("text/plain"));
+      if(!data||typeof data.id!=="string"||!moverTarea(data.id,data.origen,section.dataset.columna))
+        status.textContent="No se realizó ningún movimiento.";
+    }catch{status.textContent="Datos de arrastre no válidos.";}
   });
 }
-
-// Bifurca la lógica cuando se cumple (buscarInput) buscarInput.addEventListener("i).
-if (buscarInput) buscarInput.addEventListener("input", renderizarTablero);
-// Bifurca la lógica cuando se cumple (filtroPrioridad) filtroPrioridad.addEventLis).
-if (filtroPrioridad) filtroPrioridad.addEventListener("change", renderizarTablero);
-
-renderizarTablero();
+by("form-tarea").addEventListener("submit",event=>{
+  event.preventDefault();
+  const texto=inputTarea.value.trim();
+  if(!texto){status.textContent="Escribe una descripción.";inputTarea.focus();return;}
+  const prioridad=PRIORITIES.includes(prioridadSelect.value)?prioridadSelect.value:"media";
+  estadoKanban.pendiente.push({id:uniqueId(),texto,prioridad});
+  inputTarea.value="";
+  guardarEstado();
+  renderizarTablero();
+  status.textContent="Tarea agregada a Por hacer. Los filtros activos pueden ocultarla.";
+  inputTarea.focus();
+});
+buscarInput.addEventListener("input",renderizarTablero);
+filtroPrioridad.addEventListener("change",renderizarTablero);
+renderizarTablero(); // La lectura inicial nunca escribe ni borra una copia persistida.

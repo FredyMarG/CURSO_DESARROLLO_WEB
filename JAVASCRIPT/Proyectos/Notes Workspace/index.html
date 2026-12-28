@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Notes Workspace en JS Master con etiquetas, búsqueda, favoritos, IndexedDB y exportación JSON." />
-  <title>14. Notes Workspace | JavaScript Master</title>
+  <meta name="description" content="Notes Workspace en JavaScript avanzado con etiquetas, búsqueda, favoritos, IndexedDB y exportación JSON." />
+  <title>14. Notes Workspace | JavaScript Avanzado</title>
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
@@ -18,7 +18,7 @@
       <span class="academy-exercise-badge" data-level="avanzado"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · AVANZADO</span>
       <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
       <h1>14. Notes Workspace</h1>
-      <p class="academy-practice-description">Notes Workspace en JS Master con etiquetas, búsqueda, favoritos, IndexedDB y exportación JSON.</p>
+      <p class="academy-practice-description">Notes Workspace en JavaScript avanzado con etiquetas, búsqueda, favoritos, IndexedDB y exportación JSON.</p>
     </header>
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
@@ -29,25 +29,32 @@
 
     <aside class="card academy-card-panel">
       
+      <label for="noteSearch">Buscar por título o etiqueta</label>
       <input id="noteSearch" type="search" placeholder="Buscar por título o etiqueta..."  class="demo-margin-top-10px" />
       <div class="demo-display-flex-gap-8px-margin-top-10px">
         <button type="button" class="btn" id="btnNewNote">+ Nueva</button>
         <button type="button" class="btn demo-background-hex-38bdf8" id="btnExportNotes">⬇️ JSON</button>
       </div>
-      <div id="notesList"></div>
+      <button type="button" class="btn" id="btnExportBackup" hidden>Descargar respaldo histórico</button>
+      <div id="notesList" aria-label="Notas"></div>
     </aside>
 
     <section class="card academy-card-panel">
       <div class="demo-display-grid-gap-10px">
+        <label for="noteTitle">Título</label>
         <input id="noteTitle" type="text" placeholder="Título de la nota..." />
+        <label for="noteTag">Etiqueta</label>
         <input id="noteTag" type="text" placeholder="Etiqueta (ej. arquitectura, js, ideas)..." />
+        <label for="noteBody">Contenido</label>
         <textarea id="noteBody" rows="8" placeholder="Escribe tu nota en texto plano seguro..."></textarea>
         <div class="demo-display-flex-gap-8px-flex-wrap-wrap">
-          <button type="button" class="btn" id="btnSaveNote">💾 Guardar en IndexedDB</button>
-          <button type="button" class="btn demo-background-hex-34d399" id="btnFavNote">⭐ Favorita</button>
+          <button type="button" class="btn" id="btnSaveNote">💾 Guardar nota</button>
+          <button type="button" class="btn demo-background-hex-34d399" id="btnFavNote" aria-pressed="false">⭐ Favorita</button>
           <button type="button" class="btn demo-background-hex-fb7185" id="btnDelNote">🗑️ Eliminar</button>
         </div>
-        <p id="noteStatus" class="demo-font-size-85rem-color-hex-38bdf8"></p>
+        <button type="button" class="btn" id="btnDiscardNote" aria-disabled="true">Descartar edición</button>
+        <p id="noteStorage" role="status"></p>
+        <p id="noteStatus" role="status" class="demo-font-size-85rem-color-hex-38bdf8"></p>
       </div>
       <div class="preview" id="notePreview">Vista previa segura (textContent)</div>
     </section>
@@ -55,169 +62,6 @@
     </div>
   </main>
 
-  <script>
-    "use strict";
-    // Notes Workspace con IndexedDB + respaldo localStorage sin HTML no confiable
-    const DB_NAME = "curso_notes_workspace_v1";
-    const STORE = "notes";
-    let notes = [];
-    let activeId = null;
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function dbGetAll() {
-      try {
-        const db = await openDB();
-        return await new Promise((res, rej) => {
-          const tx = db.transaction(STORE, "readonly");
-          const req = tx.objectStore(STORE).getAll();
-          req.onsuccess = () => res(req.result || []);
-          req.onerror = () => rej(req.error);
-        });
-      } catch {
-        return JSON.parse(localStorage.getItem(DB_NAME) || "[]");
-      }
-    }
-
-    async function dbPut(note) {
-      try {
-        const db = await openDB();
-        await new Promise((res, rej) => {
-          const tx = db.transaction(STORE, "readwrite");
-          tx.objectStore(STORE).put(note);
-          tx.oncomplete = res;
-          tx.onerror = () => rej(tx.error);
-        });
-      } catch {
-        const idx = notes.findIndex(n => n.id === note.id);
-        if (idx >= 0) notes[idx] = note; else notes.unshift(note);
-        localStorage.setItem(DB_NAME, JSON.stringify(notes));
-      }
-    }
-
-    async function dbDelete(id) {
-      try {
-        const db = await openDB();
-        await new Promise((res, rej) => {
-          const tx = db.transaction(STORE, "readwrite");
-          tx.objectStore(STORE).delete(id);
-          tx.oncomplete = res;
-          tx.onerror = () => rej(tx.error);
-        });
-      } catch {}
-    }
-
-    const titleEl = document.getElementById("noteTitle");
-    const tagEl = document.getElementById("noteTag");
-    const bodyEl = document.getElementById("noteBody");
-    const previewEl = document.getElementById("notePreview");
-    const statusEl = document.getElementById("noteStatus");
-    const listEl = document.getElementById("notesList");
-    const searchEl = document.getElementById("noteSearch");
-
-    function renderList() {
-      const q = searchEl.value.trim().toLowerCase();
-      const filtered = notes.filter(n =>
-        !q || n.title.toLowerCase().includes(q) || (n.tag || "").toLowerCase().includes(q)
-      );
-      listEl.innerHTML = "";
-      filtered.forEach(n => {
-        const div = document.createElement("div");
-        div.className = "note-item" + (n.id === activeId ? " is-active" : "");
-        const strong = document.createElement("strong");
-        strong.textContent = `${n.fav ? "⭐ " : ""}${n.title || "Sin título"}`;
-        const small = document.createElement("div");
-        small.style.cssText = "font-size:.78rem;color:#94a3b8;";
-        small.textContent = n.tag ? `#${n.tag}` : "Sin etiqueta";
-        div.append(strong, small);
-        div.addEventListener("click", () => selectNote(n.id));
-        listEl.appendChild(div);
-      });
-    }
-
-    function selectNote(id) {
-      activeId = id;
-      const n = notes.find(x => x.id === id);
-      if (!n) return;
-      titleEl.value = n.title;
-      tagEl.value = n.tag || "";
-      bodyEl.value = n.body;
-      previewEl.textContent = `${n.title}\n\n${n.body}`;
-      renderList();
-    }
-
-    document.getElementById("btnNewNote").addEventListener("click", async () => {
-      const n = { id: String(Date.now()), title: "Nueva nota", tag: "general", body: "", fav: false, updatedAt: new Date().toISOString() };
-      notes.unshift(n);
-      await dbPut(n);
-      selectNote(n.id);
-      statusEl.textContent = "✅ Nota creada.";
-    });
-
-    document.getElementById("btnSaveNote").addEventListener("click", async () => {
-      if (!activeId) return;
-      const n = notes.find(x => x.id === activeId);
-      if (!n) return;
-      n.title = titleEl.value.trim() || "Sin título";
-      n.tag = tagEl.value.trim();
-      n.body = bodyEl.value;
-      n.updatedAt = new Date().toISOString();
-      await dbPut(n);
-      previewEl.textContent = `${n.title}\n\n${n.body}`;
-      renderList();
-      statusEl.textContent = "💾 Nota guardada en IndexedDB.";
-    });
-
-    document.getElementById("btnFavNote").addEventListener("click", async () => {
-      const n = notes.find(x => x.id === activeId);
-      if (!n) return;
-      n.fav = !n.fav;
-      await dbPut(n);
-      renderList();
-    });
-
-    document.getElementById("btnDelNote").addEventListener("click", async () => {
-      if (!activeId) return;
-      await dbDelete(activeId);
-      notes = notes.filter(x => x.id !== activeId);
-      activeId = notes[0]?.id || null;
-      if (activeId) selectNote(activeId);
-      else { titleEl.value = ""; tagEl.value = ""; bodyEl.value = ""; previewEl.textContent = ""; }
-      renderList();
-      statusEl.textContent = "🗑️ Nota eliminada.";
-    });
-
-    document.getElementById("btnExportNotes").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "notes-workspace.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    searchEl.addEventListener("input", renderList);
-
-    (async () => {
-      notes = await dbGetAll();
-      if (!notes.length) {
-        const seed = { id: "welcome", title: "Bienvenida al Workspace", tag: "guia", body: "Tus notas se guardan offline en IndexedDB y se renderizan de forma segura.", fav: true };
-        notes = [seed];
-        await dbPut(seed);
-      }
-      selectNote(notes[0].id);
-    })();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
