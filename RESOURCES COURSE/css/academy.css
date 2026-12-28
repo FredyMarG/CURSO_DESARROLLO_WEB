@@ -33443,3 +33443,20 @@ html:root:root body[data-tech="js"] #ioScrollViewport {
 html:root:root body[data-tech="js"] #ioScrollViewport .io-spacer {
     min-block-size: 180px; /* Separa al tercer destino del marco inicial a cualquier ancho. */
 }
+
+/* Proyectos JS 03–04: datos largos no ensanchan el panel ni ocultan controles. */
+html:root:root body [data-project-demo="student-manager"] .student-list {
+    grid-template-columns: minmax(0, 1fr); /* La columna ajusta su ancho al panel aunque una nota o nombre sea largo. */
+}
+html:root:root body [data-project-demo="student-manager"] .student-row > *,
+html:root:root body [data-project-demo="inventory-manager"] .inv-row > * {
+    min-width: 0; /* Permite reducir el hijo flexible por debajo de su tamaño intrínseco. */
+    max-width: 100%; /* El contenido y los controles nunca ocupan más que la fila. */
+    overflow-wrap: anywhere; /* Divide texto continuo del usuario sin truncar su información. */
+}
+html:root:root body [data-project-demo="student-manager"] #stStatus,
+html:root:root body [data-project-demo="student-manager"] #stError,
+html:root:root body [data-project-demo="inventory-manager"] #invStatus,
+html:root:root body [data-project-demo="inventory-manager"] #invErr {
+    overflow-wrap: anywhere; /* Un estado o error que incluya el nombre completo se adapta incluso en móvil. */
+}

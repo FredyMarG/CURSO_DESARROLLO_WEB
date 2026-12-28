@@ -2483,6 +2483,74 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     frame.style.width='1366px';
   }
 
+  // Proyectos 03/04: validación por tipo y límites, estado de sesión, foco y reflujo.
+  {
+    frame.style.width='1366px';await go('JAVASCRIPT/Proyectos/Student Manager/index.html');
+    const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="student-manager"]');
+    const name=by('stName'),subject=by('stSubject'),grades=by('stGrades'),list=by('stList'),search=by('stSearch'),count=by('stCount'),err=by('stError'),status=by('stStatus');
+    const submit=()=>by('studentForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+    const set=(n,s,g)=>{name.value=n;subject.value=s;grades.value=g;};
+    const query=q=>{search.value=q;search.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    check('JS Student estado inicial y roles de error/éxito',count.textContent==='1'&&err.getAttribute('role')==='alert'&&status.getAttribute('role')==='status');
+    set('Ana CI','JS','8,,9');submit();
+    check('JS Student coma sin nota rechazada, lista intacta y foco',count.textContent==='1'&&err.textContent.includes('vacías')&&grades.value==='8,,9'&&d.activeElement===grades&&!status.textContent);
+    grades.value='';submit();
+    check('JS Student falta de notas no equivale a cero',count.textContent==='1'&&err.textContent.includes('al menos')&&d.activeElement===grades);
+    set('   ','JS','0');submit();
+    check('JS Student nombre vacío no registra',count.textContent==='1'&&err.textContent.includes('obligatorios')&&d.activeElement===name);
+    query('inexistente');
+    check('JS Student búsqueda sin resultados no borra datos',count.textContent==='0'&&list.textContent.includes('No hay estudiantes'));
+    set('Ana CI','JS','0,10');submit();
+    check('JS Student alta visible pese al filtro, promedio y estado correctos',count.textContent==='2'&&!search.value&&list.textContent.includes('5 · Requiere refuerzo')&&status.textContent.includes('Ana CI')&&!err.textContent&&d.activeElement===name);
+    check('JS Student nombre de alta verde con mensaje textual',status.classList.contains('academy-status-ok')&&[...list.querySelectorAll('strong.academy-status-ok')].some(n=>n.textContent.includes('Ana CI')));
+    // El navegador bloquea submit nativo con campos requeridos vacíos: no conserva confirmación obsoleta.
+    by('studentForm').querySelector('button[type=submit]').click();
+    check('JS Student validación nativa limpia éxito anterior',count.textContent==='2'&&!status.textContent&&!!err.textContent);
+    set('<b>Literal</b>','<img alt="literal">','8,10');submit();
+    check('JS Student texto de entrada literal, sin HTML inyectado',count.textContent==='3'&&list.textContent.includes('<b>Literal</b>')&&!list.querySelector('b,img'));
+    search.focus();query('LITERAL');check('JS Student filtro insensible a caso y foco conservado',count.textContent==='1'&&d.activeElement===search);
+    query('');
+    by('btnRunTests').click();check('JS Student pruebas integradas sin modificar listado',count.textContent==='3'&&by('testOut').textContent.split('✅').length===6&&!by('testOut').textContent.includes('❌'));
+    set('Nombre'.repeat(70),'Materia'.repeat(60),'9');submit();
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Student viewport '+width,()=>w.innerWidth===width);
+      check('JS Student nombre largo, status y controles sin desbordamiento '+width,d.documentElement.scrollWidth<=width+1&&[...root.querySelectorAll('input,button')].every(e=>!e.getBoundingClientRect().width||e.getBoundingClientRect().right<=width+1));
+    }
+    check('JS Student lista y mensajes sin estilos en línea',!list.querySelector('[style]')&&!status.hasAttribute('style'));
+    frame.style.width='1366px';await go('JAVASCRIPT/Proyectos/Inventory Manager/index.html');
+  }
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="inventory-manager"]');
+    const sku=by('pSku'),name=by('pName'),price=by('pPrice'),stock=by('pStock'),list=by('invList'),total=by('invTotal'),err=by('invErr'),status=by('invStatus');
+    const submit=()=>by('invForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+    const set=(s,n,p,u)=>{sku.value=s;name.value=n;price.value=p;stock.value=u;};
+    const row=s=>[...list.children].find(e=>e.dataset.sku===s);
+    const move=(s,action)=>{const b=row(s).querySelector('[data-adjust='+action+']');b.focus();b.click();};
+    check('JS Inventory valoración inicial y roles',total.textContent==='2600.00'&&list.children.length===2&&status.getAttribute('role')==='status'&&err.getAttribute('role')==='alert');
+    set('CI','Producto','', '0');submit();check('JS Inventory precio vacío no equivale a cero',list.children.length===2&&d.activeElement===price&&err.textContent.includes('precio')&&total.textContent==='2600.00');
+    set('CI','Producto','5','9007199254740992');submit();check('JS Inventory rechaza stock inseguro',list.children.length===2&&d.activeElement===stock&&err.textContent.includes('entero seguro'));
+    set('CI','   ','5','0');submit();check('JS Inventory nombre vacío enfoca nombre',d.activeElement===name&&list.children.length===2);
+    set(' ci ','<b>Literal</b>','10','2');submit();
+    check('JS Inventory alta normaliza SKU y muestra literal, valor y foco',list.children.length===3&&total.textContent==='2620.00'&&row('CI').textContent.includes('<b>Literal</b>')&&!row('CI').querySelector('b')&&status.textContent.includes('CI')&&d.activeElement===sku);
+    // El formulario reiniciado es inválido por SKU y nombre ausentes; se mantiene el inventario.
+    by('invForm').querySelector('button[type=submit]').click();
+    check('JS Inventory validación nativa limpia éxito anterior',total.textContent==='2620.00'&&!status.textContent&&!!err.textContent);
+    set('ci','Duplicado','10','1');submit();check('JS Inventory duplicado por caja/caso conserva estado',list.children.length===3&&total.textContent==='2620.00'&&err.textContent.includes('duplicado')&&d.activeElement===sku);
+    move('CI','sub');check('JS Inventory salida actualiza total y restaura foco por SKU',total.textContent==='2610.00'&&row('CI').textContent.includes('Stock: 1')&&d.activeElement===row('CI').querySelector('[data-adjust=sub]')&&status.textContent.includes('stock 1'));
+    move('CI','sub');check('JS Inventory salida a cero válida',total.textContent==='2600.00'&&row('CI').textContent.includes('Stock: 0'));
+    move('CI','sub');check('JS Inventory stock negativo rechazado, no cambia stock ni total',total.textContent==='2600.00'&&err.textContent.includes('insuficiente')&&!status.textContent&&d.activeElement===row('CI').querySelector('[data-adjust=sub]'));
+    move('CI','add');check('JS Inventory entrada recupera error y mantiene foco',total.textContent==='2610.00'&&!err.textContent&&d.activeElement===row('CI').querySelector('[data-adjust=add]'));
+    check('JS Inventory aviso de stock bajo textual y botones con nombre',row('CI').textContent.includes('Stock bajo')&&row('CI').querySelector('[data-adjust=add]').getAttribute('aria-label').includes('CI'));
+    by('btnTestInv').click();check('JS Inventory pruebas integradas no cambian stock',total.textContent==='2610.00'&&by('invTestOut').textContent.split('✅').length===5&&!by('invTestOut').textContent.includes('❌'));
+    set('SKU'.repeat(80),'Nombre'.repeat(80),'0','0');submit();
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Inventory viewport '+width,()=>w.innerWidth===width);
+      check('JS Inventory SKU largo, status y controles sin desbordamiento '+width,d.documentElement.scrollWidth<=width+1&&[...root.querySelectorAll('input,button')].every(e=>!e.getBoundingClientRect().width||e.getBoundingClientRect().right<=width+1));
+    }
+    check('JS Inventory filas y mensajes sin estilos en línea',!list.querySelector('[style]')&&!status.hasAttribute('style'));
+    frame.style.width='1366px';
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

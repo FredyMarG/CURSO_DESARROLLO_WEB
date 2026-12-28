@@ -5,22 +5,22 @@
   "criteria": [
     {
       "id": "c1",
-      "description": "Lógica principal y casos borde resueltos correctamente en 03. Student Manager",
+      "description": "Calcula y clasifica notas de 0 a 10; la entrada vacía no se interpreta como cero; alta no mutante y registro con notas independientes.",
       "weight": 35
     },
     {
       "id": "c2",
-      "description": "Manipulación segura del DOM, eventos y estado para Administra estudiantes y sus calificaciones.",
+      "description": "Formulario, búsqueda, retroalimentación y foco; datos literales sin interpretar HTML; prueba integrada sin mutar la lista.",
       "weight": 25
     },
     {
       "id": "c3",
-      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "description": "Reproduce formato inválido, rango, alta sin notas, fronteras de promedio y recuperación sin pérdida del texto.",
       "weight": 20
     },
     {
       "id": "c4",
-      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "description": "Guía, código comentado, resultados reproducibles, consola y siete anchos; no acredita dominio por visita.",
       "weight": 20
     }
   ]

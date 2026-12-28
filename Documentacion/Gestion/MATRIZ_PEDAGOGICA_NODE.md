@@ -1,5 +1,32 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## Conciliación NODE-M11-CONFIGURACION-02 · 2026-12-28
+
+Base exacta `eb803baf81865a87a53148555d374aba504a415b`, árbol `b75cd8a135815e620763701173fe4d06576cb38e` (1999 entradas, sin truncar). [CI 52261057254](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254) y [Pages 52261057216](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057216) exitosas para ese SHA. [Windows](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614725031) y [Ubuntu](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614725118) 6/6 suite inicial Node (incluida configuración literal M11, monitor fatal, CLI y paridad 17 guías), 132/132 contenido JS; [inventario](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614724985) aprobó los equivalentes históricos; [Chrome real](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614725263) 1400/1400 JS, 7852/7852 homologación, 524/524 compatibilidad Node, sin errores de navegador ni recursos locales faltantes. Complemento Pedidos exitoso. Regresiones LF/CRLF e histórico de M11 resueltas; esto no acredita dominio humano.
+
+## NODE-NUMERACION-01 · 2026-12-28
+
+Roles: IA técnica, auditora y ejecutora. Hallazgo de coherencia curricular obligatorio (AGENTS §14): doce presentaciones conservaban números anteriores a la distribución 8/6/3 en descripción, insignia o comentario. Corrección limitada a esas etiquetas del módulo actual:
+
+| Ruta canónica relativa a NODE | Rótulo obsoleto → actual |
+| --- | --- |
+| `Principiante/02. Fundamentos/index.html` | 01 → 02 |
+| `Principiante/04. REPL/index.html` | 02 → 04 |
+| `Principiante/05. JavaScriptModerno/index.html` | 04 → 05 |
+| `Principiante/06. Modulos/index.html` | 03 → 06 |
+| `Principiante/07. NPM/index.html` | 11 → 07 |
+| `Principiante/08. JSON/index.html` | 12 → 08 |
+| `Intermedio/09. Asincronia/index.html` | 05 → 09 |
+| `Intermedio/10. ArchivosNativos/index.html` | 06 → 10 |
+| `Intermedio/12. EventosStreams/index.html` | 07 → 12 |
+| `Intermedio/13. CryptoSeguridad/index.html` | 08 → 13 |
+| `Intermedio/14. HttpApi/index.html` | 15 → 14 |
+| `Avanzado/15. Testing/index.html` | 14 → 15 |
+
+Prueba dirigida local Node v24.24.0: 17/17 descripciones, encabezados e insignias/comentarios presentes contrastados con la ruta, 1/1 caso nuevo de `scripts/node-legacy.test.cjs`. Los bloques educativos p/li/pre/h1–h6/textarea son idénticos antes/después en los 12 archivos; solo cambian números adjuntos a meta/comentario/span. No se tocan scripts, claves, rutas ni catálogo. Pendiente CI completa del SHA publicado; no confundir numeración con cobertura pedagógica.
+
+129 módulos, 146 guías de catálogo, 60 JS, 17 Node 8/6/3, rutas históricas y claves de progreso sin cambios. Cierres administrativos Git/HTML/CSS y confirmaciones humanas de JS intactos. Pendientes: contraste individual de restantes proyectos/actividades, validaciones humanas exclusivas Node (Narrador, depurador y dominio), y demás obligaciones V1.0 que aún no tengan evidencia específica. No solicitar pull definitivo ni declarar cierre hasta acreditar las obligaciones aplicables.
+
 ## NODE-M11-CONFIGURACION-02 · Regresión de pruebas · 2026-12-28
 
 Roles: IA técnica, auditora y ejecutora. Base `729319993b33c4bcdf2a0beec653afd61ec970ab` (main, sin cambios concurrentes observados). [CI 52260431355](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431355): job Ubuntu y Pedidos complemento exitosos, [Windows](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431355/job/161612681597) falló exclusivamente en las tres pruebas nuevas M11 por materialización CRLF de Markdown/HTML en el checkout, e [inventario](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431355/job/161612682001) falló en conservación literal de un bloque histórico M11. El recorrido Chrome todavía no había concluido al registrar la regresión. Pages [52260431308](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431308), jobs build y deploy exitosos, no acredita CI conforme.

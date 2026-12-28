@@ -1,5 +1,41 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Conciliación NODE-M11-CONFIGURACION-02 · 2026-12-28
+
+Base exacta `eb803baf81865a87a53148555d374aba504a415b`, árbol `b75cd8a135815e620763701173fe4d06576cb38e` (1999 entradas, sin truncar). [CI 52261057254](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254) y [Pages 52261057216](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057216) exitosas para ese SHA. [Windows](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614725031) y [Ubuntu](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614725118) 6/6 suite inicial Node (incluida configuración literal M11, monitor fatal, CLI y paridad 17 guías), 132/132 contenido JS; [inventario](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614724985) aprobó los equivalentes históricos; [Chrome real](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52261057254/job/161614725263) 1400/1400 JS, 7852/7852 homologación, 524/524 compatibilidad Node, sin errores de navegador ni recursos locales faltantes. Complemento Pedidos exitoso. Regresiones LF/CRLF e histórico de M11 resueltas; esto no acredita dominio humano.
+
+## NODE-NUMERACION-01 · 2026-12-28
+
+Roles: IA técnica, auditora y ejecutora. Hallazgo de coherencia curricular obligatorio (AGENTS §14): doce presentaciones conservaban números anteriores a la distribución 8/6/3 en descripción, insignia o comentario. Corrección limitada a esas etiquetas del módulo actual:
+
+| Ruta canónica relativa a NODE | Rótulo obsoleto → actual |
+| --- | --- |
+| `Principiante/02. Fundamentos/index.html` | 01 → 02 |
+| `Principiante/04. REPL/index.html` | 02 → 04 |
+| `Principiante/05. JavaScriptModerno/index.html` | 04 → 05 |
+| `Principiante/06. Modulos/index.html` | 03 → 06 |
+| `Principiante/07. NPM/index.html` | 11 → 07 |
+| `Principiante/08. JSON/index.html` | 12 → 08 |
+| `Intermedio/09. Asincronia/index.html` | 05 → 09 |
+| `Intermedio/10. ArchivosNativos/index.html` | 06 → 10 |
+| `Intermedio/12. EventosStreams/index.html` | 07 → 12 |
+| `Intermedio/13. CryptoSeguridad/index.html` | 08 → 13 |
+| `Intermedio/14. HttpApi/index.html` | 15 → 14 |
+| `Avanzado/15. Testing/index.html` | 14 → 15 |
+
+Prueba dirigida local Node v24.24.0: 17/17 descripciones, encabezados e insignias/comentarios presentes contrastados con la ruta, 1/1 caso nuevo de `scripts/node-legacy.test.cjs`. Los bloques educativos p/li/pre/h1–h6/textarea son idénticos antes/después en los 12 archivos; solo cambian números adjuntos a meta/comentario/span. No se tocan scripts, claves, rutas ni catálogo. Pendiente CI completa del SHA publicado; no confundir numeración con cobertura pedagógica.
+
+## JS-INTERMEDIO-PROYECTOS-02 · Student Manager e Inventory Manager · 2026-12-28
+
+Roles: IA pedagógica, técnica, auditora, de experiencia de usuario y ejecutora. Base exacta `eb803baf81865a87a53148555d374aba504a415b`. Se contrastaron los ocho blobs existentes con sus copias de origen; igualdad de SHA, sin solapamiento de rutas observado.
+
+- [03 Student Manager](../../JAVASCRIPT/Proyectos/Student%20Manager/index.html): la lógica anterior convertía `8,,9` a `[8,0,9]`, permitía alta sin notas y clasificaba Infinity como Sobresaliente. Corrección: validación por tipo, formato, rango y ausencia, criterio 0–10; se mantiene el retorno histórico 0 del cálculo aislado vacío, no del alta; copia de notas y lista, clasificación sobre promedio presentado. Adaptador: filtro no destructivo, alta visible incluso con filtro previo, último alumno destacado mediante estado semántico verde y texto, error y éxito separados, conserva entrada en error, foco correcto, validación nativa sin éxito obsoleto. Guía concreta con prerrequisitos M09/M12/M18/M19, ejemplo literal, tabla de errores, tres modalidades, cuatro ayudas, solución separada (modelo y adaptador) y rúbrica con cuatro IDs/pesos históricos.
+- [04 Inventory Manager](../../JAVASCRIPT/Proyectos/Inventory%20Manager/index.html): antes admitía stock de precisión insegura y valoración Infinity. Corrección: SKU normalizado, precio finito, unidades enteras seguras, delta no nulo, existencia de SKU, verificación de resultado finito antes de devolver estado; sin mutación parcial. Interfaz distingue campo vacío de cero (valueAsNumber), feedback textual de stock bajo, nombres/SKU literales, foco restaurado por SKU/acción tras render, conserva datos y total ante fallo, validación nativa sin mensaje obsoleto. Guía con M09/M12/M18/M19/M35, ejemplo literal, tabla de casos y límites monetarios de Number; tres modalidades, cuatro ayudas, solución separada y rúbrica específica con mismos IDs/pesos.
+- CSS central: reglas localizadas a ambos paneles para nombres/SKU/estado largos, no nuevas dependencias; dos adaptadores JS propios del simulador, no se modifica el motor global. Sesión deliberadamente en memoria (reinicio documentado), no se añade persistencia como requisito. HTML mantiene identidades, rutas, enlaces, navegación; scripts y CSS nuevos o modificados comentados con intención técnica.
+- Verificación local (Node 24.24.0 y Bash del entorno Linux): 3/3 casos nuevos del modelo/ejemplos literales, sintaxis cuatro JS y tres archivos de suites, comandos mkdir/touch de guías en carpeta temporal, 46/46 enlaces locales HTML/Markdown resueltos al árbol candidato, IDs y pesos intactos. Se añaden casos Chrome reales a `scripts/js-browser-cases.cjs` para errores, límites, filtro, validación nativa, texto literal, pruebas integradas, foco, estado y los siete anchos 320,375,390,768,1024,1366,1920. La instalación local de Chromium carece de ejecutable real: no se declara Chrome local ejecutado. CI Windows, Ubuntu, navegador e inventario pendientes del SHA resultante. No se certifica V1.0 ni se transfiere acta humana de JS a Node.
+
+129 módulos, 146 guías de catálogo, 60 JS, 17 Node 8/6/3, rutas históricas y claves de progreso sin cambios. Cierres administrativos Git/HTML/CSS y confirmaciones humanas de JS intactos. Pendientes: contraste individual de restantes proyectos/actividades, validaciones humanas exclusivas Node (Narrador, depurador y dominio), y demás obligaciones V1.0 que aún no tengan evidencia específica. No solicitar pull definitivo ni declarar cierre hasta acreditar las obligaciones aplicables.
+
 ## NODE-M11-CONFIGURACION-02 · Regresión de pruebas · 2026-12-28
 
 Roles: IA técnica, auditora y ejecutora. Base `729319993b33c4bcdf2a0beec653afd61ec970ab` (main, sin cambios concurrentes observados). [CI 52260431355](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431355): job Ubuntu y Pedidos complemento exitosos, [Windows](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431355/job/161612681597) falló exclusivamente en las tres pruebas nuevas M11 por materialización CRLF de Markdown/HTML en el checkout, e [inventario](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431355/job/161612682001) falló en conservación literal de un bloque histórico M11. El recorrido Chrome todavía no había concluido al registrar la regresión. Pages [52260431308](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52260431308), jobs build y deploy exitosos, no acredita CI conforme.

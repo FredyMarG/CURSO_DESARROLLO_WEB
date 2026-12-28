@@ -320,3 +320,21 @@ test('Node: laboratorio de identidad nativa reproducible y sensible a expiració
         fs.rmSync(folder, {recursive:true, force:true}); // Solo la carpeta temporal del laboratorio.
     }
 });
+
+
+// El número de la portada y metadatos identifica el módulo actual, no una referencia intercurricular.
+test('Node: numeración canónica coherente en las 17 presentaciones', () => {
+    for (const [i,name] of NAMES.entries()) {
+        const actual = String(i + 1).padStart(2, '0');
+        const p = 'NODE/' + level(i + 1) + '/' + name + '/index.html';
+        const html = read(p);
+        const meta = html.match(/<meta name="description"\s+content="Módulo (\d+):/);
+        assert.equal(meta?.[1], actual, p + ' metadato');
+        const badge = html.match(/class="brand-badge">NODE\.JS · [^·]+ · (\d+)</);
+        assert.equal(badge?.[1], actual, p + ' encabezado');
+        const portada = html.match(/<span class="badge badge-emerald">Módulo (\d+) ·/);
+        if (portada) assert.equal(portada[1], actual, p + ' insignia');
+        const comment = html.match(/<!-- Módulo (\d+) de Node\.js:/);
+        if (comment) assert.equal(comment[1], actual, p + ' comentario de cabecera');
+    }
+});

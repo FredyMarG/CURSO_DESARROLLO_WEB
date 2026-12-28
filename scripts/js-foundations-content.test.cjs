@@ -2445,3 +2445,53 @@ test('Proyectos 01 y 02: los ejemplos literales de cada guía ejecutan el modelo
         assert.deepEqual(out,expected);
     }
 });
+
+
+// Proyectos 03/04: contrastar los modelos publicados sin dependencias de navegador.
+test('Proyecto 03: Student Manager distingue ausencia y cero; conserva arreglo y fronteras',()=>{
+    const ctx=vm.createContext({});
+    vm.runInContext(read('JAVASCRIPT/Proyectos/Student Manager/logic.js'),ctx);
+    const S=ctx.StudentLogic, plain=value=>JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(S.parsearNotas(' 0, 8.5,10 ')),[0,8.5,10]);
+    for(const texto of ['', '  ', '8,,9','8,',' , ', '0xA','1e1','-1','11','NaN','Infinity',null])assert.throws(()=>S.parsearNotas(texto));
+    assert.equal(S.calcularPromedio([]),0);
+    for(const notas of [null,{},[undefined],[,],[NaN],['9'],[12]])assert.throws(()=>S.calcularPromedio(notas));
+    assert.equal(S.calcularPromedio([8,9,10]),9);
+    for(const [nota,estado] of [[0,'Requiere refuerzo'],[6.99,'Requiere refuerzo'],[7,'Aprobado'],[8.99,'Aprobado'],[9,'Sobresaliente'],[10,'Sobresaliente']])assert.equal(S.clasificarEstudiante(nota),estado);
+    for(const n of [-1,NaN,Infinity,11,'9'])assert.throws(()=>S.clasificarEstudiante(n));
+    const notas=[7,8],base=[{id:'1'}];
+    const result=S.agregarEstudiante(base,{nombre:' A ',materia:' B ',notas});
+    assert.equal(result[1].id,'2');assert.equal(result[1].nombre,'A');assert.equal(result[1].promedio,7.5);
+    notas[0]=0;assert.equal(result[1].notas[0],7);assert.equal(base.length,1);
+    assert.throws(()=>S.agregarEstudiante(base,{nombre:'A',materia:'B',notas:[]}),/nota/);
+    assert.throws(()=>S.agregarEstudiante(base,{nombre:{},materia:'B',notas:[7]}),/obligatorios/);
+});
+test('Proyecto 04: Inventory Manager valida SKU, unidades seguras y resultado finito sin mutar',()=>{
+    const ctx=vm.createContext({});
+    vm.runInContext(read('JAVASCRIPT/Proyectos/Inventory Manager/logic.js'),ctx);
+    const I=ctx.InventoryLogic, plain=value=>JSON.parse(JSON.stringify(value));
+    const base=Object.freeze([]),items=I.crearProducto(base,{sku:' a ',nombre:' X ',precio:12.5,stock:2});
+    assert.deepEqual(plain(items),[{sku:'A',nombre:'X',precio:12.5,stock:2}]);
+    assert.equal(base.length,0);assert.equal(I.valorTotalInventario(items),25);
+    assert.throws(()=>I.crearProducto(items,{sku:'A',nombre:'duplicado',precio:1,stock:0}),/duplicado/);
+    const next=I.ajustarStock(items,' a ',-1);assert.equal(next[0].stock,1);assert.equal(items[0].stock,2);
+    assert.equal(I.valorTotalInventario(next),12.5);
+    for(const args of [['A',-3],['X',1],['A',0],['A',1.1],['A',Number.MAX_SAFE_INTEGER]])assert.throws(()=>I.ajustarStock(items,...args));
+    for(const datos of [{sku:null,nombre:'X',precio:1,stock:0},{sku:'B',nombre:'X',precio:NaN,stock:0},{sku:'B',nombre:'X',precio:1,stock:NaN},{sku:'B',nombre:'X',precio:0,stock:Number.MAX_SAFE_INTEGER+1},{sku:'B',nombre:'X',precio:Number.MAX_VALUE,stock:2}])assert.throws(()=>I.crearProducto(items,datos));
+    assert.throws(()=>I.valorTotalInventario([{sku:'A',nombre:'A',precio:Number.MAX_VALUE,stock:2}]),/rango/);
+});
+test('Proyectos 03/04: ejemplos publicados de las guías reproducidos literalmente',()=>{
+    const expected=[
+        ['Student Manager','01-GUIA-CONSTRUCCION.md',['9','0','7.5 Aprobado 7 0','Cada nota debe ser un número decimal; no dejes posiciones vacías.']],
+        ['Inventory Manager','01-guia-construccion.md',['A 2 1 0','12.5','Stock insuficiente para Producto.','SKU duplicado: A']]
+    ];
+    for(const [name,file,results] of expected){
+        const root='JAVASCRIPT/Proyectos/'+name+'/',out=[],ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+        vm.runInContext(read(root+'logic.js'),ctx);
+        const md=read(root+'documentacion/'+file).replace(/\r\n/g,'\n');
+        const samples=[...md.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];
+        assert.equal(samples.length,1);
+        vm.runInContext(samples[0][1],ctx);
+        assert.deepEqual(out,results);
+    }
+});

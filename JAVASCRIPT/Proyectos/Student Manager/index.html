@@ -1,13 +1,18 @@
 <!doctype html>
 <html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
+  <!-- Codificación, viewport y metadatos: hacen legible la vista en navegadores y dispositivos. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sistema de gestión de estudiantes en JS Junior con funciones puras, validación de rangos y pruebas unitarias." />
-  <title>03. Student Manager | JavaScript Junior</title>
+  <meta name="description" content="Sistema de gestión de estudiantes en JavaScript intermedio con funciones puras, validación de rangos y pruebas unitarias." />
+  <title>03. Student Manager | JavaScript Intermedio</title>
+  <!-- Recursos compartidos; defer conserva el orden de carga y espera el documento. -->
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+  <!-- Modelo independiente antes del adaptador DOM; ambos funcionan con la página local. -->
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
   
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
@@ -18,32 +23,39 @@
       <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
       <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
       <h1>03. Student Manager</h1>
-      <p class="academy-practice-description">Sistema de gestión de estudiantes en JS Junior con funciones puras, validación de rangos y pruebas unitarias.</p>
+      <p class="academy-practice-description">Sistema de gestión de estudiantes en JavaScript intermedio con funciones puras, validación de rangos y pruebas unitarias.</p>
     </header>
+    <!-- Recursos de aprendizaje diferenciados: guía, criterios y solución desplegable bajo acción voluntaria. -->
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-GUIA-CONSTRUCCION.md">Guía</a>
       <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      <details><summary>Solución</summary><p><a href="logic.js">Modelo</a> y <a href="app.js">adaptador</a> para consultar después del reto.</p></details>
     </div>
-    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <!-- Demostración aislada: los datos y reglas de sesión pertenecen al modelo y al adaptador. -->
     <div class="academy-project-workspace" data-project-demo="student-manager">
 
     <section class="card academy-card-panel">
       
       <p class="demo-color-hex-94a3b8">Registra estudiantes con notas (0–10), calcula promedios sin mutar arreglos y valida casos límite.</p>
+      <!-- Las etiquetas envuelven cada control; required activa validación nativa antes de submit. -->
       <form id="studentForm" class="form-grid demo-margin-top-14px">
         <label>Estudiante<input id="stName" type="text" placeholder="Ej. Sofía López" required /></label>
         <label>Materia<input id="stSubject" type="text" placeholder="Ej. Algoritmos" required /></label>
         <label>Notas (separadas por coma)<input id="stGrades" type="text" placeholder="8, 9.5, 7" required /></label>
         <button type="submit" class="btn">Agregar estudiante</button>
       </form>
+      <!-- Regiones vivas distintas: alert anuncia errores, status confirma sin depender de color. -->
       <p id="stError" class="err" role="alert"></p>
+      <p id="stStatus" class="academy-status-ok" role="status"></p>
     </section>
 
     <section class="card academy-card-panel">
       <div class="demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px-margin-bottom-12px">
+        <!-- El contador refleja el filtro; search tiene nombre accesible explícito. -->
         <h2>Listado (<span id="stCount">0</span>)</h2>
-        <input id="stSearch" type="search" placeholder="Buscar por nombre o materia..."  class="demo-min-width-220px" />
+        <input id="stSearch" type="search" placeholder="Buscar por nombre o materia..." aria-label="Buscar por nombre o materia" class="demo-min-width-220px" />
       </div>
+      <!-- app.js crea filas como nodos de texto; esta región no guarda datos persistentes. -->
       <div id="stList" class="student-list"></div>
     </section>
 
@@ -52,88 +64,12 @@
         <h2>🧪 Pruebas Unitarias Integradas</h2>
         <button type="button" id="btnRunTests" class="btn btn-ghost">▶ Ejecutar pruebas</button>
       </div>
-      <pre id="testOut" class="demo-margin-top-10px-color-hex-cbd5e1-font-size-84rem-white-space-pre-wrap"></pre>
+      <!-- Resultado textual de comprobaciones independientes de la sesión; status anuncia cambios. -->
+      <pre id="testOut" role="status" class="demo-margin-top-10px-color-hex-cbd5e1-font-size-84rem-white-space-pre-wrap"></pre>
     </section>
   
     </div>
   </main>
 
-  <script src="logic.js"></script>
-  <script>
-    "use strict";
-    // Controlador de interfaz para Student Manager
-    let students = [
-      { id: "1", nombre: "Cofla", materia: "JavaScript Junior", notas: [8, 9, 8.5], promedio: 8.5, estado: "Aprobado" }
-    ];
-
-    const listEl = document.getElementById("stList");
-    const countEl = document.getElementById("stCount");
-    const searchEl = document.getElementById("stSearch");
-    const errEl = document.getElementById("stError");
-
-    function render() {
-      const q = searchEl.value.trim().toLowerCase();
-      const filtered = students.filter(s => !q || s.nombre.toLowerCase().includes(q) || s.materia.toLowerCase().includes(q));
-      countEl.textContent = String(filtered.length);
-      listEl.innerHTML = "";
-      if (!filtered.length) {
-        listEl.innerHTML = '<p style="color:#94a3b8;">No hay estudiantes registrados.</p>';
-        return;
-      }
-      filtered.forEach(s => {
-        const row = document.createElement("div");
-        row.className = "student-row";
-        const left = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = `${s.nombre} — ${s.materia}`;
-        const small = document.createElement("div");
-        small.style.cssText = "font-size:.84rem;color:#94a3b8;";
-        small.textContent = `Notas: [${s.notas.join(", ")}]`;
-        left.append(strong, small);
-
-        const right = document.createElement("div");
-        right.style.cssText = "display:flex;gap:8px;align-items:center;";
-        const pill = document.createElement("span");
-        pill.className = "pill";
-        pill.textContent = `${s.promedio} · ${s.estado}`;
-        right.appendChild(pill);
-
-        row.append(left, right);
-        listEl.appendChild(row);
-      });
-    }
-
-    document.getElementById("studentForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      errEl.textContent = "";
-      try {
-        const notas = document.getElementById("stGrades").value.split(",").map(x => Number(x.trim()));
-        students = window.StudentLogic.agregarEstudiante(students, {
-          nombre: document.getElementById("stName").value,
-          materia: document.getElementById("stSubject").value,
-          notas
-        });
-        e.target.reset();
-        render();
-      } catch (err) {
-        errEl.textContent = "⚠️ " + err.message;
-      }
-    });
-
-    searchEl.addEventListener("input", render);
-
-    document.getElementById("btnRunTests").addEventListener("click", () => {
-      const logs = [];
-      const L = window.StudentLogic;
-      logs.push(L.calcularPromedio([]) === 0 ? "✅ Arreglo vacío retorna 0" : "❌ Falló arreglo vacío");
-      logs.push(L.calcularPromedio([8, 9, 10]) === 9 ? "✅ Promedio exacto [8,9,10] === 9" : "❌ Falló promedio");
-      let threw = false;
-      try { L.calcularPromedio([12]); } catch { threw = true; }
-      logs.push(threw ? "✅ Rechaza nota fuera de rango (>10)" : "❌ No rechazó nota 12");
-      document.getElementById("testOut").textContent = logs.join("\n");
-    });
-
-    render();
-  </script>
 </body>
 </html>
