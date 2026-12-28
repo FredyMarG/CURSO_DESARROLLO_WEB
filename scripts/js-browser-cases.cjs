@@ -3089,6 +3089,49 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   check('Fundamentos: inscripción rechaza duplicado sin distinguir mayúsculas', enroll('juan','matematicas').classList.contains('warning'));
   const name='<b>Prueba</b>';
   check('Fundamentos: inscripción segura y válida', enroll(name,'matematicas').classList.contains('success') && page().getElementById('after').textContent.includes(name) && !page().querySelector('#after b'));
+  // Configuración: el objeto raíz puede estar ausente; el campo inválido se identifica.
+  {
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/13 Configuracion Segura/index.html');
+    const d=page(),w=browser(),by=id=>d.getElementById(id),a=by('ex12a-intentos'),c=by('ex12a-ciudad'),p=by('ex12a-sin-perfil'),b=by('ex12a-run'),o=by('ex12a-out');
+    a.value='0';b.focus();b.click();
+    check('JS configuración: cero válido y foco',o.textContent.includes('Con ??: 0')&&d.activeElement===b);
+    a.value='-1';b.click();
+    check('JS configuración: límite inválido',o.classList.contains('academy-feedback-error')&&a.getAttribute('aria-invalid')==='true');
+    a.value='2';c.value='<b>Bogotá</b>';b.click();
+    check('JS configuración: recuperación y texto literal',o.textContent.includes('<b>Bogotá</b>')&&!o.querySelector('b')&&!a.hasAttribute('aria-invalid'));
+    p.click();b.click();
+    check('JS configuración: perfil ausente',a.disabled&&c.disabled&&o.textContent.includes('Con ??: 3')&&o.textContent.includes('Sin registrar'));
+    p.click();b.click();
+    check('JS configuración: conserva datos al recuperar perfil',!a.disabled&&!c.disabled&&a.value==='2'&&o.textContent.includes('<b>Bogotá</b>'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Configuración viewport '+width,()=>w.innerWidth===width);
+      b.focus();check('JS configuración: reflujo '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===b&&b.getBoundingClientRect().width>0);
+    }
+    frame.style.width='1366px';
+  }
+  // HTTP local real; los fallos deliberados se inyectan solo en el transporte.
+  {
+    await go('JAVASCRIPT/Ejercicios/Intermedio/08 Compañeros de Cofla Htdocs/index.html');
+    const d=page(),w=browser(),b=d.getElementById('getInfo'),o=d.querySelector('.error-msg'),original=w.fetch;
+    d.getElementById('aceptar').click();b.click();
+    await waitFor('Compañeros HTTP local',()=>!b.disabled&&o.textContent.includes('correctamente mediante Fetch'));
+    check('JS compañeros: archivo local real y CDN no automático',d.querySelector('.aprobados').textContent.includes('1456')&&d.querySelector('.desaprobados').textContent.includes('34')&&!d.querySelector('script[src*="jsdelivr.net/npm/axios"]'));
+    try{
+      for(const [status,label] of [[404,'HTTP 404'],[200,'JSON inválido']]){
+        w.fetch=async()=>new w.Response('{',{status});b.click();
+        await waitFor('Compañeros '+label,()=>!b.disabled&&o.textContent.includes(label));
+        check('JS compañeros: '+label+' con respaldo',o.textContent.includes('datos ficticios')&&o.getAttribute('aria-busy')==='false');
+      }
+      w.fetch=async()=>new w.Response('{"aprobados":0,"desaprobados":2}',{status:200});b.click();
+      await waitFor('Compañeros recuperado',()=>!b.disabled&&o.textContent.includes('correctamente mediante Fetch'));
+      check('JS compañeros: recuperación y dato cero',d.querySelector('.aprobados').textContent.includes('0')&&d.querySelector('.desaprobados').textContent.includes('2'));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('Compañeros viewport '+width,()=>w.innerWidth===width);
+        b.focus();check('JS compañeros: reflujo '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===b&&b.getBoundingClientRect().width>0);
+      }
+    }finally{w.fetch=original;frame.style.width='1366px';}
+  }
+
   // Ejercicio 07: operaciones reales y resultados no finitos en el controlador.
   {
     await go('JAVASCRIPT/Ejercicios/Fundamentos/07 Calculadora Avanzada/index.html');

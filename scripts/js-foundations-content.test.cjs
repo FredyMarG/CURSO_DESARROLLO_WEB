@@ -3012,3 +3012,64 @@ test('Calculadora avanzada: cancelaciones, vacío, límites y cero válido',()=>
  assert.equal(calculateAdvancedExercise(1,['0','0']).text,'0 + 0 = 0');
  assert.equal(calculateAdvancedExercise(5,['2','0']).text,'2 ^ 0 = 1');
 });
+
+// Ejercicios de configuración y HTTP: se ejecutan sus scripts reales con entradas y transporte controlados.
+function focusedExercisesHarness(extra={}){
+    const nodes=new Map();
+    const get=id=>{
+        if(!nodes.has(id))nodes.set(id,{value:'',checked:false,disabled:false,hidden:true,textContent:'',className:'',attrs:{},events:{},
+            setAttribute(k,v){this.attrs[k]=String(v)},removeAttribute(k){delete this.attrs[k]},
+            addEventListener(k,f){this.events[k]=f},replaceChildren(v){this.textContent=v},append(v){this.textContent+=v.textContent}});
+        return nodes.get(id);
+    };
+    const context={document:{getElementById:get,querySelector:get,createElement:()=>({textContent:''})},...extra};
+    return {get,context,run:p=>vm.runInNewContext(read(p),context)};
+}
+const secureConfigPath='JAVASCRIPT/Ejercicios/Fundamentos/13 Configuracion Segura/';
+const coflasHttpPath='JAVASCRIPT/Ejercicios/Intermedio/08 Compañeros de Cofla Htdocs/';
+test('Configuración segura: conserva cero, aplica ausencia de campo y de perfil',()=>{
+    const h=focusedExercisesHarness();h.run(secureConfigPath+'app.js');
+    const a=h.get('ex12a-intentos'),c=h.get('ex12a-ciudad'),p=h.get('ex12a-sin-perfil'),run=h.get('ex12a-run').events.click,out=h.get('ex12a-out');
+    a.value='0';c.value='';run();assert.match(out.textContent,/Con \?\?: 0 \| Con \|\| \(error en 0\): 3.*Sin registrar/);
+    a.value='2';c.value='<b>Bogotá</b>';run();assert.match(out.textContent,/Con \?\?: 2.*Ciudad: <b>Bogotá<\/b>/);
+    p.checked=true;p.events.change();assert.equal(a.disabled,true);assert.equal(c.disabled,true);run();assert.match(out.textContent,/Con \?\?: 3.*Sin registrar/);
+    p.checked=false;p.events.change();assert.equal(a.disabled,false);assert.equal(c.disabled,false);run();assert.match(out.textContent,/Ciudad: <b>Bogotá<\/b>/);
+    a.value='';run();assert.match(out.textContent,/Con \?\?: 3/);
+});
+test('Configuración segura: rechaza cantidades inválidas y recupera el campo',()=>{
+    const h=focusedExercisesHarness();h.run(secureConfigPath+'app.js');
+    const a=h.get('ex12a-intentos'),run=h.get('ex12a-run').events.click,out=h.get('ex12a-out');
+    for(const raw of ['-1','1.5','Infinity','abc','9007199254740992','0x10']){
+        a.value=raw;run();assert.match(out.className,/academy-feedback-error/);assert.equal(a.attrs['aria-invalid'],'true');
+    }
+    a.value='9007199254740991';run();assert.match(out.className,/academy-feedback-success/);assert.equal(a.attrs['aria-invalid'],undefined);
+});
+test('Compañeros de Cofla: Fetch distingue HTTP, sintaxis, contrato y red; recupera datos',async ()=>{
+    let response;const h=focusedExercisesHarness({fetch:async()=>typeof response==='function'?response():response});
+    h.run(coflasHttpPath+'main.js');
+    const btn=h.get('#getInfo'),out=h.get('.error-msg');
+    for(const [fixture,pattern] of [
+        [{ok:false,status:404},/HTTP 404/],[{ok:true,json:async()=>{throw new SyntaxError('x')}},/JSON inválido/],
+        [{ok:true,json:async()=>({aprobados:9007199254740992,desaprobados:0})},/Datos inválidos/],
+        [{ok:true,json:async()=>({aprobados:-1,desaprobados:0})},/Datos inválidos/],
+        [()=>{throw new Error('red')},/No se recibió respuesta HTTP/]
+    ]){
+        response=fixture;await btn.events.click();assert.match(out.textContent,pattern);assert.match(out.textContent,/datos ficticios/);
+        assert.equal(h.get('.aprobados').textContent,'Aprobados: 1456');assert.equal(h.get('.desaprobados').textContent,'Desaprobados: 34');
+        assert.equal(btn.disabled,false);assert.equal(out.attrs['aria-busy'],'false');
+    }
+    response={ok:true,json:async()=>({aprobados:0,desaprobados:2})};await btn.events.click();
+    assert.match(out.textContent,/correctamente mediante Fetch/);assert.equal(h.get('.aprobados').textContent,'Aprobados: 0');assert.equal(h.get('.desaprobados').textContent,'Desaprobados: 2');
+});
+test('Compañeros de Cofla: Axios opcional, concurrencia y recuperación',async ()=>{
+    let resolve,requests=0;
+    const h=focusedExercisesHarness({axios:{get:()=>{requests++;return new Promise(r=>resolve=r)}}});
+    h.run(coflasHttpPath+'main.js');const btn=h.get('#getInfo'),out=h.get('.error-msg');
+    const pending=btn.events.click();assert.equal(btn.disabled,true);assert.equal(out.attrs['aria-busy'],'true');
+    await btn.events.click();assert.equal(requests,1);
+    resolve({data:'{"aprobados":1,"desaprobados":0}'});await pending;
+    assert.match(out.textContent,/correctamente mediante Axios/);assert.equal(h.get('.aprobados').textContent,'Aprobados: 1');
+    h.context.axios.get=async()=>{throw {response:{status:503}}};await btn.events.click();assert.match(out.textContent,/HTTP 503.*respaldo/);
+    h.context.axios.get=async()=>({data:'{'});await btn.events.click();assert.match(out.textContent,/JSON inválido.*respaldo/);
+    assert.equal(btn.disabled,false);assert.equal(out.attrs['aria-busy'],'false');
+});

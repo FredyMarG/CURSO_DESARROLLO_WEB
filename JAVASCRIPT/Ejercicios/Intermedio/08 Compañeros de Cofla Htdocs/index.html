@@ -1,9 +1,9 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
      Archivo: JavaScript (Intermedio)/EJERCICIOS/7 Notas de Cofla/index.html
-     Título: Ejercicio 6: Notas de Cofla
-     Propósito: Estructura semántica para la presentación del problema y el contenedor dinámico de asignaturas y calificaciones recuperadas de un servidor simulado.
-     Relación: Enlaza con style.css para el diseño y animaciones, y con main.js para la lógica asíncrona mediante Promesas y Async/Await.
+     Título: Ejercicio 20: Compañeros de Cofla
+     Propósito: Consulta HTTP de dos contadores ficticios y presentación del estado de la respuesta.
+     Relación: Reutiliza academy.css y main.js para la consulta asíncrona con Fetch o Axios opcional.
 -->
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
@@ -48,7 +48,7 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Consulta datos JSON mediante Fetch API o respaldo local si se abre por file://.</li><li>Muestra contadores separados de aprobados y desaprobados.</li><li>Gestiona errores de red o respuesta HTTP no exitosa con mensaje claro.</li></ul>
+            <ul><li>Consulta datos JSON mediante Fetch API o respaldo local si se abre por file://.</li><li>Muestra contadores separados de aprobados y desaprobados.</li><li>Distingue errores de red, HTTP, JSON y contrato; señala cuándo los datos son de respaldo, no del servidor.</li></ul>
             <p><strong>Resultado esperado:</strong> el botón de consulta actualiza las cifras de aprobados y desaprobados sin romper la UI.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -65,12 +65,9 @@
     <aside class="aviso-servidor" aria-label="Instrucciones para ejecutar el proyecto">
         <strong>Para ejecutar este proyecto en XAMPP:</strong>
         <p>
-            Coloca la carpeta <code>8 Compañeros de Cofla Htdocs</code> dentro de
-            <code>C:\xampp\htdocs\</code>, inicia Apache y abre
-            <a href="http://localhost/8%20Compa%C3%B1eros%20de%20Cofla%20Htdocs/">
-                http://localhost/8 Compañeros de Cofla Htdocs/
-            </a>
-            en el navegador.
+            Coloca una copia de la academia completa en <code>C:\xampp\htdocs\CURSO_DESARROLLO_WEB</code> (no solo la carpeta del ejercicio, porque necesita las rutas de recursos compartidos). Inicia Apache y abre
+            <a href="http://localhost/CURSO_DESARROLLO_WEB/JAVASCRIPT/Ejercicios/Intermedio/08%20Compa%C3%B1eros%20de%20Cofla%20Htdocs/">esta actividad desde localhost</a>.
+            También puedes servir la raíz de la academia con Live Server. El archivo informacion.txt contiene JSON ficticio. Fetch funciona sin Axios. Como ampliación, sigue el <a href="../../../Intermedio/18.%20Libreria%20Axios/index.html">módulo de Axios</a>: si incorporas esa biblioteca en tu copia de práctica (script local antes de main.js), el mismo código usa axios.get. No se descarga una biblioteca automáticamente.
         </p>
     </aside>
 
@@ -94,7 +91,7 @@
             </article>
         </section>
         <script src="main.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <!-- Fetch es nativo; Axios se incorpora únicamente como ampliación voluntaria según la guía del módulo. -->
         <section class="academy-card-panel academy-hints-panel" aria-label="Ayudas progresivas de 20. Compañeros de Cofla Htdocs">
         <h2>Ayudas progresivas (20. Compañeros de Cofla Htdocs)</h2>
         <details>
@@ -111,96 +108,97 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Axios o Fetch solicita informacion.txt, valida los contadores enteros no negativos y usa un respaldo explícito si la consulta falla.</p>
-            <h3>Casos de prueba</h3><p>HTTP exitoso con 1456 aprobados y 34 desaprobados: muestra ambos; HTTP 404, JSON inválido o contador negativo: respaldo 1456/34 y aviso offline; doble clic durante carga: una sola solicitud.</p>
+            <p>Axios o Fetch solicita informacion.txt, valida contadores enteros seguros no negativos y conserva el motivo del fallo. Fetch no rechaza automáticamente un HTTP 404; Axios sí. El respaldo es ficticio y no significa que la petición haya funcionado.</p>
+            <h3>Casos de prueba</h3><p>HTTP exitoso con 1456 aprobados y 34 desaprobados: muestra ambos; HTTP 404, JSON inválido, contador negativo o no seguro: respaldo 1456/34 y motivo distinto; doble clic durante carga: una sola solicitud; reintentar con una respuesta válida: cifras nuevas y estado de éxito.</p>
             <p><strong>Alternativa válida:</strong> Usar únicamente Fetch con comprobación de response.ok y validación del JSON.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
-            <pre class="code-block"><code>// Busca el contenedor donde se mostrará la cantidad de personas aprobadas.
-const aprobados = document.querySelector(".aprobados");
-// Busca el contenedor donde se mostrará la cantidad de personas desaprobadas.
-const desaprobados = document.querySelector(".desaprobados");
-// Busca el panel que se muestra cuando el usuario elige ver la solución.
-const solucion = document.querySelector(".solucion");
-// Busca el botón que revela el panel de la solución.
-const aceptar = document.querySelector("#aceptar");
-// Busca el botón que solicita los datos del archivo.
-const botonInfo = document.querySelector("#getInfo");
-// Busca el espacio reservado para mostrar errores de carga.
-const errorMsg = document.querySelector(".error-msg");
+            <pre class="code-block"><code>/**
+ * Consulta informacion.txt con HTTP (Fetch o Axios opcional) y renderiza contadores.
+ * Un fallo conserva la demostración mediante datos ficticios, sin confundirlos con la respuesta.
+ */
+const aprobados = document.querySelector(".aprobados"); // Contador de aprobados.
+const desaprobados = document.querySelector(".desaprobados"); // Contador de desaprobados.
+const solucion = document.querySelector(".solucion"); // Panel de demostración.
+const aceptar = document.querySelector("#aceptar"); // Revela la práctica.
+const botonInfo = document.querySelector("#getInfo"); // Dispara la consulta.
+const errorMsg = document.querySelector(".error-msg"); // Región viva de estado.
 
-// Al hacer clic en "Solución", añade la clase que hace visible el panel.
 aceptar.addEventListener("click", () =&gt; {
-    // La clase .mostrar activa la animación CSS y revela el panel.
-    solucion.hidden = false;
+    solucion.hidden = false; // Revela el panel sin mover el foco.
 });
 
-// Respaldo local equivalente a informacion.txt para funcionar sin servidor HTTP o sin conexión
+// Datos ficticios equivalentes al archivo local; no prueban que una petición haya funcionado.
 const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
 
-// Al hacer clic en "Obtener Info", solicita los datos y actualiza la página.
+/** Solicita el archivo; distingue HTTP, red, sintaxis JSON y contrato. */
+async function consultarContadores() {
+    let data; // Contendrá el JSON de la respuesta.
+    const transporte = typeof axios !== "undefined" ? "Axios" : "Fetch"; // Axios no es necesario para ejecutar la práctica.
+    if (transporte === "Axios") {
+        let respuesta; // Axios rechaza las respuestas HTTP no exitosas por defecto.
+        try {
+            respuesta = await axios.get("informacion.txt");
+        } catch (error) {
+            throw new Error(error.response ? "HTTP " + error.response.status : "No se recibió respuesta HTTP (red o acceso local).");
+        }
+        try {
+            data = typeof respuesta.data === "string" ? JSON.parse(respuesta.data) : respuesta.data;
+        } catch {
+            throw new Error("JSON inválido en la respuesta.");
+        }
+    } else {
+        let respuesta; // Fetch rechaza fallos de red, no todos los estados HTTP.
+        try {
+            respuesta = await fetch("informacion.txt");
+        } catch {
+            throw new Error("No se recibió respuesta HTTP (red o acceso local).");
+        }
+        if (!respuesta.ok) throw new Error("HTTP " + respuesta.status); // 404/500 no son datos exitosos.
+        try {
+            data = await respuesta.json();
+        } catch {
+            throw new Error("JSON inválido en la respuesta.");
+        }
+    }
+    // Rechaza cantidades no representables exactamente y tipos distintos de número.
+    if (![data?.aprobados, data?.desaprobados].every(n =&gt; Number.isSafeInteger(n) &amp;&amp; n &gt;= 0)) {
+        throw new Error("Datos inválidos: se requieren dos contadores enteros no negativos y seguros.");
+    }
+    return { data, transporte }; // Propaga el origen real de los datos.
+}
+
+/** Presenta el conteo como texto, nunca como HTML recibido. */
+function mostrarContador(panel, etiqueta, cantidad) {
+    panel.replaceChildren(etiqueta); // Sustituye la cifra de la consulta anterior.
+    const total = document.createElement("b"); // Resalta el número sin interpretar los datos.
+    total.textContent = cantidad;
+    panel.append(total); // Agrega el contador al panel correspondiente.
+}
+
 botonInfo.addEventListener("click", async () =&gt; {
     if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
-    botonInfo.disabled = true;
+    botonInfo.disabled = true; // Conserva una única consulta activa.
     botonInfo.textContent = "Consultando…";
+    errorMsg.className = "error-msg academy-feedback-result academy-feedback-warning"; // El estado previo deja de ser éxito.
     errorMsg.textContent = "Consultando datos…";
-    // Prepara data con el valor derivado de null.
-    let data = null;
-    // Prepara origen con el valor derivado de "servidor".
-    let origen = "servidor";
-
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 7 Compañeros de Cofla Htdocs.
+    errorMsg.setAttribute("aria-busy", "true");
+    let data; // Resultado que se representará al resolver o recuperar el fallo.
     try {
-        // Compara valor y tipo sin coerción implícita (typeof axios !== "undefined").
-        if (typeof axios !== "undefined") {
-            // Prepara resultado con el valor derivado de await axios.get("informacion.txt").
-            const resultado = await axios.get("informacion.txt");
-            data = typeof resultado.data === "string" ? JSON.parse(resultado.data) : resultado.data;
-        } else {
-            // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
-            const res = await fetch("informacion.txt");
-            // Corta la ejecución temprana si falta res.ok) throw new Error("HTTP " + res.s para evitar referencias nulas.
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            data = await res.json();
-        }
-        // Corta la ejecución temprana si falta [data?.aprobados,data?.desaprobados].ev para evitar referencias nulas.
-        if (![data?.aprobados,data?.desaprobados].every(n =&gt; Number.isInteger(n) &amp;&amp; n &gt;= 0)) throw new Error("Datos inválidos");
-    } catch (error) {
-        // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
-        console.warn("Usando respaldo offline porque informacion.txt no es accesible vía HTTP:", error);
-        data = RESPALDO_OFFLINE;
-        origen = "offline";
-    }
-
-    botonInfo.disabled = false;
-    botonInfo.textContent = "Obtener Info";
-    aprobados.replaceChildren("Aprobados: ");
-    // Prepara totalAprobados con el valor derivado de document.createElement("b").
-    const totalAprobados = document.createElement("b");
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    totalAprobados.textContent = data.aprobados;
-    aprobados.append(totalAprobados);
-
-    desaprobados.replaceChildren("Desaprobados: ");
-    // Prepara totalDesaprobados con el valor derivado de document.createElement("b").
-    const totalDesaprobados = document.createElement("b");
-    // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    totalDesaprobados.textContent = data.desaprobados;
-    desaprobados.append(totalDesaprobados);
-
-    // Compara valor y tipo sin coerción implícita (origen === "offline").
-    if (origen === "offline") {
-        errorMsg.className = "error-msg academy-feedback-result academy-feedback-warning";
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
-        // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
-        errorMsg.classList.remove("error");
-    } else {
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        errorMsg.textContent = "Datos recibidos correctamente.";
+        const resultado = await consultarContadores();
+        data = resultado.data;
         errorMsg.className = "error-msg academy-feedback-result academy-feedback-success";
-        // Ejecuta esta operación dentro del flujo interactivo (errorMsg.classList.remove("error");).
-        errorMsg.classList.remove("error");
+        errorMsg.textContent = "Datos recibidos correctamente mediante " + resultado.transporte + ".";
+    } catch (error) {
+        data = RESPALDO_OFFLINE; // Mantiene accesible la demostración sin atribuir cifras al servidor.
+        errorMsg.className = "error-msg academy-feedback-result academy-feedback-warning";
+        errorMsg.textContent = error.message + " Modo offline: se muestran datos ficticios del respaldo; la consulta no fue exitosa.";
+    } finally {
+        mostrarContador(aprobados, "Aprobados: ", data.aprobados);
+        mostrarContador(desaprobados, "Desaprobados: ", data.desaprobados);
+        errorMsg.setAttribute("aria-busy", "false"); // Anuncia el resultado final.
+        botonInfo.disabled = false; // Permite volver a consultar tanto en éxito como en error.
+        botonInfo.textContent = "Obtener Info";
     }
 });</code></pre>
         </details>
