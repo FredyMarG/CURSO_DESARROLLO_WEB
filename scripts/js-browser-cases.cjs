@@ -2655,6 +2655,104 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // Proyectos 07/08: cancelar continuaciones tardías, puntuar una vez y preservar datos históricos.
+  {
+    await go('JAVASCRIPT/Proyectos/Algorithm Visualizer/index.html');
+    const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="algorithm-visualizer"]');
+    const select=value=>{by('algoSelect').value=value;by('algoSelect').dispatchEvent(new w.Event('change',{bubbles:true}));};
+    const initial='42, 15, 78, 23, 91, 8, 56, 34, 67, 19';
+    const sorted='8, 15, 19, 23, 34, 42, 56, 67, 78, 91';
+    const values=()=>by('algoValues').textContent.replace('Valores: ','');
+    const busy=()=>by('btnStart').getAttribute('aria-disabled')==='true';
+    by('speedRange').value='40';
+    check('JS Algorithm barras y equivalentes textuales iniciales',values()===initial&&by('bars').querySelectorAll('[role="listitem"]').length===10&&by('targetVal').disabled&&!busy());
+    for(const algo of ['bubble','selection','insertion','quick','linear','binary']){
+      by('btnReset').click();select(algo);by('targetVal').value='56';
+      by('btnStart').focus();by('btnStart').click();
+      check('JS Algorithm '+algo+' ejecución activa conserva foco',busy()&&d.activeElement===by('btnStart'));
+      by('btnReset').focus();by('btnReset').click();await new Promise(r=>setTimeout(r,90));
+      check('JS Algorithm '+algo+' reset no recibe entrega tardía',values()===initial&&!busy()&&by('algoStatus').textContent.includes('restaurado')&&d.activeElement===by('btnReset'));
+    }
+    for(const algo of ['bubble','selection','insertion','quick']){
+      by('btnReset').click();select(algo);by('btnStart').click();
+      await waitFor('Algoritmo '+algo+' termina',()=>!busy());
+      check('JS Algorithm '+algo+' orden completo y estados',values()===sorted&&by('bars').querySelectorAll('.sorted').length===10&&by('algoStatus').textContent.includes('listo'));
+    }
+    by('btnReset').click();select('linear');by('targetVal').value='';
+    by('btnStart').click();
+    check('JS Algorithm objetivo ausente no se interpreta como cero',!busy()&&d.activeElement===by('targetVal')&&by('algoStatus').textContent.includes('Escribe')&&values()===initial);
+    by('targetVal').value='56';by('btnStart').click();await waitFor('Búsqueda lineal termina',()=>!busy());
+    check('JS Algorithm lineal encuentra índice original',by('algoStatus').textContent.includes('índice 6')&&by('bars').querySelector('.found').textContent==='56'&&values()===initial);
+    by('btnReset').click();select('binary');by('targetVal').value='56';by('btnStart').click();
+    check('JS Algorithm binaria distingue preparación y copia ordenada',values()===sorted&&by('algoStatus').textContent.includes('ordenó'));
+    await waitFor('Búsqueda binaria termina',()=>!busy());
+    check('JS Algorithm binaria encuentra índice de copia',by('algoStatus').textContent.includes('índice 6')&&values()===sorted&&by('bars').querySelector('.found').getAttribute('aria-label').includes('encontrado'));
+    by('targetVal').value='999';by('btnStart').click();by('algoSelect').focus();await waitFor('Búsqueda ausente termina',()=>!busy());
+    check('JS Algorithm ausencia anunciada no roba foco',by('algoStatus').textContent.includes('No encontrado')&&d.activeElement===by('algoSelect')&&!by('bars').querySelector('.found'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+      check('JS Algorithm reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2&&by('bars').scrollWidth<=by('bars').clientWidth+2);
+    }
+    frame.style.width='1366px';
+  }
+  {
+    const route='JAVASCRIPT/Proyectos/Quiz Tecnico/index.html',rankKey='curso_quiz_tecnico_top5_v1',missedKey='curso_quiz_tecnico_missed_v1';
+    await go(route);const previousRank=browser().localStorage.getItem(rankKey),previousMissed=browser().localStorage.getItem(missedKey);
+    try{
+      browser().localStorage.removeItem(rankKey);browser().localStorage.removeItem(missedKey);await go(route);
+      const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="quiz-tecnico"]');
+      const mode=value=>root.querySelector('[data-mode="'+value+'"]');
+      const choose=i=>{const button=by('optionsGrid').querySelectorAll('.opt-btn')[i];button.focus();button.click();return button;};
+      const topic=value=>{by('topicFilter').value=value;by('topicFilter').dispatchEvent(new w.Event('change',{bubbles:true}));};
+      check('JS Quiz inicia banco de 15 y no escribe claves',by('qProgress').textContent==='Pregunta 1 / 15'&&w.localStorage.getItem(rankKey)===null&&w.localStorage.getItem(missedKey)===null);
+      mode('review').click();
+      check('JS Quiz refuerzo sin pendientes explica práctica general',by('qModeStatus').textContent.includes('No quedan')&&mode('review').getAttribute('aria-pressed')==='true'&&by('qProgress').textContent==='Pregunta 1 / 15');
+      mode('study').click();const first=choose(1);first.click();
+      check('JS Quiz estudio puntúa una sola vez y devuelve foco',by('qScore').textContent==='Puntos: 10'&&first.disabled&&d.activeElement===by('btnNext')&&by('qTimer').textContent.includes('Sin límite')&&!by('qExplanation').hidden);
+      by('btnNext').click();
+      check('JS Quiz avance semántico y foco del enunciado',by('qProgress').textContent==='Pregunta 2 / 15'&&by('qProgressTrack').getAttribute('aria-valuenow')==='7'&&by('progressFill').style.getPropertyValue('--quiz-progress')==='7%'&&d.activeElement===by('qText'));
+      mode('exam').click();topic('CSS3');
+      for(const [i,answer] of [0,2,1,1].entries()){
+        choose(answer);
+        check('JS Quiz examen pregunta '+(i+1)+' resuelta una vez',!by('btnNext').hidden&&[...by('optionsGrid').querySelectorAll('button')].every(b=>b.disabled));
+        by('btnNext').click();
+      }
+      check('JS Quiz bonos separados de aciertos y resultado enfocado',by('resultDesc').textContent.includes('35 puntos')&&by('resultDesc').textContent.includes('3 de 4 aciertos (75%)')&&!by('resultTitle').textContent.includes('Excelente')&&d.activeElement===by('resultTitle'));
+      by('playerName').value='<b>Prueba</b>';by('btnSaveScore').click();const saved=w.localStorage.getItem(rankKey);by('btnSaveScore').click();
+      check('JS Quiz ranking único, literal y con contexto',JSON.parse(saved).length===1&&JSON.parse(saved)[0].score===35&&JSON.parse(saved)[0].total===4&&w.localStorage.getItem(rankKey)===saved&&!by('rankList').querySelector('b')&&by('rankList').textContent.includes('<b>Prueba</b>')&&d.activeElement===by('btnRestart'));
+      check('JS Quiz refuerzo almacena error real',JSON.parse(w.localStorage.getItem(missedKey)).includes('css-flex-shrink'));
+      mode('review').click();
+      check('JS Quiz refuerzo selecciona solo fallo del tema',by('qProgress').textContent==='Pregunta 1 / 1'&&by('qText').textContent.includes('columna flex'));
+      choose(0);by('btnNext').click();
+      check('JS Quiz acierto retira pendiente y no habilita ranking',JSON.parse(w.localStorage.getItem(missedKey)).length===0&&by('btnSaveScore').disabled);
+      mode('exam').click();topic('HTML5');
+      // Adelanta el reloj monotónico de esta ventana para reproducir un callback retrasado sin esperar 15 segundos.
+      const perf=w.performance,descriptor=Object.getOwnPropertyDescriptor(perf,'now'),realNow=perf.now.bind(perf);
+      try{
+        Object.defineProperty(perf,'now',{configurable:true,value:()=>realNow()+16000});
+        by('topicFilter').focus();
+        await waitFor('Reloj adelantado vence examen',()=>by('qFeedback').textContent.includes('Tiempo agotado'));
+        check('JS Quiz timeout con reloj adelantado no roba foco ni puntúa',by('qScore').textContent==='Puntos: 0'&&d.activeElement===by('topicFilter')&&!by('btnNext').hidden);
+        mode('study').focus();mode('study').click();await new Promise(r=>setTimeout(r,350));
+        check('JS Quiz reloj anterior no modifica estudio',by('qTimer').textContent.includes('Sin límite')&&by('qFeedback').textContent===''&&d.activeElement===mode('study'));
+      }finally{if(descriptor)Object.defineProperty(perf,'now',descriptor);else delete perf.now;}
+      const rawRank=JSON.stringify([{name:'Alias'+ 'X'.repeat(180),score:35},null]),rawMissed=JSON.stringify(['html-details',null]);
+      w.localStorage.setItem(rankKey,rawRank);w.localStorage.setItem(missedKey,rawMissed);await go(route);
+      const d2=page(),w2=browser(),b=id=>d2.getElementById(id),r2=d2.querySelector('[data-project-demo="quiz-tecnico"]');
+      check('JS Quiz recupera filas válidas y preserva originales',w2.localStorage.getItem(rankKey)===rawRank&&w2.localStorage.getItem(missedKey)===rawMissed&&b('rankList').textContent.includes('Alias')&&b('reviewCount').textContent==='1'&&b('qStorage').textContent.includes('solo en esta sesión'));
+      r2.querySelector('[data-mode="study"]').click();b('optionsGrid').querySelectorAll('button')[1].click();
+      check('JS Quiz corrige pendiente en memoria sin reescribir original',b('reviewCount').textContent==='0'&&w2.localStorage.getItem(missedKey)===rawMissed&&w2.localStorage.getItem(rankKey)===rawRank);
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Quiz alias y mensajes largos a '+width,r2.scrollWidth<=r2.clientWidth+2&&d2.documentElement.scrollWidth<=width+2);
+      }
+    }finally{
+      frame.style.width='1366px';
+      if(previousRank===null)browser().localStorage.removeItem(rankKey);else browser().localStorage.setItem(rankKey,previousRank);
+      if(previousMissed===null)browser().localStorage.removeItem(missedKey);else browser().localStorage.setItem(missedKey,previousMissed);
+    }
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

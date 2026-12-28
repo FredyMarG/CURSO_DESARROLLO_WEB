@@ -2557,3 +2557,73 @@ test('Proyectos 05/06: ejemplos literales de las guías reproducen los resultado
         assert.equal(snippets.length,1);vm.runInContext(snippets[0][1],ctx);assert.deepEqual(out,expected);
     }
 });
+
+
+// Doble de DOM y reloj controlado para reproducir carreras sin temporización real.
+function project07and08Fixture(){
+ const els=new Map(),timeouts=[],intervals=[],store=new Map();let now=0,active=null;
+ function el(id=''){
+  const e={id,value:'',textContent:'',children:[],hidden:false,disabled:false,dataset:{},attrs:{},style:{setProperty(){}},classList:{add(){},toggle(){}},
+   replaceChildren(...rows){this.children=rows},appendChild(x){this.children.push(x)},setAttribute(key,value){this.attrs[key]=value},
+   contains(node){return this.children.includes(node)},querySelectorAll(){return this.children},addEventListener(type,fn){this[type]=fn},focus(){active=this},closest(){return this}};
+  return e;
+ }
+ const by=id=>{if(!els.has(id))els.set(id,el(id));return els.get(id)};
+ const modeButtons=['exam','study','review'].map(mode=>{const e=el();e.dataset.mode=mode;return e});
+ const document={getElementById:by,createElement:()=>el(),querySelectorAll:()=>modeButtons,get activeElement(){return active}};
+ const context={document,performance:{now:()=>now},setTimeout:fn=>{timeouts.push(fn);return timeouts.length},setInterval:fn=>{intervals.push(fn);return intervals.length},clearInterval(){},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}};
+ context.window=context;
+ return {by,context,timeouts,intervals,store,modeButtons,advance:ms=>{now+=ms}};
+}
+test('Proyecto 08 Algorithm: modelos y búsqueda',()=>{
+ const A=require(path.join(root,'JAVASCRIPT/Proyectos/Algorithm Visualizer/logic.js'));
+ for(const algo of ['bubble','selection','insertion','quick'])for(const values of [[],[1],[3,1,2,1],[-2,0,-2],[3,2,1]]){
+  const original=[...values],r=A.trace(values,algo);
+  assert.deepEqual(r.values,[...values].sort((a,b)=>a-b));assert.deepEqual(values,original);assert.deepEqual(r.steps.at(-1).values,r.values);
+ }
+ assert.equal(A.trace([8,2,5],'linear',5).found,2);const r=A.trace([8,2,5],'binary',5);assert.equal(r.found,1);assert.equal(r.prepared,true);
+ assert.equal(A.trace([8,2,5],'binary',0).found,-1);assert.throws(()=>A.targetValue(''));
+});
+test('Proyecto 08 Algorithm: reinicio entre callback y continuación conserva datos y estado',async()=>{
+ const f=project07and08Fixture(),ctx=vm.createContext(f.context);f.by('algoSelect').value='bubble';f.by('speedRange').value='140';
+ for(const p of ['logic.js','app.js'])vm.runInContext(read('JAVASCRIPT/Proyectos/Algorithm Visualizer/'+p),ctx);
+ const initial=f.by('algoValues').textContent;
+ const run=f.by('btnStart').click();assert.equal(f.timeouts.length,1);
+ f.by('btnReset').click();assert.equal(f.by('algoValues').textContent,initial);
+ f.timeouts.shift()();await run;assert.equal(f.by('algoValues').textContent,initial);assert.equal(f.by('algoStatus').textContent,'Dataset inicial restaurado.');
+ f.by('algoSelect').value='binary';f.by('algoSelect').change();f.by('targetVal').value='';await f.by('btnStart').click();assert.equal(f.by('algoStatus').textContent,'Escribe un valor de búsqueda.');
+});
+test('Proyecto 07 Quiz: puntuación, recuperación y ranking',()=>{
+ const Q=require(path.join(root,'JAVASCRIPT/Proyectos/Quiz Tecnico/logic.js'));let state=Q.empty();
+ for(const c of [1,1,1,0,-1])state=Q.evaluate(state,c,1,4).state;
+ assert.deepEqual(state,{score:35,streak:0,correct:3,answered:5});
+ assert.equal(Q.recover('null','missed',['a']).error,true);
+ assert.deepEqual(Q.recover('["a","a","x"]','missed',['a']),{value:['a'],rejected:2,error:false});
+ assert.equal(Q.recover('[{"name":"A","score":20},null]','rank').rejected,1);
+ assert.deepEqual(Q.top5(Array.from({length:6},(_,i)=>({name:'N'+i,score:i}))).map(x=>x.score),[5,4,3,2,1]);
+ assert.equal(Q.pool([{id:'a',topic:'X'}],'X','review',[]).fallback,true);assert.deepEqual(Q.updateMissed(['a'],'a',true),[]);
+});
+test('Proyecto 07 Quiz: tiempo absoluto, callback obsoleto y recuperación sin sobrescribir',()=>{
+ const f=project07and08Fixture(),ctx=vm.createContext(f.context);
+ f.by('topicFilter').value='ALL';f.store.set('curso_quiz_tecnico_missed_v1','null');
+ for(const p of ['logic.js','app.js'])vm.runInContext(read('JAVASCRIPT/Proyectos/Quiz Tecnico/'+p),ctx);
+ assert.match(f.by('qStorage').textContent,/refuerzo/);assert.equal(f.store.get('curso_quiz_tecnico_missed_v1'),'null');
+ const old=f.intervals[0];f.advance(16000);
+ f.by('optionsGrid').click({target:f.by('optionsGrid').children[1]});
+ assert.match(f.by('qFeedback').textContent,/Tiempo agotado/);assert.equal(f.by('qScore').textContent,'Puntos: 0');
+ f.modeButtons[1].click();assert.equal(f.by('qTimer').textContent,'📖 Sin límite');old();assert.equal(f.by('qTimer').textContent,'📖 Sin límite');
+ f.by('optionsGrid').click({target:f.by('optionsGrid').children[1]});assert.match(f.by('qFeedback').textContent,/Correcto/);assert.equal(f.by('qScore').textContent,'Puntos: 10');
+ f.by('optionsGrid').click({target:f.by('optionsGrid').children[1]});assert.equal(f.by('qScore').textContent,'Puntos: 10');
+ assert.equal(f.store.get('curso_quiz_tecnico_missed_v1'),'null');
+});
+test('Proyectos 07/08: ejemplos literales reproducibles',()=>{
+ for(const [dir,expected] of [
+  ['Quiz Tecnico',['{"score":35,"streak":0,"correct":3,"answered":5}','a 2','true']],
+  ['Algorithm Visualizer',['3,1,2,1 1,1,2,3','2 1 true','Escribe un valor de búsqueda.']]
+ ]){
+  const out=[],ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+  vm.runInContext(read('JAVASCRIPT/Proyectos/'+dir+'/logic.js'),ctx);
+  const guide=read('JAVASCRIPT/Proyectos/'+dir+'/documentacion/01-guia-construccion.md');
+  const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
+ }
+});

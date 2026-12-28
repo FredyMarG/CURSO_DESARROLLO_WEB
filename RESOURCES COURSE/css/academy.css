@@ -33486,3 +33486,52 @@ html:root:root body [data-project-demo="appointment-scheduler"] .scheduler-cance
     background: rgba(244, 63, 94, .16); /* Mantiene el tratamiento histórico sin estilos en línea. */
     color: #fda4af; /* El texto Cancelar comunica la acción sin depender del color. */
 }
+
+/* Visualizador: la altura depende del dato; el resto del aspecto es central. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .bar {
+    height: var(--algorithm-bar-height, 18px); /* Representa el valor numérico con límite mínimo legible. */
+}
+html:root:root body [data-project-demo="algorithm-visualizer"] #algoValues {
+    overflow-wrap: anywhere; /* El equivalente textual se adapta a anchos pequeños. */
+}
+html:root:root body [data-project-demo="quiz-tecnico"] #progressFill {
+    width: var(--quiz-progress, 0%); /* El adaptador indica únicamente el porcentaje de avance. */
+}
+html:root:root body [data-project-demo="quiz-tecnico"] .quiz-rank-empty {
+    list-style: none; /* El estado vacío no se presenta como puntuación numerada. */
+    color: var(--texto-secundario); /* Tono secundario de la plantilla global. */
+}
+html:root:root body [data-project-demo="quiz-tecnico"] #qStorage,
+html:root:root body [data-project-demo="quiz-tecnico"] #qSaveStatus,
+html:root:root body [data-project-demo="quiz-tecnico"] .rank-list li {
+    overflow-wrap: anywhere; /* Nombres y mensajes largos no fuerzan ancho horizontal. */
+}
+html:root:root body [data-project-demo="algorithm-visualizer"] #btnStart[aria-disabled="true"] {
+    opacity: .65; /* Diferencia visualmente la ejecución en curso conservando su foco. */
+    cursor: not-allowed; /* Refuerza el estado anunciado por aria-disabled y protegido en el evento. */
+}
+html:root:root body [data-project-demo="algorithm-visualizer"] .algorithm-live {
+    position: absolute; /* El anuncio no altera la estructura visible. */
+    width: 1px; /* Mantiene el nodo disponible para tecnología de asistencia. */
+    height: 1px; /* Evita un segundo bloque visible de estado. */
+    padding: 0; /* No necesita área interior porque no es un control. */
+    margin: -1px; /* Evita ocupar espacio residual. */
+    overflow: hidden; /* Impide que el texto visual duplicado ensanche el panel. */
+    clip-path: inset(50%); /* Oculta visualmente sin retirar el nodo del árbol accesible. */
+    white-space: nowrap; /* No produce líneas fuera de la caja recortada. */
+    border: 0; /* Sin borde visible en una región informativa. */
+}
+html:root:root body [data-project-demo="quiz-tecnico"] #qModeStatus,
+html:root:root body [data-project-demo="quiz-tecnico"] #qStorage,
+html:root:root body [data-project-demo="quiz-tecnico"] #qSaveStatus {
+    overflow-wrap: anywhere; /* Avisos largos se adaptan al panel. */
+}
+html:root:root body [data-project-demo="quiz-tecnico"] #qModeStatus:empty,
+html:root:root body [data-project-demo="quiz-tecnico"] #qStorage:empty,
+html:root:root body [data-project-demo="quiz-tecnico"] #qSaveStatus:empty {
+    margin-block: 0; /* No reserva filas visuales cuando no hay un aviso. */
+}
+html:root:root body [data-project-demo="quiz-tecnico"] .quiz-card,
+html:root:root body [data-project-demo="quiz-tecnico"] .rank-card {
+    min-width: 0; /* Permite a las columnas reducirse aunque aparezcan alias largos. */
+}

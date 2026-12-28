@@ -1,20 +1,10 @@
-/**
- * ============================================================================
- * QUIZ TÉCNICO INTERACTIVO — MODOS EXAMEN, ESTUDIO Y REFUERZO
- * Incluye banco multi-módulo, explicaciones técnicas, racha y Top 5 en localStorage.
- * ============================================================================
- */
-(() => {
+/** Quiz Técnico: banco conservado, puntuación, temporizador y persistencia local. */
+(()=>{
     "use strict";
-
-    // Prepara RANK_KEY con el valor derivado de "curso_quiz_tecnico_top5_v1".
-    const RANK_KEY = "curso_quiz_tecnico_top5_v1";
-    // Prepara MISSED_KEY con el valor derivado de "curso_quiz_tecnico_missed_v1".
-    const MISSED_KEY = "curso_quiz_tecnico_missed_v1";
-    // Valor numérico inicial SECONDS_PER_QUESTION (15) usado como punto de partida o límite.
-    const SECONDS_PER_QUESTION = 15;
-
-    // Banco ampliado de 15 preguntas con explicación técnica
+    const L=window.QuizLogic; // Reglas puras de puntuación y datos.
+    const RANK_KEY="curso_quiz_tecnico_top5_v1",MISSED_KEY="curso_quiz_tecnico_missed_v1"; // Claves históricas independientes del progreso.
+    const SECONDS_PER_QUESTION=15; // Tiempo vigente por pregunta de examen.
+    // Banco de 15 preguntas con sus IDs, temas, opciones, respuesta y explicación.
     const QUESTION_BANK = [
         {
             id: "html-details",
@@ -27,23 +17,23 @@
         {
             id: "html-required",
             topic: "HTML5",
-            text: "¿Qué atributo obliga a rellenar un campo antes de enviar un <form>?",
+            text: "¿Qué atributo de un campo compatible exige un valor antes de enviar un formulario con validación nativa?",
             options: ["validate", "mandatory", "required", "checked"],
             answer: 2,
-            explanation: "El atributo booleano required activa la validación nativa del navegador antes de emitir el evento submit."
+            explanation: "required hace inválido un campo compatible vacío; el envío normal se bloquea mientras sea inválido, salvo que se omita la validación (por ejemplo, con novalidate)."
         },
         {
             id: "html-dialog",
             topic: "HTML5",
-            text: "¿Qué método de <dialog> abre una ventana modal con ::backdrop y cierre nativo con Escape?",
+            text: "¿Qué método de <dialog> abre un diálogo modal con ::backdrop y solicitud de cierre nativa con Escape?",
             options: ["dialog.open()", "dialog.showModal()", "dialog.popup()", "dialog.focus()"],
             answer: 1,
-            explanation: "showModal() coloca el diálogo en la capa superior (top-layer), bloquea el resto del documento y habilita ::backdrop."
+            explanation: "showModal() coloca el diálogo en la capa superior (top-layer), vuelve inertes otros elementos del documento y permite el pseudo-elemento ::backdrop."
         },
         {
             id: "css-container",
             topic: "CSS3",
-            text: "¿Qué propiedad habilita consultas @container basadas en el ancho del contenedor padre?",
+            text: "¿Qué propiedad habilita consultas @container basadas en el tamaño en línea de un contenedor ancestro?",
             options: ["container-type: inline-size", "display: container", "position: relative", "contain: strict-box"],
             answer: 0,
             explanation: "container-type: inline-size convierte el elemento en un contenedor consultable por su ancho en línea."
@@ -67,26 +57,26 @@
         {
             id: "css-flex-shrink",
             topic: "CSS3",
-            text: "En Flexbox, ¿qué combinación permite que un contenedor hijo con overflow-y: auto haga scroll correctamente?",
+            text: "En una columna flex, ¿qué declaración permite eliminar el mínimo de altura que puede impedir que un hijo con área desplazable encoja?",
             options: ["min-height: 0", "z-index: 10", "float: none", "white-space: nowrap"],
             answer: 0,
-            explanation: "Los ítems flex tienen min-height: auto por defecto; fijar min-height: 0 les permite encogerse y activar el scroll."
+            explanation: "min-height: auto puede imponer un mínimo basado en contenido a un ítem flex; en un contenedor de scroll el mínimo automático puede ser cero. min-height: 0 permite encoger, con altura disponible limitada y overflow-y: auto para desplazar contenido."
         },
         {
             id: "js-map",
             topic: "JavaScript",
-            text: "¿Qué método de Array transforma cada elemento devolviendo un nuevo arreglo sin mutar el original?",
+            text: "¿Qué método de Array crea un nuevo arreglo aplicando una función a sus elementos presentes?",
             options: [".forEach()", ".splice()", ".map()", ".push()"],
             answer: 2,
-            explanation: ".map() es inmutable y retorna un nuevo Array de la misma longitud con cada elemento transformado."
+            explanation: "map() devuelve un arreglo nuevo de la misma longitud; el método no modifica el receptor por sí mismo, pero la función suministrada puede causar mutaciones y los objetos pueden compartirse."
         },
         {
             id: "js-closest",
             topic: "JavaScript",
-            text: "En delegación de eventos, ¿qué método busca el ancestro más cercano que cumpla un selector?",
+            text: "En delegación de eventos, ¿qué método busca el propio elemento o el ancestro más cercano que cumpla un selector?",
             options: ["e.target.closest()", "e.target.parentOnly()", "document.querySelectorAll()", "e.stopImmediatePropagation()"],
             answer: 0,
-            explanation: "closest() sube desde el nodo exacto del clic hasta encontrar el botón o tarjeta padre que coincide con el selector."
+            explanation: "closest() comprueba primero el propio elemento y luego sus ancestros; devuelve null si no hay coincidencia."
         },
         {
             id: "js-abort",
@@ -94,15 +84,15 @@
             text: "¿Qué API nativa permite cancelar una petición fetch() en curso?",
             options: ["Promise.cancel()", "AbortController", "ClearTimeout()", "EventSource"],
             answer: 1,
-            explanation: "Al pasar controller.signal a fetch(), llamar controller.abort() cancela peticiones obsoletas y evita race conditions."
+            explanation: "Al pasar controller.signal a fetch(), llamar controller.abort() solicita cancelar la operación; el código todavía debe comprobar que un resultado corresponde a la consulta vigente."
         },
         {
             id: "js-json",
             topic: "JavaScript",
-            text: "¿Qué método de JSON convierte un string JSON válido en objeto JavaScript?",
+            text: "¿Qué método convierte un texto JSON válido en un valor JavaScript?",
             options: ["JSON.stringify()", "JSON.parse()", "JSON.decode()", "Object.fromEntries()"],
             answer: 1,
-            explanation: "JSON.parse() deserializa una cadena JSON en valores/objetos JS; JSON.stringify() hace la operación inversa."
+            explanation: "JSON.parse() puede devolver objeto, arreglo, número, cadena, booleano o null. JSON.stringify() serializa valores compatibles; no es una inversa general para todo valor JavaScript."
         },
         {
             id: "js-ls",
@@ -110,7 +100,7 @@
             text: "¿Qué almacenamiento del navegador persiste incluso después de cerrar la pestaña?",
             options: ["sessionStorage", "localStorage", "Variable global let", "RequestCache temporal"],
             answer: 1,
-            explanation: "localStorage persiste por origen entre sesiones; sessionStorage se limpia al cerrar la pestaña."
+            explanation: "localStorage puede persistir por origen entre sesiones si el navegador y sus políticas lo permiten; sessionStorage está asociado a la sesión de pestaña."
         },
         {
             id: "js-idb",
@@ -142,369 +132,126 @@
             explanation: "Por defecto los navegadores bloquean el drop; llamar e.preventDefault() en dragover habilita la zona receptora."
         }
     ];
-
-    // Referencia el nodo "qProgress" en progressEl para leer entradas o reflejar cambios en pantalla.
-    const progressEl = document.getElementById("qProgress");
-    // Referencia el nodo "qScore" en scoreEl para leer entradas o reflejar cambios en pantalla.
-    const scoreEl = document.getElementById("qScore");
-    // Referencia el nodo "qStreak" en streakEl para leer entradas o reflejar cambios en pantalla.
-    const streakEl = document.getElementById("qStreak");
-    // Referencia el nodo "qTimer" en timerEl para leer entradas o reflejar cambios en pantalla.
-    const timerEl = document.getElementById("qTimer");
-    // Referencia el nodo "progressFill" en fillEl para leer entradas o reflejar cambios en pantalla.
-    const fillEl = document.getElementById("progressFill");
-    // Referencia el nodo "qTopic" en topicEl para leer entradas o reflejar cambios en pantalla.
-    const topicEl = document.getElementById("qTopic");
-    // Referencia el nodo "qText" en textEl para leer entradas o reflejar cambios en pantalla.
-    const textEl = document.getElementById("qText");
-    // Referencia el nodo "optionsGrid" en optionsEl para leer entradas o reflejar cambios en pantalla.
-    const optionsEl = document.getElementById("optionsGrid");
-    // Referencia el nodo "qFeedback" en fbEl para leer entradas o reflejar cambios en pantalla.
-    const fbEl = document.getElementById("qFeedback");
-    // Referencia el nodo "qExplanation" en expEl para leer entradas o reflejar cambios en pantalla.
-    const expEl = document.getElementById("qExplanation");
-    // Referencia el nodo "btnNext" en btnNext para leer entradas o reflejar cambios en pantalla.
-    const btnNext = document.getElementById("btnNext");
-    // Referencia el nodo "questionStage" en qStage para leer entradas o reflejar cambios en pantalla.
-    const qStage = document.getElementById("questionStage");
-    // Referencia el nodo "resultStage" en rStage para leer entradas o reflejar cambios en pantalla.
-    const rStage = document.getElementById("resultStage");
-    // Referencia el nodo "resultTitle" en rTitle para leer entradas o reflejar cambios en pantalla.
-    const rTitle = document.getElementById("resultTitle");
-    // Referencia el nodo "resultDesc" en rDesc para leer entradas o reflejar cambios en pantalla.
-    const rDesc = document.getElementById("resultDesc");
-    // Referencia el nodo "playerName" en nameInput para leer entradas o reflejar cambios en pantalla.
-    const nameInput = document.getElementById("playerName");
-    // Referencia el nodo "btnSaveScore" en btnSave para leer entradas o reflejar cambios en pantalla.
-    const btnSave = document.getElementById("btnSaveScore");
-    // Referencia el nodo "btnRestart" en btnRestart para leer entradas o reflejar cambios en pantalla.
-    const btnRestart = document.getElementById("btnRestart");
-    // Referencia el nodo "rankList" en rankList para leer entradas o reflejar cambios en pantalla.
-    const rankList = document.getElementById("rankList");
-    // Referencia el nodo ".mode-pill" en modeButtons para leer entradas o reflejar cambios en pantalla.
-    const modeButtons = document.querySelectorAll(".mode-pill");
-    // Referencia el nodo "topicFilter" en topicFilter para leer entradas o reflejar cambios en pantalla.
-    const topicFilter = document.getElementById("topicFilter");
-    // Referencia el nodo "reviewCount" en reviewCountEl para leer entradas o reflejar cambios en pantalla.
-    const reviewCountEl = document.getElementById("reviewCount");
-
-    let mode = "exam"; // "exam" | "study" | "review"
-    // Variable activeQuestions: inicializa el arreglo de elementos ([...QUESTION_BANK]).
-    let activeQuestions = [...QUESTION_BANK];
-    // Valor numérico inicial idx (0) usado como punto de partida o límite.
-    let idx = 0;
-    // Valor numérico inicial score (0) usado como punto de partida o límite.
-    let score = 0;
-    // Valor numérico inicial streak (0) usado como punto de partida o límite.
-    let streak = 0;
-    // Prepara timeLeft con el valor derivado de SECONDS_PER_QUESTION.
-    let timeLeft = SECONDS_PER_QUESTION;
-    // Prepara timerId con el valor derivado de null.
-    let timerId = null;
-    // Bandera booleana answered (false) que controla el estado activo de esta operación.
-    let answered = false;
-
-    // Función loadJson (recibiendo (key, fallback)): encapsula esta lógica de Quiz Tecnico.
-    function loadJson(key, fallback) {
-        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Quiz Tecnico.
-        try {
-            // Recupera datos persistidos en localStorage para inicializar raw.
-            const raw = localStorage.getItem(key);
-            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
-            return raw ? JSON.parse(raw) : fallback;
-        } catch {
-            // Entrega fallback al invocador.
-            return fallback;
+    const by=id=>document.getElementById(id); // Identidad estable de los controles.
+    const modeButtons=[...document.querySelectorAll('.mode-pill')],topic=by('topicFilter'); // Modos excluyentes y filtro temático conservan su selección.
+    const qStage=by('questionStage'),rStage=by('resultStage'),options=by('optionsGrid'),next=by('btnNext'),save=by('btnSaveScore'); // Dos etapas; siguiente y guardar solo existen funcionalmente en la etapa correspondiente.
+    const feedback=by('qFeedback'),explain=by('qExplanation'),timer=by('qTimer'),rank=by('rankList'),storageStatus=by('qStorage'),modeStatus=by('qModeStatus'),saveStatus=by('qSaveStatus'); // Mensajes independientes del reloj, explicación y ranking.
+    const validIds=QUESTION_BANK.map(q=>q.id); // Identidades existentes del banco únicamente.
+    const channels={rank:{key:RANK_KEY,value:[],writable:true},missed:{key:MISSED_KEY,value:[],writable:true}}; // Cada clave se protege de forma independiente.
+    let attempt=L.empty(),mode='exam',questions=[],index=0,answered=false,finished=false,saved=false; // El intento tiene estado separado del banco y de los datos recuperados.
+    let timerId=null,deadline=0,epoch=0; // Cada pregunta posee una generación de temporizador distinta.
+    function warn(){
+        const failed=Object.keys(channels).filter(k=>!channels[k].writable); // Solo las claves dañadas o inaccesibles se degradan a sesión.
+        storageStatus.textContent=failed.length?'Almacenamiento no disponible o datos inválidos en '+failed.map(k=>k==='rank'?'ranking':'refuerzo').join(' y ')+'. Se conserva el original si existe; cambios solo en esta sesión.':'';
+    } // No presenta un cambio en memoria como escritura persistente.
+    for(const [type,c] of Object.entries(channels)){
+        try{
+            const r=L.recover(localStorage.getItem(c.key),type,validIds); // Valida el JSON y sus filas.
+            c.value=r.value;c.writable=!r.error&&!r.rejected; // Conserva original si alguna fila no pudo recuperarse.
+        }catch{c.writable=false;} // Acceso denegado no impide practicar.
+    }
+    warn(); // Explica la disponibilidad al abrir, sin escribir datos.
+    function write(type){
+        const c=channels[type];if(!c.writable)return false; // No sobreescribe una colección dañada.
+        try{localStorage.setItem(c.key,JSON.stringify(c.value));return true;}
+        catch{c.writable=false;warn();return false;} // Tras un fallo mantiene la sesión operativa.
+    }
+    function topicName(value){return value==='JS Master'?'JS avanzado':value==='ALL'?'Todos los temas':value;} // Traduce solo etiquetas visibles, no claves históricas.
+    function reviewCounter(){by('reviewCount').textContent=String(channels.missed.value.length);} // Contador de pendientes válidos en memoria.
+    function renderRank(){
+        if(!channels.rank.value.length){
+            const li=document.createElement('li');li.className='quiz-rank-empty';li.textContent='Aún no hay puntajes guardados.';rank.replaceChildren(li);return; // Estado vacío explícito, no un puntaje ficticio.
         }
+        rank.replaceChildren(...channels.rank.value.map(entry=>{
+            const li=document.createElement('li');
+            li.textContent=entry.name+' — '+entry.score+' pts'+(entry.total?' · '+entry.total+' preguntas'+(entry.topic?' ('+topicName(entry.topic)+')':''):''); // Nombres literales, contexto de puntos y compatibilidad histórica.
+            return li;
+        }));
     }
-
-    // Función saveJson (recibiendo (key, value)): encapsula esta lógica de Quiz Tecnico.
-    function saveJson(key, value) {
-        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Quiz Tecnico.
-        try {
-            // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
-            localStorage.setItem(key, JSON.stringify(value));
-        } catch {
-            // Ignora errores en modo restringido
-        }
+    function stopTimer(){
+        epoch++; // Invalida también callbacks que ya estaban programados.
+        if(timerId!==null)clearInterval(timerId);timerId=null; // Libera el temporizador y borra su identidad.
     }
-
-    // Función updateReviewCounter (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function updateReviewCounter() {
-        // Prepara missed con el valor derivado de loadJson(MISSED_KEY, []).
-        const missed = loadJson(MISSED_KEY, []);
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        if (reviewCountEl) reviewCountEl.textContent = String(missed.length);
+    function remaining(){return Math.max(0,Math.ceil((deadline-performance.now())/1000));} // Tiempo absoluto monotónico, no número de callbacks.
+    function startTimer(){
+        stopTimer(); // Nunca conserva dos relojes simultáneos.
+        if(mode!=='exam'){timer.textContent=mode==='study'?'📖 Sin límite':'🔁 Refuerzo';return;}
+        deadline=performance.now()+SECONDS_PER_QUESTION*1000; // Duración real por pregunta; no se reinicia al cambiar de pestaña.
+        timer.textContent='⏳ '+SECONDS_PER_QUESTION+'s'; // Muestra la duración inicial inmediatamente.
+        const token=epoch; // Captura identidad de esta pregunta en el cierre léxico.
+        timerId=setInterval(()=>{
+            if(token!==epoch)return; // Una pregunta anterior no vence la nueva.
+            const left=remaining();timer.textContent='⏳ '+left+'s'; // Recalcula a partir del reloj, no resta uno por llamada.
+            if(left===0)resolve(-1); // La misma transición se usa si vence el tiempo o hay respuesta.
+        },250); // Actualiza el texto; performance.now decide el vencimiento, no el ritmo de callbacks.
     }
-
-    // Función recordMissed (recibiendo (questionId, wasCorrect)): encapsula esta lógica de Quiz Tecnico.
-    function recordMissed(questionId, wasCorrect) {
-        // Prepara missed con el valor derivado de loadJson(MISSED_KEY, []).
-        let missed = loadJson(MISSED_KEY, []);
-        // Bifurca la lógica cuando se cumple (wasCorrect).
-        if (wasCorrect) {
-            missed = missed.filter((id) => id !== questionId);
-        } else if (!missed.includes(questionId)) {
-            missed.push(questionId);
-        }
-        saveJson(MISSED_KEY, missed);
-        updateReviewCounter();
+    function progress(value){
+        by('progressFill').style.setProperty('--quiz-progress',value+'%'); // Solo envía el dato dinámico; estilos en academy.css.
+        by('qProgressTrack').setAttribute('aria-valuenow',String(value)); // Equivalente accesible del progreso visual.
     }
-
-    // Función renderRank (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function renderRank() {
-        // Prepara list con el valor derivado de loadJson(RANK_KEY, []).
-        const list = loadJson(RANK_KEY, []);
-        rankList.innerHTML = "";
-        // Corta la ejecución temprana si falta list.length para evitar referencias nulas.
-        if (!list.length) {
-            rankList.innerHTML = '<li style="list-style:none;margin-left:-20px;color:#e5ddc0;">Aún no hay puntajes guardados.</li>';
-            // Sale de la función sin ejecutar acciones adicionales.
-            return;
-        }
-        list.forEach((entry) => {
-            // Construye un nodo <li> en memoria para renderizar el resultado sin usar innerHTML.
-            const li = document.createElement("li");
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            li.textContent = `${entry.name} — ${entry.score} pts`;
-            rankList.appendChild(li);
-        });
+    function stats(){
+        by('qScore').textContent='Puntos: '+attempt.score;by('qStreak').textContent='Racha: '+attempt.streak+' 🔥'; // Ambos valores se derivan del mismo intento.
     }
-
-    // Función stopTimer (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function stopTimer() {
-        // Compara valor y tipo sin coerción implícita (timerId !== null).
-        if (timerId !== null) {
-            clearInterval(timerId);
-            timerId = null;
-        }
+    function showQuestion(moveFocus){
+        answered=false; // Habilita exactamente una respuesta para la pregunta nueva.
+        const q=questions[index]; // El pool se valida antes de llegar aquí.
+        by('qProgress').textContent='Pregunta '+(index+1)+' / '+questions.length;stats(); // Índice interno parte de cero; rótulo parte de uno.
+        progress(Math.round(index/questions.length*100));by('qTopic').textContent=topicName(q.topic);by('qText').textContent=q.text; // Presenta avance por preguntas completadas y el enunciado actual.
+        feedback.textContent='';explain.hidden=true;explain.textContent='';next.hidden=true; // No arrastra explicación ni permiso de avanzar de la pregunta anterior.
+        options.replaceChildren(...q.options.map((text,i)=>{
+            const btn=document.createElement('button');btn.type='button';btn.className='opt-btn';btn.dataset.idx=String(i); // El índice asocia el control con la opción del modelo.
+            btn.textContent=String.fromCharCode(65+i)+'. '+text;return btn; // Etiqueta A–D y texto literal, no HTML.
+        })); // Las opciones se presentan como texto, incluso si describen etiquetas HTML.
+        startTimer();if(moveFocus)by('qText').focus(); // Foco estable al avanzar; no roba foco en la visita inicial.
     }
-
-    // Función startTimer (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function startTimer() {
-        stopTimer();
-        // Compara valor y tipo sin coerción implícita (mode !== "exam").
-        if (mode !== "exam") {
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            timerEl.textContent = mode === "study" ? "📖 Sin límite" : "🔁 Refuerzo";
-            // Sale de la función sin ejecutar acciones adicionales.
-            return;
-        }
-        timeLeft = SECONDS_PER_QUESTION;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        timerEl.textContent = `⏳ ${timeLeft}s`;
-        timerId = setInterval(() => {
-            timeLeft -= 1;
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            timerEl.textContent = `⏳ ${timeLeft}s`;
-            // Bifurca la lógica cuando se cumple (timeLeft <= 0).
-            if (timeLeft <= 0) {
-                stopTimer();
-                resolveQuestion(-1);
-            }
-        }, 1000);
+    function resolve(chosen){
+        if(answered||finished)return; // Ignora doble clic, callback tardío o respuesta posterior al final.
+        if(mode==='exam'&&remaining()===0)chosen=-1; // Una respuesta después del plazo no obtiene puntos aunque el callback se retrase.
+        const moveFocus=options.contains(document.activeElement); // Solo devuelve foco si se va a desactivar la opción enfocada.
+        answered=true;stopTimer(); // Marca antes de escribir o renderizar para bloquear doble transición.
+        const q=questions[index],result=L.evaluate(attempt,chosen,q.answer,q.options.length);attempt=result.state; // Calcula puntos, aciertos y racha en una sola transición.
+        for(const btn of options.querySelectorAll('.opt-btn')){
+            const i=Number(btn.dataset.idx);btn.disabled=true; // La propiedad nativa desactiva ratón y teclado.
+            if(i===q.answer)btn.classList.add('is-correct');else if(i===chosen)btn.classList.add('is-wrong'); // El feedback textual acompaña los colores.
+        } // Desactiva las opciones y muestra estado textual y visual.
+        channels.missed.value=L.updateMissed(channels.missed.value,q.id,result.isCorrect);write('missed');reviewCounter(); // Actualiza pendientes aunque el medio de almacenamiento no esté disponible.
+        feedback.textContent=result.isCorrect?'✅ ¡Correcto! +'+result.points+' puntos'+(result.bonus?' (incluye bono de racha)':'')+'.':(chosen===-1?'⌛ Tiempo agotado.':'❌ Incorrecto.')+' La respuesta correcta era la '+String.fromCharCode(65+q.answer)+'.';
+        explain.textContent='💡 '+q.explanation;explain.hidden=false;stats(); // Explica la respuesta tanto si acierta como si falla.
+        next.textContent=index===questions.length-1?'Ver resultado final 🏁':'Siguiente pregunta ➡';next.hidden=false;if(moveFocus)next.focus(); // No roba foco a otros controles cuando vence el tiempo.
     }
-
-    // Función buildPool (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function buildPool() {
-        // Captura el valor actual ingresado en el control para procesarlo en selectedTopic.
-        const selectedTopic = topicFilter ? topicFilter.value : "ALL";
-        // Prepara pool con el valor derivado de selectedTopic === "ALL".
-        let pool = selectedTopic === "ALL"
-            ? [...QUESTION_BANK]
-            : QUESTION_BANK.filter((q) => q.topic === selectedTopic);
-
-        // Compara valor y tipo sin coerción implícita (mode === "review").
-        if (mode === "review") {
-            // Prepara missed con el valor derivado de new Set(loadJson(MISSED_KEY, [])).
-            const missed = new Set(loadJson(MISSED_KEY, []));
-            // Constante missedPool: almacena la función flecha que procesa esta acción en Quiz Tecnico.
-            const missedPool = pool.filter((q) => missed.has(q.id));
-            // Bifurca la lógica cuando se cumple (missedPool.length > 0).
-            if (missedPool.length > 0) pool = missedPool;
-        }
-        // Entrega pool al invocador.
-        return pool;
+    function showResults(moveFocus=true){
+        stopTimer();finished=true;progress(100);qStage.hidden=true;rStage.hidden=false; // Cambia de etapa y completa la barra de avance.
+        const accuracy=questions.length?Math.round(attempt.correct/questions.length*100):0; // Aciertos, no puntos con bono, determinan proporción.
+        by('resultTitle').textContent=accuracy>=80?'🏆 Excelente resultado de práctica':'🎯 Buen entrenamiento';
+        by('resultDesc').textContent='Obtuviste '+attempt.score+' puntos; '+attempt.correct+' de '+questions.length+' aciertos ('+accuracy+'%). El resultado no certifica dominio.';
+        save.disabled=mode!=='exam'||questions.length===0;saveStatus.textContent=mode==='exam'?'Ranking por puntos absolutos; el tamaño de los temas puede variar.':'Solo el modo examen registra ranking.';
+        if(moveFocus)by('resultTitle').focus(); // Al avanzar, desplaza foco al resultado que reemplaza las preguntas.
     }
-
-    // Función showQuestion (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function showQuestion() {
-        answered = false;
-        // Prepara q con el valor derivado de activeQuestions[idx].
-        const q = activeQuestions[idx];
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        progressEl.textContent = `Pregunta ${idx + 1} / ${activeQuestions.length}`;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        scoreEl.textContent = `Puntos: ${score}`;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        streakEl.textContent = `Racha: ${streak} 🔥`;
-        fillEl.style.width = `${Math.round((idx / activeQuestions.length) * 100)}%`;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        topicEl.textContent = q.topic;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        textEl.textContent = q.text;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        fbEl.textContent = "";
-        // Bifurca la lógica cuando se cumple (expEl).
-        if (expEl) {
-            expEl.hidden = true;
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            expEl.textContent = "";
-        }
-        btnNext.hidden = true;
-
-        optionsEl.innerHTML = "";
-        // Prepara frag con el valor derivado de document.createDocumentFragment().
-        const frag = document.createDocumentFragment();
-        q.options.forEach((opt, i) => {
-            // Construye un nodo <button> en memoria para renderizar el resultado sin usar innerHTML.
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "opt-btn";
-            btn.dataset.idx = String(i);
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
-            frag.appendChild(btn);
-        });
-        optionsEl.appendChild(frag);
-        startTimer();
+    function restart(moveFocus=false){
+        stopTimer();const selected=L.pool(QUESTION_BANK,topic.value,mode,channels.missed.value);questions=selected.questions; // Renueva el conjunto sin modificar el banco.
+        modeStatus.textContent=mode==='review'&&selected.fallback?'No quedan preguntas pendientes en este tema; se ofrece práctica general.':'';
+        index=0;attempt=L.empty();answered=false;finished=false;saved=false;rStage.hidden=true;qStage.hidden=false;saveStatus.textContent=''; // Restablece exclusivamente el intento, no los históricos.
+        if(questions.length)showQuestion(moveFocus);else showResults(moveFocus); // Protege un tema vacío sin dividir por cero.
     }
-
-    // Función resolveQuestion (recibiendo (chosenIdx)): encapsula esta lógica de Quiz Tecnico.
-    function resolveQuestion(chosenIdx) {
-        // Bifurca la lógica cuando se cumple (answered).
-        if (answered) return;
-        answered = true;
-        stopTimer();
-
-        // Prepara q con el valor derivado de activeQuestions[idx].
-        const q = activeQuestions[idx];
-        // Prepara buttons con el valor derivado de optionsEl.querySelectorAll(".opt-btn").
-        const buttons = optionsEl.querySelectorAll(".opt-btn");
-        buttons.forEach((b) => {
-            // Lee el metadato HTML data-* asociado en i para decidir la variante a ejecutar.
-            const i = Number(b.dataset.idx);
-            b.disabled = true;
-            // Compara valor y tipo sin coerción implícita (i === q.answer) b.classList.add("is-correct").
-            if (i === q.answer) b.classList.add("is-correct");
-            else if (i === chosenIdx) b.classList.add("is-wrong");
-        });
-
-        // Prepara isCorrect con el valor derivado de chosenIdx === q.answer.
-        const isCorrect = chosenIdx === q.answer;
-        recordMissed(q.id, isCorrect);
-
-        // Bifurca la lógica cuando se cumple (isCorrect).
-        if (isCorrect) {
-            streak += 1;
-            // Prepara bonus con el valor derivado de streak >= 3 ? 5 : 0.
-            const bonus = streak >= 3 ? 5 : 0;
-            score += 10 + bonus;
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            fbEl.textContent = `✅ ¡Correcto! +${10 + bonus} puntos${bonus ? " (incluye bono de racha)" : ""}.`;
-        } else if (chosenIdx === -1) {
-            streak = 0;
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            fbEl.textContent = `⌛ Tiempo agotado. La respuesta correcta era la ${String.fromCharCode(65 + q.answer)}.`;
-        } else {
-            streak = 0;
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            fbEl.textContent = `❌ Incorrecto. La respuesta correcta era la ${String.fromCharCode(65 + q.answer)}.`;
-        }
-
-        // Bifurca la lógica cuando se cumple (expEl && q.explanation).
-        if (expEl && q.explanation) {
-            // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            expEl.textContent = `💡 ${q.explanation}`;
-            expEl.hidden = false;
-        }
-
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        scoreEl.textContent = `Puntos: ${score}`;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        streakEl.textContent = `Racha: ${streak} 🔥`;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        btnNext.textContent = idx === activeQuestions.length - 1 ? "Ver resultado final 🏁" : "Siguiente pregunta ➡";
-        btnNext.hidden = false;
-    }
-
-    // Función showResults (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function showResults() {
-        stopTimer();
-        fillEl.style.width = "100%";
-        qStage.hidden = true;
-        rStage.hidden = false;
-        // Prepara maxBase con el valor derivado de activeQuestions.length * 10.
-        const maxBase = activeQuestions.length * 10;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        rTitle.textContent = score >= maxBase * 0.8 ? "🏆 ¡Excelente dominio!" : "🎯 ¡Buen entrenamiento!";
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        rDesc.textContent = `Obtuviste ${score} puntos en ${activeQuestions.length} preguntas (${mode === "study" ? "Modo Estudio" : mode === "review" ? "Modo Refuerzo" : "Modo Examen"}).`;
-        btnSave.disabled = mode !== "exam";
-    }
-
-    // Función restartQuiz (sin parámetros): encapsula esta lógica de Quiz Tecnico.
-    function restartQuiz() {
-        stopTimer();
-        activeQuestions = buildPool();
-        idx = 0;
-        score = 0;
-        streak = 0;
-        qStage.hidden = false;
-        rStage.hidden = true;
-        showQuestion();
-    }
-
-    // Escucha el evento "click" en optionsEl para actualizar el estado y la vista ante la interacción.
-    optionsEl.addEventListener("click", (e) => {
-        // Prepara btn con el valor derivado de e.target.closest(".opt-btn").
-        const btn = e.target.closest(".opt-btn");
-        // Corta la ejecución temprana si falta btn para evitar referencias nulas.
-        if (!btn) return;
-        resolveQuestion(Number(btn.dataset.idx));
+    options.addEventListener('click',e=>{
+        const btn=e.target.closest('.opt-btn');if(!btn||btn.disabled)return;resolve(Number(btn.dataset.idx));
+    }); // Solo botones de opción válidos.
+    next.addEventListener('click',()=>{
+        if(!answered||finished)return;index++;if(index<questions.length)showQuestion(true);else showResults(); // No adelanta preguntas sin resolver ni sale del rango.
     });
-
-    // Escucha el evento "click" en btnNext para actualizar el estado y la vista ante la interacción.
-    btnNext.addEventListener("click", () => {
-        idx += 1;
-        // Bifurca la lógica cuando se cumple (idx < activeQuestions.length) showQuestion().
-        if (idx < activeQuestions.length) showQuestion();
-        else showResults();
-    });
-
-    // Escucha el evento "click" en btnSave para actualizar el estado y la vista ante la interacción.
-    btnSave.addEventListener("click", () => {
-        // Captura el valor actual ingresado en el control para procesarlo en name.
-        const name = nameInput.value.trim() || "Estudiante";
-        // Prepara list con el valor derivado de loadJson(RANK_KEY, []).
-        const list = loadJson(RANK_KEY, []);
-        list.push({ name, score });
-        list.sort((a, b) => b.score - a.score);
-        saveJson(RANK_KEY, list.slice(0, 5));
-        btnSave.disabled = true;
-        renderRank();
-    });
-
-    // Escucha el evento "click" en btnRestart para actualizar el estado y la vista ante la interacción.
-    btnRestart.addEventListener("click", restartQuiz);
-
-    modeButtons.forEach((btn) => {
-        // Escucha el evento "click" en btn para actualizar el estado y la vista ante la interacción.
-        btn.addEventListener("click", () => {
-            mode = btn.dataset.mode;
-            // Ejecuta esta operación dentro del flujo interactivo (modeButtons.forEach((b) => b.classList.toggl).
-            modeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-            restartQuiz();
-        });
-    });
-
-    // Bifurca la lógica cuando se cumple (topicFilter).
-    if (topicFilter) {
-        // Escucha el evento "change" en topicFilter para actualizar el estado y la vista ante la interacción.
-        topicFilter.addEventListener("change", restartQuiz);
-    }
-
-    updateReviewCounter();
-    renderRank();
-    restartQuiz();
+    save.addEventListener('click',()=>{
+        if(mode!=='exam'||!finished||saved||!questions.length)return; // Previene guardados repetidos o de otros modos.
+        const name=by('playerName').value.trim()||'Estudiante'; // Usa alias de práctica incluso si no se introduce nombre.
+        channels.rank.value=L.top5(channels.rank.value,{name,score:attempt.score,topic:topic.value,total:questions.length}); // Añade el contexto sin cambiar la ordenación histórica por puntos.
+        const persisted=write('rank');saved=true;save.disabled=true;renderRank(); // Confirma una vez por intento, en memoria si no puede persistir.
+        saveStatus.textContent=persisted?'Puntaje registrado en el ranking local.':'Puntaje registrado solo en memoria.';by('btnRestart').focus();
+    }); // Una sola escritura por intento completo.
+    by('btnRestart').addEventListener('click',()=>restart(true));
+    for(const btn of modeButtons)btn.addEventListener('click',()=>{
+        mode=btn.dataset.mode; // El atributo del botón identifica el modo de práctica.
+        for(const b of modeButtons){b.classList.toggle('is-active',b===btn);b.setAttribute('aria-pressed',String(b===btn));} // Mantiene estilo y estado accesible equivalentes.
+        restart(); // Mantiene foco en el control que originó la selección.
+    }); // El cambio de modo invalida el intento y su temporizador.
+    topic.addEventListener('change',()=>restart()); // Conserva foco en el selector.
+    reviewCounter();renderRank();restart(); // Cargar la vista no escribe las claves guardadas.
 })();

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT/PROYECTOS/Quiz Tecnico/index.html
+     Archivo: JAVASCRIPT/Proyectos/Quiz Tecnico/index.html
      Título: Quiz Técnico Interactivo
      Propósito: evaluación cronometrada de HTML5, CSS3 y JavaScript con racha y top de puntajes en localStorage.
 -->
@@ -11,10 +11,13 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>07. Quiz Técnico — Proyecto JavaScript</title>
-<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <!-- Plantilla local única; el modelo precede al adaptador que utiliza sus reglas. -->
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="logic.js" defer></script>
     <script src="app.js" defer></script>
+    <!-- Icono local de la tecnología, no exige red. -->
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Quiz Tecnico/index.html" data-level="intermedio">
@@ -26,49 +29,54 @@
         <h1>07. Quiz Técnico — HTML, CSS y JS</h1>
         <p class="academy-practice-description">Practica preguntas técnicas, temporizador, modos de estudio y registro de puntajes.</p>
       </header>
+      <!-- El solucionario se consulta de forma separada de la demostración. -->
       <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
         <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
         <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+        <details><summary>Solución</summary><p><a href="logic.js">Modelo</a> y <a href="app.js">adaptador</a>.</p></details>
       </div>
       <div class="academy-project-workspace" data-project-demo="quiz-tecnico">
-<!-- Contenedor principal del Quiz Técnico (ejercicios-neon.js añade arriba .js-hero-header) -->
+<!-- Área de práctica de la plantilla compartida; las reglas se cargan localmente. -->
     
         
 
         <!-- Selector de Modo (Examen, Estudio, Refuerzo) y Módulo -->
         <div class="quiz-toolbar" role="region" aria-label="Configuración del quiz">
             <div class="quiz-modes" role="group" aria-label="Modo de práctica">
-                <button type="button" class="mode-pill is-active" data-mode="exam">⏱️ Examen</button>
-                <button type="button" class="mode-pill" data-mode="study">📖 Estudio</button>
-                <button type="button" class="mode-pill" data-mode="review">🔁 Refuerzo (<span id="reviewCount">0</span>)</button>
+                <button type="button" class="mode-pill is-active" data-mode="exam" aria-pressed="true">⏱️ Examen</button>
+                <button type="button" class="mode-pill" data-mode="study" aria-pressed="false">📖 Estudio</button>
+                <button type="button" class="mode-pill" data-mode="review" aria-pressed="false">🔁 Refuerzo (<span id="reviewCount">0</span>)</button>
             </div>
             <select id="topicFilter" class="quiz-select" aria-label="Filtrar por módulo">
                 <option value="ALL">Todos los módulos (15)</option>
                 <option value="HTML5">HTML5</option>
                 <option value="CSS3">CSS3</option>
-                <option value="JavaScript">JS Junior / Mid</option>
-                <option value="JS Master">JS Master (APIs)</option>
+                <option value="JavaScript">JS (fundamentos/intermedio)</option>
+                <option value="JS Master">JS avanzado (APIs)</option>
             </select>
         </div>
 
+        <!-- Avisos independientes: refuerzo sin pendientes y fallos de persistencia. -->
+        <p id="qModeStatus" role="status"></p>
+        <p id="qStorage" class="academy-status-warn" role="status"></p>
         <div class="quiz-layout">
             <!-- Tarjeta principal del cuestionario -->
             <section class="quiz-card" aria-label="Área de preguntas">
                 <!-- Barra superior con progreso, puntuación, racha y temporizador -->
                 <div class="quiz-stats">
-                    <span class="stat-chip" id="qProgress">Pregunta 1 / 10</span>
+                    <span class="stat-chip" id="qProgress">Pregunta 1 / 15</span>
                     <span class="stat-chip" id="qScore">Puntos: 0</span>
                     <span class="stat-chip" id="qStreak">Racha: 0 🔥</span>
                     <span class="stat-chip stat-timer" id="qTimer">⏳ 15s</span>
                 </div>
 
-                <!-- Barra visual de avance del quiz -->
-                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <!-- El rol progressbar añade una representación porcentual al ancho que actualiza el adaptador. -->
+                <div class="progress-track" id="qProgressTrack" role="progressbar" aria-label="Avance de preguntas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
 
-                <!-- Enunciado de la pregunta actual -->
+                <!-- El encabezado se puede enfocar al avanzar sin añadirlo a la secuencia Tab. -->
                 <div id="questionStage">
                     <span class="q-topic" id="qTopic">HTML5</span>
-                    <h2 class="q-text" id="qText">Cargando pregunta...</h2>
+                    <h2 class="q-text" id="qText" tabindex="-1">Cargando pregunta...</h2>
                     <div class="options-grid" id="optionsGrid"></div>
                     <p class="q-feedback" id="qFeedback" aria-live="polite"></p>
                     <p class="q-explanation" id="qExplanation" hidden></p>
@@ -77,12 +85,13 @@
 
                 <!-- Pantalla final de resultados y guardado en ranking -->
                 <div id="resultStage" hidden>
-                    <h2 class="result-title" id="resultTitle">¡Quiz completado!</h2>
+                    <h2 class="result-title" id="resultTitle" tabindex="-1">¡Quiz completado!</h2>
                     <p class="result-desc" id="resultDesc"></p>
                     <div class="save-score-row">
-                        <input type="text" id="playerName" class="quiz-input" placeholder="Tu nombre para el ranking..." maxlength="24" />
+                        <input type="text" id="playerName" aria-label="Alias ficticio para ranking" class="quiz-input" placeholder="Alias ficticio para el ranking..." maxlength="24" />
                         <button type="button" class="btn-next" id="btnSaveScore">Guardar puntaje</button>
                     </div>
+                    <p id="qSaveStatus" role="status"></p>
                     <button type="button" class="btn-restart" id="btnRestart">↻ Volver a intentar</button>
                 </div>
             </section>
@@ -90,7 +99,7 @@
             <!-- Panel lateral con los 5 mejores puntajes guardados en localStorage -->
             <aside class="rank-card" aria-label="Mejores puntajes">
                 <h2>🏆 Top 5 Puntajes</h2>
-                <p class="rank-sub">Guardado localmente en <code>localStorage</code>.</p>
+                <p class="rank-sub">Ranking por puntos absolutos, guardado en <code>localStorage</code> si está disponible.</p>
                 <ol class="rank-list" id="rankList"></ol>
             </aside>
         </div>
