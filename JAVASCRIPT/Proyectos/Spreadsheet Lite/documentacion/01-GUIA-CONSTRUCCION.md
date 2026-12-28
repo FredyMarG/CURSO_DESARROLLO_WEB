@@ -57,7 +57,7 @@ Las cinco funciones aceptan exclusivamente rangos de estas 20 celdas. Las cuatro
 3. En D1 escribe `=SUM(A3:A1)`; confirma. En D2 escribe `=D1/0`; debe mostrar error al salir. En D3 referencia D2 y comprueba propagación.
 4. Introduce un ciclo entre C1/C2 y luego corrígelo. Introduce texto y comprueba COUNT; pega una etiqueta HTML y comprueba que no se ejecuta.
 5. Prueba editar y pulsar Escape: al salir, la fórmula anterior permanece. Recarga: los datos originales y resultados permanecen. En perfil desechable, introduce JSON inválido o una fila extra en la clave de almacenamiento; verifica recuperación parcial, mensaje y copia original intacta. Si el navegador deniega almacenamiento, verifica que no se anuncia guardado real.
-6. Recorre la región con teclado en 320, 375, 390, 768, 1024, 1366 y 1920 px: ningún borde de página desborda, y la hoja puede desplazarse horizontalmente en móvil.
+6. Recorre la región con teclado en 320, 375, 390, 768, 1024, 1366 y 1920 px: ningún borde de página desborda y los cuatro editores de cada fila quedan dentro del ancho visible. La región conserva desplazamiento local de respaldo si una ampliación del navegador lo exige.
 
 ## Modalidades de desarrollo (V1.0)
 

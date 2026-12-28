@@ -33654,7 +33654,8 @@ html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll {
     overflow-x: auto; /* Las cuatro columnas conservan anchura útil en pantalla estrecha. */
 }
 html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll table {
-    min-width: 26rem; /* Evita campos microscópicos; la región absorbe el exceso. */
+    min-width: 0; /* Permite que las cuatro columnas se ajusten al ancho del dispositivo sin ocultar controles. */
+    max-width: 100%; /* Respeta el ancho interior de la región, también a 320 px. */
     table-layout: fixed; /* Una fórmula larga no modifica el ancho asignado a las columnas. */
 }
 html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll th:first-child {
@@ -33663,6 +33664,19 @@ html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll th:firs
 html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll td input {
     box-sizing: border-box; /* Incluye borde y relleno dentro del ancho de la celda. */
     min-width: 0; /* Permite que el editor se ajuste a la columna fija. */
+}
+@media (max-width: 600px) {
+    html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll th:first-child {
+        width: 2rem; /* Reduce la columna de números de fila y deja más espacio a los editores. */
+    }
+    html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll :is(th,td) {
+        padding: 4px 2px; /* Mantiene separación vertical reduciendo el espacio horizontal perdido en cada celda. */
+    }
+    html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll td input {
+        width: 100%; /* Cada editor permanece dentro de su columna sin obligar a desplazar la hoja. */
+        padding: 6px 2px; /* Conserva altura de edición y deja espacio para los caracteres en pantalla estrecha. */
+        outline-offset: -2px; /* Mantiene el contorno de foco dentro del límite de la celda. */
+    }
 }
 html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll caption {
     text-align: start; /* La descripción semántica se lee antes de los encabezados. */
