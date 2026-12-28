@@ -28,7 +28,7 @@
             <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 07 · FUNDAMENTOS</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
             <h1>07. 🧮 Calculadora Avanzada — Objeto Math</h1>
-            <p class="academy-practice-description"><strong>Competencias:</strong> Calculadora Avanzada. <strong>Prerrequisitos:</strong> js-doc-12.</p>
+            <p class="academy-practice-description"><strong>Competencias:</strong> métodos de clase, objeto Math, validación de operandos y resultados finitos. <strong>Prerrequisitos:</strong> js-doc-12.</p>
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="workspace">
             <article class="academy-card-panel">
@@ -39,7 +39,7 @@
             <li>Perfeccionar calculadora para poder implementar las nuevas funciones</li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Incluye potencias, raíz cuadrada y raíz cúbica además de operaciones básicas.</li><li>Rechaza raíces cuadradas de números negativos con mensaje claro.</li><li>Valida entradas vacías o no numéricas.</li></ul>
+            <ul><li>Incluye potencias, raíz cuadrada y raíz cúbica además de operaciones básicas.</li><li>Rechaza raíces cuadradas de números negativos con mensaje claro.</li><li>Valida entradas vacías o no numéricas; no presenta NaN, Infinity ni -Infinity como resultados correctos.</li></ul>
             <p><strong>Resultado esperado:</strong> la calculadora científica resuelve potencias y raíces controlando valores inválidos.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -62,7 +62,7 @@
             <li>Raíz Cuadrada</li>
             <li>Raíz Cúbica</li>
         </ol>
-        <label for="operacion">¿Que operacion desea realizar?</label>
+        <label for="operacion">¿Qué operación desea realizar?</label>
         <input type="number" id="operacion" min="1" max="7">
         <button id="calcular" onclick="calculo()">Calcular</button>
     </div>
@@ -84,111 +84,125 @@
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Aplica el objeto nativo <code>Math</code> (<code>Math.pow</code>, <code>Math.sqrt</code>, <code>Math.cbrt</code>) y comprobación de radicandos negativos en raíces cuadradas.</p>
+            <p>Aplica el objeto nativo <code>Math</code> (<code>Math.pow</code>, <code>Math.sqrt</code>, <code>Math.cbrt</code>) y comprobación de radicandos negativos en raíces cuadradas. Usa <code>Number.isFinite()</code> para verificar también el resultado de los métodos.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Reutiliza las 4 operaciones base. 2) Añade métodos o casos para potencia (base y exponente) y raíces (un solo operando). 3) Rechaza raíz cuadrada de números negativos.</p>
+            <p>1) Reutiliza las 4 operaciones base. 2) Añade métodos o casos para potencia (base y exponente) y raíces (un solo operando). 3) Rechaza la raíz cuadrada de números negativos y el divisor cero. 4) Antes de mostrar éxito, comprueba si el retorno es un número real finito.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>La clase agrupa las operaciones; el controlador valida los operandos y el dominio de las raíces antes de llamar al método.</p>
+            <p>La clase agrupa las operaciones; el controlador valida los operandos y el dominio de las raíces antes de llamar al método. Después comprueba el retorno: dos números finitos pueden producir NaN o Infinity, por ejemplo por una potencia sin resultado real o por desbordamiento.</p>
             <h3>Casos de prueba</h3>
-            <p>2 elevado a 5: 32; raíz cuadrada de 81: 9; raíz cúbica de -27: -3; raíz cuadrada de -9: aviso de error; 10 dividido por 0: error; opción 8 o entrada abc: error.</p>
+            <p>2 elevado a 5: 32; raíz cuadrada de 81: 9; raíz cúbica de -27: -3; raíz cuadrada de -9: aviso de error; 10 dividido por 0: error; opción 8 o entrada abc: error; base -2 con exponente 0.5: error de dominio real; 0 elevado a -1 y 1e308 × 2: resultado no finito, error.</p>
             <p><strong>Alternativa válida:</strong> Una tabla de funciones permite despachar operaciones por identificador, conservando validaciones específicas.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
- * EJERCICIO: calculadora orientada a objetos (clase Calculadora).
+ * Calculadora orientada a objetos: reúne las operaciones en una clase.
+ * El controlador valida los datos y presenta solo resultados reales finitos.
+ * Depende de #operacion, #respuesta y #main-sol de index.html.
  */
 
-const respuesta = document.getElementById("respuesta"); // Declara e inicializa variable local
-const sol = document.getElementById("main-sol"); // Declara e inicializa variable local
+const respuesta = document.getElementById("respuesta"); // Región de estado accesible.
+const sol = document.getElementById("main-sol"); // Panel que contiene la salida.
 
-/** Agrupa operaciones aritméticas básicas, potencia y raíces */
-class Calculadora { // Define clase
+/** Métodos aritméticos: reciben números ya validados y devuelven números. */
+class Calculadora {
     sumar(num1, num2) {
-        return Number(num1) + Number(num2); // Retorna el resultado de la función
+        return num1 + num2; // Suma sin coerción de cadenas.
     }
     restar(num1, num2) {
-        return Number(num1) - Number(num2); // Retorna el resultado de la función
+        return num1 - num2; // Diferencia entre el primero y el segundo operando.
     }
     multiplicar(num1, num2) {
-        return Number(num1) * Number(num2); // Retorna el resultado de la función
+        return num1 * num2; // Producto de los dos números.
     }
     dividir(num1, num2) {
-        return Number(num1) / Number(num2); // Retorna el resultado de la función
+        return num1 / num2; // El controlador comprueba antes que num2 no sea cero.
     }
     potencia(num, exp) {
-        return Math.pow(Number(num), Number(exp)); // Retorna el resultado de la función
+        return Math.pow(num, exp); // Eleva la base num al exponente exp.
     }
     raizCuadrada(num) {
-        return Math.sqrt(Number(num)); // Retorna el resultado de la función
+        return Math.sqrt(num); // Devuelve la raíz cuadrada real para num &gt;= 0.
     }
     raizCubica(num) {
-        return Math.cbrt(Number(num)); // Retorna el resultado de la función
+        return Math.cbrt(num); // Admite números negativos, a diferencia de sqrt.
     }
 }
 
-const calculadora = new Calculadora(); // Declara e inicializa variable local
+const calculadora = new Calculadora(); // Una instancia reutiliza todos los métodos.
 
-/** Pide un número válido por prompt y retorna null si se cancela o es inválido */
-function pedirNumero(mensaje) { // Define función reutilizable
-    const entrada = prompt(mensaje); // Declara e inicializa variable local
-    if (entrada === null || entrada.trim() === "" || !Number.isFinite(Number(entrada))) { // Evalúa condición lógica
-        return null; // Retorna el resultado de la función
+/** Pide un número por prompt y devuelve null si se cancela o no es válido. */
+function pedirNumero(mensaje) {
+    const entrada = prompt(mensaje); // prompt devuelve texto o null al cancelar.
+    if (entrada === null || entrada.trim() === "" || !Number.isFinite(Number(entrada))) {
+        return null; // No se confunde un campo vacío con el cero válido.
     }
-    return Number(entrada); // Retorna el resultado de la función
+    return Number(entrada); // Convierte explícitamente la entrada a number.
 }
 
-/** Muestra el resultado en verde neón (acierto) o rojo neón (error) */
-function mostrarResultado(texto, esError = false) { // Define función reutilizable
+/** Presenta texto y estado visual, sin interpretar HTML. */
+function mostrarResultado(texto, esError = false) {
     respuesta.className = "result academy-feedback-result " + (esError ? "academy-feedback-error" : "academy-feedback-success");
-    respuesta.textContent = texto; // Actualiza contenido en el DOM
-    sol.style.display = "block";
+    respuesta.textContent = texto; // La salida es legible incluso sin distinguir colores.
+    sol.style.display = "block"; // Hace visible el panel en ambos estados.
 }
 
 /**
- * Delega cada operación en la instancia `calculadora` y valida entradas.
+ * Un operando finito no garantiza un resultado finito.
+ * @param {string} descripcion texto de la operación
+ * @param {number} resultado retorno de uno de los métodos de la clase
  */
-function calculo() { // Define función reutilizable
-    const operacion = document.getElementById("operacion").value; // Declara e inicializa variable local
+function mostrarCalculo(descripcion, resultado) {
+    if (Number.isNaN(resultado)) {
+        return mostrarResultado("¡Error! La operación no tiene un resultado real definido.", true);
+    }
+    if (!Number.isFinite(resultado)) {
+        // Infinity o -Infinity pueden aparecer por desbordamiento o una potencia indefinida.
+        return mostrarResultado("¡Error! La operación no tiene un resultado real finito.", true);
+    }
+    mostrarResultado(descripcion + resultado); // Solo un resultado válido se muestra como éxito.
+}
 
-    if (operacion === "" || !Number.isInteger(Number(operacion)) || Number(operacion) &lt; 1 || Number(operacion) &gt; 7) { // Evalúa condición lógica
-        return mostrarResultado("El valor ingresado no es correcto (elige entre 1 y 7).", true); // Retorna el resultado de la función
+/** Valida la selección y los operandos antes de invocar los métodos. */
+function calculo() {
+    const entrada = document.getElementById("operacion").value; // El valor del input es texto.
+    const operacion = Number(entrada); // Conversión única para elegir por número entero.
+    if (entrada === "" || !Number.isInteger(operacion) || operacion &lt; 1 || operacion &gt; 7) {
+        return mostrarResultado("El valor ingresado no es correcto (elige entre 1 y 7).", true);
     }
 
-    if (operacion &gt;= 1 &amp;&amp; operacion &lt;= 5) { // Evalúa condición lógica
-        const numero1 = pedirNumero("Primer número"); // Declara e inicializa variable local
-        if (numero1 === null) return mostrarResultado("¡Error! Primer número inválido o cancelado.", true); // Evalúa condición lógica
+    if (operacion &lt;= 5) { // Las opciones del 1 al 5 requieren dos operandos.
+        const numero1 = pedirNumero("Primer número");
+        if (numero1 === null) return mostrarResultado("¡Error! Primer número inválido o cancelado.", true);
+        const numero2 = pedirNumero(operacion === 5 ? "Ingrese el exponente" : "Segundo número");
+        if (numero2 === null) return mostrarResultado("¡Error! Segundo número inválido o cancelado.", true);
 
-        const numero2 = pedirNumero(operacion == 5 ? "Ingrese el exponente" : "Segundo número"); // Declara e inicializa variable local
-        if (numero2 === null) return mostrarResultado("¡Error! Segundo número inválido o cancelado.", true); // Evalúa condición lógica
-
-        if (operacion == 1) { // Evalúa condición lógica
-            mostrarResultado(`${numero1} + ${numero2} = ${calculadora.sumar(numero1, numero2)}`);
-        } else if (operacion == 2) {
-            mostrarResultado(`${numero1} - ${numero2} = ${calculadora.restar(numero1, numero2)}`);
-        } else if (operacion == 3) {
-            mostrarResultado(`${numero1} × ${numero2} = ${calculadora.multiplicar(numero1, numero2)}`);
-        } else if (operacion == 4) {
-            if (numero2 === 0) { // Evalúa condición lógica
-                mostrarResultado("¡Error! No se puede dividir entre 0.", true);
-            } else {
-                mostrarResultado(`${numero1} ÷ ${numero2} = ${calculadora.dividir(numero1, numero2)}`);
-            }
-        } else if (operacion == 5) {
-            mostrarResultado(`${numero1} ^ ${numero2} = ${calculadora.potencia(numero1, numero2)}`);
+        if (operacion === 1) {
+            mostrarCalculo(`${numero1} + ${numero2} = `, calculadora.sumar(numero1, numero2));
+        } else if (operacion === 2) {
+            mostrarCalculo(`${numero1} - ${numero2} = `, calculadora.restar(numero1, numero2));
+        } else if (operacion === 3) {
+            mostrarCalculo(`${numero1} × ${numero2} = `, calculadora.multiplicar(numero1, numero2));
+        } else if (operacion === 4) {
+            // En JavaScript dividir por cero no lanza una excepción: se comprueba explícitamente.
+            if (numero2 === 0) return mostrarResultado("¡Error! No se puede dividir entre 0.", true);
+            mostrarCalculo(`${numero1} ÷ ${numero2} = `, calculadora.dividir(numero1, numero2));
+        } else {
+            mostrarCalculo(`${numero1} ^ ${numero2} = `, calculadora.potencia(numero1, numero2));
         }
-    } else if (operacion == 6) {
-        const numero1 = pedirNumero("Número para calcular la raíz cuadrada"); // Declara e inicializa variable local
-        if (numero1 === null) return mostrarResultado("¡Error! Número inválido o cancelado.", true); // Evalúa condición lógica
-        if (numero1 &lt; 0) return mostrarResultado("¡Error! No existe raíz cuadrada real de un número negativo.", true); // Evalúa condición lógica
-        mostrarResultado(`La raíz cuadrada de ${numero1} es ${calculadora.raizCuadrada(numero1)}`);
-    } else if (operacion == 7) {
-        const numero1 = pedirNumero("Número para calcular la raíz cúbica"); // Declara e inicializa variable local
-        if (numero1 === null) return mostrarResultado("¡Error! Número inválido o cancelado.", true); // Evalúa condición lógica
-        mostrarResultado(`La raíz cúbica de ${numero1} es ${calculadora.raizCubica(numero1)}`);
+    } else if (operacion === 6) {
+        const numero1 = pedirNumero("Número para calcular la raíz cuadrada");
+        if (numero1 === null) return mostrarResultado("¡Error! Número inválido o cancelado.", true);
+        // La raíz cuadrada de un número negativo no pertenece al conjunto de números reales.
+        if (numero1 &lt; 0) return mostrarResultado("¡Error! No existe raíz cuadrada real de un número negativo.", true);
+        mostrarCalculo(`La raíz cuadrada de ${numero1} es `, calculadora.raizCuadrada(numero1));
+    } else {
+        const numero1 = pedirNumero("Número para calcular la raíz cúbica");
+        if (numero1 === null) return mostrarResultado("¡Error! Número inválido o cancelado.", true);
+        mostrarCalculo(`La raíz cúbica de ${numero1} es `, calculadora.raizCubica(numero1));
     }
 }</code></pre>
         </details>

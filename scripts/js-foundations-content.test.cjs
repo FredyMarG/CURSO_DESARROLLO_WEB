@@ -2923,3 +2923,92 @@ test('JavaScript: 37 códigos de solucionario reproducen el script activo',()=>{
     assert.ok(solutions.includes(actual[0]),entry.path+' muestra código desactualizado');
   }
 });
+
+
+// Ejercicio 10: comprobar el estado durante la edición y al confirmar números.
+function gradeExerciseFixture(){
+ const rows=[],output=[];
+ function element(){
+  const classes=new Set(),attrs={},listeners={};let value='';
+  return {classes,attrs,listeners,validity:{badInput:false},
+   get value(){return value},set value(v){value=String(v)},
+   get valueAsNumber(){return value.trim()===''?NaN:Number(value)},
+   classList:{add(k){classes.add(k)},toggle(k,flag){if(flag)classes.add(k);else classes.delete(k)}},
+   setAttribute(k,v){attrs[k]=String(v)},removeAttribute(k){delete attrs[k]},
+   addEventListener(type,fn){listeners[type]=fn},
+   dispatch(type){listeners[type]?.({target:this,currentTarget:this})},
+   textContent:'',className:''
+  };
+ }
+ function createRow(){
+  const row=element(),inputs=Array.from({length:3},element),status=element();
+  row.querySelectorAll=()=>inputs;row.querySelector=()=>status;row.inputs=inputs;row.status=status;
+  return row;
+ }
+ const doc={getElementById:()=>({appendChild(row){rows.push(row)}}),createElement:createRow};
+ const consoleDouble={clear(){output.length=0},log(...args){output.push(args)},group(...args){output.push(args)},groupEnd(){},table(data){output.push(JSON.parse(JSON.stringify(data)))}};
+ vm.runInNewContext(read('JAVASCRIPT/Ejercicios/Fundamentos/10 Nota Final Consola/main.js'),{document:doc,console:consoleDouble});
+ return {rows,output};
+}
+function enterGrade(input,v){input.value=v;input.dispatch('input')}
+test('Nota final: nueve materias, límites exactos y motivos independientes',()=>{
+ const f=gradeExerciseFixture(),row=f.rows[0];
+ assert.equal(f.rows.length,9);
+ for(const input of row.inputs)assert.equal(input.value,'0');
+ for(const [values,expected] of [[[92,8,3],'Aprobado'],[[90,7,3],'Aprobado'],[[89.99,10,4],'Reprobado: asistencia'],[[100,6.99,4],'Reprobado: promedio'],[[100,10,2],'Reprobado: trabajos']]){
+   values.forEach((v,i)=>enterGrade(row.inputs[i],v));
+   assert.ok(row.status.textContent.includes(expected),row.status.textContent);
+ }
+ assert.match(f.rows[1].status.textContent,/Reprobado: asistencia, promedio, trabajos/);
+});
+test('Nota final: permite edición vacía y decimal sin alterar otros campos',()=>{
+ const f=gradeExerciseFixture(),row=f.rows[0],[a,p,t]=row.inputs;
+ enterGrade(a,90);enterGrade(p,7);enterGrade(t,3);assert.match(row.status.textContent,/Aprobado/);
+ enterGrade(p,'');assert.equal(p.value,'');assert.equal(a.value,'90');assert.equal(t.value,'3');
+ assert.equal(row.status.textContent,'Pendiente: promedio');assert.equal(p.classes.has('academy-field-fail'),false);
+ assert.equal(f.output.at(-1).fisica.promedio,null);
+ p.dispatch('blur');assert.equal(p.value,'');assert.equal(row.status.textContent,'Pendiente: promedio');
+ enterGrade(p,7.25);assert.equal(p.value,'7.25');assert.match(row.status.textContent,/Aprobado/);
+ p.validity.badInput=true;enterGrade(p,'');assert.equal(p.attrs['aria-invalid'],'true');assert.equal(row.status.textContent,'Pendiente: promedio');
+});
+test('Nota final: normaliza solo al salir, conserva reglas de escala y texto',()=>{
+ const f=gradeExerciseFixture(),row=f.rows[0],[a,p,t]=row.inputs;
+ enterGrade(a,120);enterGrade(p,10.123);enterGrade(t,3.8);
+ assert.equal(a.value,'120');assert.equal(p.value,'10.123');assert.equal(t.value,'3.8');
+ assert.equal(row.status.textContent,'Pendiente: asistencia, promedio, trabajos');
+ assert.equal(a.attrs['aria-invalid'],'true');
+ a.dispatch('blur');assert.equal(a.value,'100');assert.equal(p.value,'10.123');assert.equal(t.value,'3.8');
+ p.dispatch('blur');assert.equal(p.value,'10');t.dispatch('blur');assert.equal(t.value,'3');
+ assert.match(row.status.textContent,/Aprobado/);assert.equal(a.attrs['aria-invalid'],undefined);
+ enterGrade(a,-1);a.dispatch('blur');assert.equal(a.value,'0');assert.match(row.status.textContent,/Reprobado: asistencia/);
+ enterGrade(p,7.256);p.dispatch('blur');assert.equal(p.value,'7.26');
+ assert.equal(f.output.at(-1).fisica.promedio,7.26);
+});
+
+
+// Ejercicio 07: ejecutar la clase y el controlador reales con entradas controladas.
+function calculateAdvancedExercise(op,values){
+ const source=read('JAVASCRIPT/Ejercicios/Fundamentos/07 Calculadora Avanzada/main.js');
+ const response={className:'',textContent:''},sol={style:{}},input={value:String(op)},pending=[...values];
+ const doc={getElementById:id=>({respuesta:response,'main-sol':sol,operacion:input})[id]};
+ const ctx=vm.createContext({document:doc,prompt:()=>pending.shift()??null});
+ vm.runInContext(source,ctx);vm.runInContext('calculo()',ctx);
+ return {text:response.textContent,classes:response.className,visible:sol.style.display,pending};
+}
+test('Calculadora avanzada: siete operaciones válidas, incluida raíz cúbica negativa',()=>{
+ for(const [op,values,expected] of [[1,['2','3'],'2 + 3 = 5'],[2,['2','3'],'2 - 3 = -1'],[3,['2','3'],'2 × 3 = 6'],[4,['10','2'],'10 ÷ 2 = 5'],[5,['2','5'],'2 ^ 5 = 32'],[6,['81'],'La raíz cuadrada de 81 es 9'],[7,['-27'],'La raíz cúbica de -27 es -3']]){
+  const r=calculateAdvancedExercise(op,values);assert.equal(r.text,expected);assert.match(r.classes,/academy-feedback-success/);assert.equal(r.visible,'block');
+ }
+});
+test('Calculadora avanzada: operaciones indefinidas y no finitas no son éxitos',()=>{
+ for(const [op,values] of [[3,['1e308','2']],[1,['1e308','1e308']],[4,['1','1e-320']],[5,['-2','0.5']],[5,['0','-1']],[5,['10','1000']],[4,['5','0']],[6,['-9']]]){
+  const r=calculateAdvancedExercise(op,values);assert.match(r.classes,/academy-feedback-error/);assert.match(r.text,/Error/);assert.doesNotMatch(r.text,/(?:NaN|Infinity)/);assert.equal(r.visible,'block');
+ }
+});
+test('Calculadora avanzada: cancelaciones, vacío, límites y cero válido',()=>{
+ for(const [op,values] of [[8,[]],['',[]],[1,[null]],[4,['1','']],[5,['abc','2']],[6,['Infinity']],[7,[null]]]){
+  const r=calculateAdvancedExercise(op,values);assert.match(r.classes,/academy-feedback-error/);
+ }
+ assert.equal(calculateAdvancedExercise(1,['0','0']).text,'0 + 0 = 0');
+ assert.equal(calculateAdvancedExercise(5,['2','0']).text,'2 ^ 0 = 1');
+});

@@ -3089,6 +3089,59 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   check('Fundamentos: inscripción rechaza duplicado sin distinguir mayúsculas', enroll('juan','matematicas').classList.contains('warning'));
   const name='<b>Prueba</b>';
   check('Fundamentos: inscripción segura y válida', enroll(name,'matematicas').classList.contains('success') && page().getElementById('after').textContent.includes(name) && !page().querySelector('#after b'));
+  // Ejercicio 07: operaciones reales y resultados no finitos en el controlador.
+  {
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/07 Calculadora Avanzada/index.html');
+    const d=page(),w=browser(),op=d.getElementById('operacion'),button=d.getElementById('calcular'),output=d.getElementById('respuesta'),original=w.prompt;
+    try{
+      const execute=(option,answers)=>{op.value=String(option);const queue=[...answers];w.prompt=()=>queue.shift()??null;button.focus();button.click();};
+      for(const [option,answers,value] of [[5,['2','5'],'2 ^ 5 = 32'],[6,['81'],'La raíz cuadrada de 81 es 9'],[7,['-27'],'La raíz cúbica de -27 es -3']]){
+        execute(option,answers);
+        check('JS Calculadora avanzada: resultado real '+value,output.textContent===value&&output.classList.contains('academy-feedback-success')&&d.activeElement===button);
+      }
+      for(const [option,answers,label] of [[5,['-2','0.5'],'dominio'],[5,['0','-1'],'potencia indefinida'],[3,['1e308','2'],'desbordamiento'],[4,['1','0'],'divisor cero'],[6,['-9'],'radicando negativo'],[1,[null],'cancelación']]){
+        execute(option,answers);
+        check('JS Calculadora avanzada: error '+label,output.classList.contains('academy-feedback-error')&&output.textContent.includes('Error')&&!/NaN|Infinity/.test(output.textContent)&&d.activeElement===button);
+      }
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));button.focus();
+        check('JS Calculadora avanzada: reflujo a '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===button&&button.getBoundingClientRect().width>0);
+      }
+    }finally{w.prompt=original;frame.style.width='1366px';}
+  }
+
+  // Ejercicio 10: controles nativos, resolución y edición incompleta.
+  {
+    const route='JAVASCRIPT/Ejercicios/Fundamentos/10 Nota Final Consola/index.html';
+    await go(route);
+    const d=page(), w=browser(), rows=[...d.querySelectorAll('#resultado .fila')];
+    const row=rows[0], [a,p,t]=row.querySelectorAll('input'), status=row.querySelector('[role="status"]');
+    const enter=(input,value)=>{input.focus();input.value=String(value);input.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    check('JS Nota final: nueve materias y estado accesible',rows.length===9&&!!status&&row.querySelectorAll('input[aria-label]').length===3);
+    enter(a,90);enter(p,7);enter(t,3);
+    check('JS Nota final: umbrales inclusivos',status.textContent.includes('Aprobado')&&d.activeElement===t);
+    enter(p,'');
+    check('JS Nota final: borrar no se convierte a cero',p.value===''&&d.activeElement===p&&status.textContent==='Pendiente: promedio'&&a.value==='90'&&t.value==='3'&&!p.classList.contains('academy-field-fail'));
+    t.focus();
+    check('JS Nota final: campo vacío permanece pendiente al salir',p.value===''&&status.textContent==='Pendiente: promedio'&&d.activeElement===t);
+    enter(p,6.99);
+    check('JS Nota final: promedio decimal y motivo visible',p.value==='6.99'&&status.textContent.includes('Reprobado: promedio'));
+    enter(p,7);enter(a,120);
+    check('JS Nota final: fuera de escala no se aprueba durante edición',a.value==='120'&&status.textContent==='Pendiente: asistencia'&&a.getAttribute('aria-invalid')==='true');
+    p.focus();
+    check('JS Nota final: al salir ajusta únicamente asistencia',a.value==='100'&&p.value==='7'&&t.value==='3'&&status.textContent.includes('Aprobado')&&!a.hasAttribute('aria-invalid'));
+    enter(t,3.8);p.focus();
+    check('JS Nota final: trabajos enteros al salir',t.value==='3'&&status.textContent.includes('Aprobado')&&d.activeElement===p);
+    enter(p,7.256);t.focus();
+    check('JS Nota final: redondeo al confirmar',p.value==='7.26'&&status.textContent.includes('Aprobado'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+      p.focus();
+      check('JS Nota final: reflujo y campo enfocable a '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===p&&row.querySelectorAll('input')[1]===p&&p.getBoundingClientRect().width>0);
+    }
+    frame.style.width='1366px';
+  }
+
   // Las cuatro fichas y la solución deben utilizar solo academy.css.
   for(const item of ['10 Nota Final Consola/index.html','11 Ordenar Tareas/index.html','12 La LLave Correcta/index.html','12 La LLave Correcta/solucion.html']) {
     await go('JAVASCRIPT/Ejercicios/Fundamentos/'+item);

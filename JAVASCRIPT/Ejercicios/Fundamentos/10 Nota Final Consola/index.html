@@ -30,13 +30,13 @@
             <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 10 · FUNDAMENTOS</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
             <h1>10. 🎓 Nota Final en Consola — console.log</h1>
-            <p class="academy-practice-description"><strong>Competencias:</strong> Nota Final Consola. <strong>Prerrequisitos:</strong> js-doc-09.</p>
+            <p class="academy-practice-description"><strong>Competencias:</strong> validación de escalas, condiciones conjuntas, objetos anidados y salida de diagnóstico. <strong>Prerrequisitos:</strong> js-doc-09.</p>
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="stack">
             <article class="academy-card-panel">
                 <h2>Enunciado</h2>
             <p>
-            Terminó el primer semestre y cofla no sabe si aprobará o no las materias, para lograrlo necesitará:</p>
+            Terminó el primer semestre y Cofla necesita comprobar si aprueba cada materia. Para lograrlo necesitará:</p>
             <ul>
                 <li>Contar con al menos el 90% de asistencia.</li>
                 <li>Obtener un promedio de al menos 7 / 10 en cada materia.</li>
@@ -51,8 +51,8 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Evalúa asistencia (>= 90 %), promedio (>= 7) y trabajos prácticos (>= 3).</li><li>Clasifica cada materia como aprobada o reprobada indicando el motivo.</li><li>Muestra el tablero consolidado en la interfaz sin depender solo de console.log.</li></ul>
-            <p><strong>Resultado esperado:</strong> cada materia refleja su estado final y los criterios cumplidos o incumplidos.</p>
+            <ul><li>Evalúa asistencia (&ge; 90 %), promedio (&ge; 7) y trabajos prácticos (&ge; 3 de 4).</li><li>Clasifica las materias completas como aprobadas o reprobadas indicando el motivo; una entrada vacía o sin confirmar deja la materia pendiente.</li><li>Muestra el tablero consolidado en la interfaz sin depender solo de console.log.</li></ul>
+            <p><strong>Resultado esperado:</strong> cada materia refleja su estado, distingue los datos pendientes de las notas insuficientes e indica los criterios incumplidos.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -66,7 +66,7 @@
     <div class="ask">
         <h2>Promedio Materias</h2>
         <p>
-            Para cada materia, ingresa el porcentaje de asistencias, el promedio y la cantidad de trabajos prácticos entregados siendo un total de 4 por materia.
+            Para cada materia, escribe asistencia (0–100), promedio (0–10) y trabajos entregados (0–4). Puedes vaciar un control para editarlo: la materia quedará pendiente. Al salir del campo (por ejemplo, con Tab), se ajustan los límites, se redondean asistencia y promedio a dos decimales y se toman trabajos completos.
         </p>
         <span class="academy-italic-note">Revisa la consola (Ctrl + Shift + I)</span>
     </div>
@@ -93,29 +93,38 @@
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Usa objetos anidados por asignatura, bucles <code>for...in</code> y salida diagnóstica diferenciada en <code>console.log</code> / DOM.</p>
+            <p>Usa objetos anidados por asignatura, un arreglo de criterios, <code>Object.entries()</code> y salida en <code>console.log()</code>, <code>console.table()</code> y el DOM. Lee los controles numéricos con <code>valueAsNumber</code> y distingue <code>NaN</code> de cero.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Recorre cada materia del diccionario. 2) Evalúa independientemente asistencia, promedio y trabajos. 3) Marca aprobado solo si se cumplen las tres condiciones.</p>
+            <p>1) Recorre cada materia del objeto. 2) Lee los números sin modificar lo que el estudiante está escribiendo. 3) Normaliza el campo al salir y distingue datos pendientes de notas insuficientes. 4) Marca aprobado solo si se cumplen las tres condiciones.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>La aprobación requiere cumplir simultáneamente las tres condiciones. El controlador limita las entradas a las escalas y muestra el resultado tanto en pantalla como en consola.</p>
+            <p>La aprobación requiere cumplir simultáneamente las tres condiciones. El controlador separa la lectura, la normalización y la evaluación: los campos vacíos no se convierten en cero, los valores fuera de escala se ajustan al salir del campo, y la decisión se muestra tanto en pantalla como en consola.</p>
             <h3>Casos de prueba</h3>
-            <p>92 %, 8, 3: aprobado; 90 %, 7, 3: aprobado; 89.99 %, 10, 4: reprobado; 100 %, 6.99, 4: reprobado; 100 %, 10, 2: reprobado; 120 % se limita a 100; trabajos 3.8 se reducen a 3.</p>
-            <p><strong>Alternativa válida:</strong> Una función pura puede devolver la decisión y los motivos de incumplimiento para reutilizarlos en ambas salidas.</p>
+            <p>92 %, 8, 3: aprobado; 90 %, 7, 3: aprobado; 89.99 %, 10, 4: reprobado; 100 %, 6.99, 4: reprobado; 100 %, 10, 2: reprobado; 120 % se limita a 100 al salir; trabajos 3.8 se reducen a 3 al salir; si borras el promedio de una materia aprobada, pasa a pendiente hasta que vuelvas a introducirlo.</p>
+            <p><strong>Alternativa válida:</strong> Puedes implementar tres condicionales independientes en lugar de recorrer el arreglo de reglas, siempre que distingas las entradas pendientes, conserves los límites y muestres la misma decisión en consola y en pantalla.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
  * SISTEMA DINÁMICO DE CALIFICACIONES
- * Calcula el estado de aprobación de materias basándose en asistencia, promedio y trabajos entregados.
+ * Responsabilidad: leer las tres notas de cada materia, validar sus escalas,
+ * decidir la aprobación y mostrar los criterios en la interfaz y en consola.
+ * Dependencias: contenedor #resultado de index.html y feedback de academy.css.
  */
 
-/** Contenedor principal donde se inyectarán las filas de materias */
+// Contenedor donde se crean las nueve filas una única vez.
 const result = document.getElementById("resultado");
 
-/** @type {Object.&lt;string, {asistencias: number, promedio: number, trabajos: number}&gt;} Estado global de calificaciones */
+// Cada regla reúne la clave del objeto, el nombre y los límites de un criterio.
+const reglas = [
+    {clave: "asistencias", nombre: "asistencia", minimo: 90, maximo: 100, decimales: 2},
+    {clave: "promedio", nombre: "promedio", minimo: 7, maximo: 10, decimales: 2},
+    {clave: "trabajos", nombre: "trabajos", minimo: 3, maximo: 4, decimales: 0}
+];
+
+// null representa una entrada pendiente, no una calificación de cero.
 const materias = {
     fisica: {asistencias: 0, promedio: 0, trabajos: 0},
     matematica: {asistencias: 0, promedio: 0, trabajos: 0},
@@ -129,137 +138,145 @@ const materias = {
 };
 
 /**
- * Renderiza el estado actual de las materias en la consola del desarrollador.
- * Utiliza grupos y estilos CSS para facilitar la lectura.
+ * Normaliza un número finito según la escala de su criterio.
+ * @param {number} valor número leído del control nativo
+ * @param {Object} regla límite máximo y cantidad de decimales
+ * @returns {number} valor entre cero y el máximo de la escala
  */
-function renderConsola() {
-    console.clear(); // Imprime salida en consola
-
-    Object.entries(materias).forEach(([nombre, data]) =&gt; {
-
-        console.group(`📘 ${nombre}`); // Imprime salida en consola
-
-        // Evaluación de Asistencia
-        console.log(
-            data.asistencias &gt;= 90 ? "%c✅ Asistencia OK" : "%c❌ Asistencia baja",
-            `color:${data.asistencias &gt;= 90 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`
-        );
-
-        // Evaluación de Promedio
-        console.log(
-            data.promedio &gt;= 7 ? "%c✅ Promedio OK" : "%c❌ Promedio bajo",
-            `color:${data.promedio &gt;= 7 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`
-        );
-
-        // Evaluación de Trabajos
-        console.log(
-            data.trabajos &gt;= 3 ? "%c✅ Trabajos OK" : "%c❌ Trabajos incompletos",
-            `color:${data.trabajos &gt;= 3 ? "green" : "red"}; margin-left: 20px; font-weight: bold;`
-        );
-
-        console.groupEnd(); // Imprime salida en consola
-    });
-
-    // Resumen tabular en consola
-    console.table(materias); // Imprime salida en consola
+function normalizar(valor, regla) {
+    // Los trabajos son unidades completas: 3.8 representa 3 trabajos.
+    const ajustado = regla.decimales === 0
+        ? Math.floor(valor)
+        : Number(valor.toFixed(regla.decimales));
+    // Math.min/max evita valores por debajo de cero o por encima de la escala.
+    return Math.max(0, Math.min(regla.maximo, ajustado));
 }
 
 /**
- * Inicialización de la interfaz dinámica.
- * Crea elementos de entrada para cada materia definida en el objeto global.
+ * Lee un campo sin modificar la entrada que todavía se está escribiendo.
+ * @param {HTMLInputElement} input control de tipo number
+ * @param {Object} regla criterio asociado
+ * @returns {{valor: number|null, necesitaAjuste: boolean}}
  */
+function leerCampo(input, regla) {
+    // El navegador puede mantener una representación incompleta (por ejemplo, "-").
+    const numero = input.valueAsNumber;
+    // No convertir una cadena vacía en cero ni evaluar un número no finito.
+    if (input.validity.badInput || !Number.isFinite(numero)) {
+        return {valor: null, necesitaAjuste: input.validity.badInput};
+    }
+    // Un número fuera de escala o precisión se confirma al abandonar el campo.
+    const ajustado = normalizar(numero, regla);
+    return {valor: numero === ajustado ? ajustado : null, necesitaAjuste: numero !== ajustado};
+}
+
+/**
+ * Clasifica cada criterio en función del estado aceptado de la materia.
+ * @param {Object} data objeto con las tres calificaciones
+ * @returns {Object} listas de criterios pendientes e incumplidos
+ */
+function evaluar(data) {
+    const pendientes = []; // Entradas no confirmadas o todavía vacías.
+    const motivos = []; // Entradas aceptadas que no alcanzan su mínimo.
+    // Recorre las reglas y consulta la misma clave en el objeto de la materia.
+    for (const regla of reglas) {
+        const valor = data[regla.clave];
+        if (valor === null) pendientes.push(regla.nombre);
+        else if (valor &lt; regla.minimo) motivos.push(regla.nombre);
+    }
+    return {pendientes, motivos};
+}
+
+/** Presenta los mismos datos y criterios en la consola del navegador. */
+function renderConsola() {
+    console.clear(); // Limpia la salida anterior para mostrar el estado actual.
+    // Object.entries permite recorrer nombre y objeto de notas conjuntamente.
+    Object.entries(materias).forEach(([nombre, data]) =&gt; {
+        console.group(`📘 ${nombre}`); // Agrupa los mensajes de una materia.
+        for (const regla of reglas) {
+            const valor = data[regla.clave];
+            // Cada resultado tiene texto propio: el color es solo refuerzo visual.
+            const estado = valor === null ? "Pendiente" : valor &gt;= regla.minimo ? "OK" : "Insuficiente";
+            const color = valor === null ? "inherit" : valor &gt;= regla.minimo ? "green" : "red";
+            // %c aplica el estilo suministrado como segundo argumento de console.log.
+            console.log(`%c${regla.nombre}: ${estado}`, `color:${color}; margin-left: 20px; font-weight: bold;`);
+        }
+        console.groupEnd(); // Cierra el grupo antes de pasar a otra materia.
+    });
+    console.table(materias); // Resume los datos; las entradas pendientes aparecen como null.
+}
+
+// Crea una fila por materia, sin reconstruir la interfaz en cada pulsación.
 Object.entries(materias).forEach(([nombre, data]) =&gt; {
-
-    // Se crea un elemento div para representar la fila de cada materia, y se le asigna la clase "fila" para aplicar estilos específicos a esta sección de la interfaz.
     const fila = document.createElement("div");
-    // Ejecuta esta operación dentro del flujo interactivo (fila.classList.add("fila");).
-    fila.classList.add("fila");
-
+    fila.classList.add("fila"); // Reutiliza la presentación compartida de academy.css.
+    // Los nombres son claves fijas del objeto anterior, no texto introducido por el usuario.
     fila.innerHTML = `
         &lt;span class="main-span"&gt;📘&lt;span class="nombre"&gt;${nombre}&lt;/span&gt;&lt;/span&gt;
         &lt;input type="number" step="0.01" min="0" max="100" aria-label="Asistencia de ${nombre} (0 a 100)" placeholder="0–100"&gt;
         &lt;input type="number" step="0.01" min="0" max="10" aria-label="Promedio de ${nombre} (0 a 10)" placeholder="0–10"&gt;
         &lt;input type="number" step="1" min="0" max="4" aria-label="Trabajos de ${nombre} (0 a 4)" placeholder="0–4"&gt;
-        &lt;span class="estado"&gt;&lt;/span&gt;
+        &lt;span class="estado" role="status" aria-atomic="true"&gt;&lt;/span&gt;
     `;
+    const inputs = fila.querySelectorAll("input"); // Conserva el orden de las tres reglas.
+    const estado = fila.querySelector(".estado"); // Texto de aprobación, motivos o datos pendientes.
 
-    // Prepara inputs con el valor derivado de fila.querySelectorAll("input").
-    const inputs = fila.querySelectorAll("input");
-    // Prepara estado con el valor derivado de fila.querySelector(".estado").
-    const estado = fila.querySelector(".estado");
-
-    /**
-     * Limita la cantidad de decimales de un valor
-     * @param {string|number} valor 
-     * @param {number} maxDecimales 
-     * @returns {number}
-     */
-    function limitarDecimales(valor, maxDecimales = 2) {
-        // Entrega Number(parseFloat(valor || 0).toFixed(maxDec al invocador.
-        return Number(parseFloat(valor || 0).toFixed(maxDecimales));
-    }
-
-    /**
-     * Convierte un valor a entero (suelo)
-     * @param {string|number} valor 
-     * @returns {number}
-     */
-    function soloEnteros(valor) {
-        // Entrega Math.floor(Number(valor || 0)) al invocador.
-        return Math.floor(Number(valor || 0));
-    }
-
-    /**
-     * Lee los inputs, valida datos y actualiza el estado global y la UI
-     */
+    /** Recalcula únicamente esta materia; nunca escribe en sus inputs. */
     function actualizar() {
-        let asistencias = Math.max(0, Math.min(100, limitarDecimales(inputs[0].value, 2))); // Limita el porcentaje.
-        let promedio = Math.max(0, Math.min(10, limitarDecimales(inputs[1].value, 2))); // Respeta la escala.
-        let trabajos = Math.max(0, Math.min(4, soloEnteros(inputs[2].value))); // Respeta el número de trabajos.
-
-        // Reflejar cambios de validación en la UI
-        inputs[0].value = asistencias;
-        inputs[1].value = promedio;
-        inputs[2].value = trabajos;
-
-        // Actualizar base de datos local
-        data.asistencias = asistencias;
-        data.promedio = promedio;
-        data.trabajos = trabajos;
-
-        // Distingue los campos que cumplen cada requisito.
-        [asistencias &gt;= 90, promedio &gt;= 7, trabajos &gt;= 3].forEach((cumple, i) =&gt; {
-            inputs[i].classList.toggle("academy-field-pass", cumple);
-            inputs[i].classList.toggle("academy-field-fail", !cumple);
+        inputs.forEach((input, i) =&gt; {
+            const regla = reglas[i]; // Relaciona el control con su criterio.
+            const lectura = leerCampo(input, regla);
+            data[regla.clave] = lectura.valor; // Actualiza el estado en memoria, no una base de datos.
+            // Las clases reflejan solo una calificación aceptada, no una edición incompleta.
+            input.classList.toggle("academy-field-pass", lectura.valor !== null &amp;&amp; lectura.valor &gt;= regla.minimo);
+            input.classList.toggle("academy-field-fail", lectura.valor !== null &amp;&amp; lectura.valor &lt; regla.minimo);
+            if (lectura.necesitaAjuste) input.setAttribute("aria-invalid", "true");
+            else input.removeAttribute("aria-invalid");
         });
-        // Evaluación de reglas de negocio para aprobación
-        if (asistencias &gt;= 90 &amp;&amp; promedio &gt;= 7 &amp;&amp; trabajos &gt;= 3) {
-            estado.textContent = "✅ Aprobado"; // Actualiza contenido en el DOM
+        const {pendientes, motivos} = evaluar(data); // Reutiliza una sola definición de los criterios.
+        let mensaje;
+        if (pendientes.length) {
+            // Una fila incompleta no puede aprobarse ni reprobarse definitivamente.
+            mensaje = "Pendiente: " + pendientes.join(", ");
+            estado.className = "estado";
+            fila.className = "fila";
+        } else if (motivos.length === 0) {
+            mensaje = "✅ Aprobado";
             estado.className = "estado aprobado";
             fila.className = "fila aprobado academy-feedback-success";
         } else {
-            const motivos = []; // Identifica cada requisito incumplido.
-            if (asistencias &lt; 90) motivos.push("asistencia");
-            if (promedio &lt; 7) motivos.push("promedio");
-            if (trabajos &lt; 3) motivos.push("trabajos");
-            estado.textContent = "❌ Reprobado: " + motivos.join(", "); // Comunica los motivos sin depender del color.
+            mensaje = "❌ Reprobado: " + motivos.join(", ");
             estado.className = "estado reprobado";
             fila.className = "fila reprobado academy-feedback-error";
         }
-
-        renderConsola();
+        // Evita volver a anunciar el mismo mensaje de estado en cada pulsación.
+        if (estado.textContent !== mensaje) estado.textContent = mensaje;
     }
 
-    inputs.forEach(inp =&gt; {
-        // Escucha el evento "input" en inp para actualizar el estado y la vista ante la interacción.
-        inp.addEventListener("input", actualizar);
+    // Inicializa los campos en cero como en la demostración original.
+    inputs.forEach((input, i) =&gt; {
+        const regla = reglas[i];
+        input.value = data[regla.clave];
+        // input permite vaciar un campo y escribir decimales sin sobrescribir la edición.
+        input.addEventListener("input", () =&gt; {
+            actualizar();
+            renderConsola();
+        });
+        // Al perder el foco se normaliza solo el campo que termina de editarse.
+        input.addEventListener("blur", () =&gt; {
+            const numero = input.valueAsNumber;
+            if (!input.validity.badInput &amp;&amp; Number.isFinite(numero)) {
+                input.value = normalizar(numero, regla);
+            }
+            // Si está vacío o incompleto se mantiene pendiente, nunca se sustituye por cero.
+            actualizar();
+            renderConsola();
+        });
     });
-
-    // Sincronización inicial
-    actualizar();
-
-    result.appendChild(fila);
-});</code></pre>
+    actualizar(); // Calcula el estado inicial de esta fila antes de mostrarla.
+    result.appendChild(fila); // Inserta los controles una sola vez y conserva los eventos.
+});
+renderConsola(); // Muestra el resumen inicial cuando las nueve filas existen.</code></pre>
         </details>
     </section>
     </main>
