@@ -2687,7 +2687,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     const route='JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html';
     frame.style.width='1366px';await go(route);
     let d=page(),w=browser();
-    const name='curso-desarrollo-web-js-lab12-v1',otherName=name+'-ajena';
+    const dbName='curso-desarrollo-web-js-lab12-v1',name='curso-desarrollo-web-js-lab12-v2',oldName='curso-desarrollo-web-js-lab12-v1',otherName=name+'-ajena';
     const scope=new w.URL('./',w.location.href).href,script=new w.URL('./sw.js',scope).href;
     const probe=new w.URL('./__lab12_probe__',scope).href;
     let sw=w.navigator.serviceWorker,native=w.caches;
@@ -2701,8 +2701,9 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       check('JS Lab12 foco '+id,d.activeElement===b);
       return by('lab12Status').textContent;
     }
-    check('JS Lab12 visita sin almacenamiento o registro',!(await native.has(name))&&!(await sw.getRegistration(scope))&&!(await w.indexedDB.databases()).some(db=>db.name===name));
+    check('JS Lab12 visita sin almacenamiento o registro',!(await native.has(name))&&!(await sw.getRegistration(scope))&&!(await w.indexedDB.databases()).some(db=>db.name===dbName));
     const other=await native.open(otherName);await other.put(probe,new w.Response('Ajena'));
+    await native.open(oldName); // La retirada también debe limpiar esta versión propia exacta.
     try{
       check('JS Lab12 nota vacía rechazada',(await action('guardar')).includes('1 a 120'));
       by('lab12Nota').value='<b>nota literal</b>';
@@ -2717,10 +2718,19 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       check('JS Lab12 HIT no lee de caché ajena',(await action('sonda'))==='HIT: Lab 12 desde caché propia'&&await (await (await native.open(otherName)).match(probe)).text()==='Ajena');
       const own=await native.open(name);
       check('JS Lab12 precarga HTML y CSS compartido',!!(await own.match(scope+'index.html'))&&!!(await own.match(new w.URL('../../../../RESOURCES%20COURSE/css/academy.css',scope).href)));
-      await go(route);d=page();w=browser();sw=w.navigator.serviceWorker;native=w.caches;
-      check('JS Lab12 recarga controlada y nota conservada',w.navigator.serviceWorker.controller?.scriptURL===script&&(await action('leer'))==='Nota: <b>nota literal</b>');
+      const gate=await (await fetch('/__offline_origin__?app=lab12&mode=off',{cache:'no-store'})).json();
+      check('JS Lab12 origen de recursos bloqueado',gate.app==='lab12');
+      try {
+        await go(route);d=page();w=browser();sw=w.navigator.serviceWorker;native=w.caches;
+        check('JS Lab12 recarga controlada sin origen y nota conservada',w.navigator.serviceWorker.controller?.scriptURL===script&&w.performance.getEntriesByType('navigation')[0]?.workerStart>0&&(await action('leer'))==='Nota: <b>nota literal</b>');
+        check('JS Lab12 sonda HIT sin origen',(await action('sonda'))==='HIT: Lab 12 desde caché propia');
+        const images=[...d.querySelectorAll('.academy-course-switch-icon')];
+        check('JS Lab12 cinco iconos locales disponibles sin origen',images.length===5&&images.every(img=>img.complete&&img.naturalWidth>0));
+        const observed=await (await fetch('/__offline_origin__?app=lab12&mode=status',{cache:'no-store'})).json();
+        check('JS Lab12 ninguna solicitud de recursos llegó al origen',observed.app==='lab12'&&observed.attempts===0);
+      } finally { await fetch('/__offline_origin__?app=lab12&mode=on',{cache:'no-store'}); }
       await action('borrar');check('JS Lab12 nota ausente tras borrar',(await action('leer'))==='Sin nota guardada.');
-      await action('retirar');check('JS Lab12 retirada propia conserva caché ajena',!(await native.has(name))&&await native.has(otherName));
+      await action('retirar');check('JS Lab12 retirada propia conserva caché ajena',!(await native.has(name))&&!(await native.has(oldName))&&await native.has(otherName));
       for(const width of [320,375,390,768,1024,1366,1920]){
         frame.style.width=width+'px';await waitFor('Lab12 viewport '+width,()=>w.innerWidth===width);
         check('JS Lab12 sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
@@ -2728,10 +2738,89 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }finally{
       const reg=await w.navigator.serviceWorker.getRegistration(scope);
       if(reg?.scope===scope&&reg.active?.scriptURL===script)await reg.unregister();
-      await native.delete(name);await native.delete(otherName);
+      await native.delete(name);await native.delete(oldName);await native.delete(otherName);
       await go('JAVASCRIPT/index.html');
     }
     check('JS Lab12 sin registro propio al salir',!(await browser().navigator.serviceWorker.getRegistration(scope)));
+  }
+
+  // Proyecto 16: datos reales y ausencia controlada del origen, no solo prueba de sonda.
+  {
+    const route='JAVASCRIPT/Proyectos/Offline Productivity PWA/index.html';
+    const key='curso_pwa_tasks_v1',name='curso-pwa-v2',old='curso-pwa-v1',otherName='curso-pwa-otra-aplicacion';
+    frame.style.width='1366px';await go('JAVASCRIPT/index.html');
+    let w=browser(),d=page(),native=w.caches,previous=w.localStorage.getItem(key);
+    let scope,script,probe;
+    const by=id=>d.getElementById(id),button=id=>d.querySelector('[data-pwa-worker="'+id+'"]');
+    const sync=async()=>{await go(route);w=browser();d=page();native=w.caches;};
+    const submit=value=>{by('pwaTaskInput').value=value;by('pwaTaskInput').focus();by('pwaTaskForm').requestSubmit();};
+    async function tick(label,condition){
+      for(let turns=0;turns<180;turns++){await fetch('/__render_tick__',{cache:'no-store'});if(condition())return;}
+      throw Error('PWA '+label+' | '+by('swBadge').textContent);
+    }
+    async function action(id){
+      const b=button(id);b.focus();b.click();await tick(id,()=>!b.disabled);
+      check('JS PWA foco '+id,d.activeElement===b);return by('swBadge').textContent;
+    }
+    try {
+      w.localStorage.setItem(key,'{"mal":true}');
+      await sync();scope=new w.URL('./',w.location.href).href;script=new w.URL('./sw.js',scope).href;probe=new w.URL('./__pwa_probe__',scope).href;
+      check('JS PWA JSON no-arreglo conservado y edición deshabilitada',by('pwaTaskInput').disabled&&by('pwaTaskAdd').disabled&&w.localStorage.getItem(key)==='{"mal":true}'&&by('pwaTaskStatus').textContent.includes('No se pueden recuperar'));
+      w.localStorage.setItem(key,JSON.stringify(['previa']));await sync();
+      check('JS PWA visita preserva dato previo y no registra worker ni crea caché',by('pwaTaskList').textContent.includes('previa')&&!(await w.navigator.serviceWorker.getRegistration(scope))&&!(await native.has(name)));
+      submit('   ');check('JS PWA espacios rechazados y foco',by('pwaTaskStatus').textContent.includes('1 a 160')&&d.activeElement===by('pwaTaskInput')&&JSON.parse(w.localStorage.getItem(key)).length===1);
+      submit('<b>literal</b>');submit('<b>literal</b>');
+      check('JS PWA encadena escrituras y renderiza literal',JSON.parse(w.localStorage.getItem(key)).length===3&&!by('pwaTaskList').querySelector('b')&&by('pwaTaskList').textContent.includes('<b>literal</b>')&&d.activeElement===by('pwaTaskInput'));
+      const setter=w.Storage.prototype.setItem;
+      try{
+        w.Storage.prototype.setItem=function(k,v){if(k===key)throw new w.Error('cuota de prueba');return setter.call(this,k,v);};
+        submit('no guardada');check('JS PWA fallo de escritura no pierde entrada ni dato previo',by('pwaTaskInput').value==='no guardada'&&JSON.parse(w.localStorage.getItem(key)).length===3&&by('pwaTaskStatus').textContent.includes('Error al guardar'));
+      }finally{w.Storage.prototype.setItem=setter;}
+      by('pwaTaskList').querySelectorAll('button')[1].click();
+      check('JS PWA elimina solo duplicado elegido y conserva foco',JSON.parse(w.localStorage.getItem(key)).length===2&&d.activeElement===by('pwaTaskList').querySelectorAll('button')[1]);
+      submit('x'.repeat(160));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('PWA viewport '+width,()=>w.innerWidth===width);
+        check('JS PWA texto largo sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+      }
+      frame.style.width='1366px';await waitFor('PWA ancho de prueba',()=>w.innerWidth===1366);
+      by('btnPomoStart').click();check('JS PWA temporizador inicia y permite pausa',by('btnPomoStart').textContent==='Pausar');
+      by('btnPomoStart').click();check('JS PWA pausa anunciada',by('pomoStatus').textContent.includes('pausa'));
+      by('btnPomoReset').click();check('JS PWA reinicio visible',by('pomoDisplay').textContent==='25:00'&&by('btnPomoStart').textContent==='Iniciar');
+      check('JS PWA sonda sin control rechazada',(await action('probe')).includes('Sin controlador propio'));
+      await native.open(old);
+      await (await native.open(otherName)).put(probe,new w.Response('Ajena'));
+      await action('register');
+      await tick('controlador real',()=>w.navigator.serviceWorker.controller?.scriptURL===script&&w.navigator.serviceWorker.controller.state==='activated');
+      check('JS PWA registro, control y versión distinguibles',(await action('status')).includes('controlador: sí; caché v2: sí'));
+      check('JS PWA activación elimina solo versión anterior conocida',!(await native.has(old))&&await native.has(otherName));
+      check('JS PWA HIT propio ignora caché ajena',(await action('probe'))==='HIT: Offline Productivity PWA desde caché propia'&&await (await (await native.open(otherName)).match(probe)).text()==='Ajena');
+      const owned=await native.open(name);
+      check('JS PWA precarga manifest, iconos, guía, JS y CSS', (await Promise.all(['manifest.json','assets/icon-192.png','assets/icon-512.png','documentacion/01-guia-construccion.md','app.js','../../../RESOURCES%20COURSE/css/academy.css'].map(relative=>owned.match(new w.URL(relative,scope).href)))).every(Boolean));
+      const gate=await (await fetch('/__offline_origin__?app=pwa&mode=off',{cache:'no-store'})).json();
+      check('JS PWA origen de recursos bloqueado',gate.app==='pwa');
+      try {
+        await sync();
+        check('JS PWA recarga controlada sin origen conserva tareas y plantilla',w.navigator.serviceWorker.controller?.scriptURL===script&&w.performance.getEntriesByType('navigation')[0]?.workerStart>0&&by('pwaTaskList').textContent.includes('<b>literal</b>')&&d.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+        const imgs=[...d.querySelectorAll('.academy-course-switch-icon')];
+        check('JS PWA selector cinco iconos locales sin origen',imgs.length===5&&imgs.every(img=>img.complete&&img.naturalWidth>0));
+        submit('tarea sin origen');check('JS PWA escritura sin origen',by('pwaTaskList').textContent.includes('tarea sin origen'));
+        await sync();check('JS PWA segunda recarga sin origen conserva escritura',by('pwaTaskList').textContent.includes('tarea sin origen'));
+        check('JS PWA sonda HIT sin origen',(await action('probe'))==='HIT: Offline Productivity PWA desde caché propia');
+        const observed=await (await fetch('/__offline_origin__?app=pwa&mode=status',{cache:'no-store'})).json();
+        check('JS PWA ninguna solicitud de recursos llegó al origen',observed.app==='pwa'&&observed.attempts===0);
+      }finally{await fetch('/__offline_origin__?app=pwa&mode=on',{cache:'no-store'});}
+      await action('remove');
+      check('JS PWA retirada conserva tareas y caché ajena',!(await native.has(name))&&!(await native.has(old))&&await native.has(otherName)&&JSON.parse(w.localStorage.getItem(key)).includes('tarea sin origen'));
+      await go('JAVASCRIPT/index.html');w=browser();native=w.caches;
+      check('JS PWA registro retirado al salir',!(await w.navigator.serviceWorker.getRegistration(scope)));
+    }finally{
+      await fetch('/__offline_origin__?app=pwa&mode=on',{cache:'no-store'});
+      if(scope){const reg=await w.navigator.serviceWorker.getRegistration(scope);if(reg?.scope===scope&&reg.active?.scriptURL===script)await reg.unregister();}
+      await native.delete(name);await native.delete(old);await native.delete(otherName);
+      if(previous===null)w.localStorage.removeItem(key);else w.localStorage.setItem(key,previous);
+      await go('JAVASCRIPT/index.html');
+    }
   }
 
   const evalConfigs = [

@@ -4,7 +4,7 @@
 // Usa el alcance asignado, incluido el prefijo de GitHub Pages.
 const scope = self.registration.scope;
 // Nombre único de este laboratorio; nunca se buscan ni borran otros nombres.
-const CACHE = 'curso-desarrollo-web-js-lab12-v1';
+const CACHE = 'curso-desarrollo-web-js-lab12-v2';
 // La sonda no es un endpoint del servidor: solo existe en esta caché.
 const SONDA = new URL('./__lab12_probe__', scope).href;
 // Incluye cada recurso local necesario para volver a abrir el laboratorio.
@@ -14,7 +14,7 @@ const ASSETS = ['./', './index.html', './lab12.js',
     '../../../../RESOURCES%20COURSE/js/academy.js',
     '../../../../RESOURCES%20COURSE/assets/fonts/outfit-latin.woff2',
     '../../../../RESOURCES%20COURSE/assets/constellation.svg',
-    '../../../../RESOURCES%20COURSE/assets/icons/js.svg', './sw.js'].map(r => new URL(r, scope).href);
+    ...['git.svg','html5.svg','css3.svg','js.svg','node.svg'].map(icon => '../../../../RESOURCES%20COURSE/assets/icons/' + icon), './sw.js'].map(r => new URL(r, scope).href);
 // El evento no termina hasta que toda la precarga y la sonda se hayan guardado.
 self.addEventListener('install', event => {
     event.waitUntil((async () => {

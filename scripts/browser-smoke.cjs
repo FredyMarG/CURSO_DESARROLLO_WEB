@@ -1379,9 +1379,21 @@ function sendMedia(request, response, data, type) {
   return response.end(data.subarray(start, end + 1)); // Envía solo los bytes pedidos.
 }
 
+// Estado exclusivo del servidor JS de pruebas; la academia publicada no contiene este endpoint.
+let offlineOrigin = null;
+let offlineAttempts = 0;
+const offlineRoutes = {lab12:'JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/',pwa:'JAVASCRIPT/Proyectos/Offline Productivity PWA/'};
 async function serve(request, response, failures) {
   try {
     const { pathname, searchParams } = new URL(request.url, 'http://localhost');
+    if (jsChecks && pathname === '/__offline_origin__') {
+      const app=searchParams.get('app'), mode=searchParams.get('mode');
+      if (!Object.hasOwn(offlineRoutes,app)||!['off','on','status'].includes(mode)) return response.writeHead(400).end();
+      if (mode==='off') { offlineOrigin=app; offlineAttempts=0; } // Simula origen no disponible solo para recursos de la prueba.
+      if (mode==='on') { offlineOrigin=null; } // Restaura acceso aunque falle el recorrido.
+      response.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
+      return response.end(JSON.stringify({app:offlineOrigin,attempts:offlineAttempts}));
+    }
     if (pathname === '/__render_tick__') {
       // Reloj real del servidor local para dar paso al compositor de Chromium.
       response.writeHead(204, { 'Cache-Control': 'no-store' });
@@ -1405,6 +1417,10 @@ async function serve(request, response, failures) {
     if (!pathname.startsWith(prefix)) throw new Error('Fuera de la ruta de publicación');
     const root = fromReference ? await realpath(referenceRoot) : ROOT; // Resuelve la copia antes de comprobar su perímetro.
     const target = decodeURIComponent(pathname.slice(prefix.length));
+    if (!fromReference && offlineOrigin && ((target.startsWith(offlineRoutes[offlineOrigin]) && !target.endsWith('/sw.js')) || target.startsWith('RESOURCES COURSE/'))) {
+      offlineAttempts++; // Solo contaría solicitudes que el worker no atendiera.
+      return response.writeHead(503,{'Cache-Control':'no-store'}).end('Origen bloqueado por la prueba');
+    }
     if (target.split(/[\\/]/).some(segment => segment.startsWith('.'))) {
       throw new Error('Ruta fuera de los recursos publicados');
     }

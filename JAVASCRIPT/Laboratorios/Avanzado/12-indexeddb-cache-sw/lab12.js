@@ -5,7 +5,8 @@
     const DB = 'curso-desarrollo-web-js-lab12-v1'; // Base de datos exclusiva de la práctica.
     const STORE = 'notas'; // Almacén de registros creado en la primera apertura.
     const KEY = 'nota'; // Solo se modifica o elimina este registro del laboratorio.
-    const CACHE = 'curso-desarrollo-web-js-lab12-v1'; // Debe coincidir con el worker publicado.
+    const CACHE = 'curso-desarrollo-web-js-lab12-v2'; // Debe coincidir con el worker publicado.
+    const OLD_CACHE = 'curso-desarrollo-web-js-lab12-v1'; // Única versión anterior publicada; no es la base de datos.
     const scope = new URL('./', location.href).href; // Mantiene el alcance relativo bajo Pages.
     const script = new URL('./sw.js', scope).href; // Distingue nuestro worker de registros superiores.
     const probe = new URL('./__lab12_probe__', scope).href; // Sonda sintética atendida por el worker.
@@ -75,7 +76,8 @@
         },
         async registrar() {
             const sw = container(); // Falla de forma explícita si la API no funciona.
-            const reg = await registration() || await sw.register('./sw.js', {scope:'./'}); // Acción voluntaria y local.
+            const existing = await registration(); // Si existe, comprueba si hay una versión publicada posterior.
+            const reg = existing ? await existing.update() : await sw.register('./sw.js', {scope:'./'}); // Acción voluntaria y local.
             if (reg.scope !== scope) throw new Error('El alcance devuelto no coincide.');
             return controlled() ? 'Worker propio controla esta página.' : 'Registro propio creado; espera activación y consulta el estado.';
         },
@@ -95,7 +97,7 @@
             const reg = await registration(); // Verifica identidad antes de cualquier modificación.
             if (reg?.installing) throw new Error('Espera a que termine la instalación antes de retirar el registro y la caché.'); // No compite con la precarga en curso.
             const unregistered = reg ? await reg.unregister() : false; // Solo retira el registro propio si existe.
-            const deleted = await caches.delete(CACHE); // Solo el nombre propio exacto.
+            const deleted = (await Promise.all([CACHE, OLD_CACHE].map(name => caches.delete(name)))).some(Boolean); // Solo versiones propias conocidas y sin borrar la base de datos.
             return (unregistered ? 'Registro retirado' : 'Sin registro propio retirado') + '; caché propia: ' + (deleted ? 'eliminada' : 'ausente') + '. Recarga para dejar de estar controlado.';
         }
     };

@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-ACTIVIDADES-02 · PWA y recarga sin origen · 2026-12-28
+
+Conservar clave de datos `curso_pwa_tasks_v1` y separar caché versionada `curso-pwa-v2`. No instalar automáticamente ni afirmar control/instalación por presencia del registro; no usar coincidencias globales ni prefijos de borrado. Protección de alcance/script, espera de instalación y activación, URLs exactas, retirada solo de versiones propias conocidas; la lista se confirma tras escritura y no se sobrescribe JSON inválido. El reloj utiliza fecha límite, no se persiste. Manifest reutiliza icono local con dimensiones reales 192/512; no acredita oferta de instalación. Lab 12 v2 añade todos los iconos del menú y conserva la base v1. Prueba de origen no disponible separada de red física y de sonda. Mantener navegación, estilos centralizados, curso y estándar sin ampliar alcance.
+
 ## JS-AVANZADO-ACTIVIDADES-01 · Lab 12 · 2026-12-27
 
 Mantener el modelo anterior como preparación, sin confundirlo con el uso de API nativa. IndexedDB conserva solo la nota, CacheStorage conserva respuestas HTTP y el worker controla solicitudes tras activarse. No force-activate ni limpieza global; registrar/retirar voluntariamente, proteger alcance/script y evitar retirada durante instalación. La lista exacta de precarga conserva los recursos esenciales propios y compartidos. El usuario comprueba la desconexión total por separado; un HIT no la acredita. Sin ampliar V1.0 ni catálogo. Evidencia diferenciada en AUDITORIAS.

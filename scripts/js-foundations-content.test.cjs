@@ -2242,7 +2242,7 @@ test('Chrome: recorrido JS serializable dentro del script HTML sin cierre premat
 test('Lab 12: worker literal precarga, espera y sirve solo su caché y rutas exactas',async()=>{
     const dir='JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/';
     const scope='https://lab12.invalid/curso/'+dir;
-    const name='curso-desarrollo-web-js-lab12-v1',probe=scope+'__lab12_probe__';
+    const name='curso-desarrollo-web-js-lab12-v2',probe=scope+'__lab12_probe__';
     const events={},store=new Map(),net=[];let claimed=0,shouldFail=false;
     const self={registration:{scope},clients:{async claim(){claimed++;}},addEventListener(type,fn){events[type]=fn;}};
     const caches={
@@ -2293,7 +2293,7 @@ test('Lab 12: controlador espera commit, protege alcance y usa feedback literal'
     const indexedDB={open(name,version){opens++;assert.equal(name,'curso-desarrollo-web-js-lab12-v1');assert.equal(version,1);const r={result:db};queueMicrotask(()=>r.onsuccess());return r;}};
     const sw={async getRegistration(){return reg;},async register(){regCalls++;return {scope,active:{scriptURL:script}};},get controller(){return null;}};
     const navigator={get serviceWorker(){reads++;return sw;}};
-    const caches={async has(){return false;},async delete(key){assert.equal(key,'curso-desarrollo-web-js-lab12-v1');deletes++;return true;}};
+    const caches={async has(){return false;},async delete(key){assert.ok(['curso-desarrollo-web-js-lab12-v1','curso-desarrollo-web-js-lab12-v2'].includes(key));deletes++;return true;}};
     const document={getElementById:by,querySelectorAll(){return buttons;}};
     vm.runInNewContext(read(dir+'lab12.js'),{document,navigator,indexedDB,caches,window:{isSecureContext:true},location:{href:scope+'index.html'},URL});
     assert.equal(opens,0);assert.equal(reads,0);
@@ -2313,5 +2313,81 @@ test('Lab 12: controlador espera commit, protege alcance y usa feedback literal'
     reg={scope,installing:{scriptURL:script}};
     await click('retirar');assert.equal(deletes,0);assert.match(by('lab12Status').textContent,/termine la instalación/);
     reg=undefined;await click('registrar');assert.equal(regCalls,1);assert.match(by('lab12Status').textContent,/espera activación/);
-    await click('retirar');assert.equal(deletes,1);assert.ok(buttons.every(b=>!b.disabled));
+    await click('retirar');assert.equal(deletes,2);assert.ok(buttons.every(b=>!b.disabled));
+});
+
+
+// Ejecuta los archivos literales del proyecto con dobles de las API; Chrome verifica el entorno real por separado.
+test('PWA 16: worker espera precarga completa, versiona e intercepta únicamente URLs propias',async()=>{
+    const dir='JAVASCRIPT/Proyectos/Offline Productivity PWA/',base='https://pwa.invalid/curso/',scope=base+dir.replaceAll(' ','%20');
+    const name='curso-pwa-v2',old='curso-pwa-v1',probe=scope+'__pwa_probe__';
+    const handlers={},cache=new Map(),deleted=[],network=[];let claims=0,fail=false;
+    const self={registration:{scope},clients:{async claim(){claims++;}},addEventListener(k,fn){handlers[k]=fn;}};
+    const caches={async open(n){assert.equal(n,name);return {async addAll(urls){if(fail)throw Error('recurso ausente');for(const u of urls)cache.set(u,new Response('precarga'));},async put(u,v){cache.set(u,v);}};},async delete(n){deleted.push(n);return true;},async match(req,opts){assert.equal(opts.cacheName,name);return cache.get(req.url)?.clone();}};
+    vm.runInNewContext(read(dir+'sw.js'),{URL,Response,self,caches,fetch:async req=>{network.push(req.url);throw Error('sin origen');}});
+    let pending;const waitUntil=p=>{pending=p;};
+    fail=true;handlers.install({waitUntil});await assert.rejects(pending,/ausente/);
+    assert.equal(claims,0);assert.deepEqual(deleted,[]);fail=false;handlers.install({waitUntil});await pending;
+    for(const uri of cache.keys()){
+        assert.ok(uri.startsWith(base));
+        if(uri===probe)continue;
+        let relative=decodeURIComponent(uri.slice(base.length));if(relative.endsWith('/'))relative+='index.html';
+        assert.ok(fs.existsSync(path.join(root,relative)),uri);
+    }
+    for(const icon of ['git','html5','css3','js','node'])assert.ok(cache.has(base+'RESOURCES%20COURSE/assets/icons/'+icon+'.svg'));
+    const manifest=JSON.parse(read(dir+'manifest.json'));assert.equal(manifest.start_url,'./index.html');assert.equal(manifest.scope,'./');
+    for(const size of [192,512]){
+        const icon=manifest.icons.find(i=>i.sizes===size+'x'+size);assert.ok(icon);
+        const png=fs.readFileSync(path.join(root,dir,icon.src));assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
+        assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);
+        assert.ok(cache.has(new URL(icon.src,scope).href));
+    }
+    handlers.activate({waitUntil});await pending;assert.deepEqual(deleted,[old]);assert.equal(claims,1);
+    function ask(url,method='GET'){let p;handlers.fetch({request:{url,method},respondWith(v){p=v;}});return p;}
+    assert.equal(ask(probe,'POST'),undefined);assert.equal(ask(base+'index.html'),undefined);assert.equal(ask(scope+'index.html?q=ajeno'),undefined);
+    const hit=await ask(probe);assert.equal(hit.headers.get('X-PWA-Cache'),name);assert.match(await hit.text(),/caché propia/);assert.equal(network.length,0);
+    assert.equal(await (await ask(scope+'app.js')).text(),'precarga');
+    cache.delete(probe);assert.equal((await ask(probe)).status,503);assert.equal(network.length,0);
+    cache.delete(scope+'app.js');assert.equal((await ask(scope+'app.js')).status,503);assert.deepEqual(network,[scope+'app.js']);
+});
+test('PWA 16: estado persistente, fallos de JSON/escritura, DOM literal y fecha límite',async()=>{
+    const dir='JAVASCRIPT/Proyectos/Offline Productivity PWA/',KEY='curso_pwa_tasks_v1';
+    const scope='https://pwa.invalid/curso/'+dir.replaceAll(' ','%20'),script=scope+'sw.js';
+    let raw='["previa"]',wrote=0,blocked=false,now=10000,interval=null,cleared=0,registered=0,deleted=[],focused,reg,updateCalls=0;
+    const elements=new Map(),workerNames=['register','status','probe','remove'];
+    function element(tag=''){return {tag,dataset:{},listeners:{},children:[],value:'',textContent:'',disabled:false,attrs:{},addEventListener(k,f){this.listeners[k]=f;},focus(){focused=this;},setAttribute(k,v){this.attrs[k]=v;},append(...cs){this.children.push(...cs);},replaceChildren(){this.children=[];},querySelectorAll(sel){assert.equal(sel,'button');return this.children.flatMap(c=>c.children.filter(x=>x.tag==='button'));}};}
+    const by=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+    by('pwaTaskForm').reset=()=>{by('pwaTaskInput').value='';};
+    const workerButtons=workerNames.map(id=>{const b=by(id);b.dataset.pwaWorker=id;return b;});
+    const sw={async getRegistration(){return reg;},async register(){registered++;return reg={scope,active:{scriptURL:script},async update(){updateCalls++;return this;},async unregister(){reg=undefined;return true;}};},get controller(){return null;}};
+    const window={isSecureContext:true,caches:{},addEventListener(){}};
+    const caches={async has(){return false;},async delete(name){deleted.push(name);return true;}};
+    const storage={getItem(k){assert.equal(k,KEY);return raw;},setItem(k,v){assert.equal(k,KEY);if(blocked)throw Error('quota');raw=v;wrote++;}};
+    const context={URL,document:{getElementById:by,querySelectorAll(){return workerButtons;},createElement:element},navigator:{onLine:true,serviceWorker:sw},localStorage:storage,location:{href:scope+'index.html'},window,caches,Date:{now:()=>now},setInterval(fn,delay){assert.equal(delay,250);assert.equal(interval,null);interval=fn;return 1;},clearInterval(){cleared++;interval=null;}};
+    vm.runInNewContext(read(dir+'app.js'),context);
+    assert.equal(wrote,0);assert.equal(registered,0);assert.equal(by('pwaTaskList').children[0].children[0].textContent,'previa');
+    const submit=task=>{by('pwaTaskInput').value=task;by('pwaTaskForm').listeners.submit({preventDefault(){}});};
+    submit('   ');assert.equal(wrote,0);assert.match(by('pwaTaskStatus').textContent,/1 a 160/);
+    submit('<b>literal</b>');assert.deepEqual(JSON.parse(raw),['previa','<b>literal</b>']);assert.equal(focused,by('pwaTaskInput'));
+    assert.equal(by('pwaTaskList').children[1].children[0].textContent,'<b>literal</b>');assert.equal(by('pwaTaskList').children[1].children[0].innerHTML,undefined);
+    blocked=true;submit('no escrita');assert.deepEqual(JSON.parse(raw),['previa','<b>literal</b>']);assert.equal(by('pwaTaskInput').value,'no escrita');assert.match(by('pwaTaskStatus').textContent,/Error al guardar/);
+    blocked=false;submit('<b>literal</b>');assert.equal(JSON.parse(raw).length,3);
+    by('pwaTaskList').children[1].children[1].listeners.click();assert.equal(JSON.parse(raw).length,2);assert.equal(focused,by('pwaTaskList').children[1].children[1]);
+    raw='["cambio ajeno"]';submit('no sobrescribir');assert.equal(raw,'["cambio ajeno"]');assert.match(by('pwaTaskStatus').textContent,/otra pestaña/);
+    by('btnPomoStart').listeners.click();assert.equal(by('btnPomoStart').textContent,'Pausar');now+=11000;interval();assert.equal(by('pomoDisplay').textContent,'24:49');
+    by('btnPomoStart').listeners.click();assert.equal(interval,null);assert.equal(by('btnPomoStart').textContent,'Iniciar');
+    by('btnPomoStart').listeners.click();now+=1500000;interval();assert.equal(by('pomoDisplay').textContent,'00:00');assert.equal(interval,null);assert.match(by('pomoStatus').textContent,/completada/);
+    by('btnPomoReset').listeners.click();assert.equal(by('pomoDisplay').textContent,'25:00');assert.ok(cleared>=2);
+    await by('probe').listeners.click();assert.match(by('swBadge').textContent,/Sin controlador propio/);
+    reg={scope:'https://pwa.invalid/',active:{scriptURL:'https://pwa.invalid/sw.js'}};
+    await by('remove').listeners.click();assert.deepEqual(deleted,[]);assert.match(by('swBadge').textContent,/ajeno/);
+    reg=undefined;await by('register').listeners.click();assert.equal(registered,1);await by('register').listeners.click();assert.equal(updateCalls,1);
+    await by('remove').listeners.click();assert.deepEqual(deleted,['curso-pwa-v2','curso-pwa-v1']);assert.equal(focused,by('remove'));
+    // Nuevo documento con dato inválido: no se habilitan escrituras ni se sustituye el dato.
+    raw='{"mal":true}';const count=wrote;elements.clear();
+    by('pwaTaskForm').reset=()=>{by('pwaTaskInput').value='';};
+    vm.runInNewContext(read(dir+'app.js'),context);
+    assert.equal(by('pwaTaskInput').disabled,true);assert.equal(by('pwaTaskAdd').disabled,true);
+    by('pwaTaskInput').value='nuevo';by('pwaTaskForm').listeners.submit({preventDefault(){}});
+    assert.equal(raw,'{"mal":true}');assert.equal(wrote,count);assert.match(by('pwaTaskStatus').textContent,/no se pueden recuperar/i);
 });

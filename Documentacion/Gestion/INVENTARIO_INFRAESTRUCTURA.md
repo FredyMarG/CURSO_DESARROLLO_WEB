@@ -1,5 +1,9 @@
 # Inventario de infraestructura — línea base inmutable
 
+## Clasificación puntual proyecto 16 PWA · 2026-12-28
+
+Base exacta `b427182b8c8230a5e41aee0a83e50c35e1c89acc`. Se añaden `JAVASCRIPT/Proyectos/Offline Productivity PWA/app.js` (controlador didáctico nativo extraído del HTML histórico y corregido), `assets/icon-192.png` y `assets/icon-512.png` (derivados por exportación del icono JavaScript local `RESOURCES COURSE/assets/icons/js.svg`, usados por el manifest); activos y propios de la actividad existente, no nuevos módulos o nuevas dependencias externas. El mismo HTML mantiene identidad/ruta y dependencias centralizadas. No se modifican filas de inventario histórico; reutilización de código y recursos de plantilla. Lab 12 conserva sus rutas y actualiza precarga; versiones anteriores exactas identificadas en SW y controlador.
+
 ## Clasificación puntual Lab 12 JavaScript · 2026-12-27
 
 Base exacta `576e6868d7cb81c2fc72ecfe9d503cc838dc520d`. Se incorporan `JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/lab12.js` (controlador didáctico nativo solicitado por el laboratorio) y `sw.js` (worker local de la misma práctica). Ambos son activos, no históricos ni nuevos recursos de catálogo; el HTML conserva su ruta y dependencias visuales centralizadas. No alteran los registros de la línea base del inventario. Las pruebas verifican aislamiento de alcance y caché.

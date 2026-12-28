@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Los metadatos y el manifest describen la app; no garantizan una instalación ni conexión offline. -->
   <meta name="description" content="Offline Productivity PWA con tareas, temporizador Pomodoro, estado de red y Service Worker con alcance aislado." />
   <title>16. Offline Productivity PWA | JavaScript Master</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  
-<link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
+  <script src="app.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Offline Productivity PWA/index.html" data-level="avanzado">
   <main class="academy-practice">
@@ -24,111 +25,50 @@
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
       <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      <details><summary>Solución y archivos</summary><p>Consulta <a href="app.js">app.js</a>, <a href="sw.js">sw.js</a> y <a href="manifest.json">manifest.json</a> después de intentar el reto.</p></details>
     </div>
     <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
     <div class="academy-project-workspace" data-project-demo="offline-productivity-pwa">
 
     <section class="card academy-card-panel">
-      
-      <p id="netBadge" class="demo-color-hex-34d399-font-size-88rem"></p>
-      <p id="swBadge" class="demo-color-hex-94a3b8-font-size-84rem-margin-top-4px"></p>
+      <h2>Conexión y precarga</h2>
+      <!-- navigator.onLine es solo una señal del sistema; la sonda prueba una respuesta cacheada. -->
+      <p id="netBadge" role="status">Comprobando estado de red.</p>
+      <p id="swBadge" role="status" aria-live="polite">Aún no se solicitó precarga.</p>
+      <div class="demo-display-flex-gap-8px-flex-wrap-wrap" role="group" aria-label="Control del Service Worker">
+        <button type="button" class="academy-btn" data-pwa-worker="register">Preparar uso offline</button>
+        <button type="button" class="academy-btn" data-pwa-worker="status">Consultar control</button>
+        <button type="button" class="academy-btn" data-pwa-worker="probe">Comprobar caché</button>
+        <button type="button" class="academy-btn" data-pwa-worker="remove">Retirar precarga</button>
+      </div>
+      <p>Necesita HTTPS o localhost para el worker. Tras confirmar el control y la sonda, puedes recargar este proyecto sin red. Otras páginas del curso no forman parte de esta precarga; el icono y la disponibilidad de instalación también dependen del navegador. En file:// el registro no está disponible y el almacenamiento local puede variar. El temporizador no conserva su estado al recargar; las tareas sí, si el navegador permite el almacenamiento.</p>
     </section>
 
     <section class="card academy-card-panel">
       <h2>⏱️ Temporizador Focus (25:00)</h2>
-      <p id="pomoDisplay" class="demo-font-family-monospace-font-size-2rem-color-hex-facc15-margin-10px-0">25:00</p>
+      <p id="pomoDisplay" role="timer" aria-label="Tiempo restante" class="demo-font-family-monospace-font-size-2rem-color-hex-facc15-margin-10px-0">25:00</p>
       <div class="demo-display-flex-gap-10px">
-        <button type="button" class="btn" id="btnPomoStart">▶ Iniciar</button>
-        <button type="button" class="btn demo-background-hex-38bdf8" id="btnPomoReset">↺ Reiniciar</button>
+        <button type="button" class="btn" id="btnPomoStart">Iniciar</button>
+        <button type="button" class="btn demo-background-hex-38bdf8" id="btnPomoReset">Reiniciar</button>
       </div>
+      <p id="pomoStatus" role="status">Temporizador preparado.</p>
     </section>
 
     <section class="card academy-card-panel">
       <h2>✅ Tareas Offline</h2>
-      <form id="pwaTaskForm" class="demo-display-flex-gap-8px-margin-top-10px">
-        <input id="pwaTaskInput" type="text" placeholder="Nueva tarea..." required />
-        <button type="submit" class="btn">Agregar</button>
+      <form id="pwaTaskForm">
+        <label for="pwaTaskInput">Nueva tarea (1 a 160 caracteres)</label>
+        <div class="demo-display-flex-gap-8px-flex-wrap-wrap">
+          <input id="pwaTaskInput" type="text" maxlength="160" required />
+          <button id="pwaTaskAdd" type="submit" class="academy-btn">Agregar</button>
+        </div>
       </form>
-      <div id="pwaTaskList"></div>
+      <p id="pwaTaskStatus" role="status">Consultando tareas locales.</p>
+      <ul id="pwaTaskList" aria-label="Tareas pendientes"></ul>
     </section>
   
     </div>
   </main>
 
-  <script>
-    "use strict";
-    const netBadge = document.getElementById("netBadge");
-    const swBadge = document.getElementById("swBadge");
-
-    function updateNet() {
-      netBadge.textContent = navigator.onLine ? "🟢 Estado de red: En línea" : "🟠 Estado de red: Sin conexión (modo offline)";
-    }
-    window.addEventListener("online", updateNet);
-    window.addEventListener("offline", updateNet);
-    updateNet();
-
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" })
-        .then(() => { swBadge.textContent = "✅ Service Worker registrado con alcance aislado (./)."; })
-        .catch(() => { swBadge.textContent = "ℹ️ Service Worker no disponible en este contexto."; });
-    } else {
-      swBadge.textContent = "ℹ️ Service Worker requiere HTTPS o localhost (en file:// funciona con localStorage).";
-    }
-
-    let seconds = 25 * 60;
-    let timer = null;
-    const pomoEl = document.getElementById("pomoDisplay");
-    function renderPomo() {
-      pomoEl.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-    }
-    document.getElementById("btnPomoStart").addEventListener("click", () => {
-      if (timer) { clearInterval(timer); timer = null; return; }
-      timer = setInterval(() => {
-        if (seconds > 0) { seconds -= 1; renderPomo(); }
-        else { clearInterval(timer); timer = null; }
-      }, 1000);
-    });
-    document.getElementById("btnPomoReset").addEventListener("click", () => {
-      clearInterval(timer); timer = null; seconds = 25 * 60; renderPomo();
-    });
-
-    const LS_KEY = "curso_pwa_tasks_v1";
-    let tasks = [];
-    try { tasks = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch { tasks = []; }
-
-    function renderTasks() {
-      const list = document.getElementById("pwaTaskList");
-      list.innerHTML = "";
-      tasks.forEach((t, i) => {
-        const row = document.createElement("div");
-        row.className = "task-row";
-        const span = document.createElement("span");
-        span.textContent = t;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = "✓";
-        btn.style.cssText = "border:0;border-radius:6px;padding:4px 10px;background:#34d399;color:#070a13;cursor:pointer;font-weight:700;";
-        btn.addEventListener("click", () => {
-          tasks.splice(i, 1);
-          localStorage.setItem(LS_KEY, JSON.stringify(tasks));
-          renderTasks();
-        });
-        row.append(span, btn);
-        list.appendChild(row);
-      });
-    }
-
-    document.getElementById("pwaTaskForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const v = document.getElementById("pwaTaskInput").value.trim();
-      if (!v) return;
-      tasks.push(v);
-      localStorage.setItem(LS_KEY, JSON.stringify(tasks));
-      e.target.reset();
-      renderTasks();
-    });
-
-    renderTasks();
-  </script>
 </body>
 </html>
