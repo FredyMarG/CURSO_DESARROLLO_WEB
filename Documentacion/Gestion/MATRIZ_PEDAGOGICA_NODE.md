@@ -1,5 +1,7 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+Actualización 28 de diciembre: CI/Pages para `1e35fb85268dc1f1ad07a0b2db29ca8f8bfd17dd` exitosas, 151/151 contenido JS Ubuntu/Windows, 1570/1570 Chrome JS, 60 presentaciones recorridas, 524/524 compatibilidad Node. GitHub Profile Explorer/Data Analytics Studio corregidos y contrastados 6/6 local, 45 enlaces y dos bloques Bash ejecutados; nuevo CI/Pages pendientes. 129/146, JS 60, Node 8/6/3, rutas, claves y cierres sin cambios. Sigue contraste individual y validaciones humanas Node; no certificación.
+
 Actualización 28 de diciembre: CI/Pages para `482cbac2f5f266e29876481fa2dcf65cc701bb9c` exitosas, 145/145 contenido JS en Ubuntu/Windows, 1535/1535 Chrome JS, 60 presentaciones recorridas y 524/524 compatibilidad Node. Mini E-Commerce/CineSearch corregidos y contrastados 6/6 local, 50 enlaces y dos bloques Bash ejecutados; nuevo CI/Pages pendientes. Sin alteración de 129/146, JS 60 y Node 8/6/3, rutas, claves o cierres. Sigue contraste individual y validaciones humanas Node; no certificación.
 
 ## Conciliación JS-INTERMEDIO-PROYECTOS-03 · 2026-12-28

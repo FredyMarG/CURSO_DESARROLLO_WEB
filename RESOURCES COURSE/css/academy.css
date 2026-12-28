@@ -33559,3 +33559,56 @@ html:root:root body [data-project-demo="mini-ecommerce"] #cartStorage {
 html:root:root body [data-project-demo="buscador-de-peliculas"] #estado-listas {
     overflow-wrap: anywhere; /* El mensaje persistente de las listas admite reflujo. */
 }
+
+/* Proyectos 11/12: estados, texto de red y alternativas accesibles. */
+html:root:root body [data-project-demo="github-profile-explorer"] #ghProfile,
+html:root:root body [data-project-demo="github-profile-explorer"] #ghStatus {
+    overflow-wrap: anywhere; /* Parte títulos, nombres y mensajes largos sin desbordamiento. */
+}
+html:root:root body [data-project-demo="github-profile-explorer"] .gh-bio,
+html:root:root body [data-project-demo="github-profile-explorer"] .gh-repo-desc {
+    color: #cbd5e1; /* Texto secundario legible sobre panel oscuro. */
+}
+html:root:root body [data-project-demo="github-profile-explorer"] .gh-repo-name {
+    color: #facc15; /* Acento de JavaScript para nombres de repositorio. */
+}
+html:root:root body [data-project-demo="github-profile-explorer"] .gh-repo-desc {
+    font-size: .85rem; /* Mantiene jerarquía visual del resultado. */
+    margin: 6px 0; /* Separa nombre y metadatos. */
+}
+html:root:root body [data-project-demo="github-profile-explorer"] .gh-repo-meta {
+    color: #38bdf8; /* Distingue lenguaje y estrellas del cuerpo. */
+}
+html:root:root body [data-project-demo="github-profile-explorer"] #ghForm label,
+html:root:root body [data-project-demo="data-analytics-studio"] label {
+    display: block; /* Separa el nombre del control de los datos introducidos. */
+    margin-block: .5rem; /* Deja separación antes/después de cada etiqueta. */
+}
+html:root:root body [data-project-demo="github-profile-explorer"] #ghForm label {
+    flex-basis: 100%; /* Ocupa fila propia para identificar entrada en móvil y escritorio. */
+}
+html:root:root body [data-project-demo="data-analytics-studio"] #csvFile {
+    max-width: 100%; /* El selector de archivo no impone su ancho intrínseco al panel. */
+}
+html:root:root body [data-project-demo="data-analytics-studio"] .stat {
+    min-width: 0; /* Permite al elemento del grid contraerse al ancho de su columna. */
+    overflow-wrap: anywhere; /* Incluso los números grandes admiten reflujo. */
+}
+html:root:root body [data-project-demo="data-analytics-studio"] .csv-data {
+    width: 100%; /* Ocupa panel sin imponer ancho mínimo. */
+    table-layout: fixed; /* Los datos largos no ensanchan columnas. */
+    border-collapse: collapse; /* Comparte bordes entre celdas. */
+}
+html:root:root body [data-project-demo="data-analytics-studio"] .csv-data th,
+html:root:root body [data-project-demo="data-analytics-studio"] .csv-data td {
+    overflow-wrap: anywhere; /* Categorías y valores extensos pueden partirse. */
+    padding: .5rem; /* Separa los datos del borde y mejora lectura. */
+    border-bottom: 1px solid #64748b; /* Separa registros sin cuadrícula densa. */
+    text-align: start; /* Alineación lógica común para datos y encabezados. */
+}
+html:root:root body [data-project-demo="data-analytics-studio"] .csv-navigation {
+    display: flex; /* Agrupa controles de la misma página. */
+    flex-wrap: wrap; /* Los tres elementos pueden ir a otra fila en móvil. */
+    gap: .5rem; /* Separa acciones adyacentes. */
+    align-items: center; /* Alinea texto de rango y botones. */
+}

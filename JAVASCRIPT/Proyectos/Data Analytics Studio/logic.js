@@ -11,48 +11,73 @@
    * Conserva campos vacíos como "" sin convertirlos a 0.
    */
   function parseCSV(text) {
-    // Prepara src con el valor derivado de String(text || "").replace(/\r\n/g, "\n").re….
-    const src = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
-    // Corta la ejecución temprana si falta src para evitar referencias nulas.
-    if (!src) return [];
-    // Constante rows: inicializa el arreglo de elementos ([]).
-    const rows = [];
-    // Variable row: inicializa el arreglo de elementos ([]).
-    let row = [];
-    // Prepara cur con el valor derivado de "".
-    let cur = "";
-    // Bandera booleana inQuotes (false) que controla el estado activo de esta operación.
-    let inQuotes = false;
-
-    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-    for (let i = 0; i < src.length; i++) {
-      // Prepara ch con el valor derivado de src[i].
-      const ch = src[i];
-      // Compara valor y tipo sin coerción implícita (ch === '"').
-      if (ch === '"') {
-        // Compara valor y tipo sin coerción implícita (inQuotes && src[i + 1] === '"').
-        if (inQuotes && src[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (ch === "," && !inQuotes) {
-        row.push(cur.trim());
-        cur = "";
-      } else if (ch === "\n" && !inQuotes) {
-        row.push(cur.trim());
-        rows.push(row);
-        row = [];
-        cur = "";
-      } else {
-        cur += ch;
-      }
+    // Normaliza los saltos de línea y retira solo la marca BOM inicial.
+    const src = String(text ?? "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    if (!src.trim()) return [];
+    const rows = []; // Registros completos.
+    let row = []; // Campos del registro que se está leyendo.
+    let field = ""; // Texto acumulado en el campo.
+    // bare: sin comillas; quoted: dentro de comillas; closed: comillas cerradas.
+    let state = "bare";
+    function pushField() {
+      // Los espacios dentro de comillas son datos, no separadores.
+      row.push(state === "closed" ? field : field.trim());
+      field = "";
+      state = "bare";
     }
-    row.push(cur.trim());
-    rows.push(row);
-    // Entrega rows al invocador.
+    function pushRow() {
+      pushField();
+      rows.push(row);
+      row = [];
+    }
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (state === "quoted") {
+        // Una pareja "" dentro del campo significa una comilla literal.
+        if (ch === '"' && src[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') state = "closed";
+        else field += ch; // Incluye comas y saltos de línea internos.
+      } else if (ch === ",") pushField();
+      else if (ch === "\n") pushRow();
+      else if (state === "closed") {
+        // Tras cerrar un campo solo se aceptan espacios, separador o fin de registro.
+        if (ch !== " " && ch !== "\t") throw new SyntaxError("Texto después de cerrar comillas");
+      } else if (ch === '"') {
+        if (field.trim()) throw new SyntaxError("Comilla dentro de campo sin delimitar");
+        field = "";
+        state = "quoted";
+      } else field += ch;
+    }
+    if (state === "quoted") throw new SyntaxError("Campo entrecomillado sin cerrar");
+    // No inventa una fila extra para el salto final; sí conserva un último campo vacío.
+    if (state !== "bare" || field || row.length || !src.endsWith("\n")) pushRow();
     return rows;
+  }
+
+  /**
+   * Asocia cada valor con su propia categoría antes de seleccionar filas válidas.
+   * Requiere dos columnas, encabezado no vacío y números decimales finitos.
+   */
+  function analyzeCSV(text) {
+    const rows = parseCSV(text);
+    if (!rows.length || rows[0].length !== 2 || rows[0].some(x => !x.trim())) {
+      throw new TypeError("Se requiere un encabezado de dos columnas");
+    }
+    const pairs = [];
+    const rejected = [];
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      const value = row[1]?.trim() || "";
+      // Number("") sería cero y Number("0x10") sería 16: no son decimales válidos aquí.
+      if (row.length !== 2 || !row[0].trim() || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) || !Number.isFinite(Number(value))) {
+        rejected.push(i + 1); // Posición de registro CSV, no de línea física.
+        continue;
+      }
+      pairs.push({label: row[0], value: Number(value)});
+    }
+    const summary = summarizeColumn(pairs.map(pair => pair.value));
+    if (!Number.isFinite(summary.sum) || !Number.isFinite(summary.avg)) throw new RangeError("La suma excede el rango numérico");
+    return {headers: rows[0], pairs, rejected, summary};
   }
 
   // Función escapeCSVCell (recibiendo (valor)): encapsula esta lógica de Data Analytics Studio.
@@ -89,8 +114,8 @@
       count: nums.length,
       sum: Number(sum.toFixed(2)),
       avg: Number((sum / nums.length).toFixed(2)),
-      min: Math.min(...nums),
-      max: Math.max(...nums)
+      min: nums.reduce((a, b) => Math.min(a, b)),
+      max: nums.reduce((a, b) => Math.max(a, b))
     };
   }
 
@@ -195,7 +220,7 @@
   }
 
   // Constante api: construye el objeto de configuración o estado para Data Analytics Studio.
-  const api = { parseCSV, escapeCSVCell, summarizeColumn, evalCell };
+  const api = { parseCSV, analyzeCSV, escapeCSVCell, summarizeColumn, evalCell };
   // Compara valor y tipo sin coerción implícita (typeof module !== "undefined" && module.expo).
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MasterDataLogic = api;

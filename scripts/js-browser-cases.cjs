@@ -2836,6 +2836,85 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }finally{frame.style.width='1366px';for(const [key,value] of [[fav,oldFav],[watch,oldWatch]])if(value===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,value);}
   }
 
+
+  // Proyectos 11/12: caché y entrega remota obsoleta; CSV sin desalineación ni datos anteriores.
+  {
+    const route='JAVASCRIPT/Proyectos/GitHub Profile Explorer/index.html';
+    await go(route);const d=page(),w=browser(),b=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="github-profile-explorer"]'),requests=[],original=w.fetch;
+    const edit=value=>{b('ghUser').value=value;b('ghUser').dispatchEvent(new w.Event('input',{bubbles:true}));};
+    const submit=()=>b('ghForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+    const deliver=(key,profile,repos,status=200)=>{
+      requests.find(r=>r.url.endsWith('/'+key)).deliver(profile);
+      requests.find(r=>r.url.includes('/'+key+'/repos')).deliver(repos,status);
+    };
+    check('JS GitHub fixture inicial local y etiquetado',b('ghStatus').textContent.includes('ficticia')&&b('ghStatus').getAttribute('role')==='status'&&!!d.querySelector('label[for="ghUser"]'));
+    w.fetch=(url,{signal}={})=>new Promise(resolve=>requests.push({url:String(url),signal,deliver:(data,status=200)=>resolve({ok:status>=200&&status<300,status,json:async()=>data})}));
+    try{
+      edit('no valido');submit();check('JS GitHub entrada inválida sin red',requests.length===0&&b('ghStatus').textContent.includes('usuario válido'));
+      edit('segundo');b('ghUser').focus();submit();await waitFor('GitHub dos solicitudes',()=>requests.length===2);
+      deliver('segundo',{login:'segundo',name:'SegundoCI',bio:'<img src=x onerror=alert(1)> '+ 'B'.repeat(150),public_repos:2,followers:3},[{name:'RepoCI'+'X'.repeat(130),language:'JavaScript',stargazers_count:5}]);
+      await waitFor('GitHub perfil recibido',()=>b('ghProfile').textContent.includes('SegundoCI'));
+      check('JS GitHub bio externa literal y foco',b('ghProfile').textContent.includes('<img src=x')&&!b('ghProfile').querySelector('img[src="x"]')&&d.activeElement===b('ghUser'));
+      edit('primero');submit();await waitFor('GitHub solicitud pendiente',()=>requests.length===4);
+      edit('segundo');submit();
+      check('JS GitHub caché completa sin red cancela anterior',requests.length===4&&requests.filter(r=>r.url.includes('/primero')).every(r=>r.signal.aborted)&&b('ghStatus').textContent.includes('Caché'));
+      deliver('primero',{login:'primero',name:'TardíoCI'},[]);await new Promise(r=>setTimeout(r,20));
+      check('JS GitHub entrega vieja no sustituye caché',b('ghProfile').textContent.includes('SegundoCI')&&!b('ghProfile').textContent.includes('TardíoCI'));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS GitHub reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+      frame.style.width='1366px';edit('parcial');submit();await waitFor('GitHub consulta parcial',()=>requests.length===6);
+      deliver('parcial',{login:'parcial',name:'ParcialCI',public_repos:1,followers:0},null,403);
+      await waitFor('GitHub fallo parcial',()=>b('ghStatus').textContent.includes('repositorios no disponibles'));
+      check('JS GitHub perfil sin repositorios no falsea vacío',b('ghProfile').textContent.includes('ParcialCI')&&b('ghProfile').textContent.includes('No se pudieron consultar'));
+      edit('parcial');submit();await waitFor('GitHub no almacena fallo parcial',()=>requests.length===8);
+      const retries=requests.slice(-2);edit('');check('JS GitHub edición invalida las dos solicitudes',retries.every(r=>r.signal.aborted)&&b('ghProfile').children.length===0);
+      retries.forEach(r=>r.deliver(r.url.endsWith('/repos?sort=updated&per_page=6')?[]:{login:'parcial',name:'ObsoletoCI'}));await new Promise(r=>setTimeout(r,20));
+      check('JS GitHub edición conserva estado limpio',b('ghProfile').children.length===0&&b('ghStatus').textContent.includes('Entrada editada'));
+      edit('inexistente');submit();await waitFor('GitHub petición error',()=>requests.length===10);
+      requests.at(-2).deliver([],404);requests.at(-1).deliver({},404);
+      await waitFor('GitHub respaldo error',()=>b('ghStatus').textContent.includes('DEMO local'));
+      check('JS GitHub respaldo distinguible de perfil solicitado',b('ghStatus').textContent.includes('@inexistente')&&b('ghProfile').textContent.includes('Demo Offline'));
+    }finally{w.fetch=original;frame.style.width='1366px';}
+  }
+  {
+    const route='JAVASCRIPT/Proyectos/Data Analytics Studio/index.html';
+    await go(route);const d=page(),w=browser(),b=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="data-analytics-studio"]');
+    const edit=value=>{b('csvInput').value=value;b('csvInput').dispatchEvent(new w.Event('input',{bubbles:true}));};
+    const rows=()=>[...b('csvRows').querySelectorAll('tr')].map(tr=>[...tr.children].map(x=>x.textContent));
+    const stats=()=>[...b('statsGrid').querySelectorAll('strong')].map(x=>x.textContent);
+    const analyze=()=>b('btnAnalyze').click();
+    check('JS Analytics muestra y etiquetas',stats().join('|')==='4|625|156.25|95 / 260'&&rows().length===4&&!!d.querySelector('label[for="csvInput"]')&&!!d.querySelector('label[for="csvFile"]'));
+    edit('categoria,ventas\n"Primera, norte",10\nErrónea,x\nVacía,\n"Con ""comilla""",-5\nCero,0');
+    check('JS Analytics editar retira cifras obsoletas',stats().length===0&&rows().length===0);analyze();
+    check('JS Analytics pares correctos y resumen',JSON.stringify(rows())===JSON.stringify([['Primera, norte','10'],['Con "comilla"','-5'],['Cero','0']])&&stats().join('|')==='3|5|1.67|-5 / 10'&&b('csvStatus').textContent.includes('3, 4'));
+    check('JS Analytics alternativa textual a Canvas',b('chartCanvas').getAttribute('aria-hidden')==='true'&&!!root.querySelector('table caption'));
+    edit('a,b\n"sin cerrar,2');analyze();
+    check('JS Analytics error sintáctico sin resultados viejos',stats().length===0&&rows().length===0&&b('csvStatus').textContent.includes('sin cerrar'));
+    edit('a,b\nA,');analyze();
+    check('JS Analytics ausencia no se convierte a cero',stats().join('|')==='0|0|N/D|N/D / N/D'&&rows().length===0);
+    edit('a,b\n'+Array.from({length:13},(_,i)=>'Registro'+(i+1)+'X'.repeat(100)+','+(i-6)).join('\n'));analyze();
+    check('JS Analytics primera página y suma completa',rows().length===12&&stats().join('|')==='13|0|0|-6 / 6'&&b('csvPrev').disabled&&!b('csvNext').disabled);
+    b('csvNext').focus();b('csvNext').click();
+    check('JS Analytics segunda página y foco conservado',rows().length===1&&rows()[0][1]==='6'&&b('csvNext').disabled&&d.activeElement===b('csvPrev')&&b('csvPage').textContent.includes('13–13'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+      check('JS Analytics reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+    }
+    frame.style.width='1366px';
+    const file=b('csvFile');
+    try{
+      let release;Object.defineProperty(file,'files',{configurable:true,value:[{size:20,text:()=>new Promise(resolve=>{release=resolve})}]});
+      file.dispatchEvent(new w.Event('change',{bubbles:true}));
+      edit('a,b\nVigente,7');analyze();release('a,b\nViejo,99');await new Promise(r=>setTimeout(r,20));
+      check('JS Analytics lectura anterior no reemplaza edición',rows()[0][0]==='Vigente'&&rows()[0][1]==='7'&&!b('csvInput').value.includes('Viejo'));
+      Object.defineProperty(file,'files',{configurable:true,value:[new w.File(['a,b\nArchivo,9'],'prueba.csv',{type:'text/csv'})]});
+      file.dispatchEvent(new w.Event('change',{bubbles:true}));await waitFor('Analytics archivo local',()=>rows()[0]?.[0]==='Archivo');
+      check('JS Analytics importación local real',rows()[0][1]==='9'&&b('csvStatus').textContent.includes('1 registros válidos'));
+    }finally{delete file.files;frame.style.width='1366px';}
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

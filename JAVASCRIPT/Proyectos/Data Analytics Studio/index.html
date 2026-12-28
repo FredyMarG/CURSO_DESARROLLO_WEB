@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Data Analytics Studio en JS Master con parser CSV, estadísticas en vivo, gráfico Canvas y Web Worker." />
-  <title>12. Data Analytics Studio | JavaScript Master</title>
+  <meta name="description" content="Data Analytics Studio: parser CSV, estadísticas, gráfico Canvas y tabla equivalente." />
+  <title>12. Data Analytics Studio | JavaScript Intermedio</title>
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
@@ -18,7 +18,7 @@
       <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
       <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
       <h1>12. Data Analytics Studio</h1>
-      <p class="academy-practice-description">Data Analytics Studio en JS Master con parser CSV, estadísticas en vivo, gráfico Canvas y Web Worker.</p>
+      <p class="academy-practice-description">Data Analytics Studio: parser CSV, estadísticas, gráfico Canvas y tabla equivalente.</p>
     </header>
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
@@ -30,6 +30,9 @@
     <section class="card academy-card-panel">
       
       <p class="demo-color-hex-94a3b8">Importa o edita CSV con comillas, calcula agregaciones numéricas y grafica en Canvas 2D.</p>
+      <label for="csvFile">Importar CSV local (máx. 1 MiB)</label>
+      <input id="csvFile" type="file" accept=".csv,text/csv" />
+      <label for="csvInput">CSV: categoría y valor numérico</label>
       <textarea id="csvInput" rows="5">categoria,ventas
 "HTML & CSS",120
 "JavaScript",260
@@ -38,54 +41,18 @@
       <div class="demo-display-flex-gap-10px-flex-wrap-wrap-margin-top-10px">
         <button type="button" class="btn" id="btnAnalyze">▶ Analizar CSV</button>
       </div>
+      <p id="csvStatus" role="status"></p>
       <div id="statsGrid" class="stats"></div>
-      <canvas id="chartCanvas" width="760" height="220"></canvas>
+      <canvas id="chartCanvas" width="760" height="220" aria-hidden="true"></canvas>
+      <p>El gráfico usa los números de registro de la página; la tabla conserva categorías y valores completos. Las barras bajo el eje representan valores negativos.</p>
+      <table class="csv-data"><caption>Registros válidos de la página</caption><thead><tr><th scope="col">Categoría</th><th scope="col">Valor</th></tr></thead><tbody id="csvRows"></tbody></table>
+      <div class="csv-navigation" role="group" aria-label="Páginas de datos"><button id="csvPrev" class="btn" type="button">Anterior</button><p id="csvPage" role="status"></p><button id="csvNext" class="btn" type="button">Siguiente</button></div>
     </section>
   
     </div>
   </main>
 
   <script src="logic.js"></script>
-  <script>
-    "use strict";
-    const csvEl = document.getElementById("csvInput");
-    const statsEl = document.getElementById("statsGrid");
-    const canvas = document.getElementById("chartCanvas");
-    const ctx = canvas.getContext("2d");
-
-    function analyze() {
-      const rows = window.MasterDataLogic.parseCSV(csvEl.value);
-      const dataRows = rows.slice(1).filter(r => r.length >= 2);
-      const labels = dataRows.map(r => r[0]);
-      const nums = dataRows.map(r => Number(r[1])).filter(n => Number.isFinite(n));
-      const summary = window.MasterDataLogic.summarizeColumn(nums);
-
-      statsEl.innerHTML = [
-        ["Registros", summary.count],
-        ["Suma Total", summary.sum],
-        ["Promedio", summary.avg],
-        ["Mín / Máx", `${summary.min} / ${summary.max}`]
-      ].map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${v}</strong></div>`).join("");
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const maxVal = Math.max(...nums, 1);
-      const barW = Math.max(36, Math.floor((canvas.width - 80) / Math.max(nums.length, 1)) - 16);
-      nums.forEach((v, i) => {
-        const h = (v / maxVal) * (canvas.height - 60);
-        const x = 40 + i * (barW + 16);
-        const y = canvas.height - 30 - h;
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(x, y, barW, h);
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "12px system-ui";
-        ctx.fillText(String(v), x + 4, y - 6);
-        ctx.fillStyle = "#94a3b8";
-        ctx.fillText((labels[i] || "").slice(0, 10), x, canvas.height - 10);
-      });
-    }
-
-    document.getElementById("btnAnalyze").addEventListener("click", analyze);
-    analyze();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

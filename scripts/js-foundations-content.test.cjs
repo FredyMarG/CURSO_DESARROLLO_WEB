@@ -2693,3 +2693,68 @@ test('Proyectos 09/10: ejemplos literales reproducibles',()=>{
   const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
  }
 });
+
+// Proyectos 11/12: respuestas obsoletas y CSV con identidad de registro.
+function project11Fixture(){
+ const nodes=new Map(),requests=[];
+ function el(){return {value:'',textContent:'',innerHTML:'',children:[],addEventListener(type,fn){this[type]=fn},append(...x){this.children.push(...x)},appendChild(x){this.children.push(x)},replaceChildren(...x){this.children=x}};}
+ const get=id=>{if(!nodes.has(id))nodes.set(id,el());return nodes.get(id)};
+ const source=read('JAVASCRIPT/Proyectos/GitHub Profile Explorer/app.js').replace('  // Se puede aprender en modo offline','  globalThis.inspect={searchUser, cache};\n  // Se puede aprender en modo offline');
+ const ctx={document:{getElementById:get,createElement:el},AbortController,fetch:(url,{signal})=>new Promise(resolve=>requests.push({url,signal,deliver:(data,status=200)=>resolve({ok:status>=200&&status<300,status,json:async()=>data})}))};
+ vm.runInNewContext(source,ctx);return {api:ctx.inspect,get,requests};
+}
+function project11Deliver(f,key,partial=false){
+ const repo=f.requests.find(r=>r.url.includes('/'+key+'/repos'));
+ const user=f.requests.find(r=>r.url.endsWith('/'+key));
+ repo.deliver([{name:'repo',stargazers_count:3}],partial?403:200);
+ user.deliver({login:key,name:key,public_repos:2,followers:3});
+}
+test('Proyecto 11 GitHub: consulta posterior en caché invalida anterior aunque el fetch ignore abort',async()=>{
+ const f=project11Fixture(),b=f.api.searchUser('bob');project11Deliver(f,'bob');await b;
+ const a=f.api.searchUser('alice');await f.api.searchUser('bob');
+ assert.ok(f.requests.filter(r=>r.url.includes('alice')).every(r=>r.signal.aborted));
+ project11Deliver(f,'alice');await a;
+ assert.match(f.get('ghProfile').children[0].textContent,/bob/);assert.equal(f.api.cache.has('alice'),false);
+});
+test('Proyecto 11 GitHub: fallo parcial no es lista vacía ni queda en caché',async()=>{
+ const f=project11Fixture(),a=f.api.searchUser('alice');project11Deliver(f,'alice',true);await a;
+ assert.match(f.get('ghStatus').textContent,/repositorios no disponibles/);assert.equal(f.api.cache.has('alice'),false);
+ await f.api.searchUser('not a user');assert.match(f.get('ghStatus').textContent,/usuario válido/);assert.equal(f.requests.length,2);
+});
+test('Proyecto 11 GitHub: edición invalida trabajo y error de identidad muestra demo explícita',async()=>{
+ const f=project11Fixture(),a=f.api.searchUser('alice');f.get('ghUser').input();project11Deliver(f,'alice');await a;
+ assert.equal(f.get('ghProfile').children.length,0);
+ const b=f.api.searchUser('bob');f.requests.find(r=>r.url.endsWith('/bob')).deliver({login:'otra'});f.requests.find(r=>r.url.includes('/bob/repos')).deliver([]);await b;
+ assert.match(f.get('ghStatus').textContent,/DEMO local, no esa cuenta/);assert.equal(f.api.cache.has('bob'),false);
+});
+test('Proyecto 12 Analytics: CSV conserva pares, vacíos, comillas y negativos',()=>{
+ const A=require(path.join(root,'JAVASCRIPT/Proyectos/Data Analytics Studio/logic.js'));
+ const r=A.analyzeCSV('categoria,ventas\n"Primera, región",10\nMal,abc\nVacía,\n"Con ""comilla""", -5\nCero,0\n');
+ assert.deepEqual(r.pairs,[{label:'Primera, región',value:10},{label:'Con "comilla"',value:-5},{label:'Cero',value:0}]);
+ assert.deepEqual(r.rejected,[3,4]);assert.deepEqual(r.summary,{count:3,sum:5,avg:1.67,min:-5,max:10});
+ assert.deepEqual(A.parseCSV('a,b\r\n"  uno\r\ndos  ",2'),[['a','b'],['  uno\ndos  ','2']]);
+ assert.throws(()=>A.analyzeCSV('a,b\n"mal,2'),/sin cerrar/);assert.throws(()=>A.analyzeCSV('a,b\n"x"z,2'),/después/);
+ assert.deepEqual(A.analyzeCSV('a,b\nSin valor,').pairs,[]);
+ assert.throws(()=>A.analyzeCSV('una-columna'),/encabezado/);
+ assert.throws(()=>A.analyzeCSV('a,b\nA,1e308\nB,1e308'),/rango/);
+});
+test('Proyecto 12 Analytics: una lectura tardía no reemplaza edición ni análisis posterior',async()=>{
+ const nodes=new Map();
+ function el(){return {value:'',textContent:'',children:[],disabled:false,addEventListener(type,fn){this[type]=fn},append(...rows){this.children.push(...rows)},appendChild(row){this.children.push(row)},replaceChildren(...rows){this.children=rows},getContext(){return null},focus(){}};}
+ const by=id=>{if(!nodes.has(id))nodes.set(id,el());return nodes.get(id)};
+ by('csvInput').value='a,b\nA,2';
+ const context=vm.createContext({document:{getElementById:by,createElement:el},window:{MasterDataLogic:require(path.join(root,'JAVASCRIPT/Proyectos/Data Analytics Studio/logic.js'))}});
+ vm.runInContext(read('JAVASCRIPT/Proyectos/Data Analytics Studio/app.js'),context);
+ let resolve;by('csvFile').files=[{size:20,text:()=>new Promise(r=>{resolve=r})}];
+ const old=by('csvFile').change();by('csvInput').value='a,b\nB,5';by('csvInput').input();by('btnAnalyze').click();
+ resolve('a,b\nViejo,99');await old;assert.equal(by('csvInput').value,'a,b\nB,5');assert.equal(by('csvRows').children[0].children[0].textContent,'B');
+ by('csvInput').value='a,b\n"mal,2';by('btnAnalyze').click();assert.equal(by('statsGrid').children.length,0);assert.equal(by('csvRows').children.length,0);assert.match(by('csvStatus').textContent,/sin cerrar/);
+});
+test('Proyectos 11/12: ejemplos literales reproducibles',()=>{
+ for(const [dir,expected] of [['GitHub Profile Explorer',['false true','false']],['Data Analytics Studio',['A, norte|B|C','3 5 1.67','3']]]){
+  const out=[],ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+  if(dir==='Data Analytics Studio')vm.runInContext(read('JAVASCRIPT/Proyectos/'+dir+'/logic.js'),ctx);
+  const guide=read('JAVASCRIPT/Proyectos/'+dir+'/documentacion/01-guia-construccion.md');
+  const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
+ }
+});

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explorador de perfiles públicos de GitHub en JS Mid con AbortController, caché y respaldo offline." />
-  <title>11. GitHub Profile Explorer | JavaScript Mid</title>
+  <meta name="description" content="Explorador de perfiles públicos de GitHub en JavaScript intermedio con AbortController, caché y respaldo offline." />
+  <title>11. GitHub Profile Explorer | JavaScript Intermedio</title>
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
@@ -18,7 +18,7 @@
       <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
       <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
       <h1>11. GitHub Profile Explorer</h1>
-      <p class="academy-practice-description">Explorador de perfiles públicos de GitHub en JS Mid con AbortController, caché y respaldo offline.</p>
+      <p class="academy-practice-description">Explorador de perfiles públicos de GitHub en JavaScript intermedio con AbortController, caché y respaldo offline.</p>
     </header>
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
@@ -31,10 +31,11 @@
       
       <p class="demo-color-hex-94a3b8">Consulta perfiles públicos de GitHub con <code>AbortController</code>, caché en memoria y fixture offline si no hay red.</p>
       <form id="ghForm" class="row demo-margin-top-14px">
-        <input id="ghUser" type="text" value="octocat" placeholder="Usuario de GitHub (ej. octocat)..." required />
+        <label for="ghUser">Usuario público de GitHub</label>
+        <input id="ghUser" type="text" autocomplete="off" maxlength="39" value="octocat" placeholder="Usuario de GitHub (ej. octocat)..." required />
         <button type="submit" class="btn">Buscar perfil</button>
       </form>
-      <p id="ghStatus" class="demo-margin-top-10px-font-size-86rem-color-hex-38bdf8"></p>
+      <p id="ghStatus" role="status" class="demo-margin-top-10px-font-size-86rem-color-hex-38bdf8"></p>
     </section>
 
     <section id="ghProfile" class="card academy-card-panel"></section>
@@ -42,91 +43,6 @@
     </div>
   </main>
 
-  <script>
-    "use strict";
-    // Cliente GitHub público con caché, AbortController y fixture offline
-    const cache = new Map();
-    let controller = null;
-
-    const OFFLINE_FIXTURE = {
-      profile: { login: "octocat (Demo Offline)", name: "The Octocat", bio: "Perfil demo local para practicar sin conexión.", public_repos: 8, followers: 12000 },
-      repos: [
-        { name: "Hello-World", language: "HTML", stargazers_count: 2400, description: "Mi primer repositorio de práctica." },
-        { name: "Spoon-Knife", language: "CSS", stargazers_count: 11800, description: "Repositorio de pruebas para Fork y Pull Request." }
-      ]
-    };
-
-    const statusEl = document.getElementById("ghStatus");
-    const profileEl = document.getElementById("ghProfile");
-
-    function renderProfile(profile, repos) {
-      profileEl.innerHTML = "";
-      const h2 = document.createElement("h2");
-      h2.textContent = `${profile.name || profile.login} (@${profile.login})`;
-      const bio = document.createElement("p");
-      bio.style.color = "#cbd5e1";
-      bio.textContent = `${profile.bio || "Sin biografía."} · Repos públicos: ${profile.public_repos} · Seguidores: ${profile.followers}`;
-
-      const grid = document.createElement("div");
-      grid.className = "repo-grid";
-      repos.slice(0, 6).forEach(r => {
-        const card = document.createElement("article");
-        card.className = "repo";
-        const title = document.createElement("strong");
-        title.style.color = "#facc15";
-        title.textContent = r.name;
-        const desc = document.createElement("p");
-        desc.style.cssText = "font-size:.85rem;color:#cbd5e1;margin:6px 0;";
-        desc.textContent = r.description || "Sin descripción";
-        const meta = document.createElement("small");
-        meta.style.color = "#38bdf8";
-        meta.textContent = `${r.language || "Texto"} · ⭐ ${r.stargazers_count}`;
-        card.append(title, desc, meta);
-        grid.appendChild(card);
-      });
-
-      profileEl.append(h2, bio, grid);
-    }
-
-    async function searchUser(user) {
-      const key = user.toLowerCase();
-      if (cache.has(key)) {
-        const cached = cache.get(key);
-        statusEl.textContent = "⚡ Cargado desde caché en memoria.";
-        renderProfile(cached.profile, cached.repos);
-        return;
-      }
-
-      if (controller) controller.abort();
-      controller = new AbortController();
-      statusEl.textContent = `Consultando GitHub API para @${user}...`;
-
-      try {
-        const [uRes, rRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${encodeURIComponent(user)}`, { signal: controller.signal }),
-          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=6`, { signal: controller.signal })
-        ]);
-        if (!uRes.ok) throw new Error(`HTTP ${uRes.status}`);
-        const profile = await uRes.json();
-        const repos = rRes.ok ? await rRes.json() : [];
-        cache.set(key, { profile, repos });
-        statusEl.textContent = "✅ Datos cargados en vivo desde GitHub API.";
-        renderProfile(profile, repos);
-      } catch (err) {
-        if (err.name === "AbortError") return;
-        statusEl.textContent = "📦 Modo offline / límite de API: mostrando fixture local determinista.";
-        renderProfile(OFFLINE_FIXTURE.profile, OFFLINE_FIXTURE.repos);
-      }
-    }
-
-    document.getElementById("ghForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const user = document.getElementById("ghUser").value.trim();
-      if (user) searchUser(user);
-    });
-
-    renderProfile(OFFLINE_FIXTURE.profile, OFFLINE_FIXTURE.repos);
-    statusEl.textContent = "Listo (fixture inicial cargado; pulsa Buscar para consultar en vivo).";
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
