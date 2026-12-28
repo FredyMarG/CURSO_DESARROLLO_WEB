@@ -1,5 +1,7 @@
 # GUÍA DE ESTUDIO — Módulo 05: JavaScript moderno para Node.js
 
+**Nivel:** Principiante · **Prerrequisitos:** JavaScript básico, M03 (entorno instalado) y M04 (REPL). **Objetivos:** practicar funciones, arreglos y objetos, distinguir mutación de copia, aplicar métodos modernos y organizar un prototipo CLI sin paquetes externos. El curso de JavaScript contiene la base; este módulo la aplica al runtime de backend.
+
 
 > Esta guía es educativa. El prototipo no implementa autenticación ni base de datos productiva.
 

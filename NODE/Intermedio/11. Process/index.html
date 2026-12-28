@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Módulo 13 de Node.js: Control del Proceso con node:process -->
+<!-- Módulo 11 de Node.js: Control del Proceso con node:process -->
 <html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
@@ -7,9 +7,9 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Descripción SEO del módulo -->
-    <meta name="description" content="Módulo 13: node:process en Node.js — process.env y .env nativo, process.argv y parseArgs, stdin/stdout/stderr, exitCode vs exit, SIGINT/SIGTERM (graceful shutdown) y memoryUsage." />
+    <meta name="description" content="Módulo 11: node:process en Node.js — process.env y .env nativo, process.argv y parseArgs, stdin/stdout/stderr, exitCode vs exit, SIGINT/SIGTERM (graceful shutdown) y memoryUsage." />
     <title>Control del Proceso (node:process) — Presentación Completa | Curso Desarrollo Web</title>
-    <!-- Precarga de fuentes de Google para UI y código -->
+    <!-- Las fuentes y estilos son locales mediante academy.css; no hay precarga remota. -->
     
     
     
@@ -53,7 +53,7 @@
         <section class="slide active" data-slide="1" data-title="Inicio: Control del Proceso">
             <div class="hero-slide">
                 <div class="hero-badges">
-                    <span class="badge badge-emerald">Módulo 13 · node:process</span>
+                    <span class="badge badge-emerald">Módulo 11 · node:process</span>
                     <span class="badge badge-cyan">env · argv · stdio</span>
                     <span class="badge badge-purple">SIGINT · SIGTERM · exitCode</span>
                 </div>
@@ -81,7 +81,7 @@
                     <div class="hero-card" data-jump="12">
                         <div class="hero-card-icon">🎛️</div>
                         <h3>4. Simulador y Lab</h3>
-                        <p>Prueba flags CLI, señales y memoria en vivo.</p>
+                        <p>Explora ejemplos simulados de flags CLI, señales y memoria; ejecuta la guía en Node para comprobarlos.</p>
                     </div>
                 </div>
             </div>
@@ -95,15 +95,31 @@
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    <strong><code>process</code></strong> es una instancia de <code>EventEmitter</code> que conecta tu código JavaScript con el sistema operativo. Con <code>process.env</code> lees puertos, modos y secretos (siempre llegan como <code>string</code>), y desde Node 20.6+ cargas <code>.env</code> sin instalar <code>dotenv</code>:
+                    <strong><code>process</code></strong> es una instancia de <code>EventEmitter</code> que conecta tu código JavaScript con el sistema operativo. Con <code>process.env</code> lees puertos, modos y secretos (una variable presente es <code>string</code>; una ausente devuelve <code>undefined</code>). El flag <code>--env-file</code> llegó en Node 20.6 y <code>process.loadEnvFile()</code> en 20.12/21.7; usa una rama LTS con soporte vigente:
                 </p>
-                <pre class="code-block"><code>// Opción 1 (CLI): node --env-file=.env src/server.js
-// Opción 2 (código, Node 21.7+ / 22+):
+                <pre class="code-block"><code>// Opción 1 (CLI, archivo existente): node --env-file=.env config.mjs
+// Opción 2 (código; archivo opcional y validación):
 import process from 'node:process';
-process.loadEnvFile();
 
-const PORT = Number(process.env.PORT) || 3000;
-const MODO = process.env.NODE_ENV ?? 'development';</code></pre>
+// El archivo local es opcional; cualquier error distinto de ausencia se propaga.
+try {
+  process.loadEnvFile('.env');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+
+// Usa el valor por defecto solo si la variable no existe; texto vacío no es ausencia.
+const puertoTexto = process.env.PORT ?? '3000';
+// Convierte el texto una vez; rechaza abajo las formas y los valores no admitidos.
+const PORT = Number(puertoTexto);
+// Exige dígitos y un entero de 1 a 65535 para esta configuración de puerto fijo.
+if (!/^\d+$/.test(puertoTexto) || !Number.isInteger(PORT) || PORT &lt; 1 || PORT &gt; 65535) {
+  throw new Error('PORT debe ser un entero de 1 a 65535.');
+}
+// Selecciona el modo solo por ausencia; no se interpreta como booleano.
+const ENV = process.env.NODE_ENV ?? 'development';
+// Muestra únicamente configuración no secreta en este ejemplo local.
+console.log({ PORT, ENV });</code></pre>
             </div>
         </section>
 
@@ -180,7 +196,7 @@ const { values, positionals } = parseArgs({
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Al pulsar <code>Ctrl + C</code> llega <code>SIGINT</code>; cuando Docker o la nube detienen tu servidor llega <code>SIGTERM</code>. Escuchar ambas permite cerrar el servidor HTTP sin cortar peticiones activas:
+                    Al pulsar <code>Ctrl + C</code> llega <code>SIGINT</code>; cuando Docker o la nube detienen tu servidor llega <code>SIGTERM</code>. En sistemas compatibles, escuchar ambas permite iniciar el cierre del servidor HTTP y esperar las peticiones activas; Windows no ofrece las mismas señales POSIX. Este servidor preparado adelanta M14: aún no debes construir HTTP por tu cuenta.
                 </p>
                 <pre class="code-block"><code>function cerrarLimpiamente(senal) {
   console.log(`Señal ${senal}: cerrando servidor...`);
@@ -202,16 +218,17 @@ process.on('SIGTERM', () => cerrarLimpiamente('SIGTERM'));</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Si un error escapa a todos los <code>try/catch</code>, estos eventos permiten registrarlo antes de morir. <strong>Regla crítica:</strong> tras un <code>uncaughtException</code> no sigas operando normalmente porque la memoria puede estar inconsistente; registra el fallo y cierra el proceso.
+                    Los eventos <code>uncaughtException</code> y <code>unhandledRejection</code> pueden cambiar la terminación predeterminada si instalas sus listeners. <strong>Regla crítica:</strong> no continúes después de un fallo fatal. <code>exitCode = 1</code> no detiene trabajo activo. Para observar un fallo sin sustituir la terminación predeterminada usa <code>uncaughtExceptionMonitor</code>. Guarda como <code>fallo.mjs</code> y ejecuta <code>node fallo.mjs</code>: debe terminar con error.
                 </p>
-                <pre class="code-block"><code>process.on('unhandledRejection', (razon) => {
-  console.error('Promesa sin catch:', razon);
-  process.exitCode = 1;
+                <pre class="code-block"><code>import process from 'node:process';
+
+// Observa el fallo sin sustituir el manejo fatal predeterminado.
+process.on('uncaughtExceptionMonitor', (error, origen) =&gt; {
+  // Registra solo el diagnóstico de este ejemplo, no datos del entorno.
+  console.error(origen, error.message);
 });
-process.on('uncaughtException', (err) => {
-  console.error('Fallo crítico no capturado:', err);
-  process.exit(1); // Aquí sí conviene reiniciar mediante PM2/Docker
-});</code></pre>
+// Provoca un error sin manejar en una iteración posterior del Event Loop.
+setImmediate(() => { throw new Error('Fallo de práctica'); });</code></pre>
             </div>
         </section>
 
@@ -267,7 +284,7 @@ process.on('uncaughtException', (err) => {
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Como <code>process.stdin</code> es un <em>Readable Stream</em>, puedes iterarlo con <code>for await...of</code> tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (<code>cat datos.txt | node app.js</code>):
+                    Como <code>process.stdin</code> es un <em>Readable Stream</em>, puedes iterarlo con <code>for await...of</code> tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (<code>cat datos.txt | node app.js</code>). Un chunk puede contener más o menos de una línea: este ejemplo solo lee el primer fragmento, no sirve como parser de archivos completos.
                 </p>
                 <pre class="code-block"><code>import process from 'node:process';
 
@@ -355,7 +372,7 @@ for await (const chunk of process.stdin) {
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="c" data-ok="Correcto: desde Node 20.6+ puedes usar --env-file=.env o process.loadEnvFile() de forma nativa." data-err="--env-file=.env carga variables desde .env sin instalar paquetes externos.">
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: --env-file=.env llegó en Node 20.6; process.loadEnvFile() llegó en 20.12/21.7. Usa una LTS con soporte vigente." data-err="--env-file=.env carga variables desde .env sin instalar paquetes externos.">
                     <div class="quiz-q-title">3. ¿Qué flag nativo de Node.js carga un archivo <code>.env</code> sin instalar <code>dotenv</code>?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">--watch</button>
@@ -401,11 +418,15 @@ for await (const chunk of process.stdin) {
 &lt;script&gt;
   // Simulación de lectura segura de variables de entorno (.env) con valores por defecto
   const env = { PORT: &#x27;8080&#x27;, NODE_ENV: &#x27;production&#x27;, DEBUG: &#x27;false&#x27; };
-  const config = {
-    port: Number(env.PORT) || 3000,
+  // El navegador representa valores de entorno ficticios, no carga un archivo real.
+  const texto = env.PORT ?? &#x27;3000&#x27;;
+  const port = Number(texto);
+  const valido = /^\d+$/.test(texto) &amp;&amp; Number.isInteger(port) &amp;&amp; port &gt;= 1 &amp;&amp; port &lt;= 65535;
+  const config = valido ? {
+    port,
     esProd: env.NODE_ENV === &#x27;production&#x27;,
     debug: env.DEBUG === &#x27;true&#x27;
-  };
+  } : { error: &#x27;PORT debe ser un entero de 1 a 65535.&#x27; };
   document.getElementById(&#x27;out&#x27;).innerHTML =
     &#x27;&lt;strong&gt;🔐 Configuración tipada desde process.env:&lt;/strong&gt;&lt;pre&gt;&#x27; +
     JSON.stringify(config, null, 2) + &#x27;&lt;/pre&gt;&#x27;;
@@ -462,9 +483,10 @@ for await (const chunk of process.stdin) {
                     // Caso 1: carga nativa de variables desde .env
                     stage.innerHTML = `
                         <div style="color:#00ff88;font-weight:700;">node --env-file=.env carga variables sin instalar dotenv</div>
-                        <div style="color:#38bdf8;">Todos los valores en process.env llegan como string (conviértelos con Number()).</div>
+                        <div style="color:#38bdf8;">Variable presente: texto. Ausente: undefined. Convierte y valida antes de usar el puerto.</div>
                     `;
-                    code.textContent = `process.loadEnvFile();\nconst port = Number(process.env.PORT) || 3000;`;
+                    // Reutiliza el ejemplo completo de la diapositiva; no ejecuta Node en el navegador.
+                    code.textContent = document.querySelector('[data-slide="2"] .code-block code').textContent;
                 } else if (mode.value === 'argv') {
                     // Caso 2: parseo nativo de argumentos CLI con util.parseArgs()
                     stage.innerHTML = `

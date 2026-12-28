@@ -2,7 +2,7 @@
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  
-**Requisitos:** Node.js 20+ LTS, terminal y VS Code  
+**Requisitos:** una rama LTS con soporte vigente (consulta M03), módulos M06, asincronía M09, archivos M10 y proceso M11  
 **Objetivo:** Dominar `node:events` (`EventEmitter`) y `node:stream` (`createReadStream`, `createWriteStream`, `pipeline`) para construir arquitecturas desacopladas y procesar archivos grandes sin saturar la memoria.
 
 ---

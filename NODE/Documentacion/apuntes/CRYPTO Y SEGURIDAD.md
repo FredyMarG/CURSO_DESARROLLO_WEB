@@ -1,8 +1,8 @@
 # GUÍA DE ESTUDIO — Módulo 13: Criptografía y Seguridad con `node:crypto`
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** Fundamentos / Intermedio  
-**Requisitos:** Node.js 20+ LTS, terminal y VS Code  
+**Nivel:** Intermedio  
+**Requisitos:** una rama LTS con soporte vigente (consulta M03), JavaScript, módulos M06, archivos M10 y asincronía M09  
 **Objetivo:** Dominar `node:crypto` para generar identificadores y tokens seguros (`randomUUID`, `randomBytes`), verificar integridad con `SHA-256`, firmar mensajes con `HMAC`, derivar contraseñas con `scrypt` y comparar secretos con `timingSafeEqual`.
 
 ---

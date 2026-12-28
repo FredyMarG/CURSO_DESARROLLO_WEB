@@ -98,3 +98,144 @@ test('Lab 03: la solución mostrada en HTML coincide con el archivo descargable'
     const [,, codigo] = bloques(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
     assert.equal(codigo.trimEnd(), fs.readFileSync(path.join(dir, 'solucion.cjs'), 'utf8').trimEnd());
 });
+
+// M11 Process: extract the published Markdown and slide, not a reimplementation of the lesson.
+const apuntes = path.resolve(__dirname, '../NODE/Documentacion/apuntes');
+const proceso = path.resolve(__dirname, '../NODE/Intermedio/11. Process/index.html');
+function programasProceso() {
+    const source = fs.readFileSync(path.join(apuntes, 'PROCESS.md'), 'utf8');
+    return [...source.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/gm)].map(m => m[1].trimEnd());
+}
+function entornoAislado() {
+    // Windows treats inherited environment names case-insensitively.
+    const env = { ...process.env };
+    for (const clave of Object.keys(env)) {
+        if (['PORT', 'NODE_ENV', 'NODE_OPTIONS'].includes(clave.toUpperCase())) delete env[clave];
+    }
+    return env;
+}
+test('M11: configuración literal, precedencia, errores y paridad de presentación/simulador', t => {
+    const ejemplo = programasProceso().find(c => c.includes("process.loadEnvFile('.env')"));
+    assert.ok(ejemplo);
+    const page = fs.readFileSync(proceso, 'utf8');
+    const slide = bloques(page).find(c => c.includes("process.loadEnvFile('.env')"));
+    assert.ok(slide.endsWith(ejemplo), 'presentación y guía muestran el mismo programa ejecutable');
+    const dir = temporal(t);
+    fs.writeFileSync(path.join(dir, 'config.mjs'), ejemplo);
+    const run = extra => {
+        const r = spawnSync(process.execPath, ['config.mjs'], {
+            cwd: dir, env: { ...entornoAislado(), ...extra }, encoding: 'utf8', timeout: 10000
+        });
+        assert.ifError(r.error);
+        return r;
+    };
+    let r = run({});
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /PORT: 3000/);
+    assert.match(r.stdout, /ENV: 'development'/);
+    r = run({ PORT: '4000', NODE_ENV: 'production' });
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /PORT: 4000/);
+    assert.match(r.stdout, /ENV: 'production'/);
+    for (const PORT of ['abc', '', '0', '65536', '1.5', '2e3', ' 3000']) {
+        r = run({ PORT });
+        assert.notEqual(r.status, 0, PORT);
+        assert.match(r.stderr, /PORT debe ser/);
+        assert.equal(r.stdout, '');
+    }
+    for (const PORT of ['1', '65535']) {
+        r = run({ PORT });
+        assert.equal(r.status, 0);
+        assert.ok(r.stdout.includes('PORT: ' + PORT));
+    }
+    fs.writeFileSync(path.join(dir, '.env'), 'PORT=5000\n');
+    r = run({});
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /PORT: 5000/);
+    r = run({ PORT: '4000' });
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /PORT: 4000/);
+    // A directory in place of the optional file must not be silently ignored.
+    fs.unlinkSync(path.join(dir, '.env'));
+    fs.mkdirSync(path.join(dir, '.env'));
+    r = run({});
+    assert.notEqual(r.status, 0);
+    assert.equal(r.stdout, '');
+
+    // Exercise the exact inline simulator logic with minimal DOM ports.
+    const stage = {}, code = {}, mode = { value: 'env', addEventListener(_event, callback) { this.update = callback; } };
+    const script = [...page.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m => m[1])
+        .find(c => c.includes("getElementById('procSimMode')"));
+    assert.ok(script);
+    vm.runInNewContext(script, { document: {
+        getElementById: id => ({ procSimMode: mode, procSimStage: stage, procSimCode: code })[id],
+        querySelector: selector => {
+            assert.equal(selector, '[data-slide="2"] .code-block code');
+            return { textContent: slide };
+        }
+    } });
+    assert.equal(code.textContent, slide);
+    assert.match(stage.innerHTML, /Ausente: undefined/);
+    for (const escenario of ['argv', 'shutdown', 'exit']) {
+        mode.value = escenario;
+        mode.update();
+        assert.ok(code.textContent.length > 20);
+    }
+
+    // El preset editable reproduce la regla con datos ficticios, no lee variables reales.
+    const preset = [...page.matchAll(/data-code="([^"]*)"/g)].map(m => m[1]
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&'))
+        .find(c => c.includes('Simulación de lectura segura'));
+    assert.ok(preset);
+    const js = preset.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+    for (const [literal, expected] of [["'8080'", '"port": 8080'], ["undefined", '"port": 3000'], ["''", 'PORT debe ser'], ["'65536'", 'PORT debe ser']]) {
+        const out = {};
+        vm.runInNewContext(js.replace("PORT: '8080'", 'PORT: ' + literal), { document: { getElementById: () => out } });
+        assert.ok(out.innerHTML.includes(expected), literal);
+    }
+});
+
+test('M11: monitor de excepción fatal no altera salida; rechazo y CLI separan diagnóstico', t => {
+    const programas = programasProceso();
+    const fallo = programas.find(c => c.includes("process.on('uncaughtExceptionMonitor'"));
+    const cli = programas.find(c => c.includes("console.error('Cantidad inválida')"));
+    assert.ok(fallo && cli);
+    const page = fs.readFileSync(proceso, 'utf8');
+    assert.ok(bloques(page).includes(fallo), 'monitor idéntico en presentación y guía');
+    const dir = temporal(t);
+    const run = (file, fuente, args = []) => {
+        fs.writeFileSync(path.join(dir, file), fuente);
+        const r = spawnSync(process.execPath, [file, ...args], { cwd: dir, env: entornoAislado(), encoding: 'utf8', timeout: 10000 });
+        assert.ifError(r.error);
+        return r;
+    };
+    for (const [fuente, origen] of [
+        [fallo, 'uncaughtException'],
+        [fallo.replace("setImmediate(() => { throw new Error('Fallo de práctica'); });", "Promise.reject(new Error('Fallo de práctica'));"), 'unhandledRejection']
+    ]) {
+        const r = run('fallo.mjs', fuente);
+        assert.notEqual(r.status, 0);
+        assert.equal(r.stdout, '');
+        assert.ok(r.stderr.includes(origen));
+        assert.match(r.stderr, /Fallo de práctica/);
+    }
+    const valido = run('leer.mjs', cli, ['3']);
+    assert.equal(valido.status, 0);
+    assert.equal(valido.stdout.trim(), '6');
+    assert.equal(valido.stderr, '');
+    for (const args of [[], ['-1'], ['abc'], ['9007199254740991']]) {
+        const r = run('leer.mjs', cli, args);
+        assert.equal(r.status, 1);
+        assert.equal(r.stdout, '');
+        assert.match(r.stderr, /Cantidad inválida/);
+    }
+});
+
+test('Node: paridad exacta de las 17 guías en lector offline tras el ajuste M11', () => {
+    const context = { window: {} };
+    vm.runInNewContext(fs.readFileSync(path.join(apuntes, '../docs-data.js'), 'utf8'), context);
+    const files = fs.readdirSync(apuntes).filter(file => file.endsWith('.md')).sort();
+    assert.equal(files.length, 17);
+    assert.deepEqual(Object.keys(context.window.DOCS_CONTENT).sort(), files);
+    for (const file of files) assert.equal(context.window.DOCS_CONTENT[file], fs.readFileSync(path.join(apuntes, file), 'utf8'), file);
+});

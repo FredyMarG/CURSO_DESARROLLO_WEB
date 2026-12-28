@@ -2,7 +2,7 @@
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  
-**Requisitos:** Node.js 20.6+ LTS (22+ recomendado para `loadEnvFile`)  
+**Requisitos:** una rama LTS con soporte vigente compatible con los ejemplos (consulta M03), Git Bash, módulos M06, archivos M10 y asincronía M09  
 **Objetivo:** Dominar **`node:process`** para conectar aplicaciones Node.js con el sistema operativo: leer variables de entorno (`.env` nativo), parsear argumentos CLI (`process.argv` y `util.parseArgs`), usar los streams `stdin`/`stdout`/`stderr`, diagnosticar memoria y tiempos, manejar errores globales y aplicar *graceful shutdown* con `SIGINT`/`SIGTERM`.
 
 ---
@@ -17,26 +17,42 @@ Además, **`process` hereda de `EventEmitter`**, por lo que emite eventos de cic
 
 ## 2. Variables de entorno (`process.env`) y `.env` nativo
 
-`process.env` es un objeto con todas las variables de entorno del sistema (puertos, URLs de base de datos, modo `NODE_ENV`, claves secretas). **Todos los valores en `process.env` son `string` (o `undefined`).**
+`process.env` es un objeto con todas las variables de entorno del sistema (puertos, URLs de base de datos, modo `NODE_ENV`, claves secretas). Cada variable presente se lee como `string`; una propiedad ausente devuelve `undefined`.
 
 ### Cargar archivos `.env` sin instalar `dotenv`
 
-Desde **Node.js 20.6+**:
+El flag apareció en Node.js 20.6 (dato histórico, no recomendación de instalación). Si el archivo existe y guardaste el ejemplo posterior como `config.mjs`, puedes cargarlo desde la terminal:
 ```bash
-node --env-file=.env src/server.js
+node --env-file=.env config.mjs
 ```
 
-Desde **Node.js 21.7+ / 22+** también puedes cargarlo desde código:
+`process.loadEnvFile()` llegó en Node 20.12/21.7; utiliza una rama LTS con soporte vigente. A diferencia de comprobar si existe un archivo, llamar a esta API con un archivo ausente lanza `ENOENT`. En este ejemplo el archivo es opcional: se ignora únicamente ese diagnóstico y se validan los datos antes de iniciar un servicio.
+
 ```js
 import process from 'node:process';
 
-// Carga variables desde .env en la carpeta actual (solo si el archivo existe)
-process.loadEnvFile();
+// El archivo local es opcional; cualquier error distinto de ausencia se propaga.
+try {
+  process.loadEnvFile('.env');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 
-const PORT = Number(process.env.PORT) || 3000;
+// Usa el valor por defecto solo si la variable no existe; texto vacío no es ausencia.
+const puertoTexto = process.env.PORT ?? '3000';
+// Convierte el texto una vez; rechaza abajo las formas y los valores no admitidos.
+const PORT = Number(puertoTexto);
+// Exige dígitos y un entero de 1 a 65535 para esta configuración de puerto fijo.
+if (!/^\d+$/.test(puertoTexto) || !Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new Error('PORT debe ser un entero de 1 a 65535.');
+}
+// Selecciona el modo solo por ausencia; no se interpreta como booleano.
 const ENV = process.env.NODE_ENV ?? 'development';
+// Muestra únicamente configuración no secreta en este ejemplo local.
 console.log({ PORT, ENV });
 ```
+
+Prueba en una carpeta temporal de Git Bash: guarda el código como `config.mjs`; ejecuta `unset PORT NODE_ENV` en esa sesión de práctica y luego `node config.mjs` sin archivo (3000), `PORT=4000 node config.mjs` (4000), `PORT=abc node config.mjs` y `PORT='' node config.mjs` (error y estado distinto de cero). Escribe `PORT=5000` como contenido de .env y ejecuta de nuevo sin PORT (5000); `PORT=4000 node config.mjs` conserva la variable externa. No imprimas secretos. La expresión regular comprueba que la cadena contiene exclusivamente cifras; la condición siguiente valida el valor y sus límites.
 
 > **Seguridad:** Nunca subas archivos `.env` con contraseñas o API keys a Git. Agrégalo siempre a `.gitignore` y sube solo un `.env.example` sin valores reales.
 
@@ -70,7 +86,7 @@ console.log('Opciones:', values, 'Archivos:', positionals);
 
 ## 4. Streams estándar: `stdin`, `stdout` y `stderr`
 
-Todo proceso en el sistema operativo tiene 3 canales de comunicación:
+Un proceso iniciado en una terminal normalmente dispone de tres canales estándar:
 
 | Stream | Dirección | Uso habitual |
 |---|---|---|
@@ -91,6 +107,8 @@ for await (const chunk of process.stdin) {
 
 ---
 
+> Un chunk no equivale necesariamente a una línea o un mensaje completo; este ejemplo introductorio consume un único fragmento. Para texto delimitado por líneas usa `node:readline` o procesa todo el flujo antes de interpretar el contenido.
+
 ## 5. `process.exitCode` vs `process.exit()`
 
 - **`process.exit(1)`:** termina el proceso **inmediatamente**, sin esperar a que terminen escrituras pendientes en disco o mensajes en `stdout`.
@@ -106,9 +124,9 @@ for await (const chunk of process.stdin) {
 
 ## 6. Señales del SO (`SIGINT`, `SIGTERM`) y *Graceful Shutdown*
 
-Cuando pulsas **`Ctrl + C`** en la terminal, el sistema operativo envía la señal **`SIGINT`**. Cuando Docker, Kubernetes o un servidor en la nube apaga tu app, envía **`SIGTERM`**.
+En Git Bash, Ctrl+C normalmente genera `SIGINT`; en sistemas compatibles, un supervisor puede solicitar el apagado con `SIGTERM`. Windows no implementa las señales POSIX de la misma manera: aquí se practica Ctrl+C. Los contenedores son un contexto de aplicación, no un requisito del módulo.
 
-Si no escuchas estas señales, el servidor se corta en seco dejando peticiones HTTP a medias. Con **cierre limpio (*graceful shutdown*)**:
+Sin un cierre coordinado, el proceso puede finalizar con solicitudes pendientes. Este ejemplo adelanta HTTP de M14: copia y ejecuta el servidor preparado, no se exige construirlo todavía. El cierre deja de aceptar conexiones y espera las activas; en producción también hay que acotar el plazo de espera y cerrar otros recursos.
 
 ```js
 import http from 'node:http';
@@ -133,10 +151,24 @@ process.on('SIGTERM', () => apagarLimpiamente('SIGTERM'));
 
 ## 7. Eventos globales de error (`uncaughtException` y `unhandledRejection`)
 
-- `'uncaughtException'`: captura errores síncronos no atrapados por ningún `try/catch`.
-- `'unhandledRejection'`: captura promesas rechazadas sin `.catch()` ni `try/catch`.
+- `'uncaughtException'`: notifica excepciones que llegan al Event Loop sin tratar, incluidas determinadas promesas rechazadas según la política del runtime. Instalar un listener de este evento cambia el comportamiento de terminación por defecto.
+- `'unhandledRejection'`: notifica el rechazo de una promesa sin manejador en un turno del Event Loop. Instalar su listener también puede alterar la terminación por defecto.
 
-> **Regla de oro:** No intentes "seguir corriendo como si nada" tras un `uncaughtException`, porque el estado de memoria puede haber quedado corrupto. Úsalos solo para **registrar el error** en logs y cerrar el proceso limpiamente (`process.exitCode = 1`).
+> **Regla de oro:** no se debe continuar ejecutando después de un fallo fatal. `process.exitCode = 1` por sí solo no detiene un proceso con trabajo activo. Para observar el error sin interceptar la salida natural del runtime, usa `uncaughtExceptionMonitor`. Guarda como `fallo.mjs` y ejecuta `node fallo.mjs`: se imprime el diagnóstico y termina con código distinto de cero.
+
+```js
+import process from 'node:process';
+
+// Observa el fallo sin sustituir el manejo fatal predeterminado.
+process.on('uncaughtExceptionMonitor', (error, origen) => {
+  // Registra solo el diagnóstico de este ejemplo, no datos del entorno.
+  console.error(origen, error.message);
+});
+// Provoca un error sin manejar en una iteración posterior del Event Loop.
+setImmediate(() => { throw new Error('Fallo de práctica'); });
+```
+
+En una variante sustituye la línea de setImmediate por `Promise.reject(new Error('Fallo de práctica'))`. Con la política predeterminada de Node moderno también termina con error. En un servicio real el reinicio es responsabilidad de un supervisor externo, no de la función que falló.
 
 ---
 
@@ -165,6 +197,8 @@ flowchart LR
 ---
 
 ## 10. Pruebas, ejercicios y solucionario
+
+El ejemplo de pruebas es una introducción guiada al runner de M15; no se exige implementarlo todavía.
 
 ### Prueba con `node --test`
 
@@ -233,8 +267,8 @@ console.log(`Duración: ${ms.toFixed(2)} ms`);
 ## ❌ Errores Comunes con `process`
 
 1. **Llamar `process.exit(1)` abruptamente:** Corta respuestas HTTP pendientes y escrituras a disco/BD sin cerrarlas limpiamente. Prefiere `process.exitCode = 1` o cerrar conexiones antes de salir.
-2. **Ignorar `unhandledRejection` y `uncaughtException`:** En producción, un rechazo sin capturar cierra Node; registra el error en logs y realiza cierre ordenado.
-3. **Asumir que `process.env.PUERTO` es número:** Todas las variables de entorno en `process.env` son `string` (o `undefined`); conviértelas explícitamente con `Number(process.env.PORT || 3000)`.
+2. **Interceptar fallos fatales y continuar:** la política predeterminada de Node moderno termina ante un rechazo no manejado; usa manejo de errores en el punto de fallo, observa con el monitor y no mantengas un proceso inconsistente.
+3. **Asumir que `process.env.PUERTO` es número:** Todas las variables de entorno en `process.env` son `string` (o `undefined`); aplica el ejemplo validado de la sección 2: decide ausencia con `??`, comprueba formato y rango antes de usar el número.
 4. **Subir `.env` con secretos al repositorio:** Añade `.env` a `.gitignore` y usa `.env.example` como plantilla.
 
 ---
@@ -251,7 +285,7 @@ console.log(`Duración: ${ms.toFixed(2)} ms`);
 
 | Propiedad / Método | Uso Principal |
 | :--- | :--- |
-| `process.env` | Variables de entorno (siempre strings) |
+| `process.env` | Variables presentes como texto; ausentes como `undefined` |
 | `process.argv` | Argumentos recibidos por CLI (`slice(2)` para los del usuario) |
 | `process.cwd()` | Directorio de trabajo actual desde donde se ejecutó `node` |
 | `process.exitCode = 1` | Define el código de salida sin cortar tareas pendientes |
@@ -283,7 +317,22 @@ stdout permite encadenar resultados y stderr conserva diagnósticos. process.exi
 
 ### Ejercicio guiado
 
-En Git Bash ejecuta node leer.mjs > resultado.txt 2> errores.txt y en la siguiente línea echo $?. Repite con una cantidad negativa.
+Guarda como `leer.mjs` en tu carpeta temporal:
+
+```js
+// Lee el primer argumento; exige una cantidad entera positiva y segura.
+const cantidad = Number(process.argv[2]);
+if (!Number.isSafeInteger(cantidad) || cantidad <= 0 || !Number.isSafeInteger(cantidad * 2)) {
+  // No escribas un resultado ficticio: separa diagnóstico y código de salida.
+  console.error('Cantidad inválida');
+  process.exitCode = 1;
+} else {
+  // Un resultado válido se puede redirigir o consumir desde otro programa.
+  console.log(cantidad * 2);
+}
+```
+
+En Git Bash ejecuta `node leer.mjs 3 > resultado.txt 2> errores.txt` y en la siguiente línea `echo $?`. Revisa ambos archivos con `cat`. Repite con `-1`.
 
 ### Solución razonada
 

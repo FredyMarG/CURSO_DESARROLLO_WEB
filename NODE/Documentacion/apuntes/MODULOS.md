@@ -1,5 +1,7 @@
 # Módulos en Node.js — Guía completa
 
+**Nivel:** Principiante · **Prerrequisitos:** entorno M03 y JavaScript moderno M05 (funciones, objetos y archivos de ejemplo). **Objetivos:** diferenciar módulos propios, nativos y externos, exportar/importar de forma explícita, elegir CommonJS o ESM según la configuración, resolver rutas y construir una calculadora modular sin dependencias externas.
+
 
 ## 1. Definición: ¿qué es un módulo?
 

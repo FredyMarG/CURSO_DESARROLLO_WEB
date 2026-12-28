@@ -1,5 +1,7 @@
 # REPL en Node.js — Guía completa
 
+**Nivel:** Principiante · **Prerrequisitos:** variables y funciones de JavaScript, M03 (Node.js instalado y terminal Git Bash). La guía usa el intérprete interactivo y distingue ejemplos REPL del código de un archivo.
+
 **Objetivo:** Utilizar el entorno REPL para experimentar con JavaScript, explorar APIs de Node.js, depurar ideas y construir un prototipo interactivo de catálogo de cursos.
 
 > **Convención:** las líneas que empiezan por `>` representan entradas en REPL. No escribas el símbolo `>`: es el indicador que muestra Node. Las salidas se muestran debajo. Cuando un ejemplo diga **terminal**, ejecútalo fuera de REPL.

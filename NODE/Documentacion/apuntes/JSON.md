@@ -1,8 +1,8 @@
 # GUÍA DE ESTUDIO — Módulo 08: JSON en Node.js
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** Fundamentos / Intermedio  
-**Requisitos:** Node.js 20+ LTS, conocimientos básicos de JavaScript y módulos  
+**Nivel:** Principiante  
+**Requisitos:** una rama LTS con soporte vigente (consulta M03), JavaScript y módulos M06  
 **Objetivo:** Dominar **JSON** (*JavaScript Object Notation*), comprender todas sus características y reglas estrictas (RFC 8259), serializar y deserializar datos con `JSON.stringify()` y `JSON.parse()` (incluyendo `replacer`, `reviver` y `.toJSON()`), evitar trampas comunes en JavaScript y trabajar con archivos y flujos JSON en Node.js.
 
 ---

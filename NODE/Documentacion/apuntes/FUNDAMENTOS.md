@@ -1,5 +1,7 @@
 # GUÍA COMPLETA — Fundamentos y Entorno de Desarrollo en Node.js
 
+**Prerrequisitos:** conceptos básicos de JavaScript (variables, funciones y objetos) y el módulo 01. Si aún no tienes Node.js, consulta M03 para instalar una rama LTS con soporte vigente; los ejemplos HTTP de esta guía son una introducción guiada, no una exigencia de dominar servidores antes del módulo 14.
+
 > **Nivel:** Principiante → Intermedio (base para Junior)  
 > **Módulo:** 02 — Introducción al backend, entorno de desarrollo y Node.js  
 > **Objetivo:** Comprender qué es Node.js, para qué sirve, cómo se relaciona con JavaScript y el navegador, dominar la terminal, npm, `package.json`, VS Code, la arquitectura cliente-servidor HTTP y construir tus primeros programas y API de bienvenida.

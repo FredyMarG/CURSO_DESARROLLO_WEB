@@ -1,5 +1,7 @@
 # GUÍA DE ESTUDIO — Módulo 09: Arquitectura interna y asincronía
 
+**Prerrequisitos:** módulo M05 (funciones y sintaxis moderna), M06 (módulos), M07 (scripts y paquetes) y los fundamentos de callbacks/promesas en JavaScript. Los ejemplos de concurrencia son prácticas nativas, sin Express ni motores externos.
+
 **Nivel:** Intermedio  
 **Plataforma:** CURSO_DESARROLLO_WEB  
 **Modalidad:** Autodidacta y offline (Node.js instalado)  

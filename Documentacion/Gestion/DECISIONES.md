@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## NODE-M11-CONFIGURACION-01 · 2026-12-28
+
+No confundir fechas de introducción de API con rama LTS soportada. Configurar puerto fijo mediante ausencia explícita, formato, entero y rango; solo ausencia de archivo .env se tolera y el entorno externo prevalece. Simulador usa ejemplo literal de diapositiva; preset declara entorno ficticio. Monitor fatal observa sin interceptar terminación; no enseñar exitCode como garantía de detener trabajo activo. Guías y mapa offline sincronizados; preservar curso, distribución, rutas, claves y herramientas complementarias sin nuevos prerrequisitos. Evidencia en AUDITORIAS.
+
 ## JS-FUNDAMENTOS-PROYECTOS-01 · 2026-12-28
 
 Calculator Pro: estado de sesión sin almacenamiento persistente, ejecución inmediata (no precedencia), operadores cerrados, conversión explícita y validación de resultados, memoria independiente. RPG: clase de dominio y adaptador separado, mensajes de vida efectiva, progreso nativo y foco tras inhabilitación. Guía/rúbrica con núcleo M12/M16, DOM y cierres posteriores como extensión o ayuda preparada, no prerrequisito. Estilos localizados en academy.css, no hojas propias ni nuevas dependencias. Sin cambio de catálogo, rutas, progreso, actas ni V1.0. Evidencia en AUDITORIAS.

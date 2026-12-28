@@ -3,7 +3,7 @@
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  
 **Modalidad:** Autodidacta y práctica sin conexión  
-**Requisitos:** Node.js 20+ recomendado, terminal y VS Code  
+**Requisitos:** una rama LTS con soporte vigente (consulta M03), terminal, módulos M06 y asincronía M09; VS Code es el editor recomendado  
 **Objetivo:** Comprender y aplicar `node:fs`, `node:path`, `node:os`, `node:events` y `node:crypto` para construir componentes mantenibles de una plataforma de aprendizaje.
 
 > **Alcance:** Guía didáctica con un proyecto local ejecutable. El almacenamiento JSON sirve para practicar; no sustituye una base de datos transaccional ni un sistema de autenticación de producción.

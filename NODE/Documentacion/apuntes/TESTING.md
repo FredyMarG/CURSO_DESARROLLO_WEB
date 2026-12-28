@@ -2,7 +2,7 @@
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Avanzado  
-**Requisitos:** Node.js 20+ LTS, conocimientos de ESM y `async/await`  
+**Requisitos:** una rama LTS con soporte vigente (consulta M03), módulos M06, asincronía M09, archivos M10 y servicios HTTP M14 cuando se prueben rutas  
 **Objetivo:** Dominar el corredor nativo de pruebas de Node.js (**`node:test`**) y las aserciones estrictas (**`node:assert/strict`**) para probar funciones síncronas, asíncronas, errores, archivos temporales aislados y *mocks* sin instalar dependencias externas.
 
 ---
