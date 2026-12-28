@@ -2230,3 +2230,11 @@ test('M60: contrato y pruebas literales detectan regresiones, conservan el error
         assert.equal(run(original).status,0);
     } finally {fs.rmSync(temp,{recursive:true,force:true});}
 });
+
+test('Chrome: recorrido JS serializable dentro del script HTML sin cierre prematuro',()=>{
+    // browser-smoke incorpora el código del recorrido en una etiqueta script; HTML la cierra
+    // aunque el cierre literal aparente formar parte de una cadena JS.
+    const source=read('scripts/js-browser-cases.cjs');
+    assert.doesNotMatch(source,/<\/script\s*>/i);
+    assert.doesNotThrow(()=>new vm.Script(source));
+});

@@ -1750,7 +1750,9 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     w.addEventListener('message',receive);
     try{
       // Agrega una sonda al final del script publicado, sin modificar sus operaciones.
-      editor.value=original.replace('</script>','\nparent.postMessage({m58a60:'+JSON.stringify(label)+',valor:document.getElementById("resultado").textContent},"*");\n</script>');
+      // El runner se serializa dentro de un script HTML; no debe contener una etiqueta de cierre literal.
+      const endScript='</'+'script>';
+      editor.value=original.replace(endScript,'\nparent.postMessage({m58a60:'+JSON.stringify(label)+',valor:document.getElementById("resultado").textContent},"*");\n'+endScript);
       editor.focus();
       editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
       for(let turn=0;turn<100&&result===undefined;turn++)await fetch('/__render_tick__',{cache:'no-store'});
