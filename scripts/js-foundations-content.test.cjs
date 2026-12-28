@@ -2158,3 +2158,75 @@ test('M57: guía literal y lector offline, proyecto acotado y diagnóstico de es
     assert.match(guide,/propiasAntiguas\.map\(n => caches\.delete\(n\)\)/);
     assert.match(source,/<script src="main.js" defer><\/script><script src="app.js" defer>/);
 });
+
+test('M58: salidas reales, identidades por rama y paridad offline',()=>{
+    const html=read('JAVASCRIPT/Avanzado/58. Copias y referencias/index.html');
+    const guide=read(docs+'OBJETOS Y DESESTRUCTURACION.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['OBJETOS Y DESESTRUCTURACION.md'],guide);assert.equal(Object.keys(packed).length,70);
+    const original=blocks(html).find(c=>c.includes('const salida = [envio.ciudad'));
+    assert.deepEqual(JSON.parse(execute(original,'JSON.stringify(salida)').result),['Cali','Bogotá',8,false]);
+    const reto=fences(guide).find(c=>c.includes('const pedidoM58 ='));
+    assert.ok(blocks(html).includes(reto.trimEnd()));
+    assert.deepEqual(execute(reto).output,[[8,0,7],[false,false,true]]);
+    assert.equal(execute(reto,'actualizado.auditoria.fecha="otra"; pedidoM58.auditoria.fecha').result,'otra');
+    assert.equal(execute(original.replace('{ ...resto, envio: { ...envio, ciudad: "Bogotá" } }','{ ...pedido }; nuevo.envio.ciudad="Bogotá"'),'envio.ciudad').result,'Bogotá');
+});
+
+test('M59: módulo real, enlaces vivos, fábrica y solución literal',async()=>{
+    const html=read('JAVASCRIPT/Avanzado/59. Modulos y cierres/index.html');
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS ES Y ESTADO.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['MODULOS ES Y ESTADO.md'],guide);
+    const {mkdtempSync,writeFileSync,rmSync}=fs;
+    const temp=mkdtempSync(path.join(require('node:os').tmpdir(),'curso-m59-'));
+    const {spawnSync}=require('node:child_process');
+    try {
+        const mod=fences(guide).find(c=>c.includes('export let llamadas = 0;'));
+        const app=fences(guide).find(c=>c.includes('import { crearContador, llamadas }'));
+        assert.ok(blocks(html).includes(mod.trimEnd())&&blocks(html).includes(app.trimEnd()));
+        writeFileSync(path.join(temp,'contador.mjs'),mod);
+        writeFileSync(path.join(temp,'app.mjs'),app);
+        const run=spawnSync(process.execPath,[path.join(temp,'app.mjs')],{encoding:'utf8'});
+        assert.equal(run.status,0,run.stderr);assert.equal(run.stdout.replace(/\r\n/g,'\n').trim(),'0\n1 2 11 3\n4');
+        // Ejecuta el código exacto de la presentación como módulo, incluida su importación data fija.
+        const original=blocks(html).find(c=>c.includes('const fuente = '));
+        writeFileSync(path.join(temp,'editor.mjs'),original+'\nconsole.log(salida.join(" | "));');
+        const editor=spawnSync(process.execPath,[path.join(temp,'editor.mjs')],{encoding:'utf8'});
+        assert.equal(editor.status,0,editor.stderr);assert.equal(editor.stdout.trim(),'1 | 2 | 11 | 3');
+    } finally {rmSync(temp,{recursive:true,force:true});}
+    const reto=fences(guide).find(c=>c.includes('function crearCarrito'));
+    assert.ok(blocks(html).includes(reto.trimEnd()));
+    assert.deepEqual(execute(reto).output,[[1,11,0,12]]);
+});
+
+test('M60: contrato y pruebas literales detectan regresiones, conservan el error y cero',()=>{
+    const html=read('JAVASCRIPT/Avanzado/60. Pruebas de comportamiento/index.html');
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING Y ARQUITECTURA.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['TESTING Y ARQUITECTURA.md'],guide);
+    const code=blocks(html).find(c=>c.includes('const fijo = () => 500;'));
+    assert.deepEqual(JSON.parse(execute(code,'JSON.stringify(salida)').result),[true,true,true]);
+    const literal=fences(guide).find(c=>c.includes('function total(n, precio)'));
+    assert.ok(code.startsWith(literal.split('\n\n// El proveedor fijo')[0]));
+    const reto=fences(guide).find(c=>c.includes('const fallo = new Error("Proveedor desconectado")'));
+    assert.deepEqual(execute(literal+'\n'+reto).output,[[1000,0,21],[true,true,true,0]]);
+    const suite=fences(guide).find(c=>c.includes("test('normal, cero y promoción'"));
+    const temp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'curso-m60-'));
+    const {spawnSync}=require('node:child_process');
+    try {
+        fs.writeFileSync(path.join(temp,'total.test.cjs'),suite);
+        const original=literal.split('\n\n// El proveedor fijo')[0];
+        const run=source=>{
+            fs.writeFileSync(path.join(temp,'total.cjs'),source+'\nmodule.exports = { total };');
+            // Evita heredar el contexto interno del corredor padre al lanzar otro corredor.
+            const env={...process.env};delete env.NODE_TEST_CONTEXT;
+            return spawnSync(process.execPath,['--test','--test-reporter=tap',path.join(temp,'total.test.cjs')],{encoding:'utf8',env});
+        };
+        const good=run(original);assert.equal(good.status,0,good.stdout+good.stderr);
+        assert.match(good.stdout,/# pass 4/);
+        const zero=run(original.replace('n < 0','n <= 0'));assert.equal(zero.status,1);assert.match(zero.stdout,/not ok .*normal, cero y promoción/);
+        const suma=run(original.replace('n * unitario','n + unitario'));assert.equal(suma.status,1);assert.match(suma.stdout,/not ok .*normal, cero y promoción/);
+        assert.equal(run(original).status,0);
+    } finally {fs.rmSync(temp,{recursive:true,force:true});}
+});

@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-17 · 2026-12-27
+
+M58: copia selectiva de ramas, no inmutabilidad profunda ni clon universal; M59: separar instancia de módulo de entorno por llamada, URL data fija solo para editor, importación real local y Node como alternativa opcional; M60: contrato explícito de enteros seguros no negativos y proveedor síncrono, error intacto y prueba unitaria separada de integración. Mantener archivos de guía compartidos, no nuevos cursos ni tecnologías, preservar plantilla, rutas, progreso, actas y estándar. Las soluciones y pruebas son verificables, no acreditación automática de dominio. Evidencias y pendientes en AUDITORIAS, TAREAS y matriz JS.
+
 ## JS-AVANZADO-CONTENIDO-16 · 2026-12-27
 
 M57: no confundir register, instalación, activación y control. Registro voluntario de ámbito relativo exacto, sin borrar registros ajenos. Worker: waitUntil, espera normal, caché propia y sonda sintética, network-first para recursos conocidos y fallback explícito; nada de limpieza global. PING/PONG real correlacionado y modo modelo separado, retirar solo la práctica propia y explicar recarga. No asumir dominio ni extender V1.0. Evidencia en AUDITORIAS, matriz JS y TAREAS; conserva rutas y claves.

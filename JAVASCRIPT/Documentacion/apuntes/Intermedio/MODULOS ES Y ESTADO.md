@@ -29,8 +29,8 @@ export function calcularSubtotal(items) {
 ```javascript
 // Actualización inmutable: nunca muta el arreglo original recibido.
 export function agregarTarea(lista, nuevaTarea) {
-  if (!nuevaTarea || !nuevaTarea.trim()) return lista;
-  return [...lista, { id: Date.now(), texto: nuevaTarea.trim(), hecha: false }];
+  if (typeof nuevaTarea !== 'string' || !nuevaTarea.trim()) return lista; // Rechaza entradas que no sean texto.
+  return [...lista, { id: Date.now(), texto: nuevaTarea.trim(), hecha: false }]; // Ejemplo local: Date.now no garantiza IDs únicos.
 }
 ```
 
@@ -94,3 +94,87 @@ Crea dos contadores desde una fábrica que inicia en cero y preincrementa. Llama
 Antes de consultar la respuesta, anota tu predicción y contrástala con el resultado. Cambia una condición y explica cómo afectaría a tu proyecto.
 
 **Resultado esperado.** Esperas 1, 2, 1. Un 3 final revela estado compartido fuera de la fábrica.
+
+## Extensión avanzada M59 — Módulos ES y cierres léxicos
+
+**Objetivos y prerrequisitos.** Repasa funciones, alcance, referencias y M58. Distingue ámbito de módulo y estado por llamada, comprueba enlaces vivos y usa export/import sin depender de frameworks.
+
+Un módulo es como un taller compartido; la fábrica entrega a cada cliente su propia caja. Cada llamada a una función crea un entorno léxico. El cierre conserva acceso a variables de ese entorno aunque la función exterior ya haya terminado. Dos referencias a una misma función no crean nuevos entornos. En cambio, importar repetidamente la misma URL en el mismo entorno de módulos reutiliza su instancia; una variable superior puede ser compartida. El importador puede leer los enlaces vivos de export let, pero no reasignarlos.
+
+### Laboratorio con archivos reales
+
+En una carpeta de práctica crea los siguientes tres archivos. Usa el servidor HTTP local (por ejemplo el que ya empleas con la academia), no file://. Abre index.html y la consola. Si ya dispones de Node.js, también puedes ejecutar node app.mjs desde esa carpeta; es una alternativa de ejecución, no un requisito del módulo JavaScript.
+
+**contador.mjs**
+
+```javascript
+// contador.mjs: el estado exportado pertenece a esta instancia del módulo.
+export let llamadas = 0;
+// Una fábrica crea estado privado para cada consumidor.
+export function crearContador(inicio = 0) {
+  let total = inicio; // Variable capturada por el cierre.
+  return () => { // La función vive después de terminar la fábrica.
+    llamadas++; // Actualiza el enlace exportado compartido.
+    return ++total; // Actualiza únicamente el contador local.
+  };
+}
+```
+
+**app.mjs**
+
+```javascript
+// app.mjs: importación relativa, con extensión explícita.
+import { crearContador, llamadas } from './contador.mjs';
+// Las llamadas a la fábrica crean dos cierres independientes.
+const a = crearContador();
+const b = crearContador(10);
+// El enlace importado se lee antes y después de ejecutar operaciones.
+console.log(llamadas); // 0
+console.log(a(), a(), b(), a()); // 1 2 11 3
+console.log(llamadas); // 4
+```
+
+**index.html**
+
+```html
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Contadores independientes</title></head>
+<body><h1>Abre la consola para comprobar las llamadas</h1>
+<script type="module" src="./app.mjs"></script></body>
+</html>
+```
+
+Salida: 0; 1 2 11 3; 4. El enlace llamadas se actualiza en el módulo exportador; es distinto de copiar un número a otra variable. Cambia temporalmente la ruta a un archivo inexistente y lee el error antes de restaurarla. En el laboratorio embebido la URL data contiene código fijo para que el ejemplo funcione aislado; no es el patrón normal de importación ni debe generarse a partir de entradas ajenas.
+
+Export nombrado admite varios nombres; export default ofrece una exportación predeterminada por módulo. No confundas el ámbito compartido del módulo con una nueva instancia de la fábrica. Evita efectos secundarios innecesarios al importar y dependencias circulares: acceder a un enlace todavía no inicializado puede lanzar ReferenceError.
+
+### Reto progresivo y solución razonada
+
+Crea una fábrica con incrementar y reiniciar. Antes de ejecutar, predice las cuatro salidas. **Ayudas:** 1. Cada carrito conserva su inicio. 2. Guarda total dentro de la función. 3. Retorna dos funciones que cierran sobre total. 4. Contrasta con:
+
+```javascript
+// Cada llamada abre un entorno léxico independiente.
+function crearCarrito(inicio = 0) {
+  let total = inicio; // Conserva el estado sin exportarlo.
+  return {
+    incrementar: () => ++total, // Modifica solo el estado de esta llamada.
+    reiniciar: () => (total = inicio) // Recupera el inicio capturado.
+  };
+}
+const primero = crearCarrito(); // Inicia en cero.
+const segundo = crearCarrito(10); // Inicia en diez.
+console.log(primero.incrementar(), segundo.incrementar(), primero.reiniciar(), segundo.incrementar());
+```
+
+Salida: 1, 11, 0, 12. Copiar una referencia al objeto de operaciones no crea un carrito nuevo. Para probar una fábrica defectuosa desplaza total a un ámbito compartido y explica el resultado antes de restaurar.
+
+### Proyectos por grado de autonomía
+
+- Guiado: dos contadores, cada uno con su botón y estado privado.
+- Semiguiado: extrae la fábrica a un módulo y crea un adaptador DOM que usa dos instancias y ofrece reinicio independiente.
+- Autónomo: organiza dos listas de carrito con añadir, quitar y reiniciar; demuestra que no comparten estado accidentalmente y maneja entradas inválidas. No uses una API externa.
+
+**Evaluación:** independencia de estado (40 %), importación real y separación de responsabilidades (30 %), reinicio y salida reproducible (20 %), explicación de identidad y enlaces vivos (10 %).
+
+Referencias: [Módulos JavaScript (MDN)](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Modules), [Closures (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures), [import (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import).

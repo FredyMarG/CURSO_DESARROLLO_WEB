@@ -1728,6 +1728,52 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS M57: registro propio ausente al salir del ámbito',!(await container.getRegistration(full)));
   }
 
+
+  // M58–60: ejecuta el editor sandbox real; el mensaje de prueba devuelve solo su output.
+  for(const item of [
+    ['M58','58. Copias y referencias','Cali | Bogotá | 8 | false'],
+    ['M59','59. Modulos y cierres','1 | 2 | 11 | 3'],
+    ['M60','60. Pruebas de comportamiento','true | true | true']
+  ]){
+    const [label,dir,expected]=item;
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Avanzado/'+dir+'/index.html');
+    const d=page(),w=browser(),editor=d.getElementById('labEditor'),preview=d.getElementById('labPreview');
+    const run=d.querySelector('.lab-run-btn'),reset=d.querySelector('.lab-reset-btn');
+    const original=editor.value;
+    const preset=d.querySelector('.preset-btn.active[data-code]');
+    check(label+': editor original y preset coinciden, sandbox aislado',original===preset.dataset.code&&preview.getAttribute('sandbox')==='allow-scripts');
+    let result;
+    const receive=event=>{
+      if(event.source===preview.contentWindow&&event.data?.m58a60===label)result=event.data.valor;
+    };
+    w.addEventListener('message',receive);
+    try{
+      // Agrega una sonda al final del script publicado, sin modificar sus operaciones.
+      editor.value=original.replace('</script>','\nparent.postMessage({m58a60:'+JSON.stringify(label)+',valor:document.getElementById("resultado").textContent},"*");\n</script>');
+      editor.focus();
+      editor.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true,cancelable:true}));
+      for(let turn=0;turn<100&&result===undefined;turn++)await fetch('/__render_tick__',{cache:'no-store'});
+      check(label+': ejecución real por Ctrl+Enter y resultado exacto',result===expected&&d.activeElement===editor);
+      reset.click();
+      check(label+': restaurar conserva ejemplo y marco aislado',editor.value===original&&preview.srcdoc.includes(original));
+      run.click();
+      check(label+': botón ejecutar genera vista previa',preview.srcdoc.includes(original)&&d.querySelector('.lab-run-status').textContent.includes('Ejecutado'));
+    } finally {w.removeEventListener('message',receive);}
+    const quiz=d.querySelector('.quiz-container'),questions=[...quiz.querySelectorAll('.quiz-question')];
+    check(label+': tres preguntas con respuesta y retroalimentación',questions.length===3&&questions.every(q=>q.dataset.ok&&q.dataset.err));
+    questions.forEach(q=>[...q.querySelectorAll('.quiz-option')].find(o=>o.dataset.opt!==q.dataset.answer).click());
+    check(label+': errores y calificación real',questions.every(q=>q.querySelector('.quiz-feedback').classList.contains('err'))&&quiz.querySelector('.quiz-score').textContent.includes('0 / 3'));
+    quiz.querySelector('.quiz-reset-btn').click();
+    check(label+': reinicia respuestas y recupera controles',questions.every(q=>[...q.querySelectorAll('.quiz-option')].every(o=>!o.disabled)));
+    questions.forEach(q=>q.querySelector('[data-opt="'+q.dataset.answer+'"]').click());
+    check(label+': aciertos y calificación real',questions.every(q=>q.querySelector('.quiz-feedback').classList.contains('ok'))&&quiz.querySelector('.quiz-score').textContent.includes('3 / 3'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(label+' viewport '+width,()=>w.innerWidth===width);
+      check(label+': sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

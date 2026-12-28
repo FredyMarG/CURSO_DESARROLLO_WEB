@@ -88,3 +88,47 @@ console.log(pedido.detalle.cantidad, copia.detalle.cantidad, descuento); // 2, 4
 ```
 
 **Autoevaluación:** ¿spread clona el objeto interno? No. ¿El default se activa con null? No. Para el reto de clonación con structuredClone, verifica que el entorno lo soporte; la copia explícita de la rama anterior es suficiente sin APIs adicionales.
+
+## Extensión avanzada M58 — Actualización inmutable de objetos
+
+**Objetivos y prerrequisitos.** Después de M16 y las funciones, distingue igualdad de valores de identidad, reconstruye la ruta modificada sin perder campos y elige entre copia superficial, copia por ramas y clonación profunda compatible.
+
+Imagina dos fotografías de un pedido: copiar la carpeta no duplica automáticamente los documentos internos. El historial conserva sus objetos si nunca se escriben a través de otra versión.
+
+| Operación | Identidad raíz | Identidad de envío |
+| --- | --- | --- |
+| Asignar otra variable | Igual | Igual |
+| Spread de pedido | Distinta | Igual |
+| Spread de pedido y de envío | Distinta | Distinta |
+
+- Spread de objeto copia propiedades propias enumerables; no copia el prototipo ni los descriptores originales. El último valor de una clave gana. Rest recoge las restantes claves propias enumerables; el default se aplica a undefined, no a null.
+- Compartir ramas no modificadas es eficiente si todas las versiones se tratan como datos de solo lectura. Ni const ni Object.freeze ofrecen inmutabilidad profunda por sí solos. Si otro código necesita mutarlas, separa esas ramas también.
+- structuredClone es apropiado para una copia independiente de datos compatibles (por ejemplo arrays, Map, fechas y ciclos); no admite funciones y no reproduce cualquier instancia con su prototipo. No uses JSON como clon universal.
+
+### Laboratorio, reto y solución razonada
+
+En el editor M58 ejecuta primero el ejemplo de ciudad: Cali | Bogotá | 8 | false. En una copia superficial modifica envío y comprueba que el historial también cambia. Restaura el ejemplo. Añade auditoría, cambia costo a cero y verifica las identidades.
+
+**Ayudas progresivas:** 1. Identifica la propiedad que cambia. 2. Dibuja las referencias de pedido → envío y pedido → auditoría. 3. Reconstruye pedido y envío, colocando costo al final. 4. Contrasta tu código con la solución:
+
+```javascript
+// El registro histórico conserva sus tres ramas.
+const pedidoM58 = { id: 7, envio: { ciudad: "Cali", costo: 8 }, auditoria: { fecha: "2026-01-01" } };
+// Copia únicamente la ruta que necesita cambiar.
+const actualizado = { ...pedidoM58, envio: { ...pedidoM58.envio, costo: 0 } };
+// Verifica identidad y valores; auditoria seguirá compartida.
+console.log(pedidoM58.envio.costo, actualizado.envio.costo, actualizado.id);
+console.log(pedidoM58 === actualizado, pedidoM58.envio === actualizado.envio, pedidoM58.auditoria === actualizado.auditoria);
+```
+
+Resultado: 8, 0, 7 y false, false, true. Si mutas auditoria.fecha desde actualizado cambiarás también el historial: la compartición es deliberada, no un congelamiento.
+
+### Proyectos por grado de autonomía
+
+- Guiado: reproduce el laboratorio, guarda dos versiones y muestra el costo anterior y actual.
+- Semiguiado: añade una lista de artículos; cambia solo un artículo con map y copia su objeto. Mantén sin cambios la identidad de los demás.
+- Autónomo: construye historial de cambios y deshacer de un carrito con al menos tres operaciones; decide qué ramas compartir y qué invariantes preservar. Entrega entradas, salidas, casos de cero y rama compartida.
+
+**Evaluación:** comprueba que el historial no cambia (40 %), que las identidades concuerdan con el diseño (30 %), que conserva campos y cero (20 %) y que explica límites de la copia (10 %). Retoma la solución solo después de realizar la predicción.
+
+Referencias: [Spread (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax), [Object.freeze (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze), [structuredClone (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone).
