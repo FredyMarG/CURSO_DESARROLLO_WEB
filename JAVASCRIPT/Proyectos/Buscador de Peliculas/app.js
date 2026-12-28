@@ -1,8 +1,9 @@
 /**
  * ============================================================================
- * LÓGICA DE CINESEARCH — BUSCADOR DE PELÍCULAS CON OMDb API, CACHÉ Y MODO OFFLINE
+ * CINESEARCH — CATÁLOGO LOCAL, BÚSQUEDA TVmaze/OMDb, CACHÉ Y LISTAS
  * Incluye Debounce, AbortController, Skeleton Loading, Favoritas, Watchlist y
- * catálogo local SVG de respaldo para funcionar al 100% sin conexión.
+ * catálogo y pósteres SVG de respaldo; búsqueda remota requiere conexión.
+ * Depende de los controles de index.html y del CSS compartido; no de una clave obligatoria.
  * ============================================================================
  */
 "use strict";
@@ -25,6 +26,8 @@ const btnCerrarModal = document.getElementById("btn-cerrar-modal");
 const filtroTipo = document.getElementById("filtro-tipo");
 // Referencia el nodo "estado-busqueda" en estadoBusqueda para leer entradas o reflejar cambios en pantalla.
 const estadoBusqueda = document.getElementById("estado-busqueda");
+// Separa el estado de las listas de los resultados de red.
+const estadoListas = document.getElementById("estado-listas");
 // Referencia el nodo "favCount" en favCountEl para leer entradas o reflejar cambios en pantalla.
 const favCountEl = document.getElementById("favCount");
 // Referencia el nodo "watchCount" en watchCountEl para leer entradas o reflejar cambios en pantalla.
@@ -46,6 +49,12 @@ const detailCache = new Map();
 let debounceTimer = null;
 // Prepara activeController con el valor derivado de null.
 let activeController = null;
+// La búsqueda y la ficha tienen ciclos de vida independientes.
+let activeDetailController = null;
+// Conserva las listas durante la sesión si el almacenamiento está bloqueado.
+const sessionLists = new Map();
+// Claves protegidas individualmente; no se sobrescribe una lista dañada ni bloqueada.
+const protectedLists = new Set();
 let currentView = "explore"; // "explore" | "favorites" | "watchlist"
 // Variable currentResults: inicializa el arreglo de elementos ([]).
 let currentResults = [];
@@ -156,49 +165,115 @@ const DEMO_CATALOG = [
 
 // Función generarPosterSVG (recibiendo (titulo, anio, tipo)): encapsula esta lógica de Buscador de Peliculas.
 function generarPosterSVG(titulo, anio, tipo) {
-  // Prepara safeTitle con el valor derivado de String(titulo).slice(0, 26).replace(/[<>&"]/….
-  const safeTitle = String(titulo).slice(0, 26).replace(/[<>&"]/g, "");
-  // Prepara badge con el valor derivado de tipo === "series" ? "SERIE" : "PELÍCULA".
+  // Escapa delimitadores XML antes de interpolar en texto SVG; limita el título para la tarjeta.
+  const escapeXml = value => String(value).replace(/[<>&"']/g, char =>
+    ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[char]);
+  const safeTitle = escapeXml(String(titulo).slice(0, 26));
+  const safeYear = escapeXml(anio);
+  // El rótulo diferencia los dos tipos de título mostrados.
   const badge = tipo === "series" ? "SERIE" : "PELÍCULA";
-  // Prepara svg con el valor derivado de `<svg xmlns="http://www.w3.org/2000/svg" vie….
+  // La ilustración se construye localmente y no depende de un servidor de imágenes.
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
     <rect width="300" height="420" fill="url(#g)"/>
     <rect x="18" y="18" width="264" height="384" rx="14" fill="none" stroke="#facc15" stroke-opacity="0.4" stroke-width="2"/>
-    <text x="34" y="54" fill="#facc15" font-family="system-ui,sans-serif" font-size="13" font-weight="700">${badge} · ${anio}</text>
+    <text x="34" y="54" fill="#facc15" font-family="system-ui,sans-serif" font-size="13" font-weight="700">${badge} · ${safeYear}</text>
     <text x="34" y="210" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${safeTitle}</text>
     <text x="34" y="376" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12">CineSearch Offline Poster</text>
   </svg>`;
-  // Entrega `data:image/svg+xml;utf8,${encodeURIComponen al invocador.
+  // Codifica el SVG como recurso de imagen para evitar que los delimitadores rompan la URL.
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 // 2. PERSISTENCIA DE FAVORITAS Y WATCHLIST
+// Una lista recuperada de JSON o de la red puede contener registros inválidos.
+function normalizeMovies(items) {
+  if (!Array.isArray(items)) return [];
+  const seen = new Set();
+  const valid = [];
+  for (const item of items) {
+    if (!item || typeof item.imdbID !== "string" || !item.imdbID.trim() ||
+        typeof item.Title !== "string" || !item.Title.trim() || seen.has(item.imdbID)) continue;
+    seen.add(item.imdbID);
+    // Solo se conservan los campos usados por la interfaz y siempre como cadenas.
+    const movie = { imdbID: item.imdbID, Title: item.Title };
+    for (const field of ["Year", "Type", "Poster", "Genre", "Director", "Network", "Plot", "imdbRating"]) {
+      if (typeof item[field] === "string") movie[field] = item[field];
+    }
+    movie.Year ||= "N/A";
+    movie.Type ||= "movie";
+    valid.push(movie);
+  }
+  return valid;
+}
+
+// Identifica la lista afectada sin confundirla con el estado de una consulta.
+function protectList(key, reason) {
+  protectedLists.add(key);
+  const names = [...protectedLists].map(k => k === LS_FAV ? "Favoritas" : "Por ver");
+  estadoListas.textContent = `${names.join(" y ")}: ${reason} Cambios solo en esta sesión para las listas protegidas.`;
+}
+
+// Para listas saludables, relee antes de cada operación y evita sobrescribir cambios de otra pestaña.
 function readList(key) {
-  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
+  if (protectedLists.has(key)) return (sessionLists.get(key) || []).slice();
+  let items = [];
   try {
-    // Recupera datos persistidos en localStorage para inicializar parsed.
-    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
-    // Entrega Array.isArray(parsed) ? parsed : [] al invocador.
-    return Array.isArray(parsed) ? parsed : [];
+    const raw = localStorage.getItem(key);
+    const parsed = raw === null ? [] : JSON.parse(raw);
+    if (!Array.isArray(parsed)) throw new TypeError("Se esperaba una lista");
+    items = normalizeMovies(parsed);
+    if (items.length !== parsed.length) protectList(key, "Se recuperaron registros válidos; la copia original se conserva.");
   } catch {
-    // Entrega [] al invocador.
-    return [];
+    // Conserva también la última lista válida si la lectura deja de estar disponible.
+    items = sessionLists.get(key) || [];
+    protectList(key, "No se pudo leer la copia guardada.");
   }
+  sessionLists.set(key, items);
+  return items.slice();
 }
 
-// Función saveList (recibiendo (key, items)): encapsula esta lógica de Buscador de Peliculas.
 function saveList(key, items) {
-  // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
+  const valid = normalizeMovies(items);
+  sessionLists.set(key, valid);
+  if (protectedLists.has(key)) return;
   try {
-    // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
-    localStorage.setItem(key, JSON.stringify(items));
+    localStorage.setItem(key, JSON.stringify(valid));
   } catch {
-    // Ignora errores de almacenamiento en modo privado
+    // No promete persistencia cuando el navegador impide escribir.
+    protectList(key, "No se pudo guardar la lista.");
   }
 }
 
-// Función syncCounters (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
+// Convierte una respuesta TVmaze a los campos de la vista sin confiar en tipos externos.
+function normalizeTvmaze(items) {
+  if (!Array.isArray(items)) throw new TypeError("Respuesta TVmaze no es una lista");
+  const text = value => typeof value === "string" ? value : "";
+  const movies = [];
+  for (const entry of items) {
+    const show = entry?.show;
+    // El ID y el nombre distinguen un resultado válido de datos incompletos.
+    if (!Number.isSafeInteger(show?.id) || show.id <= 0 || !text(show.name).trim()) continue;
+    const rating = show.rating?.average;
+    movies.push({
+      imdbID: `tvmaze-${show.id}`,
+      Title: show.name,
+      Year: text(show.premiered).slice(0, 4) || "N/A",
+      Type: "series",
+      Poster: text(show.image?.medium) || text(show.image?.original) || "N/A",
+      Genre: Array.isArray(show.genres) ? show.genres.filter(value => typeof value === "string").join(", ") || "Serie" : "Serie",
+      // TVmaze expone cadena/plataforma; no es la dirección de la película.
+      Network: text(show.network?.name) || text(show.webChannel?.name) || "TVmaze",
+      // La API entrega resumen con etiquetas; se muestra texto, nunca HTML remoto.
+      Plot: text(show.summary).replace(/<[^>]+>/g, "").trim() || "Sin sinopsis disponible.",
+      imdbRating: typeof rating === "number" && Number.isFinite(rating) ? String(rating) : "N/A"
+    });
+  }
+  if (items.length && !movies.length) throw new TypeError("Respuesta TVmaze sin registros válidos");
+  return normalizeMovies(movies);
+}
+
+// Recalcula contadores a partir de las listas independientes, no de la búsqueda actual.
 function syncCounters() {
   // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   if (favCountEl) favCountEl.textContent = String(readList(LS_FAV).length);
@@ -206,13 +281,13 @@ function syncCounters() {
   if (watchCountEl) watchCountEl.textContent = String(readList(LS_WATCH).length);
 }
 
-// Función toggleItemInList (recibiendo (key, movie)): encapsula esta lógica de Buscador de Peliculas.
+// Alterna pertenencia por identidad: no se duplica el mismo ID de una lista.
 function toggleItemInList(key, movie) {
-  // Prepara list con el valor derivado de readList(key).
+  // Lee el estado vigente antes de modificar la lista elegida.
   const list = readList(key);
-  // Constante idx: almacena la función flecha que procesa esta acción en Buscador de Peliculas.
+  // findIndex devuelve -1 si la película no está guardada.
   const idx = list.findIndex((item) => item.imdbID === movie.imdbID);
-  // Bifurca la lógica cuando se cumple (idx >= 0) list.splice(idx, 1).
+  // Retira un registro existente o añade el nuevo, nunca ambos.
   if (idx >= 0) list.splice(idx, 1);
   else list.push(movie);
   saveList(key, list);
@@ -232,33 +307,33 @@ function renderSkeletons(count = 4) {
   }
 }
 
-// Función getFilteredList (recibiendo (items)): encapsula esta lógica de Buscador de Peliculas.
+// Filtra una lista sin mutarla: el filtro no elimina favoritas ni modifica la caché.
 function getFilteredList(items) {
-  // Captura el valor actual ingresado en el control para procesarlo en typeFilter.
+  // Lee el filtro de tipo; all representa ausencia de filtro.
   const typeFilter = filtroTipo ? filtroTipo.value : "all";
-  // Compara valor y tipo sin coerción implícita (typeFilter === "all").
+  // Sin filtro, devuelve la colección completa.
   if (typeFilter === "all") return items;
-  // Entrega items.filter((m) => (m.Type || "movie") ===  al invocador.
+  // En otro caso muestra solo el tipo solicitado.
   return items.filter((m) => (m.Type || "movie") === typeFilter);
 }
 
-// Función renderActiveView (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
+// Selecciona la colección correspondiente a la vista y aplica el filtro sin cambiar los datos.
 function renderActiveView() {
-  // Prepara source con el valor derivado de currentResults.
+  // Explorar usa los resultados de la última consulta válida.
   let source = currentResults;
-  // Compara valor y tipo sin coerción implícita (currentView === "favorites") source = readLi).
+  // Las listas guardadas son independientes de la consulta.
   if (currentView === "favorites") source = readList(LS_FAV);
   else if (currentView === "watchlist") source = readList(LS_WATCH);
 
-  // Prepara filtered con el valor derivado de getFilteredList(source).
+  // Aplica el mismo filtro de tipo a la vista seleccionada.
   const filtered = getFilteredList(source);
   renderizarPeliculas(filtered);
 }
 
-// Función renderizarPeliculas (recibiendo (peliculas)): encapsula esta lógica de Buscador de Peliculas.
+// Dibuja tarjetas desde registros normalizados; no interpreta contenido remoto como marcado.
 function renderizarPeliculas(peliculas) {
   gridPeliculas.innerHTML = "";
-  // Corta la ejecución temprana si falta peliculas.length para evitar referencias nulas.
+  // Una colección vacía necesita un estado explicativo, no una tarjeta ficticia.
   if (!peliculas.length) {
     // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
     const msg = document.createElement("p");
@@ -272,22 +347,24 @@ function renderizarPeliculas(peliculas) {
     return;
   }
 
-  // Prepara favIds con el valor derivado de new Set(readList(LS_FAV).map((m) => m.imdbID….
+  // Set permite comprobar pertenencia por ID sin recorrer la lista para cada tarjeta.
   const favIds = new Set(readList(LS_FAV).map((m) => m.imdbID));
-  // Prepara watchIds con el valor derivado de new Set(readList(LS_WATCH).map((m) => m.imdb….
+  // Mantiene un conjunto independiente para la lista por ver.
   const watchIds = new Set(readList(LS_WATCH).map((m) => m.imdbID));
 
   peliculas.forEach((pelicula) => {
-    // Prepara tarjeta con el valor derivado de document.createElement("article").
+    // Agrupa contenido y controles del título en un artículo independiente.
     const tarjeta = document.createElement("article");
     tarjeta.className = "card-pelicula";
 
-    // Prepara fallbackSvg con el valor derivado de generarPosterSVG(pelicula.Title, pelicula.Ye….
+    // Genera ilustración local antes de intentar la URL remota.
     const fallbackSvg = generarPosterSVG(pelicula.Title, pelicula.Year, pelicula.Type);
-    // Prepara urlPoster con el valor derivado de pelicula.Poster && pelicula.Poster !== "N/A"….
-    const urlPoster = pelicula.Poster && pelicula.Poster !== "N/A" ? pelicula.Poster : fallbackSvg;
+    // No usa protocolos arbitrarios extraídos de red o almacenamiento.
+    // Solo se permiten imágenes remotas HTTPS; el respaldo SVG lo genera esta aplicación.
+    const urlPoster = typeof pelicula.Poster === "string" && /^https:\/\//i.test(pelicula.Poster)
+      ? pelicula.Poster : fallbackSvg;
 
-    // Prepara img con el valor derivado de document.createElement("img").
+    // Carga diferida de imágenes; onerror instala un respaldo una sola vez.
     const img = document.createElement("img");
     img.src = urlPoster;
     img.alt = pelicula.Title;
@@ -316,6 +393,7 @@ function renderizarPeliculas(peliculas) {
     btnDetail.type = "button";
     btnDetail.dataset.action = "detail";
     btnDetail.dataset.id = pelicula.imdbID;
+    btnDetail.setAttribute("aria-label", "Ver detalle: " + pelicula.Title);
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     btnDetail.textContent = "Ver Detalle";
 
@@ -329,6 +407,8 @@ function renderizarPeliculas(peliculas) {
     btnFav.className = "btn-icon" + (favIds.has(pelicula.imdbID) ? " is-active" : "");
     btnFav.dataset.action = "fav";
     btnFav.dataset.id = pelicula.imdbID;
+    btnFav.setAttribute("aria-pressed", String(favIds.has(pelicula.imdbID)));
+    btnFav.setAttribute("aria-label", "Favorita: " + pelicula.Title);
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     btnFav.textContent = favIds.has(pelicula.imdbID) ? "⭐ Favorita" : "☆ Favorita";
 
@@ -338,6 +418,8 @@ function renderizarPeliculas(peliculas) {
     btnWatch.className = "btn-icon" + (watchIds.has(pelicula.imdbID) ? " is-active" : "");
     btnWatch.dataset.action = "watch";
     btnWatch.dataset.id = pelicula.imdbID;
+    btnWatch.setAttribute("aria-pressed", String(watchIds.has(pelicula.imdbID)));
+    btnWatch.setAttribute("aria-label", "Por ver: " + pelicula.Title);
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     btnWatch.textContent = watchIds.has(pelicula.imdbID) ? "✓ Por Ver" : "+ Por Ver";
 
@@ -357,7 +439,7 @@ function omdbUrl(params, apiKey) {
   return url;
 }
 
-// Función mostrarCatalogoLocal (recibiendo (key)): encapsula esta lógica de Buscador de Peliculas.
+// Busca entre los datos incluidos y anuncia que no son resultados en vivo.
 function mostrarCatalogoLocal(key) {
   // Busca coincidencias por título, género, director o año dentro del catálogo local.
   const query = String(key || "").trim().toLowerCase();
@@ -370,11 +452,11 @@ function mostrarCatalogoLocal(key) {
   currentResults = locales;
   // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   estadoBusqueda.textContent = !query
-    ? "Catálogo demo listo. Puedes activar la búsqueda en OMDb con tu propia clave."
+    ? "Catálogo demo listo. Busca series en TVmaze sin clave o consulta OMDb con tu propia clave."
     : locales.length
       ? `📦 Catálogo local: ${locales.length} coincidencia(s) para "${query}".`
       : `Sin coincidencias para "${query}" en el catálogo local. Prueba otro título, género o activa tu clave OMDb.`;
-  renderActiveView();
+  if (currentView === "explore") renderActiveView();
 }
 
 // Invalida la identidad antes de cancelar, incluso si fetch ignora la señal.
@@ -387,21 +469,21 @@ function cancelarBusquedaActiva() {
   anterior?.abort();
 }
 
-// Función asíncrona buscarPeliculas (recibiendo (consulta)): encapsula esta lógica de Buscador de Peliculas.
+// Busca por término y proveedor, con una identidad de solicitud independiente de la caché.
 async function buscarPeliculas(consulta) {
-  // Prepara key con el valor derivado de consulta.toLowerCase().
+  // Normaliza para evitar diferencias de mayúsculas en la caché.
   const key = consulta.trim().toLowerCase();
   // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
   cancelarBusquedaActiva();
 
-  // Bifurca la lógica cuando se cumple (searchCache.has(key) con la misma fuente).
+  // Una coincidencia en la caché evita otra petición para ese proveedor.
   const cacheKey = (apiKey ? "omdb:" : "online:") + key;
   if (searchCache.has(cacheKey)) {
     currentResults = searchCache.get(cacheKey);
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     estadoBusqueda.textContent = `⚡ Resultados cargados desde caché (${currentResults.length}).`;
-    renderActiveView();
+    if (currentView === "explore") renderActiveView();
     return;
   }
 
@@ -409,7 +491,7 @@ async function buscarPeliculas(consulta) {
   const controller = new AbortController();
   // Solo esta solicitud puede publicar resultados.
   activeController = controller;
-  renderSkeletons(4);
+  if (currentView === "explore") renderSkeletons(4);
   estadoBusqueda.textContent = `Buscando "${consulta}" en línea...`;
 
   // Si no hay clave OMDb, consulta en vivo la API pública TVmaze (sin clave y con CORS *) combinada con coincidencias locales.
@@ -427,23 +509,16 @@ async function buscarPeliculas(consulta) {
       const shows = await respuesta.json();
       // La edición puede invalidar la solicitud durante la lectura del JSON.
       if (activeController !== controller) return;
-      const remotos = (Array.isArray(shows) ? shows : []).map(({ show }) => ({
-        imdbID: `tvmaze-${show.id}`,
-        Title: show.name || "Sin título",
-        Year: (show.premiered || "").slice(0, 4) || "N/A",
-        Type: "series",
-        Poster: show.image?.medium || show.image?.original || "N/A",
-        Genre: Array.isArray(show.genres) && show.genres.length ? show.genres.join(", ") : "Serie",
-        Director: show.network?.name || show.webChannel?.name || "TVmaze",
-        Plot: (show.summary || "").replace(/<[^>]+>/g, "").trim() || "Sin sinopsis disponible.",
-        imdbRating: show.rating?.average ? String(show.rating.average) : "N/A"
-      }));
+      const remotos = normalizeTvmaze(shows);
       const combinados = [...locales];
-      const vistos = new Set(locales.map((m) => m.Title.toLowerCase()));
+      // Combina coincidencias locales/remotas de misma obra, sin confundir títulos homónimos de diferente año/tipo.
+      const signature = item => `${item.Title.toLowerCase()}|${item.Year.slice(0, 4)}|${item.Type}`;
+      const vistos = new Set(locales.map(signature));
       for (const item of remotos) {
-        if (!vistos.has(item.Title.toLowerCase())) {
+        const key = signature(item);
+        if (!vistos.has(key)) {
           combinados.push(item);
-          vistos.add(item.Title.toLowerCase());
+          vistos.add(key);
         }
       }
       searchCache.set(cacheKey, combinados);
@@ -451,10 +526,10 @@ async function buscarPeliculas(consulta) {
       estadoBusqueda.textContent = combinados.length
         ? `🌐 ${combinados.length} resultado(s) encontrados en línea para "${consulta}".`
         : `Sin coincidencias en línea para "${consulta}".`;
-      renderActiveView();
+      if (currentView === "explore") renderActiveView();
     } catch (error) {
       // Ignora errores de solicitudes obsoletas.
-      if (activeController !== controller || error.name === "AbortError") return;
+      if (activeController !== controller || error?.name === "AbortError") return;
       mostrarCatalogoLocal(key);
     } finally {
       // Solo limpia su propia referencia.
@@ -470,25 +545,27 @@ async function buscarPeliculas(consulta) {
       omdbUrl({ s: consulta }, apiKey),
       { signal: controller.signal }
     );
-    // Prepara datos con el valor derivado de await respuesta.json().
+    // Leer y analizar JSON es asíncrono; comprueba vigencia después.
     const datos = await respuesta.json();
     // Comprueba la identidad antes de publicar o almacenar resultados.
     if (activeController !== controller) return;
 
-    // Compara valor y tipo sin coerción implícita (respuesta.ok && datos.Response === "True" &&).
-    if (respuesta.ok && datos.Response === "True" && Array.isArray(datos.Search)) {
-      searchCache.set(cacheKey, datos.Search);
-      currentResults = datos.Search;
+    // Compara valor y tipo sin coerción implícita (respuesta.ok && datos?.Response === "True" &&).
+    if (respuesta.ok && datos?.Response === "True" && Array.isArray(datos.Search)) {
+      const valid = normalizeMovies(datos.Search);
+      if (datos.Search.length && !valid.length) throw new TypeError("Respuesta OMDb sin títulos válidos");
+      currentResults = valid;
+      searchCache.set(cacheKey, valid);
       // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-      estadoBusqueda.textContent = `✅ ${datos.Search.length} resultados en vivo desde OMDb.`;
-      renderActiveView();
+      estadoBusqueda.textContent = `✅ ${currentResults.length} resultados en vivo desde OMDb.`;
+      if (currentView === "explore") renderActiveView();
     } else {
       // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
-      throw new Error(datos.Error || "Sin resultados en API");
+      throw new Error(datos?.Error || "Sin resultados en API");
     }
   } catch (error) {
     // Solo un fallo vigente puede activar el respaldo local.
-    if (activeController !== controller || error.name === "AbortError") return;
+    if (activeController !== controller || error?.name === "AbortError") return;
     mostrarCatalogoLocal(key);
   } finally {
     // Una solicitud obsoleta nunca limpia el controlador de otra.
@@ -498,7 +575,7 @@ async function buscarPeliculas(consulta) {
 
 // 5. DETALLES EN <dialog> CON CACHÉ Y RESPALDO LOCAL
 async function verDetalles(imdbID) {
-  // Prepara pelicula con el valor derivado de detailCache.get(imdbID) || DEMO_CATALOG.find….
+  // Prefiere una ficha ya completa; después consulta las colecciones disponibles.
   let pelicula =
     detailCache.get(imdbID) ||
     currentResults.find((m) => m.imdbID === imdbID) ||
@@ -508,28 +585,41 @@ async function verDetalles(imdbID) {
   // Captura el valor actual ingresado en el control para procesarlo en apiKey.
   const apiKey = apiKeyInput.value.trim();
 
-  // Bifurca la lógica cuando se cumple (apiKey && (!pelicula || !pelicula.Plot).
-  if (apiKey && (!pelicula || !pelicula.Plot)) {
+  // Bifurca la lógica cuando se cumple (apiKey && (!pelicula || !pelicula.Plot || pelicula.Plot === "N/A").
+  // Una nueva selección invalida la ficha anterior aunque fetch no respete AbortSignal.
+  activeDetailController?.abort();
+  const controller = new AbortController();
+  activeDetailController = controller;
+  const loading = document.createElement("h2");
+  loading.id = "cine-detail-title";
+  loading.textContent = "Cargando ficha…";
+  modalContenido.replaceChildren(loading);
+  if (!modal.open) modal.showModal();
+
+  if (apiKey && (!pelicula || !pelicula.Plot || pelicula.Plot === "N/A") && !imdbID.startsWith("tvmaze-")) {
     // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Buscador de Peliculas.
     try {
       // Ejecuta la petición HTTP mediante Fetch y almacena la respuesta en res.
-      const res = await fetch(omdbUrl({ i: imdbID, plot: "full" }, apiKey));
-      // Prepara data con el valor derivado de await res.json().
+      const res = await fetch(omdbUrl({ i: imdbID, plot: "full" }, apiKey), { signal: controller.signal });
+      // Procesa el cuerpo antes de verificar nuevamente identidad y apertura.
       const data = await res.json();
-      // Compara valor y tipo sin coerción implícita (res.ok && data.Response === "True").
-      if (res.ok && data.Response === "True") {
-        pelicula = data;
-        detailCache.set(imdbID, data);
+      // Compara valor y tipo sin coerción implícita (res.ok && data?.Response === "True").
+      if (activeDetailController !== controller || !modal.open) return;
+      const [normalized] = normalizeMovies([data]);
+      if (res.ok && data?.Response === "True" && normalized?.imdbID === imdbID) {
+        pelicula = normalized;
+        detailCache.set(imdbID, normalized);
       }
     } catch {
       // Mantiene el respaldo local si está disponible
     }
   }
 
-  // Corta la ejecución temprana si falta pelicula para evitar referencias nulas.
+  // Cerrar la ficha también invalida la entrega tardía, incluidas respuestas con error.
+  if (activeDetailController !== controller || !modal.open) return;
+  activeDetailController = null;
   if (!pelicula) {
-    modalContenido.innerHTML = "<h2>⚠️ Detalle no disponible</h2><p>Se necesita una clave de OMDb y conexión para consultar la ficha completa.</p>";
-    modal.showModal();
+    modalContenido.innerHTML = `<h2 id="cine-detail-title">⚠️ Detalle no disponible</h2><p>Se necesita una clave de OMDb y conexión para consultar la ficha completa.</p>`;
     // Sale de la función sin ejecutar acciones adicionales.
     return;
   }
@@ -537,6 +627,7 @@ async function verDetalles(imdbID) {
   modalContenido.innerHTML = "";
   // Prepara title con el valor derivado de document.createElement("h2").
   const title = document.createElement("h2");
+  title.id = "cine-detail-title";
   // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
   title.textContent = `${pelicula.Title} (${pelicula.Year})`;
   // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
@@ -545,19 +636,20 @@ async function verDetalles(imdbID) {
   genre.append(pelicula.Genre || "No especificado");
   // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const dir = document.createElement("p");
-  dir.innerHTML = `<strong>Director:</strong> `;
-  dir.append(pelicula.Director || "No especificado");
+  // Las fichas TVmaze históricas podían guardar la cadena como Director; no se presenta como tal.
+  const isTvmaze = pelicula.imdbID.startsWith("tvmaze-");
+  dir.innerHTML = isTvmaze ? "<strong>Cadena/plataforma:</strong> " : "<strong>Director:</strong> ";
+  dir.append(isTvmaze ? pelicula.Network || pelicula.Director || "No especificada" : pelicula.Director || "No especificado");
   // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const plot = document.createElement("p");
   plot.innerHTML = `<strong>Sinopsis:</strong> `;
   plot.append(pelicula.Plot || "Sin sinopsis disponible.");
   // Construye un nodo <p> en memoria para renderizar el resultado sin usar innerHTML.
   const rating = document.createElement("p");
-  rating.innerHTML = `<strong>Calificación IMDb:</strong> ⭐ `;
+  rating.innerHTML = pelicula.imdbID.startsWith("tvmaze-") ? "<strong>Calificación TVmaze:</strong> ⭐ " : "<strong>Calificación IMDb:</strong> ⭐ ";
   rating.append(pelicula.imdbRating || "N/A");
 
   modalContenido.append(title, genre, dir, plot, rating);
-  modal.showModal();
 }
 
 // 6. EVENTOS Y ARRANQUE INICIAL
@@ -567,11 +659,15 @@ buscadorInput.addEventListener("input", (evento) => {
   cancelarBusquedaActiva();
   // Captura el valor actual ingresado en el control para procesarlo en busqueda.
   const busqueda = evento.target.value.trim();
+  // Una edición libre deja de representar una sugerencia seleccionada.
+  contenedorSugerencias.querySelectorAll(".btn-sugerencia").forEach(btn => { btn.classList.remove("activo"); btn.setAttribute("aria-pressed", "false"); });
 
-  // Si el campo está vacío, restaura el catálogo destacado; si hay clave OMDb exige 3+ letras, y en modo local filtra desde 2 letras.
+  // Buscar es una acción de Explorar; un cambio posterior de vista no será revertido por el temporizador.
+  currentView = "explore";
+  updateTabUI();
+  // OMDb exige tres caracteres; TVmaze recibe una consulta no vacía.
   const apiKey = apiKeyInput.value.trim();
   if (!busqueda) {
-    contenedorSugerencias.querySelectorAll(".btn-sugerencia").forEach((btn) => btn.classList.remove("activo"));
     currentResults = DEMO_CATALOG;
     estadoBusqueda.textContent = "Mostrando catálogo destacado (escribe para buscar).";
     renderActiveView();
@@ -585,15 +681,22 @@ buscadorInput.addEventListener("input", (evento) => {
   }
 
   debounceTimer = setTimeout(() => {
-    currentView = "explore";
-    updateTabUI();
-    buscarPeliculas(busqueda);
+    if (currentView === "explore") buscarPeliculas(busqueda);
   }, 250);
+});
+
+// Cambiar la clave no deja que una búsqueda anterior publique datos de otra configuración.
+apiKeyInput.addEventListener("input", () => {
+  clearTimeout(debounceTimer);
+  cancelarBusquedaActiva();
+  for (const key of searchCache.keys()) if (key.startsWith("omdb:")) searchCache.delete(key);
+  estadoBusqueda.textContent = "Configuración actualizada. Escribe o elige una sugerencia para buscar.";
+  renderActiveView();
 });
 
 // Escucha el evento "click" en contenedorSugerencias para actualizar el estado y la vista ante la interacción.
 contenedorSugerencias.addEventListener("click", (evento) => {
-  // Prepara boton con el valor derivado de evento.target.closest(".btn-sugerencia").
+  // El clic puede originarse en un icono o texto del botón de sugerencia.
   const boton = evento.target.closest(".btn-sugerencia");
   // Corta la ejecución temprana si falta boton para evitar referencias nulas.
   if (!boton) return;
@@ -604,6 +707,7 @@ contenedorSugerencias.addEventListener("click", (evento) => {
   contenedorSugerencias.querySelectorAll(".btn-sugerencia").forEach((btn) => {
     // Ejecuta esta operación dentro del flujo interactivo (btn.classList.toggle("activo", btn === boton).
     btn.classList.toggle("activo", btn === boton);
+    btn.setAttribute("aria-pressed", String(btn === boton));
   });
   currentView = "explore";
   updateTabUI();
@@ -612,7 +716,7 @@ contenedorSugerencias.addEventListener("click", (evento) => {
 
 // Escucha el evento "click" en gridPeliculas para actualizar el estado y la vista ante la interacción.
 gridPeliculas.addEventListener("click", (evento) => {
-  // Prepara btn con el valor derivado de evento.target.closest("button[data-action]").
+  // Delegación en el contenedor estable: las tarjetas se regeneran.
   const btn = evento.target.closest("button[data-action]");
   // Corta la ejecución temprana si falta btn para evitar referencias nulas.
   if (!btn) return;
@@ -624,7 +728,8 @@ gridPeliculas.addEventListener("click", (evento) => {
     readList(LS_WATCH).find((m) => m.imdbID === id) ||
     DEMO_CATALOG.find((m) => m.imdbID === id);
 
-  // Compara valor y tipo sin coerción implícita (btn.dataset.action === "detail") verDetalles).
+  // Conserva el foco solo cuando se reconstruye el control que tenía el foco.
+  const hadFocus = document.activeElement === btn;
   if (btn.dataset.action === "detail") verDetalles(id);
   else if (btn.dataset.action === "fav" && movie) {
     toggleItemInList(LS_FAV, movie);
@@ -633,16 +738,22 @@ gridPeliculas.addEventListener("click", (evento) => {
     toggleItemInList(LS_WATCH, movie);
     renderActiveView();
   }
+  if (hadFocus && btn.dataset.action !== "detail") {
+    // Mantener el foco incluso si la acción elimina el título de la lista actual.
+    const replacement = [...gridPeliculas.querySelectorAll("button[data-action]")].find(candidate =>
+      candidate.dataset.id === id && candidate.dataset.action === btn.dataset.action);
+    (replacement || [...tabButtons].find(tab => tab.dataset.view === currentView))?.focus();
+  }
 });
 
-// Función updateTabUI (sin parámetros): encapsula esta lógica de Buscador de Peliculas.
+// Sincroniza el botón de vista activo con su estado accesible.
 function updateTabUI() {
   tabButtons.forEach((tab) => {
-    // Lee el metadato HTML data-* asociado en active para decidir la variante a ejecutar.
+    // Compara el identificador de vista de cada botón con el estado actual.
     const active = tab.dataset.view === currentView;
-    // Ejecuta esta operación dentro del flujo interactivo (tab.classList.toggle("is-active", active);).
+    // El estilo visual y aria-pressed coinciden con la selección.
     tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
+    tab.setAttribute("aria-pressed", String(active));
   });
 }
 
@@ -650,23 +761,40 @@ tabButtons.forEach((tab) => {
   // Escucha el evento "click" en tab para actualizar el estado y la vista ante la interacción.
   tab.addEventListener("click", () => {
     currentView = tab.dataset.view;
+    // Una nueva selección de vista tiene prioridad sobre una búsqueda aún en debounce.
+    if (currentView !== "explore") clearTimeout(debounceTimer);
+    syncCounters();
     updateTabUI();
     renderActiveView();
   });
 });
 
-// Bifurca la lógica cuando se cumple (filtroTipo).
+// El filtro es opcional para reusar el render en una práctica reducida.
 if (filtroTipo) {
   // Escucha el evento "change" en filtroTipo para actualizar el estado y la vista ante la interacción.
   filtroTipo.addEventListener("change", renderActiveView);
 }
 
 // Escucha el evento "click" en btnCerrarModal para actualizar el estado y la vista ante la interacción.
-btnCerrarModal.addEventListener("click", () => modal.close());
+function cancelDetail() {
+  const previous = activeDetailController;
+  activeDetailController = null;
+  previous?.abort();
+}
+
+btnCerrarModal.addEventListener("click", () => {
+  cancelDetail();
+  modal.close();
+});
+modal.addEventListener("cancel", cancelDetail);
+modal.addEventListener("close", () => {
+  // El evento close puede llegar después de una nueva apertura.
+  if (!modal.open) cancelDetail();
+});
 
 // Carga inicial del catálogo destacado
 syncCounters();
 currentResults = DEMO_CATALOG;
 // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-estadoBusqueda.textContent = "Catálogo demo listo. Puedes activar la búsqueda en OMDb con tu propia clave.";
+estadoBusqueda.textContent = "Catálogo demo listo. Busca series en TVmaze sin clave o consulta OMDb con tu propia clave.";
 renderActiveView();

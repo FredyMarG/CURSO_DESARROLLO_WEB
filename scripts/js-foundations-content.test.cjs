@@ -2627,3 +2627,69 @@ test('Proyectos 07/08: ejemplos literales reproducibles',()=>{
   const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
  }
 });
+
+// Regresiones de datos no confiables y de operaciones obsoletas en proyectos 09/10.
+function project09Fixture(raw, blocked = false) {
+ const node={textContent:'',addEventListener(){},querySelectorAll(){return[];},classList:{toggle(){}}};
+ let stored=raw,writes=0;
+ const source=read('JAVASCRIPT/Proyectos/Mini Ecommerce/app.js').replace(/    renderCart\(\);\n\}\)\(\);\s*$/, '    globalThis.inspect = {cart, loadCart, saveCart, getRemainingStock, PRODUCTS, writable:()=>storageWritable};\n})();');
+ const ctx={document:{getElementById:()=>node},localStorage:{getItem:()=>stored,setItem(k,v){if(blocked)throw Error('denegado');stored=v;writes++;}}};
+ vm.runInNewContext(source,ctx);
+ return {api:ctx.inspect,node,stored:()=>stored,writes:()=>writes};
+}
+function project10Fixture(initial={},blocked=false){
+ const nodes=new Map(),requests=[],store=new Map(Object.entries(initial));
+ function el(){return {open:false,value:'',textContent:'',innerHTML:'',children:[],addEventListener(type,fn){if(type==='close')this.closeEvent=fn;else this[type]=fn;},setAttribute(){},classList:{toggle(){}},append(...children){this.children.push(...children);},replaceChildren(...children){this.children=children;},showModal(){this.open=true;},close(){this.open=false;this.closeEvent?.();},querySelectorAll(){return[];}};}
+ const get=id=>{if(!nodes.has(id))nodes.set(id,el());return nodes.get(id);};
+ const ctx={console,document:{getElementById:get,querySelectorAll:()=>[],createElement:el},localStorage:{getItem:k=>store.get(k)??null,setItem(k,v){if(blocked)throw Error('denegado');store.set(k,v);}},URL,URLSearchParams,AbortController,setTimeout,clearTimeout,fetch:(url,opts)=>new Promise(resolve=>requests.push({url,signal:opts?.signal,deliver:data=>resolve({ok:true,json:async()=>data})}))};
+ const source=read('JAVASCRIPT/Proyectos/Buscador de Peliculas/app.js').replace(/\/\/ Carga inicial del catálogo destacado[\s\S]*$/, 'globalThis.inspect = {readList,saveList,verDetalles,generarPosterSVG,normalizeTvmaze,LS_FAV,LS_WATCH};');
+ vm.runInNewContext(source,ctx);return {api:ctx.inspect,requests,get,store};
+}
+test('Proyecto 09 Ecommerce: recupera por catálogo, acota y conserva copia incompatible',()=>{
+ const raw=JSON.stringify([null,{id:3,qty:2,price:-100,name:'<img src=x onerror=alert(1)>'},{id:3,qty:99},{id:99,qty:3},{id:1,qty:'4'},{id:5,qty:1}]);
+ const f=project09Fixture(raw);
+ assert.deepEqual(JSON.parse(JSON.stringify(f.api.cart.map(({id,qty,price,name})=>({id,qty,price,name})))),[{id:3,qty:3,price:279,name:'Monitor IPS 27" QHD'},{id:5,qty:1,price:95,name:'SSD NVMe 1 TB Gen4'}]);
+ assert.equal(f.api.getRemainingStock(f.api.PRODUCTS[2]),0);assert.equal(f.api.writable(),false);
+ f.api.saveCart();assert.equal(f.writes(),0);assert.equal(f.stored(),raw);assert.match(f.node.textContent,/solo en esta sesión/);
+ for(const invalid of ['null','{}','"texto"','{']){const bad=project09Fixture(invalid);assert.equal(bad.api.cart.length,0);assert.equal(bad.api.writable(),false);bad.api.saveCart();assert.equal(bad.stored(),invalid);}
+});
+test('Proyecto 09 Ecommerce: almacenamiento saludable y escritura denegada',()=>{
+ const f=project09Fixture(null);assert.equal(f.writes(),0);assert.equal(f.api.writable(),true);
+ f.api.cart.push({...f.api.PRODUCTS[0],qty:2});f.api.saveCart();assert.equal(f.writes(),1);assert.equal(JSON.parse(f.stored())[0].qty,2);
+ const denied=project09Fixture(null,true);denied.api.cart.push({...denied.api.PRODUCTS[0],qty:1});denied.api.saveCart();assert.equal(denied.api.cart.length,1);assert.equal(denied.api.writable(),false);assert.equal(denied.stored(),null);
+});
+test('Proyecto 10 CineSearch: listas independientes protegen copias y releen cambios sanos',()=>{
+ const raw=JSON.stringify([null,{imdbID:'tt123',Title:'Uno'},{imdbID:'tt123',Title:'Duplicado'}]);
+ const f=project10Fixture({cinesearch_favorites_v1:raw});
+ const {LS_FAV,LS_WATCH,readList,saveList}=f.api;
+ assert.equal(readList(LS_FAV).length,1);saveList(LS_FAV,[]);assert.equal(readList(LS_FAV).length,0);assert.equal(f.store.get(LS_FAV),raw);
+ saveList(LS_WATCH,[{imdbID:'tt123',Title:'Uno'}]);assert.equal(JSON.parse(f.store.get(LS_WATCH)).length,1);
+ f.store.set(LS_WATCH,JSON.stringify([{imdbID:'tt456',Title:'Otra pestaña'}]));assert.equal(readList(LS_WATCH)[0].Title,'Otra pestaña');
+ const denied=project10Fixture({},true);denied.api.saveList(LS_FAV,[{imdbID:'tt789',Title:'Sesión'}]);assert.equal(denied.api.readList(LS_FAV)[0].Title,'Sesión');assert.equal(denied.store.has(LS_FAV),false);
+});
+test('Proyecto 10 CineSearch: normalización parcial TVmaze y escape SVG',()=>{
+ const f=project10Fixture(),{normalizeTvmaze,generarPosterSVG}=f.api;
+ const list=normalizeTvmaze([null,{show:{id:1,name:'Serie',premiered:8,genres:['Drama',42],network:{name:'Canal'},summary:'<p>Texto</p>',rating:{average:7.5}}},{show:{id:2,name:12}}]);
+ assert.equal(list.length,1);assert.equal(list[0].Network,'Canal');assert.equal(list[0].Director,undefined);assert.equal(list[0].Genre,'Drama');assert.equal(list[0].Year,'N/A');assert.equal(list[0].Plot,'Texto');assert.equal(list[0].imdbRating,'7.5');
+ assert.throws(()=>normalizeTvmaze([null]));assert.throws(()=>normalizeTvmaze({}));assert.equal(normalizeTvmaze([]).length,0);
+ assert.match(decodeURIComponent(generarPosterSVG('A&B','"><x>','movie')),/&quot;&gt;&lt;x&gt;/);
+});
+test('Proyecto 10 CineSearch: cierre y reemplazo invalidan incluso entregas que ignoran abort',async()=>{
+ const f=project10Fixture();f.get('omdb-key').value='fixture';
+ const first=f.api.verDetalles('tt123');assert.equal(f.get('modal-detalle').open,true);
+ f.get('btn-cerrar-modal').click();assert.equal(f.requests[0].signal.aborted,true);
+ f.requests[0].deliver({Response:'True',imdbID:'tt123',Title:'Tardía',Year:'2001',Plot:'X'});
+ await first;assert.equal(f.get('modal-detalle').open,false);
+ const previous=f.api.verDetalles('tt123'),next=f.api.verDetalles('tt456');assert.equal(f.requests[1].signal.aborted,true);
+ f.requests[2].deliver({Response:'True',imdbID:'tt456',Title:'Vigente',Year:'2002',Plot:'Y'});await next;
+ const modal=f.get('modal-contenido'),before=modal.children.map(x=>x.textContent);
+ f.requests[1].deliver({Response:'True',imdbID:'tt123',Title:'Tardía',Year:'2001',Plot:'X'});await previous;
+ assert.deepEqual(modal.children.map(x=>x.textContent),before);assert.ok(before.some(x=>x.includes('Vigente')));
+});
+test('Proyectos 09/10: ejemplos literales reproducibles',()=>{
+ for(const [dir,expected] of [['Mini Ecommerce',['232 23 40 249']],['Buscador de Peliculas',['The Matrix','false true']]]){
+  const out=[],ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+  const guide=read('JAVASCRIPT/Proyectos/'+dir+'/documentacion/01-guia-construccion.md');
+  const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
+ }
+});

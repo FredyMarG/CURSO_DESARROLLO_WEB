@@ -2753,6 +2753,89 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // Proyectos 09/10: datos restaurados no fiables, foco y cancelación de ficha independiente.
+  {
+    const route='JAVASCRIPT/Proyectos/Mini Ecommerce/index.html',key='curso_mini_ecommerce_cart_v1';
+    await go(route);const old=browser().localStorage.getItem(key);
+    try{
+      const corrupt=JSON.stringify([null,{id:3,qty:2,price:-100,name:'<img src=x onerror=alert(1)>'},{id:3,qty:99},{id:99,qty:3},{id:1,qty:'4'},{id:5,qty:1}]);
+      browser().localStorage.setItem(key,corrupt);
+      await go(route);
+      let d=page(),w=browser(),b=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="mini-ecommerce"]');
+      const add=id=>root.querySelector('[data-add-id="'+id+'"]');
+      check('JS Ecommerce recuperación canónica y acotada',b('cartCount').textContent==='4'&&b('cartItems').textContent.includes('Monitor IPS 27" QHD')&&!b('cartItems').querySelector('img[src="x"]')&&w.localStorage.getItem(key)===corrupt&&b('cartStorage').textContent.includes('solo en esta sesión'));
+      const fmt=new w.Intl.NumberFormat('es-CO',{style:'currency',currency:'USD',maximumFractionDigits:0});
+      check('JS Ecommerce precio canónico pese a JSON manipulado',b('sumSub').textContent===fmt.format(932));
+      check('JS Ecommerce comillas en atributo alt y sin stock',add(3).disabled&&add(3).closest('article').querySelector('img').alt==='Monitor IPS 27" QHD');
+      add(1).click();
+      check('JS Ecommerce mutación en sesión conserva copia original',w.localStorage.getItem(key)===corrupt&&b('cartCount').textContent==='5');
+      w.localStorage.removeItem(key);await go(route);d=page();w=browser();root=d.querySelector('[data-project-demo="mini-ecommerce"]');
+      check('JS Ecommerce inicialización sana no guarda por render',w.localStorage.getItem(key)===null&&w.getComputedStyle(b('discountRow')).display==='none');
+      add(1).focus();add(1).click();check('JS Ecommerce foco al reconstruir catálogo',d.activeElement===add(1)&&b('cartCount').textContent==='1');
+      add(1).click();add(2).click();b('couponInput').value='DEV10';b('btnApplyCoupon').click();
+      check('JS Ecommerce total y descuento reproducibles',b('cartCount').textContent==='3'&&b('sumSub').textContent===fmt.format(232)&&b('sumDisc').textContent==='-'+fmt.format(23)&&b('sumTax').textContent===fmt.format(40)&&b('sumTotal').textContent===fmt.format(249));
+      await go(route);d=page();w=browser();root=d.querySelector('[data-project-demo="mini-ecommerce"]');
+      check('JS Ecommerce recarga conserva cantidades no cupón',b('cartCount').textContent==='3'&&b('couponInput').value===''&&b('discountRow').hidden);
+      b('couponInput').value='DEV10';b('btnApplyCoupon').click();b('btnClearCart').click();
+      check('JS Ecommerce vaciado reinicia cupón y stock',b('cartCount').textContent==='0'&&b('couponInput').value===''&&b('discountRow').hidden&&!add(3).disabled);
+      for(let i=0;i<5;i++){add(1).focus();add(1).click();}
+      check('JS Ecommerce máximo y foco en restar',add(1).disabled&&b('cartCount').textContent==='5'&&d.activeElement.dataset.action==='dec');
+      b('cartItems').querySelector('[data-action="del"]').focus();b('cartItems').querySelector('[data-action="del"]').click();
+      check('JS Ecommerce eliminación devuelve foco y libera stock',b('cartCount').textContent==='0'&&d.activeElement===add(1));
+      const cat=root.querySelector('[data-cat="Pantallas"]');cat.click();b('sortSelect').value='asc';b('sortSelect').dispatchEvent(new w.Event('change',{bubbles:true}));
+      check('JS Ecommerce orden y categoría con estado accesible',cat.getAttribute('aria-pressed')==='true'&&[...b('catalogGrid').querySelectorAll('[data-add-id]')].map(el=>el.dataset.addId).join(',')==='3,4');
+      b('searchInput').value='no-existe-ci';b('searchInput').dispatchEvent(new w.Event('input',{bubbles:true}));
+      check('JS Ecommerce filtro sin coincidencias',b('catalogGrid').textContent.includes('No hay productos'));
+      b('searchInput').value='';b('searchInput').dispatchEvent(new w.Event('input',{bubbles:true}));add(3).click();b('btnCheckout').click();
+      check('JS Ecommerce compra solo simulada sin ítems',b('checkoutMsg').textContent.includes('Pedido confirmado')&&b('cartCount').textContent==='0');
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Ecommerce reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+    }finally{frame.style.width='1366px';if(old===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,old);}
+  }
+  {
+    const route='JAVASCRIPT/Proyectos/Buscador de Peliculas/index.html',fav='cinesearch_favorites_v1',watch='cinesearch_watchlist_v1';
+    await go(route);const oldFav=browser().localStorage.getItem(fav),oldWatch=browser().localStorage.getItem(watch);
+    try{
+      browser().localStorage.setItem(fav,JSON.stringify([null,{imdbID:'tt0468569',Title:'Batman: The Dark Knight',Year:'2008',Type:'movie'},{imdbID:'tt0468569',Title:'Duplicado'}]));
+      browser().localStorage.removeItem(watch);await go(route);
+      const d=page(),w=browser(),b=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="buscador-de-peliculas"]'),requests=[],original=w.fetch;
+      const originalFav=w.localStorage.getItem(fav);
+      check('JS Cine lista dañada admite registro válido',b('favCount').textContent==='1'&&b('watchCount').textContent==='0'&&b('estado-listas').textContent.includes('solo en esta sesión'));
+      const btn=(id,action)=>root.querySelector('[data-id="'+id+'"][data-action="'+action+'"]');
+      btn('tt0468569','watch').focus();btn('tt0468569','watch').click();
+      check('JS Cine alternar lista independiente preserva foco',b('watchCount').textContent==='1'&&b('favCount').textContent==='1'&&d.activeElement===btn('tt0468569','watch')&&d.activeElement.getAttribute('aria-pressed')==='true');
+      btn('tt0468569','fav').click();
+      check('JS Cine lista dañada cambia en sesión sin reescribir original',b('favCount').textContent==='0'&&w.localStorage.getItem(fav)===originalFav&&JSON.parse(w.localStorage.getItem(watch)).length===1);
+      w.fetch=(url,{signal}={})=>new Promise(resolve=>requests.push({url:String(url),signal,deliver:data=>resolve({ok:true,json:async()=>data})}));
+      try{
+        b('omdb-key').value='fixture';b('buscador').value='ci detalle';b('buscador').dispatchEvent(new w.Event('input',{bubbles:true}));
+        await waitFor('Cine detalle búsqueda fixture',()=>requests.length===1);
+        requests[0].deliver({Response:'True',Search:[{imdbID:'tt1234567',Title:'PrimeraCI',Year:'2001',Type:'movie'},{imdbID:'tt1234568',Title:'SegundaCI',Year:'2002',Type:'movie'},null]});
+        await waitFor('Cine detalle tarjetas normalizadas',()=>!!btn('tt1234567','detail'));
+        btn('tt1234567','detail').focus();btn('tt1234567','detail').click();
+        await waitFor('Cine ficha primera solicitud',()=>requests.length===2);
+        check('JS Cine dialog inmediato accesible',b('modal-detalle').open&&b('modal-detalle').getAttribute('aria-labelledby')==='cine-detail-title'&&b('cine-detail-title').textContent.includes('Cargando'));
+        b('btn-cerrar-modal').click();
+        check('JS Cine cerrar aborta ficha',requests[1].signal.aborted&&!b('modal-detalle').open);
+        btn('tt1234568','detail').click();
+        await waitFor('Cine ficha segunda solicitud',()=>requests.length===3);
+        requests[2].deliver({Response:'True',imdbID:'tt1234568',Title:'VigenteCI',Year:'2002',Plot:'Sinopsis fixture'});
+        await waitFor('Cine ficha vigente',()=>b('modal-contenido').textContent.includes('VigenteCI'));
+        requests[1].deliver({Response:'True',imdbID:'tt1234567',Title:'TardíaCI',Year:'2001',Plot:'Obsoleta'});
+        await new Promise(r=>setTimeout(r,20));
+        check('JS Cine ficha vieja no sobreescribe vigente',b('modal-detalle').open&&b('modal-contenido').textContent.includes('VigenteCI')&&!b('modal-contenido').textContent.includes('TardíaCI'));
+        b('btn-cerrar-modal').click();
+        check('JS Cine cierre final',!b('modal-detalle').open);
+      }finally{w.fetch=original;}
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Cine reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+    }finally{frame.style.width='1366px';for(const [key,value] of [[fav,oldFav],[watch,oldWatch]])if(value===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,value);}
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

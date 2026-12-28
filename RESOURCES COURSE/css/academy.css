@@ -33535,3 +33535,27 @@ html:root:root body [data-project-demo="quiz-tecnico"] .quiz-card,
 html:root:root body [data-project-demo="quiz-tecnico"] .rank-card {
     min-width: 0; /* Permite a las columnas reducirse aunque aparezcan alias largos. */
 }
+
+/* Proyectos 09/10: mensajes, datos dinámicos y estados sin estilos locales. */
+html:root:root body [data-project-demo="mini-ecommerce"] .shop-empty {
+    color: #e5ddc0; /* Mantiene contraste con el panel oscuro del catálogo. */
+    font-size: .9rem; /* Igual jerarquía visual que las filas del carrito. */
+}
+html:root:root body [data-project-demo="mini-ecommerce"] .cart-item-name {
+    display: block; /* Separa el nombre de su precio unitario. */
+    font-size: .9rem; /* Mantiene la escala previa de la fila. */
+    overflow-wrap: anywhere; /* Permite partir un título largo en paneles estrechos. */
+}
+html:root:root body [data-project-demo="mini-ecommerce"] .cart-item-price {
+    color: #facc15; /* Distingue precio unitario con acento JS contrastado. */
+}
+html:root:root body [data-project-demo="mini-ecommerce"] #discountRow[hidden] {
+    display: none; /* Respeta el atributo hidden incluso con las reglas flex del resumen. */
+}
+html:root:root body [data-project-demo="mini-ecommerce"] #cartStorage {
+    color: #fde68a; /* El aviso de almacenamiento no se confunde con pedido confirmado. */
+    overflow-wrap: anywhere; /* La explicación puede crecer sin desplazar el panel horizontalmente. */
+}
+html:root:root body [data-project-demo="buscador-de-peliculas"] #estado-listas {
+    overflow-wrap: anywhere; /* El mensaje persistente de las listas admite reflujo. */
+}

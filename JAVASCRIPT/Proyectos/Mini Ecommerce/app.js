@@ -2,7 +2,7 @@
  * ============================================================================
  * MINI E-COMMERCE — LÓGICA DE CATÁLOGO, CARRITO, STOCK, ORDEN Y CUPÓN
  * Usa localStorage, Intl.NumberFormat y delegación de eventos con closest().
- * Comentado línea por línea en español.
+ * Depende de los controles de index.html y del CSS compartido de la academia.
  * ============================================================================
  */
 (() => {
@@ -54,54 +54,89 @@
     const catPillsEl = document.getElementById('catPills');
     // Referencia el nodo 'couponInput' en couponInputEl para leer entradas o reflejar cambios en pantalla.
     const couponInputEl = document.getElementById('couponInput');
+    // Región persistente separada del feedback de compra; no se borra al filtrar.
+    const storageEl = document.getElementById('cartStorage');
 
     // Estado de la aplicación
     let activeCategory = 'Todos'; // Categoría activa
     let searchTerm = ''; // Término de búsqueda actual
     let sortMode = 'default'; // Ordenamiento activo
     let discountRate = 0; // Tasa de descuento (0.10 con cupón DEV10)
+    // Si una copia es incompatible, conserva el original y trabaja en memoria.
+    let storageWritable = true;
     let cart = loadCart(); // Carga inicial desde localStorage
 
-    // Lee el carrito guardado en localStorage de forma segura
+    // Comunica una limitación persistente y evita que una escritura silenciosa borre la copia existente.
+    function protectStorage(message) {
+        storageWritable = false;
+        storageEl.textContent = message;
+    }
+
+    // Recupera únicamente una selección válida; el catálogo es la fuente autorizada para los demás campos.
     function loadCart() {
-        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Mini Ecommerce.
         try {
-            // Recupera datos persistidos en localStorage para inicializar raw.
             const raw = localStorage.getItem(STORAGE_KEY);
-            // Deserializa la cadena JSON recibida a objetos o arreglos manipulables en memoria.
-            return raw ? JSON.parse(raw) : [];
+            // Diferencia ausencia (null de getItem) de texto JSON "null" o vacío dañado.
+            const stored = raw === null ? [] : JSON.parse(raw);
+            if (!Array.isArray(stored)) throw new TypeError('Se esperaba una lista');
+            const quantities = new Map(); // Una cantidad acumulada por ID de catálogo.
+            let rejected = false;
+            for (const item of stored) {
+                // No convierte cadenas, fracciones ni números fuera de rango a cantidades.
+                if (!item || !Number.isInteger(item.id) || !Number.isSafeInteger(item.qty) || item.qty <= 0) {
+                    rejected = true;
+                    continue;
+                }
+                const product = PRODUCTS.find((p) => p.id === item.id);
+                if (!product) {
+                    rejected = true;
+                    continue;
+                }
+                const previous = quantities.get(product.id) || 0;
+                // Unifica duplicados y limita cada suma al stock sin confiar en el objeto persistido.
+                if (previous > 0 || item.qty > product.stock - previous ||
+                    ['name', 'category', 'price', 'stock', 'img'].some(field => field in item && item[field] !== product[field])) {
+                    rejected = true;
+                }
+                quantities.set(product.id, previous + Math.min(product.stock - previous, item.qty));
+            }
+            if (rejected) protectStorage('Se recuperaron unidades válidas de una copia incompatible; el original se conserva. Cambios solo en esta sesión.');
+            // Devuelve objetos nuevos para nunca mutar los productos del catálogo.
+            return [...quantities].map(([id, qty]) => ({ ...PRODUCTS.find((p) => p.id === id), qty }));
         } catch (_) {
-            // Entrega [] al invocador.
+            // JSON dañado o lectura denegada: vacío en memoria, sin borrar el almacenamiento.
+            protectStorage('No se pudo recuperar el carrito. Cambios solo en esta sesión; no se sobrescribe la copia guardada.');
             return [];
         }
     }
 
-    // Guarda el estado actual del carrito en localStorage
+    // Persiste solo transiciones del carrito, nunca el renderizado ni el cupón (es de sesión).
     function saveCart() {
-        // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Mini Ecommerce.
+        if (!storageWritable) return;
         try {
-            // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
             localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-        } catch (_) {}
+        } catch (_) {
+            protectStorage('No se pudo guardar el carrito. Los cambios se mantienen solo en esta sesión.');
+        }
     }
 
-    // Encapsula la operación getRemainingStock a partir de (product).
+    // Calcula unidades aún seleccionables: las unidades del carrito son una reserva simulada.
     function getRemainingStock(product) {
-        // Constante inCart: almacena la función flecha que procesa esta acción en Mini Ecommerce.
+        // find localiza la fila por ID; si no existe, el producto tiene cero unidades reservadas.
         const inCart = cart.find((it) => it.id === product.id)?.qty || 0;
-        // Entrega Math.max(0, product.stock - inCart) al invocador.
+        // Nunca presenta stock negativo.
         return Math.max(0, product.stock - inCart);
     }
 
     // Renderiza los productos filtrados y ordenados con su stock actualizado
     function renderCatalog() {
-        // Constante filtered: almacena la función flecha que procesa esta acción en Mini Ecommerce.
+        // filter devuelve una colección nueva; sort no altera el catálogo original.
         const filtered = PRODUCTS.filter((p) => {
-            // Prepara matchesCat con el valor derivado de activeCategory === 'Todos' || p.category ===….
+            // La opción Todos omite el filtro por categoría.
             const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
-            // Prepara matchesText con el valor derivado de p.name.toLowerCase().includes(searchTerm).
+            // Compara nombre y búsqueda normalizados a minúsculas.
             const matchesText = p.name.toLowerCase().includes(searchTerm);
-            // Entrega matchesCat && matchesText al invocador.
+            // Ambos filtros deben coincidir.
             return matchesCat && matchesText;
         });
 
@@ -110,34 +145,40 @@
         else if (sortMode === 'desc') filtered.sort((a, b) => b.price - a.price);
 
         catalogEl.innerHTML = '';
-        // Compara valor y tipo sin coerción implícita (filtered.length === 0).
+        // Informa cuando la combinación de criterios no deja productos.
         if (filtered.length === 0) {
-            catalogEl.innerHTML = '<p style="color:#e5ddc0;">No hay productos que coincidan con tu búsqueda.</p>';
-            // Sale de la función sin ejecutar acciones adicionales.
+            catalogEl.innerHTML = '<p class="shop-empty">No hay productos que coincidan con tu búsqueda.</p>';
+            // La vista vacía ya está completa; no construye tarjetas.
             return;
         }
 
-        // Prepara frag con el valor derivado de document.createDocumentFragment().
+        // Agrupa tarjetas fuera del DOM para insertar al final en una sola operación.
         const frag = document.createDocumentFragment();
         filtered.forEach((p) => {
             const left = getRemainingStock(p); // Stock restante real
-            // Prepara card con el valor derivado de document.createElement('article').
+            // article agrupa imagen, título, precio y acción de un producto.
             const card = document.createElement('article');
             card.className = 'prod-card';
+            // Solo la estructura estática se interpreta como HTML. El catálogo contiene comillas en nombres.
             card.innerHTML = `
-                <div class="prod-media">
-                    <img src="${p.img}" alt="${p.name}" loading="lazy" />
-                </div>
-                <div class="prod-meta">
-                    <span class="prod-cat">${p.category}</span>
-                    <span class="prod-stock">${left > 0 ? `Stock: ${left}` : 'Sin stock'}</span>
-                </div>
-                <h3>${p.name}</h3>
-                <div class="prod-price">${moneyFmt.format(p.price)}</div>
-                <button type="button" class="btn-add" data-add-id="${p.id}" ${left === 0 ? 'disabled' : ''}>
-                    ${left > 0 ? '➕ Agregar al carrito' : 'Stock agotado'}
-                </button>
+                <div class="prod-media"><img loading="lazy" alt="" /></div>
+                <div class="prod-meta"><span class="prod-cat"></span><span class="prod-stock"></span></div>
+                <h3></h3><div class="prod-price"></div>
+                <button type="button" class="btn-add"></button>
             `;
+            // Asignar las propiedades del nodo evita romper atributos al aparecer comillas.
+            const image = card.querySelector('img');
+            image.src = p.img;
+            image.alt = p.name;
+            card.querySelector('.prod-cat').textContent = p.category;
+            card.querySelector('.prod-stock').textContent = left > 0 ? `Stock: ${left}` : 'Sin stock';
+            card.querySelector('h3').textContent = p.name;
+            card.querySelector('.prod-price').textContent = moneyFmt.format(p.price);
+            const button = card.querySelector('.btn-add');
+            button.dataset.addId = String(p.id);
+            button.disabled = left === 0;
+            button.textContent = left > 0 ? '➕ Agregar al carrito' : 'Stock agotado';
+            button.setAttribute('aria-label', `${button.textContent}: ${p.name}`);
             frag.appendChild(card);
         });
         catalogEl.appendChild(frag);
@@ -148,30 +189,41 @@
         cartEl.innerHTML = '';
 
         if (cart.length === 0) {
-            cartEl.innerHTML = '<p style="color:#e5ddc0;font-size:.9rem;">Tu carrito está vacío. Agrega productos del catálogo.</p>';
+            cartEl.innerHTML = '<p class="shop-empty">Tu carrito está vacío. Agrega productos del catálogo.</p>';
         } else {
             const frag = document.createDocumentFragment();
             cart.forEach((item) => {
-                const prod = PRODUCTS.find((p) => p.id === item.id);
-                const thumb = prod?.img || item.img || '';
-                const maxStock = prod?.stock ?? 99;
+                // Los campos ya son canónicos por construcción o por recuperación.
+                const thumb = item.img;
+                const maxStock = item.stock;
                 const row = document.createElement('div');
                 row.className = 'cart-row';
+                // El HTML fijo define la estructura; los valores se insertan como texto o propiedades.
                 row.innerHTML = `
                     <div class="cart-item-info">
-                        <img class="cart-thumb" src="${thumb}" alt="${item.name}" loading="lazy" />
-                        <div>
-                            <strong style="font-size:.9rem;display:block;">${item.name}</strong>
-                            <small style="color:#facc15;">${moneyFmt.format(item.price)} c/u</small>
-                        </div>
+                        <img class="cart-thumb" alt="" loading="lazy" />
+                        <div><strong class="cart-item-name"></strong><small class="cart-item-price"></small></div>
                     </div>
                     <div class="qty-box">
-                        <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
-                        <span>${item.qty}</span>
-                        <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" ${item.qty >= maxStock ? 'disabled' : ''}>+</button>
-                        <button type="button" class="qty-btn" data-action="del" data-id="${item.id}" title="Eliminar">✕</button>
+                        <button type="button" class="qty-btn" data-action="dec">−</button>
+                        <span></span>
+                        <button type="button" class="qty-btn" data-action="inc">+</button>
+                        <button type="button" class="qty-btn" data-action="del" title="Eliminar">✕</button>
                     </div>
                 `;
+                const image = row.querySelector('img');
+                image.src = thumb;
+                image.alt = item.name;
+                row.querySelector('.cart-item-name').textContent = item.name;
+                row.querySelector('.cart-item-price').textContent = `${moneyFmt.format(item.price)} c/u`;
+                row.querySelector('.qty-box span').textContent = String(item.qty);
+                // Cada control identifica explícitamente su producto para el lector de pantalla.
+                for (const button of row.querySelectorAll('.qty-btn')) {
+                    const action = button.dataset.action;
+                    button.dataset.id = String(item.id);
+                    button.setAttribute('aria-label', `${{ dec: 'Restar una unidad', inc: 'Sumar una unidad', del: 'Eliminar' }[action]}: ${item.name}`);
+                    button.disabled = action === 'inc' && item.qty >= maxStock;
+                }
                 frag.appendChild(row);
             });
             cartEl.appendChild(frag);
@@ -179,94 +231,109 @@
 
         // Cálculos de totales con .reduce()
         const totalUnits = cart.reduce((acc, it) => acc + it.qty, 0);
-        // Constante subtotal: almacena la función flecha que procesa esta acción en Mini Ecommerce.
+        // reduce suma el precio por cantidad de cada producto, sin cambiar las filas.
         const subtotal = cart.reduce((acc, it) => acc + it.price * it.qty, 0);
-        // Calcula discount aplicando operaciones numéricas nativas de Math.
+        // Redondea el descuento simulado al dólar entero.
         const discount = Math.round(subtotal * discountRate);
-        // Calcula taxableBase aplicando operaciones numéricas nativas de Math.
+        // El IVA simulado se aplica al subtotal después del descuento.
         const taxableBase = Math.max(0, subtotal - discount);
         const tax = Math.round(taxableBase * 0.19); // IVA del 19%
-        // Prepara total con el valor derivado de taxableBase + tax.
+        // El total suma la base descontada y el impuesto simulado.
         const total = taxableBase + tax;
 
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        // Proyecta totales numéricos en formato local; textContent no interpreta HTML.
         countEl.textContent = String(totalUnits);
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        // Actualiza el campo independiente del resumen.
         subEl.textContent = moneyFmt.format(subtotal);
         discRowEl.hidden = discount <= 0;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        // Actualiza el campo independiente del resumen.
         discEl.textContent = `-${moneyFmt.format(discount)}`;
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        // Actualiza el campo independiente del resumen.
         taxEl.textContent = moneyFmt.format(tax);
-        // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
+        // Actualiza el campo independiente del resumen.
         totalEl.textContent = moneyFmt.format(total);
-        saveCart();
         renderCatalog(); // Actualiza botones y stock restante en el catálogo
     }
 
     // Agrega un producto respetando su stock máximo disponible
     function addToCart(productId) {
-        // Constante prod: almacena la función flecha que procesa esta acción en Mini Ecommerce.
+        // Busca datos canónicos por ID, no a partir del HTML.
         const prod = PRODUCTS.find((p) => p.id === productId);
-        // Corta la ejecución temprana si falta prod || getRemainingStock(prod) <= 0 para evitar referencias nulas.
+        // La comprobación del modelo impide altas desconocidas y exceder stock aun sin el botón deshabilitado.
         if (!prod || getRemainingStock(prod) <= 0) return;
-        // Constante existing: almacena la función flecha que procesa esta acción en Mini Ecommerce.
+        // Mantiene una fila por ID.
         const existing = cart.find((it) => it.id === productId);
-        // Bifurca la lógica cuando se cumple (existing).
+        // Si ya está en carrito, incrementa; si no, copia los datos canónicos.
         if (existing) existing.qty += 1;
         else cart.push({ ...prod, qty: 1 });
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        msgEl.textContent = '';
+        saveCart();
+        msgEl.textContent = `${prod.name}: ${cart.find((it) => it.id === productId).qty} unidad(es) en el carrito.`;
         renderCart();
     }
 
     // Delegación de eventos en el catálogo para añadir productos
     catalogEl.addEventListener('click', (e) => {
-        // Prepara btn con el valor derivado de e.target.closest('[data-add-id]').
+        // closest permite localizar el botón incluso si se pulsa un descendiente.
         const btn = e.target.closest('[data-add-id]');
-        // Corta la ejecución temprana si falta btn || btn.disabled para evitar referencias nulas.
+        // Un clic fuera del botón o en un control agotado no cambia el estado.
         if (!btn || btn.disabled) return;
-        addToCart(Number(btn.dataset.addId));
+        const id = Number(btn.dataset.addId);
+        const hadFocus = document.activeElement === btn;
+        addToCart(id);
+        // Los botones se reconstruyen; el foco vuelve al equivalente o a restar unidades.
+        if (hadFocus) (catalogEl.querySelector(`[data-add-id="${id}"]:not(:disabled)`) ||
+            cartEl.querySelector(`[data-id="${id}"][data-action="dec"]`))?.focus();
     });
 
     // Delegación de eventos en el carrito para +, - y eliminar
     cartEl.addEventListener('click', (e) => {
-        // Prepara btn con el valor derivado de e.target.closest('[data-action]').
+        // Identifica la acción de cantidad o eliminación por su atributo data-action.
         const btn = e.target.closest('[data-action]');
-        // Corta la ejecución temprana si falta btn || btn.disabled para evitar referencias nulas.
+        // Un clic fuera del botón o en un control agotado no cambia el estado.
         if (!btn || btn.disabled) return;
         // Lee el metadato HTML data-* asociado en id para decidir la variante a ejecutar.
         const id = Number(btn.dataset.id);
         // Lee el metadato HTML data-* asociado en action para decidir la variante a ejecutar.
         const action = btn.dataset.action;
-        // Constante idx: almacena la función flecha que procesa esta acción en Mini Ecommerce.
+        const hadFocus = document.activeElement === btn;
+        // findIndex permite modificar o retirar la fila exacta; -1 indica que ya no existe.
         const idx = cart.findIndex((it) => it.id === id);
-        // Compara valor y tipo sin coerción implícita (idx === -1).
+        // Ignora eventos sobre una fila inexistente.
         if (idx === -1) return;
 
-        // Constante maxStock: almacena la función flecha que procesa esta acción en Mini Ecommerce.
-        const maxStock = PRODUCTS.find((p) => p.id === id)?.stock ?? 99;
-        // Compara valor y tipo sin coerción implícita (action === 'inc' && cart[idx].qty < maxStock).
+        // La fila contiene el mismo stock canónico del catálogo.
+        const maxStock = cart[idx].stock;
+        // Incrementa solo si queda stock; decrementa y elimina al llegar a cero.
         if (action === 'inc' && cart[idx].qty < maxStock) cart[idx].qty += 1;
         else if (action === 'dec') {
             cart[idx].qty -= 1;
-            // Bifurca la lógica cuando se cumple (cart[idx].qty <= 0) cart.splice(idx, 1).
+            // Una fila sin unidades deja de ser parte del carrito.
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
         } else if (action === 'del') {
             cart.splice(idx, 1);
-        }
+        } else return;
+        saveCart();
+        const remaining = cart.find(item => item.id === id);
+        msgEl.textContent = remaining ? `${remaining.name}: ${remaining.qty} unidad(es).` : 'Producto retirado del carrito.';
         renderCart();
+        if (hadFocus) (cartEl.querySelector(`[data-id="${id}"][data-action="${action}"]:not(:disabled)`) ||
+            cartEl.querySelector(`[data-id="${id}"][data-action="dec"]`) ||
+            catalogEl.querySelector(`[data-add-id="${id}"]:not(:disabled)`) || searchEl).focus();
     });
 
     // Delegación en píldoras de categoría
     catPillsEl.addEventListener('click', (e) => {
-        // Prepara btn con el valor derivado de e.target.closest('[data-cat]').
+        // Localiza el filtro elegido dentro del grupo de botones.
         const btn = e.target.closest('[data-cat]');
-        // Corta la ejecución temprana si falta btn para evitar referencias nulas.
+        // Un clic en el espacio del grupo no cambia la categoría.
         if (!btn) return;
         activeCategory = btn.dataset.cat;
-        // Ejecuta esta operación dentro del flujo interactivo (catPillsEl.querySelectorAll('.cat-btn').forE).
-        catPillsEl.querySelectorAll('.cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        // Sincroniza estilo y estado leído de cada filtro; solo uno queda activo.
+        catPillsEl.querySelectorAll('.cat-btn').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+        });
         renderCatalog();
     });
 
@@ -283,9 +350,9 @@
 
     // Validación del cupón promocional DEV10 (-10%)
     document.getElementById('btnApplyCoupon').addEventListener('click', () => {
-        // Captura el valor actual ingresado en el control para procesarlo en code.
+        // Normaliza el cupón para permitir minúsculas y espacios exteriores.
         const code = couponInputEl.value.trim().toUpperCase();
-        // Compara valor y tipo sin coerción implícita (code === 'DEV10').
+        // Solo DEV10 activa la tasa; otro valor retira la bonificación.
         if (code === 'DEV10') {
             discountRate = 0.1;
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
@@ -301,30 +368,34 @@
     // Botón para vaciar todo el carrito
     document.getElementById('btnClearCart').addEventListener('click', () => {
         cart = [];
+        discountRate = 0;
+        couponInputEl.value = '';
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        msgEl.textContent = '';
+        msgEl.textContent = 'Carrito vacío; stock recuperado y cupón retirado.';
+        saveCart();
         renderCart();
     });
 
     // Botón de finalizar compra simulada
     document.getElementById('btnCheckout').addEventListener('click', () => {
-        // Compara valor y tipo sin coerción implícita (cart.length === 0).
+        // No simula un pedido vacío.
         if (cart.length === 0) {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             msgEl.textContent = 'Agrega al menos 1 producto antes de finalizar.';
-            // Sale de la función sin ejecutar acciones adicionales.
+            // Mantiene el carrito sin cambios si no hay unidades.
             return;
         }
-        // Prepara paid con el valor derivado de totalEl.textContent.
+        // Conserva el total mostrado antes de reiniciar la simulación.
         const paid = totalEl.textContent;
         cart = [];
         discountRate = 0;
         couponInputEl.value = '';
+        saveCart();
         renderCart();
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         msgEl.textContent = `✅ ¡Pedido confirmado por ${paid}! Gracias por tu compra.`;
     });
 
-    // Ejecuta esta operación dentro del flujo interactivo (renderCart();).
+    // Primer render: no escribe en localStorage.
     renderCart();
 })();

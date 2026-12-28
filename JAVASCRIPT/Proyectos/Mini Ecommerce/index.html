@@ -31,23 +31,23 @@
         <a class="academy-btn" href="rubrica.json">Rúbrica</a>
       </div>
       <div class="academy-project-workspace" data-project-demo="mini-ecommerce">
-<!-- Contenedor principal del Mini E-Commerce (ejercicios-neon.js inyectará arriba .js-hero-header) -->
+<!-- Espacio de práctica con catálogo y resumen del carrito. -->
     
         
 
         <!-- Barra de búsqueda, ordenamiento y filtro por categoría -->
         <section class="shop-controls" aria-label="Filtros del catálogo">
-            <input type="search" id="searchInput" class="shop-input" placeholder="Buscar producto (ej. teclado, monitor, ssd)..." />
+            <input type="search" id="searchInput" class="shop-input" aria-label="Buscar producto" placeholder="Buscar producto (ej. teclado, monitor, ssd)..." />
             <select id="sortSelect" class="shop-select" aria-label="Ordenar productos">
                 <option value="default">Orden: Destacados</option>
                 <option value="asc">Precio: Menor a mayor</option>
                 <option value="desc">Precio: Mayor a menor</option>
             </select>
             <div class="cat-pills" id="catPills">
-                <button type="button" class="cat-btn active" data-cat="Todos">Todos</button>
-                <button type="button" class="cat-btn" data-cat="Periféricos">Periféricos</button>
-                <button type="button" class="cat-btn" data-cat="Pantallas">Pantallas</button>
-                <button type="button" class="cat-btn" data-cat="Almacenamiento">Almacenamiento</button>
+                <button type="button" class="cat-btn active" data-cat="Todos" aria-pressed="true">Todos</button>
+                <button type="button" class="cat-btn" data-cat="Periféricos" aria-pressed="false">Periféricos</button>
+                <button type="button" class="cat-btn" data-cat="Pantallas" aria-pressed="false">Pantallas</button>
+                <button type="button" class="cat-btn" data-cat="Almacenamiento" aria-pressed="false">Almacenamiento</button>
             </div>
         </section>
 
@@ -69,15 +69,17 @@
                 <!-- Cupón promocional (DEV10) y resumen financiero -->
                 <div class="cart-summary">
                     <div class="coupon-row">
-                        <input type="text" id="couponInput" class="coupon-input" placeholder="Cupón (prueba DEV10)" />
+                        <input type="text" id="couponInput" class="coupon-input" aria-label="Código del cupón" placeholder="Cupón (prueba DEV10)" />
                         <button type="button" class="btn-clear" id="btnApplyCoupon">Aplicar</button>
                     </div>
                     <div class="sum-row"><span>Subtotal</span><strong id="sumSub">$0</strong></div>
                     <div class="sum-row sum-discount" id="discountRow" hidden><span>Descuento (10%)</span><strong id="sumDisc">-$0</strong></div>
-                    <div class="sum-row"><span>IVA (19%)</span><strong id="sumTax">$0</strong></div>
+                    <div class="sum-row"><span>IVA simulado (19%)</span><strong id="sumTax">$0</strong></div>
                     <div class="sum-row sum-total"><span>Total</span><strong id="sumTotal">$0</strong></div>
-                    <button type="button" class="btn-checkout" id="btnCheckout">Finalizar Compra</button>
+                    <button type="button" class="btn-checkout" id="btnCheckout">Simular compra</button>
                     <p class="checkout-msg" id="checkoutMsg" aria-live="polite"></p>
+                    <!-- La persistencia tiene un mensaje propio, no reemplazado por el resultado de la compra. -->
+                    <p class="checkout-msg" id="cartStorage" aria-live="polite"></p>
                 </div>
             </aside>
         </div>

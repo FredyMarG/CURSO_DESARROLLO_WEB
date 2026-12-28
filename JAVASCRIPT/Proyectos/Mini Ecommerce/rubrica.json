@@ -5,22 +5,22 @@
   "criteria": [
     {
       "id": "c1",
-      "description": "Lógica principal y casos borde resueltos correctamente en 09. Mini E-Commerce",
+      "description": "Filtrado combinado, stock y cálculo de compra simulada; casos de límite",
       "weight": 35
     },
     {
       "id": "c2",
-      "description": "Manipulación segura del DOM, eventos y estado para Catálogo con búsqueda, filtros por categoría y carrito persistente en localStorage.",
+      "description": "DOM seguro, delegación, cantidades, etiquetas y foco tras reconstruir la vista",
       "weight": 25
     },
     {
       "id": "c3",
-      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "description": "Recuperación de registros válidos, cupón y feedback; cantidades y precios canónicos",
       "weight": 20
     },
     {
       "id": "c4",
-      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "description": "Guía, código legible, enlaces, consola y siete resoluciones",
       "weight": 20
     }
   ]
