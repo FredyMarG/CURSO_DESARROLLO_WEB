@@ -112,7 +112,7 @@ const resultBox = document.getElementById("resultBox");
 boton.value = boton.value.toUpperCase();
 
 /**
- * Paleta para generar respaldos SVG únicos mientras cargan las fotos o si no hay internet.
+ * Paleta para generar ilustraciones SVG locales únicas, sin solicitar fotos remotas.
  */
 const COLORES_RESPALDO = [
     "#fbbf24", "#00f0ff", "#a855f7", "#00ff88", "#f43f5e",
@@ -122,7 +122,7 @@ const COLORES_RESPALDO = [
 ];
 
 /**
- * Genera una imagen SVG de respaldo mientras carga la foto real o sin internet.
+ * Genera una ilustración SVG local y autocontenida para cada llave.
  */
 function respaldoOfflineSVG(indice) {
     const color = COLORES_RESPALDO[(indice - 1) % COLORES_RESPALDO.length]; // Identifica el modelo.
@@ -199,7 +199,7 @@ for (let i = 1; i &lt;= 20; i++) {
 
     // Prepara llave con el valor derivado de crearLLave(nombre, modelo, precioRandom, i).
     const llave = crearLLave(nombre, modelo, precioRandom, i);
-    // Construye un nodo &lt;div&gt; en memoria para renderizar el resultado sin usar innerHTML.
+    // Construye un div en memoria; innerHTML se usa después solo con las cadenas generadas por el ejercicio.
     const div = document.createElement("div");
 
     div.tabIndex = 0;

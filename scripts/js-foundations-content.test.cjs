@@ -2832,3 +2832,94 @@ test('Proyectos 13/14: ejemplos literales reproducibles',()=>{
   const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];assert.equal(blocks.length,1);vm.runInContext(blocks[0][1],ctx);assert.deepEqual(out,expected);
  }
 });
+
+
+// Proyecto 15: parser acotado, copia protegida y edición estable.
+function project15Logic(){
+  const ctx=vm.createContext({});
+  vm.runInContext(read('JAVASCRIPT/Proyectos/Data Analytics Studio/logic.js'),ctx);
+  return ctx.MasterDataLogic;
+}
+test('Spreadsheet: referencias, rangos invertidos y números negativos sin coerción',()=>{
+  const api=project15Logic();
+  const cells={A1:'10',A2:'25',A3:'15',A4:'=SUM(A3:A1)',B1:'=A4*2',B2:'=A2+A2',B3:'=4+-3',B4:'=2E-2*10',C1:'=A4',C2:'texto',C3:'=COUNT(C1:C2)',C4:'=AVERAGE(A1:A3)',D1:'=MIN(A1:A3)',D2:'=MAX(A1:A3)'};
+  const expected={A4:50,B1:100,B2:50,B3:1,B4:.2,C1:50,C3:1,C4:16.67,D1:10,D2:25};
+  for(const [id,value] of Object.entries(expected))assert.equal(api.evalCell(id,cells),value,id);
+  assert.equal(api.evalCell('D3',{D3:'=SUM(B2:A1)',A1:'1',A2:'2',B1:'3',B2:'4'}),10);
+  assert.equal(api.evalCell('D3',{D3:'=A1+2'}),2);
+  assert.equal(api.evalCell('D3',{D3:'=COUNT(A1:A2)',A1:'0',A2:'texto'}),1);
+});
+test('Spreadsheet: propagación de ciclo, división, referencia y desbordamiento',()=>{
+  const api=project15Logic();
+  for(const [cells,expected] of [
+    [{A1:'=B1',B1:'=A1',D1:'=A1+1'},'#CICLO!'],
+    [{A1:'=1/0',D1:'=COUNT(A1:A2)'},'#DIV/0!'],
+    [{D1:'=A1+E1'},'#REF!'],
+    [{D1:'=SUM(E1:A1)'},'#REF!'],
+    [{D1:'=Z9'},'#REF!'],
+    [{A1:'1e308',D1:'=A1*2'},'#ERROR!'],
+    [{A1:'1e308',A2:'1e308',D1:'=SUM(A1:A2)'},'#ERROR!'],
+    [{A1:'texto',D1:'=A1+1'},'#ERROR!'],
+    [{D1:'=alert(1)'},'#ERROR!'],
+    [{D1:'=1+2*3'},'#ERROR!']])assert.equal(api.evalCell('D1',cells),expected);
+  assert.equal(api.evalCell('A1',Object.create({A1:'99'})),'');
+  assert.equal(api.evalCell('A1',{A1:'<img src=x>'}),'<img src=x>');
+  // El parser CSV compartido mantiene intactas las parejas de categorías y números.
+  const csv=api.analyzeCSV('Categoria,Valor\nA,10\nB,x\nC,-5\nD,');
+  assert.equal(JSON.stringify(csv.pairs),JSON.stringify([{label:'A',value:10},{label:'C',value:-5}]));
+  assert.equal(csv.summary.sum,5);
+});
+function project15Fixture(raw=null,deny=false){
+  const nodes=new Map();let stored=raw,writes=0,active=null;
+  function element(tag){return {tag,value:'',children:[],dataset:{},attrs:{},addEventListener(type,fn){this[type]=fn},setAttribute(k,v){this.attrs[k]=v},appendChild(child){this.children.push(child)},focusNow(){if(active!==this){const prev=active;active=this;prev?.blur?.();this.focus?.();}}};}
+  const get=id=>{if(!nodes.has(id))nodes.set(id,element(id));return nodes.get(id)};
+  const api=project15Logic(), ctx={window:{MasterDataLogic:api},document:{getElementById:get,createElement:element},localStorage:{getItem:()=>stored,setItem(k,v){if(deny)throw Error('denegado');stored=v;writes++;}}};
+  vm.runInNewContext(read('JAVASCRIPT/Proyectos/Spreadsheet Lite/app.js'),ctx);
+  const input=id=>get('sheetBody').children.flatMap(row=>row.children.slice(1).map(td=>td.children[0])).find(n=>n.dataset.cell===id);
+  return {get,input,stored:()=>stored,writes:()=>writes,active:()=>active};
+}
+test('Spreadsheet: recálculo sin destruir elementos ni guardar al visitar, Enter y Escape',()=>{
+  const fixture=project15Fixture(), a2=fixture.input('A2'), a4=fixture.input('A4'), b2=fixture.input('B2');
+  assert.equal(a4.value,'50');assert.equal(fixture.input('B1').value,'100');assert.equal(fixture.writes(),0);
+  a4.focusNow();assert.equal(a4.value,'=SUM(A1:A3)');a2.focusNow();assert.equal(a4.value,'50');assert.equal(fixture.writes(),0);
+  a2.value='5';a2.keydown({key:'Enter',preventDefault(){}});
+  assert.equal(fixture.active(),a2);assert.equal(a4.value,'30');assert.equal(fixture.input('B1').value,'60');assert.equal(fixture.writes(),1);
+  a2.value='999';a2.keydown({key:'Escape',preventDefault(){}});assert.equal(a2.value,'5');b2.focusNow();
+  assert.equal(fixture.active(),b2);assert.equal(fixture.input('A2'),a2);assert.equal(fixture.input('B2'),b2);assert.equal(fixture.writes(),1);
+  const reloaded=project15Fixture(fixture.stored());assert.equal(reloaded.input('A4').value,'30');
+  reloaded.input('A4').focusNow();assert.equal(reloaded.input('A4').value,'=SUM(A1:A3)');
+});
+test('Spreadsheet: copia original incompatible y escritura denegada protegidas',()=>{
+  for(const raw of ['null','[1]','{','{"A1":"10","Z9":"histórica","B2":null}']){
+    const fixture=project15Fixture(raw);const input=fixture.input('A1');input.focusNow();input.value='5';input.keydown({key:'Enter',preventDefault(){}});
+    assert.equal(fixture.stored(),raw);assert.equal(fixture.writes(),0);assert.match(fixture.get('sheetStorage').textContent,/solo en esta sesión/);
+  }
+  const fixture=project15Fixture('{"A1":"10"}',true), input=fixture.input('A1');input.focusNow();input.value='9';input.keydown({key:'Enter',preventDefault(){}});
+  assert.equal(fixture.stored(),'{"A1":"10"}');assert.match(fixture.get('sheetStatus').textContent,/Cambio de sesión/);
+  const empty=project15Fixture('{}');assert.equal(empty.input('A1').value,'');
+});
+test('Spreadsheet: ejemplo literal de guía reproducible',()=>{
+  const guide=read('JAVASCRIPT/Proyectos/Spreadsheet Lite/documentacion/01-GUIA-CONSTRUCCION.md');
+  const blocks=[...guide.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];
+  const out=[];assert.equal(blocks.length,1);vm.runInNewContext(blocks[0][1],{console:{log:(...args)=>out.push(args.join(' '))}});
+  assert.deepEqual(out,['=SUM(A1:A3) 50','30']);
+});
+
+
+// Las soluciones mostradas han de coincidir con el comportamiento ejecutado en
+// cada ejercicio, no solo con un inventario de 37 páginas.
+test('JavaScript: 37 códigos de solucionario reproducen el script activo',()=>{
+  const catalog=JSON.parse(read('RESOURCES COURSE/config/catalog.json'));
+  const exercises=catalog.filter(entry=>entry.path.startsWith('JAVASCRIPT/Ejercicios/')&&entry.path.endsWith('/index.html'));
+  assert.equal(exercises.length,37);
+  for(const entry of exercises){
+    const html=read(entry.path);
+    const base=entry.path.slice(0,-'index.html'.length);
+    const external=['main.js','app.js'].filter(name=>fs.existsSync(path.join(root,base+name)));
+    const inline=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1].trim()).filter(Boolean);
+    const actual=external.length?external.map(name=>read(base+name).trim()):inline;
+    const solutions=[...html.matchAll(/<pre[^>]*>\s*<code[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/g)].map(match=>decode(match[1]).trim());
+    assert.equal(actual.length,1,entry.path+' debe identificar un script de actividad');
+    assert.ok(solutions.includes(actual[0]),entry.path+' muestra código desactualizado');
+  }
+});

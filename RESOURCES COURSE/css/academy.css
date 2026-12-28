@@ -33645,3 +33645,29 @@ html:root:root body [data-project-demo="notes-workspace"] button[aria-disabled="
 html:root:root body [data-project-demo="notes-workspace"] #btnExportBackup[hidden] {
     display: none; /* Respeta hidden aun si el estilo de botón fija display. */
 }
+
+
+/* Proyecto 15: hoja compacta y región desplazable sin ensanchar la academia. */
+html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll {
+    max-width: 100%; /* El contenedor no excede el ancho disponible en el proyecto. */
+    min-width: 0; /* Permite contraer la región dentro de la cuadrícula compartida. */
+    overflow-x: auto; /* Las cuatro columnas conservan anchura útil en pantalla estrecha. */
+}
+html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll table {
+    min-width: 26rem; /* Evita campos microscópicos; la región absorbe el exceso. */
+    table-layout: fixed; /* Una fórmula larga no modifica el ancho asignado a las columnas. */
+}
+html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll th:first-child {
+    width: 3rem; /* Reserva solo lo necesario para identificar la fila. */
+}
+html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll td input {
+    box-sizing: border-box; /* Incluye borde y relleno dentro del ancho de la celda. */
+    min-width: 0; /* Permite que el editor se ajuste a la columna fija. */
+}
+html:root:root body [data-project-demo="spreadsheet-lite"] .sheet-scroll caption {
+    text-align: start; /* La descripción semántica se lee antes de los encabezados. */
+}
+html:root:root body [data-project-demo="spreadsheet-lite"] #sheetStatus,
+html:root:root body [data-project-demo="spreadsheet-lite"] #sheetStorage {
+    overflow-wrap: anywhere; /* Mensajes con fórmulas o números largos no amplían la página. */
+}

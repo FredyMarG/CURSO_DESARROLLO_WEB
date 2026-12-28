@@ -3000,6 +3000,53 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+
+  // Proyecto 15: comprueba motor y adaptación de celdas reales sin reconstruir tabla.
+  {
+    const route='JAVASCRIPT/Proyectos/Spreadsheet Lite/index.html',key='curso_spreadsheet_v1';
+    await go(route);const previous=browser().localStorage.getItem(key);
+    try{
+      const raw=JSON.stringify({A1:'10',A2:'25',A3:'15',A4:'=SUM(A3:A1)',B1:'=A4*2',C1:'<img src=x onerror=alert(1)>'});
+      browser().localStorage.setItem(key,raw);await go(route);
+      let d=page(),w=browser(),root=d.querySelector('[data-project-demo="spreadsheet-lite"]');
+      const cell=id=>d.querySelector('[data-cell="'+id+'"]');
+      const keydown=(el,key)=>el.dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+      const value=(id,text)=>{const input=cell(id);input.focus();input.value=text;keydown(input,'Enter');return input};
+      check('JS Spreadsheet tabla semántica con 20 celdas',root.querySelectorAll('tbody input').length===20&&root.querySelectorAll('th[scope="row"]').length===5&&!!root.querySelector('caption')&&cell('A4').getAttribute('aria-label')==='Celda A4');
+      check('JS Spreadsheet cálculo y literal sin HTML',cell('A4').value==='50'&&cell('B1').value==='100'&&cell('C1').value.includes('<img src=x')&&!root.querySelector('img'));
+      const A4=cell('A4'),A2=cell('A2'),B2=cell('B2');
+      A4.focus();check('JS Spreadsheet enfocar muestra fórmula original',d.activeElement===A4&&A4.value==='=SUM(A3:A1)');
+      A2.focus();check('JS Spreadsheet recorrer sin escribir ni destruir foco',d.activeElement===A2&&A4.value==='50'&&w.localStorage.getItem(key)===raw&&cell('A4')===A4);
+      A2.value='5';keydown(A2,'Enter');
+      check('JS Spreadsheet Enter confirma sin perder foco',d.activeElement===A2&&cell('A4')===A4&&A4.value==='30'&&cell('B1').value==='60'&&JSON.parse(w.localStorage.getItem(key)).A2==='5');
+      A2.value='999';keydown(A2,'Escape');B2.focus();
+      check('JS Spreadsheet Escape y desplazamiento de foco conservan estado',d.activeElement===B2&&cell('A2')===A2&&cell('B2')===B2&&A2.value==='5'&&JSON.parse(w.localStorage.getItem(key)).A2==='5');
+      value('D1','=A1/0');B2.focus();
+      value('D2','=D1+1');B2.focus();
+      check('JS Spreadsheet división y error propagado visibles',cell('D1').value==='#DIV/0!'&&cell('D2').value==='#DIV/0!'&&cell('D2').getAttribute('aria-invalid')==='true');
+      value('C2','=C3');value('C3','=C2');B2.focus();
+      check('JS Spreadsheet ciclo indirecto',cell('C2').value==='#CICLO!'&&cell('C3').value==='#CICLO!');
+      value('D3','=SUM(A1:E3)');B2.focus();
+      check('JS Spreadsheet referencia fuera de rango',cell('D3').value==='#REF!');
+      value('D4','1e308');value('D5','=D4*2');B2.focus();
+      check('JS Spreadsheet desbordamiento numérico como error',cell('D5').value==='#ERROR!');
+      value('C1','X'.repeat(200));B2.focus();
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        const scroll=root.querySelector('.sheet-scroll');scroll.focus();
+        check('JS Spreadsheet reflujo a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2&&d.activeElement===scroll&&scroll.clientWidth>0);
+      }
+      frame.style.width='1366px';await go(route);d=page();w=browser();
+      check('JS Spreadsheet recarga conserva resultado',cell('A4').value==='30'&&cell('D2').value==='#DIV/0!');
+      cell('A4').focus();check('JS Spreadsheet recarga conserva fórmula',cell('A4').value==='=SUM(A3:A1)');
+      const incompatible=JSON.stringify({A1:'20',D1:'=A1*2',Z9:'copia histórica',B2:null});
+      w.localStorage.setItem(key,incompatible);await go(route);d=page();w=browser();
+      check('JS Spreadsheet recuperación parcial no reescribe',cell('A1').value==='20'&&cell('D1').value==='40'&&w.localStorage.getItem(key)===incompatible&&d.getElementById('sheetStorage').textContent.includes('solo en esta sesión'));
+      value('A1','7');cell('B1').focus();
+      check('JS Spreadsheet edición de sesión conserva respaldo',cell('D1').value==='14'&&w.localStorage.getItem(key)===incompatible&&d.getElementById('sheetStatus').textContent.includes('Cambio de sesión'));
+    }finally{frame.style.width='1366px';if(previous===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,previous);}
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

@@ -29,57 +29,26 @@
 
     <section class="card academy-card-panel">
       
-      <p class="demo-color-hex-94a3b8">Soporta números, fórmulas como <code>=A1+B1</code> o <code>=SUM(A1:A3)</code> y detecta referencias circulares (<code>#CICLO!</code>).</p>
-      <table>
-        <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
-        <tbody id="sheetBody"></tbody>
-      </table>
+      <!-- El texto explica cuándo se ve la fórmula y cuándo el resultado; no depende de color. -->
+      <p id="sheetHint">Edita números, texto o fórmulas como <code>=A1+B1</code> y <code>=SUM(A1:A3)</code>. Enfoca para editar la fórmula; Enter confirma, Escape descarta, Tab avanza. Fuera de la celda se muestra el resultado.</p>
+      <p id="sheetStorage" role="status"></p>
+      <p id="sheetStatus" role="status"></p>
+      <!-- Tabla semántica: columnas y filas identifican cada coordenada. La región permite
+           desplazamiento horizontal local con teclado sin ampliar la página. -->
+      <div class="sheet-scroll" role="region" tabindex="0" aria-label="Hoja A1 a D5">
+        <table>
+          <caption>Hoja de cálculo (4 columnas, 5 filas)</caption>
+          <thead><tr><th scope="col">Fila</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+          <tbody id="sheetBody"></tbody>
+        </table>
+      </div>
     </section>
   
     </div>
   </main>
 
   <script src="../Data Analytics Studio/logic.js"></script>
-  <script>
-    "use strict";
-    const LS_SHEET = "curso_spreadsheet_v1";
-    let rawMap = { A1: "10", A2: "25", A3: "15", A4: "=SUM(A1:A3)", B1: "=A4*2" };
-    try {
-      const saved = JSON.parse(localStorage.getItem(LS_SHEET) || "null");
-      if (saved && typeof saved === "object") rawMap = saved;
-    } catch {}
-
-    const tbody = document.getElementById("sheetBody");
-    const cols = ["A", "B", "C", "D"];
-
-    function renderGrid() {
-      tbody.innerHTML = "";
-      for (let r = 1; r <= 5; r++) {
-        const tr = document.createElement("tr");
-        const th = document.createElement("th");
-        th.textContent = String(r);
-        tr.appendChild(th);
-
-        cols.forEach(c => {
-          const id = c + r;
-          const td = document.createElement("td");
-          const input = document.createElement("input");
-          input.value = String(window.MasterDataLogic.evalCell(id, rawMap));
-          input.setAttribute("aria-label", `Celda ${id}`);
-          input.addEventListener("focus", () => { input.value = rawMap[id] ?? ""; });
-          input.addEventListener("blur", () => {
-            rawMap[id] = input.value.trim();
-            try { localStorage.setItem(LS_SHEET, JSON.stringify(rawMap)); } catch {}
-            renderGrid();
-          });
-          td.appendChild(input);
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      }
-    }
-
-    renderGrid();
-  </script>
+  <!-- El motor anterior se reutiliza; el adaptador controla edición y persistencia. -->
+  <script src="app.js"></script>
 </body>
 </html>

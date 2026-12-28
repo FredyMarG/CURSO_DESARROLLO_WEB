@@ -119,103 +119,105 @@
     };
   }
 
+  // El lenguaje de la hoja es deliberadamente pequeño: 20 celdas y operaciones explícitas.
+  const validCell = /^[A-D][1-5]$/;
+  const refToken = /^[A-Z]+[0-9]+$/;
+  const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:E[+-]?\d+)?$/i;
+  // Un número calculado no puede publicar infinito ni NaN; redondea el resultado a dos decimales.
+  function finiteResult(value) {
+    return Number.isFinite(value) ? Number(value.toFixed(2)) : "#ERROR!";
+  }
+  // Lee exclusivamente las propiedades propias; un dato heredado no forma parte de la hoja.
+  function cellText(map, id) {
+    if (!map || !Object.hasOwn(map, id)) return "";
+    const entry = map[id];
+    return typeof entry === "string" || typeof entry === "number" ? String(entry).trim() : "";
+  }
+
   /**
-   * Evalúa una celda de hoja de cálculo sin eval() propagando errores (#DIV/0!, #CICLO!, #ERROR!).
+   * Evalúa una celda de A1:D5 sin ejecutar código externo.
+   * La ruta visiting detecta un ciclo en la rama actual, no referencias repetidas legítimas.
+   * Los errores de una referencia se propagan hasta la celda que depende de ella.
    */
   function evalCell(cellId, rawMap, visiting = new Set()) {
-    // Bifurca la lógica cuando se cumple (visiting.has(cellId).
+    // No hay celdas fuera del área publicada, aunque exista una clave ajena en el respaldo.
+    if (!validCell.test(cellId)) return "#REF!";
     if (visiting.has(cellId)) return "#CICLO!";
-    // Prepara raw con el valor derivado de String(rawMap[cellId] ?? "").trim().
-    const raw = String(rawMap[cellId] ?? "").trim();
-    // Corta la ejecución temprana si falta raw.startsWith("=" para evitar referencias nulas.
+    const raw = cellText(rawMap, cellId);
     if (!raw.startsWith("=")) {
-      // Compara valor y tipo sin coerción implícita (raw === "").
-      if (raw === "") return "";
-      // Prepara n con el valor derivado de Number(raw).
-      const n = Number(raw);
-      // Entrega Number.isFinite(n) ? n : raw al invocador.
-      return Number.isFinite(n) ? n : raw;
+      // Conserva el vacío y el texto literal; interpreta solo notación decimal finita.
+      if (!decimal.test(raw)) return raw;
+      const number = Number(raw);
+      return Number.isFinite(number) ? number : "#ERROR!";
     }
-
-    visiting.add(cellId);
-    // Prepara expr con el valor derivado de raw.slice(1).trim().toUpperCase().
+    // La nueva ruta contiene únicamente los ancestros de esta evaluación.
+    const path = new Set(visiting);
+    path.add(cellId);
     const expr = raw.slice(1).trim().toUpperCase();
-
-    // Constante resolveNumRef: almacena la función flecha que procesa esta acción en Data Analytics Studio.
-    const resolveNumRef = (ref) => {
-      // Prepara val con el valor derivado de evalCell(ref, rawMap, new Set(visiting)).
-      const val = evalCell(ref, rawMap, new Set(visiting));
-      // Bifurca la lógica cuando se cumple (ERROR_TOKENS.has(val)) throw new Error(val).
-      if (ERROR_TOKENS.has(val)) throw new Error(val);
-      // Compara valor y tipo sin coerción implícita (val === "").
-      if (val === "") return 0;
-      // Prepara n con el valor derivado de Number(val).
-      const n = Number(val);
-      // Corta la ejecución temprana si falta Number.isFinite(n)) throw new Error("#E para evitar referencias nulas.
-      if (!Number.isFinite(n)) throw new Error("#ERROR!");
-      // Entrega n al invocador.
-      return n;
+    const resolve = ref => {
+      // evalCell devuelve #REF! si el identificador está fuera de las 20 celdas.
+      const result = evalCell(ref, rawMap, path);
+      if (ERROR_TOKENS.has(result)) throw new Error(result);
+      return result;
     };
-
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Data Analytics Studio.
+    const numeric = token => {
+      if (refToken.test(token)) {
+        const value = resolve(token);
+        // Una referencia vacía vale cero en aritmética binaria; texto no es número.
+        if (value === "") return 0;
+        if (typeof value !== "number") throw new Error("#ERROR!");
+        return value;
+      }
+      // Un literal mal formado no puede colarse por la coerción de Number.
+      if (!decimal.test(token) || !Number.isFinite(Number(token))) throw new Error("#ERROR!");
+      return Number(token);
+    };
     try {
-      // Prepara fnMatch con el valor derivado de expr.match(/^(SUM|AVERAGE|MIN|MAX|COUNT)\(([….
-      const fnMatch = expr.match(/^(SUM|AVERAGE|MIN|MAX|COUNT)\(([A-D][1-5]):([A-D][1-5])\)$/);
-      // Bifurca la lógica cuando se cumple (fnMatch).
-      if (fnMatch) {
-        // Prepara [, fn, start, end] con el valor derivado de fnMatch.
-        const [, fn, start, end] = fnMatch;
-        // Constante vals: inicializa el arreglo de elementos ([]).
-        const vals = [];
-        // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-        for (let c = start.charCodeAt(0); c <= end.charCodeAt(0); c++) {
-          // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-          for (let r = Number(start[1]); r <= Number(end[1]); r++) {
-            // Prepara ref con el valor derivado de String.fromCharCode(c) + r.
-            const ref = String.fromCharCode(c) + r;
-            // Prepara rawVal con el valor derivado de String(rawMap[ref] ?? "").trim().
-            const rawVal = String(rawMap[ref] ?? "").trim();
-            // Compara valor y tipo sin coerción implícita (rawVal === "").
-            if (rawVal === "") continue;
-            vals.push(resolveNumRef(ref));
+      const range = expr.match(/^(SUM|AVERAGE|MIN|MAX|COUNT)\(\s*([A-Z]+[0-9]+)\s*:\s*([A-Z]+[0-9]+)\s*\)$/);
+      if (range) {
+        const [, fn, start, end] = range;
+        if (!validCell.test(start) || !validCell.test(end)) return "#REF!";
+        // Ambas esquinas delimitan el mismo rectángulo, cualquiera sea el orden.
+        const left = Math.min(start.charCodeAt(0), end.charCodeAt(0));
+        const right = Math.max(start.charCodeAt(0), end.charCodeAt(0));
+        const top = Math.min(Number(start[1]), Number(end[1]));
+        const bottom = Math.max(Number(start[1]), Number(end[1]));
+        const values = [];
+        for (let column = left; column <= right; column++) {
+          for (let row = top; row <= bottom; row++) {
+            const value = resolve(String.fromCharCode(column) + row);
+            // COUNT cuenta números, no etiquetas ni celdas vacías. Las demás funciones
+            // de este modelo didáctico rechazan etiquetas y omiten vacíos.
+            if (value === "" || (fn === "COUNT" && typeof value !== "number")) continue;
+            if (typeof value !== "number") throw new Error("#ERROR!");
+            values.push(value);
           }
         }
-        // Compara valor y tipo sin coerción implícita (fn === "COUNT").
-        if (fn === "COUNT") return vals.length;
-        // Corta la ejecución temprana si falta vals.length para evitar referencias nulas.
-        if (!vals.length) return 0;
-        // Compara valor y tipo sin coerción implícita (fn === "SUM") return Number(vals.reduce((a, ).
-        if (fn === "SUM") return Number(vals.reduce((a, b) => a + b, 0).toFixed(2));
-        // Compara valor y tipo sin coerción implícita (fn === "AVERAGE") return Number((vals.reduce).
-        if (fn === "AVERAGE") return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
-        // Compara valor y tipo sin coerción implícita (fn === "MIN") return Math.min(...vals).
-        if (fn === "MIN") return Math.min(...vals);
-        // Compara valor y tipo sin coerción implícita (fn === "MAX") return Math.max(...vals).
-        if (fn === "MAX") return Math.max(...vals);
+        if (fn === "COUNT") return values.length;
+        // Convenio de esta hoja simplificada: rango vacío retorna cero.
+        if (!values.length) return 0;
+        if (fn === "MIN") return Math.min(...values);
+        if (fn === "MAX") return Math.max(...values);
+        const sum = values.reduce((acc, value) => acc + value, 0);
+        return finiteResult(fn === "SUM" ? sum : sum / values.length);
       }
-
-      // Prepara binMatch con el valor derivado de expr.match(/^([A-D][1-5]|\d+(?:\.\d+)?)\s*([….
-      const binMatch = expr.match(/^([A-D][1-5]|\d+(?:\.\d+)?)\s*([+\-*/])\s*([A-D][1-5]|\d+(?:\.\d+)?)$/);
-      // Bifurca la lógica cuando se cumple (binMatch).
-      if (binMatch) {
-        // Prepara left con el valor derivado de /^[A-D][1-5]$/.test(binMatch[1]) ? resolveNu….
-        const left = /^[A-D][1-5]$/.test(binMatch[1]) ? resolveNumRef(binMatch[1]) : Number(binMatch[1]);
-        // Prepara right con el valor derivado de /^[A-D][1-5]$/.test(binMatch[3]) ? resolveNu….
-        const right = /^[A-D][1-5]$/.test(binMatch[3]) ? resolveNumRef(binMatch[3]) : Number(binMatch[3]);
-        // Prepara op con el valor derivado de binMatch[2].
-        const op = binMatch[2];
-        // Compara valor y tipo sin coerción implícita (op === "/" && right === 0).
+      // Parser de una operación, sin precedencia, llamadas arbitrarias ni ejecución JS.
+      const operand = "([A-Z]+[0-9]+|[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:E[+-]?\\d+)?)";
+      const binary = expr.match(new RegExp("^" + operand + "\\s*([+*/-])\\s*" + operand + "$"));
+      if (binary) {
+        const left = numeric(binary[1]);
+        const right = numeric(binary[3]);
+        const op = binary[2];
         if (op === "/" && right === 0) return "#DIV/0!";
-        // Prepara res con el valor derivado de op === "+" ? left + right : op === "-" ? lef….
-        const res = op === "+" ? left + right : op === "-" ? left - right : op === "*" ? left * right : left / right;
-        // Entrega Number(res.toFixed(2)) al invocador.
-        return Number(res.toFixed(2));
+        const result = op === "+" ? left + right : op === "-" ? left - right : op === "*" ? left * right : left / right;
+        return finiteResult(result);
       }
-      // Entrega "#ERROR!" al invocador.
+      // Una referencia directa también se resuelve de forma segura; puede ser texto.
+      if (refToken.test(expr)) return resolve(expr);
       return "#ERROR!";
-    } catch (e) {
-      // Entrega ERROR_TOKENS.has(e.message) ? e.message : "# al invocador.
-      return ERROR_TOKENS.has(e.message) ? e.message : "#ERROR!";
+    } catch (error) {
+      // Los tokens conocidos se muestran literalmente; ninguna excepción rompe el render.
+      return ERROR_TOKENS.has(error.message) ? error.message : "#ERROR!";
     }
   }
 
