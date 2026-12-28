@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
   
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
@@ -23,108 +25,54 @@
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
       <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      <details><summary>Solución</summary><p>Después de intentar el reto, consulta <a href="logic.js">logic.js</a> y el <a href="app.js">adaptador de pantalla</a>.</p></details>
     </div>
-    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <!-- Demostración aislada: el modelo mantiene estado de sesión y el adaptador conecta los controles. -->
     <div class="academy-project-workspace split" data-project-demo="calculator-pro">
 
     <section class="card academy-card-panel">
       
-      <div class="display" id="calcDisplay">0</div>
+      <!-- tabindex permite usar los atajos sin apoderarse del teclado de toda la página. -->
+      <div class="display" id="calcDisplay" tabindex="0" aria-label="Pantalla de la calculadora" role="status" aria-atomic="true">0</div>
+      <p id="calcPending" role="status">Sin operación pendiente.</p>
       <div class="keys" id="calcKeys">
-        <button type="button" class="k op" data-act="clear">C</button>
-        <button type="button" class="k op" data-act="sign">±</button>
-        <button type="button" class="k op" data-op="%">%</button>
-        <button type="button" class="k op" data-op="/">÷</button>
+        <button type="button" class="k op" data-act="clear" aria-label="Limpiar cálculo">C</button>
+        <button type="button" class="k op" data-act="sign" aria-label="Cambiar signo">±</button>
+        <button type="button" class="k op" data-op="%" aria-label="Resto de división">%</button>
+        <button type="button" class="k op" data-op="/" aria-label="Dividir">÷</button>
         <button type="button" class="k" data-num="7">7</button>
         <button type="button" class="k" data-num="8">8</button>
         <button type="button" class="k" data-num="9">9</button>
-        <button type="button" class="k op" data-op="*">×</button>
+        <button type="button" class="k op" data-op="*" aria-label="Multiplicar">×</button>
         <button type="button" class="k" data-num="4">4</button>
         <button type="button" class="k" data-num="5">5</button>
         <button type="button" class="k" data-num="6">6</button>
-        <button type="button" class="k op" data-op="-">−</button>
+        <button type="button" class="k op" data-op="-" aria-label="Restar">−</button>
         <button type="button" class="k" data-num="1">1</button>
         <button type="button" class="k" data-num="2">2</button>
         <button type="button" class="k" data-num="3">3</button>
-        <button type="button" class="k op" data-op="+">+</button>
+        <button type="button" class="k op" data-op="+" aria-label="Sumar">+</button>
         <button type="button" class="k" data-num="0">0</button>
         <button type="button" class="k" data-num=".">.</button>
-        <button type="button" class="k eq" data-act="eq">=</button>
+        <button type="button" class="k eq" data-act="eq" aria-label="Calcular resultado">=</button>
       </div>
       <p id="calcErr" role="alert" class="demo-color-hex-fda4af-font-size-85rem-margin-top-8px"></p>
     </section>
 
     <section class="card academy-card-panel">
-      <h2>Historial de Sesión</h2>
-      <p class="demo-color-hex-94a3b8-font-size-86rem">Soporta teclado numérico, Enter (=) y Escape (C).</p>
+      <h2>Memoria e historial de sesión</h2>
+      <p id="calcMemory" role="status">Memoria: 0</p>
+      <div class="demo-display-flex-gap-8px-flex-wrap-wrap" role="group" aria-label="Memoria de la calculadora">
+        <button type="button" class="academy-btn" data-act="memoryAdd" aria-label="Sumar a memoria">M+</button>
+        <button type="button" class="academy-btn" data-act="memoryRecall" aria-label="Recuperar memoria">MR</button>
+        <button type="button" class="academy-btn" data-act="memoryClear" aria-label="Borrar memoria">MC</button>
+      </div>
+      <p class="demo-color-hex-94a3b8-font-size-86rem">Enfoca la pantalla para usar números, punto, operadores, Enter o = y Escape (C). En un botón, Enter y espacio conservan la activación nativa. Las operaciones se ejecutan en orden de entrada; % calcula el resto. Memoria e historial se pierden al recargar.</p>
       <ul class="hist" id="calcHist"></ul>
     </section>
   
     </div>
   </main>
 
-  <script src="logic.js"></script>
-  <script>
-    "use strict";
-    let current = "0";
-    let prev = null;
-    let op = null;
-    const disp = document.getElementById("calcDisplay");
-    const errEl = document.getElementById("calcErr");
-    const histEl = document.getElementById("calcHist");
-
-    function update() { disp.textContent = current; }
-
-    function inputDigit(d) {
-      errEl.textContent = "";
-      if (d === "." && current.includes(".")) return;
-      current = current === "0" && d !== "." ? d : current + d;
-      update();
-    }
-
-    function setOp(nextOp) {
-      errEl.textContent = "";
-      prev = Number(current);
-      op = nextOp;
-      current = "0";
-    }
-
-    function calculate() {
-      if (prev === null || !op) return;
-      try {
-        const res = window.CalcProLogic.operar(prev, op, Number(current));
-        const li = document.createElement("li");
-        li.textContent = `${prev} ${op} ${current} = ${res}`;
-        histEl.prepend(li);
-        current = String(res);
-        prev = null;
-        op = null;
-        update();
-      } catch (err) {
-        errEl.textContent = "⚠️ " + err.message;
-        current = "0";
-        prev = null;
-        op = null;
-        update();
-      }
-    }
-
-    document.getElementById("calcKeys").addEventListener("click", (e) => {
-      const btn = e.target.closest("button");
-      if (!btn) return;
-      if (btn.dataset.num) inputDigit(btn.dataset.num);
-      else if (btn.dataset.op) setOp(btn.dataset.op);
-      else if (btn.dataset.act === "clear") { current = "0"; prev = null; op = null; errEl.textContent = ""; update(); }
-      else if (btn.dataset.act === "sign") { current = String(-Number(current)); update(); }
-      else if (btn.dataset.act === "eq") calculate();
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (/^[0-9.]$/.test(e.key)) inputDigit(e.key);
-      else if (["+", "-", "*", "/", "%"].includes(e.key)) setOp(e.key);
-      else if (e.key === "Enter") calculate();
-      else if (e.key === "Escape") { current = "0"; prev = null; op = null; update(); }
-    });
-  </script>
 </body>
 </html>

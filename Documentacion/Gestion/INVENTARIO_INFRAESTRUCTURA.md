@@ -1,5 +1,9 @@
 # Inventario de infraestructura — línea base inmutable
 
+## Clasificación puntual proyectos JS 01/02 · 2026-12-28
+
+Base `f5b30e67039adb01af5a869a2b5e00d280c23079`. Se incorporan `JAVASCRIPT/Proyectos/Calculator Pro/app.js` y `JAVASCRIPT/Proyectos/Object-Oriented RPG/app.js`: controladores didácticos propios (extraídos del HTML histórico y corregidos), activos, separados de logic.js que conserva exportación dual y reglas de dominio. HTML, ruta de catálogo, identidad y claves de progreso se conservan; reglas de presentación específicas dentro de academy.css compartido. Sin nuevos módulos, dependencias ni eliminación de archivos históricos. La línea base inmutable queda intacta.
+
 ## Clasificación puntual proyecto 16 PWA · 2026-12-28
 
 Base exacta `b427182b8c8230a5e41aee0a83e50c35e1c89acc`. Se añaden `JAVASCRIPT/Proyectos/Offline Productivity PWA/app.js` (controlador didáctico nativo extraído del HTML histórico y corregido), `assets/icon-192.png` y `assets/icon-512.png` (derivados por exportación del icono JavaScript local `RESOURCES COURSE/assets/icons/js.svg`, usados por el manifest); activos y propios de la actividad existente, no nuevos módulos o nuevas dependencias externas. El mismo HTML mantiene identidad/ruta y dependencias centralizadas. No se modifican filas de inventario histórico; reutilización de código y recursos de plantilla. Lab 12 conserva sus rutas y actualiza precarga; versiones anteriores exactas identificadas en SW y controlador.

@@ -2391,3 +2391,57 @@ test('PWA 16: estado persistente, fallos de JSON/escritura, DOM literal y fecha 
     by('pwaTaskInput').value='nuevo';by('pwaTaskForm').listeners.submit({preventDefault(){}});
     assert.equal(raw,'{"mal":true}');assert.equal(wrote,count);assert.match(by('pwaTaskStatus').textContent,/no se pueden recuperar/i);
 });
+
+test('Proyecto 01: Calculator Pro valida conversión, operadores, desbordamiento y estado de sesión',()=>{
+    const source=read('JAVASCRIPT/Proyectos/Calculator Pro/logic.js');
+    const module={exports:{}};vm.runInNewContext(source,{module});
+    const {operar,crearCalculadora}=module.exports;
+    for(const value of ['', '  ',null,true,[],{},'abc','0x10',NaN,Infinity])assert.throws(()=>operar(value,'+',2),/Entrada numérica/);
+    assert.equal(operar('2','+',3),5);assert.equal(operar(5.5,'%',2),1.5);assert.equal(operar(.1,'+',.2),.3);
+    assert.throws(()=>operar(1,'/',0),/cero/);assert.throws(()=>operar(1,'%',0),/cero/);assert.throws(()=>operar(Number.MAX_VALUE,'*',2),/rango/);
+    assert.throws(()=>operar(1,'^',2),/no soportado/);
+    const c=crearCalculadora(),a=(action,value)=>c.action(action,value);
+    a('digit','2');a('operator','+');a('digit','3');a('operator','*');a('digit','4');assert.equal(a('equal').current,'20');assert.equal(c.snapshot().history.length,2);
+    a('sign');assert.equal(c.snapshot().current,'-20');a('digit','2');assert.equal(c.snapshot().current,'2');a('operator','+');a('operator','-');assert.match(a('equal').error,/segundo/);a('digit','3');assert.equal(a('equal').current,'-1');
+    a('clear');a('digit','1');a('operator','/');a('digit','0');let error=a('equal');assert.match(error.error,/cero/);assert.equal(error.history.length,3);
+    a('digit','5');a('memoryAdd');a('clear');assert.equal(a('memoryRecall').current,'5');a('memoryClear');assert.equal(c.snapshot().memory,0);
+    a('clear');for(const d of ['1','.','2','.','3'])a('digit',d);assert.equal(c.snapshot().current,'1.23');
+    a('clear');a('digit','5');a('operator','+');a('sign');a('digit','2');assert.equal(a('equal').current,'3');
+    const exported=c.snapshot();exported.history.length=0;assert.equal(c.snapshot().history.length,4);
+    assert.equal(crearCalculadora().snapshot().memory,0);
+    const separate=crearCalculadora();separate.action('digit','5');separate.action('memoryAdd');separate.action('clear');
+    separate.action('digit','3');separate.action('operator','+');separate.action('memoryRecall');assert.equal(separate.action('equal').current,'8');
+    separate.action('clear');separate.action('digit','4');separate.action('operator','+');separate.action('memoryClear');separate.action('memoryRecall');separate.action('sign');separate.action('digit','2');assert.equal(separate.action('equal').current,'2');
+});
+test('Proyecto 02: RPG conserva invariantes, cambio de vida efectivo, instancias y fin de combate',()=>{
+    const source=read('JAVASCRIPT/Proyectos/Object-Oriented RPG/logic.js');
+    const module={exports:{}};vm.runInNewContext(source,{module});const {Personaje}=module.exports;
+    for(const args of [[' ',10,2],[{},10,2],[42,10,2],['A',0,2],['A',10,-1],['A',Infinity,2]])assert.throws(()=>new Personaje(...args));
+    const a=new Personaje('A',100,22),b=new Personaje('B',30,16);
+    assert.throws(()=>a.atacar({}),/personaje/);assert.throws(()=>a.atacar(a),/otro personaje/);
+    assert.throws(()=>b.recibirDanio(-1),/daño/);assert.equal(b.vida,30);
+    assert.match(a.atacar(b),/22 de daño/);assert.equal(b.vida,8);assert.match(a.atacar(b),/8 de daño/);assert.equal(b.vida,0);
+    assert.equal(b.estaVivo(),false);assert.throws(()=>a.atacar(b),/terminó/);assert.throws(()=>b.curar(),/derrotado/);
+    a.recibirDanio(5);assert.match(a.curar(),/\+5 HP/);assert.equal(a.vida,100);assert.match(a.curar(),/\+0 HP/);
+    assert.throws(()=>a.curar(),/pociones/);assert.equal(a.pociones,0);
+    const h=new Personaje('Heroína',100,22),e=new Personaje('Bug',90,16);
+    let turns=0;
+    while(h.estaVivo()&&e.estaVivo()){h.atacar(e);if(e.estaVivo())e.atacar(h);turns++;}
+    assert.equal(turns,5);assert.equal(e.vida,0);assert.equal(h.vida,36);assert.equal(h.pociones,2);
+    const strong=new Personaje('Fuerte',100,100),weak=new Personaje('Débil',10,1);
+    weak.atacar(strong);strong.atacar(weak);assert.equal(weak.vida,0);assert.throws(()=>weak.atacar(strong),/terminó/);
+});
+test('Proyectos 01 y 02: los ejemplos literales de cada guía ejecutan el modelo publicado',()=>{
+    for(const [name,expected] of [
+        ['Calculator Pro',['9','1.5','0.3','No se puede dividir por cero.','20']],
+        ['Object-Oriented RPG',['A golpea a B por 22 de daño.','A golpea a B por 8 de daño.','false','Un personaje derrotado no puede curarse.','A usa poción (+5 HP).','A usa poción (+0 HP).']]
+    ]){
+        const dir='JAVASCRIPT/Proyectos/'+name+'/',out=[];
+        const ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+        const md=read(dir+'documentacion/01-guia-construccion.md');
+        const snippets=[...md.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];
+        assert.equal(snippets.length,1);
+        vm.runInContext(read(dir+'logic.js'),ctx);vm.runInContext(snippets[0][1],ctx);
+        assert.deepEqual(out,expected);
+    }
+});

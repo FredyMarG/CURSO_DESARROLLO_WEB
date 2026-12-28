@@ -5,22 +5,22 @@
   "criteria": [
     {
       "id": "c1",
-      "description": "Lógica principal y casos borde resueltos correctamente en 02. Object-Oriented RPG",
+      "description": "Crea instancias independientes y respeta invariantes de vida, ataque, curación, pociones y los turnos terminales.",
       "weight": 35
     },
     {
       "id": "c2",
-      "description": "Manipulación segura del DOM, eventos y estado para Modela personajes y combates por turnos.",
+      "description": "Separa clase de interfaz preparada; mensajes efectivos, progreso nativo, teclado/foco y reinicio; la implementación DOM es ampliación tras eventos.",
       "weight": 25
     },
     {
       "id": "c3",
-      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "description": "Reproduce daño inválido, golpe final, curación limitada, agotamiento de pociones, derrota y bloqueo de nuevas acciones.",
       "weight": 20
     },
     {
       "id": "c4",
-      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "description": "Código comentado, pruebas reproducibles con estados previstos y observados, siete anchos, consola limpia y justificación del modelo.",
       "weight": 20
     }
   ]

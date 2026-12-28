@@ -1,71 +1,48 @@
-// Modelo orientado a objetos para combate por turnos con invariantes estrictas
+/* Object-Oriented RPG: dominio de personajes sin UI ni bibliotecas.
+ * Responsabilidades: representar vida, ataque, cura y nivel de derrota; nunca modificar el DOM.
+ * Exportación dual: navegador para la demostración, CommonJS para pruebas auxiliares. */
 (function (root) {
   "use strict";
-
-  // Define la clase Personaje para modelar entidades, estado y comportamiento de forma encapsulada.
+  // Cada instancia conserva atributos independientes y métodos que protegen sus invariantes.
   class Personaje {
     constructor(nombre, vidaMax, ataque) {
-      // Prepara cleanName con el valor derivado de String(nombre || "").trim().
-      const cleanName = String(nombre || "").trim();
-      // Corta la ejecución temprana si falta cleanName) throw new Error("El nombre d para evitar referencias nulas.
+      const cleanName = typeof nombre === "string" ? nombre.trim() : ""; // Un nombre vacío o de otro tipo no identifica un personaje.
       if (!cleanName) throw new Error("El nombre del personaje es obligatorio.");
-      // Corta la ejecución temprana si falta Number.isFinite(vidaMax) || vidaMax <=  para evitar referencias nulas.
-      if (!Number.isFinite(vidaMax) || vidaMax <= 0) throw new Error("La vida máxima debe ser > 0.");
-      // Corta la ejecución temprana si falta Number.isFinite(ataque) || ataque < 0)  para evitar referencias nulas.
-      if (!Number.isFinite(ataque) || ataque < 0) throw new Error("El ataque debe ser >= 0.");
-
-      this.nombre = cleanName;
-      this.vidaMax = vidaMax;
-      this.vida = vidaMax;
-      this.ataque = ataque;
-      this.pociones = 2;
+      if (!Number.isFinite(vidaMax) || vidaMax <= 0) throw new Error("La vida máxima debe ser > 0."); // Permite vida positiva finita, no Infinity.
+      if (!Number.isFinite(ataque) || ataque < 0) throw new Error("El ataque debe ser >= 0."); // El daño no puede curar a un enemigo.
+      this.nombre = cleanName; // Nombre para mensajes, no se interpreta como HTML.
+      this.vidaMax = vidaMax; // Límite superior de la vida.
+      this.vida = vidaMax; // Personaje recién creado comienza sano.
+      this.ataque = ataque; // Daño nominal de sus golpes.
+      this.pociones = 2; // Dos usos disponibles; no se repone hasta reiniciar.
     }
-
     estaVivo() {
-      // Entrega this.vida > 0 al invocador.
-      return this.vida > 0;
+      return this.vida > 0; // Cero representa derrota y bloquea nuevas acciones.
     }
-
     recibirDanio(cantidad) {
-      // Corta la ejecución temprana si falta Number.isFinite(cantidad) || cantidad < para evitar referencias nulas.
-      if (!Number.isFinite(cantidad) || cantidad < 0) {
-        // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
-        throw new Error("El daño debe ser un número >= 0.");
-      }
-      this.vida = Math.max(0, this.vida - cantidad);
-      // Entrega this.vida al invocador.
-      return this.vida;
+      if (!Number.isFinite(cantidad) || cantidad < 0) throw new Error("El daño debe ser un número >= 0."); // Rechaza daño inválido sin alterar el estado.
+      this.vida = Math.max(0, this.vida - cantidad); // Recorta el golpe al mínimo cero sin valores negativos.
+      return this.vida; // Devuelve el estado confirmado tras recibir el golpe.
     }
-
     atacar(objetivo) {
-      // Corta la ejecución temprana si falta this.estaVivo() || !objetivo.estaVivo( para evitar referencias nulas.
-      if (!this.estaVivo() || !objetivo.estaVivo()) {
-        // Lanza una excepción controlada para interrumpir el flujo con un diagnóstico claro.
-        throw new Error("El combate ya terminó.");
-      }
-      objetivo.recibirDanio(this.ataque);
-      // Entrega `${this.nombre} golpea a ${objetivo.nombre}  al invocador.
-      return `${this.nombre} golpea a ${objetivo.nombre} por ${this.ataque} de daño.`;
+      if (!(objetivo instanceof Personaje) || objetivo === this) throw new Error("El objetivo debe ser otro personaje."); // Evita métodos inexistentes y turnos contra uno mismo.
+      if (!this.estaVivo() || !objetivo.estaVivo()) throw new Error("El combate ya terminó."); // Ningún derrotado actúa ni recibe nuevos turnos.
+      const before = objetivo.vida; // Conserva vida anterior para medir daño efectivo.
+      objetivo.recibirDanio(this.ataque); // Aplica la regla de vida mínima del objetivo.
+      const effective = before - objetivo.vida; // El golpe final no descuenta más vida de la disponible.
+      return this.nombre + " golpea a " + objetivo.nombre + " por " + effective + " de daño."; // Describe cambio real, no solo ataque nominal.
     }
-
     curar() {
-      // Corta la ejecución temprana si falta this.estaVivo()) throw new Error("Un pe para evitar referencias nulas.
       if (!this.estaVivo()) throw new Error("Un personaje derrotado no puede curarse.");
-      // Bifurca la lógica cuando se cumple (this.pociones <= 0) throw new Error("No qued).
-      if (this.pociones <= 0) throw new Error("No quedan pociones.");
-      this.pociones -= 1;
-      // Valor numérico inicial cura (25) usado como punto de partida o límite.
-      const cura = 25;
-      this.vida = Math.min(this.vidaMax, this.vida + cura);
-      // Entrega `${this.nombre} usa poción (+${cura} HP).` al invocador.
-      return `${this.nombre} usa poción (+${cura} HP).`;
+      if (this.pociones <= 0) throw new Error("No quedan pociones."); // Bloquea la tercera carga.
+      this.pociones -= 1; // Una acción de curación consume una poción, incluso si el personaje no está herido.
+      const before = this.vida; // Distingue la capacidad nominal de la recuperación real.
+      const cura = 25; // Cada poción puede recuperar como máximo 25 puntos de vida.
+      this.vida = Math.min(this.vidaMax, this.vida + cura); // Nunca supera la vida máxima.
+      return this.nombre + " usa poción (+" + (this.vida - before) + " HP)."; // Si quedaban 5 puntos o ninguno, anuncia 5 o 0.
     }
   }
-
-  // Constante api: construye el objeto de configuración o estado para Object-Oriented RPG.
-  const api = { Personaje };
-  // Compara valor y tipo sin coerción implícita (typeof module !== "undefined" && module.expo).
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.RpgLogic = api;
+  const api = { Personaje }; // Mantiene el contrato previo de la clase.
+  if (typeof module !== "undefined" && module.exports) module.exports = api; // Uso auxiliar en pruebas.
+  else root.RpgLogic = api; // Uso en el navegador sin importar paquetes.
 })(typeof globalThis !== "undefined" ? globalThis : this);
-// Exportación dual para navegador y Node.js

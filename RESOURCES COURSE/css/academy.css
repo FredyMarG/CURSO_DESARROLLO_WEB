@@ -17508,6 +17508,7 @@ html:root:root body [data-project-demo="calculator-pro"] .hist {
     font-family:monospace;
     font-size: .86rem; /* Fija el tamaño tipográfico en .86rem (relativo al tamaño raíz <html>, respeta el zoom y preferencias del usuario), estableciendo la jerarquía visual respecto al texto base. */
     color:#cbd5e1;
+    overflow-wrap: anywhere; /* Permite leer todos los dígitos del historial sin ampliar una tarjeta en pantallas estrechas. */
 } /* Comportamiento visual propio de Calculator Pro. */
 html:root:root body [data-project-demo="data-analytics-studio"] .stats {
     display: grid; /* Activa CSS Grid (grid) para organizar los hijos directos en filas y columnas bidimensionales. */
@@ -17609,10 +17610,14 @@ html:root:root body [data-project-demo="object-oriented-rpg"] .hp-bar {
     overflow:hidden;
     margin: 10px 0; /* Aplica separación exterior (margin: 10px 0) en el cuerpo base de la vista (html:root:root body [data-project-demo="object-oriented-rpg"] .hp-bar) para distanciarlo de elementos adyacentes sin modificar su tamaño interior. */
 } /* Comportamiento visual propio de Object-Oriented RPG. */
-html:root:root body [data-project-demo="object-oriented-rpg"] .hp-fill {
-    height: 100%; /* Iguala la altura de el cuerpo base de la vista (html:root:root body [data-project-demo="object-oriented-rpg"] .hp-fill) al 100 % de la altura de su contenedor padre. */
-    background:linear-gradient(90deg,#34d399,var(--tech-accent));
-    transition: width .2s; /* Anima suavemente los cambios de estado (width .2s) evitando saltos bruscos y manteniendo respuesta inmediata al usuario. */
+html:root:root body [data-project-demo="object-oriented-rpg"] progress.hp-fill {
+    display: block; /* Evita que la línea base de un elemento inline recorte la barra en el contenedor. */
+    width: 100%; /* La longitud total representa vidaMax; el valor nativo determina la parte rellena. */
+    height: 100%; /* Ocupa la altura del riel sin modificar la proporción de vida. */
+    accent-color: #34d399; /* Identifica la vida de la heroína; el texto numérico expresa el dato sin depender del color. */
+} /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="object-oriented-rpg"] progress#enemyHpBar {
+    accent-color: #fb7185; /* Distingue el personaje rival manteniendo el mismo mecanismo nativo de valor y máximo. */
 } /* Comportamiento visual propio de Object-Oriented RPG. */
 html:root:root body [data-project-demo="object-oriented-rpg"] .actions {
     display: flex; /* Convierte la caja en un contenedor Flexbox (flex) para distribuir y alinear sus hijos directos en un eje principal. */

@@ -2431,6 +2431,58 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
   check('Dieciséis proyectos JS: '+failuresByProject.join(' | '),failuresByProject.length===0);
+  // Proyectos 01/02: verifica el contrato del modelo y su interacción en el navegador real.
+  {
+    frame.style.width='1366px';await go('JAVASCRIPT/Proyectos/Calculator Pro/index.html');
+    const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="calculator-pro"]');
+    const click=selector=>{const b=root.querySelector(selector);b.focus();b.click();};
+    const key=(el,k)=>{el.focus();const event=new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true});el.dispatchEvent(event);return event.defaultPrevented;};
+    const screen=by('calcDisplay'),read=()=>screen.textContent,err=()=>by('calcErr').textContent,hist=()=>by('calcHist').children.length;
+    const keys=values=>values.map(k=>key(screen,k));
+    check('JS Calculator Pro pantalla enfocada, teclado y ejecución inmediata',keys(['2','+','3','*','4','Enter']).every(Boolean)&&read()==='20'&&hist()===2&&d.activeElement===screen);
+    click('[data-act="sign"]');check('JS Calculator Pro signo del resultado',read()==='-20');
+    check('JS Calculator Pro cifra nueva sustituye resultado',key(screen,'2')&&read()==='2');
+    click('[data-act="memoryAdd"]');click('[data-act="clear"]');click('[data-act="memoryRecall"]');
+    check('JS Calculator Pro memoria independiente y anunciada',read()==='2'&&by('calcMemory').textContent==='Memoria: 2'&&hist()===2);
+    click('[data-act="memoryClear"]');
+    check('JS Calculator Pro MC no elimina historial ni cálculo',read()==='2'&&by('calcMemory').textContent==='Memoria: 0'&&hist()===2);
+    keys(['Escape','2','+','-','Enter']);check('JS Calculator Pro operador incompleto sin falsa cuenta',err().includes('segundo')&&hist()===2&&by('calcPending').textContent.includes('2 -'));
+    keys(['3','=']);check('JS Calculator Pro reemplaza operador, tecla igual',read()==='-1'&&hist()===3&&!err());
+    keys(['Escape','1','/','0','Enter']);check('JS Calculator Pro división por cero y recuperación',err().includes('cero')&&hist()===3&&read()==='0');
+    keys(['5']);check('JS Calculator Pro entrada tras fallo',read()==='5'&&!err());
+    check('JS Calculator Pro Tab y atajos modificados no capturados',!key(screen,'Tab')&&screen.dispatchEvent(new w.KeyboardEvent('keydown',{key:'2',ctrlKey:true,bubbles:true,cancelable:true}))&&read()==='5');
+    const seven=root.querySelector('[data-num="7"]');
+    check('JS Calculator Pro Enter del botón no dispara cálculo',!key(seven,'Enter')&&read()==='5');seven.click();check('JS Calculator Pro botón agrega una cifra',read()==='57');
+    const guide=d.querySelector('.academy-project-actions a');
+    check('JS Calculator Pro teclado fuera del área no calcula',!key(guide,'9')&&read()==='57');
+    check('JS Calculator Pro resultado y error identificados',screen.getAttribute('role')==='status'&&screen.tabIndex===0&&screen.hasAttribute('aria-label')&&by('calcErr').getAttribute('role')==='alert');
+    click('[data-act="clear"]');for(let i=0;i<60;i++)click('[data-num="9"]');click('[data-op="+"]');click('[data-num="1"]');click('[data-act="eq"]');
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Calculator viewport '+width,()=>w.innerWidth===width);
+      check('JS Calculator Pro historial largo sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1&&screen.getBoundingClientRect().right<=width+1);
+    }
+    frame.style.width='1366px';await go('JAVASCRIPT/Proyectos/Object-Oriented RPG/index.html');
+  }
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),attack=by('btnAttack'),heal=by('btnHeal'),reset=by('btnReset');
+    const hero=by('heroHpBar'),enemy=by('enemyHpBar'),log=by('battleLog'),status=by('battleStatus');
+    const click=b=>{b.focus();b.click();};
+    check('JS RPG vida inicial y progreso nativo con nombre',hero.tagName==='PROGRESS'&&enemy.tagName==='PROGRESS'&&hero.value===100&&enemy.value===90&&hero.max===100&&enemy.max===90&&hero.getAttribute('aria-label')&&enemy.getAttribute('aria-label'));
+    click(heal);check('JS RPG cura real cero y respuesta del rival',log.textContent.includes('+0 HP')&&hero.value===84&&enemy.value===90);
+    click(heal);check('JS RPG cura efectiva y foco tras agotar pociones',log.textContent.includes('+16 HP')&&hero.value===84&&heal.disabled&&d.activeElement===attack);
+    click(reset);check('JS RPG reset conserva foco y restablece acciones',hero.value===100&&enemy.value===90&&!attack.disabled&&!heal.disabled&&d.activeElement===reset&&log.children.length===1);
+    for(let i=0;i<5;i++)click(attack);
+    check('JS RPG golpe final efectivo sin contraataque',hero.value===36&&enemy.value===0&&log.lastElementChild.textContent.includes('2 de daño'));
+    check('JS RPG final bloqueado y foco en Reiniciar',attack.disabled&&heal.disabled&&status.textContent.includes('Victoria')&&d.activeElement===reset);
+    check('JS RPG estado y registro accesibles, sin estilos en línea',status.getAttribute('role')==='status'&&log.getAttribute('role')==='log'&&log.tabIndex===0&&!hero.hasAttribute('style')&&!enemy.hasAttribute('style'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('RPG viewport '+width,()=>w.innerWidth===width);
+      check('JS RPG progreso, registro y foco sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1&&hero.getBoundingClientRect().height>0&&enemy.getBoundingClientRect().width>0);
+    }
+    click(reset);check('JS RPG reinicia después de victoria',hero.value===100&&enemy.value===90&&!attack.disabled&&!heal.disabled&&status.textContent==='Tu turno.');
+    frame.style.width='1366px';
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

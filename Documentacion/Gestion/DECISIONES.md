@@ -1,5 +1,9 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-FUNDAMENTOS-PROYECTOS-01 · 2026-12-28
+
+Calculator Pro: estado de sesión sin almacenamiento persistente, ejecución inmediata (no precedencia), operadores cerrados, conversión explícita y validación de resultados, memoria independiente. RPG: clase de dominio y adaptador separado, mensajes de vida efectiva, progreso nativo y foco tras inhabilitación. Guía/rúbrica con núcleo M12/M16, DOM y cierres posteriores como extensión o ayuda preparada, no prerrequisito. Estilos localizados en academy.css, no hojas propias ni nuevas dependencias. Sin cambio de catálogo, rutas, progreso, actas ni V1.0. Evidencia en AUDITORIAS.
+
 ## JS-AVANZADO-ACTIVIDADES-02 · PWA y recarga sin origen · 2026-12-28
 
 Conservar clave de datos `curso_pwa_tasks_v1` y separar caché versionada `curso-pwa-v2`. No instalar automáticamente ni afirmar control/instalación por presencia del registro; no usar coincidencias globales ni prefijos de borrado. Protección de alcance/script, espera de instalación y activación, URLs exactas, retirada solo de versiones propias conocidas; la lista se confirma tras escritura y no se sobrescribe JSON inválido. El reloj utiliza fecha límite, no se persiste. Manifest reutiliza icono local con dimensiones reales 192/512; no acredita oferta de instalación. Lab 12 v2 añade todos los iconos del menú y conserva la base v1. Prueba de origen no disponible separada de red física y de sonda. Mantener navegación, estilos centralizados, curso y estándar sin ampliar alcance.
