@@ -33460,3 +33460,29 @@ html:root:root body [data-project-demo="inventory-manager"] #invStatus,
 html:root:root body [data-project-demo="inventory-manager"] #invErr {
     overflow-wrap: anywhere; /* Un estado o error que incluya el nombre completo se adapta incluso en móvil. */
 }
+
+/* JS 05/06: texto de usuario largo y estados de recuperación permanecen legibles. */
+html:root:root body [data-project-demo="appointment-scheduler"] .cita-row > *,
+html:root:root body [data-project-demo="finanzas-app"] .item-info,
+html:root:root body [data-project-demo="finanzas-app"] .item-right {
+    min-width: 0; /* Permite al hijo flexible encoger por debajo de su ancho intrínseco. */
+    max-width: 100%; /* Limita cada bloque al ancho de su panel. */
+    overflow-wrap: anywhere; /* Rompe cadenas largas sin ocultar el contenido ingresado. */
+}
+html:root:root body [data-project-demo="appointment-scheduler"] #cStatus,
+html:root:root body [data-project-demo="appointment-scheduler"] #cErr,
+html:root:root body [data-project-demo="appointment-scheduler"] #cStorage,
+html:root:root body [data-project-demo="finanzas-app"] #estado-finanzas,
+html:root:root body [data-project-demo="finanzas-app"] #storage-finanzas {
+    overflow-wrap: anywhere; /* Conserva diagnósticos completos incluso en pantallas estrechas. */
+}
+html:root:root body [data-project-demo="finanzas-app"] .finance-empty-row {
+    justify-content: center; /* Centra el mensaje sin ocupar una fila adicional. */
+    color: var(--texto-secundario); /* Reutiliza el tono secundario del propio panel. */
+    border: 1px dashed var(--borde-sutil); /* Distingue estado vacío de movimiento real con la variable del panel. */
+}
+html:root:root body [data-project-demo="appointment-scheduler"] .scheduler-cancel {
+    border: 1px solid rgba(244, 63, 94, .4); /* Identifica cancelación como acción destructiva. */
+    background: rgba(244, 63, 94, .16); /* Mantiene el tratamiento histórico sin estilos en línea. */
+    color: #fda4af; /* El texto Cancelar comunica la acción sin depender del color. */
+}

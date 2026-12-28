@@ -1,13 +1,19 @@
 <!doctype html>
+<!-- Proyecto intermedio: agenda por día civil, colisiones y persistencia local. -->
 <html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
+  <!-- Codificación y ancho del dispositivo para una experiencia local accesible. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Planificador de citas en JS Mid con detección de solapamientos horarios, persistencia y pruebas." />
-  <title>06. Appointment Scheduler | JavaScript Mid</title>
+  <meta name="description" content="Planificador de citas en JavaScript intermedio con detección de solapamientos horarios, persistencia y pruebas." />
+  <title>06. Appointment Scheduler | JavaScript Intermedio</title>
+  <!-- Recursos de plantilla locales: no depende de un CDN. -->
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
-    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+  <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+  <!-- El modelo se carga antes del adaptador, que opera una vez listo el DOM. -->
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
   
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
@@ -18,11 +24,13 @@
       <span class="academy-exercise-badge" data-level="intermedio"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16"> PROYECTO · INTERMEDIO</span>
       <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
       <h1>06. Appointment Scheduler</h1>
-      <p class="academy-practice-description">Planificador de citas en JS Mid con detección de solapamientos horarios, persistencia y pruebas.</p>
+      <p class="academy-practice-description">Planificador de citas en JavaScript intermedio con detección de solapamientos horarios, persistencia y pruebas.</p>
     </header>
+    <!-- Recursos separados para practicar antes de consultar la solución. -->
     <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
       <a class="academy-btn" href="documentacion/01-GUIA-CONSTRUCCION.md">Guía</a>
       <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+      <details><summary>Solución</summary><p><a href="logic.js">Modelo</a> y <a href="app.js">adaptador preparado</a> para consultar después del reto.</p></details>
     </div>
     <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
     <div class="academy-project-workspace" data-project-demo="appointment-scheduler">
@@ -30,6 +38,7 @@
     <section class="card academy-card-panel">
       
       <p class="demo-color-hex-94a3b8">Agenda citas por fecha y franja horaria con detección automática de solapamientos y persistencia local.</p>
+      <!-- Cada control tiene una etiqueta; fecha y horas se validan también en el modelo. -->
       <form id="citaForm" class="grid demo-margin-top-14px">
         <label>Título<input id="cTitle" type="text" placeholder="Revisión de PR" required /></label>
         <label>Fecha<input id="cDate" type="date" required /></label>
@@ -40,10 +49,14 @@
         </label>
         <button type="submit" class="btn">Agendar</button>
       </form>
+      <!-- Error, resultado en sesión y persistencia se anuncian por separado. -->
       <p id="cErr" class="err" role="alert"></p>
+      <p id="cStatus" class="academy-status-ok" role="status"></p>
+      <p id="cStorage" class="academy-status-warn" role="status"></p>
     </section>
 
     <section class="card academy-card-panel">
+      <!-- El contador y la lista se reconstruyen desde la misma agenda validada. -->
       <h2>Citas Programadas (<span id="cCount">0</span>)</h2>
       <div id="cList" class="demo-margin-top-12px"></div>
     </section>
@@ -51,73 +64,5 @@
     </div>
   </main>
 
-  <script src="logic.js"></script>
-  <script>
-    "use strict";
-    const LS_KEY = "curso_scheduler_v1";
-    let citas = [];
-    try { citas = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch { citas = []; }
-
-    const dateInput = document.getElementById("cDate");
-    if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
-
-    function save() {
-      try { localStorage.setItem(LS_KEY, JSON.stringify(citas)); } catch {}
-    }
-
-    function render() {
-      const listEl = document.getElementById("cList");
-      document.getElementById("cCount").textContent = String(citas.length);
-      listEl.innerHTML = "";
-      if (!citas.length) {
-        listEl.innerHTML = '<p style="color:#94a3b8;">No tienes citas agendadas.</p>';
-        return;
-      }
-      citas.forEach(c => {
-        const row = document.createElement("div");
-        row.className = "cita-row";
-        const info = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = `${c.fecha} · ${c.inicio}–${c.fin} — ${c.titulo}`;
-        const small = document.createElement("div");
-        small.style.cssText = "font-size:.82rem;color:#38bdf8;";
-        small.textContent = `Categoría: ${c.categoria}`;
-        info.append(strong, small);
-
-        const btnDel = document.createElement("button");
-        btnDel.type = "button";
-        btnDel.textContent = "Cancelar";
-        btnDel.style.cssText = "border:1px solid rgba(244,63,94,.4);background:rgba(244,63,94,.16);color:#fda4af;border-radius:8px;padding:6px 12px;cursor:pointer;";
-        btnDel.addEventListener("click", () => {
-          citas = citas.filter(x => x.id !== c.id);
-          save();
-          render();
-        });
-        row.append(info, btnDel);
-        listEl.appendChild(row);
-      });
-    }
-
-    document.getElementById("citaForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("cErr");
-      errEl.textContent = "";
-      try {
-        citas = window.SchedulerLogic.crearCita(citas, {
-          titulo: document.getElementById("cTitle").value,
-          fecha: document.getElementById("cDate").value,
-          inicio: document.getElementById("cStart").value,
-          fin: document.getElementById("cEnd").value,
-          categoria: document.getElementById("cCat").value
-        });
-        save();
-        render();
-      } catch (err) {
-        errEl.textContent = "⚠️ " + err.message;
-      }
-    });
-
-    render();
-  </script>
 </body>
 </html>

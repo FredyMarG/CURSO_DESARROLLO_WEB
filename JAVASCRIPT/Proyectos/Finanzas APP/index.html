@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JAVASCRIPT/PROYECTOS/Finanzas APP/index.html
+     Archivo: JAVASCRIPT/Proyectos/Finanzas APP/index.html
      Título: Control de Finanzas Personales
      Propósito: dashboard financiero con gráfico Canvas, categorías, búsqueda, filtros y exportación CSV.
 -->
@@ -11,13 +11,12 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>05. Finanzas APP | Proyecto JavaScript</title>
-    <!-- Google Fonts: Outfit para textos y Fira Code para cifras -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Las fuentes y estilos se resuelven desde los recursos locales de la academia. -->
 <!-- Hoja de estilos del proyecto y tema neón amarillo JS compartido -->
 <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
     <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <!-- Favicon oficial de JavaScript desde Flaticon -->
+    <!-- Icono local de identidad tecnológica. -->
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
 <body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Finanzas APP/index.html" data-level="intermedio">
@@ -32,9 +31,10 @@
       <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
         <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
         <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+        <details><summary>Solución</summary><p><a href="logic.js">Modelo</a> y <a href="app.js">adaptador preparado</a>.</p></details>
       </div>
       <div class="academy-project-workspace" data-project-demo="finanzas-app">
-<!-- Contenedor principal centrado (ejercicios-neon.js mueve el H1 arriba a .js-hero-header) -->
+<!-- El atributo data-project-demo limita los estilos específicos a este espacio de práctica. -->
     
         
 
@@ -47,7 +47,7 @@
 
         <!-- Gráfico de dona en Canvas con leyenda y tasa de ahorro -->
         <section class="grafico-card" aria-label="Distribución de ingresos y gastos">
-            <canvas id="grafico-resumen" width="180" height="180"></canvas>
+            <canvas id="grafico-resumen" width="180" height="180" aria-hidden="true"></canvas> <!-- La leyenda siguiente presenta los mismos datos como texto. -->
             <div class="leyenda-grafico">
                 <div class="leyenda-item">
                     <span class="punto-color punto-ingresos"></span>
@@ -66,8 +66,8 @@
 
         <!-- Formulario para registrar ingresos y gastos con categoría -->
         <form id="form-transaccion">
-            <input type="text" id="concepto" placeholder="Concepto (ej. Salario mensual, Supermercado...)" required />
-            <input type="text" id="monto" inputmode="numeric" placeholder="Monto (ej: 50.000)" required />
+            <input type="text" id="concepto" aria-label="Concepto" placeholder="Concepto (ej. Salario mensual, Supermercado...)" required />
+            <input type="text" id="monto" aria-label="Monto entero, admite punto de miles" inputmode="numeric" placeholder="Monto entero (ej: 50.000)" required />
             <select id="tipo" aria-label="Tipo de movimiento">
                 <option value="ingreso">Ingreso (+)</option>
                 <option value="gasto">Gasto (-)</option>
@@ -85,11 +85,11 @@
 
         <!-- Barra de búsqueda, filtros rápidos y exportación CSV -->
         <div class="toolbar-movs">
-            <input type="search" id="buscar-movimiento" class="buscar-input" placeholder="🔍 Filtrar por concepto o categoría..." />
+            <input type="search" id="buscar-movimiento" aria-label="Buscar por concepto o categoría" class="buscar-input" placeholder="🔍 Filtrar por concepto o categoría..." />
             <div class="filtros-lista" id="filtros-lista">
-                <button type="button" class="filtro-btn activo" data-filtro="todos">Todos</button>
-                <button type="button" class="filtro-btn" data-filtro="ingreso">Ingresos</button>
-                <button type="button" class="filtro-btn" data-filtro="gasto">Gastos</button>
+                <button type="button" class="filtro-btn activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" class="filtro-btn" data-filtro="ingreso" aria-pressed="false">Ingresos</button>
+                <button type="button" class="filtro-btn" data-filtro="gasto" aria-pressed="false">Gastos</button>
             </div>
             <div class="acciones-lista">
                 <button type="button" class="btn-sec" id="btn-exportar" title="Descargar movimientos en CSV">📥 CSV</button>
@@ -98,15 +98,17 @@
         </div>
 
         <!-- Estado informativo de acciones (exportación o limpieza) -->
-        <p class="estado-finanzas" id="estado-finanzas" aria-live="polite"></p>
+        <p class="estado-finanzas" id="estado-finanzas" role="status"></p>
+        <p class="academy-status-warn" id="storage-finanzas" role="status"></p>
 
         <!-- Lista dinámica de movimientos -->
         <ul id="lista"></ul>
     
 
-    <!-- Lógica JavaScript del proyecto -->
+    <!-- El modelo se carga primero, seguido del adaptador de la interfaz. -->
       </div>
     </main>
+    <script src="logic.js" defer></script>
     <script src="app.js" defer></script>
 </body>
 </html>

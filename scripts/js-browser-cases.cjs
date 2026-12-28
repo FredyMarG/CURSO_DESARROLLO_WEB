@@ -2551,6 +2551,110 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     frame.style.width='1366px';
   }
 
+  // Proyectos 05/06: operaciones reales, recuperación, foco y siete anchos con texto largo.
+  {
+    const route='JAVASCRIPT/Proyectos/Finanzas APP/index.html',key='transacciones';
+    await go(route);
+    const previous=browser().localStorage.getItem(key);
+    try {
+      browser().localStorage.removeItem(key);await go(route);
+      const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="finanzas-app"]');
+      const add=(concept,amount,type='ingreso')=>{
+        by('concepto').value=concept;by('monto').value=amount;by('tipo').value=type;
+        by('form-transaccion').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+      };
+      const count=()=>by('lista').querySelectorAll('[data-delete-id]').length;
+      check('JS Finanzas inicia sin escribir ni registrar movimientos',count()===0&&w.localStorage.getItem(key)===null&&by('balance').textContent==='$0');
+      for(const amount of ['-12','1.2','12abc','0','9007199254740992']){
+        add('Rechazado',amount);
+        check('JS Finanzas rechaza '+amount+' sin mutar y enfoca monto',count()===0&&w.localStorage.getItem(key)===null&&d.activeElement===by('monto')&&by('estado-finanzas').textContent.length>0);
+      }
+      add('Ingreso CI','50.000');add('Gasto CI','20000','gasto');
+      const saved=w.localStorage.getItem(key);
+      check('JS Finanzas balance 30000, ahorro 60% y leyenda 71/29',count()===2&&by('balance').textContent.replace(/\D/g,'')==='30000'&&by('tasa-ahorro').textContent==='60%'&&by('porcentaje-ingresos').textContent==='71%'&&by('porcentaje-gastos').textContent==='29%');
+      check('JS Finanzas confirma altas y devuelve foco',JSON.parse(saved).length===2&&d.activeElement===by('concepto')&&by('estado-finanzas').textContent.includes('Gasto CI'));
+      root.querySelector('[data-filtro="gasto"]').click();
+      check('JS Finanzas filtra sin escribir ni modificar totales',count()===1&&by('balance').textContent.replace(/\D/g,'')==='30000'&&w.localStorage.getItem(key)===saved&&root.querySelector('[data-filtro="gasto"]').getAttribute('aria-pressed')==='true');
+      by('buscar-movimiento').value='no coincide';by('buscar-movimiento').dispatchEvent(new w.Event('input',{bubbles:true}));
+      check('JS Finanzas búsqueda vacía conserva historial y totales',count()===0&&by('lista').textContent.includes('Ningún')&&w.localStorage.getItem(key)===saved);
+      const literal='<b>Literal</b> '+ 'Concepto'.repeat(30);
+      add(literal,'1000');
+      check('JS Finanzas muestra texto literal sin HTML ni filtro residual',count()===3&&by('lista').textContent.includes(literal)&&!by('lista').querySelector('b')&&by('buscar-movimiento').value==='');
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Finanzas texto largo sin desborde a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+      frame.style.width='1366px';
+      const beforeClear=w.localStorage.getItem(key);
+      by('btn-limpiar').click();
+      check('JS Finanzas primera pulsación no elimina',count()===3&&w.localStorage.getItem(key)===beforeClear&&by('btn-limpiar').textContent.includes('Confirmar'));
+      by('btn-limpiar').click();
+      check('JS Finanzas segunda pulsación vacía y ofrece deshacer',count()===0&&JSON.parse(w.localStorage.getItem(key)).length===0&&by('btn-limpiar').textContent.includes('Deshacer'));
+      by('btn-limpiar').click();
+      check('JS Finanzas deshacer restaura historial exactamente',count()===3&&w.localStorage.getItem(key)===beforeClear);
+      by('lista').querySelector('[data-delete-id]').click();
+      const afterDelete=w.localStorage.getItem(key);
+      check('JS Finanzas elimina solo ID seleccionado y restaura foco',count()===2&&JSON.parse(afterDelete).length===2&&d.activeElement===by('buscar-movimiento'));
+      await go(route);
+      check('JS Finanzas recarga conserva saldo e historial',browser().localStorage.getItem(key)===afterDelete&&page().querySelectorAll('#lista [data-delete-id]').length===2&&page().getElementById('balance').textContent.replace(/\D/g,'')==='30000');
+      const raw=JSON.stringify([JSON.parse(afterDelete)[0],null]);
+      browser().localStorage.setItem(key,raw);await go(route);
+      const d2=page(),w2=browser(),b=id=>d2.getElementById(id);
+      check('JS Finanzas recuperación parcial conserva datos originales',w2.localStorage.getItem(key)===raw&&d2.querySelectorAll('#lista [data-delete-id]').length===1&&b('storage-finanzas').textContent.includes('solo en memoria'));
+      b('concepto').value='Sesión';b('monto').value='1';b('form-transaccion').dispatchEvent(new w2.Event('submit',{bubbles:true,cancelable:true}));
+      check('JS Finanzas edición en memoria no sobrescribe original dañado',w2.localStorage.getItem(key)===raw&&d2.querySelectorAll('#lista [data-delete-id]').length===2);
+    }finally{
+      frame.style.width='1366px';
+      if(previous===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,previous);
+    }
+  }
+  {
+    const route='JAVASCRIPT/Proyectos/Appointment Scheduler/index.html',key='curso_scheduler_v1';
+    await go(route);const previous=browser().localStorage.getItem(key);
+    try {
+      browser().localStorage.removeItem(key);await go(route);
+      const d=page(),w=browser(),by=id=>d.getElementById(id),root=d.querySelector('[data-project-demo="appointment-scheduler"]');
+      const add=(title,start,end,date='2028-02-29')=>{
+        by('cTitle').value=title;by('cDate').value=date;by('cStart').value=start;by('cEnd').value=end;
+        by('citaForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+      };
+      const count=()=>Number(by('cCount').textContent),now=new w.Date(),pad=n=>String(n).padStart(2,'0');
+      check('JS Scheduler inicia vacío sin escritura y fecha local',count()===0&&w.localStorage.getItem(key)===null&&by('cDate').value===now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()));
+      add('Primera','09:00','10:00');const first=w.localStorage.getItem(key);
+      check('JS Scheduler cita válida y foco de nueva entrada',count()===1&&JSON.parse(first).length===1&&d.activeElement===by('cTitle')&&by('cStatus').textContent.includes('Primera'));
+      add('Choque','09:30','10:30');
+      check('JS Scheduler rechaza solapamiento sin mutar y enfoca inicio',count()===1&&w.localStorage.getItem(key)===first&&by('cErr').textContent.includes('solapamiento')&&d.activeElement===by('cStart')&&by('cStatus').textContent==='');
+      add('Contigua','10:00','11:00');
+      const two=w.localStorage.getItem(key);
+      check('JS Scheduler admite intervalo contiguo y orden cronológico',count()===2&&JSON.parse(two).map(c=>c.inicio).join(',')==='09:00,10:00');
+      add('Invertida','12:00','11:00');
+      check('JS Scheduler rechaza intervalo invertido y enfoca fin',count()===2&&w.localStorage.getItem(key)===two&&by('cErr').textContent.includes('mayor')&&d.activeElement===by('cEnd'));
+      const literal='<b>Literal</b> '+ 'Cita'.repeat(60);
+      add(literal,'11:00','12:00');
+      check('JS Scheduler títulos literales, no HTML',count()===3&&by('cList').textContent.includes(literal)&&!by('cList').querySelector('b'));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await new Promise(r=>setTimeout(r,30));
+        check('JS Scheduler texto largo sin desborde a '+width,root.scrollWidth<=root.clientWidth+2&&d.documentElement.scrollWidth<=width+2);
+      }
+      frame.style.width='1366px';
+      by('cList').querySelector('button').click();
+      const afterCancel=w.localStorage.getItem(key);
+      check('JS Scheduler cancela solo cita seleccionada y restaura foco',count()===2&&JSON.parse(afterCancel).map(c=>c.inicio).join(',')==='10:00,11:00'&&d.activeElement===by('cTitle'));
+      await go(route);
+      check('JS Scheduler recarga conserva dos citas',browser().localStorage.getItem(key)===afterCancel&&page().getElementById('cCount').textContent==='2');
+      const raw=JSON.stringify([JSON.parse(afterCancel)[0],null]);
+      browser().localStorage.setItem(key,raw);await go(route);
+      const d2=page(),w2=browser(),b=id=>d2.getElementById(id);
+      check('JS Scheduler recuperación parcial conserva original',w2.localStorage.getItem(key)===raw&&b('cCount').textContent==='1'&&b('cStorage').textContent.includes('solo en esta sesión'));
+      b('cTitle').value='Sesión';b('cDate').value='2028-03-01';b('cStart').value='10:00';b('cEnd').value='11:00';
+      b('citaForm').dispatchEvent(new w2.Event('submit',{bubbles:true,cancelable:true}));
+      check('JS Scheduler edición de sesión no sobrescribe agenda dañada',w2.localStorage.getItem(key)===raw&&b('cCount').textContent==='2');
+    }finally{
+      frame.style.width='1366px';
+      if(previous===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,previous);
+    }
+  }
+
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));

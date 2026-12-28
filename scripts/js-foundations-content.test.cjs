@@ -2495,3 +2495,65 @@ test('Proyectos 03/04: ejemplos publicados de las guías reproducidos literalmen
         assert.deepEqual(out,results);
     }
 });
+
+
+// Proyectos 05/06: fronteras, integridad del modelo y ejecución literal de guías.
+test('Proyecto 05: Finanzas valida montos y totales enteros, conserva estado ante rechazo',()=>{
+    const ctx=vm.createContext({});
+    vm.runInContext(read('JAVASCRIPT/Proyectos/Finanzas APP/logic.js'),ctx);
+    const F=ctx.FinanzasLogic,plain=x=>JSON.parse(JSON.stringify(x));
+    for(const texto of ['50000','50.000',' 50.000 '])assert.equal(F.parsearMonto(texto),50000);
+    for(const texto of ['-12','1.2','12abc','','0','1,000','9007199254740992',null])assert.throws(()=>F.parsearMonto(texto));
+    const base=Object.freeze([]),a=F.agregar(base,{id:'a',concepto:'Ingreso',monto:50000,tipo:'ingreso'}),b=F.agregar(a,{id:'b',concepto:'Gasto',monto:20000,tipo:'gasto'});
+    assert.equal(base.length,0);assert.equal(a.length,1);
+    assert.deepEqual(plain(F.totales(b)),{ingresos:50000,gastos:20000,balance:30000,ahorro:60});
+    assert.deepEqual(plain(F.totales([b[0]])),{ingresos:0,gastos:20000,balance:-20000,ahorro:0});
+    assert.throws(()=>F.agregar(b,{id:'a',concepto:'Duplicado',monto:1,tipo:'gasto'}),/duplicado/);
+    assert.throws(()=>F.agregar(b,{id:'c',concepto:'Fuera de rango',monto:Number.MAX_SAFE_INTEGER,tipo:'gasto'}),/rango/);
+    assert.equal(b.length,2);
+});
+test('Proyecto 05: Finanzas recupera filas individualmente y escapa celdas CSV',()=>{
+    const ctx=vm.createContext({});vm.runInContext(read('JAVASCRIPT/Proyectos/Finanzas APP/logic.js'),ctx);
+    const F=ctx.FinanzasLogic;
+    const row={id:1,concepto:'=1+1,"texto"',monto:12000,tipo:'ingreso',categoria:'Otros',fecha:'2026-12-28'};
+    const raw=JSON.stringify([row,null,{...row,id:2,monto:'12'},{...row}]);
+    const restored=F.recuperar(raw);
+    assert.equal(restored.rechazados,3);assert.equal(restored.lista.length,1);assert.equal(restored.lista[0].id,'1');
+    assert.equal(F.recuperar('{').error,true);assert.equal(F.recuperar('{}').error,true);assert.equal(F.recuperar(null).error,false);
+    assert.equal(F.crearCSV(restored.lista),'Fecha,Concepto,Categoria,Tipo,Monto\n"2026-12-28","\'=1+1,""texto""","Otros","ingreso",12000');
+});
+test('Proyecto 06: Scheduler valida calendario gregoriano e intervalos semiabiertos sin mutar',()=>{
+    const ctx=vm.createContext({});vm.runInContext(read('JAVASCRIPT/Proyectos/Appointment Scheduler/logic.js'),ctx);
+    const S=ctx.SchedulerLogic;
+    for(const fecha of ['2028-02-29','2000-02-29','2026-04-30'])assert.equal(S.fechaValida(fecha),true);
+    for(const fecha of ['2026-02-29','1900-02-29','2026-04-31','0000-01-01','2026-13-01',null])assert.equal(S.fechaValida(fecha),false);
+    for(const hora of ['24:00','09:60','9:00','aa'])assert.equal(S.horaValida(hora),false);
+    const base=Object.freeze([]),data={titulo:'Estudio',fecha:'2028-02-29',inicio:'09:00',fin:'10:00'};
+    const a=S.crearCita(base,data),b=S.crearCita(a,{...data,inicio:'10:00',fin:'11:00'});
+    assert.equal(base.length,0);assert.equal(a.length,1);assert.equal(b.length,2);assert.notEqual(b[0].id,b[1].id);
+    assert.throws(()=>S.crearCita(b,{...data,inicio:'09:30',fin:'10:30'}),/solapamiento/);
+    assert.throws(()=>S.crearCita(b,{...data,inicio:'10:00',fin:'09:00'}),/mayor/);
+    assert.throws(()=>S.crearCita(b,{...data,titulo:{}}),/título/);
+    assert.equal(S.crearCita(b,{...data,fecha:'2028-03-01'}).length,3);
+});
+test('Proyecto 06: Scheduler distingue ausencia, JSON roto, duplicados y citas solapadas',()=>{
+    const ctx=vm.createContext({});vm.runInContext(read('JAVASCRIPT/Proyectos/Appointment Scheduler/logic.js'),ctx);
+    const S=ctx.SchedulerLogic;
+    const row={id:'a',titulo:'Estudio',fecha:'2028-02-29',inicio:'09:00',fin:'10:00'};
+    const recovered=S.recuperarCitas(JSON.stringify([row,null,{...row,id:'b',inicio:'09:30',fin:'10:30'},{...row},{...row,id:'c',inicio:'10:00',fin:'11:00'}]));
+    assert.equal(recovered.rechazadas,3);assert.equal(recovered.citas.length,2);
+    assert.equal(recovered.citas[0].id,'a');assert.equal(recovered.citas[1].id,'c');
+    assert.equal(S.recuperarCitas('{}').error,true);assert.equal(S.recuperarCitas('{').error,true);assert.equal(S.recuperarCitas(null).error,false);
+});
+test('Proyectos 05/06: ejemplos literales de las guías reproducen los resultados previstos',()=>{
+    for(const [name,file,expected] of [
+        ['Finanzas APP','01-guia-construccion.md',['0 1 2 {"ingresos":50000,"gastos":20000,"balance":30000,"ahorro":60}','Usa dígitos o grupos de miles con punto, sin decimales.']],
+        ['Appointment Scheduler','01-GUIA-CONSTRUCCION.md',['0 1 2 false','Existe un solapamiento horario el 2028-02-29 entre 09:30 y 10:30.','09:00,10:00']]
+    ]){
+        const dir='JAVASCRIPT/Proyectos/'+name+'/',out=[],ctx=vm.createContext({console:{log:(...args)=>out.push(args.join(' '))}});
+        vm.runInContext(read(dir+'logic.js'),ctx);
+        const md=read(dir+'documentacion/'+file).replace(/\r\n/g,'\n');
+        const snippets=[...md.matchAll(/^\x60{3}javascript\n([\s\S]*?)^\x60{3}$/gm)];
+        assert.equal(snippets.length,1);vm.runInContext(snippets[0][1],ctx);assert.deepEqual(out,expected);
+    }
+});
