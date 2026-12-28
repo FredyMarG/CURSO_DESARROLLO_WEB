@@ -1603,6 +1603,60 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+
+
+  // M56: API CacheStorage nativa, ausencia sin crear, aislamiento y modo modelado.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Avanzado/21. Cache/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    await waitFor('M56 controles',()=>!!by('caModeSelect')&&by('caModeSelect').value==='native');
+    const mode=by('caModeSelect'),status=by('caLabStatus'),put=by('btnCaPut'),log=by('caLogTerminal');
+    if(!put.getClientRects().length){
+      const panes=[...d.querySelectorAll('#jrSlidesBody > .jr-doc-slide')];
+      const index=panes.findIndex(p=>p.contains(put));
+      if(index>=0) for(let i=0;i<index;i++)by('jrNextBtn').click();
+    }
+    await waitFor('M56 laboratorio visible',()=>put.getClientRects().length>0);
+    const name='curso-desarrollo-web-js-m56-v1',otherName='curso-desarrollo-web-js-m56-test-ajena';
+    const url=new w.URL('./__cache_m56__/saludo',w.location.href).href;
+    const native=w.caches;
+    check('JS M56: visita sin apertura del almacén',!(await native.has(name))&&by('caCount').textContent==='—');
+    const other=await native.open(otherName);await other.put(url,new w.Response('No pertenece al módulo'));
+    async function action(id){
+      by(id).click();await esperarCambioNativo('M56 '+id,()=>!put.disabled,()=>({status:status.textContent,log:log.textContent}));
+    }
+    try{
+      await action('btnCaMatch');
+      check('JS M56: MISS aunque otra caché tiene la misma URL; no crea',status.textContent.includes('MISS')&&by('caMisses').textContent==='1'&&!(await native.has(name)));
+      put.focus();await action('btnCaPut');
+      check('JS M56: dos respuestas reales y foco',await native.has(name)&&by('caCount').textContent==='2'&&d.activeElement===put);
+      await action('btnCaMatch');check('JS M56: HIT y contadores',status.textContent.includes('Hola desde Cache M56')&&by('caHits').textContent==='1');
+      const own=await native.open(name);await own.put(url,new w.Response('<b>literal M56</b>'));
+      await action('btnCaMatch');check('JS M56: cuerpo literal en registro',log.textContent.includes('<b>literal M56</b>')&&!log.querySelector('b'));
+      await action('btnCaDeleteOne');check('JS M56: borrado individual',by('caCount').textContent==='1'&&status.textContent.includes('eliminado'));
+      await action('btnCaDeleteOne');check('JS M56: ausencia diferenciada',status.textContent.includes('ausente'));
+      await action('btnCaDeleteAll');await action('btnCaKeys');
+      check('JS M56: borrado de almacén sin recrear',!(await native.has(name))&&by('caCount').textContent==='0'&&await native.has(otherName));
+      const descriptor=Object.getOwnPropertyDescriptor(w,'caches');
+      try{
+        Object.defineProperty(w,'caches',{configurable:true,get(){throw new Error('<b>bloqueado</b>');}});
+        await action('btnCaPut');
+        check('JS M56: fallo explícito sin cambio de modo',mode.value==='native'&&by('caCount').textContent==='—'&&status.textContent.includes('<b>bloqueado</b>')&&!log.querySelector('b'));
+      }finally{if(descriptor)Object.defineProperty(w,'caches',descriptor);else delete w.caches;}
+      mode.value='model';mode.dispatchEvent(new w.Event('change',{bubbles:true}));
+      await action('btnCaPut');await action('btnCaMatch');
+      check('JS M56: modelo separado sin persistencia real',!(await native.has(name))&&by('caModeBadge').textContent.includes('Modelo')&&by('caHits').textContent==='1');
+      await action('btnCaDeleteAll');await action('btnCaMatch');
+      check('JS M56: modelo vacío y estado accesible',by('caCount').textContent==='0'&&status.textContent.includes('MISS')&&status.getAttribute('role')==='status');
+      by('btnClearCaLogs').click();check('JS M56: limpiar registro no toca caché',log.children.length===1&&await native.has(otherName));
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('M56 viewport '+width,()=>w.innerWidth===width);
+        check('JS M56: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+      }
+    }finally{await native.delete(name);await native.delete(otherName);}
+  }
+
   // M41: comparación del mismo argumento, caché de bases y feedback accesible.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/05. Memoization/index.html');

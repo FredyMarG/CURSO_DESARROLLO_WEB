@@ -1,5 +1,8 @@
 # Cobertura de los cinco cursos · 17 de diciembre de 2026
 
+Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-15): CI/Pages exitosas en `e81ec21d7f8da2c862b6d59893e8b5310e63851d`, M55/31C 24/24 Chrome, 1207/1207 JS y 114/114 contenido en ambos sistemas. M56 Cache contrastado y corregido localmente: aislamiento de almacenes, ausencia y bool, modo real/modelo, errores, editor, guía/lector, proyectos y soluciones; CI/Pages del SHA nuevo pendientes. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). No acredita dominio.
+
+
 Actualización 27 de diciembre (JS-AVANZADO-CONTENIDO-14): CI/Pages exitosas en `fcb176415c97c8991006b191d3d81da8f586cca3`, M54 18/18 Chrome, 1183/1183 JS y 111/111 contenido en ambos sistemas. M55 Web Workers y ejercicio 31C contrastados y corregidos localmente: protocolo, precisión, cancelación, URL temporal, errores, distinción de modos, guía/lector y solución literal; CI/Pages del nuevo SHA pendientes. Ver [matriz JS](MATRIZ_PEDAGOGICA_JS.md). No acredita dominio.
 
 

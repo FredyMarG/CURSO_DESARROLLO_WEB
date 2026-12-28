@@ -1984,3 +1984,81 @@ test('M55: solución literal 31C y paridad offline del diagnóstico de copia y t
     assert.equal(blocks(read(dir+'index.html')).at(-1),read(dir+'app.js').trim());
     assert.match(read(dir+'app.js'),/Respaldo síncrono/);
 });
+
+
+test('M56: modelo y almacén acotado distinguen ausencia, copia, reemplazo y borrado propio',async()=>{
+    const dir='JAVASCRIPT/Avanzado/21. Cache/';
+    const {NOMBRE_CACHE_M56,crearModeloCacheM56,crearAlmacenM56}=require('../'+dir+'main.js');
+    const storage=crearModeloCacheM56(),base='https://m56.invalid/leccion/';
+    const other=await storage.open('ajena');
+    const saludo=new URL('./__cache_m56__/saludo',base).href;
+    await other.put(saludo,new Response('Ajena'));
+    const lab=crearAlmacenM56(storage,base);
+    assert.equal(await lab.consultar(),undefined);
+    assert.deepEqual(await lab.listar(),[]);
+    assert.equal(await lab.borrarSaludo(),false);
+    assert.equal(await lab.borrarAlmacen(),false);
+    assert.deepEqual(await storage.keys(),['ajena']);
+    await lab.guardar();await lab.guardar();
+    assert.equal((await lab.listar()).length,2);
+    assert.equal(await lab.consultar(),'Hola desde Cache M56');
+    assert.equal(await lab.consultar(),'Hola desde Cache M56');
+    assert.equal(await lab.borrarSaludo(),true);
+    assert.equal(await lab.borrarSaludo(),false);
+    assert.equal(await lab.consultar(),undefined);
+    assert.equal((await lab.listar()).length,1);
+    assert.equal(await lab.borrarAlmacen(),true);
+    assert.deepEqual(await lab.listar(),[]);
+    assert.equal(await storage.has(NOMBRE_CACHE_M56),false);
+    assert.equal(await (await other.match(saludo)).text(),'Ajena');
+});
+
+test('M56: visita sin acceso nativo, error visible, serialización y modelo explícito',async()=>{
+    const dir='JAVASCRIPT/Avanzado/21. Cache/';
+    const elements=new Map();let focus,reads=0;
+    function element(){
+        return {events:{},children:[],textContent:'',disabled:false,value:'',classList:{toggle(){}},
+            querySelector(){return {disabled:false};},addEventListener(k,f){this.events[k]=f;},append(...nodes){this.children.push(...nodes);},
+            replaceChildren(){this.children=[];},focus(){focus=this;}};
+    }
+    const by=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+    const window={isSecureContext:true,location:{protocol:'https:',href:'https://m56.invalid/leccion/'},
+        get caches(){reads++;throw new Error('<b>denegado</b>');}};
+    const document={readyState:'complete',getElementById:by,createElement:element,get activeElement(){return focus;},body:{}};
+    const context={window,document,URL,Response,console};
+    vm.runInNewContext(read(dir+'main.js')+'\n'+read(dir+'app.js'),context);
+    assert.equal(reads,0);assert.equal(by('caCount').textContent,'—');
+    const click=id=>by(id).events.click();
+    by('btnCaPut').focus();await click('btnCaPut');assert.equal(reads,1);
+    assert.match(by('caLabStatus').textContent,/<b>denegado<\/b>/);assert.equal(by('caCount').textContent,'—');
+    assert.equal(by('btnCaPut').disabled,false);
+    const log=by('caLogTerminal').children.at(-1).children.at(-1);
+    assert.match(log.textContent,/<b>denegado<\/b>/);assert.equal(log.innerHTML,undefined);
+    by('caModeSelect').value='model';by('caModeSelect').events.change();
+    const pending=click('btnCaPut');assert.equal(by('caModeSelect').disabled,true);await click('btnCaDeleteAll');await pending;
+    assert.equal(by('caCount').textContent,'2');await click('btnCaMatch');
+    assert.equal(by('caHits').textContent,'1');await click('btnCaDeleteAll');await click('btnCaMatch');
+    assert.equal(by('caCount').textContent,'0');assert.equal(by('caMisses').textContent,'1');assert.equal(reads,1);
+});
+
+test('M56: diagnóstico literal y paridad offline, sin limpieza global',async()=>{
+    const guide=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/CACHE.md');
+    const packed=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;',{window:{}});
+    assert.equal(packed['CACHE.md'],guide);assert.equal(Object.keys(packed).length,70);
+    const code=fences(guide).find(c=>c.includes('const modelo = new Map();'));
+    const out=[];await vm.runInNewContext(code,{Response,console:{log:(...v)=>out.push(v)}});
+    assert.deepEqual(out,[['Hola'],['Hola'],[false],[true,false]]);
+    const html=read('JAVASCRIPT/Avanzado/21. Cache/index.html');
+    assert.doesNotMatch(html,/n !== "v2"|k !== actual \? caches\.delete/);
+    assert.match(guide,/propiasAntiguas\.includes\(nombre\)/);
+});
+
+test('M56: Lab 12 no enseña eliminación global de versiones ajenas',()=>{
+    const html=read('JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html');
+    const code=blocks(html).find(c=>c.includes('function cachésObsoletas'));
+    const context={window:{},navigator:{},document:{querySelector(){return {};}}};
+    const selection=vm.runInNewContext(code+'\ncachésObsoletas;',context);
+    assert.deepEqual([...selection(['app-v1','app-v2','ajena'],'app-v2',['app-v1','app-v2'])],['app-v1']);
+    assert.deepEqual([...selection(['ajena'],'app-v2',[])],[]);
+    assert.deepEqual([...selection(['app-v1'],'app-v2',null)],[]);
+});

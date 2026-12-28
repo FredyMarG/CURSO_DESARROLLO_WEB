@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Laboratorio real con pasos en Git Bash, código comentado y solución reproducible. -->
+<!-- Modelo de selección de versiones; el reto posterior requiere un Service Worker real. -->
 <html lang="es" data-academy-view="ejercicio-template">
 <head>
     <meta charset="utf-8">
@@ -38,9 +38,10 @@ touch index.html app.js</code></pre>
 &lt;/html&gt;</code></pre>
                 <h3>app.js</h3>
                 <pre class="code-block"><code>// Determina qué cachés antiguas deben eliminarse durante activate del Service Worker.
-function cachésObsoletas(nombresExistentes, versionActual) {
-    if (!Array.isArray(nombresExistentes) || !versionActual) return [];
-    return nombresExistentes.filter(nombre =&gt; nombre !== versionActual);
+function cachésObsoletas(nombresExistentes, versionActual, propiasAntiguas) {
+    // Solo se permite eliminar nombres propios exactos y nunca la versión actual.
+    if (!Array.isArray(nombresExistentes) || !Array.isArray(propiasAntiguas) || !versionActual) return [];
+    return nombresExistentes.filter(nombre =&gt; propiasAntiguas.includes(nombre) &amp;&amp; nombre !== versionActual);
 }
 // Verifica disponibilidad de APIs antes de registrar Service Worker con scope local.
 const soporte = {
@@ -48,20 +49,20 @@ const soporte = {
     caches: "caches" in window,
     sw: "serviceWorker" in navigator
 };
-const obsoletas = cachésObsoletas(["app-v1", "app-v2"], "app-v2");
+const obsoletas = cachésObsoletas(["app-v1", "app-v2", "ajena"], "app-v2", ["app-v1"]);
 document.querySelector("#salida").textContent = JSON.stringify({ soporte, obsoletas });</code></pre>
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, errores frecuentes y reto</h2>
-                <p><strong>Resultado esperado:</strong> obsoletas devuelve ["app-v1"] conservando "app-v2", y soporte muestra capacidades del navegador.</p>
-                <p><strong>Errores frecuentes:</strong> Olvidar eliminar cachés anteriores en el evento activate o registrar el SW sin comprobar "serviceWorker" in navigator.</p>
+                <p><strong>Resultado esperado:</strong> obsoletas devuelve ["app-v1"] conservando "app-v2" y "ajena"; soporte indica presencia de APIs, no acceso efectivo. Este código selecciona nombres en memoria: no abre cachés ni instala un Service Worker.</p>
+                <p><strong>Errores frecuentes:</strong> Borrar cachés ajenas durante activate, eliminar una versión aún necesaria o registrar el SW sin comprobar "serviceWorker" in navigator.</p>
                 <h3>Reto autónomo</h3>
                 <p>Crea sw.js en la misma carpeta aplicando estrategia Cache-First para index.html y app.js.</p>
                 <div class="academy-hints-list">
-                    <details><summary>Nivel 1 · Orientación</summary><p>Cada versión nueva de la app debe cambiar el nombre de la caché (ej. <code>app-v2</code>) y limpiar versiones viejas en <code>activate</code>.</p></details>
+                    <details><summary>Nivel 1 · Orientación</summary><p>Cada versión nueva de la app debe cambiar el nombre de la caché (ej. <code>app-v2</code>) y limpiar exclusivamente versiones propias obsoletas en <code>activate</code> cuando ya no se usen.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Comprueba <code>"caches" in window</code> y <code>"serviceWorker" in navigator</code> antes de invocarlas.</p></details>
-                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Filtra las claves distintas a la versión actual. 2) Elimínalas con <code>caches.delete(clave)</code>.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>cachésObsoletas(["app-v1", "app-v2"], "app-v2")</code> devuelve <code>["app-v1"]</code>.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>1) Contrasta claves con una lista explícita de versiones propias antiguas y excluye la versión actual. 2) Elimina solo las candidatas verificadas con <code>caches.delete(clave)</code>.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>cachésObsoletas(["app-v1", "app-v2", "ajena"], "app-v2", ["app-v1"])</code> devuelve <code>["app-v1"]</code>.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>

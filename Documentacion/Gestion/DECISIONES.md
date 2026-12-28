@@ -1,5 +1,10 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## JS-AVANZADO-CONTENIDO-15 · 2026-12-27
+
+M56: no abrir ni borrar cachés de origen al visitar una lección. La práctica real usa un nombre exclusivo y solo URLs sintéticas propias; el modelo en memoria se selecciona explícitamente; la demostración de consola no toca CacheStorage. No se migra ni elimina `archivos.estaticos` sin comprobar consumidores. Ejemplos de versionado eliminan únicamente nombres propios exactos; match restringido y resultado/errores observables. M57 enseñará la estrategia offline, no se confunde almacenamiento con interceptación. Evidencia y pendientes en AUDITORIAS/matriz JS; conserva rutas, claves, catálogo, actas y V1.0.
+
+
 ## JS-AVANZADO-CONTENIDO-14 · 2026-12-27
 
 M55: conservar el cálculo histórico como análisis de precisión, no carga por defecto. Compartir el protocolo validado entre archivo y Blob local, distinguir modelo síncrono, Worker real y respaldo de 31C; sin código arbitrario ni servidor externo. Liberar recursos en todas las salidas y recuperar estado/foco. Los ajustes CSS pertenecen al simulador en la hoja central y no cambian rutas, plantilla, catálogo ni claves. La comparación de transferencia no acredita rendimiento universal. Evidencias y pendientes en AUDITORIAS y matriz JS.

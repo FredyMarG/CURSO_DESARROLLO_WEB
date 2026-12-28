@@ -17,7 +17,7 @@
                 </h1>
 
                 <p class="hero-subtitle">
-                    Intercepta, guarda, consulta y versiona respuestas HTTP completas de forma 100% asíncrona para construir aplicaciones web ultrarrápidas y funcionales sin conexión.
+                    Guarda, consulta y versiona pares Request/Response con promesas. La Cache API no intercepta solicitudes por sí sola: el Service Worker (M57) puede usarla para responder sin conexión.
                 </p>
 
                 <div class="hero-grid">
@@ -28,7 +28,7 @@
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">⚡</div>
-                        <h3>Carga Instantánea</h3>
+                        <h3>Menos peticiones de red</h3>
                         <p>Sirve recursos desde el disco en milisegundos reduciendo latencia y datos móviles.</p>
                     </div>
                     <div class="hero-card">
@@ -50,16 +50,16 @@
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Arquitectura de Almacenamiento</span>
-                    <h2 class="slide-title">1. ¿Qué es la Cache API y en qué supera a `localStorage`?</h2>
+                    <h2 class="slide-title">1. ¿Qué diferencia Cache API de `localStorage`?</h2>
                     <p class="slide-description academy-card-description">
-                        Diseñada específicamente para almacenar respuestas de red completas, sin bloquear el hilo principal.
+                        Diseñada para pares de solicitud/respuesta mediante operaciones asíncronas; el procesamiento de los datos aún tiene coste.
                     </p>
                 </div>
 
                 <div class="comparison-grid academy-horizontal-grid">
                     <div class="comp-card card-bad glass-card">
                         <div class="comp-badge badge-danger">⚠️ localStorage</div>
-                        <h3>Solo Texto Síncrono (~5 MB)</h3>
+                        <h3>Texto síncrono (cuota variable)</h3>
                         <ul class="comp-list">
                             <li>❌ Bloquea el hilo principal al leer/escribir.</li>
                             <li>❌ Solo acepta cadenas de texto (Strings).</li>
@@ -72,7 +72,7 @@
                         <ul class="comp-list">
                             <li>✔️ 100% asíncrona basada en Promesas.</li>
                             <li>✔️ Guarda binarios, imágenes, fuentes, HTML y JSON.</li>
-                            <li>✔️ Capacidad de cientos de MB según cuota del disco.</li>
+                            <li>✔️ Cuota variable y posible expulsión; no garantiza persistencia indefinida.</li>
                         </ul>
                     </div>
                 </div>
@@ -96,7 +96,7 @@
                         <span class="code-file-label">cache.js</span>
                     </div>
                     <pre class="code-block"><code><span class="token-keyword">const</span> <span class="token-function">iniciarCache</span> = <span class="token-keyword">async</span> () =&gt; {
-    <span class="token-keyword">const</span> cache = <span class="token-keyword">await</span> <span class="token-variable">caches</span>.<span class="token-function">open</span>(<span class="token-string">"archivos.estaticos"</span>);
+    <span class="token-keyword">const</span> cache = <span class="token-keyword">await</span> <span class="token-variable">caches</span>.<span class="token-function">open</span>(<span class="token-string">"curso-desarrollo-web-m56-guia-v1"</span>);
     <span class="token-variable">console</span>.<span class="token-function">log</span>(<span class="token-string">"Caché abierta y lista:"</span>, cache);
 };</code></pre>
                 </div>
@@ -118,13 +118,13 @@
                     <div class="feature-card">
                         <div class="feat-icon">📄</div>
                         <h4>cache.add(url)</h4>
-                        <div class="feat-code"><code>await cache.add("/style.css");</code></div>
+                        <div class="feat-code"><code>await cache.add("./index.html");</code></div>
                         <p>Ejecuta <code>fetch()</code> automáticamente y guarda la respuesta. Si falla la red, rechaza la promesa.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">📦</div>
                         <h4>cache.addAll(urls)</h4>
-                        <div class="feat-code"><code>await cache.addAll(["/", "/app.js"]);</code></div>
+                        <div class="feat-code"><code>await cache.addAll(["./index.html", "./app.js"]);</code></div>
                         <p>Descarga todo en paralelo. Es <strong>atómico</strong>: si falla un archivo, no guarda ninguno.</p>
                     </div>
                     <div class="feature-card">
@@ -152,14 +152,14 @@
                     <div class="feature-card">
                         <div class="feat-icon">🔍</div>
                         <h4>match(request)</h4>
-                        <div class="feat-code"><code>await caches.match("/api/saludo");</code></div>
+                        <div class="feat-code"><code>await cache.match("./__cache_m56_guia__/saludo");</code></div>
                         <p>Devuelve la <strong>primera</strong> <code>Response</code> que coincida o <code>undefined</code> si no existe.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">📚</div>
                         <h4>matchAll(req, opts)</h4>
-                        <div class="feat-code"><code>await cache.matchAll("/api", { ignoreSearch: true });</code></div>
-                        <p>Devuelve un <strong>Array</strong> con <em>todas</em> las respuestas coincidentes (ej. distintos query params).</p>
+                        <div class="feat-code"><code>await cache.matchAll("./__cache_m56_guia__/saludo", { ignoreSearch: true });</code></div>
+                        <p>Devuelve respuestas coincidentes; ignoreSearch ignora query, no ruta. No usar si la búsqueda identifica datos diferentes.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">🗝️</div>
@@ -187,16 +187,16 @@
                         <div class="card-icon">🗑️</div>
                         <h3>Borrar 1 Recurso: `cache.delete()`</h3>
                         <div class="code-snippet code-block">
-                            <code>const cache = await caches.open("archivos.estaticos");<br>
-                            const ok = await cache.delete("/api/saludo");</code>
+                            <code>const cache = await caches.open("curso-desarrollo-web-m56-guia-v1");<br>
+                            const ok = await cache.delete("./__cache_m56_guia__/saludo");</code>
                         </div>
                     </div>
                     <div class="col-card glass-card">
                         <div class="card-icon">💥</div>
                         <h3>Borrar Almacén: `caches.delete()`</h3>
                         <div class="code-snippet code-block">
-                            <code>const nombres = await caches.keys();<br>
-                            await Promise.all(nombres.map(n =&gt; n !== "v2" ? caches.delete(n) : null));</code>
+                            <code>const propiasAntiguas = ["curso-desarrollo-web-m56-guia-v1"];<br>
+                            await Promise.all(propiasAntiguas.map(n =&gt; caches.delete(n)));</code>
                         </div>
                     </div>
                 </div>
@@ -223,12 +223,12 @@
                     <div class="feature-card">
                         <div class="feat-icon">🌐</div>
                         <h4>Network-First</h4>
-                        <p>Intenta descargar datos frescos; si falla (offline), usa la copia en caché. Ideal para noticias o feeds.</p>
+                        <p>Intenta red; rechazos y estados HTTP requieren políticas distintas. Si procede y hay copia, úsala; si no, informa el fallo.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feat-icon">🔄</div>
                         <h4>Stale-While-Revalidate</h4>
-                        <p>Sirve caché al instante en 0 ms y descarga en segundo plano una versión nueva para la próxima visita.</p>
+                        <p>Entrega una copia disponible y revalida en segundo plano. No garantiza 0 ms; si no hay copia, espera la red o muestra alternativa.</p>
                     </div>
                 </div>
             </div>
@@ -257,7 +257,7 @@
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Reglas de Oro</h3>
                         <p>
-                            Usa <code>res.clone()</code> antes de <code>cache.put()</code> (un <em>Response stream</em> solo se lee una vez). Almacena únicamente peticiones <code>GET</code> (<code>POST</code> lanza <code>TypeError</code>).
+                            Clona antes de guardar si también consumirás el cuerpo original. put admite GET, rechaza respuestas 206 o Vary: *; decide si almacenar estados HTTP. No respeta automáticamente Cache-Control ni caducidad.
                         </p>
                     </div>
                 </div>
@@ -269,9 +269,9 @@
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-badge slide-kicker">Gestor Real de CacheStorage</span>
-                    <h2 class="slide-title">8. Laboratorio Interactivo: `archivos.estaticos`</h2>
+                    <h2 class="slide-title">8. Laboratorio Interactivo: `curso-desarrollo-web-js-m56-v1`</h2>
                     <p class="slide-description academy-card-description">
-                        Almacena respuestas con <code>cache.put()</code>, consúltalas con <code>caches.match()</code>, lista llaves y purga el almacén en vivo.
+                        Elige modo real o modelo en memoria. Guarda dos respuestas sintéticas, consulta, lista y elimina exclusivamente el almacén de M56. No intercepta red ni usa recursos ajenos. Predice MISS → put → HIT → delete → MISS.
                     </p>
                 </div>
 
@@ -279,15 +279,18 @@
                     <div class="ca-status-banner" id="caStatusBanner">
                         <div>
                             <strong>Almacén Activo: </strong>
-                            <code>archivos.estaticos</code>
+                            <code>curso-desarrollo-web-js-m56-v1</code>
                         </div>
-                        <span class="badge badge-cyan" id="caModeBadge">Verificando...</span>
+                        <span class="badge badge-cyan" id="caModeBadge">Sin consultar</span>
                     </div>
 
+                    <label for="caModeSelect">Modo de práctica</label>
+                    <select id="caModeSelect"><option value="native">CacheStorage real (HTTP seguro)</option><option value="model">Modelo en memoria (sin persistencia)</option></select>
+                    <p id="caLabStatus" role="status" aria-live="polite">Sin consultar.</p>
                     <div class="ca-metrics-grid">
                         <div class="ca-metric-card">
                             <span class="ca-metric-label">📦 Entradas en Caché</span>
-                            <span class="ca-metric-value" id="caCount">0</span>
+                            <span class="ca-metric-value" id="caCount">—</span>
                         </div>
                         <div class="ca-metric-card">
                             <span class="ca-metric-label">⚡ Cache Hits</span>
@@ -300,19 +303,19 @@
                     </div>
 
                     <div class="ca-entries-list" id="caEntriesList">
-                        <span class="academy-text-dim academy-text-080">Caché vacía (0 recursos)...</span>
+                        <span class="academy-text-dim academy-text-080">Sin consultar.</span>
                     </div>
 
                     <div class="ca-controls-bar">
                         <button class="nav-btn" id="btnCaPut">💾 Guardar Recursos (put)</button>
-                        <button class="nav-btn" id="btnCaMatch">🔍 Consultar /api/saludo (match)</button>
+                        <button class="nav-btn" id="btnCaMatch">🔍 Consultar saludo (match)</button>
                         <button class="nav-btn" id="btnCaKeys">📋 Listar Llaves (keys)</button>
-                        <button class="nav-btn" id="btnCaDeleteOne">🗑️ Borrar /api/saludo</button>
-                        <button class="nav-btn" id="btnCaDeleteAll">💥 Vaciar Almacén</button>
+                        <button class="nav-btn" id="btnCaDeleteOne">🗑️ Borrar saludo</button>
+                        <button class="nav-btn" id="btnCaDeleteAll">💥 Eliminar almacén propio</button>
                         <button class="nav-btn" id="btnClearCaLogs">🧹 Limpiar Logs</button>
                     </div>
 
-                    <div class="ca-log-terminal" id="caLogTerminal">
+                    <div class="ca-log-terminal" id="caLogTerminal" tabindex="0" role="region" aria-label="Registro de operaciones de caché">
                         <div class="ca-log-line">
                             <span class="ca-log-time">[00:00:00]</span>
                             <span>Laboratorio de Cache API listo. Pulsa "Guardar Recursos (put)" para comenzar.</span>
@@ -338,10 +341,10 @@
                         <span class="badge badge-cyan">Gestor Asíncrono Completo</span>
                         <span class="code-file-label">gestor-cache.js</span>
                     </div>
-                    <pre class="code-block"><code><span class="token-keyword">const</span> cache = <span class="token-keyword">await</span> <span class="token-variable">caches</span>.<span class="token-function">open</span>(<span class="token-string">"archivos.estaticos"</span>);
-<span class="token-keyword">await</span> cache.<span class="token-function">put</span>(<span class="token-string">"/api/saludo"</span>, <span class="token-keyword">new</span> <span class="token-function">Response</span>(<span class="token-string">"Hola Offline"</span>));
+                    <pre class="code-block"><code><span class="token-keyword">const</span> cache = <span class="token-keyword">await</span> <span class="token-variable">caches</span>.<span class="token-function">open</span>(<span class="token-string">"curso-desarrollo-web-m56-guia-v1"</span>);
+<span class="token-keyword">await</span> cache.<span class="token-function">put</span>(<span class="token-string">"./__cache_m56_guia__/saludo"</span>, <span class="token-keyword">new</span> <span class="token-function">Response</span>(<span class="token-string">"Hola Offline"</span>));
 <span class="token-keyword">const</span> lista = <span class="token-keyword">await</span> cache.<span class="token-function">keys</span>();
-<span class="token-keyword">const</span> respuesta = <span class="token-keyword">await</span> <span class="token-variable">caches</span>.<span class="token-function">match</span>(<span class="token-string">"/api/saludo"</span>);</code></pre>
+<span class="token-keyword">const</span> respuesta = <span class="token-keyword">await</span> cache.<span class="token-function">match</span>(<span class="token-string">"./__cache_m56_guia__/saludo"</span>);</code></pre>
                 </div>
             </div>
         </section>
@@ -362,19 +365,19 @@
                         <span class="badge badge-cyan">Nivel 1 &amp; Nivel 2</span>
                         <h3>put() y match() con JSON</h3>
                         <div class="code-snippet code-block">
-                            <code>const c = await caches.open("archivos.estaticos");<br>
-                            await c.put("/api/user", new Response(JSON.stringify({ nombre: "Ana" })));<br>
-                            const res = await caches.match("/api/user");<br>
-                            console.log(await res.json());</code>
+                            <code>const c = await caches.open("curso-desarrollo-web-m56-guia-v1");<br>
+                            await c.put("./__cache_m56_guia__/usuario", new Response(JSON.stringify({ nombre: "Ana" })));<br>
+                            const res = await c.match("./__cache_m56_guia__/usuario");<br>
+                            if (res) console.log(await res.json());</code>
                         </div>
                     </div>
                     <div class="col-card glass-card">
                         <span class="badge badge-emerald">Nivel 3: Purgar Versiones</span>
                         <h3>Limpiar Cachés Obsoletas</h3>
                         <div class="code-snippet code-block">
-                            <code>const limpiar = async (actual) =&gt; {<br>
-                            &nbsp;&nbsp;const keys = await caches.keys();<br>
-                            &nbsp;&nbsp;await Promise.all(keys.map(k =&gt; k !== actual ? caches.delete(k) : null));<br>
+                            <code>const limpiar = async () =&gt; {<br>
+                            &nbsp;&nbsp;const propiasAntiguas = ["curso-desarrollo-web-m56-guia-v1"];<br>
+                            &nbsp;&nbsp;return Promise.all(propiasAntiguas.map(k =&gt; caches.delete(k)));<br>
                             };</code>
                         </div>
                     </div>
@@ -407,7 +410,7 @@
                     <div class="hero-card">
                         <div class="hero-card-icon">🔍</div>
                         <h3>match() / keys()</h3>
-                        <p>Recupera respuestas en milisegundos sin tocar la red.</p>
+                        <p>Recupera respuestas almacenadas sin tocar la red; no garantiza tiempo fijo.</p>
                     </div>
                     <div class="hero-card">
                         <div class="hero-card-icon">🧹</div>
@@ -426,7 +429,7 @@
             </div>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
-                <div class="quiz-question" data-answer="b" data-ok="Cache API guarda pares Request/Response para servir recursos offline o más rápido." data-err="Revisa la teoría de Cache e inténtalo de nuevo.">
+                <div class="quiz-question" data-answer="b" data-ok="Cache API guarda pares Request/Response; responder automáticamente offline requiere una estrategia adicional." data-err="Revisa la teoría de Cache e inténtalo de nuevo.">
                     <div class="quiz-q-title">1. ¿Qué pares almacena la Cache API (`caches`)?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Clave string y número</button>
@@ -443,20 +446,53 @@
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Cache</h2>
             </div>
+            <p>El marco aislado practica coincidencias exactas con Map (modelo, sin persistencia). Cambia la ruta y predice HIT/MISS; usa el gestor anterior por HTTP local para CacheStorage real.</p>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;label for=&quot;key&quot;&gt;Ruta de ejemplo&lt;/label&gt;
+&lt;input id=&quot;key&quot; value=&quot;/saludo&quot;&gt;
+&lt;button id=&quot;put&quot;&gt;Guardar&lt;/button&gt;
+&lt;button id=&quot;get&quot;&gt;Consultar&lt;/button&gt;
+&lt;button id=&quot;del&quot;&gt;Eliminar&lt;/button&gt;
+&lt;p id=&quot;out&quot; role=&quot;status&quot;&gt;Modelo en memoria; no usa CacheStorage.&lt;/p&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Cache API disponible (HTTPS/localhost): ' + ('caches' in window);
-&lt;/script&gt;">Ejemplo Base</button>
+const datos = new Map(); // Modelo de coincidencia exacta.
+const clave = () =&gt; document.getElementById(&quot;key&quot;).value;
+const out = document.getElementById(&quot;out&quot;);
+document.getElementById(&quot;put&quot;).onclick = () =&gt; {
+  datos.set(clave(), &quot;Hola&quot;); out.textContent = &quot;Guardado en modelo&quot;;
+};
+document.getElementById(&quot;get&quot;).onclick = () =&gt; {
+  out.textContent = datos.has(clave()) ? &quot;HIT: &quot; + datos.get(clave()) : &quot;MISS&quot;;
+};
+document.getElementById(&quot;del&quot;).onclick = () =&gt; {
+  out.textContent = datos.delete(clave()) ? &quot;Eliminado&quot; : &quot;Ausente&quot;;
+};
+&lt;/script&gt;">Modelo de coincidencia</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;label for="key"&gt;Ruta de ejemplo&lt;/label&gt;
+&lt;input id="key" value="/saludo"&gt;
+&lt;button id="put"&gt;Guardar&lt;/button&gt;
+&lt;button id="get"&gt;Consultar&lt;/button&gt;
+&lt;button id="del"&gt;Eliminar&lt;/button&gt;
+&lt;p id="out" role="status"&gt;Modelo en memoria; no usa CacheStorage.&lt;/p&gt;
 &lt;script&gt;
-  document.getElementById('out').textContent = 'Cache API disponible (HTTPS/localhost): ' + ('caches' in window);
+const datos = new Map(); // Modelo de coincidencia exacta.
+const clave = () =&gt; document.getElementById("key").value;
+const out = document.getElementById("out");
+document.getElementById("put").onclick = () =&gt; {
+  datos.set(clave(), "Hola"); out.textContent = "Guardado en modelo";
+};
+document.getElementById("get").onclick = () =&gt; {
+  out.textContent = datos.has(clave()) ? "HIT: " + datos.get(clave()) : "MISS";
+};
+document.getElementById("del").onclick = () =&gt; {
+  out.textContent = datos.delete(clave()) ? "Eliminado" : "Ausente";
+};
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../23.%20Web%20Workers/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=CACHE.md">Apuntes</a> <a class="nav-btn" href="../24.%20Service%20Workers/index.html">Siguiente módulo</a></div></section>
-    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
+    </main><div data-academy-slide-controls="dots"></div><script src="main.js" defer></script><script src="app.js" defer></script></body></html>

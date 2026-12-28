@@ -14365,7 +14365,7 @@ body[data-tech="js"] .io-dashboard-mockup .io-log-time {
 }
 
 /* Simulador 21. Cache: reglas educativas aisladas. */
-body[data-tech="js"] .academy-js-simulator .ca-dashboard-mockup {
+body[data-tech="js"] .ca-dashboard-mockup {
     /* Fondo oscuro glassmorphism con 85% de opacidad */
     background: rgba(8, 12, 22, 0.85);
     /* Borde fino translúcido */
@@ -14385,7 +14385,7 @@ body[data-tech="js"] .academy-js-simulator .ca-dashboard-mockup {
     /* Sombra elevada */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
-body[data-tech="js"] .academy-js-simulator .ca-status-banner {
+body[data-tech="js"] .ca-dashboard-mockup .ca-status-banner {
     /* Fondo oscuro translúcido */
     background: rgba(14, 21, 38, 0.75);
     /* Borde fino sutil */
@@ -14407,21 +14407,21 @@ body[data-tech="js"] .academy-js-simulator .ca-status-banner {
     /* Transición suave */
     transition: all var(--transition-fast);
 }
-body[data-tech="js"] .academy-js-simulator .ca-status-banner.is-ready {
+body[data-tech="js"] .ca-dashboard-mockup .ca-status-banner.is-ready {
     /* Borde verde esmeralda */
     border-color: var(--emerald);
     /* Resplandor esmeralda */
     box-shadow: 0 0 18px var(--emerald-glow);
 }
-body[data-tech="js"] .academy-js-simulator .ca-metrics-grid {
+body[data-tech="js"] .ca-dashboard-mockup .ca-metrics-grid {
     /* Rejilla CSS adaptable */
     display: grid;
     /* Columnas automáticas */
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
     /* Separación */
     gap: 0.8rem;
 }
-body[data-tech="js"] .academy-js-simulator .ca-metric-card {
+body[data-tech="js"] .ca-dashboard-mockup .ca-metric-card {
     /* Fondo oscuro */
     background: rgba(14, 21, 38, 0.65);
     /* Borde fino */
@@ -14437,13 +14437,13 @@ body[data-tech="js"] .academy-js-simulator .ca-metric-card {
     /* Separación interna */
     gap: 0.3rem;
 }
-body[data-tech="js"] .academy-js-simulator .ca-metric-label {
+body[data-tech="js"] .ca-dashboard-mockup .ca-metric-label {
     /* Tamaño compacto */
     font-size: 0.76rem;
     /* Color atenuado */
     color: var(--text-dim);
 }
-body[data-tech="js"] .academy-js-simulator .ca-metric-value {
+body[data-tech="js"] .ca-dashboard-mockup .ca-metric-value {
     /* Tipografía monoespaciada */
     font-family: var(--font-mono);
     /* Tamaño destacado */
@@ -14453,7 +14453,7 @@ body[data-tech="js"] .academy-js-simulator .ca-metric-value {
     /* Color cian */
     color: var(--tech-accent);
 }
-body[data-tech="js"] .academy-js-simulator .ca-entries-list {
+body[data-tech="js"] .ca-dashboard-mockup .ca-entries-list {
     /* Contenedor flexible con ajuste */
     display: flex;
     /* Permite múltiples líneas */
@@ -14473,7 +14473,7 @@ body[data-tech="js"] .academy-js-simulator .ca-entries-list {
     /* Centrado vertical */
     align-items: center;
 }
-body[data-tech="js"] .academy-js-simulator .ca-entry-chip {
+body[data-tech="js"] .ca-dashboard-mockup .ca-entry-chip {
     /* Tipografía monoespaciada */
     font-family: var(--font-mono);
     /* Tamaño compacto */
@@ -14489,7 +14489,7 @@ body[data-tech="js"] .academy-js-simulator .ca-entry-chip {
     /* Establece el relleno interior de la caja con 0.22rem 0.6rem. */
     border-radius: var(--radius-pill);
 }
-body[data-tech="js"] .academy-js-simulator .ca-controls-bar {
+body[data-tech="js"] .ca-dashboard-mockup .ca-controls-bar {
     /* Contenedor flexible horizontal */
     display: flex;
     /* Permite salto de línea */
@@ -14499,7 +14499,7 @@ body[data-tech="js"] .academy-js-simulator .ca-controls-bar {
     /* Separación entre botones */
     gap: 0.55rem;
 }
-body[data-tech="js"] .academy-js-simulator .ca-log-terminal {
+body[data-tech="js"] .ca-dashboard-mockup .ca-log-terminal {
     /* Fondo negro azabache */
     background: #050811;
     /* Borde fino sutil */
@@ -14521,17 +14521,52 @@ body[data-tech="js"] .academy-js-simulator .ca-log-terminal {
     /* Color verde consola */
     color: var(--emerald);
 }
-body[data-tech="js"] .academy-js-simulator .ca-log-line {
+body[data-tech="js"] .ca-dashboard-mockup .ca-log-line {
     /* Separación inferior */
     margin-bottom: 0.2rem;
     /* Establece el margen exterior inferior en 0.2rem. */
-    word-break: break-all;
+    overflow-wrap: anywhere;
 }
-body[data-tech="js"] .academy-js-simulator .ca-log-time {
+body[data-tech="js"] .ca-dashboard-mockup .ca-log-time {
     /* Color atenuado */
     color: var(--text-dim);
     /* Espacio a la derecha */
     margin-right: 0.4rem;
+}
+
+/* M56: el bloque reconstruido conserva sus controles y contraste. */
+body[data-tech="js"] .ca-dashboard-mockup {
+    min-width: 0; /* Permite que el bloque encoja dentro de la diapositiva. */
+    max-width: 100%; /* Ningún panel supera su contenedor. */
+    color: #f1f5f9; /* Texto claro sobre la superficie oscura propia. */
+    overflow-wrap: anywhere; /* Evita URLs largas fuera del área. */
+}
+body[data-tech="js"] .ca-dashboard-mockup #caModeSelect {
+    width: min(100%, 24rem); /* Ajusta el selector sin forzar ancho móvil. */
+    min-width: 0; /* Permite reducir su tamaño intrínseco. */
+    padding: .6rem; /* Mantiene área de interacción cómoda. */
+    color: #f1f5f9; /* Opciones legibles en fondo oscuro. */
+    background: #0e1526; /* Superficie del laboratorio. */
+    border: 1px solid #94a3b8; /* Delimita el control. */
+    border-radius: var(--radius-sm); /* Radio de la plantilla. */
+}
+body[data-tech="js"] .ca-dashboard-mockup .ca-metric-label,
+body[data-tech="js"] .ca-dashboard-mockup .ca-log-time {
+    color: #cbd5e1; /* Contraste en tema claro u oscuro del portal. */
+}
+body[data-tech="js"] .ca-dashboard-mockup :is(.ca-entry-chip, .ca-log-terminal) {
+    color: #d1fae5; /* Verde claro sobre las superficies oscuras. */
+    max-width: 100%; /* Contiene etiquetas de URL largas. */
+    overflow-wrap: anywhere; /* Permite partir URLs. */
+}
+body[data-tech="js"] .ca-dashboard-mockup :is(button, select, [tabindex]):focus-visible {
+    outline: 2px solid #facc15; /* Foco visible para navegación por teclado. */
+    outline-offset: 2px; /* Se distingue del borde normal. */
+}
+body[data-tech="js"] .ca-dashboard-mockup .ca-controls-bar button {
+    min-width: 0; /* Los botones pueden ajustarse a anchos estrechos. */
+    max-width: 100%; /* No salen del panel. */
+    white-space: normal; /* Las etiquetas largas permiten salto de línea. */
 }
 
 /* Simulador 22. Notifications: reglas educativas aisladas. */

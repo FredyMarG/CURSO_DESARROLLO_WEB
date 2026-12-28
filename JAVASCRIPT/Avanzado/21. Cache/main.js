@@ -1,131 +1,140 @@
 /**
- * ============================================================================
- * JAVASCRIPT (AVANZADO) - MÓDULO: CACHE API (caches)
- * ARCHIVO: main.js
- * Guía práctica simplificada paso a paso (Navegador + Node.js)
- * ============================================================================
+ * M56: modelo de CacheStorage en memoria para practicar el flujo sin red.
+ * No reproduce cuota, Vary, caché HTTP ni todas las reglas del navegador.
+ * Al visitar el módulo no consulta ni modifica CacheStorage real.
  */
+"use strict";
 
-// Activamos el modo estricto para escribir JavaScript seguro y sin errores silenciosos
-"use strict"; // Activa el modo estricto de JavaScript
+// El nombre exclusivo separa este laboratorio de Service Workers y de otras aplicaciones.
+const NOMBRE_CACHE_M56 = "curso-desarrollo-web-js-m56-v1";
 
-// ----------------------------------------------------------------------------
-// 1. PRIMER PASO: ABRIR O CREAR UN ALMACÉN DE CACHÉ
-// ----------------------------------------------------------------------------
-// En el navegador usamos window.caches; si ejecutamos con Node.js usamos el simulador de abajo
-const cachesRef = (typeof window !== "undefined" && "caches" in window)
-    ? window.caches
-    : crearSimuladorCache();
-
-// Código inicial preservado: abre o crea el almacén llamado "archivos.estaticos"
-cachesRef.open("archivos.estaticos");
-
-// ----------------------------------------------------------------------------
-// 2. LECCIÓN PASO A PASO (FÁCIL DE LEER Y SEGUIR)
-// ----------------------------------------------------------------------------
-async function aprenderCachePasoAPaso() {
-    console.log("🚀 INICIANDO GUÍA PRÁCTICA DE CACHE API\n"); // Imprime salida en consola
-
-    // PASO 1: Abrir nuestra "despensa" de archivos
-    const cache = await cachesRef.open("archivos.estaticos");
-    console.log("1️⃣ [open] Almacén 'archivos.estaticos' abierto y listo."); // Imprime salida en consola
-
-    // En Node.js demostramos el ciclo completo de guardar, buscar y borrar sin depender de internet
-    if (typeof window === "undefined") {
-        // PASO 2: Guardar archivos (add, addAll, put)
-        await cache.add("/estilos.css");
-        // Aguarda la resolución de la promesa (cache.addAll(["/index.html", "/app.js"])) antes de procesar el resultado.
-        await cache.addAll(["/index.html", "/app.js"]);
-        // Aguarda la resolución de la promesa (cache.put("/api/saludo", { status: 200, text:) antes de procesar el resultado.
-        await cache.put("/api/saludo", { status: 200, text: async () => "¡Hola desde Caché!" });
-        console.log("2️⃣ [add / addAll / put] Archivos guardados en el almacén."); // Imprime salida en consola
-
-        // PASO 3: Consultar lo que guardamos (keys, match, matchAll)
-        const llaves = await cache.keys();
-        console.log("3️⃣ [keys] Archivos en caché:", llaves.map((req) => req.url)); // Imprime salida en consola
-
-        // Prepara encontrado con el valor derivado de await cachesRef.match("/api/saludo").
-        const encontrado = await cachesRef.match("/api/saludo");
-        // Bifurca la lógica cuando se cumple (encontrado).
-        if (encontrado) {
-            console.log("4️⃣ [match] ¡Encontrado al instante! ->", await encontrado.text()); // Imprime salida en consola
+// Modelo limitado a claves URL de texto y respuestas clonables, no polyfill.
+function crearModeloCacheM56() {
+    const almacenes = new Map(); // Cada nombre identifica un almacén independiente.
+    class CacheSimulada {
+        constructor() {
+            this.entradas = new Map(); // Una clave exacta por respuesta en este modelo.
         }
-
-        // Prepara todas con el valor derivado de await cache.matchAll().
-        const todas = await cache.matchAll();
-        console.log("5️⃣ [matchAll] Total de respuestas almacenadas:", todas.length); // Imprime salida en consola
-
-        // PASO 4: Limpiar un archivo puntual o borrar una versión vieja
-        await cache.delete("/estilos.css");
-        console.log("6️⃣ [delete] '/estilos.css' eliminado correctamente."); // Imprime salida en consola
-    } else {
-        console.log("💡 Estás en el navegador: abre la Diapositiva 9 para probar todo con botones."); // Imprime salida en consola
-    }
-
-    console.log("\n🎓 Resumen: open() -> add()/put() -> match()/keys() -> delete()"); // Imprime salida en consola
-}
-
-// Ejecutamos la lección
-aprenderCachePasoAPaso();
-
-/* ============================================================================
-   SIMULADOR PARA NODE.JS (Permite ejecutar 'node main.js' sin navegador)
-   ============================================================================ */
-function crearSimuladorCache() {
-    // Prepara almacenes con el valor derivado de new Map().
-    const almacenes = new Map();
-    class CacheSimulada { // Define clase
-        constructor(nombre) {
-            this.nombre = nombre;
-            this.entradas = new Map();
+        async put(url, res) {
+            // La copia evita que leer una respuesta recuperada consuma la almacenada.
+            this.entradas.set(url, res.clone());
         }
-        async add(url) {
-            this.entradas.set(url, { url, status: 200, text: async () => `Archivo ${url}` });
-        }
-        async addAll(urls) {
-            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-            for (const u of urls) await this.add(u);
-        }
-        async put(req, res) {
-            this.entradas.set(typeof req === "string" ? req : req.url, res);
-        }
-        async match(req) {
-            // Entrega this.entradas.get(typeof req === "string" ?  al invocador.
-            return this.entradas.get(typeof req === "string" ? req : req.url);
+        async match(url) {
+            // undefined representa una ausencia; cada lectura recibe una copia nueva.
+            return this.entradas.get(url)?.clone();
         }
         async matchAll() {
-            // Entrega Array.from(this.entradas.values()) al invocador.
-            return Array.from(this.entradas.values());
+            // Devuelve todas las respuestas del modelo, cada una con cuerpo independiente.
+            return Array.from(this.entradas.values(), res => res.clone());
         }
         async keys() {
-            // Entrega Array.from(this.entradas.keys()).map((u) =>  al invocador.
-            return Array.from(this.entradas.keys()).map((u) => ({ url: u }));
+            // Recrea la forma URL de las peticiones; no representa todos sus metadatos.
+            return Array.from(this.entradas.keys(), url => ({ url }));
         }
-        async delete(req) {
-            // Entrega this.entradas.delete(typeof req === "string" al invocador.
-            return this.entradas.delete(typeof req === "string" ? req : req.url);
+        async delete(url) {
+            return this.entradas.delete(url); // Booleano: existía o no.
+        }
+        async add(url) {
+            // Recurso ficticio: no ejecuta fetch ni acredita que exista el archivo.
+            await this.put(url, new Response("Archivo simulado " + url));
+        }
+        async addAll(urls) {
+            // Ejemplo de varios recursos ficticios; no prueba atomicidad de red.
+            for (const url of urls) await this.add(url);
         }
     }
-    // Entrega { al invocador.
     return {
+        async has(nombre) {
+            return almacenes.has(nombre); // Consultar no crea el almacén.
+        },
         async open(nombre) {
-            // Corta la ejecución temprana si falta almacenes.has(nombre)) almacenes.set(no para evitar referencias nulas.
-            if (!almacenes.has(nombre)) almacenes.set(nombre, new CacheSimulada(nombre));
-            // Entrega almacenes.get(nombre) al invocador.
+            // open sí crea el almacén cuando no existe.
+            if (!almacenes.has(nombre)) almacenes.set(nombre, new CacheSimulada());
             return almacenes.get(nombre);
         },
-        async match(req) {
-            // Itera paso a paso sobre la colección o rango hasta agotar la condición.
-            for (const c of almacenes.values()) {
-                // Prepara hit con el valor derivado de await c.match(req).
-                const hit = await c.match(req);
-                // Bifurca la lógica cuando se cumple (hit).
-                if (hit) return hit;
+        async match(url, opciones = {}) {
+            // cacheName limita la búsqueda; sin él, recorre los almacenes del modelo.
+            const nombres = opciones.cacheName === undefined ? almacenes.keys() : [opciones.cacheName];
+            for (const nombre of nombres) {
+                const respuesta = await almacenes.get(nombre)?.match(url);
+                if (respuesta !== undefined) return respuesta;
             }
-            // Entrega undefined al invocador.
             return undefined;
         },
-        async keys() { return Array.from(almacenes.keys()); },
-        async delete(nombre) { return almacenes.delete(nombre); }
+        async keys() {
+            return Array.from(almacenes.keys()); // No son claves de recursos sino nombres.
+        },
+        async delete(nombre) {
+            return almacenes.delete(nombre); // Solo el nombre solicitado.
+        }
     };
+}
+
+// Interfaz pequeña del laboratorio; recibe CacheStorage real o el modelo de arriba.
+function crearAlmacenM56(storage, base) {
+    // URLs sintéticas del mismo origen, relativas a la lección: no son endpoints de red.
+    const config = new URL("./__cache_m56__/config", base).href;
+    const saludo = new URL("./__cache_m56__/saludo", base).href;
+    return {
+        async guardar() {
+            // Solo la escritura explícita abre/crea el almacén propio.
+            const cache = await storage.open(NOMBRE_CACHE_M56);
+            // Dos operaciones individuales: si la segunda falla, puede quedar la primera.
+            await cache.put(config, new Response(JSON.stringify({ tema: "oscuro" }), {
+                headers: { "Content-Type": "application/json" }
+            }));
+            await cache.put(saludo, new Response("Hola desde Cache M56", {
+                headers: { "Content-Type": "text/plain" }
+            }));
+        },
+        async consultar() {
+            // No se busca en otras cachés ni se crea una cuando está ausente.
+            const response = await storage.match(saludo, { cacheName: NOMBRE_CACHE_M56 });
+            // Leer el cuerpo es asíncrono; undefined se conserva como ausencia.
+            return response === undefined ? undefined : await response.text();
+        },
+        async listar() {
+            // Evita recrear el almacén tras borrarlo; otro contexto podría cambiarlo entre llamadas.
+            if (!await storage.has(NOMBRE_CACHE_M56)) return [];
+            const cache = await storage.open(NOMBRE_CACHE_M56);
+            const requests = await cache.keys();
+            return requests.map(req => req.url); // Conserva la URL completa, incluida su búsqueda.
+        },
+        async borrarSaludo() {
+            if (!await storage.has(NOMBRE_CACHE_M56)) return false;
+            const cache = await storage.open(NOMBRE_CACHE_M56);
+            return cache.delete(saludo); // Booleano real, no afirmación de borrado incondicional.
+        },
+        async borrarAlmacen() {
+            return storage.delete(NOMBRE_CACHE_M56); // No se reabre tras el borrado.
+        }
+    };
+}
+
+// Demostración de terminal: la red y el navegador no intervienen.
+async function aprenderCachePasoAPaso() {
+    const storage = crearModeloCacheM56();
+    const cache = await storage.open(NOMBRE_CACHE_M56);
+    console.log("Modelo en memoria: open", await storage.keys());
+    // add/addAll del modelo generan recursos ficticios de texto.
+    await cache.add("https://m56.invalid/estilos.css");
+    await cache.addAll(["https://m56.invalid/index.html", "https://m56.invalid/app.js"]);
+    const lab = crearAlmacenM56(storage, "https://m56.invalid/leccion/");
+    await lab.guardar();
+    console.log("keys", await lab.listar());
+    console.log("match", await lab.consultar());
+    console.log("matchAll", (await cache.matchAll()).length);
+    console.log("delete recurso", await lab.borrarSaludo(), "miss", await lab.consultar());
+    console.log("delete almacén", await lab.borrarAlmacen(), "existe", await storage.has(NOMBRE_CACHE_M56));
+}
+
+// Node.js puede importar las funciones para pruebas sin ejecutar la demostración.
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { NOMBRE_CACHE_M56, crearModeloCacheM56, crearAlmacenM56, aprenderCachePasoAPaso };
+    if (require.main === module) {
+        aprenderCachePasoAPaso().catch(error => {
+            console.error("Error en el modelo:", error.message);
+            process.exitCode = 1; // El fallo observable no se convierte en éxito.
+        });
+    }
 }
