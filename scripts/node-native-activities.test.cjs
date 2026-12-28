@@ -102,8 +102,12 @@ test('Lab 03: la solución mostrada en HTML coincide con el archivo descargable'
 // M11 Process: extract the published Markdown and slide, not a reimplementation of the lesson.
 const apuntes = path.resolve(__dirname, '../NODE/Documentacion/apuntes');
 const proceso = path.resolve(__dirname, '../NODE/Intermedio/11. Process/index.html');
+// Git en Windows puede materializar CRLF: normaliza solo separadores de línea del checkout.
+function leerLF(file) {
+    return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
 function programasProceso() {
-    const source = fs.readFileSync(path.join(apuntes, 'PROCESS.md'), 'utf8');
+    const source = leerLF(path.join(apuntes, 'PROCESS.md'));
     return [...source.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/gm)].map(m => m[1].trimEnd());
 }
 function entornoAislado() {
@@ -117,7 +121,7 @@ function entornoAislado() {
 test('M11: configuración literal, precedencia, errores y paridad de presentación/simulador', t => {
     const ejemplo = programasProceso().find(c => c.includes("process.loadEnvFile('.env')"));
     assert.ok(ejemplo);
-    const page = fs.readFileSync(proceso, 'utf8');
+    const page = leerLF(proceso);
     const slide = bloques(page).find(c => c.includes("process.loadEnvFile('.env')"));
     assert.ok(slide.endsWith(ejemplo), 'presentación y guía muestran el mismo programa ejecutable');
     const dir = temporal(t);
@@ -200,7 +204,7 @@ test('M11: monitor de excepción fatal no altera salida; rechazo y CLI separan d
     const fallo = programas.find(c => c.includes("process.on('uncaughtExceptionMonitor'"));
     const cli = programas.find(c => c.includes("console.error('Cantidad inválida')"));
     assert.ok(fallo && cli);
-    const page = fs.readFileSync(proceso, 'utf8');
+    const page = leerLF(proceso);
     assert.ok(bloques(page).includes(fallo), 'monitor idéntico en presentación y guía');
     const dir = temporal(t);
     const run = (file, fuente, args = []) => {
@@ -237,5 +241,5 @@ test('Node: paridad exacta de las 17 guías en lector offline tras el ajuste M11
     const files = fs.readdirSync(apuntes).filter(file => file.endsWith('.md')).sort();
     assert.equal(files.length, 17);
     assert.deepEqual(Object.keys(context.window.DOCS_CONTENT).sort(), files);
-    for (const file of files) assert.equal(context.window.DOCS_CONTENT[file], fs.readFileSync(path.join(apuntes, file), 'utf8'), file);
+    for (const file of files) assert.equal(context.window.DOCS_CONTENT[file], leerLF(path.join(apuntes, file)), file);
 });

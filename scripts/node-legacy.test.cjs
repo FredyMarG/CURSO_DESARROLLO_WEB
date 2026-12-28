@@ -56,6 +56,38 @@ const installationBlocks = new Map([
         "La mayoría de bloqueos al empezar en Windows no son fallos de tu código JavaScript, sino de PATH o configuración del perfil de terminal. Identifícalos en segundos:"
     ]
 ]);
+// Equivalentes exactos de M11: precisión de configuración, fallos y progresión.
+// Cada clave corresponde al bloque histórico íntegro; cualquier otro bloque sigue siendo literal.
+const processBlocks = new Map([
+    [
+        "Prueba flags CLI, señales y memoria en vivo.",
+        "Explora ejemplos simulados de flags CLI, señales y memoria; ejecuta la guía en Node para comprobarlos."
+    ],
+    [
+        "process es una instancia de EventEmitter que conecta tu código JavaScript con el sistema operativo. Con process.env lees puertos, modos y secretos (siempre llegan como string), y desde Node 20.6+ cargas .env sin instalar dotenv:",
+        "process es una instancia de EventEmitter que conecta tu código JavaScript con el sistema operativo. Con process.env lees puertos, modos y secretos (una variable presente es string; una ausente devuelve undefined). El flag --env-file llegó en Node 20.6 y process.loadEnvFile() en 20.12/21.7; usa una rama LTS con soporte vigente:"
+    ],
+    [
+        "// Opción 1 (CLI): node --env-file=.env src/server.js // Opción 2 (código, Node 21.7+ / 22+): import process from 'node:process'; process.loadEnvFile(); const PORT = Number(process.env.PORT) || 3000; const MODO = process.env.NODE_ENV ?? 'development';",
+        "// Opción 1 (CLI, archivo existente): node --env-file=.env config.mjs // Opción 2 (código; archivo opcional y validación): import process from 'node:process'; // El archivo local es opcional; cualquier error distinto de ausencia se propaga. try { process.loadEnvFile('.env'); } catch (error) { if (error.code !== 'ENOENT') throw error; } // Usa el valor por defecto solo si la variable no existe; texto vacío no es ausencia. const puertoTexto = process.env.PORT ?? '3000'; // Convierte el texto una vez; rechaza abajo las formas y los valores no admitidos. const PORT = Number(puertoTexto); // Exige dígitos y un entero de 1 a 65535 para esta configuración de puerto fijo. if (!/^\\d+$/.test(puertoTexto) || !Number.isInteger(PORT) || PORT &lt; 1 || PORT &gt; 65535) { throw new Error('PORT debe ser un entero de 1 a 65535.'); } // Selecciona el modo solo por ausencia; no se interpreta como booleano. const ENV = process.env.NODE_ENV ?? 'development'; // Muestra únicamente configuración no secreta en este ejemplo local. console.log({ PORT, ENV });"
+    ],
+    [
+        "Al pulsar Ctrl + C llega SIGINT; cuando Docker o la nube detienen tu servidor llega SIGTERM. Escuchar ambas permite cerrar el servidor HTTP sin cortar peticiones activas:",
+        "Al pulsar Ctrl + C llega SIGINT; cuando Docker o la nube detienen tu servidor llega SIGTERM. En sistemas compatibles, escuchar ambas permite iniciar el cierre del servidor HTTP y esperar las peticiones activas; Windows no ofrece las mismas señales POSIX. Este servidor preparado adelanta M14: aún no debes construir HTTP por tu cuenta."
+    ],
+    [
+        "Si un error escapa a todos los try/catch, estos eventos permiten registrarlo antes de morir. Regla crítica: tras un uncaughtException no sigas operando normalmente porque la memoria puede estar inconsistente; registra el fallo y cierra el proceso.",
+        "Los eventos uncaughtException y unhandledRejection pueden cambiar la terminación predeterminada si instalas sus listeners. Regla crítica: no continúes después de un fallo fatal. exitCode = 1 no detiene trabajo activo. Para observar un fallo sin sustituir la terminación predeterminada usa uncaughtExceptionMonitor. Guarda como fallo.mjs y ejecuta node fallo.mjs: debe terminar con error."
+    ],
+    [
+        "process.on('unhandledRejection', (razon) => { console.error('Promesa sin catch:', razon); process.exitCode = 1; }); process.on('uncaughtException', (err) => { console.error('Fallo crítico no capturado:', err); process.exit(1); // Aquí sí conviene reiniciar mediante PM2/Docker });",
+        "import process from 'node:process'; // Observa el fallo sin sustituir el manejo fatal predeterminado. process.on('uncaughtExceptionMonitor', (error, origen) =&gt; { // Registra solo el diagnóstico de este ejemplo, no datos del entorno. console.error(origen, error.message); }); // Provoca un error sin manejar en una iteración posterior del Event Loop. setImmediate(() => { throw new Error('Fallo de práctica'); });"
+    ],
+    [
+        "Como process.stdin es un Readable Stream, puedes iterarlo con for await...of tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (cat datos.txt | node app.js):",
+        "Como process.stdin es un Readable Stream, puedes iterarlo con for await...of tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (cat datos.txt | node app.js). Un chunk puede contener más o menos de una línea: este ejemplo solo lee el primer fragmento, no sirve como parser de archivos completos."
+    ]
+]);
 const installationScriptReplacements = [
     [
         "                    where: `PS C:\\\\Proyecto> where.exe node\\nC:\\\\Program Files\\\\nodejs\\\\node.exe`,",
@@ -70,11 +102,13 @@ const correctedScriptHashes = new Map([
     // Huellas SHA-256 de la IIFE histórica y del reemplazo exacto: no se exceptúa el módulo completo.
     ['06. Modulos', ['78bfac363bf6fe1f21eabb4f97809012e393b802d837bf823a8fcfae765b464c', 'e8de7fcc0bb17390f8b696031e3d18e6349219292494311de32ca52b9f122947']],
     ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', '3a7348e3e5081314d3fda249b16c607829d86b1e78f1cebbc459f2078df35869']],
+    ['11. Process', ['c460f9fb94743b95ffcdeb21588ad5e4d4ec6bd53c9973600e0224c040d0e4b1', '02376057b7a58606aa5ec5ff23519a1c4e55a33e5f18430e4c50ead6897f2bb9']],
     ['15. Testing', ['4b898b85ed87c68d63d421785d45f6b3991a731567a573216a587d1ac5529782', '3bd5a91696ebeb7638977c4bc95435ff5b0534615fbecf0bd4db997940dfe479']]
 ]);
 const digest = source => require('node:crypto').createHash('sha256').update(source).digest('hex');
 // Solo se sustituyen los conceptos incorrectos identificados, conservando los bloques restantes.
 function correctHistoricalBlock(name, text) {
+    if (name === '11. Process') return processBlocks.get(text) || text;
     if (name === '10. ArchivosNativos') return text.replace('RAM libre / total (MB):', 'RAM libre / total (MiB):');
     if (name === '15. Testing' && text === 'Pruebas nativas y aserciones estrictas (===).') return 'Pruebas nativas y aserciones estrictas (Object.is para equal).';
     return text;
@@ -108,6 +142,15 @@ for (const [i, name] of NAMES.entries()) {
             } else {
                 assert.ok(scripts(canonical).includes(expected), 'Simulador histórico no conservado íntegramente');
             }
+        }
+        if (name === '11. Process') {
+            // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.
+            for (const [from,to] of processBlocks) {
+                assert.ok(blocks(old).includes(from), 'Excepción M11 sin bloque histórico correspondiente');
+                assert.ok(available.has(to), 'Falta equivalente corregido M11');
+            }
+            assert.equal(processBlocks.size, 7);
+            assert.match(canonical, /Módulo 11 · node:process/);
         }
         if (installation) {
             for (const [from,to] of installationBlocks) {
