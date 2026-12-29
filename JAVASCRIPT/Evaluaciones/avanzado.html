@@ -24,4 +24,159 @@
 <fieldset class="academy-card-panel" data-question="21" data-kind="choice" data-answer="a" data-rationale="Spread solo copia el primer nivel. Para aislar el cambio también hay que copiar envio."><legend>21. Con copia = { ...pedido }, ¿qué ocurre si modificas copia.envio.costo cuando envio es un objeto compartido?</legend><label><input type="radio" required name="q21" value="a"> También cambia pedido.envio.costo</label><br><label><input type="radio" required name="q21" value="b"> El costo original se conserva</label><br><label><input type="radio" required name="q21" value="c"> Spread congela el objeto</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
 <fieldset class="academy-card-panel" data-question="22" data-kind="choice" data-answer="c" data-rationale="Cada invocación crea su propio entorno léxico y el incremento ocurre antes de devolver n."><legend>22. Una fábrica declara let n = 0 y devuelve () =&gt; ++n. Si a y b son llamadas independientes a la fábrica, ¿qué producen a(), b(), a()?</legend><label><input type="radio" required name="q22" value="a"> 1, 2, 3</label><br><label><input type="radio" required name="q22" value="b"> 0, 0, 1</label><br><label><input type="radio" required name="q22" value="c"> 1, 1, 2</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
 <fieldset class="academy-card-panel" data-question="23" data-kind="choice" data-answer="b" data-rationale="Ambas condiciones coinciden para valores positivos y negativos. Solo cero distingue los contratos."><legend>23. Un cálculo admite cero y rechaza cantidades negativas. ¿Qué prueba detecta que la condición cambió de n &lt; 0 a n &lt;= 0?</legend><label><input type="radio" required name="q23" value="a"> Verificar que -1 lanza un error</label><br><label><input type="radio" required name="q23" value="b"> Verificar que 0 devuelve un total de 0</label><br><label><input type="radio" required name="q23" value="c"> Verificar que 2 devuelve el doble del precio</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
-<div class="git-flex-row"><button class="nav-btn" type="submit">Calificar evaluación</button><button class="nav-btn" type="reset">Reiniciar respuestas</button></div><p class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</p></form><section class="course-surface"><h2>Evidencia práctica</h2><p>Implementa un gestor local de tareas con persistencia IndexedDB, filtro de búsqueda y una estrategia de caché de recursos estáticos. Comprueba permisos, actualización de datos y navegación sin conexión desde localhost. Documenta la invalidación de caché.</p><details><summary>Rúbrica de comprobación</summary><ul><li>El programa funciona y se reproduce con instrucciones claras.</li><li>Incluye casos normales, límite y error, con evidencia de ejecución.</li><li>El código está comentado y el HTML es semántico, accesible y adaptable.</li><li>Explica las decisiones técnicas y verifica que no hay errores de consola.</li></ul></details><a class="academy-pill-btn" href="../Laboratorios/index.html">Continuar a laboratorios</a></section></main></body></html>
+<div class="git-flex-row"><button class="nav-btn" type="submit">Calificar evaluación</button><button class="nav-btn" type="reset">Reiniciar respuestas</button></div><p class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</p></form><section class="course-surface"><h2>Evidencia práctica</h2><p>Implementa un gestor local de tareas con persistencia IndexedDB, filtro de búsqueda y una estrategia de caché de recursos estáticos. Comprueba permisos, actualización de datos y navegación sin conexión desde localhost. Documenta la invalidación de caché.</p><h3>Prerrequisitos y resultados observables</h3><p><a href="../Avanzado/18.%20IndexedDB/index.html">IndexedDB</a>, transacciones, búsqueda, <a href="../Avanzado/21.%20Cache/index.html">Cache Storage</a> y <a href="../Avanzado/24.%20Service%20Workers/index.html">Service Worker</a>; practica previamente con el <a href="../Laboratorios/Avanzado/12-indexeddb-cache-sw/index.html">laboratorio 12</a>. El navegador puede restringir almacenamiento o Service Workers: no existe una solicitud de permiso universal de IndexedDB, verifica disponibilidad y errores. La app debe seguir explicando qué falla.</p><ul><li>Agrega «&lt;b&gt;literal&lt;/b&gt;» y «Estudiar», completa la segunda, recarga y verifica identidad y estado. Buscar «est» muestra una tarea; buscar «zz» deja lista vacía.</li><li>En localhost, abre <code>index.html</code> explícitamente y espera el mensaje de control offline. Chrome DevTools → Network → Offline; recarga esa URL, comprueba los datos y desactiva Offline.</li><li>Cambia v1 a v2 en sw.js junto con una modificación visible del HTML, actualiza el worker con DevTools y cierra las pestañas de esa práctica antes de reabrir. Comprueba que solo desaparece la caché antigua de esta práctica, que las tareas sobreviven y que las otras cachés del origen se conservan.</li></ul><details><summary>Rúbrica de comprobación</summary><ul><li>El programa funciona y se reproduce con instrucciones claras.</li><li>Incluye casos normales, límite y error, con evidencia de ejecución.</li><li>El código está comentado y el HTML es semántico, accesible y adaptable.</li><li>Explica las decisiones técnicas y verifica que no hay errores de consola.</li></ul></details>
+<details><summary>Pista 1 · Concepto</summary><p>Los datos y los recursos estáticos tienen ciclos de vida distintos. Una petición exitosa de IndexedDB no garantiza el commit de su transacción.</p></details>
+<details><summary>Pista 2 · Herramienta</summary><p>Usa indexedDB.open, transaction, add, put, getAll; navigator.serviceWorker y Cache Storage con nombre propio.</p></details>
+<details><summary>Pista 3 · Procedimiento</summary><p>Abre y lee la base, guarda con transacción confirmada, relee y filtra, registra el worker local con su propio alcance, precarga archivos y elimina solo versiones propias durante activate.</p></details>
+<details data-eval-solution><summary>4 · Solución razonada (después de tu intento)</summary><p>En Git Bash ejecuta <code>practica=$(mktemp -d) &amp;&amp; cd "$practica" &amp;&amp; touch index.html app.js sw.js</code>. Guarda los tres archivos y sirve esta carpeta independiente con Live Server en localhost. No pegues este worker en la raíz de la academia; no necesita red externa. Abre la URL completa que termina en index.html, no la ruta de directorio.</p>
+<h4>index.html</h4><pre class="code-block"><code data-solution-file="index.html">&lt;!doctype html&gt;
+&lt;!-- Documento independiente de práctica; el idioma orienta al lector de pantalla. --&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;&lt;title&gt;Práctica de evaluación&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;Gestor de tareas local&lt;/h1&gt;
+&lt;!-- Entrada etiquetada y acción nativa para crear una tarea con teclado. --&gt;
+&lt;form id="alta"&gt;&lt;label for="titulo"&gt;Tarea&lt;/label&gt;&lt;input id="titulo" required maxlength="80"&gt;&lt;button type="submit"&gt;Agregar&lt;/button&gt;&lt;/form&gt;
+&lt;label for="filtro"&gt;Filtrar tareas&lt;/label&gt;&lt;input id="filtro" type="search"&gt;
+&lt;ul id="tareas"&gt;&lt;/ul&gt;&lt;p id="estado" role="status"&gt;Abriendo almacén…&lt;/p&gt;
+&lt;p id="offline" role="status"&gt;Comprobando disponibilidad offline…&lt;/p&gt;
+&lt;/main&gt;
+&lt;!-- Carga el comportamiento una vez creados los controles. --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+<h4>app.js</h4><pre class="code-block"><code data-solution-file="app.js">// Propósito: guardar/actualizar tareas en IndexedDB, filtrar y anunciar errores.
+// Dependencias: IndexedDB; Service Worker opcional para offline desde localhost/HTTPS.
+const lista = document.getElementById('tareas'); // Contenedor semántico.
+const estado = document.getElementById('estado'); // Región de estado de datos.
+const titulo = document.getElementById('titulo'); // Entrada para crear tareas.
+const filtro = document.getElementById('filtro'); // Consulta local.
+const formulario = document.getElementById('alta'); // Alta por botón o Enter.
+const offline = document.getElementById('offline'); // Estado independiente de caché.
+const agregar = formulario.querySelector('button'); // Evita escritura antes de abrir la base.
+agregar.disabled = true; // Espera la apertura real.
+let base; // Conexión disponible después de abrir.
+let ocupada = false; // Impide operaciones de edición simultáneas desde esta vista.
+let datos = []; // Copia de lectura para el filtrado.
+function abrir() { // Abre una base exclusiva de esta evaluación.
+    return new Promise((resolve, reject) =&gt; {
+        const peticion = indexedDB.open('evaluacion-js-tareas-v1', 1); // La versión define el esquema.
+        peticion.onupgradeneeded = () =&gt; { // Crea el almacén solo al instalar el esquema.
+            peticion.result.createObjectStore('tareas', { keyPath: 'id', autoIncrement: true }); // Identificador persistente.
+        };
+        peticion.onerror = () =&gt; reject(peticion.error); // Propaga un error de apertura.
+        peticion.onblocked = () =&gt; { estado.textContent = 'Cierra otra pestaña de esta práctica.'; }; // No afirma que la base ya se abrió.
+        peticion.onsuccess = () =&gt; resolve(peticion.result); // Devuelve la conexión abierta.
+    });
+}
+function operar(modo, accion) { // Ejecuta una operación y espera el resultado de la transacción completa.
+    return new Promise((resolve, reject) =&gt; {
+        const tx = base.transaction('tareas', modo); // El modo distingue lectura y escritura.
+        const peticion = accion(tx.objectStore('tareas')); // Emitir petición dentro de la transacción activa.
+        tx.oncomplete = () =&gt; resolve(peticion.result); // Confirma solo al completar; onsuccess de la petición no basta.
+        tx.onabort = () =&gt; reject(tx.error || new Error('Transacción abortada')); // No informa guardado falso.
+        tx.onerror = () =&gt; reject(tx.error || peticion.error || new Error('Error de almacenamiento')); // Propaga fallos.
+    });
+}
+function mostrar() { // No lee IndexedDB en cada pulsación del filtro.
+    const termino = filtro.value.trim().toLowerCase(); // Normaliza búsqueda.
+    const visibles = datos.filter(t =&gt; t.titulo.toLowerCase().includes(termino)); // Trabaja sobre la copia obtenida de la base.
+    lista.replaceChildren(); // Evita duplicar controles.
+    for (const t of visibles) {
+        const li = document.createElement('li'); // Una tarea por fila.
+        const texto = document.createElement('span'); // El título se inserta como texto.
+        texto.textContent = t.titulo + (t.hecha ? ' (hecha)' : ' (pendiente)'); // Sin interpretar marcado.
+        const boton = document.createElement('button'); // Control nativo operable por teclado.
+        boton.type = 'button'; // No envía el formulario de alta.
+        boton.textContent = t.hecha ? 'Reabrir' : 'Completar'; // Expone la acción disponible.
+        boton.setAttribute('aria-label', boton.textContent + ' ' + t.titulo); // Identifica la tarea incluso con botones repetidos.
+        boton.disabled = !base || ocupada; // Impide nuevas escrituras mientras se confirma otra.
+        boton.addEventListener('click', () =&gt; {
+            cambiar(almacen =&gt; almacen.put({ ...t, hecha: !t.hecha })); // Conserva identidad y actualiza el estado.
+        });
+        li.append(texto, ' ', boton); // Inserta la fila y su acción.
+        lista.append(li); // Monta el elemento visible.
+    }
+}
+async function cambiar(accion) { // Serializa una escritura y la lectura posterior.
+    if (!base || ocupada) return false; // No opera sin conexión ni durante otra acción.
+    ocupada = true; // Bloquea otras escrituras.
+    agregar.disabled = true; // El formulario no acepta otra alta durante el guardado.
+    mostrar(); // Sincroniza el estado de los botones de edición.
+    let guardada = false; // Distingue error de escritura y fallo posterior de lectura.
+    try {
+        await operar('readwrite', accion); // Espera commit de la transacción de escritura.
+        guardada = true; // A partir de aquí no describe un error de lectura como guardado fallido.
+        datos = await operar('readonly', a =&gt; a.getAll()); // Lee la fuente persistida.
+        estado.textContent = 'Cambio guardado'; // Solo confirma escritura completada.
+    } catch (error) {
+        estado.textContent = guardada ? 'Cambio guardado, pero no se pudo releer. Recarga.' : 'No se guardó: ' + error.message; // Distingue resultados.
+    } finally {
+        ocupada = false; // Restablece controles incluso ante cuota/permiso.
+        agregar.disabled = !base; // No habilita si se cerró la base.
+        mostrar(); // Refresca los controles.
+        titulo.focus(); // Devuelve un foco válido después de reconstruir filas.
+    }
+    return guardada; // El formulario limpia el título solo después del commit.
+}
+formulario.addEventListener('submit', async evento =&gt; { // Gestiona también el submit con Enter.
+    evento.preventDefault(); // Conserva el documento.
+    const valor = titulo.value.trim(); // No guarda espacios como tarea.
+    if (!valor || valor.length &gt; 80) { estado.textContent = 'Introduce 1 a 80 caracteres.'; titulo.focus(); return; } // Valida antes de escribir.
+    if (await cambiar(a =&gt; a.add({ titulo: valor, hecha: false })) &amp;&amp; titulo.value.trim() === valor) titulo.value = ''; // Alta con clave generada por IndexedDB.
+});
+filtro.addEventListener('input', mostrar); // Filtrado local accesible.
+async function iniciar() { // Abre, lee y habilita la interfaz.
+    try {
+        base = await abrir(); // Espera conexión real.
+        base.onversionchange = () =&gt; { base.close(); base = null; agregar.disabled = true; estado.textContent = 'Esquema actualizado en otra pestaña. Recarga.'; mostrar(); }; // Libera migraciones, no sigue usando conexión cerrada.
+        datos = await operar('readonly', a =&gt; a.getAll()); // Recupera tareas después de recargar.
+        estado.textContent = 'Almacén listo'; // Informa solo después de una lectura exitosa.
+        agregar.disabled = false; // Permite el primer guardado.
+        mostrar(); // Representa el estado real.
+    } catch (error) {
+        estado.textContent = 'Almacén no disponible: ' + error.message; // Puede fallar por política, cuota o navegador.
+        agregar.disabled = true; // No ofrece guardados que no puede ejecutar.
+    }
+}
+iniciar(); // Arranca la parte de datos.
+async function prepararOffline() { // Separa la disponibilidad de recursos del almacenamiento de tareas.
+    if (!('serviceWorker' in navigator) || !window.isSecureContext) { offline.textContent = 'Offline requiere localhost o HTTPS y soporte.'; return; } // No solicita permisos inexistentes.
+    try {
+        navigator.serviceWorker.addEventListener('controllerchange', () =&gt; { offline.textContent = navigator.serviceWorker.controller ? 'Control offline activo' : 'Sin control'; }); // Observa adquisición de control.
+        await navigator.serviceWorker.register('./sw.js', { scope: './' }); // Limita el alcance a esta carpeta.
+        await navigator.serviceWorker.ready; // Espera un worker activo para este alcance.
+        offline.textContent = navigator.serviceWorker.controller ? 'Control offline activo' : 'Worker activo; recarga para adquirir control'; // No promete una página controlada solo por registrar.
+    } catch (error) {
+        offline.textContent = 'No se pudo preparar offline: ' + error.message; // Mantiene operable la base aunque SW falle.
+    }
+}
+prepararOffline(); // Inicia instalación de recursos sin bloquear la carga de datos.
+</code></pre>
+<h4>sw.js</h4><pre class="code-block"><code data-solution-file="sw.js">// Propósito: precargar únicamente los recursos estáticos de esta práctica y reutilizarlos sin red.
+// Dependencias: Cache Storage y Service Worker; no guarda tareas ni respuestas externas.
+const prefijo = 'evaluacion-js-tareas-shell:' + self.registration.scope + ':'; // Aísla incluso prácticas en caminos distintos del mismo origen.
+const version = prefijo + 'v1'; // Cambia a v2 cuando actualices archivos.
+const recursos = ['index.html', 'app.js'].map(r =&gt; new URL(r, self.registration.scope).href); // Resuelve rutas absolutas dentro del alcance.
+self.addEventListener('install', evento =&gt; {
+    evento.waitUntil(caches.open(version).then(cache =&gt; cache.addAll(recursos.map(url =&gt; new Request(url, { cache: 'reload' }))))); // No activa una instalación incompleta ni reutiliza HTTP cache antiguo.
+});
+self.addEventListener('activate', evento =&gt; {
+    evento.waitUntil((async () =&gt; {
+        for (const nombre of await caches.keys()) { // Enumera cachés del origen.
+            if (nombre.startsWith(prefijo) &amp;&amp; nombre !== version) await caches.delete(nombre); // Solo borra versiones de esta práctica.
+        }
+        await self.clients.claim(); // Obtiene control de clientes de este alcance.
+    })());
+});
+self.addEventListener('fetch', evento =&gt; {
+    const url = evento.request.url; // URL exacta de la petición.
+    if (evento.request.method !== 'GET' || !recursos.includes(url)) return; // No intercepta escrituras ni recursos ajenos.
+    evento.respondWith((async () =&gt; {
+        const cache = await caches.open(version); // Lee exclusivamente la versión vigente.
+        const copia = await cache.match(evento.request); // Busca el recurso precargado.
+        return copia || fetch(evento.request); // Si falta, permite HTTP normal; no inventa contenido.
+    })());
+});
+</code></pre>
+<p>La cache-first solo cubre el HTML y JS explícitos; IndexedDB conserva tareas. Verifica el cambio de versión cerrando clientes antiguos (no se fuerza skipWaiting). Si se deniega la base, no hay evidencia de guardado. Si no se adquiere control, tampoco hay evidencia offline. Para limpiar, usa DevTools Application para retirar solo el registro cuyo scope coincida con esta carpeta, la base evaluacion-js-tareas-v1 y las cachés con su prefijo; no pulses Clear site data en un origen compartido. Para evitar interferencias con otras prácticas usa un puerto local dedicado.</p></details><a class="academy-pill-btn" href="../Laboratorios/index.html">Continuar a laboratorios</a></section></main></body></html>

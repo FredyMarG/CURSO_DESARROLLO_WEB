@@ -28,4 +28,75 @@
 <fieldset class="academy-card-panel" data-question="25" data-kind="choice" data-answer="a" data-rationale="AbortError ocurre al cancelar intencionalmente con AbortController."><legend>25. Decisión · Al cancelar una búsqueda obsoleta con controller.abort(), ¿cómo debe tratarse AbortError?</legend><label><input type="radio" required name="q25" value="a"> Ignorarlo como cancelación esperada</label><br><label><input type="radio" required name="q25" value="b"> Recargar la página completa</label><br><label><input type="radio" required name="q25" value="c"> Borrar localStorage</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
 <fieldset class="academy-card-panel" data-question="26" data-kind="choice" data-answer="b" data-rationale="Una exportación nombrada se importa entre llaves y con una ruta relativa explícita en el navegador."><legend>26. Diagnóstico · estado.js exporta una función nombrada completarTarea. ¿Cómo importarla desde app.js en la misma carpeta?</legend><label><input type="radio" required name="q26" value="a"> import completarTarea from 'estado.js';</label><br><label><input type="radio" required name="q26" value="b"> import { completarTarea } from './estado.js';</label><br><label><input type="radio" required name="q26" value="c"> const completarTarea = window.estado;</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
 <fieldset class="academy-card-panel" data-question="27" data-kind="choice" data-answer="c" data-rationale="map crea otro arreglo y spread permite copiar el objeto modificado sin alterar el original."><legend>27. Decisión · ¿Qué actualización conserva el arreglo original al cambiar una tarea?</legend><label><input type="radio" required name="q27" value="a"> Modificar directamente la tarea original</label><br><label><input type="radio" required name="q27" value="b"> Vaciar el arreglo y volverlo a llenar</label><br><label><input type="radio" required name="q27" value="c"> Usar map y copiar con spread la tarea modificada</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
-<div class="git-flex-row"><button class="nav-btn" type="submit">Calificar evaluación</button><button class="nav-btn" type="reset">Reiniciar respuestas</button></div><p class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</p></form><section class="course-surface"><h2>Evidencia práctica</h2><p>Construye un buscador de registros que lea un JSON local mediante fetch desde Live Server. Gestiona carga, respuesta HTTP no exitosa y resultados vacíos. Implementa eventos y separa las funciones de consulta y presentación.</p><details><summary>Rúbrica de comprobación</summary><ul><li>El programa funciona y se reproduce con instrucciones claras.</li><li>Incluye casos normales, límite y error, con evidencia de ejecución.</li><li>El código está comentado y el HTML es semántico, accesible y adaptable.</li><li>Explica las decisiones técnicas y verifica que no hay errores de consola.</li></ul></details><a class="academy-pill-btn" href="../Avanzado/05.%20Memoization/index.html">Continuar a Avanzado</a></section></main></body></html>
+<div class="git-flex-row"><button class="nav-btn" type="submit">Calificar evaluación</button><button class="nav-btn" type="reset">Reiniciar respuestas</button></div><p class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</p></form><section class="course-surface"><h2>Evidencia práctica</h2><p>Construye un buscador de registros que lea un JSON local mediante fetch desde Live Server. Gestiona carga, respuesta HTTP no exitosa y resultados vacíos. Implementa eventos y separa las funciones de consulta y presentación.</p><h3>Prerrequisitos y resultados observables</h3><p><a href="../Intermedio/06.%20Eventos/index.html">Eventos</a>, métodos de arrays, <a href="../Intermedio/11.%20Promesas/index.html">promesas</a>, <a href="../Intermedio/13.%20Datos%20Estructurados%20%28JSON%29/index.html">JSON</a>, <a href="../Intermedio/17.%20Fetch/index.html">fetch</a> y errores. Prueba primero desde Live Server en la carpeta de práctica (no desde file://).</p><ul><li>Al cargar debe anunciar «Cargando…», seguido por tres registros; buscar <code>ana</code> → Ana, buscar <code>zz</code> → sin resultados.</li><li>Busca <code>&lt;b&gt;</code>: el nombre de prueba aparece literalmente, no crea una etiqueta.</li><li>Renombra temporalmente registros.json, carga de nuevo (HTTP 404) y restaura el archivo. Prueba JSON inválido y después una recarga correcta. No conserva resultados obsoletos.</li></ul><details><summary>Rúbrica de comprobación</summary><ul><li>El programa funciona y se reproduce con instrucciones claras.</li><li>Incluye casos normales, límite y error, con evidencia de ejecución.</li><li>El código está comentado y el HTML es semántico, accesible y adaptable.</li><li>Explica las decisiones técnicas y verifica que no hay errores de consola.</li></ul></details>
+<details><summary>Pista 1 · Concepto</summary><p>Una respuesta HTTP fallida, una lista vacía y una petición incompleta no representan el mismo estado.</p></details>
+<details><summary>Pista 2 · Herramienta</summary><p>Usa fetch, response.ok, respuesta.json, filter, eventos, AbortController y textContent.</p></details>
+<details><summary>Pista 3 · Procedimiento</summary><p>Valida el contrato JSON, conserva los registros en memoria, separa render de consulta y cancela o ignora cargas antiguas. No uses innerHTML para nombres de datos.</p></details>
+<details data-eval-solution><summary>4 · Solución razonada (después de tu intento)</summary><p>Ejecuta <code>practica=$(mktemp -d) &amp;&amp; cd "$practica" &amp;&amp; touch index.html app.js registros.json</code> en Git Bash. Guarda los archivos, abre esa carpeta en VS Code y sirve index.html con Live Server. Si no tienes la extensión, un servidor HTTP local equivalente sirve los mismos archivos. No uses CDN.</p>
+<h4>index.html</h4><pre class="code-block"><code data-solution-file="index.html">&lt;!doctype html&gt;
+&lt;!-- Documento independiente de práctica; el idioma orienta al lector de pantalla. --&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;&lt;title&gt;Práctica de evaluación&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;Buscador de registros&lt;/h1&gt;
+&lt;!-- El formulario permite buscar por teclado; el botón de recarga es independiente. --&gt;
+&lt;button id="cargar" type="button"&gt;Cargar registros&lt;/button&gt;
+&lt;form id="buscar"&gt;&lt;label for="consulta"&gt;Nombre&lt;/label&gt;&lt;input id="consulta"&gt;&lt;button type="submit"&gt;Buscar&lt;/button&gt;&lt;/form&gt;
+&lt;p id="estado" role="status"&gt;&lt;/p&gt;&lt;ul id="resultados"&gt;&lt;/ul&gt;
+&lt;/main&gt;
+&lt;!-- Carga el comportamiento una vez creados los controles. --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+<h4>app.js</h4><pre class="code-block"><code data-solution-file="app.js">// Propósito: consultar registros JSON locales y filtrarlos sin mezclar presentación con HTTP.
+// Dependencias: fetch, AbortController y los controles del HTML; requiere HTTP local.
+const estado = document.getElementById('estado'); // Anuncia carga y errores.
+const lista = document.getElementById('resultados'); // Contenedor de filas.
+const consulta = document.getElementById('consulta'); // Criterio ingresado.
+let registros = null; // null distingue una consulta no completada de una lista vacía.
+let vigente = null; // Control de la última carga.
+async function consultar(senal) { // Recibe la señal de una petición cancelable.
+    const respuesta = await fetch('./registros.json', { signal: senal }); // Ruta relativa al documento.
+    if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status); // fetch no rechaza por un 404.
+    const datos = await respuesta.json(); // Un JSON inválido también produce un error.
+    if (!Array.isArray(datos) || !datos.every(r =&gt; r &amp;&amp; typeof r.nombre === 'string')) throw new Error('Formato de registros inválido'); // Verifica el contrato.
+    return datos; // Solo devuelve un conjunto compatible.
+}
+function mostrar() { // Filtra y representa únicamente datos de la última carga exitosa.
+    if (registros === null) return; // No reemplaza el aviso de carga/error al buscar.
+    const termino = consulta.value.trim().toLowerCase(); // Normaliza entrada y comparación.
+    const encontrados = registros.filter(r =&gt; r.nombre.toLowerCase().includes(termino)); // No modifica los registros fuente.
+    lista.replaceChildren(); // Evita duplicados al volver a buscar.
+    for (const registro of encontrados) { // Crea una fila real por coincidencia.
+        const li = document.createElement('li'); // Una fila es un elemento semántico.
+        li.textContent = registro.nombre; // Texto de un JSON no se interpreta como HTML.
+        lista.append(li); // Incorpora el resultado visible.
+    }
+    estado.textContent = encontrados.length ? 'Resultados: ' + encontrados.length : 'Sin resultados'; // Comunica incluso el caso vacío.
+}
+async function cargar() { // Inicia una carga independiente de la búsqueda.
+    vigente?.abort(); // Cancela una solicitud anterior.
+    const actual = new AbortController(); // Identidad exclusiva de esta carga.
+    vigente = actual; // Solo esta solicitud puede modificar el estado.
+    registros = null; // Invalida cualquier dato anterior.
+    lista.replaceChildren(); // No muestra datos antiguos como si fueran actuales.
+    estado.textContent = 'Cargando…'; // Indica actividad antes de esperar la red.
+    try {
+        const datos = await consultar(actual.signal); // Espera HTTP y validación del JSON.
+        if (actual !== vigente) return; // Descarta respuestas obsoletas aunque no se hayan cancelado.
+        registros = datos; // Conserva el último conjunto verificado.
+        mostrar(); // Aplica el criterio actual, no el antiguo.
+    } catch (error) {
+        if (actual !== vigente || error.name === 'AbortError') return; // Una cancelación esperada no es un error visible.
+        estado.textContent = 'No se pudo cargar: ' + error.message; // Informa error HTTP, JSON, contrato o red.
+    }
+}
+document.getElementById('cargar').addEventListener('click', cargar); // Permite volver a intentar.
+document.getElementById('buscar').addEventListener('submit', evento =&gt; { // Enter y botón usan la misma acción.
+    evento.preventDefault(); // Evita recargar el documento antes de mostrar.
+    mostrar(); // El filtrado reutiliza el conjunto sin otra petición.
+});
+</code></pre>
+<h4>registros.json</h4><pre class="code-block"><code data-solution-file="registros.json">[{"nombre":"Ana"},{"nombre":"Luis"},{"nombre":"&lt;b&gt;Texto literal&lt;/b&gt;"}]
+</code></pre>
+<p>Prueba los estados con el servidor activo y luego con el archivo renombrado. Si el servidor devuelve 200 con una página HTML de respaldo, el error será de JSON en lugar de 404; verifica la pestaña Red. Una alternativa es deshabilitar la recarga durante la petición; explica cómo garantiza que la respuesta antigua no sobrescriba una nueva.</p></details><a class="academy-pill-btn" href="../Avanzado/05.%20Memoization/index.html">Continuar a Avanzado</a></section></main></body></html>

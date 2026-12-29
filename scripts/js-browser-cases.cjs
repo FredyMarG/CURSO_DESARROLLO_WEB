@@ -4072,6 +4072,124 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
 
+  // Ejecuta la evidencia práctica separada de la nota, sin alterar js_assessments.
+  for (const ev of evalConfigs) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/'+ev.route);
+    const d=page(), detalle=d.querySelector('[data-eval-solution]'), encabezado=detalle?.querySelector('summary');
+    check('JS Eval práctica '+ev.level+': cuatro ayudas y solución separada',!!encabezado&&d.querySelectorAll('.course-surface details').length>=5&&!detalle.open);
+    encabezado.focus();
+    check('JS Eval práctica '+ev.level+': foco del solucionario',d.activeElement===encabezado);
+    detalle.open=true;
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';
+      await waitFor('JS Eval práctica resolución '+width,()=>browser().innerWidth===width);
+      check('JS Eval práctica '+ev.level+': solución sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+    frame.style.width='1366px';
+    const f=Object.fromEntries([...detalle.querySelectorAll('code[data-solution-file]')].map(c=>[c.dataset.solutionFile,c.textContent]));
+    if(ev.level==='fundamentos'){
+      const r=await runLabInFrame(f['index.html'],f['app.js'],w=>{w.frameElement.style.display='block';w.frameElement.style.height='200px';});
+      try{
+        const entrada=r.d.getElementById('notas'),boton=r.d.getElementById('calcular'),salida=r.d.getElementById('resultado');
+        entrada.value='0,3.5,5';boton.click();
+        check('JS Eval Fundamentos: promedio de tres notas',salida.textContent==='Promedio: 2.83');
+        entrada.value='0';boton.click();
+        check('JS Eval Fundamentos: cero no es ausencia',salida.textContent==='Promedio: 0.00');
+        entrada.value='2,,4';boton.click();
+        check('JS Eval Fundamentos: error y foco',salida.textContent==='Introduce notas válidas de 0 a 5.'&&r.d.activeElement===entrada);
+      }finally{r.cleanup();}
+    }else if(ev.level==='intermedio'){
+      const pendientes=[],r=await runLabInFrame(f['index.html'],f['app.js'],w=>{w.fetch=(url,opts)=>new Promise(resolve=>pendientes.push({url,signal:opts.signal,resolve}));});
+      try{
+        const cargar=r.d.getElementById('cargar'),estado=r.d.getElementById('estado'),consulta=r.d.getElementById('consulta'),lista=r.d.getElementById('resultados'),form=r.d.getElementById('buscar');
+        cargar.click();
+        check('JS Eval Intermedio: carga anunciada',estado.textContent==='Cargando…'&&pendientes[0].url==='./registros.json');
+        pendientes[0].resolve({ok:true,json:async()=>JSON.parse(f['registros.json'])});
+        await waitFor('JS Eval lista',()=>lista.children.length===3);
+        check('JS Eval Intermedio: JSON literal seguro',lista.lastElementChild.textContent==='<b>Texto literal</b>'&&!lista.querySelector('b'));
+        consulta.value='zz';form.requestSubmit();
+        check('JS Eval Intermedio: sin resultados',estado.textContent==='Sin resultados'&&!lista.children.length);
+        cargar.click();cargar.click();
+        pendientes[2].resolve({ok:false,status:404});
+        await waitFor('JS Eval HTTP',()=>estado.textContent.includes('HTTP 404'));
+        pendientes[1].resolve({ok:true,json:async()=>JSON.parse(f['registros.json'])});
+        await new Promise(resolve=>setTimeout(resolve,30));
+        check('JS Eval Intermedio: HTTP conserva error ante respuesta obsoleta',pendientes[1].signal.aborted&&estado.textContent.includes('HTTP 404')&&!lista.children.length);
+      }finally{r.cleanup();}
+    }else{
+      // Modelo de registro rechazado en srcdoc; IndexedDB sí se ejecuta nativamente en una base efímera.
+      const nombre='eval-js-ci-'+Date.now()+'-'+Math.random(),origen=browser();
+      const script=f['app.js'].replace("'evaluacion-js-tareas-v1'",JSON.stringify(nombre))+'\nwindow.__cerrarEval=()=>base?.close();';
+      const montar=()=>runLabInFrame(f['index.html'],script,w=>{Object.defineProperty(w.navigator,'serviceWorker',{value:{addEventListener(){},register:async()=>{throw Error('Registro aislado en CI');}}});});
+      let r=await montar();
+      try{
+        await waitFor('JS Eval Avanzado abre base',()=>r.d.getElementById('estado').textContent==='Almacén listo');
+        const input=r.d.getElementById('titulo'),form=r.d.getElementById('alta');
+        input.value='<b>literal</b>';form.requestSubmit();
+        await waitFor('JS Eval Avanzado guarda tarea',()=>r.d.querySelectorAll('#tareas li').length===1&&!form.querySelector('button').disabled);
+        check('JS Eval Avanzado: texto literal desde IndexedDB',r.d.querySelector('#tareas span').textContent==='<b>literal</b> (pendiente)'&&!r.d.querySelector('#tareas b'));
+        r.d.querySelector('#tareas button').click();
+        await waitFor('JS Eval Avanzado modifica tarea',()=>r.d.querySelector('#tareas span').textContent.endsWith('(hecha)'));
+        r.w.__cerrarEval();r.cleanup();r=await montar();
+        await waitFor('JS Eval Avanzado recupera base',()=>r.d.querySelector('#tareas span')?.textContent.endsWith('(hecha)'));
+        const filtro=r.d.getElementById('filtro');filtro.value='zz';filtro.dispatchEvent(new r.w.Event('input',{bubbles:true}));
+        check('JS Eval Avanzado: filtra después de reabrir datos persistidos',!r.d.querySelector('#tareas li'));
+        check('JS Eval Avanzado: error de registro no impide almacenamiento',r.d.getElementById('offline').textContent.includes('No se pudo preparar offline'));
+      }finally{
+        r.w.__cerrarEval?.();r.cleanup();
+        await new Promise((resolve,reject)=>{const req=origen.indexedDB.deleteDatabase(nombre);req.onsuccess=resolve;req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Base de prueba bloqueada'));});
+      }
+    }
+  }
+
+  // Ejecuta los tres archivos publicados de Avanzado en el servidor efímero: SW, IndexedDB y caché son reales.
+  {
+    const ruta='__eval_practica__/avanzado/index.html', scope=new URL('./',new URL(ruta,location.origin+'/curso/')).href;
+    const script=new URL('sw.js',scope).href, prefijo='evaluacion-js-tareas-shell:'+scope+':';
+    const old=prefijo+'v0',name=prefijo+'v1',other='eval-ci-caché-ajena';
+    const native=window.caches, idb=window.indexedDB, db='evaluacion-js-tareas-v1';
+    const gate=mode=>fetch('/__offline_origin__?app=evalavanzado&mode='+mode,{cache:'no-store'}).then(r=>r.json());
+    const sincronizar=()=>go(ruta,d=>d.getElementById('estado')?.textContent==='Almacén listo');
+    const by=id=>page().getElementById(id);
+    const add=async texto=>{
+      const anterior=page().querySelectorAll('#tareas li').length;
+      by('titulo').value=texto;by('alta').requestSubmit();
+      await waitFor('Eval alta persistente',()=>page().querySelectorAll('#tareas li').length===anterior+1&&!by('alta').querySelector('button').disabled&&by('titulo').value==='');
+    };
+    try{
+      await native.open(old);await native.open(other);
+      await sincronizar();
+      await waitFor('Eval SW real activo',()=>browser().navigator.serviceWorker.controller?.scriptURL===script&&browser().navigator.serviceWorker.controller.state==='activated'&&by('offline').textContent==='Control offline activo');
+      check('JS Eval Avanzado: registro, control y estado de caché reales',by('offline').textContent==='Control offline activo'&&!(await native.has(old))&&await native.has(name)&&await native.has(other));
+      const own=await native.open(name);
+      check('JS Eval Avanzado: precarga HTML y JS literales',Boolean(await own.match(new URL('index.html',scope).href))&&Boolean(await own.match(new URL('app.js',scope).href)));
+      await add('Tarea <b>literal</b>');
+      check('JS Eval Avanzado: DOM real y foco al guardar',!by('tareas').querySelector('b')&&by('tareas').textContent.includes('Tarea <b>literal</b>')&&page().activeElement===by('titulo'));
+      by('tareas').querySelector('button').click();
+      await waitFor('Eval completar persistente',()=>by('tareas').textContent.includes('(hecha)')&&!by('alta').querySelector('button').disabled);
+      check('JS Eval Avanzado: origen de recursos bloqueado',(await gate('off')).app==='evalavanzado');
+      try {
+        await sincronizar();
+        await waitFor('Eval recupera control offline',()=>browser().navigator.serviceWorker.controller?.scriptURL===script);
+        check('JS Eval Avanzado: navegación offline real recupera cometido',browser().performance.getEntriesByType('navigation')[0]?.workerStart>0&&by('tareas').textContent.includes('(hecha)'));
+        await add('Guardada sin origen');
+        await sincronizar();
+        check('JS Eval Avanzado: escritura sin origen sobrevive recarga',by('tareas').textContent.includes('Guardada sin origen'));
+        const observed=await gate('status');
+        check('JS Eval Avanzado: ningún recurso llegó al origen bloqueado',observed.app==='evalavanzado'&&observed.attempts===0);
+      }finally{await gate('on');}
+    }finally{
+      await gate('on');
+      const registro=await window.navigator.serviceWorker.getRegistration(scope);
+      if(registro?.scope===scope&&registro.active?.scriptURL===script)await registro.unregister();
+      // Salir cierra las conexiones IDB y libera el cliente del worker antes de limpiar solo sus recursos.
+      await go('JAVASCRIPT/index.html');
+      for(const cache of [old,name,other])await native.delete(cache);
+      await new Promise((resolve,reject)=>{const req=idb.deleteDatabase(db);req.onsuccess=resolve;req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Base de evaluación bloqueada'));});
+    }
+  }
+
   // 6. Persistencia al regresar al índice de evaluaciones y al portal del curso.
   await go('JAVASCRIPT/Evaluaciones/index.html');
   check('JS Eval índice: muestra calificaciones persistidas desde js_assessments', evalConfigs.every(ev => {

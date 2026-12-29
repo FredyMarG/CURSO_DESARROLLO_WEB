@@ -3607,3 +3607,113 @@ test('Solución literal Lab 09: persistencia, corrupción, cuota y clave ajena',
     map.set(key,'{');enviar('Nueva');assert.equal(map.get(key),'{');
     nodes['#borrar'].handlers.click();assert.equal(out.textContent,'Sin tareas');assert.equal(map.has(key),false);assert.equal(map.get('ajena'),'conservar');
 });
+
+// Contrasta la evidencia práctica separada del cuestionario: los archivos se extraen de la solución publicada.
+function evalSolution(nivel) {
+    const html = read('JAVASCRIPT/Evaluaciones/' + nivel + '.html');
+    return Object.fromEntries([...html.matchAll(/<code data-solution-file="([^"]+)">([\s\S]*?)<\/code>/g)].map(m => [m[1], decode(m[2])]));
+}
+function evalNodes() {
+    const nodes = new Map();
+    const make = () => ({ value:'', textContent:'', children:[], disabled:false, addEventListener(type,fn){this[type]=fn;}, append(...items){this.children.push(...items);}, replaceChildren(){this.children=[];}, focus(){this.focused=true;}, setAttribute(){},querySelector(){return get('agregar');} });
+    const get = id => { if (!nodes.has(id)) nodes.set(id,make()); return nodes.get(id); };
+    return {get,document:{getElementById:get,createElement:make}};
+}
+test('Evidencia práctica JS Fundamentos: solución literal acepta cero y valida cada nota', () => {
+    const f=evalSolution('fundamentos'), dom=evalNodes();
+    assert.deepEqual(Object.keys(f),['index.html','app.js']);
+    const ctx=vm.createContext({document:dom.document});
+    vm.runInContext(f['app.js'],ctx);
+    for(const [entrada,salida] of [['0,3.5,5','Promedio: 2.83'],['0','Promedio: 0.00'],['5,5','Promedio: 5.00'],['','Introduce notas válidas de 0 a 5.'],['2,,4','Introduce notas válidas de 0 a 5.'],['texto','Introduce notas válidas de 0 a 5.'],['5.1','Introduce notas válidas de 0 a 5.']]){
+        dom.get('notas').value=entrada;
+        dom.get('calcular').click();
+        assert.equal(dom.get('resultado').textContent,salida);
+    }
+    assert.equal(dom.get('notas').focused,true);
+});
+test('Evidencia práctica JS Intermedio: solución literal distingue carga, vacío, HTTP y contrato', async () => {
+    const f=evalSolution('intermedio'), dom=evalNodes(), pedidos=[];
+    assert.deepEqual(Object.keys(f),['index.html','app.js','registros.json']);
+    const datos=JSON.parse(f['registros.json']);
+    const ctx=vm.createContext({document:dom.document,AbortController,fetch:(url,opts)=>new Promise(resolve=>pedidos.push({url,signal:opts.signal,resolve}))});
+    vm.runInContext(f['app.js'],ctx);
+    let primero=dom.get('cargar').click();
+    assert.equal(dom.get('estado').textContent,'Cargando…');
+    assert.equal(pedidos[0].url,'./registros.json');
+    pedidos[0].resolve({ok:true,json:async()=>datos});
+    await primero;
+    assert.equal(dom.get('estado').textContent,'Resultados: 3');
+    assert.equal(dom.get('resultados').children[2].textContent,'<b>Texto literal</b>');
+    dom.get('consulta').value='ana';
+    dom.get('buscar').submit({preventDefault(){}});
+    assert.equal(dom.get('resultados').children[0].textContent,'Ana');
+    dom.get('consulta').value='zz';
+    dom.get('buscar').submit({preventDefault(){}});
+    assert.equal(dom.get('estado').textContent,'Sin resultados');
+    primero=dom.get('cargar').click();
+    const segundo=dom.get('cargar').click();
+    assert.equal(pedidos[1].signal.aborted,true);
+    pedidos[2].resolve({ok:false,status:404});
+    await segundo;
+    assert.match(dom.get('estado').textContent,/HTTP 404/);
+    pedidos[1].resolve({ok:true,json:async()=>datos});
+    await primero;
+    assert.match(dom.get('estado').textContent,/HTTP 404/);
+    const tercero=dom.get('cargar').click();
+    pedidos[3].resolve({ok:true,json:async()=>({nombre:'no array'})});
+    await tercero;
+    assert.match(dom.get('estado').textContent,/Formato de registros inválido/);
+    assert.equal(dom.get('resultados').children.length,0);
+});
+test('Evidencia práctica JS Avanzado: worker literal precarga y retira solo caché propia (modelo)', async () => {
+    const f=evalSolution('avanzado');
+    assert.deepEqual(Object.keys(f),['index.html','app.js','sw.js']);
+    new vm.Script(f['app.js']);
+    const scope='http://localhost:5501/practica/',handlers={},borradas=[],precarga=[];
+    const prefijo='evaluacion-js-tareas-shell:'+scope+':';
+    const cache={addAll(reqs){precarga.push(...reqs);return Promise.resolve();},match:async req=>req.url.includes('index.html')?'copia':undefined};
+    let claimed=false;
+    const ctx={self:{registration:{scope},addEventListener:(tipo,fn)=>{handlers[tipo]=fn;},clients:{claim:async()=>{claimed=true;}}},URL,Request,caches:{open:async nombre=>{assert.equal(nombre,prefijo+'v1');return cache;},keys:async()=>[prefijo+'v0',prefijo+'v1','ajena'],delete:async nombre=>borradas.push(nombre)},fetch:async()=> 'red'};
+    vm.runInNewContext(f['sw.js'],ctx);
+    let tarea;
+    handlers.install({waitUntil:value=>{tarea=value;}});
+    await tarea;
+    assert.deepEqual(precarga.map(r=>r.url),[scope+'index.html',scope+'app.js']);
+    assert(precarga.every(r=>r.cache==='reload'));
+    handlers.activate({waitUntil:value=>{tarea=value;}});
+    await tarea;
+    assert.deepEqual(borradas,[prefijo+'v0']);assert.equal(claimed,true);
+    let respuesta;
+    handlers.fetch({request:new Request(scope+'index.html'),respondWith:value=>{respuesta=value;}});
+    assert.equal(await respuesta,'copia');
+    handlers.fetch({request:new Request(scope+'app.js'),respondWith:value=>{respuesta=value;}});
+    assert.equal(await respuesta,'red');
+    respuesta=null;
+    handlers.fetch({request:new Request(scope+'ajena.js'),respondWith:value=>{respuesta=value;}});
+    assert.equal(respuesta,null);
+    handlers.fetch({request:new Request(scope+'index.html',{method:'POST'}),respondWith:value=>{respuesta=value;}});
+    assert.equal(respuesta,null);
+});
+test('Evidencia práctica JS Intermedio: HTTP real en localhost para la solución publicada', async t => {
+    const http=require('node:http'), f=evalSolution('intermedio'), dom=evalNodes();
+    let modo='normal';
+    const server=http.createServer((req,res)=>{
+        if(req.url!=='/registros.json'||modo==='ausente'){res.writeHead(404);res.end();return;}
+        res.writeHead(200,{'Content-Type':'application/json'});
+        res.end(modo==='invalido'?'{':f['registros.json']);
+    });
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    t.after(()=>new Promise(resolve=>server.close(resolve)));
+    const origen='http://127.0.0.1:'+server.address().port;
+    const ctx=vm.createContext({document:dom.document,AbortController,fetch:(ruta,opts)=>fetch(new URL(ruta,origen),opts)});
+    vm.runInContext(f['app.js'],ctx);
+    await dom.get('cargar').click();
+    assert.equal(dom.get('estado').textContent,'Resultados: 3');
+    modo='ausente';await dom.get('cargar').click();
+    assert.match(dom.get('estado').textContent,/HTTP 404/);
+    modo='invalido';await dom.get('cargar').click();
+    assert.match(dom.get('estado').textContent,/No se pudo cargar/);
+    assert.equal(dom.get('resultados').children.length,0);
+    modo='normal';await dom.get('cargar').click();
+    assert.equal(dom.get('estado').textContent,'Resultados: 3');
+});

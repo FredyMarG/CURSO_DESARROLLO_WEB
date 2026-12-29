@@ -1382,7 +1382,21 @@ function sendMedia(request, response, data, type) {
 // Estado exclusivo del servidor JS de pruebas; la academia publicada no contiene este endpoint.
 let offlineOrigin = null;
 let offlineAttempts = 0;
-const offlineRoutes = {lab12:'JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/',pwa:'JAVASCRIPT/Proyectos/Offline Productivity PWA/'};
+const offlineRoutes = {lab12:'JAVASCRIPT/Laboratorios/Avanzado/12-indexeddb-cache-sw/',pwa:'JAVASCRIPT/Proyectos/Offline Productivity PWA/',evalavanzado:'__eval_practica__/avanzado/'};
+// Fixture de CI: reconstruye un archivo literal del solucionario, sin duplicar su código ni crear rutas de producción.
+async function evalPracticeFile(target) {
+  const match = /^__eval_practica__\/avanzado\/(index\.html|app\.js|sw\.js)$/.exec(target);
+  if (!match) return null;
+  const source = await readFile(path.join(ROOT, 'JAVASCRIPT/Evaluaciones/avanzado.html'), 'utf8');
+  const blocks = [...source.matchAll(/<code data-solution-file="([^"]+)">([\s\S]*?)<\/code>/g)];
+  const block = blocks.find(item => item[1] === match[1]);
+  if (!block) throw new Error('Falta un archivo en el solucionario avanzado: ' + match[1]);
+  // Una sola decodificación conserva las entidades que el alumno debe copiar dentro del archivo.
+  const content = block[2].replace(/&quot;|&#x27;|&lt;|&gt;|&amp;/g, entity => ({
+    '&quot;':'"', '&#x27;':"'", '&lt;':'<', '&gt;':'>', '&amp;':'&'
+  })[entity]);
+  return { content, ext: path.extname(match[1]) };
+}
 async function serve(request, response, failures) {
   try {
     const { pathname, searchParams } = new URL(request.url, 'http://localhost');
@@ -1423,6 +1437,17 @@ async function serve(request, response, failures) {
     }
     if (target.split(/[\\/]/).some(segment => segment.startsWith('.'))) {
       throw new Error('Ruta fuera de los recursos publicados');
+    }
+    // Solo el servidor efímero del recorrido JS expone estos archivos; Pages sigue siendo estático.
+    if (jsChecks && !fromReference) {
+      const practice = await evalPracticeFile(target);
+      if (practice) {
+        const body = practice.ext === '.html'
+          ? practice.content.replace(/<head\b[^>]*>/i, head => head + '<script>(' + capturePageErrors.toString() + ')()</script>')
+          : practice.content;
+        response.writeHead(200, { 'Content-Type': TYPES[practice.ext], 'Cache-Control': 'no-store' });
+        return response.end(body);
+      }
     }
     // Sirve exactamente las páginas que genera Pages, sin recrear carpetas en el repositorio.
     if (!fromReference && !existsSync(path.join(root, target))) {

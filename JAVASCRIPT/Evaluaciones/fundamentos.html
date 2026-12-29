@@ -24,4 +24,49 @@
 <fieldset class="academy-card-panel" data-question="21" data-kind="choice" data-answer="c" data-rationale="const protege la referencia, no las propiedades internas del objeto."><legend>21. Predicción · const u = { rol: 'a' }; u.rol = 'b'; console.log(u.rol); ¿Qué ocurre?</legend><label><input type="radio" required name="q21" value="a"> TypeError por modificar const</label><br><label><input type="radio" required name="q21" value="b"> Imprime 'a'</label><br><label><input type="radio" required name="q21" value="c"> Imprime 'b'</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
 <fieldset class="academy-card-panel" data-question="22" data-kind="choice" data-answer="b" data-rationale="Cada llamada a la fábrica crea un entorno léxico independiente."><legend>22. Predicción · Dos llamadas a crearContador(0) devuelven A y B. ¿Qué imprime A(), A(), B() si cada llamada incrementa su cuenta privada?</legend><label><input type="radio" required name="q22" value="a"> 1, 2, 3</label><br><label><input type="radio" required name="q22" value="b"> 1, 2, 1</label><br><label><input type="radio" required name="q22" value="c"> 1, 1, 1</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
 <fieldset class="academy-card-panel" data-question="23" data-kind="choice" data-answer="a" data-rationale="Spread copia superficialmente; ambos objetos comparten la referencia d."><legend>23. Diagnóstico · const a = { d: { n: 1 } }; const b = { ...a }; b.d.n = 2; ¿Cuánto vale a.d.n?</legend><label><input type="radio" required name="q23" value="a"> 2</label><br><label><input type="radio" required name="q23" value="b"> 1</label><br><label><input type="radio" required name="q23" value="c"> undefined</label><br><p class="academy-feedback" data-question-feedback role="status"></p></fieldset>
-<div class="git-flex-row"><button class="nav-btn" type="submit">Calificar evaluación</button><button class="nav-btn" type="reset">Reiniciar respuestas</button></div><p class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</p></form><section class="course-surface"><h2>Evidencia práctica</h2><p>Construye una calculadora de notas con funciones, arrays, condiciones y resultados en el DOM. Valida entradas vacías, calcula promedio y demuestra tres casos de prueba. No uses APIs externas.</p><details><summary>Rúbrica de comprobación</summary><ul><li>El programa funciona y se reproduce con instrucciones claras.</li><li>Incluye casos normales, límite y error, con evidencia de ejecución.</li><li>El código está comentado y el HTML es semántico, accesible y adaptable.</li><li>Explica las decisiones técnicas y verifica que no hay errores de consola.</li></ul></details><a class="academy-pill-btn" href="../Intermedio/06.%20Eventos/index.html">Continuar a Intermedio</a></section></main></body></html>
+<div class="git-flex-row"><button class="nav-btn" type="submit">Calificar evaluación</button><button class="nav-btn" type="reset">Reiniciar respuestas</button></div><p class="academy-feedback" data-academy-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa Calificar.</p></form><section class="course-surface"><h2>Evidencia práctica</h2><p>Construye una calculadora de notas con funciones, arrays, condiciones y resultados en el DOM. Valida entradas vacías, calcula promedio y demuestra tres casos de prueba. No uses APIs externas.</p><h3>Prerrequisitos y resultados observables</h3><p>Variables, conversiones, condiciones, <a href="../Fundamentos/05.%20Arrays/index.html">arrays</a>, bucles, <a href="../Fundamentos/08.%20Funciones/index.html">funciones</a> y selección <a href="../Fundamentos/13.%20Dom/index.html">DOM</a> (M01–M18). El único evento necesario es clic: activa una función y no forma parte de los cálculos. Puedes usar otra interfaz que conserve estas competencias.</p><ul><li><code>0, 3.5, 5</code> → 2.83; <code>0</code> → 0.00; <code>5,5</code> → 5.00.</li><li>Cadena vacía, <code>2,,4</code>, texto o fuera de 0–5 → mensaje de error, sin promedio ni NaN.</li><li>Explica por qué validar antes de convertir y por qué se redondea solo la presentación.</li></ul><details><summary>Rúbrica de comprobación</summary><ul><li>El programa funciona y se reproduce con instrucciones claras.</li><li>Incluye casos normales, límite y error, con evidencia de ejecución.</li><li>El código está comentado y el HTML es semántico, accesible y adaptable.</li><li>Explica las decisiones técnicas y verifica que no hay errores de consola.</li></ul></details>
+<details><summary>Pista 1 · Concepto</summary><p>Separa la validación del cálculo. ¿Cuál es la diferencia entre ausencia y cero?</p></details>
+<details><summary>Pista 2 · Herramienta</summary><p>Usa split, trim, Number, Number.isFinite, un array, un bucle y textContent.</p></details>
+<details><summary>Pista 3 · Procedimiento</summary><p>Divide el texto, rechaza cada entrada inválida, acumula la suma y divide solo si las notas son válidas. Conecta el botón al resultado y vuelve al campo ante un error.</p></details>
+<details data-eval-solution><summary>4 · Solución razonada (después de tu intento)</summary><p>En Git Bash ejecuta <code>practica=$(mktemp -d) &amp;&amp; cd "$practica" &amp;&amp; touch index.html app.js</code>. Guarda los dos archivos y abre index.html en el navegador; no necesitas servidor ni dependencias externas.</p>
+<h4>index.html</h4><pre class="code-block"><code data-solution-file="index.html">&lt;!doctype html&gt;
+&lt;!-- Documento independiente de práctica; el idioma orienta al lector de pantalla. --&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;&lt;title&gt;Práctica de evaluación&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;Calculadora de notas&lt;/h1&gt;
+&lt;!-- Separa las notas con coma; cada etiqueta identifica un campo y el resultado se anuncia. --&gt;
+&lt;label for="notas"&gt;Notas de 0 a 5 (separadas por comas, usa punto decimal)&lt;/label&gt;
+&lt;input id="notas" aria-describedby="ayuda"&gt;&lt;p id="ayuda"&gt;Ejemplo: 0, 3.5, 5&lt;/p&gt;
+&lt;button id="calcular" type="button"&gt;Calcular promedio&lt;/button&gt;
+&lt;p id="resultado" role="status"&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;!-- Carga el comportamiento una vez creados los controles. --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+<h4>app.js</h4><pre class="code-block"><code data-solution-file="app.js">// Propósito: convertir y validar notas, calcular el promedio y comunicarlo en el DOM.
+// Dependencias: los tres identificadores del HTML; no usa red ni librerías.
+function promedio(texto) { // Recibe una cadena con notas separadas por comas.
+    const partes = texto.split(','); // Conserva también las entradas vacías para rechazarlas.
+    const notas = []; // Almacena números válidos.
+    for (const parte of partes) { // Recorre cada nota antes de calcular.
+        const limpia = parte.trim(); // Elimina espacios exteriores, no inventa un cero.
+        if (limpia === '') return null; // Number('') sería 0 y ocultaría un dato ausente.
+        const nota = Number(limpia); // Convierte cada fragmento explícitamente.
+        if (!Number.isFinite(nota) || nota &lt; 0 || nota &gt; 5) return null; // Rechaza texto, infinitos y valores fuera de escala.
+        notas.push(nota); // Solo agrega una nota validada.
+    }
+    let suma = 0; // Acumulador inicial para poder sumar también ceros.
+    for (const nota of notas) suma += nota; // Suma los datos en el arreglo.
+    return suma / notas.length; // La validación anterior garantiza al menos una nota.
+}
+const entrada = document.getElementById('notas'); // Referencia al campo de texto.
+const salida = document.getElementById('resultado'); // Región de estado ya presente.
+document.getElementById('calcular').addEventListener('click', () =&gt; { // Llama a la función cuando se activa el botón.
+    const valor = promedio(entrada.value); // La lógica no depende del DOM.
+    salida.textContent = valor === null ? 'Introduce notas válidas de 0 a 5.' : 'Promedio: ' + valor.toFixed(2); // Texto seguro, formato solo al presentar.
+    if (valor === null) entrada.focus(); // Regresa al dato que necesita corrección.
+});
+</code></pre>
+<p>Comprueba los seis tipos de entrada de los criterios. null señala error y no se confunde con un promedio cero; una alternativa válida es usar reduce después de validar. Guarda entradas y salidas reales, no copies únicamente esta referencia.</p></details><a class="academy-pill-btn" href="../Intermedio/06.%20Eventos/index.html">Continuar a Intermedio</a></section></main></body></html>
