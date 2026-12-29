@@ -132,12 +132,12 @@ nvm list available
 # Instalar la última versión LTS
 nvm install lts
 
-# Activar una versión específica
-nvm use 22.14.0
+# Activar una LTS instalada
+nvm use lts
 
 # Ver versiones instaladas y cuál está activa (*)
 nvm list</code></pre>
-                <p>El número 22.14.0 es un ejemplo histórico: usa una versión instalada y mantenida. Con nvm-windows puedes elegir <code>nvm use lts</code> después de instalar la LTS. Consulta la última ampliación para macOS y Linux.</p>
+                <p>Usa una versión instalada y mantenida. Con nvm-windows puedes elegir <code>nvm use lts</code> después de instalar la LTS o indicar una versión exacta que figure en <code>nvm list</code>. Consulta la última ampliación para macOS y Linux.</p>
             </div>
         </section>
 
@@ -186,8 +186,8 @@ npm -v</code></pre>
                 <h2 class="slide-title">VS Code, <code>node --watch</code> y <code>.gitignore</code></h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block"><code>// package.json con recarga automática nativa (--watch)
-{
+                <p>En una carpeta nueva de práctica ejecuta <code>npm init -y</code>. Guarda este JSON sin comentarios como <code>package.json</code>; después crea <code>index.js</code> según la diapositiva 10.</p>
+                <pre class="code-block"><code>{
   "name": "entorno-node",
   "version": "1.0.0",
   "private": true,
@@ -198,7 +198,7 @@ npm -v</code></pre>
 }</code></pre>
                 <ul class="styled-list academy-mt-12">
                     <li><code>node --watch</code> reinicia el proceso automáticamente al guardar cambios (sin instalar <code>nodemon</code>).</li>
-                    <li>Crea un archivo <code>.gitignore</code> con <code>node_modules/</code> y <code>.env</code> para proteger dependencias y secretos.</li>
+                    <li>Crea un archivo <code>.gitignore</code> con <code>node_modules/</code> y <code>.env</code> para evitar añadirlos por accidente a Git; no elimina archivos ya registrados ni cifra datos.</li>
                 </ul>
             </div>
         </section>
@@ -231,7 +231,7 @@ npm -v</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · ENTORNO Y NPM</span>
                 <h2 class="slide-title">🎛️ Simulador de Terminal &amp; <code>package.json</code></h2>
-                <p class="slide-lead">Prueba los comandos clave de verificación y configura el modo de módulos y recarga automática.</p>
+                <p class="slide-lead">Simulación: muestra versiones y rutas de ejemplo, no las de tu equipo. Configura el modo de módulos y el argumento del script dev; copia el JSON y el programa de la guía para probarlos en la terminal.</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -240,7 +240,7 @@ npm -v</code></pre>
                         <select id="nodeInstCmd">
                             <option value="version">node -v &amp;&amp; npm -v</option>
                             <option value="where">command -v node</option>
-                            <option value="watch">node --watch index.js</option>
+                            <option value="watch">npm run dev</option>
                             <option value="nvm">nvm list</option>
                         </select>
                     </div>
@@ -253,7 +253,7 @@ npm -v</code></pre>
                     </div>
                     <div class="sim-control">
                         <label for="nodeInstPort">Puerto del script dev <span id="nodeInstPortVal">3000</span></label>
-                        <input type="range" id="nodeInstPort" min="3000" max="8080" step="100" value="3000" />
+                        <input type="range" id="nodeInstPort" min="3000" max="8080" step="20" value="3000" />
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
@@ -273,16 +273,29 @@ npm -v</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Trabajar desde la terminal integrada de VS Code (<code>Ctrl + ñ</code>) dentro de la carpeta exacta de tu proyecto evita errores de rutas. Además, desde Node.js 18.11+ puedes usar <code>--watch</code> para reiniciar automáticamente al guardar:
+                    Trabaja desde la terminal integrada de VS Code (<code>Ctrl + ñ</code>), dentro de la carpeta del proyecto. Guarda este ejemplo como <code>index.js</code>; configura un puerto de práctica sin abrir un servidor. <code>--watch</code> reinicia al guardar:
                 </p>
-                <pre class="code-block"><code># Reinicia tu servidor o script cada vez que guardas cambios
-node --watch src/index.js
-
-# Carga variables de entorno desde .env de forma nativa (Node 20.6+ / 22+)
-node --env-file=.env src/index.js
-
-# Verificar sintaxis rápida sin ejecutar el programa
-node --check src/index.js</code></pre>
+                <pre class="code-block"><code>// Argumento CLI &gt; variable heredada o .env &gt; valor por defecto.
+const puertoTexto = process.argv[2] ?? process.env.ACADEMIA_PORT ?? '3000';
+// Convierte texto a número; Number('') por sí solo devolvería 0.
+const puerto = Number(puertoTexto);
+// Acepta solo dígitos decimales y puertos de práctica de 1 a 65535.
+if (!/^\d+$/.test(puertoTexto) || !Number.isInteger(puerto) || puerto &lt; 1 || puerto &gt; 65535) {
+  console.error('Puerto inválido (1 a 65535)'); // Informa el error en stderr.
+  process.exitCode = 1; // Termina con un código distinto de cero.
+} else {
+  console.log('Puerto de práctica:', puerto); // Solo configura; aún no abre un socket.
+  console.log('Node:', process.version); // Comprueba qué runtime ejecuta el archivo.
+}</code></pre>
+                <p>Crea un archivo <code>.env</code> con <code>ACADEMIA_PORT=4000</code> ficticio, y ejecuta desde la misma carpeta:</p>
+                <pre class="code-block"><code># Verifica sintaxis sin ejecutar.
+node --check index.js
+# Ejecuta con el valor por defecto si no hay variable heredada.
+npm start
+# Reinicia automáticamente; Ctrl+C detiene la vigilancia.
+npm run dev -- 4500
+# Carga configuración; con entorno limpio imprime 4000.
+node --env-file=.env index.js</code></pre>
                 <div class="tip-box academy-mt-12">
                     <strong>🔐 <code>.env</code> nativo en Node.js:</strong> también puedes cargar un archivo <code>.env</code> desde código con <code>process.loadEnvFile()</code> sin instalar <code>dotenv</code>, y recuerda incluir <code>.env</code> en tu <code>.gitignore</code>.
                 </div>
@@ -304,7 +317,7 @@ node --check src/index.js</code></pre>
                     <tbody>
                         <tr><td><code>node no se reconoce como comando</code></td><td>Cierra y reabre la terminal tras instalar o revisa el <code>PATH</code></td></tr>
                         <tr><td><code>npm: command not found</code></td><td>Comprueba <code>command -v npm</code>, reabre Git Bash y revisa la instalación</td></tr>
-                        <tr><td>Versiones distintas entre proyectos</td><td>Cambia de versión al instante con <code>nvm use 20</code></td></tr>
+                        <tr><td>Versiones distintas entre proyectos</td><td>Comprueba <code>nvm list</code> y selecciona la versión instalada y compatible con <code>nvm use</code></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -324,7 +337,7 @@ node --check src/index.js</code></pre>
                     <div class="quiz-q-title">1. ¿Qué versión de Node.js es la recomendada para cursos y proyectos reales?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">LTS (Long Term Support)</button>
-                        <button class="quiz-option" data-opt="b">Current (Experimental)</button>
+                        <button class="quiz-option" data-opt="b">Current (ciclo de soporte corto)</button>
                         <button class="quiz-option" data-opt="c">Cualquiera sin importar estabilidad</button>
                     </div>
                     <div class="quiz-feedback"></div>
@@ -364,6 +377,7 @@ node --check src/index.js</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Generador de <code>package.json</code> &amp; Archivos</h2>
+                <p class="slide-lead">La vista previa genera texto JSON, no archivos ni procesos. Copia su resultado junto al index.js de la diapositiva 10 y ejecuta npm start en Git Bash para verificarlo.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
@@ -479,17 +493,18 @@ ACADEMIA_PORT=5000 node --env-file=.env configuracion.cjs</code></pre>
                 const outputs = {
                     version: `$ node -v\nv22.14.0\n$ npm -v\n10.9.2`,
                     where: `$ command -v node\n/c/Program Files/nodejs/node`,
-                    watch: `$ node --watch index.js\nServidor escuchando en http://localhost:${port.value}\n[Watcher] Esperando cambios para reiniciar...`,
+                    watch: `$ npm run dev\n&gt; node --watch index.js ${port.value}\nPuerto de práctica: ${port.value}\nNode: v22.14.0 (ejemplo)\n[Watcher] Esperando cambios para reiniciar... (simulación)`,
                     nvm: `$ nvm list\n  * 22.14.0 (Currently using 64-bit executable)\n    20.18.1`
                 };
                 stage.innerHTML = `<pre style="margin:0;color:#00ff88;white-space:pre-wrap;">${outputs[cmd.value]}</pre>`;
                 const pkg = {
                     name: 'mi-api-node',
                     version: '1.0.0',
+                    private: true,
                     type: type.value,
                     scripts: {
                         start: 'node index.js',
-                        dev: `PORT=${port.value} node --watch index.js`
+                        dev: `node --watch index.js ${port.value}`
                     }
                 };
                 code.textContent = JSON.stringify(pkg, null, 2);

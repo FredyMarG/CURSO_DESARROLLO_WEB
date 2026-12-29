@@ -19,6 +19,12 @@ const scripts = source => [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/scrip
 // Excepciones explícitas, limitadas a la migración autorizada a Git Bash del módulo Instalación.
 // Cada bloque histórico reemplazado exige su equivalente concreto; los demás conservan igualdad literal.
 const installationBlocks = new Map([
+    ["# Listar versiones disponibles para descargar nvm list available # Instalar la última versión LTS nvm install lts # Activar una versión específica nvm use 22.14.0 # Ver versiones instaladas y cuál está activa (*) nvm list", "# Listar versiones disponibles para descargar nvm list available # Instalar la última versión LTS nvm install lts # Activar una LTS instalada nvm use lts # Ver versiones instaladas y cuál está activa (*) nvm list"],
+    ["// package.json con recarga automática nativa (--watch) { \"name\": \"entorno-node\", \"version\": \"1.0.0\", \"private\": true, \"scripts\": { \"start\": \"node index.js\", \"dev\": \"node --watch index.js\" } }", "{ \"name\": \"entorno-node\", \"version\": \"1.0.0\", \"private\": true, \"scripts\": { \"start\": \"node index.js\", \"dev\": \"node --watch index.js\" } }"],
+    ["Crea un archivo .gitignore con node_modules/ y .env para proteger dependencias y secretos.", "Crea un archivo .gitignore con node_modules/ y .env para evitar añadirlos por accidente a Git; no elimina archivos ya registrados ni cifra datos."],
+    ["Prueba los comandos clave de verificación y configura el modo de módulos y recarga automática.", "Simulación: muestra versiones y rutas de ejemplo, no las de tu equipo. Configura el modo de módulos y el argumento del script dev; copia el JSON y el programa de la guía para probarlos en la terminal."],
+    ["Trabajar desde la terminal integrada de VS Code (Ctrl + ñ) dentro de la carpeta exacta de tu proyecto evita errores de rutas. Además, desde Node.js 18.11+ puedes usar --watch para reiniciar automáticamente al guardar:", "Trabaja desde la terminal integrada de VS Code (Ctrl + ñ), dentro de la carpeta del proyecto. Guarda este ejemplo como index.js; configura un puerto de práctica sin abrir un servidor. --watch reinicia al guardar:"],
+    ["# Reinicia tu servidor o script cada vez que guardas cambios node --watch src/index.js # Carga variables de entorno desde .env de forma nativa (Node 20.6+ / 22+) node --env-file=.env src/index.js # Verificar sintaxis rápida sin ejecutar el programa node --check src/index.js", "# Verifica sintaxis sin ejecutar. node --check index.js # Ejecuta con el valor por defecto si no hay variable heredada. npm start # Reinicia automáticamente; Ctrl+C detiene la vigilancia. npm run dev -- 4500 # Carga configuración; con entorno limpio imprime 4000. node --env-file=.env index.js"],
     [
         "Prepara tu entorno profesional en Windows: elige la versión LTS correcta, instala con el instalador oficial o nvm-windows, resuelve errores de PATH y PowerShell, y configura VS Code.",
         "Prepara tu entorno profesional en Windows: elige la versión LTS correcta, instala con el instalador oficial o nvm-windows, resuelve errores de PATH en Git Bash, y configura VS Code."
@@ -379,6 +385,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["03. Instalacion", ["bccb9498b6da0dedeeac5c7a1d361e9e6424570e9af02f049051af458f152d81", "416a36aaea5d0422c649bacf2360eb1221def27baca3db5ab9d2fb7c3bc2da2c"]],
     ["01. Introduccion", ["330864e4091e22fbb6258a38e6799447522221d48f2ceaba0a27d37cb144216f", "464238ba13e3ec0c003fbeb6770501e79e10ec9f473be6886615e335169f825f"]],
     ["05. JavaScriptModerno", ["8a730a3bcaca24289682a40aeee0adce0ae02c5bd55375a5a9624a864489f2cd", "8a7cbedde1135ccae7066384c1cc95b2358f08c7faa8430f89990a87f2dab0ec"]],
     ["04. REPL", ["f2df25be466f1999aca176318616981df0e0a1968ff2e9d5d0d46c6b7b19323d", "88544fb01891afc9d39d26db7e28f53c9e4a1fdfe78ae8e7ecb78fb9c6059900"]],
@@ -417,7 +424,7 @@ for (const [i, name] of NAMES.entries()) {
         assert.doesNotMatch(alias, /plantilla\/|fonts\.googleapis/);
         assert.match(canonical, /data-course-progress-key=/);
         const available = new Set(blocks(canonical));
-        const installation = name === '03. Instalacion'; // Solo esta ruta admite cambios de consola autorizados.
+        const installation = name === '03. Instalacion'; // Equivalencias explícitas de consola y reproducibilidad del entorno.
         for (const text of blocks(old)) {
             const expected = correctHistoricalBlock(name, installation ? installationBlocks.get(text) || text : text).replace('NODE/Fundamentos/', 'NODE/Principiante/');
             assert.ok(available.has(expected), 'Bloque educativo ausente: ' + expected.slice(0, 100));

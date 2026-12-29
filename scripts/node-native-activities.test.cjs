@@ -1039,3 +1039,116 @@ test('M01: CLI y simulación reproducibles, ausencia frente a argumento vacío y
     const out=ejecutar('entorno.cjs',dir).stdout;
     assert.ok(out.includes(process.version));assert.ok(out.includes(process.platform));assert.ok(out.includes(dir));
 });
+
+// M03: ejecuta el programa mostrado y los manifiestos que copia el estudiante.
+function fuentesInstalacion03() {
+    const page=leerLF(path.resolve(__dirname,'../NODE/Principiante/03. Instalacion/index.html'));
+    const guide=leerLF(path.join(apuntes,'INSTALACION.md'));
+    const code=bloques(page).find(b=>b.includes('const puertoTexto = process.argv[2]'));
+    const guideCode=[...guide.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/gm)].map(m=>m[1].trimEnd()).find(b=>b.includes('const puertoTexto = process.argv[2]'));
+    assert.equal(code.trimEnd(),guideCode);
+    const manifest=bloques(page).find(b=>b.includes('"name": "entorno-node"'));
+    const guideManifest=[...guide.matchAll(/^\x60{3}json\n([\s\S]*?)^\x60{3}$/gm)].map(m=>m[1]).find(b=>b.includes('"name": "mi-primer-proyecto"'));
+    return {page,guide,code,manifest:JSON.parse(manifest),guideManifest:JSON.parse(guideManifest)};
+}
+function envInstalacion03(port) {
+    const env=entornoAislado();
+    for(const key of Object.keys(env)) if(key.toUpperCase()==='ACADEMIA_PORT') delete env[key];
+    if(port!==undefined) env.ACADEMIA_PORT=port;
+    return env;
+}
+test('M03: manifiestos JSON válidos, index.js literal, precedencia y errores reales',t=>{
+    const {code,manifest,guideManifest,guide}=fuentesInstalacion03();
+    for(const pkg of [manifest,guideManifest]){
+        assert.equal(pkg.private,true);
+        assert.deepEqual(pkg.scripts,{start:'node index.js',dev:'node --watch index.js'});
+    }
+    const dir=temporal(t);
+    fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify(guideManifest));
+    fs.writeFileSync(path.join(dir,'index.js'),code);
+    fs.writeFileSync(path.join(dir,'.env'),'ACADEMIA_PORT=4000\n');
+    const run=(args,port)=>{
+        const r=spawnSync(process.execPath,args,{cwd:dir,env:envInstalacion03(port),encoding:'utf8',timeout:10000});
+        assert.ifError(r.error);
+        return r;
+    };
+    assert.equal(run(['--check','index.js']).status,0);
+    for(const [args,env,expected] of [
+        [['index.js'],undefined,3000],
+        [['index.js'], '3500',3500],
+        [['--env-file=.env','index.js'],undefined,4000],
+        [['--env-file=.env','index.js'],'5000',5000],
+        [['--env-file=.env','index.js','4500'],'5000',4500],
+        [['index.js','1'],'invalid',1],
+        [['index.js','65535'],undefined,65535],
+    ]){
+        const r=run(args,env);
+        assert.equal(r.status,0,r.stderr);
+        assert.equal(r.stderr,'');
+        assert.deepEqual(r.stdout.trim().split(/\r?\n/),['Puerto de práctica: '+expected,'Node: '+process.version]);
+    }
+    for(const invalid of ['0','65536','2.5','','texto','1e3',' 1','-1']){
+        const r=run(['index.js',invalid],'4000');
+        assert.equal(r.status,1);
+        assert.match(r.stderr,/Puerto inválido/);
+        assert.equal(r.stdout,'');
+    }
+    assert.equal(run(['index.js'],'').status,1);
+    const missing=run(['--env-file=ausente.env','index.js']);
+    assert.notEqual(missing.status,0);
+    assert.equal(missing.stdout,'');
+    const reto=[...guide.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/gm)].map(m=>m[1]).find(b=>b.includes('function validarPuerto(texto)'));
+    fs.writeFileSync(path.join(dir,'reto.js'),reto);
+    assert.match(run(['reto.js','65535']).stdout,/Puerto de práctica: 65535/);
+    assert.equal(run(['reto.js','65536']).status,1);
+    assert.match(run(['--env-file=.env','reto.js']).stdout,/Puerto de práctica: 4000/);
+    assert.match(run(['--env-file=.env','reto.js'],'5000').stdout,/Puerto de práctica: 5000/);
+    assert.match(run(['--env-file=.env','reto.js','4500'],'5000').stdout,/Puerto de práctica: 4500/);
+});
+test('M03: simulador genera scripts portables y no afirma escuchar un servidor',t=>{
+    const {page,code}=fuentesInstalacion03();
+    const dir=temporal(t);
+    fs.writeFileSync(path.join(dir,'index.js'),code);
+    const ids=['nodeInstCmd','nodeInstType','nodeInstPort','nodeInstPortVal','nodeInstStage','nodeInstCode'];
+    const controls=Object.fromEntries(ids.map(id=>[id,{value:'',addEventListener(event,fn){ assert.equal(event,'input');this.update=fn; }}]));
+    controls.nodeInstCmd.value='watch';
+    controls.nodeInstType.value='commonjs';
+    controls.nodeInstPort.value='4500';
+    const script=[...page.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('nodeInstCmd')"));
+    vm.runInNewContext(script,{document:{getElementById:id=>controls[id]}});
+    for(const type of ['commonjs','module']){
+        controls.nodeInstType.value=type;
+        for(const port of [3000,4500,8080]){
+            controls.nodeInstPort.value=String(port);
+            controls.nodeInstPort.update();
+            const pkg=JSON.parse(controls.nodeInstCode.textContent);
+            assert.equal(pkg.type,type);
+            assert.equal(pkg.private,true);
+            assert.equal(pkg.scripts.dev,'node --watch index.js '+port);
+            assert.equal(controls.nodeInstPortVal.textContent,String(port));
+            assert.match(controls.nodeInstStage.innerHTML,/simulación/);
+            assert.match(controls.nodeInstStage.innerHTML,new RegExp('Puerto de práctica: '+port));
+            assert.doesNotMatch(controls.nodeInstStage.innerHTML,/Servidor escuchando/);
+            fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify(pkg));
+            // Ejecuta el mismo programa y argumento. El modo watch se verifica aparte en la terminal.
+            const r=spawnSync(process.execPath,['index.js',String(port)],{cwd:dir,env:envInstalacion03(),encoding:'utf8',timeout:10000});
+            assert.ifError(r.error);
+            assert.equal(r.status,0,r.stderr);
+            assert.match(r.stdout,new RegExp('Puerto de práctica: '+port));
+        }
+    }
+    for(const cmd of ['version','where','nvm']){
+        controls.nodeInstCmd.value=cmd;
+        controls.nodeInstCmd.update();
+        assert.ok(controls.nodeInstStage.innerHTML.length>0);
+    }
+    const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const preset=decode(page.match(/data-code="([^"]*)"/)[1]);
+    const textarea=decode(page.match(/<textarea[^>]*>([\s\S]*?)<\/textarea>/)[1]);
+    assert.equal(preset,textarea);
+    const out={};
+    vm.runInNewContext(preset.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:()=>out}});
+    const pkg=JSON.parse(out.innerHTML.match(/<pre>([\s\S]*?)<\/pre>/)[1]);
+    assert.equal(pkg.private,true);
+    assert.deepEqual(pkg.scripts,{start:'node index.js',dev:'node --watch index.js'});
+});

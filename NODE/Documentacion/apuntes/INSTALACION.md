@@ -1,7 +1,8 @@
 # GUÍA COMPLETA — Instalación y Entorno de Node.js
 
-> **Nivel:** Principiante → Intermedio  
+> **Nivel:** Principiante  
 > **Módulo:** 03 — Instalación y Entorno de Desarrollo  
+> **Prerrequisitos:** M01 Introducción y M02 Fundamentos; JavaScript básico (variables, funciones y condicionales). No se requiere Express, TypeScript ni una base de datos.  
 > **Objetivo:** Instalar Node.js correctamente en Windows, comprender la diferencia entre versiones **LTS** y **Current**, administrar múltiples versiones con `nvm-windows`, resolver errores comunes de `PATH` en Git Bash, y configurar Visual Studio Code para trabajar en `la plataforma`.
 
 ---
@@ -99,7 +100,7 @@ Si instalaste Node.js con `.msi` y luego quieres usar `nvm-windows`, desinstala 
 
 ## 5. Configurar el entorno en Visual Studio Code
 
-1. Abre la carpeta de tu proyecto en VS Code (`Archivo → Abrir carpeta...`).
+1. Abre una carpeta de práctica fuera del repositorio en VS Code (`Archivo → Abrir carpeta...`).
 2. Selecciona Git Bash como perfil predeterminado y abre la terminal integrada con **Ctrl + Ñ** (o `Terminal → Nuevo terminal`).
 3. Inicializa un proyecto nuevo con:
 
@@ -109,7 +110,7 @@ cd mi-primer-proyecto
 npm init -y
 ```
 
-4. Revisa el `package.json` generado y agrega scripts útiles:
+4. Revisa el `package.json` generado y agrega scripts útiles (JSON estricto, sin comentarios):
 
 ```json
 {
@@ -125,18 +126,62 @@ npm init -y
 
 > **Tip moderno:** En las versiones LTS compatibles actuales, el flag `--watch` reinicia automáticamente tu archivo cada vez que guardas cambios, sin necesidad de instalar herramientas externas como `nodemon`. Y puedes cargar variables de entorno de forma nativa con `node --env-file=.env index.js` (introducido en 20.6) o `process.loadEnvFile()` (introducido en 20.12/21.7) dentro de tu código (sin instalar `dotenv`).
 
-5. Crea un archivo `.gitignore` para no subir carpetas pesadas ni credenciales a Git:
+5. Guarda este programa como `index.js` junto a `package.json`. No necesita paquetes ni abre un servidor. La condición valida la forma y el rango del puerto, no si está disponible:
+
+```js
+// Argumento CLI > variable heredada o .env > valor por defecto.
+const puertoTexto = process.argv[2] ?? process.env.ACADEMIA_PORT ?? '3000';
+// Convierte texto a número; Number('') por sí solo devolvería 0.
+const puerto = Number(puertoTexto);
+// Acepta solo dígitos decimales y puertos de práctica de 1 a 65535.
+if (!/^\d+$/.test(puertoTexto) || !Number.isInteger(puerto) || puerto < 1 || puerto > 65535) {
+  console.error('Puerto inválido (1 a 65535)'); // Informa el error en stderr.
+  process.exitCode = 1; // Termina con un código distinto de cero.
+} else {
+  console.log('Puerto de práctica:', puerto); // Solo configura; aún no abre un socket.
+  console.log('Node:', process.version); // Comprueba qué runtime ejecuta el archivo.
+}
+```
+
+6. Desde esa misma carpeta ejecuta las órdenes en Git Bash. Elige un puerto de ejemplo; no necesitas tenerlo libre porque el programa no escucha conexiones:
+
+```bash
+node --check index.js
+npm start
+npm start -- 4500
+npm run dev -- 4500
+```
+
+Si no hay variable ACADEMIA_PORT heredada, la segunda orden imprime `Puerto de práctica: 3000` y tu versión de Node. La tercera y cuarta imprimen 4500. Mientras la cuarta espera cambios, guarda una edición del archivo y observa que se ejecuta de nuevo. Detén la vigilancia con Ctrl+C. El separador `--` indica a npm que los argumentos posteriores pertenecen al programa. Evita poner `PORT=4500 node ...` en scripts de npm: su shell predeterminada en Windows puede ser cmd incluso si usas Git Bash. Los argumentos de Node funcionan en ambos entornos.
+
+7. Crea un archivo `.env` con un valor ficticio:
+
+```text
+ACADEMIA_PORT=4000
+```
+
+```bash
+node --env-file=.env index.js
+node --env-file=.env index.js 4500
+node --env-file=.env index.js texto
+```
+
+Sin variable heredada, los primeros dos comandos imprimen 4000 y 4500 respectivamente; el tercero informa el error en stderr y termina con código 1. Si .env no existe, el runtime informa el error antes de ejecutar index.js. Si una variable ya existe en el entorno, prevalece sobre su valor en .env; el argumento explícito siempre gana en este ejemplo.
+
+8. Crea un archivo `.gitignore` para no añadir carpetas pesadas ni credenciales locales a Git:
 
 ```text
 node_modules/
 .env
 ```
 
+Ignorar un archivo no elimina copias que ya estén registradas en Git ni cifra sus datos. Usa valores ficticios en el curso, revisa lo que vas a versionar y no compartas credenciales.
+
 ---
 
 ## 6. Buenas prácticas del entorno
 
-- **Usa siempre versión LTS** para proyectos de curso y producción.
+- **Usa una versión LTS con soporte vigente** para proyectos de curso y producción.
 - **Nunca subas `node_modules/` ni `.env`** a un repositorio Git.
 - **Reinicia la terminal** después de instalar o cambiar de versión de Node.js.
 - **Verifica `node -v` y `process.cwd()`** antes de ejecutar scripts que leen o escriben archivos.
@@ -153,7 +198,18 @@ node_modules/
 1. Crea una carpeta `entorno-node`, inicializa `package.json` con `npm init -y` y agrega el script `"dev": "node --watch app.js"`.
 2. Crea `app.js` que imprima la versión de Node.js (`process.version`) y la arquitectura (`process.arch`).
 
+### Nivel 3 — Configuración y diagnóstico
+1. Reutiliza la carpeta de la sección 5. Con .env en 4000, predice qué pasará al indicar 4500 por argumento.
+2. Prueba `0`, `65536`, `2.5` y una cadena vacía (en Bash: `""`).
+3. Comprueba el valor y el código de salida con `echo $?` inmediatamente después de cada comando.
+
+**Cuatro ayudas progresivas:** 1) localiza la precedencia de valores; 2) distingue ausencia de texto vacío; 3) comprueba los dígitos antes de aceptar la conversión; 4) contrasta el solucionario y verifica process.exitCode y stderr.
+
 ### Solucionario
+
+**Nivel 1.** node y npm deben devolver una versión; command -v debe localizar los comandos de Bash. Compara con `node -p 'process.execPath'` para identificar el ejecutable real; no supongas que las versiones de todos los equipos coinciden.
+
+**Nivel 2.** Guarda la siguiente solución como app.js en entorno-node:
 
 ```javascript
 // app.js
@@ -168,6 +224,36 @@ Ejecuta con:
 ```bash
 npm run dev
 ```
+
+Espera las cuatro líneas (mensaje, versión, arquitectura y plataforma); guarda un cambio y verifica el reinicio, luego detén la vigilancia con Ctrl+C.
+
+**Nivel 3.** La expresión con `??` elige 4500 porque el argumento está presente. Los cuatro valores inválidos deben terminar con código 1 y no imprimir un puerto válido. La cadena vacía no activa el respaldo. Los números 1 y 65535 son límites válidos en esta práctica.
+
+### Proyecto de transferencia: configuración de una futura API
+
+- **Guiado:** completa la sección 5 literalmente; entrega package.json, index.js, .gitignore y salidas de inicio, vigilancia y error.
+- **Semiguiado:** modifica la copia de index.js de modo que el valor por defecto sea 8080; conserva precedencia y límites. Pista: modifica solo el último operando de `??`. Solución: sustituye `'3000'` por `'8080'`; prueba sin entradas y con una entrada explícita.
+- **Autónomo:** escribe una función que reciba el puerto como texto, devuelva un número válido e identifique una entrada inválida. Intégrala con el programa sin abrir un servidor. Criterios: sin dependencias, precedencia intacta, código 1 ante error, límites 1 y 65535 y evidencia de ejecución.
+- **Solución razonada:** extrae la conversión y la condición a una función que devuelva el número válido o lance un Error. Guarda esta variante como `reto.js` junto al archivo .env ficticio:
+
+```js
+function validarPuerto(texto) { // Valida el dato recibido, sin depender de la terminal.
+  const numero = Number(texto); // Convierte la cadena a un número.
+  if (!/^\d+$/.test(texto) || !Number.isInteger(numero) || numero < 1 || numero > 65535) {
+    throw new Error('Puerto inválido (1 a 65535)'); // Rechaza entradas fuera del contrato.
+  }
+  return numero; // Entrega solamente números aceptados.
+}
+const entrada = process.argv[2] ?? process.env.ACADEMIA_PORT ?? '3000'; // Precedencia.
+try {
+  console.log('Puerto de práctica:', validarPuerto(entrada)); // Usa el resultado validado.
+} catch (error) {
+  console.error(error.message); // Diagnóstico en stderr.
+  process.exitCode = 1; // Indica fallo al invocador.
+}
+```
+
+Ejecuta `node reto.js 65535` (imprime 65535) y `node reto.js 65536` (error y código 1); repite los casos de precedencia del nivel 3. El resultado sigue siendo configuración, no una API HTTP.
 
 ---
 
@@ -295,6 +381,15 @@ El laboratorio incluye cuatro ayudas progresivas y el archivo de pruebas descarg
 - [API de línea de comandos de Node.js](https://nodejs.org/api/cli.html#--env-filefile).
 - [Depuración de Node.js en VS Code](https://code.visualstudio.com/docs/nodejs/nodejs-debugging).
 
+
+## Resumen y autoevaluación
+
+- `node -v` revela la versión, `process.execPath` revela el ejecutable y `process.cwd()` la carpeta de ejecución.
+- `package.json` registra los scripts; `--watch` reinicia un programa al guardar cambios y `--env-file` carga configuración.
+- **Pregunta:** si npm no encuentra index.js, ¿reinstalas Node? **Respuesta:** primero comprueba cwd y la ubicación del archivo.
+- **Pregunta:** con .env en 4000 y argumento 4500, ¿qué imprime el ejemplo de la sección 5? **Respuesta:** 4500, salvo que cambies su lógica; no demuestra que se encuentre libre un puerto.
+- **Pregunta:** ¿por qué un script npm con asignación POSIX puede fallar en Windows? **Respuesta:** npm selecciona su shell de scripts, no necesariamente la de la terminal desde la que lo invocas.
+- **Pregunta:** ¿qué prueba el simulador del navegador? **Respuesta:** los ejemplos visuales y la generación de JSON, no una instalación, un servidor ni un depurador reales.
 
 ## Pedido de cuadernos · Paso 3 de 8
 
