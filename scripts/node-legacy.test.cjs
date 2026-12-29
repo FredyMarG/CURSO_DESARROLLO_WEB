@@ -88,6 +88,84 @@ const processBlocks = new Map([
         "Como process.stdin es un Readable Stream, puedes iterarlo con for await...of tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (cat datos.txt | node app.js). Un chunk puede contener más o menos de una línea: este ejemplo solo lee el primer fragmento, no sirve como parser de archivos completos."
     ]
 ]);
+// Equivalencias exactas de M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
+const nativeBlocks = new Map([
+    [
+        "12. EventosStreams",
+        [
+            [
+                "Leer un archivo de 2 GB con fs.readFile() intentaría cargarlo entero en RAM y bloquearía o saturaría el proceso. Los Streams procesan la información por trozos pequeños (chunks, controlados por highWaterMark) manteniendo un consumo de memoria constante.",
+                "Leer un archivo de 2 GB con fs.readFile() intentaría cargarlo entero en RAM y podría agotar la memoria. Los Streams procesan fragmentos; highWaterMark es un umbral de contrapresión, no un límite rígido de memoria. No acumules todos los fragmentos."
+            ],
+            [
+                "const lectura = fs.createReadStream('entrada.txt', { encoding: 'utf8', highWaterMark: 1024 }); lectura.on('data', (chunk) => console.log('Chunk:', chunk.length)); lectura.on('end', () => console.log('Lectura completada'));",
+                "const lectura = fs.createReadStream('entrada.txt', { encoding: 'utf8', highWaterMark: 1024 }); lectura.on('data', (chunk) => console.log('Chunk:', chunk.length)); lectura.on('end', () => console.log('Lectura completada')); lectura.on('error', err => console.error('Error:', err.message));"
+            ],
+            [
+                "Si un origen lee muy rápido (ej. disco SSD o red) y el destino escribe lento, la memoria se llena: a eso se le llama backpressure. En lugar del antiguo .pipe(), usa siempre pipeline() de node:stream/promises para encadenar streams de forma segura.",
+                "Si el destino no puede consumir al ritmo del origen aparece backpressure. Tanto .pipe() como pipeline() regulan el flujo; pipeline() además coordina errores y cierres de la cadena."
+            ]
+        ]
+    ],
+    [
+        "13. CryptoSeguridad",
+        [
+            [
+                "import { randomUUID, randomBytes } from 'node:crypto'; const idPedido = randomUUID(); const tokenSesion = randomBytes(32).toString('hex'); // 64 caracteres hex console.log({ idPedido, tokenSesion });",
+                "import { randomUUID, randomBytes } from 'node:crypto'; const idPedido = randomUUID(); const tokenSesion = randomBytes(32).toString('hex'); // 64 caracteres hex console.log({ idPedido, longitudToken: tokenSesion.length }); // No se registra el token secreto."
+            ],
+            [
+                "Un hash como SHA-256 siempre produce la misma huella para un texto y solo sirve para verificar que un archivo no cambió. Para autenticar mensajes o webhooks necesitas HMAC (hash + clave secreta compartida).",
+                "Un hash como SHA-256 siempre produce la misma huella para un texto y permite comprobar integridad frente a una huella obtenida por un canal confiable; no demuestra por sí solo el origen. Para autenticar mensajes o webhooks necesitas HMAC (hash + clave secreta compartida)."
+            ],
+            [
+                "A diferencia de SHA-256 (diseñado para ser rapidísimo), las contraseñas requieren funciones lentas y costosas en memoria/CPU como scrypt combinadas con una sal aleatoria única por usuario, evitando ataques de fuerza bruta y tablas arcoíris.",
+                "A diferencia de SHA-256 (diseñado para ser rapidísimo), las contraseñas requieren funciones lentas y costosas en memoria/CPU como scrypt combinadas con una sal aleatoria única por usuario, dificultando ataques de fuerza bruta y tablas arcoíris. El ejemplo síncrono es para una práctica de terminal: en un servidor usa la variante asíncrona (M16) para no bloquear el Event Loop al derivar claves."
+            ],
+            [
+                "El operador === se detiene en el primer byte distinto, lo que permite filtrar secretos midiendo tiempos. Usa timingSafeEqual() con dos Buffer de igual longitud:",
+                "La comparación ordinaria === no garantiza tiempo constante. Usa timingSafeEqual() con dos Buffer de igual longitud; eso no garantiza que el flujo completo sea resistente a canales laterales. Valida primero el formato:"
+            ],
+            [
+                "import { scryptSync, timingSafeEqual } from 'node:crypto'; function verificarPassword(password, guardado) { const [sal, hashHex] = guardado.split(':'); const hashOriginal = Buffer.from(hashHex, 'hex'); const hashIntento = scryptSync(password, sal, 64); if (hashOriginal.length !== hashIntento.length) return false; return timingSafeEqual(hashOriginal, hashIntento); }",
+                "import { scryptSync, timingSafeEqual } from 'node:crypto'; function verificarPassword(password, guardado) { // El registro se valida antes de convertirlo: Buffer puede truncar hexadecimal inválido. if (typeof password !== 'string' || typeof guardado !== 'string') return false; const partes = guardado.split(':'); // Formato sal:derivado generado en el ejemplo anterior. if (partes.length !== 2) return false; // Rechaza datos incompletos o separadores adicionales. const [sal, hashHex] = partes; if (!/^[a-f0-9]{32}$/i.test(sal) || !/^[a-f0-9]{128}$/i.test(hashHex)) return false; const hashOriginal = Buffer.from(hashHex, 'hex'); // Exactamente 64 bytes. const hashIntento = scryptSync(password, sal, 64); // Misma sal y longitud que al crear el registro. return timingSafeEqual(hashOriginal, hashIntento); // Solo se comparan buffers de igual tamaño. }"
+            ],
+            [
+                "Servicios como Stripe o GitHub firman sus peticiones con HMAC-SHA256. Tu servidor recalcula la firma sobre el cuerpo crudo (raw body) usando el secreto compartido y la compara en tiempo constante:",
+                "Ejemplo local con HMAC-SHA256 de 64 caracteres hexadecimales sin prefijos. El servidor recalcula el MAC sobre el cuerpo crudo (raw body) con el secreto compartido. Cada proveedor define su propio encabezado, formato, bytes firmados y controles de repetición: este ejemplo no implementa esas integraciones."
+            ],
+            [
+                "import { createHmac, timingSafeEqual } from 'node:crypto'; function firmaValida(rawBody, firmaRecibidaHex, secreto) { const esperada = createHmac('sha256', secreto).update(rawBody).digest(); const recibida = Buffer.from(firmaRecibidaHex, 'hex'); return esperada.length === recibida.length && timingSafeEqual(esperada, recibida); }",
+                "import { createHmac, timingSafeEqual } from 'node:crypto'; function firmaValida(rawBody, firmaRecibidaHex, secreto) { // SHA-256 produce 32 bytes: exige primero una representación hexadecimal completa. if (typeof firmaRecibidaHex !== 'string' || !/^[a-f0-9]{64}$/i.test(firmaRecibidaHex)) return false; const esperada = createHmac('sha256', secreto).update(rawBody).digest(); // Bytes crudos recibidos. const recibida = Buffer.from(firmaRecibidaHex, 'hex'); // 32 bytes tras validar. return timingSafeEqual(esperada, recibida); // Compara los dos MAC, no cadenas. }"
+            ]
+        ]
+    ],
+    [
+        "14. HttpApi",
+        [
+            [
+                "Todo framework como Express o Fastify se apoya sobre node:http. En cada petición recibes req (un Readable Stream con método, URL y cabeceras) y res (un Writable Stream para responder):",
+                "Express y otros frameworks web utilizan las APIs HTTP de Node.js; no son el runtime ni se necesitan para esta práctica. En cada petición recibes req (un Readable Stream con método, URL y cabeceras) y res (un Writable Stream para responder):"
+            ],
+            [
+                "import http from 'node:http'; const server = http.createServer((req, res) => { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ metodo: req.method, url: req.url })); }); server.listen(3000, () => console.log('API lista en :3000'));",
+                "import http from 'node:http'; const server = http.createServer((req, res) => { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ metodo: req.method, url: req.url })); }); server.listen(3000, '127.0.0.1', () => console.log('API lista en :3000'));"
+            ],
+            [
+                "const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`); const { pathname, searchParams } = url; // Ej: GET /api/cursos?nivel=node&amp;limite=5 const nivel = searchParams.get('nivel'); // \"node\" const limite = Number(searchParams.get('limite')) || 10;",
+                "const url = new URL(req.url || '/', 'http://localhost'); // Base fija, no hace red. const { pathname, searchParams } = url; // Ej: GET /api/cursos?nivel=node&amp;limite=5 const nivel = searchParams.get('nivel'); // \"node\" const valor = searchParams.get('limite'); const limite = valor === null ? 10 : Number(valor); // Validar entero/rango antes de usar."
+            ],
+            [
+                "function leerBodyJson(req, maxBytes = 1e6) { return new Promise((resolve, reject) => { let raw = ''; req.on('data', (chunk) => { raw += chunk; if (raw.length > maxBytes) { req.destroy(); reject(new Error('Payload > 1MB')); } }); req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('JSON inválido')); } }); }); }",
+                "function leerBodyJson(req, maxBytes = 1e6) { return new Promise((resolve, reject) =&gt; { const chunks = []; // Acumula buffers, no cadenas separadas. let bytes = 0; let excedido = false; req.on('data', (chunk) =&gt; { if (excedido) return; bytes += chunk.length; // Cuenta bytes de Buffer; no unidades UTF-16. if (bytes &gt; maxBytes) { excedido = true; req.destroy(); // Cierra la entrada: puede no llegar una respuesta HTTP. reject(new Error('Payload demasiado grande')); return; } chunks.push(chunk); }); req.on('end', () =&gt; { if (excedido) return; try { const raw = Buffer.concat(chunks).toString('utf8'); // Decodifica tras juntar bytes. resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('JSON inválido en el body')); } }); req.on('error', reject); // Propaga errores de lectura. }); }"
+            ],
+            [
+                "Si tu frontend corre en otro puerto (ej. :5500) y llama a tu API Node.js (:3000), el navegador exige cabeceras Access-Control-Allow-* y envía antes una petición de permiso OPTIONS:",
+                "Si tu frontend corre en otro puerto (ej. :5500) y llama a tu API Node.js (:3000), el navegador exige cabeceras Access-Control-Allow-*; algunas peticiones requieren antes un preflight OPTIONS. Las cabeceras pertinentes también van en la respuesta real:"
+            ]
+        ]
+    ]
+].map(([name, pairs]) => [name, new Map(pairs)]));
 const installationScriptReplacements = [
     [
         "                    where: `PS C:\\\\Proyecto> where.exe node\\nC:\\\\Program Files\\\\nodejs\\\\node.exe`,",
@@ -103,12 +181,14 @@ const correctedScriptHashes = new Map([
     ['06. Modulos', ['78bfac363bf6fe1f21eabb4f97809012e393b802d837bf823a8fcfae765b464c', 'e8de7fcc0bb17390f8b696031e3d18e6349219292494311de32ca52b9f122947']],
     ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', '3a7348e3e5081314d3fda249b16c607829d86b1e78f1cebbc459f2078df35869']],
     ['11. Process', ['c460f9fb94743b95ffcdeb21588ad5e4d4ec6bd53c9973600e0224c040d0e4b1', '02376057b7a58606aa5ec5ff23519a1c4e55a33e5f18430e4c50ead6897f2bb9']],
+    ["12. EventosStreams",["b9380edca438e0ad05329be11ad0c62829aeb82d6875a31b0b8e3fd778cd5fdf","9b25bd3035bc10b9e3a826f0133bf168f25e3d798fce1716f6b7f437304b36da"]],
     ['15. Testing', ['4b898b85ed87c68d63d421785d45f6b3991a731567a573216a587d1ac5529782', '3bd5a91696ebeb7638977c4bc95435ff5b0534615fbecf0bd4db997940dfe479']]
 ]);
 const digest = source => require('node:crypto').createHash('sha256').update(source).digest('hex');
 // Solo se sustituyen los conceptos incorrectos identificados, conservando los bloques restantes.
 function correctHistoricalBlock(name, text) {
     if (name === '11. Process') return processBlocks.get(text) || text;
+    if (nativeBlocks.has(name)) return nativeBlocks.get(name).get(text) || text;
     if (name === '10. ArchivosNativos') return text.replace('RAM libre / total (MB):', 'RAM libre / total (MiB):');
     if (name === '15. Testing' && text === 'Pruebas nativas y aserciones estrictas (===).') return 'Pruebas nativas y aserciones estrictas (Object.is para equal).';
     return text;
@@ -142,6 +222,14 @@ for (const [i, name] of NAMES.entries()) {
             } else {
                 assert.ok(scripts(canonical).includes(expected), 'Simulador histórico no conservado íntegramente');
             }
+        }
+        if (nativeBlocks.has(name)) {
+            const replacements = nativeBlocks.get(name);
+            for (const [from,to] of replacements) {
+                assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
+                assert.ok(available.has(to), 'Falta equivalente corregido '+name);
+            }
+            assert.equal(replacements.size, {'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.
