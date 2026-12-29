@@ -45,15 +45,15 @@
         </ol>
 
         <p>Cofla no está satisfecho con los celulares así que decide ir a la sección de celulares de alta gama, donde va a poder
-        encontrar los celulares mas caros del lugar, así que al entrar vió dos celulares que le encantaron, estos 2 celulares de alta
+        encontrar los celulares más caros del lugar; compara tres modelos de alta
         gama pueden hacer todo lo que podían hacer los 3 anteriores pero tienen mejores características y además pueden grabar en
-        camara super lenta, Itiene reconocimiento facial y una camara extra.</p>
+        camara super lenta, tienen reconocimiento facial y una camara extra.</p>
         <ol type="A">
             <li>Implementar todas estas cualidades en los celulares de alta gama</li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Modela celulares mediante una clase con color, peso, resolución, cámara y RAM.</li><li>Implementa encender, reiniciar, apagar, tomar fotos y grabar.</li><li>Evita acciones de cámara o apagado cuando el dispositivo está apagado.</li></ul>
-            <p><strong>Resultado esperado:</strong> los tres modelos responden coherentemente a sus métodos y estados.</p>
+            <ul><li>Modela celulares mediante una clase con color, peso, resolución, cámara y RAM.</li><li>Implementa encender, reiniciar, apagar, tomar fotos y grabar.</li><li>Impide reinicio y acciones de cámara cuando el dispositivo está apagado. La subclase hereda los métodos y exige encendido también para cámara lenta y reconocimiento facial.</li></ul>
+            <p><strong>Resultado esperado:</strong> los tres modelos básicos y los tres de alta gama responden coherentemente a sus métodos y estados; no se accede a hardware ni a datos biométricos.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -116,14 +116,15 @@
                     <th>Diagonal / resolución de pantalla</th>
                     <th>Resolución de Cámara</th>
                     <th>Memoria Ram</th>
-                    <th>Reconocimento Facial</th>
-                    <th colspan="2">Cámara Extra</th>
+                    <th>Reconocimiento facial (simulado)</th>
+                    <th>Resolución de cámara extra</th><th>Video lento (simulado)</th>
                 </tr>
             </thead>
             <tbody class="mobile" id="altag">
                 
             </tbody>
         </table></div>
+        <p id="estado-premium" role="status"></p>
     </div>
             </article>
         </section>
@@ -140,12 +141,12 @@
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Define el constructor con los atributos físicos. 2) Implementa métodos que alternen el estado <code>encendido</code>. 3) Crea 3 instancias y muestra su ficha con <code>mostrarInfo()</code>.</p>
+            <p>1) Define el constructor con los atributos físicos. 2) Implementa métodos que alternen el estado <code>encendido</code>. 3) Crea 3 instancias de cada clase; <code>mobileInfo()</code> resume las especificaciones. Ejecuta las acciones extra después de encender y comprueba que no funcionan tras apagar.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Cada instancia guarda su propio estado. La subclase hereda funciones básicas y agrega capacidades de gama alta.</p>
-            <h3>Casos de prueba</h3><p>Apagado: reiniciar, fotografiar y grabar devuelven aviso; encender y reiniciar: conserva encendido; apagar: vuelve a false.</p>
+            <h3>Casos de prueba</h3><p>Apagado: reiniciar, fotografiar y grabar devuelven aviso; encender y reiniciar: conserva encendido; apagar: vuelve a false. Gama alta apagada: rechaza cámara lenta y reconocimiento facial; tras encender: ambas acciones simuladas funcionan; al repetir la demostración no se duplican las filas.</p>
             <p><strong>Alternativa válida:</strong> Separar estado y renderizado mediante métodos y funciones auxiliares.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
@@ -154,28 +155,28 @@
  * Se listan en tablas HTML y se prueban métodos como encendido, fotos y video.
  */
 
-// Referencia el nodo "mobile" en mobiles para leer entradas o reflejar cambios en pantalla.
+// Las tres tablas separan especificaciones, secuencia de uso y capacidades premium.
 let mobiles = document.getElementById("mobile"),
     func = document.getElementById("func"),
     altag = document.getElementById("altag"),
     sol = document.getElementById("main-sol")
     
-    class Celular{ // Define clase
+    class Celular{ // Cada objeto tendrá especificaciones y estado propios.
         /** Guarda las características físicas y de hardware del teléfono */
         constructor(color,peso, tamaño, rdc,ram,resolucionPantalla){
-            this.color = color,
-            this.peso = peso,
-            this.tamaño  = tamaño, // Diagonal en pulgadas: no equivale a resolución.
-            this.resolucionPantalla = resolucionPantalla, // Dimensiones en píxeles del ejemplo simulado.
-            this.resolucionDeCamara = rdc,
-            this.memoriaRam = ram,
-            this.encendido = false
+            this.color = color; // Acabado del equipo.
+            this.peso = peso; // Peso ficticio para comparar modelos.
+            this.tamaño  = tamaño; // Diagonal en pulgadas: no equivale a resolución.
+            this.resolucionPantalla = resolucionPantalla; // Dimensiones en píxeles del ejemplo simulado.
+            this.resolucionDeCamara = rdc; // Capacidad de captura, distinta de la pantalla.
+            this.memoriaRam = ram; // Memoria de trabajo del modelo.
+            this.encendido = false; // Cada celular empieza apagado.
         }
 
     /** Alterna encendido/apagado y devuelve un mensaje descriptivo */
         presionarBotonEncendido(){
-            let estado; // Declara e inicializa variable local
-            if (this.encendido === false) { // Evalúa condición lógica
+            let estado; // El mensaje se decide según la transición realizada.
+            if (this.encendido === false) { // Al pulsar desde apagado, pasa a encendido.
                 estado = "Celular Encendido";
                 this.encendido = true;
             } else {
@@ -221,17 +222,18 @@ let mobiles = document.getElementById("mobile"),
     }
 
     /** Extiende Celular con cámara extra y funciones premium */
-    class CelularAltaGama extends Celular{ // Define clase
+    class CelularAltaGama extends Celular{ // Hereda el mismo estado y las operaciones básicas.
         constructor(color,peso,tamaño,rdc,ram,rdce,resolucionPantalla){
-            super(color,peso,tamaño,rdc,ram,resolucionPantalla);
-            this.resolucionDeCamaraExtra = rdce;
+            super(color,peso,tamaño,rdc,ram,resolucionPantalla); // Inicializa primero la clase base.
+            this.resolucionDeCamaraExtra = rdce; // Especificación adicional de la subclase.
         }
         grabarVideoLento(){
-            return `Tiene Video en Cámara Lenta`; // Retorna el resultado de la función
+            if (!this.encendido) return "El celular está apagado"; // Reutiliza la misma precondición que grabarVideo.
+            return "Grabando video en cámara lenta (simulación)"; // Representa la acción, no acceso a cámara real.
         }
         reconocimientoFacial(){
-            // Entrega "Tiene Reconocimiento Facial" al invocador.
-            return "Tiene Reconocimiento Facial"
+            if (!this.encendido) return "El celular está apagado"; // La demostración requiere energía.
+            return "Reconocimiento facial simulado"; // No usa una cámara ni datos biométricos.
         }
         infoAltaGama(){
             // Reutiliza las especificaciones de la clase base y agrega la segunda cámara.
@@ -284,6 +286,11 @@ function mostrar(){ // Define función reutilizable
     }
 
     for (let i = 0; i &lt; celag.length; i++) { // Itera sobre elementos o rango
+        // La subclase hereda el encendido; las operaciones extra solo se ejecutan mientras está encendida.
+        celag[i].presionarBotonEncendido();
+        const facial = celag[i].reconocimientoFacial();
+        const lento = celag[i].grabarVideoLento();
+        celag[i].presionarBotonEncendido(); // Restaura apagado para repetir sin alterar el estado de partida.
         altag.innerHTML += ` &lt;tr&gt;
                             &lt;td&gt;${i+1}&lt;/td&gt;
                             &lt;td&gt;${celag[i].color}&lt;/td&gt;
@@ -291,12 +298,14 @@ function mostrar(){ // Define función reutilizable
                             &lt;td&gt;${celag[i].tamaño} / ${celag[i].resolucionPantalla}&lt;/td&gt;
                             &lt;td&gt;${celag[i].resolucionDeCamara}&lt;/td&gt;
                             &lt;td&gt;${celag[i].memoriaRam}&lt;/td&gt;
-                            &lt;td&gt;${celag[i].reconocimientoFacial()}&lt;/td&gt;
+                            &lt;td&gt;${facial}&lt;/td&gt;
                             &lt;td&gt;${celag[i].resolucionDeCamaraExtra}&lt;/td&gt;
-                            &lt;td&gt;${celag[i].grabarVideoLento()}&lt;/td&gt;
+                            &lt;td&gt;${lento}&lt;/td&gt;
                         &lt;/tr&gt;`
     }
-    sol.style.display = "block"
+    const rechazo = celag[0].grabarVideoLento(); // Tras apagar, la misma operación rechaza el uso.
+    document.getElementById("estado-premium").textContent = "Prueba tras apagar: " + rechazo + ".";
+    sol.style.display = "block"; // Expone las tres comparaciones terminadas.
 }</code></pre>
         </details>
     </section>

@@ -3132,6 +3132,29 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }finally{w.fetch=original;frame.style.width='1366px';}
   }
 
+  // Clases y tablas: estados negativos, repetición sin duplicados y foco.
+  for(const [name,expected] of [['05 Celular Nuevo',3],['06 Apps Celular Nuevo',7],['08 Materias y Profesores',12]]){
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/'+name+'/index.html');
+    const d=page(),w=browser(),button=d.querySelector('.ask button');
+    const table=d.getElementById(name.startsWith('08')?'tabla-contenido':'mobile');
+    button.focus();button.click();button.click();
+    check('JS '+name+': repite sin duplicados y conserva foco',table.rows.length===expected&&d.activeElement===button);
+    if(name.startsWith('05')){
+      check('JS celular: acciones premium y rechazo apagado',d.querySelectorAll('#altag tr').length===3&&[...d.querySelectorAll('#altag tr')].every(r=>r.cells[6].textContent.includes('simulado')&&r.cells[8].textContent.includes('cámara lenta'))&&d.getElementById('estado-premium').textContent.includes('apagado'));
+    }else if(name.startsWith('06')){
+      check('JS apps: identifica siete apps y prueba rechazo',table.rows.length===7&&[...table.rows].every((r,i)=>r.cells[0].textContent.includes('App '+(i+1)))&&d.getElementById('estado-app').textContent.includes('Instala la app primero'));
+    }else{
+      check('JS materias: anuncia resumen y 96 inscripciones',d.getElementById('estado-materias').textContent.includes('12 materias')&&d.querySelectorAll('#info-complete tr').length===96);
+    }
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor(name+' viewport '+width,()=>w.innerWidth===width);
+      button.focus();check('JS '+name+': reflujo '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===button&&button.getBoundingClientRect().width>0);
+    }
+  }
+  frame.style.width='1366px';
+
+
   // Ejercicio 07: operaciones reales y resultados no finitos en el controlador.
   {
     await go('JAVASCRIPT/Ejercicios/Fundamentos/07 Calculadora Avanzada/index.html');

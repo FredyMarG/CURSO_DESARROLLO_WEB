@@ -3,28 +3,28 @@
  * Se listan en tablas HTML y se prueban métodos como encendido, fotos y video.
  */
 
-// Referencia el nodo "mobile" en mobiles para leer entradas o reflejar cambios en pantalla.
+// Las tres tablas separan especificaciones, secuencia de uso y capacidades premium.
 let mobiles = document.getElementById("mobile"),
     func = document.getElementById("func"),
     altag = document.getElementById("altag"),
     sol = document.getElementById("main-sol")
     
-    class Celular{ // Define clase
+    class Celular{ // Cada objeto tendrá especificaciones y estado propios.
         /** Guarda las características físicas y de hardware del teléfono */
         constructor(color,peso, tamaño, rdc,ram,resolucionPantalla){
-            this.color = color,
-            this.peso = peso,
-            this.tamaño  = tamaño, // Diagonal en pulgadas: no equivale a resolución.
-            this.resolucionPantalla = resolucionPantalla, // Dimensiones en píxeles del ejemplo simulado.
-            this.resolucionDeCamara = rdc,
-            this.memoriaRam = ram,
-            this.encendido = false
+            this.color = color; // Acabado del equipo.
+            this.peso = peso; // Peso ficticio para comparar modelos.
+            this.tamaño  = tamaño; // Diagonal en pulgadas: no equivale a resolución.
+            this.resolucionPantalla = resolucionPantalla; // Dimensiones en píxeles del ejemplo simulado.
+            this.resolucionDeCamara = rdc; // Capacidad de captura, distinta de la pantalla.
+            this.memoriaRam = ram; // Memoria de trabajo del modelo.
+            this.encendido = false; // Cada celular empieza apagado.
         }
 
     /** Alterna encendido/apagado y devuelve un mensaje descriptivo */
         presionarBotonEncendido(){
-            let estado; // Declara e inicializa variable local
-            if (this.encendido === false) { // Evalúa condición lógica
+            let estado; // El mensaje se decide según la transición realizada.
+            if (this.encendido === false) { // Al pulsar desde apagado, pasa a encendido.
                 estado = "Celular Encendido";
                 this.encendido = true;
             } else {
@@ -70,17 +70,18 @@ let mobiles = document.getElementById("mobile"),
     }
 
     /** Extiende Celular con cámara extra y funciones premium */
-    class CelularAltaGama extends Celular{ // Define clase
+    class CelularAltaGama extends Celular{ // Hereda el mismo estado y las operaciones básicas.
         constructor(color,peso,tamaño,rdc,ram,rdce,resolucionPantalla){
-            super(color,peso,tamaño,rdc,ram,resolucionPantalla);
-            this.resolucionDeCamaraExtra = rdce;
+            super(color,peso,tamaño,rdc,ram,resolucionPantalla); // Inicializa primero la clase base.
+            this.resolucionDeCamaraExtra = rdce; // Especificación adicional de la subclase.
         }
         grabarVideoLento(){
-            return `Tiene Video en Cámara Lenta`; // Retorna el resultado de la función
+            if (!this.encendido) return "El celular está apagado"; // Reutiliza la misma precondición que grabarVideo.
+            return "Grabando video en cámara lenta (simulación)"; // Representa la acción, no acceso a cámara real.
         }
         reconocimientoFacial(){
-            // Entrega "Tiene Reconocimiento Facial" al invocador.
-            return "Tiene Reconocimiento Facial"
+            if (!this.encendido) return "El celular está apagado"; // La demostración requiere energía.
+            return "Reconocimiento facial simulado"; // No usa una cámara ni datos biométricos.
         }
         infoAltaGama(){
             // Reutiliza las especificaciones de la clase base y agrega la segunda cámara.
@@ -133,6 +134,11 @@ function mostrar(){ // Define función reutilizable
     }
 
     for (let i = 0; i < celag.length; i++) { // Itera sobre elementos o rango
+        // La subclase hereda el encendido; las operaciones extra solo se ejecutan mientras está encendida.
+        celag[i].presionarBotonEncendido();
+        const facial = celag[i].reconocimientoFacial();
+        const lento = celag[i].grabarVideoLento();
+        celag[i].presionarBotonEncendido(); // Restaura apagado para repetir sin alterar el estado de partida.
         altag.innerHTML += ` <tr>
                             <td>${i+1}</td>
                             <td>${celag[i].color}</td>
@@ -140,10 +146,12 @@ function mostrar(){ // Define función reutilizable
                             <td>${celag[i].tamaño} / ${celag[i].resolucionPantalla}</td>
                             <td>${celag[i].resolucionDeCamara}</td>
                             <td>${celag[i].memoriaRam}</td>
-                            <td>${celag[i].reconocimientoFacial()}</td>
+                            <td>${facial}</td>
                             <td>${celag[i].resolucionDeCamaraExtra}</td>
-                            <td>${celag[i].grabarVideoLento()}</td>
+                            <td>${lento}</td>
                         </tr>`
     }
-    sol.style.display = "block"
+    const rechazo = celag[0].grabarVideoLento(); // Tras apagar, la misma operación rechaza el uso.
+    document.getElementById("estado-premium").textContent = "Prueba tras apagar: " + rechazo + ".";
+    sol.style.display = "block"; // Expone las tres comparaciones terminadas.
 }

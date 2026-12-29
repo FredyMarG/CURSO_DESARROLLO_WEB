@@ -3073,3 +3073,46 @@ test('Compañeros de Cofla: Axios opcional, concurrencia y recuperación',async 
     h.context.axios.get=async()=>({data:'{'});await btn.events.click();assert.match(out.textContent,/JSON inválido.*respaldo/);
     assert.equal(btn.disabled,false);assert.equal(out.attrs['aria-busy'],'false');
 });
+
+
+// Regresiones de clases, estados y consultas de materias.
+function phoneSubjectsFixture(name){
+ const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',style:{},get textContent(){return this.innerHTML},set textContent(v){this.innerHTML=v}});return nodes.get(id)};
+ const context=vm.createContext({document:{getElementById:get}});vm.runInContext(read('JAVASCRIPT/Ejercicios/Fundamentos/'+name+'/main.js'),context);return {get,context,exec:js=>vm.runInContext(js,context)};
+}
+test('Gama alta: capacidades apagado/encendido, herencia y estado independiente',()=>{
+ const h=phoneSubjectsFixture('05 Celular Nuevo');
+ const out=h.exec(`const x=new CelularAltaGama("rojo","130g","5","4K","3GB","HD","720 × 1280");
+ const y=new CelularAltaGama("negro","140g","5","4K","3GB","HD","720 × 1280");
+ [x.grabarVideoLento(),x.reconocimientoFacial(),x.presionarBotonEncendido(),x.grabarVideoLento(),x.reconocimientoFacial(),y.grabarVideoLento(),x.presionarBotonEncendido(),x.grabarVideoLento()]`);
+ assert.deepEqual(Array.from(out),['El celular está apagado','El celular está apagado','Celular Encendido','Grabando video en cámara lenta (simulación)','Reconocimiento facial simulado','El celular está apagado','Celular Apagado','El celular está apagado']);
+});
+test('Gama alta: tres filas en cada tabla, resultados y repetición sin duplicados',()=>{
+ const h=phoneSubjectsFixture('05 Celular Nuevo');
+ for(let i=0;i<2;i++){h.exec('mostrar()');for(const table of ['mobile','func','altag'])assert.equal([...h.get(table).innerHTML.matchAll(/<tr>/g)].length,3);
+ assert.equal([...h.get('altag').innerHTML.matchAll(/Grabando video en cámara lenta/g)].length,3);
+ assert.match(h.get('estado-premium').textContent,/apagado/);assert.equal(h.exec('celag.every(c=>!c.encendido)'),true);}
+});
+test('Apps: acciones inválidas sin mutación y dos instancias independientes',()=>{
+ const h=phoneSubjectsFixture('06 Apps Celular Nuevo');
+ const out=h.exec(`const a=new App("1","5","1MB"),b=new App("2","4","2MB"); [
+ a.abrir(),a.cerrar(),a.desinstalar(),a.instalar(),a.instalar(),a.abrir(),a.abrir(),b.abrir(),a.cerrar(),a.cerrar(),a.desinstalar(),a.instalada,a.iniciada,b.instalada]`);
+ assert.deepEqual(Array.from(out),['Instala la app primero.','Instala la app primero.','La app no está instalada.','App Instalada Correctamente','La app ya está instalada.','App Iniciada','La app ya está abierta.','Instala la app primero.','App Cerrada','La app ya está cerrada.','App Desinstalada Correctamente',false,false,false]);
+});
+test('Apps: siete identificadores, resultado y repetición',()=>{
+ const h=phoneSubjectsFixture('06 Apps Celular Nuevo');
+ for(let i=0;i<2;i++){h.exec('mostrar()');const table=h.get('mobile').innerHTML;assert.equal([...table.matchAll(/<tr>/g)].length,7);assert.equal([...table.matchAll(/App [1-7] ·/g)].length,7);assert.match(h.get('estado-app').textContent,/Instala la app primero/);assert.doesNotMatch(table,/academy-feedback-warning/);}
+});
+test('Materias: genera 12 filas, conteo coherente y no solicita desplazamiento forzado',()=>{
+ const h=phoneSubjectsFixture('08 Materias y Profesores');
+ for(let i=0;i<2;i++){
+   h.exec('solucion()');const table=h.get('tabla-contenido').innerHTML;
+   assert.equal([...table.matchAll(/<tr>/g)].length,12);
+   assert.match(table,/fisica[\s\S]*Laura[\s\S]*Pedro/);
+   const summary=h.get('info-alumno').innerHTML,detail=h.get('info-complete').innerHTML;
+   const rows=[...summary.matchAll(/<tr>/g)].length;
+   assert.match(h.get('estado-materias').textContent,new RegExp('12 materias y '+rows+' alumnos distintos'));
+   assert.equal([...detail.matchAll(/<tr>/g)].length,96);
+   assert.doesNotMatch(read('JAVASCRIPT/Ejercicios/Fundamentos/08 Materias y Profesores/main.js'),/scrollIntoView/);
+ }
+});

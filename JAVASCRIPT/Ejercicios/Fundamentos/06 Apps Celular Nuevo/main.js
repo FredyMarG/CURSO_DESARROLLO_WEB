@@ -3,22 +3,22 @@
  * Cada app puede instalarse, abrirse, cerrarse y desinstalarse; se listan en una tabla.
  */
 
-// Referencia el nodo "mobile" en mobile para leer entradas o reflejar cambios en pantalla.
+// Tabla de fichas y panel de resultados: la clase no depende de la vista.
 let mobile = document.getElementById("mobile"),
     sol = document.getElementById("main-sol")
 /** Representa una aplicación móvil con estado de instalación y ejecución */
-class App { // Define clase
+class App { // Cada instancia representa una aplicación independiente.
     constructor(descargas, puntuacion, peso) {
         /** Número de descargas, estrellas y peso; banderas de estado de la app */
-        this.descargas = descargas;
-        this.puntuacion = puntuacion;
-        this.peso = peso;
-        this.iniciada = false;
-        this.instalada = false;
+        this.descargas = descargas; // Dato visual para comparar popularidad.
+        this.puntuacion = puntuacion; // Valoración ficticia del catálogo.
+        this.peso = peso; // Tamaño de descarga publicado.
+        this.iniciada = false; // Una app recién creada no se está ejecutando.
+        this.instalada = false; // Tampoco está disponible para ejecutar hasta instalarla.
     }
     /** Marca la app como instalada si aún no lo estaba */
     instalar(){
-        if (this.instalada === false) { // Evalúa condición lógica
+        if (this.instalada === false) { // Solo la transición de no instalada a instalada es válida.
             this.instalada = true;
             return "App Instalada Correctamente"; // Retorna el resultado de la función
         }
@@ -26,7 +26,7 @@ class App { // Define clase
     }
     /** Quita la instalación si la app estaba instalada */
     desinstalar(){
-        if (this.instalada === true) { // Evalúa condición lógica
+        if (this.instalada === true) { // Solo se puede retirar una app instalada.
             this.instalada = false;
             this.iniciada = false; // Desinstalar también detiene la ejecución.
             return "App Desinstalada Correctamente"; // Retorna el resultado de la función
@@ -35,7 +35,7 @@ class App { // Define clase
     }
     /** Inicia la app solo si está instalada y no estaba en ejecución */
     abrir(){
-        if (this.iniciada === false && this.instalada === true) { // Evalúa condición lógica
+        if (this.iniciada === false && this.instalada === true) { // Exige instalación y evita una doble apertura.
             this.iniciada = true;
             return "App Iniciada"; // Retorna el resultado de la función
         }
@@ -43,7 +43,7 @@ class App { // Define clase
     }
     /** Cierra la app si estaba abierta e instalada */
     cerrar(){
-        if (this.iniciada === true && this.instalada === true) { // Evalúa condición lógica
+        if (this.iniciada === true && this.instalada === true) { // Cierra solo una app que está ejecutándose.
             this.iniciada = false;
             return "App Cerrada"; // Retorna el resultado de la función
         }
@@ -77,15 +77,17 @@ function mostrar(){ // Define función reutilizable
 
         for (let i = 0; i < app.length; i++) { // Itera sobre elementos o rango
             mobile.innerHTML += `<tr>
-                            <td>${app[i].descargas}</td>
+                            <td>App ${i + 1} · ${app[i].descargas}</td>
                             <td>${app[i].puntuacion}</td>
                             <td>${app[i].peso}</td>
                             <td class="academy-feedback-success">${app[i].instalar()}</td>
                             <td class="academy-feedback-success">${app[i].abrir()}</td>
-                            <td class="academy-feedback-warning">${app[i].cerrar()}</td>
+                            <td class="academy-feedback-success">${app[i].cerrar()}</td>
                             <td class="academy-feedback-success">${app[i].desinstalar()}</td>
                         </tr>`;
         }
 
-    sol.style.display = "block";
+    const ejemplo = app[0]; // La primera app quedó desinstalada al finalizar la secuencia.
+    document.getElementById("estado-app").textContent = "Prueba después de desinstalar: " + ejemplo.abrir(); // Verifica una acción inválida.
+    sol.style.display = "block"; // Expone las siete fichas y la prueba negativa.
 }

@@ -27,7 +27,7 @@
         <header class="academy-practice-header">
             <span class="academy-exercise-badge" data-level="fundamentos"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="16" height="16">EJERCICIO 06 · FUNDAMENTOS</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
-            <h1>06. 📲 Apps Celular Nuevo — Métodos y Herencia</h1>
+            <h1>06. 📲 Apps Celular Nuevo — Clases, métodos y estado</h1>
             <p class="academy-practice-description"><strong>Competencias:</strong> Apps Celular Nuevo. <strong>Prerrequisitos:</strong> js-doc-16.</p>
         </header>
         <section class="academy-horizontal-grid" aria-label="Enunciado y práctica interactiva" data-practice-layout="stack">
@@ -44,7 +44,7 @@
             <li>Las apps se deben poder instalar, abrir, cerrar y desinstalar</li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Define una clase App con descargas, puntuación y peso.</li><li>Controla estados de instalación y apertura sin duplicar acciones inválidas.</li><li>Muestra la ficha técnica formateada de cada aplicación.</li></ul>
+            <ul><li>Define una clase App con descargas, puntuación y peso.</li><li>Controla estados de instalación y apertura sin duplicar acciones inválidas.</li><li>Muestra la ficha técnica identificable de cada aplicación para que Cofla compare dos opciones.</li></ul>
             <p><strong>Resultado esperado:</strong> las aplicaciones se instalan, abren, cierran y desinstalan respetando su ciclo de vida.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -68,18 +68,17 @@
                     <th class="title" colspan="7">DETALLES DE LA APLICACIÓN MOVIL</th>
                 </tr>
                 <tr>
-                    <th>Descargas</th>
+                    <th>Aplicación / descargas</th>
                     <th>Puntuación</th>
                     <th>Peso</th>
-                    <th colspan="4">Acciones</th>
+                    <th>Instalar</th><th>Abrir</th><th>Cerrar</th><th>Desinstalar</th>
                 </tr>
             </thead>
             <tbody class="mobile" id="mobile">
                 
             </tbody>
         </table></div>
-
-        
+        <p id="estado-app" role="status"></p>
     </div>
             </article>
         </section>
@@ -101,7 +100,7 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Dos indicadores representan instalación y ejecución. Desinstalar también cierra la aplicación.</p>
-            <h3>Casos de prueba</h3><p>Abrir sin instalar: no inicia; instalar y abrir: ambos estados true; cerrar: iniciada false; desinstalar abierta: ambos false; reinstalar y abrir: vuelve a iniciar.</p>
+            <h3>Casos de prueba</h3><p>Abrir sin instalar: no inicia; instalar y abrir: ambos estados true; cerrar: iniciada false; desinstalar abierta: ambos false; reinstalar y abrir: vuelve a iniciar. La tabla representa la secuencia válida y la prueba final muestra por qué abrir sin instalar no funciona. Al repetir, quedan exactamente siete filas.</p>
             <p><strong>Alternativa válida:</strong> Un estado enumerado no instalada, instalada o abierta evita combinaciones incoherentes.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
@@ -110,22 +109,22 @@
  * Cada app puede instalarse, abrirse, cerrarse y desinstalarse; se listan en una tabla.
  */
 
-// Referencia el nodo "mobile" en mobile para leer entradas o reflejar cambios en pantalla.
+// Tabla de fichas y panel de resultados: la clase no depende de la vista.
 let mobile = document.getElementById("mobile"),
     sol = document.getElementById("main-sol")
 /** Representa una aplicación móvil con estado de instalación y ejecución */
-class App { // Define clase
+class App { // Cada instancia representa una aplicación independiente.
     constructor(descargas, puntuacion, peso) {
         /** Número de descargas, estrellas y peso; banderas de estado de la app */
-        this.descargas = descargas;
-        this.puntuacion = puntuacion;
-        this.peso = peso;
-        this.iniciada = false;
-        this.instalada = false;
+        this.descargas = descargas; // Dato visual para comparar popularidad.
+        this.puntuacion = puntuacion; // Valoración ficticia del catálogo.
+        this.peso = peso; // Tamaño de descarga publicado.
+        this.iniciada = false; // Una app recién creada no se está ejecutando.
+        this.instalada = false; // Tampoco está disponible para ejecutar hasta instalarla.
     }
     /** Marca la app como instalada si aún no lo estaba */
     instalar(){
-        if (this.instalada === false) { // Evalúa condición lógica
+        if (this.instalada === false) { // Solo la transición de no instalada a instalada es válida.
             this.instalada = true;
             return "App Instalada Correctamente"; // Retorna el resultado de la función
         }
@@ -133,7 +132,7 @@ class App { // Define clase
     }
     /** Quita la instalación si la app estaba instalada */
     desinstalar(){
-        if (this.instalada === true) { // Evalúa condición lógica
+        if (this.instalada === true) { // Solo se puede retirar una app instalada.
             this.instalada = false;
             this.iniciada = false; // Desinstalar también detiene la ejecución.
             return "App Desinstalada Correctamente"; // Retorna el resultado de la función
@@ -142,7 +141,7 @@ class App { // Define clase
     }
     /** Inicia la app solo si está instalada y no estaba en ejecución */
     abrir(){
-        if (this.iniciada === false &amp;&amp; this.instalada === true) { // Evalúa condición lógica
+        if (this.iniciada === false &amp;&amp; this.instalada === true) { // Exige instalación y evita una doble apertura.
             this.iniciada = true;
             return "App Iniciada"; // Retorna el resultado de la función
         }
@@ -150,7 +149,7 @@ class App { // Define clase
     }
     /** Cierra la app si estaba abierta e instalada */
     cerrar(){
-        if (this.iniciada === true &amp;&amp; this.instalada === true) { // Evalúa condición lógica
+        if (this.iniciada === true &amp;&amp; this.instalada === true) { // Cierra solo una app que está ejecutándose.
             this.iniciada = false;
             return "App Cerrada"; // Retorna el resultado de la función
         }
@@ -184,17 +183,19 @@ function mostrar(){ // Define función reutilizable
 
         for (let i = 0; i &lt; app.length; i++) { // Itera sobre elementos o rango
             mobile.innerHTML += `&lt;tr&gt;
-                            &lt;td&gt;${app[i].descargas}&lt;/td&gt;
+                            &lt;td&gt;App ${i + 1} · ${app[i].descargas}&lt;/td&gt;
                             &lt;td&gt;${app[i].puntuacion}&lt;/td&gt;
                             &lt;td&gt;${app[i].peso}&lt;/td&gt;
                             &lt;td class="academy-feedback-success"&gt;${app[i].instalar()}&lt;/td&gt;
                             &lt;td class="academy-feedback-success"&gt;${app[i].abrir()}&lt;/td&gt;
-                            &lt;td class="academy-feedback-warning"&gt;${app[i].cerrar()}&lt;/td&gt;
+                            &lt;td class="academy-feedback-success"&gt;${app[i].cerrar()}&lt;/td&gt;
                             &lt;td class="academy-feedback-success"&gt;${app[i].desinstalar()}&lt;/td&gt;
                         &lt;/tr&gt;`;
         }
 
-    sol.style.display = "block";
+    const ejemplo = app[0]; // La primera app quedó desinstalada al finalizar la secuencia.
+    document.getElementById("estado-app").textContent = "Prueba después de desinstalar: " + ejemplo.abrir(); // Verifica una acción inválida.
+    sol.style.display = "block"; // Expone las siete fichas y la prueba negativa.
 }</code></pre>
         </details>
     </section>

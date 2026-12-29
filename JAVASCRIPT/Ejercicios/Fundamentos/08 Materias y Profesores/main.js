@@ -1,4 +1,4 @@
-/** Referencias a los elementos del DOM donde se inyectará la información generada */
+/** Consulta las doce materias ficticias, agrupa por alumno y publica tres tablas. */
 let info = document.getElementById("tabla-contenido"),
     infoalumno = document.getElementById("info-alumno"),
     complete = document.getElementById("info-complete"),
@@ -41,17 +41,17 @@ const mat = Object.keys(materias);
 /**
  * Muestra la información detallada de cada materia (profesor y alumnos) en una tabla HTML.
  * OPTIMIZACIÓN DE RENDIMIENTO:
- * Acumular strings en un 'buffer' antes de tocar el DOM es una técnica clave 
- * para evitar que el navegador recalcule el diseño (Reflow) innecesariamente.
+ * Acumular cadenas antes de asignar innerHTML evita volver a analizar el marcado de las filas anteriores.
+ * No garantiza cuántos recálculos de layout hará el navegador. Solo se usa para datos literales controlados.
  */
 const mostrarInformacion = () => {
-        // Prepara htmlBuffer con el valor derivado de "".
+        // Acumula todas las filas antes de reemplazar la tabla una sola vez.
         let htmlBuffer = "";
-        // Itera paso a paso sobre la colección o rango hasta agotar la condición.
+        // Recorre todas las claves una sola vez para esta consulta.
         for (let i = 0; i < mat.length; i++) {
-            // Prepara informacion con el valor derivado de obtenerInformacion(mat[i]).
+            // Recupera los datos de la clave actual, no una propiedad heredada.
             let informacion = obtenerInformacion(mat[i]);
-            // Compara valor y tipo sin coerción implícita (informacion !== false).
+            // El resultado false representa materia desconocida, no una lista vacía.
             if (informacion !== false) {
                 // Destructuring: Forma moderna y legible de extraer datos de un array.
                 const [profesor, ...alumnos] = informacion[0];
@@ -75,17 +75,17 @@ mostrarInformacion()
  * @returns {Array<Object>} Un array de objetos, donde cada objeto representa una clase con el alumno, materia y profesor.
  */
 const clasesAlumno = (alumno) => {
-    // Variable clases: inicializa el arreglo de elementos ([]).
+    // Solo las materias en las que figura el alumno formarán parte del resultado.
     let clases = [];
-    // Itera paso a paso sobre la colección o rango hasta agotar la condición.
+    // Recorre todas las claves una sola vez para esta consulta.
     for (let i = 0; i < mat.length; i++) {
-        // Prepara informacion con el valor derivado de obtenerInformacion(mat[i]).
+        // Recupera los datos de la clave actual, no una propiedad heredada.
         let informacion = obtenerInformacion(mat[i]);
-        // Compara valor y tipo sin coerción implícita (informacion !== false).
+        // El resultado false representa materia desconocida, no una lista vacía.
         if (informacion !== false) {
-            // Prepara profesor con el valor derivado de informacion[0][0].
+            // El índice cero corresponde al docente según el contrato de datos.
             let profesor = informacion[0][0];
-            // Prepara alumnos con el valor derivado de informacion[0].slice(1).
+            // Copia exclusivamente los estudiantes: no cuenta al docente como inscrito.
             let alumnos = informacion[0].slice(1);
 
             // Si el alumno está en la lista de alumnos de la materia, se agrega a la lista de clases del alumno.
@@ -100,7 +100,7 @@ const clasesAlumno = (alumno) => {
         }
     }
 
-    // Entrega clases al invocador.
+    // Si no existen coincidencias, entrega una lista vacía sin inventar una inscripción.
     return clases;
 }
 
@@ -115,7 +115,7 @@ const clasesAlumno = (alumno) => {
  * 4. Spread operator [...]: Convierte el Set de vuelta a un Array.
  */
 const obtenerTodosLosAlumnos = () => {
-    // Prepara listaAplanada con el valor derivado de Object.values(materias).flatMap(data => data….
+    // Aplana las listas de alumnos sin modificar los arreglos de cada materia.
     const listaAplanada = Object.values(materias).flatMap(data => data.slice(1));
     // Set elimina nombres repetidos conservando el orden de inserción; no depende de ordenar el arreglo.
     return [...new Set(listaAplanada)];
@@ -127,10 +127,10 @@ const obtenerTodosLosAlumnos = () => {
 const mostrarTodosLosAlumnos = () => {
     // Obtiene un array con todos los alumnos únicos.
     const alumnos = obtenerTodosLosAlumnos();
-    // Prepara html con el valor derivado de "".
+    // Construye las filas de esta vista antes de reemplazar su contenido.
     let html = "";
     alumnos.forEach(alumno => {
-        // Prepara clases con el valor derivado de clasesAlumno(alumno).
+        // Cuenta y lista las materias reales de este nombre en la colección ficticia.
         let clases = clasesAlumno(alumno);
         html += `
             <tr>
@@ -151,14 +151,14 @@ mostrarTodosLosAlumnos()
  * Si lo es, insertamos la celda del nombre con el atributo 'rowspan' igual al total de sus clases.
  */
 const mostrarTabla = () => {
-    // Prepara html con el valor derivado de "".
+    // Construye las filas de esta vista antes de reemplazar su contenido.
     let html = "";
-    // Prepara alumnos con el valor derivado de obtenerTodosLosAlumnos().
+    // Recorre cada estudiante una sola vez, aunque curse varias materias.
     const alumnos = obtenerTodosLosAlumnos();
     alumnos.forEach(alumno => {
-        // Prepara clases con el valor derivado de clasesAlumno(alumno).
+        // Cuenta y lista las materias reales de este nombre en la colección ficticia.
         const clases = clasesAlumno(alumno);
-        // Compara valor y tipo sin coerción implícita (clases.length === 0).
+        // No crea una fila de detalle si no existe ninguna inscripción.
         if (clases.length === 0) return;
         clases.forEach((c, i) => {
             html += `
@@ -178,7 +178,8 @@ const mostrarTabla = () => {
 
 mostrarTabla();
 
-/* Visualización final del contenedor de resultados */
+// Revela las tablas y anuncia sus cantidades; el foco permanece en el botón de consulta.
 sol.style.display = "block";
-sol.scrollIntoView({ behavior: "smooth", block: "start" });
+const estado = document.getElementById("estado-materias");
+estado.textContent = `Consulta completa: ${mat.length} materias y ${obtenerTodosLosAlumnos().length} alumnos distintos. Recorre las tres tablas con Tab.`;
 } // Fin de solucion()
