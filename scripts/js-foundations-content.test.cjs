@@ -3296,3 +3296,67 @@ test('Reloj: UTC y Bogotá, medianoche, intervalos únicos y pausa no acumulada'
  h.get('btnCronoReset').trigger('click');assert.equal(out.textContent,'00:00.0');assert.equal(h.timers.size,1);
  assert.match(read(base+'index.html'),/role="timer" aria-label="Cronómetro" aria-live="off"/);assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
 });
+
+// Tres prácticas de Fundamentos: presupuestos decimales, inscripción y catálogo offline.
+function basicsActivityHarness(folder) {
+ const prefix='JAVASCRIPT/Ejercicios/Fundamentos/'+folder+'/',nodes=new Map(),all=[],queue=[];
+ let focused=null;
+ function make(tag='',id=''){
+  const attrs=new Map(),handlers=new Map(),classes=new Set();
+  const n={tag,id,attrs,handlers,children:[],style:{},value:'',textContent:'',className:'',innerHTML:'',options:[],selectedIndex:0,
+   classList:{add(...cs){cs.forEach(c=>classes.add(c))},remove(...cs){cs.forEach(c=>classes.delete(c))},contains(c){return classes.has(c)}},
+   setAttribute(k,v){attrs.set(k,String(v))},getAttribute:k=>attrs.get(k)??null,removeAttribute:k=>attrs.delete(k),
+   addEventListener(k,fn){handlers.set(k,fn)},trigger(k,e={}){return handlers.get(k)?.({target:n,currentTarget:n,preventDefault(){},...e})},
+   appendChild(el){if(el.tag==='fragment')n.children.push(...el.children);else n.children.push(el);return el},
+   replaceChildren(...cs){n.children=[...cs]},focus(){focused=n},reset(){get('nombre').value='';get('materia').value=''},
+   querySelector(s){return s==='.flex-item'?n.children.find(c=>c.classList.contains('flex-item')):null}};
+  all.push(n);return n;
+ }
+ const get=id=>{if(!nodes.has(id))nodes.set(id,make('',id));return nodes.get(id)};
+ get('materia').options=[{textContent:'Matemáticas'}];get('.send-button').value='Confirmar selección';
+ const doc={getElementById:get,querySelector:get,createElement:tag=>make(tag),createDocumentFragment:()=>make('fragment'),
+  querySelectorAll:s=>s==='.flex-item.selected'?all.filter(n=>n.classList.contains('flex-item')&&n.classList.contains('selected')):[]};
+ const context=vm.createContext({document:doc,prompt:()=>queue.shift()});
+ vm.runInContext(read(prefix+'main.js'),context);
+ return {get,queue,focused:()=>focused,exec:s=>vm.runInContext(s,context),prefix};
+}
+
+test('Helados: presupuesto decimal completo, empate, límites y vuelto en centavos',()=>{
+ const h=basicsActivityHarness('01 Helados y Precios');
+ const valid=[['0',0],['0.59',59],['.6',60],['0,60',60],['1',100],['1.60',160],['1.70',170],['1.80',180],['2.90',290],['3.01',301],['90071992547409.91',9007199254740991]];
+ for(const [input,amount] of valid)assert.equal(h.exec('leerPresupuesto('+JSON.stringify(input)+')'),amount,input);
+ for(const input of [null,'',' ','-1','1e3','0x10','1.234','1 USD','90071992547409.92','Infinity'])assert.equal(h.exec('leerPresupuesto('+JSON.stringify(input)+')'),null,input);
+ assert.equal(h.exec('mostrarUSD(9007199254740991)'),'90071992547409.91');
+ for(const [c,name] of [[59,'ningún'],[60,'agua'],[100,'crema'],[160,'heladix'],[170,'heladovich'],[180,'helardo'],[290,'confites o el pote']])assert.ok(h.exec('recomendarHelado("Cofla",'+c+')').includes(name),String(c));
+ h.queue.push('0.59','1e3','3,01');h.exec('solucion()');
+ assert.match(h.get('roberto_helado').className,/warning/);assert.match(h.get('pedro_helado').className,/error/);assert.match(h.get('cofla_helado').textContent,/0\.11 USD/);
+ assert.equal(blocks(read(h.prefix+'index.html'))[0].trim(),read(h.prefix+'main.js').trim());
+});
+
+test('Inscripción: errores enfocados, normalización, cupo y estado anterior/posterior',()=>{
+ const h=basicsActivityHarness('09 Inscripción de Materias'),n=h.get('nombre'),m=h.get('materia'),r=h.get('resultado'),form=h.get('inscripcion-form');
+ function enroll(name,subject){n.value=name;m.value=subject;form.trigger('submit')}
+ enroll('','');assert.equal(h.focused(),n);assert.equal(n.getAttribute('aria-invalid'),'true');assert.equal(m.getAttribute('aria-invalid'),'true');
+ n.trigger('input');assert.equal(n.getAttribute('aria-invalid'),null);
+ enroll('Ana','constructor');assert.equal(h.focused(),m);assert.match(r.textContent,/materia válida/);assert.equal(h.exec('materias.matematicas.length'),9);
+ enroll(' JUAN ','matematicas');assert.match(r.className,/warning/);assert.equal(h.exec('materias.matematicas.length'),9);
+ enroll('José','matematicas');assert.match(r.className,/success/);
+ enroll('Jose\u0301','matematicas');assert.match(r.className,/warning/);assert.equal(h.exec('materias.matematicas.length'),10);
+ for(let i=0;i<11;i++){enroll('Alumno '+i,'matematicas');assert.match(r.className,/success/)}
+ assert.equal(h.exec('materias.matematicas.length'),21);assert.equal(h.exec('materias.matematicas[0]'),'Carlos');
+ enroll('Rechazado','matematicas');assert.match(r.textContent,/Cupo lleno/);assert.equal(h.exec('materias.matematicas.length'),21);
+ assert.equal(h.get('after').children.length,0);
+ assert.equal(blocks(read(h.prefix+'index.html'))[0].trim(),read(h.prefix+'main.js').trim());
+});
+
+test('Llaves: veinte identificadores válidos, teclado, selección única y envío simulado',()=>{
+ const h=basicsActivityHarness('12 La LLave Correcta'),cards=h.get('.flex-container').children,form=h.get('keyForm');
+ assert.equal(cards.length,20);
+ const ids=cards.map(c=>c.innerHTML.match(/<h3 id="([^"]+)"/)?.[1]);assert.equal(new Set(ids).size,20);assert.ok(ids.every(id=>/^modelo-\d+$/.test(id)));
+ assert.ok(cards.every(c=>c.innerHTML.includes('data:image/svg+xml;utf8,')));
+ form.trigger('submit');assert.equal(h.focused(),cards[0]);assert.match(h.get('resultBox').textContent,/Enter o Espacio/);
+ cards[0].trigger('keydown',{key:'Enter'});cards[19].trigger('keydown',{key:' '});
+ assert.equal(cards[0].getAttribute('aria-pressed'),'false');assert.equal(cards[19].getAttribute('aria-pressed'),'true');assert.equal(h.get('.key-data').value,'Modelo 1020');
+ form.trigger('submit');assert.match(h.get('resultBox').textContent,/Simulación local.*Modelo 1020/);
+ assert.equal(blocks(read(h.prefix+'index.html'))[0].trim(),read(h.prefix+'main.js').trim());
+});

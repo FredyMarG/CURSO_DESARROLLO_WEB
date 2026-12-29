@@ -2360,6 +2360,69 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
 
+
+  // Fundamentos: límites monetarios, errores de inscripción y selección offline.
+  {
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/index.html',d=>Boolean(d.getElementById('main-sol')));
+    const d=page(),w=browser(),by=id=>d.getElementById(id),button=d.querySelector('button[aria-controls="main-sol"]'),original=w.prompt;
+    const enter=(...queue)=>{w.prompt=()=>queue.shift();try{button.click()}finally{w.prompt=original}};
+    enter('0.59','0x10','3,01');
+    check('JS Helados: saldo insuficiente y hexadecimal inválido',by('roberto_helado').classList.contains('academy-feedback-warning')&&by('pedro_helado').classList.contains('academy-feedback-error'));
+    check('JS Helados: empate y cambio exacto',by('cofla_helado').textContent.includes('confites o el pote')&&by('cofla_helado').textContent.includes('0.11 USD'));
+    enter('0.60',null,'2.90');
+    check('JS Helados: límite, cancelación y cambio cero',by('roberto_helado').textContent.includes('agua')&&by('pedro_helado').classList.contains('academy-feedback-error')&&by('cofla_helado').textContent.includes('0.00 USD'));
+    enter('1e3','1.234','0');
+    check('JS Helados: sintaxis decimal completa y cero',by('roberto_helado').classList.contains('academy-feedback-error')&&by('pedro_helado').classList.contains('academy-feedback-error')&&by('cofla_helado').classList.contains('academy-feedback-warning'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('JS viewport '+width,()=>w.innerWidth===width);button.focus();
+      check('JS Helados: reflujo y foco a '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===button&&by('main-sol').getBoundingClientRect().width>0);
+    }
+    frame.style.width='1366px';
+  }
+  {
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/09 Inscripción de Materias/index.html',d=>Boolean(d.getElementById('inscripcion-form')));
+    const d=page(),w=browser(),by=id=>d.getElementById(id),n=by('nombre'),m=by('materia'),r=by('resultado'),f=by('inscripcion-form'),b=by('inscribir-btn');
+    const enroll=(name,subject)=>{n.value=name;m.value=subject;f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}))};
+    enroll('','');
+    check('JS Inscripción: ambos errores y primer foco',n.getAttribute('aria-invalid')==='true'&&m.getAttribute('aria-invalid')==='true'&&d.activeElement===n);
+    n.value='Ana';n.dispatchEvent(new w.Event('input',{bubbles:true}));
+    enroll('Ana','');
+    check('JS Inscripción: corrige nombre e identifica materia',!n.hasAttribute('aria-invalid')&&m.getAttribute('aria-invalid')==='true'&&d.activeElement===m&&r.textContent.includes('materia'));
+    enroll('José','matematicas');
+    check('JS Inscripción: noveno alumno y profesor fuera del listado',r.classList.contains('success')&&by('after').querySelectorAll('li').length===9&&!Array.from(by('after').querySelectorAll('li')).some(el=>el.textContent==='Carlos'));
+    enroll('Jose\u0301','matematicas');
+    check('JS Inscripción: duplicado Unicode sin cambiar cupo',r.classList.contains('warning')&&by('before').querySelectorAll('li').length===9&&!by('after').querySelector('li'));
+    let accepted=true;
+    for(let i=0;i<11;i++){enroll('Alumno '+i,'matematicas');accepted&&=r.classList.contains('success')}
+    check('JS Inscripción: llega a veinte estudiantes',accepted&&by('after').querySelectorAll('li').length===20);
+    enroll('Rechazado','matematicas');
+    check('JS Inscripción: vigesimoprimero rechazado y lista intacta',r.textContent.includes('Cupo lleno')&&by('before').querySelectorAll('li').length===20&&!by('after').querySelector('li'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('JS viewport '+width,()=>w.innerWidth===width);b.focus();
+      check('JS Inscripción: reflujo y foco a '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===b&&n.getBoundingClientRect().width>0&&m.getBoundingClientRect().width>0);
+    }
+    frame.style.width='1366px';
+  }
+  {
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/12 La LLave Correcta/solucion.html',d=>d.querySelectorAll('.flex-item').length===20);
+    const d=page(),w=browser(),cards=[...d.querySelectorAll('.flex-item')],f=d.getElementById('keyForm'),r=d.getElementById('resultBox');
+    const submit=()=>f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+    const ids=cards.map(c=>c.querySelector('h3').id);
+    check('JS Llaves: modelos identificables y únicos',new Set(ids).size===20&&ids.every(id=>/^modelo-\d+$/.test(id)));
+    submit();
+    check('JS Llaves: confirmar sin elegir dirige al catálogo',r.classList.contains('err')&&r.textContent.includes('Enter o Espacio')&&d.activeElement===cards[0]);
+    cards[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+    cards[19].focus();cards[19].dispatchEvent(new w.KeyboardEvent('keydown',{key:' ',bubbles:true,cancelable:true}));
+    check('JS Llaves: teclado y selección única',cards[19].getAttribute('aria-pressed')==='true'&&cards.filter(c=>c.getAttribute('aria-pressed')==='true').length===1&&d.activeElement===cards[19]);
+    submit();
+    check('JS Llaves: confirma el modelo seleccionado sin servidor',r.classList.contains('ok')&&r.textContent.includes('Modelo 1020')&&r.textContent.includes('Simulación local'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('JS viewport '+width,()=>w.innerWidth===width);cards[19].focus();
+      check('JS Llaves: reflujo y foco a '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===cards[19]&&cards[19].getBoundingClientRect().width>0);
+    }
+    frame.style.width='1366px';
+  }
+
   // Selección, arrastre real de DataTransfer y rechazo sin cambiar el fondo.
   await go('JAVASCRIPT/Ejercicios/Avanzado/Texturizador/index.html');
   {

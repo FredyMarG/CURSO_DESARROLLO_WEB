@@ -1,5 +1,18 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## JS-FUNDAMENTOS-ACTIVIDADES-01 · 2026-12-29
+
+Roles: IA técnica, pedagógica, ejecutora y auditora. Base exacta `0dac530485260ed02a561c2ca8237b2cf8e0ab17`, árbol `6fea10e0d4dcfa6bb256098da7f8e78619bbb565` (2010 entradas, sin truncar). [CI 52460300255](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52460300255) y [Pages 52460300285](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52460300285) exitosos para ese SHA, Windows/Ubuntu 192/192 pruebas de contenido JS, catálogo 146 guías/116 ejercicios/102 proyectos, sin errores ni advertencias, enlaces Node 544 referencias; Chrome Git 2893/0, HTML 5597/0, homologación 7852/0, JS 1826/0 (60 presentaciones recorridas), Node 524/0 y gestor nativo 19/19. Cero errores de navegador ni recursos locales faltantes. Se acredita JS-RELOJ-RESPONSIVE-01: scroll 310 y foco=true a 320, carcasa dentro del escenario y foco comprobados a los siete anchos. Se conserva el cierre administrativo CSS.
+
+Contraste y corrección de tres ejercicios de Fundamentos, seis rutas verificadas sin modificación concurrente:
+- `JAVASCRIPT/Ejercicios/Fundamentos/01 Helados y Precios/{index.html, main.js}`: presupuesto leído como decimal completo con coma/punto, hasta dos decimales, cancelación/hexadecimal/exponentes rechazados y cero distinguido. Cálculo en centavos enteros seguros, empate y vuelta exacta en los límites. Prueba local de entradas inválidas y máximas, seis precios y empate. Explica que el auxiliar de validación no es requisito de la competencia inicial de condicionales.
+- `JAVASCRIPT/Ejercicios/Fundamentos/09 Inscripción de Materias/{index.html, main.js}`: error accesible en campo inválido y foco al primero; Unicode normalizado, propiedad heredada rechazada, cupo 20 sin contar profesor, duplicados sin alterar estado y evidencia anterior/posterior. Se explica estado local de la simulación, no un sistema de identidad ni base de datos.
+- `JAVASCRIPT/Ejercicios/Fundamentos/12 La LLave Correcta/{index.html, main.js}`: 20 modelos con identificadores HTML válidos y únicos, foco al confirmar sin elegir, teclado y selección única, envío simulado local. Explicación de DocumentFragment como inserción agrupada, sin prometer número exacto de reflujos. Se conservan ilustraciones SVG y la ruta `solucion.html`.
+
+Local: base original 0/3 frente a pruebas dirigidas nuevas (ausencia de auxiliar decimal, estado/foco de inscripción e identificadores), candidato 3/3 en suite real integrada `node --test --test-name-pattern='Helados:|Inscripción:|Llaves:' scripts/js-foundations-content.test.cjs`, paridad literal de los tres solucionarios, sintaxis de tres scripts y suite Chrome, 18 referencias locales de las tres vistas resueltas contra árbol exacto. Añade 35 comprobaciones Chrome (11/13/11), siete resoluciones por ejercicio, foco, teclado, límites y estados. No ejecutadas localmente en Chrome: debe verificarlas CI del nuevo SHA, junto al resto de regresiones.
+
+Se conservan 129 módulos, 146 guías, 60 JS, Node 8/6/3, rutas, claves y lector offline, acta humana JS y cierres Git/HTML/CSS. Galería Dinámica tiene hallazgos reales de foco y validación de decodificación pendientes de corrección en bloque separado; no se escriben sus rutas en este commit. Continúan revisiones obligatorias restantes y validaciones humanas Node: Narrador Windows, depuración y dominio. No se certifica V1.0 ni se declara pull definitivo.
+
 ## JS-RELOJ-RESPONSIVE-01 · 2026-12-29
 
 Roles: IA técnica, ejecutora y auditora. Base exacta `997545f2a86eaeac024a494c711b1b5e495fe5fa`, sin modificaciones concurrentes en main al iniciar.

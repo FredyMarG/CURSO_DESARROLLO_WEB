@@ -15,9 +15,9 @@ let nombre = document.getElementById("nombre"),         // Campo de texto para e
     after = document.getElementById("after");           // Área para mostrar el estado de la materia DESPUÉS de la acción.
 
 
-// 2. BASE DE DATOS (ESTADO)
-// Objeto que almacena las materias y sus listas de alumnos inscritos.
-// Está fuera de la función para que los cambios persistan entre envíos del formulario.
+// 2. ESTADO LOCAL EN MEMORIA
+// Cada arreglo guarda al profesor en el índice 0 y después a los estudiantes.
+// Se conserva entre envíos, pero se reinicia al recargar la página; no es una base de datos.
 const materias = {
     matematicas: ['Carlos', 'Juan', 'Pedro', 'Maria', 'Luisa', 'Andres', 'Sofia', 'Diego', 'Camila'],
     fisica: ['Laura', 'Pedro', 'Andres', 'Juan', 'Valentina', 'Sofia', 'Mateo', 'Camila', 'Daniel'],
@@ -56,13 +56,13 @@ function mostrarLista(panel, titulo, alumnos, destacado = "") {
     panel.style.display = "block"; // Hace visible el panel actualizado.
 }
 
-// Función avisar (recibiendo (estado, mensaje)): encapsula esta lógica de 9 Inscripción de Materias.
+// Actualiza el mensaje de estado mediante texto seguro y una clase semántica.
 function avisar(estado, mensaje) {
     resultado.className = "resultado " + estado; // Aplica un estado visual semántico.
     resultado.textContent = mensaje; // Muestra el mensaje de forma segura.
 }
 
-// Función solucion (recibiendo (e)): encapsula esta lógica de 9 Inscripción de Materias.
+// Valida la entrada, conserva el estado previo y decide si se puede inscribir.
 function solucion(e) {
     e.preventDefault(); // Evita la recarga del formulario.
     sol.style.display = "block"; // Presenta la respuesta.
@@ -71,10 +71,18 @@ function solucion(e) {
     before.replaceChildren(); // Limpia el panel inicial.
     after.replaceChildren(); // Limpia el resultado anterior.
     before.style.display = after.style.display = "none"; // Oculta ambos hasta tener datos.
-    if (!alumno || !Object.hasOwn(materias, materia)) { // Valida que los campos y la materia sean válidos.
-        avisar("error", "Completa todos los campos."); // Informa el problema.
-        // Sale de la función sin ejecutar acciones adicionales.
-        return;
+    nombre.removeAttribute("aria-invalid"); // Reinicia los indicadores de la validación anterior.
+    mat.removeAttribute("aria-invalid"); // Limpia también el indicador de la materia.
+    const materiaValida = Object.hasOwn(materias, materia); // No acepta propiedades heredadas.
+    if (!alumno) nombre.setAttribute("aria-invalid", "true"); // Identifica el nombre vacío para tecnología asistiva.
+    if (!materiaValida) mat.setAttribute("aria-invalid", "true"); // Señala una materia inexistente o sin seleccionar.
+    if (!alumno || !materiaValida) { // Basta un campo inválido para impedir la inscripción.
+        const mensaje = !alumno && !materiaValida ? // Distingue dos errores simultáneos de uno aislado.
+            "Escribe el nombre y selecciona una materia válida."
+            : !alumno ? "Escribe el nombre del alumno." : "Selecciona una materia válida.";
+        avisar("error", mensaje); // Identifica qué falta.
+        (!alumno ? nombre : mat).focus(); // Devuelve el foco al primer campo por corregir.
+        return; // No modifica ninguna lista si falta un dato.
     }
     const registro = materias[materia]; // El índice 0 contiene al profesor.
     const alumnos = registro.slice(1); // El cupo cuenta únicamente estudiantes.
@@ -100,3 +108,5 @@ function solucion(e) {
 }
 
 form.addEventListener("submit", solucion); // Conecta la interacción del usuario.
+nombre.addEventListener("input", () => nombre.removeAttribute("aria-invalid")); // Retira el indicador mientras se corrige.
+mat.addEventListener("change", () => mat.removeAttribute("aria-invalid")); // Permite volver a validar la selección.
