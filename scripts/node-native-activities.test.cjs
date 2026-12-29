@@ -814,7 +814,8 @@ test('M05: guía, laboratorio, módulos y catálogo literal con entradas inváli
     r=spawnSync(process.execPath,['--test','src/catalogo.test.js'],{cwd:dir,encoding:'utf8',timeout:15000});assert.ifError(r.error);assert.equal(r.status,0,r.stderr+r.stdout);
     const harness=`
 import assert from 'node:assert/strict';
-import {agregarCurso,listarCursos,buscarCurso,filtrarPorCategoria,resumen,eliminarCurso} from './src/catalogo.js';
+// Resolver desde el archivo temporal del harness, no desde scripts/ del repositorio.
+const {agregarCurso,listarCursos,buscarCurso,filtrarPorCategoria,resumen,eliminarCurso}=await import(new URL('src/catalogo.js',import.meta.url));
 const uno=agregarCurso({titulo:'  Curso  ',horas:4,categoria:null});
 assert.deepEqual(uno,{id:1,titulo:'Curso',horas:4,categoria:'General'});
 uno.titulo='Alterado'; uno.horas=999; assert.equal(buscarCurso(1).titulo,'Curso');
