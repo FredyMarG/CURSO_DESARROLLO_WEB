@@ -380,3 +380,99 @@ test('M07: paquete local, lockfile reproducible offline y manifiesto booleano', 
     assert.notEqual(prueba.status,0);
     assert.match(prueba.stdout,/AssertionError|strictEqual/);
 });
+
+// M02: ejecuta el solucionario de terminal y contrasta la presentación con el contrato.
+test('M02: dos argumentos no vacíos, suma finita, cero, negativos y contador real', t => {
+    const guia = leerLF(path.join(apuntes,'FUNDAMENTOS.md'));
+    const ejercicios = [...guia.matchAll(/```javascript\n([\s\S]*?)```/g)].map(m=>m[1]);
+    const dir=temporal(t);
+    const html=fs.readFileSync(path.resolve(apuntes,'../../Principiante/02. Fundamentos/index.html'),'utf8');
+    const cli=ejercicios.find(b=>b.includes('// Nivel 2: suma con process.argv'));
+    const presentacion=bloques(html).find(b=>b.includes('// Leer argumentos recibidos por línea de comandos'));
+    assert.ok(cli && presentacion);
+    for(const fuente of [cli,presentacion]) {
+        fs.writeFileSync(path.join(dir,'suma.cjs'),fuente);
+        for(const [args,status,out] of [
+            [['7','5'],0,'Resultado: 12'],[['0','-2'],0,'Resultado: -2'],[['1e2','2.5'],0,'Resultado: 102.5'],
+            [['','5'],1,'Uso:'],[['   ','5'],1,'Uso:'],[['3'],1,'Uso:'],[['3','4','5'],1,'Uso:'],
+            [['hola','5'],1,'Uso:'],[['Infinity','5'],1,'Uso:'],[['1e308','1e308'],1,'Uso:']
+        ]) {
+            const result=spawnSync(process.execPath,['suma.cjs',...args],{cwd:dir,encoding:'utf8',timeout:10000});
+            assert.ifError(result.error);
+            assert.equal(result.status,status,JSON.stringify(args));
+            assert.ok((status===0?result.stdout:result.stderr).includes(out),JSON.stringify(args));
+        }
+    }
+    const hello=ejercicios.find(b=>b.includes("const nombre = 'Ana';"));
+    const contador=ejercicios.find(b=>b.includes('const totalModulos = 17;'));
+    assert.ok(hello && contador);
+    fs.writeFileSync(path.join(dir,'hola.cjs'),hello);
+    fs.writeFileSync(path.join(dir,'contador.cjs'),contador);
+    const saludo=ejecutar('hola.cjs',dir);
+    assert.equal(saludo.status,0);
+    assert.match(saludo.stdout,/Ana Módulo 02/);
+    assert.ok(saludo.stdout.includes(process.version));
+    assert.match(ejecutar('contador.cjs',dir).stdout,/17 módulos/);
+});
+
+test('M02: servidores publicados responden HTTP real sólo en loopback', async t => {
+    const http = require('node:http');
+    const {once} = require('node:events');
+    const guia = leerLF(path.join(apuntes,'FUNDAMENTOS.md'));
+    const ejercicios=[...guia.matchAll(/```javascript\n([\s\S]*?)```/g)].map(m=>m[1]);
+    const html=fs.readFileSync(path.resolve(apuntes,'../../Principiante/02. Fundamentos/index.html'),'utf8');
+    const ejemplos=[
+        {fuente:ejercicios.find(b=>b.includes('¡Hola! Este mensaje')),puerto:3000,casos:[['GET','/',200,'¡Hola! Este mensaje',false]]},
+        {fuente:ejercicios.find(b=>b.includes('const cursos = [')),puerto:3000,casos:[['GET','/api/bienvenida',200,'Bienvenido al curso',true],['GET','/api/cursos',200,'Node.js',true],['GET','/no-existe',404,'Ruta no encontrada',true],['POST','/api/bienvenida',404,'Ruta no encontrada',true]]},
+        {fuente:ejercicios.find(b=>b.includes("mensaje: 'Hola, estudiante'")),puerto:3001,casos:[['GET','/',200,'Hola, estudiante',true]]},
+        {fuente:ejercicios.find(b=>b.includes('// Nivel 3: servidor con rutas')),puerto:3002,casos:[['GET','/api/saludo',200,'Hola',true],['GET','/api/version',200,'1.0.0',true],['GET','/api/cursos?categoria=backend',200,'backend',true],['GET','/no-existe',404,'No encontrado',true]]},
+        {fuente:bloques(html).find(b=>b.includes("mensaje: 'Bienvenido al curso de Node.js'")),puerto:3000,casos:[['GET','/api/bienvenida',200,'Bienvenido al curso de Node.js',true],['GET','/no-existe',404,'Ruta no encontrada',true]]}
+    ];
+    for(const {fuente,puerto,casos} of ejemplos) {
+        assert.ok(fuente);
+        let server;
+        const entorno={ URL, console:{log(){}}, require(id) {
+            assert.equal(id,'node:http');
+            return {createServer(handler) {
+                server=http.createServer(handler);
+                const listen=server.listen.bind(server);
+                // Única adaptación del entorno de prueba: puerto efímero en vez del puerto fijo de la guía.
+                server.listen=(p,host,callback)=>{assert.equal(p,puerto);assert.equal(host,'127.0.0.1');return listen(0,host,callback)};
+                return server;
+            }};
+        }};
+        vm.runInNewContext(fuente,entorno);
+        try {
+            if(!server.listening)await once(server,'listening');
+            assert.equal(server.address().address,'127.0.0.1');
+            for(const [method,ruta,status,fragmento,json] of casos) {
+                const respuesta=await fetch('http://127.0.0.1:'+server.address().port+ruta,{method});
+                assert.equal(respuesta.status,status);
+                assert.ok(respuesta.headers.get('content-type').includes(json?'application/json':'text/plain'));
+                const texto=await respuesta.text();
+                assert.ok(texto.includes(fragmento));
+                if(json)assert.doesNotThrow(()=>JSON.parse(texto));
+            }
+        } finally {await new Promise(resolve=>server.close(resolve))}
+    }
+});
+
+test('M02: el simulador distingue método y ruta en todas las opciones visibles', () => {
+    const html=fs.readFileSync(path.resolve(apuntes,'../../Principiante/02. Fundamentos/index.html'),'utf8');
+    const controles={};
+    for(const id of ['nodeHttpMethod','nodeHttpRoute','nodeHttpQuery','nodeHttpStage','nodeHttpCode']) {
+        controles[id]={value:'',addEventListener(event,fn){assert.equal(event,'input');this.update=fn}};
+    }
+    const metodo=controles.nodeHttpMethod,ruta=controles.nodeHttpRoute,query=controles.nodeHttpQuery;
+    metodo.value='GET';
+    ruta.value='/api/bienvenida';
+    const script=[...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('nodeHttpMethod')"));
+    assert.ok(script);
+    vm.runInNewContext(script,{document:{getElementById:id=>controles[id]}});
+    for(const m of ['GET','POST'])for(const r of ['/api/bienvenida','/api/cursos','/api/estado','/api/ruta-desconocida'])for(const q of ['','backend','frontend']) {
+        metodo.value=m;ruta.value=r;query.value=q;query.update();
+        const status=m==='GET'&&r!=='/api/ruta-desconocida'?200:m==='POST'&&r==='/api/cursos'?201:404;
+        assert.ok(controles.nodeHttpStage.innerHTML.includes('HTTP '+status),JSON.stringify([m,r,q]));
+        assert.ok(controles.nodeHttpCode.textContent.includes('writeHead('+status+','));
+    }
+});

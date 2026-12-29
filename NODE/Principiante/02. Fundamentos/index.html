@@ -115,7 +115,7 @@
                         <tr><td><code>npm init -y</code></td><td>Crea un <code>package.json</code> básico</td></tr>
                         <tr><td><code>npm install pkg</code> / <code>-D pkg</code></td><td>Instala dependencia de producción o desarrollo (<code>devDependencies</code>)</td></tr>
                         <tr><td><code>npm start</code> / <code>npm run dev</code></td><td>Ejecuta scripts configurados en <code>package.json</code></td></tr>
-                        <tr><td><code>npm ci</code></td><td>Instala exactamente según <code>package-lock.json</code></td></tr>
+                        <tr><td><code>npm ci</code></td><td>Reconstruye dependencias si <code>package-lock.json</code> concuerda con el manifiesto (M07).</td></tr>
                     </tbody>
                 </table>
                 <pre class="code-block"><code>{
@@ -152,13 +152,16 @@
                     </tbody>
                 </table>
                 <pre class="code-block"><code>// Leer argumentos recibidos por línea de comandos: node suma.js 7 5
-const [aTexto, bTexto] = process.argv.slice(2);
-const a = Number(aTexto), b = Number(bTexto);
-if (!Number.isFinite(a) || !Number.isFinite(b)) {
-  console.error('Uso: node suma.js NUM1 NUM2');
-  process.exitCode = 1;
+const argumentos = process.argv.slice(2); // Excluye ejecutable y nombre del archivo.
+const [aTexto, bTexto] = argumentos; // Extrae los dos argumentos de texto.
+const a = Number(aTexto), b = Number(bTexto); // Convierte explícitamente ambos.
+const suma = a + b; // Calcula una vez; puede exceder el rango finito.
+if (argumentos.length !== 2 || !aTexto?.trim() || !bTexto?.trim() ||
+    !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(suma)) {
+  console.error('Uso: node suma.js NUM1 NUM2'); // Explica cómo corregir la entrada.
+  process.exitCode = 1; // Indica error sin terminar abruptamente el proceso.
 } else {
-  console.log(`Resultado: ${a + b}`);
+  console.log(`Resultado: ${suma}`); // Presenta la suma válida.
 }</code></pre>
             </div>
         </section>
@@ -171,7 +174,7 @@ if (!Number.isFinite(a) || !Number.isFinite(b)) {
             </div>
             <div class="glass-card">
                 <pre class="code-block"><code>const nombreCurso = 'Fundamentos de Node.js';
-const totalModulos = 26;
+const totalModulos = 17; // Cantidad real de módulos Node en esta academia.
 
 function presentarCurso(nombre, cantidad) {
   return `Bienvenido a ${nombre}. El programa tiene ${cantidad} módulos.`;
@@ -188,7 +191,7 @@ console.log(saludar('Fredy'));</code></pre>
                     <li><code>const</code> declara identificadores que no se reasignarán.</li>
                     <li><code>saludar(nombre)</code> recibe un argumento y devuelve un saludo personalizado.</li>
                     <li>Las comillas invertidas (<code>`...`</code>) permiten interpolar variables con <code>${...}</code>.</li>
-                    <li>Ejecuta en terminal con <code>node index.js</code> dentro de <code>NODE/Principiante/</code>.</li>
+                    <li>Guarda como <code>index.js</code> en una carpeta de práctica fuera del repositorio y ejecuta allí <code>node index.js</code>.</li>
                 </ul>
             </div>
         </section>
@@ -204,7 +207,7 @@ console.log(saludar('Fredy'));</code></pre>
 const PUERTO = 3000;
 
 const servidor = http.createServer((req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const url = new URL(req.url, 'http://127.0.0.1'); // Base fija para interpretar la ruta.
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   if (req.method === 'GET' && url.pathname === '/api/bienvenida') {
@@ -219,7 +222,7 @@ const servidor = http.createServer((req, res) => {
   res.end(JSON.stringify({ error: 'Ruta no encontrada' }));
 });
 
-servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));</code></pre>
+servidor.listen(PUERTO, '127.0.0.1', () => console.log(`API en http://127.0.0.1:${PUERTO}`));</code></pre>
             </div>
         </section>
 
@@ -305,7 +308,7 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · NODE:HTTP</span>
                 <h2 class="slide-title">🎛️ Simulador de Servidor HTTP &amp; Rutas</h2>
-                <p class="slide-lead">Elige el método, la ruta y los parámetros para ver cómo responde <code>node:http</code> en tiempo real.</p>
+                <p class="slide-lead">Elige método, ruta y parámetros para observar una simulación de HTTP en el navegador; no ejecuta <code>node:http</code> ni el servidor de la guía. Las rutas adicionales ilustran conceptos de M14.</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -487,16 +490,18 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
     return `hola ${nombre}`;
   }
   document.getElementById(&#x27;out&#x27;).innerHTML =
-    `&lt;div&gt;${presentarCurso(&#x27;Fundamentos de Node.js&#x27;, 26)}&lt;/div&gt;` +
+    `&lt;div&gt;${presentarCurso(&#x27;Fundamentos de Node.js&#x27;, 17)}&lt;/div&gt;` +
     `&lt;div&gt;${saludar(&#x27;Fredy&#x27;)}&lt;/div&gt;`;
 &lt;/script&gt;">Primer Programa CLI</button>
                     <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   function sumarDesdeCLI(argvSimulado) {
-    const [aTxt, bTxt] = argvSimulado.slice(2);
+    const argumentos = argvSimulado.slice(2); // Argumentos del programa.
+    const [aTxt, bTxt] = argumentos;
     const a = Number(aTxt), b = Number(bTxt);
-    if (!Number.isFinite(a) || !Number.isFinite(b)) return &#x27;❌ Uso: node suma.js NUM1 NUM2&#x27;;
-    return `✅ node suma.js ${a} ${b} ➔ Resultado: ${a + b}`;
+    const suma = a + b;
+    if (argumentos.length !== 2 || !aTxt?.trim() || !bTxt?.trim() || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(suma)) return &#x27;❌ Uso: node suma.js NUM1 NUM2&#x27;;
+    return `✅ node suma.js ${a} ${b} ➔ Resultado: ${suma}`;
   }
   document.getElementById(&#x27;out&#x27;).innerHTML =
     `&lt;div&gt;${sumarDesdeCLI([&#x27;node&#x27;, &#x27;suma.js&#x27;, &#x27;7&#x27;, &#x27;5&#x27;])}&lt;/div&gt;` +
@@ -553,19 +558,19 @@ servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));
                 const m = method.value;
                 const r = route.value;
                 const q = query.value;
-                const fullUrl = q ? `${r}?categoria=${q}` : r;
+                const fullUrl = q ? `${r}?categoria=${encodeURIComponent(q)}` : r; // Codifica el valor de consulta.
                 let status = 200;
                 let body = {};
                 if (m === 'POST' && r === '/api/cursos') {
                     status = 201;
                     body = { mensaje: 'Curso registrado', curso: { nombre: 'Express', categoria: q || 'backend' } };
-                } else if (r === '/api/bienvenida') {
+                } else if (m === 'GET' && r === '/api/bienvenida') {
                     body = { mensaje: 'Bienvenido a Node.js', modulo: 'Fundamentos' };
-                } else if (r === '/api/cursos') {
+                } else if (m === 'GET' && r === '/api/cursos') {
                     const all = [{ id: 1, nombre: 'HTML y CSS', categoria: 'frontend' }, { id: 2, nombre: 'Node.js', categoria: 'backend' }];
                     const filtered = q ? all.filter(c => c.categoria === q) : all;
                     body = { total: filtered.length, cursos: filtered };
-                } else if (r === '/api/estado') {
+                } else if (m === 'GET' && r === '/api/estado') {
                     body = { activo: true, runtime: 'Node.js v22 LTS' };
                 } else {
                     status = 404;

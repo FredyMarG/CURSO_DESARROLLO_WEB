@@ -155,7 +155,7 @@ curso-node/
 | `npm install -D paquete` | Instala una dependencia de desarrollo (`devDependencies`) |
 | `npm uninstall paquete` | Elimina una dependencia |
 | `npm run nombre` / `npm start` | Ejecuta un script configurado en `package.json` |
-| `npm ci` | Instala exactamente según `package-lock.json` |
+| `npm ci` | Reconstruye las dependencias del lockfile cuando concuerda con el manifiesto; profundiza en M07 |
 | `npm list --depth=0` | Lista las dependencias directas instaladas |
 
 ### Ejemplo explicado de `package.json`
@@ -194,7 +194,7 @@ curso-node/
 
 ```javascript
 const nombreCurso = 'Fundamentos de Node.js';
-const totalModulos = 26;
+const totalModulos = 17; // Cantidad real de módulos Node en esta academia.
 
 function presentarCurso(nombre, cantidad) {
   return `Bienvenido a ${nombre}. El programa tiene ${cantidad} módulos.`;
@@ -215,12 +215,12 @@ const servidor = http.createServer((req, res) => {
   res.end('¡Hola! Este mensaje viene desde un servidor Node.js.');
 });
 
-servidor.listen(PUERTO, () => {
-  console.log(`Servidor disponible en http://localhost:${PUERTO}`);
+servidor.listen(PUERTO, '127.0.0.1', () => {
+  console.log(`Servidor disponible en http://127.0.0.1:${PUERTO}`);
 });
 ```
 
-Ejecuta `node servidor.js`, abre `http://localhost:3000` en tu navegador y detén el servidor con **Ctrl + C**.
+Guarda el ejemplo en una carpeta temporal distinta del repositorio. El servidor escucha solo en loopback. Ejecuta `node servidor.js`, abre `http://127.0.0.1:3000` en tu navegador y detén el servidor con **Ctrl + C**.
 
 ---
 
@@ -279,7 +279,7 @@ const cursos = [
 ];
 
 const servidor = http.createServer((req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const url = new URL(req.url, 'http://127.0.0.1'); // Base fija para interpretar la ruta, no hace una petición.
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   if (req.method === 'GET' && url.pathname === '/api/bienvenida') {
@@ -296,13 +296,13 @@ const servidor = http.createServer((req, res) => {
   res.end(JSON.stringify({ error: 'Ruta no encontrada' }));
 });
 
-servidor.listen(PUERTO, () => console.log(`API lista en http://localhost:${PUERTO}`));
+servidor.listen(PUERTO, '127.0.0.1', () => console.log(`API lista en http://127.0.0.1:${PUERTO}`));
 ```
 
 Prueba en Git Bash con:
 ```bash
-curl -i http://localhost:3000/api/bienvenida
-curl -i http://localhost:3000/api/cursos
+curl -i http://127.0.0.1:3000/api/bienvenida
+curl -i http://127.0.0.1:3000/api/cursos
 ```
 
 ---
@@ -313,19 +313,69 @@ curl -i http://localhost:3000/api/cursos
 - **Nivel 2 — Aplicación:** Crea un script que reciba dos números desde `process.argv.slice(2)`, valide que sean finitos y muestre su suma; además, levanta un servidor en el puerto `3001` que devuelva JSON `{"mensaje":"Hola, estudiante"}`.
 - **Nivel 3 — Desafío:** Implementa rutas `/api/saludo`, `/api/version`, lectura de query param `?categoria=` en `/api/cursos` con `url.searchParams.get('categoria')` y respuesta `404` para rutas desconocidas.
 
-### Solucionario resumido
+### Pistas progresivas
+
+1. La terminal entrega texto: distingue una ausencia, cero intencional y texto vacío. Un servidor separa petición y respuesta.
+2. Usa `process.argv.slice(2)`, `Number.isFinite`, `node:http` y `new URL`.
+3. Comprueba que hay dos textos no vacíos antes de convertirlos y que la suma es finita. Para HTTP registra el manejador, escribe cabeceras, termina una sola respuesta y escucha en loopback.
+4. Compara con las soluciones siguientes después de intentar cada caso. Las partes de HTTP son anticipaciones guiadas de M14, no una exigencia de dominar todavía las APIs.
+
+### Solucionario razonado
+
+**Nivel 1:** guarda como `hola.js` en una carpeta de práctica y ejecuta `node hola.js` después de comprobar las versiones con `node -v`, `npm -v` y directorio con `pwd`.
+
+```javascript
+const nombre = 'Ana'; // Sustituye por tu nombre para identificar tu práctica.
+console.log(nombre, 'Módulo 02'); // Imprime el nombre y el módulo actual.
+console.log(process.version); // Consulta la versión real del runtime.
+```
+
+La primera línea muestra Ana Módulo 02; la segunda depende de tu Node local.
+
+**Nivel 2:** guarda el bloque de suma como `suma.js`.
 
 ```javascript
 // Nivel 2: suma con process.argv
-const [aTexto, bTexto] = process.argv.slice(2);
-const a = Number(aTexto), b = Number(bTexto);
-if (!Number.isFinite(a) || !Number.isFinite(b)) {
-  console.error('Uso: node suma.js NUM1 NUM2');
-  process.exitCode = 1;
+const argumentos = process.argv.slice(2); // Excluye ejecutable y nombre del archivo.
+const [aTexto, bTexto] = argumentos; // Extrae los dos argumentos de texto.
+const a = Number(aTexto), b = Number(bTexto); // Convierte explícitamente ambos.
+const suma = a + b; // Calcula una vez; puede exceder el rango finito.
+if (argumentos.length !== 2 || !aTexto?.trim() || !bTexto?.trim() ||
+    !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(suma)) {
+  console.error('Uso: node suma.js NUM1 NUM2'); // Explica cómo corregir la entrada.
+  process.exitCode = 1; // Indica error sin terminar abruptamente el proceso.
 } else {
-  console.log(`Resultado: ${a + b}`);
+  console.log(`Resultado: ${suma}`); // Presenta la suma válida.
 }
 ```
+
+`node suma.js 7 5` produce Resultado: 12; `node suma.js 0 -2` produce Resultado: -2. Rechaza `node suma.js "" 5`, un único argumento, tres argumentos, texto, Infinity y una suma no finita (por ejemplo 1e308 + 1e308). El contrato usa las conversiones de Number, por lo que también reconoce notación científica; no se trata todavía de validar cantidades de compra.
+
+La función solicitada por la presentación puede comprobarse por separado:
+
+```javascript
+function describirModulo(nombre, numero) { // Recibe los datos que forman la descripción.
+  return `Módulo ${numero}: ${nombre}`; // Interpola sin modificar los argumentos.
+}
+console.log(describirModulo('Fundamentos', 2)); // Módulo 2: Fundamentos
+```
+
+**Nivel 2 (servidor):** guarda como `saludo-http.js`.
+
+```javascript
+const http = require('node:http'); // Importa la API nativa, sin Express.
+const servidor = http.createServer((req, res) => { // Maneja cada petición local.
+  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); // Estado y formato.
+  res.end(JSON.stringify({ mensaje: 'Hola, estudiante' })); // Serializa y termina la respuesta.
+});
+servidor.listen(3001, '127.0.0.1', () => { // Escucha únicamente en tu equipo.
+  console.log('http://127.0.0.1:3001'); // Muestra la dirección de prueba.
+});
+```
+
+Ejecuta `node saludo-http.js`, desde otra terminal `curl -i http://127.0.0.1:3001/` (200 y JSON indicado) y detén con Ctrl+C.
+
+**Nivel 3:** guarda como `rutas.js`.
 
 ```javascript
 // Nivel 3: servidor con rutas y query params
@@ -344,10 +394,14 @@ http.createServer((req, res) => {
   }
   res.writeHead(404);
   res.end(JSON.stringify({ error: 'No encontrado' }));
-}).listen(3002, () => console.log('Servidor en puerto 3002'));
+}).listen(3002, '127.0.0.1', () => console.log('Servidor en puerto 3002'));
 ```
 
 ---
+
+Prueba `node rutas.js` y, en otra terminal, visita /api/saludo (200, mensaje Hola), /api/version (200, versión de ejemplo 1.0.0, no la de Node), /api/cursos?categoria=backend (200, categoria backend) y /no-existe (404). Usa el puerto 3002 y detén el proceso.
+
+**Modalidades del proyecto API de bienvenida:** guiada: copia y ejecuta el servidor preparado de la sección 11 y verifica sus dos rutas. Semiguiada: añade una ruta de estado y verifica GET y una ruta desconocida con curl, consultando el ejemplo y las pistas. Autónoma: en otra carpeta reconstruye el servidor sin copiarlo, documenta método, ruta, estado y tipo de contenido y compara al menos un caso correcto y uno desconocido; si agregas POST, adelanta únicamente el concepto y reserva lectura y validación del cuerpo para M14. No se requiere ningún framework. El simulador de la presentación representa una API didáctica más amplia, no ejecuta el servidor del ejercicio.
 
 ## 13. Hoja de trucos (Cheatsheet)
 
@@ -400,7 +454,7 @@ En el REPL compara Number.isInteger(3) y Number.isInteger('3'). Calcula 3 * 3500
 
 ### Solución razonada
 
-Solo el número pasa la prueba y el total es 10500. Exige además una cantidad positiva.
+Solo el número pasa la prueba y el total es 10500. Exige además una cantidad positiva si se trata de un artículo a comprar; en el pedido acumulado de los pasos M06–M08 se admite cero unidades con total cero. Son contratos de dominio distintos.
 
 ### Reto autónomo
 

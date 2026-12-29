@@ -88,8 +88,33 @@ const processBlocks = new Map([
         "Como process.stdin es un Readable Stream, puedes iterarlo con for await...of tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (cat datos.txt | node app.js). Un chunk puede contener más o menos de una línea: este ejemplo solo lee el primer fragmento, no sirve como parser de archivos completos."
     ]
 ]);
-// Equivalencias exactas de M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
+// Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
+    [
+        "02. Fundamentos",
+        [
+            [
+                "// Leer argumentos recibidos por línea de comandos: node suma.js 7 5 const [aTexto, bTexto] = process.argv.slice(2); const a = Number(aTexto), b = Number(bTexto); if (!Number.isFinite(a) || !Number.isFinite(b)) { console.error('Uso: node suma.js NUM1 NUM2'); process.exitCode = 1; } else { console.log(`Resultado: ${a + b}`); }",
+                "// Leer argumentos recibidos por línea de comandos: node suma.js 7 5 const argumentos = process.argv.slice(2); // Excluye ejecutable y nombre del archivo. const [aTexto, bTexto] = argumentos; // Extrae los dos argumentos de texto. const a = Number(aTexto), b = Number(bTexto); // Convierte explícitamente ambos. const suma = a + b; // Calcula una vez; puede exceder el rango finito. if (argumentos.length !== 2 || !aTexto?.trim() || !bTexto?.trim() || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(suma)) { console.error('Uso: node suma.js NUM1 NUM2'); // Explica cómo corregir la entrada. process.exitCode = 1; // Indica error sin terminar abruptamente el proceso. } else { console.log(`Resultado: ${suma}`); // Presenta la suma válida. }"
+            ],
+            [
+                "const nombreCurso = 'Fundamentos de Node.js'; const totalModulos = 26; function presentarCurso(nombre, cantidad) { return `Bienvenido a ${nombre}. El programa tiene ${cantidad} módulos.`; } function saludar(nombre) { return `hola ${nombre}`; } console.log(presentarCurso(nombreCurso, totalModulos)); console.log('Node.js:', process.version); console.log(saludar('Fredy'));",
+                "const nombreCurso = 'Fundamentos de Node.js'; const totalModulos = 17; // Cantidad real de módulos Node en esta academia. function presentarCurso(nombre, cantidad) { return `Bienvenido a ${nombre}. El programa tiene ${cantidad} módulos.`; } function saludar(nombre) { return `hola ${nombre}`; } console.log(presentarCurso(nombreCurso, totalModulos)); console.log('Node.js:', process.version); console.log(saludar('Fredy'));"
+            ],
+            [
+                "Ejecuta en terminal con node index.js dentro de NODE/Fundamentos/.",
+                "Guarda como index.js en una carpeta de práctica fuera del repositorio y ejecuta allí node index.js."
+            ],
+            [
+                "const http = require('node:http'); const PUERTO = 3000; const servidor = http.createServer((req, res) => { const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`); res.setHeader('Content-Type', 'application/json; charset=utf-8'); if (req.method === 'GET' && url.pathname === '/api/bienvenida') { res.writeHead(200); return res.end(JSON.stringify({ mensaje: 'Bienvenido al curso de Node.js', moduloActual: 'Fundamentos de Node.js' })); } res.writeHead(404); res.end(JSON.stringify({ error: 'Ruta no encontrada' })); }); servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));",
+                "const http = require('node:http'); const PUERTO = 3000; const servidor = http.createServer((req, res) => { const url = new URL(req.url, 'http://127.0.0.1'); // Base fija para interpretar la ruta. res.setHeader('Content-Type', 'application/json; charset=utf-8'); if (req.method === 'GET' && url.pathname === '/api/bienvenida') { res.writeHead(200); return res.end(JSON.stringify({ mensaje: 'Bienvenido al curso de Node.js', moduloActual: 'Fundamentos de Node.js' })); } res.writeHead(404); res.end(JSON.stringify({ error: 'Ruta no encontrada' })); }); servidor.listen(PUERTO, '127.0.0.1', () => console.log(`API en http://127.0.0.1:${PUERTO}`));"
+            ],
+            [
+                "Elige el método, la ruta y los parámetros para ver cómo responde node:http en tiempo real.",
+                "Elige método, ruta y parámetros para observar una simulación de HTTP en el navegador; no ejecuta node:http ni el servidor de la guía. Las rutas adicionales ilustran conceptos de M14."
+            ]
+        ]
+    ],
     [
         "07. NPM",
         [
@@ -194,6 +219,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["02. Fundamentos",["7d713c1107f42cd93a925cad1f445cc2e728b10093f311adbea418f73281618b","12b7474898c0901314656b578eeb0a6e9498fff5f04d3469d13775d28442624f"]],
     ["07. NPM",["7d356235cf38b3c3bc4beeade2e634561c1c5f9d8922fe34214883f54452ba62","3d7cbf0b7a6e0f3a7f14f83466ba1d20e8000ac0f731f0a6ad797ab45b87b4a8"]],
     // Huellas SHA-256 de la IIFE histórica y del reemplazo exacto: no se exceptúa el módulo completo.
     ['06. Modulos', ['78bfac363bf6fe1f21eabb4f97809012e393b802d837bf823a8fcfae765b464c', 'e8de7fcc0bb17390f8b696031e3d18e6349219292494311de32ca52b9f122947']],
@@ -247,7 +273,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'07. NPM':3,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'02. Fundamentos':5,'07. NPM':3,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.
