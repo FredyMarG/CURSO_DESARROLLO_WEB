@@ -2384,10 +2384,10 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   frame.style.width='1366px';
   await go('JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html');
   {
-    const route='JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html',key='webpaint_draft_v1',storage=browser().localStorage;
-    const prior=storage.getItem(key);
+    const route='JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html',key='webpaint_draft_v1';
+    const prior=browser().localStorage.getItem(key);
     try{
-      storage.removeItem(key);await go(route,d=>Boolean(d.getElementById('canvas')));
+      browser().localStorage.removeItem(key);await go(route,d=>Boolean(d.getElementById('canvas')));
       const d=page(),w=browser(),by=id=>d.getElementById(id),canvas=by('canvas');
       by('btnEraser').click();d.querySelector('[data-color="#10b981"]').click();
       check('JS Web Paint: cambia a pincel y sincroniza paleta',by('btnBrush').getAttribute('aria-pressed')==='true'&&by('btnEraser').getAttribute('aria-pressed')==='false'&&by('paintMode').textContent.includes('Pincel'));
@@ -2402,14 +2402,14 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       ext.focus();check('JS Web Paint: no secuestra el undo de campos externos',undo(ext)&&w.eval('history.length')===start+1);ext.remove();
       canvas.focus();check('JS Web Paint: undo local revierte un trazo',!undo(canvas)&&w.eval('history.length')===start);
       d.querySelector('[data-color="#fb7185"]').click();by('btnFill').click();by('btnSaveDraft').click();
-      const saved=JSON.parse(storage.getItem(key));check('JS Web Paint: conserva clave y color del fondo',saved.version===1&&saved.fondo==='#fb7185'&&saved.png.startsWith('data:image/png;base64,'));
+      const saved=JSON.parse(w.localStorage.getItem(key));check('JS Web Paint: conserva clave y color del fondo',saved.version===1&&saved.fondo==='#fb7185'&&saved.png.startsWith('data:image/png;base64,'));
       await go(route,d=>Boolean(d.getElementById('canvas')));await waitFor('Web Paint restaura borrador',()=>page().getElementById('paintMode').textContent.includes('restaurado'));
       check('JS Web Paint: restaura PNG y color de borrador',browser().eval('canvasBg')==='#fb7185'&&browser().eval('Array.from(ctx.getImageData(0,0,1,1).data).join(",")')==='251,113,133,255');
       for(const width of [320,375,390,768,1024,1366,1920]){
         frame.style.width=width+'px';await waitFor('Web Paint viewport '+width,()=>browser().innerWidth===width);
         const b=page().getElementById('btnBrush');b.focus();check('JS Web Paint: reflujo y foco '+width,page().documentElement.scrollWidth<=width+2&&page().activeElement===b);
       }
-    }finally{if(prior===null)storage.removeItem(key);else storage.setItem(key,prior);}
+    }finally{if(prior===null)browser().localStorage.removeItem(key);else browser().localStorage.setItem(key,prior);}
   }
   frame.style.width='1366px';
   await go('JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html');
