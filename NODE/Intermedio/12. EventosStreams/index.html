@@ -127,7 +127,7 @@ const gestor = new GestorTareas();
 gestor.on('error', (err) => console.error('Error controlado:', err.message));
 gestor.on('tarea:completada', (t) => console.log('OK:', t.nombre));</code></pre>
                 <div class="tip-box warn">
-                    <strong>⚠️ Regla crítica de Node.js:</strong> Si llamas a <code>emit('error', err)</code> y no hay ningún listener registrado para <code>'error'</code>, Node.js lanza la excepción y <strong>cierra el proceso</strong>.
+                    <strong>⚠️ Regla crítica de Node.js:</strong> Si llamas a <code>emit('error', err)</code> y no hay ningún listener registrado para <code>'error'</code>, Node.js lanza la excepción de forma síncrona; <strong>si no se captura, termina el proceso</strong>.
                 </div>
             </div>
         </section>
@@ -140,7 +140,7 @@ gestor.on('tarea:completada', (t) => console.log('OK:', t.nombre));</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Leer un archivo de 2 GB con <code>fs.readFile()</code> intentaría cargarlo entero en RAM y bloquearía o saturaría el proceso. Los <strong>Streams</strong> procesan la información por trozos pequeños (<em>chunks</em>, controlados por <code>highWaterMark</code>) manteniendo un consumo de memoria constante.
+                    Leer un archivo de 2 GB con <code>fs.readFile()</code> intentaría cargarlo entero en RAM y podría agotar la memoria. Los <strong>Streams</strong> procesan fragmentos; <code>highWaterMark</code> es un umbral de contrapresión, no un límite rígido de memoria. No acumules todos los fragmentos.
                 </p>
                 <table class="compare-table academy-mb-12">
                     <thead>
@@ -154,7 +154,8 @@ gestor.on('tarea:completada', (t) => console.log('OK:', t.nombre));</code></pre>
                 </table>
                 <pre class="code-block"><code>const lectura = fs.createReadStream('entrada.txt', { encoding: 'utf8', highWaterMark: 1024 });
 lectura.on('data', (chunk) => console.log('Chunk:', chunk.length));
-lectura.on('end', () => console.log('Lectura completada'));</code></pre>
+lectura.on('end', () => console.log('Lectura completada'));
+lectura.on('error', err => console.error('Error:', err.message));</code></pre>
             </div>
         </section>
 
@@ -166,7 +167,7 @@ lectura.on('end', () => console.log('Lectura completada'));</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Si un origen lee muy rápido (ej. disco SSD o red) y el destino escribe lento, la memoria se llena: a eso se le llama <strong><em>backpressure</em></strong>. En lugar del antiguo <code>.pipe()</code>, usa siempre <code>pipeline()</code> de <code>node:stream/promises</code> para encadenar streams de forma segura.
+                    Si el destino no puede consumir al ritmo del origen aparece <strong><em>backpressure</em></strong>. Tanto <code>.pipe()</code> como <code>pipeline()</code> regulan el flujo; <code>pipeline()</code> además coordina errores y cierres de la cadena.
                 </p>
                 <pre class="code-block academy-mb-12"><code>import fs from 'node:fs';
 import { pipeline } from 'node:stream/promises';
@@ -280,7 +281,7 @@ const aMayusculas = new Transform({
                     </thead>
                     <tbody>
                         <tr><td>Leer un <code>config.json</code> pequeño (&lt; 1 MB)</td><td><code>fs/promises.readFile()</code></td><td>Más simple y rápido de escribir</td></tr>
-                        <tr><td>Procesar logs, CSV, videos o copias grandes</td><td><code>createReadStream</code> + <code>pipeline()</code></td><td>Consume poca RAM sin importar el tamaño</td></tr>
+                        <tr><td>Procesar logs, CSV, videos o copias grandes</td><td><code>createReadStream</code> + <code>pipeline()</code></td><td>Evita acumular todo el archivo si cada etapa respeta la contrapresión</td></tr>
                         <tr><td>Desacoplar auditoría, emails o alertas</td><td><code>EventEmitter</code> (<code>on</code>, <code>once</code>, <code>emit</code>)</td><td>El emisor no depende de los consumidores</td></tr>
                     </tbody>
                 </table>
@@ -365,11 +366,11 @@ for await (const linea of rl) {
                     <span class="quiz-score">Puntaje: 0 / 3 (0 respondidas)</span>
                     <button class="quiz-reset-btn">↻ Reiniciar Quiz</button>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: un evento 'error' sin listener registrado provoca una excepción no capturada y detiene Node.js." data-err="Si nadie escucha 'error', Node.js lanza el error y termina el proceso.">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: un evento 'error' sin listener registrado provoca una excepción no capturada y detiene Node.js." data-err="Sin listener, emit lanza la excepción; si no se captura, termina el proceso.">
                     <div class="quiz-q-title">1. ¿Qué ocurre si llamas a <code>bus.emit('error', new Error('Fallo'))</code> sin haber registrado <code>bus.on('error', ...)</code>?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Se ignora silenciosamente</button>
-                        <button class="quiz-option" data-opt="b">Lanza la excepción y detiene el proceso Node.js</button>
+                        <button class="quiz-option" data-opt="b">Lanza la excepción; si no se captura, termina Node.js</button>
                         <button class="quiz-option" data-opt="c">Se convierte en una promesa pendiente</button>
                     </div>
                     <div class="quiz-feedback"></div>
@@ -495,7 +496,7 @@ for await (const linea of rl) {
                     code.textContent = `bus.once('sistema:listo', () => console.log('Listo'));\nbus.on('pedido:creado', onPedido);\nbus.emit('pedido:creado', { id: 'ORD-101' });`;
                 } else if (mode.value === 'error') {
                     stage.innerHTML = `
-                        <div style="color:#ff3358;">Sin gestor.on('error', ...): emit('error') detiene toda la app</div>
+                        <div style="color:#ff3358;">Sin gestor.on('error', ...): emit('error') lanza; sin captura, termina el proceso</div>
                         <div style="color:#00ff88;font-weight:700;">Con gestor.on('error', err => ...): error capturado sin caída</div>
                     `;
                     code.textContent = `gestor.on('error', (err) => console.error('Controlado:', err.message));\ngestor.emit('error', new Error('Nombre requerido'));`;

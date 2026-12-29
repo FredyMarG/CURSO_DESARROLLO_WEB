@@ -95,7 +95,7 @@
 
 const idPedido = randomUUID();
 const tokenSesion = randomBytes(32).toString('hex'); // 64 caracteres hex
-console.log({ idPedido, tokenSesion });</code></pre>
+console.log({ idPedido, longitudToken: tokenSesion.length }); // No se registra el token secreto.</code></pre>
                 <div class="tip-box warn academy-mt-12">
                     <strong>⚠️ Nunca uses <code>Math.random()</code> para seguridad:</strong> Es predecible y no sirve para tokens, códigos de recuperación ni claves.
                 </div>
@@ -110,7 +110,7 @@ console.log({ idPedido, tokenSesion });</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Un <strong>hash</strong> como <code>SHA-256</code> siempre produce la misma huella para un texto y solo sirve para verificar que un archivo no cambió. Para autenticar mensajes o <em>webhooks</em> necesitas <code>HMAC</code> (hash + clave secreta compartida).
+                    Un <strong>hash</strong> como <code>SHA-256</code> siempre produce la misma huella para un texto y permite comprobar integridad frente a una huella obtenida por un canal confiable; no demuestra por sí solo el origen. Para autenticar mensajes o <em>webhooks</em> necesitas <code>HMAC</code> (hash + clave secreta compartida).
                 </p>
                 <table class="compare-table academy-mb-12">
                     <thead>
@@ -136,7 +136,7 @@ const firma = createHmac('sha256', 'mi-secreto').update('evento=pago').digest('h
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    A diferencia de <code>SHA-256</code> (diseñado para ser rapidísimo), las contraseñas requieren funciones lentas y costosas en memoria/CPU como <code>scrypt</code> combinadas con una <strong>sal aleatoria única</strong> por usuario, evitando ataques de fuerza bruta y tablas arcoíris.
+                    A diferencia de <code>SHA-256</code> (diseñado para ser rapidísimo), las contraseñas requieren funciones lentas y costosas en memoria/CPU como <code>scrypt</code> combinadas con una <strong>sal aleatoria única</strong> por usuario, dificultando ataques de fuerza bruta y tablas arcoíris. El ejemplo síncrono es para una práctica de terminal: en un servidor usa la variante asíncrona (M16) para no bloquear el Event Loop al derivar claves.
                 </p>
                 <pre class="code-block academy-mb-12"><code>import { scryptSync, randomBytes } from 'node:crypto';
 
@@ -159,17 +159,20 @@ function hashPassword(password) {
             </div>
             <div class="glass-card">
                 <p class="academy-leading-160 academy-mb-10">
-                    El operador <code>===</code> se detiene en el primer byte distinto, lo que permite filtrar secretos midiendo tiempos. Usa <code>timingSafeEqual()</code> con dos <code>Buffer</code> de igual longitud:
+                    La comparación ordinaria <code>===</code> no garantiza tiempo constante. Usa <code>timingSafeEqual()</code> con dos <code>Buffer</code> de igual longitud; eso no garantiza que el flujo completo sea resistente a canales laterales. Valida primero el formato:
                 </p>
                 <pre class="code-block"><code>import { scryptSync, timingSafeEqual } from 'node:crypto';
 
 function verificarPassword(password, guardado) {
-  const [sal, hashHex] = guardado.split(':');
-  const hashOriginal = Buffer.from(hashHex, 'hex');
-  const hashIntento = scryptSync(password, sal, 64);
-
-  if (hashOriginal.length !== hashIntento.length) return false;
-  return timingSafeEqual(hashOriginal, hashIntento);
+  // El registro se valida antes de convertirlo: Buffer puede truncar hexadecimal inválido.
+  if (typeof password !== 'string' || typeof guardado !== 'string') return false;
+  const partes = guardado.split(':'); // Formato sal:derivado generado en el ejemplo anterior.
+  if (partes.length !== 2) return false; // Rechaza datos incompletos o separadores adicionales.
+  const [sal, hashHex] = partes;
+  if (!/^[a-f0-9]{32}$/i.test(sal) || !/^[a-f0-9]{128}$/i.test(hashHex)) return false;
+  const hashOriginal = Buffer.from(hashHex, 'hex'); // Exactamente 64 bytes.
+  const hashIntento = scryptSync(password, sal, 64); // Misma sal y longitud que al crear el registro.
+  return timingSafeEqual(hashOriginal, hashIntento); // Solo se comparan buffers de igual tamaño.
 }</code></pre>
             </div>
         </section>
@@ -223,14 +226,16 @@ const tag = cipher.getAuthTag();</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Servicios como Stripe o GitHub firman sus peticiones con <code>HMAC-SHA256</code>. Tu servidor recalcula la firma sobre el cuerpo crudo (<em>raw body</em>) usando el secreto compartido y la compara en tiempo constante:
+                    Ejemplo local con HMAC-SHA256 de 64 caracteres hexadecimales sin prefijos. El servidor recalcula el MAC sobre el cuerpo crudo (<em>raw body</em>) con el secreto compartido. Cada proveedor define su propio encabezado, formato, bytes firmados y controles de repetición: este ejemplo no implementa esas integraciones.
                 </p>
                 <pre class="code-block"><code>import { createHmac, timingSafeEqual } from 'node:crypto';
 
 function firmaValida(rawBody, firmaRecibidaHex, secreto) {
-  const esperada = createHmac('sha256', secreto).update(rawBody).digest();
-  const recibida = Buffer.from(firmaRecibidaHex, 'hex');
-  return esperada.length === recibida.length && timingSafeEqual(esperada, recibida);
+  // SHA-256 produce 32 bytes: exige primero una representación hexadecimal completa.
+  if (typeof firmaRecibidaHex !== 'string' || !/^[a-f0-9]{64}$/i.test(firmaRecibidaHex)) return false;
+  const esperada = createHmac('sha256', secreto).update(rawBody).digest(); // Bytes crudos recibidos.
+  const recibida = Buffer.from(firmaRecibidaHex, 'hex'); // 32 bytes tras validar.
+  return timingSafeEqual(esperada, recibida); // Compara los dos MAC, no cadenas.
 }</code></pre>
             </div>
         </section>
@@ -344,7 +349,7 @@ console.log('SHA-256:', hash.digest('hex'));</code></pre>
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="c" data-ok="Exacto: timingSafeEqual compara dos Buffers en tiempo constante evitando filtrar bytes por tiempo." data-err="=== se detiene en el primer carácter diferente; timingSafeEqual tarda siempre lo mismo.">
+                <div class="quiz-question" data-answer="c" data-ok="Exacto: timingSafeEqual compara dos Buffers en tiempo constante evitando filtrar bytes por tiempo." data-err="=== no garantiza una comparación en tiempo constante; timingSafeEqual requiere buffers de la misma longitud.">
                     <div class="quiz-q-title">2. ¿Qué método evita ataques de tiempo (<em>timing attacks</em>) al comparar firmas HMAC o hashes?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">===</button>
@@ -356,7 +361,7 @@ console.log('SHA-256:', hash.digest('hex'));</code></pre>
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: HMAC combina un hash con una clave secreta para verificar integridad y autenticidad." data-err="createHash no usa clave secreta; createHmac sí incorpora el secreto compartido.">
                     <div class="quiz-q-title">3. ¿Qué diferencia a <code>createHmac('sha256', secreto)</code> de <code>createHash('sha256')</code>?</div>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-opt="a">HMAC usa una clave secreta para autenticar quién firmó el mensaje</button>
+                        <button class="quiz-option" data-opt="a">HMAC autentica que el mensaje corresponde a una clave secreta compartida</button>
                         <button class="quiz-option" data-opt="b">HMAC siempre devuelve un UUID de 36 caracteres</button>
                         <button class="quiz-option" data-opt="c">HMAC reemplaza la necesidad de HTTPS</button>
                     </div>

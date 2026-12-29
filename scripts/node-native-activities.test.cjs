@@ -243,3 +243,99 @@ test('Node: paridad exacta de las 17 guías en lector offline tras el ajuste M11
     assert.deepEqual(Object.keys(context.window.DOCS_CONTENT).sort(), files);
     for (const file of files) assert.equal(context.window.DOCS_CONTENT[file], leerLF(path.join(apuntes, file)), file);
 });
+
+// M13: ejecuta los fragmentos literales de presentación y guía, no una copia de la lógica.
+test('M13: HMAC y contraseña rechazan hexadecimal truncado, tipos y formatos inválidos', t => {
+    const presentacion = leerLF(path.join(__dirname, '../NODE/Intermedio/13. CryptoSeguridad/index.html'));
+    const guia = leerLF(path.join(apuntes, 'CRYPTO Y SEGURIDAD.md'));
+    const fuentes = [bloques(presentacion), [...guia.matchAll(/\x60\x60\x60js\n([\s\S]*?)\x60\x60\x60/g)].map(m => m[1])];
+    const dir = temporal(t);
+    for (const [i, fragmentos] of fuentes.entries()) {
+        const firma = fragmentos.find(b => b.includes('function firmaValida('));
+        const verificar = fragmentos.find(b => b.includes('function verificarPassword('));
+        assert.ok(firma); assert.ok(verificar);
+        const archivo = 'crypto-' + i + '.mjs';
+        const prueba = [firma.replace(/^import.*\n/m, ''), verificar.replace(/^import.*\n/m, '')].join('\n');
+        fs.writeFileSync(path.join(dir, archivo), "import assert from 'node:assert/strict';\nimport {createHmac, scryptSync, timingSafeEqual} from 'node:crypto';\n" + prueba + "\n" +  
+            "const clave='ficticio', cuerpo=Buffer.from('hola');\n" +  
+            "const mac=createHmac('sha256',clave).update(cuerpo).digest('hex');\n" +  
+            "assert.equal(firmaValida(cuerpo,mac,clave),true);\n" +  
+            "for(const mal of [mac+'zz',mac+'0',null,42,mac.slice(2),'z'.repeat(64)]) assert.equal(firmaValida(cuerpo,mal,clave),false);\n" +  
+            "assert.equal(firmaValida(Buffer.from('otro'),mac,clave),false);\n" +  
+            "const sal='ab'.repeat(16), registro=sal+':'+scryptSync(clave,sal,64).toString('hex');\n" +  
+            "assert.equal(verificarPassword(clave,registro),true);\n" +  
+            "for(const mal of [registro+'zz',registro+':sobrante',null,42,':'+registro.split(':')[1], 'sin-separador']) assert.equal(verificarPassword(clave,mal),false);\n" +  
+            "assert.equal(verificarPassword('otra',registro),false);\nassert.equal(verificarPassword(null,registro),false);\n");
+        const resultado = ejecutar(archivo, dir);
+        assert.equal(resultado.status, 0, resultado.stderr);
+    }
+});
+
+// M12: ejecuta literalmente laboratorio y tres soluciones, en carpeta aislada.
+test('M12: eventos, error capturado, copia, gzip y filas reconstruidas desde disco', t => {
+    const guia = leerLF(path.join(apuntes, 'EVENTOS Y STREAMS.md'));
+    const fuentes = [...guia.matchAll(/\x60\x60\x60js\n([\s\S]*?)\x60\x60\x60/g)].map(m => m[1]);
+    const dir = temporal(t);
+    function correr(nombre, marca, esperado) {
+        const fuente = fuentes.find(b => b.includes(marca));
+        assert.ok(fuente, marca);
+        fs.writeFileSync(path.join(dir, nombre), fuente);
+        const r = ejecutar(nombre, dir);
+        assert.equal(r.status, 0, r.stderr);
+        assert.equal(r.stdout.trim().replace(/\r\n/g, '\n'), esperado);
+    }
+    correr('eventos-demo.mjs', "const bus = new EventEmitter(); // Los oyentes", 'Copia lista\ncafé\nError: ENOENT');
+    correr('basico.mjs', '// Emisor aislado.', 'inicio\nuno\ndos');
+    correr('monitor.mjs', 'class Monitor extends EventEmitter', 'listo\nDato vacío');
+    fs.writeFileSync(path.join(dir, 'notas.txt'), 'datos de práctica');
+    correr('comprimir.mjs', "fs.createReadStream('notas.txt')", '');
+    assert.equal(require('node:zlib').gunzipSync(fs.readFileSync(path.join(dir, 'notas.txt.gz'))).toString(), 'datos de práctica');
+    fs.writeFileSync(path.join(dir, 'cantidades.txt'), '1\r\n3\r\ntexto\r\n');
+    correr('cantidades.mjs', 'const lector = createInterface', 'Fila inválida: 3\nTotal: 14000');
+});
+
+// M14: lee las dos representaciones literales. Fuerza límites y cortes UTF-8 controlados;
+// el mismo contrato debe funcionar en ambos materiales, sin sustituir los ejemplos.
+test('M14: analizador de cuerpo JSON por bytes, caracteres partidos, límite y errores', async () => {
+    const html = leerLF(path.join(__dirname, '../NODE/Intermedio/14. HttpApi/index.html'));
+    const guia = leerLF(path.join(apuntes, 'HTTP Y APIS.md'));
+    const grupos = [bloques(html), [...guia.matchAll(/\x60\x60\x60js\n([\s\S]*?)\x60\x60\x60/g)].map(m => m[1])];
+    const { Readable } = require('node:stream');
+    for (const grupo of grupos) {
+        const fuente = grupo.find(b => b.includes('function leerBodyJson'));
+        assert.ok(fuente);
+        const leer = vm.runInNewContext(fuente+'\nleerBodyJson', {Buffer});
+        const bytes = Buffer.from('{"dato":"café🎓"}');
+        // Un byte por fragmento, incluyendo cortes dentro de é y 🎓.
+        const exacto = await leer(Readable.from(Array.from(bytes,b=>Buffer.from([b]))), bytes.length);
+        assert.equal(exacto.dato, 'café🎓');
+        await assert.rejects(leer(Readable.from([bytes]), bytes.length-1), /Payload demasiado grande/);
+        await assert.rejects(leer(Readable.from([Buffer.from('{"mal":')])), /JSON inválido/);
+        assert.equal(JSON.stringify(await leer(Readable.from([]))), '{}');
+        const falla = new Readable({read(){ this.destroy(Error('lectura fallida')); }});
+        await assert.rejects(leer(falla), /lectura fallida/);
+    }
+});
+
+// M14: cliente nativo publicado contra el servidor real del proyecto, sin red externa.
+// Se usa puerto efímero en CI para no competir por el puerto didáctico 3001.
+test('M14: cliente literal distingue 200, 404 y fallo de transporte sin complementos', async t => {
+    const guia = leerLF(path.join(apuntes, 'HTTP Y APIS.md'));
+    const fuente = [...guia.matchAll(/\x60\x60\x60js\n([\s\S]*?)\x60\x60\x60/g)].map(m => m[1]).find(b => b.includes('async function consultar(id)'));
+    assert.ok(fuente);
+    const {crearServidor} = require('../NODE/Proyectos/Intermedio/api-catalogo/servidor.cjs');
+    const servidor = crearServidor();
+    await new Promise((resolve,reject)=>{ servidor.once('error',reject); servidor.listen(0,'127.0.0.1',resolve); });
+    const puerto = servidor.address().port;
+    t.after(()=>{ if(servidor.listening) servidor.close(); });
+    const salidas = [];
+    const ejecutarCliente = () => vm.runInNewContext('(async()=>{'+fuente.replace('127.0.0.1:3001','127.0.0.1:'+puerto)+'\n})()', {
+        fetch, AbortSignal, console:{log:v=>salidas.push(v)}
+    });
+    await ejecutarCliente();
+    assert.deepEqual(salidas,['Encontrado: 1','No existe']);
+    await new Promise((resolve,reject)=>servidor.close(err=>err?reject(err):resolve()));
+    salidas.length=0;
+    await ejecutarCliente();
+    assert.deepEqual(salidas,['No se pudo consultar','No se pudo consultar']);
+});

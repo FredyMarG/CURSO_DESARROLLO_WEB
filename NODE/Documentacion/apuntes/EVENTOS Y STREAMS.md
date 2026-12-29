@@ -3,7 +3,7 @@
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  
 **Requisitos:** una rama LTS con soporte vigente (consulta M03), módulos M06, asincronía M09, archivos M10 y proceso M11  
-**Objetivo:** Dominar `node:events` (`EventEmitter`) y `node:stream` (`createReadStream`, `createWriteStream`, `pipeline`) para construir arquitecturas desacopladas y procesar archivos grandes sin saturar la memoria.
+**Objetivo:** Dominar `node:events` (`EventEmitter`) y `node:fs` (`createReadStream`, `createWriteStream`) y `node:stream/promises` (`pipeline`) para construir arquitecturas desacopladas y procesar archivos grandes sin saturar la memoria.
 
 ---
 
@@ -62,13 +62,13 @@ gestor.completar('Subir proyecto');
 gestor.completar('');
 ```
 
-> **Advertencia:** Si se emite `'error'` en un `EventEmitter` sin ningún listener registrado, Node.js lanza la excepción y **termina el proceso**.
+> **Advertencia:** Si se emite `'error'` en un `EventEmitter` sin ningún listener registrado, Node.js lanza la excepción de forma síncrona; **si nadie la captura, termina el proceso**. Un `try/catch` alrededor de esa llamada puede capturarla. Un listener asíncrono que rechaza una promesa requiere su propio manejo de errores.
 
 ---
 
 ## 3. `node:stream`: procesar datos por *chunks*
 
-Leer un archivo de 2 GB con `fs.readFile()` intenta cargarlo completo en RAM. Con un **Stream**, Node.js lee y procesa fragmentos (*chunks*) de forma progresiva con un uso mínimo de memoria.
+Leer un archivo de 2 GB con `fs.readFile()` intenta cargarlo completo en RAM. Con un **Stream**, Node.js lee y procesa fragmentos (*chunks*) de forma progresiva con un consumo que suele depender del búfer y del ritmo de procesamiento en lugar del tamaño total. `highWaterMark` es un umbral de contrapresión, no un límite rígido de memoria; acumular todos los fragmentos anula esa ventaja.
 
 | Tipo de Stream | Qué hace | Ejemplo nativo |
 |---|---|---|
@@ -90,7 +90,7 @@ lectura.on('error', (err) => console.error('Error en stream:', err.message));
 
 ## 4. `pipeline()` y *backpressure*
 
-Si un stream lector produce datos más rápido de lo que el escritor puede guardar en disco, se produce **backpressure** (contrapresión). Usar `.pipe()` simple no limpia recursos ni propaga errores automáticamente; en producción usa **`pipeline()`** de `node:stream/promises`:
+Si un stream lector produce datos más rápido de lo que el escritor puede guardar en disco, se produce **backpressure** (contrapresión). Tanto `.pipe()` como `pipeline()` gestionan la contrapresión. `.pipe()` por sí solo no coordina todos los errores y cierres de una cadena. Usa **`pipeline()`** de `node:stream/promises` para que el fallo se propague y se cierren los streams implicados:
 
 ```js
 import fs from 'node:fs';
@@ -127,6 +127,31 @@ try {
 1. Crea `eventos-demo.js` con `"type": "module"` en `package.json`.
 2. Implementa un `EventEmitter` que emita `'archivo:listo'` y `'error'`.
 3. Crea un archivo de texto y cópialo usando `pipeline(createReadStream(...), createWriteStream(...))`.
+4. Para una ejecución aislada, abre Git Bash, crea una carpeta temporal con `mktemp -d` y entra en ella. La extensión `.mjs` permite reutilizar ESM sin package.json. Guarda el siguiente archivo como `eventos-demo.mjs`; no requiere red ni paquetes:
+
+```js
+import { EventEmitter } from 'node:events'; // Avisos síncronos de la aplicación.
+import { createReadStream, createWriteStream } from 'node:fs'; // Origen y destino.
+import { writeFile, readFile } from 'node:fs/promises'; // Crear y comprobar una entrada pequeña.
+import { pipeline } from 'node:stream/promises'; // Coordina el ritmo y los errores de la copia.
+
+const bus = new EventEmitter(); // Los oyentes se registran antes de comenzar.
+bus.once('archivo:listo', () => console.log('Copia lista')); // Avisa una única vez.
+bus.on('error', err => console.log('Error:', err.code)); // Solo registra el código, no el archivo completo.
+await writeFile('entrada.txt', 'café\n'); // Datos ficticios UTF-8, dentro de la carpeta de práctica.
+for (const origen of ['entrada.txt', 'ausente.txt']) {
+  try {
+    await pipeline(createReadStream(origen), createWriteStream('copia.txt')); // Espera el cierre.
+    bus.emit('archivo:listo'); // Solo informa éxito si la copia terminó.
+    console.log((await readFile('copia.txt', 'utf8')).trim()); // Comprueba la copia pequeña.
+  } catch (err) {
+    bus.emit('error', err); // ENOENT se notifica sin finalizar abruptamente.
+  }
+}
+```
+
+5. Ejecuta `node eventos-demo.mjs`. Debes observar, en orden, `Copia lista`, `café`, `Error: ENOENT`. Una copia fallida puede dejar un destino vacío o incompleto, por eso no se anuncia éxito. No se ha simulado la entrada de disco.
+6. Predice qué ocurre si eliminas el listener de error. Para observar la excepción sin detener la sesión de terminal, ejecuta otra vez el archivo de práctica; el proceso hijo acabará con error. Restaura el listener. Elimina la carpeta temporal cuando termines, no los archivos del curso.
 
 ---
 
@@ -186,7 +211,53 @@ test('EventEmitter ejecuta once una sola vez', () => {
 - **Intermedio:** extiende `EventEmitter` en una clase `Monitor` que emita `'error'` si recibe un valor vacío y captúralo con `.on('error', ...)`.
 - **Avanzado:** comprime un archivo de texto usando `await pipeline(createReadStream(...), createGzip(), createWriteStream(...))`.
 
-### Solucionario rápido
+### Pistas escalonadas (antes de la solución)
+
+1. Distingue un aviso que ocurre una vez de uno que puede repetirse.
+2. Usa `EventEmitter`, `once`, `on`, `off` y `pipeline`; registra el listener de error antes de emitir.
+3. Emite dos veces cada evento, desuscribe el callback y vuelve a emitir. Para la copia, prepara el archivo antes de abrir el stream y comprueba también el fallo de origen.
+
+### Solucionario rápido (cuarta ayuda)
+
+**Básico:** guarda como `basico.mjs` y ejecuta con Node.
+
+```js
+import { EventEmitter } from 'node:events';
+const bus = new EventEmitter(); // Emisor aislado.
+bus.once('inicio', () => console.log('inicio')); // Se retira tras la primera llamada.
+const mensaje = texto => console.log(texto); // Conserva la referencia para poder retirarla.
+bus.on('mensaje', mensaje); // Recibe todos los avisos.
+bus.emit('inicio'); bus.emit('inicio'); // Una salida.
+bus.emit('mensaje', 'uno'); bus.emit('mensaje', 'dos'); // Dos salidas.
+bus.off('mensaje', mensaje); // Retira exactamente ese callback.
+bus.emit('mensaje', 'tres'); // No añade salida.
+```
+
+Espera tres líneas: `inicio`, `uno`, `dos`.
+
+**Intermedio:** guarda como `monitor.mjs` y prueba el valor válido y el vacío.
+
+```js
+import { EventEmitter } from 'node:events';
+class Monitor extends EventEmitter {
+  recibir(valor) { // Separa dato recibido de error del dominio.
+    if (typeof valor !== 'string' || !valor.trim()) {
+      this.emit('error', new Error('Dato vacío'));
+      return; // Detiene esta operación, no el proceso.
+    }
+    this.emit('dato', valor);
+  }
+}
+const monitor = new Monitor();
+monitor.on('error', err => console.log(err.message)); // Registra el motivo conocido.
+monitor.on('dato', valor => console.log(valor));
+monitor.recibir('listo');
+monitor.recibir('');
+```
+
+Espera `listo` y `Dato vacío`. Puedes usar callbacks en lugar de una clase si explicas la diferencia.
+
+**Avanzado:** crea `notas.txt` con texto ficticio en la carpeta de práctica. Guarda el código como `comprimir.mjs`, ejecuta `node comprimir.mjs` y comprueba que `notas.txt.gz` se crea. 
 ```js
 import fs from 'node:fs';
 import { pipeline } from 'node:stream/promises';
@@ -237,7 +308,26 @@ Crea cantidades.txt con 1 y 3 en líneas distintas. Usa createReadStream de node
 
 ### Solución razonada
 
-El acumulado es 14000. Comprueba cada línea antes de sumarla. Una línea vacía convertida con Number puede parecer un cero válido.
+El acumulado es 14000. Comprueba cada línea antes de sumarla. Una línea vacía convertida con Number puede parecer un cero válido. Guarda como `cantidades.mjs`, con `cantidades.txt` en la misma carpeta.
+
+```js
+import { createReadStream } from 'node:fs';
+import { createInterface } from 'node:readline';
+const lector = createInterface({ input: createReadStream('cantidades.txt'), crlfDelay: Infinity });
+let total = 0; // Acumula solo filas aceptadas.
+let fila = 0;
+for await (const linea of lector) {
+  fila += 1; // Identifica el error sin revelar el contenido completo.
+  if (!/^\d+$/.test(linea.trim())) {
+    console.log('Fila inválida:', fila);
+    continue;
+  }
+  total += Number(linea) * 3500;
+}
+console.log('Total:', total);
+```
+
+Ejecuta `node cantidades.mjs`. Para 1 y 3 espera `Total: 14000`; agrega texto como tercera fila y espera también `Fila inválida: 3`.
 
 ### Reto autónomo
 

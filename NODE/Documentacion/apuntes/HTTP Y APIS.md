@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   res.end(JSON.stringify({ metodo: req.method, ruta: req.url }));
 });
 
-server.listen(3000, () => console.log('API en http://localhost:3000'));
+server.listen(3000, '127.0.0.1', () => console.log('API en http://127.0.0.1:3000')); // Solo local.
 ```
 
 ---
@@ -31,7 +31,7 @@ server.listen(3000, () => console.log('API en http://localhost:3000'));
 Nunca dividas `req.url` a mano con `.split('?')`: usa la clase estándar `URL`:
 
 ```js
-const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+const url = new URL(req.url || '/', 'http://localhost'); // Base fija para interpretar rutas, sin red.
 const pathname = url.pathname;                 // ej. "/api/cursos"
 const categoria = url.searchParams.get('cat'); // ej. "/api/cursos?cat=node" -> "node"
 ```
@@ -45,15 +45,15 @@ const categoria = url.searchParams.get('cat'); // ej. "/api/cursos?cat=node" -> 
 ```js
 function leerBodyJson(req, maxBytes = 1e6) {
   return new Promise((resolve, reject) => {
-    const chunks = [];
+    const chunks = []; // Acumula buffers, no cadenas separadas.
     let bytes = 0;
     let excedido = false;
     req.on('data', (chunk) => {
       if (excedido) return;
-      bytes += chunk.length;
+      bytes += chunk.length; // Cuenta bytes de Buffer; no unidades UTF-16.
       if (bytes > maxBytes) {
         excedido = true;
-        req.destroy();
+        req.destroy(); // Cierra la entrada: puede no llegar una respuesta HTTP.
         reject(new Error('Payload demasiado grande'));
         return;
       }
@@ -62,12 +62,11 @@ function leerBodyJson(req, maxBytes = 1e6) {
     req.on('end', () => {
       if (excedido) return;
       try {
-        const raw = Buffer.concat(chunks).toString('utf8');
+        const raw = Buffer.concat(chunks).toString('utf8'); // Decodifica tras juntar bytes.
         resolve(raw ? JSON.parse(raw) : {});
-      }
-      catch { reject(new Error('JSON inválido en el body')); }
+      } catch { reject(new Error('JSON inválido en el body')); }
     });
-    req.on('error', reject);
+    req.on('error', reject); // Propaga errores de lectura.
   });
 }
 ```
@@ -162,12 +161,14 @@ flowchart LR
 Desde Node 18+, `fetch()` es nativo sin instalar librerías externas. En backend conviene fijar siempre un *timeout* para que un servicio externo lento no agote las conexiones de tu servidor:
 
 ```js
-const res = await fetch('https://api.ejemplo.com/usuarios', {
+// En otra terminal, deja ejecutándose el servidor local del apartado 1.
+const res = await fetch('http://127.0.0.1:3000/api/salud', {
   signal: AbortSignal.timeout(5000),
   headers: { 'Accept': 'application/json' }
 });
 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-const usuarios = await res.json();
+const respuesta = await res.json();
+console.log(respuesta); // { metodo: 'GET', ruta: '/api/salud' } con el servidor del apartado 1.
 ```
 
 ---
@@ -185,7 +186,7 @@ process.on('SIGTERM', () => {
 ```
 
 - Configura límites de tamaño al leer el body de `req` (`for await (const chunk of req)`) para prevenir ataques DoS por memoria.
-- Devuelve siempre `Content-Type` explícito y códigos HTTP semánticos (`201 Created`, `204 No Content`, `400 Bad Request`, `404 Not Found`, `500 Internal Server Error`).
+- Para respuestas con cuerpo, devuelve `Content-Type` explícito; 204 no tiene cuerpo. Usa códigos HTTP semánticos (`201 Created`, `204 No Content`, `400 Bad Request`, `404 Not Found`, `500 Internal Server Error`).
 
 ---
 
@@ -194,7 +195,7 @@ process.on('SIGTERM', () => {
 1. **Olvidar llamar a `res.end()`:** La petición queda colgada hasta expirar por timeout en el navegador.
 2. **Enviar cabeceras después de `res.end()` o escribir en el stream:** Lanza `ERR_HTTP_HEADERS_SENT`.
 3. **Concatenar `req` sin límite de bytes:** Un payload malicioso de varios GB puede provocar *Out of Memory*.
-4. **No manejar errores de JSON en `JSON.parse(body)`:** Si el cliente envía JSON inválido sin `try/catch`, cae el proceso completo.
+4. **No manejar errores de JSON en `JSON.parse(body)`:** la excepción debe capturarse; si queda sin manejar puede terminar el proceso. Devuelve 400 cuando la conexión siga disponible.
 
 ---
 
@@ -211,7 +212,7 @@ process.on('SIGTERM', () => {
 | Elemento | Uso Principal |
 | :--- | :--- |
 | `http.createServer((req, res) => ...)` | Crea un servidor HTTP nativo |
-| `new URL(req.url, \`http://${req.headers.host}\`)` | Parsea pathname y query params con seguridad |
+| `new URL(req.url, 'http://localhost')` | Parsea pathname y query params; usa una base fija, no la cabecera Host sin validar |
 | `res.writeHead(200, { 'Content-Type': 'application/json' })` | Envía código HTTP y cabeceras |
 | `res.end(JSON.stringify(data))` | Cierra y envía la respuesta |
 | `fetch(url, { signal: AbortSignal.timeout(5000) })` | Peticiones salientes con timeout nativo |
@@ -237,11 +238,42 @@ console.log(cuerpo.length, Buffer.byteLength(cuerpo, "utf8"));
 
 ## Intermedio · HTTP y adaptadores
 
-Un 404 del catálogo significa que el producto no existe. Un fallo de transporte impide averiguarlo. Si ambos se convierten en null, el usuario recibe un diagnóstico incorrecto.
+En el contrato del catálogo nativo de este curso, un 404 de la ruta de producto indica que no existe. Un fallo de transporte impide averiguarlo. Si ambos se convierten en null, el usuario recibe un diagnóstico incorrecto.
 
-### Ejercicio guiado
+### Ejercicio guiado obligatorio — Node nativo
 
-En NODE/Proyectos/Tareas/pedidos ejecuta npm ci y luego node cli.js --cliente fetch --cantidad 3. Repite con axios. Lee interpretar y el interceptor de respuesta en adaptadores.js.
+Abre [la guía del proyecto API catálogo](../../Proyectos/Intermedio/api-catalogo/documentacion/01-guia-construccion.md) y ejecuta su servidor con `npm start` (solo ejecuta Node, no instala dependencias). En otra terminal Git Bash ejecuta `curl -i http://127.0.0.1:3001/productos/1`, luego `curl -i http://127.0.0.1:3001/productos/99` y finalmente detén el servidor con Ctrl+C. Repite una consulta: el último fallo ya no es un 404, sino que no hubo respuesta HTTP.
+
+**Predicción y pistas:**
+1. Separa un fallo del transporte de un recurso ausente.
+2. Usa `fetch`, `res.ok`, `res.status` y `try/catch`.
+3. Prueba primero un recurso conocido y después otro ausente; detén el servidor antes de la tercera petición.
+
+**Solucionario (cuarta ayuda):** guarda este archivo como `cliente.mjs` en una carpeta temporal, con la API ejecutándose. No requiere npm ni conexión externa.
+
+```js
+async function consultar(id) {
+  try {
+    const res = await fetch('http://127.0.0.1:3001/productos/' + id, {
+      signal: AbortSignal.timeout(5000) // Limita espera local sin bloquear todo el proceso.
+    });
+    if (res.status === 404) return 'No existe';
+    if (!res.ok) return 'HTTP ' + res.status;
+    const producto = await res.json(); // Interpreta el cuerpo solo cuando el estado es exitoso.
+    return 'Encontrado: ' + producto.id;
+  } catch {
+    return 'No se pudo consultar'; // No confundir con ausencia del producto.
+  }
+}
+console.log(await consultar(1));
+console.log(await consultar(99));
+```
+
+Con el servidor: `Encontrado: 1` y `No existe`. Tras detenerlo: dos veces `No se pudo consultar`. Explica por qué no son equivalentes. Reto autónomo: diagnostica `/productos/1abc` sin convertir el identificador a un número parcial; comprueba 404 y justifica la decisión.
+
+### Práctica avanzada complementaria (voluntaria, paquetes externos)
+
+Solo después de la API nativa y de comprender el patrón adaptador, puedes comparar clientes y herramientas externas. Requiere instalación npm/conexión según el proyecto. En NODE/Proyectos/Tareas/pedidos ejecuta npm ci y luego node cli.js --cliente fetch --cantidad 3. Repite con axios. Lee interpretar y el interceptor de respuesta en adaptadores.js.
 
 ### Solución razonada
 

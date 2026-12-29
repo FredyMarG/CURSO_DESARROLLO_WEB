@@ -82,7 +82,7 @@
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Todo framework como Express o Fastify se apoya sobre <code>node:http</code>. En cada petición recibes <code>req</code> (un <em>Readable Stream</em> con método, URL y cabeceras) y <code>res</code> (un <em>Writable Stream</em> para responder):
+                    Express y otros frameworks web utilizan las APIs HTTP de Node.js; no son el runtime ni se necesitan para esta práctica. En cada petición recibes <code>req</code> (un <em>Readable Stream</em> con método, URL y cabeceras) y <code>res</code> (un <em>Writable Stream</em> para responder):
                 </p>
                 <pre class="code-block"><code>import http from 'node:http';
 
@@ -91,7 +91,7 @@ const server = http.createServer((req, res) => {
   res.end(JSON.stringify({ metodo: req.method, url: req.url }));
 });
 
-server.listen(3000, () => console.log('API lista en :3000'));</code></pre>
+server.listen(3000, '127.0.0.1', () => console.log('API lista en :3000'));</code></pre>
             </div>
         </section>
 
@@ -105,12 +105,13 @@ server.listen(3000, () => console.log('API lista en :3000'));</code></pre>
                 <p class="academy-leading-165 academy-mb-12">
                     Evita cortar <code>req.url</code> a mano con <code>split('?')</code>. La clase global <code>URL</code> separa limpiamente la ruta base (<code>pathname</code>) de los parámetros de consulta (<code>searchParams</code>):
                 </p>
-                <pre class="code-block"><code>const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+                <pre class="code-block"><code>const url = new URL(req.url || '/', 'http://localhost'); // Base fija, no hace red.
 const { pathname, searchParams } = url;
 
 // Ej: GET /api/cursos?nivel=node&amp;limite=5
 const nivel = searchParams.get('nivel');         // "node"
-const limite = Number(searchParams.get('limite')) || 10;</code></pre>
+const valor = searchParams.get('limite');
+const limite = valor === null ? 10 : Number(valor); // Validar entero/rango antes de usar.</code></pre>
             </div>
         </section>
 
@@ -125,18 +126,32 @@ const limite = Number(searchParams.get('limite')) || 10;</code></pre>
                     En <code>node:http</code> el cuerpo JSON no llega en una sola variable: llega en fragmentos por el stream <code>req</code>. Debes juntarlos imponiendo un límite máximo (ej. 1 MB) para proteger la memoria del servidor:
                 </p>
                 <pre class="code-block"><code>function leerBodyJson(req, maxBytes = 1e6) {
-  return new Promise((resolve, reject) => {
-    let raw = '';
-    req.on('data', (chunk) => {
-      raw += chunk;
-      if (raw.length > maxBytes) { req.destroy(); reject(new Error('Payload > 1MB')); }
+  return new Promise((resolve, reject) =&gt; {
+    const chunks = []; // Acumula buffers, no cadenas separadas.
+    let bytes = 0;
+    let excedido = false;
+    req.on('data', (chunk) =&gt; {
+      if (excedido) return;
+      bytes += chunk.length; // Cuenta bytes de Buffer; no unidades UTF-16.
+      if (bytes &gt; maxBytes) {
+        excedido = true;
+        req.destroy(); // Cierra la entrada: puede no llegar una respuesta HTTP.
+        reject(new Error('Payload demasiado grande'));
+        return;
+      }
+      chunks.push(chunk);
     });
-    req.on('end', () => {
-      try { resolve(raw ? JSON.parse(raw) : {}); }
-      catch { reject(new Error('JSON inválido')); }
+    req.on('end', () =&gt; {
+      if (excedido) return;
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8'); // Decodifica tras juntar bytes.
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch { reject(new Error('JSON inválido en el body')); }
     });
+    req.on('error', reject); // Propaga errores de lectura.
   });
 }</code></pre>
+                <p>Cuenta bytes y decodifica UTF-8 tras unir fragmentos. <code>req.destroy()</code> puede cerrar la conexión sin 413; una respuesta 413 requiere coordinar el cierre y el flujo de entrada. Es un ejemplo didáctico, no una defensa completa.</p>
             </div>
         </section>
 
@@ -170,7 +185,7 @@ const limite = Number(searchParams.get('limite')) || 10;</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Si tu frontend corre en otro puerto (ej. <code>:5500</code>) y llama a tu API Node.js (<code>:3000</code>), el navegador exige cabeceras <code>Access-Control-Allow-*</code> y envía antes una petición de permiso <code>OPTIONS</code>:
+                    Si tu frontend corre en otro puerto (ej. <code>:5500</code>) y llama a tu API Node.js (<code>:3000</code>), el navegador exige cabeceras <code>Access-Control-Allow-*</code>; algunas peticiones requieren antes un preflight <code>OPTIONS</code>. Las cabeceras pertinentes también van en la respuesta real:
                 </p>
                 <pre class="code-block"><code>const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -217,7 +232,7 @@ assert.equal(res.status, 200);</code></pre>
             </div>
         
             <div class="callout callout-tip academy-mt-14">
-                <strong>⏱️ Timeout seguro en backend:</strong> usa <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code> para evitar que una API externa lenta bloquee tu servidor.
+                <strong>⏱️ Timeout seguro en backend:</strong> usa <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code> para limitar el tiempo de espera de la petición saliente; otras solicitudes pueden continuar.
             </div>
         </section>
 
