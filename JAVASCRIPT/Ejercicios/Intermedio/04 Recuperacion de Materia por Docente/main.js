@@ -1,16 +1,20 @@
-/** Asigna semanas de recuperación a estudiantes de ejemplo. */
+/**
+ * Asigna semanas de recuperación a estudiantes ficticios.
+ * Depende de los controles, cuadrícula y región de estado de index.html;
+ * no almacena datos fuera de la sesión ni hace peticiones a un servidor.
+ */
 const panel = document.getElementById("solucion"); // Panel de solución.
 const grid = document.querySelector(".grid-container"); // Lista de estudiantes.
 const confirmar = document.getElementById("confirmar"); // Acción de confirmación.
 const resultado = document.getElementById("resultado"); // Mensaje accesible.
-// Constante alumnos: inicializa el arreglo de elementos ([).
+// Cada objeto reúne datos de un alumno; la propiedad semana se añade al confirmar.
 const alumnos = [
     {nombre:"Juan Perez",email:"juan@example.com",materia:"Matemáticas"},
     {nombre:"Ana Gomez",email:"ana@example.com",materia:"Cálculo 2"},
     {nombre:"Facundo Lopez",email:"facundo@example.com",materia:"Física 1"}
 ]; // Datos ficticios para la práctica.
 let confirmado = false; // Mantiene el estado al volver a abrir el panel.
-// Función renderizar (sin parámetros): encapsula esta lógica de 4 Recuperacion de Materia por Docente.
+// Crea cuatro celdas por alumno: nombre, correo, materia y selector de semana.
 function renderizar() {
     if (grid.children.length) return; // Evita duplicar filas o perder selecciones.
     for (const alumno of alumnos) { // Recorre los registros.
@@ -51,12 +55,14 @@ confirmar.addEventListener("click",()=> {
     }
     for (const [i,select] of selects.entries()) { // Guarda los datos validados.
         alumnos[i].semana = select.value; // Actualiza el estado en memoria.
-        const celda = select.parentElement;
-        celda.classList.add("academy-feedback-added");
+        const celda = select.parentElement; // Conserva la cuarta celda para mostrar el resultado.
+        celda.classList.add("academy-feedback-added"); // Diferencia visualmente la asignación confirmada.
         celda.textContent = select.value + " · Confirmada"; // Reemplaza el control por la semana.
     }
     confirmado = true; // Marca el estado final.
     confirmar.hidden = true; // Impide cambios accidentales.
     resultado.className = "resultado-msg academy-feedback-result academy-feedback-success"; // Estado positivo.
     resultado.textContent = "Semanas asignadas en esta sesión."; // No afirma persistencia en un servidor.
+    // Al ocultar el botón activo, traslada el foco al resultado visible; tabindex="-1" evita añadir una parada Tab.
+    resultado.focus();
 });

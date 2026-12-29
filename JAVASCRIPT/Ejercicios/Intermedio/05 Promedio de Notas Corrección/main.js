@@ -1,8 +1,8 @@
 /**
  * @file main.js
  * @description Lógica de negocio para la gestión de promedios académicos.
- * Incluye validación de entradas, cálculos matemáticos, manejo de errores 
- * y manipulación dinámica del DOM para feedback visual.
+ * Incluye validación de entradas, cálculos matemáticos, manejo de errores
+ * y manipulación del DOM de index.html (formulario y diálogo nativo). No usa servidor.
  * @author Gemini Code Assist
  */
 
@@ -22,8 +22,7 @@ const nota1 = Math.floor(Math.random() * 10) + 1;
 const nota2 = Math.floor(Math.random() * 10) + 1;
 
 /**
- * Evento para confirmar la lectura del resultado.
- * Muestra la sección de "solución" final en el documento.
+ * Abre la práctica y dirige el foco al campo donde se ingresa la tercera nota.
  */
 btnAceptar.addEventListener("click", () => {
     solucionSection.hidden = false;
@@ -64,7 +63,7 @@ notaForm.addEventListener("submit", evento => {
  * Mapea un promedio numérico a una descripción textual (Mensaje cualitativo).
  * @param {number} pr - El promedio calculado del alumno.
  * @returns {string} Mensaje descriptivo correspondiente a la nota.
- * @note Se usa Math.round() para normalizar el valor y poder compararlo en el switch.
+ * @note Math.round() selecciona la categoría cualitativa; no decide la aprobación.
  */
 const definirMensaje = (pr) => {
     let resultado;
@@ -88,6 +87,22 @@ const definirMensaje = (pr) => {
 };
 
 /**
+ * Presenta dos decimales. Si el redondeo coincide con el umbral de 7
+ * pero el número calculado no, explicita el valor sin ese redondeo.
+ * Así la vista no muestra un 7.00 aparentemente exacto con un veredicto contrario.
+ * @param {number} promedio - Resultado numérico ya validado.
+ * @returns {string} Texto que distingue presentación y decisión.
+ */
+function formatearPromedio(promedio) {
+    const redondeado = promedio.toFixed(2); // Solo convierte a texto, no altera el número.
+    if (redondeado === "7.00" && promedio !== 7) {
+        // Cuando el formato oculta de qué lado del umbral estamos, muestra el valor calculado.
+        return `${redondeado} (redondeado; sin redondear: ${promedio}, ${promedio < 7 ? "inferior" : "superior"} a 7)`;
+    }
+    return redondeado;
+}
+
+/**
  * Realiza el cálculo del promedio y verifica el estado de aprobación.
  * @param {number} nota1 - Primera nota aleatoria.
  * @param {number} nota2 - Segunda nota aleatoria.
@@ -99,7 +114,7 @@ const verificarNota = (nota1, nota2, prevRes) => {
     const promedio = (nota1 + nota2 + prevRes) / 3;
     
     // Registro en consola para facilitar el rastreo (Debugging)
-    console.log(`Cálculo: (${nota1} + ${nota2} + ${prevRes}) / 3 = ${promedio.toFixed(2)}`);
+    console.log(`Cálculo: (${nota1} + ${nota2} + ${prevRes}) / 3 = ${formatearPromedio(promedio)}`);
     
     // Bifurca la lógica cuando se cumple (promedio >= 7).
     if (promedio >= 7) {
@@ -115,8 +130,8 @@ const verificarNota = (nota1, nota2, prevRes) => {
  * Orquestador de la visualización del Modal.
  * @param {string} res - Estado final (Aprobado, Desaprobado o Error).
  * @param {string} msg - Mensaje cualitativo.
- * @param {number} prevRes - La nota capturada del input.
- * @param {number} promedio - El promedio resultante.
+ * @param {number|null} prevRes - La nota capturada del input, o null ante error.
+ * @param {number|null} promedio - El promedio resultante, o null ante error.
  */
 const abrirModal = (res, msg, prevRes, promedio) => {
     // Actualización de texto en la vista
@@ -126,7 +141,7 @@ const abrirModal = (res, msg, prevRes, promedio) => {
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     document.querySelector(".tercera").textContent = prevRes === null ? "" : `Nota 3: ${prevRes}`;
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    document.querySelector(".promedio").textContent = promedio === null ? "" : `Promedio: ${promedio.toFixed(2)}`;
+    document.querySelector(".promedio").textContent = promedio === null ? "" : `Promedio: ${formatearPromedio(promedio)}`;
     
     // Referencia el nodo ".resultado" en resElement para leer entradas o reflejar cambios en pantalla.
     const resElement = document.querySelector(".resultado");

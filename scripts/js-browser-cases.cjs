@@ -2279,6 +2279,83 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
 
+  // Recuperación docente: el foco no debe perderse al retirar el botón que confirma.
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),open=by('aceptar'),confirm=by('confirmar'),status=by('resultado');
+    open.click();open.click();
+    const selects=[...d.querySelectorAll('.semana-elegida')];
+    check('JS recuperación: tres selectores sin duplicación',selects.length===3&&d.querySelector('.grid-container').children.length===12);
+    confirm.focus();confirm.click();
+    check('JS recuperación: la falta de selección devuelve foco y aria-invalid',d.activeElement===selects[0]&&selects[0].getAttribute('aria-invalid')==='true');
+    selects.forEach((s,i)=>s.value=i===1?'Semana 2':'Semana 1');
+    confirm.focus();confirm.click();
+    check('JS recuperación: resultado confirmado visible y enfocado',confirm.hidden&&d.activeElement===status&&status.getAttribute('role')==='status'&&status.textContent.includes('Semanas asignadas')&&d.querySelectorAll('.semana-elegida').length===0);
+    check('JS recuperación: tres valores confirmados', [...d.querySelectorAll('.semana')].map(s=>s.textContent).join('|')==='Semana 1 · Confirmada|Semana 2 · Confirmada|Semana 1 · Confirmada');
+    open.click();check('JS recuperación: volver a abrir conserva asignación',d.querySelector('.grid-container').children.length===12&&d.querySelectorAll('.semana-elegida').length===0);
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Recuperación docente viewport '+width,()=>w.innerWidth===width);
+      status.focus();check('JS recuperación: reflujo y foco '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===status&&status.getBoundingClientRect().width>0);
+    }
+  }
+  frame.style.width='1366px';
+  // El caso de umbral utiliza valores conocidos para no depender de las dos notas aleatorias de la práctica.
+  await go('JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),input=by('nota'),dialog=d.querySelector('dialog');
+    by('aceptar').click();
+    const fmt=w.eval('[formatearPromedio(6.999),formatearPromedio(7),formatearPromedio(7.001)]');
+    check('JS promedio: el valor redondeado no oculta el umbral',fmt[0].includes('inferior a 7')&&fmt[1]==='7.00'&&fmt[2].includes('superior a 7'));
+    // Los valores de la interfaz siguen siendo aleatorios: ejecuta el formulario tal como se publica.
+    input.value='7';by('guardar').focus();by('guardar').click();
+    check('JS promedio: abre diálogo y el resultado anuncia el estado',dialog.open&&['Aprobado','Desaprobado'].includes(d.querySelector('.resultado').textContent));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Promedio docente viewport '+width,()=>w.innerWidth===width);
+      const bounds=dialog.getBoundingClientRect(),close=dialog.querySelector('.modal__close-button');close.focus();
+      check('JS promedio: reflujo del diálogo y foco '+width,d.documentElement.scrollWidth<=width+2&&bounds.width<=width+2&&d.activeElement===close);
+    }
+    dialog.close();await waitFor('Promedio devuelve foco',()=>d.activeElement===by('guardar'));
+    check('JS promedio: devuelve foco al botón',d.activeElement===by('guardar'));
+  }
+  frame.style.width='1366px';
+
+  await go('JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/index.html');
+  {
+    const d=page(),w=browser(),selector=d.getElementById('coflaEscenario'),button=d.getElementById('aceptar'),out=d.querySelector('.materias'),other=d.querySelector('.academy-hints-panel summary');
+    selector.value='error';button.focus();button.click();
+    await waitFor('Cofla rechazo con foco',()=>!button.disabled&&out.textContent.includes('La materia no existe'));
+    check('JS Cofla: devuelve foco tras rechazo',d.activeElement===button);
+    selector.value='ok';button.focus();button.click();other.focus();
+    await waitFor('Cofla éxito sin robar foco',()=>!button.disabled&&out.textContent.includes('7.80'));
+    check('JS Cofla: no roba foco durante consulta',d.activeElement===other&&out.querySelectorAll('.academy-progress-row').length===5);
+    button.focus();button.click();
+    await waitFor('Cofla repetición',()=>!button.disabled&&out.textContent.includes('7.80'));
+    check('JS Cofla: repetición conserva cinco materias y foco',out.querySelectorAll('.academy-progress-row').length===5&&d.activeElement===button);
+    const results=await w.eval('Promise.allSettled(["length","constructor","0",1.5,-1,99].map(obtenerMateria))');
+    check('JS Cofla: rechaza índices no enteros o fuera de rango',results.every(r=>r.status==='rejected'&&r.reason.message==='La materia no existe'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Cofla notas viewport '+width,()=>w.innerWidth===width);
+      button.focus();check('JS Cofla notas: reflujo y foco '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===button);
+    }
+  }
+  frame.style.width='1366px';
+  // Materia pendiente: los mensajes describen validación local, no verificación de identidad.
+  await go('JAVASCRIPT/Ejercicios/Intermedio/03 Materia Pendiente/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),form=by('nombre').form;
+    by('nombre').value='Ana Pérez';by('mail').value='ana@';by('materia').value='Física';
+    form.requestSubmit();
+    check('JS materia pendiente: formato nativo, diagnóstico y foco',!by('mail').validity.valid&&d.activeElement===by('mail')&&by('mail').getAttribute('aria-invalid')==='true'&&by('mail-error').textContent.includes('correo'));
+    by('mail').value='ana@example.com';form.requestSubmit();
+    check('JS materia pendiente: solicitud simulada y corrección accesible',by('mail').validity.valid&&by('mail').getAttribute('aria-invalid')==='false'&&by('mail-error').textContent===''&&by('respuesta').textContent.includes('Solicitud simulada correctamente'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Materia pendiente viewport '+width,()=>w.innerWidth===width);
+      by('enviar').focus();check('JS materia pendiente: reflujo y foco '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===by('enviar'));
+    }
+  }
+  frame.style.width='1366px';
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

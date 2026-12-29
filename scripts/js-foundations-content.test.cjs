@@ -3116,3 +3116,92 @@ test('Materias: genera 12 filas, conteo coherente y no solicita desplazamiento f
    assert.doesNotMatch(read('JAVASCRIPT/Ejercicios/Fundamentos/08 Materias y Profesores/main.js'),/scrollIntoView/);
  }
 });
+
+
+// Actividades de recuperación y promedio: foco tras confirmación y umbral sin redondear.
+function teacherGradeFixture(source){
+ let focused=null;
+ function make(tag='div'){
+  const attrs=new Map(),handlers=new Map(),classes=new Set();
+  return {tag,children:[],hidden:false,value:'',className:'',parentElement:null,
+   classList:{add(c){classes.add(c)},remove(c){classes.delete(c)},toggle(c,on){on?classes.add(c):classes.delete(c)},contains(c){return classes.has(c)}},
+   setAttribute(k,v){attrs.set(k,v)},getAttribute(k){return attrs.get(k)??null},
+   addEventListener(k,fn){handlers.set(k,fn)},trigger(k,e={}){handlers.get(k)?.(e)},
+   append(child){child.parentElement=this;this.children.push(child)},add(option){this.children.push(option)},
+   get textContent(){return this.text??''},set textContent(v){this.text=String(v);this.children=[]},
+   focus(){if(!this.hidden)focused=this},querySelectorAll(tag){return this.children.flatMap(c=>(c.tag===tag?[c]:[]).concat(c.querySelectorAll?c.querySelectorAll(tag):[]))},
+   open:false,showModal(){this.open=true},close(){this.open=false;this.trigger('close')}
+  };
+ }
+ const nodes=new Map(),get=k=>{if(!nodes.has(k))nodes.set(k,make());return nodes.get(k)};
+ const math=Object.create(Math);math.random=()=>0.61; // 7 en ambas notas previas.
+ const ctx=vm.createContext({document:{getElementById:get,querySelector:get,createElement:make},Option:function(label,value){this.label=label;this.value=value},Math:math,console:{log(){}}});
+ vm.runInContext(source,ctx);
+ return {get,exec:tail=>vm.runInContext(tail,ctx),focused:()=>focused};
+}
+test('Recuperación docente: valida, confirma una sola vez y enfoca el resultado visible',()=>{
+ const base='JAVASCRIPT/Ejercicios/Intermedio/04 Recuperacion de Materia por Docente/';
+ const src=read(base+'main.js'),h=teacherGradeFixture(src),open=h.get('aceptar'),confirm=h.get('confirmar'),result=h.get('resultado'),grid=h.get('.grid-container');
+ open.trigger('click');open.trigger('click');assert.equal(grid.children.length,12);
+ const selects=grid.querySelectorAll('select');assert.equal(selects.length,3);
+ confirm.focus();confirm.trigger('click');
+ assert.equal(h.focused(),selects[0]);assert.equal(selects[0].getAttribute('aria-invalid'),'true');
+ selects.forEach((s,i)=>s.value=i===1?'Semana 2':'Semana 1');
+ confirm.focus();confirm.trigger('click');assert.equal(confirm.hidden,true);assert.equal(h.focused(),result);
+ assert.equal(grid.querySelectorAll('select').length,0);assert.match(result.textContent,/Semanas asignadas/);
+ assert.deepEqual(Array.from(h.exec('alumnos.map(a=>a.semana)')),['Semana 1','Semana 2','Semana 1']);
+ open.trigger('click');confirm.trigger('click');assert.equal(grid.children.length,12);
+ const html=read(base+'index.html');assert.match(html,/id="resultado" role="status" tabindex="-1"/);assert.equal(blocks(html)[0].trim(),src.trim());
+});
+test('Promedio docente: 7 redondeado no altera el veredicto ni oculta el valor calculado',()=>{
+ const base='JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/';
+ const src=read(base+'main.js'),h=teacherGradeFixture(src),input=h.get('nota'),form=h.get('.nota-form'),dialog=h.get('.modal-bg');
+ for(const [raw,status,side] of [['6.997','Desaprobado','inferior'],['7','Aprobado',''],['7.003','Aprobado','superior']]){
+  input.value=raw;form.trigger('submit',{preventDefault(){}});assert.equal(dialog.open,true);
+  assert.equal(h.get('.resultado').textContent,status);
+  const output=h.get('.promedio').textContent;assert.match(output,/Promedio: 7\.00/);
+  if(side){assert.ok(output.includes(side+' a 7'));assert.ok(output.includes('sin redondear:'))}else assert.equal(output,'Promedio: 7.00');
+  dialog.close();assert.equal(h.focused(),h.get('guardar'));
+ }
+ input.value='';form.trigger('submit',{preventDefault(){}});assert.equal(h.get('.resultado').textContent,'Error');assert.equal(h.get('.promedio').textContent,'');dialog.close();assert.equal(h.focused(),input);
+ assert.equal(blocks(read(base+'index.html'))[0].trim(),src.trim());
+});
+test('Notas de Cofla: solo índices enteros válidos y foco respetuoso con el usuario',async ()=>{
+ const base='JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/',h=lessonHarness(),d=h.context.document;
+ d.querySelector=s=>h.get(s);d.body={};h.run(base+'main.js');
+ const button=h.get('#aceptar'),selector=h.get('coflaEscenario'),out=h.get('.materias');
+ button.focus=()=>{d.activeElement=button};
+ for(const expression of ['"length"','"0"','1.5','-1','99','"constructor"']){
+  const result=vm.runInNewContext('obtenerMateria('+expression+')',h.context);
+  const rejected=assert.rejects(result,/La materia no existe/);
+  if(h.pending.size)h.fire([...h.pending.keys()][0]); // Permite terminar también si la regresión programa un temporizador.
+  await rejected;assert.equal(h.pending.size,0);
+ }
+ selector.value='error';d.activeElement=button;
+ const failure=button.events.click();d.activeElement=d.body;await failure;
+ assert.equal(d.activeElement,button);assert.equal(button.disabled,false);
+ selector.value='ok';d.activeElement=button;
+ const first=button.events.click();await button.events.click();assert.equal(h.pending.size,1);
+ // El usuario cambia de control durante el trabajo: no se debe devolver el foco al botón.
+ d.activeElement=selector;
+ for(let i=0;i<5;i++){assert.equal(h.pending.size,1);h.fire([...h.pending.keys()][0]);await settle();}
+ await first;assert.equal(d.activeElement,selector);assert.match(out.textContent,/Promedio General 7.80/);
+ assert.equal(button.disabled,false);assert.equal(selector.disabled,false);
+ // Si nadie movió el foco después de que se deshabilitó, recupera el botón.
+ selector.value='ok';d.activeElement=button;
+ const second=button.events.click();d.activeElement=d.body;
+ for(let i=0;i<5;i++){h.fire([...h.pending.keys()][0]);await settle();}
+ await second;assert.equal(d.activeElement,button);assert.match(out.textContent,/Promedio General 7.80/);
+ assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
+});
+test('Materia pendiente: reglas, estados y diagnóstico corresponden a la solución literal',()=>{
+ const base='JAVASCRIPT/Ejercicios/Intermedio/03 Materia Pendiente/',src=read(base+'main.js'),h=teacherGradeFixture(src);
+ const name=h.get('nombre'),mail=h.get('mail'),subject=h.get('materia'),form=h.get('.ask form');
+ name.id='nombre';mail.id='mail';subject.id='materia';
+ name.value='Ana Pérez';mail.value='ana@';mail.validity={valid:false};subject.value='Física';
+ form.trigger('submit',{preventDefault(){}});
+ assert.equal(h.focused(),mail);assert.equal(mail.getAttribute('aria-invalid'),'true');assert.match(h.get('mail-error').textContent,/correo/);
+ mail.value='ana@example.com';mail.validity.valid=true;form.trigger('submit',{preventDefault(){}});
+ assert.equal(mail.getAttribute('aria-invalid'),'false');assert.equal(h.get('mail-error').textContent,'');assert.match(h.get('respuesta').textContent,/Solicitud simulada correctamente para Ana Pérez/);
+ assert.equal(blocks(read(base+'index.html'))[0].trim(),src.trim());
+});

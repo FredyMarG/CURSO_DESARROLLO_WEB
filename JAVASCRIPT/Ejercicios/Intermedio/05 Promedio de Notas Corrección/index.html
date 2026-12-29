@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JavaScript (Intermedio)/EJERCICIOS/2 Mostrar Datos Web/index.html
-     Título: Ejercicio 5
+     Archivo: JAVASCRIPT/Ejercicios/Intermedio/05 Promedio de Notas Corrección/index.html
+     Título: Ejercicio 17 · Promedio de Notas
      Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
      Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
 -->
@@ -56,7 +56,7 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Valida que las dos notas previas simuladas y la tercera ingresada estén entre 0 y 10.</li><li>Calcula el promedio exacto y determina si aprueba (>= 7).</li><li>Muestra un mensaje distinto según aprobación, reprobación o dato inválido.</li></ul>
+            <ul><li>Valida que las dos notas previas simuladas y la tercera ingresada estén entre 0 y 10.</li><li>Calcula el promedio sin redondearlo a dos decimales para determinar si aprueba (>= 7).</li><li>Muestra un mensaje distinto según aprobación, reprobación o dato inválido.</li></ul>
             <p><strong>Resultado esperado:</strong> calcula el promedio de 3 calificaciones y muestra el veredicto en un modal accesible.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -118,27 +118,27 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Las dos notas previas se simulan y la tercera se valida entre 0 y 10. El promedio aritmético de las tres determina la aprobación antes del redondeo de presentación.</p>
-            <h3>Casos de prueba</h3><p>Con notas previas 8 y 9 y tercera 7: promedio 8 y aprobado; 7, 7, 7: aprobado; 6, 6, 8: promedio 6.67 y desaprobado; tercera vacía, -1 o 12: error. Las notas previas son aleatorias en la interfaz.</p>
+            <p>Las dos notas previas se simulan y la tercera se valida entre 0 y 10. El promedio aritmético de las tres determina la aprobación antes del redondeo de presentación. Math.round() selecciona solo el mensaje cualitativo. La presentación aclara el valor calculado cuando sus dos decimales parecen 7.00, pero el promedio es inferior o superior a 7.</p>
+            <h3>Casos de prueba</h3><p>Con notas previas 8 y 9 y tercera 7: promedio 8 y aprobado; 7, 7, 7: aprobado; 7, 7, 6.997: 6.999, inferior a 7 aunque se muestre 7.00 redondeado, desaprobado; 7, 7, 7.003: 7.001, superior a 7, aprobado; 6, 6, 8: promedio 6.67 y desaprobado; tercera vacía, -1 o 12: error. Las notas previas son aleatorias en la interfaz.</p>
             <p><strong>Alternativa válida:</strong> Extraer el promedio a una función pura y mantener el diálogo como capa de presentación.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
  * @file main.js
  * @description Lógica de negocio para la gestión de promedios académicos.
- * Incluye validación de entradas, cálculos matemáticos, manejo de errores 
- * y manipulación dinámica del DOM para feedback visual.
+ * Incluye validación de entradas, cálculos matemáticos, manejo de errores
+ * y manipulación del DOM de index.html (formulario y diálogo nativo). No usa servidor.
  * @author Gemini Code Assist
  */
 
 // --- Referencias a elementos del DOM ---
-const sendButton = document.getElementById("guardar");
-// Referencia el nodo ".modal-bg" en modal para leer entradas o reflejar cambios en pantalla.
-const modal = document.querySelector(".modal-bg");
-// Referencia el nodo "aceptar" en btnAceptar para leer entradas o reflejar cambios en pantalla.
-const btnAceptar = document.getElementById("aceptar");
-// Referencia el nodo "solucion" en solucionSection para leer entradas o reflejar cambios en pantalla.
-const solucionSection = document.getElementById("solucion");
+const sendButton = document.getElementById(&quot;guardar&quot;);
+// Referencia el nodo &quot;.modal-bg&quot; en modal para leer entradas o reflejar cambios en pantalla.
+const modal = document.querySelector(&quot;.modal-bg&quot;);
+// Referencia el nodo &quot;aceptar&quot; en btnAceptar para leer entradas o reflejar cambios en pantalla.
+const btnAceptar = document.getElementById(&quot;aceptar&quot;);
+// Referencia el nodo &quot;solucion&quot; en solucionSection para leer entradas o reflejar cambios en pantalla.
+const solucionSection = document.getElementById(&quot;solucion&quot;);
 
 // --- Variables de estado global (Simulación de datos de servidor) ---
 // Generamos dos notas aleatorias entre 1 y 10 para simular historial previo
@@ -147,12 +147,11 @@ const nota1 = Math.floor(Math.random() * 10) + 1;
 const nota2 = Math.floor(Math.random() * 10) + 1;
 
 /**
- * Evento para confirmar la lectura del resultado.
- * Muestra la sección de "solución" final en el documento.
+ * Abre la práctica y dirige el foco al campo donde se ingresa la tercera nota.
  */
-btnAceptar.addEventListener("click", () =&gt; {
+btnAceptar.addEventListener(&quot;click&quot;, () =&gt; {
     solucionSection.hidden = false;
-    document.getElementById("nota").focus(); // Hace accesible el formulario que acaba de revelarse.
+    document.getElementById(&quot;nota&quot;).focus(); // Hace accesible el formulario que acaba de revelarse.
 });
 
 /**
@@ -160,17 +159,17 @@ btnAceptar.addEventListener("click", () =&gt; {
  * Las primeras dos notas son datos simulados; no se envían a un servidor.
  */
 function calcularPromedio(n1, n2, raw) {
-    if (typeof raw !== "string" || raw.trim() === "") throw new RangeError("La nota debe ser un número entre 0 y 10");
+    if (typeof raw !== &quot;string&quot; || raw.trim() === &quot;&quot;) throw new RangeError(&quot;La nota debe ser un número entre 0 y 10&quot;);
     const tercera = Number(raw);
     if (![n1, n2, tercera].every(n =&gt; Number.isFinite(n) &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 10)) {
-        throw new RangeError("La nota debe ser un número entre 0 y 10");
+        throw new RangeError(&quot;La nota debe ser un número entre 0 y 10&quot;);
     }
     return { tercera, promedio: (n1 + n2 + tercera) / 3 };
 }
 
-const notaForm = document.querySelector(".nota-form");
-const notaInput = document.getElementById("nota");
-notaForm.addEventListener("submit", evento =&gt; {
+const notaForm = document.querySelector(&quot;.nota-form&quot;);
+const notaInput = document.getElementById(&quot;nota&quot;);
+notaForm.addEventListener(&quot;submit&quot;, evento =&gt; {
     // Un mismo camino para el botón y Enter; novalidate permite mostrar nuestros diagnósticos.
     evento.preventDefault();
     let datos;
@@ -178,7 +177,7 @@ notaForm.addEventListener("submit", evento =&gt; {
         datos = calcularPromedio(nota1, nota2, notaInput.value);
     } catch (error) {
         if (!(error instanceof RangeError)) throw error; // Conserva fallos inesperados para depuración.
-        abrirModal("Error", error.message, null, null);
+        abrirModal(&quot;Error&quot;, error.message, null, null);
         return;
     }
     // La interfaz se actualiza después de una validación correcta, no dentro del catch de entrada.
@@ -189,50 +188,66 @@ notaForm.addEventListener("submit", evento =&gt; {
  * Mapea un promedio numérico a una descripción textual (Mensaje cualitativo).
  * @param {number} pr - El promedio calculado del alumno.
  * @returns {string} Mensaje descriptivo correspondiente a la nota.
- * @note Se usa Math.round() para normalizar el valor y poder compararlo en el switch.
+ * @note Math.round() selecciona la categoría cualitativa; no decide la aprobación.
  */
 const definirMensaje = (pr) =&gt; {
     let resultado;
     // Evalúa (Math.round(pr)) para seleccionar el caso coincidente sin múltiples if/else anidados.
     switch (Math.round(pr)) {
-        case 0:  resultado = "Sin logro suficiente"; break;
-        case 1:  resultado = "Muy deficiente"; break;
-        case 2:  resultado = "Necesita refuerzo"; break;
-        case 3:  resultado = "Comprensión inicial"; break;
-        case 4:  resultado = "Muy mal"; break;
-        case 5:  resultado = "Mal"; break;
-        case 6:  resultado = "Regular"; break;
-        case 7:  resultado = "Bien"; break;
-        case 8:  resultado = "Muy bien"; break;
-        case 9:  resultado = "Sobresaliente"; break;
-        case 10: resultado = "Excelente"; break;
-        default: resultado = "Nota fuera de rango";
+        case 0:  resultado = &quot;Sin logro suficiente&quot;; break;
+        case 1:  resultado = &quot;Muy deficiente&quot;; break;
+        case 2:  resultado = &quot;Necesita refuerzo&quot;; break;
+        case 3:  resultado = &quot;Comprensión inicial&quot;; break;
+        case 4:  resultado = &quot;Muy mal&quot;; break;
+        case 5:  resultado = &quot;Mal&quot;; break;
+        case 6:  resultado = &quot;Regular&quot;; break;
+        case 7:  resultado = &quot;Bien&quot;; break;
+        case 8:  resultado = &quot;Muy bien&quot;; break;
+        case 9:  resultado = &quot;Sobresaliente&quot;; break;
+        case 10: resultado = &quot;Excelente&quot;; break;
+        default: resultado = &quot;Nota fuera de rango&quot;;
     }
     // Entrega resultado al invocador.
     return resultado;
 };
 
 /**
+ * Presenta dos decimales. Si el redondeo coincide con el umbral de 7
+ * pero el número calculado no, explicita el valor sin ese redondeo.
+ * Así la vista no muestra un 7.00 aparentemente exacto con un veredicto contrario.
+ * @param {number} promedio - Resultado numérico ya validado.
+ * @returns {string} Texto que distingue presentación y decisión.
+ */
+function formatearPromedio(promedio) {
+    const redondeado = promedio.toFixed(2); // Solo convierte a texto, no altera el número.
+    if (redondeado === &quot;7.00&quot; &amp;&amp; promedio !== 7) {
+        // Cuando el formato oculta de qué lado del umbral estamos, muestra el valor calculado.
+        return `${redondeado} (redondeado; sin redondear: ${promedio}, ${promedio &lt; 7 ? &quot;inferior&quot; : &quot;superior&quot;} a 7)`;
+    }
+    return redondeado;
+}
+
+/**
  * Realiza el cálculo del promedio y verifica el estado de aprobación.
  * @param {number} nota1 - Primera nota aleatoria.
  * @param {number} nota2 - Segunda nota aleatoria.
  * @param {number} prevRes - Nota ingresada por el usuario.
- * @returns {string} "Aprobado" o "Desaprobado".
+ * @returns {string} &quot;Aprobado&quot; o &quot;Desaprobado&quot;.
  */
 const verificarNota = (nota1, nota2, prevRes) =&gt; {
     // Prepara promedio con el valor derivado de (nota1 + nota2 + prevRes) / 3.
     const promedio = (nota1 + nota2 + prevRes) / 3;
     
     // Registro en consola para facilitar el rastreo (Debugging)
-    console.log(`Cálculo: (${nota1} + ${nota2} + ${prevRes}) / 3 = ${promedio.toFixed(2)}`);
+    console.log(`Cálculo: (${nota1} + ${nota2} + ${prevRes}) / 3 = ${formatearPromedio(promedio)}`);
     
     // Bifurca la lógica cuando se cumple (promedio &gt;= 7).
     if (promedio &gt;= 7) {
-        // Entrega "Aprobado" al invocador.
-        return "Aprobado";
+        // Entrega &quot;Aprobado&quot; al invocador.
+        return &quot;Aprobado&quot;;
     } else {
-        // Entrega "Desaprobado" al invocador.
-        return "Desaprobado";
+        // Entrega &quot;Desaprobado&quot; al invocador.
+        return &quot;Desaprobado&quot;;
     }
 };
 
@@ -240,54 +255,54 @@ const verificarNota = (nota1, nota2, prevRes) =&gt; {
  * Orquestador de la visualización del Modal.
  * @param {string} res - Estado final (Aprobado, Desaprobado o Error).
  * @param {string} msg - Mensaje cualitativo.
- * @param {number} prevRes - La nota capturada del input.
- * @param {number} promedio - El promedio resultante.
+ * @param {number|null} prevRes - La nota capturada del input, o null ante error.
+ * @param {number|null} promedio - El promedio resultante, o null ante error.
  */
 const abrirModal = (res, msg, prevRes, promedio) =&gt; {
     // Actualización de texto en la vista
-    document.querySelector(".primera").textContent = `Nota 1: ${nota1}`;
+    document.querySelector(&quot;.primera&quot;).textContent = `Nota 1: ${nota1}`;
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    document.querySelector(".segunda").textContent = `Nota 2: ${nota2}`;
+    document.querySelector(&quot;.segunda&quot;).textContent = `Nota 2: ${nota2}`;
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    document.querySelector(".tercera").textContent = prevRes === null ? "" : `Nota 3: ${prevRes}`;
+    document.querySelector(&quot;.tercera&quot;).textContent = prevRes === null ? &quot;&quot; : `Nota 3: ${prevRes}`;
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-    document.querySelector(".promedio").textContent = promedio === null ? "" : `Promedio: ${promedio.toFixed(2)}`;
+    document.querySelector(&quot;.promedio&quot;).textContent = promedio === null ? &quot;&quot; : `Promedio: ${formatearPromedio(promedio)}`;
     
-    // Referencia el nodo ".resultado" en resElement para leer entradas o reflejar cambios en pantalla.
-    const resElement = document.querySelector(".resultado");
-    // Referencia el nodo ".mensaje" en msgElement para leer entradas o reflejar cambios en pantalla.
-    const msgElement = document.querySelector(".mensaje");
+    // Referencia el nodo &quot;.resultado&quot; en resElement para leer entradas o reflejar cambios en pantalla.
+    const resElement = document.querySelector(&quot;.resultado&quot;);
+    // Referencia el nodo &quot;.mensaje&quot; en msgElement para leer entradas o reflejar cambios en pantalla.
+    const msgElement = document.querySelector(&quot;.mensaje&quot;);
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     resElement.textContent = res;
-    document.getElementById("nota").setAttribute("aria-invalid", String(res === "Error"));
-    document.getElementById("nota").classList.toggle("academy-field-fail", res === "Error");
-    document.getElementById("nota").classList.toggle("academy-field-pass", res !== "Error");
+    document.getElementById(&quot;nota&quot;).setAttribute(&quot;aria-invalid&quot;, String(res === &quot;Error&quot;));
+    document.getElementById(&quot;nota&quot;).classList.toggle(&quot;academy-field-fail&quot;, res === &quot;Error&quot;);
+    document.getElementById(&quot;nota&quot;).classList.toggle(&quot;academy-field-pass&quot;, res !== &quot;Error&quot;);
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
     msgElement.textContent = msg;
 
     // Gestión de estilos visuales según el resultado
-    if (res === "Aprobado") {
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".resultado").classLi).
-        document.querySelector(".resultado").classList.add("success-res");
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".mensaje").classList).
-        document.querySelector(".mensaje").classList.add("success-res");
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".resultado").classLi).
-        document.querySelector(".resultado").classList.remove("error-res");
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".mensaje").classList).
-        document.querySelector(".mensaje").classList.remove("error-res");
+    if (res === &quot;Aprobado&quot;) {
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.resultado&quot;).classLi).
+        document.querySelector(&quot;.resultado&quot;).classList.add(&quot;success-res&quot;);
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.mensaje&quot;).classList).
+        document.querySelector(&quot;.mensaje&quot;).classList.add(&quot;success-res&quot;);
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.resultado&quot;).classLi).
+        document.querySelector(&quot;.resultado&quot;).classList.remove(&quot;error-res&quot;);
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.mensaje&quot;).classList).
+        document.querySelector(&quot;.mensaje&quot;).classList.remove(&quot;error-res&quot;);
     }
 
-    // Compara valor y tipo sin coerción implícita (res === "Desaprobado" || res === "Error").
-    if (res === "Desaprobado" || res === "Error") {
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".resultado").classLi).
-        document.querySelector(".resultado").classList.add("error-res");
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".mensaje").classList).
-        document.querySelector(".mensaje").classList.add("error-res");
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".resultado").classLi).
-        document.querySelector(".resultado").classList.remove("success-res");
-        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(".mensaje").classList).
-        document.querySelector(".mensaje").classList.remove("success-res");
+    // Compara valor y tipo sin coerción implícita (res === &quot;Desaprobado&quot; || res === &quot;Error&quot;).
+    if (res === &quot;Desaprobado&quot; || res === &quot;Error&quot;) {
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.resultado&quot;).classLi).
+        document.querySelector(&quot;.resultado&quot;).classList.add(&quot;error-res&quot;);
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.mensaje&quot;).classList).
+        document.querySelector(&quot;.mensaje&quot;).classList.add(&quot;error-res&quot;);
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.resultado&quot;).classLi).
+        document.querySelector(&quot;.resultado&quot;).classList.remove(&quot;success-res&quot;);
+        // Ejecuta esta operación dentro del flujo interactivo (document.querySelector(&quot;.mensaje&quot;).classList).
+        document.querySelector(&quot;.mensaje&quot;).classList.remove(&quot;success-res&quot;);
     }
 
     // Activa la visualización del modal
@@ -299,15 +314,15 @@ const abrirModal = (res, msg, prevRes, promedio) =&gt; {
  * Implementa delegación de eventos para cerrar si se hace clic fuera del contenido 
  * o en el botón específico de cierre.
  */
-modal.addEventListener("click", (e) =&gt; {
+modal.addEventListener(&quot;click&quot;, (e) =&gt; {
     // Compara valor y tipo sin coerción implícita (e.target === modal || e.target.classList.con).
-    if (e.target === modal || e.target.classList.contains("modal__close-button")) {
+    if (e.target === modal || e.target.classList.contains(&quot;modal__close-button&quot;)) {
         modal.close();
     }
 });
 // Al cerrar una entrada inválida vuelvo al campo; en una válida, al botón de envío.
-modal.addEventListener("close", () =&gt; {
-    if (notaInput.getAttribute("aria-invalid") === "true") notaInput.focus();
+modal.addEventListener(&quot;close&quot;, () =&gt; {
+    if (notaInput.getAttribute(&quot;aria-invalid&quot;) === &quot;true&quot;) notaInput.focus();
     else sendButton.focus();
 });</code></pre>
         </details>

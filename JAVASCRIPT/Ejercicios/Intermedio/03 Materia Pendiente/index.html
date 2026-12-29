@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JavaScript (Intermedio)/EJERCICIOS/3 Materia Pendiente/index.html
-     Título: Ejercicio 3
+     Archivo: JAVASCRIPT/Ejercicios/Intermedio/03 Materia Pendiente/index.html
+     Título: Ejercicio 15 · Materia Pendiente
      Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
      Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
 -->
@@ -54,7 +54,7 @@
             </li>
         </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Valida nombre, correo con formato básico y selección de materia.</li><li>Rechaza campos vacíos o correos inválidos mostrando el motivo exacto.</li><li>Confirma la solicitud cuando todos los datos son válidos.</li></ul>
+            <ul><li>Valida nombre, correo con formato básico y materia escrita.</li><li>Rechaza campos vacíos o correos inválidos mostrando el motivo exacto.</li><li>Confirma la solicitud cuando todos los datos son válidos.</li></ul>
             <p><strong>Resultado esperado:</strong> el formulario valida antes de enviar y muestra retroalimentación accesible.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -97,11 +97,11 @@
         <h2>Ayudas progresivas (15. Materia Pendiente)</h2>
         <details>
             <summary>Pista 1 · Orientación conceptual</summary>
-            <p>Registra las solicitudes de recuperación de materias con validación estricta de nombre, correo y asignatura antes de procesar la petición.</p>
+            <p>Registra las solicitudes de recuperación de materias con validación didáctica de formato y longitud de nombre, correo y asignatura antes de procesar la petición.</p>
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Combina <code>preventDefault()</code>, validaciones de longitud y patrón de correo electrónico y retroalimentación accesible en el bloque de resultado.</p>
+            <p>Combina <code>preventDefault()</code>, validaciones de longitud, patrón de nombre y validity.valid del campo type=email y retroalimentación accesible en el bloque de resultado.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
@@ -109,43 +109,49 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>El controlador valida formato de nombre, correo y longitud de materia, evita el envío real y comunica el resultado mediante texto. No verifica identidad ni existencia del correo.</p>
+            <p>El controlador valida formato de nombre, correo y longitud de materia, evita el envío real y comunica el resultado mediante texto. No verifica identidad, existencia del correo ni pertenencia de la materia a un catálogo. novalidate evita el aviso automático de envío, pero no desactiva la propiedad validity del correo.</p>
             <h3>Casos de prueba</h3><p>Ana Pérez, ana@example.com, Física: solicitud simulada; Ana: nombre demasiado corto; Ana123: formato inválido; usuario@: correo inválido; materia abc: longitud insuficiente; campos vacíos: no se confirma.</p>
             <p><strong>Alternativa válida:</strong> Combinar restricciones HTML nativas y una función de validación personalizada para los mensajes.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles del HTML de la actividad.</p>
-            <pre class="code-block"><code>/** Valida un formulario de inscripción y simula el envío sin servidor. */
-const form = document.querySelector(".ask form"); // Captura el formulario.
-const nombre = document.getElementById("nombre"); // Nombre completo.
-const mail = document.getElementById("mail"); // Correo electrónico.
-const materia = document.getElementById("materia"); // Materia adeudada.
-const solucion = document.getElementById("solucion"); // Panel de respuesta.
-const respuesta = document.getElementById("respuesta"); // Mensaje accesible.
+            <pre class="code-block"><code>/**
+ * Valida el formulario de inscripción de index.html y simula el envío.
+ * Actualiza mensajes, foco y clases de feedback compartido; no contacta un servidor.
+ */
+const form = document.querySelector(&quot;.ask form&quot;); // Captura el formulario.
+const nombre = document.getElementById(&quot;nombre&quot;); // Nombre completo.
+const mail = document.getElementById(&quot;mail&quot;); // Correo electrónico.
+const materia = document.getElementById(&quot;materia&quot;); // Materia adeudada.
+const solucion = document.getElementById(&quot;solucion&quot;); // Panel de respuesta.
+const respuesta = document.getElementById(&quot;respuesta&quot;); // Mensaje accesible.
 
-// Función validarCampos (sin parámetros): encapsula esta lógica de 3 Materia Pendiente.
+// Valida todos los campos, actualiza indicaciones por campo y devuelve el primer error o una cadena vacía.
 function validarCampos() {
-    const valor = nombre.value.trim();
-    const reglas = [
-        [nombre, valor.length &gt;= 5 &amp;&amp; valor.length &lt;= 40 &amp;&amp; /^\p{L}[\p{L}\p{M} .'’-]*$/u.test(valor), "Escribe un nombre válido de 5 a 40 caracteres."],
-        [mail, !!mail.value.trim() &amp;&amp; mail.validity.valid, "Escribe un correo electrónico válido."],
-        [materia, materia.value.trim().length &gt;= 4 &amp;&amp; materia.value.trim().length &lt;= 40, "La materia debe tener entre 4 y 40 caracteres."]
+    const valor = nombre.value.trim(); // Quita espacios exteriores antes de contar caracteres.
+    const reglas = [ // Cada regla agrupa el control, el resultado booleano y su diagnóstico.
+        // Regla didáctica: comienza por letra Unicode y admite marcas, espacios, guion, punto y apóstrofes; no prueba identidad.
+        [nombre, valor.length &gt;= 5 &amp;&amp; valor.length &lt;= 40 &amp;&amp; /^\p{L}[\p{L}\p{M} .&#x27;’-]*$/u.test(valor), &quot;Escribe un nombre válido de 5 a 40 caracteres.&quot;],
+        // type=email aporta validity.valid incluso cuando novalidate evita el mensaje automático al enviar.
+        [mail, !!mail.value.trim() &amp;&amp; mail.validity.valid, &quot;Escribe un correo electrónico válido.&quot;],
+        // La asignatura se escribe como texto; solo se comprueba longitud, no pertenencia a un catálogo.
+        [materia, materia.value.trim().length &gt;= 4 &amp;&amp; materia.value.trim().length &lt;= 40, &quot;La materia debe tener entre 4 y 40 caracteres.&quot;]
     ];
-    for (const [campo, valido, mensaje] of reglas) {
-        campo.setAttribute("aria-invalid", String(!valido));
-        campo.classList.toggle("academy-field-pass", valido);
-        campo.classList.toggle("academy-field-fail", !valido);
-        document.getElementById(campo.id + "-error").textContent = valido ? "" : mensaje;
+    for (const [campo, valido, mensaje] of reglas) { // Desestructura cada regla para aplicar el mismo feedback.
+        campo.setAttribute(&quot;aria-invalid&quot;, String(!valido)); // Expone el estado del campo a tecnología de asistencia.
+        campo.classList.toggle(&quot;academy-field-pass&quot;, valido); // Activa el estilo de campo válido solo si pasó.
+        campo.classList.toggle(&quot;academy-field-fail&quot;, !valido); // Elimina o activa el estilo de error según la regla.
+        document.getElementById(campo.id + &quot;-error&quot;).textContent = valido ? &quot;&quot; : mensaje; // Actualiza el texto enlazado mediante aria-describedby.
     }
-    const fallo = reglas.find(regla =&gt; !regla[1]);
+    const fallo = reglas.find(regla =&gt; !regla[1]); // Localiza el primer booleano falso en el orden del formulario.
     if (fallo) fallo[0].focus(); // Dirige al primer campo que debe corregirse.
-    return fallo ? fallo[2] : "";
+    return fallo ? fallo[2] : &quot;&quot;; // Devuelve el diagnóstico o indica ausencia de errores.
 }
-// Escucha el evento "submit" en form para actualizar el estado y la vista ante la interacción.
-form.addEventListener("submit", evento =&gt; {
+// El evento submit cubre tanto el botón como la tecla Enter; un solo camino de validación.
+form.addEventListener(&quot;submit&quot;, evento =&gt; {
     evento.preventDefault(); // Evita recargar o enviar datos a un servidor.
     const error = validarCampos(); // Evalúa los campos.
-    respuesta.className = "resultado-msg academy-feedback-result " + (error ? "error academy-feedback-error" : "success academy-feedback-success"); // Estado de respuesta.
-    respuesta.textContent = error || "Solicitud simulada correctamente para " + nombre.value.trim() + "."; // Inserta texto sin interpretar HTML.
+    respuesta.className = &quot;resultado-msg academy-feedback-result &quot; + (error ? &quot;error academy-feedback-error&quot; : &quot;success academy-feedback-success&quot;); // Estado de respuesta.
+    respuesta.textContent = error || &quot;Solicitud simulada correctamente para &quot; + nombre.value.trim() + &quot;.&quot;; // Inserta texto sin interpretar HTML.
     solucion.hidden = false; // Muestra la respuesta.
 });</code></pre>
         </details>

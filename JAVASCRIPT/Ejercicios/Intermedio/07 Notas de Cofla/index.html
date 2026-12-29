@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- CURSO_WEB_DOC_HTML v1
-     Archivo: JavaScript (Intermedio)/EJERCICIOS/7 Notas de Cofla/index.html
-     Título: Ejercicio 6: Notas de Cofla
+     Archivo: JAVASCRIPT/Ejercicios/Intermedio/07 Notas de Cofla/index.html
+     Título: Ejercicio 19: Notas de Cofla
      Propósito: Estructura semántica para la presentación del problema y el contenedor dinámico de asignaturas y calificaciones recuperadas de un servidor simulado.
      Relación: Enlaza con style.css para el diseño y animaciones, y con main.js para la lógica asíncrona mediante Promesas y Async/Await.
 -->
@@ -65,7 +65,7 @@
     </div>
 
     <!-- TARJETA 3: Sección de resultados (Solución) -->
-    <div id="solucion" class="solucion" hidden> <!-- Panel inicialmente oculto que se visualiza con animación al hacer clic en el botón. -->
+    <div id="solucion" class="solucion" hidden> <!-- Panel inicialmente oculto con hidden; se revela al iniciar la consulta. -->
         <div class="materias" aria-live="polite"> <!-- Contenedor en el cual main.js insertará dinámicamente las filas de cada materia y calificación. -->
             <h2>Notas Cofla</h2> <!-- Encabezado de la tabla de calificaciones. -->
         </div>
@@ -92,15 +92,15 @@
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
             <p>Las promesas simulan latencia, await conserva el orden del arreglo y finally reactiva el botón tras éxito o error.</p>
-            <h3>Casos de prueba</h3><p>Consultar: cinco materias en orden, notas 7, 8, 9, 7 y 8; promedio 7.80; clic repetido durante carga: no inicia otra consulta; obtenerMateria(99): promesa rechazada con La materia no existe. Selecciona Materia inexistente y pulsa Solución: debes observar el rechazo y poder repetir la consulta normal.</p>
+            <h3>Casos de prueba</h3><p>Consultar: cinco materias en orden, notas 7, 8, 9, 7 y 8; promedio 7.80; clic repetido durante carga: no inicia otra consulta; obtenerMateria(99), obtenerMateria(-1), obtenerMateria("length") u obtenerMateria(1.5): promesa rechazada con La materia no existe; los índices válidos son enteros de 0 a 4. Selecciona Materia inexistente y pulsa Solución: debes observar el rechazo y poder repetir la consulta normal. Si el botón pierde foco al deshabilitarse, lo recupera al terminar salvo si navegaste a otro control.</p>
             <p><strong>Alternativa válida:</strong> Iniciar las cinco consultas independientes y agregar sus resultados con Promise.all, conservando el orden al renderizar.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
  * @file main.js
- * @description Lógica del Ejercicio 6: Notas de Cofla (JAVASCRIPT (INTERMEDIO)).
+ * @description Lógica del ejercicio 19: Notas de Cofla (JavaScript, Intermedio).
  * Simula la consulta asíncrona de materias y calificaciones almacenadas
- * en un servidor remoto mediante el uso de Promesas (Promise) y Async/Await,
+ * en un arreglo local (sin servidor ni HTTP real) mediante Promesas y async/await,
  * renderizando progresivamente los resultados en el DOM.
  * @author Curso de Desarrollo Web
  */
@@ -115,7 +115,7 @@ const materiasHTML = document.querySelector(&quot;.materias&quot;);
 // Botón de interacción que inicia la visualización y consulta de notas
 const button = document.querySelector(&quot;#aceptar&quot;);
 
-// Contenedor de la sección de solución (oculto inicialmente mediante CSS)
+// Contenedor de la sección de solución (oculto inicialmente por el atributo hidden)
 const solucion = document.querySelector(&quot;#solucion&quot;);
 // Escenario explícito de prueba sin servidor.
 const escenario = document.getElementById(&quot;coflaEscenario&quot;);
@@ -158,7 +158,7 @@ const materias = [
 // ==========================================================================
 
 /**
- * Simula una petición HTTP a un servidor externo para obtener la materia por su índice.
+ * Simula la espera y el rechazo de una consulta; solo acepta un índice entero del arreglo.
  * Utiliza un temporizador fijo para representar una espera de red, sin petición real.
  * 
  * @param {number} id - Posición o índice de la materia en el arreglo.
@@ -166,20 +166,18 @@ const materias = [
  *                            o rechaza con un mensaje de error si no se encuentra.
  */
 const obtenerMateria = (id) =&gt; {
-    // Entrega new Promise((resolve, reject) =&gt; { al invocador.
+    // Devuelve la promesa inmediatamente, antes de que finalice el temporizador.
     return new Promise((resolve, reject) =&gt; {
-        // Accedemos a la materia en el arreglo según el índice recibido
-        const materia = materias[id];
-
-        // Verificamos si la materia no existe (índice fuera de rango)
-        if (materia === undefined) {
+        // Rechaza índices inválidos antes de leer el arreglo; length y propiedades heredadas no son materias.
+        if (!Number.isInteger(id) || id &lt; 0 || id &gt;= materias.length) {
             reject(new Error(&quot;La materia no existe&quot;));
-        } else {
-            // Solicita una espera de 150 ms; el entorno puede demorar más.
-            setTimeout(() =&gt; {
-                resolve(materia);
-            }, 150);
+            return; // No programa ninguna consulta si el índice no cumple el contrato.
         }
+        const materia = materias[id]; // El índice comprobado corresponde a un registro de datos.
+        // Solicita una espera de 150 ms; el entorno puede demorar más.
+        setTimeout(() =&gt; {
+            resolve(materia); // Cumple la promesa con ese registro simulado.
+        }, 150);
     });
 };
 
@@ -256,6 +254,7 @@ button.addEventListener(&quot;click&quot;, async () =&gt; {
     // Bifurca la lógica cuando se cumple (cargandoMaterias).
     if (cargandoMaterias) return;
     cargandoMaterias = true;
+    const recuperarFoco = document.activeElement === button; // Recuerda si se inició desde el botón enfocado.
     button.disabled = true;
     escenario.disabled = true; // Conserva el escenario durante la consulta.
     button.textContent = &quot;Consultando notas…&quot;;
@@ -263,7 +262,7 @@ button.addEventListener(&quot;click&quot;, async () =&gt; {
 
     solucion.hidden = false; // Muestra el panel común.
 
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 6 Notas de Cofla.
+    // Captura rechazos de las consultas; finally restaura los controles tanto si hay éxito como error.
     try {
         // Aguarda la resolución de la promesa (devolverMaterias()) antes de procesar el resultado.
         if (escenario.value === &quot;error&quot;) await obtenerMateria(99);
@@ -277,6 +276,10 @@ button.addEventListener(&quot;click&quot;, async () =&gt; {
         escenario.disabled = false; // Permite recuperar tras el rechazo.
         button.textContent = &quot;👀 Solución&quot;;
         materiasHTML.setAttribute(&quot;aria-busy&quot;, &quot;false&quot;);
+        // Si deshabilitar el botón hizo perder el foco, devuélvelo; no interrumpas a quien navegó a otro control.
+        if (recuperarFoco &amp;&amp; (document.activeElement === document.body || document.activeElement === button)) {
+            button.focus();
+        }
     }
 });</code></pre>
         </details>

@@ -1,8 +1,8 @@
 /**
  * @file main.js
- * @description Lógica del Ejercicio 6: Notas de Cofla (JAVASCRIPT (INTERMEDIO)).
+ * @description Lógica del ejercicio 19: Notas de Cofla (JavaScript, Intermedio).
  * Simula la consulta asíncrona de materias y calificaciones almacenadas
- * en un servidor remoto mediante el uso de Promesas (Promise) y Async/Await,
+ * en un arreglo local (sin servidor ni HTTP real) mediante Promesas y async/await,
  * renderizando progresivamente los resultados en el DOM.
  * @author Curso de Desarrollo Web
  */
@@ -17,7 +17,7 @@ const materiasHTML = document.querySelector(".materias");
 // Botón de interacción que inicia la visualización y consulta de notas
 const button = document.querySelector("#aceptar");
 
-// Contenedor de la sección de solución (oculto inicialmente mediante CSS)
+// Contenedor de la sección de solución (oculto inicialmente por el atributo hidden)
 const solucion = document.querySelector("#solucion");
 // Escenario explícito de prueba sin servidor.
 const escenario = document.getElementById("coflaEscenario");
@@ -60,7 +60,7 @@ const materias = [
 // ==========================================================================
 
 /**
- * Simula una petición HTTP a un servidor externo para obtener la materia por su índice.
+ * Simula la espera y el rechazo de una consulta; solo acepta un índice entero del arreglo.
  * Utiliza un temporizador fijo para representar una espera de red, sin petición real.
  * 
  * @param {number} id - Posición o índice de la materia en el arreglo.
@@ -68,20 +68,18 @@ const materias = [
  *                            o rechaza con un mensaje de error si no se encuentra.
  */
 const obtenerMateria = (id) => {
-    // Entrega new Promise((resolve, reject) => { al invocador.
+    // Devuelve la promesa inmediatamente, antes de que finalice el temporizador.
     return new Promise((resolve, reject) => {
-        // Accedemos a la materia en el arreglo según el índice recibido
-        const materia = materias[id];
-
-        // Verificamos si la materia no existe (índice fuera de rango)
-        if (materia === undefined) {
+        // Rechaza índices inválidos antes de leer el arreglo; length y propiedades heredadas no son materias.
+        if (!Number.isInteger(id) || id < 0 || id >= materias.length) {
             reject(new Error("La materia no existe"));
-        } else {
-            // Solicita una espera de 150 ms; el entorno puede demorar más.
-            setTimeout(() => {
-                resolve(materia);
-            }, 150);
+            return; // No programa ninguna consulta si el índice no cumple el contrato.
         }
+        const materia = materias[id]; // El índice comprobado corresponde a un registro de datos.
+        // Solicita una espera de 150 ms; el entorno puede demorar más.
+        setTimeout(() => {
+            resolve(materia); // Cumple la promesa con ese registro simulado.
+        }, 150);
     });
 };
 
@@ -158,6 +156,7 @@ button.addEventListener("click", async () => {
     // Bifurca la lógica cuando se cumple (cargandoMaterias).
     if (cargandoMaterias) return;
     cargandoMaterias = true;
+    const recuperarFoco = document.activeElement === button; // Recuerda si se inició desde el botón enfocado.
     button.disabled = true;
     escenario.disabled = true; // Conserva el escenario durante la consulta.
     button.textContent = "Consultando notas…";
@@ -165,7 +164,7 @@ button.addEventListener("click", async () => {
 
     solucion.hidden = false; // Muestra el panel común.
 
-    // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en 6 Notas de Cofla.
+    // Captura rechazos de las consultas; finally restaura los controles tanto si hay éxito como error.
     try {
         // Aguarda la resolución de la promesa (devolverMaterias()) antes de procesar el resultado.
         if (escenario.value === "error") await obtenerMateria(99);
@@ -179,5 +178,9 @@ button.addEventListener("click", async () => {
         escenario.disabled = false; // Permite recuperar tras el rechazo.
         button.textContent = "👀 Solución";
         materiasHTML.setAttribute("aria-busy", "false");
+        // Si deshabilitar el botón hizo perder el foco, devuélvelo; no interrumpas a quien navegó a otro control.
+        if (recuperarFoco && (document.activeElement === document.body || document.activeElement === button)) {
+            button.focus();
+        }
     }
 });
