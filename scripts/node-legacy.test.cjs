@@ -88,8 +88,25 @@ const processBlocks = new Map([
         "Como process.stdin es un Readable Stream, puedes iterarlo con for await...of tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (cat datos.txt | node app.js). Un chunk puede contener más o menos de una línea: este ejemplo solo lee el primer fragmento, no sirve como parser de archivos completos."
     ]
 ]);
-// Equivalencias exactas de M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
+// Equivalencias exactas de M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
+    [
+        "07. NPM",
+        [
+            [
+                "Domina el gestor de paquetes de Node.js: comprende el versionado semántico (SemVer), organiza dependencies y devDependencies, garantiza instalaciones reproducibles con package-lock.json + npm ci y automatiza tareas con npx y scripts.",
+                "Domina el gestor de paquetes de Node.js: comprende el versionado semántico (SemVer), organiza dependencies y devDependencies, favorece instalaciones reproducibles con package-lock.json + npm ci y automatiza tareas con npx y scripts."
+            ],
+            [
+                "npm administra dependencias externas, versiones y scripts de automatización. Su corazón es package.json:",
+                "npm administra dependencias externas, versiones y scripts de automatización. Su corazón es package.json. El manifiesto de ejemplo muestra sintaxis de dependencias externas; no las instales para aprender Node nativo. Express es un framework que se estudia después de HTTP (M14); ESLint una herramienta auxiliar."
+            ],
+            [
+                "# 0) Iniciar proyecto (crea package.json si aún no existe) npm init -y # 1) Instalar dependencia de producción (se guarda en \"dependencies\") npm install express # atajo: npm i express npm i zod cors # instalar varios paquetes en un solo comando # 2) Instalar una versión específica o exacta npm i express@4.21.0 # versión concreta (con ^ por defecto) npm i express@4.21.0 -E # --save-exact: fija \"4.21.0\" sin ^ ni ~ # 3) Instalar dependencia solo de desarrollo (\"devDependencies\") npm i -D eslint prettier # -D equivale a --save-dev # 4) Restaurar todas las dependencias al clonar un repositorio npm install # lee package.json / package-lock.json y crea node_modules/",
+                "# 0) Iniciar proyecto (crea package.json si aún no existe) npm init -y # 1) Referencia complementaria: estos paquetes requieren red/caché y no son requisitos # Instalar dependencia de producción (se guarda en \"dependencies\") npm install express # atajo: npm i express npm i zod cors # instalar varios paquetes en un solo comando # 2) Instalar una versión específica o exacta npm i express@4.21.0 # versión concreta (con ^ por defecto) npm i express@4.21.0 -E # --save-exact: fija \"4.21.0\" sin ^ ni ~ # 3) Instalar dependencia solo de desarrollo (\"devDependencies\") npm i -D eslint prettier # -D equivale a --save-dev # 4) Restaurar todas las dependencias al clonar un repositorio npm install # lee package.json / package-lock.json y crea node_modules/"
+            ]
+        ]
+    ],
     [
         "12. EventosStreams",
         [
@@ -177,6 +194,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["07. NPM",["7d356235cf38b3c3bc4beeade2e634561c1c5f9d8922fe34214883f54452ba62","3d7cbf0b7a6e0f3a7f14f83466ba1d20e8000ac0f731f0a6ad797ab45b87b4a8"]],
     // Huellas SHA-256 de la IIFE histórica y del reemplazo exacto: no se exceptúa el módulo completo.
     ['06. Modulos', ['78bfac363bf6fe1f21eabb4f97809012e393b802d837bf823a8fcfae765b464c', 'e8de7fcc0bb17390f8b696031e3d18e6349219292494311de32ca52b9f122947']],
     ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', '3a7348e3e5081314d3fda249b16c607829d86b1e78f1cebbc459f2078df35869']],
@@ -229,7 +247,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'07. NPM':3,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

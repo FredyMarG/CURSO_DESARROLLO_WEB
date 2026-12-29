@@ -58,7 +58,7 @@
                 </div>
                 <h1 class="hero-title">NPM y Gestión<br /><span class="gradient-text">de Paquetes</span></h1>
                 <p class="hero-subtitle">
-                    Domina el gestor de paquetes de Node.js: comprende el versionado semántico (<code>SemVer</code>), organiza <code>dependencies</code> y <code>devDependencies</code>, garantiza instalaciones reproducibles con <code>package-lock.json</code> + <code>npm ci</code> y automatiza tareas con <code>npx</code> y scripts.
+                    Domina el gestor de paquetes de Node.js: comprende el versionado semántico (<code>SemVer</code>), organiza <code>dependencies</code> y <code>devDependencies</code>, favorece instalaciones reproducibles con <code>package-lock.json</code> + <code>npm ci</code> y automatiza tareas con <code>npx</code> y scripts.
                 </p>
                 <!-- Tarjetas de acceso rápido: data-jump indica la diapositiva destino al hacer clic -->
                 <div class="hero-grid">
@@ -94,7 +94,7 @@
             </div>
             <div class="glass-card">
                 <p class="academy-leading-160 academy-mb-10">
-                    <strong>npm</strong> administra dependencias externas, versiones y scripts de automatización. Su corazón es <code>package.json</code>:
+                    <strong>npm</strong> administra dependencias externas, versiones y scripts de automatización. Su corazón es <code>package.json</code>. El manifiesto de ejemplo muestra sintaxis de dependencias externas; no las instales para aprender Node nativo. Express es un framework que se estudia después de HTTP (M14); ESLint una herramienta auxiliar.
                 </p>
                 <pre class="code-block"><code>{
   "name": "mi-api-node",
@@ -130,7 +130,7 @@
                     </tbody>
                 </table>
                 <div class="tip-box">
-                    <strong>💡 Regla SemVer:</strong> <strong>MAJOR</strong> rompe compatibilidad, <strong>MINOR</strong> añade funciones compatibles y <strong>PATCH</strong> corrige errores.
+                    <strong>💡 Regla SemVer:</strong> Para MAJOR cero, caret es más restrictivo: ^0.2.3 no llega a 0.3.0; ^0.0.3 no llega a 0.0.4.  <strong>MAJOR</strong> rompe compatibilidad, <strong>MINOR</strong> añade funciones compatibles y <strong>PATCH</strong> corrige errores.
                 </div>
             </div>
         </section>
@@ -142,10 +142,12 @@
                 <h2 class="slide-title">Cómo Instalar Dependencias (<code>npm install</code>, <code>-D</code>, <code>@versión</code> y <code>npm ci</code>)</h2>
             </div>
             <div class="glass-card">
+                <p>Practica primero sin frameworks: sigue el laboratorio de paquete local de la guía (npm pack, npm install de tarball, npm ci offline). Los nombres de paquetes del bloque son referencias de sintaxis para más adelante.</p>
                 <pre class="code-block academy-mb-12"><code># 0) Iniciar proyecto (crea package.json si aún no existe)
 npm init -y
 
-# 1) Instalar dependencia de producción (se guarda en "dependencies")
+# 1) Referencia complementaria: estos paquetes requieren red/caché y no son requisitos
+# Instalar dependencia de producción (se guarda en "dependencies")
 npm install express          # atajo: npm i express
 npm i zod cors               # instalar varios paquetes en un solo comando
 
@@ -165,7 +167,7 @@ npm install                  # lee package.json / package-lock.json y crea node_
                     <tbody>
                         <tr><td><code>node_modules/</code></td><td>Carpeta donde se descargan los paquetes (se ignora en <code>.gitignore</code>)</td></tr>
                         <tr><td><code>package-lock.json</code></td><td>Congela el árbol exacto de versiones; <strong>sí se sube a Git</strong></td></tr>
-                        <tr><td><code>npm ci</code></td><td>Borra <code>node_modules</code> e instala exactamente lo del lockfile (CI/producción)</td></tr>
+                        <tr><td><code>npm ci</code></td><td>Borra <code>node_modules</code> e instala según lockfile; exige concordancia con el manifiesto</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -212,7 +214,7 @@ npm install                  # lee package.json / package-lock.json y crea node_
                     <tbody>
                         <tr><td><code>npx &lt;cli&gt;</code></td><td>Ejecuta una CLI sin instalarla globalmente</td></tr>
                         <tr><td><code>npm outdated</code></td><td>Lista paquetes con nuevas versiones disponibles</td></tr>
-                        <tr><td><code>npm audit</code> / <code>audit fix</code></td><td>Detecta y corrige vulnerabilidades conocidas</td></tr>
+                        <tr><td><code>npm audit</code> / <code>audit fix</code></td><td>Detecta alertas conocidas; audit fix intenta actualizar, revisa y prueba el cambio</td></tr>
                         <tr><td><code>npm uninstall &lt;pkg&gt;</code></td><td>Elimina el paquete de <code>node_modules</code> y <code>package.json</code></td></tr>
                     </tbody>
                 </table>
@@ -364,7 +366,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                     <button class="quiz-reset-btn">↻ Reiniciar Quiz</button>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: ~1.4.2 solo permite subir el PATCH (1.4.x), mientras ^1.4.2 permite MINOR y PATCH (1.x.x)." data-err="La tilde (~) bloquea tanto MAJOR como MINOR, dejando actualizar únicamente PATCH.">
-                    <div class="quiz-q-title">1. Con la regla <code>"express": "~1.4.2"</code>, ¿cuál es la máxima actualización permitida?</div>
+                    <div class="quiz-q-title">1. Con la regla <code>"express": "~1.4.2"</code>, ¿cuál de estas actualizaciones está permitida?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">2.0.0</button>
                         <button class="quiz-option" data-opt="b">1.4.9 (solo PATCH)</button>
@@ -372,7 +374,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Exacto: npm ci instala estrictamente lo registrado en package-lock.json sin modificarlo." data-err="npm ci (Clean Install) garantiza instalaciones idénticas leyendo solo package-lock.json.">
+                <div class="quiz-question" data-answer="a" data-ok="Exacto: npm ci instala estrictamente lo registrado en package-lock.json sin modificarlo." data-err="npm ci exige que el manifiesto concuerde con package-lock.json y no modifica el lockfile.">
                     <div class="quiz-q-title">2. ¿Qué comando instala exactamente las versiones de <code>package-lock.json</code> en servidores o CI/CD?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">npm ci</button>
@@ -492,7 +494,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                     // Caso 0: flujo completo de instalación de dependencias
                     stage.innerHTML = `
                         <div style="color:#00ff88;font-weight:700;">npm i &lt;pkg&gt; guarda en dependencies | npm i -D &lt;pkg&gt; en devDependencies</div>
-                        <div style="color:#38bdf8;">Usa @versión para fijar versión, -E para exacta y npm i sin argumentos tras clonar</div>
+                        <div style="color:#38bdf8;">Usa @versión para seleccionar, -E para registrar exacta, y npm ci con lockfile compatible tras clonar</div>
                     `;
                     code.textContent = `npm init -y\nnpm i express zod\nnpm i -D eslint\nnpm i express@4.21.0 -E`;
                 } else if (mode.value === 'caret') {

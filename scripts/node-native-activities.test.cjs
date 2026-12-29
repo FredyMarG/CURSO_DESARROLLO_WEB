@@ -339,3 +339,44 @@ test('M14: cliente literal distingue 200, 404 y fallo de transporte sin compleme
     await ejecutarCliente();
     assert.deepEqual(salidas,['No se pudo consultar','No se pudo consultar']);
 });
+
+// M07: ejecuta el bloque Bash literal en un entorno aislado sin registro npm remoto.
+test('M07: paquete local, lockfile reproducible offline y manifiesto booleano', t => {
+    const guia = leerLF(path.join(apuntes, 'NPM.md'));
+    const bash = [...guia.matchAll(/\x60\x60\x60bash\n([\s\S]*?)\x60\x60\x60/g)].map(m=>m[1]).find(b=>b.includes('# LAB NPM LOCAL'));
+    assert.ok(bash);
+    const dir = temporal(t);
+    fs.writeFileSync(path.join(dir,'laboratorio.sh'),bash);
+    const env = {...process.env, npm_config_cache:path.join(dir,'cache'), npm_config_userconfig:path.join(dir,'npmrc'), npm_config_globalconfig:path.join(dir,'npmrc-global'), npm_config_offline:'true', npm_config_audit:'false', npm_config_fund:'false'};
+    // En Windows el shim de WSL no es la consola Git Bash requerida por la guía.
+    let shell = 'bash';
+    if (process.platform === 'win32') {
+        const git = spawnSync('git', ['--exec-path'], {encoding:'utf8',timeout:10000});
+        assert.ifError(git.error);
+        assert.equal(git.status, 0, git.stderr);
+        shell = path.resolve(git.stdout.trim(), '..', '..', '..', 'bin', 'bash.exe');
+        assert.ok(fs.existsSync(shell), 'No se encontró Git Bash junto a Git for Windows');
+    }
+    const r=spawnSync(shell,['laboratorio.sh'],{cwd:dir,encoding:'utf8',env,timeout:90000});
+    assert.ifError(r.error);
+    assert.equal(r.status,0,r.stderr);
+    assert.equal(r.stdout.split(/\r?\n/).filter(l=>l==='Hola local').length,2);
+    assert.ok(r.stdout.split(/\r?\n/).includes('1.0.0'));
+    const app=path.join(dir,'aplicacion');
+    assert.equal(fs.readFileSync(path.join(app,'package-lock.json'),'utf8'),fs.readFileSync(path.join(app,'lock-previo.json'),'utf8'));
+    const pkg=JSON.parse(fs.readFileSync(path.join(app,'package.json'),'utf8'));
+    assert.equal(pkg.private,true);
+    assert.equal(pkg.dependencies['saludo-local'],'file:../paquete/saludo-local-1.0.0.tgz');
+    const fuente=[...guia.matchAll(/\x60\x60\x60js\n([\s\S]*?)\x60\x60\x60/g)].map(m=>m[1]).find(b=>b.includes("test('manifiesto privado"));
+    assert.ok(fuente);
+    pkg.scripts.test='node --test';
+    fs.writeFileSync(path.join(app,'manifiesto.test.cjs'),fuente);
+    fs.writeFileSync(path.join(app,'package.json'),JSON.stringify(pkg));
+    let prueba=ejecutar('manifiesto.test.cjs',app);
+    assert.equal(prueba.status,0,prueba.stderr);
+    pkg.private='true'; // Mutación intencional del manifiesto temporal.
+    fs.writeFileSync(path.join(app,'package.json'),JSON.stringify(pkg));
+    prueba=ejecutar('manifiesto.test.cjs',app);
+    assert.notEqual(prueba.status,0);
+    assert.match(prueba.stdout,/AssertionError|strictEqual/);
+});

@@ -1,7 +1,7 @@
 # GUÍA DE ESTUDIO — Módulo 07: NPM y Gestión de Paquetes
 
 **Curso:** CURSO_DESARROLLO_WEB  
-**Nivel:** Fundamentos / Intermedio  
+**Nivel:** Principiante (Fundamentos)  
 **Requisitos:** Node.js LTS con soporte vigente, npm, Bash y VS Code  
 **Objetivo:** Dominar `npm` (Node Package Manager) para administrar dependencias externas, comprender el versionado semántico (SemVer), diferenciar `dependencies` de `devDependencies`, usar `package-lock.json` con `npm ci`, ejecutar herramientas con `npx` y automatizar scripts profesionales.
 
@@ -9,7 +9,7 @@
 
 ## 1. ¿Qué es `npm` y anatomía de `package.json`?
 
-**npm** es el gestor de paquetes estándar de Node.js. Permite instalar bibliotecas de terceros desde el registro oficial, gestionar versiones reproducibles y ejecutar scripts de automatización.
+**npm** es el gestor de paquetes estándar de Node.js. Permite instalar bibliotecas de terceros desde el registro oficial, gestionar versiones reproducibles y ejecutar scripts de automatización. Node.js ejecuta JavaScript; npm gestiona paquetes y scripts. El ejemplo de manifiesto siguiente muestra sintaxis de paquetes externos para una ampliación posterior, no es la configuración que necesitas para aprender Node nativo. Express es un framework web que se estudiaría después de HTTP (M14); ESLint es una herramienta auxiliar. No los instales para seguir la ruta obligatoria.
 
 ```json
 {
@@ -37,7 +37,7 @@
 
 ## 2. Versionado Semántico (SemVer): `MAJOR.MINOR.PATCH`
 
-Cada paquete publicado en npm sigue el formato **`MAJOR.MINOR.PATCH`** (ejemplo: `4.21.2`):
+Las versiones de paquetes en npm se expresan con el formato **`MAJOR.MINOR.PATCH`** (ejemplo: `4.21.2`):
 
 | Parte | Cuándo sube | Ejemplo |
 |---|---|---|
@@ -60,9 +60,9 @@ Cada paquete publicado en npm sigue el formato **`MAJOR.MINOR.PATCH`** (ejemplo:
 
 ## 3. Cómo instalar dependencias (`dependencies` vs `devDependencies`)
 
-Antes de instalar paquetes en una carpeta nueva, inicializa el manifiesto con `npm init -y` para generar `package.json`.
+Antes de instalar paquetes en una carpeta nueva, inicializa el manifiesto con `npm init -y` para generar `package.json`. Los comandos con nombres de paquetes externos de abajo son ejemplos de sintaxis; requieren conexión (o caché preparada) y son voluntarios. Para practicar instalación, fijación e instalación limpia sin red ni frameworks utiliza el laboratorio local de esta guía.
 
-### Comandos esenciales de instalación
+### Comandos esenciales de instalación — referencia de la práctica complementaria
 
 ```bash
 # 1) Dependencia de producción (atajo: npm i)
@@ -85,7 +85,7 @@ npm install
 ```
 
 Al ejecutar `npm install <paquete>`, npm realiza tres acciones:
-1. Descarga el paquete y sus subdependencias dentro de `node_modules/`.
+1. Resuelve e instala el paquete y sus subdependencias dentro de `node_modules/` (puede reutilizar caché y paquetes locales).
 2. Registra la dependencia en `package.json` (`dependencies` o `devDependencies`).
 3. Crea o actualiza `package-lock.json` con las versiones exactas y hashes de integridad.
 
@@ -105,7 +105,7 @@ Mientras `package.json` declara rangos flexibles (ej. `"express": "^4.21.0"`), *
 Cada entrada dentro de `"packages"` registra:
 - **`version`:** versión exacta instalada (ej. `"4.21.2"`, sin `^` ni `~`).
 - **`resolved`:** URL exacta del tarball descargado desde el registro.
-- **`integrity`:** hash criptográfico (`sha512-...`) para validar que el paquete no fue manipulado ni se corrompió.
+- **`integrity`:** hash criptográfico (`sha512-...`) para verificar sus bytes respecto del lockfile confiable. Esto no certifica que el paquete sea seguro ni que su código no tenga fallos.
 - **`dev: true`:** marca las dependencias exclusivas de desarrollo.
 - **`lockfileVersion`:** versión del formato del lockfile (`3` en npm moderno).
 
@@ -118,7 +118,7 @@ Cada entrada dentro de `"packages"` registra:
 ### `npm install` vs `npm ci` y conflictos en Git
 
 - **`npm install`:** lee `package.json`, instala paquetes y **puede actualizar** `package-lock.json`.
-- **`npm ci` (*Clean Install*):** borra `node_modules` e instala **estrictamente** lo que dice `package-lock.json` sin modificarlo (ideal para servidores, Docker y CI/CD).
+- **`npm ci` (*Clean Install*):** borra `node_modules` e instala según `package-lock.json` sin modificarlo y falla si las dependencias declaradas no coinciden. Otros factores (plataforma, versión de Node/npm, opciones, scripts) pueden afectar el resultado.
 - **`npm install --package-lock-only`:** actualiza `package-lock.json` sin descargar `node_modules/`.
 - **Si hay conflicto de Git en `package-lock.json`:** resuelve primero `package.json` y luego ejecuta `npm install` para regenerar el lockfile limpio.
 - **Hooks `pre` y `post`:** si defines `"pretest"` o `"postbuild"`, npm los ejecuta automáticamente antes o después de `"test"` o `"build"`.
@@ -129,7 +129,7 @@ Cada entrada dentro de `"packages"` registra:
 
 | Comando | Función |
 |---|---|
-| `npx <paquete>` | Ejecuta una herramienta CLI sin instalarla globalmente (ej. `npx eslint .`) |
+| `npx <paquete>` | Ejecuta una herramienta CLI local o puede descargarla/instalarla temporalmente si no existe (ej. `npx eslint .`); revisa nombre, versión y origen antes de aceptar |
 | `npm outdated` | Muestra qué paquetes tienen versiones más recientes disponibles |
 | `npm audit` | Analiza vulnerabilidades conocidas en tus dependencias |
 | `npm audit fix` | Intenta corregir alertas mediante cambios de dependencias; revisa el diff y vuelve a probar |
@@ -199,7 +199,13 @@ test('rango ^1.4.2 acepta 1.9.0 y rechaza 2.0.0', () => {
 - **Intermedio:** compara qué versiones acepta `~2.3.1` frente a `^2.3.1` y explica cuál permite pasar a `2.4.0`.
 - **Avanzado:** escribe un script de validación en `node --test` que compruebe si un `package.json` tiene `"private": true` y script `"test"`.
 
-### Solucionario rápido
+### Pistas escalonadas (antes de la solución)
+
+1. Distingue el manifiesto de la instalación y la diferencia entre tipo booleano y cadena.
+2. Usa `npm pkg set --json`, los límites de SemVer y el módulo nativo `node:test`.
+3. Comprueba el manifiesto antes y después, prueba dos versiones con la misma base y una con MINOR siguiente; valida tanto `private` como la existencia de un script test no vacío.
+
+### Solucionario rápido (cuarta ayuda)
 
 `--json` convierte el texto `true` en booleano JSON (consulta la [opción json de npm](https://docs.npmjs.com/cli/config/#json)). Sin ese flag, `npm pkg set private=true` guarda una cadena. Comprueba con `node -p 'typeof require("./package.json").private'`: debe decir `boolean`.
 
@@ -209,6 +215,57 @@ npm pkg set private=true --json
 npm pkg set scripts.saludar="node -e \"console.log('Hola npm')\""
 npm run saludar
 ```
+
+Espera una línea de la aplicación: `Hola npm`.
+
+**Intermedio:** `~2.3.1` acepta desde 2.3.1 hasta antes de 2.4.0; `^2.3.1` acepta desde 2.3.1 hasta antes de 3.0.0 (versiones estables). Ambas aceptan 2.3.2; solo caret acepta 2.4.0. Ninguna acepta 3.0.0 ni 2.3.0.
+
+**Avanzado (anticipación guiada del M15):** el código de prueba se ofrece completo; no se exige dominar todavía node:test. En la carpeta del manifiesto del básico, configura `npm pkg set scripts.test="node --test"` y guarda como `manifiesto.test.cjs`:
+
+```js
+const test = require('node:test'); // Importa el ejecutor nativo de casos de prueba.
+const assert = require('node:assert/strict'); // Compara tipos y valores sin coerción.
+const fs = require('node:fs'); // Lee el manifiesto local de forma síncrona en esta prueba breve.
+test('manifiesto privado y script de pruebas configurado', () => { // Define el caso y sus aserciones.
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')); // Lee el archivo del proyecto.
+  assert.equal(pkg.private, true); // Rechaza el texto "true" y la ausencia del campo.
+  assert.equal(typeof pkg.scripts?.test, 'string'); // Verifica que exista el comando.
+  assert.notEqual(pkg.scripts.test.trim(), ''); // No acepta un script vacío.
+});
+```
+
+Ejecuta `npm test`; espera 1 prueba aprobada. Cambia temporalmente `private` por la cadena `"true"` y comprueba que falla; restaura el booleano. La prueba confirma configuración, no que el comando sea una suite de calidad completa.
+
+## Laboratorio guiado de instalación reproducible (nativo, sin red)
+
+**Objetivo:** distinguir manifiesto, paquete empacado, lockfile e instalación. Crea un paquete ficticio local, instala su tarball exacto y verifica que npm ci reconstruya la dependencia sin cambiar el lockfile. Ejecuta en **Git Bash**, dentro de una carpeta temporal vacía y no en el repositorio del curso. No depende de Express, ni de una cuenta npm. El flag offline impide consultas de red; ignore-scripts evita ejecutar hooks de instalación; no-audit excluye la consulta del registro en este laboratorio. No sustituye la auditoría de paquetes reales.
+
+Guarda el siguiente bloque completo como `laboratorio.sh` dentro de la carpeta temporal; ejecuta `bash laboratorio.sh`. No publiques el paquete.
+
+```bash
+# LAB NPM LOCAL: trabajar únicamente en una carpeta temporal.
+set -e
+mkdir paquete aplicacion
+cd paquete
+npm init -y
+npm pkg set name=saludo-local version=1.0.0 main=index.cjs
+printf '%s\n' "module.exports = () => 'Hola local';" > index.cjs
+npm pack --offline --ignore-scripts
+cd ../aplicacion
+npm init -y
+npm pkg set private=true --json
+npm install --offline --ignore-scripts --no-audit ../paquete/saludo-local-1.0.0.tgz
+node -p "require('saludo-local')()"
+cp package-lock.json lock-previo.json
+npm ci --offline --ignore-scripts --no-audit
+cmp package-lock.json lock-previo.json
+node -p "require('saludo-local')()"
+node -p "require('./node_modules/saludo-local/package.json').version"
+```
+
+**Resultado esperado:** npm crea el tarball y la dependencia local, ambas ejecuciones imprimen `Hola local`, cmp finaliza sin salida ni cambios y la versión final es `1.0.0`. Inspecciona el campo dependencies en package.json y la ruta file: en package-lock.json. El archivo .tgz debe seguir disponible. No se requirió descargar un framework. Deja los archivos de práctica en la carpeta temporal o retírala al terminar.
+
+**Diagnóstico/transferencia:** renombra temporalmente el tarball y explica por qué otro equipo sin ese archivo ni caché no puede reinstalarlo. Restaura su nombre. En un proyecto real se necesita conservar el origen de la dependencia y sus versiones; reproducibilidad no equivale a ausencia de vulnerabilidades.
 
 ---
 
@@ -269,13 +326,17 @@ La salida del programa sigue siendo 10500. Comprueba el script con `npm pkg get 
 
 npm ejecuta los binarios locales de un script. Nodemon reinicia el proceso cuando cambia un archivo observado. El reinicio elimina los datos que solo viven en memoria.
 
-### Ejercicio guiado
+### Ejercicio guiado obligatorio (nativo)
 
-En una carpeta de práctica con npm init -y ejecuta npm install -D nodemon. Crea app.cjs con console.log(process.argv.slice(2)). Configura npm pkg set "scripts.dev=nodemon app.cjs" y ejecuta npm run dev -- --cantidad 3.
+En una carpeta de práctica crea app.cjs con `console.log(process.argv.slice(2))`. Inicializa el manifiesto con npm init -y y configura `npm pkg set "scripts.dev=node --watch app.cjs"`. Ejecuta `npm run dev -- --cantidad 3`; modifica el mensaje y guarda. Comprueba que reinicia y detén con Ctrl+C. El modo watch de Node es nativo: no necesita Nodemon.
+
+### Variante complementaria con Nodemon
+
+Si deseas practicar la herramienta solicitada en el temario, necesita una instalación npm (conexión o caché). No es requisito para la práctica nativa. En una carpeta de práctica con npm init -y ejecuta npm install -D nodemon. Crea app.cjs con console.log(process.argv.slice(2)). Configura npm pkg set "scripts.dev=nodemon app.cjs" y ejecuta npm run dev -- --cantidad 3.
 
 ### Solución razonada
 
-Verás dos textos. Modifica el mensaje, guarda y comprueba el reinicio. Detén con Ctrl+C. Más adelante Yargs convertirá las opciones y Winston separará los registros de la salida.
+Verás el array con los dos argumentos de texto, '--cantidad' y '3'. Modifica el mensaje, guarda y comprueba el reinicio. Detén con Ctrl+C. Más adelante Yargs convertirá las opciones y Winston separará los registros de la salida.
 
 ### Reto autónomo
 
@@ -283,7 +344,7 @@ Explica qué hace el separador -- y qué dato perderías al reiniciar.
 
 ## Referencias oficiales de consulta
 
-Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
+Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver el itinerario nativo. Las variantes externas se han marcado por separado. Consulta la versión de Node.js usada en tu práctica.
 
 - [Documentación npm: package.json y lockfile](https://docs.npmjs.com/about-package-json-and-package-lock-json-files/)
 - [Scripts de npm](https://docs.npmjs.com/misc/scripts/)
