@@ -2422,7 +2422,11 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     by('btnCronoReset').click();check('JS Reloj: reinicia cronómetro',by('cronoDisplay').textContent==='00:00.0'&&!w.eval('cronoRunning'));
     for(const width of [320,375,390,768,1024,1366,1920]){
       frame.style.width=width+'px';await waitFor('Reloj viewport '+width,()=>w.innerWidth===width);
-      toggle.focus();check('JS Reloj: reflujo y foco '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===toggle);
+      toggle.focus();
+      const clockBox=d.querySelector('.reloj').getBoundingClientRect(),demoBox=d.querySelector('[data-js-demo="clock"]').getBoundingClientRect();
+      const scroll=d.documentElement.scrollWidth,focused=d.activeElement===toggle;
+      check('JS Reloj: reflujo y foco '+width+' (scroll='+scroll+', foco='+focused+')',scroll<=width+2&&focused);
+      check('JS Reloj: carcasa dentro del escenario '+width,clockBox.left>=demoBox.left-1&&clockBox.right<=demoBox.right+1&&clockBox.width>0);
     }
   }
   frame.style.width='1366px';

@@ -26226,24 +26226,51 @@ html:root:root body [data-js-demo="clock"] {
 /* --- 8. DISEÑO RESPONSIVO PARA MÓVILES (@media) --- */
 /* Ajusta el tamaño del reloj en pantallas pequeñas (teléfonos menores a 480px) */
 @media (max-width: 480px) {
-    /* Reduce el relleno y separación de la carcasa exterior */
+    /* Aprovecha el ancho de la tarjeta de práctica sin añadir mínimos de escritorio. */
+    & {
+        padding-inline: 6px; /* Deja espacio al reloj dentro de la plantilla global. */
+    }
+    .contenedor-app {
+        width: 100%; /* Ajusta el escenario al ancho disponible, no al contenido intrínseco. */
+        min-width: 0; /* Permite que la columna se reduzca en pantallas estrechas. */
+        padding-inline: 0; /* Evita acumular dos rellenos horizontales en el mismo escenario. */
+    }
     .reloj {
-        padding: 16px; /* Reserva relleno interior (padding: 16px) dentro de el selector .reloj, separando su contenido del borde y ampliando el área visual o táctil. */
-        gap: 10px;
+        display: grid; /* Reparte las tres pantallas sin depender de su ancho mínimo anterior. */
+        grid-template-columns: repeat(3, minmax(0, 1fr)); /* Permite tres columnas iguales incluso a 320 px. */
+        width: 100%; /* La carcasa no supera el espacio de la tarjeta. */
+        max-width: 24rem; /* Conserva un tamaño razonable en pantallas móviles amplias. */
+        min-width: 0; /* Permite encoger la carcasa al ancho disponible. */
+        padding: 8px; /* Reduce el bisel sin eliminarlo. */
+        gap: 8px; /* Reserva espacio para los separadores entre columnas. */
     }
-
-    /* Reduce el ancho mínimo y el tamaño de fuente de cada pantalla de dígitos */
     .reloj div {
-        min-width: 82px; /* Fija min-width: 82px en el selector .reloj div, determinando su dimensión horizontal dentro del diseño del componente. */
-        font-size: 2.25rem;
-        padding: 14px 10px 24px; /* Reserva relleno interior entre el contenido y el borde (14px 10px 24px). */
+        min-width: 0; /* Permite ajustar cada panel a su columna. */
+        font-size: clamp(1.1rem, 5vw, 2rem); /* Mantiene los dígitos adaptables sin exceder la columna. */
+        padding: 12px 2px 22px; /* Reserva espacio debajo para la etiqueta. */
+        letter-spacing: 0; /* Evita añadir ancho innecesario a los dígitos. */
+        text-align: center; /* Centra el valor, incluido el sufijo AM/PM cuando salta de línea. */
+        overflow-wrap: anywhere; /* Permite mostrar el texto completo en una columna estrecha. */
     }
-
-    /* Ajusta la posición de los dos puntos separadores al nuevo gap de 10px */
+    .reloj div::after {
+        font-size: .55rem; /* Ajusta la etiqueta de unidad a la anchura reducida. */
+        letter-spacing: 0; /* Evita que MINUTOS o SEGUNDOS sobresalgan de la celda. */
+    }
     .reloj .hora::before,
     .reloj .min::before {
-        right: -9px; /* Posiciona el borde derecho respecto al bloque contenedor (-9px). */
-        font-size: 1.25rem;
+        right: -8px; /* Coloca el separador en el espacio entre columnas. */
+        font-size: 1rem; /* Conserva los dos puntos sin competir con los dígitos. */
+    }
+    .reloj-extras,
+    .crono-box,
+    .reloj-controles {
+        max-width: 100%; /* Impide que los controles impongan una anchura mayor al escenario. */
+        min-width: 0; /* Permite redistribuir las acciones en varias filas. */
+    }
+    .reloj-btn,
+    .reloj-select {
+        max-width: 100%; /* Mantiene botones y selector dentro de la tarjeta. */
+        white-space: normal; /* Permite que los textos de los botones ocupen otra línea. */
     }
 }
 
