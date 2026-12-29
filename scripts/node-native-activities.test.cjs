@@ -476,3 +476,137 @@ test('M02: el simulador distingue método y ruta en todas las opciones visibles'
         assert.ok(controles.nodeHttpCode.textContent.includes('writeHead('+status+','));
     }
 });
+
+// M08: ejecuta el código literal de guía y presentación con tipos, fechas y archivos reales.
+function jsonFuentes() {
+    const html = leerLF(path.resolve(apuntes, '../../Principiante/08. JSON/index.html'));
+    const guia = leerLF(path.join(apuntes, 'JSON.md'));
+    return { html, slides: bloques(html), guias: [...guia.matchAll(/\x60{3}js\n([\s\S]*?)\x60{3}/g)].map(m => m[1]) };
+}
+
+test('M08: configuración etiquetada, exclusión de campos y NDJSON conserva número de línea', () => {
+    const {guias} = jsonFuentes();
+    const fuente = guias.find(b => b.includes('function parseNdjson'));
+    assert.ok(fuente);
+    const {parsearConfig, salida, parseNdjson} = vm.runInNewContext(fuente+'\n;({parsearConfig,salida,parseNdjson})');
+    for (const [entrada, valor] of [['{}',{}], ['{"error":true}',{error:true}], ['{"puerto":0}',{puerto:0}]]) {
+        assert.deepEqual(JSON.parse(JSON.stringify(parsearConfig(entrada))), {ok:true,data:valor});
+    }
+    for (const entrada of [undefined,null,3,{},[],true]) assert.equal(parsearConfig(entrada).mensaje,'Se requiere texto');
+    for (const entrada of ['null','[]','[1]','5','true','"texto"']) assert.equal(parsearConfig(entrada).mensaje,'Se requiere un objeto JSON');
+    for (const entrada of ['','  ','{"x":}','{"x":1,}',"{'x':1}"]) assert.equal(parsearConfig(entrada).mensaje,'JSON inválido');
+    assert.deepEqual(JSON.parse(salida), {id:7,email:'a@b.com'});
+    assert.match(salida,/\n  "id": 7/);
+    for (const nl of ['\n','\r\n']) {
+        assert.deepEqual(JSON.parse(JSON.stringify(parseNdjson(['{"a":1}','  ','{"a":2}',''].join(nl)))),[{a:1},{a:2}]);
+        for (const entrada of ['null','[]','{"a":}']) assert.throws(()=>parseNdjson(['{"a":1}','  ',entrada].join(nl)),/Línea 3:/);
+    }
+    assert.equal(parseNdjson(' \n\r\n').length,0);
+    assert.throws(()=>parseNdjson(null),/Se requiere texto NDJSON/);
+});
+
+test('M08: reviver de presentación y guía restaura solo el campo acordado en fecha UTC canónica', () => {
+    const {slides,guias} = jsonFuentes();
+    const entradas = ['2026-11-23T22:00:00.000Z','2026-02-30T22:00:00.000Z','2026-13-01T00:00:00.000Z','2026-11-23','2026-11-23T22:00:00Z',null,42];
+    for (const [fuentes,campo] of [[slides,'creado'],[guias,'fecha']]) {
+        const fragmento=fuentes.find(b=>b.includes('const isoRegex')&&b.includes('const raw ='));
+        assert.ok(fragmento,campo);
+        for (const [i,fecha] of entradas.entries()) {
+            const texto = JSON.stringify({[campo]:fecha,otro:entradas[0],nested:JSON.parse('{"__proto__":{"x":1},"constructor":7,"normal":1}')});
+            const fuente=fragmento.replace(/const raw = [^;]+;/,()=> 'const raw = '+JSON.stringify(texto)+';');
+            const logs=[];
+            vm.runInNewContext(fuente,{console:{log:x=>logs.push(x),error:x=>assert.fail(x)}});
+            assert.deepEqual(logs,[i===0],campo+' '+String(fecha));
+            // Comprueba el resultado exacto sin copiar la función de reviver.
+            const conResultado=fuente.replace(/console\.log\(data\.[a-z]+ instanceof Date\);/, 'globalThis.resultado = data;');
+            const ctx={}; vm.runInNewContext(conResultado,ctx);
+            assert.equal(ctx.resultado.otro,entradas[0]);
+            assert.equal(Object.hasOwn(ctx.resultado.nested,'__proto__'),false);
+            assert.equal(Object.hasOwn(ctx.resultado.nested,'constructor'),false);
+            assert.equal(ctx.resultado.nested.normal,1);
+            if(i===0) assert.equal(ctx.resultado[campo].toISOString(),fecha);
+            else assert.equal(ctx.resultado[campo],fecha);
+        }
+    }
+});
+
+test('M08: archivos CJS y ESM separados, imports JSON y escritura sin sobrescribir la entrada', t => {
+    const {slides,guias}=jsonFuentes();
+    const dir=temporal(t);
+    const write=(f,x)=>fs.writeFileSync(path.join(dir,f),x);
+    const config='{"puerto":3000}';
+    write('curso.json','{"nombre":"Node"}');
+    write('package.json','{"name":"practica-json"}');
+    write('datos.json','{"id":7}');
+    write('config.json',config);
+    const files=slides.find(b=>b.includes('// 1) Guarda como lector.cjs'));
+    assert.ok(files);
+    const [cjs,esm]=files.split('// 2) Guarda como lector.mjs');
+    // El encabezado comentado pertenece al archivo ESM.
+    write('lector.cjs',cjs);
+    write('lector.mjs','// 2) Guarda como lector.mjs'+esm);
+    const imports=slides.find(b=>b.includes('// Opción 1: Import Attributes'));
+    assert.ok(imports);
+    write('importar.mjs',imports);
+    for (const [file,expected] of [['lector.cjs','Node'],['lector.mjs','practica-json 3000'],['importar.mjs','practica-json 7']]) {
+        const r=ejecutar(file,dir);
+        assert.equal(r.status,0,r.stderr);
+        assert.equal(r.stdout.trim(),expected);
+    }
+    assert.equal(fs.readFileSync(path.join(dir,'config.json'),'utf8'),config);
+    assert.equal(fs.readFileSync(path.join(dir,'config-formateado.json'),'utf8'),JSON.stringify({puerto:3000},null,2)+'\n');
+    const auxiliares=guias.find(b=>b.includes('export async function leerJson'));
+    const uso=guias.find(b=>b.includes("const config = await leerJson('./config.json')"));
+    assert.ok(auxiliares&&uso);
+    write('archivos.mjs',auxiliares+'\n'+uso);
+    assert.equal(ejecutar('archivos.mjs',dir).stdout.trim(),'3000');
+    for(const texto of ['{"puerto":"3000"}','{"puerto":}','null','[1]']){
+        write('config.json',texto);
+        const result=ejecutar('archivos.mjs',dir);
+        assert.equal(result.status,1,result.stderr);
+        assert.ok(result.stderr);
+        assert.equal(fs.readFileSync(path.join(dir,'config.json'),'utf8'),texto);
+    }
+    assert.equal(ejecutar('lector.mjs',dir).status,1); // JSON válido no equivale a contrato de configuración.
+    write('config.json','{"puerto":}');
+    assert.equal(ejecutar('lector.mjs',dir).status,1);
+    write('json.test.mjs',guias.find(b=>b.includes("test('replacer oculta campos sensibles")));
+    const env={...process.env}; delete env.NODE_TEST_CONTEXT;
+    const prueba=spawnSync(process.execPath,['--test','--test-reporter=tap','json.test.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
+    assert.ifError(prueba.error);
+    assert.equal(prueba.status,0,prueba.stderr);
+    assert.match(prueba.stdout,/# fail 0/);
+    const clon=guias.find(b=>b.includes('const copia = structuredClone(original)'));
+    assert.ok(clon);
+    write('clonar.cjs',clon);
+    const r=ejecutar('clonar.cjs',dir);
+    assert.equal(r.status,0,r.stderr);
+    assert.deepEqual(r.stdout.trim().split(/\r?\n/),['true true true','0 1','TypeError','DataCloneError']);
+});
+
+test('M08: simulador de cinco escenarios y ejemplos del laboratorio conservan resultados', () => {
+    const {html}=jsonFuentes();
+    const mode={value:'strict',addEventListener(event,fn){assert.equal(event,'input');this.update=fn}};
+    const stage={},code={};
+    const elementos={jsonSimMode:mode,jsonSimStage:stage,jsonSimCode:code};
+    const script=[...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('jsonSimMode')"));
+    assert.ok(script);
+    vm.runInNewContext(script,{document:{getElementById:id=>elementos[id]}});
+    for(const [value,expected] of [['strict','JSON'],['replacer','replacer'],['reviver','fecha'],['traps','BigInt'],['ndjson','NDJSON']]){
+        mode.value=value;mode.update();
+        assert.ok(stage.innerHTML.includes(expected),value);
+        assert.ok(code.textContent.trim(),value);
+    }
+    // Las demos del editor se ejecutan con sus literales propios, sin depender de una base de datos.
+    const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const presets=[...html.matchAll(/data-code="([^"]*)"/g)].map(m=>decode(m[1]));
+    assert.equal(presets.length,4);
+    for(const [i,preset] of presets.entries()){
+        const out={};
+        const code=preset.match(/<script>([\s\S]*?)<\/script>/)[1];
+        vm.runInNewContext(code,{document:{getElementById:id=>{assert.equal(id,'out');return out;}}});
+        assert.match(out.innerHTML,[/JSON serializado/,/Trampas de JSON/,/registros NDJSON/,/typeof infoCursoJSON/][i]);
+        if(i===0) {assert.match(out.innerHTML,/true/);assert.doesNotMatch(out.innerHTML,/scrypt\$9988/);}
+        if(i===2) assert.match(out.innerHTML,/3 registros NDJSON/);
+    }
+});

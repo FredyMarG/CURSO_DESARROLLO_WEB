@@ -91,6 +91,47 @@ const processBlocks = new Map([
 // Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
     [
+        "08. JSON",
+        [
+            [
+                "JSON.parse(texto, reviver?) transforma texto JSON en valores JS. Como lanza SyntaxError ante texto corrupto, siempre debe ir dentro de try/catch:",
+                "JSON.parse(texto, reviver?) transforma texto JSON en valores JS. Ante entradas externas, captura SyntaxError o propaga el fallo al límite que pueda gestionarlo. Después valida la estructura de los datos:"
+            ],
+            [
+                "const raw = '{\"servicio\":\"api\",\"creado\":\"2026-11-23T22:00:00.000Z\"}'; const isoRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$/; try { // reviver transforma fechas ISO en instancias Date reales y bloquea __proto__ const data = JSON.parse(raw, (clave, valor) =&gt; { if (clave === '__proto__') return undefined; return typeof valor === 'string' &amp;&amp; isoRegex.test(valor) ? new Date(valor) : valor; }); console.log(data.creado instanceof Date); // true } catch (err) { console.error('JSON inválido:', err.message); }",
+                "const raw = '{\"servicio\":\"api\",\"creado\":\"2026-11-23T22:00:00.000Z\"}'; const isoRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/; try { // Reviver reconstruye solo el campo pactado; excluir claves no sustituye validar el esquema. const data = JSON.parse(raw, (clave, valor) =&gt; { if (clave === '__proto__' || clave === 'constructor') return undefined; if (clave === 'creado' &amp;&amp; typeof valor === 'string' &amp;&amp; isoRegex.test(valor)) { const fecha = new Date(valor); // Comprueba que la fecha exista sin normalizarla. if (Number.isFinite(fecha.getTime()) &amp;&amp; fecha.toISOString() === valor) return fecha; } return valor; // Otros campos y fechas no canónicas se conservan. }); console.log(data.creado instanceof Date); // true } catch (err) { console.error('JSON inválido:', err.message); }"
+            ],
+            [
+                "const usuario = { id: 1, nombre: 'Ana', passwordHash: 'secreto' }; // 1) Lista blanca (arreglo) + indentación de 2 espacios JSON.stringify(usuario, ['id', 'nombre'], 2); // 2) Filtro con función replacer (omitir retornando undefined) JSON.stringify(usuario, (k, v) =&gt; (k === 'passwordHash' ? undefined : v), 2); // 3) Método .toJSON() propio en objetos o clases const cuenta = { titular: 'Ana', tokenPrivado: 'xyz', toJSON() { return { titular: this.titular }; } }; JSON.stringify(cuenta); // '{\"titular\":\"Ana\"}'",
+                "const usuario = { id: 1, nombre: 'Ana', passwordHash: 'secreto' }; // 1) Lista blanca (arreglo) + indentación de 2 espacios console.log(JSON.stringify(usuario, ['id', 'nombre'], 2)); // 2) Filtro con función replacer (omitir retornando undefined) console.log(JSON.stringify(usuario, (k, v) =&gt; (k === 'passwordHash' ? undefined : v), 2)); // 3) Método .toJSON() propio en objetos o clases const cuenta = { titular: 'Ana', tokenPrivado: 'xyz', toJSON() { return { titular: this.titular }; } }; console.log(JSON.stringify(cuenta)); // '{\"titular\":\"Ana\"}'"
+            ],
+            [
+                "// 1) CommonJS: importar JSON directamente y convertir ida/vuelta (curso.json) const curso = require('./curso.json'); // Node.js lo parsea automáticamente const textoJSON = JSON.stringify(curso); // Objeto JS -&gt; string JSON const objetoJS = JSON.parse(textoJSON); // string JSON -&gt; Objeto JS (usar try/catch) // 2) ESM + fs/promises (Node 20.10+ / 22+) import { readFile, writeFile } from 'node:fs/promises'; import pkg from './package.json' with { type: 'json' }; const cfg = JSON.parse(await readFile('./config.json', 'utf8')); await writeFile('./config.json', JSON.stringify(cfg, null, 2) + '\\n', 'utf8');",
+                "// 1) Guarda como lector.cjs (CommonJS). const curso = require('./curso.json'); // Node.js lo parsea automáticamente. const textoJSON = JSON.stringify(curso); // Valor JS -&gt; texto JSON. const objetoJS = JSON.parse(textoJSON); // Texto generado aquí -&gt; valor JS. console.log(objetoJS.nombre); // 2) Guarda como lector.mjs (ESM; usa una LTS actual con atributos de importación). import { readFile, writeFile } from 'node:fs/promises'; import pkg from './package.json' with { type: 'json' }; try { const cfg = JSON.parse(await readFile('./config.json', 'utf8')); if (cfg === null || typeof cfg !== 'object' || Array.isArray(cfg) || !Number.isInteger(cfg.puerto)) { throw new TypeError('Puerto inválido'); // Valida el contrato antes de guardar. } await writeFile('./config-formateado.json', JSON.stringify(cfg, null, 2) + '\\n', 'utf8'); console.log(pkg.name, cfg.puerto); } catch (error) { console.error(error.message); // Distingue el fallo observado al leer, analizar o escribir. process.exitCode = 1; }"
+            ],
+            [
+                "Durante años se usó JSON.parse(JSON.stringify(obj)) como truco para clonar objetos, pero destruye Date (pasa a string), Map/Set (pasan a {}) y falla con referencias circulares. En Node.js moderno usa siempre structuredClone():",
+                "Durante años se usó JSON.parse(JSON.stringify(obj)) como truco para clonar objetos, pero destruye Date (pasa a string), Map/Set (pasan a {}) y falla con referencias circulares. En Node.js moderno, usa structuredClone() si los valores son compatibles:"
+            ],
+            [
+                "En CommonJS basta con require('./datos.json'). En ES Modules (\"type\": \"module\"), necesitas atributos de importación (Node 20.10+) o usar createRequire / fs/promises para máxima compatibilidad:",
+                "En CommonJS basta con require('./datos.json'). En ES Modules (\"type\": \"module\"), usa atributos de importación en una LTS actual compatible, o createRequire / fs/promises según el caso. Guarda el bloque como importar.mjs con el package.json anterior y datos.json con {\"id\":7}. Ejecuta node importar.mjs; espera practica-json 7:"
+            ],
+            [
+                "// Opción 1: Import Attributes (ESM moderno) import pkg from './package.json' with { type: 'json' }; // Opción 2: createRequire (funciona en cualquier versión LTS) import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const datos = require('./datos.json');",
+                "// Opción 1: Import Attributes (ESM moderno) import pkg from './package.json' with { type: 'json' }; // Opción 2: createRequire (disponible en las ramas LTS actuales). import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const datos = require('./datos.json'); console.log(pkg.name, datos.id);"
+            ],
+            [
+                "Refuerza el manejo de serialización, limpieza de campos y logs estructurados:",
+                "Refuerza el manejo de serialización, limpieza de campos y logs estructurados. Resuelve los retos antes de consultar las pistas y el solucionario de la guía JSON (lector de documentación). En el reto 1 espera un id y nombre sin passwordHash; en 2 prueba una fecha UTC válida y una inexistente; en 3 usa dos objetos separados por una línea en blanco y prueba una línea malformada."
+            ],
+            [
+                "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt; &lt;script&gt; // Prueba JSON.stringify con replacer (oculta secretos) y JSON.parse con reviver (restaura Date) const payload = { id: 42, usuario: &#x27;Lucía&#x27;, passwordHash: &#x27;scrypt$9988&#x27;, creado: new Date(&#x27;2026-11-23T22:00:00.000Z&#x27;) }; const jsonText = JSON.stringify( payload, (clave, valor) =&gt; (clave === &#x27;passwordHash&#x27; ? undefined : valor), 2 ); const isoRe = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$/; const restaurado = JSON.parse(jsonText, (k, v) =&gt; typeof v === &#x27;string&#x27; &amp;&amp; isoRe.test(v) ? new Date(v) : v ); document.getElementById(&#x27;out&#x27;).innerHTML = `&lt;strong&gt;📄 JSON serializado (sin passwordHash):&lt;/strong&gt;&lt;pre&gt;${jsonText}&lt;/pre&gt;` + `&lt;div&gt;✅ restaurado.creado instanceof Date: &lt;strong&gt;${restaurado.creado instanceof Date}&lt;/strong&gt;&lt;/div&gt;`; &lt;/script&gt;",
+                "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt; &lt;script&gt; // Prueba JSON.stringify con replacer (oculta secretos) y JSON.parse con reviver (restaura Date) const payload = { id: 42, usuario: &#x27;Lucía&#x27;, passwordHash: &#x27;scrypt$9988&#x27;, creado: new Date(&#x27;2026-11-23T22:00:00.000Z&#x27;) }; const jsonText = JSON.stringify( payload, (clave, valor) =&gt; (clave === &#x27;passwordHash&#x27; ? undefined : valor), 2 ); const isoRe = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/; const restaurado = JSON.parse(jsonText, (k, v) =&gt; { if (k !== &#x27;creado&#x27; || typeof v !== &#x27;string&#x27; || !isoRe.test(v)) return v; const fecha = new Date(v); return Number.isFinite(fecha.getTime()) &amp;&amp; fecha.toISOString() === v ? fecha : v; }); document.getElementById(&#x27;out&#x27;).innerHTML = `&lt;strong&gt;📄 JSON serializado (sin passwordHash):&lt;/strong&gt;&lt;pre&gt;${jsonText}&lt;/pre&gt;` + `&lt;div&gt;✅ restaurado.creado instanceof Date: &lt;strong&gt;${restaurado.creado instanceof Date}&lt;/strong&gt;&lt;/div&gt;`; &lt;/script&gt;"
+            ]
+        ]
+    ],
+    [
         "02. Fundamentos",
         [
             [
@@ -219,6 +260,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["08. JSON", ["86f726bbb6c5da4ccc85103c9f6993fa95a3794f158781b71305b041ddc8e673", "79f74b09b47075f2451deb0dc34eada17f88c2dddb1de15d78ee28ec5c0954c0"]],
     ["02. Fundamentos",["7d713c1107f42cd93a925cad1f445cc2e728b10093f311adbea418f73281618b","12b7474898c0901314656b578eeb0a6e9498fff5f04d3469d13775d28442624f"]],
     ["07. NPM",["7d356235cf38b3c3bc4beeade2e634561c1c5f9d8922fe34214883f54452ba62","3d7cbf0b7a6e0f3a7f14f83466ba1d20e8000ac0f731f0a6ad797ab45b87b4a8"]],
     // Huellas SHA-256 de la IIFE histórica y del reemplazo exacto: no se exceptúa el módulo completo.
@@ -273,7 +315,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'02. Fundamentos':5,'07. NPM':3,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'02. Fundamentos':5,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

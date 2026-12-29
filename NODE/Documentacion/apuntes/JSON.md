@@ -13,14 +13,14 @@
 
 ### Características principales de JSON
 
-1. **Texto plano y codificación UTF-8:** Cualquier lenguaje (Node.js, Python, Go, Java, Rust, C#) puede leerlo y generarlo sin librerías propietarias.
-2. **Ligero y legible por humanos:** Tiene mucha menos verbosidad que XML, reduciendo tamaño en red y facilitando la depuración.
-3. **Estructurado en dos colecciones universales:**
+1. **Texto plano y codificación UTF-8:** Cualquier lenguaje (JavaScript en Node.js, Python, Go, Java, Rust, C#) puede leerlo y generarlo sin librerías propietarias.
+2. **Ligero y legible por humanos:** A menudo tiene menos verbosidad que XML, lo que facilita la inspección y puede reducir el tamaño en red.
+3. **Admite dos tipos de colecciones (un documento también puede representar un valor primitivo, por ejemplo `42` o `null`):**
    - **Objetos** (`{ "clave": valor }`): pares clave–valor sin orden garantizado.
    - **Arreglos** (`[ valor1, valor2 ]`): listas ordenadas por índice.
-4. **Sintaxis estricta (no es un objeto JS literal):** No admite comentarios, comas finales ni comillas simples; esto garantiza que cualquier *parser* lo interprete igual.
+4. **Sintaxis estricta (no es un objeto JS literal):** No admite comentarios, comas finales ni comillas simples; esas reglas favorecen la interoperabilidad. Para evitar interpretaciones distintas no repitas nombres de propiedades y considera límites de precisión numérica.
 5. **Solo datos, sin lógica:** JSON no transporta funciones, métodos, clases ni prototipos; únicamente representa valores estáticos.
-6. **Base de APIs REST, configuraciones y bases NoSQL:** Es el formato estándar en `fetch`/HTTP, `package.json`, `tsconfig.json`, JWT payloads, logs estructurados y documentos en MongoDB/PostgreSQL (`jsonb`).
+6. **Base de APIs REST, configuraciones y bases NoSQL:** Se utiliza con `fetch`/HTTP, `package.json`, JWT payloads y logs estructurados. También aparece en configuraciones de TypeScript (una herramienta complementaria que admite variantes de sintaxis, como comentarios en tsconfig.json), documentos MongoDB (BSON, modelo documental) y PostgreSQL (json/jsonb, motor relacional). No necesitas esas tecnologías para estudiar JSON con Node; primero aprende datos, HTTP, SQL o el modelo documental según corresponda.
 
 ---
 
@@ -39,14 +39,16 @@ En JSON **solo existen 6 tipos de valores**:
 
 ### JSON válido vs. Objeto JS (errores frecuentes)
 
-```json
-// ❌ INVÁLIDO como JSON (pero válido en JS):
-{
+El siguiente bloque es un literal de JavaScript acompañado de comentarios, mostrado como ejemplo deliberadamente inválido si se guarda como texto JSON.
+
+```js
+// ❌ INVÁLIDO como JSON (pero válido como expresión de objeto JS):
+({
   nombre: 'Ana',          // claves sin comillas y comillas simples
-  edad: 28,               // coma final (trailing comma)
+  edad: 28,               // número
   activo: undefined,      // undefined no existe en JSON
-  saludar: () => 'hola',  // funciones no existen en JSON
-}
+  saludar: () => 'hola',  // funciones y coma final no existen en JSON
+})
 ```
 
 ```json
@@ -67,6 +69,7 @@ En JSON **solo existen 6 tipos de valores**:
 ```js
 // Parsing seguro con try/catch
 function parsearSeguro(texto) {
+  if (typeof texto !== 'string') return { ok: false, error: 'Se requiere texto' };
   try {
     return { ok: true, data: JSON.parse(texto) };
   } catch (err) {
@@ -77,18 +80,19 @@ function parsearSeguro(texto) {
 
 ### Transformar valores al vuelo con `reviver`
 
-El segundo parámetro (`reviver`) es una función `(clave, valor) => nuevoValor` que recorre el árbol de abajo hacia arriba. Es ideal para reconstruir fechas ISO en objetos `Date` o filtrar claves peligrosas como `__proto__`:
+El segundo parámetro (`reviver`) es una función `(clave, valor) => nuevoValor` que recorre el árbol de abajo hacia arriba. Permite transformar campos conocidos y excluir claves, por ejemplo `__proto__` o `constructor`. Excluir dos nombres no garantiza protección completa frente a contaminación de prototipos: valida el esquema y evita fusiones indiscriminadas de datos. El ejemplo solo convierte el campo fecha en formato UTC canónico; el patrón por sí solo no comprueba que la fecha exista.
 
 ```js
 const raw = '{"evento":"deploy","fecha":"2026-11-23T22:00:00.000Z"}';
 
-const isoRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
-const data = JSON.parse(raw, (clave, valor) => {
-  if (clave === '__proto__' || clave === 'constructor') return undefined;
-  if (typeof valor === 'string' && isoRegex.test(valor)) {
-    return new Date(valor);
+const isoRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/; // Forma UTC canónica.
+const data = JSON.parse(raw, (clave, valor) => { // Recorre valores desde las hojas.
+  if (clave === '__proto__' || clave === 'constructor') return undefined; // Excluye estas claves del resultado.
+  if (clave === 'fecha' && typeof valor === 'string' && isoRegex.test(valor)) { // Solo el campo pactado.
+    const fecha = new Date(valor); // Conviértelo a una instancia Date.
+    if (Number.isFinite(fecha.getTime()) && fecha.toISOString() === valor) return fecha; // Rechaza normalizaciones.
   }
-  return valor;
+  return valor; // Conserva los demás datos; la validación del objeto sigue aparte.
 });
 
 console.log(data.fecha instanceof Date); // true
@@ -98,10 +102,10 @@ console.log(data.fecha instanceof Date); // true
 
 ## 4. `JSON.stringify()`, `replacer`, `space` y `.toJSON()`
 
-`JSON.stringify(valor, replacer?, space?)` serializa un valor de JavaScript a una cadena JSON.
+`JSON.stringify(valor, replacer?, space?)` serializa un valor de JavaScript a una cadena JSON si el valor es representable. Un undefined, una función o un Symbol como valor raíz devuelve undefined, no una cadena.
 
 - **`replacer` como arreglo:** lista blanca de propiedades permitidas.
-- **`replacer` como función:** `(clave, valor) => ...`; si retorna `undefined`, la propiedad se omite.
+- **`replacer` como función:** `(clave, valor) => ...`; si retorna `undefined`, se omite una propiedad de objeto, pero en un arreglo se representa como null.
 - **`space`:** número de espacios (ej. `2`) o cadena (ej. `'\t'`) para formateo legible (*pretty print*).
 
 ```js
@@ -121,6 +125,7 @@ const publico = JSON.stringify(
   (clave, valor) => (clave === 'passwordHash' ? undefined : valor),
   2
 );
+console.log(publico); // Conserva id, nombre y rol; no incluye passwordHash.
 ```
 
 ### Personalizar la serialización con `.toJSON()`
@@ -152,10 +157,10 @@ console.log(JSON.stringify(new Cuenta('Carlos', 500, 'xyz')));
 | `undefined`, `Function`, `Symbol` en objeto | Se **omite** la propiedad | Usar `null` si quieres conservar la clave |
 | `undefined`, `Function`, `Symbol` en array | Se convierte en **`null`** | Validar elementos antes de serializar |
 | `NaN`, `Infinity`, `-Infinity` | Se convierte en **`null`** | Validar con `Number.isFinite()` |
-| `Date` | Se convierte en **string ISO 8601** | Usar `reviver` en `JSON.parse()` |
+| `Date` | Una fecha válida se convierte en **string ISO 8601**; una Date inválida en null | Usar `reviver` en `JSON.parse()` |
 | `Map` / `Set` | Se serializa como **`{}`** vacío | Convertir con `Object.fromEntries(map)` o `[...set]` |
 | `BigInt` (`10n`) | Lanza **`TypeError`** | Convertir a `String(n)` con `replacer` |
-| Referencia circular (`a.self = a`) | Lanza **`TypeError`** | Evitar ciclos o usar `WeakSet` en `replacer` |
+| Referencia circular (`a.self = a`) | Lanza **`TypeError`** | Evitar ciclos o detectar ancestros en el recorrido; un WeakSet global puede confundir referencias compartidas con ciclos |
 
 ---
 
@@ -177,21 +182,43 @@ export async function guardarJson(ruta, datos) {
 }
 ```
 
+Guarda el bloque como `archivos.mjs`. En una carpeta de práctica nueva crea `config.json` con `{"puerto":3000}` y añade a ese mismo archivo de JavaScript:
+
+```js
+try {
+  const config = await leerJson('./config.json');
+  // Comprueba que el dato sea un objeto con un puerto entero antes de escribir.
+  if (config === null || typeof config !== 'object' || Array.isArray(config) || !Number.isInteger(config.puerto)) {
+    throw new TypeError('Puerto inválido');
+  }
+  await guardarJson('./config-formateado.json', config);
+  console.log(config.puerto); // 3000
+} catch (error) {
+  console.error(error.message); // Muestra el fallo sin inventar datos.
+  process.exitCode = 1;
+}
+```
+
+Ejecuta `node archivos.mjs`; debe crear config-formateado.json con sangría de dos espacios. Cambia solo config.json a `{"puerto":"3000"}` o a `{"puerto":}` y comprueba el código de salida 1 (en Git Bash, `echo $?`). Los archivos tienen rutas relativas al directorio de ejecución, no a la ubicación del script.
+
 ### B) Importar archivos `.json` directamente
 
 - **CommonJS:** `const pkg = require('./package.json');` (sincrónico, cacheado).
-- **ES Modules (Node 20.10+ / 22+):** `import pkg from './package.json' with { type: 'json' };`
+- **ES Modules (LTS actual compatible con atributos de importación):** `import pkg from './package.json' with { type: 'json' };`
 - **Alternativa portable en ESM:**
 
 ```js
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const pkg = require('./package.json');
+console.log(pkg.name); // practica-json
 ```
+
+Crea package.json con `{"name":"practica-json"}`. Prueba CommonJS en un archivo lector.cjs y ESM en otro lector.mjs; ejecuta cada archivo con node. Si eliges atributos de importación en ESM, usa el import mostrado y añade console.log(pkg.name) en lugar del bloque createRequire. La salida es practica-json en los tres casos. No combines `require` de CommonJS con un import de ESM en el mismo archivo.
 
 ### C) NDJSON (Newline Delimited JSON) para archivos grandes
 
-Un archivo JSON gigante (`[ {...}, {...} ]`) obliga a cargarlo entero en memoria para hacer `JSON.parse()`. Con **NDJSON** (`.ndjson` / `.jsonl`), **cada línea es un JSON independiente**, ideal para logs y *streams* en Node.js:
+Si utilizas readFile y JSON.parse sobre un archivo JSON gigante (`[ {...}, {...} ]`), cargas su contenido entero en memoria. Hay otras técnicas de procesamiento incremental; M12 profundiza en streams. Con **NDJSON** (`.ndjson` / `.jsonl`), **cada línea es un JSON independiente**, ideal para logs y *streams* en Node.js:
 
 ```ndjson
 {"ts":"2026-11-23T22:00:00Z","level":"info","msg":"Servidor iniciado"}
@@ -204,12 +231,33 @@ Un archivo JSON gigante (`[ {...}, {...} ]`) obliga a cargarlo entero en memoria
 
 1. **Nunca uses `eval()` para leer JSON:** Usa siempre `JSON.parse()`, que no ejecuta código arbitrario.
 2. **Envuelve `JSON.parse()` en `try/catch`:** Cualquier entrada externa (HTTP body, archivo, query) puede llegar corrupta.
-3. **Valida la estructura tras parsear:** Que sea JSON válido no significa que tenga los campos esperados; valida tipos o usa un validador (como Zod o AJV).
+3. **Valida la estructura tras parsear:** Que sea JSON válido no significa que tenga los campos esperados; valida tipos con JavaScript nativo; Zod o AJV son herramientas complementarias, no requisitos de este módulo.
 4. **Limita el tamaño del payload en APIs:** Un JSON de decenas de megabytes bloquea el hilo principal durante `JSON.parse()`.
-5. **No serialices secretos:** Usa `replacer` o `.toJSON()` para excluir contraseñas, tokens o claves privadas.
-6. **Usa `structuredClone()` para clonar objetos en memoria:** No uses `JSON.parse(JSON.stringify(obj))` como clonador porque convierte `Date` en string, vacía `Map`/`Set` y falla con referencias circulares. `structuredClone()` conserva todos esos tipos nativos.
+5. **No serialices secretos:** Define los campos públicos de forma explícita; replacer o toJSON ayudan a excluir campos conocidos, pero una lista de nombres no garantiza que no haya secretos en otras propiedades.
+6. **Usa `structuredClone()` para clonar objetos en memoria:** No uses `JSON.parse(JSON.stringify(obj))` como clonador porque convierte `Date` en string, vacía `Map`/`Set` y falla con referencias circulares. `structuredClone()` conserva Date, Map, Set y ciclos, pero no funciones ni todos los prototipos/propiedades especiales. No es serialización ni validación. Un dato no clonable puede lanzar DataCloneError. En RegExp conserva patrón y banderas, pero no lastIndex.
 
 ---
+
+Prueba la diferencia en `clonar.cjs` con `node clonar.cjs`. No requiere dependencias:
+
+```js
+const original = { fecha: new Date('2026-01-01T00:00:00.000Z'), patron: /a/g, etiquetas: new Set(['node']) };
+original.patron.lastIndex = 1; // Estado de búsqueda mutable de RegExp.
+original.self = original; // Referencia cíclica.
+const copia = structuredClone(original);
+console.log(copia.fecha instanceof Date, copia.etiquetas.has('node'), copia.self === copia); // true true true
+console.log(copia.patron.lastIndex, original.patron.lastIndex); // 0 1
+try {
+  JSON.stringify(original); // El ciclo no tiene representación JSON directa.
+} catch (error) {
+  console.log(error.name); // TypeError
+}
+try {
+  structuredClone(() => 1); // Las funciones no son clonables con este algoritmo.
+} catch (error) {
+  console.log(error.name); // DataCloneError
+}
+```
 
 ## 8. Analogía visual y flujo de serialización
 
@@ -237,9 +285,14 @@ test('replacer oculta campos sensibles y reviver restaura Date', () => {
   const texto = JSON.stringify(original, (k, v) => (k === 'secret' ? undefined : v));
   assert.equal(texto.includes('1234'), false);
 
-  const restaurado = JSON.parse(texto, (k, v) => (k === 'createdAt' ? new Date(v) : v));
+  const restaurado = JSON.parse(texto, (k, v) => {
+    if (k !== 'createdAt' || typeof v !== 'string') return v;
+    const fecha = new Date(v);
+    return Number.isFinite(fecha.getTime()) && fecha.toISOString() === v ? fecha : v;
+  });
   assert.equal(restaurado.createdAt instanceof Date, true);
   assert.equal(restaurado.user, 'ana');
+  assert.equal(restaurado.createdAt.toISOString(), '2026-01-01T00:00:00.000Z');
 });
 ```
 
@@ -249,20 +302,33 @@ test('replacer oculta campos sensibles y reviver restaura Date', () => {
 
 ### Ejercicios
 
-1. **Validador seguro:** Escribe `parsearConfig(texto)` que devuelva el objeto si el JSON es válido, o `{ error: true, mensaje }` si falla.
-2. **Limpieza de datos sensibles:** Serializa `{ id: 7, email: 'a@b.com', token: 'abc', extra: undefined }` ocultando `token` con `replacer` e indentando con 2 espacios.
-3. **NDJSON parser:** Dado un texto con 3 líneas JSON separadas por `\n`, conviértelo en un arreglo de objetos ignorando líneas vacías.
+1. **Básico — Validador de configuración:** Escribe `parsearConfig(texto)` que distinga sintaxis y forma: acepta solo texto JSON cuya raíz sea un objeto no nulo y no un arreglo. Devuelve `{ ok: true, data }` cuando cumple y `{ ok: false, error: true, mensaje }` si falla. Este envoltorio evita confundir una propiedad error del objeto legítimo con un fallo del lector.
+2. **Intermedio — Limpieza de datos sensibles:** Serializa `{ id: 7, email: 'a@b.com', token: 'abc', extra: undefined }` ocultando `token` con `replacer` e indentando con 2 espacios.
+3. **Avanzado guiado — NDJSON parser:** Dado un texto con 3 líneas JSON separadas por `\n`, conviértelo en un arreglo de objetos ignorando líneas vacías o de espacios. En esta práctica cada registro debe ser un objeto; informa la línea si falla sintaxis o forma. A diferencia de este contrato, NDJSON en general también puede contener valores primitivos.
+
+### Pistas progresivas
+
+1. Un JSON sintácticamente válido no tiene que ser un objeto; comprueba el tipo de raíz y distingue resultado de error.
+2. Usa JSON.parse con try/catch, Array.isArray, JSON.stringify con replacer y split por líneas.
+3. Valida el tipo antes de parsear, rechaza null y arreglos, omite token de forma explícita; para NDJSON recorre las líneas con su índice original y descarta las que se queden vacías tras trim.
+4. Comprueba los casos de la solución completa, incluyendo una raíz válida pero incompatible con el contrato.
 
 ### Solucionario
 
 ```js
 // 1. Validador seguro
 function parsearConfig(texto) {
+  if (typeof texto !== 'string') return { ok: false, error: true, mensaje: 'Se requiere texto' }; // Evita coerción implícita.
+  let data; // Guarda el valor parseado antes de validar su forma.
   try {
-    return JSON.parse(texto);
+    data = JSON.parse(texto); // Comprueba la sintaxis y convierte los datos.
   } catch (err) {
-    return { error: true, mensaje: err.message };
+    return { ok: false, error: true, mensaje: 'JSON inválido' }; // Diagnóstico de sintaxis.
   }
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    return { ok: false, error: true, mensaje: 'Se requiere un objeto JSON' }; // Contrato de configuración.
+  }
+  return { ok: true, data }; // La forma es válida; aún puedes exigir campos concretos.
 }
 
 // 2. Limpieza de datos sensibles
@@ -274,15 +340,25 @@ const salida = JSON.stringify(
 
 // 3. NDJSON parser
 function parseNdjson(texto) {
-  return texto
-    .split(/\r?\n/)
-    .map((linea) => linea.trim())
-    .filter(Boolean)
-    .map((linea) => JSON.parse(linea));
+  if (typeof texto !== 'string') throw new TypeError('Se requiere texto NDJSON'); // No convierte valores ajenos.
+  const registros = []; // Acumula los objetos del ejemplo pequeño.
+  texto.split(/\r?\n/).forEach((linea, indice) => { // Conserva el número de línea antes de filtrar.
+    if (!linea.trim()) return; // Ignora líneas vacías o con espacios.
+    const resultado = parsearConfig(linea); // Reutiliza el contrato de objeto.
+    if (!resultado.ok) throw new Error(`Línea ${indice + 1}: ${resultado.mensaje}`); // Identifica el registro inválido.
+    registros.push(resultado.data); // Añade el objeto válido en el orden original.
+  });
+  return registros; // Devuelve todos los registros si no hubo errores.
 }
 ```
 
 ---
+
+Resultados a comprobar: parsearConfig('{}') da ok true y data vacío; parsearConfig('null'), parsearConfig('[1]'), parsearConfig('3'), parsearConfig('{"x":}') y parsearConfig(undefined) dan ok false con diagnóstico. El objeto {"error":true} es válido y no se confunde con el fallo. La serialización intermedia conserva id y email; no incluye token ni extra. parseNdjson('{"a":1}\n  \n{"a":2}') produce dos objetos; si sustituyes la última línea por null, informa línea 3. Guarda el solucionario como `json-practica.cjs` y añade console.log o pruebas sobre los casos anteriores. No instala dependencias ni necesita MongoDB.
+
+### Práctica semiguiada — Archivo de configuración local
+
+Combina leerJson, guardarJson, parsearConfig y el ejemplo anterior: antes de guardar una nueva configuración, exige un nombre no vacío y un puerto entero entre 1 y 65535. Crea tú las entradas. Pista: trim, Number.isInteger, límites y try/catch al invocar la lectura/escritura; no sobrescribas el archivo original. Prueba un puerto válido, uno como cadena, 0, 65536 y texto corrupto. Entrega el archivo formateado y los diagnósticos. Solución esperada: guardar únicamente tras validar raíz y campos; para las otras entradas informa el error y no escribe. El reto de log autónomo: añade un contador por nivel al parser NDJSON sin perder el diagnóstico de línea, prueba una línea inválida y comprueba que no muestra un conteo parcial como éxito.
 
 ## ✅ Checklist de dominio del módulo
 
