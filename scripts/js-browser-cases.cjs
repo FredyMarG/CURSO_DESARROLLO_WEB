@@ -3701,7 +3701,9 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   {
     const s = labSnippets['Laboratorios/Avanzado/11-canvas-y-archivos/index.html'];
     const r = await runLabInFrame(s.html, s.js + '\nwindow.__bad = validarArchivo({ type: "application/x-msdownload", size: 100 }).motivo;');
-    check('JS Lab 11 ejecución real: dibuja en Canvas y rechaza MIME no permitido', r.d.querySelector('#estado').textContent === 'Archivo válido' && r.w.__bad === 'Tipo no permitido');
+    // El filtro guiado comprueba metadatos, no certifica la autenticidad del archivo.
+    const pixel = Array.from(r.d.querySelector('#lienzo').getContext('2d').getImageData(30,30,1,1).data);
+    check('JS Lab 11 ejecución real: dibuja en Canvas y rechaza MIME no permitido', r.d.querySelector('#estado').textContent === 'Metadatos admitidos' && r.w.__bad === 'Tipo no permitido' && pixel.join(',') === '250,204,21,255');
     r.cleanup();
   }
   // Lab 12: IndexedDB, Cache API y Service Workers
