@@ -31296,6 +31296,26 @@ html:root:root[data-academy-view~="ejercicio-template"] .modal-bg {
     color: #f8fafc; /* Garantiza lectura clara de todos los textos y calificaciones. */
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); /* Eleva visualmente el modal respecto al resto de la página. */
 }
+/* Diálogo de calificaciones: el ancho incluye relleno y borde; su contenido encoge dentro del área útil. */
+html:root:root[data-academy-view~="ejercicio-template"] dialog.modal-bg:has(.academy-grade-summary) {
+    box-sizing: border-box; /* Incluye borde y relleno en el ancho reservado al diálogo. */
+    max-width: calc(100vw - 24px); /* Conserva un margen exterior a ambos lados incluso a 320 px. */
+    min-width: 0; /* No impone un ancho mínimo mayor que el viewport. */
+    padding: clamp(8px, 3vw, 28px); /* Reduce el relleno externo en pantallas estrechas. */
+    overflow: auto; /* Permite desplazamiento vertical con zoom sin ocultar el contenido. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] dialog.modal-bg > .modal:has(.academy-grade-summary) {
+    box-sizing: border-box; /* Incluye el relleno en el ancho de la tarjeta interior. */
+    width: 100%; /* Ajusta la tarjeta al área útil del diálogo, no al viewport. */
+    min-width: 0; /* Neutraliza el mínimo histórico de 420 px o 92vw. */
+    max-width: 100%; /* Evita que la tarjeta interior desborde el diálogo. */
+    margin: 0; /* No añade márgenes horizontales fuera del ancho disponible. */
+    padding: 52px clamp(10px, 4vw, 28px) 20px !important; /* Reserva espacio para cerrar y adapta el relleno lateral. */
+    overflow-wrap: anywhere; /* Permite partir las cifras largas sin crear desplazamiento horizontal. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] dialog.modal-bg:has(.academy-grade-summary) .modal__close-button {
+    top: 8px !important; /* Sitúa el botón dentro del área visible, incluidos su foco y su contorno. */
+}
 html:root:root[data-academy-view~="ejercicio-template"] .modal-bg::backdrop {
     background: rgba(2, 6, 23, 0.86); /* Oscurece el fondo para que el modal sobresalga con claridad. */
     backdrop-filter: blur(4px); /* Desenfoca ligeramente el contenido posterior para enfocar el modal. */

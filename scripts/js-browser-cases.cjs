@@ -2310,10 +2310,14 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     // Los valores de la interfaz siguen siendo aleatorios: ejecuta el formulario tal como se publica.
     input.value='7';by('guardar').focus();by('guardar').click();
     check('JS promedio: abre diálogo y el resultado anuncia el estado',dialog.open&&['Aprobado','Desaprobado'].includes(d.querySelector('.resultado').textContent));
+    // Fuerza además el texto largo del umbral sin depender de la simulación aleatoria.
+    w.eval('abrirModal("Desaprobado","Regular",6.997,6.999)');
     for(const width of [320,375,390,768,1024,1366,1920]){
       frame.style.width=width+'px';await waitFor('Promedio docente viewport '+width,()=>w.innerWidth===width);
-      const bounds=dialog.getBoundingClientRect(),close=dialog.querySelector('.modal__close-button');close.focus();
-      check('JS promedio: reflujo del diálogo y foco '+width,d.documentElement.scrollWidth<=width+2&&bounds.width<=width+2&&d.activeElement===close);
+      const close=dialog.querySelector('.modal__close-button');close.focus();
+      const bounds=dialog.getBoundingClientRect(),content=dialog.querySelector('.modal'),button=close.getBoundingClientRect();
+      const detail=' (página='+d.documentElement.scrollWidth+', diálogo='+bounds.width+', interior='+dialog.scrollWidth+'/'+dialog.clientWidth+', foco='+d.activeElement?.className+')';
+      check('JS promedio: reflujo del diálogo y foco '+width+detail,d.documentElement.scrollWidth<=width+2&&bounds.width<=width+2&&dialog.scrollWidth<=dialog.clientWidth+2&&content.scrollWidth<=content.clientWidth+2&&button.left>=bounds.left&&button.right<=bounds.right&&d.activeElement===close);
     }
     dialog.close();await waitFor('Promedio devuelve foco',()=>d.activeElement===by('guardar'));
     check('JS promedio: devuelve foco al botón',d.activeElement===by('guardar'));
