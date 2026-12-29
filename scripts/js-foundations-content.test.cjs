@@ -3360,3 +3360,96 @@ test('Llaves: veinte identificadores válidos, teclado, selección única y env�
  form.trigger('submit');assert.match(h.get('resultBox').textContent,/Simulación local.*Modelo 1020/);
  assert.equal(blocks(read(h.prefix+'index.html'))[0].trim(),read(h.prefix+'main.js').trim());
 });
+
+// Regresión individual: visor y carga de archivos de la actividad Galería.
+const galleryPath = "JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/";
+function galleryHarness(){
+ const source = read(galleryPath + "main.js");
+ const nodes=new Map(),reads=[],decodes=[],timers=[];
+ let active=null;
+ function emitter(){const events=new Map();return {addEventListener(name,fn){const prev=events.get(name)||[];events.set(name,[...prev,fn])},fire(name,extra={}){const evt={target:this,currentTarget:this,preventDefault(){},stopPropagation(){},...extra};for(const fn of events.get(name)||[])fn(evt)}}}
+ function make(tag,id=''){
+  const attrs=new Map();
+  const el={...emitter(),tag,id,className:'',dataset:{},children:[],parent:null,textContent:'',value:'',hidden:false,open:false,
+   appendChild(child){child.parent=this;this.children.push(child);return child},replaceChildren(){this.children.forEach(c=>c.parent=null);this.children=[]},
+   remove(){if(this.parent)this.parent.children=this.parent.children.filter(c=>c!==this);this.parent=null},
+   contains(child){return this===child||this.children.some(c=>c.contains(child))},querySelector(sel){return this.children.find(c=>c.classList.contains(sel.slice(1)))||this.children.map(c=>c.querySelector(sel)).find(Boolean)},
+   setAttribute(k,v){attrs.set(k,String(v))},getAttribute(k){return attrs.get(k)||null},removeAttribute(k){attrs.delete(k);delete this[k]},
+   focus(){active=this},showModal(){this.open=true},close(){this.open=false},click(){this.fire('click')}};
+  Object.defineProperty(el,'isConnected',{get(){return Boolean(el.parent)||!!el.id}});
+  el.classList={contains:s=>el.className.split(/\s+/).includes(s),add:s=>{if(!el.classList.contains(s))el.className+=' '+s},remove:s=>{el.className=el.className.split(/\s+/).filter(c=>c!==s).join(' ')}};
+  return el;
+ }
+ function get(id){if(!nodes.has(id))nodes.set(id,make('div',id));return nodes.get(id)}
+ const doc={getElementById:get,querySelector:get,createElement:tag=>make(tag),get activeElement(){return active}};
+ class Reader {constructor(){Object.assign(this,emitter());reads.push(this)}readAsDataURL(file){this.file=file}}
+ class Image {constructor(){Object.assign(this,emitter());decodes.push(this)}}
+ vm.runInNewContext(source,{document:doc,window:emitter(),FileReader:Reader,Image,Blob,console:{log(){},warn(){},error(){}},setTimeout(fn){timers.push(fn)}});
+ const file=(name,type='image/png',size=4,lastModified=1)=>({name,type,size,lastModified});
+ const choose=(...files)=>get('archivo').fire('change',{target:{files}});
+ const resolveRead=(i,result='data:image/png;base64,iVBORw0KGgo=')=>{reads[i].result=result;reads[i].fire('load')};
+ return {get,doc,reads,decodes,timers,file,choose,read:resolveRead,cards:()=>get('.resultado').children,count:()=>Number(get('contadorFotos').textContent),status:()=>get('avisoGaleria').textContent};
+}
+test('Galería: MIME declarado, decodificación, reserva, duplicados y generación',()=>{
+ const h=galleryHarness(),a=h.file('a.png');
+ h.choose(h.file('texto.txt','text/plain'),h.file('empty.png','image/png',0));assert.equal(h.reads.length,0);
+ h.choose(a,a);assert.equal(h.reads.length,1);assert.match(h.status(),/duplicada/);
+ h.read(0);assert.equal(h.count(),0);h.choose(a);assert.equal(h.reads.length,1);
+ h.decodes[0].fire('error');assert.match(h.status(),/No se pudo interpretar/);assert.equal(h.count(),0);
+ h.choose(a);h.read(1);h.decodes[1].fire('load');assert.equal(h.count(),1);
+ h.choose(h.file('copia.png'));h.read(2);h.decodes[2].fire('load');assert.equal(h.count(),1);assert.match(h.status(),/duplicada/);
+ h.choose(h.file('pendiente.png'));h.read(3,'data:image/png;base64,AAAA');h.get('btnLimpiar').click();h.decodes[3].fire('load');assert.equal(h.count(),0);assert.match(h.status(),/Galería limpia/);
+ h.choose(a);h.get('btnLimpiar').click();h.read(4);assert.equal(h.decodes.length,4);assert.equal(h.count(),0);
+});
+test('Galería: demo con bytes reales, diálogo nativo y restitución de foco',()=>{
+ const h=galleryHarness(),demo=h.get('btnCargarDemo');
+ demo.click();assert.equal(h.count(),6);assert.match(h.status(),/nuevas: 6/);
+ const cards=h.cards(),expected=cards.reduce((sum,card)=>sum+new Blob([decodeURIComponent(card.querySelector('.academy-gallery-open').children[0].src.split(',').slice(1).join(','))]).size,0);
+ assert.equal(h.get('tamanoTotal').textContent,expected<1024?expected+' B':(expected/1024).toFixed(1)+' KB');
+ demo.click();assert.equal(h.count(),6);assert.match(h.status(),/nuevas: 0; duplicadas omitidas: 6/);
+ const first=cards[0],open=first.querySelector('.academy-gallery-open'),del=first.querySelector('.btn-eliminar-foto');
+ assert.equal(open.tag,'button');assert.match(del.getAttribute('aria-label'),/Eliminar imagen paisaje/);
+ open.focus();open.click();assert.equal(h.get('modalLightbox').open,true);assert.equal(h.doc.activeElement,h.get('btnCerrarModal'));
+ h.get('modalLightbox').fire('cancel');assert.equal(h.get('modalLightbox').open,false);assert.equal(h.doc.activeElement,open);
+ del.focus();del.click();del.click();assert.equal(h.timers.length,1);h.timers.shift()();assert.equal(h.count(),5);assert.equal(h.doc.activeElement,h.cards()[0].querySelector('.academy-gallery-open'));
+ demo.click();assert.equal(h.count(),6);assert.match(h.status(),/nuevas: 1/);
+ const embedded=blocks(read(galleryPath + 'index.html'))[0];
+ assert.equal(embedded.trim(),read(galleryPath + 'main.js').trim());
+});
+
+test('Laboratorio 11: metadatos, contexto Canvas y solución de lectura reproducible', () => {
+    const html = read('JAVASCRIPT/Laboratorios/Avanzado/11-canvas-y-archivos/index.html');
+    const parts = blocks(html);
+    assert.equal(parts.length,5);
+    assert.match(parts[3],/<label for="archivo">/);
+    const fill=[],estado={textContent:''};
+    const doc={querySelector:s=>s==='#lienzo'?{getContext:()=>({fillRect:(...args)=>fill.push(args)})}:estado};
+    const validar=vm.runInNewContext(parts[2]+'\nvalidarArchivo;',{document:doc});
+    assert.deepEqual(fill,[[20,20,120,60]]);
+    assert.equal(estado.textContent,'Metadatos admitidos');
+    const meta=(type,size)=>validar({type,size}).motivo;
+    assert.equal(validar(null).motivo,'Sin archivo');
+    assert.equal(meta('text/plain',0),'Archivo vacío');
+    assert.equal(meta('image/png',1048576),'Metadatos admitidos');
+    assert.equal(meta('image/jpeg',1048577),'Supera 1 MiB');
+    assert.equal(meta('application/x-msdownload',20),'Tipo no permitido');
+    vm.runInNewContext(parts[2],{document:{querySelector:s=>s==='#lienzo'?{getContext:()=>null}:estado}});
+    assert.equal(estado.textContent,'Canvas 2D no disponible');
+    // Modelo dirigido: la decodificación y los píxeles reales se prueban en Chrome.
+    const lectores=[],imagenes=[],draw=[];
+    function eventos(){const listeners={};return {addEventListener:(n,f)=>listeners[n]=f,fire:n=>listeners[n]()}}
+    class Lector{constructor(){Object.assign(this,eventos());lectores.push(this)}readAsDataURL(f){this.result='data:'+f.name}}
+    class Imagen{constructor(){Object.assign(this,eventos());imagenes.push(this);this.naturalWidth=100;this.naturalHeight=60}}
+    const input={...eventos(),files:[],value:''},lienzo={width:240,height:120,getContext:()=>({clearRect(){},drawImage:(...args)=>draw.push(args.slice(1))})};
+    vm.runInNewContext(parts[4],{document:{querySelector:s=>({'#archivo':input,'#lienzo':lienzo,'#estado':estado})[s]},FileReader:Lector,Image:Imagen});
+    const seleccionar=(type,size,name='prueba.png')=>{input.files=[{type,size,name}];input.fire('change')};
+    seleccionar('text/plain',4);assert.equal(estado.textContent,'Tipo no permitido');
+    seleccionar('image/png',0);assert.equal(estado.textContent,'Tamaño no permitido');
+    seleccionar('image/jpeg',1048577);assert.equal(lectores.length,0);
+    seleccionar('image/png',1048576,'anterior.png');lectores[0].fire('load');
+    seleccionar('image/png',42,'nuevo.png');lectores[1].fire('load');imagenes[0].fire('load');assert.equal(draw.length,0);
+    imagenes[1].fire('load');assert.deepEqual(draw,[[70,30,100,60]]);assert.equal(estado.textContent,'Vista previa: nuevo.png');
+    seleccionar('image/png',2,'falso.png');lectores[2].fire('load');imagenes[2].fire('error');assert.equal(estado.textContent,'Contenido de imagen inválido');
+    seleccionar('image/png',42,'grande.png');lectores[3].fire('load');imagenes[3].naturalWidth=4097;imagenes[3].fire('load');assert.equal(estado.textContent,'Dimensiones no permitidas');
+    seleccionar('image/png',42);lectores[4].fire('error');assert.equal(estado.textContent,'No se pudo leer el archivo');
+});

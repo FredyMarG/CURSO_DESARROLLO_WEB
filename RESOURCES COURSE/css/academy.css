@@ -33732,3 +33732,66 @@ html:root:root body [data-project-demo="spreadsheet-lite"] #sheetStatus,
 html:root:root body [data-project-demo="spreadsheet-lite"] #sheetStorage {
     overflow-wrap: anywhere; /* Mensajes con fórmulas o números largos no amplían la página. */
 }
+
+/* Galería JS: conserva la miniatura y el acceso al visor mediante controles nativos. */
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .academy-gallery-open {
+    display: block; /* La miniatura conserva su geometría dentro de la cuadrícula. */
+    width: 100%; /* El área de pulsación abarca el ancho de la tarjeta. */
+    height: 100%; /* El área de pulsación abarca la altura de la tarjeta. */
+    padding: 0; /* Evita que el relleno global recorte la foto. */
+    border: 0; /* El borde corresponde a la tarjeta contenedora. */
+    border-radius: inherit; /* Ajusta las esquinas al mosaico. */
+    background: transparent; /* Conserva la propia imagen como fondo visual. */
+    cursor: zoom-in; /* Indica que la acción abre la vista ampliada. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .academy-gallery-open:focus-visible {
+    outline: 3px solid #facc15; /* Asegura un indicador visible sobre miniaturas claras u oscuras. */
+    outline-offset: -4px; /* Sitúa el indicador dentro del contenedor que recorta overflow. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .tarjeta-foto:focus-within .tarjeta-overlay {
+    opacity: 1; /* Muestra metadatos y eliminación al navegar por teclado. */
+    transform: translateY(0); /* Impide que el botón enfocado quede desplazado. */
+}
+@media (hover: none) {
+    html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .tarjeta-overlay {
+        opacity: 1; /* Permite descubrir la eliminación sin depender del puntero. */
+        transform: translateY(0); /* Mantiene el control dentro de la tarjeta. */
+    }
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] dialog.modal-lightbox {
+    inset: 0; /* Llena el viewport desde todos los bordes del diálogo nativo. */
+    margin: 0; /* Anula el margen por defecto de dialog. */
+    max-width: none; /* Anula la restricción intrínseca de anchura del navegador. */
+    max-height: none; /* Anula la restricción intrínseca de altura del navegador. */
+    border: 0; /* El fondo completo cumple la función de separación. */
+    box-sizing: border-box; /* Incluye el relleno previsto dentro de anchura y altura. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] dialog.modal-lightbox:not([open]) {
+    display: none; /* Evita mantener el visor visible cuando el diálogo está cerrado. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .lightbox-info {
+    max-width: 100%; /* Limita metadatos de nombres largos al ancho visible. */
+    flex-wrap: wrap; /* Permite repartir nombre y tamaño en pantallas estrechas. */
+    overflow-wrap: anywhere; /* Permite partir nombres de archivo sin espacios. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] dialog.modal-lightbox {
+    width: 100%; /* Evita que 100vw incluya una barra de desplazamiento exterior. */
+    height: 100%; /* Ajusta el diálogo al área visible. */
+    overflow: auto; /* Mantiene accesible el cierre si el contenido supera una altura reducida. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .lightbox-contenido {
+    min-width: 0; /* Permite que la columna se reduzca al espacio disponible. */
+    max-width: 100%; /* Respeta el relleno del diálogo incluso a 320 px. */
+    max-height: 100%; /* Mantiene el contenido dentro del visor. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .btn-cerrar-modal {
+    position: relative; /* Reserva espacio real para el botón sin superponer la foto. */
+    align-self: flex-end; /* Conserva la acción en la esquina superior derecha. */
+    top: auto; /* Evita desplazamientos negativos fuera del visor. */
+    right: auto; /* Mantiene el cierre dentro del ancho visible. */
+    flex-shrink: 0; /* Conserva el tamaño del control cuando la ventana es baja. */
+}
+html:root:root[data-academy-view~="ejercicio-template"] [data-js-demo="gallery"] .img-lightbox {
+    min-height: 0; /* Permite reducir la imagen antes que el botón de cierre. */
+    max-height: 65vh; /* Reserva altura para el cierre y los metadatos. */
+}

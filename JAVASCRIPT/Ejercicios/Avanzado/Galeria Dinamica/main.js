@@ -6,7 +6,7 @@
  * Propósito: Procesar imágenes locales en el cliente mediante FileReader.readAsDataURL(),
  *            renderizarlas en una cuadrícula mosaico interactiva (Bento Grid),
  *            integrar soporte completo de Drag & Drop y visor modal (Lightbox).
- * Documentación pedagógica detallada línea por línea al 100%.
+ * Dependencias: DOM, FileReader y decodificación de imágenes del navegador; sin servidor.
  * ==============================================================================
  */
 
@@ -14,9 +14,9 @@
 "use strict";
 
 // ==============================================================================
-// 1. COMPATIBILIDAD UNIVERSAL (NAVEGADOR DOM & ENTORNO NODE.JS)
+// 1. ENTORNO DE EJECUCIÓN (NAVEGADOR; NO CLI NODE.JS)
 // ==============================================================================
-// Evaluamos si el script se está ejecutando dentro de un navegador con acceso al DOM
+// Protege el acceso al DOM: la actividad solo funciona en un navegador y no se ejecuta en Node.js.
 if (typeof document !== "undefined") {
 
     // ==============================================================================
@@ -44,7 +44,7 @@ if (typeof document !== "undefined") {
     // Seleccionamos el elemento de texto que muestra el número total de fotos cargadas
     const contadorFotos = document.getElementById("contadorFotos");
 
-    // Seleccionamos el elemento de texto que muestra el peso total acumulado en KB o MB
+    // Seleccionamos el elemento que muestra el peso acumulado en bytes o múltiplos de 1024.
     const tamanoTotal = document.getElementById("tamanoTotal");
 
     // Seleccionamos el mensaje ilustrativo de estado vacío
@@ -74,11 +74,12 @@ if (typeof document !== "undefined") {
     const coleccionFotos = [];
     const pendientes = new Set(); // Reserva archivos mientras FileReader trabaja.
     let generacion = 0; // Invalida lecturas antiguas al limpiar la galería.
+    let origenLightbox = null; // Control que abrió el visor y recupera el foco al cerrar.
     const aviso = document.getElementById("avisoGaleria"); // Estado accesible para errores y duplicados.
-    const avisar = texto => { // Muestra el resultado con estilos compartidos.
+    const avisar = (texto, estado = "warning") => { // Muestra el resultado con estilos compartidos.
         if (!aviso) return; // Evita operar si el panel no existe.
         aviso.textContent = texto; // Conserva los nombres como texto seguro.
-        aviso.className = "academy-feedback-result " + (texto === "Galería limpia." ? "academy-feedback-success" : texto.startsWith("No se pudo") ? "academy-feedback-error" : "academy-feedback-warning"); // Distingue limpieza, error y advertencia.
+        aviso.className = "academy-feedback-result academy-feedback-" + estado; // Distingue éxito, error y advertencia.
     };
     const claveArchivo = file => JSON.stringify([file.name, file.size, file.type, file.lastModified]); // Identidad por metadatos; no es un hash de contenido.
 
@@ -123,24 +124,31 @@ if (typeof document !== "undefined") {
     // 5. APERTURA Y CONTROL DEL VISOR LIGHTBOX
     // ==============================================================================
 
-    // Función flecha para abrir el modal Lightbox con la imagen seleccionada a gran resolución
-    const abrirLightbox = (dataUrl, nombre, tamanoFormateado) => {
-        // Inyectamos la URL en Base64 en el atributo src de la imagen del modal
+    // Abre un diálogo nativo: el navegador vuelve inerte el contenido exterior.
+    const abrirLightbox = (dataUrl, nombre, tamanoFormateado, origen) => {
+        if (modalLightbox.open) return; // Evita abrir dos veces el mismo diálogo.
+        origenLightbox = origen; // Guarda el botón que debe recuperar el foco.
+        // Asigna el Data URL de la imagen original (Base64 para FileReader, UTF-8 escapado para demos).
         imgLightbox.src = dataUrl;
+        imgLightbox.alt = nombre; // Identifica la imagen seleccionada en el visor.
         // Asignamos el nombre del archivo al texto informativo del modal
         nombreLightbox.textContent = nombre;
         // Asignamos el tamaño del archivo al texto del modal
         tamanoLightbox.textContent = tamanoFormateado;
         // Agregamos la clase 'activo' para activar el display flex y las animaciones CSS
         modalLightbox.classList.add("activo");
+        modalLightbox.showModal(); // Entra en la capa modal nativa, no solo en una superposición visual.
+        btnCerrarModal.focus(); // Sitúa el foco en la acción para salir.
     };
 
     // Función flecha para cerrar el modal Lightbox
     const cerrarLightbox = () => {
-        // Removemos la clase 'activo' para ocultar el modal
-        modalLightbox.classList.remove("activo");
-        // Vaciamos el atributo src para liberar memoria
-        imgLightbox.src = "";
+        if (modalLightbox.open) modalLightbox.close(); // Unifica cierre por botón, Escape y fondo.
+        modalLightbox.classList.remove("activo"); // Retira el estado visual.
+        imgLightbox.removeAttribute("src"); // Suelta la referencia de la vista previa.
+        if (origenLightbox && origenLightbox.isConnected) origenLightbox.focus(); // Regresa al botón de apertura.
+        else btnSeleccionar.focus(); // Respaldo cuando la tarjeta ya no existe.
+        origenLightbox = null; // No retiene una tarjeta anterior.
     };
 
 
@@ -159,12 +167,17 @@ if (typeof document !== "undefined") {
 
         // Creamos el elemento <img> nativo
         const img = document.createElement("img");
-        // Asignamos la cadena Base64 generada por FileReader en el atributo src
+        // Asignamos el Data URL local ya preparado para mostrar la imagen.
         img.src = fotoObjeto.dataUrl;
         // Asignamos el nombre de la foto como texto alternativo por accesibilidad
         img.alt = fotoObjeto.nombre;
         // Activamos la carga diferida nativa del navegador para mejorar el rendimiento
         img.loading = "lazy";
+        const btnAbrir = document.createElement("button"); // Botón nativo: Enter y Espacio activan la imagen.
+        btnAbrir.type = "button";
+        btnAbrir.className = "academy-gallery-open"; // Reutiliza la geometría de la miniatura.
+        btnAbrir.setAttribute("aria-label", "Ver imagen " + fotoObjeto.nombre); // Nombre accesible específico.
+        btnAbrir.appendChild(img); // La miniatura está dentro del control, no depende de clic en figure.
 
         // Creamos la capa superpuesta (overlay) que contendrá los metadatos y botones
         const overlay = document.createElement("div");
@@ -204,16 +217,23 @@ if (typeof document !== "undefined") {
         btnEliminar.textContent = "✕";
         // Asignamos un título accesible
         btnEliminar.title = "Eliminar esta imagen de la galería";
+        btnEliminar.setAttribute("aria-label", "Eliminar imagen " + fotoObjeto.nombre); // Distingue las acciones de cada tarjeta.
 
         // Manejador del evento clic en el botón de eliminar
         btnEliminar.addEventListener("click", (evento) => {
             // Detenemos la propagación para evitar que se abra el modal Lightbox al hacer clic en eliminar
             evento.stopPropagation();
+            if (tarjeta.classList.contains("academy-removing")) return; // Impide programar dos bajas de la misma tarjeta.
             // Animamos la salida de la tarjeta reduciendo su escala y opacidad
             tarjeta.classList.add("academy-removing"); // Activa la salida definida en la plantilla.
-            // La opacidad también se controla desde el CSS compartido.
+            // El CSS compartido aplica opacidad y escala a esta clase.
             // Esperamos 250 milisegundos a que concluya la transición CSS
             setTimeout(() => {
+                // Conserva el foco si la acción aún tiene el foco; no interrumpe otra navegación.
+                if (tarjeta.contains(document.activeElement)) {
+                    const disponibles = [...resultado.children].filter(item => item !== tarjeta && !item.classList.contains("academy-removing")); // Excluye tarjetas que también van a desaparecer.
+                    (disponibles[0]?.querySelector(".academy-gallery-open") || btnSeleccionar).focus(); // Sitúa el foco en una miniatura disponible o en la carga.
+                }
                 // Removemos el nodo de la tarjeta del DOM
                 tarjeta.remove();
                 // Buscamos el índice de la foto en nuestro arreglo global en memoria
@@ -230,13 +250,13 @@ if (typeof document !== "undefined") {
         overlay.appendChild(btnEliminar);
 
         // Insertamos la imagen y el overlay dentro de la tarjeta figure
-        tarjeta.appendChild(img);
+        tarjeta.appendChild(btnAbrir); // Inserta el control de apertura accesible.
         tarjeta.appendChild(overlay);
 
-        // Registramos el evento de clic sobre la tarjeta para abrir el visor Lightbox
-        tarjeta.addEventListener("click", () => {
-            // Abrimos el modal con la imagen en alta definición
-            abrirLightbox(fotoObjeto.dataUrl, fotoObjeto.nombre, formatearBytes(fotoObjeto.tamano));
+        // El botón nativo abre el visor mediante teclado, toque o clic.
+        btnAbrir.addEventListener("click", () => {
+            // Abre el visor con la imagen original, sin aumentar artificialmente su resolución.
+            abrirLightbox(fotoObjeto.dataUrl, fotoObjeto.nombre, formatearBytes(fotoObjeto.tamano), btnAbrir);
         });
 
         // Inyectamos la tarjeta dentro del contenedor .resultado sin destruir los nodos previos
@@ -261,11 +281,11 @@ if (typeof document !== "undefined") {
             // Extraemos la referencia del archivo actual en una constante
             const file = archivosArray[i];
 
-            // Validamos que el archivo sea efectivamente una imagen comprobando su tipo MIME
+            // Primer filtro por MIME declarado y tamaño; el tipo por sí solo no valida el contenido.
             if (!file.type.startsWith("image/") || file.size === 0) {
                 avisar("Archivo vacío o no compatible: " + file.name);
-                // Registramos una advertencia en la consola indicando que se omitió el archivo no válido
-                console.warn(`[Galería] Se omitió '${file.name}' porque no es una imagen válida (${file.type || "desconocido"}).`);
+                // Registra que el primer filtro rechazó el archivo; todavía no ha analizado los bytes.
+                console.warn(`[Galería] Se omitió '${file.name}' porque está vacío o su tipo declarado no se admite (${file.type || "desconocido"}).`);
                 // Continuamos con el siguiente archivo del bucle
                 continue;
             }
@@ -286,36 +306,47 @@ if (typeof document !== "undefined") {
             reader.addEventListener("load", (e) => {
                 // Obtenemos la cadena codificada en Base64 desde el resultado del lector
                 if (turno !== generacion) return; // Una limpieza posterior invalida la lectura.
-                pendientes.delete(clave);
-                const dataUrl = e.currentTarget.result;
-                if (coleccionFotos.some(f => f.dataUrl === dataUrl)) {
-                    avisar("Imagen duplicada omitida: " + file.name);
-                    return;
-                }
+                const dataUrl = e.currentTarget.result; // FileReader convierte bytes, no valida un formato de imagen.
+                const imagen = new Image(); // Comprueba que el navegador pueda interpretar los bytes como imagen.
+                imagen.addEventListener("error", () => {
+                    if (turno !== generacion) return; // No modifica una galería limpiada después.
+                    pendientes.delete(clave); // Libera la identidad para permitir un nuevo intento.
+                    avisar("No se pudo interpretar la imagen: " + file.name, "error");
+                });
+                imagen.addEventListener("load", () => {
+                    if (turno !== generacion) return; // También descarta decodificaciones tardías.
+                    pendientes.delete(clave);
+                    if (coleccionFotos.some(f => f.dataUrl === dataUrl)) {
+                        avisar("Imagen duplicada omitida: " + file.name);
+                        return;
+                    }
 
-                // Creamos un objeto que encapsula los metadatos de la imagen procesada
-                const nuevaFoto = {
-                    // Generamos un identificador único combinando timestamp y número aleatorio
-                    id: `foto_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-                    // Nombre original del archivo proporcionado por el sistema operativo
-                    nombre: file.name,
-                    clave, // Permite detectar otra selección del mismo archivo.
-                    // Tamaño en bytes del archivo
-                    tamano: file.size,
-                    // Tipo MIME de la imagen (ej: 'image/jpeg', 'image/png')
-                    tipo: file.type,
-                    // Cadena Data URI en Base64 lista para ser asignada al src
-                    dataUrl: dataUrl
-                };
+                    // Creamos un objeto que encapsula los metadatos de la imagen procesada
+                    const nuevaFoto = {
+                        // Generamos un identificador interno de la tarjeta, independiente del nombre.
+                        id: `foto_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+                        // Nombre original del archivo proporcionado por el sistema operativo
+                        nombre: file.name,
+                        clave, // Permite detectar otra selección del mismo archivo.
+                        // Tamaño en bytes del archivo
+                        tamano: file.size,
+                        // Tipo MIME declarado por el archivo (ej: 'image/jpeg', 'image/png')
+                        tipo: file.type,
+                        // Cadena Data URI en Base64 lista para ser asignada al src
+                        dataUrl: dataUrl
+                    };
 
-                // Añadimos el objeto de la foto al arreglo de control en memoria
-                coleccionFotos.push(nuevaFoto);
+                    // Añadimos el objeto de la foto al arreglo de control en memoria
+                    coleccionFotos.push(nuevaFoto);
 
-                // Renderizamos la nueva tarjeta en la cuadrícula Bento Grid
-                renderizarTarjetaFoto(nuevaFoto);
+                    // Renderizamos la nueva tarjeta en la cuadrícula Bento Grid
+                    renderizarTarjetaFoto(nuevaFoto);
 
-                // Actualizamos las métricas de conteo y tamaño acumulado
-                actualizarMetricasUI();
+                    // Actualizamos las métricas de conteo y tamaño acumulado
+                    actualizarMetricasUI();
+                    avisar("Imagen incorporada: " + file.name, "success"); // Confirma una incorporación efectiva tras decodificar.
+                });
+                imagen.src = dataUrl; // Activa la decodificación después de registrar ambos eventos.
             });
 
             // Suscribimos un escuchador para capturar errores de lectura (ej. permisos de archivo)
@@ -323,13 +354,13 @@ if (typeof document !== "undefined") {
                 // Informamos del fallo en la consola
                 if (turno !== generacion) return;
                 pendientes.delete(clave);
-                avisar("No se pudo leer: " + file.name);
+                avisar("No se pudo leer: " + file.name, "error");
                 console.error(`[Galería] Error al leer el archivo '${file.name}'.`);
             });
 
             // Iniciamos la lectura asíncrona transformando los bytes binarios a Data URL (Base64)
             try { reader.readAsDataURL(file); }
-            catch (_) { pendientes.delete(clave); avisar("No se pudo leer: " + file.name); }
+            catch (_) { pendientes.delete(clave); avisar("No se pudo leer: " + file.name, "error"); }
         }
     };
 
@@ -363,9 +394,9 @@ if (typeof document !== "undefined") {
     // Al hacer clic en el área de la zona drop, también permitimos abrir el selector
     if (zonaDrop) {
         // Escucha el evento "click" en zonaDrop para actualizar el estado y la vista ante la interacción.
-        zonaDrop.addEventListener("click", () => {
-            // Abrimos el explorador
-            archivo.click();
+        zonaDrop.addEventListener("click", (e) => {
+            // Evita reenviar al input su propio clic propagado.
+            if (e.target !== archivo) archivo.click();
         });
 
         // Prevenimos el comportamiento por defecto en todos los eventos de arrastre
@@ -380,19 +411,19 @@ if (typeof document !== "undefined") {
 
         // Al entrar con un archivo arrastrado, añadimos la clase visual 'dragover'
         zonaDrop.addEventListener("dragenter", () => {
-            // Ejecuta esta operación dentro del flujo interactivo (zonaDrop.classList.add("dragover");).
+            // Activa el resaltado que identifica el destino de arrastre.
             zonaDrop.classList.add("dragover");
         });
 
         // Mientras el archivo se mueva por encima, aseguramos la clase 'dragover'
         zonaDrop.addEventListener("dragover", () => {
-            // Ejecuta esta operación dentro del flujo interactivo (zonaDrop.classList.add("dragover");).
+            // Activa el resaltado que identifica el destino de arrastre.
             zonaDrop.classList.add("dragover");
         });
 
         // Al salir del área de arrastre, removemos la clase de resaltado visual
         zonaDrop.addEventListener("dragleave", () => {
-            // Ejecuta esta operación dentro del flujo interactivo (zonaDrop.classList.remove("dragover");).
+            // Retira el resaltado cuando el archivo sale de la zona.
             zonaDrop.classList.remove("dragover");
         });
 
@@ -411,13 +442,13 @@ if (typeof document !== "undefined") {
     if (btnLimpiar) {
         // Escucha el evento "click" en btnLimpiar para actualizar el estado y la vista ante la interacción.
         btnLimpiar.addEventListener("click", () => {
-            // Si la galería ya estaba vacía, no hacemos nada
+            // Cancela lógicamente las lecturas y decodificaciones, incluso si aún no hay tarjetas.
             generacion++; // Descarta cualquier lectura todavía pendiente.
             pendientes.clear();
-            avisar("Galería limpia.");
+            avisar("Galería limpia.", "success");
 
             // Vaciamos el contenedor del DOM
-            resultado.innerHTML = "";
+            resultado.replaceChildren(); // Vacía los nodos sin interpretar cadenas HTML.
             // Vaciamos el arreglo en memoria reiniciando su longitud a cero
             coleccionFotos.length = 0;
             // Actualizamos las métricas numéricas y mostramos el estado vacío
@@ -435,7 +466,6 @@ if (typeof document !== "undefined") {
             const demos = [
                 {
                     nombre: "paisaje_montana.svg",
-                    tamano: 2450,
                     colorFondo: "#1e1b4b",
                     colorDetalle: "#6366f1",
                     icono: "🏔️",
@@ -443,7 +473,6 @@ if (typeof document !== "undefined") {
                 },
                 {
                     nombre: "playa_tropical.svg",
-                    tamano: 1890,
                     colorFondo: "#083344",
                     colorDetalle: "#06b6d4",
                     icono: "🏖️",
@@ -451,7 +480,6 @@ if (typeof document !== "undefined") {
                 },
                 {
                     nombre: "bosque_mistico.svg",
-                    tamano: 3120,
                     colorFondo: "#064e3b",
                     colorDetalle: "#10b981",
                     icono: "🌲",
@@ -459,7 +487,6 @@ if (typeof document !== "undefined") {
                 },
                 {
                     nombre: "puesta_sol.svg",
-                    tamano: 2280,
                     colorFondo: "#451a03",
                     colorDetalle: "#f59e0b",
                     icono: "🌅",
@@ -467,7 +494,6 @@ if (typeof document !== "undefined") {
                 },
                 {
                     nombre: "galaxia_profunda.svg",
-                    tamano: 4100,
                     colorFondo: "#3b0764",
                     colorDetalle: "#d946ef",
                     icono: "🌌",
@@ -475,7 +501,6 @@ if (typeof document !== "undefined") {
                 },
                 {
                     nombre: "ciudad_futuro.svg",
-                    tamano: 3640,
                     colorFondo: "#0f172a",
                     colorDetalle: "#38bdf8",
                     icono: "🏙️",
@@ -484,17 +509,19 @@ if (typeof document !== "undefined") {
             ];
 
             // Iteramos sobre las fotos de demostración
+            let agregadas = 0; // Cuenta únicamente las nuevas tarjetas.
             demos.forEach(demo => {
                 if (coleccionFotos.some(f => f.clave === "demo:" + demo.nombre)) return; // Evita duplicar las demos.
                 // Generamos un archivo SVG en formato Data URI codificado
-                const svgDataUrl = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="${encodeURIComponent(demo.colorFondo)}"/><circle cx="300" cy="180" r="90" fill="${encodeURIComponent(demo.colorDetalle)}" opacity="0.4"/><text x="300" y="210" text-anchor="middle" font-size="70">${demo.icono}</text><text x="300" y="320" text-anchor="middle" fill="%23f8fafc" font-family="sans-serif" font-size="22" font-weight="bold">${encodeURIComponent(demo.titulo)}</text></svg>`;
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="${demo.colorFondo}"/><circle cx="300" cy="180" r="90" fill="${demo.colorDetalle}" opacity="0.4"/><text x="300" y="210" text-anchor="middle" font-size="70">${demo.icono}</text><text x="300" y="320" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="bold">${demo.titulo}</text></svg>`;
+                const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); // Escapa caracteres reservados de la URL.
 
                 // Creamos el objeto descriptor
                 const fotoDemo = {
                     id: `demo_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
                     nombre: demo.nombre,
                     clave: "demo:" + demo.nombre,
-                    tamano: demo.tamano,
+                    tamano: new Blob([svg], {type: "image/svg+xml"}).size, // Bytes reales de la demo SVG, no valores inventados.
                     tipo: "image/svg+xml",
                     dataUrl: svgDataUrl
                 };
@@ -503,12 +530,13 @@ if (typeof document !== "undefined") {
                 coleccionFotos.push(fotoDemo);
                 // Renderizamos la tarjeta en la cuadrícula
                 renderizarTarjetaFoto(fotoDemo);
+                agregadas++; // No cuenta las demos omitidas por duplicación.
             });
 
             // Actualizamos contadores y ocultamos el estado vacío
             actualizarMetricasUI();
-            // Notificamos en consola
-            console.log(`[Galería] ${demos.length} fotos de demostración inyectadas con éxito.`);
+            // Informa el resultado en la región de estado visible.
+            avisar(`Fotos demo nuevas: ${agregadas}; duplicadas omitidas: ${demos.length - agregadas}.`, agregadas ? "success" : "warning"); // Resultado real informado.
         });
     }
 
@@ -538,13 +566,10 @@ if (typeof document !== "undefined") {
         });
     }
 
-    // Evento de teclado para cerrar el modal al pulsar la tecla Escape
-    window.addEventListener("keydown", (e) => {
-        // Comprobamos si la tecla presionada es 'Escape'
-        if (e.key === "Escape" && modalLightbox && modalLightbox.classList.contains("activo")) {
-            // Cerramos el modal
-            cerrarLightbox();
-        }
+    // Escape provoca el evento cancel del diálogo nativo; conserva una sola ruta de cierre.
+    modalLightbox.addEventListener("cancel", (e) => {
+        e.preventDefault(); // Evita un cierre que omita la limpieza y restitución del foco.
+        cerrarLightbox();
     });
 
     // Inicializamos las métricas al cargar la página por primera vez
@@ -552,6 +577,6 @@ if (typeof document !== "undefined") {
 
 // Fin de la comprobación del entorno del navegador
 } else {
-    // Si se ejecuta en Node.js, informamos que el módulo DOM está listo y libre de errores
-    console.log("ℹ️ [Galería Dinámica] Script cargado en entorno Node.js sin errores de sintaxis.");
+    // En Node.js no se ejecuta la práctica DOM: este mensaje no acredita que funcione en navegador.
+    console.log("ℹ️ [Galería Dinámica] Script cargado en Node.js; la práctica requiere un navegador.");
 }

@@ -2423,6 +2423,87 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     frame.style.width='1366px';
   }
 
+
+  // Galería: archivos locales, decodificación, visor nativo, foco y métricas reales.
+  {
+    await go('JAVASCRIPT/Ejercicios/Avanzado/Galeria Dinamica/index.html',d=>Boolean(d.getElementById('btnCargarDemo')));
+    const d=page(),w=browser(),by=id=>d.getElementById(id),demo=by('btnCargarDemo'),clear=by('btnLimpiar'),input=by('archivo'),dialog=by('modalLightbox'),close=by('btnCerrarModal');
+    const cards=()=>Array.from(d.querySelectorAll('.tarjeta-foto')),status=()=>by('avisoGaleria').textContent;
+    demo.click();demo.click();
+    check('JS Galería: demo local sin duplicados y resultado exacto',cards().length===6&&status().includes('nuevas: 0; duplicadas omitidas: 6'));
+    const sum=cards().reduce((total,card)=>total+new w.Blob([decodeURIComponent(card.querySelector('img').src.split(',').slice(1).join(','))]).size,0);
+    check('JS Galería: la métrica usa bytes de los SVG locales',by('tamanoTotal').textContent===(sum<1024?sum+' B':(sum/1024).toFixed(1)+' KB'));
+    const thumb=cards()[0].querySelector('.academy-gallery-open'),remove=cards()[0].querySelector('.btn-eliminar-foto');
+    thumb.focus();await waitFor('Galería overlay por foco',()=>w.getComputedStyle(cards()[0].querySelector('.tarjeta-overlay')).opacity==='1');
+    check('JS Galería: miniatura y eliminación son botones con nombre y foco visible',d.activeElement===thumb&&thumb.tagName==='BUTTON'&&remove.tagName==='BUTTON'&&thumb.getAttribute('aria-label').includes('paisaje')&&remove.getAttribute('aria-label').includes('paisaje'));
+    thumb.click();
+    await waitFor('Galería imagen ampliada decodificada',()=>by('imgLightbox').complete&&by('imgLightbox').naturalWidth>0);
+    await waitFor('Galería animación inicial',()=>dialog.getAnimations().every(a=>a.playState==='finished'));
+    check('JS Galería: diálogo real y foco de cierre',dialog.open&&dialog.matches(':modal')&&d.activeElement===close&&by('imgLightbox').alt.includes('paisaje'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Galería viewport '+width,()=>w.innerWidth===width);
+      const rect=close.getBoundingClientRect();
+      check('JS Galería: visor adaptable y cierre visible a '+width,d.documentElement.scrollWidth<=width+2&&dialog.open&&rect.left>=0&&rect.right<=width+1&&rect.top>=0&&rect.bottom<=w.innerHeight+1&&d.activeElement===close);
+    }
+    dialog.dispatchEvent(new w.Event('cancel',{cancelable:true}));
+    check('JS Galería: cancelar diálogo devuelve el foco',!dialog.open&&d.activeElement===thumb&&!by('imgLightbox').hasAttribute('src'));
+    remove.focus();remove.click();remove.click();await waitFor('Galería tarjeta retirada',()=>cards().length===5);
+    check('JS Galería: borrar conserva foco en miniatura disponible',d.activeElement===cards()[0].querySelector('.academy-gallery-open')&&by('contadorFotos').textContent==='5');
+    clear.click();frame.style.width='1366px';
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="red"/></svg>';
+    const select=(...files)=>{const dt=new w.DataTransfer();files.forEach(f=>dt.items.add(f));input.files=dt.files;input.dispatchEvent(new w.Event('change',{bubbles:true}))};
+    const a=new w.File([svg],'a.svg',{type:'image/svg+xml',lastModified:1});
+    select(a,a);await waitFor('Galería imagen decodificada',()=>cards().length===1);
+    check('JS Galería: lectura y decodificación local',by('contadorFotos').textContent==='1'&&cards()[0].querySelector('img').alt==='a.svg');
+    select(new w.File([svg],'copia.svg',{type:'image/svg+xml',lastModified:2}));
+    await waitFor('Galería duplicado de contenido',()=>status().includes('duplicada omitida: copia.svg'));
+    check('JS Galería: igual contenido con otro nombre no duplica',cards().length===1);
+    select(new w.File(['no es PNG'],'falso.png',{type:'image/png',lastModified:3}));
+    await waitFor('Galería rechazo de decodificación',()=>status().includes('No se pudo interpretar la imagen: falso.png'));
+    check('JS Galería: MIME declarado no equivale a imagen válida',cards().length===1&&by('avisoGaleria').classList.contains('academy-feedback-error'));
+    select(new w.File([svg.replace('red','blue')],'pendiente.svg',{type:'image/svg+xml',lastModified:4}));clear.click();
+    await new Promise(r=>setTimeout(r,300));
+    check('JS Galería: limpiar invalida lecturas pendientes',cards().length===0&&by('contadorFotos').textContent==='0');
+  }
+
+  // Laboratorio 11: ejecuta las soluciones literales en un documento aislado de Chrome.
+  {
+    await go('JAVASCRIPT/Laboratorios/Avanzado/11-canvas-y-archivos/index.html',d=>d.querySelectorAll('.academy-horizontal-grid pre code').length===5);
+    const d=page(),w=browser(),details=Array.from(d.querySelectorAll('details')).find(x=>x.querySelector('summary')?.textContent.includes('Nivel 4'));
+    const parts=Array.from(d.querySelectorAll('.academy-horizontal-grid pre code'),x=>x.textContent);
+    details.open=true;
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Lab 11 viewport '+width,()=>w.innerWidth===width);
+      check('JS Lab 11: solución abierta y sin desbordamiento de documento a '+width,d.documentElement.scrollWidth<=width+2&&details.open);
+    }
+    frame.style.width='1366px';
+    const isolated=d.createElement('iframe');isolated.title='Prueba temporal de Canvas';isolated.hidden=true;
+    const render=(html,script)=>html.replace(/<script src="app.js" defer><\/script>/,'').replace('</body>','<script>'+script+'<\/script></body>');
+    isolated.srcdoc=render(parts[1],parts[2]);d.body.appendChild(isolated);
+    await waitFor('Lab 11 dibujo literal',()=>isolated.contentDocument?.getElementById('estado')?.textContent==='Metadatos admitidos');
+    const guided=isolated.contentDocument,rgba=Array.from(guided.getElementById('lienzo').getContext('2d').getImageData(30,30,1,1).data);
+    check('JS Lab 11: píxel amarillo real y estado de metadatos',rgba.join(',')==='250,204,21,255');
+    isolated.srcdoc=render(parts[3],parts[4]);
+    await waitFor('Lab 11 solución literal',()=>Boolean(isolated.contentDocument?.getElementById('archivo'))&&isolated.contentDocument.readyState==='complete');
+    const child=isolated.contentDocument,cw=isolated.contentWindow,by=id=>child.getElementById(id);
+    const source=child.createElement('canvas');source.width=20;source.height=20;
+    const ctx=source.getContext('2d');ctx.fillStyle='#ff0000';ctx.fillRect(0,0,20,20);
+    const blob=await new Promise(resolve=>source.toBlob(resolve,'image/png'));
+    const select=file=>{const dt=new cw.DataTransfer();dt.items.add(file);by('archivo').files=dt.files;by('archivo').dispatchEvent(new cw.Event('change',{bubbles:true}))};
+    select(new cw.File([blob],'rojo.png',{type:'image/png'}));
+    await waitFor('Lab 11 PNG real',()=>by('estado').textContent==='Vista previa: rojo.png');
+    const px=Array.from(by('lienzo').getContext('2d').getImageData(120,60,1,1).data);
+    check('JS Lab 11: FileReader y PNG real dibujan píxel central rojo',px.join(',')==='255,0,0,255');
+    select(new cw.File(['no es una imagen'],'falso.png',{type:'image/png'}));
+    await waitFor('Lab 11 error de decodificación',()=>by('estado').textContent==='Contenido de imagen inválido');
+    check('JS Lab 11: rechaza bytes no decodificables y limpia lienzo',by('lienzo').getContext('2d').getImageData(120,60,1,1).data[3]===0);
+    select(new cw.File([blob],'pendiente.png',{type:'image/png'}));
+    select(new cw.File(['texto'],'texto.txt',{type:'text/plain'}));
+    await new Promise(r=>setTimeout(r,300));
+    check('JS Lab 11: la selección posterior invalida una lectura tardía',by('estado').textContent==='Tipo no permitido'&&by('lienzo').getContext('2d').getImageData(120,60,1,1).data[3]===0);
+    isolated.remove();details.open=false;
+  }
+
   // Selección, arrastre real de DataTransfer y rechazo sin cambiar el fondo.
   await go('JAVASCRIPT/Ejercicios/Avanzado/Texturizador/index.html');
   {

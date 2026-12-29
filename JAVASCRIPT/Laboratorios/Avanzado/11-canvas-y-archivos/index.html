@@ -16,13 +16,13 @@
             <span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 11 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
             <h1>Lab 11 · Canvas y archivos</h1>
-            <p class="academy-practice-description">Prerrequisitos: M47 · FileReader, M48 · Canvas. Dibuja figuras verificables en Canvas 2D y valida tipo MIME y tamaño antes de leer archivos locales.</p>
+            <p class="academy-practice-description">Prerrequisitos: M47 · FileReader, M48 · Canvas. Dibuja figuras verificables en Canvas 2D y practica el primer filtro de metadatos con un objeto simulado; en el reto lee y decodifica un archivo local real.</p>
         </header>
         <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
             <article class="academy-card-panel">
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
-                <pre class="code-block"><code>mkdir lab-06b-canvas-files && cd lab-06b-canvas-files
+                <pre class="code-block"><code>mkdir lab-11-canvas-files && cd lab-11-canvas-files
 touch index.html app.js</code></pre>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
@@ -33,29 +33,35 @@ touch index.html app.js</code></pre>
   &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;canvas id="lienzo" width="240" height="120"&gt;&lt;/canvas&gt;
+  &lt;canvas id="lienzo" width="240" height="120" aria-label="Rectángulo amarillo de prueba"&gt;Canvas 2D no disponible.&lt;/canvas&gt;
   &lt;p id="estado" role="status"&gt;&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
                 <h3>app.js</h3>
-                <pre class="code-block"><code>// Valida tamaño y tipo MIME antes de aceptar un archivo local.
+                <pre class="code-block"><code>// Comprueba los metadatos declarados; todavía no lee ni valida los bytes del archivo.
 function validarArchivo(archivo, maxBytes = 1048576) {
     if (!archivo) return { ok: false, motivo: "Sin archivo" };
     const permitidos = ["image/png", "image/jpeg", "text/plain"];
     if (!permitidos.includes(archivo.type)) return { ok: false, motivo: "Tipo no permitido" };
-    if (archivo.size &gt; maxBytes) return { ok: false, motivo: "Supera 1 MB" };
-    return { ok: true, motivo: "Archivo válido" };
+    if (archivo.size === 0) return { ok: false, motivo: "Archivo vacío" }; // Evita contenido ausente.
+    if (archivo.size &gt; maxBytes) return { ok: false, motivo: "Supera 1 MiB" }; // Límite de bytes codificados.
+    return { ok: true, motivo: "Metadatos admitidos" }; // No acredita que el contenido sea realmente una imagen.
 }
 // Dibuja en Canvas 2D y actualiza estado accesible.
 const canvas = document.querySelector("#lienzo");
 const ctx = canvas.getContext("2d");
-ctx.fillStyle = "#facc15";
-ctx.fillRect(20, 20, 120, 60);
-document.querySelector("#estado").textContent = validarArchivo({ type: "image/png", size: 2048 }).motivo;</code></pre>
+const estado = document.querySelector("#estado"); // Comunica el resultado también como texto.
+if (ctx) { // El contexto puede no existir; en ese caso no hay dibujo.
+    ctx.fillStyle = "#facc15"; // Selecciona el amarillo.
+    ctx.fillRect(20, 20, 120, 60); // x, y, anchura y altura del rectángulo.
+    estado.textContent = validarArchivo({ type: "image/png", size: 2048 }).motivo; // Objeto ficticio para un diagnóstico de metadatos.
+} else {
+    estado.textContent = "Canvas 2D no disponible";
+}</code></pre>
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, errores frecuentes y reto</h2>
-                <p><strong>Resultado esperado:</strong> Rectángulo amarillo dibujado en (20, 20, 120, 60) y estado "Archivo válido". Un .exe devuelve "Tipo no permitido".</p>
+                <p><strong>Resultado esperado:</strong> Rectángulo amarillo dibujado en (20, 20, 120, 60) y estado "Metadatos admitidos". En DevTools prueba validarArchivo(null), un objeto con type application/x-msdownload, otro vacío y tamaños 1048576 y 1048577. Espera Sin archivo, Tipo no permitido, Archivo vacío, Metadatos admitidos y Supera 1 MiB, respectivamente. Esta primera prueba no lee un fichero real.</p>
                 <p><strong>Errores frecuentes:</strong> Leer archivos arbitrarios sin limitar size ni type o no comprobar getContext("2d").</p>
                 <h3>Reto autónomo</h3>
                 <p>Agrega un input type="file" que muestre la vista previa segura en el canvas si es PNG/JPEG.</p>
@@ -63,7 +69,72 @@ document.querySelector("#estado").textContent = validarArchivo({ type: "image/pn
                     <details><summary>Nivel 1 · Orientación</summary><p>Siempre valida <code>file.type</code> y <code>file.size</code> antes de invocar <code>FileReader</code>.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>canvas.getContext("2d")</code>, <code>fillRect()</code> y una lista blanca de tipos MIME.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Comprueba existencia, tipo y tamaño. 2) Obtén contexto 2D. 3) Dibuja coordenadas verificables.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p>Rechazar <code>application/x-msdownload</code> o archivos > 1 MB protege la memoria del navegador.</p></details>
+                    <details><summary>Nivel 4 · Solución y verificación</summary><p>El filtro de tipo y tamaño declarado evita algunas lecturas innecesarias, pero un MIME puede estar equivocado y el tamaño codificado no limita la memoria que ocupa la imagen decodificada. La variante completa conserva un nombre accesible, separa lectura y decodificación, rechaza dimensiones desmesuradas para el dibujo y descarta resultados tardíos. No es un antivirus ni una garantía de seguridad frente a imágenes maliciosas.</p><p>Para comprobar el reto, crea una segunda carpeta temporal con estos dos archivos, sin sustituir tu solución guiada.</p><h4>index.html</h4><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Vista previa local&lt;/title&gt;
+  &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;label for=&quot;archivo&quot;&gt;Imagen PNG o JPEG&lt;/label&gt;
+  &lt;input id=&quot;archivo&quot; type=&quot;file&quot; accept=&quot;image/png,image/jpeg&quot;&gt;
+  &lt;canvas id=&quot;lienzo&quot; width=&quot;240&quot; height=&quot;120&quot; aria-label=&quot;Vista previa de imagen&quot;&gt;Vista previa no disponible.&lt;/canvas&gt;
+  &lt;p id=&quot;estado&quot; role=&quot;status&quot;&gt;Selecciona una imagen.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><h4>app.js</h4><pre class="code-block"><code>// Reto M47–M48: valida metadatos, lee archivos locales y dibuja solo imágenes decodificables.
+// Dependencias: DOM, FileReader, Image y Canvas 2D. No usa red ni servidor.
+const input = document.querySelector(&quot;#archivo&quot;); // Escucha la selección local del usuario.
+const canvas = document.querySelector(&quot;#lienzo&quot;); // Superficie con dimensiones fijas de dibujo.
+const estado = document.querySelector(&quot;#estado&quot;); // Comunica resultados sin depender de colores.
+const ctx = canvas.getContext(&quot;2d&quot;); // Puede ser null si el entorno no ofrece contexto 2D.
+const limite = 1024 * 1024; // Un MiB de archivo codificado; no limita la memoria decodificada.
+let turno = 0; // Identifica la selección vigente para descartar respuestas tardías.
+if (!ctx) estado.textContent = &quot;Canvas 2D no disponible&quot;; // Evita usar un contexto inexistente.
+input.addEventListener(&quot;change&quot;, () =&gt; {
+    const actual = ++turno; // Invalida lecturas anteriores incluso al seleccionar un archivo inválido.
+    if (!ctx) return; // El mensaje de incompatibilidad ya está visible.
+    const archivo = input.files[0]; // Lee solo el primer archivo del control de selección única.
+    input.value = &quot;&quot;; // Permite seleccionar nuevamente el mismo archivo para repetir una prueba.
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // Elimina la vista anterior y evita confundir resultados.
+    if (!archivo) { estado.textContent = &quot;Sin archivo&quot;; return; } // No intenta leer una selección ausente.
+    if (![&quot;image/png&quot;, &quot;image/jpeg&quot;].includes(archivo.type)) { // Primer filtro, no prueba de autenticidad.
+        estado.textContent = &quot;Tipo no permitido&quot;; return;
+    }
+    if (archivo.size === 0 || archivo.size &gt; limite) { // Rechaza vacío y más de un MiB; acepta el límite exacto.
+        estado.textContent = &quot;Tamaño no permitido&quot;; return;
+    }
+    const lector = new FileReader(); // Crea un lector independiente para esta operación.
+    lector.addEventListener(&quot;error&quot;, () =&gt; { // Un fallo de lectura es distinto de bytes no decodificables.
+        if (actual === turno) estado.textContent = &quot;No se pudo leer el archivo&quot;;
+    });
+    lector.addEventListener(&quot;load&quot;, () =&gt; {
+        if (actual !== turno) return; // No inicia decodificación para una selección sustituida.
+        const imagen = new Image(); // El navegador comprueba si los bytes se interpretan como imagen.
+        imagen.addEventListener(&quot;error&quot;, () =&gt; {
+            if (actual === turno) estado.textContent = &quot;Contenido de imagen inválido&quot;; // MIME declarado no basta.
+        });
+        imagen.addEventListener(&quot;load&quot;, () =&gt; {
+            if (actual !== turno) return; // Impide que una imagen lenta sobrescriba la más reciente.
+            const ancho = imagen.naturalWidth; // Dimensiones intrínsecas, no las del CSS.
+            const alto = imagen.naturalHeight;
+            if (!ancho || !alto || ancho &gt; 4096 || alto &gt; 4096) { // Límite didáctico de dibujo, no garantía de memoria.
+                estado.textContent = &quot;Dimensiones no permitidas&quot;; return;
+            }
+            const escala = Math.min(canvas.width / ancho, canvas.height / alto, 1); // Conserva proporción, sin ampliar.
+            const w = ancho * escala; // Anchura resultante dentro del lienzo.
+            const h = alto * escala; // Altura resultante dentro del lienzo.
+            ctx.drawImage(imagen, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h); // Centra la vista previa.
+            estado.textContent = &quot;Vista previa: &quot; + archivo.name; // textContent no interpreta nombres como HTML.
+        });
+        imagen.src = lector.result; // Inicia decodificación después de registrar los manejadores.
+    });
+    try { lector.readAsDataURL(archivo); } // Convierte bytes en una URL local; no valida el formato.
+    catch (error) { if (actual === turno) estado.textContent = &quot;No se pudo leer el archivo&quot;; } // Captura fallos inmediatos.
+});
+</code></pre><p>Selecciona un PNG o JPEG normal (vista previa centrada); selecciona un fichero vacío, de texto o de más de 1 MiB (rechazo); si el selector permite un PNG con bytes de texto, espera «Contenido de imagen inválido». Cambia de imagen antes de terminar la lectura y comprueba que la última selección prevalece. Inspecciona los píxeles en Canvas y explica por qué el primer filtro no certifica el contenido. Alternativa válida: <code>URL.createObjectURL()</code> con liberación mediante <code>URL.revokeObjectURL()</code> al finalizar cada carga.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>
@@ -73,3 +144,4 @@ document.querySelector("#estado").textContent = validarArchivo({ type: "image/pn
     </main>
 </body>
 </html>
+
