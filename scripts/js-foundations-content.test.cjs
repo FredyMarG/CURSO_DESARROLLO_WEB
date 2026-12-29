@@ -2651,7 +2651,7 @@ test('Proyecto 09 Ecommerce: recupera por catálogo, acota y conserva copia inco
  assert.deepEqual(JSON.parse(JSON.stringify(f.api.cart.map(({id,qty,price,name})=>({id,qty,price,name})))),[{id:3,qty:3,price:279,name:'Monitor IPS 27" QHD'},{id:5,qty:1,price:95,name:'SSD NVMe 1 TB Gen4'}]);
  assert.equal(f.api.getRemainingStock(f.api.PRODUCTS[2]),0);assert.equal(f.api.writable(),false);
  f.api.saveCart();assert.equal(f.writes(),0);assert.equal(f.stored(),raw);assert.match(f.node.textContent,/solo en esta sesión/);
- for(const invalid of ['null','{}','"texto"','{']){const bad=project09Fixture(invalid);assert.equal(bad.api.cart.length,0);assertqual(bad.api.writable(),false);bad.api.saveCart();assert.equal(bad.stored(),invalid);}
+ for(const invalid of ['null','{}','"texto"','{']){const bad=project09Fixture(invalid);assert.equal(bad.api.cart.length,0);assert.equal(bad.api.writable(),false);bad.api.saveCart();assert.equal(bad.stored(),invalid);}
 });
 test('Proyecto 09 Ecommerce: almacenamiento saludable y escritura denegada',()=>{
  const f=project09Fixture(null);assert.equal(f.writes(),0);assert.equal(f.api.writable(),true);
