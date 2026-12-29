@@ -52,7 +52,7 @@
                 </div>
                 <h1 class="hero-title">JavaScript Moderno <br /><span class="gradient-text">para Node.js</span></h1>
                 <p class="hero-subtitle">
-                    Domina la sintaxis ES6+ que impulsa proyectos reales en Node.js: variables con alcance de bloque, arrow functions, métodos funcionales de arrays, destructuring, spread/rest, optional chaining y módulos ESM.
+                    Aplica la sintaxis ES6+ en Node.js: variables, funciones, colecciones, copias, destructuring, operadores y una receta de módulos ESM. Requisitos: JavaScript básico, entorno M03 y REPL M04. ESM, npm, JSON, asincronía y archivos se profundizan en M06–M10. No necesitas frameworks ni bases de datos.
                 </p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
@@ -83,11 +83,11 @@
         <section class="slide" data-slide="2" data-title="Variables: const, let y TDZ">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 2 · ALCANCE DE BLOQUE</span>
-                <h2 class="slide-title"><code>const</code> por defecto, <code>let</code> para reasignar, nunca <code>var</code></h2>
+                <h2 class="slide-title"><code>const</code> por defecto, <code>let</code> para reasignar; evita <code>var</code> en código nuevo</h2>
             </div>
             <div class="glass-card">
                 <ul class="styled-list academy-mb-12">
-                    <li><strong><code>var</code> (obsoleto):</strong> tiene alcance de función (ignora bloques <code>if</code> o <code>for</code>), permite redeclaración silenciosa y sufre de <em>hoisting</em> en <code>undefined</code>.</li>
+                    <li><strong><code>var</code> (también válido en JS):</strong> dentro de una función tiene alcance de función, no de bloque; permite redeclaraciones compatibles y antes de su inicialización su valor suele ser <code>undefined</code>. Prefiere <code>let</code> y <code>const</code> por su alcance más preciso.</li>
                     <li><strong><code>const</code> y <code>let</code>:</strong> tienen <strong>alcance de bloque</strong> y viven en la <strong>Temporal Dead Zone (TDZ)</strong> hasta ejecutarse su declaración.</li>
                     <li><strong>Regla de <code>const</code>:</strong> impide reasignar el identificador, pero <em>no congela</em> el contenido de objetos o arrays.</li>
                 </ul>
@@ -122,7 +122,9 @@ usuario.rol = 'tech-lead'; // ✅ Válido (muta propiedad interna)
 const crearItem = (nombre, precio) => ({ nombre, precio });
 
 // Parámetro por defecto (solo aplica si el argumento es undefined)
-const calcularIVA = (subtotal, tasa = 0.19) => Number((subtotal * (1 + tasa)).toFixed(2));</code></pre>
+const calcularIVA = (subtotal, tasa = 0.19) => Number((subtotal * (1 + tasa)).toFixed(2));
+console.log(crearItem('Libro', 10), calcularIVA(100)); // {nombre:'Libro',precio:10}, 119</code></pre>
+                <p>La función pura no modifica estado externo y devuelve el mismo resultado para iguales entradas. El ejemplo usa un número ilustrativo, no una regla fiscal ni cálculo contable exacto.</p>
             </div>
         </section>
 
@@ -145,9 +147,17 @@ const calcularIVA = (subtotal, tasa = 0.19) => Number((subtotal * (1 + tasa)).to
                         <tr><td><code>reduce()</code></td><td>Un único valor acumulado (número, objeto, etc.)</td><td>No</td></tr>
                     </tbody>
                 </table>
-                <pre class="code-block"><code>const disponibles = productos.filter(p => p.stock > 0);
+                <p>Los métodos de consulta no mutan por sí mismos; sus callbacks sí pueden hacerlo y las copias pueden compartir objetos anidados. <code>every([])</code> da true; every y reduce omiten huecos. Valida longitud y posiciones según el contrato. Guarda cada ejemplo como archivo independiente y ejecútalo con <code>node ejemplo.js</code>.</p>
+                <pre class="code-block"><code>const productos = [
+  { nombre: 'Mouse', precio: 25, stock: 10 },
+  { nombre: 'Monitor', precio: 320, stock: 0 },
+  { nombre: 'Teclado', precio: 85, stock: 5 }
+];
+const disponibles = productos.filter(p => p.stock > 0); // Selección sin cambiar el array.
 const etiquetas = disponibles.map(p => `${p.nombre} ($${p.precio})`);
-const total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0);</code></pre>
+const total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0);
+console.log(etiquetas, total); // ['Mouse ($25)', 'Teclado ($85)'], 675
+console.log(productos.find(p => p.nombre === 'Otro')); // undefined</code></pre>
             </div>
         </section>
 
@@ -170,8 +180,9 @@ const configProd = { ...config, host: 'api.miapp.com', ssl: true };
 const motor = config.db?.motor ?? 'sqlite';
 const puerto = config.puerto ?? 3000; // ✅ 0 (|| daría 3000 porque 0 es falsy)</code></pre>
                 <div class="tip-box warn">
-                    <strong>⚠️ Shallow Copy:</strong> <code>{ ...config }</code> solo clona el primer nivel. Si modificas <code>configProd.db.motor</code>, también cambia <code>config.db.motor</code>. Para copia profunda usa <code>structuredClone()</code>.
+                    <strong>⚠️ Shallow Copy:</strong> <code>{ ...config }</code> solo clona el primer nivel. Si modificas <code>configProd.db.motor</code>, también cambia <code>config.db.motor</code>. Para estos datos compatibles usa <code>structuredClone()</code> o copia también la rama <code>db</code>. No clona funciones ni conserva necesariamente prototipos de clases/descriptores.
                 </div>
+                <p>postgres y sqlite son aquí solo cadenas ilustrativas: no se conecta ninguna base de datos. Los operadores muestran cómo conservar cero o valores ausentes; no validan una configuración completa.</p>
             </div>
         </section>
 
@@ -188,8 +199,11 @@ const puerto = config.puerto ?? 3000; // ✅ 0 (|| daría 3000 porque 0 es falsy
 const copiaSegura = structuredClone(base);
 copiaSegura.db.host = '10.0.0.5'; // base.db.host sigue siendo 'localhost'
 
-// Ordenar sin mutar el array original
-const ordenados = [...productos].sort((a, b) => a.precio - b.precio);</code></pre>
+// Ordenar sin mutar: copia el array, no sus objetos internos.
+const productos = [{ precio: 85 }, { precio: 25 }];
+const ordenados = [...productos].sort((a, b) => a.precio - b.precio);
+console.log(productos[0].precio, ordenados[0].precio); // 85 25
+console.log(base.db.host, copiaSegura.db.host); // localhost 10.0.0.5</code></pre>
                 <ul class="styled-list">
                     <li><strong>Error con arrow:</strong> escribir <code>x =&gt; { a: x }</code> sin paréntesis devuelve <code>undefined</code>. Usa <code>x =&gt; ({ a: x })</code>.</li>
                     <li><strong>Mutación accidental:</strong> <code>sort()</code> y <code>reverse()</code> mutan el array original; clona con <code>[...arr]</code> o usa <code>toSorted()</code>.</li>
@@ -206,18 +220,33 @@ const ordenados = [...productos].sort((a, b) => a.precio - b.precio);</code></pr
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    En Node.js casi todo (leer archivos, consultar bases de datos o llamar APIs) es asíncrono. Con <code>async/await</code> escribes código secuencial fácil de leer, y en ES Modules puedes usar <code>await</code> directo en la raíz del archivo:
+                    Muchas operaciones de E/S de Node.js ofrecen APIs asíncronas; también hay operaciones síncronas y trabajo de CPU. Con <code>async/await</code> puedes expresar orden sin bloquear por la espera de E/S. Es una anticipación guiada de ESM (M06), JSON (M08), asincronía (M09) y archivos (M10). En un directorio de práctica, crea <code>config.json</code> con <code>{"puerto":0}</code>; guarda el código en <code>cargar.mjs</code> para habilitar await a nivel superior:
                 </p>
-                <pre class="code-block"><code>import { readFile } from 'node:fs/promises';
+                <pre class="code-block"><code>import { readFile } from 'node:fs/promises'; // Módulo nativo.
 
 async function cargarConfig(ruta) {
+  let raw; // Texto obtenido del archivo.
   try {
-    const raw = await readFile(ruta, 'utf8');
-    return JSON.parse(raw);
+    raw = await readFile(ruta, 'utf8'); // Espera la lectura.
   } catch (err) {
-    return { puerto: 3000, error: err.code };
+    if (err.code === 'ENOENT') return { puerto: 3000, origen: 'respaldo' };
+    throw err; // No oculta un permiso denegado u otro fallo de E/S.
   }
+  const datos = JSON.parse(raw); // SyntaxError si el texto no es JSON válido.
+  if (!datos || !Number.isInteger(datos.puerto) || datos.puerto &lt; 0 || datos.puerto &gt; 65535) {
+    throw new Error('Puerto de configuración inválido'); // 0 se admite.
+  }
+  return { puerto: datos.puerto, origen: 'archivo' }; // Valida forma además de sintaxis.
+}
+
+try {
+  console.log(await cargarConfig('config.json')); // Espera el resultado real.
+} catch (err) {
+  console.error(err.name, err.message);
+  process.exitCode = 1; // Diagnóstico y salida no exitosa.
 }</code></pre>
+                <p>En ECMAScript Modules, <code>export const doble = n =&gt; n * 2</code> en <code>reglas.mjs</code> se usa con <code>import { doble } from './reglas.mjs'; console.log(doble(3))</code> en otro archivo <code>app.mjs</code> (6 con <code>node app.mjs</code>). <code>import</code> carga una exportación; no requiere npm ni Express. En M06 se explica CommonJS y la configuración de archivos .js.</p>
+                <p>Ejecuta <code>node cargar.mjs</code>: puerto 0 de archivo; renombra config.json en tu carpeta temporal y comprueba 3000 de respaldo; restaura el archivo y cambia su contenido por JSON inválido: SyntaxError y salida 1. Puerto fuera de rango: Error y salida 1. No se confunde un error de parseo con archivo ausente.</p>
             </div>
         </section>
 
@@ -229,14 +258,17 @@ async function cargarConfig(ruta) {
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    <code>Set</code> elimina duplicados al instante en <code>O(1)</code> promedio, <code>Map</code> admite cualquier tipo de clave, y <code>Object.entries()</code> junto a <code>Object.fromEntries()</code> permiten transformar objetos con <code>map</code> y <code>filter</code> sin mutarlos:
+                    <code>Set</code> conserva valores únicos en orden de inserción; deduplicar n elementos requiere recorrerlos (no O(1) para toda la colección). <code>Map</code> admite cualquier tipo de clave, con identidad para objetos, y <code>Object.entries()</code> junto a <code>Object.fromEntries()</code> permiten transformar objetos con <code>map</code> y <code>filter</code> sin mutarlos:
                 </p>
                 <pre class="code-block"><code>const etiquetasUnicas = [...new Set(['node', 'js', 'node'])]; // ['node', 'js']
 
 const precios = { cursoA: 20, cursoB: 50 };
 const conDescuento = Object.fromEntries(
   Object.entries(precios).map(([k, v]) => [k, v * 0.8])
-); // { cursoA: 16, cursoB: 40 }</code></pre>
+); // { cursoA: 16, cursoB: 40 }
+const horas = new Map([['Node', 12], ['JS', 8]]); // Clave y valor.
+console.log(etiquetasUnicas, conDescuento, horas.get('Node')); // ['node','js'], descuentos, 12
+console.log(horas.has('CSS')); // false</code></pre>
             </div>
         </section>
 
@@ -255,7 +287,7 @@ const conDescuento = Object.fromEntries(
                     <tbody>
                         <tr><td>Usar <code>||</code> en vez de <code>??</code> con <code>0</code> o <code>""</code></td><td><code>0 || 10</code> da <code>10</code>; usa <code>0 ?? 10</code> (da <code>0</code>)</td></tr>
                         <tr><td>Mutación con <code>sort()</code> o <code>push()</code></td><td>Modifican el arreglo original; usa <code>toSorted()</code> o <code>[...arr]</code></td></tr>
-                        <tr><td><code>forEach(async fn)</code></td><td>No espera los <code>await</code>; usa <code>for...of</code> o <code>Promise.all()</code></td></tr>
+                        <tr><td><code>forEach(async fn)</code></td><td>No espera las promesas devueltas por los callbacks; usa <code>for...of</code> + await para orden secuencial o <code>await Promise.all(arr.map(fn))</code> para tareas independientes (rechaza ante un fallo). M09 profundiza en errores y concurrencia.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -286,16 +318,17 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Aplica los operadores y métodos modernos en estos tres escenarios reales de backend:
+                    Resuelve en Node con un archivo por reto. Datos: notas [55,70,85,100], aprobación desde 70; configuración { db: { port: 0 } }. Predice resultados y prueba ausencia de db, puerto null y ningún aprobado.
                 </p>
                 <table class="compare-table">
                     <thead><tr><th>Reto</th><th>Qué debes usar</th></tr></thead>
                     <tbody>
                         <tr><td>1. Filtrar alumnos aprobados y sacar promedio</td><td><code>filter()</code> + <code>reduce()</code> en cadena</td></tr>
-                        <tr><td>2. Clonar y actualizar una configuración sin mutar</td><td><code>structuredClone()</code> o <em>spread</em> <code>{ ...cfg }</code></td></tr>
+                        <tr><td>2. Clonar y actualizar una configuración sin mutar</td><td><code>structuredClone()</code> para estos datos o copiar también la rama db con spread; actualizar port a 5432</td></tr>
                         <tr><td>3. Leer <code>cfg?.db?.port ?? 5432</code></td><td><em>Optional chaining</em> (<code>?.</code>) + <em>Nullish</em> (<code>??</code>)</td></tr>
                     </tbody>
                 </table>
+                <p>Pistas: filtra y verifica longitud antes de dividir; la copia superficial comparte db; ?? conserva cero. Contrasta tus salidas con los retos de la sección 12 de la guía. Una solución debe devolver null si no hay aprobadas; conservar port original 0; y usar 5432 solo ante ausencia o null. Explica por qué.</p>
             </div>
         </section>
 
@@ -304,7 +337,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · JAVASCRIPT MODERNO</span>
                 <h2 class="slide-title">🎛️ Simulador de Pipelines y Operadores ES6+</h2>
-                <p class="slide-lead">Selecciona un escenario para observar paso a paso cómo Node.js evalúa arrays, destructuring, operadores seguros y copias superficiales.</p>
+                <p class="slide-lead">Selecciona un escenario ilustrativo para observar arrays, destructuring, operadores seguros y copias superficiales. Las salidas son ejemplos del navegador; copia el código mostrado en un archivo local para ejecutar Node real.</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -354,7 +387,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="c" data-ok="Correcto: reduce() recorre el array sin mutarlo y acumula un único resultado." data-err="sort() muta el array original; forEach() retorna undefined. reduce() acumula sin mutar.">
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: reduce() acumula un resultado y no modifica por sí mismo el array; el callback puede hacerlo." data-err="sort() muta el array original; forEach() retorna undefined. reduce() acumula; evita callbacks que muten.">
                     <div class="quiz-q-title">3. ¿Qué método de array NO muta el original y devuelve un único valor acumulado?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">sort()</button>
@@ -371,6 +404,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo de JavaScript Moderno</h2>
+                <p class="slide-lead">Ejecuta JavaScript con DOM en el navegador (no Node.js). Comprueba valor de inventario 720 y puerto 0; cambia un stock y predice. La guía contiene el laboratorio Node real en terminal.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
@@ -436,13 +470,14 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
     <div data-academy-slide-controls="dots"></div>
     
     <script>
+        // Simulación visual de ejemplos JS: DOM local, sin ejecutar Node ni alterar el progreso.
         (function () {
-            const mode = document.getElementById('jsSimMode');
-            const stage = document.getElementById('jsSimStage');
-            const code = document.getElementById('jsSimCode');
-            if (!mode || !stage || !code) return;
+            const mode = document.getElementById('jsSimMode'); // Escenario seleccionado.
+            const stage = document.getElementById('jsSimStage'); // Salida ilustrativa de pasos.
+            const code = document.getElementById('jsSimCode'); // Código reproducible para terminal.
+            if (!mode || !stage || !code) return; // Evita escribir en elementos ausentes.
 
-            function update() {
+            function update() { // Renderiza el escenario elegido; los mensajes son constantes del curso.
                 if (mode.value === 'pipeline') {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">1. Entrada: [Mouse ($25, x10), Monitor ($320, x0), Teclado ($85, x5)]</div>
@@ -450,7 +485,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                         <div style="color:#38bdf8;">3. map(p =&gt; p.nombre) ➔ ["Mouse", "Teclado"]</div>
                         <div style="color:#00ff88;font-weight:700;">4. reduce((acc, p) =&gt; acc + p.precio * p.stock, 0) ➔ 675</div>
                     `;
-                    code.textContent = `const disponibles = productos.filter(p => p.stock > 0).map(p => p.nombre);\nconst total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0);`;
+                    code.textContent = `const productos = [{nombre:'Mouse',precio:25,stock:10},{nombre:'Monitor',precio:320,stock:0},{nombre:'Teclado',precio:85,stock:5}];\nconst disponibles = productos.filter(p => p.stock > 0).map(p => p.nombre);\nconst total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0);\nconsole.log(disponibles,total); // ['Mouse','Teclado'], 675`;
                 } else if (mode.value === 'destructuring') {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">pedido = { id: "ORD-9", cliente: "Luis", total: 140, cupon: "DEV10" }</div>
@@ -458,7 +493,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                         <div style="color:#fbbf24;">...detalles =&gt; { total: 140, cupon: "DEV10" }</div>
                         <div style="color:#00ff88;font-weight:700;">{ ...pedido, estado: "enviado" } ➔ nuevo objeto sin mutar pedido</div>
                     `;
-                    code.textContent = `const { id, cliente: comprador, ...detalles } = pedido;\nconst copia = { ...pedido, estado: 'enviado' };`;
+                    code.textContent = `const pedido = { id:'ORD-9', cliente:'Luis', total:140, cupon:'DEV10' };\nconst { id, cliente: comprador, ...detalles } = pedido;\nconst copia = { ...pedido, estado: 'enviado' };\nconsole.log(id, comprador, detalles, copia.estado, pedido.estado);`;
                 } else if (mode.value === 'nullish') {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">srv = { puerto: 0, ssl: null }</div>
@@ -466,7 +501,7 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                         <div style="color:#00ff88;font-weight:700;">srv.puerto ?? 3000 ➔ 0 (✅ respeta 0)</div>
                         <div style="color:#00ff88;">srv.ssl?.certificado ?? "auto-firmado" ➔ "auto-firmado"</div>
                     `;
-                    code.textContent = `const puerto = srv.puerto ?? 3000;\nconst cert = srv.ssl?.certificado ?? 'auto-firmado';`;
+                    code.textContent = `const srv = { puerto:0, ssl:null };\nconst puerto = srv.puerto ?? 3000;\nconst cert = srv.ssl?.certificado ?? 'auto-firmado';\nconsole.log(srv.puerto || 3000, puerto, cert); // 3000 0 auto-firmado`;
                 } else {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">base = { app: "API", db: { host: "localhost" } }</div>
@@ -474,12 +509,12 @@ console.log(ordenadas.at(-1)); // 75 (último elemento)</code></pre>
                         <div style="color:#ff3358;">clon.db.host = "10.0.0.5" ➔ ⚠️ base.db.host también muta!</div>
                         <div style="color:#fbbf24;font-weight:700;">Solución: structuredClone(base) para copia profunda</div>
                     `;
-                    code.textContent = `const clonSuperficial = { ...base }; // comparte objetos anidados\nconst clonProfundo = structuredClone(base); // Node 17+`;
+                    code.textContent = `const base = { app:'API', db:{host:'localhost'} };\nconst clonSuperficial = { ...base }; // comparte objetos anidados\nclonSuperficial.app = 'Worker';\nclonSuperficial.db.host = '10.0.0.5';\nconst clonProfundo = structuredClone(base); // Clona datos compatibles después del cambio.\nclonProfundo.db.host = '10.0.0.8';\nconsole.log(base.app, base.db.host, clonProfundo.db.host);`;
                 }
             }
 
-            mode.addEventListener('input', update);
-            update();
+            mode.addEventListener('input', update); // Actualización por selector y teclado.
+            update(); // Estado inicial al abrir.
         })();
     </script>
 </body>

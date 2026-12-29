@@ -91,6 +91,59 @@ const processBlocks = new Map([
 // Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
     [
+        "05. JavaScriptModerno",
+        [
+            [
+                "Domina la sintaxis ES6+ que impulsa proyectos reales en Node.js: variables con alcance de bloque, arrow functions, métodos funcionales de arrays, destructuring, spread/rest, optional chaining y módulos ESM.",
+                "Aplica la sintaxis ES6+ en Node.js: variables, funciones, colecciones, copias, destructuring, operadores y una receta de módulos ESM. Requisitos: JavaScript básico, entorno M03 y REPL M04. ESM, npm, JSON, asincronía y archivos se profundizan en M06–M10. No necesitas frameworks ni bases de datos."
+            ],
+            [
+                "const por defecto, let para reasignar, nunca var",
+                "const por defecto, let para reasignar; evita var en código nuevo"
+            ],
+            [
+                "var (obsoleto): tiene alcance de función (ignora bloques if o for), permite redeclaración silenciosa y sufre de hoisting en undefined.",
+                "var (también válido en JS): dentro de una función tiene alcance de función, no de bloque; permite redeclaraciones compatibles y antes de su inicialización su valor suele ser undefined. Prefiere let y const por su alcance más preciso."
+            ],
+            [
+                "// ⚠️ Para retornar un objeto literal implícito, envuelve entre paréntesis () const crearItem = (nombre, precio) => ({ nombre, precio }); // Parámetro por defecto (solo aplica si el argumento es undefined) const calcularIVA = (subtotal, tasa = 0.19) => Number((subtotal * (1 + tasa)).toFixed(2));",
+                "// ⚠️ Para retornar un objeto literal implícito, envuelve entre paréntesis () const crearItem = (nombre, precio) => ({ nombre, precio }); // Parámetro por defecto (solo aplica si el argumento es undefined) const calcularIVA = (subtotal, tasa = 0.19) => Number((subtotal * (1 + tasa)).toFixed(2)); console.log(crearItem('Libro', 10), calcularIVA(100)); // {nombre:'Libro',precio:10}, 119"
+            ],
+            [
+                "const disponibles = productos.filter(p => p.stock > 0); const etiquetas = disponibles.map(p => `${p.nombre} ($${p.precio})`); const total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0);",
+                "const productos = [ { nombre: 'Mouse', precio: 25, stock: 10 }, { nombre: 'Monitor', precio: 320, stock: 0 }, { nombre: 'Teclado', precio: 85, stock: 5 } ]; const disponibles = productos.filter(p => p.stock > 0); // Selección sin cambiar el array. const etiquetas = disponibles.map(p => `${p.nombre} ($${p.precio})`); const total = productos.reduce((acc, p) => acc + p.precio * p.stock, 0); console.log(etiquetas, total); // ['Mouse ($25)', 'Teclado ($85)'], 675 console.log(productos.find(p => p.nombre === 'Otro')); // undefined"
+            ],
+            [
+                "const base = { app: 'API', db: { host: 'localhost' } }; // Copia profunda (Node.js 17+): no comparte referencias anidadas const copiaSegura = structuredClone(base); copiaSegura.db.host = '10.0.0.5'; // base.db.host sigue siendo 'localhost' // Ordenar sin mutar el array original const ordenados = [...productos].sort((a, b) => a.precio - b.precio);",
+                "const base = { app: 'API', db: { host: 'localhost' } }; // Copia profunda (Node.js 17+): no comparte referencias anidadas const copiaSegura = structuredClone(base); copiaSegura.db.host = '10.0.0.5'; // base.db.host sigue siendo 'localhost' // Ordenar sin mutar: copia el array, no sus objetos internos. const productos = [{ precio: 85 }, { precio: 25 }]; const ordenados = [...productos].sort((a, b) => a.precio - b.precio); console.log(productos[0].precio, ordenados[0].precio); // 85 25 console.log(base.db.host, copiaSegura.db.host); // localhost 10.0.0.5"
+            ],
+            [
+                "En Node.js casi todo (leer archivos, consultar bases de datos o llamar APIs) es asíncrono. Con async/await escribes código secuencial fácil de leer, y en ES Modules puedes usar await directo en la raíz del archivo:",
+                "Muchas operaciones de E/S de Node.js ofrecen APIs asíncronas; también hay operaciones síncronas y trabajo de CPU. Con async/await puedes expresar orden sin bloquear por la espera de E/S. Es una anticipación guiada de ESM (M06), JSON (M08), asincronía (M09) y archivos (M10). En un directorio de práctica, crea config.json con {\"puerto\":0}; guarda el código en cargar.mjs para habilitar await a nivel superior:"
+            ],
+            [
+                "import { readFile } from 'node:fs/promises'; async function cargarConfig(ruta) { try { const raw = await readFile(ruta, 'utf8'); return JSON.parse(raw); } catch (err) { return { puerto: 3000, error: err.code }; } }",
+                "import { readFile } from 'node:fs/promises'; // Módulo nativo. async function cargarConfig(ruta) { let raw; // Texto obtenido del archivo. try { raw = await readFile(ruta, 'utf8'); // Espera la lectura. } catch (err) { if (err.code === 'ENOENT') return { puerto: 3000, origen: 'respaldo' }; throw err; // No oculta un permiso denegado u otro fallo de E/S. } const datos = JSON.parse(raw); // SyntaxError si el texto no es JSON válido. if (!datos || !Number.isInteger(datos.puerto) || datos.puerto &lt; 0 || datos.puerto &gt; 65535) { throw new Error('Puerto de configuración inválido'); // 0 se admite. } return { puerto: datos.puerto, origen: 'archivo' }; // Valida forma además de sintaxis. } try { console.log(await cargarConfig('config.json')); // Espera el resultado real. } catch (err) { console.error(err.name, err.message); process.exitCode = 1; // Diagnóstico y salida no exitosa. }"
+            ],
+            [
+                "Set elimina duplicados al instante en O(1) promedio, Map admite cualquier tipo de clave, y Object.entries() junto a Object.fromEntries() permiten transformar objetos con map y filter sin mutarlos:",
+                "Set conserva valores únicos en orden de inserción; deduplicar n elementos requiere recorrerlos (no O(1) para toda la colección). Map admite cualquier tipo de clave, con identidad para objetos, y Object.entries() junto a Object.fromEntries() permiten transformar objetos con map y filter sin mutarlos:"
+            ],
+            [
+                "const etiquetasUnicas = [...new Set(['node', 'js', 'node'])]; // ['node', 'js'] const precios = { cursoA: 20, cursoB: 50 }; const conDescuento = Object.fromEntries( Object.entries(precios).map(([k, v]) => [k, v * 0.8]) ); // { cursoA: 16, cursoB: 40 }",
+                "const etiquetasUnicas = [...new Set(['node', 'js', 'node'])]; // ['node', 'js'] const precios = { cursoA: 20, cursoB: 50 }; const conDescuento = Object.fromEntries( Object.entries(precios).map(([k, v]) => [k, v * 0.8]) ); // { cursoA: 16, cursoB: 40 } const horas = new Map([['Node', 12], ['JS', 8]]); // Clave y valor. console.log(etiquetasUnicas, conDescuento, horas.get('Node')); // ['node','js'], descuentos, 12 console.log(horas.has('CSS')); // false"
+            ],
+            [
+                "Aplica los operadores y métodos modernos en estos tres escenarios reales de backend:",
+                "Resuelve en Node con un archivo por reto. Datos: notas [55,70,85,100], aprobación desde 70; configuración { db: { port: 0 } }. Predice resultados y prueba ausencia de db, puerto null y ningún aprobado."
+            ],
+            [
+                "Selecciona un escenario para observar paso a paso cómo Node.js evalúa arrays, destructuring, operadores seguros y copias superficiales.",
+                "Selecciona un escenario ilustrativo para observar arrays, destructuring, operadores seguros y copias superficiales. Las salidas son ejemplos del navegador; copia el código mostrado en un archivo local para ejecutar Node real."
+            ]
+        ]
+    ],
+    [
         "04. REPL",
         [
             [
@@ -293,6 +346,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["05. JavaScriptModerno", ["8a730a3bcaca24289682a40aeee0adce0ae02c5bd55375a5a9624a864489f2cd", "8a7cbedde1135ccae7066384c1cc95b2358f08c7faa8430f89990a87f2dab0ec"]],
     ["04. REPL", ["f2df25be466f1999aca176318616981df0e0a1968ff2e9d5d0d46c6b7b19323d", "88544fb01891afc9d39d26db7e28f53c9e4a1fdfe78ae8e7ecb78fb9c6059900"]],
     ["08. JSON", ["86f726bbb6c5da4ccc85103c9f6993fa95a3794f158781b71305b041ddc8e673", "79f74b09b47075f2451deb0dc34eada17f88c2dddb1de15d78ee28ec5c0954c0"]],
     ["02. Fundamentos",["7d713c1107f42cd93a925cad1f445cc2e728b10093f311adbea418f73281618b","12b7474898c0901314656b578eeb0a6e9498fff5f04d3469d13775d28442624f"]],
@@ -349,7 +403,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'02. Fundamentos':5,'04. REPL':7,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

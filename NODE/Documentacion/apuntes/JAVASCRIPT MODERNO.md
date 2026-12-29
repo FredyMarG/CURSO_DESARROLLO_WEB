@@ -1,6 +1,6 @@
 # GUÍA DE ESTUDIO — Módulo 05: JavaScript moderno para Node.js
 
-**Nivel:** Principiante · **Prerrequisitos:** JavaScript básico, M03 (entorno instalado) y M04 (REPL). **Objetivos:** practicar funciones, arreglos y objetos, distinguir mutación de copia, aplicar métodos modernos y organizar un prototipo CLI sin paquetes externos. El curso de JavaScript contiene la base; este módulo la aplica al runtime de backend.
+**Nivel:** Principiante · **Prerrequisitos:** JavaScript básico, M03 (entorno instalado) y M04 (REPL). **Objetivos:** practicar funciones, arreglos y objetos, distinguir mutación de copia, aplicar métodos modernos y organizar un prototipo CLI sin paquetes externos. El curso de JavaScript contiene la base; este módulo la aplica al runtime de backend. Los módulos ESM, scripts npm, JSON, asincronía, archivos y pruebas se profundizan en M06, M07, M08, M09, M10 y M15 respectivamente. Aquí son anticipaciones guiadas: copia los archivos preparados y concéntrate en las reglas de JavaScript. No se necesita TypeScript, Express ni una base de datos.
 
 
 > Esta guía es educativa. El prototipo no implementa autenticación ni base de datos productiva.
@@ -21,7 +21,7 @@ Si `code .` no está disponible, abre la carpeta manualmente en VS Code. Para ej
 
 ## 2. `const` y `let`
 
-`const` declara una vinculación que no se puede reasignar; `let` permite reasignar. Ambas tienen alcance de bloque. Evita `var` en código nuevo por su alcance de función y comportamiento de elevación.
+`const` declara una vinculación que no se puede reasignar; `let` permite reasignar. Ambas tienen alcance de bloque. Evita `var` en código nuevo por su alcance de función y comportamiento de elevación. Sigue siendo parte del lenguaje, no está retirado: puede leerse en código heredado. Dentro de una función, leer un `var` antes de su inicializador suele dar `undefined`; el acceso equivalente con `let` o `const` antes de inicializar causa ReferenceError.
 
 ```js
 const nombrePlataforma = 'CURSO_DESARROLLO_WEB';
@@ -46,8 +46,10 @@ Una función agrupa lógica reutilizable. Los parámetros reciben valores; `retu
 
 ```js
 function calcularPorcentaje(obtenido, total) {
-  if (total <= 0) throw new Error('El total debe ser positivo');
-  return (obtenido / total) * 100;
+  // Contrato: cantidades finitas y un total positivo; no convierte texto.
+  if (!Number.isFinite(total) || total <= 0) throw new Error('El total debe ser positivo y finito');
+  if (!Number.isFinite(obtenido) || obtenido < 0 || obtenido > total) throw new Error('El avance está fuera de rango');
+  return (obtenido / total) * 100; // Divide antes de multiplicar para mantener la proporción.
 }
 
 const aprobar = (nota, minimo = 70) => nota >= minimo;
@@ -86,9 +88,25 @@ console.log(cursos.find(c => c.id === 2));
 console.log(cursos.reduce((total, c) => total + c.horas, 0)); // 26
 ```
 
-Métodos clave: `map` transforma, `filter` selecciona, `find` devuelve el primer elemento coincidente, `some` verifica si alguno cumple, `every` verifica si todos cumplen, `reduce` acumula. `map`, `filter` y `reduce` devuelven nuevos resultados; `push`, `pop`, `splice` y `sort` modifican el array original (`sort` muta; `toSorted` crea copia en versiones compatibles).
+Métodos clave: `map` transforma, `filter` selecciona, `find` devuelve el primer elemento coincidente (o `undefined` si no existe), `some` verifica si alguno cumple, `every` verifica si todos cumplen, `reduce` acumula. `map`, `filter` y `reduce` devuelven nuevos resultados; `push`, `pop`, `splice` y `sort` modifican el array original (`sort` muta; `toSorted` crea copia en versiones compatibles).
 
-**Copias superficiales:** `const copia = {...estudiante};` y `const otra = [...cursos];` no duplican objetos anidados.
+Los métodos de consulta no mutan el array por sí mismos, pero el callback sí puede modificar objetos o el propio array. `filter` conserva referencias y `map` puede devolverlas; `reduce` no garantiza un resultado nuevo. Los huecos de arrays dispersos no son valores definidos; muchos métodos, como `every` y `reduce`, los omiten. `every([])` devuelve true, así que comprueba longitud antes de usarlo como validación.
+
+**Copias superficiales:** `const copia = {...estudiante};` y `const otra = [...cursos];` no duplican objetos anidados. Para datos compatibles (objetos planos, arrays, Map y Set, por ejemplo), `structuredClone` permite aislar referencias anidadas; no copia funciones ni conserva necesariamente prototipos de clases y descriptores. M08 amplía los límites. Un spread por cada nivel modificado también sirve para actualizar sin mutar:
+
+```js
+const base = { servicio: 'API', red: { puerto: 0 } };
+const siguiente = { ...base, red: { ...base.red, puerto: 3000 } }; // Copia el objeto y la rama red.
+console.log(base.red.puerto, siguiente.red.puerto); // 0 3000
+```
+
+`Set` conserva valores únicos en orden de inserción; la deduplicación completa de n elementos requiere recorrerlos, no es O(1). La pertenencia suele ser eficiente en implementaciones habituales, sin prometer tiempos exactos. Los objetos se distinguen por identidad, no por contenido. `Map` conserva claves de cualquier tipo y tiene operaciones get/set/has/delete; dos objetos equivalentes en propiedades son claves distintas.
+
+```js
+const temas = new Set(['node', 'js', 'node']); // Dos valores distintos.
+const horas = new Map([['Node', 12], ['JS', 8]]); // Clave → valor asociado.
+console.log([...temas], horas.get('Node'), horas.has('CSS')); // ['node','js'], 12, false
+```
 
 ## 5. Desestructuración
 
@@ -111,14 +129,25 @@ console.log(presentarCurso(curso));
 
 ```js
 const [primero, ...restantes] = notas;
-const cursoActualizado = { ...curso, duracion: 16 };
+const cursoActualizado = { ...curso, duracion: 16 }; // Copia el nivel superior y cambia duración.
+console.log(primero, restantes, curso.duracion, cursoActualizado.duracion); // 95, [80,70], 12, 16
 ```
 
-Para datos opcionales, combina `?.` y `??`: `usuario?.perfil?.nombre ?? 'Sin nombre'`.
+Para datos opcionales, combina `?.` y `??`: primero declara la variable (optional chaining no evita ReferenceError de un nombre sin declarar). `??` conserva 0, false y la cadena vacía; no valida tipos.
+
+```js
+const usuario = { perfil: { nombre: '' } }; // Cadena vacía explícita.
+console.log(usuario?.perfil?.nombre ?? 'Sin nombre'); // Imprime cadena vacía.
+console.log(usuario?.contacto?.nombre ?? 'Sin nombre'); // Sin nombre
+```
+
+Para probar `spread/rest` usa los datos de la primera muestra de esta sección en el mismo archivo. Si los ejecutas por separado, copia también la declaración de `notas` y `curso`.
 
 ## 6. Módulos
 
-Un módulo es un archivo que expone funcionalidad a otros archivos. En Node.js existen ECMAScript Modules (ESM) y CommonJS. En este curso utilizaremos ESM.
+Un módulo es un archivo que expone funcionalidad a otros archivos. En Node.js existen ECMAScript Modules (ESM) y CommonJS. Para este prototipo utilizaremos ESM; CommonJS es igualmente válido en Node.js y se contrasta en M06. Sigue esta receta guiada, no se exige dominar todavía la resolución de módulos.
+
+Crea una carpeta separada `matematicas` con `mkdir matematicas && cd matematicas && mkdir src` en Git Bash y guarda este primer archivo como `package.json`:
 
 ```json
 {
@@ -142,7 +171,7 @@ import duplicar, { sumar } from './matematicas.js';
 console.log(sumar(2, 3), duplicar(4));
 ```
 
-En ESM las rutas relativas incluyen extensión `.js`. Un `export default` se importa sin llaves; las exportaciones nombradas, con llaves. En CommonJS se usan `require()` y `module.exports`, pero mezclar sistemas sin entender la configuración produce errores.
+Ejecuta `node src/index.js` desde esa carpeta: salida 5 8. En ESM las rutas relativas incluyen extensión `.js` para archivos con ese sufijo. Un `export default` se importa sin llaves; las exportaciones nombradas, con llaves. En CommonJS se usan `require()` y `module.exports`, pero mezclar sistemas sin entender la configuración produce errores. Vuelve a tu carpeta de práctica con `cd ..` antes de pasar al laboratorio.
 
 ## 7. Analogía y diagrama
 
@@ -177,7 +206,7 @@ Errores frecuentes: intentar reasignar `const`; olvidar `return` en una función
 
 **Meta:** practicar variables, funciones, arrays y desestructuración.
 
-**Paso 1.** Crea `laboratorio.js`:
+**Paso 1.** Crea `laboratorio.js` en la carpeta de práctica (fuera del proyecto ESM anterior):
 
 ```js
 const plataforma = 'CURSO_DESARROLLO_WEB';
@@ -192,8 +221,13 @@ const buscarPorId = (id) => cursos.find(curso => curso.id === id);
 const totalHoras = (lista) => lista.reduce((suma, curso) => suma + curso.horas, 0);
 
 visitas += 1;
-const { titulo, horas } = buscarPorId(2);
-console.log({ plataforma, visitas, titulo, horas });
+const encontrado = buscarPorId(2); // find puede devolver undefined.
+if (encontrado) { // Solo desestructura un curso existente.
+  const { titulo, horas } = encontrado;
+  console.log({ plataforma, visitas, titulo, horas });
+} else {
+  console.log('Curso no encontrado'); // Diagnóstico sin TypeError.
+}
 console.log('Total de horas:', totalHoras(cursos));
 console.log('Cursos largos:', cursos.filter(curso => curso.horas >= 10));
 ```
@@ -204,11 +238,11 @@ console.log('Cursos largos:', cursos.filter(curso => curso.horas >= 10));
 
 **Paso 4.** Modifica el filtro a 15 y explica el resultado.
 
-**Paso 5.** Agrega un curso nuevo y vuelve a calcular las horas.
+**Paso 5.** Agrega un curso nuevo de 20 horas y vuelve a calcular las horas: total 50. Cambia el ID buscado por 99: se informa «Curso no encontrado» y se conservan las demás salidas. El laboratorio ejecuta Node real en terminal, no DOM.
 
 ## 10. Proyecto integrador: catálogo modular de CURSO_DESARROLLO_WEB
 
-**Objetivo funcional:** registrar, listar, buscar, filtrar y resumir cursos desde terminal. No requiere instalar paquetes ni conexión. Se guardan en memoria durante la ejecución (no persisten tras cerrar el programa).
+**Objetivo funcional:** registrar, listar, buscar, filtrar y resumir cursos desde terminal. No requiere instalar paquetes ni conexión. Se guardan en memoria durante la ejecución (no persisten tras cerrar el programa). Horas: números finitos positivos, no se admiten cadenas; categoría opcional como texto no vacío (null o undefined usa General). La suma debe mantenerse finita. El proyecto es guiado para ESM y npm (M06/M07) y las pruebas son una anticipación de M15; no se exige usar dependencias.
 
 ### 10.1 Estructura
 
@@ -251,54 +285,65 @@ Crea los archivos indicados a continuación. No ejecutes `npm install`: el proye
 ### 10.4 src/validaciones.js
 
 ```js
-export function validarCurso({ titulo, horas }) {
+// Reglas de entrada del catálogo. No depende del almacenamiento ni de la interfaz.
+export function validarCurso(datos) {
+  if (!datos || typeof datos !== 'object' || Array.isArray(datos)) {
+    throw new TypeError('Se requiere un objeto curso'); // Antes de desestructurar.
+  }
+  const { titulo, horas, categoria = 'General' } = datos; // Lee solo campos conocidos.
   if (typeof titulo !== 'string' || titulo.trim().length < 3) {
     throw new Error('El título debe tener al menos 3 caracteres');
   }
   if (!Number.isFinite(horas) || horas <= 0) {
-    throw new Error('Las horas deben ser un número positivo');
+    throw new Error('Las horas deben ser un número positivo y finito');
   }
+  const etiqueta = categoria ?? 'General'; // null/undefined conservan el valor por defecto.
+  if (typeof etiqueta !== 'string' || !etiqueta.trim()) {
+    throw new TypeError('La categoría debe ser texto no vacío');
+  }
+  return { titulo: titulo.trim(), horas, categoria: etiqueta.trim() }; // Solo escalares, sin referencias ajenas.
 }
 ```
 
 ### 10.5 src/catalogo.js
 
 ```js
+// Catálogo en memoria. Única dependencia: las reglas de entrada del módulo preparado.
 import { validarCurso } from './validaciones.js';
 
-const cursos = [];
-let siguienteId = 1;
+const cursos = []; // El array no se exporta; se modifica solo mediante las operaciones.
+let siguienteId = 1; // Secuencia local para IDs únicos dentro del proceso.
+
+function horasTotales() {
+  return cursos.reduce((total, c) => total + c.horas, 0); // Suma de horas registradas, comienza en 0.
+}
 
 export function agregarCurso(datos) {
-  validarCurso(datos);
-  const curso = {
-    id: siguienteId++,
-    titulo: datos.titulo.trim(),
-    horas: datos.horas,
-    categoria: datos.categoria ?? 'General'
-  };
-  cursos.push(curso);
-  return { ...curso };
+  const campos = validarCurso(datos); // Valida y normaliza sin modificar el catálogo.
+  if (!Number.isSafeInteger(siguienteId) || !Number.isFinite(horasTotales() + campos.horas)) {
+    throw new RangeError('Catálogo fuera de rango'); // No crea una fila ni consume ID si falla.
+  }
+  const curso = { id: siguienteId, ...campos }; // Los campos son escalares validados.
+  cursos.push(curso); // Cambia el estado solo tras superar las reglas.
+  siguienteId += 1; // El siguiente curso no reutiliza este ID.
+  return { ...curso }; // Al ser escalares, la copia basta para aislar la fila.
 }
 
 export function listarCursos() {
-  return cursos.map(curso => ({ ...curso }));
+  return cursos.map(curso => ({ ...curso })); // Copia array y filas.
 }
 
 export function buscarCurso(id) {
-  const curso = cursos.find(c => c.id === id);
-  return curso ? { ...curso } : null;
+  const curso = cursos.find(c => c.id === id); // Igualdad estricta: no convierte texto en ID.
+  return curso ? { ...curso } : null; // Contrato explícito de ausencia.
 }
 
 export function filtrarPorCategoria(categoria) {
-  return cursos.filter(c => c.categoria === categoria).map(c => ({ ...c }));
+  return cursos.filter(c => c.categoria === categoria).map(c => ({ ...c })); // Coincidencia exacta y copias.
 }
 
 export function resumen() {
-  return {
-    cantidad: cursos.length,
-    horasTotales: cursos.reduce((total, c) => total + c.horas, 0)
-  };
+  return { cantidad: cursos.length, horasTotales: horasTotales() }; // Deriva totales del estado actual.
 }
 ```
 
@@ -354,13 +399,23 @@ test('agrega y recupera un curso', () => {
 });
 
 test('rechaza horas inválidas', () => {
-  assert.throws(() => agregarCurso({ titulo: 'Inválido', horas: 0 }));
+  const antes = resumen(); // Fotografía de valores escalares, no depende de un contador fijo.
+  assert.throws(() => agregarCurso({ titulo: 'Inválido', horas: 0 }), /horas/);
+  assert.throws(() => agregarCurso(null), /objeto/);
+  assert.throws(() => agregarCurso({ titulo: 'Inválido', horas: 2, categoria: {} }), /categoría/);
+  assert.deepEqual(resumen(), antes); // Ningún rechazo cambia cantidad ni horas.
 });
 ```
 
-Ejecuta `npm test`. Las pruebas usan un catálogo en memoria: cada ejecución de Node inicia su propio proceso. Como extensión, agrega una función `eliminarCurso(id)` y sus pruebas.
+Ejecuta `npm test` (o `node --test` si ya estás en la carpeta). Las pruebas usan un catálogo en memoria: una nueva ejecución de Node inicia un proceso nuevo. No se depende de npm instalado en red. Como extensión, agrega una función `eliminarCurso(id)` y sus pruebas (A3).
+
+**Modalidad semiguiada:** agrega dos cursos de categorías distintas, busca un ID inexistente, comprueba que cambiar la copia retornada no modifica el catálogo; prueba una categoría inválida. Ayudas: 1) define el contrato de cada operación; 2) reutiliza agregarCurso, buscarCurso, listarCursos y resumen; 3) compara los valores antes/después de editar una copia o rechazar una entrada. Solución razonada: el ID inexistente devuelve null; editar la copia de una fila escalar no modifica la original; los errores ocurren antes de agregar. Revisa la implementación guiada solo después.
+
+**Modalidad autónoma:** crea un catálogo de talleres sin paquetes, con tres altas, dos categorías, búsqueda inexistente, intento inválido, eliminación (A3) y resumen final. Evidencias: entradas/salidas reproducibles, ausencia de alias, errores sin mutación, total recalculado, explicación de import/export y función de cada archivo. Alternativas: usar un Map o un catálogo con funciones puras si conservan el comportamiento. No se exige base de datos, persistencia ni dominio de pruebas avanzadas.
 
 ## 11. Ejercicios por niveles
+
+**Pistas progresivas:** 1) Concepto: identifica si necesitas transformar, seleccionar, acumular o copiar; 2) Herramienta: usa map/filter/find/reduce, Number.isFinite, spread y export/import; 3) Procedimiento: prepara datos concretos, predice salidas, prueba ausencia o inválidos y compara el estado anterior/posterior; 4) consulta el solucionario razonado de la sección 12. Resuelve primero sin copiar y justifica cualquier alternativa.
 
 ### Nivel básico
 
@@ -380,7 +435,7 @@ Ejecuta `npm test`. Las pruebas usan un catálogo en memoria: cada ejecución de
 
 ### Nivel avanzado
 
-**A1.** Implementa `promedio(notas)` que rechace arrays vacíos y valores no numéricos.
+**A1.** Implementa `promedio(notas)` que rechace arrays vacíos, dispersos y valores no numéricos o no finitos. Detecta desbordamiento de la suma en vez de devolver Infinity.
 
 **A2.** Implementa una función inmutable `actualizarCurso(cursos, id, cambios)` que devuelva un nuevo array sin modificar el original.
 
@@ -460,16 +515,24 @@ Las llaves corresponden a una exportación nombrada y `.js` identifica la ruta r
 
 ```js
 function promedio(notas) {
-  if (!Array.isArray(notas) || notas.length === 0 ||
-      !notas.every(n => typeof n === 'number' && Number.isFinite(n))) {
+  if (!Array.isArray(notas) || notas.length === 0) {
     throw new Error('Se requiere un array no vacío de números finitos');
   }
-  return notas.reduce((suma, n) => suma + n, 0) / notas.length;
+  // Recorre índices: every/reduce omiten huecos de los arrays dispersos.
+  for (let i = 0; i < notas.length; i += 1) {
+    if (!Object.hasOwn(notas, i) || !Number.isFinite(notas[i])) {
+      throw new Error('Se requiere un array denso de números finitos');
+    }
+  }
+  const suma = notas.reduce((total, n) => total + n, 0); // Acumula con valor inicial explícito.
+  if (!Number.isFinite(suma)) throw new RangeError('Suma fuera de rango');
+  return suma / notas.length; // Longitud positiva y elementos previamente comprobados.
 }
 console.log(promedio([80, 90, 100])); // 90
+// promedio([, 80]) provoca Error; promedio([Number.MAX_VALUE, Number.MAX_VALUE]) provoca RangeError.
 ```
 
-Primero valida estructura y elementos; después suma y divide por la cantidad.
+Primero valida estructura y cada posición (incluso huecos); después suma, comprueba finitud y divide por la cantidad. Se rechaza una suma no representable de forma finita en este algoritmo simple; una alternativa puede usar una media incremental o escalada con sus propios límites de precisión. No se debe ocultar un Infinity como si fuera una nota válida.
 
 ### A2
 
@@ -512,7 +575,27 @@ test('elimina un curso una sola vez', () => {
 });
 ```
 
-Busca el índice, devuelve `false` si no existe, elimina con `splice` si existe y comprueba ambas situaciones.
+Busca el índice, devuelve `false` si no existe, elimina con `splice` si existe y comprueba ambas situaciones. El resumen se recalcula, no necesita mantener un total duplicado.
+
+### Retos de la presentación (diapositiva 11)
+
+Datos: `[55, 70, 85, 100]`, aprobación a partir de 70 inclusive. Segundo reto: `{ db: { port: 0 } }`, actualizar solo el puerto a 5432; tercero: probar el valor con puerto 0, sin db y con puerto null. Predice los resultados antes de resolver. Pistas: primero filtra; para una copia superficial copia también la rama db; usa ?? solo para ausencias.
+
+**Soluciones y comprobación:**
+
+```js
+const notas = [55, 70, 85, 100];
+const aprobadas = notas.filter(n => n >= 70); // Tres valores.
+const media = aprobadas.length ? aprobadas.reduce((s, n) => s + n, 0) / aprobadas.length : null;
+const cfg = { db: { port: 0 } };
+const actualizada = { ...cfg, db: { ...cfg.db, port: 5432 } }; // Aísla la rama que cambia.
+const puerto = c => c?.db?.port ?? 5432; // Es respaldo por ausencia, no validación.
+console.log(aprobadas, media); // [70,85,100], 85
+console.log(cfg.db.port, actualizada.db.port); // 0 5432
+console.log(puerto(cfg), puerto({}), puerto({ db: { port: null } })); // 0 5432 5432
+```
+
+Si no hay aprobadas devuelve null y no divide por cero. `structuredClone(cfg)` es alternativa para estos datos planos, no todas las clases. `puerto` conserva 0 y requiere una validación adicional si se va a abrir un servidor. El entorno de estos retos es Node local; los presets de la presentación son JavaScript del navegador y no ejecutan Node.
 
 ## 13. Evaluación
 
@@ -582,7 +665,7 @@ JavaScript moderno permite crear lógica reutilizable y expresiva. `const` y `le
 - [ ] Resuelvo los ejercicios sin consultar el solucionario.
 - [ ] Obtengo al menos 80/100 en la evaluación.
 
-**Siguiente paso sugerido:** profundizar en asincronía (`Promise`, `async/await`) y APIs HTTP con Node.js.
+**Siguiente paso sugerido:** M06 módulos y M07 npm, luego M08 JSON, M09 asincronía y M10 archivos. HTTP nativo y APIs llegan en M14 antes de cualquier framework. El destello de asincronía de la presentación es una receta guiada, no un prerrequisito para este módulo.
 
 ## Práctica de transferencia · Inyectar una regla de precios
 

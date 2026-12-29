@@ -747,3 +747,134 @@ test('M04: laboratorio guiado literal conserva cupos, suma y archivo JSON',t=>{
     assert.equal(rows.reduce((sum,c)=>sum+c.precio,0),250000);
     assert.ok(result.includes(JSON.stringify(rows)));
 });
+
+// M05: ejercita el material publicado, sin depender de una implementación duplicada.
+function fuentes05() {
+    const html=leerLF(path.resolve(apuntes,'../../Principiante/05. JavaScriptModerno/index.html'));
+    const guia=leerLF(path.join(apuntes,'JAVASCRIPT MODERNO.md'));
+    const js=[...guia.matchAll(/\x60{3}js\n([\s\S]*?)\x60{3}/g)].map(m=>m[1]);
+    const porSeccion=(start,end)=>guia.split(start)[1].split(end)[0];
+    const extraer=(s,lang='js')=>[...s.matchAll(new RegExp('\\x60{3}'+lang+'\\n([\\s\\S]*?)\\x60{3}','g'))].map(m=>m[1]);
+    return {html,guia,js,porSeccion,extraer};
+}
+test('M05: ejemplos de presentación independientes, configuración real y errores distinguidos',t=>{
+    const {html}=fuentes05(), dir=temporal(t);
+    const examples=bloques(html);
+    const arrays=examples.find(b=>b.includes('const etiquetas = disponibles.map'));
+    const copy=examples.find(b=>b.includes('const copiaSegura = structuredClone'));
+    const collections=examples.find(b=>b.includes('const etiquetasUnicas ='));
+    assert.ok(arrays&&copy&&collections);
+    for(const [file,code,re] of [
+        ['arrays.cjs',arrays,/675[\s\S]*undefined/],
+        ['copia.cjs',copy,/85 25[\s\S]*localhost 10\.0\.0\.5/],
+        ['colecciones.cjs',collections,/cursoA: 16, cursoB: 40[\s\S]*12[\s\S]*false/]
+    ]){
+        fs.writeFileSync(path.join(dir,file),code);
+        const r=ejecutar(file,dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,re);
+    }
+    const cfg=examples.find(b=>b.includes('async function cargarConfig'));
+    assert.ok(cfg);
+    fs.writeFileSync(path.join(dir,'cargar.mjs'),cfg);
+    const run=()=>ejecutar('cargar.mjs',dir);
+    let r=run();assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/puerto: 3000, origen: 'respaldo'/);
+    for(const n of [0,3000,65535]){
+        fs.writeFileSync(path.join(dir,'config.json'),JSON.stringify({puerto:n}));
+        r=run();assert.equal(r.status,0,r.stderr);assert.match(r.stdout,new RegExp('puerto: '+n+", origen: 'archivo'"));
+    }
+    for(const [input,error] of [['{','SyntaxError'],['null','Puerto de configuración inválido'],['[]','Puerto de configuración inválido'],['{"puerto":"0"}','Puerto de configuración inválido'],['{"puerto":65536}','Puerto de configuración inválido'],['{"puerto":-1}','Puerto de configuración inválido'],['{"puerto":2.5}','Puerto de configuración inválido']]){
+        fs.writeFileSync(path.join(dir,'config.json'),input);
+        r=run();assert.equal(r.status,1);assert.match(r.stderr,new RegExp(error));assert.doesNotMatch(r.stdout,/respaldo/);
+    }
+    // En Linux una carpeta no es un fichero de configuración, y el error no es ENOENT.
+    fs.rmSync(path.join(dir,'config.json'));fs.mkdirSync(path.join(dir,'config.json'));
+    r=run();assert.equal(r.status,1);assert.doesNotMatch(r.stdout,/respaldo/);assert.ok(r.stderr);
+});
+
+test('M05: guía, laboratorio, módulos y catálogo literal con entradas inválidas y sin alias',t=>{
+    const {porSeccion,extraer}=fuentes05(),dir=temporal(t);
+    const mod=porSeccion('## 6. Módulos','## 7.');
+    fs.mkdirSync(path.join(dir,'src'));
+    fs.writeFileSync(path.join(dir,'package.json'),extraer(mod,'json')[0]);
+    const [math,app]=extraer(mod);
+    fs.writeFileSync(path.join(dir,'src','matematicas.js'),math);
+    fs.writeFileSync(path.join(dir,'src','index.js'),app);
+    let r=ejecutar('src/index.js',dir);assert.equal(r.status,0,r.stderr);assert.equal(r.stdout.trim(),'5 8');
+    const lab=extraer(porSeccion('## 9. Laboratorio','## 10.'))[0];
+    fs.writeFileSync(path.join(dir,'laboratorio.cjs'),lab);
+    r=ejecutar('laboratorio.cjs',dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/JavaScript[\s\S]*Total de horas: 30/);
+    fs.writeFileSync(path.join(dir,'laboratorio.cjs'),lab.replace('buscarPorId(2)','buscarPorId(99)')); 
+    r=ejecutar('laboratorio.cjs',dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/Curso no encontrado[\s\S]*Total de horas: 30/);
+    const proj=porSeccion('## 10. Proyecto integrador','## 11.');
+    fs.writeFileSync(path.join(dir,'package.json'),extraer(proj,'json')[0]);
+    const [validaciones,catalogo,index,pruebas]=extraer(proj);
+    const extension=extraer(porSeccion('### A3\n\nAgrega a','### Retos de la presentación'));
+    assert.equal(extension.length,2);
+    for(const [f,source] of [['validaciones.js',validaciones],['catalogo.js',catalogo+'\n'+extension[0]],['index.js',index],['catalogo.test.js',pruebas+'\n'+extension[1]]]) fs.writeFileSync(path.join(dir,'src',f),source);
+    r=ejecutar('src/index.js',dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/cantidad: 3, horasTotales: 36/);assert.match(r.stdout,/Validación correcta/);
+    r=spawnSync(process.execPath,['--test','src/catalogo.test.js'],{cwd:dir,encoding:'utf8',timeout:15000});assert.ifError(r.error);assert.equal(r.status,0,r.stderr+r.stdout);
+    const harness=`
+import assert from 'node:assert/strict';
+import {agregarCurso,listarCursos,buscarCurso,filtrarPorCategoria,resumen,eliminarCurso} from './src/catalogo.js';
+const uno=agregarCurso({titulo:'  Curso  ',horas:4,categoria:null});
+assert.deepEqual(uno,{id:1,titulo:'Curso',horas:4,categoria:'General'});
+uno.titulo='Alterado'; uno.horas=999; assert.equal(buscarCurso(1).titulo,'Curso');
+listarCursos()[0].categoria='Alterado';filtrarPorCategoria('General')[0].horas=-1;
+assert.equal(resumen().horasTotales,4);assert.equal(buscarCurso(123),null);
+for(const entrada of [null, [], 42, {titulo:'abc',horas:1,categoria:{}},{titulo:'abc',horas:1,categoria:'  '},{titulo:'abc',horas:'2'},{titulo:'abc',horas:Infinity},{titulo:'abc',horas:0}]){
+  assert.throws(()=>agregarCurso(entrada));assert.deepEqual(resumen(),{cantidad:1,horasTotales:4});
+}
+const dos=agregarCurso({titulo:'Segundo',horas:2,categoria:' Backend '}); assert.equal(dos.id,2);
+assert.equal(filtrarPorCategoria('Backend').length,1);assert.equal(eliminarCurso(2),true);assert.equal(eliminarCurso(2),false);
+const grande=agregarCurso({titulo:'Magnitud',horas:Number.MAX_VALUE});assert.equal(grande.id,3);
+assert.throws(()=>agregarCurso({titulo:'Exceso',horas:Number.MAX_VALUE}),/rango/);
+assert.equal(resumen().cantidad,2);assert.ok(Number.isFinite(resumen().horasTotales));
+`;
+    fs.writeFileSync(path.join(dir,'verificar.mjs'),harness);
+    r=ejecutar('verificar.mjs',dir);assert.equal(r.status,0,r.stderr);
+});
+
+test('M05: promedio denso y casos límite, actualización inmutable y retos con ausencia',t=>{
+    const {js,porSeccion,extraer}=fuentes05(),dir=temporal(t);
+    const porcentaje=js.find(b=>b.includes('function calcularPorcentaje(obtenido, total)'));
+    fs.writeFileSync(path.join(dir,'porcentaje.cjs'),porcentaje+`
+const assert=require('node:assert/strict');
+assert.equal(calcularPorcentaje(0,10),0);assert.equal(calcularPorcentaje(10,10),100);
+for (const [a,b] of [[0,0],['1',2],[3,2],[-1,2],[NaN,3],[1,Infinity]]) assert.throws(()=>calcularPorcentaje(a,b));
+`);
+    const p=ejecutar('porcentaje.cjs',dir);assert.equal(p.status,0,p.stderr);assert.match(p.stdout,/90[\s\S]*true/);
+    const media=js.find(b=>b.includes('function promedio(notas)'));
+    assert.ok(media);
+    fs.writeFileSync(path.join(dir,'media.cjs'),media+`
+const assert=require('node:assert/strict');
+assert.equal(promedio([0,0]),0);assert.equal(promedio([-1,1]),0);
+for(const x of [[],[,'x'],[,80],[NaN],[Infinity],['80'],null,{}]) assert.throws(()=>promedio(x));
+assert.throws(()=>promedio([Number.MAX_VALUE,Number.MAX_VALUE]),RangeError);
+`);
+    let r=ejecutar('media.cjs',dir);assert.equal(r.status,0,r.stderr);assert.equal(r.stdout.trim(),'90');
+    const update=js.find(b=>b.includes('function actualizarCurso(cursos, id, cambios)'));
+    fs.writeFileSync(path.join(dir,'update.cjs'),update);r=ejecutar('update.cjs',dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/HTML HTML5/);
+    const retos=extraer(porSeccion('### Retos de la presentación','## 13.'))[0];
+    fs.writeFileSync(path.join(dir,'retos.cjs'),retos);r=ejecutar('retos.cjs',dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/85[\s\S]*0 5432[\s\S]*0 5432 5432/);
+    fs.writeFileSync(path.join(dir,'retos.cjs'),retos.replace('[55, 70, 85, 100]','[10, 20]'));r=ejecutar('retos.cjs',dir);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/\[\] null/);
+});
+
+test('M05: cuatro simulaciones reproducibles y dos presets del navegador',()=>{
+    const {html}=fuentes05();
+    const ids=['jsSimMode','jsSimStage','jsSimCode'];
+    const ctl=Object.fromEntries(ids.map(id=>[id,{value:'pipeline',addEventListener(type,fn){assert.equal(type,'input');this.update=fn}}]));
+    vm.runInNewContext([...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('jsSimMode')")),{document:{getElementById:id=>ctl[id]}});
+    for(const [mode,last] of [['pipeline',675],['destructuring',undefined],['nullish','auto-firmado'],['shallow','10.0.0.8']]){
+        ctl.jsSimMode.value=mode;ctl.jsSimMode.update();
+        const values=[];vm.runInNewContext(ctl.jsSimCode.textContent,{console:{log:(...args)=>values.push(args)},structuredClone});
+        assert.equal(values.at(-1).at(-1),last);
+        assert.ok(ctl.jsSimStage.innerHTML.length>0);
+    }
+    const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const presets=[...html.matchAll(/data-code="([^"]*)"/g)].map(m=>decode(m[1]));
+    assert.equal(presets.length,2);
+    for(const [i,source] of presets.entries()){
+        const out={};vm.runInNewContext(source.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:()=>out}});
+        if (i===0) {assert.match(out.innerHTML,/720/);assert.doesNotMatch(out.innerHTML,/Monitor 27/)}
+        else {assert.match(out.innerHTML,/Puerto \(\?\?\):<\/strong> 0/);assert.match(out.innerHTML,/5000ms/);}
+    }
+});
