@@ -52,7 +52,7 @@
                 </div>
                 <h1 class="hero-title">Introducción a<br /><span class="gradient-text">Node.js</span></h1>
                 <p class="hero-subtitle">
-                    Da tus primeros pasos en el desarrollo backend: comprende qué es Node.js (y qué no es), en qué se diferencia del navegador, sus casos de uso reales y cómo ejecutar tu primer programa por consola.
+                    Da tus primeros pasos en el desarrollo backend: comprende qué es Node.js (y qué no es), en qué se diferencia del navegador, sus casos de uso reales y cómo ejecutar tu primer programa por consola. Si todavía no instalaste Node, predice los resultados y realiza los pasos en M03.
                 </p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
@@ -68,7 +68,7 @@
                     <div class="hero-card" data-jump="4">
                         <div class="hero-card-icon">🗺️</div>
                         <h3>3. Usos y Mapa</h3>
-                        <p>Dónde brilla Node.js y el recorrido completo de los 8 módulos.</p>
+                        <p>Dónde brilla Node.js y el recorrido completo de los 17 módulos (8 principiantes, 6 intermedios y 3 avanzados).</p>
                     </div>
                     <div class="hero-card" data-jump="12">
                         <div class="hero-card-icon">🎛️</div>
@@ -117,7 +117,7 @@
                     <tbody>
                         <tr><td><code>document</code> / <code>window</code></td><td>Sí (DOM y BOM)</td><td>No existen</td></tr>
                         <tr><td><code>process</code> / variables de entorno</td><td>No</td><td>Sí (<code>process.version</code>, <code>process.argv</code>)</td></tr>
-                        <tr><td>Sistema de archivos y puertos</td><td>Restringido por seguridad</td><td>Acceso completo mediante APIs nativas</td></tr>
+                        <tr><td>Sistema de archivos y puertos</td><td>Restringido por seguridad</td><td>APIs nativas sujetas a permisos del sistema y del proceso</td></tr>
                         <tr><td><code>console.log()</code> y <code>fetch()</code></td><td>Sí</td><td>Sí (versiones LTS modernas)</td></tr>
                     </tbody>
                 </table>
@@ -141,16 +141,19 @@ console.log('Carpeta actual:', process.cwd());</code></pre>
                     <li><strong>APIs REST y Backends:</strong> servir JSON, autenticar usuarios y conectar bases de datos.</li>
                     <li><strong>Herramientas CLI y Automatización:</strong> scripts para procesar archivos, builds o tareas.</li>
                     <li><strong>Aplicaciones en Tiempo Real:</strong> chats y notificaciones con WebSockets.</li>
+                    <li><strong>Procesamiento de datos y archivos:</strong> leer informes, validar JSON y transformar información.</li>
+                    <li><strong>Herramientas de construcción:</strong> ejecutar scripts del proyecto y comprobar código.</li>
                 </ul>
                 <table class="compare-table">
                     <thead>
                         <tr><th>Módulo</th><th>Qué dominarás</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>02. Fundamentos · 03. Instalación · 04. REPL</strong></td><td>Ciclo HTTP, <code>npm</code>, LTS/<code>nvm</code>, PowerShell y consola interactiva</td></tr>
+                        <tr><td><strong>02. Fundamentos · 03. Instalación · 04. REPL</strong></td><td>Ciclo HTTP, <code>npm</code>, LTS/<code>nvm</code>, Git Bash/Bash y consola interactiva</td></tr>
                         <tr><td><strong>05. JS Moderno · 06. Módulos · 07. NPM · 08. JSON</strong></td><td>ES6+, CommonJS/ESM, SemVer, <code>package.json</code> y serialización JSON</td></tr>
                         <tr><td><strong>09. Asincronía · 10. Archivos · 11. Process · 12. Streams</strong></td><td>Event Loop, Promesas, <code>node:fs</code>, <code>node:process</code> y <code>EventEmitter</code></td></tr>
-                        <tr><td><strong>13. Crypto · 14. HTTP y APIs · 15. Testing</strong></td><td><code>node:crypto</code>, APIs REST nativas con <code>node:http</code> y <code>node:test</code></td></tr>
+                        <tr><td><strong>13. Crypto · 14. HTTP y APIs</strong></td><td><code>node:crypto</code> y APIs REST nativas con <code>node:http</code></td></tr>
+                        <tr><td><strong>15. Testing · 16. Autenticación JWT · 17. Despliegue</strong></td><td><code>node:test</code>, identidad, permisos y operación del servicio</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -164,19 +167,21 @@ console.log('Carpeta actual:', process.cwd());</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-160 academy-mb-10">
-                    Todo archivo JavaScript puede ejecutarse directamente con <code>node archivo.js</code>. Los argumentos que pasas por terminal llegan en el arreglo <code>process.argv</code>.
+                    Un archivo JavaScript compatible con el runtime y sus módulos puede ejecutarse con <code>node archivo.js</code>. Si depende del DOM, necesita un navegador o una adaptación. Los argumentos que pasas por terminal llegan en el arreglo <code>process.argv</code>.
                 </p>
                 <pre class="code-block"><code>// archivo: hola.js
-// process.argv[0] = ruta de node.exe
-// process.argv[1] = ruta de hola.js
+// process.argv[0] = ruta absoluta del ejecutable Node
+// process.argv[1] = ruta absoluta de hola.js
 // process.argv[2] = primer argumento escrito por el usuario
 
 const nombre = process.argv[2] ?? 'Estudiante';
 console.log(`¡Hola, ${nombre}! Ejecutando Node ${process.version}`);
 
 // En terminal:
-// node hola.js Ana  -> ¡Hola, Ana!
-// node hola.js      -> ¡Hola, Estudiante!</code></pre>
+// node hola.js Ana  -> ¡Hola, Ana! Ejecutando Node v...
+// node hola.js      -> ¡Hola, Estudiante! Ejecutando Node v...
+// node hola.js ""   -> ¡Hola, ! Ejecutando Node v...
+// v... representa la versión instalada. La cadena vacía no activa ??.</code></pre>
             </div>
         </section>
 
@@ -198,7 +203,7 @@ console.log(`¡Hola, ${nombre}! Ejecutando Node ${process.version}`);
                     </tbody>
                 </table>
                 <div class="tip-box warn">
-                    <strong>⚠️ Error frecuente:</strong> Intentar usar <code>document</code>, <code>alert()</code> o <code>localStorage</code> dentro de Node.js. Esas APIs pertenecen únicamente al navegador.
+                    <strong>⚠️ Error frecuente:</strong> Intentar usar <code>document</code> o <code>alert()</code> dentro de Node.js. No presupongas tampoco que <code>localStorage</code> existe o funciona igual: algunas versiones de Node ofrecen almacenamiento con configuración propia, no el DOM ni el origen de una página web.
                 </div>
             </div>
         </section>
@@ -214,14 +219,14 @@ console.log(`¡Hola, ${nombre}! Ejecutando Node ${process.version}`);
                     Antes de crear servidores o APIs, en Node.js usas el mismo JavaScript que ya conoces: variables con <code>const</code>, funciones y <em>template literals</em> (<code>`...`</code>) para mostrar resultados en la consola.
                 </p>
                 <pre class="code-block"><code>const nombreCurso = 'Introducción a Node.js';
-const totalModulos = 8;
+const totalModulos = 17; // Total del curso, en tres niveles.
 
 function presentarCurso(nombre, cantidad) {
   return `Bienvenido a ${nombre}. Tiene ${cantidad} módulos.`;
 }
 
 console.log(presentarCurso(nombreCurso, totalModulos));
-// Salida: Bienvenido a Introducción a Node.js. Tiene 8 módulos.</code></pre>
+// Salida: Bienvenido a Introducción a Node.js. Tiene 17 módulos.</code></pre>
             </div>
         </section>
 
@@ -297,7 +302,7 @@ console.log('Carpeta actual:', process.cwd());
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Antes de pasar al Módulo 02 (Fundamentos y HTTP), pon a prueba lo aprendido ejecutando estos tres ejercicios sencillos en tu terminal:
+                    Antes de pasar al Módulo 02 (Fundamentos y HTTP), predice las salidas de estos tres retos. Tras instalar Node en M03, ejecútalos en Git Bash. La guía incluye ayudas y soluciones de los tres:
                 </p>
                 <table class="compare-table">
                     <thead><tr><th>Nivel</th><th>Reto</th></tr></thead>
@@ -315,7 +320,7 @@ console.log('Carpeta actual:', process.cwd());
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · ENTORNO Y CLI</span>
                 <h2 class="slide-title">🎛️ Comparador de Entornos y <code>process.argv</code></h2>
-                <p class="slide-lead">Comprueba qué APIs existen en el Navegador vs Node.js e inspecciona cómo se llena <code>process.argv</code> al ejecutar un comando.</p>
+                <p class="slide-lead">Compara los entornos y observa una simulación de <code>process.argv</code>. No ejecuta Node ni consulta el sistema real. Para comprobarlo, usa Git Bash con los comandos de la guía (tras M03).</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -332,6 +337,7 @@ console.log('Carpeta actual:', process.cwd());
                             <option value="Ana">Ana</option>
                             <option value="Carlos">Carlos</option>
                             <option value="">(sin argumento)</option>
+                            <option value="empty">Cadena vacía explícita ("")</option>
                         </select>
                     </div>
                 </div>
@@ -388,6 +394,7 @@ console.log('Carpeta actual:', process.cwd());
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo de Introducción</h2>
+                <p class="slide-lead">Los presets simulan datos en un iframe del navegador. En Node real guarda hola.js, ejecuta los tres casos de la diapositiva 5 y compara el saludo. Consulta la guía para las pistas y soluciones de los retos.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
@@ -452,18 +459,20 @@ console.log('Carpeta actual:', process.cwd());
                 if (mode.value === 'env') {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">Navegador: tiene document, window y DOM; NO accede al disco libremente.</div>
-                        <div style="color:#00ff88;font-weight:700;">Node.js: tiene process, APIs nativas (node:*) y puertos; NO tiene document.</div>
+                        <div style="color:#00ff88;font-weight:700;">Node.js: tiene process, APIs nativas (node:*) y puertos sujetos a permisos; NO tiene document.</div>
                         <div style="color:#fbbf24;">Ambos comparten el lenguaje JavaScript (ECMAScript), console y fetch().</div>
                     `;
                     code.textContent = `// Solo Navegador:\n// document.title = 'Mi Web';\n\n// Solo Node.js:\nconsole.log(process.version, process.cwd());`;
                 } else {
                     const userVal = arg.value;
-                    const argv = userVal ? ['C:\\Program Files\\nodejs\\node.exe', 'hola.js', userVal] : ['C:\\Program Files\\nodejs\\node.exe', 'hola.js'];
-                    const saludo = `¡Hola, ${userVal || 'Estudiante'}!`;
+                    // Rutas de ejemplo, no rutas de este equipo. El valor vacío del select representa ausencia.
+                    const argv = ['C:\\Program Files\\nodejs\\node.exe', 'C:\\curso\\hola.js'];
+                    if (userVal) argv.push(userVal === 'empty' ? '' : userVal);
+                    const saludo = `¡Hola, ${argv[2] ?? 'Estudiante'}!`;
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">process.argv[0] (ejecutable): ${argv[0]}</div>
                         <div style="color:#38bdf8;">process.argv[1] (script): ${argv[1]}</div>
-                        <div style="color:#fbbf24;">process.argv[2] (tu dato): ${argv[2] ?? 'undefined -> usa respaldo "Estudiante"'}</div>
+                        <div style="color:#fbbf24;">process.argv[2] (tu dato): ${argv[2] === undefined ? 'undefined -> usa respaldo "Estudiante"' : argv[2] === '' ? '(cadena vacía)' : argv[2]}</div>
                         <div style="color:#00ff88;font-weight:700;">Salida: ${saludo}</div>
                     `;
                     code.textContent = `const nombre = process.argv[2] ?? 'Estudiante';\nconsole.log(\`¡Hola, \${nombre}!\`);`;

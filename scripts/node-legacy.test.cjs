@@ -91,6 +91,39 @@ const processBlocks = new Map([
 // Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
     [
+        "01. Introduccion",
+        [
+            [
+                "Da tus primeros pasos en el desarrollo backend: comprende qué es Node.js (y qué no es), en qué se diferencia del navegador, sus casos de uso reales y cómo ejecutar tu primer programa por consola.",
+                "Da tus primeros pasos en el desarrollo backend: comprende qué es Node.js (y qué no es), en qué se diferencia del navegador, sus casos de uso reales y cómo ejecutar tu primer programa por consola. Si todavía no instalaste Node, predice los resultados y realiza los pasos en M03."
+            ],
+            [
+                "Dónde brilla Node.js y el recorrido completo de los 8 módulos.",
+                "Dónde brilla Node.js y el recorrido completo de los 17 módulos (8 principiantes, 6 intermedios y 3 avanzados)."
+            ],
+            [
+                "Todo archivo JavaScript puede ejecutarse directamente con node archivo.js. Los argumentos que pasas por terminal llegan en el arreglo process.argv.",
+                "Un archivo JavaScript compatible con el runtime y sus módulos puede ejecutarse con node archivo.js. Si depende del DOM, necesita un navegador o una adaptación. Los argumentos que pasas por terminal llegan en el arreglo process.argv."
+            ],
+            [
+                "// archivo: hola.js // process.argv[0] = ruta de node.exe // process.argv[1] = ruta de hola.js // process.argv[2] = primer argumento escrito por el usuario const nombre = process.argv[2] ?? 'Estudiante'; console.log(`¡Hola, ${nombre}! Ejecutando Node ${process.version}`); // En terminal: // node hola.js Ana -> ¡Hola, Ana! // node hola.js -> ¡Hola, Estudiante!",
+                "// archivo: hola.js // process.argv[0] = ruta absoluta del ejecutable Node // process.argv[1] = ruta absoluta de hola.js // process.argv[2] = primer argumento escrito por el usuario const nombre = process.argv[2] ?? 'Estudiante'; console.log(`¡Hola, ${nombre}! Ejecutando Node ${process.version}`); // En terminal: // node hola.js Ana -> ¡Hola, Ana! Ejecutando Node v... // node hola.js -> ¡Hola, Estudiante! Ejecutando Node v... // node hola.js \"\" -> ¡Hola, ! Ejecutando Node v... // v... representa la versión instalada. La cadena vacía no activa ??."
+            ],
+            [
+                "const nombreCurso = 'Introducción a Node.js'; const totalModulos = 8; function presentarCurso(nombre, cantidad) { return `Bienvenido a ${nombre}. Tiene ${cantidad} módulos.`; } console.log(presentarCurso(nombreCurso, totalModulos)); // Salida: Bienvenido a Introducción a Node.js. Tiene 8 módulos.",
+                "const nombreCurso = 'Introducción a Node.js'; const totalModulos = 17; // Total del curso, en tres niveles. function presentarCurso(nombre, cantidad) { return `Bienvenido a ${nombre}. Tiene ${cantidad} módulos.`; } console.log(presentarCurso(nombreCurso, totalModulos)); // Salida: Bienvenido a Introducción a Node.js. Tiene 17 módulos."
+            ],
+            [
+                "Antes de pasar al Módulo 02 (Fundamentos y HTTP), pon a prueba lo aprendido ejecutando estos tres ejercicios sencillos en tu terminal:",
+                "Antes de pasar al Módulo 02 (Fundamentos y HTTP), predice las salidas de estos tres retos. Tras instalar Node en M03, ejecútalos en Git Bash. La guía incluye ayudas y soluciones de los tres:"
+            ],
+            [
+                "Comprueba qué APIs existen en el Navegador vs Node.js e inspecciona cómo se llena process.argv al ejecutar un comando.",
+                "Compara los entornos y observa una simulación de process.argv. No ejecuta Node ni consulta el sistema real. Para comprobarlo, usa Git Bash con los comandos de la guía (tras M03)."
+            ]
+        ]
+    ],
+    [
         "05. JavaScriptModerno",
         [
             [
@@ -346,6 +379,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["01. Introduccion", ["330864e4091e22fbb6258a38e6799447522221d48f2ceaba0a27d37cb144216f", "464238ba13e3ec0c003fbeb6770501e79e10ec9f473be6886615e335169f825f"]],
     ["05. JavaScriptModerno", ["8a730a3bcaca24289682a40aeee0adce0ae02c5bd55375a5a9624a864489f2cd", "8a7cbedde1135ccae7066384c1cc95b2358f08c7faa8430f89990a87f2dab0ec"]],
     ["04. REPL", ["f2df25be466f1999aca176318616981df0e0a1968ff2e9d5d0d46c6b7b19323d", "88544fb01891afc9d39d26db7e28f53c9e4a1fdfe78ae8e7ecb78fb9c6059900"]],
     ["08. JSON", ["86f726bbb6c5da4ccc85103c9f6993fa95a3794f158781b71305b041ddc8e673", "79f74b09b47075f2451deb0dc34eada17f88c2dddb1de15d78ee28ec5c0954c0"]],
@@ -403,7 +437,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

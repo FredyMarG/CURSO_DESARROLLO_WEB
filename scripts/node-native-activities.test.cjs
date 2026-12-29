@@ -879,3 +879,163 @@ test('M05: cuatro simulaciones reproducibles y dos presets del navegador',()=>{
         else {assert.match(out.innerHTML,/Puerto \(\?\?\):<\/strong> 0/);assert.match(out.innerHTML,/5000ms/);}
     }
 });
+
+// M01: extrae los archivos completos del material y ejecuta los mismos ejemplos en Node.
+function introFuentes01() {
+    const html = leerLF(path.resolve(apuntes,'../../Principiante/01. Introduccion/index.html'));
+    const guia = leerLF(path.join(apuntes,'INTRODUCCION.md'));
+    const js = [...guia.matchAll(/\x60{3}js\n([\s\S]*?)\x60{3}/g)].map(m=>m[1]);
+    return {html,guia,js};
+}
+function proyectoIntro01(t) {
+    const {guia,js} = introFuentes01();
+    const dir = temporal(t);
+    const manifest = [...guia.matchAll(/\x60{3}json\n([\s\S]*?)\x60{3}/g)].map(m=>m[1]).find(b=>b.includes('curso-desarrollo-web-api'));
+    assert.ok(manifest);
+    for(const [file,source] of [
+        ['package.json',manifest],['src/data/cursos.js',js.find(b=>b.includes('export const cursos = ['))],
+        ['src/utils/responder.js',js.find(b=>b.includes('export function responderJSON'))],
+        ['src/server.js',js.find(b=>b.includes('const puertoTexto = process.env.PORT'))]
+    ]) {
+        assert.ok(source,file);
+        fs.mkdirSync(path.dirname(path.join(dir,file)),{recursive:true});
+        fs.writeFileSync(path.join(dir,file),source);
+    }
+    return dir;
+}
+function envIntro01(port) {
+    const env = {...process.env,PORT:String(port)};
+    delete env.NODE_TEST_CONTEXT;
+    return env;
+}
+async function servidorIntro01(t,dir,file,port=0) {
+    const {spawn} = require('node:child_process');
+    const child = spawn(process.execPath,[file],{cwd:dir,env:envIntro01(port),stdio:['ignore','pipe','pipe']});
+    // Garantiza cierre incluso si una aserción falla: primero proceso, luego archivos de prueba.
+    const closed = new Promise(resolve=>child.once('close',resolve));
+    let output='',errors='';
+    child.stderr.on('data',d=>{errors+=d});
+    let actual;
+    try {
+        actual = await new Promise((resolve,reject)=>{
+            const timer=setTimeout(()=>reject(Error('El servidor no inició: '+output+errors)),10000);
+            child.once('error',e=>{clearTimeout(timer);reject(e)});
+            child.once('close',code=>{clearTimeout(timer);reject(Error('Salida '+code+': '+output+errors))});
+            child.stdout.on('data',d=>{
+                output+=d;
+                const match=output.match(/http:\/\/127\.0\.0\.1:(\d+)\r?\n/);
+                if(match){clearTimeout(timer);resolve(Number(match[1]))}
+            });
+        });
+        assert.ok(actual>0 && actual<=65535);
+    } catch(e) {
+        child.kill();
+        await closed;
+        throw e;
+    }
+    return {port:actual,base:'http://127.0.0.1:'+actual,child,async close(){
+        if(child.exitCode===null) child.kill();
+        await closed;
+    }};
+}
+async function objetivoIntro01(port,target) {
+    const net=require('node:net');
+    return new Promise((resolve,reject)=>{
+        const socket=net.createConnection({host:'127.0.0.1',port});
+        let raw='';
+        socket.setTimeout(5000,()=>socket.destroy(Error('Tiempo de espera agotado')));
+        socket.on('error',reject);
+        socket.on('connect',()=>socket.write('GET '+target+' HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n'));
+        socket.on('data',d=>{raw+=d});
+        socket.on('end',()=>resolve(raw));
+    });
+}
+test('M01: proyecto ESM literal, puerto real y contrato HTTP sin caída ante objetivo inválido',async t=>{
+    const dir=proyectoIntro01(t);
+    // PORT inválido debe fallar con un diagnóstico propio y sin RangeError del runtime.
+    for(const port of ['abc','',' ','-1','65536','1.2','1e3','0x10','Infinity']){
+        const r=spawnSync(process.execPath,['src/server.js'],{cwd:dir,env:envIntro01(port),encoding:'utf8',timeout:10000});
+        assert.ifError(r.error);
+        assert.equal(r.status,1,port);
+        assert.match(r.stderr,/PORT inválido/);
+        assert.doesNotMatch(r.stderr,/RangeError|TypeError/);
+        assert.equal(r.stdout,'');
+    }
+    const live=await servidorIntro01(t,dir,'src/server.js');
+    try {
+        for(const [method,route,status] of [['GET','/',200],['GET','/api/bienvenida',200],['GET','/api/bienvenida?nombre=Laura',200],
+            ['GET','/api/cursos',200],['GET','/api/salud',200],['GET','/no-existe',404],['POST','/api/cursos',405],
+            ['POST','/no-existe',405],['GET','/api/bienvenida?nombre=%20',400],['GET','/api/bienvenida?nombre='+'a'.repeat(61),400]]){
+            const r=await fetch(live.base+route,{method,signal:AbortSignal.timeout(5000)});
+            assert.equal(r.status,status,method+' '+route);
+            assert.match(r.headers.get('content-type'),/application\/json/);
+            assert.equal(r.headers.get('cache-control'),'no-store');
+            const data=await r.json();
+            if(status===405)assert.equal(r.headers.get('allow'),'GET');
+            if(route==='/api/cursos'&&status===200)assert.equal(data.total,3);
+            if(route==='/api/bienvenida'&&status===200)assert.match(data.mensaje,/estudiante/);
+            if(route.includes('Laura'))assert.match(data.mensaje,/Laura/);
+        }
+        for(const raw of ['http://[','http://localhost/api/salud','//localhost/api/salud','/api/salud#fragmento','/\\api/salud']){
+            const response=await objetivoIntro01(live.port,raw);
+            assert.match(response,/^HTTP\/1\.[01] 400 /,raw);
+            assert.equal((await fetch(live.base+'/api/salud',{signal:AbortSignal.timeout(5000)})).status,200);
+        }
+        const head=await fetch(live.base+'/api/salud',{method:'HEAD',signal:AbortSignal.timeout(5000)});
+        assert.equal(head.status,405);assert.equal(head.headers.get('allow'),'GET');assert.equal(await head.text(),'');
+        assert.equal(live.child.exitCode,null);
+    } finally {await live.close()}
+});
+test('M01: laboratorio literal en Node real distingue GET, 404 y 405',async t=>{
+    const {js}=introFuentes01();
+    const dir=temporal(t);
+    const source=js.find(b=>b.includes("'API funcionando'"));
+    assert.ok(source);
+    // Única adaptación: el puerto efímero evita ocupar el 3000 de otras pruebas.
+    assert.equal(source.split("server.listen(3000, '127.0.0.1'").length,2);
+    fs.writeFileSync(path.join(dir,'app.mjs'),source.replace("server.listen(3000, '127.0.0.1'","server.listen(0, '127.0.0.1'"));
+    const live=await servidorIntro01(t,dir,'app.mjs');
+    try {
+        const ok=await fetch(live.base+'/salud?comprobar=1',{signal:AbortSignal.timeout(5000)});
+        assert.equal(ok.status,200);assert.deepEqual(await ok.json(),{estado:'ok'});
+        assert.equal((await fetch(live.base+'/',{signal:AbortSignal.timeout(5000)})).status,200);
+        assert.equal((await fetch(live.base+'/inexistente',{signal:AbortSignal.timeout(5000)})).status,404);
+        const post=await fetch(live.base+'/salud',{method:'POST',signal:AbortSignal.timeout(5000)});
+        assert.equal(post.status,405);assert.equal(post.headers.get('allow'),'GET');
+        assert.match(await objetivoIntro01(live.port,'http://['),/^HTTP\/1\.[01] 400 /);
+        assert.equal((await fetch(live.base+'/salud',{signal:AbortSignal.timeout(5000)})).status,200);
+    } finally {await live.close()}
+});
+test('M01: CLI y simulación reproducibles, ausencia frente a argumento vacío y los 17 módulos',t=>{
+    const {html,js}=introFuentes01();
+    const dir=temporal(t);
+    const cli=bloques(html).find(code=>code.includes('const nombre = process.argv[2]'));
+    assert.ok(cli);fs.writeFileSync(path.join(dir,'hola.cjs'),cli);
+    const ids=['introMode','introArg','introStage','introCode'];
+    const context=Object.fromEntries(ids.map(id=>[id,{value:'',addEventListener(event,fn){assert.equal(event,'input');this.update=fn}}]));
+    context.introMode.value='env';
+    const script=[...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(b=>b.includes("getElementById('introMode')"));
+    assert.ok(script);
+    vm.runInNewContext(script,{document:{getElementById:id=>context[id]}});
+    assert.match(context.introStage.innerHTML,/NO tiene document/);
+    for(const [choice,args,saludo] of [['Ana',['Ana'],'¡Hola, Ana!'],['Carlos',['Carlos'],'¡Hola, Carlos!'],['',[],'¡Hola, Estudiante!'],['empty',[''],'¡Hola, !']]){
+        const r=spawnSync(process.execPath,['hola.cjs',...args],{cwd:dir,encoding:'utf8',timeout:10000});
+        assert.ifError(r.error);assert.equal(r.status,0);
+        assert.equal(r.stdout.trim(),saludo+' Ejecutando Node '+process.version);
+        context.introMode.value='argv';context.introArg.value=choice;context.introArg.update();
+        assert.ok(context.introStage.innerHTML.includes('Salida: '+saludo));
+        if(choice==='empty')assert.match(context.introStage.innerHTML,/cadena vacía/);
+        if(choice==='')assert.match(context.introStage.innerHTML,/undefined/);
+    }
+    const intro=bloques(html).find(b=>b.includes('const totalModulos ='));
+    fs.writeFileSync(path.join(dir,'modulos.cjs'),intro);
+    assert.match(ejecutar('modulos.cjs',dir).stdout,/17 módulos/);
+    assert.match(html,/16\. Autenticación JWT · 17\. Despliegue/);
+    const basic=js.find(b=>b.includes('function saludar(nombre)'));
+    fs.writeFileSync(path.join(dir,'saludo.cjs'),basic);
+    assert.equal(ejecutar('saludo.cjs',dir).stdout.trim(),'¡Hola, Ana!');
+    const advanced=js.find(b=>b.includes("console.log('Carpeta:', process.cwd())"));
+    fs.writeFileSync(path.join(dir,'entorno.cjs'),advanced);
+    const out=ejecutar('entorno.cjs',dir).stdout;
+    assert.ok(out.includes(process.version));assert.ok(out.includes(process.platform));assert.ok(out.includes(dir));
+});

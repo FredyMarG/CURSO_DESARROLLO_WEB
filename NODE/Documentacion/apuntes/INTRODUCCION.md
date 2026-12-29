@@ -1,10 +1,10 @@
 # Introducción a Node.js — CURSO_DESARROLLO_WEB
 
-> **Nivel:** Fundamentos | **Modalidad:** Teoría + práctica | **Requisitos:** Conocimientos básicos de JavaScript | **Entorno:** Windows, Node.js LTS, VS Code
+> **Nivel:** Fundamentos | **Modalidad:** Teoría + práctica | **Requisitos:** Conocimientos básicos de JavaScript | **Entorno:** Windows/Linux/macOS, Node.js LTS, Git Bash en Windows o Bash, VS Code
 
 ## Objetivos de aprendizaje
 
-Al terminar podrás explicar qué es Node.js y cómo funciona una aplicación backend, instalar las herramientas, crear programas y servidores HTTP, y desarrollar una pequeña API sin frameworks.
+Al terminar podrás explicar qué es Node.js, distinguir el lenguaje y las APIs de cada entorno, y ejecutar un programa CLI después de instalar las herramientas. La instalación se practica en M03. Las secciones 7, 10, 14 y 15 son una primera demostración guiada que podrás retomar tras M06 (módulos), M07 (npm), M08 (JSON) y M14 (HTTP nativo). No se exige conocer Express, TypeScript ni bases de datos para empezar.
 
 ## 1. Definición: ¿Qué es Node.js?
 
@@ -15,13 +15,13 @@ node --version
 node -e "console.log('Hola desde Node.js')"
 ```
 
-**Comprueba:** debe aparecer la versión instalada y el saludo.
+**Comprueba:** debe aparecer la versión instalada y el saludo. Si aún no instalaste Node, predice las salidas y ejecuta tras M03; la simulación web no instala ni ejecuta el runtime.
 
 ## 2. Backend y frontend
 
 - **Frontend:** interfaz con la que interactúa una persona; normalmente HTML, CSS y JavaScript en el navegador.
 - **Backend:** recibe solicitudes, aplica reglas de negocio, consulta datos y responde.
-- **Base de datos:** almacena información persistente; puede ser usada por el backend.
+- **Base de datos:** almacena información persistente; puede ser usada por el backend. PostgreSQL y MongoDB son motores de bases de datos, no partes de Node.js. Prisma es un ORM que, entre otros motores compatibles, puede trabajar con PostgreSQL; Mongoose es un ODM para MongoDB; Express simplifica el manejo de HTTP; TypeScript añade comprobación estática de tipos a JavaScript. Son herramientas complementarias: primero el lenguaje, el runtime, HTTP nativo y los conceptos de datos; no necesitas instalarlas para estas prácticas.
 
 | Característica | Frontend | Backend |
 |---|---|---|
@@ -74,7 +74,7 @@ sequenceDiagram
     C->>C: Mostrar resultado
 ```
 
-**Códigos frecuentes:** `200` correcto; `201` creado; `400` petición inválida; `404` recurso inexistente; `500` error interno.
+**Códigos frecuentes:** `200` correcto; `201` creado; `400` petición inválida; `404` recurso inexistente; `405` método no permitido, con cabecera Allow que indica los métodos admitidos; `500` error interno.
 
 ## 6. Componentes: V8, runtime, APIs y Event Loop
 
@@ -170,26 +170,26 @@ node hola.js
 **Reto:** sustituye el nombre por una variable obtenida desde `process.argv[2]`:
 
 ```js
-const nombre = process.argv[2] ?? 'Estudiante';
-console.log(`¡Hola, ${nombre}!`);
+const nombre = process.argv[2] ?? 'Estudiante'; // Si falta el argumento, usa Estudiante.
+console.log(`¡Hola, ${nombre}!`); // Muestra el saludo por la salida estándar.
 ```
 
-Prueba `node hola.js Ana`.
+Prueba `node hola.js Ana` (¡Hola, Ana!), `node hola.js` (¡Hola, Estudiante!) y `node hola.js ""` (¡Hola, !). El argumento vacío es una cadena presente; ?? solo aplica el respaldo si el valor es null o undefined. Si tu programa exige un nombre no vacío, deberá validarlo por separado.
 
 ## 10. Primer servidor HTTP
 
-Crea `servidor.js`:
+Crea `servidor.js` en el proyecto ESM de la sección 7 (o `servidor.mjs` en una carpeta de práctica). Es un ejemplo mínimo que responde 200 a cualquier ruta; la selección de rutas y métodos viene después.
 
 ```js
-import http from 'node:http';
+import http from 'node:http'; // Módulo incluido en Node.
 
-const servidor = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('Hola desde mi primer servidor Node.js');
+const servidor = http.createServer((req, res) => { // Callback por petición.
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); // Estado y cabecera.
+  res.end('Hola desde mi primer servidor Node.js'); // Escribe el cuerpo y termina la respuesta.
 });
 
-servidor.listen(3000, '127.0.0.1', () => {
-  console.log('Servidor en http://127.0.0.1:3000');
+servidor.listen(3000, '127.0.0.1', () => { // Solo acepta conexiones locales.
+  console.log('Servidor en http://127.0.0.1:3000'); // Informa cuando ya escucha.
 });
 ```
 
@@ -219,7 +219,7 @@ flowchart TD
     C --> D{Ruta y método válidos?}
     D -- Sí --> E[Procesar y construir JSON]
     E --> F[Responder 200]
-    D -- No --> G[Responder 404 o 405]
+    D -- No --> G[Responder 400, 404 o 405 según el problema]
     F --> H[Frontend presenta datos]
     G --> H
 ```
@@ -256,28 +256,39 @@ npm pkg set type=module
 **Paso 2.** Crea `app.js`:
 
 ```js
-import http from 'node:http';
+import http from 'node:http'; // HTTP nativo, sin paquetes externos.
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, 'http://localhost');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-
-  if (req.method === 'GET' && url.pathname === '/') {
+  // El laboratorio admite objetivos de origen (/ruta?consulta), no URLs absolutas ni proxies.
+  let url;
+  try {
+    if (!req.url.startsWith('/') || req.url.startsWith('//') || /[\\#]/.test(req.url)) {
+      throw new Error('Objetivo no admitido');
+    }
+    url = new URL(req.url, 'http://localhost'); // Base fija; no se confía en la cabecera Host.
+  } catch {
+    res.writeHead(400); // Rechazo de entrada sin terminar el proceso.
+    return res.end(JSON.stringify({ error: 'Objetivo HTTP inválido' }));
+  }
+  if (req.method !== 'GET') {
+    res.writeHead(405, { Allow: 'GET' }); // Esta API de consulta solo admite GET.
+    return res.end(JSON.stringify({ error: 'Método no permitido' }));
+  }
+  if (url.pathname === '/') {
     res.writeHead(200);
     return res.end(JSON.stringify({ mensaje: 'API funcionando' }));
   }
-
-  if (req.method === 'GET' && url.pathname === '/salud') {
+  if (url.pathname === '/salud') {
     res.writeHead(200);
     return res.end(JSON.stringify({ estado: 'ok' }));
   }
-
-  res.writeHead(404);
+  res.writeHead(404); // Objetivo válido y método GET, pero ruta desconocida.
   res.end(JSON.stringify({ error: 'Ruta no encontrada' }));
 });
 
-server.listen(3000, '127.0.0.1', () => {
-  console.log('Visita http://127.0.0.1:3000');
+server.listen(3000, '127.0.0.1', () => { // El laboratorio escucha solo en este equipo.
+  console.log(`Visita http://127.0.0.1:${server.address().port}`); // Puerto real.
 });
 ```
 
@@ -291,13 +302,13 @@ server.listen(3000, '127.0.0.1', () => {
 curl -i http://127.0.0.1:3000/salud
 ```
 
-**Resultado esperado:** HTTP `200` y `{"estado":"ok"}`. La ruta inexistente debe devolver `404`.
+**Resultado esperado:** HTTP `200` y `{"estado":"ok"}`. La ruta GET inexistente debe devolver `404`; `curl -i -X POST http://127.0.0.1:3000/salud` devuelve 405 con Allow: GET. Verifica que GET siga funcionando después. Si el puerto está ocupado, detén el servidor anterior o elige uno libre. El laboratorio funciona en Node real (no en el iframe de la presentación).
 
 ## 15. Proyecto integrador: API de bienvenida para CURSO_DESARROLLO_WEB
 
 ### Objetivo y requisitos
 
-Construir una API HTTP sin dependencias externas que permita consultar la bienvenida, listar cursos y personalizar un saludo. Utilizaremos módulos ESM, validación simple, rutas y JSON.
+Construir una API HTTP sin dependencias externas que permita consultar la bienvenida, listar cursos y personalizar un saludo. Utilizaremos módulos ESM, validación simple, rutas y JSON. Es una práctica guiada anticipatoria; HTTP, métodos y cabeceras se estudian en profundidad en M14. Usa únicamente datos ficticios y localhost; no es un servidor de producción ni una implementación de todos los métodos HTTP.
 
 **Endpoints:**
 
@@ -307,7 +318,9 @@ Construir una API HTTP sin dependencias externas que permita consultar la bienve
 | GET | `/api/bienvenida` | Saludo con parámetro `nombre` opcional |
 | GET | `/api/cursos` | Lista de cursos |
 | GET | `/api/salud` | Estado del servicio |
-| Otros | Cualquier ruta | Error 404 |
+| GET | Otra ruta válida | Error 404 |
+| Otro método | Objetivo de origen válido | Error 405, Allow: GET (se comprueba el método antes de buscar la ruta) |
+| Cualquiera | Objetivo no admitido o inválido | Error 400, si la petición alcanza el callback |
 
 ### Estructura
 
@@ -339,6 +352,7 @@ mkdir src/utils
 ### Paso 2. Crear `src/data/cursos.js`
 
 ```js
+// Datos ficticios en memoria, separados del servidor. No necesitas una base de datos.
 export const cursos = [
   { id: 1, titulo: 'Fundamentos de JavaScript', nivel: 'básico' },
   { id: 2, titulo: 'Introducción a Node.js', nivel: 'básico' },
@@ -349,12 +363,14 @@ export const cursos = [
 ### Paso 3. Crear `src/utils/responder.js`
 
 ```js
-export function responderJSON(res, estado, datos) {
+// Helper compartido de las respuestas del proyecto (M06 y M08).
+export function responderJSON(res, estado, datos, cabeceras = {}) {
   res.writeHead(estado, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store'
+    ...cabeceras, // Permite incluir Allow en la respuesta 405.
+    'Content-Type': 'application/json; charset=utf-8', // Tipo de contenido.
+    'Cache-Control': 'no-store' // El cliente no debe almacenar esta respuesta.
   });
-  res.end(JSON.stringify(datos));
+  res.end(JSON.stringify(datos)); // Convierte el objeto en JSON y termina la respuesta.
 }
 ```
 
@@ -365,14 +381,24 @@ import http from 'node:http';
 import { cursos } from './data/cursos.js';
 import { responderJSON } from './utils/responder.js';
 
-const puerto = Number(process.env.PORT ?? 3000);
-const host = '127.0.0.1';
+const puertoTexto = process.env.PORT ?? '3000'; // Solo ausencia de PORT usa 3000.
+const puerto = Number(puertoTexto); // Convierte a número; se valida antes de escuchar.
+const host = '127.0.0.1'; // Limita esta práctica al equipo local.
 
 const servidor = http.createServer((req, res) => {
-  const url = new URL(req.url, `http://${host}:${puerto}`);
+  // La API admite /ruta?consulta (objetivo de origen). No actúa como proxy.
+  let url;
+  try {
+    if (!req.url.startsWith('/') || req.url.startsWith('//') || /[\\#]/.test(req.url)) {
+      throw new Error('Objetivo no admitido');
+    }
+    url = new URL(req.url, 'http://localhost'); // Base fija, independiente de Host y PORT.
+  } catch {
+    return responderJSON(res, 400, { error: 'Objetivo HTTP inválido' }); // No detener el servidor.
+  }
 
-  if (req.method !== 'GET') {
-    return responderJSON(res, 405, { error: 'Método no permitido' });
+  if (req.method !== 'GET') { // Contrato: primero objetivo, luego método y después ruta.
+    return responderJSON(res, 405, { error: 'Método no permitido' }, { Allow: 'GET' });
   }
 
   if (url.pathname === '/') {
@@ -384,9 +410,9 @@ const servidor = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/api/bienvenida') {
-    const nombre = (url.searchParams.get('nombre') ?? 'estudiante').trim();
-    if (!nombre || nombre.length > 60) {
-      return responderJSON(res, 400, { error: 'Nombre inválido (1 a 60 caracteres)' });
+    const nombre = (url.searchParams.get('nombre') ?? 'estudiante').trim(); // Ausente: estudiante; vacío: inválido.
+    if (!nombre || nombre.length > 60) { // Límite didáctico de 1–60 unidades UTF-16.
+      return responderJSON(res, 400, { error: 'Nombre inválido (longitud de 1 a 60)' });
     }
     return responderJSON(res, 200, {
       mensaje: `¡Bienvenido, ${nombre}, a CURSO_DESARROLLO_WEB!`,
@@ -410,9 +436,15 @@ servidor.on('error', (error) => {
   process.exitCode = 1;
 });
 
-servidor.listen(puerto, host, () => {
-  console.log(`API disponible en http://${host}:${puerto}`);
-});
+// Contrato de configuración: dígitos decimales, 0–65535; cero pide un puerto libre.
+if (!/^\d+$/.test(puertoTexto) || !Number.isInteger(puerto) || puerto > 65535) {
+  console.error('PORT inválido: escribe un entero de 0 a 65535'); // Diagnóstico de configuración.
+  process.exitCode = 1; // No inicia la escucha; Node termina con código de error.
+} else {
+  servidor.listen(puerto, host, () => {
+    console.log(`API disponible en http://${host}:${servidor.address().port}`); // Puerto asignado.
+  });
+}
 ```
 
 ### Paso 5. Ejecutar
@@ -432,7 +464,11 @@ curl -i http://127.0.0.1:3000/no-existe
 curl -i -X POST http://127.0.0.1:3000/api/cursos
 ```
 
-**Resultados esperados:** `200` en las primeras cuatro solicitudes; `404` para ruta desconocida; `405` para POST. La API devuelve JSON en todos los casos.
+**Resultados esperados:** `200` en las primeras cuatro solicitudes; `404` para GET desconocido; `405` para POST con cabecera Allow: GET. Comprueba `curl -i "http://127.0.0.1:3000/api/bienvenida?nombre=%20"` (400). La API devuelve JSON en las respuestas propias; para HEAD, Node omite el cuerpo según HTTP, y el parser nativo puede rechazar solicitudes mal formadas antes del callback.
+
+**Configuración verificable en Git Bash:** detén la ejecución anterior. `PORT=abc npm start` y `PORT="" npm start` deben terminar con código 1 y mensaje PORT inválido (consulta `echo $?`). `PORT=0 npm start` elige un puerto libre, imprime su número real; reemplaza 3000 en las URLs por dicho número. `PORT=3000 npm start` usa el puerto indicado. La gestión de configuración se profundiza en M11.
+
+**Comprobar un objetivo no admitido:** con la API escuchando en 3000, ejecuta `curl -i --request-target 'http://[' http://127.0.0.1:3000/` (400 si llega al callback; si el parser HTTP la rechaza antes, también es un error de petición). Después consulta /api/salud: debe continuar respondiendo 200. No uses URLs ni servidores de terceros para esta prueba.
 
 ### Paso 7. Crear README.md
 
@@ -445,7 +481,11 @@ Documenta requisitos, `npm start`, URL base, tabla de rutas y ejemplos de prueba
 3. Agregar una ruta `/api/cursos/2`.
 4. Extraer las rutas a otro módulo para reducir el tamaño de `server.js`.
 
-**Criterios de entrega:** arranque sin errores, cuatro rutas correctas, validación del nombre, códigos HTTP apropiados, módulos separados y README reproducible.
+**Modalidad semiguiada:** añade la ruta acerca-de y el filtro del reto 2 usando la estructura ya creada. Pistas: 1) define rutas y resultados antes del código; 2) reutiliza url.pathname, searchParams y responderJSON; 3) comprueba una consulta que devuelva lista vacía y una que devuelva dos cursos. 4) contrasta con el solucionario I3/A1 solo tras intentar resolverlo.
+
+**Modalidad autónoma:** partiendo de la misma estructura, recrea una API de consulta de temas con al menos dos rutas GET y datos ficticios; prueba ruta existente, inexistente, argumento inválido y método no admitido. Pistas: 1) escribe los estados esperados; 2) separa datos y respuesta; 3) ejecuta curl -i y revisa encabezado Allow. 4) solución de referencia: reutiliza la arquitectura del proyecto, cambia el conjunto de datos y aplica los contratos de respuesta de esta sección; no requiere un framework.
+
+**Criterios de entrega:** arranque sin errores, cuatro rutas correctas, validación del nombre y puerto, método con Allow, rechazo de objetivo inválido sin caída, códigos HTTP apropiados, módulos separados y README reproducible. Retos 1–3 tienen soluciones I3/A1/A2; para 4 mueve la función callback a rutas.js e impórtala como se explica en M06.
 
 ## 16. Resumen técnico
 
@@ -478,6 +518,29 @@ Node.js ejecuta JavaScript fuera del navegador usando V8. Permite crear servidor
 **A3.** Explica qué ocurre si un servidor ejecuta un bucle síncrono muy costoso y propone una solución.
 
 ## 18. Solucionario paso a paso
+
+### Soluciones de los tres retos de la presentación
+
+**Básico.** Guarda como `saludo.js`. Invoca la función con un nombre, luego cambia el argumento:
+
+```js
+function saludar(nombre) { // Recibe el nombre como parámetro.
+  return `¡Hola, ${nombre}!`; // Construye y devuelve el texto.
+}
+console.log(saludar('Ana')); // Imprime ¡Hola, Ana!
+```
+
+**Intermedio.** Retoma el ejemplo CLI de la sección 9 (sin argumento, con Ana y con cadena vacía). El respaldo solo se aplica cuando falta el argumento.
+
+**Avanzado.** Crea `entorno.js`:
+
+```js
+console.log('Versión:', process.version); // Versión del runtime que ejecuta el archivo.
+console.log('Sistema:', process.platform); // Identificador de plataforma, p. ej. win32 o linux.
+console.log('Carpeta:', process.cwd()); // Ruta desde la que lanzaste Node.
+```
+
+Ejecuta `node entorno.js`: tres líneas con datos del equipo, no las rutas simuladas de la presentación. Cambia la carpeta de ejecución y ejecuta el archivo por ruta absoluta; cwd cambia aunque el archivo sea el mismo.
 
 ### B1. Solución
 
@@ -618,7 +681,7 @@ Un cálculo síncrono muy costoso ocupa el hilo JavaScript principal e impide qu
 1. Crear proyecto y configurar ESM (10).
 2. Crear servidor que responda JSON en `/api/salud` (10).
 3. Crear `/api/bienvenida?nombre=...` con valor predeterminado (10).
-4. Devolver `404` para rutas desconocidas y probar con `curl.exe` (10).
+4. Devolver `404` para rutas desconocidas y probar con `curl` en Git Bash (10).
 
 ### Parte C — Proyecto (30 puntos)
 
@@ -630,7 +693,7 @@ Un cálculo síncrono muy costoso ocupa el hilo JavaScript principal e impide qu
 
 **Teoría:** 1) runtime JS fuera del navegador, útil para APIs; 2) interfaz vs lógica/servidor; 3) método/ruta y estado/cuerpo; 4) ejecutar JavaScript; 5) bloquean atención de otras tareas; 6) gestionar dependencias y metadatos/scripts.
 
-**Práctica:** compara con los ejemplos de las secciones 10, 14 y 15; cada ruta debe responder sin errores. **Proyecto:** aplica los criterios de entrega de la sección 15 y comprueba respuestas `200`, `400`, `404` y `405` cuando correspondan.
+**Práctica:** compara con los ejemplos de las secciones 10, 14 y 15; cada ruta debe responder según su contrato. Comprueba también la cabecera Allow en 405 y que una petición con objetivo inválido no interrumpa el servicio. **Proyecto:** aplica los criterios de entrega de la sección 15 y comprueba respuestas `200`, `400`, `404` y `405` cuando correspondan.
 
 ### Lista de verificación final
 
@@ -643,13 +706,17 @@ Un cálculo síncrono muy costoso ocupa el hilo JavaScript principal e impide qu
 - [ ] Configuro un proyecto ESM con `package.json`.
 - [ ] Creo un servidor HTTP sin frameworks.
 - [ ] Respondo JSON y utilizo códigos HTTP adecuados.
-- [ ] Pruebo rutas con navegador y `curl.exe`.
+- [ ] Pruebo rutas con navegador y `curl` en Git Bash.
 - [ ] Completo la API de CURSO_DESARROLLO_WEB.
 - [ ] Resuelvo ejercicios básicos, intermedios y avanzados.
 
 ---
 
 **Siguiente módulo recomendado:** Fundamentos y entorno de desarrollo. Después de la instalación podrás ejecutar los ejemplos.
+
+## Ayudas graduadas para las prácticas
+
+Intenta cada ejercicio antes de consultar la sección 18. Para B1–B3: 1) ubica el entorno y el objetivo; 2) identifica runtime, process o HTTP; 3) compara las salidas mediante node y tu esquema cliente-servidor; 4) revisa la solución correspondiente. Para I1–I3: 1) escribe la ruta o comando esperado; 2) reutiliza createServer, scripts o responderJSON; 3) prueba la ruta correcta y una diferente o vuelve a guardar un archivo; 4) consulta I1–I3. Para A1–A3: 1) define qué debe ocurrir al faltar o ser inválido el dato; 2) usa searchParams, expresiones regulares, find o el modelo del Event Loop; 3) contrasta entrada válida, inválida y ausencia (o predice el orden de tareas); 4) contrasta con A1–A3. No copies el proyecto antes de formular tu predicción.
 
 ## Práctica de transferencia · Distinguir entorno y lenguaje
 
@@ -691,3 +758,12 @@ Obtienes object y undefined. Si una función usa document, separa el cálculo de
 ### Reto autónomo
 
 Explica cómo compartirías el cálculo de un pedido con una página web.
+
+## Referencias oficiales de consulta
+
+Estas referencias complementan la guía local; no requieren conexión para ejecutar los ejemplos ni leer el material descargado. Consulta la edición de la API correspondiente a tu versión de Node.js.
+
+- [Introducción a Node.js y primer servidor HTTP](https://nodejs.org/learn/getting-started/introduction-to-nodejs)
+- [Opciones de la línea de comandos de Node.js](https://nodejs.org/docs/latest-v24.x/api/cli.html)
+- [API HTTP: peticiones, respuestas y cabeceras](https://nodejs.org/docs/latest-v24.x/api/http.html)
+- [Documentación de Node.js](https://nodejs.org/docs/latest-v24.x/api/)
