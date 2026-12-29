@@ -87,7 +87,7 @@
                 <p class="academy-leading-165 academy-mb-12">
                     <strong>REPL</strong> significa <strong>Read–Eval–Print–Loop</strong> (Leer–Evaluar–Imprimir–Repetir). Es una consola interactiva integrada en Node.js para probar expresiones JavaScript sin guardar archivos <code>.js</code> y sin necesidad de conexión a Internet.
                 </p>
-                <pre class="code-block"><code># 1. En PowerShell o terminal integrada de VS Code, escribe:
+                <pre class="code-block"><code># 1. En Git Bash (también en VS Code con perfil Bash), escribe:
 node
 
 # 2. Aparece el indicador interactivo (>):
@@ -168,13 +168,15 @@ lecciones.filter(l =&gt; l.completada);</code></pre>
                     <tbody>
                         <tr><td><code>.help</code></td><td>Muestra la lista de comandos disponibles.</td></tr>
                         <tr><td><code>.exit</code></td><td>Cierra la sesión del REPL.</td></tr>
-                        <tr><td><code>.clear</code></td><td>Reinicia el contexto de evaluación de la sesión.</td></tr>
+                        <tr><td><code>.clear</code></td><td>Cancela una entrada incompleta en el REPL estándar de node; no elimina sus variables.</td></tr>
                         <tr><td><code>.break</code></td><td>Cancela una expresión multilínea incompleta.</td></tr>
-                        <tr><td><code>.save archivo.js</code></td><td>Guarda el historial de la sesión en un archivo.</td></tr>
+                        <tr><td><code>.save archivo.js</code></td><td>Guarda entradas en un archivo, no sus resultados ni todo el estado. Puede sobrescribir el destino.</td></tr>
                         <tr><td><code>.load archivo.js</code></td><td>Carga y evalúa un archivo JavaScript dentro del REPL.</td></tr>
                         <tr><td><code>.editor</code></td><td>Abre modo edición multilínea (<code>Ctrl+D</code> ejecuta, <code>Ctrl+C</code> cancela).</td></tr>
                     </tbody>
                 </table>
+                <p>Prueba en una carpeta nueva: <code>const x = 10</code>, <code>.clear</code>, <code>x</code> (10); repetir la declaración da SyntaxError. En el REPL estándar reinicia con <code>.exit</code> y <code>node</code>. Solo un contexto personalizado no global puede reiniciarse con .clear.</p>
+                <p><code>.save sesion-repl.js</code> guarda entradas; comprueba el contenido con <code>cat sesion-repl.js</code> en Bash, reinicia y usa <code>.load sesion-repl.js</code> solo si confías en el archivo.</p>
             </div>
         </section>
 
@@ -268,7 +270,7 @@ await fs.readFile("nota-repl.txt", "utf8") // 'Aprendí REPL'</code></pre>
 variableQueNoExiste          // ReferenceError: la variable no existe
 (123).toUpperCase()          // TypeError: 123 no tiene toUpperCase()
 Number('no-es-numero')       // NaN: conversión numérica inválida
-// Si ves "Identifier 'x' has already been declared", usa .clear o cambia el nombre</code></pre>
+// Si ves "Identifier 'x' has already been declared", cambia el nombre o sal y reinicia node</code></pre>
             </div>
         </section>
 
@@ -276,20 +278,21 @@ Number('no-es-numero')       // NaN: conversión numérica inválida
         <section class="slide" data-slide="10" data-title="Proyecto Integrador: Catálogo en Memoria">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 10 · PROTOTIPO DE NEGOCIO</span>
-                <h2 class="slide-title">Prototipo de Catálogo (<code>catalogo.js</code>)</h2>
+                <h2 class="slide-title">Prototipo de Catálogo (<code>catalogo.cjs</code>)</h2>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-160 academy-mb-10">
-                    Antes de crear una API REST, probamos la lógica completa (<code>listar</code>, <code>agregar</code>, <code>buscar</code>, <code>inscribir</code>, <code>estadisticas</code> y persistencia JSON) cargando el módulo en el REPL:
+                    Antes de crear una API REST, probamos la lógica completa (<code>listar</code>, <code>agregar</code>, <code>buscar</code>, <code>inscribir</code>, <code>estadisticas</code> y persistencia JSON) cargando el módulo preparado <code>catalogo.cjs</code> de la guía REPL (sección 16) en una carpeta de práctica. CommonJS, JSON y archivos se profundizan en M06, M08 y M10; concéntrate ahora en explorar y verificar resultados. No necesitas SQL ni una base de datos:
                 </p>
                 <pre class="code-block"><code>// En sesión REPL dentro de la carpeta del proyecto:
-const app = require('./catalogo.js')
+const app = require('./catalogo.cjs')
 app.listar()                               // Lista los cursos iniciales
 app.agregar('Bases de datos SQL', 75000, 20)
 app.buscar('sql')                          // Búsqueda sin distinguir mayúsculas
 app.inscribir(3)                           // Descuenta 1 cupo (19 disponibles)
 app.estadisticas()                         // { cantidad, cuposDisponibles, precioPromedio }
 await app.guardar()                        // Persiste en cursos.json con node:fs/promises</code></pre>
+                <p>Esperado: 3 cursos, 39 cupos, precio promedio 71666.66666666667; sal con .exit, reinicia, importa de nuevo el módulo y ejecuta <code>await app.cargar()</code>. Una inscripción inexistente o sin cupos debe fallar sin modificar datos. La guía contiene el código, ayudas y variantes.</p>
             </div>
         </section>
 
@@ -298,7 +301,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · READ-EVAL-PRINT-LOOP</span>
                 <h2 class="slide-title">🎛️ Simulador de Sesión REPL</h2>
-                <p class="slide-lead">Selecciona una expresión o comando especial para observar el ciclo Read → Eval → Print → Loop y la variable <code>_</code>.</p>
+                <p class="slide-lead">Selecciona una expresión o comando especial para observar el ciclo Read → Eval → Print → Loop y la variable <code>_</code>. Es una simulación de resultados independientes: no ejecuta Node ni guarda archivos.</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -310,7 +313,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
                             <option value="const">const curso = "Node.js"</option>
                             <option value="await">await Promise.resolve({ ok: true })</option>
                             <option value="help">.help</option>
-                            <option value="save">.save catalogo.js</option>
+                            <option value="save">.save sesion-repl.js</option>
                         </select>
                     </div>
                     <div class="sim-control">
@@ -380,6 +383,7 @@ await app.guardar()                        // Persiste en cursos.json con node:f
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Simulador REPL &amp; Catálogo de Cursos</h2>
+                <p class="slide-lead">Estos ejemplos ejecutan JavaScript en el editor del navegador. Los datos de avance son ficticios; no actualizan el progreso de la academia ni acreditan dominio.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
@@ -387,21 +391,22 @@ await app.guardar()                        // Persiste en cursos.json con node:f
 &lt;script&gt;
   const catalogo = [];
   function agregarCurso(id, nombre, lecciones) {
-    const curso = { id, nombre, lecciones, completadas: 0 };
+    if (!Number.isSafeInteger(id) || id &lt; 1 || catalogo.some(c =&gt; c.id === id) || typeof nombre !== &#x27;string&#x27; || !nombre.trim() || !Number.isSafeInteger(lecciones) || lecciones &lt; 1) throw new Error(&#x27;Curso inválido&#x27;);
+    const curso = { id, nombre: nombre.trim(), lecciones, completadas: 0 };
     catalogo.push(curso);
     return curso;
   }
   function registrarAvance(id, completadas) {
     const c = catalogo.find(x =&gt; x.id === id);
-    if (!c || completadas &lt; 0 || completadas &gt; c.lecciones) throw new Error(&#x27;Avance inválido&#x27;);
+    if (!c || !Number.isSafeInteger(completadas) || completadas &lt; 0 || completadas &gt; c.lecciones) throw new Error(&#x27;Avance inválido&#x27;);
     c.completadas = completadas;
     return c;
   }
   const calcularProgreso = c =&gt; Math.round((c.completadas / c.lecciones) * 100);
-  agregarCurso(1, &#x27;Node.js&#x27;, 26);
-  agregarCurso(2, &#x27;JavaScript&#x27;, 20);
-  registrarAvance(1, 13);
-  registrarAvance(2, 20);
+  agregarCurso(1, &#x27;Node.js&#x27;, 17);
+  agregarCurso(2, &#x27;JavaScript&#x27;, 60);
+  registrarAvance(1, 8);
+  registrarAvance(2, 60);
   document.getElementById(&#x27;out&#x27;).innerHTML = catalogo.map(c =&gt;
     `&lt;div&gt;&gt; ${c.nombre}: ${c.completadas}/${c.lecciones} (${calcularProgreso(c)}%)&lt;/div&gt;`
   ).join(&#x27;&#x27;);
@@ -437,21 +442,22 @@ await app.guardar()                        // Persiste en cursos.json con node:f
 &lt;script&gt;
   const catalogo = [];
   function agregarCurso(id, nombre, lecciones) {
-    const curso = { id, nombre, lecciones, completadas: 0 };
+    if (!Number.isSafeInteger(id) || id &lt; 1 || catalogo.some(c =&gt; c.id === id) || typeof nombre !== &#x27;string&#x27; || !nombre.trim() || !Number.isSafeInteger(lecciones) || lecciones &lt; 1) throw new Error(&#x27;Curso inválido&#x27;);
+    const curso = { id, nombre: nombre.trim(), lecciones, completadas: 0 };
     catalogo.push(curso);
     return curso;
   }
   function registrarAvance(id, completadas) {
     const c = catalogo.find(x =&gt; x.id === id);
-    if (!c || completadas &lt; 0 || completadas &gt; c.lecciones) throw new Error(&#x27;Avance inválido&#x27;);
+    if (!c || !Number.isSafeInteger(completadas) || completadas &lt; 0 || completadas &gt; c.lecciones) throw new Error(&#x27;Avance inválido&#x27;);
     c.completadas = completadas;
     return c;
   }
   const calcularProgreso = c =&gt; Math.round((c.completadas / c.lecciones) * 100);
-  agregarCurso(1, &#x27;Node.js&#x27;, 26);
-  agregarCurso(2, &#x27;JavaScript&#x27;, 20);
-  registrarAvance(1, 13);
-  registrarAvance(2, 20);
+  agregarCurso(1, &#x27;Node.js&#x27;, 17);
+  agregarCurso(2, &#x27;JavaScript&#x27;, 60);
+  registrarAvance(1, 8);
+  registrarAvance(2, 60);
   document.getElementById(&#x27;out&#x27;).innerHTML = catalogo.map(c =&gt;
     `&lt;div&gt;&gt; ${c.nombre}: ${c.completadas}/${c.lecciones} (${calcularProgreso(c)}%)&lt;/div&gt;`
   ).join(&#x27;&#x27;);
@@ -483,11 +489,11 @@ await app.guardar()                        // Persiste en cursos.json con node:f
                     const: { in: 'const curso = "Node.js"', out: 'undefined', note: 'Las declaraciones devuelven undefined en el REPL' },
                     await: { in: 'await Promise.resolve({ ok: true })', out: '{ ok: true }', note: 'Top-level await soportado en el REPL' },
                     help: { in: '.help', out: '.break  .clear  .editor  .exit  .help  .load  .save', note: 'Lista de comandos especiales del REPL' },
-                    save: { in: '.save catalogo.js', out: 'Session saved to: catalogo.js', note: 'Guarda el historial en un archivo' }
+                    save: { in: '.save sesion-repl.js', out: 'Session saved to: sesion-repl.js', note: 'En una terminal real guarda entradas, no resultados; aquí no se crea ningún archivo' }
                 };
                 const c = cases[cmd.value];
                 stage.innerHTML = `
-                    <div style="color:#94a3b8;">Welcome to Node.js v22.14.0.</div>
+                    <div style="color:#94a3b8;">Simulación REPL (salida ilustrativa)</div>
                     <div style="color:#38bdf8;margin-top:6px;">&gt; ${c.in.replace(/\n/g, '<br>')}</div>
                     <div style="color:#00ff88;font-weight:700;">${c.out}</div>
                     <div style="color:#fbbf24;font-size:0.78rem;margin-top:8px;">// ${c.note}</div>

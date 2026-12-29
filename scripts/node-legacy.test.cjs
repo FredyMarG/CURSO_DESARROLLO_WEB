@@ -91,6 +91,39 @@ const processBlocks = new Map([
 // Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
     [
+        "04. REPL",
+        [
+            [
+                "# 1. En PowerShell o terminal integrada de VS Code, escribe: node # 2. Aparece el indicador interactivo (>): &gt; 2 + 3 5 &gt; \"Hola desde Node.js\" 'Hola desde Node.js' # 3. Para salir del REPL: &gt; .exit # (También puedes pulsar Ctrl+C dos veces o Ctrl+D)",
+                "# 1. En Git Bash (también en VS Code con perfil Bash), escribe: node # 2. Aparece el indicador interactivo (>): &gt; 2 + 3 5 &gt; \"Hola desde Node.js\" 'Hola desde Node.js' # 3. Para salir del REPL: &gt; .exit # (También puedes pulsar Ctrl+C dos veces o Ctrl+D)"
+            ],
+            [
+                "// Errores frecuentes en el REPL: variableQueNoExiste // ReferenceError: la variable no existe (123).toUpperCase() // TypeError: 123 no tiene toUpperCase() Number('no-es-numero') // NaN: conversión numérica inválida // Si ves \"Identifier 'x' has already been declared\", usa .clear o cambia el nombre",
+                "// Errores frecuentes en el REPL: variableQueNoExiste // ReferenceError: la variable no existe (123).toUpperCase() // TypeError: 123 no tiene toUpperCase() Number('no-es-numero') // NaN: conversión numérica inválida // Si ves \"Identifier 'x' has already been declared\", cambia el nombre o sal y reinicia node"
+            ],
+            [
+                "Prototipo de Catálogo (catalogo.js)",
+                "Prototipo de Catálogo (catalogo.cjs)"
+            ],
+            [
+                "Antes de crear una API REST, probamos la lógica completa (listar, agregar, buscar, inscribir, estadisticas y persistencia JSON) cargando el módulo en el REPL:",
+                "Antes de crear una API REST, probamos la lógica completa (listar, agregar, buscar, inscribir, estadisticas y persistencia JSON) cargando el módulo preparado catalogo.cjs de la guía REPL (sección 16) en una carpeta de práctica. CommonJS, JSON y archivos se profundizan en M06, M08 y M10; concéntrate ahora en explorar y verificar resultados. No necesitas SQL ni una base de datos:"
+            ],
+            [
+                "// En sesión REPL dentro de la carpeta del proyecto: const app = require('./catalogo.js') app.listar() // Lista los cursos iniciales app.agregar('Bases de datos SQL', 75000, 20) app.buscar('sql') // Búsqueda sin distinguir mayúsculas app.inscribir(3) // Descuenta 1 cupo (19 disponibles) app.estadisticas() // { cantidad, cuposDisponibles, precioPromedio } await app.guardar() // Persiste en cursos.json con node:fs/promises",
+                "// En sesión REPL dentro de la carpeta del proyecto: const app = require('./catalogo.cjs') app.listar() // Lista los cursos iniciales app.agregar('Bases de datos SQL', 75000, 20) app.buscar('sql') // Búsqueda sin distinguir mayúsculas app.inscribir(3) // Descuenta 1 cupo (19 disponibles) app.estadisticas() // { cantidad, cuposDisponibles, precioPromedio } await app.guardar() // Persiste en cursos.json con node:fs/promises"
+            ],
+            [
+                "Selecciona una expresión o comando especial para observar el ciclo Read → Eval → Print → Loop y la variable _.",
+                "Selecciona una expresión o comando especial para observar el ciclo Read → Eval → Print → Loop y la variable _. Es una simulación de resultados independientes: no ejecuta Node ni guarda archivos."
+            ],
+            [
+                "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.65&quot;&gt;&lt;/div&gt; &lt;script&gt; const catalogo = []; function agregarCurso(id, nombre, lecciones) { const curso = { id, nombre, lecciones, completadas: 0 }; catalogo.push(curso); return curso; } function registrarAvance(id, completadas) { const c = catalogo.find(x =&gt; x.id === id); if (!c || completadas &lt; 0 || completadas &gt; c.lecciones) throw new Error(&#x27;Avance inválido&#x27;); c.completadas = completadas; return c; } const calcularProgreso = c =&gt; Math.round((c.completadas / c.lecciones) * 100); agregarCurso(1, &#x27;Node.js&#x27;, 26); agregarCurso(2, &#x27;JavaScript&#x27;, 20); registrarAvance(1, 13); registrarAvance(2, 20); document.getElementById(&#x27;out&#x27;).innerHTML = catalogo.map(c =&gt; `&lt;div&gt;&gt; ${c.nombre}: ${c.completadas}/${c.lecciones} (${calcularProgreso(c)}%)&lt;/div&gt;` ).join(&#x27;&#x27;); &lt;/script&gt;",
+                "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.65&quot;&gt;&lt;/div&gt; &lt;script&gt; const catalogo = []; function agregarCurso(id, nombre, lecciones) { if (!Number.isSafeInteger(id) || id &lt; 1 || catalogo.some(c =&gt; c.id === id) || typeof nombre !== &#x27;string&#x27; || !nombre.trim() || !Number.isSafeInteger(lecciones) || lecciones &lt; 1) throw new Error(&#x27;Curso inválido&#x27;); const curso = { id, nombre: nombre.trim(), lecciones, completadas: 0 }; catalogo.push(curso); return curso; } function registrarAvance(id, completadas) { const c = catalogo.find(x =&gt; x.id === id); if (!c || !Number.isSafeInteger(completadas) || completadas &lt; 0 || completadas &gt; c.lecciones) throw new Error(&#x27;Avance inválido&#x27;); c.completadas = completadas; return c; } const calcularProgreso = c =&gt; Math.round((c.completadas / c.lecciones) * 100); agregarCurso(1, &#x27;Node.js&#x27;, 17); agregarCurso(2, &#x27;JavaScript&#x27;, 60); registrarAvance(1, 8); registrarAvance(2, 60); document.getElementById(&#x27;out&#x27;).innerHTML = catalogo.map(c =&gt; `&lt;div&gt;&gt; ${c.nombre}: ${c.completadas}/${c.lecciones} (${calcularProgreso(c)}%)&lt;/div&gt;` ).join(&#x27;&#x27;); &lt;/script&gt;"
+            ]
+        ]
+    ],
+    [
         "08. JSON",
         [
             [
@@ -260,6 +293,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["04. REPL", ["f2df25be466f1999aca176318616981df0e0a1968ff2e9d5d0d46c6b7b19323d", "88544fb01891afc9d39d26db7e28f53c9e4a1fdfe78ae8e7ecb78fb9c6059900"]],
     ["08. JSON", ["86f726bbb6c5da4ccc85103c9f6993fa95a3794f158781b71305b041ddc8e673", "79f74b09b47075f2451deb0dc34eada17f88c2dddb1de15d78ee28ec5c0954c0"]],
     ["02. Fundamentos",["7d713c1107f42cd93a925cad1f445cc2e728b10093f311adbea418f73281618b","12b7474898c0901314656b578eeb0a6e9498fff5f04d3469d13775d28442624f"]],
     ["07. NPM",["7d356235cf38b3c3bc4beeade2e634561c1c5f9d8922fe34214883f54452ba62","3d7cbf0b7a6e0f3a7f14f83466ba1d20e8000ac0f731f0a6ad797ab45b87b4a8"]],
@@ -315,7 +349,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'02. Fundamentos':5,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'02. Fundamentos':5,'04. REPL':7,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

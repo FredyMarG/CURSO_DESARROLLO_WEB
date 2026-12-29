@@ -43,7 +43,7 @@ node
 
 La primera orden comprueba la instalación. La segunda inicia REPL; aparecerá un indicador `>`.
 
-Para salir, escribe `.exit` y presiona Enter. También puedes pulsar **Ctrl+D**; **Ctrl+C** dos veces suele terminar la sesión. En Windows usa Git Bash; en macOS y Linux, Terminal.
+Para salir, escribe `.exit` y presiona Enter. También puedes pulsar **Ctrl+D**; **Ctrl+C** dos veces suele terminar la sesión. Usa Git Bash en Windows y una terminal Bash en macOS/Linux. En una terminal integrada selecciona Bash.
 
 Si `node` no se reconoce, instala Node.js y abre una terminal nueva. Comprueba que esté en `PATH`.
 
@@ -137,13 +137,30 @@ Estos comandos empiezan por un punto y se escriben **directamente en REPL**, no 
 |---|---|---|
 | `.help` | Muestra ayuda de comandos | `.help` |
 | `.exit` | Termina REPL | `.exit` |
-| `.clear` | Reinicia el contexto de REPL predeterminado; también cancela una entrada multilínea | `.clear` |
+| `.clear` | Cancela la entrada multilínea en el REPL iniciado con node; solo reinicia contextos personalizados que no usan el global | `.clear` |
 | `.break` | Cancela la entrada multilínea actual | `.break` |
 | `.save archivo.js` | Guarda el historial de entradas de la sesión en un archivo | `.save prueba.js` |
 | `.load archivo.js` | Ejecuta el contenido de un archivo en la sesión | `.load prueba.js` |
 | `.editor` | Activa modo de edición multilínea | `.editor` |
 
-**Detalles importantes:** `.clear` no es equivalente a limpiar visualmente la pantalla. `.save` guarda entradas, no una fotografía de todos los valores del contexto; revisa el archivo generado antes de ejecutarlo como programa. `.load` ejecuta código, por lo que solo debes cargar archivos confiables. Los comandos disponibles pueden variar entre versiones; consulta `.help` en tu instalación.
+**Detalles importantes:** `.clear` no es equivalente a limpiar la pantalla ni elimina variables en la sesión estándar de `node` (usa el contexto global). Para volver a empezar, sal con `.exit` e inicia `node` otra vez. En un REPL creado programáticamente con `useGlobal: false` puede reiniciar el contexto; eso es una ampliación, no un requisito. `.save` guarda entradas de la sesión, no una fotografía del estado, las salidas ni necesariamente cada intento fallido; puede sobrescribir el archivo de destino. Usa un nombre nuevo en una carpeta de práctica. `.load` ejecuta código, por lo que solo debes cargar archivos confiables. Consulta `.help` en tu instalación.
+
+**Diagnóstico reproducible:** dentro de una carpeta de práctica nueva, inicia `node`. Escribe las entradas (sin el indicador):
+
+```text
+> const x = 10
+undefined
+> .clear
+> x
+10
+> const x = 20
+Uncaught SyntaxError: Identifier 'x' has already been declared
+> .save sesion-repl.js
+Session saved to: sesion-repl.js
+> .exit
+```
+
+En Git Bash usa `cat sesion-repl.js`: el resultado observado contiene las entradas válidas, no los valores impresos. Inicia una sesión nueva, ejecuta `.load sesion-repl.js` y después `x` (10). Tras otro reinicio sin cargar el archivo, `typeof x` da 'undefined'.
 
 **Prueba de `.editor`:** escribe `.editor`, pega este bloque y pulsa **Ctrl+D** para ejecutarlo (o **Ctrl+C** para cancelar):
 
@@ -277,7 +294,7 @@ variableQueNoExiste
 Number('no-es-numero')
 ```
 
-Si te aparece `Identifier 'x' has already been declared`, cambia el identificador, usa otra sesión o limpia el contexto con `.clear` cuando corresponda.
+Si aparece `Identifier 'x' has already been declared`, cambia el nombre o sal con `.exit` y abre una sesión nueva. En el REPL estándar `.clear` no elimina esa declaración. Si se trata de una variable let existente, reasigna su valor sin declarar otra vez.
 
 ## 15. Laboratorio guiado paso a paso
 
@@ -352,13 +369,13 @@ Comprueba que exista `catalogo.json` en `laboratorio-repl`, revisa su contenido 
 
 ## 16. Proyecto integrador: prototipo interactivo de catálogo de cursos
 
-**Contexto CURSO_DESAR:** necesitas validar un catálogo antes de construir su API. Crearás un prototipo **funcional en REPL** con altas, consultas, búsquedas, inscripciones, estadísticas y persistencia JSON.
+**Contexto CURSO_DESAR:** necesitas validar un catálogo antes de construir su API. Crearás un prototipo **funcional en REPL** con altas, consultas, búsquedas, inscripciones, estadísticas y persistencia JSON. CommonJS, JSON y archivos asíncronos son anticipaciones guiadas de M06, M08 y M10; puedes copiar el módulo preparado y concentrarte en el REPL. No requiere SQL ni una base de datos: son nombres de cursos ficticios en los datos.
 
 **Estructura final:**
 
 ```text
 proyecto-catalogo-repl/
-├── catalogo.js
+├── catalogo.cjs
 └── cursos.json          # se crea al guardar
 ```
 
@@ -371,7 +388,7 @@ mkdir proyecto-catalogo-repl
 cd proyecto-catalogo-repl
 ```
 
-Crea `catalogo.js` con este contenido **completo**:
+Crea `catalogo.cjs` con este contenido **completo**:
 
 ```js
 const fs = require('node:fs/promises');
@@ -391,8 +408,8 @@ function validarTexto(texto) {
 }
 
 function validarEntero(valor, minimo = 0) {
-  if (!Number.isInteger(valor) || valor < minimo) {
-    throw new Error(`Se requiere un entero mayor o igual a ${minimo}`);
+  if (!Number.isSafeInteger(valor) || valor < minimo) { // Evita enteros no representables con precisión.
+    throw new Error(`Se requiere un entero seguro mayor o igual a ${minimo}`);
   }
   return valor;
 }
@@ -408,6 +425,7 @@ function agregar(nombre, precio, cupos) {
   }
   validarEntero(cupos);
   const id = cursos.reduce((max, c) => Math.max(max, c.id), 0) + 1;
+  if (!Number.isSafeInteger(id)) throw new RangeError('No hay identificadores seguros disponibles');
   const nuevo = { id, nombre, precio, cupos };
   cursos.push(nuevo);
   return { ...nuevo };
@@ -429,12 +447,15 @@ function inscribir(id) {
 }
 
 function estadisticas() {
+  const cuposDisponibles = cursos.reduce((suma, c) => suma + c.cupos, 0);
+  const totalPrecios = cursos.reduce((suma, c) => suma + c.precio, 0);
+  if (!Number.isSafeInteger(cuposDisponibles) || !Number.isFinite(totalPrecios)) {
+    throw new RangeError('Estadísticas fuera de rango'); // No informa cifras imprecisas o infinitas.
+  }
   return {
     cantidad: cursos.length,
-    cuposDisponibles: cursos.reduce((suma, c) => suma + c.cupos, 0),
-    precioPromedio: cursos.length
-      ? cursos.reduce((suma, c) => suma + c.precio, 0) / cursos.length
-      : 0
+    cuposDisponibles,
+    precioPromedio: cursos.length ? totalPrecios / cursos.length : 0
   };
 }
 
@@ -447,14 +468,15 @@ async function cargar() {
   const contenido = await fs.readFile(archivo, 'utf8');
   const datos = JSON.parse(contenido);
   if (!Array.isArray(datos) || !datos.every(c =>
-    c && Number.isInteger(c.id) && c.id > 0 &&
+    c && Number.isSafeInteger(c.id) && c.id > 0 &&
     typeof c.nombre === 'string' && c.nombre.trim() &&
     typeof c.precio === 'number' && Number.isFinite(c.precio) && c.precio >= 0 &&
-    Number.isInteger(c.cupos) && c.cupos >= 0
+    Number.isSafeInteger(c.cupos) && c.cupos >= 0
   ) || new Set(datos.map(c => c.id)).size !== datos.length) {
     throw new Error('Formato de catálogo inválido');
   }
-  cursos = datos.map(c => ({ ...c }));
+  // Solo conserva las propiedades del contrato: las copias superficiales no comparten objetos ajenos.
+  cursos = datos.map(({ id, nombre, precio, cupos }) => ({ id, nombre: nombre.trim(), precio, cupos }));
   return listar();
 }
 
@@ -474,7 +496,7 @@ node
 ### Paso 3. Importa el prototipo
 
 ```js
-const app = require('./catalogo.js')
+const app = require('./catalogo.cjs')
 app.listar()
 ```
 
@@ -512,16 +534,16 @@ app.estadisticas()
 await app.guardar()
 ```
 
-Verifica `cursos.json` en el directorio. El archivo contiene el estado actualizado.
+Espera a que vuelva el prompt antes de continuar. Verifica `cursos.json` en el directorio. El archivo contiene el estado actualizado.
 
 ### Paso 8. Comprueba la persistencia
 
 Sal de REPL con `.exit`, inicia `node` de nuevo e introduce:
 
 ```js
-const app2 = require('./catalogo.js')
+const app2 = require('./catalogo.cjs')
 app2.listar()      // Estado inicial de dos cursos
-await app2.cargar()
+await app2.cargar()  // Espera a que vuelva el prompt antes de continuar
 app2.listar()      // Tres cursos recuperados desde JSON
 ```
 
@@ -547,11 +569,17 @@ try { app2.agregar('', -1, 2) } catch (e) { console.log(e.message) }
 - [ ] Guardar y cargar preservan el catálogo.
 - [ ] El proyecto usa solo Node.js, sin paquetes externos.
 
+**Modalidad semiguiada:** en otra sesión recupera el catálogo, busca una palabra que no exista, agrega un curso de cero cupos, intenta inscribirlo, guarda y vuelve a cargar. Comprueba que el rechazo no alteró ninguna fila. Pistas: 1) separa persistencia de memoria; 2) usa `listar`, `buscar`, `inscribir`, `guardar` y `cargar`; 3) compara `JSON.stringify(app.listar())` antes y después del rechazo. Solución razonada: una búsqueda sin coincidencias devuelve []; al inscribir con cero cupos se lanza el error antes de descontar; tras el reinicio el archivo contiene el curso con cero.
+
+**Modalidad autónoma:** entrega una sesión para otro catálogo con tres altas, búsquedas con distintas mayúsculas, un rechazo por entrada inválida y otro por falta de cupos, y una recuperación tras reiniciar. Criterios: IDs únicos, copias sin modificación de datos internos, cupos no negativos, estadísticas verificables y JSON restaurado sin pérdida. No basta mostrar un cuestionario aprobado. Entrega el transcript y explica qué error probaste.
+
 **Extensiones opcionales:** eliminar cursos, registrar estudiantes, impedir inscripciones duplicadas y escribir pruebas con `node:test`.
 
 ## 17. Ejercicios de tres niveles
 
 **Instrucciones:** intenta resolverlos antes de consultar el solucionario. Trabaja en una sesión REPL nueva para evitar colisiones de nombres.
+
+**Pistas progresivas:** 1) Concepto: distingue la expresión evaluada de los efectos secundarios y verifica la condición antes de mutar; 2) herramienta: usa map/filter/reduce, funciones con return, await y JSON; 3) procedimiento: prepara los datos de cada caso, predice la salida, prueba una entrada incorrecta y compara el estado anterior/posterior; si guardas datos, reinicia REPL y lee el archivo. 4) Consulta el solucionario separado únicamente después de probar tus hipótesis.
 
 ### Nivel básico
 
@@ -596,7 +624,7 @@ lenguaje.toUpperCase() // 'NODE.JS'
 lenguaje.length        // 7
 ```
 
-Los métodos de cadena permiten transformar texto; `.length` devuelve la cantidad de caracteres.
+Los métodos de cadena permiten transformar texto; `.length` cuenta unidades UTF-16 (7 en este ejemplo ASCII), no necesariamente caracteres percibidos.
 
 ### B3. Arreglos
 
@@ -658,6 +686,7 @@ function reservar(id) {
 }
 reservar(1) // 0
 try { reservar(1) } catch (e) { e.message } // 'Sin cupos'
+try { reservar(999) } catch (e) { e.message } // 'No existe'
 ```
 
 Primero se comprueba existencia; luego disponibilidad; solo después se descuenta el cupo.
@@ -677,13 +706,13 @@ recuperadosEj
 ### A3. Diseño
 
 ```text
-app.js (entrada / interfaz)
-  └── catalogo.js (operaciones del negocio)
-        ├── validaciones.js (reglas de entrada)
-        └── almacenamiento.js (leer y guardar JSON)
+app.cjs (entrada / interfaz)
+  └── catalogo.cjs (operaciones del negocio)
+        ├── validaciones.cjs (reglas de entrada)
+        └── almacenamiento.cjs (leer y guardar JSON)
 ```
 
-La separación reduce acoplamiento: la lógica del catálogo no necesita saber cómo se imprimen los mensajes ni cómo se obtienen los datos del usuario. Cada archivo exporta sus funciones y puede probarse por separado.
+La separación reduce acoplamiento: la lógica del catálogo no necesita saber cómo se imprimen los mensajes ni cómo se obtienen los datos del usuario. Cada archivo exporta sus funciones y puede probarse por separado. Todos usan CommonJS (`require` y `module.exports`, que se estudian en M06) y la extensión `.cjs` permite ejecutarlos incluso si otro proyecto configura ESM.
 
 ## 19. Evaluación
 
@@ -730,7 +759,8 @@ La separación reduce acoplamiento: la lógica del catálogo no necesita saber c
 | Salir | `.exit` |
 | Ayuda | `.help` |
 | Cancelar multilínea | `.break` |
-| Reiniciar contexto | `.clear` |
+| Cancelar entrada en el REPL estándar | `.clear` (como .break; no borra variables) |
+| Empezar una sesión nueva | `.exit` y después `node` en Bash |
 | Editar bloque | `.editor` |
 | Guardar entradas | `.save prueba.js` |
 | Cargar archivo | `.load prueba.js` |
@@ -750,7 +780,7 @@ La separación reduce acoplamiento: la lógica del catálogo no necesita saber c
 
 El **REPL de Node.js** ejecuta JavaScript de forma interactiva y permite inspeccionar resultados sin crear archivos para cada prueba. Su ciclo consiste en leer, evaluar, imprimir y repetir. Resulta especialmente útil para explorar expresiones, objetos, funciones, módulos nativos y operaciones asíncronas con promesas. Los comandos especiales permiten consultar ayuda, cancelar entradas, editar bloques y guardar o cargar instrucciones.
 
-El REPL **no sustituye** la organización en archivos, las pruebas automatizadas ni la persistencia. En un flujo profesional se utiliza para validar una idea y luego trasladarla a código reproducible y versionado. El proyecto de catálogo demuestra esta transición: la lógica se guarda en `catalogo.js`, se explora desde REPL y los datos se conservan en `cursos.json`.
+El REPL **no sustituye** la organización en archivos, las pruebas automatizadas ni la persistencia. En un flujo profesional se utiliza para validar una idea y luego trasladarla a código reproducible y versionado. El proyecto de catálogo demuestra esta transición: la lógica se guarda en `catalogo.cjs`, se explora desde REPL y los datos se conservan en `cursos.json`.
 
 ### Checklist final
 

@@ -610,3 +610,140 @@ test('M08: simulador de cinco escenarios y ejemplos del laboratorio conservan re
         if(i===2) assert.match(out.innerHTML,/3 registros NDJSON/);
     }
 });
+
+// M04: REPL real y proyecto CommonJS literal, con sesiones e historial aislados.
+function repl04(dir, lines) {
+    const env = {...process.env, NODE_REPL_HISTORY:path.join(dir,'repl-history')};
+    delete env.NODE_TEST_CONTEXT;
+    const result=spawnSync(process.execPath,['-i'],{cwd:dir,env,input:lines.join('\n')+'\n',encoding:'utf8',timeout:15000});
+    assert.ifError(result.error);
+    assert.equal(result.status,0,result.stderr);
+    return result.stdout.replace(/\r\n/g,'\n');
+}
+function replFuentes04() {
+    const html=leerLF(path.resolve(apuntes,'../../Principiante/04. REPL/index.html'));
+    const guia=leerLF(path.join(apuntes,'REPL.md'));
+    const js=[...guia.matchAll(/\x60{3}js\n([\s\S]*?)\x60{3}/g)].map(m=>m[1]);
+    return {html,guia,js};
+}
+
+test('M04: REPL estándar no borra variables con .clear; guardar, cargar y reiniciar', t=>{
+    const {guia}=replFuentes04();
+    const dir=temporal(t);
+    const transcript=[...guia.matchAll(/\x60{3}text\n([\s\S]*?)\x60{3}/g)].map(m=>m[1]).find(b=>b.includes('> .save sesion-repl.js'));
+    assert.ok(transcript);
+    const inputs=transcript.split('\n').filter(s=>s.startsWith('> ')).map(s=>s.slice(2));
+    const first=repl04(dir,inputs);
+    assert.match(first,/> 10\n/);
+    assert.match(first,/Identifier 'x' has already been declared/);
+    assert.match(first,/Session saved to: sesion-repl\.js/);
+    const saved=fs.readFileSync(path.join(dir,'sesion-repl.js'),'utf8').replace(/\r\n/g,'\n');
+    assert.ok(saved.includes('const x = 10'));
+    assert.doesNotMatch(saved,/Uncaught SyntaxError|const x = 20/);
+    assert.match(repl04(dir,['.load sesion-repl.js','x','.exit']),/> 10\n/);
+    assert.match(repl04(dir,['typeof x','.exit']),/undefined/);
+    const more=repl04(dir,['15 + 27','_ * 2','function cancelada() {','.break','typeof cancelada','await Promise.resolve(42)','.exit']);
+    assert.match(more,/> 42\n/);
+    assert.match(more,/> 84\n/);
+    assert.match(more,/'undefined'/);
+});
+
+test('M04: catálogo literal en dos procesos REPL, errores sin mutación y contrato JSON',t=>{
+    const {html,js}=replFuentes04();
+    const dir=temporal(t);
+    // Extrae el archivo de la guía y la secuencia real de la diapositiva.
+    const catalogo=js.find(b=>b.includes('function validarTexto(texto)')&&b.includes('module.exports'));
+    assert.ok(catalogo);
+    fs.writeFileSync(path.join(dir,'catalogo.cjs'),catalogo);
+    const slide=bloques(html).find(b=>b.includes("const app = require('./catalogo.cjs')"));
+    assert.ok(slide);
+    const inputs=slide.split('\n').filter(s=>s.trim()&&!s.startsWith('//'));
+    const out=repl04(dir,[...inputs.slice(0,-1),'console.log(JSON.stringify(app.estadisticas()))',inputs.at(-1)]);
+    assert.match(out,/"cantidad":3,"cuposDisponibles":39,"precioPromedio":71666\.66666666667/);
+    const archivo=path.join(dir,'cursos.json');
+    const rows=JSON.parse(fs.readFileSync(archivo,'utf8'));
+    assert.equal(rows.length,3);
+    assert.equal(rows.find(c=>c.id===3).cupos,19);
+    // El REPL con entrada canalizada no espera el await antes de consumir otra línea.
+    // Encadena las comprobaciones a la carga; en una sesión interactiva se espera el prompt.
+    const next=repl04(dir,["const app = require('./catalogo.cjs')",'await (async () => { await app.cargar(); console.log(JSON.stringify(app.estadisticas())); try { app.inscribir(999) } catch (e) { console.log(e.message) } try { app.agregar(" ", -1, 0) } catch (e) { console.log(e.message) } console.log(JSON.stringify(app.listar())) })()']);
+    assert.match(next,/Curso no encontrado/);
+    assert.match(next,/El nombre debe ser un texto no vacío/);
+    assert.ok(next.includes(JSON.stringify(rows)),next+"\nEXPECTED: "+JSON.stringify(rows));
+    // Contratos de error adicionales sobre la misma implementación, no una copia reescrita.
+    const harness=`
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const app=require('./catalogo.cjs');
+(async()=>{
+  await app.cargar();
+  const base=app.listar();
+  assert.throws(()=>app.agregar('Seguro',10,Number.MAX_SAFE_INTEGER+1),/entero seguro/);
+  const cero=app.agregar('Sin cupos',0,0);
+  assert.throws(()=>app.inscribir(cero.id),/No quedan cupos/);
+  assert.equal(app.buscar('sin CUPOS')[0].cupos,0);
+  const copy=app.listar();copy[0].nombre='modificado';assert.equal(app.listar()[0].nombre,base[0].nombre);
+  const previo=app.listar();
+  await fs.writeFile('cursos.json',JSON.stringify([{id:1,nombre:'A',precio:0,cupos:0},{id:1,nombre:'B',precio:1,cupos:1}]));
+  await assert.rejects(app.cargar(),/Formato de catálogo inválido/);
+  assert.deepEqual(app.listar(),previo);
+  await fs.writeFile('cursos.json',JSON.stringify([{id:Number.MAX_SAFE_INTEGER,nombre:' A ',precio:0,cupos:0,extra:{a:1}}]));
+  await app.cargar();assert.deepEqual(app.listar(),[{id:Number.MAX_SAFE_INTEGER,nombre:'A',precio:0,cupos:0}]);
+  assert.throws(()=>app.agregar('Nuevo',0,0),/identificadores seguros/);
+  await fs.writeFile('cursos.json',JSON.stringify([{id:1,nombre:'A',precio:Number.MAX_VALUE,cupos:0},{id:2,nombre:'B',precio:Number.MAX_VALUE,cupos:0}]));
+  await app.cargar();assert.throws(()=>app.estadisticas(),/Estadísticas fuera de rango/);
+})().catch(error=>{console.error(error);process.exitCode=1});
+`;
+    fs.writeFileSync(path.join(dir,'verificar.cjs'),harness);
+    const r=ejecutar('verificar.cjs',dir);assert.equal(r.status,0,r.stderr);
+});
+
+test('M04: simulación separada del REPL y demo de avance con contrato entero',()=>{
+    const {html}=replFuentes04();
+    const ids=['nodeReplCmd','nodeReplMult','nodeReplMultVal','nodeReplStage','nodeReplCode'];
+    const elementos=Object.fromEntries(ids.map(id=>[id,{value:'',addEventListener(event,fn){assert.equal(event,'input');this.update=fn}}]));
+    elementos.nodeReplCmd.value='math';elementos.nodeReplMult.value='2';
+    const script=[...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('nodeReplCmd')"));
+    assert.ok(script);
+    vm.runInNewContext(script,{document:{getElementById:id=>elementos[id]}});
+    for(const [mode,expected] of [['math','42'],['const','undefined'],['await','{ ok: true }'],['help','.clear'],['save','sesion-repl.js']]){
+        elementos.nodeReplCmd.value=mode;elementos.nodeReplCmd.update();
+        assert.ok(elementos.nodeReplStage.innerHTML.includes(expected));
+        assert.ok(elementos.nodeReplStage.innerHTML.includes('Simulación REPL'));
+    }
+    for(let n=1;n<=10;n++){
+        elementos.nodeReplCmd.value='prev';elementos.nodeReplMult.value=String(n);elementos.nodeReplMult.update();
+        assert.ok(elementos.nodeReplCode.textContent.includes('Print: '+42*n));
+    }
+    const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const preset=decode(html.match(/data-code="([^"]*)"/)[1]);
+    const source=preset.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const out={};const ctx={document:{getElementById:()=>out}};
+    vm.runInNewContext(source,ctx);
+    assert.match(out.innerHTML,/8\/17 \(47%\)/);
+    assert.match(out.innerHTML,/60\/60 \(100%\)/);
+    for(const expr of ["registrarAvance(1,1.5)","registrarAvance(1,NaN)","registrarAvance(1,'3')","registrarAvance(1,18)","agregarCurso(1,'Duplicado',2)","agregarCurso(3,'Vacío',0)"]){
+        assert.throws(()=>vm.runInNewContext(expr,ctx),/inválido/);
+    }
+    assert.equal(vm.runInNewContext('catalogo[0].completadas',ctx),8);
+});
+
+test('M04: laboratorio guiado literal conserva cupos, suma y archivo JSON',t=>{
+    const {guia}=replFuentes04();
+    const lab=guia.split('## 15. Laboratorio guiado paso a paso')[1].split('## 16.')[0];
+    const blocks=[...lab.matchAll(/\x60{3}js\n([\s\S]*?)\x60{3}/g)].map(m=>m[1].trim());
+    assert.equal(blocks.length,7);
+    const dir=temporal(t);
+    // El laboratorio pide esperar el prompt tras cada await; emula esa espera encadenando las dos operaciones.
+    const [req,write,read]=blocks[6].split('\n');
+    const lines=[blocks[0],blocks[1].replace(/\n/g,' '),...blocks.slice(2,6).flatMap(b=>b.split('\n')),req,
+        'await (async () => { '+write+'; console.log(JSON.stringify('+read+')) })()'];
+    const result=repl04(dir,lines);
+    assert.doesNotMatch(result,/Uncaught|SyntaxError/);
+    assert.match(result,/> 250000\n/);
+    const rows=JSON.parse(fs.readFileSync(path.join(dir,'catalogo.json'),'utf8'));
+    assert.equal(rows.length,3);
+    assert.equal(rows.find(c=>c.nombre==='Git').cupos,14);
+    assert.equal(rows.reduce((sum,c)=>sum+c.precio,0),250000);
+    assert.ok(result.includes(JSON.stringify(rows)));
+});
