@@ -30,11 +30,11 @@
             <ol type="A">
                 <li>Leer hora, minutos y segundos actuales con <code>new Date()</code>.</li>
                 <li>Formatear cada componente a dos dígitos con <code>padStart(2, "0")</code>.</li>
-                <li>Actualizar la vista cada segundo con <code>setInterval()</code> evitando fugas al reiniciar.</li>
+                <li>Solicitar refresco cada segundo con <code>setInterval()</code>, recalculando Date en lugar de contar callbacks; en el cronómetro detener su intervalo al pausar o reiniciar.</li>
             </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Muestra siempre dos dígitos (00–23, 00–59).</li><li>Sincroniza el primer pintado sin esperar 1 segundo inicial.</li><li>Permite pausar/reanudar o cambiar formato sin crear intervalos duplicados.</li></ul>
-            <p><strong>Resultado esperado:</strong> el reloj digital avanza cada segundo con formato uniforme y sin saltos visuales.</p>
+            <ul><li>Muestra dos dígitos de hora (00–23 en 24 h, 01–12 en 12 h), minuto y segundo (00–59).</li><li>Sincroniza el primer pintado sin esperar 1 segundo inicial.</li><li>Permite pausar y reanudar el cronómetro o cambiar el formato del reloj sin crear intervalos duplicados.</li></ul>
+            <p><strong>Resultado esperado:</strong> el reloj refleja la hora del sistema con formato uniforme; si se retrasa un callback, el siguiente pintado recupera la hora actual.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
             <article class="academy-card-panel">
@@ -58,7 +58,7 @@
         </header>
 
         <!-- Carcasa original del reloj digital (100% funcional con main.js) -->
-        <div class="reloj">
+        <div class="reloj" role="timer" aria-label="Hora actual" aria-live="off">
             <div class="hora"></div>
             <div class="min"></div>
             <div class="seg"></div>
@@ -78,7 +78,7 @@
                 </select>
             </div>
             <div class="crono-box">
-                <span class="crono-display" id="cronoDisplay">00:00.0</span>
+                <span class="crono-display" id="cronoDisplay" role="timer" aria-label="Cronómetro" aria-live="off">00:00.0</span>
                 <div class="reloj-controles">
                     <button type="button" class="reloj-btn" id="btnCronoToggle">▶ Iniciar cronómetro</button>
                     <button type="button" class="reloj-btn" id="btnCronoReset">↺ Reiniciar</button>
@@ -110,71 +110,72 @@
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>Date obtiene el instante actual; Intl.DateTimeFormat calcula los componentes de otra zona. El reloj usa un intervalo fijo; el cronómetro mide tiempo transcurrido con performance.now.</p>
-            <h3>Casos de prueba</h3><p>Formato 24 h: 00–23; cambiar a 12 h: 01–12 con AM/PM; cambiar zona: hora y fecha correspondientes; iniciar cronómetro, pausar y esperar: valor estable; reanudar: continúa; reiniciar: 00:00.0.</p>
+            <p>Date obtiene el instante actual; Intl.DateTimeFormat calcula los componentes de otra zona. El reloj solicita un intervalo de 1000 ms sin garantía de puntualidad; cada callback recupera Date. El cronómetro mide tiempo transcurrido con performance.now(), monotónico, y usa el intervalo solo para refrescar. El lector de pantalla puede consultar los temporizadores sin recibir anuncios en cada actualización.</p>
+            <h3>Casos de prueba</h3><p>Formato 24 h: 00–23; cambiar a 12 h: 01–12 con AM/PM; cambiar zona: hora y fecha correspondientes; iniciar cronómetro, pausar y esperar: valor estable; reanudar: continúa desde el acumulado sin contar la pausa; reiniciar: 00:00.0 y se cancela el intervalo del cronómetro. El reloj permanece activo.</p>
             <p><strong>Alternativa válida:</strong> Separar el formateo de la fecha en una función que reciba un instante y una zona.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
             <pre class="code-block"><code>/**
  * ==============================================================================
  * 🕰️ RELOJ DIGITAL MASTER: DATE, ZONAS HORARIAS, FORMATO 12H/24H Y CRONÓMETRO
+ * Usa controles de index.html, Date e Intl para hora civil y performance.now() para medir tiempo transcurrido.
  * ==============================================================================
  */
-"use strict";
+&quot;use strict&quot;;
 
-// Constante addZeros: almacena la función flecha que procesa esta acción en Reloj.
-const addZeros = (n) =&gt; String(n).padStart(2, "0");
+// Convierte el número en texto y añade un cero a la izquierda si tiene un solo dígito.
+const addZeros = (n) =&gt; String(n).padStart(2, &quot;0&quot;);
 
-// Bandera booleana use12h (false) que controla el estado activo de esta operación.
+// El formato 24 horas es inicial; true presenta horas de 1 a 12 y el sufijo AM/PM.
 let use12h = false;
-// Prepara timeZone con el valor derivado de "local".
-let timeZone = "local";
+// &quot;local&quot; usa la configuración del dispositivo; las demás opciones son zonas IANA.
+let timeZone = &quot;local&quot;;
 
-// Referencia el nodo ".hora" en horaEl para leer entradas o reflejar cambios en pantalla.
-const horaEl = document.querySelector(".hora");
-// Referencia el nodo ".min" en minEl para leer entradas o reflejar cambios en pantalla.
-const minEl = document.querySelector(".min");
-// Referencia el nodo ".seg" en segEl para leer entradas o reflejar cambios en pantalla.
-const segEl = document.querySelector(".seg");
-// Referencia el nodo "relojFecha" en fechaEl para leer entradas o reflejar cambios en pantalla.
-const fechaEl = document.getElementById("relojFecha");
-// Referencia el nodo "btnFormato" en btnFormato para leer entradas o reflejar cambios en pantalla.
-const btnFormato = document.getElementById("btnFormato");
-// Referencia el nodo "zonaHoraria" en zonaSelect para leer entradas o reflejar cambios en pantalla.
-const zonaSelect = document.getElementById("zonaHoraria");
+// Referencia el nodo &quot;.hora&quot; en horaEl para leer entradas o reflejar cambios en pantalla.
+const horaEl = document.querySelector(&quot;.hora&quot;);
+// Referencia el nodo &quot;.min&quot; en minEl para leer entradas o reflejar cambios en pantalla.
+const minEl = document.querySelector(&quot;.min&quot;);
+// Referencia el nodo &quot;.seg&quot; en segEl para leer entradas o reflejar cambios en pantalla.
+const segEl = document.querySelector(&quot;.seg&quot;);
+// Referencia el nodo &quot;relojFecha&quot; en fechaEl para leer entradas o reflejar cambios en pantalla.
+const fechaEl = document.getElementById(&quot;relojFecha&quot;);
+// Referencia el nodo &quot;btnFormato&quot; en btnFormato para leer entradas o reflejar cambios en pantalla.
+const btnFormato = document.getElementById(&quot;btnFormato&quot;);
+// Referencia el nodo &quot;zonaHoraria&quot; en zonaSelect para leer entradas o reflejar cambios en pantalla.
+const zonaSelect = document.getElementById(&quot;zonaHoraria&quot;);
 
-// Constante actualizarHora: almacena la función flecha que procesa esta acción en Reloj.
+// Recalcula hora y fecha a partir del instante actual en cada actualización; no acumula segundos de callbacks.
 const actualizarHora = () =&gt; {
     // Obtiene la marca temporal actual en now para formatear o medir el instante.
     const now = new Date();
-    // Prepara h con el valor derivado de now.getHours().
+    // Date obtiene las horas de la zona local del dispositivo.
     let h = now.getHours();
-    // Prepara m con el valor derivado de now.getMinutes().
+    // Los minutos pertenecen al mismo instante local.
     let m = now.getMinutes();
-    // Prepara s con el valor derivado de now.getSeconds().
+    // Los segundos completan la hora mostrada.
     let s = now.getSeconds();
 
-    // Compara valor y tipo sin coerción implícita (timeZone !== "local").
-    if (timeZone !== "local") {
-        // Prepara parts con el valor derivado de new Intl.DateTimeFormat("en-GB", {.
-        const parts = new Intl.DateTimeFormat("en-GB", {
+    // Compara valor y tipo sin coerción implícita (timeZone !== &quot;local&quot;).
+    if (timeZone !== &quot;local&quot;) {
+        // Intl descompone el mismo instante en hora, minuto y segundo de la zona elegida.
+        const parts = new Intl.DateTimeFormat(&quot;en-GB&quot;, {
             timeZone,
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
+            hour: &quot;2-digit&quot;,
+            minute: &quot;2-digit&quot;,
+            second: &quot;2-digit&quot;,
             hour12: false
         }).formatToParts(now);
-        h = Number(parts.find((p) =&gt; p.type === "hour").value);
-        m = Number(parts.find((p) =&gt; p.type === "minute").value);
-        s = Number(parts.find((p) =&gt; p.type === "second").value);
+        h = Number(parts.find((p) =&gt; p.type === &quot;hour&quot;).value);
+        m = Number(parts.find((p) =&gt; p.type === &quot;minute&quot;).value);
+        s = Number(parts.find((p) =&gt; p.type === &quot;second&quot;).value);
     }
 
-    // Prepara suffix con el valor derivado de "".
-    let suffix = "";
+    // Sin sufijo en formato 24 horas; en 12 horas se distingue mañana y tarde.
+    let suffix = &quot;&quot;;
     // Bifurca la lógica cuando se cumple (use12h).
     if (use12h) {
-        suffix = h &gt;= 12 ? " PM" : " AM";
-        h = h % 12 || 12;
+        suffix = h &gt;= 12 ? &quot; PM&quot; : &quot; AM&quot;; // El mediodía es PM y la medianoche AM.
+        h = h % 12 || 12; // La medianoche y el mediodía se muestran como 12, no 00.
     }
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
@@ -187,56 +188,57 @@ const actualizarHora = () =&gt; {
     // Bifurca la lógica cuando se cumple (fechaEl).
     if (fechaEl) {
         // Constante opts: construye el objeto de configuración o estado para Reloj.
-        const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-        // Compara valor y tipo sin coerción implícita (timeZone !== "local").
-        if (timeZone !== "local") opts.timeZone = timeZone;
+        const opts = { weekday: &quot;long&quot;, year: &quot;numeric&quot;, month: &quot;long&quot;, day: &quot;numeric&quot; };
+        // Compara valor y tipo sin coerción implícita (timeZone !== &quot;local&quot;).
+        if (timeZone !== &quot;local&quot;) opts.timeZone = timeZone;
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        fechaEl.textContent = new Intl.DateTimeFormat("es-ES", opts).format(now);
+        fechaEl.textContent = new Intl.DateTimeFormat(&quot;es-ES&quot;, opts).format(now);
     }
 };
 
 // Bifurca la lógica cuando se cumple (btnFormato).
 if (btnFormato) {
-    // Escucha el evento "click" en btnFormato para actualizar el estado y la vista ante la interacción.
-    btnFormato.addEventListener("click", () =&gt; {
+    // Escucha el evento &quot;click&quot; en btnFormato para actualizar el estado y la vista ante la interacción.
+    btnFormato.addEventListener(&quot;click&quot;, () =&gt; {
         use12h = !use12h;
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        btnFormato.textContent = `Formato: ${use12h ? "12h" : "24h"}`;
+        btnFormato.textContent = `Formato: ${use12h ? &quot;12h&quot; : &quot;24h&quot;}`;
         actualizarHora();
     });
 }
 
 // Bifurca la lógica cuando se cumple (zonaSelect).
 if (zonaSelect) {
-    // Escucha el evento "change" en zonaSelect para actualizar el estado y la vista ante la interacción.
-    zonaSelect.addEventListener("change", () =&gt; {
+    // Escucha el evento &quot;change&quot; en zonaSelect para actualizar el estado y la vista ante la interacción.
+    zonaSelect.addEventListener(&quot;change&quot;, () =&gt; {
         timeZone = zonaSelect.value;
         actualizarHora();
     });
 }
 
-actualizarHora();
+actualizarHora(); // Primer pintado inmediato.
+// Solicita actualizaciones cada segundo; el navegador puede retrasarlas (por ejemplo, en otra pestaña).
 setInterval(actualizarHora, 1000);
 
 // Cronómetro de precisión basado en performance.now()
-const cronoDisplay = document.getElementById("cronoDisplay");
-// Referencia el nodo "btnCronoToggle" en btnCronoToggle para leer entradas o reflejar cambios en pantalla.
-const btnCronoToggle = document.getElementById("btnCronoToggle");
-// Referencia el nodo "btnCronoReset" en btnCronoReset para leer entradas o reflejar cambios en pantalla.
-const btnCronoReset = document.getElementById("btnCronoReset");
+const cronoDisplay = document.getElementById(&quot;cronoDisplay&quot;);
+// Referencia el nodo &quot;btnCronoToggle&quot; en btnCronoToggle para leer entradas o reflejar cambios en pantalla.
+const btnCronoToggle = document.getElementById(&quot;btnCronoToggle&quot;);
+// Referencia el nodo &quot;btnCronoReset&quot; en btnCronoReset para leer entradas o reflejar cambios en pantalla.
+const btnCronoReset = document.getElementById(&quot;btnCronoReset&quot;);
 
-// Bandera booleana cronoRunning (false) que controla el estado activo de esta operación.
+// true significa que hay un tramo activo de cronómetro; false mantiene el último acumulado.
 let cronoRunning = false;
-// Valor numérico inicial cronoStart (0) usado como punto de partida o límite.
+// Marca monotónica del inicio del tramo activo, en milisegundos.
 let cronoStart = 0;
-// Valor numérico inicial cronoElapsed (0) usado como punto de partida o límite.
+// Acumula únicamente tramos completados antes de las pausas.
 let cronoElapsed = 0;
-// Prepara cronoTimer con el valor derivado de null.
+// Guarda el identificador del único intervalo de refresco para cancelarlo al pausar o reiniciar.
 let cronoTimer = null;
 
-// Función renderCrono (sin parámetros): encapsula esta lógica de Reloj.
+// Representa la duración medida; el intervalo de refresco no es la fuente de tiempo.
 function renderCrono() {
-    // Prepara totalMs con el valor derivado de cronoElapsed + (cronoRunning ? performance.n….
+    // Suma al acumulado solo el tramo activo, medido con reloj monotónico.
     const totalMs = cronoElapsed + (cronoRunning ? performance.now() - cronoStart : 0);
     // Calcula mins aplicando operaciones numéricas nativas de Math.
     const mins = Math.floor(totalMs / 60000);
@@ -250,23 +252,23 @@ function renderCrono() {
 
 // Bifurca la lógica cuando se cumple (btnCronoToggle).
 if (btnCronoToggle) {
-    // Escucha el evento "click" en btnCronoToggle para actualizar el estado y la vista ante la interacción.
-    btnCronoToggle.addEventListener("click", () =&gt; {
+    // Escucha el evento &quot;click&quot; en btnCronoToggle para actualizar el estado y la vista ante la interacción.
+    btnCronoToggle.addEventListener(&quot;click&quot;, () =&gt; {
         // Bifurca la lógica cuando se cumple (cronoRunning).
         if (cronoRunning) {
             cronoElapsed += performance.now() - cronoStart;
             cronoRunning = false;
             clearInterval(cronoTimer);
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            btnCronoToggle.textContent = "▶ Reanudar";
-            btnCronoToggle.classList.remove("academy-feedback-success"); // Retira el indicador de actividad al pausar.
+            btnCronoToggle.textContent = &quot;▶ Reanudar&quot;;
+            btnCronoToggle.classList.remove(&quot;academy-feedback-success&quot;); // Retira el indicador de actividad al pausar.
         } else {
             cronoStart = performance.now();
             cronoRunning = true;
             cronoTimer = setInterval(renderCrono, 100);
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            btnCronoToggle.textContent = "⏸ Pausar";
-            btnCronoToggle.classList.add("academy-feedback-success"); // Identifica el cronómetro activo.
+            btnCronoToggle.textContent = &quot;⏸ Pausar&quot;;
+            btnCronoToggle.classList.add(&quot;academy-feedback-success&quot;); // Identifica el cronómetro activo.
         }
         renderCrono();
     });
@@ -274,15 +276,15 @@ if (btnCronoToggle) {
 
 // Bifurca la lógica cuando se cumple (btnCronoReset).
 if (btnCronoReset) {
-    // Escucha el evento "click" en btnCronoReset para actualizar el estado y la vista ante la interacción.
-    btnCronoReset.addEventListener("click", () =&gt; {
+    // Escucha el evento &quot;click&quot; en btnCronoReset para actualizar el estado y la vista ante la interacción.
+    btnCronoReset.addEventListener(&quot;click&quot;, () =&gt; {
         cronoRunning = false;
         cronoElapsed = 0;
         clearInterval(cronoTimer);
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         if (btnCronoToggle) { // Restablece el control después del reinicio.
-            btnCronoToggle.textContent = "▶ Iniciar cronómetro";
-            btnCronoToggle.classList.remove("academy-feedback-success"); // El cronómetro ya no está activo.
+            btnCronoToggle.textContent = &quot;▶ Iniciar cronómetro&quot;;
+            btnCronoToggle.classList.remove(&quot;academy-feedback-success&quot;); // El cronómetro ya no está activo.
         }
         renderCrono();
     });

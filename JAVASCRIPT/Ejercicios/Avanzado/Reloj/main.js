@@ -1,16 +1,17 @@
 /**
  * ==============================================================================
  * 🕰️ RELOJ DIGITAL MASTER: DATE, ZONAS HORARIAS, FORMATO 12H/24H Y CRONÓMETRO
+ * Usa controles de index.html, Date e Intl para hora civil y performance.now() para medir tiempo transcurrido.
  * ==============================================================================
  */
 "use strict";
 
-// Constante addZeros: almacena la función flecha que procesa esta acción en Reloj.
+// Convierte el número en texto y añade un cero a la izquierda si tiene un solo dígito.
 const addZeros = (n) => String(n).padStart(2, "0");
 
-// Bandera booleana use12h (false) que controla el estado activo de esta operación.
+// El formato 24 horas es inicial; true presenta horas de 1 a 12 y el sufijo AM/PM.
 let use12h = false;
-// Prepara timeZone con el valor derivado de "local".
+// "local" usa la configuración del dispositivo; las demás opciones son zonas IANA.
 let timeZone = "local";
 
 // Referencia el nodo ".hora" en horaEl para leer entradas o reflejar cambios en pantalla.
@@ -26,20 +27,20 @@ const btnFormato = document.getElementById("btnFormato");
 // Referencia el nodo "zonaHoraria" en zonaSelect para leer entradas o reflejar cambios en pantalla.
 const zonaSelect = document.getElementById("zonaHoraria");
 
-// Constante actualizarHora: almacena la función flecha que procesa esta acción en Reloj.
+// Recalcula hora y fecha a partir del instante actual en cada actualización; no acumula segundos de callbacks.
 const actualizarHora = () => {
     // Obtiene la marca temporal actual en now para formatear o medir el instante.
     const now = new Date();
-    // Prepara h con el valor derivado de now.getHours().
+    // Date obtiene las horas de la zona local del dispositivo.
     let h = now.getHours();
-    // Prepara m con el valor derivado de now.getMinutes().
+    // Los minutos pertenecen al mismo instante local.
     let m = now.getMinutes();
-    // Prepara s con el valor derivado de now.getSeconds().
+    // Los segundos completan la hora mostrada.
     let s = now.getSeconds();
 
     // Compara valor y tipo sin coerción implícita (timeZone !== "local").
     if (timeZone !== "local") {
-        // Prepara parts con el valor derivado de new Intl.DateTimeFormat("en-GB", {.
+        // Intl descompone el mismo instante en hora, minuto y segundo de la zona elegida.
         const parts = new Intl.DateTimeFormat("en-GB", {
             timeZone,
             hour: "2-digit",
@@ -52,12 +53,12 @@ const actualizarHora = () => {
         s = Number(parts.find((p) => p.type === "second").value);
     }
 
-    // Prepara suffix con el valor derivado de "".
+    // Sin sufijo en formato 24 horas; en 12 horas se distingue mañana y tarde.
     let suffix = "";
     // Bifurca la lógica cuando se cumple (use12h).
     if (use12h) {
-        suffix = h >= 12 ? " PM" : " AM";
-        h = h % 12 || 12;
+        suffix = h >= 12 ? " PM" : " AM"; // El mediodía es PM y la medianoche AM.
+        h = h % 12 || 12; // La medianoche y el mediodía se muestran como 12, no 00.
     }
 
     // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
@@ -98,7 +99,8 @@ if (zonaSelect) {
     });
 }
 
-actualizarHora();
+actualizarHora(); // Primer pintado inmediato.
+// Solicita actualizaciones cada segundo; el navegador puede retrasarlas (por ejemplo, en otra pestaña).
 setInterval(actualizarHora, 1000);
 
 // Cronómetro de precisión basado en performance.now()
@@ -108,18 +110,18 @@ const btnCronoToggle = document.getElementById("btnCronoToggle");
 // Referencia el nodo "btnCronoReset" en btnCronoReset para leer entradas o reflejar cambios en pantalla.
 const btnCronoReset = document.getElementById("btnCronoReset");
 
-// Bandera booleana cronoRunning (false) que controla el estado activo de esta operación.
+// true significa que hay un tramo activo de cronómetro; false mantiene el último acumulado.
 let cronoRunning = false;
-// Valor numérico inicial cronoStart (0) usado como punto de partida o límite.
+// Marca monotónica del inicio del tramo activo, en milisegundos.
 let cronoStart = 0;
-// Valor numérico inicial cronoElapsed (0) usado como punto de partida o límite.
+// Acumula únicamente tramos completados antes de las pausas.
 let cronoElapsed = 0;
-// Prepara cronoTimer con el valor derivado de null.
+// Guarda el identificador del único intervalo de refresco para cancelarlo al pausar o reiniciar.
 let cronoTimer = null;
 
-// Función renderCrono (sin parámetros): encapsula esta lógica de Reloj.
+// Representa la duración medida; el intervalo de refresco no es la fuente de tiempo.
 function renderCrono() {
-    // Prepara totalMs con el valor derivado de cronoElapsed + (cronoRunning ? performance.n….
+    // Suma al acumulado solo el tramo activo, medido con reloj monotónico.
     const totalMs = cronoElapsed + (cronoRunning ? performance.now() - cronoStart : 0);
     // Calcula mins aplicando operaciones numéricas nativas de Math.
     const mins = Math.floor(totalMs / 60000);

@@ -3,10 +3,9 @@
  * 🎨 EJERCICIO PRÁCTICO: TEXTURIZADOR INTERACTIVO CON LA API DE DRAG & DROP
  * ==============================================================================
  * Archivo: main.js
- * Propósito: Permitir arrastrar cualquiera de las miniaturas (.textura1, .textura2,
- *            .textura3), transferir su identificador numérico mediante el objeto
- *            nativo 'e.dataTransfer' y aplicar dinámicamente la textura sobre la
- *            zona receptora ('.zona').
+ * Propósito: Aplicar cualquiera de las ocho texturas locales (1–8) de index.html
+ *            mediante Drag & Drop, clic o teclado. Solo un arrastre real usa
+ *            dataTransfer; el estado diferencia los tres caminos.
  * Documentación pedagógica detallada línea por línea.
  * ==============================================================================
  */
@@ -15,7 +14,7 @@
 // 1. DIRECTIVA DE MODO ESTRICTO Y SELECCIÓN DE ELEMENTOS DEL DOM
 // ==============================================================================
 
-// Activamos el modo estricto para garantizar código seguro y prevenir variables no declaradas
+// El modo estricto detecta, entre otros casos, asignaciones a variables no declaradas; no garantiza por sí solo seguridad.
 "use strict";
 
 // Seleccionamos la zona receptora ('.zona') donde se soltarán y aplicarán las texturas
@@ -28,6 +27,14 @@ const hijos = document.querySelector(".texturas");
 const estadoTransfer = document.getElementById("estadoTransfer");
 // Referencia el nodo "btnResetZona" en btnResetZona para leer entradas o reflejar cambios en pantalla.
 const btnResetZona = document.getElementById("btnResetZona");
+let arrastrePendiente = false; // Distingue dragend sin drop de un arrastre que ya terminó en la zona.
+
+// Quita el borde de arrastre y restaura la instrucción acorde con el fondo que permanece.
+const restaurarZona = () => {
+    zona.classList.remove("zona-activa"); // Elimina la señal temporal de que se puede soltar.
+    zona.setAttribute("data-mensaje", zona.classList.contains("zona-aplicada")
+        ? "Arrastra otra miniatura para cambiar la textura" : "Arrastra y suelta una textura aquí");
+};
 
 
 // ==============================================================================
@@ -35,10 +42,11 @@ const btnResetZona = document.getElementById("btnResetZona");
 // ==============================================================================
 
 // Declaramos 'cambiarTextura' antes del bucle 'for' por buena práctica de orden de declaración.
-// Esta función recibe el número de textura 'n' (1, 2 o 3) y el objeto del evento 'e':
+// Recibe el índice local n (1–8) y el evento dragstart que contiene DataTransfer.
 const cambiarTextura = (n, e) => {
     // Almacenamos el índice 'n' bajo la clave "textura" dentro del contenedor temporal e.dataTransfer
-    e.dataTransfer.setData("textura", n);
+    e.dataTransfer.setData("textura", String(n)); // DataTransfer transporta cadenas, incluso si el identificador es numérico.
+    arrastrePendiente = true; // Aún no hay confirmación de que el dato llegue a la zona.
 
     // Añadimos la clase visual '.arrastrando' a la miniatura que el usuario acaba de sujetar
     e.currentTarget.classList.add("arrastrando");
@@ -47,6 +55,7 @@ const cambiarTextura = (n, e) => {
     if (estadoTransfer) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
         estadoTransfer.textContent = `dragstart ➔ e.dataTransfer.setData("textura", "${n}")`;
+        estadoTransfer.classList.remove("academy-feedback-success", "academy-feedback-error"); // Todavía no se ha aplicado una textura.
     }
 
     // Registramos en consola el inicio del transporte de la textura
@@ -58,25 +67,26 @@ const cambiarTextura = (n, e) => {
 // 3. REGISTRO DINÁMICO DE EVENTOS DEL OBJETO EN CADA MINIATURA (.textura1..N)
 // ==============================================================================
 
-// Aplica una textura sobre .zona (usado tanto en drop como al hacer clic directo en móvil)
-const aplicarTextura = (n) => {
-    const indice = Number(n); // Solo acepta índices de texturas locales existentes.
-    if (!Number.isInteger(indice) || indice < 1 || indice > hijos.children.length) return;
-    n = indice;
+// Aplica una textura local; origen distingue un drop de una selección directa sin dataTransfer.
+const aplicarTextura = (n, origen) => {
+    const indice = Number(n); // Convierte el identificador de texto recibido por drop.
+    // Acepta solo los identificadores canónicos que emite la galería; no URL, espacios ni notación exponencial.
+    if (!Number.isInteger(indice) || indice < 1 || indice > hijos.children.length || String(indice) !== String(n)) return false;
+    n = indice; // Desde aquí la selección y la ruta se calculan con el entero validado.
     const ext = Number(n) <= 3 ? "jpg" : "svg"; // Texturas 1–3 en JPG y 4–8 en SVG
     const ruta = `img/textura${n}.${ext}`; // Ruta relativa de la textura
 
     // Usamos style.backgroundImage para preservar background-size: cover y background-repeat
     zona.style.backgroundImage = `url("${ruta}")`;
-    // Ejecuta esta operación dentro del flujo interactivo (zona.classList.remove("zona-activa");).
+    // Finaliza el resaltado temporal del arrastre, ya que el fondo está aplicado.
     zona.classList.remove("zona-activa");
-    // Ejecuta esta operación dentro del flujo interactivo (zona.classList.add("zona-aplicada");).
+    // Conserva el estado visual de selección hasta que se cambie o reinicie.
     zona.classList.add("zona-aplicada");
     zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (${ruta})`);
 
     // Resalta la miniatura activa en la galería superior
     Array.from(hijos.children).forEach((el, idx) => {
-        // Ejecuta esta operación dentro del flujo interactivo (el.classList.toggle("textura-activa", idx + ).
+        // idx empieza en 0; la numeración visible de la textura empieza en 1.
         el.classList.toggle("textura-activa", idx + 1 === Number(n));
         el.setAttribute("aria-pressed", String(idx + 1 === Number(n))); // Expone la textura seleccionada.
     });
@@ -84,10 +94,14 @@ const aplicarTextura = (n) => {
     // Bifurca la lógica cuando se cumple (estadoTransfer).
     if (estadoTransfer) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
+        estadoTransfer.textContent = origen === "drop"
+            ? `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`
+            : `Textura ${n} aplicada por ${origen}; sin dataTransfer ✅`;
+        estadoTransfer.classList.remove("academy-feedback-error"); // Retira el diagnóstico de un intento previo.
         estadoTransfer.classList.add("academy-feedback-success"); // Confirma la aplicación de la textura.
     }
-    console.log(`[textura] Textura #${n} aplicada con éxito: url("${ruta}")`);
+    console.log(`[textura] Textura #${n} aplicada por ${origen}: url("${ruta}")`);
+    return true; // Permite al evento drop distinguir dato válido y rechazado.
 };
 
 // Recorremos dinámicamente todos los hijos de '.texturas' desde 1 hasta 'hijos.children.length':
@@ -99,21 +113,31 @@ for (let i = 1; i <= hijos.children.length; i++) {
     miniatura.draggable = true;
     miniatura.tabIndex = 0; // Permite alcanzar la textura mediante Tab.
     miniatura.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aplicarTextura(i); }
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault(); // Evita el desplazamiento con Espacio al activar el control.
+            aplicarTextura(i, "teclado"); // Usa la misma validación, sin inventar un DataTransfer.
+        }
     });
 
     // 1. Evento 'dragstart': Se dispara en el instante en que el usuario comienza a arrastrar la miniatura
     miniatura.addEventListener("dragstart", (e) => cambiarTextura(i, e));
 
     // 2. Evento 'click': Respaldo táctil/directo para aplicar la textura con un solo clic
-    miniatura.addEventListener("click", () => aplicarTextura(i));
+    miniatura.addEventListener("click", () => aplicarTextura(i, "clic"));
 
     // 3. Evento 'dragend': Se dispara cuando termina el arrastre (se haya soltado dentro o fuera de la zona)
     miniatura.addEventListener("dragend", (e) => {
         // Quitamos la clase '.arrastrando' para devolverle el 100% de opacidad a la miniatura
         e.currentTarget.classList.remove("arrastrando");
-        // Quitamos el resaltado temporal de la zona por si el usuario canceló el arrastre
-        zona.classList.remove("zona-activa");
+        // Si el drop no terminó en la zona, no dejamos borde ni diagnóstico de transporte pendiente.
+        if (arrastrePendiente) {
+            restaurarZona();
+            arrastrePendiente = false; // El dragend ya consumió la cancelación.
+            if (estadoTransfer) {
+                estadoTransfer.textContent = "Arrastre cancelado; el fondo no cambió.";
+                estadoTransfer.classList.remove("academy-feedback-success", "academy-feedback-error");
+            }
+        }
     });
 }
 
@@ -139,15 +163,7 @@ zona.addEventListener("dragover", (e) => {
 
 // 3. Evento 'dragleave': Se activa si el cursor sale de '.zona' sin haber soltado la textura
 zona.addEventListener("dragleave", () => {
-    // Removemos el borde iluminado cian
-    zona.classList.remove("zona-activa");
-
-    // Restauramos el texto orientativo según haya o no una textura previamente aplicada
-    const tieneTextura = zona.classList.contains("zona-aplicada");
-    zona.setAttribute(
-        "data-mensaje",
-        tieneTextura ? "Arrastra otra miniatura para cambiar la textura" : "Arrastra y suelta una textura aquí"
-    );
+    restaurarZona(); // Salir de la zona no cambia el patrón elegido.
 });
 
 // 4. Evento 'drop': Se dispara cuando el usuario suelta el clic del ratón dentro de '.zona'
@@ -156,13 +172,17 @@ zona.addEventListener("drop", (e) => {
     e.preventDefault();
 
     // Extraemos el número de textura que fue guardado durante 'dragstart' bajo la clave "textura"
-    let n = e.dataTransfer.getData("textura");
-
-    // Validamos que 'n' exista (por si el usuario arrastró un texto o elemento externo ajeno)
-    if (!n) return;
-
-    // Aplica la textura correspondiente (.jpg o .svg) sobre la zona receptora
-    aplicarTextura(n);
+    const n = e.dataTransfer.getData("textura");
+    arrastrePendiente = false; // El gesto terminó aquí, sea válido o no.
+    // Solo una transferencia válida cambia el fondo; un dato externo no deja un estado visual activo.
+    if (!aplicarTextura(n, "drop")) {
+        restaurarZona();
+        if (estadoTransfer) {
+            estadoTransfer.textContent = "Textura no válida; el fondo no cambió.";
+            estadoTransfer.classList.remove("academy-feedback-success");
+            estadoTransfer.classList.add("academy-feedback-error");
+        }
+    }
 });
 
 
@@ -176,7 +196,8 @@ if (btnResetZona) {
     btnResetZona.addEventListener("click", () => {
         // Limpiamos la imagen de fondo en línea y las clases de estado
         zona.style.backgroundImage = "none";
-        // Ejecuta esta operación dentro del flujo interactivo (zona.classList.remove("zona-activa", "zona-a).
+        arrastrePendiente = false; // Reiniciar también cierra cualquier estado transitorio.
+        // Quita señales de arrastre y de aplicación; la zona vuelve al estado inicial.
         zona.classList.remove("zona-activa", "zona-aplicada");
         zona.setAttribute("data-mensaje", "Arrastra y suelta una textura aquí");
 
@@ -190,7 +211,7 @@ if (btnResetZona) {
         if (estadoTransfer) {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             estadoTransfer.textContent = `e.dataTransfer.getData("textura") ➔ esperando arrastre...`;
-            estadoTransfer.classList.remove("academy-feedback-success"); // Retira la confirmación anterior.
+            estadoTransfer.classList.remove("academy-feedback-success", "academy-feedback-error"); // Retira el diagnóstico anterior.
         }
 
         console.log("[reset] Lienzo .zona restaurado a su estado inicial.");

@@ -2360,6 +2360,73 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
 
+  // Selección, arrastre real de DataTransfer y rechazo sin cambiar el fondo.
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Texturizador/index.html');
+  {
+    const d=page(),w=browser(),zone=d.querySelector('.zona'),status=d.getElementById('estadoTransfer');
+    const t=n=>d.querySelector('.textura'+n),drag=(el,type,dt)=>el.dispatchEvent(new w.DragEvent(type,{bubbles:true,cancelable:true,dataTransfer:dt}));
+    check('JS Texturizador: ocho botones accesibles',Array.from(d.querySelectorAll('.texturas > *')).length===8&&[1,2,3,4,5,6,7,8].every(n=>t(n).getAttribute('role')==='button'&&t(n).tabIndex===0&&t(n).hasAttribute('aria-label')));
+    t(4).click();check('JS Texturizador: selección directa sin simular drop',status.textContent.includes('clic; sin dataTransfer')&&t(4).getAttribute('aria-pressed')==='true'&&zone.style.backgroundImage.includes('textura4.svg'));
+    t(5).focus();t(5).dispatchEvent(new w.KeyboardEvent('keydown',{key:' ',bubbles:true,cancelable:true}));
+    check('JS Texturizador: teclado selecciona y conserva foco',d.activeElement===t(5)&&t(5).getAttribute('aria-pressed')==='true'&&t(4).getAttribute('aria-pressed')==='false'&&status.textContent.includes('teclado; sin dataTransfer'));
+    const transfer=new w.DataTransfer();drag(t(2),'dragstart',transfer);drag(zone,'dragenter',transfer);drag(zone,'drop',transfer);drag(t(2),'dragend',transfer);
+    check('JS Texturizador: DataTransfer y JPG reales',transfer.getData('textura')==='2'&&zone.style.backgroundImage.includes('textura2.jpg')&&t(2).getAttribute('aria-pressed')==='true'&&status.textContent.includes('drop'));
+    const bad=new w.DataTransfer();bad.setData('textura','1e0');drag(zone,'dragenter',bad);drag(zone,'drop',bad);
+    check('JS Texturizador: rechazo no altera fondo ni deja borde activo',zone.style.backgroundImage.includes('textura2.jpg')&&!zone.classList.contains('zona-activa')&&status.classList.contains('academy-feedback-error'));
+    const canceled=new w.DataTransfer();drag(t(3),'dragstart',canceled);drag(zone,'dragenter',canceled);drag(t(3),'dragend',canceled);
+    check('JS Texturizador: cancelación conserva selección',!zone.classList.contains('zona-activa')&&t(2).getAttribute('aria-pressed')==='true'&&!t(3).classList.contains('arrastrando'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Texturizador viewport '+width,()=>w.innerWidth===width);
+      t(2).focus();check('JS Texturizador: reflujo y foco '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===t(2));
+    }
+    d.getElementById('btnResetZona').click();check('JS Texturizador: reinicio de fondo y selección',!zone.classList.contains('zona-aplicada')&&t(2).getAttribute('aria-pressed')==='false');
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html');
+  {
+    const route='JAVASCRIPT/Ejercicios/Avanzado/Web Paint/index.html',key='webpaint_draft_v1',storage=browser().localStorage;
+    const prior=storage.getItem(key);
+    try{
+      storage.removeItem(key);await go(route,d=>Boolean(d.getElementById('canvas')));
+      const d=page(),w=browser(),by=id=>d.getElementById(id),canvas=by('canvas');
+      by('btnEraser').click();d.querySelector('[data-color="#10b981"]').click();
+      check('JS Web Paint: cambia a pincel y sincroniza paleta',by('btnBrush').getAttribute('aria-pressed')==='true'&&by('btnEraser').getAttribute('aria-pressed')==='false'&&by('paintMode').textContent.includes('Pincel'));
+      const bounds=canvas.getBoundingClientRect(),pointer=(type,id,offset=0,isPrimary=true)=>canvas.dispatchEvent(new w.PointerEvent(type,{pointerId:id,isPrimary,button:0,bubbles:true,clientX:bounds.left+30+offset,clientY:bounds.top+30+offset}));
+      const start=w.eval('history.length');
+      pointer('pointerdown',1);pointer('pointermove',2,35,false);pointer('pointerup',2,35,false);
+      check('JS Web Paint: solo el puntero activo dibuja y conserva foco',w.eval('painting&&punteroActivo===1')&&d.activeElement===canvas);
+      pointer('pointermove',1,55);pointer('pointercancel',1,55);
+      check('JS Web Paint: cancelación cierra y guarda un único trazo',!w.eval('painting')&&w.eval('history.length')===start+1);
+      const ext=d.createElement('input');d.body.append(ext);
+      const undo=id=>id.dispatchEvent(new w.KeyboardEvent('keydown',{key:'z',ctrlKey:true,bubbles:true,cancelable:true}));
+      ext.focus();check('JS Web Paint: no secuestra el undo de campos externos',undo(ext)&&w.eval('history.length')===start+1);ext.remove();
+      canvas.focus();check('JS Web Paint: undo local revierte un trazo',!undo(canvas)&&w.eval('history.length')===start);
+      d.querySelector('[data-color="#fb7185"]').click();by('btnFill').click();by('btnSaveDraft').click();
+      const saved=JSON.parse(storage.getItem(key));check('JS Web Paint: conserva clave y color del fondo',saved.version===1&&saved.fondo==='#fb7185'&&saved.png.startsWith('data:image/png;base64,'));
+      await go(route,d=>Boolean(d.getElementById('canvas')));await waitFor('Web Paint restaura borrador',()=>page().getElementById('paintMode').textContent.includes('restaurado'));
+      check('JS Web Paint: restaura PNG y color de borrador',browser().eval('canvasBg')==='#fb7185'&&browser().eval('Array.from(ctx.getImageData(0,0,1,1).data).join(",")')==='251,113,133,255');
+      for(const width of [320,375,390,768,1024,1366,1920]){
+        frame.style.width=width+'px';await waitFor('Web Paint viewport '+width,()=>browser().innerWidth===width);
+        const b=page().getElementById('btnBrush');b.focus();check('JS Web Paint: reflujo y foco '+width,page().documentElement.scrollWidth<=width+2&&page().activeElement===b);
+      }
+    }finally{if(prior===null)storage.removeItem(key);else storage.setItem(key,prior);}
+  }
+  frame.style.width='1366px';
+  await go('JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id),toggle=by('btnCronoToggle');
+    by('zonaHoraria').value='UTC';by('zonaHoraria').dispatchEvent(new w.Event('change',{bubbles:true}));by('btnFormato').click();
+    check('JS Reloj: temporizadores sin anuncios continuos',d.querySelector('.reloj').getAttribute('aria-live')==='off'&&by('cronoDisplay').getAttribute('role')==='timer'&&by('cronoDisplay').getAttribute('aria-live')==='off');
+    toggle.click();check('JS Reloj: inicia cronómetro',w.eval('cronoRunning')&&toggle.textContent.includes('Pausar'));
+    toggle.click();check('JS Reloj: pausa conserva duración',!w.eval('cronoRunning')&&toggle.textContent.includes('Reanudar'));
+    by('btnCronoReset').click();check('JS Reloj: reinicia cronómetro',by('cronoDisplay').textContent==='00:00.0'&&!w.eval('cronoRunning'));
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Reloj viewport '+width,()=>w.innerWidth===width);
+      toggle.focus();check('JS Reloj: reflujo y foco '+width,d.documentElement.scrollWidth<=width+2&&d.activeElement===toggle);
+    }
+  }
+  frame.style.width='1366px';
+
   // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
   const seq = registry.activitySequences.js;
   const sections = [

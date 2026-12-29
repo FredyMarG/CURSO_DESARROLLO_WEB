@@ -32,7 +32,7 @@
                 <li>Aplicar la textura seleccionada al soltarla en la zona objetivo.</li>
             </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Permite arrastrar cualquiera de las texturas disponibles hacia la zona de prueba.</li><li>Actualiza el fondo del lienzo destino inmediatamente al soltar.</li><li>Ofrece respaldo por teclado o clic para accesibilidad.</li></ul>
+            <ul><li>Permite arrastrar cualquiera de las texturas disponibles hacia la zona de prueba.</li><li>Actualiza el fondo del lienzo destino inmediatamente al soltar.</li><li>Ofrece respaldo por teclado o clic; explica que ese camino no usa DataTransfer.</li><li>Rechaza identificadores no válidos y restaura el estado visual al cancelar el gesto.</li></ul>
             <p><strong>Resultado esperado:</strong> al arrastrar o seleccionar una textura, la zona destino adopta su patrón visual.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -48,7 +48,7 @@
     <!-- Contenedor principal del laboratorio del Texturizador -->
     <div class="panel-texturizador">
         <span class="badge-modulo">JavaScript (Avanzado)</span>
-        <!-- Píldora superior que refleja en tiempo real el estado de dataTransfer -->
+        <!-- Región status que anuncia la procedencia y el resultado de cada acción sin mover el foco. -->
         <span class="badge-transfer" id="estadoTransfer" role="status">
             e.dataTransfer.getData("textura") ➔ esperando arrastre...
         </span>
@@ -58,16 +58,16 @@
             Arrastra cualquiera de las miniaturas de <code>.texturas</code> y suéltala sobre la <code>.zona</code> inferior para aplicar su imagen de fondo mediante la API nativa de <strong>Drag &amp; Drop</strong>.
         </p>
 
-        <!-- Selector de texturas (estructura original del ejercicio con atributo draggable="true") -->
+        <!-- Ocho opciones arrastrables; role=button y tabindex permiten activarlas con teclado, aria-pressed refleja selección y aria-label nombra el patrón. -->
         <div class="texturas">
-            <div class="textura1" draggable="true" title="Arrastra o haz clic en Textura 1"></div>
-            <div class="textura2" draggable="true" title="Arrastra o haz clic en Textura 2"></div>
-            <div class="textura3" draggable="true" title="Arrastra o haz clic en Textura 3"></div>
-            <div class="textura4" draggable="true" title="Arrastra o haz clic en Textura 4 (Hexagonal)"></div>
-            <div class="textura5" draggable="true" title="Arrastra o haz clic en Textura 5 (Carbono)"></div>
-            <div class="textura6" draggable="true" title="Arrastra o haz clic en Textura 6 (Ondas)"></div>
-            <div class="textura7" draggable="true" title="Arrastra o haz clic en Textura 7 (Circuito)"></div>
-            <div class="textura8" draggable="true" title="Arrastra o haz clic en Textura 8 (Mármol)"></div>
+            <div class="textura1" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 1" title="Arrastra o selecciona Textura 1"></div>
+            <div class="textura2" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 2" title="Arrastra o selecciona Textura 2"></div>
+            <div class="textura3" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 3" title="Arrastra o selecciona Textura 3"></div>
+            <div class="textura4" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 4 (Hexagonal)" title="Arrastra o selecciona Textura 4 (Hexagonal)"></div>
+            <div class="textura5" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 5 (Carbono)" title="Arrastra o selecciona Textura 5 (Carbono)"></div>
+            <div class="textura6" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 6 (Ondas)" title="Arrastra o selecciona Textura 6 (Ondas)"></div>
+            <div class="textura7" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 7 (Circuito)" title="Arrastra o selecciona Textura 7 (Circuito)"></div>
+            <div class="textura8" draggable="true" role="button" tabindex="0" aria-pressed="false" aria-label="Textura 8 (Mármol)" title="Arrastra o selecciona Textura 8 (Mármol)"></div>
         </div>
 
         <!-- Zona receptora (Drop Zone original del ejercicio) -->
@@ -100,12 +100,12 @@
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Guarda el identificador o URL de textura en <code>dragstart</code>. 2) Habilita la zona receptora cancelando <code>dragover</code>. 3) En <code>drop</code>, recupera el dato y aplica la textura seleccionada.</p>
+            <p>1) Guarda solo el identificador de textura en <code>dragstart</code>. 2) Habilita la zona receptora cancelando <code>dragover</code>. 3) En <code>drop</code>, recupera el dato y aplica la textura seleccionada.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>dataTransfer transporta el índice de la textura. El destino cancela dragover y valida el índice antes de aplicar una ruta de recurso local.</p>
-            <h3>Casos de prueba</h3><p>Arrastrar textura 1: fondo textura1.jpg; elegir textura 4 con clic: textura4.svg; Enter o Espacio sobre miniatura: aplica; índice 0, 99 o texto extraño: no cambia el fondo; reiniciar: elimina el patrón y la selección.</p>
+            <p>dataTransfer transporta el índice como una cadena. El destino cancela dragover y valida ese identificador antes de aplicar una ruta local. Clic o teclado aplican la misma selección directamente, sin simular un evento drop. Las ocho miniaturas exponen su selección mediante aria-pressed.</p>
+            <h3>Casos de prueba</h3><p>Arrastrar textura 1: fondo textura1.jpg; elegir textura 4 con clic: textura4.svg; Enter o Espacio sobre miniatura: aplica; índice 0, 99, "1e0", URL o texto extraño: no cambia el fondo ni deja la zona resaltada; cancelar arrastre: conserva el fondo y anuncia el estado; reiniciar: elimina el patrón y la selección.</p>
             <p><strong>Alternativa válida:</strong> Usar botones con imágenes y un mapa fijo de rutas permitidas.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
@@ -114,10 +114,9 @@
  * 🎨 EJERCICIO PRÁCTICO: TEXTURIZADOR INTERACTIVO CON LA API DE DRAG &amp; DROP
  * ==============================================================================
  * Archivo: main.js
- * Propósito: Permitir arrastrar cualquiera de las miniaturas (.textura1, .textura2,
- *            .textura3), transferir su identificador numérico mediante el objeto
- *            nativo 'e.dataTransfer' y aplicar dinámicamente la textura sobre la
- *            zona receptora ('.zona').
+ * Propósito: Aplicar cualquiera de las ocho texturas locales (1–8) de index.html
+ *            mediante Drag &amp; Drop, clic o teclado. Solo un arrastre real usa
+ *            dataTransfer; el estado diferencia los tres caminos.
  * Documentación pedagógica detallada línea por línea.
  * ==============================================================================
  */
@@ -126,19 +125,27 @@
 // 1. DIRECTIVA DE MODO ESTRICTO Y SELECCIÓN DE ELEMENTOS DEL DOM
 // ==============================================================================
 
-// Activamos el modo estricto para garantizar código seguro y prevenir variables no declaradas
-"use strict";
+// El modo estricto detecta, entre otros casos, asignaciones a variables no declaradas; no garantiza por sí solo seguridad.
+&quot;use strict&quot;;
 
 // Seleccionamos la zona receptora ('.zona') donde se soltarán y aplicarán las texturas
-const zona = document.querySelector(".zona");
+const zona = document.querySelector(&quot;.zona&quot;);
 
 // Seleccionamos el contenedor padre ('.texturas') que agrupa todas las miniaturas arrastrables
-const hijos = document.querySelector(".texturas");
+const hijos = document.querySelector(&quot;.texturas&quot;);
 
 // Seleccionamos los elementos auxiliares de la interfaz (píldora de estado y botón de reinicio)
-const estadoTransfer = document.getElementById("estadoTransfer");
-// Referencia el nodo "btnResetZona" en btnResetZona para leer entradas o reflejar cambios en pantalla.
-const btnResetZona = document.getElementById("btnResetZona");
+const estadoTransfer = document.getElementById(&quot;estadoTransfer&quot;);
+// Referencia el nodo &quot;btnResetZona&quot; en btnResetZona para leer entradas o reflejar cambios en pantalla.
+const btnResetZona = document.getElementById(&quot;btnResetZona&quot;);
+let arrastrePendiente = false; // Distingue dragend sin drop de un arrastre que ya terminó en la zona.
+
+// Quita el borde de arrastre y restaura la instrucción acorde con el fondo que permanece.
+const restaurarZona = () =&gt; {
+    zona.classList.remove(&quot;zona-activa&quot;); // Elimina la señal temporal de que se puede soltar.
+    zona.setAttribute(&quot;data-mensaje&quot;, zona.classList.contains(&quot;zona-aplicada&quot;)
+        ? &quot;Arrastra otra miniatura para cambiar la textura&quot; : &quot;Arrastra y suelta una textura aquí&quot;);
+};
 
 
 // ==============================================================================
@@ -146,18 +153,20 @@ const btnResetZona = document.getElementById("btnResetZona");
 // ==============================================================================
 
 // Declaramos 'cambiarTextura' antes del bucle 'for' por buena práctica de orden de declaración.
-// Esta función recibe el número de textura 'n' (1, 2 o 3) y el objeto del evento 'e':
+// Recibe el índice local n (1–8) y el evento dragstart que contiene DataTransfer.
 const cambiarTextura = (n, e) =&gt; {
-    // Almacenamos el índice 'n' bajo la clave "textura" dentro del contenedor temporal e.dataTransfer
-    e.dataTransfer.setData("textura", n);
+    // Almacenamos el índice 'n' bajo la clave &quot;textura&quot; dentro del contenedor temporal e.dataTransfer
+    e.dataTransfer.setData(&quot;textura&quot;, String(n)); // DataTransfer transporta cadenas, incluso si el identificador es numérico.
+    arrastrePendiente = true; // Aún no hay confirmación de que el dato llegue a la zona.
 
     // Añadimos la clase visual '.arrastrando' a la miniatura que el usuario acaba de sujetar
-    e.currentTarget.classList.add("arrastrando");
+    e.currentTarget.classList.add(&quot;arrastrando&quot;);
 
     // Actualizamos la píldora superior para mostrar en vivo qué valor viaja dentro de dataTransfer
     if (estadoTransfer) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        estadoTransfer.textContent = `dragstart ➔ e.dataTransfer.setData("textura", "${n}")`;
+        estadoTransfer.textContent = `dragstart ➔ e.dataTransfer.setData(&quot;textura&quot;, &quot;${n}&quot;)`;
+        estadoTransfer.classList.remove(&quot;academy-feedback-success&quot;, &quot;academy-feedback-error&quot;); // Todavía no se ha aplicado una textura.
     }
 
     // Registramos en consola el inicio del transporte de la textura
@@ -169,36 +178,41 @@ const cambiarTextura = (n, e) =&gt; {
 // 3. REGISTRO DINÁMICO DE EVENTOS DEL OBJETO EN CADA MINIATURA (.textura1..N)
 // ==============================================================================
 
-// Aplica una textura sobre .zona (usado tanto en drop como al hacer clic directo en móvil)
-const aplicarTextura = (n) =&gt; {
-    const indice = Number(n); // Solo acepta índices de texturas locales existentes.
-    if (!Number.isInteger(indice) || indice &lt; 1 || indice &gt; hijos.children.length) return;
-    n = indice;
-    const ext = Number(n) &lt;= 3 ? "jpg" : "svg"; // Texturas 1–3 en JPG y 4–8 en SVG
+// Aplica una textura local; origen distingue un drop de una selección directa sin dataTransfer.
+const aplicarTextura = (n, origen) =&gt; {
+    const indice = Number(n); // Convierte el identificador de texto recibido por drop.
+    // Acepta solo los identificadores canónicos que emite la galería; no URL, espacios ni notación exponencial.
+    if (!Number.isInteger(indice) || indice &lt; 1 || indice &gt; hijos.children.length || String(indice) !== String(n)) return false;
+    n = indice; // Desde aquí la selección y la ruta se calculan con el entero validado.
+    const ext = Number(n) &lt;= 3 ? &quot;jpg&quot; : &quot;svg&quot;; // Texturas 1–3 en JPG y 4–8 en SVG
     const ruta = `img/textura${n}.${ext}`; // Ruta relativa de la textura
 
     // Usamos style.backgroundImage para preservar background-size: cover y background-repeat
-    zona.style.backgroundImage = `url("${ruta}")`;
-    // Ejecuta esta operación dentro del flujo interactivo (zona.classList.remove("zona-activa");).
-    zona.classList.remove("zona-activa");
-    // Ejecuta esta operación dentro del flujo interactivo (zona.classList.add("zona-aplicada");).
-    zona.classList.add("zona-aplicada");
-    zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (${ruta})`);
+    zona.style.backgroundImage = `url(&quot;${ruta}&quot;)`;
+    // Finaliza el resaltado temporal del arrastre, ya que el fondo está aplicado.
+    zona.classList.remove(&quot;zona-activa&quot;);
+    // Conserva el estado visual de selección hasta que se cambie o reinicie.
+    zona.classList.add(&quot;zona-aplicada&quot;);
+    zona.setAttribute(&quot;data-mensaje&quot;, `✅ Textura ${n} aplicada (${ruta})`);
 
     // Resalta la miniatura activa en la galería superior
     Array.from(hijos.children).forEach((el, idx) =&gt; {
-        // Ejecuta esta operación dentro del flujo interactivo (el.classList.toggle("textura-activa", idx + ).
-        el.classList.toggle("textura-activa", idx + 1 === Number(n));
-        el.setAttribute("aria-pressed", String(idx + 1 === Number(n))); // Expone la textura seleccionada.
+        // idx empieza en 0; la numeración visible de la textura empieza en 1.
+        el.classList.toggle(&quot;textura-activa&quot;, idx + 1 === Number(n));
+        el.setAttribute(&quot;aria-pressed&quot;, String(idx + 1 === Number(n))); // Expone la textura seleccionada.
     });
 
     // Bifurca la lógica cuando se cumple (estadoTransfer).
     if (estadoTransfer) {
         // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-        estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
-        estadoTransfer.classList.add("academy-feedback-success"); // Confirma la aplicación de la textura.
+        estadoTransfer.textContent = origen === &quot;drop&quot;
+            ? `drop ➔ e.dataTransfer.getData(&quot;textura&quot;) === &quot;${n}&quot; ✅`
+            : `Textura ${n} aplicada por ${origen}; sin dataTransfer ✅`;
+        estadoTransfer.classList.remove(&quot;academy-feedback-error&quot;); // Retira el diagnóstico de un intento previo.
+        estadoTransfer.classList.add(&quot;academy-feedback-success&quot;); // Confirma la aplicación de la textura.
     }
-    console.log(`[textura] Textura #${n} aplicada con éxito: url("${ruta}")`);
+    console.log(`[textura] Textura #${n} aplicada por ${origen}: url(&quot;${ruta}&quot;)`);
+    return true; // Permite al evento drop distinguir dato válido y rechazado.
 };
 
 // Recorremos dinámicamente todos los hijos de '.texturas' desde 1 hasta 'hijos.children.length':
@@ -206,25 +220,35 @@ for (let i = 1; i &lt;= hijos.children.length; i++) {
     // Seleccionamos cada miniatura específica usando plantillas literales (`.textura1`, `.textura2`, etc.)
     const miniatura = document.querySelector(`.textura${i}`);
 
-    // Garantizamos por código que el atributo HTML 'draggable="true"' esté activo en el div
+    // Garantizamos por código que el atributo HTML 'draggable=&quot;true&quot;' esté activo en el div
     miniatura.draggable = true;
     miniatura.tabIndex = 0; // Permite alcanzar la textura mediante Tab.
-    miniatura.addEventListener("keydown", e =&gt; {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aplicarTextura(i); }
+    miniatura.addEventListener(&quot;keydown&quot;, e =&gt; {
+        if (e.key === &quot;Enter&quot; || e.key === &quot; &quot;) {
+            e.preventDefault(); // Evita el desplazamiento con Espacio al activar el control.
+            aplicarTextura(i, &quot;teclado&quot;); // Usa la misma validación, sin inventar un DataTransfer.
+        }
     });
 
     // 1. Evento 'dragstart': Se dispara en el instante en que el usuario comienza a arrastrar la miniatura
-    miniatura.addEventListener("dragstart", (e) =&gt; cambiarTextura(i, e));
+    miniatura.addEventListener(&quot;dragstart&quot;, (e) =&gt; cambiarTextura(i, e));
 
     // 2. Evento 'click': Respaldo táctil/directo para aplicar la textura con un solo clic
-    miniatura.addEventListener("click", () =&gt; aplicarTextura(i));
+    miniatura.addEventListener(&quot;click&quot;, () =&gt; aplicarTextura(i, &quot;clic&quot;));
 
     // 3. Evento 'dragend': Se dispara cuando termina el arrastre (se haya soltado dentro o fuera de la zona)
-    miniatura.addEventListener("dragend", (e) =&gt; {
+    miniatura.addEventListener(&quot;dragend&quot;, (e) =&gt; {
         // Quitamos la clase '.arrastrando' para devolverle el 100% de opacidad a la miniatura
-        e.currentTarget.classList.remove("arrastrando");
-        // Quitamos el resaltado temporal de la zona por si el usuario canceló el arrastre
-        zona.classList.remove("zona-activa");
+        e.currentTarget.classList.remove(&quot;arrastrando&quot;);
+        // Si el drop no terminó en la zona, no dejamos borde ni diagnóstico de transporte pendiente.
+        if (arrastrePendiente) {
+            restaurarZona();
+            arrastrePendiente = false; // El dragend ya consumió la cancelación.
+            if (estadoTransfer) {
+                estadoTransfer.textContent = &quot;Arrastre cancelado; el fondo no cambió.&quot;;
+                estadoTransfer.classList.remove(&quot;academy-feedback-success&quot;, &quot;academy-feedback-error&quot;);
+            }
+        }
     });
 }
 
@@ -234,46 +258,42 @@ for (let i = 1; i &lt;= hijos.children.length; i++) {
 // ==============================================================================
 
 // 1. Evento 'dragenter': Se activa cuando el cursor entra por primera vez en los límites de '.zona'
-zona.addEventListener("dragenter", (e) =&gt; {
+zona.addEventListener(&quot;dragenter&quot;, (e) =&gt; {
     e.preventDefault();
     // Iluminamos el borde del lienzo añadiendo la clase '.zona-activa'
-    zona.classList.add("zona-activa");
-    zona.setAttribute("data-mensaje", "¡Suelta aquí para aplicar la textura!");
+    zona.classList.add(&quot;zona-activa&quot;);
+    zona.setAttribute(&quot;data-mensaje&quot;, &quot;¡Suelta aquí para aplicar la textura!&quot;);
 });
 
 // 2. Evento 'dragover': Se ejecuta continuamente mientras el cursor flota encima de '.zona'
-zona.addEventListener("dragover", (e) =&gt; {
+zona.addEventListener(&quot;dragover&quot;, (e) =&gt; {
     // ✅ OBLIGATORIO: Por defecto el navegador prohíbe soltar elementos en un &lt;div&gt;;
     // invocar e.preventDefault() desbloquea la zona para permitir que se dispare el evento 'drop'.
     e.preventDefault();
 });
 
 // 3. Evento 'dragleave': Se activa si el cursor sale de '.zona' sin haber soltado la textura
-zona.addEventListener("dragleave", () =&gt; {
-    // Removemos el borde iluminado cian
-    zona.classList.remove("zona-activa");
-
-    // Restauramos el texto orientativo según haya o no una textura previamente aplicada
-    const tieneTextura = zona.classList.contains("zona-aplicada");
-    zona.setAttribute(
-        "data-mensaje",
-        tieneTextura ? "Arrastra otra miniatura para cambiar la textura" : "Arrastra y suelta una textura aquí"
-    );
+zona.addEventListener(&quot;dragleave&quot;, () =&gt; {
+    restaurarZona(); // Salir de la zona no cambia el patrón elegido.
 });
 
 // 4. Evento 'drop': Se dispara cuando el usuario suelta el clic del ratón dentro de '.zona'
-zona.addEventListener("drop", (e) =&gt; {
+zona.addEventListener(&quot;drop&quot;, (e) =&gt; {
     // Prevenimos el comportamiento por defecto del navegador (evita abrir imágenes/archivos como URL)
     e.preventDefault();
 
-    // Extraemos el número de textura que fue guardado durante 'dragstart' bajo la clave "textura"
-    let n = e.dataTransfer.getData("textura");
-
-    // Validamos que 'n' exista (por si el usuario arrastró un texto o elemento externo ajeno)
-    if (!n) return;
-
-    // Aplica la textura correspondiente (.jpg o .svg) sobre la zona receptora
-    aplicarTextura(n);
+    // Extraemos el número de textura que fue guardado durante 'dragstart' bajo la clave &quot;textura&quot;
+    const n = e.dataTransfer.getData(&quot;textura&quot;);
+    arrastrePendiente = false; // El gesto terminó aquí, sea válido o no.
+    // Solo una transferencia válida cambia el fondo; un dato externo no deja un estado visual activo.
+    if (!aplicarTextura(n, &quot;drop&quot;)) {
+        restaurarZona();
+        if (estadoTransfer) {
+            estadoTransfer.textContent = &quot;Textura no válida; el fondo no cambió.&quot;;
+            estadoTransfer.classList.remove(&quot;academy-feedback-success&quot;);
+            estadoTransfer.classList.add(&quot;academy-feedback-error&quot;);
+        }
+    }
 });
 
 
@@ -283,30 +303,32 @@ zona.addEventListener("drop", (e) =&gt; {
 
 // Bifurca la lógica cuando se cumple (btnResetZona).
 if (btnResetZona) {
-    // Escucha el evento "click" en btnResetZona para actualizar el estado y la vista ante la interacción.
-    btnResetZona.addEventListener("click", () =&gt; {
+    // Escucha el evento &quot;click&quot; en btnResetZona para actualizar el estado y la vista ante la interacción.
+    btnResetZona.addEventListener(&quot;click&quot;, () =&gt; {
         // Limpiamos la imagen de fondo en línea y las clases de estado
-        zona.style.backgroundImage = "none";
-        // Ejecuta esta operación dentro del flujo interactivo (zona.classList.remove("zona-activa", "zona-a).
-        zona.classList.remove("zona-activa", "zona-aplicada");
-        zona.setAttribute("data-mensaje", "Arrastra y suelta una textura aquí");
+        zona.style.backgroundImage = &quot;none&quot;;
+        arrastrePendiente = false; // Reiniciar también cierra cualquier estado transitorio.
+        // Quita señales de arrastre y de aplicación; la zona vuelve al estado inicial.
+        zona.classList.remove(&quot;zona-activa&quot;, &quot;zona-aplicada&quot;);
+        zona.setAttribute(&quot;data-mensaje&quot;, &quot;Arrastra y suelta una textura aquí&quot;);
 
         // Quitamos el indicador de textura activa de las miniaturas superiores
         Array.from(hijos.children).forEach((el) =&gt; { // Restablece cada opción.
-            el.classList.remove("textura-activa");
-            el.setAttribute("aria-pressed", "false"); // Sincroniza la selección accesible.
+            el.classList.remove(&quot;textura-activa&quot;);
+            el.setAttribute(&quot;aria-pressed&quot;, &quot;false&quot;); // Sincroniza la selección accesible.
         });
 
         // Restauramos la píldora informativa superior
         if (estadoTransfer) {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
-            estadoTransfer.textContent = `e.dataTransfer.getData("textura") ➔ esperando arrastre...`;
-            estadoTransfer.classList.remove("academy-feedback-success"); // Retira la confirmación anterior.
+            estadoTransfer.textContent = `e.dataTransfer.getData(&quot;textura&quot;) ➔ esperando arrastre...`;
+            estadoTransfer.classList.remove(&quot;academy-feedback-success&quot;, &quot;academy-feedback-error&quot;); // Retira el diagnóstico anterior.
         }
 
-        console.log("[reset] Lienzo .zona restaurado a su estado inicial.");
+        console.log(&quot;[reset] Lienzo .zona restaurado a su estado inicial.&quot;);
     });
-}</code></pre>
+}
+</code></pre>
         </details>
     </section>
     </main>

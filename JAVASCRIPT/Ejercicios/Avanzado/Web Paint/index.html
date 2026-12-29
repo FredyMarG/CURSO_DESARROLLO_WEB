@@ -28,10 +28,10 @@
             <ol type="A">
                 <li>Obtener el contexto 2D de <code>&lt;canvas&gt;</code> y dibujar trazos continuos con <code>beginPath()</code>, <code>moveTo()</code> y <code>lineTo()</code>.</li>
                 <li>Permitir cambiar color y grosor del pincel mediante controles accesibles.</li>
-                <li>Limpiar el lienzo con <code>clearRect()</code> y exportar la imagen con <code>toDataURL()</code>.</li>
+                <li>Limpiar el lienzo mediante un relleno opaco del color de fondo y exportar la imagen con <code>toDataURL()</code>.</li>
             </ol>
             <h3>Criterios de aceptación</h3>
-            <ul><li>Dibuja trazos suaves siguiendo las coordenadas relativas al canvas.</li><li>Cambia color y grosor sin borrar el dibujo previo.</li><li>Soporta puntero/ratón y reinicio limpio del lienzo.</li></ul>
+            <ul><li>Dibuja trazos suaves siguiendo las coordenadas relativas al canvas.</li><li>Cambia color y grosor sin borrar el dibujo previo.</li><li>Soporta puntero/ratón, cancelación del trazo y reinicio limpio del lienzo.</li><li>Conserva píxeles y fondo al guardar y recargar; los atajos no interfieren con campos ajenos.</li></ul>
             <p><strong>Resultado esperado:</strong> el usuario puede dibujar libremente en el lienzo, ajustar el pincel, borrar y descargar.</p>
             <p>Intenta construir tu propia solución antes de consultar las ayudas.</p>
             </article>
@@ -64,12 +64,12 @@
 
                 <!-- Paleta rápida de colores con un clic -->
                 <div class="color-swatches" id="colorSwatches" aria-label="Colores rápidos">
-                    <button type="button" class="swatch active" data-color="#facc15" title="Amarillo JS"></button>
-                    <button type="button" class="swatch" data-color="#38bdf8" title="Azul CSS3"></button>
-                    <button type="button" class="swatch" data-color="#f97316" title="Naranja HTML5"></button>
-                    <button type="button" class="swatch" data-color="#10b981" title="Verde"></button>
-                    <button type="button" class="swatch" data-color="#fb7185" title="Rosa"></button>
-                    <button type="button" class="swatch" data-color="#ffffff" title="Blanco"></button>
+                    <button type="button" class="swatch active" data-color="#facc15" aria-pressed="true" title="Amarillo JS"></button>
+                    <button type="button" class="swatch" data-color="#38bdf8" aria-pressed="false" title="Azul CSS3"></button>
+                    <button type="button" class="swatch" data-color="#f97316" aria-pressed="false" title="Naranja HTML5"></button>
+                    <button type="button" class="swatch" data-color="#10b981" aria-pressed="false" title="Verde"></button>
+                    <button type="button" class="swatch" data-color="#fb7185" aria-pressed="false" title="Rosa"></button>
+                    <button type="button" class="swatch" data-color="#ffffff" aria-pressed="false" title="Blanco"></button>
                 </div>
 
                 <label class="control-item control-range">
@@ -83,8 +83,8 @@
                 </label>
 
                 <div class="toolbar-actions">
-                    <button type="button" class="paint-btn active" id="btnBrush">✏️ Pincel</button>
-                    <button type="button" class="paint-btn" id="btnEraser">🧽 Borrador</button>
+                    <button type="button" class="paint-btn active" id="btnBrush" aria-pressed="true">✏️ Pincel</button>
+                    <button type="button" class="paint-btn" id="btnEraser" aria-pressed="false">🧽 Borrador</button>
                     <button type="button" class="paint-btn" id="btnFill" title="Rellenar fondo con el color actual">🪣 Fondo</button>
                     <button type="button" class="paint-btn" id="btnUndo" title="Deshacer (Ctrl+Z)">↩️ Deshacer</button>
                     <button type="button" class="paint-btn" id="btnRedo" title="Rehacer (Ctrl+Y)">↪️ Rehacer</button>
@@ -96,7 +96,7 @@
 
             <!-- Lienzo principal de dibujo -->
             <div class="canvas-stage">
-                <canvas id="canvas" width="760" height="440"></canvas>
+                <canvas id="canvas" width="760" height="440" tabindex="0" aria-label="Lienzo de dibujo con puntero. Usa Ctrl+Z y Ctrl+Y aquí para deshacer o rehacer.">Tu navegador no admite Canvas 2D.</canvas>
             </div>
 
             <!-- Barra inferior de estado en vivo -->
@@ -123,16 +123,16 @@
         </details>
         <details>
             <summary>Pista 2 · Herramientas y APIs aplicadas</summary>
-            <p>Usa <code>HTMLCanvasElement.getContext("2d")</code>, eventos de ratón/puntero (<code>mousedown</code>, <code>mousemove</code>, <code>mouseup</code>), <code>beginPath()</code>, <code>moveTo()</code>, <code>lineTo()</code> y <code>stroke()</code>.</p>
+            <p>Usa <code>HTMLCanvasElement.getContext("2d")</code>, eventos de ratón/puntero (<code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>, <code>pointercancel</code>), <code>beginPath()</code>, <code>moveTo()</code>, <code>lineTo()</code> y <code>stroke()</code>.</p>
         </details>
         <details>
             <summary>Pista 3 · Procedimiento paso a paso</summary>
-            <p>1) Calcula las coordenadas relativas al canvas con <code>getBoundingClientRect()</code>. 2) Inicia el trazo al presionar el botón. 3) Dibuja segmentos mientras se mueve y cierra el trazo al soltar.</p>
+            <p>1) Calcula las coordenadas relativas al canvas con <code>getBoundingClientRect()</code>. 2) Inicia el trazo al presionar el botón. 3) Dibuja segmentos del puntero activo y cierra el trazo al soltar, cancelar o perder captura.</p>
         </details>
         <details>
             <summary>Pista 4 · Solución razonada y casos de prueba</summary>
-            <p>El contexto 2D dibuja segmentos escalando las coordenadas del puntero. Las pilas de historial conservan píxeles y color de fondo para deshacer y rehacer. El borrador usa ese color de fondo.</p>
-            <h3>Casos de prueba</h3><p>Dibujar un trazo y deshacer: recupera los píxeles anteriores; rehacer: restaura el trazo; rellenar rojo y deshacer: recupera fondo anterior y color de borrador; limpiar con opacidad 20 %: fondo completamente limpio; descargar: PNG; guardar borrador: persiste una imagen local.</p>
+            <p>El contexto 2D dibuja segmentos escalando las coordenadas del puntero. Las pilas de historial conservan píxeles y color de fondo para deshacer y rehacer. El borrador pinta con ese color de fondo y la opacidad seleccionada (con 100 % cubre completamente el trazo). El trazo de un solo puntero finaliza también ante cancelación; los atajos quedan en el editor y no sustituyen el historial de otros campos. El borrador local guarda PNG y fondo bajo la misma clave; las imágenes históricas se restauran con fondo base porque no guardaban ese dato.</p>
+            <h3>Casos de prueba</h3><p>Dibujar un trazo y deshacer: recupera los píxeles anteriores; rehacer: restaura el trazo; rellenar rojo y deshacer: recupera fondo anterior y color de borrador; limpiar con opacidad 20 %: fondo completamente limpio; descargar: PNG; guardar borrador: persiste PNG y fondo; al volver recupera ambos. Cancelar un puntero y moverlo sin presionar: no dibuja. Elegir paleta desde Borrador: retorna a Pincel, etiqueta y aria-pressed correctos.</p>
             <p><strong>Alternativa válida:</strong> Usar una lista de operaciones de dibujo y reproducirla al deshacer en lugar de almacenar capturas completas.</p>
             <h3>Código completo de la demostración</h3>
             <p>Este script utiliza los controles e identificadores del HTML de la actividad.</p>
@@ -141,35 +141,37 @@
  * JAVASCRIPT (AVANZADO) - EJERCICIO: WEB PAINT (HTML5 CANVAS 2D)
  * ARCHIVO: main.js
  * PIZARRA INTERACTIVA CON PINCEL, BORRADOR, HISTORIAL (CTRL+Z) Y EXPORTACIÓN PNG
- * Documentación pedagógica LÍNEA POR LÍNEA en español
+ * Usa el canvas y los controles de index.html, Pointer Events y localStorage; no envía dibujos.
  * ============================================================================
  */
-"use strict"; // Activa el modo estricto para prevenir errores silenciosos
+&quot;use strict&quot;; // Activa el modo estricto para prevenir errores silenciosos
 
 // Seleccionamos el elemento &lt;canvas&gt; del DOM y obtenemos su contexto 2D
-const canvas = document.getElementById("canvas"); // Referencia al lienzo HTML5
-const ctx = canvas.getContext("2d"); // Contexto de renderizado bidimensional
+const canvas = document.getElementById(&quot;canvas&quot;); // Referencia al lienzo HTML5
+const ctx = canvas.getContext(&quot;2d&quot;); // Contexto de renderizado bidimensional
 
 // Seleccionamos los controles de color, grosor y barra de estado
-const colorInput = document.getElementById("color"); // Selector de color del trazo
-const lwInput = document.getElementById("lw"); // Control deslizante del grosor
-const lwVal = document.getElementById("lwVal"); // Etiqueta que muestra el grosor en píxeles
-const coordsLabel = document.getElementById("paintCoords"); // Indicador de coordenadas (x, y)
-const modeLabel = document.getElementById("paintMode"); // Indicador de herramienta activa
+const colorInput = document.getElementById(&quot;color&quot;); // Selector de color del trazo
+const lwInput = document.getElementById(&quot;lw&quot;); // Control deslizante del grosor
+const lwVal = document.getElementById(&quot;lwVal&quot;); // Etiqueta que muestra el grosor en píxeles
+const coordsLabel = document.getElementById(&quot;paintCoords&quot;); // Indicador de coordenadas (x, y)
+const modeLabel = document.getElementById(&quot;paintMode&quot;); // Indicador de herramienta activa
 
 // Seleccionamos los botones de herramientas y acciones
-const btnBrush = document.getElementById("btnBrush"); // Botón de modo pincel
-const btnEraser = document.getElementById("btnEraser"); // Botón de modo borrador
-const btnFill = document.getElementById("btnFill"); // Botón para rellenar fondo con el color actual
-const btnUndo = document.getElementById("btnUndo"); // Botón para deshacer último trazo
-const btnRedo = document.getElementById("btnRedo"); // Botón para rehacer trazo deshecho
-const btnClear = document.getElementById("btnClear"); // Botón para limpiar todo el lienzo
-const btnDownload = document.getElementById("btnDownload"); // Botón para descargar como PNG
-const swatchesEl = document.getElementById("colorSwatches"); // Paleta rápida de colores
+const btnBrush = document.getElementById(&quot;btnBrush&quot;); // Botón de modo pincel
+const btnEraser = document.getElementById(&quot;btnEraser&quot;); // Botón de modo borrador
+const btnFill = document.getElementById(&quot;btnFill&quot;); // Botón para rellenar fondo con el color actual
+const btnUndo = document.getElementById(&quot;btnUndo&quot;); // Botón para deshacer último trazo
+const btnRedo = document.getElementById(&quot;btnRedo&quot;); // Botón para rehacer trazo deshecho
+const btnClear = document.getElementById(&quot;btnClear&quot;); // Botón para limpiar todo el lienzo
+const btnDownload = document.getElementById(&quot;btnDownload&quot;); // Botón para descargar como PNG
+const swatchesEl = document.getElementById(&quot;colorSwatches&quot;); // Paleta rápida de colores
 
 // Variables de estado interno del editor
-let canvasBg = "#0b0904"; // Color de fondo vigente del lienzo (usado al limpiar y borrar)
-let painting = false; // Indica si el botón/puntero está presionado dibujando
+let canvasBg = &quot;#0b0904&quot;; // Color de fondo vigente del lienzo (usado al limpiar y borrar)
+let painting = false; // Indica si el puntero activo está dibujando.
+let punteroActivo = null; // Vincula todo un trazo a un solo pointerId.
+let huboEdicion = false; // Evita que un borrador decodificado tarde sobrescriba una edición nueva.
 let eraserMode = false; // Indica si está activo el borrador en lugar del pincel
 let difX = 0; // Última coordenada horizontal registrada
 let difY = 0; // Última coordenada vertical registrada
@@ -187,9 +189,9 @@ const guardarEstado = () =&gt; { // Declara función de guardado en historial
 const inicializarLienzo = () =&gt; { // Declara función de inicialización
     ctx.fillStyle = canvasBg; // Selecciona color de fondo oscuro
     ctx.save(); // El relleno debe ser opaco, independientemente del pincel.
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = 1; // Inicializa con cobertura completa de píxeles.
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.restore(); // Rellena todo el rectángulo del lienzo
+    ctx.restore(); // Recupera la configuración de dibujo anterior.
     guardarEstado(); // Registra el lienzo vacío como primer estado en historial
 };
 
@@ -209,8 +211,8 @@ const dibujar = (x1, y1, x2, y2) =&gt; { // Declara función de trazo
     ctx.beginPath(); // Inicia una ruta nueva para no mezclar trazos anteriores
     ctx.strokeStyle = eraserMode ? canvasBg : colorInput.value; // Usa fondo si es borrador, o color elegido
     ctx.lineWidth = Number(lwInput.value); // Asigna el grosor numérico del slider
-    ctx.lineCap = "round"; // Redondea los extremos del trazo para suavidad
-    ctx.lineJoin = "round"; // Suaviza las uniones entre segmentos
+    ctx.lineCap = &quot;round&quot;; // Redondea los extremos del trazo para suavidad
+    ctx.lineJoin = &quot;round&quot;; // Suaviza las uniones entre segmentos
     ctx.moveTo(x1, y1); // Coloca el lápiz virtual en el punto inicial
     ctx.lineTo(x2, y2); // Traza línea recta hasta el punto destino
     ctx.stroke(); // Renderiza el trazo sobre el lienzo
@@ -218,8 +220,14 @@ const dibujar = (x1, y1, x2, y2) =&gt; { // Declara función de trazo
 };
 
 // Inicia el trazo al presionar ratón o dedo (Pointer Events soporta ambos)
-canvas.addEventListener("pointerdown", (e) =&gt; { // Escucha inicio de presión sobre el canvas
+canvas.addEventListener(&quot;pointerdown&quot;, (e) =&gt; { // Escucha inicio de presión sobre el canvas
+    if (painting || e.button !== 0 || !e.isPrimary) return; // Ignora botones secundarios y otros contactos.
     const pos = obtenerCoordenadas(e); // Calcula coordenadas iniciales exactas
+    punteroActivo = e.pointerId; // Solo este puntero puede continuar o terminar el trazo.
+    huboEdicion = true; // No restaurar un borrador tardío encima de este dibujo.
+    canvas.focus({ preventScroll: true }); // El lienzo queda enfocado para sus atajos sin saltar la vista.
+    // La captura mantiene los eventos del puntero aunque salga del lienzo; solo existe para punteros reales activos.
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* Los eventos sintéticos no tienen captura nativa. */ }
     difX = pos.x; // Guarda X inicial
     difY = pos.y; // Guarda Y inicial
     painting = true; // Activa el estado de dibujo
@@ -227,48 +235,53 @@ canvas.addEventListener("pointerdown", (e) =&gt; { // Escucha inicio de presión
 });
 
 // Continúa trazando mientras el puntero se mueve y actualiza coordenadas en vivo
-canvas.addEventListener("pointermove", (e) =&gt; { // Escucha movimiento del puntero sobre el lienzo
+canvas.addEventListener(&quot;pointermove&quot;, (e) =&gt; { // Escucha movimiento del puntero sobre el lienzo
     const pos = obtenerCoordenadas(e); // Calcula coordenadas actuales
     if (coordsLabel) coordsLabel.textContent = `Cursor: (x: ${pos.x}, y: ${pos.y})`; // Actualiza barra de estado
-    if (!painting) return; // Detiene la ejecución si no se está presionando
+    if (!painting || e.pointerId !== punteroActivo) return; // Ignora movimientos ajenos al trazo activo.
     dibujar(difX, difY, pos.x, pos.y); // Dibuja segmento desde el punto previo al actual
     difX = pos.x; // Actualiza X previa para el siguiente movimiento
     difY = pos.y; // Actualiza Y previa para el siguiente movimiento
 });
 
-// Detiene el dibujo al soltar el puntero en cualquier lugar de la ventana
-window.addEventListener("pointerup", () =&gt; { // Escucha liberación del puntero en toda la ventana
-    if (!painting) return; // Ignora si no se estaba pintando
-    painting = false; // Desactiva el estado de dibujo inmediatamente
-    guardarEstado(); // Guarda el trazo completado en el historial para poder deshacer
-});
+// Finaliza el trazo una sola vez al soltar, cancelar o perder la captura.
+function terminarTrazo(e) {
+    if (!painting || (e &amp;&amp; e.pointerId !== punteroActivo)) return; // No termina por otro contacto.
+    const id = punteroActivo; // Conserva el ID para liberar la captura.
+    painting = false; // Los movimientos posteriores ya no generan segmentos.
+    punteroActivo = null; // Limpiar antes de release evita procesar lostpointercapture dos veces.
+    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    guardarEstado(); // Conserva incluso el tramo visible de un gesto cancelado, para que Undo lo revierta.
+}
+window.addEventListener(&quot;pointerup&quot;, terminarTrazo); // Cierra el trazo al soltar incluso fuera del lienzo.
+window.addEventListener(&quot;pointercancel&quot;, terminarTrazo); // El SO o navegador puede cancelar un gesto.
+canvas.addEventListener(&quot;lostpointercapture&quot;, terminarTrazo); // Atiende pérdida de captura sin duplicar guardados.
+window.addEventListener(&quot;blur&quot;, () =&gt; terminarTrazo()); // No queda pintando al perder la ventana el foco.
 
 // Actualiza el indicador visual de grosor cuando cambia el slider
-lwInput.addEventListener("input", () =&gt; { // Escucha cambios en el control deslizante
+lwInput.addEventListener(&quot;input&quot;, () =&gt; { // Escucha cambios en el control deslizante
     if (lwVal) lwVal.textContent = `${lwInput.value}px`; // Muestra el nuevo valor en píxeles
 });
 
-// Activa el modo pincel normal
-btnBrush.addEventListener("click", () =&gt; { // Escucha clic en botón Pincel
-    eraserMode = false; // Desactiva borrador
-    btnBrush.classList.add("active"); // Marca Pincel como activo
-    btnEraser.classList.remove("active"); // Quita estado activo a Borrador
-    if (modeLabel) modeLabel.classList.remove("academy-feedback-success", "academy-feedback-error"); // Retira el resultado anterior al cambiar herramienta.
-    if (modeLabel) modeLabel.textContent = "Modo: Pincel · Ctrl+Z para deshacer"; // Actualiza etiqueta
-});
-
-// Activa el modo borrador
-btnEraser.addEventListener("click", () =&gt; { // Escucha clic en botón Borrador
-    eraserMode = true; // Activa borrador
-    btnEraser.classList.add("active"); // Marca Borrador como activo
-    btnBrush.classList.remove("active"); // Quita estado activo a Pincel
-    if (modeLabel) modeLabel.classList.remove("academy-feedback-success", "academy-feedback-error"); // Retira el resultado anterior al cambiar herramienta.
-    if (modeLabel) modeLabel.textContent = "Modo: Borrador · Ctrl+Z para deshacer"; // Actualiza etiqueta
-});
+// Cambia la herramienta y sincroniza estado, clases, nombre dinámico y aria-pressed.
+function seleccionarHerramienta(borrador) {
+    eraserMode = borrador; // Un solo booleano gobierna el color de los trazos y la interfaz.
+    btnBrush.classList.toggle(&quot;active&quot;, !borrador); // La apariencia del pincel refleja su estado.
+    btnEraser.classList.toggle(&quot;active&quot;, borrador); // Solo una herramienta aparece activa.
+    btnBrush.setAttribute(&quot;aria-pressed&quot;, String(!borrador)); // Expone la selección a tecnología de asistencia.
+    btnEraser.setAttribute(&quot;aria-pressed&quot;, String(borrador));
+    if (modeLabel) {
+        modeLabel.classList.remove(&quot;academy-feedback-success&quot;, &quot;academy-feedback-error&quot;);
+        modeLabel.textContent = `Modo: ${borrador ? &quot;Borrador&quot; : &quot;Pincel&quot;} · Ctrl+Z para deshacer`;
+    }
+}
+btnBrush.addEventListener(&quot;click&quot;, () =&gt; seleccionarHerramienta(false)); // Recupera color de pincel.
+btnEraser.addEventListener(&quot;click&quot;, () =&gt; seleccionarHerramienta(true)); // Dibuja con el fondo actual.
 
 // Función para revertir el último trazo del historial
 const deshacer = () =&gt; { // Declara función Undo
     if (history.length &lt;= 1) return; // Mantiene al menos el estado inicial vacío
+    huboEdicion = true; // La restauración pendiente no debe sustituir esta decisión.
     redoStack.push(history.pop()); // Mueve la captura actual a la pila Redo
     const anterior = history[history.length - 1];
     canvasBg = anterior.fondo; // Restaura también el fondo utilizado por el borrador.
@@ -278,42 +291,53 @@ const deshacer = () =&gt; { // Declara función Undo
 // Función para rehacer el último trazo deshecho
 const rehacer = () =&gt; { // Declara función Redo
     if (redoStack.length === 0) return; // No hace nada si no hay pasos para rehacer
+    huboEdicion = true; // Protege la operación de rehacer frente a la restauración asíncrona.
     const siguiente = redoStack.pop(); // Recupera la captura siguiente
     history.push(siguiente); // La devuelve al historial activo
-    canvasBg = siguiente.fondo;
+    canvasBg = siguiente.fondo; // El estado recuperado también determina el próximo color de borrado.
     ctx.putImageData(siguiente.pixeles, 0, 0); // Pinta el estado recuperado en el lienzo
 };
 
 // Vincula botones Deshacer/Rehacer y atajos Ctrl+Z / Ctrl+Y
-btnUndo.addEventListener("click", deshacer); // Ejecuta deshacer al hacer clic
-btnRedo?.addEventListener("click", rehacer); // Ejecuta rehacer al hacer clic
-window.addEventListener("keydown", (e) =&gt; { // Escucha atajos de teclado globales
-    if ((e.ctrlKey || e.metaKey) &amp;&amp; e.key.toLowerCase() === "z") { // Detecta Ctrl+Z o Cmd+Z
+btnUndo.addEventListener(&quot;click&quot;, deshacer); // Ejecuta deshacer al hacer clic
+btnRedo?.addEventListener(&quot;click&quot;, rehacer); // Ejecuta rehacer al hacer clic
+window.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+    // Los atajos son propios del editor; no se apropian de Ctrl+Z/Ctrl+Y en notas ni campos externos.
+    const editor = canvas.closest(&quot;.editor&quot;); // Limita los atajos al contenedor del lienzo y sus controles.
+    const target = e.target; // El evento puede originarse fuera del documento o no apuntar a un elemento.
+    if (!target || typeof target.matches !== &quot;function&quot; || !editor.contains(target) || target.closest(&quot;input, textarea, select, [contenteditable]&quot;)) return;
+    if ((e.ctrlKey || e.metaKey) &amp;&amp; e.key.toLowerCase() === &quot;z&quot;) { // Detecta Ctrl+Z o Cmd+Z
         e.preventDefault(); // Evita comportamiento por defecto del navegador
         deshacer(); // Revierte el último trazo
-    } else if ((e.ctrlKey || e.metaKey) &amp;&amp; e.key.toLowerCase() === "y") { // Detecta Ctrl+Y
+    } else if ((e.ctrlKey || e.metaKey) &amp;&amp; e.key.toLowerCase() === &quot;y&quot;) { // Detecta Ctrl+Y
         e.preventDefault(); // Evita comportamiento por defecto
         rehacer(); // Rehace el último trazo
     }
 });
 
 // Cambia el color rápido desde las muestras de paleta
-swatchesEl?.addEventListener("click", (e) =&gt; {
-    const sw = e.target.closest(".swatch"); // Detecta muestra clicada
+swatchesEl?.addEventListener(&quot;click&quot;, (e) =&gt; {
+    const sw = e.target.closest(&quot;.swatch&quot;); // Detecta muestra clicada
     // Corta la ejecución temprana si falta sw para evitar referencias nulas.
     if (!sw) return;
     colorInput.value = sw.dataset.color; // Actualiza el selector de color
-    eraserMode = false; // Vuelve automáticamente al modo pincel
-    // Marca visualmente este control como activo tras la selección.
-    btnBrush.classList.add("active");
-    // Limpia la selección visual previa antes de resaltar el elemento activo.
-    btnEraser.classList.remove("active");
-    // Ejecuta esta operación dentro del flujo interactivo (swatchesEl.querySelectorAll(".swatch").forEa).
-    swatchesEl.querySelectorAll(".swatch").forEach((s) =&gt; s.classList.toggle("active", s === sw));
+    seleccionarHerramienta(false); // También corrige la etiqueta y el estado accesible al salir del borrador.
+    sincronizarPaleta(); // Marca la muestra que corresponde al color real.
 });
 
+// El selector de color libre y los botones de paleta comparten el color actual.
+function sincronizarPaleta() {
+    swatchesEl?.querySelectorAll(&quot;.swatch&quot;).forEach(s =&gt; {
+        const activo = s.dataset.color === colorInput.value; // Compara cada muestra con el selector actual.
+        s.classList.toggle(&quot;active&quot;, activo); // La coincidencia visual puede ser ninguna si se eligió otro color.
+        s.setAttribute(&quot;aria-pressed&quot;, String(activo)); // El lector conoce el mismo estado.
+    });
+}
+colorInput.addEventListener(&quot;input&quot;, sincronizarPaleta); // Responde también al selector libre de color.
+
 // Rellena el fondo completo del lienzo con el color seleccionado actualmente
-btnFill?.addEventListener("click", () =&gt; {
+btnFill?.addEventListener(&quot;click&quot;, () =&gt; {
+    huboEdicion = true; // Un relleno nuevo no debe sustituirse por una imagen antigua.
     canvasBg = colorInput.value; // Actualiza el color de fondo vigente para el borrador
     ctx.fillStyle = canvasBg; // Selecciona el nuevo color de fondo
     ctx.save(); // El relleno debe ser opaco, independientemente del pincel.
@@ -324,8 +348,9 @@ btnFill?.addEventListener("click", () =&gt; {
 });
 
 // Limpia todo el lienzo rellenándolo de nuevo con el color base oscuro
-btnClear.addEventListener("click", () =&gt; { // Escucha clic en botón Limpiar
-    canvasBg = "#0b0904"; // Restaura color base oscuro
+btnClear.addEventListener(&quot;click&quot;, () =&gt; { // Escucha clic en botón Limpiar
+    huboEdicion = true; // Conserva la limpieza frente a una carga tardía.
+    canvasBg = &quot;#0b0904&quot;; // Restaura color base oscuro
     ctx.fillStyle = canvasBg; // Color base oscuro
     ctx.save(); // El relleno debe ser opaco, independientemente del pincel.
     ctx.globalAlpha = 1;
@@ -335,29 +360,29 @@ btnClear.addEventListener("click", () =&gt; { // Escucha clic en botón Limpiar
 });
 
 // Exporta el dibujo actual como imagen PNG descargable
-btnDownload.addEventListener("click", () =&gt; { // Escucha clic en botón Descargar PNG
-    const enlace = document.createElement("a"); // Crea enlace temporal de descarga
+btnDownload.addEventListener(&quot;click&quot;, () =&gt; { // Escucha clic en botón Descargar PNG
+    const enlace = document.createElement(&quot;a&quot;); // Crea enlace temporal de descarga
     enlace.download = `web-paint-${Date.now()}.png`; // Define nombre único de archivo
-    enlace.href = canvas.toDataURL("image/png"); // Convierte el contenido del canvas a Data URL PNG
+    enlace.href = canvas.toDataURL(&quot;image/png&quot;); // Convierte el contenido del canvas a Data URL PNG
     enlace.click(); // Dispara la descarga automáticamente
 });
 
 // Ejecuta la inicialización al cargar el script y restaura borrador si existe
 inicializarLienzo(); // Prepara el lienzo y su primer estado en el historial
 
-// Prepara DRAFT_KEY con el valor derivado de "webpaint_draft_v1".
-const DRAFT_KEY = "webpaint_draft_v1";
-// Referencia el nodo "alphaRange" en alphaRange para leer entradas o reflejar cambios en pantalla.
-const alphaRange = document.getElementById("alphaRange");
-// Referencia el nodo "alphaVal" en alphaVal para leer entradas o reflejar cambios en pantalla.
-const alphaVal = document.getElementById("alphaVal");
-// Referencia el nodo "btnSaveDraft" en btnSaveDraft para leer entradas o reflejar cambios en pantalla.
-const btnSaveDraft = document.getElementById("btnSaveDraft");
+// Prepara DRAFT_KEY con el valor derivado de &quot;webpaint_draft_v1&quot;.
+const DRAFT_KEY = &quot;webpaint_draft_v1&quot;;
+// Referencia el nodo &quot;alphaRange&quot; en alphaRange para leer entradas o reflejar cambios en pantalla.
+const alphaRange = document.getElementById(&quot;alphaRange&quot;);
+// Referencia el nodo &quot;alphaVal&quot; en alphaVal para leer entradas o reflejar cambios en pantalla.
+const alphaVal = document.getElementById(&quot;alphaVal&quot;);
+// Referencia el nodo &quot;btnSaveDraft&quot; en btnSaveDraft para leer entradas o reflejar cambios en pantalla.
+const btnSaveDraft = document.getElementById(&quot;btnSaveDraft&quot;);
 
 // Bifurca la lógica cuando se cumple (alphaRange).
 if (alphaRange) {
-    // Escucha el evento "input" en alphaRange para actualizar el estado y la vista ante la interacción.
-    alphaRange.addEventListener("input", () =&gt; {
+    // Escucha el evento &quot;input&quot; en alphaRange para actualizar el estado y la vista ante la interacción.
+    alphaRange.addEventListener(&quot;input&quot;, () =&gt; {
         // Captura el valor actual ingresado en el control para procesarlo en pct.
         const pct = Number(alphaRange.value);
         ctx.globalAlpha = pct / 100;
@@ -368,46 +393,81 @@ if (alphaRange) {
 
 // Bifurca la lógica cuando se cumple (btnSaveDraft).
 if (btnSaveDraft) {
-    // Escucha el evento "click" en btnSaveDraft para actualizar el estado y la vista ante la interacción.
-    btnSaveDraft.addEventListener("click", () =&gt; {
+    // Escucha el evento &quot;click&quot; en btnSaveDraft para actualizar el estado y la vista ante la interacción.
+    btnSaveDraft.addEventListener(&quot;click&quot;, () =&gt; {
         // Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Web Paint.
         try {
             // Persiste el estado actualizado en localStorage bajo la clave correspondiente.
-            localStorage.setItem(DRAFT_KEY, canvas.toDataURL("image/png"));
+            huboEdicion = true; // Guardar una edición visible invalida una carga anterior pendiente.
+            // Conserva la clave original y añade el color de fondo necesario para recuperar el borrador.
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({ version: 1, png: canvas.toDataURL(&quot;image/png&quot;), fondo: canvasBg }));
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (modeLabel) { // Comunica la persistencia efectiva del dibujo.
-                modeLabel.textContent = "✅ Borrador guardado en localStorage";
-                modeLabel.classList.remove("academy-feedback-error"); // Retira el error anterior.
-                modeLabel.classList.add("academy-feedback-success"); // Resalta la confirmación.
+                modeLabel.textContent = &quot;✅ Borrador guardado en localStorage&quot;;
+                modeLabel.classList.remove(&quot;academy-feedback-error&quot;); // Retira el error anterior.
+                modeLabel.classList.add(&quot;academy-feedback-success&quot;); // Resalta la confirmación.
             }
         } catch {
             // Inserta texto plano en el nodo mediante textContent, evitando interpretar cadenas como HTML.
             if (modeLabel) { // Comunica el fallo de almacenamiento.
-                modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
-                modeLabel.classList.remove("academy-feedback-success"); // Retira el éxito anterior.
-                modeLabel.classList.add("academy-feedback-error"); // Distingue el error.
+                modeLabel.textContent = &quot;⚠️ No se pudo guardar el borrador&quot;;
+                modeLabel.classList.remove(&quot;academy-feedback-success&quot;); // Retira el éxito anterior.
+                modeLabel.classList.add(&quot;academy-feedback-error&quot;); // Distingue el error.
             }
         }
     });
 }
 
-// Ejecuta el bloque crítico dentro de try para capturar excepciones sin detener la aplicación en Web Paint.
+// Un borrador previo guardaba solo PNG. Se lee con compatibilidad sin inferir su fondo original.
+function leerBorrador(texto) {
+    const historico = texto.startsWith(&quot;data:image/png;base64,&quot;); // El formato antiguo era una cadena PNG sin metadatos.
+    const datos = historico ? { version: 1, png: texto, fondo: &quot;#0b0904&quot; } : JSON.parse(texto); // El formato nuevo es un objeto versionado.
+    // Nunca carga una URL externa, ni una imagen de otro tipo, desde localStorage.
+    if (!datos || datos.version !== 1 || typeof datos.png !== &quot;string&quot; ||
+        !/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(datos.png) ||
+        typeof datos.fondo !== &quot;string&quot; || !/^#[0-9a-f]{6}$/i.test(datos.fondo)) {
+        throw new Error(&quot;Borrador no válido&quot;);
+    }
+    return { ...datos, historico }; // El formato legado no almacenó el color del borrador.
+}
+
+function avisarBorrador(texto, error = false) {
+    if (!modeLabel) return; // La notificación no es indispensable para conservar el lienzo.
+    modeLabel.textContent = texto; // El mensaje literal identifica el resultado sin depender del color.
+    modeLabel.classList.toggle(&quot;academy-feedback-error&quot;, error); // Activa señal de fallo solo si corresponde.
+    modeLabel.classList.toggle(&quot;academy-feedback-success&quot;, !error); // Señala recuperación correcta.
+}
+
 try {
-    // Recupera datos persistidos en localStorage para inicializar savedDraft.
-    const savedDraft = localStorage.getItem(DRAFT_KEY);
-    // Bifurca la lógica cuando se cumple (savedDraft).
-    if (savedDraft) {
-        // Prepara img con el valor derivado de new Image().
-        const img = new Image();
+    const savedDraft = localStorage.getItem(DRAFT_KEY); // Lee en el mismo navegador y origen.
+    if (savedDraft) { // Sin borrador se conserva el estado inicial.
+        const datos = leerBorrador(savedDraft); // Valida antes de asignar la fuente de la imagen.
+        const img = new Image(); // El navegador decodifica PNG de forma asíncrona.
         img.onload = () =&gt; {
+            if (huboEdicion) return; // La edición o guardado del usuario gana frente a una decodificación tardía.
+            if (img.naturalWidth !== canvas.width || img.naturalHeight !== canvas.height) {
+                avisarBorrador(&quot;No se restauró: tamaño de borrador incompatible&quot;, true);
+                return;
+            }
+            canvasBg = datos.fondo; // Recupera el color para el borrador y para Undo/Redo.
+            ctx.save();
+            ctx.globalAlpha = 1; // Una opacidad del pincel elegida durante la carga no atenúa el PNG.
+            ctx.fillStyle = canvasBg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0);
+            ctx.restore(); // Restablece la opacidad del pincel.
             guardarEstado();
+            avisarBorrador(datos.historico
+                ? &quot;Borrador histórico restaurado; usa el color de fondo base para borrar.&quot;
+                : &quot;Borrador restaurado con su color de fondo.&quot;);
         };
-        img.src = savedDraft;
+        img.onerror = () =&gt; { if (!huboEdicion) avisarBorrador(&quot;No se pudo decodificar el borrador&quot;, true); };
+        img.src = datos.png; // Asigna únicamente datos PNG locales ya validados, no una dirección remota.
     }
 } catch {
-    // Ignora errores de lectura
-}</code></pre>
+    avisarBorrador(&quot;No se pudo leer el borrador local&quot;, true);
+}
+</code></pre>
         </details>
     </section>
     </main>

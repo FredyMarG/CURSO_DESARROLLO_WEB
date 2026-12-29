@@ -3205,3 +3205,94 @@ test('Materia pendiente: reglas, estados y diagnóstico corresponden a la soluci
  assert.equal(mail.getAttribute('aria-invalid'),'false');assert.equal(h.get('mail-error').textContent,'');assert.match(h.get('respuesta').textContent,/Solicitud simulada correctamente para Ana Pérez/);
  assert.equal(blocks(read(base+'index.html'))[0].trim(),src.trim());
 });
+
+
+// Actividades avanzadas: estados de transferencia, reloj y lienzo.
+function advancedActivityHarness(htmlPath, initialDraft = null) {
+ const nodes=new Map(),timers=new Map(),images=[],storage=new Map(),winEvents={},strokes=[],fills=[],draws=[],captures=new Set();
+ let focused=null,time=0,serial=0,pixel='initial';
+ function node(id=''){
+   const attrs=new Map(),classes=new Set(),handlers=new Map();
+   const n={id,children:[],attrs,handlers,style:{},dataset:{},value:'',textContent:'',classList:{
+     add(...cs){cs.forEach(c=>classes.add(c))},remove(...cs){cs.forEach(c=>classes.delete(c))},contains(c){return classes.has(c)},toggle(c,v){if(v===undefined)v=!classes.has(c);v?classes.add(c):classes.delete(c);return v}
+   },setAttribute(k,v){attrs.set(k,String(v))},getAttribute(k){return attrs.get(k)??null},
+   addEventListener(k,fn){handlers.set(k,fn)},trigger(k,e={}){return handlers.get(k)?.({currentTarget:n,target:n,preventDefault(){},...e})},
+   focus(){focused=n},click(){n.trigger('click')},closest(s){return s==='.editor'?get('.editor'):s==='.swatch'?n:null},
+   matches(){return false},contains(other){return other===n||[...nodes.values()].includes(other)&&other!==get('external')},
+   querySelectorAll(s){return s==='.swatch'?get('colorSwatches').children:[]}};
+   return n;
+ }
+ const get=id=>{if(!nodes.has(id))nodes.set(id,node(id));return nodes.get(id)};
+ const textures=Array.from({length:8},(_,i)=>get('.textura'+(i+1)));get('.texturas').children=textures;
+ const swatchColors=['#facc15','#38bdf8','#f97316','#10b981','#fb7185','#ffffff'];
+ get('colorSwatches').children=swatchColors.map((color,i)=>{const n=get('swatch'+i);n.dataset.color=color;return n});
+ get('color').value='#facc15';get('lw').value='4';get('alphaRange').value='100';get('zonaHoraria').value='local';
+ const canvas=get('canvas');canvas.width=760;canvas.height=440;
+ const stateStack=[];
+ const ctx={globalAlpha:1,fillStyle:'',strokeStyle:'',lineWidth:0,save(){stateStack.push([this.globalAlpha,this.fillStyle])},restore(){[this.globalAlpha,this.fillStyle]=stateStack.pop()},
+  fillRect(){pixel=this.fillStyle;fills.push([pixel,this.globalAlpha])},getImageData(){return {pixel}},putImageData(data){pixel=data.pixel},
+  beginPath(){},moveTo(){},lineTo(){},stroke(){pixel=this.strokeStyle;strokes.push(pixel)},closePath(){},drawImage(img){pixel='loaded';draws.push([img.src,this.globalAlpha])}};
+ Object.assign(canvas,{getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:760,height:440}),setPointerCapture:id=>captures.add(id),hasPointerCapture:id=>captures.has(id),releasePointerCapture:id=>captures.delete(id),toDataURL:()=>'data:image/png;base64,AAAA'});
+ if(initialDraft!==null)storage.set('webpaint_draft_v1',initialDraft);
+ const doc={querySelector:get,getElementById:get,createElement:id=>node(id)};
+ const window={addEventListener(k,fn){winEvents[k]=fn}};
+ class TestDate extends Date{constructor(...args){super(...(args.length?args:['2026-12-29T00:00:00Z']))}}
+ const context=vm.createContext({document:doc,window,Date:TestDate,Intl,performance:{now:()=>time},setInterval(fn,delay){const id=++serial;timers.set(id,{fn,delay});return id},clearInterval(id){timers.delete(id)},console:{log(){}},
+  localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},Image:class{constructor(){this.naturalWidth=760;this.naturalHeight=440;images.push(this)}}});
+ vm.runInContext(read(htmlPath+'main.js'),context);
+ return {get,ctx,canvas,strokes,fills,draws,images,storage,timers,winEvents,captures,focused:()=>focused,setTime:v=>time=v,exec:expr=>vm.runInContext(expr,context),pixel:()=>pixel};
+}
+test('Texturizador: clic y teclado no fingen drop; selección, rechazo y cancelación',()=>{
+ const base='JAVASCRIPT/Ejercicios/Avanzado/Texturizador/',h=advancedActivityHarness(base),zona=h.get('.zona'),status=h.get('estadoTransfer'),mini=h.get('.textura4');
+ mini.trigger('click');assert.match(zona.style.backgroundImage,/textura4.svg/);assert.match(status.textContent,/clic; sin dataTransfer/);assert.equal(mini.getAttribute('aria-pressed'),'true');
+ h.get('.textura2').trigger('keydown',{key:' '});assert.match(status.textContent,/teclado; sin dataTransfer/);assert.equal(mini.getAttribute('aria-pressed'),'false');
+ const payload=new Map(),transfer={setData:(k,v)=>payload.set(k,v),getData:k=>payload.get(k)||''};
+ mini.trigger('dragstart',{dataTransfer:transfer});zona.trigger('dragenter');zona.trigger('drop',{dataTransfer:transfer});mini.trigger('dragend');
+ assert.match(status.textContent,/drop.*"4"/);assert.match(zona.style.backgroundImage,/textura4.svg/);assert.equal(zona.classList.contains('zona-activa'),false);
+ for(const token of ['','99','1e0','https://example.org/']){
+  payload.set('textura',token);zona.trigger('dragenter');zona.trigger('drop',{dataTransfer:transfer});
+  assert.match(status.textContent,/no válida/);assert.match(zona.style.backgroundImage,/textura4.svg/);assert.equal(zona.classList.contains('zona-activa'),false);
+ }
+ mini.trigger('dragstart',{dataTransfer:transfer});zona.trigger('dragenter');mini.trigger('dragend');assert.match(status.textContent,/cancelado/);assert.equal(zona.classList.contains('zona-activa'),false);
+ h.get('btnResetZona').trigger('click');assert.equal(zona.style.backgroundImage,'none');assert.equal(mini.getAttribute('aria-pressed'),'false');
+ assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
+});
+test('Web Paint: un puntero, cancelación reversible, feedback de herramienta y atajos locales',()=>{
+ const base='JAVASCRIPT/Ejercicios/Avanzado/Web Paint/',h=advancedActivityHarness(base),c=h.canvas,brush=h.get('btnBrush'),eraser=h.get('btnEraser');
+ const down=(id,button=0,isPrimary=true)=>c.trigger('pointerdown',{pointerId:id,button,isPrimary,clientX:10,clientY:10});
+ const move=id=>c.trigger('pointermove',{pointerId:id,clientX:20,clientY:20});
+ down(1,2);assert.equal(h.strokes.length,0);down(1);move(1);move(2);down(2);assert.equal(h.strokes.length,2);
+ h.winEvents.pointercancel({pointerId:2});assert.equal(h.exec('painting'),true);
+ h.winEvents.pointercancel({pointerId:1});assert.equal(h.exec('painting'),false);assert.equal(h.captures.size,0);
+ move(1);assert.equal(h.strokes.length,2);assert.equal(h.exec('history.length'),2);
+ h.winEvents.pointerup({pointerId:1});assert.equal(h.exec('history.length'),2);
+ eraser.trigger('click');assert.equal(eraser.getAttribute('aria-pressed'),'true');h.get('colorSwatches').trigger('click',{target:h.get('swatch1')});
+ assert.equal(brush.getAttribute('aria-pressed'),'true');assert.equal(eraser.getAttribute('aria-pressed'),'false');assert.match(h.get('paintMode').textContent,/Modo: Pincel/);
+ let prevented=false;h.winEvents.keydown({target:h.get('external'),ctrlKey:true,key:'z',preventDefault(){prevented=true}});
+ assert.equal(prevented,false);assert.equal(h.exec('history.length'),2);
+ h.winEvents.keydown({target:c,ctrlKey:true,key:'z',preventDefault(){prevented=true}});assert.equal(prevented,true);assert.equal(h.exec('history.length'),1);
+ h.get('btnRedo').trigger('click');assert.equal(h.exec('history.length'),2);
+ assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
+});
+test('Web Paint: fondo guardado, compatibilidad PNG, rechazo de URL y restauración tardía',()=>{
+ const base='JAVASCRIPT/Ejercicios/Avanzado/Web Paint/',key='webpaint_draft_v1',png='data:image/png;base64,AAAA',h=advancedActivityHarness(base);
+ h.get('color').value='#ff0000';h.get('btnFill').trigger('click');h.get('btnSaveDraft').trigger('click');
+ assert.deepEqual(JSON.parse(h.storage.get(key)),{version:1,png,fondo:'#ff0000'});
+ const r=advancedActivityHarness(base,h.storage.get(key));r.get('alphaRange').value='20';r.get('alphaRange').trigger('input');r.images[0].onload();
+ assert.equal(r.exec('canvasBg'),'#ff0000');assert.deepEqual(r.draws,[[png,1]]);assert.equal(r.ctx.globalAlpha,0.2);
+ r.get('btnEraser').trigger('click');r.canvas.trigger('pointerdown',{pointerId:1,button:0,isPrimary:true,clientX:10,clientY:10});assert.equal(r.strokes.at(-1),'#ff0000');
+ const legacy=advancedActivityHarness(base,png);legacy.images[0].onload();assert.equal(legacy.exec('canvasBg'),'#0b0904');assert.match(legacy.get('paintMode').textContent,/histórico/);
+ const bad=advancedActivityHarness(base,'https://example.org/image.png');assert.equal(bad.images.length,0);assert.match(bad.get('paintMode').textContent,/No se pudo leer/);
+ const late=advancedActivityHarness(base,h.storage.get(key));late.get('btnClear').trigger('click');late.images[0].onload();assert.equal(late.draws.length,0);assert.equal(late.exec('canvasBg'),'#0b0904');
+ const wrong=advancedActivityHarness(base,h.storage.get(key));wrong.images[0].naturalWidth=10;wrong.images[0].onload();assert.equal(wrong.draws.length,0);assert.match(wrong.get('paintMode').textContent,/incompatible/);
+});
+test('Reloj: UTC y Bogotá, medianoche, intervalos únicos y pausa no acumulada',()=>{
+ const base='JAVASCRIPT/Ejercicios/Avanzado/Reloj/',h=advancedActivityHarness(base),zone=h.get('zonaHoraria'),format=h.get('btnFormato'),toggle=h.get('btnCronoToggle'),out=h.get('cronoDisplay');
+ zone.value='UTC';zone.trigger('change');assert.equal(h.get('.hora').textContent,'00');format.trigger('click');assert.equal(h.get('.hora').textContent,'12');assert.match(h.get('.seg').textContent,/AM/);
+ zone.value='America/Bogota';zone.trigger('change');assert.equal(h.get('.hora').textContent,'07');assert.match(h.get('.seg').textContent,/PM/);assert.match(h.get('relojFecha').textContent,/28/);
+ assert.equal(h.timers.size,1);toggle.trigger('click');assert.equal(h.timers.size,2);
+ h.setTime(1250);h.exec('renderCrono()');assert.equal(out.textContent,'00:01.2');toggle.trigger('click');assert.equal(h.timers.size,1);
+ h.setTime(9000);h.exec('renderCrono()');assert.equal(out.textContent,'00:01.2');toggle.trigger('click');h.setTime(9750);h.exec('renderCrono()');assert.equal(out.textContent,'00:02.0');
+ h.get('btnCronoReset').trigger('click');assert.equal(out.textContent,'00:00.0');assert.equal(h.timers.size,1);
+ assert.match(read(base+'index.html'),/role="timer" aria-label="Cronómetro" aria-live="off"/);assert.equal(blocks(read(base+'index.html'))[0].trim(),read(base+'main.js').trim());
+});
