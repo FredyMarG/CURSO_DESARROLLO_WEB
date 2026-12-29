@@ -22,14 +22,16 @@
             <article class="academy-card-panel">
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Requiere servidor HTTP local (Live Server o http://localhost) para fetch().</p>
-                <pre class="code-block"><code>mkdir lab-05b-xhr-fetch && cd lab-05b-xhr-fetch
+                <pre class="code-block"><code>mkdir lab-08-xhr-fetch &amp;&amp; cd lab-08-xhr-fetch
 touch index.html app.js
 printf '%s\n' '{"curso":"JS"}' &gt; datos.json</code></pre>
+                <p>Copia los bloques en sus archivos, abre la carpeta con un servidor HTTP local y observa Network. El archivo datos.json se crea con el comando printf; no se requiere Internet.</p>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;Migración XHR a Fetch&lt;/title&gt;
   &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
@@ -118,7 +120,40 @@ document.querySelector("#cancelar").addEventListener("click", () =&gt; { if (act
                     <details><summary>Nivel 1 · Orientación</summary><p><code>fetch()</code> reemplaza los callbacks de <code>XMLHttpRequest</code> usando Promesas y <code>AbortController</code>.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Combina <code>setTimeout</code>, <code>clearTimeout</code> dentro de <code>finally</code> y <code>res.ok</code>.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Crea <code>AbortController</code>. 2) Programa el timeout. 3) Pasa <code>signal</code> a <code>fetch</code>. 4) Limpia el timeout en <code>finally</code>.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p>Un 404 puede cumplir la promesa de fetch y disparar load de XHR: verifica el estado en ambos. La solución distingue TimeoutError de AbortError y solo la operación vigente cambia aria-busy.</p></details>
+                    <details data-lab-solution><summary>Nivel 4 · Solución y verificación</summary><p>Un 404 puede cumplir la promesa de fetch y disparar load de XHR: verifica el estado en ambos. La solución distingue TimeoutError de AbortError y solo la operación vigente cambia aria-busy. Agrega estos elementos antes de los botones en index.html. Se limita el plazo a un minuto para esta práctica:</p><pre class="code-block"><code>&lt;label for=&quot;plazo&quot;&gt;Tiempo límite (ms, 1 a 60000)&lt;/label&gt;
+&lt;input id=&quot;plazo&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;60000&quot; step=&quot;1&quot; value=&quot;3000&quot; aria-describedby=&quot;estadoPlazo&quot;&gt;
+&lt;p id=&quot;estadoPlazo&quot; role=&quot;status&quot;&gt;&lt;/p&gt;</code></pre><p>En app.js sustituye únicamente la función cargar, desde su declaración hasta la llave anterior a las tres escuchas finales; conserva los dos clientes originales y las escuchas.</p><pre class="code-block"><code>// Reemplaza solo la función cargar original; reutiliza salida, active, clientes y escuchas.
+async function cargar(cliente) {
+    const campo = document.querySelector(&quot;#plazo&quot;);
+    const aviso = document.querySelector(&quot;#estadoPlazo&quot;);
+    const ms = campo.valueAsNumber; // NaN si está vacío o no hay número.
+    const valido = Number.isSafeInteger(ms) &amp;&amp; ms &gt;= 1 &amp;&amp; ms &lt;= 60000;
+    campo.setAttribute(&quot;aria-invalid&quot;, String(!valido));
+    if (!valido) {
+        aviso.textContent = &quot;Escribe un entero de 1 a 60000 ms&quot;;
+        campo.focus();
+        return; // No cancela ni inicia una consulta por un plazo inválido.
+    }
+    aviso.textContent = &quot;&quot;;
+    if (active) active.abort(); // Invalida la operación anterior al repetir.
+    const controller = new AbortController();
+    active = controller;
+    salida.setAttribute(&quot;aria-busy&quot;, &quot;true&quot;);
+    salida.textContent = &quot;Cargando...&quot;;
+    try {
+        const datos = await cliente(&quot;./datos.json&quot;, ms, controller.signal);
+        if (active === controller) salida.textContent = datos === null ?
+            &quot;null (JSON o respuesta sin cuerpo)&quot; : JSON.stringify(datos);
+    } catch (error) {
+        if (active === controller) salida.textContent = error.name === &quot;TimeoutError&quot; ? &quot;Tiempo agotado&quot; :
+            error.name === &quot;AbortError&quot; ? &quot;Cancelada&quot; : error.message;
+    } finally {
+        if (active === controller) { // Un finally obsoleto no altera el estado actual.
+            active = null;
+            salida.setAttribute(&quot;aria-busy&quot;, &quot;false&quot;);
+        }
+    }
+}</code></pre><p>Con 0, campo vacío, 1.5 o 60001, no inicia una petición ni cancela la vigente; el campo recibe foco. Prueba 3000 y los dos clientes. Con una respuesta retrasada más de 1 ms, verifica Tiempo agotado; con Cancelar, Cancelada. Repite antes de terminar la primera solicitud y comprueba que solo la última escribe en salida.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>

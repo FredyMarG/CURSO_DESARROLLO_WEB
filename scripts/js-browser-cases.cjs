@@ -3743,6 +3743,103 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
   frame.style.width='1366px';
 
+  // Restantes soluciones de laboratorio: se ejecutan los fragmentos literales, no una copia del oráculo.
+  for(const [id,route] of [
+    ['02','Laboratorios/Fundamentos/02-condiciones-y-colecciones/index.html'],
+    ['04','Laboratorios/Fundamentos/04-operadores-coercion-funciones/index.html'],
+    ['06','Laboratorios/Intermedio/06-promesas-json-fetch/index.html'],
+    ['08','Laboratorios/Intermedio/08-temporizadores-xhr-fetch/index.html'],
+    ['09','Laboratorios/Avanzado/09-persistencia-local/index.html'],
+    ['10','Laboratorios/Avanzado/10-memoizacion-y-rendimiento/index.html']
+  ]){
+    frame.style.width='1366px';await go('JAVASCRIPT/'+route);
+    const doc=page(),detalle=doc.querySelector('[data-lab-solution]');
+    check('JS Lab '+id+': solución y preparación literal',!!detalle&&[...doc.querySelectorAll('pre.code-block code')].some(c=>c.textContent.includes('touch index.html app.js')));
+    detalle.querySelector('summary').focus();
+    check('JS Lab '+id+': foco del encabezado',doc.activeElement===detalle.querySelector('summary'));
+    detalle.open=true;
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('Lab '+id+' viewport '+width,()=>browser().innerWidth===width);
+      check('JS Lab '+id+': solución abierta sin desbordamiento a '+width,doc.documentElement.scrollWidth<=width+1);
+    }
+    frame.style.width='1366px';
+    const partes=[...detalle.querySelectorAll('pre.code-block code')].map(c=>c.textContent),guiado=labSnippets[route];
+    let html=guiado.html,js=partes.at(-1);
+    if(id==='04'||id==='10')js=guiado.js+'\n'+js;
+    if(id==='06')html=html.replace(/<pre id="salida"/,partes[0]+'\n<pre id="salida"');
+    if(id==='08'||id==='09')html=html.replace(/<button\b/,partes[0]+'\n<button');
+    if(id==='08'){
+      const inicio=guiado.js.indexOf('async function cargar(cliente)'), fin=guiado.js.indexOf('document.querySelector("#cargarXHR")',inicio);
+      js=guiado.js.slice(0,inicio)+js+'\n'+guiado.js.slice(fin);
+    }
+    const visible=w=>{w.frameElement.style.display='block';w.frameElement.style.width='100%';w.frameElement.style.height='200px';};
+    const key='academia_lab06_tareas',ajena='__test_lab09_ajena__',storage=browser().localStorage;
+    const respaldo=id==='09'?[storage.getItem(key),storage.getItem(ajena)]:null;
+    const consultas=[];
+    let r;
+    try{
+      if(id==='09'){storage.removeItem(key);storage.setItem(ajena,'conservar');}
+      r=await runLabInFrame(html,js,w=>{
+        if(['06','08','09'].includes(id))visible(w);
+        if(id==='06'||id==='08'){
+          // Transporte controlado; los eventos, temporizadores y AbortController sí son reales.
+          w.fetch=(_url,{signal}={})=>new Promise(resolve=>consultas.push({signal,resolve}));
+        }
+      });
+      if(id==='02'){
+        const res=r.w.eval('resumirNotas([0,3,5])'),bad=r.w.eval('resumirNotas([3,"4"])');
+        check('JS Lab 02: validación total, no coerción y promedio',res.ok&&res.promedio===4&&res.aprobadas.join(',')==='3,5'&&!bad.ok&&r.w.eval('resumirNotas([]).promedio')===0);
+      } else if(id==='04'){
+        check('JS Lab 04: cupón, límite cero y ausencia',r.logs.slice(-3).join('|')==='95|0|100');
+      } else if(id==='06'){
+        const btn=r.d.querySelector('#cargar'),cancelar=r.d.querySelector('#cancelar'),out=r.d.querySelector('#salida');
+        btn.click();check('JS Lab 06: bloqueo de carga y aria-busy',btn.disabled&&!cancelar.disabled&&out.getAttribute('aria-busy')==='true');
+        cancelar.click();check('JS Lab 06: aborta y recupera foco',consultas[0].signal.aborted&&out.textContent==='Cancelada'&&r.d.activeElement===btn);
+        btn.click();consultas[1].resolve({ok:true,json:async()=>[{nombre:'Nuevo'}]});
+        await waitFor('Lab 06 nueva respuesta',()=>out.textContent==='Nuevo');
+        consultas[0].resolve({ok:true,json:async()=>[{nombre:'Antiguo'}]});
+        await new Promise(res=>setTimeout(res,20));
+        check('JS Lab 06: consulta anterior no sobrescribe y libera controles',out.textContent==='Nuevo'&&!btn.disabled&&cancelar.disabled&&out.getAttribute('aria-busy')==='false');
+        btn.click();consultas[2].resolve({ok:false,status:404});
+        await waitFor('Lab 06 HTTP 404',()=>out.textContent==='HTTP 404');
+        check('JS Lab 06: error HTTP y estado final',!btn.disabled&&cancelar.disabled&&out.getAttribute('aria-busy')==='false');
+      } else if(id==='08'){
+        const btn=r.d.querySelector('#cargar'),campo=r.d.querySelector('#plazo'),aviso=r.d.querySelector('#estadoPlazo'),out=r.d.querySelector('#salida');
+        campo.value='3000';btn.click();campo.value='0';btn.click();
+        check('JS Lab 08: plazo inválido conserva solicitud y foco',consultas.length===1&&!consultas[0].signal.aborted&&campo.getAttribute('aria-invalid')==='true'&&r.d.activeElement===campo&&aviso.textContent.includes('entero'));
+        campo.value='3000';btn.click();check('JS Lab 08: repetición cancela anterior',consultas[0].signal.aborted&&consultas.length===2);
+        consultas[1].resolve({ok:true,status:200,json:async()=>({nuevo:true})});
+        await waitFor('Lab 08 nueva respuesta',()=>out.textContent==='{"nuevo":true}');
+        consultas[0].resolve({ok:true,status:200,json:async()=>({antiguo:true})});await new Promise(res=>setTimeout(res,20));
+        check('JS Lab 08: no pinta respuesta obsoleta',out.textContent==='{"nuevo":true}'&&out.getAttribute('aria-busy')==='false');
+        campo.value='1';btn.click();
+        await waitFor('Lab 08 señal agotada',()=>consultas[2].signal.aborted);
+        check('JS Lab 08: plazo editable provoca aborto TimeoutError',consultas[2].signal.reason.name==='TimeoutError');
+        // El doble controlado no rechaza automáticamente al abortar, a diferencia de fetch real.
+        consultas[2].resolve({ok:true,status:200,json:async()=>{throw consultas[2].signal.reason;}});
+        await waitFor('Lab 08 mensaje de plazo',()=>out.textContent==='Tiempo agotado');
+        check('JS Lab 08: timeout restablece aria-busy',out.getAttribute('aria-busy')==='false');
+      } else if(id==='09'){
+        const campo=r.d.querySelector('#tarea'),form=r.d.querySelector('#formularioTarea'),out=r.d.querySelector('#salida');
+        const enviar=v=>{campo.value=v;form.requestSubmit();};
+        enviar('  Leer  ');enviar('Practicar');
+        check('JS Lab 09: guardado real de dos tareas y foco',storage.getItem(key)==='["Leer","Practicar"]'&&r.d.activeElement===campo&&campo.labels.length===1);
+        enviar('   ');check('JS Lab 09: espacios no sobrescriben',storage.getItem(key)==='["Leer","Practicar"]'&&out.textContent==='Escribe una tarea válida');
+        const nuevo=await runLabInFrame(html,js);
+        try{check('JS Lab 09: documento nuevo restaura datos reales',nuevo.d.querySelector('#salida').textContent==='Leer\nPracticar');}finally{nuevo.cleanup();}
+        storage.setItem(key,'{}');enviar('Nueva');
+        check('JS Lab 09: datos corruptos no se sobrescriben',storage.getItem(key)==='{}'&&out.textContent.includes('Formato incorrecto'));
+        r.d.querySelector('#borrar').click();check('JS Lab 09: borrado aislado conserva clave ajena',storage.getItem(key)===null&&storage.getItem(ajena)==='conservar'&&out.textContent==='Sin tareas');
+      } else {
+        check('JS Lab 10: Fibonacci y conteo determinista',r.logs.includes('Resultado 317811 317811')&&r.logs.includes('Cálculos 1028457 29 true')&&r.logs.some(x=>x.startsWith('Tiempos (ms) ')));
+      }
+    }finally{
+      if(r)r.cleanup();
+      if(respaldo){for(const [i,k] of [key,ajena].entries()){if(respaldo[i]===null)storage.removeItem(k);else storage.setItem(k,respaldo[i]);}}
+    }
+  }
+  frame.style.width='1366px';
+
   // Lab 08: Temporizadores, XHR y migración a Fetch
   {
     const s = labSnippets['Laboratorios/Intermedio/08-temporizadores-xhr-fetch/index.html'];

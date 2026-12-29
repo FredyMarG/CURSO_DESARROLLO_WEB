@@ -22,13 +22,15 @@
             <article class="academy-card-panel">
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
-                <pre class="code-block"><code>mkdir lab-06a-memo && cd lab-06a-memo
+                <pre class="code-block"><code>mkdir lab-10-memo &amp;&amp; cd lab-10-memo
 touch index.html app.js</code></pre>
+                <p>Copia los dos bloques en los archivos, abre index.html directamente y usa DevTools. El caso guiado comprueba la política de expulsión; el reto mide tiempos sin exigir que una medición aislada sea más rápida.</p>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;Memoización y Map LRU&lt;/title&gt;
   &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
@@ -79,7 +81,28 @@ document.querySelector("#salida").textContent = aciertos.join(", ");</code></pre
                     <details><summary>Nivel 1 · Orientación</summary><p>La caché solo es segura cuando el mismo argumento produce siempre exactamente el mismo resultado.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>Map</code> (mantiene orden de inserción) y <code>cache.keys().next().value</code> para expulsar la menos usada recientemente tras renovar cada acierto.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Serializa argumentos. 2) Verifica <code>cache.has(clave)</code>. 3) En un acierto elimina y reinserta la entrada. Si falla, calcula, controla <code>maxSize</code> y guarda.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p>La primera ejecución devuelve <code>hit: false</code> y la segunda con idéntico argumento devuelve <code>hit: true</code>. El quinto acceso distingue LRU de FIFO. Prueba también capacidad uno y captura RangeError para capacidad cero.</p></details>
+                    <details data-lab-solution><summary>Nivel 4 · Solución y verificación</summary><p>La primera ejecución devuelve <code>hit: false</code> y la segunda con idéntico argumento devuelve <code>hit: true</code>. El quinto acceso distingue LRU de FIFO. Prueba también capacidad uno y captura RangeError para capacidad cero. Añade este bloque al final de app.js:</p><pre class="code-block"><code>// Añade este bloque al app.js guiado: reutiliza memoizar, no cambia su contrato.
+let llamadasDirectas = 0; // Cuenta entradas a la función sin caché.
+function fib(n) {
+    llamadasDirectas++;
+    return n &lt; 2 ? n : fib(n - 1) + fib(n - 2); // Dos subproblemas superpuestos.
+}
+let llamadasMemo = 0; // Cuenta solo cálculos en fallos de caché.
+const fibMemo = memoizar(n =&gt; {
+    llamadasMemo++;
+    // La recursión pasa por la función memoizada: no solo la llamada exterior.
+    return n &lt; 2 ? n : fibMemo(n - 1).valor + fibMemo(n - 2).valor;
+}, 50); // Suficiente para los 29 valores de Fibonacci(0..28).
+const inicioDirecto = performance.now(); // Reloj monotónico del navegador.
+const directo = fib(28);
+const msDirecto = performance.now() - inicioDirecto;
+const inicioMemo = performance.now(); // Caché inicialmente vacía.
+const conCache = fibMemo(28);
+const msMemo = performance.now() - inicioMemo;
+const repetido = fibMemo(28); // Misma entrada: no agrega otro cálculo.
+console.log(&quot;Resultado&quot;, directo, conCache.valor);
+console.log(&quot;Cálculos&quot;, llamadasDirectas, llamadasMemo, repetido.hit);
+console.log(&quot;Tiempos (ms)&quot;, msDirecto, msMemo); // No son una garantía de rendimiento.</code></pre><p>Ambos resultados deben ser 317811. La recursión directa entra 1028457 veces; se calculan exactamente 29 valores distintos con la caché, y repetir 28 da hit true. Los tiempos en milisegundos varían por equipo, calentamiento y carga. Para comparar otra ejecución fría recarga, repite y compara varias mediciones; el conteo no depende del reloj. No memoices una función impura.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>

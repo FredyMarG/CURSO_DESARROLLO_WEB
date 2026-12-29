@@ -22,13 +22,15 @@
             <article class="academy-card-panel">
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
-                <pre class="code-block"><code>mkdir lab-04-operadores && cd lab-04-operadores
+                <pre class="code-block"><code>mkdir lab-04-operadores &amp;&amp; cd lab-04-operadores
 touch index.html app.js</code></pre>
+                <p>Copia cada bloque en el archivo correspondiente, abre index.html directamente y usa la consola. El ejemplo guiado lanza los errores previstos; prueba cada entrada inválida por separado.</p>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;Operadores y funciones puras&lt;/title&gt;
   &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
@@ -69,7 +71,7 @@ console.log(10 === "10"); // false: evita coerción implícita</code></pre>
                     <details><summary>Nivel 1 · Orientación</summary><p>Valida siempre el tipo y rango antes de multiplicar.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>Number.isFinite()</code>, <code>===</code> y el operador nullish <code>??</code>.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Descarta ausencia, tipos no admitidos y texto vacío. 2) Valida precio y usa <code>descuento ?? 10</code>. 3) Elige el descuento fijo solo si el cupón es true. 4) Limita el total a cero y redondea.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>calcularTotal("100", 0)</code> retorna <code>100</code> porque <code>0 ?? 10</code> evalúa a <code>0</code>. Una variante válida reutiliza la función comprobada y conserva sus rechazos:</p>
+                    <details data-lab-solution><summary>Nivel 4 · Solución y verificación</summary><p><code>calcularTotal("100", 0)</code> retorna <code>100</code> porque <code>0 ?? 10</code> evalúa a <code>0</code>. Una variante válida reutiliza la función comprobada y conserva sus rechazos. Añade el siguiente bloque al final del app.js guiado (no lo reemplaces):</p>
                     <pre class="code-block"><code>function totalConCupon(precio, descuento, cupon = false) {
     if (typeof cupon !== "boolean") throw new TypeError("Cupón inválido");
     const subtotal = calcularTotal(precio, descuento); // Conserva validaciones y redondeo.
@@ -78,7 +80,7 @@ console.log(10 === "10"); // false: evita coerción implícita</code></pre>
 }
 console.log(totalConCupon("100", 0, true)); // 95
 console.log(totalConCupon("3", 0, true)); // 0
-console.log(totalConCupon("100", 0)); // 100</code></pre><p>Math.max se estudia en M15: elige el mayor entre cero y el cálculo. Estos Number redondeados son adecuados para la práctica, no un contrato monetario de producción.</p></details>
+console.log(totalConCupon("100", 0)); // 100</code></pre><p>Math.max se estudia en M15: elige el mayor entre cero y el cálculo. También puedes usar la alternativa ya estudiada en M08, <code>subtotal - 5 &lt; 0 ? 0 : subtotal - 5</code>, únicamente cuando el cupón sea true. Prueba un cupón de texto: debe lanzar TypeError. Estos Number redondeados son adecuados para la práctica, no un contrato monetario de producción.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límites y errores previstos; registra las excepciones esperadas sin fallos inesperados.</li><li>Explica cada decisión técnica del código comentado.</li></ul>

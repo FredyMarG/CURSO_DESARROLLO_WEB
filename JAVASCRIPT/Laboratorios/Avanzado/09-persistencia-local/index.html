@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Laboratorio real con pasos, evidencia y solución reproducible. -->
-<html lang="es" data-academy-view="ejercicio-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 09 · Persistencia con Local Storage | JavaScript</title><link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg"><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Avanzado/09-persistencia-local/index.html"><main class="academy-practice"><header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 09 · AVANZADO</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav><h1>Lab 09 · Persistencia con Local Storage</h1><p class="academy-practice-description">Prerrequisitos: Local Storage (Avanzado). Guarda una lista como JSON y restaura el estado de manera segura.</p></header>
-<section class="academy-horizontal-grid"><article class="academy-card-panel"><h2>Preparación y ejecución</h2><ol><li>Crea una carpeta nueva con index.html y app.js.</li><li>Copia los archivos de solución y ábrelos en el navegador.</li><li>Usa Live Server en un origen HTTP de prueba distinto al de la academia; comprueba la API real con DevTools.</li><li>Predice el resultado y prueba las modificaciones indicadas.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+<html lang="es" data-academy-view="ejercicio-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 09 · Persistencia con Local Storage | JavaScript</title><link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg"><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Avanzado/09-persistencia-local/index.html"><main class="academy-practice"><header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">LABORATORIO 09 · AVANZADO</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav><h1>Lab 09 · Persistencia con Local Storage</h1><p class="academy-practice-description">Prerrequisitos: M35 · JSON, M49 · Local Storage (Avanzado). Guarda una lista como JSON y restaura el estado de manera segura.</p></header>
+<section class="academy-horizontal-grid"><article class="academy-card-panel"><h2>Preparación y ejecución</h2><ol><li>Ejecuta la preparación en Git Bash.</li><li>Copia los archivos de práctica guiada y ábrelos en un servidor HTTP local.</li><li>Usa Live Server u otro servidor local en un origen de prueba distinto al de la academia; comprueba la API real en DevTools, Application → Local Storage. No se garantiza el comportamiento de file://.</li><li>Predice el resultado y prueba guardado, restauración, corrupción y borrado.</li></ol><h3>Git Bash</h3><pre class="code-block"><code>mkdir lab-09-almacenamiento &amp;&amp; cd lab-09-almacenamiento
+touch index.html app.js</code></pre><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;es&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -47,4 +48,56 @@ document.querySelector(&quot;#borrar&quot;).addEventListener(&quot;click&quot;, 
     } catch (error) {
         salida.textContent = &quot;No eliminado: &quot; + error.name;
     }
-});</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones y evidencias</h2><p>Guarda, recarga y pulsa Cargar: aparecen Leer y Practicar. Borra y vuelve a cargar: Sin tareas.</p><p>En DevTools, sustituye solo la clave de práctica por un JSON válido pero no array (por ejemplo, {}), luego pulsa Cargar: debe informar formato incorrecto. Prueba un array con un número: también se rechaza. Elimina solo esa clave, no otras del origen. Conserva los archivos, captura la salida y registra el comportamiento antes y después de cada cambio. Comprueba la consola y prueba con teclado cuando existan controles.</p><h3>Reto autónomo</h3><p>Añade una tarea desde un formulario y persiste las modificaciones.</p><details><summary>Pista 1 · Enfoque conceptual</summary><p><code>localStorage</code> solo almacena texto; serializa con <code>JSON.stringify()</code> y protege la lectura con <code>try/catch</code> ante datos corruptos.</p></details><details><summary>Pista 2 · API y herramientas</summary><p>Usa <code>localStorage.getItem()</code>, <code>localStorage.setItem()</code>, <code>JSON.parse()</code> y un respaldo por defecto si la clave no existe o falla el parseo.</p></details><details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Lee la clave en <code>try/catch</code>. 2) Devuelve un arreglo u objeto por defecto si es <code>null</code> o inválido. 3) Actualiza el estado y guarda de inmediato con <code>JSON.stringify()</code>.</p></details><details><summary>Pista 4 · Diagnóstico y solución</summary><p>No guardes contraseñas ni datos sensibles. Usa el <a href="../../../Documentacion/index.html?doc=LOCALSTORAGE.md">solucionario de historial versionado del apunte</a>: adapta agregar a tareas y enlaza los estados persistido/temporal a salida.textContent. Usa HTTP local para reproducir la API; la cuota y el acceso pueden fallar.</p></details><h3>Criterio de dominio</h3><ul><li>Explico el propósito de cada instrucción.</li><li>Reproduzco el resultado sin copiar una salida.</li><li>Compruebo un caso límite y corrijo errores.</li></ul></article></section><nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav></main></body></html>
+});</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones y evidencias</h2><p>Guarda, recarga y pulsa Cargar: aparecen Leer y Practicar. Borra y vuelve a cargar: Sin tareas.</p><p>En DevTools, sustituye solo la clave de práctica por un JSON válido pero no array (por ejemplo, {}), luego pulsa Cargar: debe informar formato incorrecto. Prueba un array con un número: también se rechaza. Elimina solo esa clave, no otras del origen. Conserva los archivos, captura la salida y registra el comportamiento antes y después de cada cambio. Comprueba la consola y prueba con teclado cuando existan controles.</p><h3>Reto autónomo</h3><p>Añade una tarea desde un formulario y persiste las modificaciones.</p><details><summary>Pista 1 · Enfoque conceptual</summary><p><code>localStorage</code> solo almacena texto; serializa con <code>JSON.stringify()</code> y protege la lectura con <code>try/catch</code> ante datos corruptos.</p></details><details><summary>Pista 2 · API y herramientas</summary><p>Usa <code>localStorage.getItem()</code>, <code>localStorage.setItem()</code>, <code>JSON.parse()</code> y un respaldo por defecto si la clave no existe o falla el parseo.</p></details><details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Lee la clave en <code>try/catch</code>. 2) Devuelve un arreglo u objeto por defecto si es <code>null</code> o inválido. 3) Actualiza el estado y guarda de inmediato con <code>JSON.stringify()</code>.</p></details><details data-lab-solution><summary>Pista 4 · Diagnóstico y solución</summary><p>No guardes contraseñas ni datos sensibles. El <a href="../../../Documentacion/index.html?doc=LOCALSTORAGE.md">solucionario de historial versionado del apunte</a> ofrece una ampliación. Para resolver el reto concreto, agrega el formulario antes de los tres botones guiados:</p><pre class="code-block"><code>&lt;form id=&quot;formularioTarea&quot;&gt;
+  &lt;label for=&quot;tarea&quot;&gt;Tarea&lt;/label&gt;
+  &lt;input id=&quot;tarea&quot; required aria-describedby=&quot;salida&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Añadir y guardar&lt;/button&gt;
+&lt;/form&gt;</code></pre><p>Reemplaza app.js por el código completo. Conserva los tres botones. Guardar confirma el estado actual, Añadir agrega y persiste; el estado se restaura al abrir.</p><pre class="code-block"><code>// Variante autónoma: persiste únicamente la clave histórica de esta práctica.
+const clave = &quot;academia_lab06_tareas&quot;; // Se conserva por compatibilidad, no es el progreso global.
+const salida = document.querySelector(&quot;#salida&quot;);
+const formulario = document.querySelector(&quot;#formularioTarea&quot;);
+const campo = document.querySelector(&quot;#tarea&quot;);
+function leer() {
+    const texto = localStorage.getItem(clave); // Puede fallar por política del navegador.
+    const tareas = texto === null ? [] : JSON.parse(texto);
+    if (!Array.isArray(tareas) || !tareas.every(t =&gt; typeof t === &quot;string&quot;)) {
+        throw new Error(&quot;Formato incorrecto&quot;); // No se reemplaza un conjunto corrupto sin permiso.
+    }
+    return tareas;
+}
+function mostrar(tareas, prefijo = &quot;&quot;) {
+    salida.textContent = prefijo + (tareas.length ? tareas.join(&quot;\n&quot;) : &quot;Sin tareas&quot;);
+}
+function guardar(tareas) {
+    localStorage.setItem(clave, JSON.stringify(tareas)); // Escribe antes de anunciar éxito.
+    mostrar(tareas, &quot;Guardado: &quot;);
+}
+function informar(error) {
+    salida.textContent = &quot;No se pudo completar: &quot; + error.message;
+}
+formulario.addEventListener(&quot;submit&quot;, evento =&gt; {
+    evento.preventDefault(); // Evita navegar o recargar.
+    const tarea = campo.value.trim();
+    campo.setAttribute(&quot;aria-invalid&quot;, String(!tarea));
+    if (!tarea) { salida.textContent = &quot;Escribe una tarea válida&quot;; campo.focus(); return; }
+    try {
+        const tareas = leer(); // Relee antes de añadir; si hay corrupción, no sobrescribe.
+        guardar([...tareas, tarea]); // Conserva las anteriores.
+        campo.value = &quot;&quot;; // Limpia solo después de persistir realmente.
+    } catch (error) { informar(error); }
+    campo.focus(); // Puede corregir el texto o añadir la siguiente tarea.
+});
+document.querySelector(&quot;#guardar&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    try { guardar(leer()); } catch (error) { informar(error); } // No resetea la colección.
+});
+document.querySelector(&quot;#cargar&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    try { mostrar(leer()); } catch (error) { informar(error); }
+});
+document.querySelector(&quot;#borrar&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    try {
+        localStorage.removeItem(clave); // Solo borra esta práctica, no todo el origen.
+        mostrar([]);
+    } catch (error) { informar(error); }
+});
+// Restaura al abrir, sin escribir ni descartar datos incorrectos.
+try { mostrar(leer()); } catch (error) { informar(error); }</code></pre><p>Agrega Leer y Practicar, recarga: deben persistir ambas cadenas. Un texto con solo espacios no se guarda. Corrompe la clave con {} o JSON mal formado e intenta añadir: el programa informa error sin sobrescribir. Borrar práctica permite recuperar una lista vacía y conserva otras claves. Una denegación o cuota agotada no se anuncia como guardada. Esto no sincroniza escrituras concurrentes entre pestañas.</p></details><h3>Criterio de dominio</h3><ul><li>Explico el propósito de cada instrucción.</li><li>Reproduzco el resultado sin copiar una salida.</li><li>Compruebo un caso límite y corrijo errores.</li></ul></article></section><nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav></main></body></html>

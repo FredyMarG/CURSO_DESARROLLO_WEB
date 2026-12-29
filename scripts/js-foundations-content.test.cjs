@@ -848,7 +848,7 @@ test('M33–M34: Notas de Cofla conserva paridad de solución y permite recupera
     await promise;assert.match(out.textContent,/Promedio General 7.80/);assert.equal(button.disabled,false);
 });
 test('M35–M37: solución literal del laboratorio distingue HTTP, JSON, contrato y vacío',async ()=>{
-    const code=blocks(read('JAVASCRIPT/Laboratorios/Intermedio/06-promesas-json-fetch/index.html'))[1];
+    const code=blocks(read('JAVASCRIPT/Laboratorios/Intermedio/06-promesas-json-fetch/index.html')).find(b=>b.includes('const boton = document.querySelector')&&!b.includes('const cancelar ='));
     let response;const nodes={};
     const document={querySelector(id){return nodes[id]??=( {disabled:false,attrs:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){this.run=fn;}} );}};
     vm.runInNewContext(code,{document,fetch:async()=>response,SyntaxError});
@@ -1214,7 +1214,7 @@ test('31B: solución literal y vista por URL, replace sin alta, fallo explícito
     const win=h.context.window;
     win.location=new URL('file:///C:/Curso/index.html?extra=1#marcador');
     let pushes=0,replaces=0,fail=false;
-    h.context.history={length:1,pushState(state,unused,url){if(fail)throw new DOMException('bloqueado','SecurityError');this.length++;pushes++;win.location=new URL(url);},
+    h.context.history={length:1,pushState(state,unused,url){if(fail)throw new DOMException('bloqueado','SecurityErrr');this.length++;pushes++;win.location=new URL(url);},
         replaceState(state,unused,url){replaces++;win.location=new URL(url);}};
     h.run(dir+'app.js');
     h.click('resumen');assert.equal(pushes,1);assert.equal(win.location.pathname,'/C:/Curso/index.html');
@@ -2651,7 +2651,7 @@ test('Proyecto 09 Ecommerce: recupera por catálogo, acota y conserva copia inco
  assert.deepEqual(JSON.parse(JSON.stringify(f.api.cart.map(({id,qty,price,name})=>({id,qty,price,name})))),[{id:3,qty:3,price:279,name:'Monitor IPS 27" QHD'},{id:5,qty:1,price:95,name:'SSD NVMe 1 TB Gen4'}]);
  assert.equal(f.api.getRemainingStock(f.api.PRODUCTS[2]),0);assert.equal(f.api.writable(),false);
  f.api.saveCart();assert.equal(f.writes(),0);assert.equal(f.stored(),raw);assert.match(f.node.textContent,/solo en esta sesión/);
- for(const invalid of ['null','{}','"texto"','{']){const bad=project09Fixture(invalid);assert.equal(bad.api.cart.length,0);assert.equal(bad.api.writable(),false);bad.api.saveCart();assert.equal(bad.stored(),invalid);}
+ for(const invalid of ['null','{}','"texto"','{']){const bad=project09Fixture(invalid);assert.equal(bad.api.cart.length,0);assertqual(bad.api.writable(),false);bad.api.saveCart();assert.equal(bad.stored(),invalid);}
 });
 test('Proyecto 09 Ecommerce: almacenamiento saludable y escritura denegada',()=>{
  const f=project09Fixture(null);assert.equal(f.writes(),0);assert.equal(f.api.writable(),true);
@@ -3519,3 +3519,91 @@ for (const ruta of labsSoluciones) {
         }
     });
 }
+
+
+// Laboratorios restantes: ejecuta los fragmentos publicados y distingue modelo de navegador real.
+const labRestantes = ['Fundamentos/02-condiciones-y-colecciones','Fundamentos/04-operadores-coercion-funciones','Intermedio/06-promesas-json-fetch','Intermedio/08-temporizadores-xhr-fetch','Avanzado/09-persistencia-local','Avanzado/10-memoizacion-y-rendimiento'];
+function fragmentosLab(ruta) {
+    const html=read('JAVASCRIPT/Laboratorios/'+ruta+'/index.html');
+    const p=blocks(html), ix=p.findIndex(b=>b.startsWith('<!doctype html>'));
+    const detalle=html.match(/<details data-lab-solution>[\s\S]*?<\/details>/)[0];
+    const sol=blocks(detalle);
+    assert.match(p[0],/^mkdir lab-0?[24689]-|^mkdir lab-10-/);
+    assert.match(p[0],/touch index\.html app\.js/);
+    assert.match(p[ix],/name="viewport"/);
+    new vm.Script(p[ix+1]);new vm.Script(sol.at(-1));
+    return {html:p[ix],guiado:p[ix+1],sol};
+}
+for (const ruta of labRestantes) {
+    test('Solución literal Lab '+ruta.split('/')[1]+': preparación y sintaxis',()=>{
+        const {guiado,sol}=fragmentosLab(ruta);
+        if(ruta.includes('02-')){
+            const r=execute(sol[0], 'JSON.stringify(resumirNotas([0,3,5]))');
+            assert.deepEqual(JSON.parse(r.result),{ok:true,aprobadas:[3,5],promedio:4});
+        }
+        if(ruta.includes('04-')){
+            assert.deepEqual(execute(guiado+'\n'+sol[0]).output.slice(-3),[[95],[0],[100]]);
+        }
+        if(ruta.includes('10-')){
+            const out={},logs=[];
+            const c={document:{querySelector:()=>out},console:{log:(...args)=>logs.push(args)},performance};
+            vm.runInNewContext(guiado+'\n'+sol[0],c);
+            assert.deepEqual(logs[2],['Resultado',317811,317811]);
+            assert.deepEqual(logs[3],['Cálculos',1028457,29,true]);
+            assert.ok(logs[4].slice(1).every(n=>Number.isFinite(n)&&n>=0));
+            assert.equal(out.textContent,'false, false, true, false, true, false');
+        }
+    });
+}
+const campoLab=()=>({value:'',disabled:false,attrs:{},handlers:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){this.handlers[k]=fn;},focus(){this.enfocado=true;}});
+const controlesLab=()=>{const nodes={};return {nodes,document:{querySelector:id=>nodes[id]??=(campoLab())}};};
+test('Solución literal Lab 06: abortar, repetir y descartar respuesta anterior',async()=>{
+    const {sol}=fragmentosLab(labRestantes[2]),{nodes,document}=controlesLab(),peticiones=[];
+    const fetch=(_url,{signal})=>new Promise(resolve=>peticiones.push({signal,resolve}));
+    vm.runInNewContext(sol[1],{document,fetch,AbortController,SyntaxError});
+    const boton=nodes['#cargar'],cancelar=nodes['#cancelar'],out=nodes['#salida'];
+    const a=boton.handlers.click();assert.equal(boton.disabled,true);
+    cancelar.handlers.click();assert.equal(peticiones[0].signal.aborted,true);assert.equal(out.textContent,'Cancelada');assert.equal(boton.enfocado,true);
+    const b=boton.handlers.click();
+    peticiones[1].resolve({ok:true,json:async()=>[{nombre:'Nuevo'}]});await b;
+    peticiones[0].resolve({ok:true,json:async()=>[{nombre:'Antiguo'}]});await a;
+    assert.equal(out.textContent,'Nuevo');assert.equal(boton.disabled,false);assert.equal(cancelar.disabled,true);assert.equal(out.attrs['aria-busy'],'false');
+    for(const [res,msg] of [[{ok:false,status:404},'HTTP 404'],[{ok:true,json:async()=>[]},'Sin cursos'],[{ok:true,json:async()=>{throw new SyntaxError('x')}},'JSON inválido'],[{ok:true,json:async()=>({})},'Contrato inválido: se esperaba un array de cursos con nombre']]){
+        const p=boton.handlers.click();peticiones.at(-1).resolve(res);await p;
+        assert.equal(out.textContent,msg);assert.equal(boton.disabled,false);assert.equal(cancelar.disabled,true);
+    }
+});
+test('Solución literal Lab 08: valida plazo, conserva consulta vigente y transmite el valor',async()=>{
+    const {guiado,sol}=fragmentosLab(labRestantes[3]),{nodes,document}=controlesLab();
+    const inicio=guiado.indexOf('async function cargar(cliente)'),fin=guiado.indexOf('document.querySelector("#cargarXHR")',inicio);
+    assert.ok(inicio>=0&&fin>inicio);
+    const c={document,AbortController,DOMException,setTimeout,clearTimeout};
+    vm.runInNewContext(guiado.slice(0,inicio)+sol[1]+'\n'+guiado.slice(fin)+'\nthis.cargarLab=cargar;',c);
+    const campo=document.querySelector('#plazo'),aviso=document.querySelector('#estadoPlazo'),out=nodes['#salida'],llamadas=[];
+    const cliente=(url,ms,signal)=>new Promise(resolve=>llamadas.push({url,ms,signal,resolve}));
+    campo.valueAsNumber=3000;const a=c.cargarLab(cliente);
+    for(const n of [NaN,0,1.5,60001]){
+        campo.valueAsNumber=n;await c.cargarLab(cliente);
+        assert.equal(aviso.textContent,'Escribe un entero de 1 a 60000 ms');
+        assert.equal(llamadas.length,1);assert.equal(llamadas[0].signal.aborted,false);
+        assert.equal(out.attrs['aria-busy'],'true');
+    }
+    campo.valueAsNumber=1;const b=c.cargarLab(cliente);
+    assert.equal(llamadas[0].signal.aborted,true);assert.equal(llamadas[1].ms,1);
+    llamadas[1].resolve({nuevo:true});await b;llamadas[0].resolve({antiguo:true});await a;
+    assert.equal(out.textContent,'{"nuevo":true}');assert.equal(out.attrs['aria-busy'],'false');assert.equal(campo.attrs['aria-invalid'],'false');
+});
+test('Solución literal Lab 09: persistencia, corrupción, cuota y clave ajena',()=>{
+    const {sol}=fragmentosLab(labRestantes[4]),{nodes,document}=controlesLab(),map=new Map([['ajena','conservar']]);
+    let denegado=false;
+    const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(denegado)throw Error('cuota');map.set(k,v);},removeItem:k=>{if(denegado)throw Error('denegado');map.delete(k);}};
+    vm.runInNewContext(sol[1],{document,localStorage:storage});
+    const campo=nodes['#tarea'],out=nodes['#salida'],key='academia_lab06_tareas';
+    const enviar=v=>{campo.value=v;nodes['#formularioTarea'].handlers.submit({preventDefault(){}});};
+    enviar(' Leer ');enviar('Practicar');assert.deepEqual(JSON.parse(map.get(key)),['Leer','Practicar']);
+    enviar('   ');assert.equal(out.textContent,'Escribe una tarea válida');
+    denegado=true;enviar('Nueva');assert.match(out.textContent,/cuota/);assert.equal(campo.value,'Nueva');
+    denegado=false;map.set(key,'{}');enviar('Nueva');assert.match(out.textContent,/Formato incorrecto/);assert.equal(map.get(key),'{}');
+    map.set(key,'{');enviar('Nueva');assert.equal(map.get(key),'{');
+    nodes['#borrar'].handlers.click();assert.equal(out.textContent,'Sin tareas');assert.equal(map.has(key),false);assert.equal(map.get('ajena'),'conservar');
+});
