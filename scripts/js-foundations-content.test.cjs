@@ -3453,3 +3453,69 @@ test('Laboratorio 11: metadatos, contexto Canvas y solución de lectura reproduc
     seleccionar('image/png',42,'grande.png');lectores[3].fire('load');imagenes[3].naturalWidth=4097;imagenes[3].fire('load');assert.equal(estado.textContent,'Dimensiones no permitidas');
     seleccionar('image/png',42);lectores[4].fire('error');assert.equal(estado.textContent,'No se pudo leer el archivo');
 });
+
+
+// Las soluciones se extraen de la página; no se duplican en los oráculos.
+const labsSoluciones = ['Fundamentos/01-variables-y-tipos','Fundamentos/03-dom-y-seleccion','Intermedio/05-eventos-y-formularios','Intermedio/07-regex-y-validacion'];
+for (const ruta of labsSoluciones) {
+    test('Solución literal Lab '+ruta.split('/')[1]+': preparación Bash, sintaxis y comportamiento',()=>{
+        const html=read('JAVASCRIPT/Laboratorios/'+ruta+'/index.html');
+        const partes=blocks(html);
+        assert.match(partes[0],/^mkdir lab-0[1357]-[a-z]+ && cd lab-0[1357]-[a-z]+\ntouch index\.html app\.js$/);
+        assert.match(partes[1],/<!doctype html>/i);
+        assert.match(partes[1],/name="viewport"/);
+        assert.doesNotThrow(()=>new vm.Script(partes[2]));
+        const detalle=html.match(/<details data-lab-solution>[\s\S]*?<\/details>/)[0];
+        const solucion=blocks(detalle);
+        assert.doesNotThrow(()=>new vm.Script(solucion.at(-1)));
+        if(ruta.includes('01-')){
+            assert.deepEqual(execute(partes[2]).output,[['string','number'],[6500],[2],[7000]]);
+            assert.deepEqual(execute(partes[2].replace('precio = 6500','precio = 6800')).output,[['string','number'],[6800],[2],[7000]]);
+            assert.throws(()=>execute(partes[2].replace('// console.log(cantidad);','console.log(cantidad);')), {name:'ReferenceError'});
+            assert.throws(()=>execute(partes[2].replace('// producto = {};','producto = {};')), {name:'TypeError'});
+            assert.deepEqual(execute(solucion[0]).output,[['Ana',true],['boolean']]);
+        }
+        if(ruta.includes('03-')){
+            assert.match(solucion[0],/item\.textContent = tarea/);
+            assert.doesNotMatch(solucion[0],/\.innerHTML\s*=/);
+            // Modelo mínimo de los métodos empleados; Chrome verifica el DOM real.
+            const items=[],logs=[];
+            const lista={children:items,append:nodo=>items.push(nodo)};
+            vm.runInNewContext(solucion[0],{console:{log:n=>logs.push(n)},document:{
+                querySelector:id=>{assert.equal(id,'#lista');return lista;},
+                createElement:tag=>({tag,textContent:''})
+            }});
+            assert.deepEqual(items.map(n=>[n.tag,n.textContent]),[
+                ['li','Estudiar'],['li','Practicar'],['li','<b>Texto literal</b>'],['li','Revisar']
+            ]);
+            assert.deepEqual(logs,[4]);
+        }
+        if(ruta.includes('05-')){
+            assert.match(solucion[0],/for="ciudad"/);
+            assert.match(solucion[1],/evento\.preventDefault\(\)/);
+            assert.doesNotMatch(solucion[1],/\.innerHTML\s*=/);
+            // Modelo de valores y eventos; required, foco y etiquetas se verifican en Chrome.
+            let submit,ultimoFoco=null;
+            const campo=id=>({value:'',attrs:{},setAttribute(k,v){this.attrs[k]=v;},focus(){ultimoFoco=id;}});
+            const nombre=campo('nombre'),ciudad=campo('ciudad'),salida={textContent:''};
+            const form={addEventListener(tipo,fn){assert.equal(tipo,'submit');submit=fn;}};
+            vm.runInNewContext(solucion[1],{document:{querySelector:id=>({'#formulario':form,'#nombre':nombre,'#ciudad':ciudad,'#salida':salida})[id]}});
+            let cancelado=false;
+            const enviar=()=>{cancelado=false;submit({preventDefault(){cancelado=true;}});assert.equal(cancelado,true);};
+            nombre.value=' Ana ';ciudad.value='   ';enviar();
+            assert.equal(salida.textContent,'Escribe una ciudad válida.');
+            assert.equal(ciudad.attrs['aria-invalid'],'true');assert.equal(ultimoFoco,'ciudad');
+            ciudad.value=' Bogotá ';enviar();
+            assert.equal(salida.textContent,'Registro: Ana · Bogotá');
+            assert.equal(nombre.attrs['aria-invalid'],'false');assert.equal(ciudad.attrs['aria-invalid'],'false');
+        }
+        if(ruta.includes('07-')){
+            const expresiones=solucion[1].slice(0,solucion[1].indexOf('const codigo ='));
+            const patrones=vm.runInNewContext(expresiones+'\n({patronCodigo,patronCorreo})');
+            assert.equal(patrones.patronCodigo.test('JS-2026'),true);
+            for(const code of ['js-26','XXX-JS-2026-ZZZ','ABC-123',''])assert.equal(patrones.patronCodigo.test(code),false,code);
+            assert.equal(patrones.patronCorreo.test('ana.perez+curso@ejemplo.com'),true);
+            for(const mail of ['ana@.ejemplo.com','ana..a@ejemplo.com','ana@ejemplo..com','ana@-ejemplo.com',''])assert.equal(patrones.patronCorreo.test(mail),false,mail);
+        }
+    });
+}

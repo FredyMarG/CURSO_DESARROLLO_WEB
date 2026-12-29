@@ -3679,6 +3679,70 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     check('JS Lab 07 ejecución real: valida ^...$ y rechaza formato incorrecto', validMsg === 'Código válido' && /Formato inválido/.test(invalidMsg));
     r.cleanup();
   }
+  // Soluciones publicadas de los laboratorios 01, 03, 05 y 07: ejecutar el material literal.
+  const idsSol = [
+    ['01','Laboratorios/Fundamentos/01-variables-y-tipos/index.html'],
+    ['03','Laboratorios/Fundamentos/03-dom-y-seleccion/index.html'],
+    ['05','Laboratorios/Intermedio/05-eventos-y-formularios/index.html'],
+    ['07','Laboratorios/Intermedio/07-regex-y-validacion/index.html']
+  ];
+  for (const [id, route] of idsSol) {
+    frame.style.width='1366px';
+    await go('JAVASCRIPT/'+route);
+    const doc=page(), detalle=doc.querySelector('[data-lab-solution]');
+    check('JS Lab '+id+': preparación Bash y solución literal', !!detalle && [...doc.querySelectorAll('pre.code-block code')].some(c=>c.textContent.includes('touch index.html app.js')));
+    // La apertura por teclado conserva el summary nativo; el contenido debe caber en las siete vistas.
+    detalle.querySelector('summary').focus();
+    check('JS Lab '+id+': foco en encabezado de solución',doc.activeElement===detalle.querySelector('summary'));
+    detalle.open=true;
+    for(const width of [320,375,390,768,1024,1366,1920]) {
+      frame.style.width=width+'px';
+      await waitFor('JS Lab '+id+' viewport '+width,()=>browser().innerWidth===width);
+      check('JS Lab '+id+': solución abierta sin desbordamiento a '+width,doc.documentElement.scrollWidth<=width+1);
+    }
+    frame.style.width='1366px';
+    const partes=[...detalle.querySelectorAll('pre.code-block code')].map(c=>c.textContent);
+    const guiado=labSnippets[route];
+    // Los controles de los dos formularios necesitan un documento visible para verificar foco.
+    const visible=w=>{ w.frameElement.style.display='block';w.frameElement.style.width='100%';w.frameElement.style.height='180px'; };
+    const html=partes.length===2
+      ? guiado.html.replace(/<button\b/,partes[0]+'\n<button')
+      : guiado.html;
+    const r=await runLabInFrame(html,partes.at(-1),id==='05'||id==='07'?visible:undefined);
+    try {
+      if(id==='01'){
+        check('JS Lab 01: solución muta matrícula y verifica tipo',r.logs.join(' | ')==='Ana true | boolean');
+      } else if(id==='03'){
+        const items=[...r.d.querySelectorAll('#lista li')];
+        check('JS Lab 03: solución conserva texto literal y crea cuatro nodos',items.length===4&&items[2].textContent==='<b>Texto literal</b>'&&!items[2].querySelector('b')&&items[3].textContent==='Revisar'&&r.logs[0]==='4');
+        const vacio=await runLabInFrame(html,partes.at(-1).replace(/const tareas = \[[^\n]+\];/,'const tareas = [];'));
+        try { check('JS Lab 03: lista vacía válida',vacio.d.querySelectorAll('#lista li').length===0&&vacio.logs[0]==='0'); } finally { vacio.cleanup(); }
+      } else if(id==='05'){
+        const n=r.d.querySelector('#nombre'),c=r.d.querySelector('#ciudad'),f=r.d.querySelector('#formulario'),o=r.d.querySelector('#salida');
+        const enviar=()=>f.requestSubmit();
+        n.value='Ana'; c.value=''; enviar();
+        check('JS Lab 05: required nativo impide enviar vacío',!c.validity.valid&&o.textContent==='');
+        c.value='   '; enviar();
+        check('JS Lab 05: espacios no registran; foco y estado de ciudad',o.textContent==='Escribe una ciudad válida.'&&c.getAttribute('aria-invalid')==='true'&&r.d.activeElement===c&&c.labels.length===1);
+        n.value='  Ana  '; c.value='  Bogotá '; enviar();
+        check('JS Lab 05: ambos textos recortados; estado válido',o.textContent==='Registro: Ana · Bogotá'&&n.getAttribute('aria-invalid')==='false'&&c.getAttribute('aria-invalid')==='false');
+        n.value='<b>Ana</b>'; enviar();
+        check('JS Lab 05: contenido literal, no marcado',o.textContent==='Registro: <b>Ana</b> · Bogotá'&&!o.querySelector('b'));
+      } else {
+        const c=r.d.querySelector('#codigo'),e=r.d.querySelector('#correo'),b=r.d.querySelector('#validar'),o=r.d.querySelector('#salida'),p=r.d.querySelector('#estado-correo');
+        c.value='JS-2026';e.value='ana.perez+curso@ejemplo.com';b.click();
+        check('JS Lab 07: código y correo válido con etiquetas',o.textContent==='Código válido'&&p.textContent==='Correo válido'&&c.labels.length===1&&e.labels.length===1);
+        for(const correo of ['ana@.ejemplo.com','ana..a@ejemplo.com','ana@ejemplo..com','ana@-ejemplo.com','']){
+          e.value=correo;b.click();
+          check('JS Lab 07: correo inválido '+(correo||'(vacío)')+' y foco individual',o.textContent==='Código válido'&&p.textContent===(correo?'Correo: formato inválido':'Correo obligatorio')&&e.getAttribute('aria-invalid')==='true'&&r.d.activeElement===e);
+        }
+        c.value='js-26'; e.value='';b.click();
+        check('JS Lab 07: ambos errores y foco en el primero',o.textContent==='Código: formato inválido'&&p.textContent==='Correo obligatorio'&&r.d.activeElement===c);
+      }
+    } finally { r.cleanup(); }
+  }
+  frame.style.width='1366px';
+
   // Lab 08: Temporizadores, XHR y migración a Fetch
   {
     const s = labSnippets['Laboratorios/Intermedio/08-temporizadores-xhr-fetch/index.html'];

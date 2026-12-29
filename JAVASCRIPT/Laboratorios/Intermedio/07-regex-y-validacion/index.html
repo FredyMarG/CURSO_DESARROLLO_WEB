@@ -22,51 +22,81 @@
             <article class="academy-card-panel">
                 <h2>Preparación en Git Bash y código real</h2>
                 <p><strong>Requisitos de conexión:</strong> Funciona 100 % sin conexión a Internet ni servidor HTTP.</p>
-                <pre class="code-block"><code>mkdir lab-05a-regex && cd lab-05a-regex
+                <pre class="code-block"><code>mkdir lab-07-regex &amp;&amp; cd lab-07-regex
 touch index.html app.js</code></pre>
+                <p>Copia los dos archivos, abre index.html directamente y prueba con Tab hasta el botón Validar; actívalo con Enter o Espacio. Recarga entre pruebas si necesitas recuperar el ejemplo inicial.</p>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;Validación con RegExp&lt;/title&gt;
   &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;input id="codigo" value="JS-2026"&gt;
-  &lt;button id="validar"&gt;Validar&lt;/button&gt;
+  &lt;label for="codigo"&gt;Código del curso&lt;/label&gt;
+  &lt;input id="codigo" value="JS-2026" aria-describedby="salida"&gt;
+  &lt;button id="validar" type="button"&gt;Validar&lt;/button&gt;
   &lt;p id="salida" role="status"&gt;&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
                 <h3>app.js</h3>
                 <pre class="code-block"><code>// Exige exactamente 2-4 letras mayúsculas, guion y 4 dígitos (^ y $ anclan toda la cadena).
 const patronCodigo = /^[A-Z]{2,4}-\d{4}$/;
-const salida = document.querySelector("#salida");
+const salida = document.querySelector("#salida"); // Región de estado accesible.
+const codigo = document.querySelector("#codigo"); // Entrada con etiqueta.
 function validarCodigo(valor) {
-    const limpio = String(valor || "").trim();
-    if (!limpio) throw new Error("El código es obligatorio");
-    return patronCodigo.test(limpio);
+    const limpio = String(valor ?? "").trim(); // Normaliza sin descartar otros valores falsos.
+    if (!limpio) throw new Error("El código es obligatorio"); // Identifica ausencia de texto.
+    return patronCodigo.test(limpio); // true o false, según el formato.
 }
 document.querySelector("#validar").addEventListener("click", () =&gt; {
     try {
-        const ok = validarCodigo(document.querySelector("#codigo").value);
+        const ok = validarCodigo(codigo.value); // Comprueba el valor actual.
         salida.textContent = ok ? "Código válido" : "Formato inválido (ej. JS-2026)";
+        codigo.setAttribute("aria-invalid", String(!ok)); // Comunica el estado.
+        if (!ok) codigo.focus(); // Permite corregir el formato.
     } catch (err) {
-        salida.textContent = err.message;
+        salida.textContent = err.message; // Explica el caso vacío.
+        codigo.setAttribute("aria-invalid", "true");
+        codigo.focus(); // Vuelve a la entrada para corregirla.
     }
 });</code></pre>
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, errores frecuentes y reto</h2>
-                <p><strong>Resultado esperado:</strong> "JS-2026" muestra "Código válido"; "js-26" muestra "Formato inválido"; "" muestra "El código es obligatorio".</p>
+                <p><strong>Resultado esperado:</strong> "JS-2026" muestra "Código válido"; "js-26" muestra "Formato inválido"; "" muestra "El código es obligatorio". Los casos inválidos marcan la entrada y le devuelven el foco.</p>
                 <p><strong>Errores frecuentes:</strong> Olvidar anclas ^ y $ (acepta "XXX-JS-2026-ZZZ") o usar bandera /g con .test() en llamadas repetidas.</p>
                 <h3>Reto autónomo</h3>
-                <p>Agrega validación de correo simple y muestra un mensaje específico por cada campo inválido.</p>
+                <p>Agrega validación de correo simple y muestra un mensaje específico por cada campo inválido. Usa una regla didáctica limitada a letras ASCII, números y algunos separadores; no pretende validar todo RFC ni confirmar que exista o reciba correo la dirección.</p>
                 <div class="academy-hints-list">
                     <details><summary>Nivel 1 · Orientación</summary><p>Sin <code>^</code> y <code>$</code>, una expresión regular busca coincidencias parciales dentro del texto.</p></details>
                     <details><summary>Nivel 2 · API y herramientas</summary><p>Usa <code>RegExp.prototype.test()</code> sin bandera <code>g</code> para evitar avance de <code>lastIndex</code>.</p></details>
                     <details><summary>Nivel 3 · Procedimiento</summary><p>1) Recorta espacios con <code>trim()</code>. 2) Lanza error si está vacío. 3) Evalúa <code>patronCodigo.test(limpio)</code>.</p></details>
-                    <details><summary>Nivel 4 · Solución y verificación</summary><p><code>/^[A-Z]{2,4}-\d{4}$/.test("JS-2026") === true</code>; para <code>"js-2026"</code> retorna <code>false</code>.</p></details>
+                    <details data-lab-solution><summary>Nivel 4 · Solución y verificación</summary><p><code>/^[A-Z]{2,4}-\d{4}$/.test("JS-2026") === true</code>; para <code>"js-2026"</code> retorna <code>false</code>. Inserta estos elementos antes del botón Validar:</p><pre class="code-block"><code>&lt;label for=&quot;correo&quot;&gt;Correo&lt;/label&gt;
+&lt;input id=&quot;correo&quot; aria-describedby=&quot;estado-correo&quot;&gt;
+&lt;p id=&quot;estado-correo&quot; role=&quot;status&quot;&gt;&lt;/p&gt;</code></pre><p>Reemplaza app.js por este programa (try/catch queda ejemplificado en la práctica guiada; aquí los errores previstos son resultados de validación):</p><pre class="code-block"><code>// Código de curso: 2-4 mayúsculas, guion y cuatro dígitos.
+const patronCodigo = /^[A-Z]{2,4}-\d{4}$/;
+// Correo didáctico: segmentos locales no vacíos, dominio con etiquetas y sufijo alfabético.
+const patronCorreo = /^[A-Za-z0-9_%+-]+(?:\.[A-Za-z0-9_%+-]+)*@[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,63}$/;
+const codigo = document.querySelector(&quot;#codigo&quot;);
+const correo = document.querySelector(&quot;#correo&quot;);
+const salida = document.querySelector(&quot;#salida&quot;);
+const estadoCorreo = document.querySelector(&quot;#estado-correo&quot;);
+function validar(campo, patron, estado, nombre) {
+    const limpio = campo.value.trim(); // Elimina espacios exteriores.
+    const ok = patron.test(limpio); // Evalúa toda la cadena.
+    estado.textContent = !limpio ? nombre + &quot; obligatorio&quot; : ok ? nombre + &quot; válido&quot; : nombre + &quot;: formato inválido&quot;;
+    campo.setAttribute(&quot;aria-invalid&quot;, String(!ok)); // Estado específico del campo.
+    return ok; // Permite elegir el primer error.
+}
+document.querySelector(&quot;#validar&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    const codigoOk = validar(codigo, patronCodigo, salida, &quot;Código&quot;);
+    const correoOk = validar(correo, patronCorreo, estadoCorreo, &quot;Correo&quot;);
+    if (!codigoOk) codigo.focus(); // Prioriza el primer error.
+    else if (!correoOk) correo.focus(); // Corrige el segundo campo.
+});</code></pre><p>Prueba JS-2026 con ana.perez+curso@ejemplo.com: ambos válidos. Rechaza ana@.ejemplo.com, ana..a@ejemplo.com, ana@ejemplo..com, ana@-ejemplo.com y correo vacío, sin impedir que el código válido mantenga su mensaje; prueba también ambos campos inválidos.</p></details>
                 </div>
                 <h3>Rúbrica de evaluación</h3>
                 <ul><li>Crea los archivos desde cero en Git Bash y reproduce la salida esperada.</li><li>Verifica casos normales, límite y de error sin errores de consola.</li><li>Explica cada decisión técnica del código comentado.</li></ul>

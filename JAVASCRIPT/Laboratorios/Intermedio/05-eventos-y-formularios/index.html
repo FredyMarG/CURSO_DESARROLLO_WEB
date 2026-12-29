@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Laboratorio real con pasos, evidencia y solución reproducible. -->
 <html lang="es" data-academy-view="ejercicio-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 05 · Eventos y entradas | JavaScript</title><link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg"><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Intermedio/05-eventos-y-formularios/index.html"><main class="academy-practice"><header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">LABORATORIO 05 · INTERMEDIO</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav><h1>Lab 05 · Eventos y entradas</h1><p class="academy-practice-description">Prerrequisitos: M18 DOM y M19 Eventos. No es necesario Try/catch para validar dos cadenas. Escucha un formulario, evita su envío y valida los datos antes de mostrar un resultado.</p></header>
-<section class="academy-horizontal-grid"><article class="academy-card-panel"><h2>Preparación y ejecución</h2><ol><li>Crea una carpeta nueva con index.html y app.js.</li><li>Copia los archivos de solución y ábrelos en el navegador.</li><li>Abre index.html directamente o usa un servidor HTTP local; no se necesita una extensión. Abre DevTools para inspeccionar consola y la ausencia de recarga.</li><li>Predice el resultado y prueba las modificaciones indicadas.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+<section class="academy-horizontal-grid"><article class="academy-card-panel"><h2>Preparación y ejecución</h2><ol><li>Ejecuta los comandos de Git Bash en una carpeta de trabajo.</li><li>Copia los archivos de solución y ábrelos en el navegador.</li><li>Abre index.html directamente o usa un servidor HTTP local; no se necesita una extensión. Abre DevTools para inspeccionar consola y la ausencia de recarga.</li><li>Predice el resultado: prueba Ana, espacios solos y un campo realmente vacío. Envía con el botón y con Enter.</li></ol><h3>Git Bash</h3><pre class="code-block"><code>mkdir lab-05-eventos &amp;&amp; cd lab-05-eventos
+touch index.html app.js</code></pre><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;es&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -12,24 +13,46 @@
 &lt;body&gt;
 &lt;form id=&quot;formulario&quot;&gt;
   &lt;label for=&quot;nombre&quot;&gt;Nombre&lt;/label&gt;
-  &lt;input id=&quot;nombre&quot; required&gt;
-  &lt;button&gt;Registrar&lt;/button&gt;
+  &lt;input id=&quot;nombre&quot; required aria-describedby=&quot;salida&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Registrar&lt;/button&gt;
 &lt;/form&gt;
 &lt;p id=&quot;salida&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre><h3>app.js</h3><pre class="code-block"><code>// Obtiene los elementos del formulario.
 const formulario = document.querySelector(&quot;#formulario&quot;);
 const salida = document.querySelector(&quot;#salida&quot;);
+const campoNombre = document.querySelector(&quot;#nombre&quot;); // Entrada asociada a su etiqueta.
 // Atiende el evento submit, incluso mediante teclado.
 formulario.addEventListener(&quot;submit&quot;, (evento) =&gt; {
-    evento.preventDefault();
+    evento.preventDefault(); // Evita el envío y la navegación por defecto.
     // Normaliza el texto introducido.
-    const nombre = document.querySelector(&quot;#nombre&quot;).value.trim();
+    const nombre = campoNombre.value.trim();
     // Valida espacios vacíos antes de mostrar el resultado.
     if (!nombre) {
         salida.textContent = &quot;Escribe un nombre válido.&quot;;
-        return;
+        campoNombre.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;); // Comunica el estado.
+        campoNombre.focus(); // Facilita corregir la entrada.
+        return; // Detiene el registro.
     }
+    campoNombre.removeAttribute(&quot;aria-invalid&quot;); // El dato ya es válido.
     // Presenta texto sin interpretar marcado HTML.
     salida.textContent = &quot;Registro: &quot; + nombre;
-});</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones y evidencias</h2><p>Al escribir Ana, aparece Registro: Ana sin recargar. Los espacios solos muestran un mensaje de validación.</p><p>Conserva los archivos, captura la salida y registra el comportamiento antes y después de cada cambio. Comprueba la consola y prueba con teclado cuando existan controles.</p><h3>Reto autónomo</h3><p>Incluye un segundo campo y valida ambos antes de mostrar el registro.</p><details><summary>Pista 1 · Enfoque conceptual</summary><p>Intercepta el evento submit del formulario; una única escucha admite el botón y Enter.</p></details><details><summary>Pista 2 · API y herramientas</summary><p>Emplea <code>addEventListener("submit", ...)</code>, <code>event.preventDefault()</code>, <code>event.target.closest(...)</code> y mensajes accesibles en la interfaz.</p></details><details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Cancela la recarga con <code>preventDefault()</code>. 2) Recorta espacios con <code>trim()</code> y valida campos vacíos. 3) Lee ambos campos y solo confirma si los dos contienen texto.</p></details><details><summary>Pista 4 · Diagnóstico y solución</summary><p>Añade antes del botón <code>&lt;label for="ciudad"&gt;Ciudad&lt;/label&gt;&lt;input id="ciudad" required&gt;</code>. Dentro del listener, después de leer nombre, declara <code>const ciudad = document.querySelector("#ciudad").value.trim();</code>; cambia la condición a <code>if (!nombre || !ciudad)</code> y muestra <code>salida.textContent = "Registro: " + nombre + " · " + ciudad;</code>. Ana y Bogotá producen «Registro: Ana · Bogotá»; ciudad con espacios no confirma. Si un required está vacío, el navegador bloquea submit antes de ejecutar el listener. No reemplaces texto con innerHTML.</p></details><h3>Criterio de dominio</h3><ul><li>Explico el propósito de cada instrucción.</li><li>Reproduzco el resultado sin copiar una salida.</li><li>Compruebo un caso límite y corrijo errores.</li></ul></article></section><nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav></main></body></html>
+});</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones y evidencias</h2><p>Al escribir Ana, aparece Registro: Ana sin recargar. Los espacios solos muestran un mensaje de validación y devuelven el foco al campo. Un campo realmente vacío es bloqueado por required antes de submit; preventDefault no sustituye esa validación nativa.</p><p>Conserva los archivos, captura la salida y registra el comportamiento antes y después de cada cambio. Comprueba la consola y prueba con teclado cuando existan controles.</p><h3>Reto autónomo</h3><p>Incluye un segundo campo y valida ambos antes de mostrar el registro.</p><details><summary>Pista 1 · Enfoque conceptual</summary><p>Intercepta el evento submit del formulario; una única escucha admite el botón y Enter.</p></details><details><summary>Pista 2 · API y herramientas</summary><p>Emplea <code>addEventListener("submit", ...)</code>, <code>event.preventDefault()</code>, <code>event.target.closest(...)</code> (opcional para delegación; aquí se conoce el formulario) y mensajes accesibles en la interfaz.</p></details><details><summary>Pista 3 · Procedimiento paso a paso</summary><p>1) Cancela la recarga con <code>preventDefault()</code>. 2) Recorta espacios con <code>trim()</code> y valida campos vacíos. 3) Lee ambos campos y solo confirma si los dos contienen texto.</p></details><details data-lab-solution><summary>Pista 4 · Diagnóstico y solución</summary><p>Añade antes del botón Registrar:</p><pre class="code-block"><code>&lt;label for=&quot;ciudad&quot;&gt;Ciudad&lt;/label&gt;
+&lt;input id=&quot;ciudad&quot; required aria-describedby=&quot;salida&quot;&gt;</code></pre><p>Reemplaza app.js por el siguiente código:</p><pre class="code-block"><code>// Reutiliza el formulario y la salida del HTML guiado.
+const formulario = document.querySelector(&quot;#formulario&quot;);
+const salida = document.querySelector(&quot;#salida&quot;);
+const campoNombre = document.querySelector(&quot;#nombre&quot;);
+const campoCiudad = document.querySelector(&quot;#ciudad&quot;);
+formulario.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+    evento.preventDefault(); // Conserva la página actual.
+    const nombre = campoNombre.value.trim(); // Normaliza nombre.
+    const ciudad = campoCiudad.value.trim(); // Normaliza ciudad.
+    campoNombre.setAttribute(&quot;aria-invalid&quot;, String(!nombre)); // Estado individual.
+    campoCiudad.setAttribute(&quot;aria-invalid&quot;, String(!ciudad)); // Estado individual.
+    if (!nombre || !ciudad) { // No confirma si falta algún dato.
+        salida.textContent = !nombre ? &quot;Escribe un nombre válido.&quot; : &quot;Escribe una ciudad válida.&quot;;
+        (!nombre ? campoNombre : campoCiudad).focus(); // Primer campo inválido.
+        return; // Detiene el registro.
+    }
+    salida.textContent = &quot;Registro: &quot; + nombre + &quot; · &quot; + ciudad; // Solo texto.
+});</code></pre><p>Ana y Bogotá producen «Registro: Ana · Bogotá»; un campo con espacios no confirma, se identifica y recibe foco. Si un required está vacío, el navegador bloquea submit antes de ejecutar el listener. No reemplaces texto con innerHTML.</p></details><h3>Criterio de dominio</h3><ul><li>Explico el propósito de cada instrucción.</li><li>Reproduzco el resultado sin copiar una salida.</li><li>Compruebo un caso límite y corrijo errores.</li></ul></article></section><nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Documentacion/index.html">Apuntes</a><a class="academy-pill-btn" href="../../../Proyectos/index.html">Exhibición de proyectos</a></nav></main></body></html>

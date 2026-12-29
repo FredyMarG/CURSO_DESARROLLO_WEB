@@ -22,20 +22,24 @@
         <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
             <article class="academy-card-panel">
                 <h2>Preparación e instrucciones paso a paso</h2>
-                <p>Necesitas VS Code y un navegador. El laboratorio funciona sin conexión.</p>
+                <p>Prerrequisito: Módulo 01 · Variables. Necesitas Git Bash, VS Code y un navegador; no se requiere conexión ni servidor HTTP.</p>
                 <ol>
-                    <li>Crea una carpeta llamada lab-01-variables y dentro dos archivos: index.html y app.js.</li>
+                    <li>Ejecuta los comandos de preparación en una carpeta de trabajo; se crean los dos archivos vacíos.</li>
                     <li>Copia el documento HTML y el código JavaScript de abajo.</li>
                     <li>Abre index.html y la consola de DevTools. Predice cada salida antes de mirar.</li>
-                    <li>Cambia el precio y ejecuta de nuevo. Comprueba que el resultado refleja la nueva asignación.</li>
-                    <li>Descomenta la línea que accede a la variable de bloque. Registra el error y vuelve a comentarla.</li>
-                    <li>Intenta reasignar el objeto producto, observa el error y restaura el programa.</li>
+                    <li>Cambia la reasignación <code>precio = 6500</code> por <code>precio = 6800</code>; recarga. La segunda salida será 6800 y la última seguirá siendo 7000 por la mutación posterior.</li>
+                    <li>Descomenta solo <code>console.log(cantidad)</code> fuera del bloque, recarga y registra ReferenceError. El resto de esa ejecución se detiene; vuelve a comentarla antes de probar el siguiente error.</li>
+                    <li>Descomenta solo <code>producto = {}</code>, recarga y observa TypeError. Restaura ambas líneas de diagnóstico como comentarios.</li>
                 </ol>
+                <h3>Preparación en Git Bash</h3>
+                <pre class="code-block"><code>mkdir lab-01-variables &amp;&amp; cd lab-01-variables
+touch index.html app.js</code></pre>
                 <h3>index.html</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
 &lt;html lang="es"&gt;
 &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
     &lt;title&gt;Laboratorio de variables&lt;/title&gt;
     &lt;script src="app.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
@@ -65,9 +69,10 @@ console.log(producto.precio); // Muestra 7000.
                 <p><strong>Evidencia:</strong> conserva los dos archivos, una captura de consola y una explicación de por qué const permite cambiar propiedades, pero no reasignar la variable.</p>
                 <h3>Reto autónomo</h3>
                 <p>Crea un objeto estudiante con nombre y estado de matrícula. Cambia una propiedad booleana y verifica su tipo con typeof.</p>
-                <details><summary>Solución y diagnóstico</summary><pre class="code-block"><code>const estudiante = { nombre: "Ana", matriculado: false }; // Crea el registro.
+                <details data-lab-solution><summary>Solución y diagnóstico</summary><p>Reemplaza el contenido de app.js por esta solución independiente; conserva index.html y recarga.</p><pre class="code-block"><code>const estudiante = { nombre: "Ana", matriculado: false }; // Crea el registro.
 estudiante.matriculado = true; // Actualiza la propiedad booleana.
-console.log(typeof estudiante.matriculado); // Debe imprimir boolean.</code></pre><p>Si aparece ReferenceError, comprueba el nombre y el alcance del identificador. Si aparece TypeError al reasignar, revisa la declaración const.</p></details>
+console.log(estudiante.nombre, estudiante.matriculado); // Debe imprimir Ana true.
+console.log(typeof estudiante.matriculado); // Debe imprimir boolean.</code></pre><p>Resultado: Ana true y boolean, en ese orden. El objeto sigue siendo el mismo; solo cambia una propiedad. Si aparece ReferenceError, comprueba el nombre y el alcance del identificador. Si aparece TypeError al reasignar, revisa la declaración const.</p></details>
                 <h3>Lista de comprobación personal</h3>
                 <ul><li>Distingo string, number y boolean.</li><li>Explico la diferencia entre let y const.</li><li>Identifico el alcance de bloque y compruebo la salida.</li></ul>
             </article>
@@ -78,7 +83,7 @@ console.log(typeof estudiante.matriculado); // Debe imprimir boolean.</code></pr
                 <details><summary>Nivel 1 · Orientación</summary><p>La constante protege la asignación del identificador, no todas las propiedades de un objeto.</p></details>
                 <details><summary>Nivel 2 · Herramienta</summary><p>Utiliza typeof y console.log para inspeccionar tipos y valores.</p></details>
                 <details><summary>Nivel 3 · Procedimiento</summary><p>Ejecuta una modificación por vez y compara las salidas antes y después.</p></details>
-                <details><summary>Nivel 4 · Resultado razonado</summary><p>let admite reasignación; const no. Un identificador de bloque no existe fuera de su bloque, pero las propiedades de un objeto pueden mutarse.</p></details>
+                <details><summary>Nivel 4 · Resultado razonado</summary><p>let admite reasignación; const no. Un identificador de bloque no existe fuera de su bloque, pero las propiedades de un objeto pueden mutarse. La solución reproducible del reto está en «Solución y diagnóstico»; contrasta ambas salidas antes de continuar.</p></details>
             </div>
         </section>
         <nav class="academy-pill-nav" aria-label="Continuar el aprendizaje"><a class="academy-pill-btn" href="../../index.html">Volver al centro de laboratorios</a><a class="academy-pill-btn" href="../../../Fundamentos/02.%20Operadores/index.html">Siguiente módulo · Operadores</a></nav>
