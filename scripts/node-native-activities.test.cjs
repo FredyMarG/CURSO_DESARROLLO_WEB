@@ -1262,3 +1262,161 @@ test('E02: código de solución publicado y demostrador coinciden en cuatro esce
         assert.deepEqual(JSON.parse(controls.resultado.textContent), await resumir(lista));
     }
 });
+
+// M10: prueba programas publicados realmente, en temporales desechables.
+function fuentesArchivos10() {
+    const root = path.resolve(__dirname, '../NODE');
+    const module = path.join(root, 'Intermedio/10. ArchivosNativos');
+    const page = leerLF(path.join(module, 'index.html'));
+    const guide = leerLF(path.join(root, 'Documentacion/apuntes/ARCHIVOS NATIVOS.md'));
+    const js = [...guide.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/gm)].map(m=>m[1].trimEnd());
+    return {root, module, page, guide, js, slides:bloques(page).map(x=>x.trimEnd())};
+}
+test('M10: scripts nativos conservan archivos previos, limpian temporales y propagan ENOENT', t=>{
+    const {module} = fuentesArchivos10();
+    const dir=temporal(t);
+    const scratch=path.join(dir,'temporales');
+    fs.mkdirSync(scratch);
+    for (const f of ['fs.js','fs.html','os.js','process.js','timers.js']) fs.copyFileSync(path.join(module,f),path.join(dir,f));
+    const previous=['temporal.txt','renombrado.txt','sync-temp.txt','sync-final.txt'];
+    for (const f of previous) fs.writeFileSync(path.join(dir,f),'No modificar: ñ','utf8');
+    const env=entornoAislado(); // Windows puede heredar variantes de mayúsculas del entorno.
+    for(const key of Object.keys(env)) if(['TMPDIR','TEMP','TMP'].includes(key.toUpperCase())) delete env[key];
+    Object.assign(env,{TMPDIR:scratch,TEMP:scratch,TMP:scratch});
+    const run=(file,...args)=>{
+        const r=spawnSync(process.execPath,[path.join(dir,file),...args],{cwd:scratch,env,encoding:'utf8',timeout:12000});
+        assert.ifError(r.error);
+        return r;
+    };
+    const normal=run('fs.js');
+    assert.equal(normal.status,0,normal.stderr);
+    assert.equal(normal.stderr,'');
+    assert.match(normal.stdout,/Primera línea\r?\nSegunda línea agregada/);
+    assert.match(normal.stdout,/Línea 1 \(síncrona\)\r?\nLínea 2 \(appendFileSync\)/);
+    for (const f of previous) assert.equal(fs.readFileSync(path.join(dir,f),'utf8'),'No modificar: ñ');
+    assert.deepEqual(fs.readdirSync(scratch),[]);
+    fs.unlinkSync(path.join(dir,'fs.html'));
+    const missing=run('fs.js');
+    assert.equal(missing.status,1);
+    assert.match(missing.stderr,/ENOENT/);
+    assert.deepEqual(fs.readdirSync(scratch),[]);
+    const osResult=run('os.js');
+    assert.equal(osResult.status,0,osResult.stderr);
+    assert.match(osResult.stdout,/Memoria libre .*\d+ MiB/);
+    assert.match(osResult.stdout,/Memoria total .*\d+ MiB/);
+    const proc=run('process.js','Ana');
+    assert.equal(proc.status,0,proc.stderr);
+    assert.match(proc.stdout,/Ana/);
+    const timers=run('timers.js');
+    assert.equal(timers.status,0,timers.stderr);
+    assert.match(timers.stdout,/Resultado de sumar\(2, 5\): 7/);
+    assert.equal((timers.stdout.match(/Repetición [123]\/3/g)||[]).length,3);
+    assert.doesNotMatch(timers.stdout,/Esto nunca se imprimirá/);
+});
+test('M10: laboratorio literal conserva el JSON alterado, detecta corrupción y funciona desde otra carpeta',t=>{
+    const {js}=fuentesArchivos10();
+    const dir=temporal(t);
+    const standalone=js.find(c=>c.includes("'laboratorio.json'"));
+    const script=path.join(dir,'laboratorio.mjs');
+    fs.writeFileSync(script,standalone);
+    const run=()=>ejecutar(script,os.tmpdir());
+    const first=run();
+    assert.equal(first.status,0,first.stderr);
+    assert.match(first.stdout,/Mi primer apunte/);
+    const file=path.join(dir,'datos','laboratorio.json');
+    const data=JSON.parse(fs.readFileSync(file,'utf8'));
+    data.titulo='Título cambiado';
+    const text=JSON.stringify(data);
+    fs.writeFileSync(file,text);
+    const edited=run();
+    assert.equal(edited.status,0,edited.stderr);
+    assert.match(edited.stdout,/Título cambiado/);
+    assert.equal(fs.readFileSync(file,'utf8'),text);
+    for(const bad of ['{','null','{"titulo":""}']){
+        fs.writeFileSync(file,bad);
+        const failure=run();
+        assert.equal(failure.status,1);
+        assert.match(failure.stderr,/SyntaxError|TypeError/);
+        assert.equal(fs.readFileSync(file,'utf8'),bad);
+        assert.equal(failure.stdout,'');
+    }
+});
+test('M10: gestor literal de guía, persistencia, corrupción y registros inválidos sin sobrescritura',t=>{
+    const {guide,js}=fuentesArchivos10();
+    const dir=temporal(t);
+    fs.mkdirSync(path.join(dir,'src'));fs.mkdirSync(path.join(dir,'test'));
+    const manifest=guide.match(/^\x60{3}json\n([\s\S]*?)^\x60{3}$/m)[1];
+    fs.writeFileSync(path.join(dir,'package.json'),manifest);
+    for(const [f,needle] of [['src/almacenamiento.js','export const archivoDatos'],['src/eventos.js','export const eventos'],['src/apuntes.js','export async function crearApunte'],['app.js','async function ejecutar()'],['test/apuntes.test.js','async function entornoPrueba']]){
+        const exact=js.find(c=>c.includes(needle));
+        assert.ok(exact,f);
+        fs.writeFileSync(path.join(dir,f),exact);
+    }
+    const run=(...args)=>{
+        const env=entornoAislado();delete env.NODE_TEST_CONTEXT;
+        const r=spawnSync(process.execPath,args,{cwd:dir,env,encoding:'utf8',timeout:12000});
+        assert.ifError(r.error);
+        return r;
+    };
+    const tests=run('--test','test/apuntes.test.js');
+    assert.equal(tests.status,0,tests.stderr+tests.stdout);
+    assert.match(tests.stdout,/(?:# )?pass\s+5/);
+    const create=run('app.js','crear','Node.js','Tema','Contenido');
+    assert.equal(create.status,0,create.stderr);
+    const file=path.join(dir,'datos','apuntes.json');
+    const text=fs.readFileSync(file,'utf8');
+    const data=JSON.parse(text);
+    assert.equal(data.length,1);
+    assert.match(run('app.js','listar').stdout,/Tema/);
+    assert.match(run('app.js','ver',data[0].id).stdout,/Contenido/);
+    assert.equal(run('app.js','ver').status,1);
+    assert.equal(run('app.js','eliminar',' ').status,1);
+    assert.equal(fs.readFileSync(file,'utf8'),text);
+    for(const bad of ['{','[null]','[{}]',JSON.stringify([data[0],data[0]])]){
+        fs.writeFileSync(file,bad);
+        for(const args of [['listar'],['crear','Node.js','Otro','Texto'],['eliminar',data[0].id]]){
+            const r=run('app.js',...args);
+            assert.equal(r.status,1);
+            assert.equal(fs.readFileSync(file,'utf8'),bad);
+        }
+    }
+    fs.writeFileSync(file,text);
+    assert.match(run('app.js','eliminar',data[0].id).stdout,/Eliminado/);
+    assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),[]);
+});
+test('M10: programas literales de presentación y simulador nativo reproducibles',t=>{
+    const {page,slides}=fuentesArchivos10();
+    const dir=temporal(t);
+    const run=(file,source)=>{
+        fs.writeFileSync(path.join(dir,file),source);
+        return ejecutar(file,dir);
+    };
+    for(const [file,needle,expected] of [
+        ['archivos.mjs','// archivos.mjs:',/Línea 1\r?\nLínea 2/],
+        ['archivos.cjs','// archivos.cjs:',/Hola\r?\nMundo/],
+        ['explorar.mjs','const entradas = await readdir',/nota.txt 4 bytes/],
+        ['rutas.mjs','const BASE = path.resolve',/nota.json\r?\nAcceso denegado/]
+    ]){
+        const result=run(file,slides.find(c=>c.includes(needle)));
+        assert.equal(result.status,0,result.stderr);
+        assert.match(result.stdout,expected);
+    }
+    const lista=slides.find(s=>s.includes('async function leerListaSegura'));
+    const json=path.join(dir,'cursos.json');
+    for(const [content,status,pattern] of [[null,0,/\[\]/],['[]',0,/\[\]/],['{',1,/SyntaxError/],['{}',1,/TypeError/]]){
+        if(content!==null) fs.writeFileSync(json,content);
+        const r=run('lista.mjs',lista);
+        assert.equal(r.status,status);
+        assert.match(status?r.stderr:r.stdout,pattern);
+    }
+    const controls=Object.fromEntries(['nativeSimMode','nativeSimStage','nativeSimCode'].map(id=>[id,{value:'fs',addEventListener(event,fn){assert.equal(event,'input');this.update=fn;}}]));
+    const script=[...page.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('getElementById("nativeSimMode")'));
+    vm.runInNewContext(script,{document:{getElementById:id=>controls[id]}});
+    for(const [mode,expected] of [['fs',/Node.js[\s\S]*ENOENT/],['path',/cursos.json\r?\n.md/],['os',/RAM libre \(MiB\): \d+/],['process',/PID:[\s\S]*lote:/]]){
+        controls.nativeSimMode.value=mode;controls.nativeSimMode.update();
+        assert.ok(controls.nativeSimStage.textContent.length>20);
+        const r=run('escenario.mjs',controls.nativeSimCode.textContent);
+        assert.equal(r.status,0,r.stderr);
+        assert.match(r.stdout,expected);
+    }
+});

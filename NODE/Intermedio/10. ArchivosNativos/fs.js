@@ -3,10 +3,10 @@
  * PRÁCTICA NATIVA: MÓDULO node:fs, node:fs/promises y node:path
  * Descripción: Demuestra cómo leer, escribir, añadir contenido (appendFile),
  * inspeccionar (stat, readdir), renombrar (rename) y eliminar (unlink)
- * archivos locales de forma segura usando __dirname y path.join().
+ * archivos locales en una carpeta temporal propia usando __dirname, path.join() y mkdtemp().
  *
  * Cómo ejecutar en terminal:
- *   node NODE/ArchivosNativos/fs.js
+ *   node "NODE/Intermedio/10. ArchivosNativos/fs.js" (desde la raíz del repositorio, Git Bash)
  * ============================================================================
  */
 
@@ -16,6 +16,8 @@ const fs = require('node:fs');
 const fsPromises = require('node:fs/promises');
 // Importa el módulo de rutas para unir carpetas de forma compatible entre Windows/Linux/Mac
 const path = require('node:path');
+// Selecciona la carpeta temporal del sistema sin asumir letras de unidad o /tmp.
+const os = require('node:os');
 
 // __dirname contiene la ruta absoluta de la carpeta donde está guardado este archivo (fs.js).
 // path.join() une esa carpeta con 'fs.html' para que funcione sin importar desde dónde ejecutes node.
@@ -30,6 +32,7 @@ fs.readFile(rutaArchivo, 'utf-8', (err, contenido) => {
   if (err) {
     // Si el archivo no existe, err.code vale 'ENOENT'; si falta permiso, 'EACCES'
     console.error('Error al leer con callback:', err.code || err.message);
+    process.exitCode = 1; // Comunica el fallo a la terminal sin abortar otras demostraciones.
     return; // Detiene la ejecución del callback para no usar un contenido vacío
   }
 
@@ -42,6 +45,7 @@ fs.readFile(rutaArchivo, 'utf-8', (err, contenido) => {
 // 2. FORMA MODERNA: node:fs/promises con async/await y try/catch
 // ----------------------------------------------------------------------------
 async function leerConPromesas() {
+  let carpeta; // Solo se limpia si mkdtemp creó una carpeta nueva.
   try {
     // await pausa esta función (sin bloquear Node.js) hasta terminar de leer el archivo
     const contenido = await fsPromises.readFile(rutaArchivo, 'utf-8');
@@ -59,9 +63,10 @@ async function leerConPromesas() {
     // ------------------------------------------------------------------------
     // 3. CREAR (writeFile), AÑADIR (appendFile), RENOMBRAR (rename) Y ELIMINAR (unlink)
     // ------------------------------------------------------------------------
-    // Define las rutas de origen y destino dentro de esta misma carpeta (__dirname)
-    const origen = path.join(__dirname, 'temporal.txt');
-    const destino = path.join(__dirname, 'renombrado.txt');
+    // mkdtemp crea un directorio nuevo por ejecución, evitando colisiones con archivos del alumno.
+    carpeta = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'academia-fs-'));
+    const origen = path.join(carpeta, 'temporal.txt'); // Archivo nuevo dentro del temporal.
+    const destino = path.join(carpeta, 'renombrado.txt'); // Destino propio, nunca un archivo del repositorio.
 
     // writeFile() crea (o sobrescribe) 'temporal.txt' con texto en codificación UTF-8
     await fsPromises.writeFile(origen, 'Primera línea\n', 'utf-8');
@@ -85,6 +90,10 @@ async function leerConPromesas() {
   } catch (err) {
     // Captura cualquier fallo en readFile, stat, readdir, writeFile, appendFile, rename o unlink
     console.error('Error en operación de archivos:', err.code || err.message);
+    process.exitCode = 1; // Incluso un error parcial se refleja en el estado de salida.
+  } finally {
+    // Retira únicamente el directorio creado en esta ejecución, incluso si falló una operación.
+    if (carpeta) await fsPromises.rm(carpeta, { recursive: true, force: true });
   }
 }
 
@@ -93,10 +102,11 @@ async function leerConPromesas() {
 // Útil solo en scripts rápidos de terminal o al arrancar la app (NO en servidores).
 // ----------------------------------------------------------------------------
 function ejemploSincrono() {
-  const syncOrigen = path.join(__dirname, 'sync-temp.txt');
-  const syncDestino = path.join(__dirname, 'sync-final.txt');
-
+  let carpeta; // Identifica el temporal exclusivo de la práctica síncrona.
   try {
+    carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'academia-fs-sync-'));
+    const syncOrigen = path.join(carpeta, 'sync-temp.txt'); // Primera ruta de prueba.
+    const syncDestino = path.join(carpeta, 'sync-final.txt'); // Ruta renombrada, sin colisión.
     // Cada llamada *Sync espera a que termine antes de pasar a la siguiente línea
     fs.writeFileSync(syncOrigen, 'Línea 1 (síncrona)\n', 'utf-8');
     fs.appendFileSync(syncOrigen, 'Línea 2 (appendFileSync)\n', 'utf-8');
@@ -109,9 +119,20 @@ function ejemploSincrono() {
     fs.unlinkSync(syncDestino); // Limpia el archivo temporal síncrono
   } catch (err) {
     console.error('Error en operación síncrona:', err.code || err.message);
+    process.exitCode = 1; // El fallo de archivos no debe indicar éxito.
+  } finally {
+    // La limpieza no alcanza archivos de práctica que existían antes del programa.
+    if (carpeta) {
+      try { fs.rmSync(carpeta, { recursive: true, force: true }); }
+      catch (error) { console.error('Error al limpiar temporal:', error.code || error.message); process.exitCode = 1; }
+    }
   }
 }
 
-// Ejecuta primero el ejemplo síncrono y luego la función asíncrona con promesas
+// El ejemplo síncrono termina antes de iniciar leerConPromesas. La lectura por callback
+// ya fue programada; su orden relativo con la lectura por promesas no es una garantía.
 ejemploSincrono();
-leerConPromesas();
+leerConPromesas().catch(error => { // Captura también un eventual fallo de limpieza del temporal.
+  console.error('Error al limpiar temporal:', error.code || error.message);
+  process.exitCode = 1;
+});

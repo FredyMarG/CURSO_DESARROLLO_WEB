@@ -6,20 +6,21 @@
  * del SO) usando CommonJS con el prefijo oficial "node:".
  *
  * Cómo ejecutar en terminal:
- *   node NODE/ArchivosNativos/os.js
+ *   node "NODE/Intermedio/10. ArchivosNativos/os.js"
  * ============================================================================
  */
 
+// Diagnóstico local: no compartas sin revisar rutas privadas ni el nombre del equipo.
 const os = require('node:os');
 
 // Información de cada núcleo lógico del procesador (modelo, velocidad y tiempos)
 console.log('Núcleos lógicos (os.cpus().length):', os.cpus().length);
 
-// Memoria RAM libre actual expresada en bytes (se convierte a MB para lectura clara)
-console.log('Memoria libre (os.freemem):', Math.round(os.freemem() / 1024 ** 2), 'MB');
+// Memoria RAM libre actual expresada en bytes (se convierte a MiB para lectura clara)
+console.log('Memoria libre (os.freemem):', Math.round(os.freemem() / 1024 ** 2), 'MiB');
 
 // Memoria RAM total instalada en el equipo
-console.log('Memoria total (os.totalmem):', Math.round(os.totalmem() / 1024 ** 2), 'MB');
+console.log('Memoria total (os.totalmem):', Math.round(os.totalmem() / 1024 ** 2), 'MiB');
 
 // Ruta de la carpeta personal del usuario activo
 console.log('Carpeta de usuario (os.homedir):', os.homedir());
@@ -39,5 +40,5 @@ console.log('Release del SO (os.release):', os.release());
 // Nombre del sistema operativo ('Windows_NT', 'Linux', 'Darwin')
 console.log('Tipo de SO (os.type):', os.type());
 
-// Nombre descriptivo de la edición del sistema operativo
+// Cadena de versión del sistema operativo; su formato depende de la plataforma.
 console.log('Versión del SO (os.version):', os.version());

@@ -96,6 +96,60 @@ const processBlocks = new Map([
 ]);
 // Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
+    ["10. ArchivosNativos", new Map([
+        [
+                "Prueba rutas seguras, sistema operativo, process y timers en vivo.",
+                "Explora una simulación del navegador y reproduce los programas nativos en Git Bash."
+        ],
+        [
+                "El módulo nativo node:fs permite crear, leer, modificar, renombrar y eliminar archivos y carpetas. En servidores y aplicaciones Node.js usa la variante basada en promesas (node:fs/promises) para no bloquear el Event Loop mientras el disco responde.",
+                "El módulo nativo node:fs permite crear, leer, modificar, renombrar y eliminar archivos y carpetas. En aplicaciones Node.js, la variante basada en promesas (node:fs/promises) permite esperar E/S sin bloquear el hilo principal. Crea una carpeta nueva fuera del repositorio y guarda los dos programas por separado: archivos.mjs y archivos.cjs. Ejecuta node archivos.mjs y node archivos.cjs; cada uno usa un directorio temporal exclusivo."
+        ],
+        [
+                "// 1. Asíncrono recomendado (node:fs/promises) — no bloquea el hilo import { writeFile, appendFile, readFile, rename, unlink } from 'node:fs/promises'; await writeFile('nota.txt', 'Línea 1\\n', 'utf8'); await appendFile('nota.txt', 'Línea 2\\n', 'utf8'); // Añade sin sobrescribir await rename('nota.txt', 'nota-final.txt'); console.log(await readFile('nota-final.txt', 'utf8')); await unlink('nota-final.txt'); // 2. Síncrono (*Sync) — bloquea hasta terminar (solo scripts CLI o arranque) const fs = require('node:fs'); fs.writeFileSync('sync.txt', 'Hola\\n', 'utf8'); fs.appendFileSync('sync.txt', 'Mundo\\n', 'utf8'); console.log(fs.readFileSync('sync.txt', 'utf8')); fs.unlinkSync('sync.txt');",
+                "// archivos.mjs: ESM, E/S asíncrona. import { mkdtemp, writeFile, appendFile, readFile, rename, unlink, rm } from 'node:fs/promises'; import path from 'node:path'; import os from 'node:os'; const dir = await mkdtemp(path.join(os.tmpdir(), 'archivos-')); // Temporal nuevo. try { const nota = path.join(dir, 'nota.txt'); const final = path.join(dir, 'nota-final.txt'); await writeFile(nota, 'Línea 1\\n', 'utf8'); await appendFile(nota, 'Línea 2\\n', 'utf8'); // Conserva las dos líneas. await rename(nota, final); console.log(await readFile(final, 'utf8')); await unlink(final); // Solo borra el archivo de prueba. } finally { await rm(dir, { recursive: true, force: true }); // Limpia solo el temporal propio. }"
+        ],
+        [
+                "Windows usa \\ y Linux/macOS usan /. Concatenar rutas a mano rompe tu app entre sistemas; node:path construye rutas portables automáticamente, y en ES Modules import.meta.url te da la ubicación exacta del archivo actual.",
+                "Windows usa habitualmente \\ y Linux/macOS /. node:path sigue las convenciones del anfitrión; no interpreta automáticamente una ruta de otro sistema. Usa path.win32 o path.posix si corresponde. Guarda el ejemplo como ubicacion.mjs y ejecútalo con node ubicacion.mjs, también desde otra carpeta."
+        ],
+        [
+                "const os = require('node:os'); // También válido con import os from 'node:os' console.log('SO y versión:', os.type(), os.release(), os.version()); console.log('Plataforma / Equipo:', os.platform(), os.hostname()); console.log('Usuario / Temporal:', os.homedir(), os.tmpdir()); console.log('RAM libre / total (MB):', Math.round(os.freemem() / 1024 ** 2), '/', Math.round(os.totalmem() / 1024 ** 2)); console.log('CPUs lógicas:', os.cpus().length);",
+                "const os = require('node:os'); // Guarda como sistema.cjs; ejecuta node sistema.cjs. console.log('SO y versión:', os.type(), os.release(), os.version()); console.log('Plataforma / Equipo:', os.platform(), os.hostname()); console.log('Usuario / Temporal:', os.homedir(), os.tmpdir()); console.log('RAM libre / total (MiB):', Math.round(os.freemem() / 1024 ** 2), '/', Math.round(os.totalmem() / 1024 ** 2)); console.log('CPUs lógicas:', os.cpus().length);"
+        ],
+        [
+                "const process = require('node:process'); const { setTimeout, setImmediate } = require('node:timers'); console.log('PID / PPID:', process.pid, process.ppid, '| Título:', process.title); console.table([{ modulo: 'process', ok: true }, { modulo: 'timers', ok: true }]); // Pasar múltiples argumentos (2, 5) tras el retardo en milisegundos const sumar = (a, b) => console.log('Suma diferida:', a + b); setImmediate(() => console.log('Se ejecuta antes que el temporizador')); setTimeout(sumar, 5000, 2, 5);",
+                "// Guarda como diagnostico.cjs y ejecuta node diagnostico.cjs. const process = require('node:process'); const { setTimeout, setImmediate } = require('node:timers'); console.log('PID / PPID:', process.pid, process.ppid, '| Título:', process.title); console.table([{ modulo: 'process', ok: true }, { modulo: 'timers', ok: true }]); // Pasar múltiples argumentos (2, 5) tras el retardo en milisegundos const sumar = (a, b) => console.log('Suma diferida:', a + b); setImmediate(() => console.log('Callback de la fase check')); setTimeout(sumar, 5000, 2, 5); // Imprime 7; no garantiza un plazo exacto."
+        ],
+        [
+                "import { readFile } from 'node:fs/promises'; export async function leerListaSegura(ruta) { try { return JSON.parse(await readFile(ruta, 'utf8')); } catch (err) { if (err.code === 'ENOENT') return []; // Solo si aún no existe throw err; // Si es SyntaxError o EACCES, propaga el error } }",
+                "import { readFile } from 'node:fs/promises'; async function leerListaSegura(ruta) { try { const datos = JSON.parse(await readFile(ruta, 'utf8')); if (!Array.isArray(datos)) throw new TypeError('Se requiere un arreglo'); return datos; // Aún falta validar los campos exigidos por cada aplicación. } catch (err) { if (err.code === 'ENOENT') return []; // Solo si aún no existe throw err; // Incluye SyntaxError, TypeError y EACCES. } } try { console.log(await leerListaSegura('cursos.json')); } catch (error) { console.error(error.code ?? error.name, error.message); process.exitCode = 1; }"
+        ],
+        [
+                "Si un servidor lee archivos usando un nombre que viene del usuario sin validarlo, alguien podría enviar ../../etc/passwd o ../../.env. Resuelve la ruta base y verifica con startsWith():",
+                "Si un servidor lee archivos usando un nombre que viene del usuario sin validarlo, alguien podría enviar ../../etc/passwd o ../../.env. Resuelve la ruta base y comprueba componentes con path.relative(); este filtro es solamente léxico:"
+        ],
+        [
+                "import path from 'node:path'; const BASE = path.resolve('public'); function rutaSegura(archivoUsuario) { const destino = path.resolve(BASE, archivoUsuario); if (!destino.startsWith(BASE + path.sep)) { throw new Error('Acceso denegado fuera de public/'); } return destino; }",
+                "import path from 'node:path'; const BASE = path.resolve('public'); function rutaSegura(archivoUsuario) { if (typeof archivoUsuario !== 'string' || !archivoUsuario.trim() || archivoUsuario.includes('\\0') || path.isAbsolute(archivoUsuario) || path.win32.parse(archivoUsuario).root) throw new Error('Nombre no permitido'); const destino = path.resolve(BASE, archivoUsuario); const relativa = path.relative(BASE, destino); if (!relativa || relativa === '..' || relativa.startsWith('..' + path.sep) || path.isAbsolute(relativa)) throw new Error('Acceso denegado fuera de public/'); return destino; } for (const nombre of ['nota.json', '../public-extra/nota.json']) { try { console.log(rutaSegura(nombre)); } catch (error) { console.log(error.message); } }"
+        ],
+        [
+                "Con readdir(ruta, { withFileTypes: true }) sabes al instante qué elementos son archivos o subcarpetas sin hacer llamadas extra, y con stat() consultas su tamaño en bytes y fecha de modificación:",
+                "readdir(ruta, { withFileTypes: true }) devuelve objetos Dirent para distinguir tipos de entrada; stat() consulta metadatos de un destino existente. Guarda como explorar.mjs y ejecútalo con node explorar.mjs. El ejemplo prepara un temporal propio y muestra 4 bytes para el texto hola:"
+        ],
+        [
+                "import { readdir, stat } from 'node:fs/promises'; const entradas = await readdir('./data', { withFileTypes: true }); for (const e of entradas) { if (e.isFile()) { const info = await stat('./data/' + e.name); console.log(e.name, info.size, 'bytes'); } }",
+                "import { mkdtemp, writeFile, readdir, stat, rm } from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path'; const carpeta = await mkdtemp(path.join(os.tmpdir(), 'explorar-')); try { await writeFile(path.join(carpeta, 'nota.txt'), 'hola', 'utf8'); const entradas = await readdir(carpeta, { withFileTypes: true }); for (const e of entradas) { if (e.isFile()) { const info = await stat(path.join(carpeta, e.name)); console.log(e.name, info.size, 'bytes'); } } } finally { await rm(carpeta, { recursive: true, force: true }); }"
+        ],
+        [
+                "Explora qué devuelve cada módulo nativo (fs, path, os, process, console y timers) en Node.js.",
+                "Simulación ilustrativa del navegador; no lee el disco ni consulta Node. Copia cada programa como escenario.mjs y ejecútalo con node escenario.mjs en Git Bash. Explora cada módulo nativo (fs, path, os, process, console y timers) en Node.js."
+        ],
+        [
+                "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt; &lt;script&gt; const cursos = [{ id: 1, titulo: &#x27;Node.js&#x27; }, { id: 2, titulo: &#x27;Archivos Nativos&#x27; }]; const json = JSON.stringify(cursos, null, 2); document.getElementById(&#x27;out&#x27;).innerHTML = `&lt;div&gt;&lt;strong&gt;📦 JSON serializado (writeFile):&lt;/strong&gt;&lt;/div&gt;&lt;pre&gt;${json}&lt;/pre&gt;`; &lt;/script&gt;",
+                "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt; &lt;script&gt; const cursos = [{ id: 1, titulo: &#x27;Node.js&#x27; }, { id: 2, titulo: &#x27;Archivos Nativos&#x27; }]; const json = JSON.stringify(cursos, null, 2); document.getElementById(&#x27;out&#x27;).innerHTML = `&lt;div&gt;&lt;strong&gt;📦 JSON serializado (sin writeFile):&lt;/strong&gt;&lt;/div&gt;&lt;pre&gt;${json}&lt;/pre&gt;`; &lt;/script&gt;"
+        ]
+])],
     [
         "09. Asincronia",
         [
@@ -440,7 +494,7 @@ const correctedScriptHashes = new Map([
     ["07. NPM",["7d356235cf38b3c3bc4beeade2e634561c1c5f9d8922fe34214883f54452ba62","3d7cbf0b7a6e0f3a7f14f83466ba1d20e8000ac0f731f0a6ad797ab45b87b4a8"]],
     // Huellas SHA-256 de la IIFE histórica y del reemplazo exacto: no se exceptúa el módulo completo.
     ['06. Modulos', ['78bfac363bf6fe1f21eabb4f97809012e393b802d837bf823a8fcfae765b464c', 'e8de7fcc0bb17390f8b696031e3d18e6349219292494311de32ca52b9f122947']],
-    ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', '3a7348e3e5081314d3fda249b16c607829d86b1e78f1cebbc459f2078df35869']],
+    ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', 'a49fdae02a717a7e13551afa10fa86cd46e1393cda9dc3ce297ed7eb10aee5ca']],
     ['11. Process', ['c460f9fb94743b95ffcdeb21588ad5e4d4ec6bd53c9973600e0224c040d0e4b1', '02376057b7a58606aa5ec5ff23519a1c4e55a33e5f18430e4c50ead6897f2bb9']],
     ["12. EventosStreams",["b9380edca438e0ad05329be11ad0c62829aeb82d6875a31b0b8e3fd778cd5fdf","9b25bd3035bc10b9e3a826f0133bf168f25e3d798fce1716f6b7f437304b36da"]],
     ['15. Testing', ['4b898b85ed87c68d63d421785d45f6b3991a731567a573216a587d1ac5529782', '3bd5a91696ebeb7638977c4bc95435ff5b0534615fbecf0bd4db997940dfe479']]
@@ -490,7 +544,12 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'09. Asincronia':10,'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            // El ejemplo mixto M10 se separó en dos programas: también se conserva la variante CommonJS.
+            if (name === '10. ArchivosNativos') {
+                assert.ok([...available].some(text => text.startsWith('// archivos.cjs: CommonJS, operaciones síncronas.') &&
+                    text.includes('fs.writeFileSync') && text.includes('fs.appendFileSync') && text.includes('fs.unlinkSync')));
+            }
+            assert.equal(replacements.size, {'10. ArchivosNativos':13,'09. Asincronia':10,'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

@@ -3,8 +3,8 @@
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  
 **Modalidad:** Autodidacta y práctica sin conexión  
-**Requisitos:** una rama LTS con soporte vigente (consulta M03), terminal, módulos M06 y asincronía M09; VS Code es el editor recomendado  
-**Objetivo:** Comprender y aplicar `node:fs`, `node:path`, `node:os`, `node:events` y `node:crypto` para construir componentes mantenibles de una plataforma de aprendizaje.
+**Requisitos:** una rama LTS con soporte vigente (consulta M03), Git Bash, módulos M06 (módulos), M08 (JSON) y M09 (asincronía); VS Code es el editor recomendado  
+**Objetivo:** Comprender y aplicar `node:fs`, `node:path` y `node:os` para construir componentes mantenibles de una plataforma de aprendizaje. Usar `node:process`, `node:console` y temporizadores como apoyo; `node:events` y `node:crypto` se muestran como integración guiada anticipatoria de M12 y M13, no prerrequisitos implícitos.
 
 > **Alcance:** Guía didáctica con un proyecto local ejecutable. El almacenamiento JSON sirve para practicar; no sustituye una base de datos transaccional ni un sistema de autenticación de producción.
 
@@ -21,7 +21,7 @@ cd archivos-nativos
 code .
 ```
 
-Si `code .` no funciona, abre VS Code manualmente y selecciona **Archivo > Abrir carpeta**. El proyecto usa **ECMAScript Modules (ESM)**: `import` y `export`, configurados con `"type": "module"` en `package.json`.
+Si `code .` no funciona, abre VS Code manualmente y selecciona **Archivo > Abrir carpeta**. El proyecto usa **ECMAScript Modules (ESM)**: `import` y `export`, configurados con `"type": "module"` en `package.json`. Los ejemplos independientes se guardan como .mjs; los de require como .cjs. Ejecuta desde una carpeta de práctica nueva, no desde el repositorio de la academia. Los ejemplos de escritura se refieren a datos ficticios; no pruebes con archivos personales.
 
 **Relación con CURSO_DESARROLLO_WEB:** una plataforma puede guardar apuntes, generar identificadores, localizar archivos y notificar eventos cuando se crea contenido. En este módulo simularemos esas necesidades sin una base de datos externa.
 
@@ -45,6 +45,8 @@ Ejecuta `node lectura.mjs`. **Resultado esperado:** `Hola, estudiante de Node.js
 
 ### 2.2 Crear directorios y escribir JSON
 
+Guarda como `escribir.mjs` y ejecuta `node escribir.mjs` en tu carpeta de práctica. Imprime Node.js y crea datos/cursos.json.
+
 ```js
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 
@@ -59,6 +61,8 @@ console.log(recuperados[0].titulo);
 
 ### 2.3 Manejar archivos inexistentes
 
+Guarda como `ausencia.mjs` y ejecuta `node ausencia.mjs` en una carpeta sin no-existe.txt. Si lo creas, mostrará su texto. El caso ENOENT esperado no es un fallo del programa; cualquier otro error se propaga.
+
 ```js
 import { readFile } from 'node:fs/promises';
 try {
@@ -71,9 +75,22 @@ try {
 
 **Preguntas:** ¿qué ocurre si faltan permisos? ¿qué sucede si dos operaciones escriben al mismo tiempo? ¿por qué no es recomendable bloquear el servidor con lecturas síncronas grandes?
 
+### 2.4 Práctica de las API nativas publicadas
+
+Desde la raíz de una copia del repositorio en Git Bash, ejecuta los scripts de ejemplo ya incluidos, sin copiar ni modificar archivos de la academia:
+
+```bash
+node "NODE/Intermedio/10. ArchivosNativos/fs.js"
+node "NODE/Intermedio/10. ArchivosNativos/os.js"
+node "NODE/Intermedio/10. ArchivosNativos/process.js" Ana
+node "NODE/Intermedio/10. ArchivosNativos/timers.js"
+```
+
+fs.js lee el fs.html que está junto a él; demuestra callback, promesas y funciones síncronas. Para crear, añadir, renombrar y eliminar utiliza directorios temporales nuevos con mkdtemp y mkdtempSync, no nombres fijos en el repositorio. En el resultado deben verse dos líneas de cada experimento y el tamaño en bytes de fs.html. El orden entre la lectura por callback y la lectura por promesas no está garantizado. Para observar ENOENT copia fs.js y fs.html a una carpeta de práctica nueva, cambia temporalmente el nombre del HTML y vuelve a invocar la copia del script: debe indicar el error y terminar con código 1. No compartas el nombre de usuario, hostname, rutas privadas ni argumentos de diagnóstico. En timers.js observa suma 7, tres repeticiones y la ausencia de la tarea cancelada; no uses los tiempos exactos como requisito.
+
 ## 3. `node:path`: rutas portables
 
-`path` construye y analiza rutas sin concatenar separadores manualmente. Es útil porque Windows y otros sistemas operativos pueden utilizar convenciones diferentes.
+`path` construye y analiza rutas sin concatenar separadores manualmente. Es útil porque Windows y otros sistemas operativos pueden utilizar convenciones diferentes. El comportamiento de path corresponde al sistema anfitrión: para analizar una ruta Windows en Linux usa path.win32, no asumas que una barra invertida siempre es separador. Guarda como rutas.mjs y ejecuta node rutas.mjs.
 
 ```js
 import path from 'node:path';
@@ -90,7 +107,7 @@ console.log(path.resolve('datos', 'cursos.json'));
 - `basename`: obtiene el último componente.
 - `extname`: extrae la extensión.
 
-En ESM, para localizar archivos **relativos al propio módulo**, usa `import.meta.url`:
+En ESM, para localizar archivos **relativos al propio módulo**, usa `import.meta.url`. Guarda como ubicacion.mjs. Ejecuta node ubicacion.mjs y luego ejecútalo desde otra carpeta indicando su ruta: la ubicación absoluta del archivo seguirá siendo la misma.
 
 ```js
 import { fileURLToPath } from 'node:url';
@@ -104,7 +121,7 @@ console.log(path.join(carpetaActual, 'datos', 'cursos.json'));
 
 ## 4. `node:os`: información del sistema
 
-`os` permite consultar información del equipo donde se ejecuta Node.js. `os.freemem()` y `os.totalmem()` devuelven bytes; dividir entre 1024² convierte a mebibytes (MiB). Para megabytes decimales (MB), divide entre 1 000 000.
+`os` permite consultar información del equipo donde se ejecuta Node.js. `os.freemem()` y `os.totalmem()` devuelven bytes; dividir entre 1024² convierte a mebibytes (MiB). Para megabytes decimales (MB), divide entre 1 000 000. Guarda como sistema.mjs y ejecuta node sistema.mjs. El número de CPUs lógicas puede ser cero si el sistema no ofrece información; os.availableParallelism() es más adecuado para estimar paralelismo disponible.
 
 ```js
 import os from 'node:os';
@@ -117,19 +134,19 @@ console.log('CPUs lógicas:', os.cpus().length);
 
 **Aplicación:** registrar diagnósticos de un proceso o elegir una ubicación temporal. La memoria libre cambia constantemente; no es una medida permanente del rendimiento. Evita registrar información privada del equipo innecesariamente.
 
-## 5. `node:events` y `node:crypto` (Módulos dedicados)
+## 5. `node:events` y `node:crypto` (adelanto guiado; módulos dedicados)
 
-Por su importancia en arquitecturas reales y seguridad backend, **`node:events` (junto con `node:stream`)** y **`node:crypto`** cuentan ahora con sus propias guías completas e independientes:
+Por su importancia en arquitecturas reales y seguridad backend, **`node:events` (junto con `node:stream`)** y **`node:crypto`** cuentan con sus propias guías completas e independientes. Aquí basta con entender que un emisor notifica a funciones registradas después de guardar y que randomUUID produce un identificador, mientras createHash calcula una huella del texto. No es obligatorio implementar seguridad ni eventos avanzados para demostrar dominio de fs/path/os:
 - **Módulo 12:** [EVENTOS Y STREAMS.md](./EVENTOS%20Y%20STREAMS.md) (`EventEmitter`, manejo de `'error'`, `Readable`/`Writable` y `pipeline()`).
 - **Módulo 13:** [CRYPTO Y SEGURIDAD.md](./CRYPTO%20Y%20SEGURIDAD.md) (`randomUUID`, `randomBytes`, `SHA-256`, `HMAC`, `scrypt` y `timingSafeEqual`).
 
-## 6B. `node:process`, `node:console` y `node:timers/promises`
+## 6. `node:process`, `node:console` y `node:timers/promises`
 
 Además de archivos y sistema, Node.js expone módulos nativos esenciales para controlar el proceso, depurar salidas y programar esperas asíncronas:
 
 - **`node:process`:** permite leer variables de entorno (`process.env`), el directorio de trabajo (`process.cwd()`), el ID del proceso (`process.pid`), el uso de memoria (`process.memoryUsage()`) y definir el código de salida (`process.exitCode = 1`).
 - **`node:console`:** ofrece utilidades de depuración más allá de `console.log()`, como `console.table()` para arreglos/objetos, `console.time()` / `console.timeEnd()` para medir tiempos, `console.warn()` y `console.error()`.
-- **`node:timers` / `node:timers/promises`:** permite usar `setTimeout`, `setInterval` y `setImmediate`; con `node:timers/promises` puedes esperar con `await setTimeout(500)` directamente en ESM sin envolver callbacks.
+- **`node:timers` / `node:timers/promises`:** permite usar `setTimeout`, `setInterval` y `setImmediate`; con `node:timers/promises` puedes esperar con `await setTimeout(500)` directamente en ESM sin envolver callbacks. Guarda como diagnostico.mjs y ejecuta node diagnostico.mjs. Se imprimen datos locales y una duración orientativa; no publiques rutas ni identificadores privados. La espera no es una garantía exacta de duración.
 
 ```js
 import process from 'node:process';
@@ -200,39 +217,49 @@ Definir necesidad -> Implementar -> Ejecutar -> Comprobar
 
 **Objetivo:** crear y recuperar un apunte guardado en JSON usando Node.js nativo.
 
-1. En una terminal crea `archivos-nativos` y abre la carpeta en VS Code.
-2. Crea `package.json` con `"type": "module"`.
-3. Crea `laboratorio.mjs` con el código siguiente.
-4. Ejecuta `node laboratorio.mjs`.
-5. Abre `datos/laboratorio.json` y verifica que contiene el apunte.
-6. Modifica el título y vuelve a ejecutar.
-7. Cambia temporalmente el JSON por texto inválido y observa el error; luego restáuralo.
-8. Anota en `BITACORA.md` comando, resultado y dificultad.
+1. En Git Bash usa la carpeta de práctica archivos-nativos creada en la sección 1; no repitas mkdir si ya existe.
+2. Crea laboratorio.mjs con el código siguiente (la extensión permite ESM sin package.json).
+3. Ejecuta node laboratorio.mjs: si falta el archivo, crea una muestra y la lee.
+4. Abre datos/laboratorio.json; cambia exclusivamente su campo titulo y vuelve a ejecutar. Debe mostrar el nuevo título sin sobrescribirlo.
+5. Haz una copia del JSON de práctica (cp datos/laboratorio.json datos/laboratorio.respaldo.json). Sustituye temporalmente su contenido por una llave abierta, ejecuta node laboratorio.mjs y luego echo $?; debe fallar y conservar el texto. Restaura con mv datos/laboratorio.respaldo.json datos/laboratorio.json.
+6. Anota en BITACORA.md comando, resultado, canal (stdout o stderr), código de salida y dificultad.
 
 ```js
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { mkdir, writeFile, readFile } from 'node:fs/promises'; // E/S asíncrona.
+import path from 'node:path'; // Rutas según el sistema anfitrión.
+import { fileURLToPath } from 'node:url'; // Convierte URL del módulo a ruta.
+import { randomUUID } from 'node:crypto'; // Identificador preparado; M13 profundiza.
 
-const carpeta = path.dirname(fileURLToPath(import.meta.url));
-const datos = path.join(carpeta, 'datos');
-const archivo = path.join(datos, 'laboratorio.json');
-
-await mkdir(datos, { recursive: true });
-const apunte = { id: randomUUID(), titulo: 'Mi primer apunte', contenido: 'Aprendí fs y path' };
-await writeFile(archivo, JSON.stringify(apunte, null, 2), 'utf8');
-const recuperado = JSON.parse(await readFile(archivo, 'utf8'));
-console.log('Apunte recuperado:', recuperado.titulo);
+const carpeta = path.dirname(fileURLToPath(import.meta.url)); // No depende de cwd.
+const datos = path.join(carpeta, 'datos'); // Directorio exclusivo de esta práctica.
+const archivo = path.join(datos, 'laboratorio.json'); // Archivo de ejemplo.
+try {
+  await mkdir(datos, { recursive: true }); // Prepara el directorio sin vaciarlo.
+  try {
+    const apunte = { id: randomUUID(), titulo: 'Mi primer apunte', contenido: 'Aprendí fs y path' };
+    // wx crea solo si no existe; un archivo anterior se conserva.
+    await writeFile(archivo, JSON.stringify(apunte, null, 2), { encoding: 'utf8', flag: 'wx' });
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error; // Los otros errores de creación son fallos reales.
+  }
+  const recuperado = JSON.parse(await readFile(archivo, 'utf8')); // Lee y analiza; no reemplaza JSON corrupto.
+  if (!recuperado || typeof recuperado.titulo !== 'string' || !recuperado.titulo.trim()) {
+    throw new TypeError('Título inválido'); // Distingue estructura inválida de sintaxis.
+  }
+  console.log('Apunte recuperado:', recuperado.titulo); // Confirma la lectura del dato persistido.
+} catch (error) {
+  console.error('Error de laboratorio:', error.code ?? error.name, error.message); // Conserva la causa.
+  process.exitCode = 1; // Estado de fallo para Git Bash.
+}
 ```
 
-**Criterios de aceptación:** crea el archivo, lee el contenido correcto, identifica errores y documenta el procedimiento. Este laboratorio **sobrescribe** su archivo en cada ejecución; el proyecto integrador siguiente conserva varios apuntes.
+**Criterios de aceptación:** crea el archivo, lee el contenido correcto, identifica errores y documenta el procedimiento. Este laboratorio conserva el archivo existente y detecta corrupción; el proyecto siguiente permite gestionar varios apuntes. wx evita sobrescritura accidental al crear, no vuelve seguro el acceso concurrente a datos arbitrarios.
 
 ## 10. Proyecto integrador: gestor de apuntes local
 
 ### 10.1 Objetivo y alcance
 
-Construir una herramienta de terminal para **crear, listar, consultar y eliminar apuntes** asociados a cursos. Se guardarán en `datos/apuntes.json`. Se usará `fs` para persistencia, `path` para rutas, `os` para diagnóstico, `events` para notificaciones y `crypto` para UUID y hash.
+Construir una herramienta de terminal para **crear, listar, consultar y eliminar apuntes** asociados a cursos. Se guardarán en `datos/apuntes.json`. Se usará `fs` para persistencia, `path` para rutas y `os` para diagnóstico. El código preparado integra `events` para notificaciones y `crypto` para UUID y hash como adelanto de M12/M13. No se evalúa su implementación interna todavía; basta con reproducir y explicar el flujo de archivos y rutas.
 
 **Limitación deliberada:** es un proyecto de un solo proceso y usuario. No ejecutes varias instancias modificando el mismo JSON al mismo tiempo; para producción se necesitaría una base de datos y control de concurrencia.
 
@@ -255,6 +282,8 @@ archivos-nativos/
 ```
 
 ### 10.3 `package.json`
+
+Desde archivos-nativos ejecuta `mkdir -p src test`. Crea cada archivo con el nombre exacto indicado; no instales paquetes. Las pruebas preparadas son apoyo de comprobación (Testing M15); no es un prerrequisito escribirlas desde cero.
 
 ```json
 {
@@ -279,12 +308,28 @@ import { fileURLToPath } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const archivoDatos = path.join(raiz, 'datos', 'apuntes.json');
 
+// Comprueba el contrato de datos persistidos antes de que otra operación los utilice.
+function validarLista(datos) {
+  if (!Array.isArray(datos)) throw new TypeError('El archivo debe contener un arreglo');
+  const ids = new Set(); // Detecta identificadores repetidos dentro de la lista.
+  for (const apunte of datos) {
+    // Cada registro creado por el gestor contiene seis campos de texto no vacíos.
+    if (!apunte || typeof apunte !== 'object' || Array.isArray(apunte) ||
+        !['id', 'curso', 'titulo', 'contenido', 'hash', 'creadoEn'].every(
+          campo => typeof apunte[campo] === 'string' && apunte[campo].trim()
+        ) || ids.has(apunte.id)) {
+      throw new TypeError('Registro de apunte inválido o ID duplicado');
+    }
+    ids.add(apunte.id); // Reserva el ID solo después de validar el registro.
+  }
+  return datos; // Es una comprobación de estructura, no criptográfica.
+}
+
 export async function leerApuntes(archivo = archivoDatos) {
   try {
     const contenido = await readFile(archivo, 'utf8');
     const datos = JSON.parse(contenido);
-    if (!Array.isArray(datos)) throw new Error('El archivo debe contener un arreglo');
-    return datos;
+    return validarLista(datos); // No se acepta un arreglo con registros inválidos.
   } catch (error) {
     if (error.code === 'ENOENT') return [];
     throw error;
@@ -292,18 +337,19 @@ export async function leerApuntes(archivo = archivoDatos) {
 }
 
 export async function guardarApuntes(apuntes, archivo = archivoDatos) {
+  validarLista(apuntes); // Rechaza una lista inválida antes de crear o escribir archivos.
   await mkdir(path.dirname(archivo), { recursive: true });
   await writeFile(archivo, JSON.stringify(apuntes, null, 2) + '\n', 'utf8');
 }
 ```
 
-**Explicación:** la función lectora devuelve `[]` solamente cuando el archivo no existe. Si está corrupto, el error se propaga para evitar reemplazar silenciosamente información dañada.
+**Explicación:** la función lectora devuelve `[]` solamente cuando el archivo no existe. Si está corrupto o sus registros no respetan el contrato (incluidos IDs duplicados), el error se propaga para evitar reemplazar silenciosamente información dañada. Validar la forma no verifica la autenticidad del hash ni garantiza durabilidad. La escritura sencilla presupone una sola instancia, como se explica en la sección 17.
 
 ### 10.5 `src/eventos.js`
 
 ```js
-import { EventEmitter } from 'node:events';
-export const eventos = new EventEmitter();
+import { EventEmitter } from 'node:events'; // API nativa; se profundiza en M12.
+export const eventos = new EventEmitter(); // Un emisor compartido por el proyecto.
 ```
 
 ### 10.6 `src/apuntes.js`
@@ -344,11 +390,13 @@ export async function listarApuntes(archivo) {
 }
 
 export async function buscarApunte(id, archivo) {
+  id = validarTexto(id, 'id'); // Una consulta sin identificador no es válida.
   const apuntes = await leerApuntes(archivo);
   return apuntes.find((apunte) => apunte.id === id) ?? null;
 }
 
 export async function eliminarApunte(id, archivo) {
+  id = validarTexto(id, 'id'); // Rechaza un comando sin argumento antes de tocar datos.
   const apuntes = await leerApuntes(archivo);
   const restantes = apuntes.filter((apunte) => apunte.id !== id);
   if (restantes.length === apuntes.length) return false;
@@ -393,6 +441,7 @@ async function ejecutar() {
       console.log({ plataforma: os.platform(), arquitectura: os.arch(), cpus: os.cpus().length });
       break;
     default:
+      if (comando !== undefined && comando !== 'ayuda') process.exitCode = 1; // Comando desconocido.
       console.log('Uso: node app.js crear "Curso" "Título" "Contenido"');
       console.log('     node app.js listar | ver ID | eliminar ID | sistema');
   }
@@ -425,14 +474,14 @@ node app.js eliminar "PEGA_AQUI_UN_ID_REAL"
 node app.js listar
 ```
 
-**Resultado esperado:** dos apuntes aparecen en la lista inicial; `ver` recupera el seleccionado y `eliminar` hace que deje de aparecer. Los UUID y la fecha varían en cada ejecución.
+**Resultado esperado en una carpeta de práctica sin datos/apuntes.json previo:** dos apuntes aparecen en la lista inicial; `ver` recupera el seleccionado y `eliminar` hace que deje de aparecer. Los UUID y la fecha varían en cada ejecución.
 
 ### 10.9 Pruebas automatizadas: `test/apuntes.test.js`
 
 ```js
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { crearApunte, listarApuntes, buscarApunte, eliminarApunte } from '../src/apuntes.js';
@@ -463,11 +512,33 @@ test('no elimina un ID inexistente', async (t) => {
   const archivo = await entornoPrueba(t);
   assert.equal(await eliminarApunte('inexistente', archivo), false);
 });
+
+test('JSON roto o registros inválidos no se sobrescriben', async (t) => {
+  const archivo = await entornoPrueba(t);
+  await mkdir(path.dirname(archivo), { recursive: true });
+  for (const texto of ['{', '[null]', '[{}]']) {
+    await writeFile(archivo, texto, 'utf8'); // Escribe una muestra deliberadamente inválida.
+    await assert.rejects(crearApunte('Node.js', 'fs', 'Texto', archivo));
+    assert.equal(await readFile(archivo, 'utf8'), texto); // Ninguna modificación silenciosa.
+  }
+});
+
+test('consulta y borrado requieren un ID no vacío', async (t) => {
+  const archivo = await entornoPrueba(t);
+  await assert.rejects(buscarApunte(undefined, archivo), TypeError);
+  await assert.rejects(eliminarApunte('  ', archivo), TypeError);
+});
 ```
 
-Ejecuta `npm test`. **Resultado esperado:** tres pruebas aprobadas y cero fallos en una instalación compatible de Node.js.
+Ejecuta `npm test`. **Resultado esperado:** cinco pruebas aprobadas y cero fallos en una instalación compatible de Node.js.
 
-### 10.10 Entregables y mejoras
+### 10.10 Modalidades y entregables
+
+- **Guiada:** reproduce cada archivo anterior, ejecuta crear/listar/ver/eliminar y conserva captura de consola o texto en la bitácora. Explica qué ruta usa el almacenamiento.
+- **Semiguiada:** implementa contar y filtrarPorCurso a partir de los requisitos de los ejercicios 7 y 8; predice salidas con cero apuntes y con varios cursos. Consulta pistas antes de copiar una solución.
+- **Autónoma:** entrega un gestor que conserve los apuntes al iniciar otra instancia de la CLI después de terminar la anterior. Demuestra que un archivo ausente permite crear, uno corrupto no se reemplaza, un ID inválido no modifica el archivo y una consulta inexistente devuelve el aviso previsto. Evalúa con la rúbrica del apartado 13 y explica por qué no ejecutas escritores simultáneos. Los eventos y hash preparados son transferencia guiada, no criterio de dominio de M12/M13.
+
+### Entregables y mejoras
 
 Entrega `package.json`, `app.js`, `src/`, `test/`, `README.md` y `BITACORA.md`. Incluye comandos exactos y evidencia de pruebas. No incluyas datos personales ni credenciales. Como mejoras futuras: editar apuntes, buscar por curso, exportar Markdown, validar integridad del hash y sustituir JSON por una base de datos para accesos simultáneos.
 
@@ -482,8 +553,8 @@ Entrega `package.json`, `app.js`, `src/`, `test/`, `README.md` y `BITACORA.md`. 
 **Nivel 2 — Aplicación**
 
 4. Guarda un arreglo de dos cursos en `cursos.json` y recupéralo.
-5. Crea un `EventEmitter` que anuncie cuando se inscribe un estudiante.
-6. Genera un UUID y el SHA-256 del texto `Node.js`.
+5. (Transferencia guiada opcional, M12) Crea un `EventEmitter` que anuncie cuando se inscribe un estudiante.
+6. (Transferencia guiada opcional, M13) Genera un UUID y el SHA-256 del texto `Node.js`.
 
 **Nivel 3 — Integración**
 
@@ -492,6 +563,13 @@ Entrega `package.json`, `app.js`, `src/`, `test/`, `README.md` y `BITACORA.md`. 
 9. Gestiona explícitamente el caso de un archivo JSON corrupto sin borrar su contenido.
 
 Antes de consultar el solucionario, predice la salida, ejecuta y registra resultados en `BITACORA.md`.
+
+### Ayudas progresivas (aplicar antes de abrir el solucionario)
+
+1. Concepto: separa ubicación, lectura, análisis de texto y validación.
+2. Herramienta: usa path, readFile/writeFile, JSON.parse y la clasificación de error; para contar o filtrar, usa length y filter.
+3. Procedimiento: predice el resultado con archivo ausente, datos válidos y datos inválidos, ejecuta y compara; en el gestor lee antes de modificar y conserva el archivo si la lectura falla.
+4. Solución razonada: consulta el apartado siguiente después del intento; prueba una variante, por ejemplo un nombre Unicode o una consulta inexistente.
 
 ## 12. Solucionario paso a paso
 
@@ -606,7 +684,7 @@ try {
 
 ## 13. Evaluación y criterios de aprobación
 
-**Parte A — Conceptos (25 puntos):** define `fs`, `path`, `os`, `events` y `crypto`; indica una aplicación de cada uno (5 puntos por concepto).
+**Parte A — Conceptos (25 puntos):** define `fs`, `path`, `os`, `process` y `timers`; indica una aplicación de cada uno (5 puntos por concepto). Eventos y crypto quedan como transferencia opcional en sus módulos dedicados.
 
 **Parte B — Implementación (35 puntos):** construye un gestor que cree (10), liste (8), consulte (7) y elimine (10) apuntes.
 
@@ -646,7 +724,7 @@ Los módulos nativos de Node.js permiten interactuar con archivos, rutas, inform
 
 **Checklist de finalización:**
 
-- [ ] Puedo explicar las funciones de `fs`, `path`, `os`, `events` y `crypto`.
+- [ ] Puedo explicar las funciones de `fs`, `path`, `os`, `process` y temporizadores. (En M12/M13 ampliaré eventos y crypto).
 - [ ] Sé crear, leer y analizar un archivo JSON.
 - [ ] Sé usar rutas portables con `path`.
 - [ ] Puedo registrar y emitir un evento.
@@ -742,7 +820,7 @@ Leer, interpretar y validar son operaciones distintas. Conserva la causa del fal
 
 ### Ejercicio guiado
 
-Copia el programa del laboratorio de esta guía junto a pedido.json. Arráncalo desde otra carpeta y prueba un archivo ausente, uno roto y otro con cantidad cero.
+Guarda el programa siguiente como leer.mjs dentro de una carpeta nueva y prepara en esa misma carpeta pedido.json con el contenido {"cantidad":2}. Ejecuta node leer.mjs (7000 en stdout). Arráncalo desde otra carpeta indicando la ruta de leer.mjs. Cambia temporalmente el nombre de pedido.json, luego prueba { como texto y finalmente {"cantidad":0}; registra el código de salida. Restaura los datos de ejemplo.
 
 ### Laboratorio — leer.mjs
 

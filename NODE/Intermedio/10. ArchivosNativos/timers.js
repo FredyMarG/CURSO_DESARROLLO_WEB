@@ -5,7 +5,7 @@
  * repetitivas y esperas con promesas en Node.js usando el prefijo "node:".
  *
  * Cómo ejecutar en terminal:
- *   node NODE/ArchivosNativos/timers.js
+ *   node "NODE/Intermedio/10. ArchivosNativos/timers.js"
  * ============================================================================
  */
 
@@ -25,7 +25,8 @@ function sumar(a, b) {
 // 2b. setTimeout() con varios argumentos: espera 5000 ms (5 s) y pasa 2 y 5 a sumar(a, b)
 setTimeout(sumar, 5000, 2, 5);
 
-// 1. setImmediate(): se ejecuta al finalizar la fase actual del ciclo síncrono
+// 1. setImmediate(): programa un callback para la fase check del Event Loop, después de poll.
+// No garantiza el orden frente a un temporizador de plazo corto en todos los contextos.
 setImmediate(mostrarTema, 'setImmediate (inmediato)');
 
 // 2. setTimeout(): ejecuta la función una sola vez después de X milisegundos
@@ -51,4 +52,7 @@ async function flujoAsincrono() {
   mostrarTema('timers/promises con async/await');
 }
 
-flujoAsincrono();
+flujoAsincrono().catch(error => { // Señala una excepción sin dejar un rechazo sin manejar.
+  console.error(error.message);
+  process.exitCode = 1;
+});
