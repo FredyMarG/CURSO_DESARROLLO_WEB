@@ -32,7 +32,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
+            <div class="progress-label" id="slideIndicator">1 / 15</div>
         </div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
@@ -82,16 +82,18 @@
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Node.js incluye su propio corredor de pruebas nativo. Ejecuta archivos <code>*.test.js</code> en paralelo, soporta ES Modules y <code>async/await</code> sin configurar Babel ni instalar cientos de paquetes:
+                    Node.js incluye su propio corredor de pruebas nativo. Puede ejecutar archivos de pruebas en procesos separados con concurrencia configurable; no implica que todos los casos de un archivo se ejecuten a la vez. Admite ES Modules y <code>async/await</code> sin dependencias. Usaremos <code>.test.mjs</code> para identificar módulos ES sin un package.json.
                 </p>
-                <pre class="code-block"><code>import test from 'node:test';
-import assert from 'node:assert/strict';
+                <pre class="code-block"><code>// Propósito: verificar una suma con IVA de ejemplo usando solo Node.
+import test from 'node:test'; // Registra una prueba.
+import assert from 'node:assert/strict'; // Compara valores sin coerción.
 
-test('calcula el total con IVA incluido', () => {
-  const total = 100 * 1.19;
-  assert.equal(total, 119);
+test('calcula el total con IVA incluido', () =&gt; {
+  const total = 100 * 1.19; // Act: calcula el importe de ejemplo.
+  assert.equal(total, 119); // Assert: exige exactamente 119.
 });
 // En consola: node --test  |  Modo continuo: node --test --watch</code></pre>
+                <p>En una carpeta de práctica aislada, guarda como <code>m15-02.test.mjs</code> y ejecuta <code>node --test m15-02.test.mjs</code>. Una prueba aprobada; si esperas 120, falla y la salida es distinta de cero.</p>
             </div>
         </section>
 
@@ -110,7 +112,7 @@ test('calcula el total con IVA incluido', () => {
                     <tbody>
                         <tr><td><code>assert.equal(a, b)</code></td><td>Números, strings y booleanos</td><td><code>assert.equal(res.status, 200)</code></td></tr>
                         <tr><td><code>assert.deepEqual(a, b)</code></td><td>Objetos y arreglos por contenido</td><td><code>assert.deepEqual(lista, [1, 2])</code></td></tr>
-                        <tr><td><code>assert.ok(val)</code></td><td>Comprobar que existe o es verdadero</td><td><code>assert.ok(tarea.id)</code></td></tr>
+                        <tr><td><code>assert.ok(val)</code></td><td>Comprobar que el valor es truthy (no equivale a verificar existencia)</td><td><code>assert.ok(tarea.id)</code></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -126,14 +128,27 @@ test('calcula el total con IVA incluido', () => {
                 <p class="academy-leading-165 academy-mb-12">
                     Probar solo el "camino feliz" no basta: debes verificar que tus validaciones rechacen entradas inválidas. Usa <code>throws</code> para funciones síncronas y <code>await assert.rejects()</code> para funciones <code>async</code>:
                 </p>
-                <pre class="code-block"><code>// 1) Síncrono: pasa una función envolvente () => ...
-assert.throws(() => validarEdad(-5), RangeError);
+                <pre class="code-block"><code>// Propósito: comprobar errores síncronos y rechazos de promesas.
+import test from 'node:test';
+import assert from 'node:assert/strict';
 
-// 2) Asíncrono: espera la promesa con await
-await assert.rejects(
-  () => crearTarea('   '),
-  (err) => err.code === 'validation'
-);</code></pre>
+function validarEdad(edad) {
+  if (edad &lt; 0) throw new RangeError('Edad negativa'); // Regla síncrona.
+  return edad; // Devuelve el dato válido.
+}
+async function crearTarea(titulo) {
+  if (!titulo.trim()) throw Object.assign(new TypeError('Título obligatorio'), { code: 'validation' });
+  return { titulo }; // Una función async devuelve una promesa.
+}
+test('rechaza una edad negativa', () =&gt; {
+  assert.throws(() =&gt; validarEdad(-5), RangeError); // Entrega una función, no su resultado.
+  assert.equal(validarEdad(0), 0); // El límite sí es válido.
+});
+test('rechaza título vacío', async () =&gt; {
+  await assert.rejects(() =&gt; crearTarea('   '), { name: 'TypeError', code: 'validation' });
+  assert.deepEqual(await crearTarea('Estudiar'), { titulo: 'Estudiar' });
+});</code></pre>
+                <p>En una carpeta de práctica aislada, guarda como <code>m15-04.test.mjs</code> y ejecuta <code>node --test m15-04.test.mjs</code>. Dos pruebas aprobadas: errores esperados y entradas válidas.</p>
             </div>
         </section>
 
@@ -147,18 +162,23 @@ await assert.rejects(
                 <p class="academy-leading-165 academy-mb-12">
                     Cuando un archivo prueba muchas funciones de un mismo módulo, agrúpalas con <code>describe()</code> e <code>it()</code> y reinicia datos compartidos antes de cada prueba con <code>beforeEach()</code>:
                 </p>
-                <pre class="code-block"><code>import { describe, it, beforeEach } from 'node:test';
+                <pre class="code-block"><code>// Propósito: comprobar el estado inicial de un repositorio simulado.
+import { describe, it, beforeEach } from 'node:test'; // Suite, caso y preparación.
 import assert from 'node:assert/strict';
 
-describe('Repositorio en memoria', () => {
-  let db;
-  beforeEach(() => { db = []; });
+describe('Repositorio en memoria', () =&gt; {
+  let db; // Cada caso recibe un arreglo nuevo.
+  beforeEach(() =&gt; { db = []; }); // Arrange: reinicia el estado.
 
-  it('inicia vacío y agrega 1 elemento', () => {
-    db.push({ id: 1 });
-    assert.equal(db.length, 1);
+  it('inicia vacío y agrega 1 elemento', () =&gt; {
+    db.push({ id: 1 }); // Act: agrega un registro.
+    assert.equal(db.length, 1); // Assert: verifica efecto.
+  });
+  it('no conserva el registro del caso anterior', () =&gt; {
+    assert.deepEqual(db, []); // Detecta estado compartido accidental.
   });
 });</code></pre>
+                <p>En una carpeta de práctica aislada, guarda como <code>m15-05.test.mjs</code> y ejecuta <code>node --test m15-05.test.mjs</code>. Dos pruebas aprobadas. En una copia inicializa db al declararla y retira beforeEach: el segundo caso detectará el estado compartido.</p>
             </div>
         </section>
 
@@ -170,16 +190,24 @@ describe('Repositorio en memoria', () => {
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Nunca ensucies tus archivos reales en <code>data/</code> al correr tests. Crea una carpeta temporal única en <code>os.tmpdir()</code> y bórrala automáticamente al terminar la prueba con <code>t.after()</code>:
+                    No escribas sobre tus archivos reales en <code>data/</code> al correr tests. Crea una carpeta temporal única en <code>os.tmpdir()</code> y registra su limpieza con <code>t.after()</code>; se ejecuta al terminar la prueba, incluso si falla, pero no garantiza limpieza si se interrumpe el proceso forzosamente:
                 </p>
-                <pre class="code-block"><code>test('escribe sin tocar data/ real', async (t) => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'app-test-'));
-  t.after(() => rm(dir, { recursive: true, force: true }));
+                <pre class="code-block"><code>// Propósito: comprobar persistencia JSON en un directorio exclusivo.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
-  const ruta = path.join(dir, 'tareas.json');
-  await writeFile(ruta, '[]', 'utf8');
-  assert.equal(await readFile(ruta, 'utf8'), '[]');
+test('escribe sin tocar data/ real', async (t) =&gt; {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'app-test-')); // Crea una carpeta única.
+  t.after(() =&gt; rm(dir, { recursive: true, force: true })); // Devuelve la promesa de limpieza.
+
+  const ruta = path.join(dir, 'tareas.json'); // Archivo dentro del temporal propio.
+  await writeFile(ruta, '[]', 'utf8'); // Escribe datos de prueba.
+  assert.equal(await readFile(ruta, 'utf8'), '[]'); // Lee y contrasta el contenido.
 });</code></pre>
+                <p>En una carpeta de práctica aislada, guarda como <code>m15-06.test.mjs</code> y ejecuta <code>node --test m15-06.test.mjs</code>. Una prueba aprobada. El temporal se retira al terminar, incluso ante una aserción fallida (no ante un cierre forzado).</p>
             </div>
         </section>
 
@@ -193,13 +221,22 @@ describe('Repositorio en memoria', () => {
                 <p class="academy-leading-165 academy-mb-12">
                     Si quieres verificar que una función llamó a un servicio externo (ej. enviar un email) sin enviarlo de verdad durante el test, usa <code>t.mock.fn()</code> e inspecciona <code>mock.callCount()</code> y <code>mock.calls</code>:
                 </p>
-                <pre class="code-block"><code>test('envía bienvenida 1 vez', (t) => {
-  const enviarEmail = t.mock.fn((to) => `OK:${to}`);
-  registrarUsuario('ana@dev.io', enviarEmail);
+                <pre class="code-block"><code>// Propósito: comprobar el contrato con una dependencia inyectada, sin enviar correo.
+import test from 'node:test';
+import assert from 'node:assert/strict';
 
-  assert.equal(enviarEmail.mock.callCount(), 1);
-  assert.deepEqual(enviarEmail.mock.calls[0].arguments, ['ana@dev.io']);
+function registrarUsuario(email, notificar) {
+  notificar(email); // El servicio llega como argumento, no se crea aquí.
+  return { email }; // Resultado observable del registro.
+}
+test('envía bienvenida 1 vez', (t) =&gt; {
+  const enviarEmail = t.mock.fn((to) =&gt; `OK:${to}`); // Sustituto que registra las llamadas.
+  const usuario = registrarUsuario('ana@dev.io', enviarEmail);
+  assert.deepEqual(usuario, { email: 'ana@dev.io' });
+  assert.equal(enviarEmail.mock.callCount(), 1); // Detecta una notificación duplicada.
+  assert.deepEqual(enviarEmail.mock.calls[0].arguments, ['ana@dev.io']); // Destino exacto.
 });</code></pre>
+                <p>En una carpeta de práctica aislada, guarda como <code>m15-07.test.mjs</code> y ejecuta <code>node --test m15-07.test.mjs</code>. Una prueba aprobada: llamar dos veces debe fallar; no se envía correo real.</p>
             </div>
         </section>
 
@@ -211,7 +248,7 @@ describe('Repositorio en memoria', () => {
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Toda prueba clara sigue tres pasos: <strong>Arrange</strong> (preparar datos), <strong>Act</strong> (ejecutar) y <strong>Assert</strong> (comprobar). Además, Node.js mide qué porcentaje de tu código cubren los tests:
+                    Toda prueba clara sigue tres pasos: <strong>Arrange</strong> (preparar datos), <strong>Act</strong> (ejecutar) y <strong>Assert</strong> (comprobar). Además, Node.js puede reportar cobertura de líneas, ramas y funciones. Una línea ejecutada no implica una aserción útil ni dominio del contenido; los archivos de pruebas se excluyen normalmente del informe. El indicador de cobertura es experimental en Node 24:
                 </p>
                 <pre class="code-block"><code># Ejecutar todas las pruebas con reporte de cobertura nativo
 node --test --experimental-test-coverage</code></pre>
@@ -248,15 +285,22 @@ node --test --experimental-test-coverage</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Si una función expira un token tras 60 segundos, no quieres que tu test tarde 60 segundos reales. Con <code>t.mock.timers</code> adelantas el reloj virtual al instante:
+                    Si una función expira un token tras 60 segundos, no necesitas esperar 60 segundos reales. Con <code>t.mock.timers</code> adelantas los temporizadores virtuales. No sustituyas el global por una importación desestructurada de setTimeout de node:timers, que esta API no simula correctamente:
                 </p>
-                <pre class="code-block"><code>test('expira el token tras 60s al instante', (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout'] });
-  let expirado = false;
-  setTimeout(() => { expirado = true; }, 60_000);
-  t.mock.timers.tick(60_000); // Avanza 60s virtuales en 0 ms
-  assert.equal(expirado, true);
+                <pre class="code-block"><code>// Propósito: verificar el instante de expiración sin esperar un minuto real.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('expira el token tras 60s al instante', (t) =&gt; {
+  t.mock.timers.enable({ apis: ['setTimeout'] }); // Solo simula este temporizador.
+  let expirado = false; // Estado antes del vencimiento.
+  setTimeout(() =&gt; { expirado = true; }, 60_000); // Programa la transición.
+  t.mock.timers.tick(59_999); // Avanza hasta justo antes del límite.
+  assert.equal(expirado, false); // Todavía no debe cambiar.
+  t.mock.timers.tick(1); // Alcanza 60 segundos virtuales; no mide latencia real.
+  assert.equal(expirado, true); // Verifica la transición.
 });</code></pre>
+                <p>En una carpeta de práctica aislada, guarda como <code>m15-10.test.mjs</code> y ejecuta <code>node --test m15-10.test.mjs</code>. Una prueba aprobada. El contexto restaura el temporizador al finalizar; esta simulación no mide latencia real.</p>
             </div>
         </section>
 
@@ -268,7 +312,7 @@ node --test --experimental-test-coverage</code></pre>
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Practica pruebas unitarias y de integración sin dependencias externas:
+                    Practica pruebas unitarias y de integración sin dependencias externas. Una prueba unitaria comprueba una regla aislada; una de integración prueba la cooperación de componentes reales, por ejemplo HTTP y JSON. Para el tercer reto consulta la práctica local de la diapositiva 15:
                 </p>
                 <table class="compare-table">
                     <thead><tr><th>Reto</th><th>Qué debes verificar</th></tr></thead>
@@ -286,7 +330,7 @@ node --test --experimental-test-coverage</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · NODE:TEST &amp; ASSERT</span>
                 <h2 class="slide-title">🎛️ Simulador de Aserciones y Ciclo AAA</h2>
-                <p class="slide-lead">Compara qué aserción elegir para valores simples, objetos, errores síncronos, promesas y mocks.</p>
+                <p class="slide-lead">Simulación del navegador: no ejecuta node:test. Compara aserciones, errores y mocks; copia el escenario mostrado como escenario.test.mjs y ejecuta node --test escenario.test.mjs en Git Bash.</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -300,7 +344,7 @@ node --test --experimental-test-coverage</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="testSimStage"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="testSimStage" role="status" aria-live="polite"></div>
                     <pre class="sim-code" id="testSimCode"></pre>
                 </div>
             </div>
@@ -335,8 +379,8 @@ node --test --experimental-test-coverage</code></pre>
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Correcto: t.after() garantiza la limpieza de la carpeta temporal incluso si la prueba falla." data-err="t.after() registra una limpieza que corre al finalizar la prueba.">
-                    <div class="quiz-q-title">3. ¿Qué hook de contexto asegura borrar una carpeta temporal <code>mkdtemp</code> aunque falle la aserción?</div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: t.after() registra la limpieza al terminar el caso aunque una aserción falle. No garantiza limpieza ante cierre forzado." data-err="t.after() registra una limpieza que corre al finalizar la prueba.">
+                    <div class="quiz-q-title">3. ¿Qué hook de contexto registra la limpieza de una carpeta <code>mkdtemp</code> aunque falle la aserción?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">t.after()</button>
                         <button class="quiz-option" data-opt="b">process.exit(0)</button>
@@ -352,45 +396,97 @@ node --test --experimental-test-coverage</code></pre>
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio: Mini Corredor AAA en Vivo</h2>
+                <p class="slide-lead">Modelo síncrono del navegador, no corredor Node real. El primer caso pasa y el segundo falla deliberadamente. Cambia el valor esperado de 5 a 4 en el segundo caso para corregirlo. No simula promesas, aislamiento de procesos ni cobertura.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  // Mini corredor estilo node:test + assert/strict en el navegador
-  const results = [];
+  // Mini corredor síncrono para visualizar AAA; no importa APIs de Node.
+  const results = []; // Acumula el resultado observable de cada caso.
   function test(nombre, fn) {
-    try { fn(); results.push(`✔ ${nombre}`); }
-    catch (e) { results.push(`✖ ${nombre} -> ${e.message}`); }
+    try { fn(); results.push(`✔ ${nombre}`); } // Ejecuta y registra el éxito.
+    catch (e) { results.push(`✖ ${nombre} -&gt; ${e.message}`); } // Registra el fallo.
   }
   const equal = (a, b) =&gt; { if (!Object.is(a, b)) throw new Error(`${a} !== ${b}`); };
-
-  const sumar = (a, b) =&gt; a + b;
+  const sumar = (a, b) =&gt; a + b; // Regla que se prueba.
   test(&#x27;sumar(2, 3) === 5&#x27;, () =&gt; equal(sumar(2, 3), 5));
   test(&#x27;detecta fallo intencional&#x27;, () =&gt; equal(sumar(2, 2), 5));
-
-  document.getElementById(&#x27;out&#x27;).innerHTML = results.map(r =&gt; `&lt;div&gt;${r}&lt;/div&gt;`).join(&#x27;&#x27;);
+  const out = document.getElementById(&#x27;out&#x27;); // Destino visible de los resultados.
+  for (const result of results) {
+    const line = document.createElement(&#x27;p&#x27;); // Cada caso ocupa su propio párrafo.
+    line.textContent = result; // Inserta datos como texto, no markup.
+    out.append(line);
+  }
 &lt;/script&gt;">Mini Test Runner (AAA)</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  // Mini corredor estilo node:test + assert/strict en el navegador
-  const results = [];
+  // Mini corredor síncrono para visualizar AAA; no importa APIs de Node.
+  const results = []; // Acumula el resultado observable de cada caso.
   function test(nombre, fn) {
-    try { fn(); results.push(`✔ ${nombre}`); }
-    catch (e) { results.push(`✖ ${nombre} -> ${e.message}`); }
+    try { fn(); results.push(`✔ ${nombre}`); } // Ejecuta y registra el éxito.
+    catch (e) { results.push(`✖ ${nombre} -&gt; ${e.message}`); } // Registra el fallo.
   }
   const equal = (a, b) =&gt; { if (!Object.is(a, b)) throw new Error(`${a} !== ${b}`); };
-
-  const sumar = (a, b) =&gt; a + b;
+  const sumar = (a, b) =&gt; a + b; // Regla que se prueba.
   test(&#x27;sumar(2, 3) === 5&#x27;, () =&gt; equal(sumar(2, 3), 5));
   test(&#x27;detecta fallo intencional&#x27;, () =&gt; equal(sumar(2, 2), 5));
-
-  document.getElementById(&#x27;out&#x27;).innerHTML = results.map(r =&gt; `&lt;div&gt;${r}&lt;/div&gt;`).join(&#x27;&#x27;);
+  const out = document.getElementById(&#x27;out&#x27;); // Destino visible de los resultados.
+  for (const result of results) {
+    const line = document.createElement(&#x27;p&#x27;); // Cada caso ocupa su propio párrafo.
+    line.textContent = result; // Inserta datos como texto, no markup.
+    out.append(line);
+  }
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
+            </div>
+        </section>
+        <!-- SLIDE 15: PRÁCTICA REAL DE INTEGRACIÓN HTTP, después del simulador -->
+        <section class="slide" data-slide="15" data-title="Integración HTTP local">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 15 · TRANSFERENCIA HTTP NATIVA</span>
+                <h2 class="slide-title">Prueba de integración de una API local</h2>
+            </div>
+            <div class="glass-card">
+                <p>Prerrequisitos: HTTP nativo (M14), promesas (M09) y eventos (M12). En Git Bash, crea una carpeta nueva con <code>lab=$(mktemp -d)</code> y <code>cd "$lab"</code>. Guarda como <code>salud.test.mjs</code>, ejecuta <code>node --test salud.test.mjs</code>. No necesita Internet; sí permiso para abrir un puerto local.</p>
+                <pre class="code-block"><code>// Propósito: verificar una API real únicamente en loopback, sin servicios externos.
+import test from 'node:test'; // Ejecutor de casos.
+import assert from 'node:assert/strict'; // Comprobaciones estrictas.
+import { createServer } from 'node:http'; // Servidor de M14.
+import { once } from 'node:events'; // Espera el evento listening.
+
+async function arrancar(t) {
+  const servidor = createServer((req, res) =&gt; {
+    const encontrado = req.method === 'GET' &amp;&amp; req.url === '/salud';
+    const estado = encontrado ? 200 : 404; // Contrato HTTP observable.
+    res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(encontrado ? { ok: true } : { error: 'No encontrada' }));
+  });
+  servidor.listen(0, '127.0.0.1'); // El sistema asigna un puerto libre local.
+  t.after(() =&gt; new Promise((resolve, reject) =&gt; {
+    servidor.close(error =&gt; error ? reject(error) : resolve()); // Espera el cierre.
+  }));
+  await once(servidor, 'listening'); // No hay peticiones antes de escuchar.
+  return 'http://127.0.0.1:' + servidor.address().port; // Puerto real asignado.
+}
+test('GET /salud devuelve estado y JSON', async t =&gt; {
+  const base = await arrancar(t); // Arrange: instancia independiente.
+  const res = await fetch(base + '/salud', { signal: AbortSignal.timeout(5000) }); // Act.
+  assert.equal(res.status, 200); // Assert: estado, formato y cuerpo.
+  assert.match(res.headers.get('content-type'), /^application\/json/);
+  assert.deepEqual(await res.json(), { ok: true });
+});
+test('ruta ausente devuelve 404', async t =&gt; {
+  const base = await arrancar(t); // Su propio puerto y estado.
+  const res = await fetch(base + '/ausente', { signal: AbortSignal.timeout(5000) });
+  assert.equal(res.status, 404); // fetch no rechaza por una respuesta 404.
+  assert.deepEqual(await res.json(), { error: 'No encontrada' });
+});</code></pre>
+                <p>Resultado esperado: dos pruebas aprobadas. Predice qué prueba falla si cambias 200 por 201; ejecútalo en tu copia y restaura. El hook cierra cada servidor. Una cobertura alta no reemplaza comprobar estado, cabeceras y cuerpo.</p>
+                <p>Luego resuelve el <a href="../../Ejercicios/Avanzado/03-pruebas-validacion/index.html">ejercicio de validación</a> sin mirar su solucionario. Como práctica posterior, prueba la disponibilidad en el <a href="../../Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html">laboratorio de salud</a> tras estudiar M17.</p>
             </div>
         </section>
     </main>
@@ -400,45 +496,36 @@ node --test --experimental-test-coverage</code></pre>
 
     <!-- Lógica del simulador interactivo de aserciones -->
     <script>
-        // IIFE para aislar el estado del simulador en el ámbito local
-        (function () {
-            // Referencias al selector, escenario visual y bloque de código
-            const mode = document.getElementById('testSimMode');
-            const stage = document.getElementById('testSimStage');
-            const code = document.getElementById('testSimCode');
-            // Guarda defensiva por si faltara algún elemento
-            if (!mode || !stage || !code) return;
-
-            // Actualiza el ejemplo y la explicación según la aserción seleccionada
-            function update() {
-                if (mode.value === 'equal') {
-                    // Caso 1: comparación estricta de primitivos vs comparación profunda de objetos
-                    stage.innerHTML = `
-                        <div style="color:#00ff88;font-weight:700;">assert.equal(a, b) de node:assert/strict usa Object.is (NaN es igual a NaN; +0 y -0 son distintos)</div>
-                        <div style="color:#38bdf8;">assert.deepEqual(obj1, obj2) de node:assert/strict compara profundamente propiedades y elementos.</div>
-                    `;
-                    code.textContent = `assert.equal(2 + 2, 4);\nassert.equal(NaN, NaN);\nassert.notEqual(+0, -0);\nassert.deepEqual({ ok: true }, { ok: true });`;
-                } else if (mode.value === 'rejects') {
-                    // Caso 2: verificación de errores síncronos y promesas rechazadas
-                    stage.innerHTML = `
-                        <div style="color:#fbbf24;">assert.throws(() => fn()) -> funciones síncronas</div>
-                        <div style="color:#00ff88;font-weight:700;">await assert.rejects(() => asyncFn()) -> promesas y async/await</div>
-                    `;
-                    code.textContent = `await assert.rejects(() => crear(''), { code: 'validation' });`;
-                } else {
-                    // Caso 3: espías y mocks nativos sin librerías externas
-                    stage.innerHTML = `
-                        <div style="color:#00ff88;font-weight:700;">t.mock.fn() registra llamadas y argumentos sin efectos reales</div>
-                        <div style="color:#38bdf8;">Útil para simular emails, relojes o llamadas HTTP.</div>
-                    `;
-                    code.textContent = `const spy = t.mock.fn();\nspy('hola');\nassert.equal(spy.mock.callCount(), 1);`;
-                }
-            }
-
-            // Escucha cambios en el selector y muestra la vista inicial
-            mode.addEventListener('input', update);
-            update();
-        })();
+        // Simulador educativo: muestra código nativo que se ejecutará en terminal.
+(function () {
+    // El selector elige el escenario; la región de estado y el bloque muestran la explicación.
+    const mode = document.getElementById('testSimMode');
+    const stage = document.getElementById('testSimStage');
+    const code = document.getElementById('testSimCode');
+    if (!mode || !stage || !code) return; // Evita fallar si no está presente la vista.
+    const scenarios = {
+    "equal": {
+        "message": "assert.equal usa Object.is: NaN coincide consigo mismo; +0 y -0 se distinguen. assert.deepEqual compara profundamente el contenido.",
+        "code": "import test from 'node:test';\nimport assert from 'node:assert/strict';\ntest('identidad y contenido', () => {\n  assert.equal(2 + 2, 4);\n  assert.equal(NaN, NaN);\n  assert.notEqual(+0, -0);\n  assert.deepEqual({ ok: true }, { ok: true });\n});"
+    },
+    "rejects": {
+        "message": "assert.throws recibe una función síncrona; await assert.rejects espera la promesa y contrasta el error.",
+        "code": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nfunction validar(id) {\n  if (!id) throw new TypeError('ID obligatorio');\n  return id;\n}\nasync function crear(id) { return validar(id); }\ntest('error síncrono y rechazo', async () => {\n  assert.throws(() => validar(''), TypeError);\n  await assert.rejects(() => crear(''), TypeError);\n});"
+    },
+    "mock": {
+        "message": "t.mock.fn registra llamadas y argumentos sin efectos externos si no se le entrega una implementación real.",
+        "code": "import test from 'node:test';\nimport assert from 'node:assert/strict';\ntest('espía nativo', (t) => {\n  const spy = t.mock.fn();\n  spy('hola');\n  assert.equal(spy.mock.callCount(), 1);\n  assert.deepEqual(spy.mock.calls[0].arguments, ['hola']);\n});"
+    }
+};
+    function update() {
+        const selected = scenarios[mode.value]; // Correspondencia entre opción y ejemplo.
+        if (!selected) return; // No se procesa una opción desconocida.
+        stage.textContent = selected.message; // Anuncia texto sin insertar HTML.
+        code.textContent = selected.code; // Permite copiar un archivo completo a terminal.
+    }
+    mode.addEventListener('input', update); // Actualiza al elegir otro escenario.
+    update(); // Presenta la opción inicial.
+})();
     </script>
 </body>
 </html>

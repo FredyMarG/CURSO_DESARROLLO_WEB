@@ -1420,3 +1420,95 @@ test('M10: programas literales de presentación y simulador nativo reproducibles
         assert.match(r.stdout,expected);
     }
 });
+
+// M15: contrasta los programas exactos de la presentación con el corredor real.
+function fuentesTesting15() {
+    const pagina = leerLF(path.join(__dirname, '../NODE/Avanzado/15. Testing/index.html'));
+    const guia = leerLF(path.join(apuntes, 'TESTING.md'));
+    const codigo = numero => {
+        const seccion = pagina.match(new RegExp('<section[^>]*data-slide="' + numero + '"[\\s\\S]*?</section>'))?.[0];
+        assert.ok(seccion, 'Diapositiva M15 ' + numero);
+        const programa = bloques(seccion)[0];
+        assert.ok(programa, 'Programa M15 ' + numero);
+        return programa;
+    };
+    return { pagina, guia, codigo };
+}
+function corredorTesting15(dir, file, source) {
+    fs.writeFileSync(path.join(dir, file), source);
+    const env = entornoAislado();
+    for (const key of Object.keys(env)) {
+        if (key.toUpperCase() === 'NODE_TEST_CONTEXT') delete env[key];
+    }
+    const r = spawnSync(process.execPath, ['--test', file], { cwd: dir, env, encoding: 'utf8', timeout: 15000 });
+    assert.ifError(r.error);
+    return r;
+}
+test('M15: ejemplos nativos autocontenidos, sin dependencias ni supuestos de archivo', t => {
+    const { codigo } = fuentesTesting15();
+    const dir = temporal(t);
+    for (const [numero, casos] of [[2, 1], [4, 2], [5, 2], [6, 1], [7, 1], [10, 1]]) {
+        const result = corredorTesting15(dir, 'm15-' + numero + '.test.mjs', codigo(numero));
+        assert.equal(result.status, 0, result.stdout + result.stderr);
+        assert.match(result.stdout, new RegExp('(?:# |ℹ )pass ' + casos + '(?:\\r?\\n)'));
+    }
+    const mutante = corredorTesting15(dir, 'mutante.test.mjs', codigo(2).replace('assert.equal(total, 119)', 'assert.equal(total, 120)'));
+    assert.equal(mutante.status, 1);
+    assert.match(mutante.stdout, /AssertionError/);
+});
+test('M15: un fallo de aserción ejecuta la limpieza temporal real', t => {
+    const { codigo } = fuentesTesting15();
+    const dir = temporal(t);
+    const fallo = codigo(6).replace('t.after(()', "console.log('M15-TMP:' + dir);\n  t.after(()")
+        .replace("assert.equal(await readFile(ruta, 'utf8'), '[]')", "assert.equal(await readFile(ruta, 'utf8'), '[1]')");
+    const r = corredorTesting15(dir, 'fallo.test.mjs', fallo);
+    assert.equal(r.status, 1);
+    const temporalReal = r.stdout.match(/M15-TMP:([^\r\n]+)/)?.[1];
+    assert.ok(temporalReal, r.stdout);
+    assert.equal(fs.existsSync(temporalReal), false, 'No se limpió el directorio exclusivo');
+    assert.match(r.stdout, /AssertionError/);
+});
+test('M15: guía y diapositiva reproducen HTTP local; la mutación detecta el contrato', t => {
+    const { guia, codigo } = fuentesTesting15();
+    const dir = temporal(t);
+    const literal = codigo(15).trim();
+    assert.ok(guia.includes(literal), 'La guía debe compartir el programa literal');
+    assert.ok(guia.includes(codigo(10).trim()), 'La guía debe compartir el reloj virtual literal');
+    const r = corredorTesting15(dir, 'salud.test.mjs', literal);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /(?:# |ℹ )pass 2(?:\r?\n)/);
+    const fallo = corredorTesting15(dir, 'salud-mutante.test.mjs', literal.replace('encontrado ? 200 : 404', 'encontrado ? 201 : 404'));
+    assert.equal(fallo.status, 1);
+    assert.match(fallo.stdout, /(?:# |ℹ )pass 1(?:\r?\n)/);
+    assert.match(fallo.stdout, /(?:# |ℹ )fail 1(?:\r?\n)/);
+    assert.match(fallo.stdout, /201 !== 200/);
+});
+test('M15: opciones del simulador muestran programas reales y el preset del navegador coincide', t => {
+    const { pagina } = fuentesTesting15();
+    const dir = temporal(t);
+    const elementos = Object.fromEntries(['testSimMode','testSimStage','testSimCode'].map(id => [id,{
+        value:'equal', addEventListener(event,fn){assert.equal(event,'input');this.update=fn;}
+    }]));
+    const script = [...pagina.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('testSimMode')"));
+    vm.runInNewContext(script,{document:{getElementById:id=>elementos[id]}});
+    for (const modo of ['equal','rejects','mock']) {
+        elementos.testSimMode.value=modo; elementos.testSimMode.update();
+        assert.ok(elementos.testSimStage.textContent.length>30);
+        const r = corredorTesting15(dir, modo+'.test.mjs', elementos.testSimCode.textContent);
+        assert.equal(r.status,0,r.stdout+r.stderr);
+        assert.match(r.stdout,/(?:# |ℹ )pass 1(?:\r?\n)/);
+    }
+    const decode = s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const preset = decode(pagina.match(/data-code="([\s\S]*?)">Mini Test Runner/)[1]);
+    const editor = decode(pagina.match(/<textarea id="labEditor"[^>]*>([\s\S]*?)<\/textarea>/)[1]);
+    assert.equal(preset,editor);
+    const lines=[];
+    const output={append(line){lines.push(line.textContent);}};
+    const document={getElementById(){return output;},createElement(){return {};}};
+    const source=preset.match(/<script>([\s\S]*?)<\/script>/)[1];
+    vm.runInNewContext(source,{document});
+    assert.equal(lines.length,2); assert.match(lines[0],/^✔/); assert.match(lines[1],/^✖/);
+    lines.length=0;
+    vm.runInNewContext(source.replace('equal(sumar(2, 2), 5)','equal(sumar(2, 2), 4)'),{document});
+    assert.equal(lines.length,2); assert.ok(lines.every(line=>line.startsWith('✔')));
+});

@@ -9,8 +9,8 @@
 
 ## 1. ¿Por qué `node:test` y `node:assert/strict`?
 
-Desde Node.js 18/20 ya no necesitas instalar Jest, Mocha o Vitest para escribir pruebas profesionales en backend. El corredor nativo **`node:test`**:
-- Ejecuta archivos `*.test.js` / `*.test.mjs` en paralelo automáticamente.
+En Node.js LTS 24 puedes comprobar comportamiento sin instalar Jest, Mocha ni Vitest. Son herramientas externas con usos propios, no requisitos de Node. El corredor nativo **`node:test`**:
+- Descubre archivos de prueba, incluidos `*.test.js`, `*.test.cjs` y `*.test.mjs`. Puede ejecutar archivos en procesos separados con concurrencia configurable; los casos de un archivo no son concurrentes por defecto.
 - Soporta *ES Modules*, `async/await` y `--watch` de fábrica.
 - Se combina con **`node:assert/strict`**. `assert.equal` usa `Object.is`, sin convertir tipos (`1` y `'1'` son distintos), a diferencia de `==`. Tampoco es idéntico a `===`: `NaN` es igual a sí mismo para `Object.is`, y `0` y `-0` se distinguen.
 
@@ -18,6 +18,8 @@ Desde Node.js 18/20 ya no necesitas instalar Jest, Mocha o Vitest para escribir 
 node --test
 node --test --watch
 ```
+
+Trabaja en una carpeta de práctica nueva: `lab=$(mktemp -d)`, `cd "$lab"`. Para cada bloque JavaScript que importa `node:test` y declara sus propios casos, crea un archivo distinto con extensión `.test.mjs` (ES Modules sin modificar package.json) y ejecuta `node --test archivo.test.mjs`, sustituyendo archivo por el nombre elegido. Los bloques de tabla son ejemplos de firma, no programas completos. El modo watch repite pruebas al editar y se detiene con Ctrl+C. Inicia con un archivo y después prueba todos desde esa carpeta; no abras el corredor recursivo sobre todo el repositorio.
 
 ---
 
@@ -56,7 +58,7 @@ describe('Carrito de compras', () => {
 
 ## 4. Pruebas aisladas con carpetas temporales (`mkdtemp` + `t.after`)
 
-Nunca pruebes escritura de archivos sobre tu carpeta real de datos. Usa `os.tmpdir()` + `fs/promises.mkdtemp()` y borra la carpeta temporal con `t.after()`:
+Nunca pruebes escritura de archivos sobre tu carpeta real de datos. Usa `os.tmpdir()` + `fs/promises.mkdtemp()` y registra la limpieza con `t.after()`: el hook devuelve la promesa de borrado y el corredor espera su finalización aunque una aserción falle. El cierre forzado del proceso, un fallo de disco o permisos pueden impedir la limpieza. No borres un directorio ajeno para compensarlo.
 
 ```js
 import test from 'node:test';
@@ -80,7 +82,7 @@ test('guarda y lee JSON en carpeta temporal aislada', async (t) => {
 
 ## 5. *Mocks* y espías nativos con `t.mock`
 
-Cuando una función depende de la hora del sistema, de un envío de correo o de una API externa, usa `t.mock.fn()` o `t.mock.timers` para simularla y verificar cuántas veces fue llamada:
+Una dependencia inyectada permite probar una regla sin ejecutar su efecto externo. Usa `t.mock.fn()` como espía/sustituto cuando necesites observar argumentos y llamadas; si entregas una implementación, esa implementación sí se ejecuta. `t.mock.timers` simula APIs de tiempo seleccionadas, no conexiones HTTP ni el tiempo físico. El contexto de prueba restaura sus mocks al finalizar.
 
 ```js
 import test from 'node:test';
@@ -102,7 +104,7 @@ test('espía llamadas con t.mock.fn()', (t) => {
 1. **AAA (*Arrange – Act – Assert*):** prepara datos, ejecuta la función y verifica el resultado.
 2. **Pruebas independientes:** ninguna prueba debe depender de que otra haya corrido antes.
 3. **Prueba casos límite:** cadenas vacías, `null`, IDs inexistentes y errores esperados (`assert.rejects`).
-4. **Cobertura integrada:** ejecuta `node --test --experimental-test-coverage` para ver qué líneas aún no están probadas.
+4. **Cobertura integrada (experimental en Node 24):** ejecuta `node --test --experimental-test-coverage` para observar líneas, ramas y funciones ejecutadas; normalmente no incluye los propios archivos de pruebas. No mide por sí sola si las aserciones detectan fallos de la regla.
 
 ---
 
@@ -117,11 +119,17 @@ flowchart LR
 
 ---
 
-## 8. Ejercicios y solucionario
+## 8. Ejercicios
+
+Intenta los tres casos antes de consultar el bloque de solución. Evalúa qué observa cada aserción y justifica por qué un mock no confirma la entrega de un correo real.
 
 1. Escribe una prueba para `sumar(a, b)` usando `assert.equal()`.
 2. Escribe una prueba con `assert.rejects()` para verificar que `buscarPorId('')` rechaza con `TypeError`.
 3. Crea un mock con `t.mock.fn()` y comprueba que se llamó exactamente 2 veces.
+
+### Solucionario de los tres ejercicios
+
+Guarda como `ejercicios.test.mjs` y ejecuta `node --test ejercicios.test.mjs`. Deben pasar tres casos. Comenta la segunda llamada del espía: la última prueba debe fallar; restaura la llamada. El patrón AAA separa el dato, la ejecución y la comprobación.
 
 ```js
 import test from 'node:test';
@@ -150,6 +158,101 @@ test('3. mock cuenta 2 llamadas', (t) => {
 
 ---
 
+## Laboratorio nativo · Del fallo controlado a una integración HTTP
+
+**Nivel y prerrequisitos:** M06 módulos, M09 async/await y errores, M10 archivos; M12 eventos y M14 HTTP nativo para la segunda parte. No necesita Express, TypeScript, Jest ni base de datos. Un puerto loopback local requiere permiso del sistema, no acceso a Internet. La miniatura del navegador en la presentación es un modelo síncrono de AAA, no Node real.
+
+**Objetivos:** separar una prueba unitaria de una de integración, diagnosticar una aserción fallida, verificar los límites temporales y restaurar los recursos de cada prueba. Una analogía: comprobar una válvula en una mesa de trabajo es unitario; comprobar la válvula conectada a la tubería es integración. No es lo mismo que comprobar todo el sistema en producción.
+
+1. Crea una carpeta temporal nueva con `lab=$(mktemp -d)` y `cd "$lab"` en Git Bash.
+2. Practica los contratos en el [ejercicio 03](../../Ejercicios/Avanzado/03-pruebas-validacion/index.html); descarga la solución y las pruebas juntas solo después de resolverlo. Ejecuta `node --test solucion.test.cjs`. Predice qué ocurre si se acepta -1, cambia únicamente tu copia y restaura. El estado de salida se consulta inmediatamente con `echo $?`: 0 si no hay fallos, distinto de cero si los hay.
+3. Construye una API nativa con dos rutas: GET /salud debe devolver 200 y JSON con ok true; una ruta inexistente devuelve 404 y un mensaje JSON. Cada prueba crea su servidor, pide un puerto al sistema y registra el cierre. Distingue error de red (promesa rechazada) y respuesta HTTP 404 (promesa resuelta).
+4. Diseña dos casos AAA. Comprueba cabecera, estado y datos donde corresponda. No uses un puerto fijo ni un servidor externo; no introduzcas una espera arbitraria, espera listening.
+
+### Ayudas en cuatro niveles (consulta de menos a más)
+
+1. Conceptual: una prueba válida debe detectar también una salida errónea, no solo que se ejecutó el código.
+2. Herramienta: usa createServer, once, fetch, assert.equal, assert.deepEqual y t.after; el puerto 0 delega su selección al sistema.
+3. Procedimiento: crea la instancia, registra el cierre, espera listening, obtiene address().port, realiza la petición y consume el JSON; compara el contrato antes de cerrar.
+4. Solución razonada: consulta el código siguiente solo tras plantear ambos casos. Se usa loopback y un límite temporal en fetch; la limpieza devuelve una promesa para que el corredor espere. El 404 es un resultado HTTP esperado, no una excepción de red.
+
+### Solución de integración
+
+Guarda como `salud.test.mjs`. Es el mismo ejemplo que puedes copiar de la presentación.
+
+```js
+// Propósito: verificar una API real únicamente en loopback, sin servicios externos.
+import test from 'node:test'; // Ejecutor de casos.
+import assert from 'node:assert/strict'; // Comprobaciones estrictas.
+import { createServer } from 'node:http'; // Servidor de M14.
+import { once } from 'node:events'; // Espera el evento listening.
+
+async function arrancar(t) {
+  const servidor = createServer((req, res) => {
+    const encontrado = req.method === 'GET' && req.url === '/salud';
+    const estado = encontrado ? 200 : 404; // Contrato HTTP observable.
+    res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(encontrado ? { ok: true } : { error: 'No encontrada' }));
+  });
+  servidor.listen(0, '127.0.0.1'); // El sistema asigna un puerto libre local.
+  t.after(() => new Promise((resolve, reject) => {
+    servidor.close(error => error ? reject(error) : resolve()); // Espera el cierre.
+  }));
+  await once(servidor, 'listening'); // No hay peticiones antes de escuchar.
+  return 'http://127.0.0.1:' + servidor.address().port; // Puerto real asignado.
+}
+test('GET /salud devuelve estado y JSON', async t => {
+  const base = await arrancar(t); // Arrange: instancia independiente.
+  const res = await fetch(base + '/salud', { signal: AbortSignal.timeout(5000) }); // Act.
+  assert.equal(res.status, 200); // Assert: estado, formato y cuerpo.
+  assert.match(res.headers.get('content-type'), /^application\/json/);
+  assert.deepEqual(await res.json(), { ok: true });
+});
+test('ruta ausente devuelve 404', async t => {
+  const base = await arrancar(t); // Su propio puerto y estado.
+  const res = await fetch(base + '/ausente', { signal: AbortSignal.timeout(5000) });
+  assert.equal(res.status, 404); // fetch no rechaza por una respuesta 404.
+  assert.deepEqual(await res.json(), { error: 'No encontrada' });
+});
+```
+
+Ejecuta:
+
+```bash
+node --test salud.test.mjs
+echo $?
+```
+
+**Verificación:** dos pruebas aprobadas y código de salida 0. En una copia cambia el estado 200 a 201; debe fallar el primer caso, no el segundo, y devolver código distinto de 0. Restaura y ejecuta otra vez. Un error EADDRINUSE indica un conflicto de escucha si has reemplazado el puerto 0 por uno fijo; vuelve al puerto dinámico. Un timeout indica que no se completó la petición, no que el servidor respondió 404.
+
+### Tiempo virtual y cobertura
+
+Guarda el siguiente fragmento como `tiempo.test.mjs`, ejecuta `node --test tiempo.test.mjs`. Verifica justo antes y al llegar al límite; no se espera un minuto real.
+
+```js
+// Propósito: verificar el instante de expiración sin esperar un minuto real.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('expira el token tras 60s al instante', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] }); // Solo simula este temporizador.
+  let expirado = false; // Estado antes del vencimiento.
+  setTimeout(() => { expirado = true; }, 60_000); // Programa la transición.
+  t.mock.timers.tick(59_999); // Avanza hasta justo antes del límite.
+  assert.equal(expirado, false); // Todavía no debe cambiar.
+  t.mock.timers.tick(1); // Alcanza 60 segundos virtuales; no mide latencia real.
+  assert.equal(expirado, true); // Verifica la transición.
+});
+```
+
+El contexto restaura los temporizadores simulados. La API de Node 24 no intercepta las funciones desestructuradas importadas de node:timers; este ejemplo usa setTimeout global. Además de comprobar errores, usa la cobertura para identificar casos posiblemente olvidados, no para afirmar calidad por el porcentaje.
+
+### Evaluación y transferencia
+
+- Reto semiguiado: añade un caso para un método distinto de GET sobre /salud. Describe el contrato antes de modificarlo; si decides devolver 405, adapta el servidor y comprueba también Allow. No exijas 405 para una ruta inexistente.
+- Reto autónomo: diseña un servicio de consulta para un recurso conocido y uno ausente, con dos pruebas independientes. Entrega el contrato, el código, la ejecución verde, una mutación que provoque fallo y la restauración. Compara con un mock de fetch y explica por qué este último no prueba la comunicación HTTP real.
+- Criterios: preparación aislada, resultado normal y error observado, prueba que detecta la regresión, recursos cerrados, justificación de la capa probada. Una prueba verde no acredita por sí sola dominio. Tras M17, continúa con el [laboratorio de salud y disponibilidad](../../Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html).
+
 ## ✅ Checklist de dominio del módulo
 
 - [ ] Ejecutar pruebas con `node --test` y `node --test --watch`.
@@ -157,6 +260,8 @@ test('3. mock cuenta 2 llamadas', (t) => {
 - [ ] Organizar pruebas con `describe`/`it` y limpiar recursos con `beforeEach` / `t.after()`.
 - [ ] Aislar pruebas de archivos con `mkdtemp()` y `os.tmpdir()`.
 - [ ] Simular y verificar llamadas con `t.mock.fn()`.
+- [ ] Explicar diferencia entre unidad e integración, detectar una mutación, comprobar una API local y cerrar el servidor.
+- [ ] Interpretar el límite temporal y la cobertura sin confundirlos con dominio.
 
 
 ---
@@ -189,7 +294,7 @@ node --test --experimental-test-coverage
 1. **Testear detalles internos de implementación:** Acopla los tests al código privado y rompe al refactorizar; testea entradas, salidas y comportamiento observable.
 2. **Compartir estado mutable entre tests:** Hace que un test pase solo y falle en grupo; usa `beforeEach()` para reiniciar estado.
 3. **Olvidar `await` en tests asíncronos:** El test termina en verde antes de que la promesa se rechace.
-4. **No limpiar mocks o timers:** Usa `t.mock.restoreAll()` o hooks `afterEach`.
+4. **No limpiar mocks o timers externos al contexto:** los creados con `t.mock` se restauran al finalizar el caso; si empleas un objeto mock global, registra su restauración. No confundas el reloj virtual con la latencia real.
 
 ---
 
@@ -197,7 +302,7 @@ node --test --experimental-test-coverage
 
 | API / Comando | Uso |
 | :--- | :--- |
-| `node --test` | Ejecuta todos los archivos `*.test.js` automáticamente |
+| `node --test` | Descubre archivos de pruebas según las reglas del corredor; usa un nombre explícito para aislar una suite |
 | `describe` / `it` / `test` | Agrupa y define casos de prueba |
 | `beforeEach` / `afterEach` | Prepara y limpia estado por cada test |
 | `assert.strictEqual(a, b)` | Igualdad estricta mediante `Object.is` (distingue `+0` y `-0`, y considera igual `NaN` a sí mismo) |
@@ -392,5 +497,7 @@ Presenta las cuatro respuestas HTTP, una prueba que falle al romper el límite, 
 
 Estas fuentes complementan el material local; no se requiere conexión para leer la guía ni resolver sus ejercicios offline. Consulta la versión de Node.js usada en tu práctica.
 
-- [Ejecutor nativo de pruebas](https://nodejs.org/docs/latest-v24.x/api/test.html)
+- [Ejecutor nativo de pruebas y mock timers](https://nodejs.org/docs/latest-v24.x/api/test.html)
+- [HTTP: apertura y cierre del servidor](https://nodejs.org/docs/latest-v24.x/api/http.html)
+- [Eventos: once](https://nodejs.org/docs/latest-v24.x/api/events.html)
 - [Aserciones](https://nodejs.org/docs/latest-v24.x/api/assert.html)

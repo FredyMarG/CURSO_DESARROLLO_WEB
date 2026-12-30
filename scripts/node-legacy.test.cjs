@@ -497,15 +497,74 @@ const correctedScriptHashes = new Map([
     ['10. ArchivosNativos', ['7fc905c8d0bbef22ddc260c67275adf91cc5f22e5aeb7a2510660d905e34416d', 'a49fdae02a717a7e13551afa10fa86cd46e1393cda9dc3ce297ed7eb10aee5ca']],
     ['11. Process', ['c460f9fb94743b95ffcdeb21588ad5e4d4ec6bd53c9973600e0224c040d0e4b1', '02376057b7a58606aa5ec5ff23519a1c4e55a33e5f18430e4c50ead6897f2bb9']],
     ["12. EventosStreams",["b9380edca438e0ad05329be11ad0c62829aeb82d6875a31b0b8e3fd778cd5fdf","9b25bd3035bc10b9e3a826f0133bf168f25e3d798fce1716f6b7f437304b36da"]],
-    ['15. Testing', ['4b898b85ed87c68d63d421785d45f6b3991a731567a573216a587d1ac5529782', '3bd5a91696ebeb7638977c4bc95435ff5b0534615fbecf0bd4db997940dfe479']]
+    ['15. Testing', ['4b898b85ed87c68d63d421785d45f6b3991a731567a573216a587d1ac5529782', '4bd60f6f7ad45a01ca2afd63166734cf5ed81d3b341a02419b746ae42638abf5']]
 ]);
+// Correcciones concretas del módulo 15; los restantes bloques históricos no se exceptúan.
+const testingBlocks = new Map([
+    [
+        "import test from 'node:test'; import assert from 'node:assert/strict'; test('calcula el total con IVA incluido', () => { const total = 100 * 1.19; assert.equal(total, 119); }); // En consola: node --test | Modo continuo: node --test --watch",
+        "// Propósito: verificar una suma con IVA de ejemplo usando solo Node. import test from 'node:test'; // Registra una prueba. import assert from 'node:assert/strict'; // Compara valores sin coerción. test('calcula el total con IVA incluido', () =&gt; { const total = 100 * 1.19; // Act: calcula el importe de ejemplo. assert.equal(total, 119); // Assert: exige exactamente 119. }); // En consola: node --test | Modo continuo: node --test --watch"
+    ],
+    [
+        "// 1) Síncrono: pasa una función envolvente () => ... assert.throws(() => validarEdad(-5), RangeError); // 2) Asíncrono: espera la promesa con await await assert.rejects( () => crearTarea(' '), (err) => err.code === 'validation' );",
+        "// Propósito: comprobar errores síncronos y rechazos de promesas. import test from 'node:test'; import assert from 'node:assert/strict'; function validarEdad(edad) { if (edad &lt; 0) throw new RangeError('Edad negativa'); // Regla síncrona. return edad; // Devuelve el dato válido. } async function crearTarea(titulo) { if (!titulo.trim()) throw Object.assign(new TypeError('Título obligatorio'), { code: 'validation' }); return { titulo }; // Una función async devuelve una promesa. } test('rechaza una edad negativa', () =&gt; { assert.throws(() =&gt; validarEdad(-5), RangeError); // Entrega una función, no su resultado. assert.equal(validarEdad(0), 0); // El límite sí es válido. }); test('rechaza título vacío', async () =&gt; { await assert.rejects(() =&gt; crearTarea(' '), { name: 'TypeError', code: 'validation' }); assert.deepEqual(await crearTarea('Estudiar'), { titulo: 'Estudiar' }); });"
+    ],
+    [
+        "import { describe, it, beforeEach } from 'node:test'; import assert from 'node:assert/strict'; describe('Repositorio en memoria', () => { let db; beforeEach(() => { db = []; }); it('inicia vacío y agrega 1 elemento', () => { db.push({ id: 1 }); assert.equal(db.length, 1); }); });",
+        "// Propósito: comprobar el estado inicial de un repositorio simulado. import { describe, it, beforeEach } from 'node:test'; // Suite, caso y preparación. import assert from 'node:assert/strict'; describe('Repositorio en memoria', () =&gt; { let db; // Cada caso recibe un arreglo nuevo. beforeEach(() =&gt; { db = []; }); // Arrange: reinicia el estado. it('inicia vacío y agrega 1 elemento', () =&gt; { db.push({ id: 1 }); // Act: agrega un registro. assert.equal(db.length, 1); // Assert: verifica efecto. }); it('no conserva el registro del caso anterior', () =&gt; { assert.deepEqual(db, []); // Detecta estado compartido accidental. }); });"
+    ],
+    [
+        "test('escribe sin tocar data/ real', async (t) => { const dir = await mkdtemp(path.join(os.tmpdir(), 'app-test-')); t.after(() => rm(dir, { recursive: true, force: true })); const ruta = path.join(dir, 'tareas.json'); await writeFile(ruta, '[]', 'utf8'); assert.equal(await readFile(ruta, 'utf8'), '[]'); });",
+        "// Propósito: comprobar persistencia JSON en un directorio exclusivo. import test from 'node:test'; import assert from 'node:assert/strict'; import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path'; test('escribe sin tocar data/ real', async (t) =&gt; { const dir = await mkdtemp(path.join(os.tmpdir(), 'app-test-')); // Crea una carpeta única. t.after(() =&gt; rm(dir, { recursive: true, force: true })); // Devuelve la promesa de limpieza. const ruta = path.join(dir, 'tareas.json'); // Archivo dentro del temporal propio. await writeFile(ruta, '[]', 'utf8'); // Escribe datos de prueba. assert.equal(await readFile(ruta, 'utf8'), '[]'); // Lee y contrasta el contenido. });"
+    ],
+    [
+        "test('envía bienvenida 1 vez', (t) => { const enviarEmail = t.mock.fn((to) => `OK:${to}`); registrarUsuario('ana@dev.io', enviarEmail); assert.equal(enviarEmail.mock.callCount(), 1); assert.deepEqual(enviarEmail.mock.calls[0].arguments, ['ana@dev.io']); });",
+        "// Propósito: comprobar el contrato con una dependencia inyectada, sin enviar correo. import test from 'node:test'; import assert from 'node:assert/strict'; function registrarUsuario(email, notificar) { notificar(email); // El servicio llega como argumento, no se crea aquí. return { email }; // Resultado observable del registro. } test('envía bienvenida 1 vez', (t) =&gt; { const enviarEmail = t.mock.fn((to) =&gt; `OK:${to}`); // Sustituto que registra las llamadas. const usuario = registrarUsuario('ana@dev.io', enviarEmail); assert.deepEqual(usuario, { email: 'ana@dev.io' }); assert.equal(enviarEmail.mock.callCount(), 1); // Detecta una notificación duplicada. assert.deepEqual(enviarEmail.mock.calls[0].arguments, ['ana@dev.io']); // Destino exacto. });"
+    ],
+    [
+        "test('expira el token tras 60s al instante', (t) => { t.mock.timers.enable({ apis: ['setTimeout'] }); let expirado = false; setTimeout(() => { expirado = true; }, 60_000); t.mock.timers.tick(60_000); // Avanza 60s virtuales en 0 ms assert.equal(expirado, true); });",
+        "// Propósito: verificar el instante de expiración sin esperar un minuto real. import test from 'node:test'; import assert from 'node:assert/strict'; test('expira el token tras 60s al instante', (t) =&gt; { t.mock.timers.enable({ apis: ['setTimeout'] }); // Solo simula este temporizador. let expirado = false; // Estado antes del vencimiento. setTimeout(() =&gt; { expirado = true; }, 60_000); // Programa la transición. t.mock.timers.tick(59_999); // Avanza hasta justo antes del límite. assert.equal(expirado, false); // Todavía no debe cambiar. t.mock.timers.tick(1); // Alcanza 60 segundos virtuales; no mide latencia real. assert.equal(expirado, true); // Verifica la transición. });"
+    ],
+    [
+        "Node.js incluye su propio corredor de pruebas nativo. Ejecuta archivos *.test.js en paralelo, soporta ES Modules y async/await sin configurar Babel ni instalar cientos de paquetes:",
+        "Node.js incluye su propio corredor de pruebas nativo. Puede ejecutar archivos de pruebas en procesos separados con concurrencia configurable; no implica que todos los casos de un archivo se ejecuten a la vez. Admite ES Modules y async/await sin dependencias. Usaremos .test.mjs para identificar módulos ES sin un package.json."
+    ],
+    [
+        "Nunca ensucies tus archivos reales en data/ al correr tests. Crea una carpeta temporal única en os.tmpdir() y bórrala automáticamente al terminar la prueba con t.after():",
+        "No escribas sobre tus archivos reales en data/ al correr tests. Crea una carpeta temporal única en os.tmpdir() y registra su limpieza con t.after(); se ejecuta al terminar la prueba, incluso si falla, pero no garantiza limpieza si se interrumpe el proceso forzosamente:"
+    ],
+    [
+        "Toda prueba clara sigue tres pasos: Arrange (preparar datos), Act (ejecutar) y Assert (comprobar). Además, Node.js mide qué porcentaje de tu código cubren los tests:",
+        "Toda prueba clara sigue tres pasos: Arrange (preparar datos), Act (ejecutar) y Assert (comprobar). Además, Node.js puede reportar cobertura de líneas, ramas y funciones. Una línea ejecutada no implica una aserción útil ni dominio del contenido; los archivos de pruebas se excluyen normalmente del informe. El indicador de cobertura es experimental en Node 24:"
+    ],
+    [
+        "Si una función expira un token tras 60 segundos, no quieres que tu test tarde 60 segundos reales. Con t.mock.timers adelantas el reloj virtual al instante:",
+        "Si una función expira un token tras 60 segundos, no necesitas esperar 60 segundos reales. Con t.mock.timers adelantas los temporizadores virtuales. No sustituyas el global por una importación desestructurada de setTimeout de node:timers, que esta API no simula correctamente:"
+    ],
+    [
+        "Practica pruebas unitarias y de integración sin dependencias externas:",
+        "Practica pruebas unitarias y de integración sin dependencias externas. Una prueba unitaria comprueba una regla aislada; una de integración prueba la cooperación de componentes reales, por ejemplo HTTP y JSON. Para el tercer reto consulta la práctica local de la diapositiva 15:"
+    ],
+    [
+        "Compara qué aserción elegir para valores simples, objetos, errores síncronos, promesas y mocks.",
+        "Simulación del navegador: no ejecuta node:test. Compara aserciones, errores y mocks; copia el escenario mostrado como escenario.test.mjs y ejecuta node --test escenario.test.mjs en Git Bash."
+    ],
+    [
+        "&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt; &lt;script&gt; // Mini corredor estilo node:test + assert/strict en el navegador const results = []; function test(nombre, fn) { try { fn(); results.push(`✔ ${nombre}`); } catch (e) { results.push(`✖ ${nombre} -> ${e.message}`); } } const equal = (a, b) =&gt; { if (!Object.is(a, b)) throw new Error(`${a} !== ${b}`); }; const sumar = (a, b) =&gt; a + b; test(&#x27;sumar(2, 3) === 5&#x27;, () =&gt; equal(sumar(2, 3), 5)); test(&#x27;detecta fallo intencional&#x27;, () =&gt; equal(sumar(2, 2), 5)); document.getElementById(&#x27;out&#x27;).innerHTML = results.map(r =&gt; `&lt;div&gt;${r}&lt;/div&gt;`).join(&#x27;&#x27;); &lt;/script&gt;",
+        "&lt;div id=&quot;out&quot;&gt;&lt;/div&gt; &lt;script&gt; // Mini corredor síncrono para visualizar AAA; no importa APIs de Node. const results = []; // Acumula el resultado observable de cada caso. function test(nombre, fn) { try { fn(); results.push(`✔ ${nombre}`); } // Ejecuta y registra el éxito. catch (e) { results.push(`✖ ${nombre} -&gt; ${e.message}`); } // Registra el fallo. } const equal = (a, b) =&gt; { if (!Object.is(a, b)) throw new Error(`${a} !== ${b}`); }; const sumar = (a, b) =&gt; a + b; // Regla que se prueba. test(&#x27;sumar(2, 3) === 5&#x27;, () =&gt; equal(sumar(2, 3), 5)); test(&#x27;detecta fallo intencional&#x27;, () =&gt; equal(sumar(2, 2), 5)); const out = document.getElementById(&#x27;out&#x27;); // Destino visible de los resultados. for (const result of results) { const line = document.createElement(&#x27;p&#x27;); // Cada caso ocupa su propio párrafo. line.textContent = result; // Inserta datos como texto, no markup. out.append(line); } &lt;/script&gt;"
+    ]
+]);
+
 const digest = source => require('node:crypto').createHash('sha256').update(source).digest('hex');
 // Solo se sustituyen los conceptos incorrectos identificados, conservando los bloques restantes.
 function correctHistoricalBlock(name, text) {
     if (name === '11. Process') return processBlocks.get(text) || text;
     if (nativeBlocks.has(name)) return nativeBlocks.get(name).get(text) || text;
     if (name === '10. ArchivosNativos') return text.replace('RAM libre / total (MB):', 'RAM libre / total (MiB):');
-    if (name === '15. Testing' && text === 'Pruebas nativas y aserciones estrictas (===).') return 'Pruebas nativas y aserciones estrictas (Object.is para equal).';
+    if (name === '15. Testing') {
+        if (text === 'Pruebas nativas y aserciones estrictas (===).') return 'Pruebas nativas y aserciones estrictas (Object.is para equal).';
+        return testingBlocks.get(text) || text;
+    }
     return text;
 }
 
@@ -550,6 +609,13 @@ for (const [i, name] of NAMES.entries()) {
                     text.includes('fs.writeFileSync') && text.includes('fs.appendFileSync') && text.includes('fs.unlinkSync')));
             }
             assert.equal(replacements.size, {'10. ArchivosNativos':13,'09. Asincronia':10,'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+        }
+        if (name === '15. Testing') {
+            for (const [from,to] of testingBlocks) {
+                assert.ok(blocks(old).includes(from), 'Equivalencia M15 sin fuente histórica');
+                assert.ok(available.has(to), 'Equivalencia M15 sin destino corregido');
+            }
+            assert.equal(testingBlocks.size, 13);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.
