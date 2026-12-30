@@ -1152,3 +1152,113 @@ test('M03: simulador genera scripts portables y no afirma escuchar un servidor',
     assert.equal(pkg.private,true);
     assert.deepEqual(pkg.scripts,{start:'node index.js',dev:'node --watch index.js'});
 });
+
+// M09: ejecuta el código publicado literalmente, sin servicios externos ni dependencias.
+function fuentesAsincronia09() {
+    const root = path.resolve(__dirname, '../NODE');
+    const guide = leerLF(path.join(root, 'Documentacion/apuntes/ARQUITECTURA INTERNA ASINCRONIA.md'));
+    const page = leerLF(path.join(root, 'Intermedio/09. Asincronia/index.html'));
+    const js = [...guide.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/gm)].map(m => m[1].trimEnd());
+    return {root, guide, page, js, slides: bloques(page).map(s => s.replace(/&#x27;/g, "'").trimEnd())};
+}
+test('M09: proyecto literal, errores por posición y ninguna promesa sin manejar', t => {
+    const {guide, js} = fuentesAsincronia09();
+    const dir = temporal(t);
+    fs.mkdirSync(path.join(dir, 'src'));
+    fs.mkdirSync(path.join(dir, 'test'));
+    fs.writeFileSync(path.join(dir, 'package.json'), guide.match(/^\x60{3}json\n([\s\S]*?)^\x60{3}$/m)[1]);
+    for (const [file, needle] of [
+        ['src/simulador.js', 'export async function ejecutarTarea'],
+        ['src/index.js', "import { ejecutarLote } from './simulador.js'"],
+        ['test/simulador.test.js', "import test from 'node:test'"]
+    ]) fs.writeFileSync(path.join(dir, file), js.find(s => s.includes(needle)));
+    const run = (...args) => {
+        const env = entornoAislado();
+        delete env.NODE_TEST_CONTEXT; // Permite ejecutar el arnés hijo sin heredar el contexto de node:test.
+        const r = spawnSync(process.execPath, ['--unhandled-rejections=strict', ...args], {cwd:dir, env, encoding:'utf8', timeout:10000});
+        assert.ifError(r.error);
+        assert.equal(r.status, 0, r.stderr);
+        assert.equal(r.stderr, '');
+        return r.stdout;
+    };
+    const report = JSON.parse(run('src/index.js'));
+    assert.equal(report.exitos, 2);
+    assert.equal(report.fallos, 1);
+    assert.deepEqual(report.resultados.map(r => r.estado), ['fulfilled','fulfilled','rejected']);
+    assert.match(run('--test', 'test/simulador.test.js'), /(?:# )?pass\s+5/);
+    fs.writeFileSync(path.join(dir, 'contrato.mjs'), `
+import assert from 'node:assert/strict';
+const { ejecutarTarea, ejecutarLote } = await import(new URL('src/simulador.js', import.meta.url));
+const good = { nombre: 'Curso', demoraMs: 0 };
+const report = await ejecutarLote([{ nombre: '', demoraMs: 0 }, null, , good]);
+assert.equal(report.exitos, 1); assert.equal(report.fallos, 3);
+assert.deepEqual(report.resultados.map(r => r.estado), ['rejected','rejected','rejected','fulfilled']);
+assert.ok(report.resultados.slice(0,3).every(r => typeof r.detalle === 'string'));
+assert.deepEqual(report.resultados[3].detalle, { nombre: 'Curso', estado: 'completada' });
+assert.deepEqual((await ejecutarLote([])).resultados, []);
+await assert.rejects(ejecutarLote(null), TypeError);
+await assert.rejects(ejecutarTarea(null), TypeError);
+await assert.rejects(ejecutarTarea({...good, fallar: 'false'}), TypeError);
+await assert.rejects(ejecutarTarea({...good, demoraMs: 10001}), RangeError);
+`);
+    run('contrato.mjs');
+});
+test('M09: callbacks, plazos nativos y escenarios del simulador reproducibles', t => {
+    const {page, js, slides} = fuentesAsincronia09();
+    const dir = temporal(t);
+    const run = (file, source) => {
+        fs.writeFileSync(path.join(dir, file), source);
+        return ejecutar(file, dir);
+    };
+    const callback = js.find(s => s.includes("const fs = require('node:fs')"));
+    const callbackSlide = slides.find(s => s.includes("import fs from 'node:fs'"));
+    for (const [file, code] of [['leer.cjs', callback], ['leer.mjs', callbackSlide]]) {
+        fs.writeFileSync(path.join(dir, 'curso.json'), '{"curso":"Node.js"}');
+        const ok = run(file, code);
+        assert.equal(ok.status, 0);
+        assert.deepEqual(JSON.parse(ok.stdout), {curso:'Node.js'});
+        fs.unlinkSync(path.join(dir, 'curso.json'));
+        const fail = run(file, code);
+        assert.equal(fail.status, 1);
+        assert.match(fail.stderr, /ENOENT/);
+        assert.equal(fail.stdout, '');
+    }
+    const cancelar = js.find(s => s.includes("from 'node:timers/promises'"));
+    for (const source of [cancelar, slides.find(s => s.includes("from 'node:timers/promises'"))]) {
+        const result = run('cancelar.mjs', source);
+        assert.equal(result.status, 0, result.stderr);
+        assert.deepEqual(result.stdout.trim().split(/\r?\n/), ['Cancelación explícita: AbortError','Plazo agotado: AbortError']);
+    }
+    const lote = run('lote.mjs', slides.find(s => s.includes('const ejecutarTarea = (nombre')));
+    assert.equal(lote.status, 0, lote.stderr);
+    assert.match(lote.stdout, /fulfilled.*rejected/);
+    const controls = Object.fromEntries(['asyncSimMode','asyncSimStage','asyncSimCode'].map(id => [id, {value:'eventloop',addEventListener(event,fn){assert.equal(event,'input');this.update=fn;}}]));
+    const script = [...page.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('asyncSimMode')"));
+    vm.runInNewContext(script,{document:{getElementById:id=>controls[id]}});
+    for (const [mode, expected] of [['eventloop',/A: inicio\r?\nB: fin síncrono\r?\nC: promesa\r?\nD: temporizador/],['concurrency',/Secuencial: \d+ ms\r?\nConcurrente: \d+ ms/],['settled',/fulfilled.*fulfilled.*rejected/]]) {
+        controls.asyncSimMode.value = mode;
+        controls.asyncSimMode.update();
+        const r = run('escenario.mjs',controls.asyncSimCode.textContent);
+        assert.equal(r.status,0,r.stderr);
+        assert.match(r.stdout,expected);
+    }
+});
+test('E02: código de solución publicado y demostrador coinciden en cuatro escenarios', async () => {
+    const {root} = fuentesAsincronia09();
+    const dir = path.join(root,'Ejercicios/Intermedio/02-resultados-asincronos');
+    const page = leerLF(path.join(dir,'index.html'));
+    assert.equal(bloques(page)[0].trimEnd(),leerLF(path.join(dir,'solucion.cjs')).trimEnd());
+    const controls = {modo:{}, resultado:{}, ejecutar:{addEventListener(event,fn){assert.equal(event,'click');this.click=fn;}}};
+    vm.runInNewContext(page.match(/<script>\s*([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>controls[id]}});
+    const {resumir} = require(path.join(dir,'solucion.cjs'));
+    for (const [mode, lista] of [
+        ['error',[()=>Promise.resolve('inventario'),()=>Promise.reject(new Error('sin conexión'))]],
+        ['ok',[()=>Promise.resolve('inventario'),()=>Promise.resolve('precios')]],
+        ['vacio',[]],
+        ['sincrono',[()=>Promise.resolve('inventario'),()=>{throw new Error('excepción síncrona');}]]
+    ]) {
+        controls.modo.value = mode;
+        await controls.ejecutar.click();
+        assert.deepEqual(JSON.parse(controls.resultado.textContent), await resumir(lista));
+    }
+});

@@ -88,17 +88,17 @@
             <div class="glass-card">
                 <ul class="styled-list academy-mb-12">
                     <li><strong>V8:</strong> compila y ejecuta JavaScript y gestiona la memoria, pero no incluye APIs del sistema como <code>node:fs</code>.</li>
-                    <li><strong>Event Loop:</strong> ejecuta JavaScript en un hilo principal y delega E/S al sistema operativo o a <strong>libuv</strong>.</li>
-                    <li><strong>Orden estricto:</strong> primero código síncrono, luego microtareas (<code>Promise.then</code>) y después temporizadores (<code>setTimeout</code>).</li>
+                    <li><strong>Event Loop:</strong> coordina callbacks y operaciones listas; V8 ejecuta JavaScript. La E/S puede delegarse al sistema operativo o al grupo de hilos de <strong>libuv</strong>.</li>
+                    <li><strong>En este ejemplo:</strong> primero código síncrono, luego su microtarea (<code>Promise.then</code>) y después el temporizador (<code>setTimeout</code>).</li>
                 </ul>
                 <pre class="code-block"><code>console.log('A: inicio');
 setTimeout(() => console.log('D: temporizador'), 0);
 Promise.resolve().then(() => console.log('C: promesa'));
 console.log('B: fin síncrono');
 // Salida: A: inicio -> B: fin síncrono -> C: promesa -> D: temporizador</code></pre>
-                <p>Ese orden corresponde a este programa; no lo generalices a las fases del Event Loop, setImmediate, process.nextTick ni a cualquier contexto de módulos.</p>
+                <p>Ese orden corresponde a este programa. Node tiene fases de temporizadores, callbacks pendientes, poll (E/S), check (setImmediate) y cierre. Las colas de nextTick y microtareas no son fases. El orden relativo de setImmediate y setTimeout(0) depende del contexto; Node 20 cambió el procesamiento de temporizadores de libuv.</p>
                 <div class="tip-box warn academy-mt-12">
-                    <strong>⚠️ Bloqueo del hilo:</strong> Un bucle pesado como <code>while (Date.now() - inicio &lt; 300) {}</code> congela todo el Event Loop e impide atender otras peticiones.
+                    <strong>⚠️ Bloqueo del hilo:</strong> Un bucle pesado como <code>while (Date.now() - inicio &lt; 300) {}</code> impide ejecutar otros callbacks JavaScript del hilo principal mientras dura el bucle. La E/S externa puede continuar, pero no se atienden sus callbacks.
                 </div>
             </div>
         </section>
@@ -113,16 +113,19 @@ console.log('B: fin síncrono');
                 <p class="academy-leading-160 academy-mb-12">
                     Un <strong>callback</strong> es una función pasada a otra para ejecutarse después o al ocurrir un evento. No todo callback es asíncrono (por ejemplo, <code>array.map(cb)</code> es síncrono).
                 </p>
-                <pre class="code-block"><code>import fs from 'node:fs';
+                <p>En una carpeta nueva de Git Bash, prepara <code>curso.json</code> con el contenido <code>{"curso":"Node.js"}</code>. Guarda como <code>leer.mjs</code> y ejecuta <code>node leer.mjs</code>. Cambia temporalmente el nombre del JSON para observar ENOENT y recuperarlo después.</p>
+                <pre class="code-block"><code>import fs from 'node:fs'; // API nativa de archivos.
 
 // Patrón habitual de Node.js: (error, resultado)
 fs.readFile('curso.json', 'utf8', (error, contenido) => {
   if (error) {
     console.error('No se pudo leer:', error.code); // Ej: ENOENT
-    return;
+    process.exitCode = 1; // Señala el fallo a la terminal.
+    return; // No usa contenido cuando la lectura falla.
   }
-  console.log(contenido);
+  console.log(contenido); // Texto leído del archivo.
 });</code></pre>
+                <p>Resultado: JSON como texto o ENOENT en stderr y código 1. M10 profundiza en archivos.</p>
             </div>
         </section>
 
@@ -131,6 +134,7 @@ fs.readFile('curso.json', 'utf8', (error, contenido) => {
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 4 · ESTADOS Y COMBINADORES</span>
                 <h2 class="slide-title">Promesas: <code>all</code>, <code>allSettled</code> y <code>race</code></h2>
+                <p class="slide-lead">Guarda el ejemplo como lote.mjs y ejecútalo en Node. El arreglo de estados conserva el orden de entrada, no el de llegada.</p>
             </div>
             <div class="glass-card">
                 <table class="compare-table academy-mb-12">
@@ -138,16 +142,20 @@ fs.readFile('curso.json', 'utf8', (error, contenido) => {
                         <tr><th>Combinador</th><th>Comportamiento</th><th>Cuándo usarlo</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>Promise.all()</code></td><td>Espera todas; rechaza inmediatamente si una falla</td><td>Todas las tareas son obligatorias para continuar</td></tr>
+                        <tr><td><code>Promise.all()</code></td><td>Cumple si todas cumplen; rechaza al observar un rechazo, sin cancelar las otras</td><td>Todas las tareas son obligatorias para continuar</td></tr>
                         <tr><td><code>Promise.allSettled()</code></td><td>Espera todas y reporta éxitos (<code>fulfilled</code>) y fallos (<code>rejected</code>)</td><td>Cuando se admiten fallos parciales (ej. lotes o reportes)</td></tr>
-                        <tr><td><code>Promise.race()</code></td><td>Adopta la primera promesa que se resuelva o rechace</td><td>Timeouts o competir entre réplicas</td></tr>
+                        <tr><td><code>Promise.race()</code></td><td>Adopta la primera promesa que se resuelva o rechace</td><td>Observar primer resultado; un plazo por race no cancela la operación</td></tr>
                     </tbody>
                 </table>
-                <pre class="code-block"><code>const resultados = await Promise.allSettled([
+                <pre class="code-block"><code>// Simula tareas sin red; cada promesa registra su propio resultado.
+const ejecutarTarea = (nombre, demora, fallar = false) =&gt; new Promise((res, rej) =&gt; {
+  setTimeout(() =&gt; fallar ? rej(new Error(nombre)) : res(nombre), demora);
+});
+const resultados = await Promise.allSettled([
   ejecutarTarea('Cargar cursos', 300),
   ejecutarTarea('Generar reporte', 200, true)
 ]);
-// Ningún fallo oculta el resultado de las demás tareas</code></pre>
+console.log(resultados.map(r =&gt; r.status)); // [ 'fulfilled', 'rejected' ]</code></pre>
             </div>
         </section>
 
@@ -158,16 +166,18 @@ fs.readFile('curso.json', 'utf8', (error, contenido) => {
                 <h2 class="slide-title"><code>async/await</code>, <code>try/catch</code> y Secuencial vs Concurrente</h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block academy-mb-12"><code>const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-async function comparar() {
-  // ❌ Secuencial innecesario (~200 ms)
+                <pre class="code-block academy-mb-12"><code>const esperar = ms =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms)); // Modela una espera sin bloqueo activo.
+async function ejemplo() {
+  let inicio = Date.now(); // Inicio de las dos esperas secuenciales.
+  await esperar(100); // La segunda no comienza hasta que esta finaliza.
   await esperar(100);
-  await esperar(100);
-
-  // ✅ Concurrente (~100 ms): esperas independientes se superponen
-  await Promise.all([esperar(100), esperar(100)]);
-}</code></pre>
+  console.log('Secuencial:', Date.now() - inicio, 'ms'); // Aproximadamente 200 ms.
+  inicio = Date.now(); // Mide el segundo escenario por separado.
+  await Promise.all([esperar(100), esperar(100)]); // Ambas se programan antes de esperar.
+  console.log('Concurrente:', Date.now() - inicio, 'ms'); // Aproximadamente 100 ms.
+}
+ejemplo().catch(error =&gt; { console.error(error.message); process.exitCode = 1; });</code></pre>
+                <p>Guarda como <code>comparar.cjs</code> y ejecuta <code>node comparar.cjs</code>. Los dos tiempos son aproximados. Si una operación depende de otra, la espera secuencial sí es necesaria.</p>
                 <div class="tip-box good">
                     <strong>✅ Manejo de errores:</strong> Envuelve tus llamadas <code>await</code> en bloques <code>try / catch</code> para capturar rechazos de forma clara y evitar promesas sin manejar.
                 </div>
@@ -207,7 +217,7 @@ async function comparar() {
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    El Event Loop no vacía todas las colas por igual: primero termina el código síncrono, luego vacía <strong>toda</strong> la cola de <em>microtasks</em> (promesas y <code>queueMicrotask</code>), y recién después pasa al siguiente temporizador o E/S:
+                    En este programa, el bloque síncrono acaba y luego se ejecuta su microtarea de promesa antes de su temporizador. <code>Promise.then</code> y <code>queueMicrotask</code> programan microtareas. Node también tiene una cola nextTick y distintas fases de E/S: no es una única cola de macrotareas. Una cadena de microtareas que se reprograma sin fin puede retrasar los callbacks:
                 </p>
                 <pre class="code-block"><code>console.log('1: Síncrono inicio');
 setTimeout(() => console.log('4: Macrotask (setTimeout 0)'), 0);
@@ -231,7 +241,7 @@ console.log('2: Síncrono fin');
                     <thead><tr><th>Antipatrón</th><th>Solución correcta</th></tr></thead>
                     <tbody>
                         <tr><td><code>forEach(async x => await ...)</code></td><td><code>for (const x of lista)</code> (secuencial) o <code>Promise.all(lista.map(...))</code> (concurrente)</td></tr>
-                        <tr><td><code>await</code> en bucle cuando son independientes</td><td>Lanzar en paralelo con <code>Promise.all()</code> / <code>Promise.allSettled()</code></td></tr>
+                        <tr><td><code>await</code> en bucle cuando son independientes</td><td>Iniciar de forma concurrente con <code>Promise.all()</code> / <code>Promise.allSettled()</code> si son pocas; limitar la concurrencia cuando corresponda</td></tr>
                         <tr><td>Promesa rechazada sin <code>catch</code></td><td>Envolver <code>await</code> en <code>try/catch</code> para evitar <code>UnhandledPromiseRejection</code></td></tr>
                     </tbody>
                 </table>
@@ -252,13 +262,14 @@ console.log('2: Síncrono fin');
                     <thead><tr><th>Método</th><th>Cuándo se resuelve</th><th>Cuándo falla</th></tr></thead>
                     <tbody>
                         <tr><td><code>Promise.all([...])</code></td><td>Cuando <strong>todas</strong> cumplen</td><td>Apenas <strong>una</strong> rechaza</td></tr>
-                        <tr><td><code>Promise.allSettled([...])</code></td><td>Siempre, cuando todas terminan</td><td>Nunca (devuelve <code>fulfilled</code> / <code>rejected</code>)</td></tr>
+                        <tr><td><code>Promise.allSettled([...])</code></td><td>Cuando todas se asientan</td><td>No por rechazos individuales (devuelve <code>fulfilled</code> / <code>rejected</code>); el iterador inválido sí puede causar rechazo</td></tr>
                         <tr><td><code>Promise.race([...])</code></td><td>Con la primera en terminar (éxito o fallo)</td><td>Si la más rápida rechaza</td></tr>
-                        <tr><td><code>Promise.any([...])</code></td><td>Con la primera que <strong>cumpla</strong> con éxito</td><td>Solo si <strong>todas</strong> fallan (<code>AggregateError</code>)</td></tr>
+                        <tr><td><code>Promise.any([...])</code></td><td>Con la primera que <strong>cumpla</strong> con éxito</td><td>Si <strong>todas</strong> rechazan, o la lista está vacía (<code>AggregateError</code>)</td></tr>
                     </tbody>
                 </table>
+                <p>Con arreglo vacío: all y allSettled cumplen con [], any rechaza y race permanece pendiente. Estos combinadores no cancelan otras operaciones.</p>
                 <div class="tip-box academy-mt-12">
-                    <strong>🌐 <code>fetch()</code> nativo + timeout en Node.js 20+:</strong> Node ya incluye <code>fetch()</code> en el backend. Para evitar peticiones colgadas usa <code>AbortSignal.timeout(3000)</code>:
+                    <strong>🌐 <code>fetch()</code> nativo + timeout (ampliación después de M14 HTTP):</strong> Node ya incluye <code>fetch()</code> en el backend. Para evitar peticiones colgadas usa <code>AbortSignal.timeout(3000)</code>:
                     <code>await fetch(url, { signal: AbortSignal.timeout(3000) })</code>.
                 </div>
             </div>
@@ -272,16 +283,26 @@ console.log('2: Síncrono fin');
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    En producción nunca debes dejar una petición externa esperando indefinidamente. Con <code>AbortController</code> o <code>AbortSignal.timeout(ms)</code> cancelas la operación automáticamente si tarda demasiado:
+                    Controla plazos sin depender de Internet. AbortController permite solicitar cancelación de forma explícita; AbortSignal.timeout establece un plazo. Solo una API compatible puede cooperar con la señal. Guarda como cancelar.mjs y ejecuta node cancelar.mjs:
                 </p>
-                <pre class="code-block"><code>try {
-  const res = await fetch('https://api.ejemplo.dev/datos', {
-    signal: AbortSignal.timeout(2500) // Aborta tras 2.5 segundos
-  });
-  console.log(await res.json());
-} catch (err) {
-  console.error('Cancelado o fallido:', err.name);
+                <pre class="code-block"><code>import { setTimeout as esperar } from 'node:timers/promises'; // Temporizador que devuelve una promesa.
+const control = new AbortController(); // Permite solicitar cancelación.
+const tarea = esperar(1000, 'terminada', { signal: control.signal }); // Espera cooperativa.
+control.abort(); // Solicita cancelar antes de esperar el resultado.
+try {
+  console.log(await tarea); // Si no hubiera cancelación, imprimiría terminada.
+} catch (error) {
+  if (error.name !== 'AbortError') throw error; // No oculta otros errores.
+  console.log('Cancelación explícita:', error.name);
+}
+try {
+  await esperar(200, 'lista', { signal: AbortSignal.timeout(20) }); // Plazo menor que la espera.
+  console.log('lista');
+} catch (error) {
+  if (error.name !== 'AbortError') throw error;
+  console.log('Plazo agotado:', error.name);
 }</code></pre>
+                <p>Dos mensajes AbortError: uno por solicitud explícita, otro por plazo. Si retiras control.abort(), la primera espera termina normalmente. La transferencia a fetch con gestión de códigos HTTP está en la guía; requiere M14 y conexión y no es obligatoria aquí.</p>
             </div>
         </section>
 
@@ -293,7 +314,7 @@ console.log('2: Síncrono fin');
             </div>
             <div class="glass-card">
                 <p class="academy-leading-165 academy-mb-12">
-                    Pon a prueba tu comprensión del Event Loop, promesas y concurrencia:
+                    Pon a prueba tu comprensión del Event Loop, promesas y concurrencia. En la guía encontrarás ayudas progresivas y soluciones: retos 4–5, variación del 6 con tres esperas y reto 7. No uses tiempos exactos como criterio.
                 </p>
                 <table class="compare-table">
                     <thead><tr><th>Reto</th><th>Qué debes aplicar</th></tr></thead>
@@ -311,7 +332,7 @@ console.log('2: Síncrono fin');
             <div class="slide-header">
                 <span class="slide-kicker">SIMULADOR INTERACTIVO · EVENT LOOP Y CONCURRENCIA</span>
                 <h2 class="slide-title">🎛️ Simulador de Colas y Tareas Concurrentes</h2>
-                <p class="slide-lead">Explora el orden de ejecución del Event Loop y compara estrategias de espera asíncrona.</p>
+                <p class="slide-lead">Simulación de salidas y tiempos aproximados: no ejecuta un proceso de Node. Copia los ejemplos completos en la terminal para verificar el orden y los resultados.</p>
             </div>
             <div class="sim-panel">
                 <div class="sim-controls">
@@ -342,7 +363,7 @@ console.log('2: Síncrono fin');
                     <span class="quiz-score">Puntaje: 0 / 3 (0 respondidas)</span>
                     <button class="quiz-reset-btn">↻ Reiniciar Quiz</button>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: primero corre lo síncrono (A, B), luego la microtarea Promise (C) y al final el temporizador (D)." data-err="Las microtareas de Promise tienen prioridad sobre la cola de temporizadores (setTimeout).">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: primero corre lo síncrono (A, B), luego la microtarea Promise (C) y al final el temporizador (D)." data-err="En el ejemplo A-B termina el bloque actual, luego se atiende C y después el temporizador D.">
                     <div class="quiz-q-title">1. ¿En qué orden se imprimen <code>A</code> (sync), <code>D</code> (setTimeout 0), <code>C</code> (Promise.then) y <code>B</code> (sync)?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">A → B → D → C</button>
@@ -351,7 +372,7 @@ console.log('2: Síncrono fin');
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="c" data-ok="Exacto: Promise.allSettled espera todas las promesas e informa cuáles tuvieron éxito y cuáles fallaron." data-err="Promise.all rechaza todo el lote en cuanto falla una sola promesa.">
+                <div class="quiz-question" data-answer="c" data-ok="Exacto: Promise.allSettled espera todas las promesas e informa cuáles tuvieron éxito y cuáles fallaron." data-err="Promise.all rechaza cuando una promesa rechaza; no cancela las demás operaciones.">
                     <div class="quiz-q-title">2. ¿Qué combinador conviene usar si una tarea puede fallar pero necesitas el reporte de todas las demás?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Promise.all()</button>
@@ -377,6 +398,7 @@ console.log('2: Síncrono fin');
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo de Asincronía</h2>
+                <p class="slide-lead">El iframe ejecuta JavaScript del navegador, no Node ni las fases de libuv. Compara los resultados con los ejemplos de la terminal de las diapositivas 2, 4, 5 y 10.</p>
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
@@ -446,7 +468,7 @@ console.log('2: Síncrono fin');
             </div>
             <div class="glass-card">
                 <p><code>Promise.all(ids.map(descargar))</code> invoca todas las descargas mediante map. El combinador espera resultados, no controla cuántas operaciones se inician.</p>
-                <p>Con dos trabajadores, cada uno toma la siguiente función cuando acaba la anterior. Si B termina antes que A, puede iniciar C. Reserva el índice antes del await y escribe el resultado en esa posición.</p>
+                <p>Con dos trabajadores, cada uno toma la siguiente función cuando acaba la anterior. Si B termina antes que A, puede iniciar C. Copia la lista de funciones al iniciar, reserva el índice antes del await y escribe el resultado en esa posición.</p>
                 <pre class="code-block"><code>Entrada:         A     B     C     D
 Trabajador 1:    A ──────────────────►
 Trabajador 2:    B ──► C ──► D ──►
@@ -476,12 +498,13 @@ Resultado:      [A, B, C, D]</code></pre>
     
     <script>
         (function () {
-            const mode = document.getElementById('asyncSimMode');
-            const stage = document.getElementById('asyncSimStage');
-            const code = document.getElementById('asyncSimCode');
-            if (!mode || !stage || !code) return;
+            // Simulador estático: muestra escenarios y código reproducible, sin iniciar tareas de Node.
+            const mode = document.getElementById('asyncSimMode'); // Selector de escenario.
+            const stage = document.getElementById('asyncSimStage'); // Resultado ilustrativo.
+            const code = document.getElementById('asyncSimCode'); // Programa para copiar a la terminal.
+            if (!mode || !stage || !code) return; // No inicializa fuera de la presentación.
 
-            function update() {
+            function update() { // Sustituye la salida al elegir un escenario.
                 if (mode.value === 'eventloop') {
                     stage.innerHTML = `
                         <div style="color:#38bdf8;">1. Call Stack (Síncrono): "A: inicio" y "B: fin síncrono"</div>
@@ -495,19 +518,19 @@ Resultado:      [A, B, C, D]</code></pre>
                         <div style="color:#00ff88;font-weight:700;">Concurrente: await Promise.all([esperar(100), esperar(100)]) ➔ ~100 ms</div>
                         <div style="color:#38bdf8;">Las esperas independientes se superponen sin bloquear el hilo.</div>
                     `;
-                    code.textContent = `await Promise.all([esperar(100), esperar(100)]); // ~100 ms`;
+                    code.textContent = "const esperar = ms => new Promise(resolve => setTimeout(resolve, ms)); // Modela una espera sin bloqueo activo.\nasync function ejemplo() {\n  let inicio = Date.now(); // Inicio de las dos esperas secuenciales.\n  await esperar(100); // La segunda no comienza hasta que esta finaliza.\n  await esperar(100);\n  console.log('Secuencial:', Date.now() - inicio, 'ms'); // Aproximadamente 200 ms.\n  inicio = Date.now(); // Mide el segundo escenario por separado.\n  await Promise.all([esperar(100), esperar(100)]); // Ambas se programan antes de esperar.\n  console.log('Concurrente:', Date.now() - inicio, 'ms'); // Aproximadamente 100 ms.\n}\nejemplo().catch(error => { console.error(error.message); process.exitCode = 1; });";
                 } else {
                     stage.innerHTML = `
-                        <div style="color:#ff3358;">Promise.all([...]): si la tarea 3 falla, rechaza todo el lote</div>
+                        <div style="color:#ff3358;">Promise.all([...]): el rechazo de la tarea 3 rechaza el combinador, no cancela las demás</div>
                         <div style="color:#00ff88;font-weight:700;">Promise.allSettled([...]): devuelve 2 fulfilled + 1 rejected</div>
                         <div style="color:#38bdf8;">Duración total ≈ tarea más lenta (300 ms), no la suma (650 ms).</div>
                     `;
-                    code.textContent = `const resultados = await Promise.allSettled([\n  ejecutarTarea('Cargar cursos', 300),\n  ejecutarTarea('Consultar progreso', 150),\n  ejecutarTarea('Generar reporte', 200, true)\n]);`;
+                    code.textContent = "// Simula tareas sin red; cada promesa registra su propio resultado.\nconst ejecutarTarea = (nombre, demora, fallar = false) => new Promise((res, rej) => {\n  setTimeout(() => fallar ? rej(new Error(nombre)) : res(nombre), demora);\n});\nconst resultados = await Promise.allSettled([\n  ejecutarTarea('Cargar cursos', 300),\n  ejecutarTarea('Consultar progreso', 150),\n  ejecutarTarea('Generar reporte', 200, true)\n]);\nconsole.log(resultados.map(r => r.status)); // [ 'fulfilled', 'fulfilled', 'rejected' ]";
                 }
             }
 
-            mode.addEventListener('input', update);
-            update();
+            mode.addEventListener('input', update); // Mantiene la salida ligada al control.
+            update(); // Muestra el escenario inicial.
         })();
     </script>
 </body>

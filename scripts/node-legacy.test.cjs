@@ -97,6 +97,51 @@ const processBlocks = new Map([
 // Equivalencias exactas de M02, M07 y M12–M14, verificadas contra BASE; no se omiten bloques ni simuladores.
 const nativeBlocks = new Map([
     [
+        "09. Asincronia",
+        [
+            [
+                "Event Loop: ejecuta JavaScript en un hilo principal y delega E/S al sistema operativo o a libuv.",
+                "Event Loop: coordina callbacks y operaciones listas; V8 ejecuta JavaScript. La E/S puede delegarse al sistema operativo o al grupo de hilos de libuv."
+            ],
+            [
+                "Orden estricto: primero código síncrono, luego microtareas (Promise.then) y después temporizadores (setTimeout).",
+                "En este ejemplo: primero código síncrono, luego su microtarea (Promise.then) y después el temporizador (setTimeout)."
+            ],
+            [
+                "import fs from 'node:fs'; // Patrón habitual de Node.js: (error, resultado) fs.readFile('curso.json', 'utf8', (error, contenido) => { if (error) { console.error('No se pudo leer:', error.code); // Ej: ENOENT return; } console.log(contenido); });",
+                "import fs from 'node:fs'; // API nativa de archivos. // Patrón habitual de Node.js: (error, resultado) fs.readFile('curso.json', 'utf8', (error, contenido) => { if (error) { console.error('No se pudo leer:', error.code); // Ej: ENOENT process.exitCode = 1; // Señala el fallo a la terminal. return; // No usa contenido cuando la lectura falla. } console.log(contenido); // Texto leído del archivo. });"
+            ],
+            [
+                "const resultados = await Promise.allSettled([ ejecutarTarea('Cargar cursos', 300), ejecutarTarea('Generar reporte', 200, true) ]); // Ningún fallo oculta el resultado de las demás tareas",
+                "// Simula tareas sin red; cada promesa registra su propio resultado. const ejecutarTarea = (nombre, demora, fallar = false) =&gt; new Promise((res, rej) =&gt; { setTimeout(() =&gt; fallar ? rej(new Error(nombre)) : res(nombre), demora); }); const resultados = await Promise.allSettled([ ejecutarTarea('Cargar cursos', 300), ejecutarTarea('Generar reporte', 200, true) ]); console.log(resultados.map(r =&gt; r.status)); // [ 'fulfilled', 'rejected' ]"
+            ],
+            [
+                "const esperar = ms => new Promise(resolve => setTimeout(resolve, ms)); async function comparar() { // ❌ Secuencial innecesario (~200 ms) await esperar(100); await esperar(100); // ✅ Concurrente (~100 ms): esperas independientes se superponen await Promise.all([esperar(100), esperar(100)]); }",
+                "const esperar = ms =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms)); // Modela una espera sin bloqueo activo. async function ejemplo() { let inicio = Date.now(); // Inicio de las dos esperas secuenciales. await esperar(100); // La segunda no comienza hasta que esta finaliza. await esperar(100); console.log('Secuencial:', Date.now() - inicio, 'ms'); // Aproximadamente 200 ms. inicio = Date.now(); // Mide el segundo escenario por separado. await Promise.all([esperar(100), esperar(100)]); // Ambas se programan antes de esperar. console.log('Concurrente:', Date.now() - inicio, 'ms'); // Aproximadamente 100 ms. } ejemplo().catch(error =&gt; { console.error(error.message); process.exitCode = 1; });"
+            ],
+            [
+                "El Event Loop no vacía todas las colas por igual: primero termina el código síncrono, luego vacía toda la cola de microtasks (promesas y queueMicrotask), y recién después pasa al siguiente temporizador o E/S:",
+                "En este programa, el bloque síncrono acaba y luego se ejecuta su microtarea de promesa antes de su temporizador. Promise.then y queueMicrotask programan microtareas. Node también tiene una cola nextTick y distintas fases de E/S: no es una única cola de macrotareas. Una cadena de microtareas que se reprograma sin fin puede retrasar los callbacks:"
+            ],
+            [
+                "En producción nunca debes dejar una petición externa esperando indefinidamente. Con AbortController o AbortSignal.timeout(ms) cancelas la operación automáticamente si tarda demasiado:",
+                "Controla plazos sin depender de Internet. AbortController permite solicitar cancelación de forma explícita; AbortSignal.timeout establece un plazo. Solo una API compatible puede cooperar con la señal. Guarda como cancelar.mjs y ejecuta node cancelar.mjs:"
+            ],
+            [
+                "try { const res = await fetch('https://api.ejemplo.dev/datos', { signal: AbortSignal.timeout(2500) // Aborta tras 2.5 segundos }); console.log(await res.json()); } catch (err) { console.error('Cancelado o fallido:', err.name); }",
+                "import { setTimeout as esperar } from 'node:timers/promises'; // Temporizador que devuelve una promesa. const control = new AbortController(); // Permite solicitar cancelación. const tarea = esperar(1000, 'terminada', { signal: control.signal }); // Espera cooperativa. control.abort(); // Solicita cancelar antes de esperar el resultado. try { console.log(await tarea); // Si no hubiera cancelación, imprimiría terminada. } catch (error) { if (error.name !== 'AbortError') throw error; // No oculta otros errores. console.log('Cancelación explícita:', error.name); } try { await esperar(200, 'lista', { signal: AbortSignal.timeout(20) }); // Plazo menor que la espera. console.log('lista'); } catch (error) { if (error.name !== 'AbortError') throw error; console.log('Plazo agotado:', error.name); }"
+            ],
+            [
+                "Pon a prueba tu comprensión del Event Loop, promesas y concurrencia:",
+                "Pon a prueba tu comprensión del Event Loop, promesas y concurrencia. En la guía encontrarás ayudas progresivas y soluciones: retos 4–5, variación del 6 con tres esperas y reto 7. No uses tiempos exactos como criterio."
+            ],
+            [
+                "Explora el orden de ejecución del Event Loop y compara estrategias de espera asíncrona.",
+                "Simulación de salidas y tiempos aproximados: no ejecuta un proceso de Node. Copia los ejemplos completos en la terminal para verificar el orden y los resultados."
+            ]
+        ]
+    ],
+    [
         "01. Introduccion",
         [
             [
@@ -385,6 +430,7 @@ const installationScriptReplacements = [
     ]
 ];
 const correctedScriptHashes = new Map([
+    ["09. Asincronia", ["fa23af7ef93e61724b43814a821652aae25e4e8441e7e13e75147517bdc5fa05", "605fd82ff01981d831aa8ff865197c6aae31672b89ceef726d0ed3d587d6e51c"]],
     ["03. Instalacion", ["bccb9498b6da0dedeeac5c7a1d361e9e6424570e9af02f049051af458f152d81", "416a36aaea5d0422c649bacf2360eb1221def27baca3db5ab9d2fb7c3bc2da2c"]],
     ["01. Introduccion", ["330864e4091e22fbb6258a38e6799447522221d48f2ceaba0a27d37cb144216f", "464238ba13e3ec0c003fbeb6770501e79e10ec9f473be6886615e335169f825f"]],
     ["05. JavaScriptModerno", ["8a730a3bcaca24289682a40aeee0adce0ae02c5bd55375a5a9624a864489f2cd", "8a7cbedde1135ccae7066384c1cc95b2358f08c7faa8430f89990a87f2dab0ec"]],
@@ -444,7 +490,7 @@ for (const [i, name] of NAMES.entries()) {
                 assert.ok(blocks(old).includes(from), 'Excepción sin bloque histórico correspondiente '+name);
                 assert.ok(available.has(to), 'Falta equivalente corregido '+name);
             }
-            assert.equal(replacements.size, {'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+            assert.equal(replacements.size, {'09. Asincronia':10,'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
         }
         if (name === '11. Process') {
             // No permitir que una equivalencia obsoleta o inventada oculte una pérdida de contenido.

@@ -1,7 +1,11 @@
 'use strict'; // Evita variables globales accidentales.
 async function resumir(tareas) {
-    // Cada tarea devuelve una promesa; Promise.resolve().then captura también errores síncronos.
-    const resultados = await Promise.allSettled(tareas.map(tarea => Promise.resolve().then(tarea)));
+    // Valida el contrato antes de iniciar operaciones; .then(undefined) no significa ejecutar una consulta.
+    if (!Array.isArray(tareas)) throw new TypeError('Se requiere una lista de funciones');
+    const lista = Array.from(tareas); // Copia también huecos como undefined para detectarlos.
+    if (!lista.every(tarea => typeof tarea === 'function')) throw new TypeError('Se requiere una lista de funciones');
+    // .then(tarea) captura errores síncronos como rechazos. Todas las funciones son invocables.
+    const resultados = await Promise.allSettled(lista.map(tarea => Promise.resolve().then(tarea)));
     // Conserva el orden de entrada, incluso si las tareas terminan en otro orden.
     return resultados.map(resultado => resultado.status === 'fulfilled'
         ? { estado: 'ok', valor: resultado.value }

@@ -72,3 +72,13 @@ test('contratos inválidos no inician ninguna tarea', async () => {
     await assert.rejects(resumirLimitado([tarea, , tarea], 1), TypeError);
     assert.equal(llamadas, 0);
 });
+
+test('conserva lote admitido aunque el llamador cambie la lista original', async () => {
+    let liberar;
+    const lista = [() => new Promise(resolve => { liberar = resolve; }), () => 2];
+    const resultado = resumirLimitado(lista, 1); // Solo la primera se inicia en este momento.
+    lista.pop(); // La segunda sigue admitida en la copia del trabajador.
+    lista.push(() => 999); // Esta función nueva no forma parte del lote original.
+    liberar(1);
+    assert.deepEqual(await resultado, [{ estado: 'ok', valor: 1 }, { estado: 'ok', valor: 2 }]);
+});
