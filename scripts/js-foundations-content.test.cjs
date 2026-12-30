@@ -3765,3 +3765,90 @@ test('Evidencia práctica JS Intermedio: HTTP real en localhost para la solució
     modo='normal';await dom.get('cargar').click();
     assert.equal(dom.get('estado').textContent,'Resultados: 3');
 });
+
+// M22: complementos activos, además de la presentación y guía principal TRY-CATCH.
+// Las identidades id de las cercas históricas se conservan; los errores deliberados
+// tienen salida esperada por tipo, no por el texto variable de un motor concreto.
+const m22supplement = name => read('JAVASCRIPT/Documentacion/apuntes/Intermedio/' + name + '.md');
+const m22examples = source => [...source.matchAll(/^\x60{3}javascript(?: id="([^"]+)")?\n([\s\S]*?)^\x60{3}$/gm)];
+const m22run = async (code, expectedError = null, tail = '') => {
+    const output = [];
+    const context = vm.createContext({console:{log:(...args)=>output.push(args)}});
+    let failure;
+    try {
+        await vm.runInContext(code + '\n' + tail, context, {timeout:1000});
+    } catch (error) {
+        failure = error;
+    }
+    if (expectedError) assert.equal(failure?.name, expectedError);
+    else assert.equal(failure, undefined, failure?.stack);
+    return {output:JSON.parse(JSON.stringify(output)), context};
+};
+
+test('M22 complementos: las 70 entradas offline se conservan y las guías se renderizan', () => {
+    const packaged = vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js') + '\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(Object.keys(packaged).length, 70);
+    for (const name of ['CONTROL DE FLUJO','EXCEPCIONES']) {
+        const raw = m22supplement(name);
+        assert.equal(packaged[name+'.md'].replace(/\r\n/g,'\n'), raw);
+        for (const pattern of [/\*\*Nivel:/, /\*\*Prerrequisitos:/, /\*\*Objetivos:/, /## Laboratorio paso a paso/, /### Ayudas progresivas/, /### Solución razonada/, /### .*evaluación/i, /### Referencias/i]) {
+            assert.match(raw, pattern);
+        }
+        for (const origin of ['file:///curso/Documentacion/index.html','https://example.com/curso/Documentacion/index.html']) {
+            const result = render(raw, origin);
+            assert.match(result.html, /Laboratorio paso a paso/);
+            assert.match(result.html, /Solución razonada/);
+            assert.equal((result.html.match(/<pre\b/g)||[]).length, (raw.match(/^\x60{3}\w+/gm)||[]).length);
+        }
+    }
+});
+
+test('M22 complementos: control de flujo ejecuta cada bloque y verifica límites sin mutación', async () => {
+    const examples = m22examples(m22supplement('CONTROL DE FLUJO'));
+    const expected = [
+        [['Paso 1'],['Paso 2'],['Paso 3']], [['A'],['B'],['C']], [['Fredy'],['Ana']],
+        [['Hola']], [[20]], [], [['Puede ingresar']], [['Retiro rechazado']], [['Menor']], [['Excelente']],
+        [[1],[2],[3],[4],[5]], [['Ana'],['Luis']], [[1],[2],[3],[4],[5]], [[10]], [[1],[2],[3],[4]], [[1],[2],[4],[5]], [],
+        [['ausente','pendiente','preparado']], [['""'],['oscuro']],
+        [['{"restante":0,"estados":["invalida","invalida","aceptada","insuficiente"]}'],['{"restante":5,"estados":[]}']]
+    ];
+    assert.equal(examples.length, expected.length);
+    for (const [index, match] of examples.entries()) {
+        const r = await m22run(match[2], index===5?'ReferenceError':null);
+        assert.deepEqual(r.output, expected[index], 'bloque ' + (index+1));
+    }
+    const bank = examples.find(m=>m[2].includes('const retiro = 120'))[2];
+    for (const [amount, output] of [[100,[['Retiro permitido en la simulación',0]]],[0,[['Retiro rechazado']]],[-1,[['Retiro rechazado']]]]) {
+        assert.deepEqual((await m22run(bank.replace('const retiro = 120','const retiro = '+amount))).output,output);
+    }
+    const lab = examples.find(m=>m[2].includes('function procesarSolicitudes'))[2];
+    const r = await m22run(lab, null, 'const entradas = [2,4,3]; console.log(JSON.stringify(procesarSolicitudes(5, entradas)), JSON.stringify(entradas));');
+    assert.deepEqual(r.output.at(-1), ['{"restante":0,"estados":["aceptada","insuficiente","aceptada"]}','[2,4,3]']);
+    assert.throws(()=>vm.runInContext('procesarSolicitudes(-1,[])',r.context),{name:'RangeError'});
+    const invalid = vm.runInContext('JSON.stringify(procesarSolicitudes(5, ["2",NaN,Infinity,1.2]))',r.context);
+    assert.equal(invalid,'{"restante":5,"estados":["invalida","invalida","invalida","invalida"]}');
+});
+
+test('M22 complementos: excepciones deliberadas, causa, rechazo agrupado y finally', async () => {
+    const examples = m22examples(m22supplement('EXCEPCIONES'));
+    const errors = {g5dnwl:'ReferenceError','8f2mkv':'Error',pw6nnl:'RangeError',zw6sk0:'RangeError','31gptw':'ReferenceError','3dxs5n':'ReferenceError',v9bwec:'SyntaxError','2mjlwm':'TypeError','8wkl8s':'TypeError',lrzwvj:'TypeError',c40iqc:'TypeError',mblgdr:'URIError',m3j53p:'Error',jlwm5i:'Error',f9xtxn:'Error',jlwm8p:'Error'};
+    assert.equal(examples.length,21);
+    const expectedLab = [['saldo',70],['fin del intento'],...Array.from({length:3},()=>[['RetiroInvalido','Importe o saldo inválido'],['fin del intento']]).flat()];
+    for (const [, id, code] of examples) {
+        const r = await m22run(code, errors[id] || null);
+        const expected = id==='g5dnwl'?[['Inicio']]:
+            id==='xti53s'?[['AggregateError',2]]:
+            id==='nqfjtb'?[['Error controlado']]:
+            code.includes('JSON.parse')?[['SyntaxError']]:
+            code.includes('class HttpError')?[[404,'Usuario no encontrado','Registro de prueba ausente']]:
+            code.includes('class RetiroInvalido')?expectedLab:[];
+        assert.deepEqual(r.output,expected,id||code.slice(0,40));
+    }
+    const lab = examples.find(m=>m[2].includes('class RetiroInvalido'))[2];
+    const r = await m22run(lab,null,'intentarRetiro(100,100);');
+    assert.deepEqual(r.output.slice(-2),[['saldo',0],['fin del intento']]);
+    assert.throws(()=>vm.runInContext('retirar(100,"30")',r.context),{name:'RetiroInvalido'});
+    // Inyectar un error ajeno al dominio confirma que el catch no lo oculta.
+    const unexpected = await m22run(lab,'RangeError','retirar = () => { throw new RangeError("fallo ajeno"); }; intentarRetiro(100,20);');
+    assert.deepEqual(unexpected.output.at(-1),['fin del intento']);
+});

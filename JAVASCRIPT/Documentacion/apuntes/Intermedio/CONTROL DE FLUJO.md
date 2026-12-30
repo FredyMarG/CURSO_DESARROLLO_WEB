@@ -1,5 +1,11 @@
 # GUÍA — CONTROL DE FLUJO Y MANEJO DE ERRORES
 
+**Nivel:** Intermedio · ampliación de M22.  
+**Prerrequisitos:** M06–M13 (condicionales, switch, arrays, bucles y funciones), M22 (try/catch), y operadores de M02.  
+**Objetivos:** predecir secuencias, elegir entre condición y repetición, validar fronteras, diagnosticar interrupciones y proteger el estado ante una entrada inválida.
+
+**Cómo practicar:** ejecuta cada bloque completo por separado en una consola propia de JavaScript (sin dependencias). Las plantillas de sintaxis y los casos esquemáticos se identifican como tales y no se ejecutan directamente. Los ejemplos de acceso y banca simulan decisiones locales, no autentican ni autorizan operaciones reales.
+
 ---
 
 
@@ -55,7 +61,7 @@ JavaScript ejecuta instrucciones utilizando:
 Call Stack
 ```
 
-Cada línea es procesada secuencialmente.
+La pila contiene los contextos de ejecución de las llamadas activas, no una entrada por línea. Las sentencias de una ejecución síncrona se evalúan según las reglas del lenguaje; condiciones, llamadas, retornos y excepciones cambian el siguiente paso. La asincronía se estudia después en M31–M34.
 
 ---
 
@@ -180,7 +186,7 @@ Todo pertenece al mismo bloque.
 
 # 🧠 DEFINICIÓN SIMPLE
 
-Es la zona donde una variable existe.
+Es la región del código desde donde una vinculación puede resolverse por su nombre.
 
 ---
 
@@ -191,6 +197,8 @@ El Block Scope es el alcance limitado que poseen las variables declaradas con le
 ---
 
 # 🔬 EJEMPLO
+
+**Antiejemplo deliberado:** al llegar a la segunda sentencia se lanza ReferenceError.
 
 ```javascript
 {
@@ -210,7 +218,7 @@ ReferenceError
 
 # 🚀 ¿POR QUÉ OCURRE?
 
-Porque la variable murió al salir del bloque.
+Porque la vinculación léxica de `let` no es accesible desde fuera de su bloque. Si una función cerrara sobre ella, su valor podría seguir siendo accesible mediante esa función; no significa necesariamente que se libere la memoria inmediatamente.
 
 ---
 
@@ -234,13 +242,13 @@ ciudad ❌
 
 # 🧠 ¿QUÉ ES?
 
-Permite ejecutar código únicamente cuando una condición es verdadera.
+Permite ejecutar código si la condición convertida a booleano es verdadera; por ejemplo, `0` es falsy aunque no sea el booleano `false`.
 
 ---
 
 # SINTAXIS
 
-```javascript
+```text
 if(condicion){
 
 }
@@ -276,13 +284,19 @@ if(edad >= 18){
 
 # 🏦 CASO REAL
 
-Validación bancaria:
+Simulación de validación de retiro (sin movimiento real de dinero):
 
 ```javascript
-if(saldo > 0){
-    retirarDinero();
+const saldo = 100; // Saldo ficticio en unidades enteras.
+const retiro = 120; // Prueba también 0, 100 y -1.
+if (Number.isSafeInteger(retiro) && retiro > 0 && retiro <= saldo) {
+    console.log("Retiro permitido en la simulación", saldo - retiro);
+} else {
+    console.log("Retiro rechazado"); // No cambia el saldo.
 }
 ```
+
+Salida con 120: `Retiro rechazado`. Con 100: `Retiro permitido en la simulación 0`. Verificar solamente `saldo > 0` no asegura que alcance para el retiro.
 
 ---
 
@@ -298,7 +312,7 @@ Permite ejecutar una alternativa.
 
 # SINTAXIS
 
-```javascript
+```text
 if(condicion){
 
 }
@@ -372,9 +386,9 @@ else{
 
 # AND (&&)
 
-Todas deben cumplirse.
+En un contexto condicional, todos los operandos deben ser truthy. `&&` evalúa de izquierda a derecha y se detiene al encontrar el primer falsy; devuelve un operando, no necesariamente un booleano.
 
-```javascript
+```text
 if(
     edad >= 18 &&
     tieneDocumento
@@ -387,9 +401,9 @@ if(
 
 # OR (||)
 
-Al menos una.
+En un contexto condicional, basta un operando truthy. `||` devuelve el primer truthy o el último operando si ninguno lo es.
 
-```javascript
+```text
 if(
     esAdmin ||
     esModerador
@@ -402,9 +416,9 @@ if(
 
 # NOT (!)
 
-Invierte valor.
+Convierte el valor a booleano y niega el resultado.
 
-```javascript
+```text
 if(!activo){
     bloquear();
 }
@@ -416,7 +430,7 @@ if(!activo){
 
 Un if puede contener otro if.
 
-```javascript
+```text
 if(usuario){
 
     if(usuario.activo){
@@ -434,7 +448,7 @@ if(usuario){
 
 Demasiada anidación produce:
 
-```javascript
+```text
 if(){
 
    if(){
@@ -454,9 +468,9 @@ Difícil de mantener.
 
 # 🔀 SWITCH
 
-Permite comparar una misma variable contra múltiples opciones.
+Permite comparar el resultado de una expresión contra múltiples opciones. Si un caso coincide, se ejecuta desde ese caso hasta un `break` u otra salida; sin ella puede continuar al siguiente caso.
 
-```javascript
+```text
 switch(opcion){
 
     case 1:
@@ -473,7 +487,7 @@ switch(opcion){
 
 # ¿CUÁNDO USARLO?
 
-Cuando existen muchas alternativas.
+Cuando comparas una misma expresión con valores discretos (comparación estricta en cada `case`); para rangos y condiciones combinadas suele ser más claro `if`.
 
 ---
 
@@ -483,13 +497,13 @@ Cuando existen muchas alternativas.
 
 # DEFINICIÓN SIMPLE
 
-Repite una cantidad conocida de veces.
+Repite mientras se cumpla una condición. Es útil para recuentos conocidos, pero las tres expresiones de `for` son opcionales y no garantizan una cantidad fija.
 
 ---
 
 # SINTAXIS
 
-```javascript
+```text
 for(
     inicio;
     condicion;
@@ -536,6 +550,7 @@ Condición
 Mostrar estudiantes:
 
 ```javascript
+const estudiantes = ["Ana", "Luis"]; // Datos locales para reproducir el recorrido.
 for(
     let i = 0;
     i < estudiantes.length;
@@ -544,6 +559,8 @@ for(
     console.log(estudiantes[i]);
 }
 ```
+
+Salida: Ana y Luis, en ese orden.
 
 ---
 
@@ -624,7 +641,7 @@ Resultado:
 
 # ¿QUÉ HACE?
 
-Detiene completamente una estructura.
+Interrumpe el bucle o `switch` más interno; con una etiqueta válida puede terminar la sentencia etiquetada correspondiente.
 
 ---
 
@@ -694,7 +711,7 @@ Característica poco usada.
 
 # DEFINICIÓN
 
-Permite nombrar bucles.
+Permite etiquetar sentencias. `break etiqueta` sale de una sentencia etiquetada envolvente; `continue etiqueta` requiere una iteración etiquetada. Aquí se muestra un bucle anidado.
 
 ---
 
@@ -730,7 +747,9 @@ Suelen dificultar la lectura.
 
 # LOGIN
 
-```javascript
+Esquema de validación de presencia, no autentica una identidad ni reemplaza la comprobación del servidor.
+
+```text
 if(usuario && password){
 
     autenticar();
@@ -742,7 +761,7 @@ if(usuario && password){
 
 # CARRITO DE COMPRAS
 
-```javascript
+```text
 for(
     let i = 0;
     i < carrito.length;
@@ -756,7 +775,7 @@ for(
 
 # VIDEOJUEGO
 
-```javascript
+```text
 while(vida > 0){
 
     jugar();
@@ -768,7 +787,7 @@ while(vida > 0){
 
 # API
 
-```javascript
+```text
 if(response.ok){
 
     procesar();
@@ -789,7 +808,9 @@ else{
 
 # BUCLES INFINITOS
 
-```javascript
+**Antiejemplo: no ejecutar**; un bucle síncrono sin salida bloquea el hilo donde corre JavaScript. En un juego real se procesa un paso por evento o frame en vez de mantener un `while` síncrono infinito.
+
+```text
 while(true){
 
 }
@@ -799,7 +820,7 @@ while(true){
 
 # OLVIDAR BREAK
 
-```javascript
+```text
 switch(opcion){
 
     case 1:
@@ -814,7 +835,7 @@ switch(opcion){
 
 # ANIDACIÓN EXCESIVA
 
-```javascript
+```text
 if(){
 
    if(){
@@ -832,13 +853,15 @@ if(){
 
 # COMPARACIONES INCORRECTAS
 
-```javascript
+`=` asigna y devuelve el valor asignado; `===` compara sin conversión de tipos. Los fragmentos siguientes ilustran la diferencia, no son programas completos.
+
+```text
 if(edad = 18)
 ```
 
 En lugar de:
 
-```javascript
+```text
 if(edad === 18)
 ```
 
@@ -850,7 +873,7 @@ if(edad === 18)
 
 ## Usa llaves siempre
 
-```javascript
+```text
 if(condicion){
 
 }
@@ -864,19 +887,19 @@ if(condicion){
 
 ## Usa nombres descriptivos
 
-```javascript
+```text
 usuarioAutenticado
 ```
 
 Mejor que:
 
-```javascript
+```text
 u
 ```
 
 ---
 
-## Utiliza switch cuando existan muchas opciones
+## Utiliza switch cuando existan opciones discretas de una misma expresión
 
 ---
 
@@ -963,16 +986,32 @@ Dominar estas estructuras es fundamental antes de aprender manejo de excepciones
 # 🚀 Patrones Modernos de Control de Flujo
 
 1. **Early Return (Cláusulas de Guarda):** Valida errores al inicio y retorna pronto para evitar `if/else` profundamente anidados.
-```javascript
+```text
 function procesarPedido(pedido) {
     if (!pedido) return;
     if (!pedido.pagado) throw new Error("Pendiente de pago");
     enviar(pedido);
 }
 ```
+
+Aquí `enviar` representa una operación externa; no se realiza ningún envío. Este ejemplo ejecutable usa un resultado local y decisiones explícitas:
+
+```javascript
+function estadoPedido(pedido) {
+    if (!pedido) return "ausente"; // Guarda: no se accede a propiedades de null.
+    if (pedido.pagado !== true) return "pendiente"; // No confunde valores truthy con pago confirmado.
+    return "preparado"; // Estado simulado, no envía ni autoriza un pedido real.
+}
+console.log(estadoPedido(null), estadoPedido({ pagado: false }), estadoPedido({ pagado: true }));
+```
+
+Salida: ausente pendiente preparado.
 2. **Nullish Coalescing (`??`) y Optional Chaining (`?.`):** Evitan condicionales largos para comprobar `null`/`undefined`.
 ```javascript
-const tema = usuario?.preferencias?.tema ?? "oscuro";
+const usuario = { preferencias: { tema: "" } }; // String vacío intencional.
+const tema = usuario?.preferencias?.tema ?? "oscuro"; // No sustituye valores falsy válidos.
+console.log(JSON.stringify(tema)); // ""
+console.log(null?.preferencias?.tema ?? "oscuro"); // oscuro
 ```
 
 ---
@@ -988,3 +1027,55 @@ const tema = usuario?.preferencias?.tema ?? "oscuro";
 | `while` / `do...while` | Repite mientras la condición sea verdadera. | `while (cola.length > 0) { ... }` |
 | `break` / `continue` | Sale del bucle o salta a la siguiente iteración. | `if (x < 0) continue;` |
 | `?.` y `??` | Acceso seguro y valor por defecto ante `null/undefined`. | `user?.name ?? "Anónimo"` |
+
+
+## Laboratorio paso a paso · procesar solicitudes de inventario ficticias
+
+1. Antes de ejecutar, predice las salidas para 0, una cantidad negativa, exactamente el stock y una solicitud posterior al límite. Diseña una función que recorra solicitudes, ignore las inválidas y reste únicamente las aceptadas. Conserva el stock inicial sin mutarlo externamente. El contrato recibe un array de cantidades y un stock entero seguro no negativo.
+2. Ejecuta la solución después de intentar tu propia versión. Verifica el resultado con las entradas descritas y con la lista vacía.
+3. Reto semiguiado: distingue solicitud inválida de insuficiente. En variante autónoma explica por qué `continue` no termina el bucle y cómo cambiaría el resultado con `break`.
+
+### Ayudas progresivas
+
+1. Conceptual: valida antes de descontar; el estado solo cambia con una solicitud aceptada.
+2. Herramienta: `for...of`, condiciones, `continue` y función con retorno.
+3. Procedimiento: inicia un saldo, recorre cada valor, clasifica inválidos e insuficientes, descuenta y devuelve los resultados.
+4. Solución razonada: compara tu código con la referencia independiente.
+
+### Solución razonada
+
+```javascript
+function procesarSolicitudes(stock, solicitudes) {
+    // Rechaza un stock inicial inválido antes de modificar el estado local.
+    if (!Number.isSafeInteger(stock) || stock < 0) throw new RangeError("Stock inválido");
+    let restante = stock; // Copia numérica independiente del argumento inicial.
+    const estados = []; // Registra una decisión por solicitud en el orden de entrada.
+    for (const cantidad of solicitudes) {
+        if (!Number.isSafeInteger(cantidad) || cantidad <= 0) {
+            estados.push("invalida"); // No descuenta solicitudes inválidas.
+            continue;
+        }
+        if (cantidad > restante) {
+            estados.push("insuficiente"); // Tampoco descuenta por encima del stock.
+            continue;
+        }
+        restante -= cantidad; // Solo llegamos aquí con entrada válida y stock suficiente.
+        estados.push("aceptada");
+    }
+    return { restante, estados }; // Expone el resultado sin cambiar el array de entrada.
+}
+console.log(JSON.stringify(procesarSolicitudes(5, [0, -1, 5, 1])));
+console.log(JSON.stringify(procesarSolicitudes(5, [])));
+```
+
+Resultado: `{"restante":0,"estados":["invalida","invalida","aceptada","insuficiente"]}` y `{"restante":5,"estados":[]}`. Una solución con `for` indexado o `for...of` y `else if` también es válida si respeta el contrato.
+
+### Evaluación
+
+Demuestra las dos salidas anteriores, prueba `[2, 4, 3]` con stock 5 (aceptada, insuficiente, aceptada; quedan 0) y diagnostica una versión que descuenta antes de validar. Comprueba que la lista original no se modificó. Explica el comportamiento ante stock inicial negativo y decide cuándo una condición debe usar `break` en vez de `continue`. Guarda predicción, entrada, salida y explicación propias; copiar la salida de referencia no demuestra dominio.
+
+### Referencias oficiales
+
+- [MDN · Control de flujo y manejo de errores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Control_flow_and_error_handling)
+- [MDN · Bucles e iteraciones](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Loops_and_iteration)
+- [MDN · Operadores lógicos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND)
